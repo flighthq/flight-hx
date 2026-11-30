@@ -31,6 +31,10 @@
       {
         "path": "patches/flight/0022-preserve-path-release.patch",
         "sha256": "4cd5d1f52f8f57fb27599b0fc3abe181f9def7251f61fbd0c76e15313050777a"
+      },
+      {
+        "path": "patches/flight/0023-guard-hashlink-field-offsets.patch",
+        "sha256": "05eca58b5cd07fa6df46e28bc987457f97b1adc0a0694b5d4da2d7b8201c3982"
       }
     ]
   },
@@ -42,7 +46,7 @@
     "architecture": "x64"
   },
   "nativeHeaderSha256": "77b2366d52a0666ec0d5375ce891ca04892577ccd489b991068f21f89fa5bb40",
-  "offsetsSha256": "56e7908b4755f1f7dfd30e79c8e9775b6e80fd899c402df7fc9a954420ead0c1",
+  "offsetsSha256": "dd40ddba40825e26f34a090694f9cf31973b6f16459c16ee9d6a676d3241df2b",
   "ffiNamesSha256": "bcd8a27d7f3a16ddbcd0fdfdb523fc15561114f968078a8e5d9c26ca30c021bc",
   "ffiFunctionCount": 19295,
   "files": [
@@ -17028,7 +17032,7 @@
     },
     {
       "path": "flight/_hl/AddNodeChildCommand.hx",
-      "sha256": "2b85ac8a3c72ad6acd89a6cfaef7476d0c46d36538d0663e8f8c9d06ae73ae04"
+      "sha256": "644a47793e5f87f2b1c89db2245e90034184d1e96eddae4bac16b295d70721b3"
     },
     {
       "path": "flight/_hl/AdjustmentRef.hx",
@@ -17068,7 +17072,7 @@
     },
     {
       "path": "flight/_hl/AnimationClip.hx",
-      "sha256": "62581ecf8a7938e0d2ce5d1c172c4d76fea2a5a1ebd6ae2a2fe47a637d0774d9"
+      "sha256": "fd1a369518406963b73f071f4e41bbeb9288da0e9a57f1f91352c99ecd130367"
     },
     {
       "path": "flight/_hl/AnimationClipEvent.hx",
@@ -17152,7 +17156,7 @@
     },
     {
       "path": "flight/_hl/AppLoop.hx",
-      "sha256": "edca6cee8b360c24443e737243fb5ecceb80ef3fbf6eeebac7c299db055b219a"
+      "sha256": "00e90ea284482aa3d1634ea9efdc6fdc89ff8a121f0e75d420940727aff6d322"
     },
     {
       "path": "flight/_hl/AppLoopOptions.hx",
@@ -17168,7 +17172,7 @@
     },
     {
       "path": "flight/_hl/AppWindow.hx",
-      "sha256": "9c29340964d82616ef4c4222992d884aeb68671e727b780faeb6a5ccab5d0ce8"
+      "sha256": "43202dfe2a4a66497bdcc132de1e6bcc568f88bcbcbea97644a8f04283036789"
     },
     {
       "path": "flight/_hl/AreaLight.hx",
@@ -17228,15 +17232,15 @@
     },
     {
       "path": "flight/_hl/AudioBuffer.hx",
-      "sha256": "cd31bb97fd5b60bdd9cc9f4ddeff724ee3b8e0cc2590240489da7882010d7980"
+      "sha256": "a5cec443483e0aae8ac661e175ba1475fbf6e0f2ac91e3ccc9ae5a650372f813"
     },
     {
       "path": "flight/_hl/AudioBus.hx",
-      "sha256": "1b566414eccebc68a84285dd299584697a1e2fd1776c2fc8de58c7c17d01545d"
+      "sha256": "4930f5c9e78237bb519bf66d8dc0b9896e573eba280aacd7b8c90f4f7ac36824"
     },
     {
       "path": "flight/_hl/AudioChannel.hx",
-      "sha256": "8c3260ab9578e60539d7a202edbae485dfcb6c0a9ba4bbbb5d81f9134d118539"
+      "sha256": "25adf05b6dff29a1421e96309322bfd59f3861c9d5eeb88291d4fa9573935495"
     },
     {
       "path": "flight/_hl/AudioDecoderRegistry.hx",
@@ -17248,7 +17252,7 @@
     },
     {
       "path": "flight/_hl/AudioMixer.hx",
-      "sha256": "932b005029159d4975aca166c2b145c306eab8494f9cc0899d2cd9ca2c761166"
+      "sha256": "a7417db5f19de831a505112ad21e0f64e8d3e4de71daa5e2c7e95d51f0f4e453"
     },
     {
       "path": "flight/_hl/AudioMixerGuardStateRef.hx",
@@ -17764,7 +17768,7 @@
     },
     {
       "path": "flight/_hl/ClipRegion.hx",
-      "sha256": "9cacf22f42d68319aa1d64e9884e00df471d3fc029a04e2b7e80375724a07df0"
+      "sha256": "3e0834ef02bcc5bced7028b5cdc9f996e4742d4e2f51a54a2dd391c445a7abf3"
     },
     {
       "path": "flight/_hl/ClipRegionContoursExplanation.hx",
@@ -17788,7 +17792,7 @@
     },
     {
       "path": "flight/_hl/Clock.hx",
-      "sha256": "4d58c69d761b2dbe4d39efdcd339d0dc5974d7fe0f1071c622f266c81e33794f"
+      "sha256": "723ab1dd20ea4a41107f063c275d8a1d0faed36a7ed28d0bd592efe861a21756"
     },
     {
       "path": "flight/_hl/ClockOptions.hx",
@@ -18108,7 +18112,7 @@
     },
     {
       "path": "flight/_hl/CommandHistory.hx",
-      "sha256": "0406af88d57856ad8837f93c149b89cdd6d5535472836cb84c1e33282118a25b"
+      "sha256": "86c2f8c8f9cdd67c0263c705fbe68a4f03ce2370eae8a4a8e033bce221b97016"
     },
     {
       "path": "flight/_hl/CommandPropertyAccess.hx",
@@ -18164,7 +18168,7 @@
     },
     {
       "path": "flight/_hl/ConvolutionEffect.hx",
-      "sha256": "b88a0979d45f03f9683160bf84bf6ab81ed91bf2c6cc3308e7027cd2a0c57e2f"
+      "sha256": "6413f310c761588632aade7315b43e63e32d3c1a03540894fb57bfbbe643f3b2"
     },
     {
       "path": "flight/_hl/CreateExternalTextureOptions.hx",
@@ -18712,7 +18716,7 @@
     },
     {
       "path": "flight/_hl/GlyphEntry.hx",
-      "sha256": "97f3f7da645b272fd4e726be7c571484060b0b2f08c449c46a608c1a886e7d0b"
+      "sha256": "5a4efb292a87f29c2e17835f566d2511902f54e607bf4866ca6da8856596693c"
     },
     {
       "path": "flight/_hl/GlyphExtents.hx",
@@ -19432,7 +19436,7 @@
     },
     {
       "path": "flight/_hl/InputManager.hx",
-      "sha256": "82701e40af8f4785aeedddf06676d69c200497e89413edcdd60541ac9fc8586c"
+      "sha256": "92720f1c35e5dc01ba54ae37079056e051ba1384632869f5d2eb7cbf57ef1e4f"
     },
     {
       "path": "flight/_hl/InputPointerData.hx",
@@ -19476,7 +19480,7 @@
     },
     {
       "path": "flight/_hl/InteractionManager.hx",
-      "sha256": "47386ae71bdcff2b79ac3614f514ecec1270739ca47b9213574e0805f2142f53"
+      "sha256": "e0f353d9ee4124a000ae4e08b84a44b71452a1e6ac9d5a366421026269da0ddb"
     },
     {
       "path": "flight/_hl/InteractionManagerOptions.hx",
@@ -20128,7 +20132,7 @@
     },
     {
       "path": "flight/_hl/OrthographicProjection.hx",
-      "sha256": "f803973fb5bfffb02a4f3d8b7568bc02a25c4fe5b32c030d7bd4bdf1ca9a27e3"
+      "sha256": "5862fc7e3d885f8dd66bd49d11f0fc019a4175c0619970583b559960c2a84a54"
     },
     {
       "path": "flight/_hl/OrthographicProjectionOptions.hx",
@@ -20316,7 +20320,7 @@
     },
     {
       "path": "flight/_hl/PerspectiveProjection.hx",
-      "sha256": "da678cffebbeedc9e19dc4f3ad6e1f3d2299be87f1a1e570472a18f4953afb20"
+      "sha256": "faeadcc79b44e403c580ba2e2a886106ad6dc63395f2d3f92aa7e5f4c9cc80b9"
     },
     {
       "path": "flight/_hl/PerspectiveProjectionOptions.hx",
@@ -20364,7 +20368,7 @@
     },
     {
       "path": "flight/_hl/Physics2DCollider.hx",
-      "sha256": "e8430b5bdfc08201d01d43d722e8852ebb18b40c6cb536635a1ddded89854d80"
+      "sha256": "997f5c410f27506c738495e384499667ec08e0603b2539b9cb9106a3d811b733"
     },
     {
       "path": "flight/_hl/Physics2DCollisionExplanation.hx",
@@ -20400,7 +20404,7 @@
     },
     {
       "path": "flight/_hl/Physics2DDistanceJoint.hx",
-      "sha256": "5f13b1f0f7fbd26dfff0b32c43a80769ee1d6c668cb76fd251a5cd0be597d02a"
+      "sha256": "b30135364b99608ad63477fb4310690e4d0a36dc7bcd36fb99ab7d5ee341ced0"
     },
     {
       "path": "flight/_hl/Physics2DDistanceJointOptions.hx",
@@ -20408,7 +20412,7 @@
     },
     {
       "path": "flight/_hl/Physics2DGearJoint.hx",
-      "sha256": "7af0e3f16ccc9d90dcb95af3d5f0d98f75b93462e5e2cd6448b626fb2cdace86"
+      "sha256": "549c05dc61d03465f532acc4ea1a301e9191dfb444ae71f8ad54d74b67b00af0"
     },
     {
       "path": "flight/_hl/Physics2DGearJointOptions.hx",
@@ -20460,7 +20464,7 @@
     },
     {
       "path": "flight/_hl/Physics2DMouseJoint.hx",
-      "sha256": "05bfb6b2480144b9da4dfecd53e3cff292e3d43c476940e1546bec5b268c6470"
+      "sha256": "8648dcfd55cc81ba4c96e99d6a952fafffc579b9ab0fb1694aad968522f906f8"
     },
     {
       "path": "flight/_hl/Physics2DMouseJointOptions.hx",
@@ -20468,11 +20472,11 @@
     },
     {
       "path": "flight/_hl/Physics2DPrismaticJoint.hx",
-      "sha256": "18602800e38f8fd6f26068d32ada4b8e76a1d0379c1fadedaf1d58a5ab4d3b0d"
+      "sha256": "99c2a8dcfa2dc246f823ba17ddd44bda5270e32c98c78aaa348ad2960ab2329d"
     },
     {
       "path": "flight/_hl/Physics2DPulleyJoint.hx",
-      "sha256": "2022a23380a53469073c997ec01db8c300cf6397085440a1717e99946aaa1857"
+      "sha256": "2891af6034ebdb48e08c329cca4056fb5b46a722ec2a8622d15a43ff70e4fa90"
     },
     {
       "path": "flight/_hl/Physics2DPulleyJointOptions.hx",
@@ -20500,11 +20504,11 @@
     },
     {
       "path": "flight/_hl/Physics2DRevoluteJoint.hx",
-      "sha256": "92f8757f928c220a3e17202cf2f925192a755eae09a732f7f7cfed3cf9d6f196"
+      "sha256": "9434aecd77b1d65aff41e4befe5f49dabaa13f9624c705e8d96b5c6c7156ef14"
     },
     {
       "path": "flight/_hl/Physics2DRopeJoint.hx",
-      "sha256": "32491df6e86a15ca03c77c39bc81fe9b78f24a1bcf326b29de82be7feaf15eb1"
+      "sha256": "8cef0f0b2d253dd1ba13c1dcd974509eedbe6ebe8329b7e04486efd51dda016d"
     },
     {
       "path": "flight/_hl/Physics2DRopeJointOptions.hx",
@@ -20528,11 +20532,11 @@
     },
     {
       "path": "flight/_hl/Physics2DWeldJoint.hx",
-      "sha256": "677e36408f85f57bc442749db7af6939fec92c0cbb153fac96023a7ff04ef3d7"
+      "sha256": "84828ee1f34c11fe7e226fc407bd850a3839a70f167e4fe2981910c64f9daffa"
     },
     {
       "path": "flight/_hl/Physics2DWheelJoint.hx",
-      "sha256": "020e88b39f3addc393125530d6ec41cdf4a2ef38e6ee303e8fa08f6414f7b416"
+      "sha256": "b50c195097ba91958e67db7bc606094fc4214395da6733bc2d1bb497133eae6d"
     },
     {
       "path": "flight/_hl/Physics2DWorld.hx",
@@ -20584,11 +20588,11 @@
     },
     {
       "path": "flight/_hl/Physics3DConeTwistJoint.hx",
-      "sha256": "fb007caada68cb03cae3845d458963225fe0a67e3676982eda2a8e63e1612bc1"
+      "sha256": "11b8256041d59d89bfc61055e4bf9f7b5af4339137e1365a1e7ebb98b53a6dc4"
     },
     {
       "path": "flight/_hl/Physics3DContact.hx",
-      "sha256": "015ba361345dd5d046e9825eee7e4d44580cabe6cbf7f47c87b106e838f6cb8e"
+      "sha256": "ae540a336bb3c454993223c96322f5d47afd88ff9c4d118f29e91e714594ab04"
     },
     {
       "path": "flight/_hl/Physics3DContactConstraint.hx",
@@ -20620,7 +20624,7 @@
     },
     {
       "path": "flight/_hl/Physics3DDistanceJoint.hx",
-      "sha256": "2e9014f34b17bb68bd1f89176d99f4fd78fdf0078b12a6f89329f17ecffc082f"
+      "sha256": "185d41d402b5857508371a5105b7fc618a84cae144dbadf58056fc5c31802775"
     },
     {
       "path": "flight/_hl/Physics3DFixedJoint.hx",
@@ -20628,7 +20632,7 @@
     },
     {
       "path": "flight/_hl/Physics3DGeneric6DofJoint.hx",
-      "sha256": "cbbe4d6fd1f55b880dde826406b0e30833b6da48b704f2ca9f51398ec0302480"
+      "sha256": "97d30fa953ed8a5562ab078bc213448d90d31b811fa3229ed24753bca001ed3f"
     },
     {
       "path": "flight/_hl/Physics3DGuardState.hx",
@@ -20636,7 +20640,7 @@
     },
     {
       "path": "flight/_hl/Physics3DHingeJoint.hx",
-      "sha256": "49210536084c93214463b0863924bcfbce297af212010ca22deefd4bb45443ca"
+      "sha256": "e1a66f679aa1997e152c9125e58687a1f058ce85dcfa8e8a08318e584b486271"
     },
     {
       "path": "flight/_hl/Physics3DJointExplanation.hx",
@@ -20700,7 +20704,7 @@
     },
     {
       "path": "flight/_hl/Physics3DSliderJoint.hx",
-      "sha256": "e8c7e6f51135676ff8d5f7bf95388580274212852d7298372cdd6ac788c2d8b2"
+      "sha256": "6579b4f02f35c9931f9ae6d5e693642857fc26ddaecc473b941d46b5e50f39c6"
     },
     {
       "path": "flight/_hl/Physics3DSolverConfig.hx",
@@ -20852,7 +20856,7 @@
     },
     {
       "path": "flight/_hl/RemoveNodeChildCommand.hx",
-      "sha256": "d8868130930317f013edb206e131fd60373d189312db1a3835b4e0e7cdb5a10e"
+      "sha256": "0140bf3d5deabbbc8a7008bbc0a7247b7d3f32248b9339de8f251419ad838655"
     },
     {
       "path": "flight/_hl/RenderQueue.hx",
@@ -20888,7 +20892,7 @@
     },
     {
       "path": "flight/_hl/ReorderNodeChildCommand.hx",
-      "sha256": "fb1e08a6d9bbb114b6cf197b7d566a9ae66a2f438073fd0042d68ca4630f1d95"
+      "sha256": "82adc992d35fd77ad97fd5671bff4cc91d9e1f52395f6adb7e29b2e5ffd4f434"
     },
     {
       "path": "flight/_hl/ReplaceTextInputOptions.hx",
@@ -20964,7 +20968,7 @@
     },
     {
       "path": "flight/_hl/RigidBody2D.hx",
-      "sha256": "e3bd6bb52c1e6b40c54d415df340fe3ed7f8cb92cd976cbfb7a960768083b88c"
+      "sha256": "23151398a5a9e3d875d8deda02ef2bd1cf80bc3c96994a360e2ae8ca6086cd0a"
     },
     {
       "path": "flight/_hl/RigidBody3D.hx",
@@ -21108,7 +21112,7 @@
     },
     {
       "path": "flight/_hl/Scene2D.hx",
-      "sha256": "a288b59d9b6b794b2be84c97bf744a770926e382bd658c8d9009bdbc06626c8e"
+      "sha256": "0a474cd9d5b47f77a9ef2214b740aa6158eaee8b6040a5a1966e12331ec428f8"
     },
     {
       "path": "flight/_hl/Scene2DAudioResourceLoadProgress.hx",
@@ -21188,7 +21192,7 @@
     },
     {
       "path": "flight/_hl/Scene2DSlotReference.hx",
-      "sha256": "7485ae0d37ebca5a5d07c29c06a64f0180bc03f5d2cad95a98a6e9f7cbdc8288"
+      "sha256": "af5a7dda989dc5be1f545c71956abcdc62e41794b5903bee9aac30beb2d014b5"
     },
     {
       "path": "flight/_hl/Scene3DDocument.hx",
@@ -21340,7 +21344,7 @@
     },
     {
       "path": "flight/_hl/SetNodePropertyCommand.hx",
-      "sha256": "ab7e30835c2b09e6cf037167d2b2a4c46f3639fe804632c62bc2e964b6f9c6a8"
+      "sha256": "1cbb6e393d6775435b2266788c81eea70e8833afaabf5bea38f870d7b8649e90"
     },
     {
       "path": "flight/_hl/SfntFontTable.hx",
@@ -21412,7 +21416,7 @@
     },
     {
       "path": "flight/_hl/ShapedRun.hx",
-      "sha256": "d40573089813e5fb360ef97db7ba8e4b3c9abfbf3d3f4e7131285f157ae17f84"
+      "sha256": "f369148e21de4129597b33f111af098cb5c01b5ae2740ea47dea229f6caeeb72"
     },
     {
       "path": "flight/_hl/ShapedRunPool.hx",
@@ -21768,7 +21772,7 @@
     },
     {
       "path": "flight/_hl/SpritesheetAnimation.hx",
-      "sha256": "c58fc5c5287be7640370692fecaed7cde55b06c68762f689e74e2ddab5ce3adf"
+      "sha256": "16af071d0c2b7b2ec4d932cd701e6b89df3dc12b262bbe43a01c5ec6786374f5"
     },
     {
       "path": "flight/_hl/SpritesheetAnimationData.hx",
@@ -21796,7 +21800,7 @@
     },
     {
       "path": "flight/_hl/SpritesheetFrame.hx",
-      "sha256": "c5ea0aeeb6b364637dfe7d4fc08d56e3de5317a7b794c8883eab19f63d6815cc"
+      "sha256": "f50d12b39be8f30aac965ccf0cf0cc852d4791c590c8a351c2894a4c6921ff9b"
     },
     {
       "path": "flight/_hl/SpritesheetFrameData.hx",
@@ -21820,7 +21824,7 @@
     },
     {
       "path": "flight/_hl/SpritesheetPlayer.hx",
-      "sha256": "bc54d9fee4f374e981c267bd34a11ca34311b4eea139ceb7a7766dff265cdfca"
+      "sha256": "69efba94d167e43fbb8cc03ee45b68ccd21bc8c6977e82262844cdda04de61ae"
     },
     {
       "path": "flight/_hl/SpritesheetPlayerPool.hx",
@@ -22172,7 +22176,7 @@
     },
     {
       "path": "flight/_hl/TextInputManager.hx",
-      "sha256": "1c666429c16c437d4639dd2e4176173137a360684fd3e065025428fbd5b3fa9c"
+      "sha256": "2c106dc3b8be72840406584afefa13a5a93fd556db0014208467bbc73ab11462"
     },
     {
       "path": "flight/_hl/TextInputOptions.hx",
@@ -22184,7 +22188,7 @@
     },
     {
       "path": "flight/_hl/TextInputState.hx",
-      "sha256": "3a2423395f4a79e733005e0bf2ee435cdc449c851900dc882df918060b9961ab"
+      "sha256": "d22ffe44ae290d7c84176c93b9c7ca7918b4d1d49e6213f3356c09ab7c5f90d7"
     },
     {
       "path": "flight/_hl/TextItem.hx",
@@ -22216,7 +22220,7 @@
     },
     {
       "path": "flight/_hl/TextLayoutResult.hx",
-      "sha256": "2b2e696445e7c04bf4515b8db1183321fc16112fc89d856cb879d1f74dff3ab0"
+      "sha256": "a9fd38ccdca29f6cc32db0da47da88dec968a661d397d8ac7bb904bb2b7e0bc6"
     },
     {
       "path": "flight/_hl/TextLineMetrics.hx",
@@ -22264,7 +22268,7 @@
     },
     {
       "path": "flight/_hl/TextureAtlas.hx",
-      "sha256": "2e11e708ab73bb8adc4a352fed074e816668197fd4f66847c43e05d1bf6dbe69"
+      "sha256": "004b4354d1e537b409671a0de726254b4b01243a8f2de2a18a559e2c56d6c4be"
     },
     {
       "path": "flight/_hl/TextureAtlasAsepriteArrayFrame.hx",
@@ -22324,7 +22328,7 @@
     },
     {
       "path": "flight/_hl/TextureAtlasRegion.hx",
-      "sha256": "5404d08103be382d2ba76fe30897c920f595b2d10d55044da264440d8ddf11a5"
+      "sha256": "35c10c30dfef33e43fb6a15a723900afe9b0c74586a7cfb85847478a08e4c4bb"
     },
     {
       "path": "flight/_hl/TextureAtlasRegionLike.hx",
@@ -22552,7 +22556,7 @@
     },
     {
       "path": "flight/_hl/Timeline.hx",
-      "sha256": "d7d251d3a6e7a63c209583e451c22d10f5f9e6a1032c93e457f97e996ad3b963"
+      "sha256": "5107e4e0ffe79ad996c7ce64b364692e54ddd8835416045bdc1264253639cd9f"
     },
     {
       "path": "flight/_hl/TimelineFrameArg.hx",
@@ -22796,7 +22800,7 @@
     },
     {
       "path": "flight/_hl/VideoChannel.hx",
-      "sha256": "88667cdd4ebd1384a4b41db6f11dcfd5b30464612b1834065df2302edd31c10c"
+      "sha256": "c87eb970606d55ce86f1ff4212e15c275632e2c7b2462dac8ae2aae17091e5d1"
     },
     {
       "path": "flight/_hl/VideoChannelRuntimeStateRef.hx",
@@ -23028,7 +23032,7 @@
     },
     {
       "path": "flight/_hl/WgpuTextureEntry.hx",
-      "sha256": "686c67cb1c9d1cb36b7a9a3918738f58decc4ee0014c0d818da992041983f970"
+      "sha256": "440a501bbea174418757803582e14f39828c2691958d552a7a13edb241b33219"
     },
     {
       "path": "flight/_hl/WgpuTextureRecord.hx",

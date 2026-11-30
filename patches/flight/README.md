@@ -23,5 +23,7 @@ artifact manifests record their hashes.
   SDK exports and preserves the Haxe host helpers and node property setters.
 - `0022-preserve-path-release.patch` keeps `flight.Path.freePath` available
   through the new shared path release function.
+- `0023-guard-hashlink-field-offsets.patch` routes field access on shared
+  and node handles through native accessors.
 
 Flight provides desktop and headless C APIs through optional Cargo features.

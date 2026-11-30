@@ -107,6 +107,7 @@ class Smoke {
       throw 'owned byte reader failed';
     flight.Buffer.freeOwnedByteReader(reader);
     final history:flight.CommandHistory = cast flight.Command.createCommandHistory();
+    if (history.maxSize != 0) throw 'Ref-backed history default failed';
     history.maxSize = 91;
     if (history.maxSize != 91) throw 'Ref-backed history field failed';
     if (flight.Command.getCommandHistorySignals(cast history) != null) throw 'history already has a signal';
