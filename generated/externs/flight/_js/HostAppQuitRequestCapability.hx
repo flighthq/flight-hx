@@ -1,4 +1,5 @@
 package flight._js;
 
-abstract HostAppQuitRequestCapability(Dynamic) {
-}
+typedef HostAppQuitRequestCapability = {
+	var subscribe:(listener:((cancelHost:(() -> Void)) -> Void)) -> (() -> Void);
+};

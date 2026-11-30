@@ -10,8 +10,6 @@ extern inline function computeGizmoAlignmentDeltas(out:Dynamic, bounds:Dynamic, 
 	flight._hl._fn.Gizmo.computeGizmoAlignmentDeltas(out, bounds, boundsLen, alignment);
 #elseif cpp
 	flight._cpp._fn.Gizmo.computeGizmoAlignmentDeltas(out, bounds, boundsLen, alignment);
-#elseif (js && flight_esm)
-	flight._js._fn.Gizmo.computeGizmoAlignmentDeltas(out, bounds, boundsLen, alignment);
 #else
 	#error "flight.Gizmo: no backend for this target."
 #end
@@ -27,8 +25,6 @@ extern inline function findGizmoSmartGuides(out:GizmoSmartGuideResult, movingBou
 	return flight._hl._fn.Gizmo.findGizmoSmartGuides(out, movingBounds, candidateBounds, candidateBoundsLen, threshold);
 #elseif cpp
 	return flight._cpp._fn.Gizmo.findGizmoSmartGuides(out, movingBounds, candidateBounds, candidateBoundsLen, threshold);
-#elseif (js && flight_esm)
-	return flight._js._fn.Gizmo.findGizmoSmartGuides(out, movingBounds, candidateBounds, candidateBoundsLen, threshold);
 #else
 	#error "flight.Gizmo: no backend for this target."
 #end
@@ -44,8 +40,6 @@ extern inline function createGizmoState(options:GizmoCreateOptions):GizmoState {
 	return flight._hl._fn.Gizmo.createGizmoState(options);
 #elseif cpp
 	return flight._cpp._fn.Gizmo.createGizmoState(options);
-#elseif (js && flight_esm)
-	return flight._js._fn.Gizmo.createGizmoState(options);
 #else
 	#error "flight.Gizmo: no backend for this target."
 #end
@@ -61,8 +55,6 @@ extern inline function disposeGizmoState(state:GizmoState):Void {
 	flight._hl._fn.Gizmo.disposeGizmoState(state);
 #elseif cpp
 	flight._cpp._fn.Gizmo.disposeGizmoState(state);
-#elseif (js && flight_esm)
-	flight._js._fn.Gizmo.disposeGizmoState(state);
 #else
 	#error "flight.Gizmo: no backend for this target."
 #end
@@ -78,8 +70,6 @@ extern inline function getGizmoMode(state:GizmoState):flight.GizmoMode {
 	return flight._hl._fn.Gizmo.getGizmoMode(state);
 #elseif cpp
 	return flight._cpp._fn.Gizmo.getGizmoMode(state);
-#elseif (js && flight_esm)
-	return flight._js._fn.Gizmo.getGizmoMode(state);
 #else
 	#error "flight.Gizmo: no backend for this target."
 #end
@@ -95,8 +85,6 @@ extern inline function getGizmoSignals(state:GizmoState):GizmoSignals {
 	return flight._hl._fn.Gizmo.getGizmoSignals(state);
 #elseif cpp
 	return flight._cpp._fn.Gizmo.getGizmoSignals(state);
-#elseif (js && flight_esm)
-	return flight._js._fn.Gizmo.getGizmoSignals(state);
 #else
 	#error "flight.Gizmo: no backend for this target."
 #end
@@ -112,8 +100,6 @@ extern inline function getGizmoSpace(state:GizmoState):flight.GizmoSpace {
 	return flight._hl._fn.Gizmo.getGizmoSpace(state);
 #elseif cpp
 	return flight._cpp._fn.Gizmo.getGizmoSpace(state);
-#elseif (js && flight_esm)
-	return flight._js._fn.Gizmo.getGizmoSpace(state);
 #else
 	#error "flight.Gizmo: no backend for this target."
 #end
@@ -129,8 +115,6 @@ extern inline function setGizmoCustomPivot(state:GizmoState, x:Float, y:Float):V
 	flight._hl._fn.Gizmo.setGizmoCustomPivot(state, x, y);
 #elseif cpp
 	flight._cpp._fn.Gizmo.setGizmoCustomPivot(state, x, y);
-#elseif (js && flight_esm)
-	flight._js._fn.Gizmo.setGizmoCustomPivot(state, x, y);
 #else
 	#error "flight.Gizmo: no backend for this target."
 #end
@@ -146,8 +130,6 @@ extern inline function setGizmoMode(state:GizmoState, mode:flight.GizmoMode):Voi
 	flight._hl._fn.Gizmo.setGizmoMode(state, mode);
 #elseif cpp
 	flight._cpp._fn.Gizmo.setGizmoMode(state, mode);
-#elseif (js && flight_esm)
-	flight._js._fn.Gizmo.setGizmoMode(state, mode);
 #else
 	#error "flight.Gizmo: no backend for this target."
 #end
@@ -163,8 +145,6 @@ extern inline function setGizmoPivot(state:GizmoState, pivot:flight.GizmoPivot):
 	flight._hl._fn.Gizmo.setGizmoPivot(state, pivot);
 #elseif cpp
 	flight._cpp._fn.Gizmo.setGizmoPivot(state, pivot);
-#elseif (js && flight_esm)
-	flight._js._fn.Gizmo.setGizmoPivot(state, pivot);
 #else
 	#error "flight.Gizmo: no backend for this target."
 #end
@@ -180,8 +160,6 @@ extern inline function setGizmoSelectionOutlineColor(state:GizmoState, color:Int
 	flight._hl._fn.Gizmo.setGizmoSelectionOutlineColor(state, color);
 #elseif cpp
 	flight._cpp._fn.Gizmo.setGizmoSelectionOutlineColor(state, color);
-#elseif (js && flight_esm)
-	flight._js._fn.Gizmo.setGizmoSelectionOutlineColor(state, color);
 #else
 	#error "flight.Gizmo: no backend for this target."
 #end
@@ -197,8 +175,6 @@ extern inline function setGizmoSelectionOutlineEnabled(state:GizmoState, enabled
 	flight._hl._fn.Gizmo.setGizmoSelectionOutlineEnabled(state, enabled);
 #elseif cpp
 	flight._cpp._fn.Gizmo.setGizmoSelectionOutlineEnabled(state, enabled);
-#elseif (js && flight_esm)
-	flight._js._fn.Gizmo.setGizmoSelectionOutlineEnabled(state, enabled);
 #else
 	#error "flight.Gizmo: no backend for this target."
 #end
@@ -214,8 +190,6 @@ extern inline function setGizmoSnapRotation(state:GizmoState, degrees:Float):Voi
 	flight._hl._fn.Gizmo.setGizmoSnapRotation(state, degrees);
 #elseif cpp
 	flight._cpp._fn.Gizmo.setGizmoSnapRotation(state, degrees);
-#elseif (js && flight_esm)
-	flight._js._fn.Gizmo.setGizmoSnapRotation(state, degrees);
 #else
 	#error "flight.Gizmo: no backend for this target."
 #end
@@ -231,8 +205,6 @@ extern inline function setGizmoSnapScale(state:GizmoState, step:Float):Void {
 	flight._hl._fn.Gizmo.setGizmoSnapScale(state, step);
 #elseif cpp
 	flight._cpp._fn.Gizmo.setGizmoSnapScale(state, step);
-#elseif (js && flight_esm)
-	flight._js._fn.Gizmo.setGizmoSnapScale(state, step);
 #else
 	#error "flight.Gizmo: no backend for this target."
 #end
@@ -248,8 +220,6 @@ extern inline function setGizmoSnapTranslate(state:GizmoState, worldUnits:Float)
 	flight._hl._fn.Gizmo.setGizmoSnapTranslate(state, worldUnits);
 #elseif cpp
 	flight._cpp._fn.Gizmo.setGizmoSnapTranslate(state, worldUnits);
-#elseif (js && flight_esm)
-	flight._js._fn.Gizmo.setGizmoSnapTranslate(state, worldUnits);
 #else
 	#error "flight.Gizmo: no backend for this target."
 #end
@@ -265,8 +235,6 @@ extern inline function setGizmoSpace(state:GizmoState, space:flight.GizmoSpace):
 	flight._hl._fn.Gizmo.setGizmoSpace(state, space);
 #elseif cpp
 	flight._cpp._fn.Gizmo.setGizmoSpace(state, space);
-#elseif (js && flight_esm)
-	flight._js._fn.Gizmo.setGizmoSpace(state, space);
 #else
 	#error "flight.Gizmo: no backend for this target."
 #end
@@ -282,8 +250,6 @@ extern inline function updateGizmo(state:GizmoState):Void {
 	flight._hl._fn.Gizmo.updateGizmo(state);
 #elseif cpp
 	flight._cpp._fn.Gizmo.updateGizmo(state);
-#elseif (js && flight_esm)
-	flight._js._fn.Gizmo.updateGizmo(state);
 #else
 	#error "flight.Gizmo: no backend for this target."
 #end
@@ -299,8 +265,6 @@ extern inline function createNode2dGizmoFeatures():GizmoNode2DFeatures {
 	return flight._hl._fn.Gizmo.createNode2dGizmoFeatures();
 #elseif cpp
 	return flight._cpp._fn.Gizmo.createNode2dGizmoFeatures();
-#elseif (js && flight_esm)
-	return flight._js._fn.Gizmo.createNode2dGizmoFeatures();
 #else
 	#error "flight.Gizmo: no backend for this target."
 #end
@@ -316,8 +280,6 @@ extern inline function freeGizmoState(ptr:GizmoState):Void {
 	flight._hl._fn.Gizmo.freeGizmoState(ptr);
 #elseif cpp
 	flight._cpp._fn.Gizmo.freeGizmoState(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Gizmo.freeGizmoState(ptr);
 #else
 	#error "flight.Gizmo: no backend for this target."
 #end
@@ -333,8 +295,6 @@ extern inline function freeGizmoSignals(ptr:GizmoSignals):Void {
 	flight._hl._fn.Gizmo.freeGizmoSignals(ptr);
 #elseif cpp
 	flight._cpp._fn.Gizmo.freeGizmoSignals(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Gizmo.freeGizmoSignals(ptr);
 #else
 	#error "flight.Gizmo: no backend for this target."
 #end
@@ -350,8 +310,6 @@ extern inline function freeGizmoNode2Dfeatures(ptr:GizmoNode2DFeatures):Void {
 	flight._hl._fn.Gizmo.freeGizmoNode2Dfeatures(ptr);
 #elseif cpp
 	flight._cpp._fn.Gizmo.freeGizmoNode2Dfeatures(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Gizmo.freeGizmoNode2Dfeatures(ptr);
 #else
 	#error "flight.Gizmo: no backend for this target."
 #end

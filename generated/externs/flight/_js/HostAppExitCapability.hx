@@ -1,4 +1,5 @@
 package flight._js;
 
-abstract HostAppExitCapability(Dynamic) {
-}
+typedef HostAppExitCapability = {
+	var subscribe:(listener:(() -> Void)) -> (() -> Void);
+};

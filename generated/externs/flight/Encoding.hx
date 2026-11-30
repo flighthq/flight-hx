@@ -10,8 +10,6 @@ extern inline function decodeUtf8(bytes:Dynamic, bytesLen:Int, offset:haxe.Int64
 	return cast flight._hl._fn.Encoding.decodeUtf8(bytes, bytesLen, offset, length);
 #elseif cpp
 	return cast flight._cpp._fn.Encoding.decodeUtf8(bytes, bytesLen, offset, length);
-#elseif (js && flight_esm)
-	return cast flight._js._fn.Encoding.decodeUtf8(bytes, bytesLen, offset, length);
 #else
 	#error "flight.Encoding: no backend for this target."
 #end
@@ -27,8 +25,6 @@ extern inline function encodeUtf8(text:String):ByteResult {
 	return new flight._hl._fn.Encoding.EncodeUtf8ByteResult(flight._hl._fn.Encoding.encodeUtf8(cast text));
 #elseif cpp
 	return new flight._cpp._fn.Encoding.EncodeUtf8ByteResult(cpp.Pointer.fromStar(flight._cpp._fn.Encoding.encodeUtf8(cast text)));
-#elseif (js && flight_esm)
-	return flight._js._fn.Encoding.encodeUtf8(text);
 #else
 	#error "flight.Encoding: no backend for this target."
 #end

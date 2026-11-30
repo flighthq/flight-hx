@@ -6,7 +6,7 @@ The transpiled Haxe implementation, separate TypeScript compiler dependency,
 and flight-cpp adapters have been removed.
 
 The source is Flight `develop` revision
-`c52653a12e10251ab93970f71a6bc0c4dcbe21fa` plus the [producer patches](patches/flight/README.md).
+`67103119f68b656e41d93a98c7612b2f3608194b` plus the [producer patches](patches/flight/README.md).
 Generated Haxe is copied unchanged from Flight. Provenance records the revision
 and patch hashes.
 
@@ -72,8 +72,8 @@ Native public string properties use UTF-8 C strings.
 
 Flight verifies native Haxe extern signatures against the generated C header
 and HashLink shim. The upstream policy still lists retained callbacks and
-selected native carriers that require dedicated Haxe support. Native host-provider
-FFI for Flight's Rust desktop and headless hosts is TODO.
+selected native carriers that require dedicated Haxe support. Flight provides
+desktop and headless C APIs through optional Cargo features.
 
 ## Native layout
 

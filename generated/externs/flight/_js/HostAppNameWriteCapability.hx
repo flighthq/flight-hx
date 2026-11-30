@@ -1,4 +1,5 @@
 package flight._js;
 
-abstract HostAppNameWriteCapability(Dynamic) {
-}
+typedef HostAppNameWriteCapability = {
+	var setName:(name:String) -> Void;
+};

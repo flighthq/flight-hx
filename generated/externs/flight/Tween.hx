@@ -10,8 +10,6 @@ extern inline function getActiveTweenCount(manager:TweenManager):Int {
 	return flight._hl._fn.Tween.getActiveTweenCount(manager);
 #elseif cpp
 	return flight._cpp._fn.Tween.getActiveTweenCount(manager);
-#elseif (js && flight_esm)
-	return flight._js._fn.Tween.getActiveTweenCount(manager);
 #else
 	#error "flight.Tween: no backend for this target."
 #end
@@ -27,8 +25,6 @@ extern inline function killTweensOfProperty(manager:TweenManager, key:String):Vo
 	flight._hl._fn.Tween.killTweensOfProperty(manager, cast key);
 #elseif cpp
 	flight._cpp._fn.Tween.killTweensOfProperty(manager, cast key);
-#elseif (js && flight_esm)
-	flight._js._fn.Tween.killTweensOfProperty(manager, key);
 #else
 	#error "flight.Tween: no backend for this target."
 #end
@@ -44,8 +40,6 @@ extern inline function pauseAllTweens(manager:TweenManager):Void {
 	flight._hl._fn.Tween.pauseAllTweens(manager);
 #elseif cpp
 	flight._cpp._fn.Tween.pauseAllTweens(manager);
-#elseif (js && flight_esm)
-	flight._js._fn.Tween.pauseAllTweens(manager);
 #else
 	#error "flight.Tween: no backend for this target."
 #end
@@ -61,8 +55,6 @@ extern inline function resetAllTweens(manager:TweenManager):Void {
 	flight._hl._fn.Tween.resetAllTweens(manager);
 #elseif cpp
 	flight._cpp._fn.Tween.resetAllTweens(manager);
-#elseif (js && flight_esm)
-	flight._js._fn.Tween.resetAllTweens(manager);
 #else
 	#error "flight.Tween: no backend for this target."
 #end
@@ -78,8 +70,6 @@ extern inline function resumeAllTweens(manager:TweenManager):Void {
 	flight._hl._fn.Tween.resumeAllTweens(manager);
 #elseif cpp
 	flight._cpp._fn.Tween.resumeAllTweens(manager);
-#elseif (js && flight_esm)
-	flight._js._fn.Tween.resumeAllTweens(manager);
 #else
 	#error "flight.Tween: no backend for this target."
 #end
@@ -95,8 +85,6 @@ extern inline function stopAllTweens(manager:TweenManager, options:StopTweenOpti
 	flight._hl._fn.Tween.stopAllTweens(manager, options);
 #elseif cpp
 	flight._cpp._fn.Tween.stopAllTweens(manager, options);
-#elseif (js && flight_esm)
-	flight._js._fn.Tween.stopAllTweens(manager, options);
 #else
 	#error "flight.Tween: no backend for this target."
 #end
@@ -112,8 +100,6 @@ extern inline function createTweenManager(options:TweenManagerOptions):TweenMana
 	return flight._hl._fn.Tween.createTweenManager(options);
 #elseif cpp
 	return flight._cpp._fn.Tween.createTweenManager(options);
-#elseif (js && flight_esm)
-	return flight._js._fn.Tween.createTweenManager(options);
 #else
 	#error "flight.Tween: no backend for this target."
 #end
@@ -129,8 +115,6 @@ extern inline function updateTweens(manager:TweenManager, deltaTime:Float):Void 
 	flight._hl._fn.Tween.updateTweens(manager, deltaTime);
 #elseif cpp
 	flight._cpp._fn.Tween.updateTweens(manager, deltaTime);
-#elseif (js && flight_esm)
-	flight._js._fn.Tween.updateTweens(manager, deltaTime);
 #else
 	#error "flight.Tween: no backend for this target."
 #end
@@ -146,8 +130,6 @@ extern inline function freeTweenManager(ptr:TweenManager):Void {
 	flight._hl._fn.Tween.freeTweenManager(ptr);
 #elseif cpp
 	flight._cpp._fn.Tween.freeTweenManager(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Tween.freeTweenManager(ptr);
 #else
 	#error "flight.Tween: no backend for this target."
 #end

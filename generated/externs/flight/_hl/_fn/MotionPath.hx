@@ -12,7 +12,7 @@ extern class MotionPath {
 	@:hlNative("flight", "flight_is_motion_path_at_end")
 	public static function isMotionPathAtEnd(mp:flight._hl.MotionPath):Bool;
 	@:hlNative("flight", "flight_set_motion_path_direction")
-	public static function setMotionPathDirection(mp:flight._hl.MotionPath, direction:flight._hl.MotionPathDirection):Void;
+	public static function setMotionPathDirection(mp:flight._hl.MotionPath, direction:Int):Void;
 	@:hlNative("flight", "flight_set_motion_path_distance")
 	public static function setMotionPathDistance(mp:flight._hl.MotionPath, distance:Float):Void;
 	@:hlNative("flight", "flight_set_motion_path_progress")

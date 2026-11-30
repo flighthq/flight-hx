@@ -1,5 +1,15 @@
 package flight;
 
+#if (js && flight_esm)
+
+typedef ConnectivityConnectionType = flight._js.ConnectivityConnectionType;
+
+#elseif js
+
+#error "flight.ConnectivityConnectionType on js requires flight_esm."
+
+#else
+
 abstract ConnectivityConnectionType(Int) from Int to Int {
 	public static inline var Wifi:ConnectivityConnectionType = 0;
 	public static inline var Cellular:ConnectivityConnectionType = 1;
@@ -11,3 +21,5 @@ abstract ConnectivityConnectionType(Int) from Int to Int {
 	public static inline var None:ConnectivityConnectionType = 7;
 	public static inline var Unknown:ConnectivityConnectionType = 8;
 }
+
+#end

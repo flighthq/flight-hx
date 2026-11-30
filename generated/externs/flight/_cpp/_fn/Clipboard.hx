@@ -9,6 +9,18 @@ extern class Clipboard {
 	public static function detachClipboardWatch(watch:flight._cpp.ClipboardWatch):Void;
 	@:native("flight_dispose_clipboard_watch")
 	public static function disposeClipboardWatch(watch:flight._cpp.ClipboardWatch):Void;
+	@:native("flight_clipboard_format_bookmark")
+	public static function clipboardFormatBookmark():cpp.ConstCharStar;
+	@:native("flight_clipboard_format_html")
+	public static function clipboardFormatHtml():cpp.ConstCharStar;
+	@:native("flight_clipboard_format_image")
+	public static function clipboardFormatImage():cpp.ConstCharStar;
+	@:native("flight_clipboard_format_rtf")
+	public static function clipboardFormatRtf():cpp.ConstCharStar;
+	@:native("flight_clipboard_format_text")
+	public static function clipboardFormatText():cpp.ConstCharStar;
+	@:native("flight_clipboard_format_uri_list")
+	public static function clipboardFormatUriList():cpp.ConstCharStar;
 	@:native("flight_free_clipboard_watch")
 	public static function freeClipboardWatch(ptr:flight._cpp.ClipboardWatch):Void;
 }

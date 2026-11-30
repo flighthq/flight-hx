@@ -1,4 +1,7 @@
 package flight._js;
 
-abstract HostAppLocaleCapability(Dynamic) {
-}
+typedef HostAppLocaleCapability = {
+	var getLocale:() -> String;
+	var getPreferredSystemLanguages:() -> haxe.ds.ReadOnlyArray<String>;
+	var getSystemLocale:() -> String;
+};

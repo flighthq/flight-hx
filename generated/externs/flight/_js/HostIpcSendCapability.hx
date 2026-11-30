@@ -1,4 +1,5 @@
 package flight._js;
 
-abstract HostIpcSendCapability(Dynamic) {
-}
+typedef HostIpcSendCapability = {
+	var send:(channel:String, args:haxe.ds.ReadOnlyArray<Dynamic>) -> Void;
+};

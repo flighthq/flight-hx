@@ -29,5 +29,7 @@ extern class Image {
 	/** Native allocation release is unnecessary on JavaScript. */
 	public static inline function freeImageResourceReferenceResolutionExplanation(ptr:flight._js.ImageResourceReferenceResolutionExplanation):Void {}
 	/** Native allocation release is unnecessary on JavaScript. */
+	public static inline function freeImageResolverState(ptr:flight._js.ImageResolverState):Void {}
+	/** Native allocation release is unnecessary on JavaScript. */
 	public static inline function freeTextureRef(ptr:flight._js.Texture):Void {}
 }

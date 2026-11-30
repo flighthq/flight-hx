@@ -1,6 +1,8 @@
 package flight._cpp._fn;
 
 extern class Mediasession {
+	@:native("flight_create_default_media_session_metadata")
+	public static function createDefaultMediaSessionMetadata():flight._cpp.MediaSessionMetadata;
 	@:native("flight_create_media_session_action_signal")
 	public static function createMediaSessionActionSignal():flight._cpp.MediaSessionActionSignal;
 	@:native("flight_attach_media_session_action")
@@ -21,6 +23,8 @@ extern class Mediasession {
 	public static function setMediaSessionPlaybackState(hostMediaSession:flight._cpp.HostMediaSessionCapability, state:Int):flight._cpp.MediaSessionSetPlaybackStateOutcome;
 	@:native("flight_set_media_session_position_state")
 	public static function setMediaSessionPositionState(hostMediaSession:flight._cpp.HostMediaSessionCapability, state:flight._cpp.MediaSessionPositionState):flight._cpp.MediaSessionSetPositionStateOutcome;
+	@:native("flight_free_media_session_metadata")
+	public static function freeMediaSessionMetadata(ptr:flight._cpp.MediaSessionMetadata):Void;
 	@:native("flight_free_media_session_action_signal")
 	public static function freeMediaSessionActionSignal(ptr:flight._cpp.MediaSessionActionSignal):Void;
 	@:native("flight_free_media_session_clear_metadata_outcome")

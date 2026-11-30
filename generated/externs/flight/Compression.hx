@@ -10,8 +10,6 @@ extern inline function compressDeflate(bytes:Dynamic, bytesLen:Int):ByteResult {
 	return new flight._hl._fn.Compression.CompressDeflateByteResult(flight._hl._fn.Compression.compressDeflate(bytes, bytesLen));
 #elseif cpp
 	return new flight._cpp._fn.Compression.CompressDeflateByteResult(cpp.Pointer.fromStar(flight._cpp._fn.Compression.compressDeflate(bytes, bytesLen)));
-#elseif (js && flight_esm)
-	return flight._js._fn.Compression.compressDeflate(bytes, bytesLen);
 #else
 	#error "flight.Compression: no backend for this target."
 #end
@@ -27,8 +25,6 @@ extern inline function compressDeflateZlib(bytes:Dynamic, bytesLen:Int):ByteResu
 	return new flight._hl._fn.Compression.CompressDeflateZlibByteResult(flight._hl._fn.Compression.compressDeflateZlib(bytes, bytesLen));
 #elseif cpp
 	return new flight._cpp._fn.Compression.CompressDeflateZlibByteResult(cpp.Pointer.fromStar(flight._cpp._fn.Compression.compressDeflateZlib(bytes, bytesLen)));
-#elseif (js && flight_esm)
-	return flight._js._fn.Compression.compressDeflateZlib(bytes, bytesLen);
 #else
 	#error "flight.Compression: no backend for this target."
 #end
@@ -44,8 +40,6 @@ extern inline function decompressDeflate(compressed:Dynamic, compressedLen:Int, 
 	return flight._hl._fn.Compression.DecompressDeflateByteResult.wrapOptional(flight._hl._fn.Compression.decompressDeflate(compressed, compressedLen, uncompressedLength, framing));
 #elseif cpp
 	return flight._cpp._fn.Compression.DecompressDeflateByteResult.wrapOptional(flight._cpp._fn.Compression.decompressDeflate(compressed, compressedLen, uncompressedLength, framing));
-#elseif (js && flight_esm)
-	return flight._js._fn.Compression.decompressDeflate(compressed, compressedLen, uncompressedLength, framing);
 #else
 	#error "flight.Compression: no backend for this target."
 #end
@@ -61,8 +55,6 @@ extern inline function decompressLzma(compressed:Dynamic, compressedLen:Int, unc
 	return flight._hl._fn.Compression.DecompressLzmaByteResult.wrapOptional(flight._hl._fn.Compression.decompressLzma(compressed, compressedLen, uncompressedLength, framing));
 #elseif cpp
 	return flight._cpp._fn.Compression.DecompressLzmaByteResult.wrapOptional(flight._cpp._fn.Compression.decompressLzma(compressed, compressedLen, uncompressedLength, framing));
-#elseif (js && flight_esm)
-	return flight._js._fn.Compression.decompressLzma(compressed, compressedLen, uncompressedLength, framing);
 #else
 	#error "flight.Compression: no backend for this target."
 #end
@@ -78,8 +70,6 @@ extern inline function compressLzma(bytes:Dynamic, bytesLen:Int):ByteResult {
 	return new flight._hl._fn.Compression.CompressLzmaByteResult(flight._hl._fn.Compression.compressLzma(bytes, bytesLen));
 #elseif cpp
 	return new flight._cpp._fn.Compression.CompressLzmaByteResult(cpp.Pointer.fromStar(flight._cpp._fn.Compression.compressLzma(bytes, bytesLen)));
-#elseif (js && flight_esm)
-	return flight._js._fn.Compression.compressLzma(bytes, bytesLen);
 #else
 	#error "flight.Compression: no backend for this target."
 #end

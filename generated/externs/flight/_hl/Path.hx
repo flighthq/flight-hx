@@ -151,9 +151,6 @@ abstract Path(hl.Bytes) {
 	inline public function translate(dx:Float, dy:Float, out:flight._hl.Path):Void {
 		flight._hl._fn.Path.translatePath(cast this, dx, dy, out);
 	}
-	inline public function free():Void {
-		flight._hl._fn.Path.freePath(cast this);
-	}
 	inline public function explainOffset(pathBooleanKernel:flight._hl.PathBooleanKernel, delta:Float, options:flight._hl.PathOffsetOptions):flight._hl.PathBooleanExplanation {
 		return flight._hl._fn.PathBoolean.explainOffsetPath(pathBooleanKernel, cast this, delta, options);
 	}

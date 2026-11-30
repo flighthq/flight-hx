@@ -203,8 +203,6 @@ extern class Bitmap {
 	@:native("warpBitmapQuad")
 	public static function warpBitmapQuad(dest:flight._js.BitmapRegion, source:flight._js.BitmapRegion, dstQuad:Dynamic, edgeMode:Dynamic, sampleMode:Dynamic):Void;
 	/** Native allocation release is unnecessary on JavaScript. */
-	public static inline function freeBitmap(ptr:flight._js.Bitmap):Void {}
-	/** Native allocation release is unnecessary on JavaScript. */
 	public static inline function freeBitmapRef(ptr:flight._js.Bitmap):Void {}
 	/** Native allocation release is unnecessary on JavaScript. */
 	public static inline function freeBitmapMismatch(ptr:flight._js.BitmapMismatch):Void {}

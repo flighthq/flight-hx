@@ -1,4 +1,8 @@
 package flight._js;
 
-abstract Scene2DKindUsage(Dynamic) {
-}
+typedef Scene2DKindUsage = {
+	var blendModes:Array<String>;
+	var materialKinds:Array<String>;
+	var nodeKinds:Array<String>;
+	var shapeCommandKeys:Array<String>;
+};

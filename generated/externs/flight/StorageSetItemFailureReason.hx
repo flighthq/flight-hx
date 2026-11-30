@@ -1,5 +1,15 @@
 package flight;
 
+#if (js && flight_esm)
+
+typedef StorageSetItemFailureReason = flight._js.StorageSetItemFailureReason;
+
+#elseif js
+
+#error "flight.StorageSetItemFailureReason on js requires flight_esm."
+
+#else
+
 abstract StorageSetItemFailureReason(Int) from Int to Int {
 	public static inline var PersistenceInvalid:StorageSetItemFailureReason = 0;
 	public static inline var QuotaExceeded:StorageSetItemFailureReason = 1;
@@ -8,3 +18,5 @@ abstract StorageSetItemFailureReason(Int) from Int to Int {
 	public static inline var SecurityDenied:StorageSetItemFailureReason = 4;
 	public static inline var WriteFailed:StorageSetItemFailureReason = 5;
 }
+
+#end

@@ -1,11 +1,9 @@
 # Flight producer patches
 
-`manifest.json` lists the active patch stack for Flight `c52653a12e10251ab93970f71a6bc0c4dcbe21fa`. The prepare step
+`manifest.json` lists the active patch stack for Flight `67103119f68b656e41d93a98c7612b2f3608194b`. The prepare step
 applies the patches in order to an isolated checkout. The extern and native
 artifact manifests record their hashes.
 
-- `0015-workspace-lock.patch` updates Flight's Cargo lock for the new workspace
-  host crates so source preparation works with Cargo's locked mode.
 - `0016-esm-host-seams.patch` emits typed app, browser surface, browser input,
   Electron, Tauri, and Capacitor bindings for existing public TypeScript APIs.
 - `0017-binding-carriers-and-fields.patch` restores owned byte readers,
@@ -18,5 +16,10 @@ artifact manifests record their hashes.
 - `0019-typed-esm-records.patch` projects object-literal values, mapped and
   intersected host capabilities, and shared fields of tagged unions into typed
   Haxe records.
+- `0020-refresh-native-carrier-policy.patch` matches Flight's small optional
+  integer returns and unsigned tuple carriers, records native signatures that
+  need dedicated lowering, and keeps JS-only facades out of native typing.
+- `0021-validate-public-esm-exports.patch` checks JS bindings against public
+  SDK exports and preserves the Haxe host helpers and node property setters.
 
-Native desktop and headless host-provider FFI remains TODO.
+Flight provides desktop and headless C APIs through optional Cargo features.

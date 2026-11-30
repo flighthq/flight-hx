@@ -10,8 +10,6 @@ extern inline function getFileDialogHandleOperations(handle:Dynamic):FileDialogH
 	return flight._hl._fn.Dialog.getFileDialogHandleOperations(handle);
 #elseif cpp
 	return flight._cpp._fn.Dialog.getFileDialogHandleOperations(handle);
-#elseif (js && flight_esm)
-	return flight._js._fn.Dialog.getFileDialogHandleOperations(handle);
 #else
 	#error "flight.Dialog: no backend for this target."
 #end
@@ -27,8 +25,6 @@ extern inline function freeFileDialogHandleOperations(ptr:FileDialogHandleOperat
 	flight._hl._fn.Dialog.freeFileDialogHandleOperations(ptr);
 #elseif cpp
 	flight._cpp._fn.Dialog.freeFileDialogHandleOperations(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Dialog.freeFileDialogHandleOperations(ptr);
 #else
 	#error "flight.Dialog: no backend for this target."
 #end

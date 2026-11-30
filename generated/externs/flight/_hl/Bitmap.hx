@@ -64,9 +64,6 @@ abstract Bitmap(hl.Bytes) {
 	inline public function scroll(dx:Int, dy:Int):Void {
 		flight._hl._fn.Bitmap.scrollBitmap(cast this, dx, dy);
 	}
-	inline public function free():Void {
-		flight._hl._fn.Bitmap.freeBitmap(cast this);
-	}
 	inline public function freeRef():Void {
 		flight._hl._fn.Bitmap.freeBitmapRef(cast this);
 	}

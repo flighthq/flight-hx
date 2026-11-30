@@ -1,4 +1,3 @@
 package flight._js;
 
-abstract AudioDeviceHandle(Dynamic) {
-}
+typedef AudioDeviceHandle = Dynamic;

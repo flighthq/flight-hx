@@ -10,8 +10,6 @@ extern inline function disableTextBidiGuards():Void {
 	flight._hl._fn.Textbidi.disableTextBidiGuards();
 #elseif cpp
 	flight._cpp._fn.Textbidi.disableTextBidiGuards();
-#elseif (js && flight_esm)
-	flight._js._fn.Textbidi.disableTextBidiGuards();
 #else
 	#error "flight.Textbidi: no backend for this target."
 #end
@@ -32,8 +30,6 @@ extern inline function reorderBidiLine(levels:Dynamic, levelsLen:Int, start:Int,
 	flight._hl._fn.Textbidi.reorderBidiLine(levels, levelsLen, start, end, out);
 #elseif cpp
 	flight._cpp._fn.Textbidi.reorderBidiLine(levels, levelsLen, start, end, out);
-#elseif (js && flight_esm)
-	flight._js._fn.Textbidi.reorderBidiLine(levels, levelsLen, start, end, out);
 #else
 	#error "flight.Textbidi: no backend for this target."
 #end

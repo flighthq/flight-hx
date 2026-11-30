@@ -1,4 +1,6 @@
 package flight._js;
 
-abstract HostAppLoginItemCapability(Dynamic) {
-}
+typedef HostAppLoginItemCapability = {
+	var getLoginItem:() -> flight._js.AppLoginItem;
+	var setLoginItem:(settings:flight._js.AppLoginItemLike) -> Void;
+};

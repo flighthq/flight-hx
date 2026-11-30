@@ -10,8 +10,6 @@ extern inline function disconnectSignalConnection(connection:SignalConnection):V
 	flight._hl._fn.Signals.disconnectSignalConnection(connection);
 #elseif cpp
 	flight._cpp._fn.Signals.disconnectSignalConnection(connection);
-#elseif (js && flight_esm)
-	flight._js._fn.Signals.disconnectSignalConnection(connection);
 #else
 	#error "flight.Signals: no backend for this target."
 #end
@@ -27,8 +25,6 @@ extern inline function pauseSignalConnection(connection:SignalConnection):Void {
 	flight._hl._fn.Signals.pauseSignalConnection(connection);
 #elseif cpp
 	flight._cpp._fn.Signals.pauseSignalConnection(connection);
-#elseif (js && flight_esm)
-	flight._js._fn.Signals.pauseSignalConnection(connection);
 #else
 	#error "flight.Signals: no backend for this target."
 #end
@@ -44,8 +40,6 @@ extern inline function resumeSignalConnection(connection:SignalConnection):Void 
 	flight._hl._fn.Signals.resumeSignalConnection(connection);
 #elseif cpp
 	flight._cpp._fn.Signals.resumeSignalConnection(connection);
-#elseif (js && flight_esm)
-	flight._js._fn.Signals.resumeSignalConnection(connection);
 #else
 	#error "flight.Signals: no backend for this target."
 #end
@@ -61,8 +55,6 @@ extern inline function createSignalScope():SignalScope {
 	return flight._hl._fn.Signals.createSignalScope();
 #elseif cpp
 	return flight._cpp._fn.Signals.createSignalScope();
-#elseif (js && flight_esm)
-	return flight._js._fn.Signals.createSignalScope();
 #else
 	#error "flight.Signals: no backend for this target."
 #end
@@ -78,8 +70,6 @@ extern inline function disconnectSignalScope(scope:SignalScope):Void {
 	flight._hl._fn.Signals.disconnectSignalScope(scope);
 #elseif cpp
 	flight._cpp._fn.Signals.disconnectSignalScope(scope);
-#elseif (js && flight_esm)
-	flight._js._fn.Signals.disconnectSignalScope(scope);
 #else
 	#error "flight.Signals: no backend for this target."
 #end
@@ -95,8 +85,6 @@ extern inline function createSignalTimerState():SignalTimerState {
 	return flight._hl._fn.Signals.createSignalTimerState();
 #elseif cpp
 	return flight._cpp._fn.Signals.createSignalTimerState();
-#elseif (js && flight_esm)
-	return flight._js._fn.Signals.createSignalTimerState();
 #else
 	#error "flight.Signals: no backend for this target."
 #end
@@ -112,8 +100,6 @@ extern inline function advanceSignalTimers(state:Dynamic, nowMs:Float):Void {
 	flight._hl._fn.Signals.advanceSignalTimers(state, nowMs);
 #elseif cpp
 	flight._cpp._fn.Signals.advanceSignalTimers(state, nowMs);
-#elseif (js && flight_esm)
-	flight._js._fn.Signals.advanceSignalTimers(state, nowMs);
 #else
 	#error "flight.Signals: no backend for this target."
 #end
@@ -129,8 +115,6 @@ extern inline function clearSignalTimeout(state:Dynamic, id:TimerId):Void {
 	flight._hl._fn.Signals.clearSignalTimeout(state, id);
 #elseif cpp
 	flight._cpp._fn.Signals.clearSignalTimeout(state, id);
-#elseif (js && flight_esm)
-	flight._js._fn.Signals.clearSignalTimeout(state, id);
 #else
 	#error "flight.Signals: no backend for this target."
 #end
@@ -151,8 +135,6 @@ extern inline function freeSignalScope(ptr:SignalScope):Void {
 	flight._hl._fn.Signals.freeSignalScope(ptr);
 #elseif cpp
 	flight._cpp._fn.Signals.freeSignalScope(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Signals.freeSignalScope(ptr);
 #else
 	#error "flight.Signals: no backend for this target."
 #end
@@ -168,8 +150,6 @@ extern inline function freeSignalTimerState(ptr:SignalTimerState):Void {
 	flight._hl._fn.Signals.freeSignalTimerState(ptr);
 #elseif cpp
 	flight._cpp._fn.Signals.freeSignalTimerState(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Signals.freeSignalTimerState(ptr);
 #else
 	#error "flight.Signals: no backend for this target."
 #end
@@ -185,8 +165,6 @@ extern inline function freeTimerId(ptr:TimerId):Void {
 	flight._hl._fn.Signals.freeTimerId(ptr);
 #elseif cpp
 	flight._cpp._fn.Signals.freeTimerId(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Signals.freeTimerId(ptr);
 #else
 	#error "flight.Signals: no backend for this target."
 #end
@@ -202,8 +180,6 @@ extern inline function freeSlotId(ptr:SlotId):Void {
 	flight._hl._fn.Signals.freeSlotId(ptr);
 #elseif cpp
 	flight._cpp._fn.Signals.freeSlotId(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Signals.freeSlotId(ptr);
 #else
 	#error "flight.Signals: no backend for this target."
 #end

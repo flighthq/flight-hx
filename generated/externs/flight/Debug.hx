@@ -10,8 +10,6 @@ extern inline function createDebugState():DebugState {
 	return flight._hl._fn.Debug.createDebugState();
 #elseif cpp
 	return flight._cpp._fn.Debug.createDebugState();
-#elseif (js && flight_esm)
-	return flight._js._fn.Debug.createDebugState();
 #else
 	#error "flight.Debug: no backend for this target."
 #end
@@ -27,8 +25,6 @@ extern inline function disableDebug(state:Dynamic, logState:Dynamic):Void {
 	flight._hl._fn.Debug.disableDebug(state, logState);
 #elseif cpp
 	flight._cpp._fn.Debug.disableDebug(state, logState);
-#elseif (js && flight_esm)
-	flight._js._fn.Debug.disableDebug(state, logState);
 #else
 	#error "flight.Debug: no backend for this target."
 #end
@@ -44,8 +40,6 @@ extern inline function enableDebug(state:Dynamic, logState:Dynamic, options:Debu
 	flight._hl._fn.Debug.enableDebug(state, logState, options);
 #elseif cpp
 	flight._cpp._fn.Debug.enableDebug(state, logState, options);
-#elseif (js && flight_esm)
-	flight._js._fn.Debug.enableDebug(state, logState, options);
 #else
 	#error "flight.Debug: no backend for this target."
 #end
@@ -61,8 +55,6 @@ extern inline function isDebugEnabled(state:Dynamic):Bool {
 	return flight._hl._fn.Debug.isDebugEnabled(state);
 #elseif cpp
 	return flight._cpp._fn.Debug.isDebugEnabled(state);
-#elseif (js && flight_esm)
-	return flight._js._fn.Debug.isDebugEnabled(state);
 #else
 	#error "flight.Debug: no backend for this target."
 #end
@@ -78,8 +70,6 @@ extern inline function registerDebugSubsystem(state:Dynamic, name:String, hooks:
 	flight._hl._fn.Debug.registerDebugSubsystem(state, cast name, hooks);
 #elseif cpp
 	flight._cpp._fn.Debug.registerDebugSubsystem(state, cast name, hooks);
-#elseif (js && flight_esm)
-	flight._js._fn.Debug.registerDebugSubsystem(state, name, hooks);
 #else
 	#error "flight.Debug: no backend for this target."
 #end
@@ -95,8 +85,6 @@ extern inline function unregisterDebugSubsystem(state:Dynamic, name:String):Bool
 	return flight._hl._fn.Debug.unregisterDebugSubsystem(state, cast name);
 #elseif cpp
 	return flight._cpp._fn.Debug.unregisterDebugSubsystem(state, cast name);
-#elseif (js && flight_esm)
-	return flight._js._fn.Debug.unregisterDebugSubsystem(state, name);
 #else
 	#error "flight.Debug: no backend for this target."
 #end
@@ -112,8 +100,6 @@ extern inline function beginDebugSpan(state:Dynamic, nowMs:Float, name:String, c
 	return flight._hl._fn.Debug.beginDebugSpan(state, nowMs, cast name, cast channel);
 #elseif cpp
 	return flight._cpp._fn.Debug.beginDebugSpan(state, nowMs, cast name, cast channel);
-#elseif (js && flight_esm)
-	return flight._js._fn.Debug.beginDebugSpan(state, nowMs, name, channel);
 #else
 	#error "flight.Debug: no backend for this target."
 #end
@@ -129,8 +115,6 @@ extern inline function endDebugSpan(logState:Dynamic, nowMs:Float, timer:LogTime
 	return flight._hl._fn.Debug.endDebugSpan(logState, nowMs, timer);
 #elseif cpp
 	return flight._cpp._fn.Debug.endDebugSpan(logState, nowMs, timer);
-#elseif (js && flight_esm)
-	return flight._js._fn.Debug.endDebugSpan(logState, nowMs, timer);
 #else
 	#error "flight.Debug: no backend for this target."
 #end
@@ -146,8 +130,6 @@ extern inline function markDebugFrame(state:Dynamic, logState:Dynamic, nowMs:Flo
 	flight._hl._fn.Debug.markDebugFrame(state, logState, nowMs, cast label, cast channel);
 #elseif cpp
 	flight._cpp._fn.Debug.markDebugFrame(state, logState, nowMs, cast label, cast channel);
-#elseif (js && flight_esm)
-	flight._js._fn.Debug.markDebugFrame(state, logState, nowMs, label, channel);
 #else
 	#error "flight.Debug: no backend for this target."
 #end
@@ -163,8 +145,6 @@ extern inline function freeDebugState(ptr:DebugState):Void {
 	flight._hl._fn.Debug.freeDebugState(ptr);
 #elseif cpp
 	flight._cpp._fn.Debug.freeDebugState(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Debug.freeDebugState(ptr);
 #else
 	#error "flight.Debug: no backend for this target."
 #end

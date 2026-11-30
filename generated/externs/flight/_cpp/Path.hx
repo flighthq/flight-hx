@@ -151,9 +151,6 @@ abstract Path(cpp.Star<cpp.Void>) {
 	extern inline public function translate(dx:Float, dy:Float, out:flight._cpp.Path):Void {
 		flight._cpp._fn.Path.translatePath(cast this, dx, dy, out);
 	}
-	extern inline public function free():Void {
-		flight._cpp._fn.Path.freePath(cast this);
-	}
 	extern inline public function explainOffset(pathBooleanKernel:flight._cpp.PathBooleanKernel, delta:Float, options:flight._cpp.PathOffsetOptions):flight._cpp.PathBooleanExplanation {
 		return flight._cpp._fn.PathBoolean.explainOffsetPath(pathBooleanKernel, cast this, delta, options);
 	}

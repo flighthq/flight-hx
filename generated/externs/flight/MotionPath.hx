@@ -32,8 +32,6 @@ extern inline function createMotionPath(path:Dynamic, speed:Float, loopMode:Int,
 	return flight._hl._fn.MotionPath.createMotionPath(path, speed, loopMode, tolerance);
 #elseif cpp
 	return flight._cpp._fn.MotionPath.createMotionPath(path, speed, loopMode, tolerance);
-#elseif (js && flight_esm)
-	return flight._js._fn.MotionPath.createMotionPath(path, speed, loopMode, tolerance);
 #else
 	#error "flight.MotionPath: no backend for this target."
 #end
@@ -49,8 +47,6 @@ extern inline function getMotionPathHeading(mp:MotionPath):Float {
 	return flight._hl._fn.MotionPath.getMotionPathHeading(mp);
 #elseif cpp
 	return flight._cpp._fn.MotionPath.getMotionPathHeading(mp);
-#elseif (js && flight_esm)
-	return flight._js._fn.MotionPath.getMotionPathHeading(mp);
 #else
 	#error "flight.MotionPath: no backend for this target."
 #end
@@ -66,8 +62,6 @@ extern inline function getMotionPathPosition(mp:MotionPath, pointOut:Vector2, ta
 	return flight._hl._fn.MotionPath.getMotionPathPosition(mp, pointOut, tangentOut);
 #elseif cpp
 	return flight._cpp._fn.MotionPath.getMotionPathPosition(mp, pointOut, tangentOut);
-#elseif (js && flight_esm)
-	return flight._js._fn.MotionPath.getMotionPathPosition(mp, pointOut, tangentOut);
 #else
 	#error "flight.MotionPath: no backend for this target."
 #end
@@ -83,8 +77,6 @@ extern inline function getMotionPathProgress(mp:MotionPath):Float {
 	return flight._hl._fn.MotionPath.getMotionPathProgress(mp);
 #elseif cpp
 	return flight._cpp._fn.MotionPath.getMotionPathProgress(mp);
-#elseif (js && flight_esm)
-	return flight._js._fn.MotionPath.getMotionPathProgress(mp);
 #else
 	#error "flight.MotionPath: no backend for this target."
 #end
@@ -100,25 +92,21 @@ extern inline function isMotionPathAtEnd(mp:MotionPath):Bool {
 	return flight._hl._fn.MotionPath.isMotionPathAtEnd(mp);
 #elseif cpp
 	return flight._cpp._fn.MotionPath.isMotionPathAtEnd(mp);
-#elseif (js && flight_esm)
-	return flight._js._fn.MotionPath.isMotionPathAtEnd(mp);
 #else
 	#error "flight.MotionPath: no backend for this target."
 #end
 }
 #end
 #if (js && flight_esm)
-extern inline function setMotionPathDirection(mp:MotionPath, direction:MotionPathDirection):Void {
+extern inline function setMotionPathDirection(mp:MotionPath, direction:Int):Void {
 	flight._js._fn.MotionPath.setMotionPathDirection(mp, direction);
 }
 #else
-extern inline function setMotionPathDirection(mp:MotionPath, direction:MotionPathDirection):Void {
+extern inline function setMotionPathDirection(mp:MotionPath, direction:Int):Void {
 #if hl
 	flight._hl._fn.MotionPath.setMotionPathDirection(mp, direction);
 #elseif cpp
 	flight._cpp._fn.MotionPath.setMotionPathDirection(mp, direction);
-#elseif (js && flight_esm)
-	flight._js._fn.MotionPath.setMotionPathDirection(mp, direction);
 #else
 	#error "flight.MotionPath: no backend for this target."
 #end
@@ -134,8 +122,6 @@ extern inline function setMotionPathDistance(mp:MotionPath, distance:Float):Void
 	flight._hl._fn.MotionPath.setMotionPathDistance(mp, distance);
 #elseif cpp
 	flight._cpp._fn.MotionPath.setMotionPathDistance(mp, distance);
-#elseif (js && flight_esm)
-	flight._js._fn.MotionPath.setMotionPathDistance(mp, distance);
 #else
 	#error "flight.MotionPath: no backend for this target."
 #end
@@ -151,8 +137,6 @@ extern inline function setMotionPathProgress(mp:MotionPath, t:Float):Void {
 	flight._hl._fn.MotionPath.setMotionPathProgress(mp, t);
 #elseif cpp
 	flight._cpp._fn.MotionPath.setMotionPathProgress(mp, t);
-#elseif (js && flight_esm)
-	flight._js._fn.MotionPath.setMotionPathProgress(mp, t);
 #else
 	#error "flight.MotionPath: no backend for this target."
 #end
@@ -168,8 +152,6 @@ extern inline function updateMotionPath(mp:MotionPath, deltaTime:Float):Void {
 	flight._hl._fn.MotionPath.updateMotionPath(mp, deltaTime);
 #elseif cpp
 	flight._cpp._fn.MotionPath.updateMotionPath(mp, deltaTime);
-#elseif (js && flight_esm)
-	flight._js._fn.MotionPath.updateMotionPath(mp, deltaTime);
 #else
 	#error "flight.MotionPath: no backend for this target."
 #end
@@ -185,8 +167,6 @@ extern inline function freeMotionPath(ptr:MotionPath):Void {
 	flight._hl._fn.MotionPath.freeMotionPath(ptr);
 #elseif cpp
 	flight._cpp._fn.MotionPath.freeMotionPath(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.MotionPath.freeMotionPath(ptr);
 #else
 	#error "flight.MotionPath: no backend for this target."
 #end

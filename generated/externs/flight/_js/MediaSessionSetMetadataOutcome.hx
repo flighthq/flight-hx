@@ -1,4 +1,5 @@
 package flight._js;
 
-abstract MediaSessionSetMetadataOutcome(Dynamic) {
-}
+typedef MediaSessionSetMetadataOutcome = {
+	final reason:String;
+};

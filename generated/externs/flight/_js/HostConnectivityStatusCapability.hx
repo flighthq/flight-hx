@@ -1,4 +1,5 @@
 package flight._js;
 
-abstract HostConnectivityStatusCapability(Dynamic) {
-}
+typedef HostConnectivityStatusCapability = {
+	var getStatus:(out:flight._js.ConnectivityStatus) -> Void;
+};

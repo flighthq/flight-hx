@@ -1,4 +1,5 @@
 package flight._js;
 
-abstract HostStatusBarStyleCapability(Dynamic) {
-}
+typedef HostStatusBarStyleCapability = {
+	var setStyle:(style:flight._js.StatusBarStyle) -> Void;
+};

@@ -32,7 +32,8 @@ const bindings = [];
 for (const filename of readdirSync(declarations).sort()) {
   const text = readFileSync(path.join(declarations, filename), 'utf8');
   const [, specifier] = text.match(/@:jsRequire\("(@flighthq\/[^"]+)"\)/u);
-  const names = new Set([...text.matchAll(/@:native\("([^"]+)"\)/gu)].map((match) => match[1]));
+  // A nested record field can have @:native metadata without declaring an import.
+  const names = new Set([...text.matchAll(/^\t@:native\("([^"]+)"\)$/gmu)].map((match) => match[1]));
   for (const name of names) {
     const binding = `binding${bindings.length}`;
     imports.push(`import { ${name} as ${binding} } from ${JSON.stringify(specifier)};`);

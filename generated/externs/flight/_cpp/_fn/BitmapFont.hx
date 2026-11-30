@@ -3,6 +3,8 @@ package flight._cpp._fn;
 extern class BitmapFont {
 	@:native("flight_create_bitmap_font")
 	public static function createBitmapFont(guardState:flight._cpp.BitmapFontGuardStateRef, data:flight._cpp.BitmapFontData):cpp.Star<cpp.Void>;
+	@:native("flight_get_bitmap_font_encoding")
+	public static function getBitmapFontEncoding(font:cpp.Star<cpp.Void>):Int;
 	@:native("flight_get_bitmap_font_glyph")
 	public static function getBitmapFontGlyph(font:cpp.Star<cpp.Void>, codepoint:Int):cpp.Star<cpp.Void>;
 	@:native("flight_get_bitmap_font_kerning")

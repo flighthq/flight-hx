@@ -6,8 +6,14 @@ extern class ParticlesFormats {
 	public static function detectParticleFormat(registry:flight._js.ParticleFormatRegistry, text:String):Null<flight._js.ParticleFormatKind>;
 	@:native("detectRegisteredParticleFormat")
 	public static function detectRegisteredParticleFormat(registry:flight._js.ParticleFormatRegistry, text:String):Null<flight._js.ParticleFormatKind>;
+	@:native("getRegisteredParticleFormatAt")
+	public static function getRegisteredParticleFormatAt(registry:flight._js.ParticleFormatRegistry, index:Int):Null<String>;
+	@:native("getRegisteredParticleFormatCount")
+	public static function getRegisteredParticleFormatCount(registry:flight._js.ParticleFormatRegistry):Int;
 	@:native("getRegisteredParticleFormats")
 	public static function getRegisteredParticleFormats(out:Dynamic, registry:flight._js.ParticleFormatRegistry):Void;
+	@:native("hasRegisteredParticleFormat")
+	public static function hasRegisteredParticleFormat(registry:flight._js.ParticleFormatRegistry, kind:String):Bool;
 	@:native("parseRegisteredParticleFormat")
 	public static function parseRegisteredParticleFormat(registry:flight._js.ParticleFormatRegistry, text:String, kind:String, options:Null<flight._js.ParseParticleConfigOptions>):flight._js.ParticleConfigParseResult;
 	@:native("registerParticleFormat")
@@ -58,6 +64,10 @@ extern class ParticlesFormats {
 	public static function serializeStarlingPex(config:flight._js.ParticleEmitterConfig, existing:Null<flight._js.StarlingPexDocument>, options:Null<flight._js.StarlingPexSerializeOptions>):String;
 	@:native("serializeStarlingPexDocument")
 	public static function serializeStarlingPexDocument(config:flight._js.ParticleEmitterConfig, existing:Null<flight._js.StarlingPexDocument>, options:Null<flight._js.StarlingPexSerializeOptions>):flight._js.ParticleSerializeResult;
+	@:native("getParticleConfigParseResultFormat")
+	public static function getParticleConfigParseResultFormat(result:flight._js.ParticleConfigParseResult):Null<String>;
+	@:native("getParticleSerializeResultText")
+	public static function getParticleSerializeResultText(result:Null<flight._js.ParticleSerializeResult>):Null<String>;
 	@:native("parseUnityParticle")
 	public static function parseUnityParticle(json:String, options:Null<flight._js.UnityParseOptions>):flight._js.ParticleEmitterConfig;
 	@:native("parseUnityParticleDocument")
@@ -68,6 +78,8 @@ extern class ParticlesFormats {
 	public static function serializeUnityParticleDocument(config:flight._js.ParticleEmitterConfig, existing:Null<flight._js.UnityParticleDocument>, options:Null<flight._js.UnitySerializeOptions>):flight._js.ParticleSerializeResult;
 	/** Native allocation release is unnecessary on JavaScript. */
 	public static inline function freeParticleFormatKind(ptr:flight._js.ParticleFormatKind):Void {}
+	/** Native allocation release is unnecessary on JavaScript. */
+	public static inline function freeParticleFormatRegistry(ptr:flight._js.ParticleFormatRegistry):Void {}
 	/** Native allocation release is unnecessary on JavaScript. */
 	public static inline function freeParticleConfigParseResult(ptr:flight._js.ParticleConfigParseResult):Void {}
 	/** Native allocation release is unnecessary on JavaScript. */

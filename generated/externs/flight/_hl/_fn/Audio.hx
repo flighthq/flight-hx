@@ -45,6 +45,10 @@ extern class Audio {
 	public static function findAudioResourceReferenceByName(references:hl.Bytes, referencesLen:Int, name:hl.Bytes):flight._hl.AudioResourceReference;
 	@:hlNative("flight", "flight_reset_failed_audio_resource_reference")
 	public static function resetFailedAudioResourceReference(reference:flight._hl.AudioResourceReference):Bool;
+	@:hlNative("flight", "flight_audio_resource_failure_kind")
+	public static function audioResourceFailureKind(label:hl.Bytes):haxe.Int64;
+	@:hlNative("flight", "flight_audio_resource_reference_kind")
+	public static function audioResourceReferenceKind(label:hl.Bytes):haxe.Int64;
 	@:hlNative("flight", "flight_free_audio_buffer_ref")
 	public static function freeAudioBufferRef(ptr:flight._hl.AudioBuffer):Void;
 	@:hlNative("flight", "flight_free_audio_resource_ref")

@@ -1,6 +1,15 @@
 package flight;
 
-abstract Scene3DGraphSyncPolicy(Int) from Int to Int {
-	public static inline var RefreshDerivedState:Scene3DGraphSyncPolicy = 0;
-	public static inline var RequiresInvalidation:Scene3DGraphSyncPolicy = 1;
-}
+#if (js && flight_esm)
+
+typedef Scene3DGraphSyncPolicy = flight._js.Scene3DGraphSyncPolicy;
+
+#elseif js
+
+#error "flight.Scene3DGraphSyncPolicy on js requires flight_esm."
+
+#else
+
+// flight.Scene3DGraphSyncPolicy is JavaScript-only: @flighthq/render has no native backend.
+
+#end

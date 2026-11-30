@@ -1,10 +1,13 @@
 package flight._js;
 
-abstract ConvolutionEffect(Dynamic) {
-	public var matrixX(get, set):Float;
-	inline function get_matrixX():Float return untyped this.matrixX;
-	inline function set_matrixX(value:Float):Float return untyped this.matrixX = value;
-	public var matrixY(get, set):Float;
-	inline function get_matrixY():Float return untyped this.matrixY;
-	inline function set_matrixY(value:Float):Float return untyped this.matrixY = value;
-}
+typedef ConvolutionEffect = {
+	@:optional var bias:Float;
+	@:optional var clamp:Bool;
+	@:optional var color:Float;
+	@:optional var divisor:Float;
+	var kind:String;
+	var matrix:haxe.ds.ReadOnlyArray<Float>;
+	var matrixX:Float;
+	var matrixY:Float;
+	@:optional var preserveAlpha:Bool;
+};

@@ -10,8 +10,6 @@ extern inline function destroyAccessibility(hostAccessibility:HostAccessibilityC
 	flight._hl._fn.Accessibility.destroyAccessibility(hostAccessibility);
 #elseif cpp
 	flight._cpp._fn.Accessibility.destroyAccessibility(hostAccessibility);
-#elseif (js && flight_esm)
-	flight._js._fn.Accessibility.destroyAccessibility(hostAccessibility);
 #else
 	#error "flight.Accessibility: no backend for this target."
 #end

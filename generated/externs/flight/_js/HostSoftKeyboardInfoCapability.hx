@@ -1,4 +1,5 @@
 package flight._js;
 
-abstract HostSoftKeyboardInfoCapability(Dynamic) {
-}
+typedef HostSoftKeyboardInfoCapability = {
+	var getInfo:(out:flight._js.SoftKeyboardInfo) -> Void;
+};

@@ -1,4 +1,5 @@
 package flight._js;
 
-abstract HostAppVersionCapability(Dynamic) {
-}
+typedef HostAppVersionCapability = {
+	var getVersion:() -> String;
+};

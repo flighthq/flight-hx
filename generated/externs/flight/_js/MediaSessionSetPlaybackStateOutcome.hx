@@ -1,4 +1,5 @@
 package flight._js;
 
-abstract MediaSessionSetPlaybackStateOutcome(Dynamic) {
-}
+typedef MediaSessionSetPlaybackStateOutcome = {
+	final reason:String;
+};

@@ -1,4 +1,7 @@
 package flight._js;
 
-abstract TcpSocketConnection(Dynamic) {
-}
+typedef TcpSocketConnection = {
+	var closeTcpSocketConnection:() -> Void;
+	final readable:Dynamic;
+	final writable:Dynamic;
+};

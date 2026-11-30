@@ -1,4 +1,5 @@
 package flight._js;
 
-abstract HostPowerChangeCapability(Dynamic) {
-}
+typedef HostPowerChangeCapability = {
+	var subscribe:(listener:(() -> Void)) -> (() -> Void);
+};

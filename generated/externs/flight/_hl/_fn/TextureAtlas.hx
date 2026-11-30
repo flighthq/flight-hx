@@ -53,6 +53,8 @@ extern class TextureAtlas {
 	public static function removeTextureAtlasRegion(target:flight._hl.TextureAtlas, id:Int):Bool;
 	@:hlNative("flight", "flight_set_texture_atlas_region")
 	public static function setTextureAtlasRegion(out:flight._hl.TextureAtlasRegion, source:flight._hl.TextureAtlasRegionOptions):Void;
+	@:hlNative("flight", "flight_texture_atlas_rotation")
+	public static function textureAtlasRotation(label:hl.Bytes):haxe.Int64;
 	@:hlNative("flight", "flight_free_texture_atlas_region_ref")
 	public static function freeTextureAtlasRegionRef(ptr:flight._hl.TextureAtlasRegion):Void;
 	@:hlNative("flight", "flight_free_texture_atlas_region_texture_explanation")

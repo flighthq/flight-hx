@@ -32,8 +32,6 @@ extern inline function createTilemap():flight.FlightNode {
 	return flight._hl._fn.Tilemap.createTilemap();
 #elseif cpp
 	return flight._cpp._fn.Tilemap.createTilemap();
-#elseif (js && flight_esm)
-	return flight._js._fn.Tilemap.createTilemap();
 #else
 	#error "flight.Tilemap: no backend for this target."
 #end
@@ -49,8 +47,6 @@ extern inline function clearTilemap(tilemap:flight.FlightNode):Void {
 	flight._hl._fn.Tilemap.clearTilemap(tilemap);
 #elseif cpp
 	flight._cpp._fn.Tilemap.clearTilemap(tilemap);
-#elseif (js && flight_esm)
-	flight._js._fn.Tilemap.clearTilemap(tilemap);
 #else
 	#error "flight.Tilemap: no backend for this target."
 #end
@@ -66,8 +62,6 @@ extern inline function cloneTilemap(source:flight.FlightNode):flight.FlightNode 
 	return flight._hl._fn.Tilemap.cloneTilemap(source);
 #elseif cpp
 	return flight._cpp._fn.Tilemap.cloneTilemap(source);
-#elseif (js && flight_esm)
-	return flight._js._fn.Tilemap.cloneTilemap(source);
 #else
 	#error "flight.Tilemap: no backend for this target."
 #end
@@ -83,8 +77,6 @@ extern inline function computeTilemapLocalBoundsRectangle(out:Rectangle, source:
 	flight._hl._fn.Tilemap.computeTilemapLocalBoundsRectangle(out, source);
 #elseif cpp
 	flight._cpp._fn.Tilemap.computeTilemapLocalBoundsRectangle(out, source);
-#elseif (js && flight_esm)
-	flight._js._fn.Tilemap.computeTilemapLocalBoundsRectangle(out, source);
 #else
 	#error "flight.Tilemap: no backend for this target."
 #end
@@ -100,8 +92,6 @@ extern inline function enableTilemapSignals(target:flight.FlightNode):TilemapSig
 	return flight._hl._fn.Tilemap.enableTilemapSignals(target);
 #elseif cpp
 	return flight._cpp._fn.Tilemap.enableTilemapSignals(target);
-#elseif (js && flight_esm)
-	return flight._js._fn.Tilemap.enableTilemapSignals(target);
 #else
 	#error "flight.Tilemap: no backend for this target."
 #end
@@ -117,8 +107,6 @@ extern inline function fillTilemapTiles(tilemap:flight.FlightNode, id:Int):Void 
 	flight._hl._fn.Tilemap.fillTilemapTiles(tilemap, id);
 #elseif cpp
 	flight._cpp._fn.Tilemap.fillTilemapTiles(tilemap, id);
-#elseif (js && flight_esm)
-	flight._js._fn.Tilemap.fillTilemapTiles(tilemap, id);
 #else
 	#error "flight.Tilemap: no backend for this target."
 #end
@@ -134,8 +122,6 @@ extern inline function getTilemapColumnAtX(source:flight.FlightNode, x:Float):In
 	return flight._hl._fn.Tilemap.getTilemapColumnAtX(source, x);
 #elseif cpp
 	return flight._cpp._fn.Tilemap.getTilemapColumnAtX(source, x);
-#elseif (js && flight_esm)
-	return flight._js._fn.Tilemap.getTilemapColumnAtX(source, x);
 #else
 	#error "flight.Tilemap: no backend for this target."
 #end
@@ -151,8 +137,6 @@ extern inline function getTilemapColumnRowAtPoint(out:Vector2, source:flight.Fli
 	return flight._hl._fn.Tilemap.getTilemapColumnRowAtPoint(out, source, x, y);
 #elseif cpp
 	return flight._cpp._fn.Tilemap.getTilemapColumnRowAtPoint(out, source, x, y);
-#elseif (js && flight_esm)
-	return flight._js._fn.Tilemap.getTilemapColumnRowAtPoint(out, source, x, y);
 #else
 	#error "flight.Tilemap: no backend for this target."
 #end
@@ -168,8 +152,6 @@ extern inline function getTilemapRowAtY(source:flight.FlightNode, y:Float):Int {
 	return flight._hl._fn.Tilemap.getTilemapRowAtY(source, y);
 #elseif cpp
 	return flight._cpp._fn.Tilemap.getTilemapRowAtY(source, y);
-#elseif (js && flight_esm)
-	return flight._js._fn.Tilemap.getTilemapRowAtY(source, y);
 #else
 	#error "flight.Tilemap: no backend for this target."
 #end
@@ -185,8 +167,6 @@ extern inline function getTilemapTile(tilemap:flight.FlightNode, column:Int, row
 	return flight._hl._fn.Tilemap.getTilemapTile(tilemap, column, row);
 #elseif cpp
 	return flight._cpp._fn.Tilemap.getTilemapTile(tilemap, column, row);
-#elseif (js && flight_esm)
-	return flight._js._fn.Tilemap.getTilemapTile(tilemap, column, row);
 #else
 	#error "flight.Tilemap: no backend for this target."
 #end
@@ -202,8 +182,6 @@ extern inline function getTilemapTileAtPoint(source:flight.FlightNode, point:Vec
 	return flight._hl._fn.Tilemap.getTilemapTileAtPoint(source, point);
 #elseif cpp
 	return flight._cpp._fn.Tilemap.getTilemapTileAtPoint(source, point);
-#elseif (js && flight_esm)
-	return flight._js._fn.Tilemap.getTilemapTileAtPoint(source, point);
 #else
 	#error "flight.Tilemap: no backend for this target."
 #end
@@ -219,8 +197,6 @@ extern inline function getTilemapTileAtPointXy(source:flight.FlightNode, x:Float
 	return flight._hl._fn.Tilemap.getTilemapTileAtPointXy(source, x, y);
 #elseif cpp
 	return flight._cpp._fn.Tilemap.getTilemapTileAtPointXy(source, x, y);
-#elseif (js && flight_esm)
-	return flight._js._fn.Tilemap.getTilemapTileAtPointXy(source, x, y);
 #else
 	#error "flight.Tilemap: no backend for this target."
 #end
@@ -236,8 +212,6 @@ extern inline function getTilemapTileRect(out:Rectangle, source:flight.FlightNod
 	return flight._hl._fn.Tilemap.getTilemapTileRect(out, source, column, row);
 #elseif cpp
 	return flight._cpp._fn.Tilemap.getTilemapTileRect(out, source, column, row);
-#elseif (js && flight_esm)
-	return flight._js._fn.Tilemap.getTilemapTileRect(out, source, column, row);
 #else
 	#error "flight.Tilemap: no backend for this target."
 #end
@@ -253,8 +227,6 @@ extern inline function resizeTilemap(tilemap:flight.FlightNode, columns:Int, row
 	flight._hl._fn.Tilemap.resizeTilemap(tilemap, columns, rows);
 #elseif cpp
 	flight._cpp._fn.Tilemap.resizeTilemap(tilemap, columns, rows);
-#elseif (js && flight_esm)
-	flight._js._fn.Tilemap.resizeTilemap(tilemap, columns, rows);
 #else
 	#error "flight.Tilemap: no backend for this target."
 #end
@@ -270,8 +242,6 @@ extern inline function setTilemapTile(tilemap:flight.FlightNode, column:Int, row
 	flight._hl._fn.Tilemap.setTilemapTile(tilemap, column, row, id);
 #elseif cpp
 	flight._cpp._fn.Tilemap.setTilemapTile(tilemap, column, row, id);
-#elseif (js && flight_esm)
-	flight._js._fn.Tilemap.setTilemapTile(tilemap, column, row, id);
 #else
 	#error "flight.Tilemap: no backend for this target."
 #end
@@ -287,8 +257,6 @@ extern inline function setTilemapTileTint(tilemap:flight.FlightNode, column:Int,
 	flight._hl._fn.Tilemap.setTilemapTileTint(tilemap, column, row, rgba);
 #elseif cpp
 	flight._cpp._fn.Tilemap.setTilemapTileTint(tilemap, column, row, rgba);
-#elseif (js && flight_esm)
-	flight._js._fn.Tilemap.setTilemapTileTint(tilemap, column, row, rgba);
 #else
 	#error "flight.Tilemap: no backend for this target."
 #end
@@ -304,8 +272,17 @@ extern inline function setTilemapTiles(tilemap:flight.FlightNode, ids:Dynamic, i
 	flight._hl._fn.Tilemap.setTilemapTiles(tilemap, ids, idsLen, offsetColumn, offsetRow, width, height);
 #elseif cpp
 	flight._cpp._fn.Tilemap.setTilemapTiles(tilemap, ids, idsLen, offsetColumn, offsetRow, width, height);
-#elseif (js && flight_esm)
-	flight._js._fn.Tilemap.setTilemapTiles(tilemap, ids, idsLen, offsetColumn, offsetRow, width, height);
+#else
+	#error "flight.Tilemap: no backend for this target."
+#end
+}
+#end
+#if (hl || cpp)
+extern inline function tilemapKind():String {
+#if hl
+	return cast flight._hl._fn.Tilemap.tilemapKind();
+#elseif cpp
+	return cast flight._cpp._fn.Tilemap.tilemapKind();
 #else
 	#error "flight.Tilemap: no backend for this target."
 #end

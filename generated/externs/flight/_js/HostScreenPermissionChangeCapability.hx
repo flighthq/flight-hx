@@ -1,4 +1,5 @@
 package flight._js;
 
-abstract HostScreenPermissionChangeCapability(Dynamic) {
-}
+typedef HostScreenPermissionChangeCapability = {
+	var subscribe:(listener:((state:flight._js.ScreenPermissionState) -> Void)) -> (() -> Void);
+};

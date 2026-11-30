@@ -55,8 +55,6 @@ extern class Textlayout {
 	public static function getTextMetrics(out:flight._cpp.TextMetrics, layout:flight._cpp.TextLayoutResult):Void;
 	@:native("flight_free_rich_text_content")
 	public static function freeRichTextContent(ptr:flight._cpp.RichTextContent):Void;
-	@:native("flight_free_text_layout_result")
-	public static function freeTextLayoutResult(ptr:flight._cpp.TextLayoutResult):Void;
 	@:native("flight_free_text_layout_group")
 	public static function freeTextLayoutGroup(ptr:flight._cpp.TextLayoutGroup):Void;
 	@:native("flight_free_text_measure_function")

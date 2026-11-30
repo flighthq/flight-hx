@@ -10,8 +10,6 @@ extern inline function inferFontFormatFromUrl(url:String):String {
 	return cast flight._hl._fn.Font.inferFontFormatFromUrl(cast url);
 #elseif cpp
 	return cast flight._cpp._fn.Font.inferFontFormatFromUrl(cast url);
-#elseif (js && flight_esm)
-	return cast flight._js._fn.Font.inferFontFormatFromUrl(url);
 #else
 	#error "flight.Font: no backend for this target."
 #end
@@ -27,8 +25,6 @@ extern inline function createFontResource():FontResource {
 	return flight._hl._fn.Font.createFontResource();
 #elseif cpp
 	return flight._cpp._fn.Font.createFontResource();
-#elseif (js && flight_esm)
-	return flight._js._fn.Font.createFontResource();
 #else
 	#error "flight.Font: no backend for this target."
 #end
@@ -44,8 +40,6 @@ extern inline function getFontShorthand(family:String, style:String):String {
 	return cast flight._hl._fn.Font.getFontShorthand(cast family, cast style);
 #elseif cpp
 	return cast flight._cpp._fn.Font.getFontShorthand(cast family, cast style);
-#elseif (js && flight_esm)
-	return cast flight._js._fn.Font.getFontShorthand(family, style);
 #else
 	#error "flight.Font: no backend for this target."
 #end
@@ -61,8 +55,6 @@ extern inline function isFontLoaded(backend:HostFontLoadingCapability, family:St
 	return flight._hl._fn.Font.isFontLoaded(backend, cast family, cast style);
 #elseif cpp
 	return flight._cpp._fn.Font.isFontLoaded(backend, cast family, cast style);
-#elseif (js && flight_esm)
-	return flight._js._fn.Font.isFontLoaded(backend, family, style);
 #else
 	#error "flight.Font: no backend for this target."
 #end
@@ -78,8 +70,6 @@ extern inline function freeFontResource(ptr:FontResource):Void {
 	flight._hl._fn.Font.freeFontResource(ptr);
 #elseif cpp
 	flight._cpp._fn.Font.freeFontResource(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Font.freeFontResource(ptr);
 #else
 	#error "flight.Font: no backend for this target."
 #end
@@ -95,8 +85,6 @@ extern inline function freeGlyphMetrics(ptr:GlyphMetrics):Void {
 	flight._hl._fn.Font.freeGlyphMetrics(ptr);
 #elseif cpp
 	flight._cpp._fn.Font.freeGlyphMetrics(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Font.freeGlyphMetrics(ptr);
 #else
 	#error "flight.Font: no backend for this target."
 #end

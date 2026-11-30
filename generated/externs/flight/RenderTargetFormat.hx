@@ -1,7 +1,15 @@
 package flight;
 
-abstract RenderTargetFormat(Int) from Int to Int {
-	public static inline var Rgba8:RenderTargetFormat = 0;
-	public static inline var Rgba16F:RenderTargetFormat = 1;
-	public static inline var Rgba32F:RenderTargetFormat = 2;
-}
+#if (js && flight_esm)
+
+typedef RenderTargetFormat = flight._js.RenderTargetFormat;
+
+#elseif js
+
+#error "flight.RenderTargetFormat on js requires flight_esm."
+
+#else
+
+// flight.RenderTargetFormat is JavaScript-only: @flighthq/render has no native backend.
+
+#end

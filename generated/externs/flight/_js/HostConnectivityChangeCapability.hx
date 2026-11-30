@@ -1,4 +1,6 @@
 package flight._js;
 
-abstract HostConnectivityChangeCapability(Dynamic) {
-}
+typedef HostConnectivityChangeCapability = {
+	var destroy:() -> Void;
+	var subscribe:(listener:(() -> Void)) -> Null<() -> Void>;
+};

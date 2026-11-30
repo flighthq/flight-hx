@@ -10,8 +10,17 @@ extern inline function createSoftKeyboard():SoftKeyboard {
 	return flight._hl._fn.Keyboard.createSoftKeyboard();
 #elseif cpp
 	return flight._cpp._fn.Keyboard.createSoftKeyboard();
-#elseif (js && flight_esm)
-	return flight._js._fn.Keyboard.createSoftKeyboard();
+#else
+	#error "flight.Keyboard: no backend for this target."
+#end
+}
+#end
+#if (hl || cpp)
+extern inline function createSoftKeyboardInfo():SoftKeyboardInfo {
+#if hl
+	return flight._hl._fn.Keyboard.createSoftKeyboardInfo();
+#elseif cpp
+	return flight._cpp._fn.Keyboard.createSoftKeyboardInfo();
 #else
 	#error "flight.Keyboard: no backend for this target."
 #end
@@ -27,8 +36,6 @@ extern inline function detachSoftKeyboard(keyboard:SoftKeyboard):Void {
 	flight._hl._fn.Keyboard.detachSoftKeyboard(keyboard);
 #elseif cpp
 	flight._cpp._fn.Keyboard.detachSoftKeyboard(keyboard);
-#elseif (js && flight_esm)
-	flight._js._fn.Keyboard.detachSoftKeyboard(keyboard);
 #else
 	#error "flight.Keyboard: no backend for this target."
 #end
@@ -44,8 +51,6 @@ extern inline function disposeSoftKeyboard(keyboard:SoftKeyboard):Void {
 	flight._hl._fn.Keyboard.disposeSoftKeyboard(keyboard);
 #elseif cpp
 	flight._cpp._fn.Keyboard.disposeSoftKeyboard(keyboard);
-#elseif (js && flight_esm)
-	flight._js._fn.Keyboard.disposeSoftKeyboard(keyboard);
 #else
 	#error "flight.Keyboard: no backend for this target."
 #end
@@ -61,8 +66,6 @@ extern inline function getSoftKeyboardHeight(hostSoftKeyboardInfo:HostSoftKeyboa
 	return flight._hl._fn.Keyboard.getSoftKeyboardHeight(hostSoftKeyboardInfo);
 #elseif cpp
 	return flight._cpp._fn.Keyboard.getSoftKeyboardHeight(hostSoftKeyboardInfo);
-#elseif (js && flight_esm)
-	return flight._js._fn.Keyboard.getSoftKeyboardHeight(hostSoftKeyboardInfo);
 #else
 	#error "flight.Keyboard: no backend for this target."
 #end
@@ -78,8 +81,6 @@ extern inline function getSoftKeyboardInfo(out:SoftKeyboardInfo, hostSoftKeyboar
 	flight._hl._fn.Keyboard.getSoftKeyboardInfo(out, hostSoftKeyboardInfo);
 #elseif cpp
 	flight._cpp._fn.Keyboard.getSoftKeyboardInfo(out, hostSoftKeyboardInfo);
-#elseif (js && flight_esm)
-	flight._js._fn.Keyboard.getSoftKeyboardInfo(out, hostSoftKeyboardInfo);
 #else
 	#error "flight.Keyboard: no backend for this target."
 #end
@@ -95,8 +96,6 @@ extern inline function isSoftKeyboardVisible(hostSoftKeyboardInfo:HostSoftKeyboa
 	return flight._hl._fn.Keyboard.isSoftKeyboardVisible(hostSoftKeyboardInfo);
 #elseif cpp
 	return flight._cpp._fn.Keyboard.isSoftKeyboardVisible(hostSoftKeyboardInfo);
-#elseif (js && flight_esm)
-	return flight._js._fn.Keyboard.isSoftKeyboardVisible(hostSoftKeyboardInfo);
 #else
 	#error "flight.Keyboard: no backend for this target."
 #end
@@ -112,8 +111,21 @@ extern inline function freeSoftKeyboard(ptr:SoftKeyboard):Void {
 	flight._hl._fn.Keyboard.freeSoftKeyboard(ptr);
 #elseif cpp
 	flight._cpp._fn.Keyboard.freeSoftKeyboard(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Keyboard.freeSoftKeyboard(ptr);
+#else
+	#error "flight.Keyboard: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
+extern inline function freeSoftKeyboardInfo(ptr:SoftKeyboardInfo):Void {
+	flight._js._fn.Keyboard.freeSoftKeyboardInfo(ptr);
+}
+#else
+extern inline function freeSoftKeyboardInfo(ptr:SoftKeyboardInfo):Void {
+#if hl
+	flight._hl._fn.Keyboard.freeSoftKeyboardInfo(ptr);
+#elseif cpp
+	flight._cpp._fn.Keyboard.freeSoftKeyboardInfo(ptr);
 #else
 	#error "flight.Keyboard: no backend for this target."
 #end

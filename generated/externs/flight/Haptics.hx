@@ -10,8 +10,17 @@ extern inline function cancelDeviceVibration(hostHaptics:HostHapticsCapability):
 	return flight._hl._fn.Haptics.cancelDeviceVibration(hostHaptics);
 #elseif cpp
 	return flight._cpp._fn.Haptics.cancelDeviceVibration(hostHaptics);
-#elseif (js && flight_esm)
-	return flight._js._fn.Haptics.cancelDeviceVibration(hostHaptics);
+#else
+	#error "flight.Haptics: no backend for this target."
+#end
+}
+#end
+#if (hl || cpp)
+extern inline function createHapticsCapabilities():HapticsCapabilities {
+#if hl
+	return flight._hl._fn.Haptics.createHapticsCapabilities();
+#elseif cpp
+	return flight._cpp._fn.Haptics.createHapticsCapabilities();
 #else
 	#error "flight.Haptics: no backend for this target."
 #end
@@ -27,8 +36,6 @@ extern inline function getHapticsCapabilities(out:HapticsCapabilities, hostHapti
 	flight._hl._fn.Haptics.getHapticsCapabilities(out, hostHaptics);
 #elseif cpp
 	flight._cpp._fn.Haptics.getHapticsCapabilities(out, hostHaptics);
-#elseif (js && flight_esm)
-	flight._js._fn.Haptics.getHapticsCapabilities(out, hostHaptics);
 #else
 	#error "flight.Haptics: no backend for this target."
 #end
@@ -44,8 +51,6 @@ extern inline function isHapticsSupported(hostHaptics:HostHapticsCapability):Boo
 	return flight._hl._fn.Haptics.isHapticsSupported(hostHaptics);
 #elseif cpp
 	return flight._cpp._fn.Haptics.isHapticsSupported(hostHaptics);
-#elseif (js && flight_esm)
-	return flight._js._fn.Haptics.isHapticsSupported(hostHaptics);
 #else
 	#error "flight.Haptics: no backend for this target."
 #end
@@ -61,8 +66,6 @@ extern inline function prepareHaptics(hostHaptics:HostHapticsCapability):Void {
 	flight._hl._fn.Haptics.prepareHaptics(hostHaptics);
 #elseif cpp
 	flight._cpp._fn.Haptics.prepareHaptics(hostHaptics);
-#elseif (js && flight_esm)
-	flight._js._fn.Haptics.prepareHaptics(hostHaptics);
 #else
 	#error "flight.Haptics: no backend for this target."
 #end
@@ -78,8 +81,6 @@ extern inline function triggerHapticImpact(hostHaptics:HostHapticsCapability, st
 	return flight._hl._fn.Haptics.triggerHapticImpact(hostHaptics, style, intensity);
 #elseif cpp
 	return flight._cpp._fn.Haptics.triggerHapticImpact(hostHaptics, style, intensity);
-#elseif (js && flight_esm)
-	return flight._js._fn.Haptics.triggerHapticImpact(hostHaptics, style, intensity);
 #else
 	#error "flight.Haptics: no backend for this target."
 #end
@@ -95,8 +96,6 @@ extern inline function triggerHapticNotification(hostHaptics:HostHapticsCapabili
 	return flight._hl._fn.Haptics.triggerHapticNotification(hostHaptics, type);
 #elseif cpp
 	return flight._cpp._fn.Haptics.triggerHapticNotification(hostHaptics, type);
-#elseif (js && flight_esm)
-	return flight._js._fn.Haptics.triggerHapticNotification(hostHaptics, type);
 #else
 	#error "flight.Haptics: no backend for this target."
 #end
@@ -112,8 +111,6 @@ extern inline function triggerHapticSelection(hostHaptics:HostHapticsCapability)
 	return flight._hl._fn.Haptics.triggerHapticSelection(hostHaptics);
 #elseif cpp
 	return flight._cpp._fn.Haptics.triggerHapticSelection(hostHaptics);
-#elseif (js && flight_esm)
-	return flight._js._fn.Haptics.triggerHapticSelection(hostHaptics);
 #else
 	#error "flight.Haptics: no backend for this target."
 #end
@@ -129,8 +126,6 @@ extern inline function vibrateDevice(hostHaptics:HostHapticsCapability, duration
 	return flight._hl._fn.Haptics.vibrateDevice(hostHaptics, durationMs);
 #elseif cpp
 	return flight._cpp._fn.Haptics.vibrateDevice(hostHaptics, durationMs);
-#elseif (js && flight_esm)
-	return flight._js._fn.Haptics.vibrateDevice(hostHaptics, durationMs);
 #else
 	#error "flight.Haptics: no backend for this target."
 #end
@@ -146,8 +141,6 @@ extern inline function vibrateDevicePattern(hostHaptics:HostHapticsCapability, p
 	return flight._hl._fn.Haptics.vibrateDevicePattern(hostHaptics, pattern);
 #elseif cpp
 	return flight._cpp._fn.Haptics.vibrateDevicePattern(hostHaptics, pattern);
-#elseif (js && flight_esm)
-	return flight._js._fn.Haptics.vibrateDevicePattern(hostHaptics, pattern);
 #else
 	#error "flight.Haptics: no backend for this target."
 #end
@@ -163,8 +156,21 @@ extern inline function vibrateDeviceWaveform(hostHaptics:HostHapticsCapability, 
 	return flight._hl._fn.Haptics.vibrateDeviceWaveform(hostHaptics, timings, amplitudes, repeat);
 #elseif cpp
 	return flight._cpp._fn.Haptics.vibrateDeviceWaveform(hostHaptics, timings, amplitudes, repeat);
-#elseif (js && flight_esm)
-	return flight._js._fn.Haptics.vibrateDeviceWaveform(hostHaptics, timings, amplitudes, repeat);
+#else
+	#error "flight.Haptics: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
+extern inline function freeHapticsCapabilities(ptr:HapticsCapabilities):Void {
+	flight._js._fn.Haptics.freeHapticsCapabilities(ptr);
+}
+#else
+extern inline function freeHapticsCapabilities(ptr:HapticsCapabilities):Void {
+#if hl
+	flight._hl._fn.Haptics.freeHapticsCapabilities(ptr);
+#elseif cpp
+	flight._cpp._fn.Haptics.freeHapticsCapabilities(ptr);
 #else
 	#error "flight.Haptics: no backend for this target."
 #end

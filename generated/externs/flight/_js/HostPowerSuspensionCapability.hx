@@ -1,4 +1,6 @@
 package flight._js;
 
-abstract HostPowerSuspensionCapability(Dynamic) {
-}
+typedef HostPowerSuspensionCapability = {
+	var subscribeResume:(listener:(() -> Void)) -> (() -> Void);
+	var subscribeSuspend:(listener:(() -> Void)) -> (() -> Void);
+};

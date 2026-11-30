@@ -32,8 +32,6 @@ extern inline function createChildClock(parent:Dynamic, options:ClockOptions):Dy
 	return flight._hl._fn.Clock.createChildClock(parent, options);
 #elseif cpp
 	return flight._cpp._fn.Clock.createChildClock(parent, options);
-#elseif (js && flight_esm)
-	return flight._js._fn.Clock.createChildClock(parent, options);
 #else
 	#error "flight.Clock: no backend for this target."
 #end
@@ -49,8 +47,6 @@ extern inline function createClock():Dynamic {
 	return flight._hl._fn.Clock.createClock();
 #elseif cpp
 	return flight._cpp._fn.Clock.createClock();
-#elseif (js && flight_esm)
-	return flight._js._fn.Clock.createClock();
 #else
 	#error "flight.Clock: no backend for this target."
 #end
@@ -66,8 +62,6 @@ extern inline function addClockChild(parent:Dynamic, child:Dynamic):Void {
 	flight._hl._fn.Clock.addClockChild(parent, child);
 #elseif cpp
 	flight._cpp._fn.Clock.addClockChild(parent, child);
-#elseif (js && flight_esm)
-	flight._js._fn.Clock.addClockChild(parent, child);
 #else
 	#error "flight.Clock: no backend for this target."
 #end
@@ -83,8 +77,6 @@ extern inline function advanceClock(clock:Dynamic, deltaTime:Float):Void {
 	flight._hl._fn.Clock.advanceClock(clock, deltaTime);
 #elseif cpp
 	flight._cpp._fn.Clock.advanceClock(clock, deltaTime);
-#elseif (js && flight_esm)
-	flight._js._fn.Clock.advanceClock(clock, deltaTime);
 #else
 	#error "flight.Clock: no backend for this target."
 #end
@@ -100,8 +92,6 @@ extern inline function disposeClock(clock:Dynamic):Void {
 	flight._hl._fn.Clock.disposeClock(clock);
 #elseif cpp
 	flight._cpp._fn.Clock.disposeClock(clock);
-#elseif (js && flight_esm)
-	flight._js._fn.Clock.disposeClock(clock);
 #else
 	#error "flight.Clock: no backend for this target."
 #end
@@ -117,8 +107,6 @@ extern inline function getClockEffectiveScale(clock:Clock):Float {
 	return flight._hl._fn.Clock.getClockEffectiveScale(clock);
 #elseif cpp
 	return flight._cpp._fn.Clock.getClockEffectiveScale(clock);
-#elseif (js && flight_esm)
-	return flight._js._fn.Clock.getClockEffectiveScale(clock);
 #else
 	#error "flight.Clock: no backend for this target."
 #end
@@ -134,8 +122,6 @@ extern inline function getClockParent(clock:Clock):Dynamic {
 	return flight._hl._fn.Clock.getClockParent(clock);
 #elseif cpp
 	return flight._cpp._fn.Clock.getClockParent(clock);
-#elseif (js && flight_esm)
-	return flight._js._fn.Clock.getClockParent(clock);
 #else
 	#error "flight.Clock: no backend for this target."
 #end
@@ -151,8 +137,6 @@ extern inline function isClockEffectivelyPaused(clock:Clock):Bool {
 	return flight._hl._fn.Clock.isClockEffectivelyPaused(clock);
 #elseif cpp
 	return flight._cpp._fn.Clock.isClockEffectivelyPaused(clock);
-#elseif (js && flight_esm)
-	return flight._js._fn.Clock.isClockEffectivelyPaused(clock);
 #else
 	#error "flight.Clock: no backend for this target."
 #end
@@ -168,8 +152,6 @@ extern inline function pauseClock(clock:Clock):Void {
 	flight._hl._fn.Clock.pauseClock(clock);
 #elseif cpp
 	flight._cpp._fn.Clock.pauseClock(clock);
-#elseif (js && flight_esm)
-	flight._js._fn.Clock.pauseClock(clock);
 #else
 	#error "flight.Clock: no backend for this target."
 #end
@@ -185,8 +167,6 @@ extern inline function removeClockChild(parent:Dynamic, child:Dynamic):Void {
 	flight._hl._fn.Clock.removeClockChild(parent, child);
 #elseif cpp
 	flight._cpp._fn.Clock.removeClockChild(parent, child);
-#elseif (js && flight_esm)
-	flight._js._fn.Clock.removeClockChild(parent, child);
 #else
 	#error "flight.Clock: no backend for this target."
 #end
@@ -202,8 +182,6 @@ extern inline function resetClock(clock:Clock):Void {
 	flight._hl._fn.Clock.resetClock(clock);
 #elseif cpp
 	flight._cpp._fn.Clock.resetClock(clock);
-#elseif (js && flight_esm)
-	flight._js._fn.Clock.resetClock(clock);
 #else
 	#error "flight.Clock: no backend for this target."
 #end
@@ -219,8 +197,6 @@ extern inline function resumeClock(clock:Clock):Void {
 	flight._hl._fn.Clock.resumeClock(clock);
 #elseif cpp
 	flight._cpp._fn.Clock.resumeClock(clock);
-#elseif (js && flight_esm)
-	flight._js._fn.Clock.resumeClock(clock);
 #else
 	#error "flight.Clock: no backend for this target."
 #end
@@ -236,8 +212,6 @@ extern inline function setClockScale(clock:Clock, scale:Float):Void {
 	flight._hl._fn.Clock.setClockScale(clock, scale);
 #elseif cpp
 	flight._cpp._fn.Clock.setClockScale(clock, scale);
-#elseif (js && flight_esm)
-	flight._js._fn.Clock.setClockScale(clock, scale);
 #else
 	#error "flight.Clock: no backend for this target."
 #end
@@ -253,8 +227,6 @@ extern inline function freeClockRef(ptr:Clock):Void {
 	flight._hl._fn.Clock.freeClockRef(ptr);
 #elseif cpp
 	flight._cpp._fn.Clock.freeClockRef(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Clock.freeClockRef(ptr);
 #else
 	#error "flight.Clock: no backend for this target."
 #end

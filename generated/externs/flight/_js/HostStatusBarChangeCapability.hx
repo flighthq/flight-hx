@@ -1,4 +1,5 @@
 package flight._js;
 
-abstract HostStatusBarChangeCapability(Dynamic) {
-}
+typedef HostStatusBarChangeCapability = {
+	var subscribe:(listener:(() -> Void)) -> (() -> Void);
+};

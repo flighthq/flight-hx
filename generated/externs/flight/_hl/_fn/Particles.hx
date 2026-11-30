@@ -40,6 +40,78 @@ extern class Particles {
 	public static function sampleParticleCurve(lut:hl.Bytes, lutLen:Int, t:Single):Single;
 	@:hlNative("flight", "flight_create_particle_emitter_config")
 	public static function createParticleEmitterConfig(config:flight._hl.ParticleEmitterConfigOptions):flight._hl.ParticleEmitterConfig;
+	@:hlNative("flight", "flight_get_particle_emitter_config_alpha_end")
+	public static function getParticleEmitterConfigAlphaEnd(config:flight._hl.ParticleEmitterConfig):Single;
+	@:hlNative("flight", "flight_get_particle_emitter_config_alpha_start")
+	public static function getParticleEmitterConfigAlphaStart(config:flight._hl.ParticleEmitterConfig):Single;
+	@:hlNative("flight", "flight_get_particle_emitter_config_burst_count")
+	public static function getParticleEmitterConfigBurstCount(config:flight._hl.ParticleEmitterConfig):Single;
+	@:hlNative("flight", "flight_get_particle_emitter_config_burst_interval")
+	public static function getParticleEmitterConfigBurstInterval(config:flight._hl.ParticleEmitterConfig):Single;
+	@:hlNative("flight", "flight_get_particle_emitter_config_direction_x")
+	public static function getParticleEmitterConfigDirectionX(config:flight._hl.ParticleEmitterConfig):Single;
+	@:hlNative("flight", "flight_get_particle_emitter_config_direction_y")
+	public static function getParticleEmitterConfigDirectionY(config:flight._hl.ParticleEmitterConfig):Single;
+	@:hlNative("flight", "flight_get_particle_emitter_config_direction_z")
+	public static function getParticleEmitterConfigDirectionZ(config:flight._hl.ParticleEmitterConfig):Single;
+	@:hlNative("flight", "flight_get_particle_emitter_config_duration")
+	public static function getParticleEmitterConfigDuration(config:flight._hl.ParticleEmitterConfig):Single;
+	@:hlNative("flight", "flight_get_particle_emitter_config_emitter_cone_angle")
+	public static function getParticleEmitterConfigEmitterConeAngle(config:flight._hl.ParticleEmitterConfig):Single;
+	@:hlNative("flight", "flight_get_particle_emitter_config_emitter_depth")
+	public static function getParticleEmitterConfigEmitterDepth(config:flight._hl.ParticleEmitterConfig):Single;
+	@:hlNative("flight", "flight_get_particle_emitter_config_emitter_height")
+	public static function getParticleEmitterConfigEmitterHeight(config:flight._hl.ParticleEmitterConfig):Single;
+	@:hlNative("flight", "flight_get_particle_emitter_config_emitter_radius")
+	public static function getParticleEmitterConfigEmitterRadius(config:flight._hl.ParticleEmitterConfig):Single;
+	@:hlNative("flight", "flight_get_particle_emitter_config_emitter_shape")
+	public static function getParticleEmitterConfigEmitterShape(config:flight._hl.ParticleEmitterConfig):Int;
+	@:hlNative("flight", "flight_get_particle_emitter_config_emitter_width")
+	public static function getParticleEmitterConfigEmitterWidth(config:flight._hl.ParticleEmitterConfig):Single;
+	@:hlNative("flight", "flight_get_particle_emitter_config_frame_count")
+	public static function getParticleEmitterConfigFrameCount(config:flight._hl.ParticleEmitterConfig):Single;
+	@:hlNative("flight", "flight_get_particle_emitter_config_frame_rate")
+	public static function getParticleEmitterConfigFrameRate(config:flight._hl.ParticleEmitterConfig):Single;
+	@:hlNative("flight", "flight_get_particle_emitter_config_gravity_x")
+	public static function getParticleEmitterConfigGravityX(config:flight._hl.ParticleEmitterConfig):Single;
+	@:hlNative("flight", "flight_get_particle_emitter_config_gravity_y")
+	public static function getParticleEmitterConfigGravityY(config:flight._hl.ParticleEmitterConfig):Single;
+	@:hlNative("flight", "flight_get_particle_emitter_config_gravity_z")
+	public static function getParticleEmitterConfigGravityZ(config:flight._hl.ParticleEmitterConfig):Single;
+	@:hlNative("flight", "flight_get_particle_emitter_config_lifetime_max")
+	public static function getParticleEmitterConfigLifetimeMax(config:flight._hl.ParticleEmitterConfig):Single;
+	@:hlNative("flight", "flight_get_particle_emitter_config_lifetime_min")
+	public static function getParticleEmitterConfigLifetimeMin(config:flight._hl.ParticleEmitterConfig):Single;
+	@:hlNative("flight", "flight_get_particle_emitter_config_loop")
+	public static function getParticleEmitterConfigLoop(config:flight._hl.ParticleEmitterConfig):Bool;
+	@:hlNative("flight", "flight_get_particle_emitter_config_max_particles")
+	public static function getParticleEmitterConfigMaxParticles(config:flight._hl.ParticleEmitterConfig):Single;
+	@:hlNative("flight", "flight_get_particle_emitter_config_region_id_max")
+	public static function getParticleEmitterConfigRegionIdMax(config:flight._hl.ParticleEmitterConfig):Single;
+	@:hlNative("flight", "flight_get_particle_emitter_config_region_id_min")
+	public static function getParticleEmitterConfigRegionIdMin(config:flight._hl.ParticleEmitterConfig):Single;
+	@:hlNative("flight", "flight_get_particle_emitter_config_rotation_speed_max")
+	public static function getParticleEmitterConfigRotationSpeedMax(config:flight._hl.ParticleEmitterConfig):Single;
+	@:hlNative("flight", "flight_get_particle_emitter_config_rotation_speed_min")
+	public static function getParticleEmitterConfigRotationSpeedMin(config:flight._hl.ParticleEmitterConfig):Single;
+	@:hlNative("flight", "flight_get_particle_emitter_config_scale_end")
+	public static function getParticleEmitterConfigScaleEnd(config:flight._hl.ParticleEmitterConfig):Single;
+	@:hlNative("flight", "flight_get_particle_emitter_config_scale_max")
+	public static function getParticleEmitterConfigScaleMax(config:flight._hl.ParticleEmitterConfig):Single;
+	@:hlNative("flight", "flight_get_particle_emitter_config_scale_min")
+	public static function getParticleEmitterConfigScaleMin(config:flight._hl.ParticleEmitterConfig):Single;
+	@:hlNative("flight", "flight_get_particle_emitter_config_spawn_rate")
+	public static function getParticleEmitterConfigSpawnRate(config:flight._hl.ParticleEmitterConfig):Single;
+	@:hlNative("flight", "flight_get_particle_emitter_config_speed_max")
+	public static function getParticleEmitterConfigSpeedMax(config:flight._hl.ParticleEmitterConfig):Single;
+	@:hlNative("flight", "flight_get_particle_emitter_config_speed_min")
+	public static function getParticleEmitterConfigSpeedMin(config:flight._hl.ParticleEmitterConfig):Single;
+	@:hlNative("flight", "flight_get_particle_emitter_config_spread")
+	public static function getParticleEmitterConfigSpread(config:flight._hl.ParticleEmitterConfig):Single;
+	@:hlNative("flight", "flight_get_particle_emitter_config_velocity_inheritance")
+	public static function getParticleEmitterConfigVelocityInheritance(config:flight._hl.ParticleEmitterConfig):Single;
+	@:hlNative("flight", "flight_get_particle_emitter_config_world_space")
+	public static function getParticleEmitterConfigWorldSpace(config:flight._hl.ParticleEmitterConfig):Bool;
 	@:hlNative("flight", "flight_enable_particle_emitter_signals")
 	public static function enableParticleEmitterSignals(state:flight._hl.ParticleEmitterState):flight._hl.ParticleEmitterSignals;
 	@:hlNative("flight", "flight_get_particle_emitter_signals")

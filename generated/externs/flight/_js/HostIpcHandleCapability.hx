@@ -1,4 +1,5 @@
 package flight._js;
 
-abstract HostIpcHandleCapability(Dynamic) {
-}
+typedef HostIpcHandleCapability = {
+	var handle:(channel:String, handler:Dynamic) -> (() -> Void);
+};

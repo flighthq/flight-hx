@@ -40,4 +40,7 @@ abstract Environment(cpp.Star<cpp.Void>) {
 	extern inline public function free():Void {
 		flight._cpp._fn.Lighting.freeEnvironment(cast this);
 	}
+	extern inline public function bakeWgpuIbl(state:flight._cpp.WgpuRenderState):Void {
+		flight._cpp._fn.Scene3dWgpu.bakeWgpuEnvironmentIbl(state, cast this);
+	}
 }

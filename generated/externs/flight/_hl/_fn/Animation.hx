@@ -99,6 +99,16 @@ extern class Animation {
 	public static function trimAnimationTrack(track:flight._hl.AnimationTrack, startTime:Float, endTime:Float):flight._hl.AnimationTrack;
 	@:hlNative("flight", "flight_validate_animation_track")
 	public static function validateAnimationTrack(out:hl.Bytes, track:flight._hl.AnimationTrack):Bool;
+	@:hlNative("flight", "flight_animation_interpolation_cubic")
+	public static function animationInterpolationCubic():Int;
+	@:hlNative("flight", "flight_animation_interpolation_linear")
+	public static function animationInterpolationLinear():Int;
+	@:hlNative("flight", "flight_animation_interpolation_step")
+	public static function animationInterpolationStep():Int;
+	@:hlNative("flight", "flight_animation_loop_mode_ping_pong")
+	public static function animationLoopModePingPong():Int;
+	@:hlNative("flight", "flight_animation_loop_mode_repeat")
+	public static function animationLoopModeRepeat():Int;
 	@:hlNative("flight", "flight_free_animation_sample_accumulator")
 	public static function freeAnimationSampleAccumulator(ptr:flight._hl.AnimationSampleAccumulator):Void;
 	@:hlNative("flight", "flight_free_animation_blend_tree")
@@ -107,8 +117,6 @@ extern class Animation {
 	public static function freeAnimationBlendTreeInput(ptr:flight._hl.AnimationBlendTreeInput):Void;
 	@:hlNative("flight", "flight_free_animation_channel")
 	public static function freeAnimationChannel(ptr:flight._hl.AnimationChannel):Void;
-	@:hlNative("flight", "flight_free_animation_clip")
-	public static function freeAnimationClip(ptr:flight._hl.AnimationClip):Void;
 	@:hlNative("flight", "flight_free_animation_clip_event")
 	public static function freeAnimationClipEvent(ptr:flight._hl.AnimationClipEvent):Void;
 	@:hlNative("flight", "flight_free_animation_crossfade")

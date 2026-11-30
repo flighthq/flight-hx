@@ -1,4 +1,5 @@
 package flight._js;
 
-abstract HostAudioCodecCapability(Dynamic) {
-}
+typedef HostAudioCodecCapability = {
+	var canPlayType:(mimeType:String) -> Bool;
+};

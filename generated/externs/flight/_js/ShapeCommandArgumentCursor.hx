@@ -1,0 +1,6 @@
+package flight._js;
+
+typedef ShapeCommandArgumentCursor = {
+	var getArgument:(relativeIndex:Float) -> Null<haxe.extern.EitherType<String, haxe.extern.EitherType<Float, haxe.extern.EitherType<flight._js.Texture2D, haxe.extern.EitherType<{ var colorSpace:flight._js.TextureColorSpace; final dimension:String; var flipX:Bool; var flipY:Bool; var sampler:flight._js.Sampler; var sources:haxe.ds.ReadOnlyArray<Null<flight._js.TextureSource>>; var uvOffset:flight._js.Vector2; var uvRotation:Float; var uvScale:flight._js.Vector2; var version:Float; }, haxe.extern.EitherType<{ var colorSpace:flight._js.TextureColorSpace; final dimension:String; var flipX:Bool; var flipY:Bool; var sampler:flight._js.Sampler; var source:Null<flight._js.VoxelGrid>; var uvOffset:flight._js.Vector2; var uvRotation:Float; var uvScale:flight._js.Vector2; var version:Float; }, haxe.extern.EitherType<{ var colorSpace:flight._js.TextureColorSpace; final dimension:String; var flipX:Bool; var flipY:Bool; var sampler:flight._js.Sampler; var sources:flight._js.TextureSourceCubeFaces; var uvOffset:flight._js.Vector2; var uvRotation:Float; var uvScale:flight._js.Vector2; var version:Float; }, haxe.extern.EitherType<flight._js.Matrix, haxe.extern.EitherType<haxe.ds.ReadOnlyArray<Float>, Bool>>>>>>>>>;
+	final length:Float;
+};

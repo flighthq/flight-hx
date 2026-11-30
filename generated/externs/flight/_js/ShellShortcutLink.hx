@@ -1,7 +1,11 @@
 package flight._js;
 
-abstract ShellShortcutLink(Dynamic) {
-	public var target(get, set):String;
-	inline function get_target():String return untyped this.target;
-	inline function set_target(value:String):String return untyped this.target = value;
-}
+typedef ShellShortcutLink = {
+	@:optional var appUserModelId:String;
+	@:optional var args:String;
+	@:optional var description:String;
+	@:optional var icon:String;
+	@:optional var iconIndex:Float;
+	var target:String;
+	@:optional var workingDirectory:String;
+};

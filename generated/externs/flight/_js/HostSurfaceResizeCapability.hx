@@ -1,4 +1,5 @@
 package flight._js;
 
-abstract HostSurfaceResizeCapability(Dynamic) {
-}
+typedef HostSurfaceResizeCapability = {
+	var resize:(surface:flight._js.Surface, width:Float, height:Float) -> Void;
+};

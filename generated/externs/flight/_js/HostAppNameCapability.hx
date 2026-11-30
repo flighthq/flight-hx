@@ -1,4 +1,5 @@
 package flight._js;
 
-abstract HostAppNameCapability(Dynamic) {
-}
+typedef HostAppNameCapability = {
+	var getName:() -> String;
+};

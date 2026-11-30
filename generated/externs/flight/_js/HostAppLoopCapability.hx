@@ -1,4 +1,7 @@
 package flight._js;
 
-abstract HostAppLoopCapability(Dynamic) {
-}
+typedef HostAppLoopCapability = {
+	var cancelFrame:(handle:Dynamic) -> Void;
+	var now:() -> Float;
+	var requestFrame:(callback_:((time:Float) -> Void)) -> Dynamic;
+};

@@ -1,0 +1,10 @@
+package flight._js;
+
+typedef WgpuTexture = {
+	var createView:(?descriptor:flight._js.WgpuTextureViewDescriptor) -> Dynamic;
+	var destroy:() -> Void;
+	final dimension:flight._js.WgpuTextureDimension;
+	final format:flight._js.WgpuTextureFormat;
+	final height:Float;
+	final width:Float;
+};

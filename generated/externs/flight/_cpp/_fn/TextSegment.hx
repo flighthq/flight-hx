@@ -25,6 +25,10 @@ extern class TextSegment {
 	public static function getWordRangeAt(textSegmenter:flight._cpp.HostTextSegmenterCapability, text:cpp.ConstCharStar, index:Int, locale:cpp.ConstCharStar):flight._cpp.TextSegmentRange;
 	@:native("flight_explain_text_segmenter_backend")
 	public static function explainTextSegmenterBackend(textSegmenter:flight._cpp.HostTextSegmenterCapability):flight._cpp.TextSegmenterExplanation;
+	@:native("flight_text_segment_granularity")
+	public static function textSegmentGranularity(label:cpp.ConstCharStar):haxe.Int64;
+	@:native("flight_text_segmenter_kind")
+	public static function textSegmenterKind(label:cpp.ConstCharStar):haxe.Int64;
 	@:native("flight_free_text_segment_range")
 	public static function freeTextSegmentRange(ptr:flight._cpp.TextSegmentRange):Void;
 	@:native("flight_free_text_segmenter_explanation")

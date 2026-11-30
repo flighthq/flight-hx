@@ -1,7 +1,10 @@
 package flight._js;
 
-abstract PromptDialogOptions(Dynamic) {
-	public var message(get, set):String;
-	inline function get_message():String return untyped this.message;
-	inline function set_message(value:String):String return untyped this.message = value;
-}
+typedef PromptDialogOptions = {
+	@:optional var defaultValue:String;
+	var message:String;
+	@:optional var parentWindow:flight._js.AppWindow;
+	@:optional var placeholder:String;
+	@:optional var signal:js.html.AbortSignal;
+	@:optional var title:String;
+};

@@ -10,8 +10,6 @@ extern inline function isShellUrlAllowed(url:String, policy:ShellExternalUrlPoli
 	return flight._hl._fn.Shell.isShellUrlAllowed(cast url, policy);
 #elseif cpp
 	return flight._cpp._fn.Shell.isShellUrlAllowed(cast url, policy);
-#elseif (js && flight_esm)
-	return flight._js._fn.Shell.isShellUrlAllowed(url, policy);
 #else
 	#error "flight.Shell: no backend for this target."
 #end
@@ -27,8 +25,6 @@ extern inline function shellBeep(hostShellBeep:HostShellBeepCapability):Void {
 	flight._hl._fn.Shell.shellBeep(hostShellBeep);
 #elseif cpp
 	flight._cpp._fn.Shell.shellBeep(hostShellBeep);
-#elseif (js && flight_esm)
-	flight._js._fn.Shell.shellBeep(hostShellBeep);
 #else
 	#error "flight.Shell: no backend for this target."
 #end
@@ -44,8 +40,6 @@ extern inline function spawnShellProcess(hostShellProcess:HostShellProcessCapabi
 	return flight._hl._fn.Shell.spawnShellProcess(hostShellProcess, cast command, args, argsLen, options);
 #elseif cpp
 	return flight._cpp._fn.Shell.spawnShellProcess(hostShellProcess, cast command, args, argsLen, options);
-#elseif (js && flight_esm)
-	return flight._js._fn.Shell.spawnShellProcess(hostShellProcess, command, args, argsLen, options);
 #else
 	#error "flight.Shell: no backend for this target."
 #end
@@ -61,8 +55,6 @@ extern inline function freeShellProcess(ptr:ShellProcess):Void {
 	flight._hl._fn.Shell.freeShellProcess(ptr);
 #elseif cpp
 	flight._cpp._fn.Shell.freeShellProcess(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Shell.freeShellProcess(ptr);
 #else
 	#error "flight.Shell: no backend for this target."
 #end

@@ -3,6 +3,8 @@ package flight._hl._fn;
 extern class BitmapFont {
 	@:hlNative("flight", "flight_create_bitmap_font")
 	public static function createBitmapFont(guardState:flight._hl.BitmapFontGuardStateRef, data:flight._hl.BitmapFontData):hl.Bytes;
+	@:hlNative("flight", "flight_get_bitmap_font_encoding")
+	public static function getBitmapFontEncoding(font:hl.Bytes):Int;
 	@:hlNative("flight", "flight_get_bitmap_font_glyph")
 	public static function getBitmapFontGlyph(font:hl.Bytes, codepoint:Int):hl.Bytes;
 	@:hlNative("flight", "flight_get_bitmap_font_kerning")

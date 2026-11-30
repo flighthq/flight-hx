@@ -1,4 +1,5 @@
 package flight._js;
 
-abstract HostWindowFullscreenCapability(Dynamic) {
-}
+typedef HostWindowFullscreenCapability = {
+	var setFullscreen:(win:flight._js.AppWindow, fullscreen:Bool) -> Void;
+};

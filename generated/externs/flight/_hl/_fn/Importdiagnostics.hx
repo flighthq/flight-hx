@@ -1,6 +1,6 @@
 package flight._hl._fn;
 
 extern class Importdiagnostics {
-	@:hlNative("flight", "flight_format_import_diagnostic")
-	public static function formatImportDiagnostic(diagnostic:flight._hl.ImportDiagnostic):hl.Bytes;
+	@:hlNative("flight", "flight_import_diagnostic_severity")
+	public static function importDiagnosticSeverity(label:hl.Bytes):Int;
 }

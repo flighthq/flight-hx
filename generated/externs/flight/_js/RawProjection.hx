@@ -1,4 +1,6 @@
 package flight._js;
 
-abstract RawProjection(Dynamic) {
-}
+typedef RawProjection = {
+	var kind:String;
+	var matrix:flight._js.Matrix4;
+};

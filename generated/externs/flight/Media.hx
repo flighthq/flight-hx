@@ -10,8 +10,6 @@ extern inline function clearAudioChannelLoopRegion(channel:Dynamic):Void {
 	flight._hl._fn.Media.clearAudioChannelLoopRegion(channel);
 #elseif cpp
 	flight._cpp._fn.Media.clearAudioChannelLoopRegion(channel);
-#elseif (js && flight_esm)
-	flight._js._fn.Media.clearAudioChannelLoopRegion(channel);
 #else
 	#error "flight.Media: no backend for this target."
 #end
@@ -27,8 +25,6 @@ extern inline function destroyAudioChannel(channel:Dynamic):Void {
 	flight._hl._fn.Media.destroyAudioChannel(channel);
 #elseif cpp
 	flight._cpp._fn.Media.destroyAudioChannel(channel);
-#elseif (js && flight_esm)
-	flight._js._fn.Media.destroyAudioChannel(channel);
 #else
 	#error "flight.Media: no backend for this target."
 #end
@@ -44,8 +40,6 @@ extern inline function fadeAudioChannelGain(hostAudioDevice:HostAudioDeviceCapab
 	flight._hl._fn.Media.fadeAudioChannelGain(hostAudioDevice, channel, targetGain, durationMs);
 #elseif cpp
 	flight._cpp._fn.Media.fadeAudioChannelGain(hostAudioDevice, channel, targetGain, durationMs);
-#elseif (js && flight_esm)
-	flight._js._fn.Media.fadeAudioChannelGain(hostAudioDevice, channel, targetGain, durationMs);
 #else
 	#error "flight.Media: no backend for this target."
 #end
@@ -61,8 +55,6 @@ extern inline function getAudioChannelCurrentTime(channel:Dynamic):Float {
 	return flight._hl._fn.Media.getAudioChannelCurrentTime(channel);
 #elseif cpp
 	return flight._cpp._fn.Media.getAudioChannelCurrentTime(channel);
-#elseif (js && flight_esm)
-	return flight._js._fn.Media.getAudioChannelCurrentTime(channel);
 #else
 	#error "flight.Media: no backend for this target."
 #end
@@ -78,8 +70,6 @@ extern inline function getAudioChannelDuration(channel:Dynamic):Float {
 	return flight._hl._fn.Media.getAudioChannelDuration(channel);
 #elseif cpp
 	return flight._cpp._fn.Media.getAudioChannelDuration(channel);
-#elseif (js && flight_esm)
-	return flight._js._fn.Media.getAudioChannelDuration(channel);
 #else
 	#error "flight.Media: no backend for this target."
 #end
@@ -95,8 +85,6 @@ extern inline function getAudioChannelSourceHandle(channel:Dynamic):AudioSourceH
 	return flight._hl._fn.Media.getAudioChannelSourceHandle(channel);
 #elseif cpp
 	return flight._cpp._fn.Media.getAudioChannelSourceHandle(channel);
-#elseif (js && flight_esm)
-	return flight._js._fn.Media.getAudioChannelSourceHandle(channel);
 #else
 	#error "flight.Media: no backend for this target."
 #end
@@ -112,8 +100,6 @@ extern inline function hasAudioChannelFade(hostAudioDevice:HostAudioDeviceCapabi
 	return flight._hl._fn.Media.hasAudioChannelFade(hostAudioDevice);
 #elseif cpp
 	return flight._cpp._fn.Media.hasAudioChannelFade(hostAudioDevice);
-#elseif (js && flight_esm)
-	return flight._js._fn.Media.hasAudioChannelFade(hostAudioDevice);
 #else
 	#error "flight.Media: no backend for this target."
 #end
@@ -129,8 +115,6 @@ extern inline function isAudioChannelMuted(channel:Dynamic):Bool {
 	return flight._hl._fn.Media.isAudioChannelMuted(channel);
 #elseif cpp
 	return flight._cpp._fn.Media.isAudioChannelMuted(channel);
-#elseif (js && flight_esm)
-	return flight._js._fn.Media.isAudioChannelMuted(channel);
 #else
 	#error "flight.Media: no backend for this target."
 #end
@@ -146,8 +130,6 @@ extern inline function isAudioChannelPlaying(channel:Dynamic):Bool {
 	return flight._hl._fn.Media.isAudioChannelPlaying(channel);
 #elseif cpp
 	return flight._cpp._fn.Media.isAudioChannelPlaying(channel);
-#elseif (js && flight_esm)
-	return flight._js._fn.Media.isAudioChannelPlaying(channel);
 #else
 	#error "flight.Media: no backend for this target."
 #end
@@ -163,8 +145,6 @@ extern inline function pauseAudioChannel(channel:Dynamic):Void {
 	flight._hl._fn.Media.pauseAudioChannel(channel);
 #elseif cpp
 	flight._cpp._fn.Media.pauseAudioChannel(channel);
-#elseif (js && flight_esm)
-	flight._js._fn.Media.pauseAudioChannel(channel);
 #else
 	#error "flight.Media: no backend for this target."
 #end
@@ -180,8 +160,6 @@ extern inline function playAudioResource(backend:HostAudioDeviceCapability, devi
 	return flight._hl._fn.Media.playAudioResource(backend, device, source, options);
 #elseif cpp
 	return flight._cpp._fn.Media.playAudioResource(backend, device, source, options);
-#elseif (js && flight_esm)
-	return flight._js._fn.Media.playAudioResource(backend, device, source, options);
 #else
 	#error "flight.Media: no backend for this target."
 #end
@@ -197,8 +175,6 @@ extern inline function resumeAudioChannel(channel:Dynamic):Void {
 	flight._hl._fn.Media.resumeAudioChannel(channel);
 #elseif cpp
 	flight._cpp._fn.Media.resumeAudioChannel(channel);
-#elseif (js && flight_esm)
-	flight._js._fn.Media.resumeAudioChannel(channel);
 #else
 	#error "flight.Media: no backend for this target."
 #end
@@ -214,8 +190,6 @@ extern inline function setAudioChannelCurrentTime(channel:Dynamic, value:Float):
 	return flight._hl._fn.Media.setAudioChannelCurrentTime(channel, value);
 #elseif cpp
 	return flight._cpp._fn.Media.setAudioChannelCurrentTime(channel, value);
-#elseif (js && flight_esm)
-	return flight._js._fn.Media.setAudioChannelCurrentTime(channel, value);
 #else
 	#error "flight.Media: no backend for this target."
 #end
@@ -231,8 +205,6 @@ extern inline function setAudioChannelGain(channel:Dynamic, value:Float):Float {
 	return flight._hl._fn.Media.setAudioChannelGain(channel, value);
 #elseif cpp
 	return flight._cpp._fn.Media.setAudioChannelGain(channel, value);
-#elseif (js && flight_esm)
-	return flight._js._fn.Media.setAudioChannelGain(channel, value);
 #else
 	#error "flight.Media: no backend for this target."
 #end
@@ -248,8 +220,6 @@ extern inline function setAudioChannelLoopRegion(channel:Dynamic, startMs:Float,
 	return flight._hl._fn.Media.setAudioChannelLoopRegion(channel, startMs, endMs);
 #elseif cpp
 	return flight._cpp._fn.Media.setAudioChannelLoopRegion(channel, startMs, endMs);
-#elseif (js && flight_esm)
-	return flight._js._fn.Media.setAudioChannelLoopRegion(channel, startMs, endMs);
 #else
 	#error "flight.Media: no backend for this target."
 #end
@@ -265,8 +235,6 @@ extern inline function setAudioChannelMuted(channel:Dynamic, value:Bool):Bool {
 	return flight._hl._fn.Media.setAudioChannelMuted(channel, value);
 #elseif cpp
 	return flight._cpp._fn.Media.setAudioChannelMuted(channel, value);
-#elseif (js && flight_esm)
-	return flight._js._fn.Media.setAudioChannelMuted(channel, value);
 #else
 	#error "flight.Media: no backend for this target."
 #end
@@ -282,8 +250,6 @@ extern inline function setAudioChannelPan(channel:Dynamic, value:Float):Float {
 	return flight._hl._fn.Media.setAudioChannelPan(channel, value);
 #elseif cpp
 	return flight._cpp._fn.Media.setAudioChannelPan(channel, value);
-#elseif (js && flight_esm)
-	return flight._js._fn.Media.setAudioChannelPan(channel, value);
 #else
 	#error "flight.Media: no backend for this target."
 #end
@@ -299,8 +265,6 @@ extern inline function setAudioChannelPlaybackRate(channel:Dynamic, value:Float)
 	return flight._hl._fn.Media.setAudioChannelPlaybackRate(channel, value);
 #elseif cpp
 	return flight._cpp._fn.Media.setAudioChannelPlaybackRate(channel, value);
-#elseif (js && flight_esm)
-	return flight._js._fn.Media.setAudioChannelPlaybackRate(channel, value);
 #else
 	#error "flight.Media: no backend for this target."
 #end
@@ -316,8 +280,6 @@ extern inline function stopAudioChannel(channel:Dynamic):Void {
 	flight._hl._fn.Media.stopAudioChannel(channel);
 #elseif cpp
 	flight._cpp._fn.Media.stopAudioChannel(channel);
-#elseif (js && flight_esm)
-	flight._js._fn.Media.stopAudioChannel(channel);
 #else
 	#error "flight.Media: no backend for this target."
 #end
@@ -333,8 +295,6 @@ extern inline function createAudioBus():Dynamic {
 	return flight._hl._fn.Media.createAudioBus();
 #elseif cpp
 	return flight._cpp._fn.Media.createAudioBus();
-#elseif (js && flight_esm)
-	return flight._js._fn.Media.createAudioBus();
 #else
 	#error "flight.Media: no backend for this target."
 #end
@@ -350,8 +310,6 @@ extern inline function createAudioMixer(hostAudioMixer:HostAudioMixerCapability,
 	return flight._hl._fn.Media.createAudioMixer(hostAudioMixer, device, options);
 #elseif cpp
 	return flight._cpp._fn.Media.createAudioMixer(hostAudioMixer, device, options);
-#elseif (js && flight_esm)
-	return flight._js._fn.Media.createAudioMixer(hostAudioMixer, device, options);
 #else
 	#error "flight.Media: no backend for this target."
 #end
@@ -367,8 +325,6 @@ extern inline function addAudioBusToMixer(hostAudioMixer:HostAudioMixerCapabilit
 	flight._hl._fn.Media.addAudioBusToMixer(hostAudioMixer, mixer, bus);
 #elseif cpp
 	flight._cpp._fn.Media.addAudioBusToMixer(hostAudioMixer, mixer, bus);
-#elseif (js && flight_esm)
-	flight._js._fn.Media.addAudioBusToMixer(hostAudioMixer, mixer, bus);
 #else
 	#error "flight.Media: no backend for this target."
 #end
@@ -384,8 +340,6 @@ extern inline function destroyAudioMixer(hostAudioMixer:HostAudioMixerCapability
 	flight._hl._fn.Media.destroyAudioMixer(hostAudioMixer, mixer);
 #elseif cpp
 	flight._cpp._fn.Media.destroyAudioMixer(hostAudioMixer, mixer);
-#elseif (js && flight_esm)
-	flight._js._fn.Media.destroyAudioMixer(hostAudioMixer, mixer);
 #else
 	#error "flight.Media: no backend for this target."
 #end
@@ -401,8 +355,6 @@ extern inline function fadeAudioBusGain(hostAudioMixer:HostAudioMixerCapability,
 	flight._hl._fn.Media.fadeAudioBusGain(hostAudioMixer, mixer, bus, targetGain, durationMs);
 #elseif cpp
 	flight._cpp._fn.Media.fadeAudioBusGain(hostAudioMixer, mixer, bus, targetGain, durationMs);
-#elseif (js && flight_esm)
-	flight._js._fn.Media.fadeAudioBusGain(hostAudioMixer, mixer, bus, targetGain, durationMs);
 #else
 	#error "flight.Media: no backend for this target."
 #end
@@ -418,8 +370,6 @@ extern inline function pauseAllAudioMixerChannels(mixer:Dynamic):Void {
 	flight._hl._fn.Media.pauseAllAudioMixerChannels(mixer);
 #elseif cpp
 	flight._cpp._fn.Media.pauseAllAudioMixerChannels(mixer);
-#elseif (js && flight_esm)
-	flight._js._fn.Media.pauseAllAudioMixerChannels(mixer);
 #else
 	#error "flight.Media: no backend for this target."
 #end
@@ -435,8 +385,6 @@ extern inline function resumeAllAudioMixerChannels(mixer:Dynamic):Void {
 	flight._hl._fn.Media.resumeAllAudioMixerChannels(mixer);
 #elseif cpp
 	flight._cpp._fn.Media.resumeAllAudioMixerChannels(mixer);
-#elseif (js && flight_esm)
-	flight._js._fn.Media.resumeAllAudioMixerChannels(mixer);
 #else
 	#error "flight.Media: no backend for this target."
 #end
@@ -452,8 +400,6 @@ extern inline function routeAudioChannelToMixerBus(hostAudioMixer:HostAudioMixer
 	flight._hl._fn.Media.routeAudioChannelToMixerBus(hostAudioMixer, mixer, channel, bus);
 #elseif cpp
 	flight._cpp._fn.Media.routeAudioChannelToMixerBus(hostAudioMixer, mixer, channel, bus);
-#elseif (js && flight_esm)
-	flight._js._fn.Media.routeAudioChannelToMixerBus(hostAudioMixer, mixer, channel, bus);
 #else
 	#error "flight.Media: no backend for this target."
 #end
@@ -469,8 +415,6 @@ extern inline function setAudioBusGain(hostAudioMixer:HostAudioMixerCapability, 
 	return flight._hl._fn.Media.setAudioBusGain(hostAudioMixer, guardState, bus, value);
 #elseif cpp
 	return flight._cpp._fn.Media.setAudioBusGain(hostAudioMixer, guardState, bus, value);
-#elseif (js && flight_esm)
-	return flight._js._fn.Media.setAudioBusGain(hostAudioMixer, guardState, bus, value);
 #else
 	#error "flight.Media: no backend for this target."
 #end
@@ -486,8 +430,6 @@ extern inline function setAudioBusMuted(hostAudioMixer:HostAudioMixerCapability,
 	return flight._hl._fn.Media.setAudioBusMuted(hostAudioMixer, guardState, bus, muted);
 #elseif cpp
 	return flight._cpp._fn.Media.setAudioBusMuted(hostAudioMixer, guardState, bus, muted);
-#elseif (js && flight_esm)
-	return flight._js._fn.Media.setAudioBusMuted(hostAudioMixer, guardState, bus, muted);
 #else
 	#error "flight.Media: no backend for this target."
 #end
@@ -503,8 +445,6 @@ extern inline function setAudioBusPan(hostAudioMixer:HostAudioMixerCapability, g
 	return flight._hl._fn.Media.setAudioBusPan(hostAudioMixer, guardState, bus, value);
 #elseif cpp
 	return flight._cpp._fn.Media.setAudioBusPan(hostAudioMixer, guardState, bus, value);
-#elseif (js && flight_esm)
-	return flight._js._fn.Media.setAudioBusPan(hostAudioMixer, guardState, bus, value);
 #else
 	#error "flight.Media: no backend for this target."
 #end
@@ -520,8 +460,6 @@ extern inline function setAudioMixerMasterGain(hostAudioMixer:HostAudioMixerCapa
 	return flight._hl._fn.Media.setAudioMixerMasterGain(hostAudioMixer, mixer, value);
 #elseif cpp
 	return flight._cpp._fn.Media.setAudioMixerMasterGain(hostAudioMixer, mixer, value);
-#elseif (js && flight_esm)
-	return flight._js._fn.Media.setAudioMixerMasterGain(hostAudioMixer, mixer, value);
 #else
 	#error "flight.Media: no backend for this target."
 #end
@@ -537,8 +475,6 @@ extern inline function setAudioMixerMasterMuted(hostAudioMixer:HostAudioMixerCap
 	return flight._hl._fn.Media.setAudioMixerMasterMuted(hostAudioMixer, mixer, muted);
 #elseif cpp
 	return flight._cpp._fn.Media.setAudioMixerMasterMuted(hostAudioMixer, mixer, muted);
-#elseif (js && flight_esm)
-	return flight._js._fn.Media.setAudioMixerMasterMuted(hostAudioMixer, mixer, muted);
 #else
 	#error "flight.Media: no backend for this target."
 #end
@@ -554,8 +490,6 @@ extern inline function stopAllAudioMixerChannels(mixer:Dynamic):Void {
 	flight._hl._fn.Media.stopAllAudioMixerChannels(mixer);
 #elseif cpp
 	flight._cpp._fn.Media.stopAllAudioMixerChannels(mixer);
-#elseif (js && flight_esm)
-	flight._js._fn.Media.stopAllAudioMixerChannels(mixer);
 #else
 	#error "flight.Media: no backend for this target."
 #end
@@ -571,8 +505,6 @@ extern inline function unrouteAudioChannelFromMixerBus(hostAudioMixer:HostAudioM
 	flight._hl._fn.Media.unrouteAudioChannelFromMixerBus(hostAudioMixer, mixer, channel);
 #elseif cpp
 	flight._cpp._fn.Media.unrouteAudioChannelFromMixerBus(hostAudioMixer, mixer, channel);
-#elseif (js && flight_esm)
-	flight._js._fn.Media.unrouteAudioChannelFromMixerBus(hostAudioMixer, mixer, channel);
 #else
 	#error "flight.Media: no backend for this target."
 #end
@@ -588,8 +520,6 @@ extern inline function disableAudioMixerGuards(guardState:AudioMixerGuardStateRe
 	flight._hl._fn.Media.disableAudioMixerGuards(guardState);
 #elseif cpp
 	flight._cpp._fn.Media.disableAudioMixerGuards(guardState);
-#elseif (js && flight_esm)
-	flight._js._fn.Media.disableAudioMixerGuards(guardState);
 #else
 	#error "flight.Media: no backend for this target."
 #end
@@ -610,8 +540,6 @@ extern inline function enableAudioChannelSignals(channel:Dynamic):Dynamic {
 	return flight._hl._fn.Media.enableAudioChannelSignals(channel);
 #elseif cpp
 	return flight._cpp._fn.Media.enableAudioChannelSignals(channel);
-#elseif (js && flight_esm)
-	return flight._js._fn.Media.enableAudioChannelSignals(channel);
 #else
 	#error "flight.Media: no backend for this target."
 #end
@@ -627,8 +555,6 @@ extern inline function enableVideoChannelSignals(channel:Dynamic):Dynamic {
 	return flight._hl._fn.Media.enableVideoChannelSignals(channel);
 #elseif cpp
 	return flight._cpp._fn.Media.enableVideoChannelSignals(channel);
-#elseif (js && flight_esm)
-	return flight._js._fn.Media.enableVideoChannelSignals(channel);
 #else
 	#error "flight.Media: no backend for this target."
 #end
@@ -644,8 +570,6 @@ extern inline function getAudioChannelSignals(channel:Dynamic):Dynamic {
 	return flight._hl._fn.Media.getAudioChannelSignals(channel);
 #elseif cpp
 	return flight._cpp._fn.Media.getAudioChannelSignals(channel);
-#elseif (js && flight_esm)
-	return flight._js._fn.Media.getAudioChannelSignals(channel);
 #else
 	#error "flight.Media: no backend for this target."
 #end
@@ -661,8 +585,6 @@ extern inline function getVideoChannelSignals(channel:Dynamic):Dynamic {
 	return flight._hl._fn.Media.getVideoChannelSignals(channel);
 #elseif cpp
 	return flight._cpp._fn.Media.getVideoChannelSignals(channel);
-#elseif (js && flight_esm)
-	return flight._js._fn.Media.getVideoChannelSignals(channel);
 #else
 	#error "flight.Media: no backend for this target."
 #end
@@ -678,8 +600,6 @@ extern inline function destroyVideoChannel(hostVideo:HostVideoCapability, channe
 	flight._hl._fn.Media.destroyVideoChannel(hostVideo, channel);
 #elseif cpp
 	flight._cpp._fn.Media.destroyVideoChannel(hostVideo, channel);
-#elseif (js && flight_esm)
-	flight._js._fn.Media.destroyVideoChannel(hostVideo, channel);
 #else
 	#error "flight.Media: no backend for this target."
 #end
@@ -695,8 +615,6 @@ extern inline function getVideoChannelCurrentTime(hostVideo:HostVideoCapability,
 	return flight._hl._fn.Media.getVideoChannelCurrentTime(hostVideo, channel);
 #elseif cpp
 	return flight._cpp._fn.Media.getVideoChannelCurrentTime(hostVideo, channel);
-#elseif (js && flight_esm)
-	return flight._js._fn.Media.getVideoChannelCurrentTime(hostVideo, channel);
 #else
 	#error "flight.Media: no backend for this target."
 #end
@@ -712,8 +630,6 @@ extern inline function getVideoChannelDuration(channel:Dynamic):Float {
 	return flight._hl._fn.Media.getVideoChannelDuration(channel);
 #elseif cpp
 	return flight._cpp._fn.Media.getVideoChannelDuration(channel);
-#elseif (js && flight_esm)
-	return flight._js._fn.Media.getVideoChannelDuration(channel);
 #else
 	#error "flight.Media: no backend for this target."
 #end
@@ -729,8 +645,6 @@ extern inline function getVideoChannelHeight(hostVideo:HostVideoCapability, chan
 	return flight._hl._fn.Media.getVideoChannelHeight(hostVideo, channel);
 #elseif cpp
 	return flight._cpp._fn.Media.getVideoChannelHeight(hostVideo, channel);
-#elseif (js && flight_esm)
-	return flight._js._fn.Media.getVideoChannelHeight(hostVideo, channel);
 #else
 	#error "flight.Media: no backend for this target."
 #end
@@ -746,8 +660,6 @@ extern inline function getVideoChannelWidth(hostVideo:HostVideoCapability, chann
 	return flight._hl._fn.Media.getVideoChannelWidth(hostVideo, channel);
 #elseif cpp
 	return flight._cpp._fn.Media.getVideoChannelWidth(hostVideo, channel);
-#elseif (js && flight_esm)
-	return flight._js._fn.Media.getVideoChannelWidth(hostVideo, channel);
 #else
 	#error "flight.Media: no backend for this target."
 #end
@@ -763,8 +675,6 @@ extern inline function isVideoChannelMuted(channel:Dynamic):Bool {
 	return flight._hl._fn.Media.isVideoChannelMuted(channel);
 #elseif cpp
 	return flight._cpp._fn.Media.isVideoChannelMuted(channel);
-#elseif (js && flight_esm)
-	return flight._js._fn.Media.isVideoChannelMuted(channel);
 #else
 	#error "flight.Media: no backend for this target."
 #end
@@ -780,8 +690,6 @@ extern inline function isVideoChannelPlaying(channel:Dynamic):Bool {
 	return flight._hl._fn.Media.isVideoChannelPlaying(channel);
 #elseif cpp
 	return flight._cpp._fn.Media.isVideoChannelPlaying(channel);
-#elseif (js && flight_esm)
-	return flight._js._fn.Media.isVideoChannelPlaying(channel);
 #else
 	#error "flight.Media: no backend for this target."
 #end
@@ -797,8 +705,6 @@ extern inline function pauseVideoChannel(hostVideo:HostVideoCapability, channel:
 	flight._hl._fn.Media.pauseVideoChannel(hostVideo, channel);
 #elseif cpp
 	flight._cpp._fn.Media.pauseVideoChannel(hostVideo, channel);
-#elseif (js && flight_esm)
-	flight._js._fn.Media.pauseVideoChannel(hostVideo, channel);
 #else
 	#error "flight.Media: no backend for this target."
 #end
@@ -814,8 +720,6 @@ extern inline function playVideoResource(hostVideo:HostVideoCapability, hostSpaw
 	return flight._hl._fn.Media.playVideoResource(hostVideo, hostSpawn, runtimeState, source, options);
 #elseif cpp
 	return flight._cpp._fn.Media.playVideoResource(hostVideo, hostSpawn, runtimeState, source, options);
-#elseif (js && flight_esm)
-	return flight._js._fn.Media.playVideoResource(hostVideo, hostSpawn, runtimeState, source, options);
 #else
 	#error "flight.Media: no backend for this target."
 #end
@@ -831,8 +735,6 @@ extern inline function resumeVideoChannel(hostVideo:HostVideoCapability, hostSpa
 	flight._hl._fn.Media.resumeVideoChannel(hostVideo, hostSpawn, channel);
 #elseif cpp
 	flight._cpp._fn.Media.resumeVideoChannel(hostVideo, hostSpawn, channel);
-#elseif (js && flight_esm)
-	flight._js._fn.Media.resumeVideoChannel(hostVideo, hostSpawn, channel);
 #else
 	#error "flight.Media: no backend for this target."
 #end
@@ -848,8 +750,6 @@ extern inline function setVideoChannelCurrentTime(hostVideo:HostVideoCapability,
 	return flight._hl._fn.Media.setVideoChannelCurrentTime(hostVideo, channel, value);
 #elseif cpp
 	return flight._cpp._fn.Media.setVideoChannelCurrentTime(hostVideo, channel, value);
-#elseif (js && flight_esm)
-	return flight._js._fn.Media.setVideoChannelCurrentTime(hostVideo, channel, value);
 #else
 	#error "flight.Media: no backend for this target."
 #end
@@ -865,8 +765,6 @@ extern inline function setVideoChannelGain(hostVideo:HostVideoCapability, channe
 	return flight._hl._fn.Media.setVideoChannelGain(hostVideo, channel, value);
 #elseif cpp
 	return flight._cpp._fn.Media.setVideoChannelGain(hostVideo, channel, value);
-#elseif (js && flight_esm)
-	return flight._js._fn.Media.setVideoChannelGain(hostVideo, channel, value);
 #else
 	#error "flight.Media: no backend for this target."
 #end
@@ -882,8 +780,6 @@ extern inline function setVideoChannelMuted(hostVideo:HostVideoCapability, chann
 	return flight._hl._fn.Media.setVideoChannelMuted(hostVideo, channel, value);
 #elseif cpp
 	return flight._cpp._fn.Media.setVideoChannelMuted(hostVideo, channel, value);
-#elseif (js && flight_esm)
-	return flight._js._fn.Media.setVideoChannelMuted(hostVideo, channel, value);
 #else
 	#error "flight.Media: no backend for this target."
 #end
@@ -899,8 +795,6 @@ extern inline function setVideoChannelPlaybackRate(hostVideo:HostVideoCapability
 	return flight._hl._fn.Media.setVideoChannelPlaybackRate(hostVideo, channel, value);
 #elseif cpp
 	return flight._cpp._fn.Media.setVideoChannelPlaybackRate(hostVideo, channel, value);
-#elseif (js && flight_esm)
-	return flight._js._fn.Media.setVideoChannelPlaybackRate(hostVideo, channel, value);
 #else
 	#error "flight.Media: no backend for this target."
 #end
@@ -916,8 +810,6 @@ extern inline function stopVideoChannel(hostVideo:HostVideoCapability, channel:D
 	flight._hl._fn.Media.stopVideoChannel(hostVideo, channel);
 #elseif cpp
 	flight._cpp._fn.Media.stopVideoChannel(hostVideo, channel);
-#elseif (js && flight_esm)
-	flight._js._fn.Media.stopVideoChannel(hostVideo, channel);
 #else
 	#error "flight.Media: no backend for this target."
 #end
@@ -933,8 +825,6 @@ extern inline function freeAudioSourceHandle(ptr:AudioSourceHandle):Void {
 	flight._hl._fn.Media.freeAudioSourceHandle(ptr);
 #elseif cpp
 	flight._cpp._fn.Media.freeAudioSourceHandle(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Media.freeAudioSourceHandle(ptr);
 #else
 	#error "flight.Media: no backend for this target."
 #end
@@ -950,8 +840,6 @@ extern inline function freeAudioChannelRef(ptr:AudioChannel):Void {
 	flight._hl._fn.Media.freeAudioChannelRef(ptr);
 #elseif cpp
 	flight._cpp._fn.Media.freeAudioChannelRef(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Media.freeAudioChannelRef(ptr);
 #else
 	#error "flight.Media: no backend for this target."
 #end
@@ -967,8 +855,6 @@ extern inline function freeAudioBusRef(ptr:AudioBus):Void {
 	flight._hl._fn.Media.freeAudioBusRef(ptr);
 #elseif cpp
 	flight._cpp._fn.Media.freeAudioBusRef(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Media.freeAudioBusRef(ptr);
 #else
 	#error "flight.Media: no backend for this target."
 #end
@@ -984,8 +870,6 @@ extern inline function freeAudioMixerRef(ptr:AudioMixer):Void {
 	flight._hl._fn.Media.freeAudioMixerRef(ptr);
 #elseif cpp
 	flight._cpp._fn.Media.freeAudioMixerRef(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Media.freeAudioMixerRef(ptr);
 #else
 	#error "flight.Media: no backend for this target."
 #end
@@ -1001,8 +885,6 @@ extern inline function freeMediaChannelSignalsRef(ptr:MediaChannelSignals):Void 
 	flight._hl._fn.Media.freeMediaChannelSignalsRef(ptr);
 #elseif cpp
 	flight._cpp._fn.Media.freeMediaChannelSignalsRef(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Media.freeMediaChannelSignalsRef(ptr);
 #else
 	#error "flight.Media: no backend for this target."
 #end
@@ -1018,8 +900,6 @@ extern inline function freeVideoChannelRef(ptr:VideoChannel):Void {
 	flight._hl._fn.Media.freeVideoChannelRef(ptr);
 #elseif cpp
 	flight._cpp._fn.Media.freeVideoChannelRef(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Media.freeVideoChannelRef(ptr);
 #else
 	#error "flight.Media: no backend for this target."
 #end

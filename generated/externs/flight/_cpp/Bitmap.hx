@@ -64,9 +64,6 @@ abstract Bitmap(cpp.Star<cpp.Void>) {
 	extern inline public function scroll(dx:Int, dy:Int):Void {
 		flight._cpp._fn.Bitmap.scrollBitmap(cast this, dx, dy);
 	}
-	extern inline public function free():Void {
-		flight._cpp._fn.Bitmap.freeBitmap(cast this);
-	}
 	extern inline public function freeRef():Void {
 		flight._cpp._fn.Bitmap.freeBitmapRef(cast this);
 	}

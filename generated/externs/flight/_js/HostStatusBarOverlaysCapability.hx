@@ -1,4 +1,5 @@
 package flight._js;
 
-abstract HostStatusBarOverlaysCapability(Dynamic) {
-}
+typedef HostStatusBarOverlaysCapability = {
+	var setOverlaysContent:(overlay:Bool) -> Void;
+};

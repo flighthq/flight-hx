@@ -15,6 +15,10 @@ extern class Capture {
 	public static function setCaptureBaselineField(baseline:flight._cpp.CaptureBaseline, column:cpp.ConstCharStar, field:Int, value:cpp.ConstCharStar):Void;
 	@:native("flight_set_capture_baseline_provenance")
 	public static function setCaptureBaselineProvenance(baseline:flight._cpp.CaptureBaseline, column:cpp.ConstCharStar, field:Int, provenance:flight._cpp.CaptureBaselineProvenance):Void;
+	@:native("flight_capture_parity_tolerance")
+	public static function captureParityTolerance():Float;
+	@:native("flight_capture_regression_tolerance")
+	public static function captureRegressionTolerance():Float;
 	@:native("flight_compare_capture_fingerprints")
 	public static function compareCaptureFingerprints(a:cpp.ConstCharStar, b:cpp.ConstCharStar):Float;
 	@:native("flight_evaluate_capture_parity")

@@ -83,10 +83,6 @@ extern class Texture {
 	public static function freeCubeTexture(ptr:flight._hl.CubeTexture):Void;
 	@:hlNative("flight", "flight_free_sampler")
 	public static function freeSampler(ptr:flight._hl.Sampler):Void;
-	@:hlNative("flight", "flight_free_texture")
-	public static function freeTexture(ptr:flight._hl.Texture):Void;
-	@:hlNative("flight", "flight_free_texture2_d")
-	public static function freeTexture2D(ptr:flight._hl.Texture2D):Void;
 	@:hlNative("flight", "flight_free_texture_source_ref")
 	public static function freeTextureSourceRef(ptr:flight._hl.TextureSource):Void;
 	@:hlNative("flight", "flight_free_texture_source_kind")

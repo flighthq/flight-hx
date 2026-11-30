@@ -32,8 +32,6 @@ extern inline function cleanPath(source:Path, tolerance:Float, out:Path, flatten
 	flight._hl._fn.Path.cleanPath(source, tolerance, out, flattenTolerance);
 #elseif cpp
 	flight._cpp._fn.Path.cleanPath(source, tolerance, out, flattenTolerance);
-#elseif (js && flight_esm)
-	flight._js._fn.Path.cleanPath(source, tolerance, out, flattenTolerance);
 #else
 	#error "flight.Path: no backend for this target."
 #end
@@ -49,8 +47,6 @@ extern inline function containsPathPoint(path:Path, px:Float, py:Float, toleranc
 	return flight._hl._fn.Path.containsPathPoint(path, px, py, tolerance);
 #elseif cpp
 	return flight._cpp._fn.Path.containsPathPoint(path, px, py, tolerance);
-#elseif (js && flight_esm)
-	return flight._js._fn.Path.containsPathPoint(path, px, py, tolerance);
 #else
 	#error "flight.Path: no backend for this target."
 #end
@@ -66,8 +62,6 @@ extern inline function clonePath(source:Path):Path {
 	return flight._hl._fn.Path.clonePath(source);
 #elseif cpp
 	return flight._cpp._fn.Path.clonePath(source);
-#elseif (js && flight_esm)
-	return flight._js._fn.Path.clonePath(source);
 #else
 	#error "flight.Path: no backend for this target."
 #end
@@ -83,8 +77,6 @@ extern inline function copyPath(out:Path, source:Path):Void {
 	flight._hl._fn.Path.copyPath(out, source);
 #elseif cpp
 	flight._cpp._fn.Path.copyPath(out, source);
-#elseif (js && flight_esm)
-	flight._js._fn.Path.copyPath(out, source);
 #else
 	#error "flight.Path: no backend for this target."
 #end
@@ -100,8 +92,6 @@ extern inline function dashPath(source:Path, dash:Dynamic, dashLen:Int, dashOffs
 	flight._hl._fn.Path.dashPath(source, dash, dashLen, dashOffset, out, tolerance);
 #elseif cpp
 	flight._cpp._fn.Path.dashPath(source, dash, dashLen, dashOffset, out, tolerance);
-#elseif (js && flight_esm)
-	flight._js._fn.Path.dashPath(source, dash, dashLen, dashOffset, out, tolerance);
 #else
 	#error "flight.Path: no backend for this target."
 #end
@@ -117,8 +107,6 @@ extern inline function decimatePath(source:Path, tolerance:Float, out:Path, flat
 	flight._hl._fn.Path.decimatePath(source, tolerance, out, flattenTolerance);
 #elseif cpp
 	flight._cpp._fn.Path.decimatePath(source, tolerance, out, flattenTolerance);
-#elseif (js && flight_esm)
-	flight._js._fn.Path.decimatePath(source, tolerance, out, flattenTolerance);
 #else
 	#error "flight.Path: no backend for this target."
 #end
@@ -134,8 +122,6 @@ extern inline function explainPathMorphCreation(start:Path, end:Path):PathMorphC
 	return flight._hl._fn.Path.explainPathMorphCreation(start, end);
 #elseif cpp
 	return flight._cpp._fn.Path.explainPathMorphCreation(start, end);
-#elseif (js && flight_esm)
-	return flight._js._fn.Path.explainPathMorphCreation(start, end);
 #else
 	#error "flight.Path: no backend for this target."
 #end
@@ -151,8 +137,6 @@ extern inline function explainStrokePathTessellation(path:Path, style:StrokeStyl
 	return flight._hl._fn.Path.explainStrokePathTessellation(path, style, tolerance);
 #elseif cpp
 	return flight._cpp._fn.Path.explainStrokePathTessellation(path, style, tolerance);
-#elseif (js && flight_esm)
-	return flight._js._fn.Path.explainStrokePathTessellation(path, style, tolerance);
 #else
 	#error "flight.Path: no backend for this target."
 #end
@@ -168,8 +152,6 @@ extern inline function fitPathCurves(source:Path, tolerance:Float, out:Path, fla
 	flight._hl._fn.Path.fitPathCurves(source, tolerance, out, flattenTolerance);
 #elseif cpp
 	flight._cpp._fn.Path.fitPathCurves(source, tolerance, out, flattenTolerance);
-#elseif (js && flight_esm)
-	flight._js._fn.Path.fitPathCurves(source, tolerance, out, flattenTolerance);
 #else
 	#error "flight.Path: no backend for this target."
 #end
@@ -190,8 +172,6 @@ extern inline function getPathBounds(path:Path, out:Rectangle):Bool {
 	return flight._hl._fn.Path.getPathBounds(path, out);
 #elseif cpp
 	return flight._cpp._fn.Path.getPathBounds(path, out);
-#elseif (js && flight_esm)
-	return flight._js._fn.Path.getPathBounds(path, out);
 #else
 	#error "flight.Path: no backend for this target."
 #end
@@ -207,8 +187,6 @@ extern inline function getPathContourLengths(path:Path, tolerance:Float):Dynamic
 	return flight._hl._fn.Path.getPathContourLengths(path, tolerance);
 #elseif cpp
 	return flight._cpp._fn.Path.getPathContourLengths(path, tolerance);
-#elseif (js && flight_esm)
-	return flight._js._fn.Path.getPathContourLengths(path, tolerance);
 #else
 	#error "flight.Path: no backend for this target."
 #end
@@ -224,8 +202,6 @@ extern inline function getPathCurvatureAtDistance(path:Path, distance:Float, tol
 	return flight._hl._fn.Path.getPathCurvatureAtDistance(path, distance, tolerance);
 #elseif cpp
 	return flight._cpp._fn.Path.getPathCurvatureAtDistance(path, distance, tolerance);
-#elseif (js && flight_esm)
-	return flight._js._fn.Path.getPathCurvatureAtDistance(path, distance, tolerance);
 #else
 	#error "flight.Path: no backend for this target."
 #end
@@ -241,8 +217,6 @@ extern inline function getPathLength(path:Path, tolerance:Float):Float {
 	return flight._hl._fn.Path.getPathLength(path, tolerance);
 #elseif cpp
 	return flight._cpp._fn.Path.getPathLength(path, tolerance);
-#elseif (js && flight_esm)
-	return flight._js._fn.Path.getPathLength(path, tolerance);
 #else
 	#error "flight.Path: no backend for this target."
 #end
@@ -258,8 +232,6 @@ extern inline function getPathNearestPoint(path:Path, px:Float, py:Float, out:Ve
 	return flight._hl._fn.Path.getPathNearestPoint(path, px, py, out, tolerance);
 #elseif cpp
 	return flight._cpp._fn.Path.getPathNearestPoint(path, px, py, out, tolerance);
-#elseif (js && flight_esm)
-	return flight._js._fn.Path.getPathNearestPoint(path, px, py, out, tolerance);
 #else
 	#error "flight.Path: no backend for this target."
 #end
@@ -275,8 +247,6 @@ extern inline function getPathPointAtDistance(path:Path, distance:Float, out:Vec
 	return flight._hl._fn.Path.getPathPointAtDistance(path, distance, out, tolerance);
 #elseif cpp
 	return flight._cpp._fn.Path.getPathPointAtDistance(path, distance, out, tolerance);
-#elseif (js && flight_esm)
-	return flight._js._fn.Path.getPathPointAtDistance(path, distance, out, tolerance);
 #else
 	#error "flight.Path: no backend for this target."
 #end
@@ -292,8 +262,6 @@ extern inline function getPathPositionAtDistance(path:Path, distance:Float, poin
 	return flight._hl._fn.Path.getPathPositionAtDistance(path, distance, pointOut, tangentOut, tolerance);
 #elseif cpp
 	return flight._cpp._fn.Path.getPathPositionAtDistance(path, distance, pointOut, tangentOut, tolerance);
-#elseif (js && flight_esm)
-	return flight._js._fn.Path.getPathPositionAtDistance(path, distance, pointOut, tangentOut, tolerance);
 #else
 	#error "flight.Path: no backend for this target."
 #end
@@ -309,8 +277,6 @@ extern inline function getPathTangentAtDistance(path:Path, distance:Float, out:V
 	return flight._hl._fn.Path.getPathTangentAtDistance(path, distance, out, tolerance);
 #elseif cpp
 	return flight._cpp._fn.Path.getPathTangentAtDistance(path, distance, out, tolerance);
-#elseif (js && flight_esm)
-	return flight._js._fn.Path.getPathTangentAtDistance(path, distance, out, tolerance);
 #else
 	#error "flight.Path: no backend for this target."
 #end
@@ -326,8 +292,6 @@ extern inline function getCubicBezierCurvature(x0:Float, y0:Float, c1x:Float, c1
 	return flight._hl._fn.Path.getCubicBezierCurvature(x0, y0, c1x, c1y, c2x, c2y, x1, y1, t);
 #elseif cpp
 	return flight._cpp._fn.Path.getCubicBezierCurvature(x0, y0, c1x, c1y, c2x, c2y, x1, y1, t);
-#elseif (js && flight_esm)
-	return flight._js._fn.Path.getCubicBezierCurvature(x0, y0, c1x, c1y, c2x, c2y, x1, y1, t);
 #else
 	#error "flight.Path: no backend for this target."
 #end
@@ -343,8 +307,6 @@ extern inline function getCubicBezierPoint(x0:Float, y0:Float, c1x:Float, c1y:Fl
 	flight._hl._fn.Path.getCubicBezierPoint(x0, y0, c1x, c1y, c2x, c2y, x1, y1, t, out);
 #elseif cpp
 	flight._cpp._fn.Path.getCubicBezierPoint(x0, y0, c1x, c1y, c2x, c2y, x1, y1, t, out);
-#elseif (js && flight_esm)
-	flight._js._fn.Path.getCubicBezierPoint(x0, y0, c1x, c1y, c2x, c2y, x1, y1, t, out);
 #else
 	#error "flight.Path: no backend for this target."
 #end
@@ -360,8 +322,6 @@ extern inline function getCubicBezierTangent(x0:Float, y0:Float, c1x:Float, c1y:
 	flight._hl._fn.Path.getCubicBezierTangent(x0, y0, c1x, c1y, c2x, c2y, x1, y1, t, out);
 #elseif cpp
 	flight._cpp._fn.Path.getCubicBezierTangent(x0, y0, c1x, c1y, c2x, c2y, x1, y1, t, out);
-#elseif (js && flight_esm)
-	flight._js._fn.Path.getCubicBezierTangent(x0, y0, c1x, c1y, c2x, c2y, x1, y1, t, out);
 #else
 	#error "flight.Path: no backend for this target."
 #end
@@ -377,8 +337,6 @@ extern inline function getPathSegmentCurvatureAtParameter(path:Path, segmentInde
 	return flight._hl._fn.Path.getPathSegmentCurvatureAtParameter(path, segmentIndex, t);
 #elseif cpp
 	return flight._cpp._fn.Path.getPathSegmentCurvatureAtParameter(path, segmentIndex, t);
-#elseif (js && flight_esm)
-	return flight._js._fn.Path.getPathSegmentCurvatureAtParameter(path, segmentIndex, t);
 #else
 	#error "flight.Path: no backend for this target."
 #end
@@ -394,8 +352,6 @@ extern inline function getPathSegmentPointAtParameter(path:Path, segmentIndex:In
 	return flight._hl._fn.Path.getPathSegmentPointAtParameter(path, segmentIndex, t, out);
 #elseif cpp
 	return flight._cpp._fn.Path.getPathSegmentPointAtParameter(path, segmentIndex, t, out);
-#elseif (js && flight_esm)
-	return flight._js._fn.Path.getPathSegmentPointAtParameter(path, segmentIndex, t, out);
 #else
 	#error "flight.Path: no backend for this target."
 #end
@@ -411,8 +367,6 @@ extern inline function getPathSegmentTangentAtParameter(path:Path, segmentIndex:
 	return flight._hl._fn.Path.getPathSegmentTangentAtParameter(path, segmentIndex, t, out);
 #elseif cpp
 	return flight._cpp._fn.Path.getPathSegmentTangentAtParameter(path, segmentIndex, t, out);
-#elseif (js && flight_esm)
-	return flight._js._fn.Path.getPathSegmentTangentAtParameter(path, segmentIndex, t, out);
 #else
 	#error "flight.Path: no backend for this target."
 #end
@@ -428,8 +382,6 @@ extern inline function getQuadraticBezierCurvature(x0:Float, y0:Float, cx:Float,
 	return flight._hl._fn.Path.getQuadraticBezierCurvature(x0, y0, cx, cy, x1, y1, t);
 #elseif cpp
 	return flight._cpp._fn.Path.getQuadraticBezierCurvature(x0, y0, cx, cy, x1, y1, t);
-#elseif (js && flight_esm)
-	return flight._js._fn.Path.getQuadraticBezierCurvature(x0, y0, cx, cy, x1, y1, t);
 #else
 	#error "flight.Path: no backend for this target."
 #end
@@ -445,8 +397,6 @@ extern inline function getQuadraticBezierPoint(x0:Float, y0:Float, cx:Float, cy:
 	flight._hl._fn.Path.getQuadraticBezierPoint(x0, y0, cx, cy, x1, y1, t, out);
 #elseif cpp
 	flight._cpp._fn.Path.getQuadraticBezierPoint(x0, y0, cx, cy, x1, y1, t, out);
-#elseif (js && flight_esm)
-	flight._js._fn.Path.getQuadraticBezierPoint(x0, y0, cx, cy, x1, y1, t, out);
 #else
 	#error "flight.Path: no backend for this target."
 #end
@@ -462,8 +412,6 @@ extern inline function getQuadraticBezierTangent(x0:Float, y0:Float, cx:Float, c
 	flight._hl._fn.Path.getQuadraticBezierTangent(x0, y0, cx, cy, x1, y1, t, out);
 #elseif cpp
 	flight._cpp._fn.Path.getQuadraticBezierTangent(x0, y0, cx, cy, x1, y1, t, out);
-#elseif (js && flight_esm)
-	flight._js._fn.Path.getQuadraticBezierTangent(x0, y0, cx, cy, x1, y1, t, out);
 #else
 	#error "flight.Path: no backend for this target."
 #end
@@ -479,8 +427,6 @@ extern inline function getPathContourOrientation(path:Path, tolerance:Float):fli
 	return flight._hl._fn.Path.getPathContourOrientation(path, tolerance);
 #elseif cpp
 	return flight._cpp._fn.Path.getPathContourOrientation(path, tolerance);
-#elseif (js && flight_esm)
-	return flight._js._fn.Path.getPathContourOrientation(path, tolerance);
 #else
 	#error "flight.Path: no backend for this target."
 #end
@@ -496,8 +442,6 @@ extern inline function getPathSignedArea(path:Path, tolerance:Float):Float {
 	return flight._hl._fn.Path.getPathSignedArea(path, tolerance);
 #elseif cpp
 	return flight._cpp._fn.Path.getPathSignedArea(path, tolerance);
-#elseif (js && flight_esm)
-	return flight._js._fn.Path.getPathSignedArea(path, tolerance);
 #else
 	#error "flight.Path: no backend for this target."
 #end
@@ -513,8 +457,6 @@ extern inline function createPath(winding:Int):Path {
 	return flight._hl._fn.Path.createPath(winding);
 #elseif cpp
 	return flight._cpp._fn.Path.createPath(winding);
-#elseif (js && flight_esm)
-	return flight._js._fn.Path.createPath(winding);
 #else
 	#error "flight.Path: no backend for this target."
 #end
@@ -530,8 +472,6 @@ extern inline function appendPathArc(path:Path, centerX:Float, centerY:Float, ra
 	flight._hl._fn.Path.appendPathArc(path, centerX, centerY, radius, startAngle, endAngle, anticlockwise, connectToCurrent);
 #elseif cpp
 	flight._cpp._fn.Path.appendPathArc(path, centerX, centerY, radius, startAngle, endAngle, anticlockwise, connectToCurrent);
-#elseif (js && flight_esm)
-	flight._js._fn.Path.appendPathArc(path, centerX, centerY, radius, startAngle, endAngle, anticlockwise, connectToCurrent);
 #else
 	#error "flight.Path: no backend for this target."
 #end
@@ -547,8 +487,6 @@ extern inline function appendPathCircle(path:Path, centerX:Float, centerY:Float,
 	flight._hl._fn.Path.appendPathCircle(path, centerX, centerY, radius);
 #elseif cpp
 	flight._cpp._fn.Path.appendPathCircle(path, centerX, centerY, radius);
-#elseif (js && flight_esm)
-	flight._js._fn.Path.appendPathCircle(path, centerX, centerY, radius);
 #else
 	#error "flight.Path: no backend for this target."
 #end
@@ -564,8 +502,6 @@ extern inline function appendPathClose(path:Path):Void {
 	flight._hl._fn.Path.appendPathClose(path);
 #elseif cpp
 	flight._cpp._fn.Path.appendPathClose(path);
-#elseif (js && flight_esm)
-	flight._js._fn.Path.appendPathClose(path);
 #else
 	#error "flight.Path: no backend for this target."
 #end
@@ -581,8 +517,6 @@ extern inline function appendPathCubicCurveTo(path:Path, controlX1:Float, contro
 	flight._hl._fn.Path.appendPathCubicCurveTo(path, controlX1, controlY1, controlX2, controlY2, x, y);
 #elseif cpp
 	flight._cpp._fn.Path.appendPathCubicCurveTo(path, controlX1, controlY1, controlX2, controlY2, x, y);
-#elseif (js && flight_esm)
-	flight._js._fn.Path.appendPathCubicCurveTo(path, controlX1, controlY1, controlX2, controlY2, x, y);
 #else
 	#error "flight.Path: no backend for this target."
 #end
@@ -598,8 +532,6 @@ extern inline function appendPathEllipse(path:Path, centerX:Float, centerY:Float
 	flight._hl._fn.Path.appendPathEllipse(path, centerX, centerY, radiusX, radiusY);
 #elseif cpp
 	flight._cpp._fn.Path.appendPathEllipse(path, centerX, centerY, radiusX, radiusY);
-#elseif (js && flight_esm)
-	flight._js._fn.Path.appendPathEllipse(path, centerX, centerY, radiusX, radiusY);
 #else
 	#error "flight.Path: no backend for this target."
 #end
@@ -615,8 +547,6 @@ extern inline function appendPathEllipticalArcTo(path:Path, radiusX:Float, radiu
 	flight._hl._fn.Path.appendPathEllipticalArcTo(path, radiusX, radiusY, xAxisRotation, largeArc, sweep, endX, endY);
 #elseif cpp
 	flight._cpp._fn.Path.appendPathEllipticalArcTo(path, radiusX, radiusY, xAxisRotation, largeArc, sweep, endX, endY);
-#elseif (js && flight_esm)
-	flight._js._fn.Path.appendPathEllipticalArcTo(path, radiusX, radiusY, xAxisRotation, largeArc, sweep, endX, endY);
 #else
 	#error "flight.Path: no backend for this target."
 #end
@@ -632,8 +562,6 @@ extern inline function appendPathLineTo(path:Path, x:Float, y:Float):Void {
 	flight._hl._fn.Path.appendPathLineTo(path, x, y);
 #elseif cpp
 	flight._cpp._fn.Path.appendPathLineTo(path, x, y);
-#elseif (js && flight_esm)
-	flight._js._fn.Path.appendPathLineTo(path, x, y);
 #else
 	#error "flight.Path: no backend for this target."
 #end
@@ -649,8 +577,6 @@ extern inline function appendPathMoveTo(path:Path, x:Float, y:Float):Void {
 	flight._hl._fn.Path.appendPathMoveTo(path, x, y);
 #elseif cpp
 	flight._cpp._fn.Path.appendPathMoveTo(path, x, y);
-#elseif (js && flight_esm)
-	flight._js._fn.Path.appendPathMoveTo(path, x, y);
 #else
 	#error "flight.Path: no backend for this target."
 #end
@@ -666,8 +592,6 @@ extern inline function appendPathPolygon(path:Path, points:Dynamic, pointsLen:In
 	flight._hl._fn.Path.appendPathPolygon(path, points, pointsLen);
 #elseif cpp
 	flight._cpp._fn.Path.appendPathPolygon(path, points, pointsLen);
-#elseif (js && flight_esm)
-	flight._js._fn.Path.appendPathPolygon(path, points, pointsLen);
 #else
 	#error "flight.Path: no backend for this target."
 #end
@@ -683,8 +607,6 @@ extern inline function appendPathPolyline(path:Path, points:Dynamic, pointsLen:I
 	flight._hl._fn.Path.appendPathPolyline(path, points, pointsLen);
 #elseif cpp
 	flight._cpp._fn.Path.appendPathPolyline(path, points, pointsLen);
-#elseif (js && flight_esm)
-	flight._js._fn.Path.appendPathPolyline(path, points, pointsLen);
 #else
 	#error "flight.Path: no backend for this target."
 #end
@@ -700,8 +622,6 @@ extern inline function appendPathQuadraticCurveTo(path:Path, controlX:Float, con
 	flight._hl._fn.Path.appendPathQuadraticCurveTo(path, controlX, controlY, x, y);
 #elseif cpp
 	flight._cpp._fn.Path.appendPathQuadraticCurveTo(path, controlX, controlY, x, y);
-#elseif (js && flight_esm)
-	flight._js._fn.Path.appendPathQuadraticCurveTo(path, controlX, controlY, x, y);
 #else
 	#error "flight.Path: no backend for this target."
 #end
@@ -717,8 +637,6 @@ extern inline function appendPathRectangle(path:Path, x:Float, y:Float, width:Fl
 	flight._hl._fn.Path.appendPathRectangle(path, x, y, width, height);
 #elseif cpp
 	flight._cpp._fn.Path.appendPathRectangle(path, x, y, width, height);
-#elseif (js && flight_esm)
-	flight._js._fn.Path.appendPathRectangle(path, x, y, width, height);
 #else
 	#error "flight.Path: no backend for this target."
 #end
@@ -734,8 +652,6 @@ extern inline function appendPathRoundedRectangle(path:Path, x:Float, y:Float, w
 	flight._hl._fn.Path.appendPathRoundedRectangle(path, x, y, width, height, radius);
 #elseif cpp
 	flight._cpp._fn.Path.appendPathRoundedRectangle(path, x, y, width, height, radius);
-#elseif (js && flight_esm)
-	flight._js._fn.Path.appendPathRoundedRectangle(path, x, y, width, height, radius);
 #else
 	#error "flight.Path: no backend for this target."
 #end
@@ -751,8 +667,6 @@ extern inline function appendPathRoundedRectangleWithCornerRadii(path:Path, x:Fl
 	flight._hl._fn.Path.appendPathRoundedRectangleWithCornerRadii(path, x, y, width, height, topLeft, topRight, bottomRight, bottomLeft);
 #elseif cpp
 	flight._cpp._fn.Path.appendPathRoundedRectangleWithCornerRadii(path, x, y, width, height, topLeft, topRight, bottomRight, bottomLeft);
-#elseif (js && flight_esm)
-	flight._js._fn.Path.appendPathRoundedRectangleWithCornerRadii(path, x, y, width, height, topLeft, topRight, bottomRight, bottomLeft);
 #else
 	#error "flight.Path: no backend for this target."
 #end
@@ -768,8 +682,6 @@ extern inline function appendPathTangentArcTo(path:Path, x1:Float, y1:Float, x2:
 	flight._hl._fn.Path.appendPathTangentArcTo(path, x1, y1, x2, y2, radius);
 #elseif cpp
 	flight._cpp._fn.Path.appendPathTangentArcTo(path, x1, y1, x2, y2, radius);
-#elseif (js && flight_esm)
-	flight._js._fn.Path.appendPathTangentArcTo(path, x1, y1, x2, y2, radius);
 #else
 	#error "flight.Path: no backend for this target."
 #end
@@ -793,10 +705,6 @@ extern inline function getPathLastPoint(path:Path):Null<{ _0:Float, _1:Float }> 
 	var out1:cpp.Float64 = 0;
 	if (!flight._cpp._fn.Path.getPathLastPoint(path, cpp.RawPointer.addressOf(out0), cpp.RawPointer.addressOf(out1))) return null;
 	return { _0: out0, _1: out1 };
-#elseif (js && flight_esm)
-	var result = flight._js._fn.Path.getPathLastPoint(path);
-	if (result == null) return null;
-	return { _0: result[0], _1: result[1] };
 #else
 	#error "flight.Path: no backend for this target."
 #end
@@ -812,8 +720,6 @@ extern inline function createPathMorph(start:Path, end:Path):PathMorph {
 	return flight._hl._fn.Path.createPathMorph(start, end);
 #elseif cpp
 	return flight._cpp._fn.Path.createPathMorph(start, end);
-#elseif (js && flight_esm)
-	return flight._js._fn.Path.createPathMorph(start, end);
 #else
 	#error "flight.Path: no backend for this target."
 #end
@@ -829,8 +735,6 @@ extern inline function samplePathMorph(out:Path, morph:PathMorph, progress:Float
 	flight._hl._fn.Path.samplePathMorph(out, morph, progress);
 #elseif cpp
 	flight._cpp._fn.Path.samplePathMorph(out, morph, progress);
-#elseif (js && flight_esm)
-	flight._js._fn.Path.samplePathMorph(out, morph, progress);
 #else
 	#error "flight.Path: no backend for this target."
 #end
@@ -846,8 +750,6 @@ extern inline function reversePath(source:Path, out:Path):Void {
 	flight._hl._fn.Path.reversePath(source, out);
 #elseif cpp
 	flight._cpp._fn.Path.reversePath(source, out);
-#elseif (js && flight_esm)
-	flight._js._fn.Path.reversePath(source, out);
 #else
 	#error "flight.Path: no backend for this target."
 #end
@@ -863,8 +765,6 @@ extern inline function strokePath(path:Path, style:StrokeStyle, tolerance:Float)
 	return flight._hl._fn.Path.strokePath(path, style, tolerance);
 #elseif cpp
 	return flight._cpp._fn.Path.strokePath(path, style, tolerance);
-#elseif (js && flight_esm)
-	return flight._js._fn.Path.strokePath(path, style, tolerance);
 #else
 	#error "flight.Path: no backend for this target."
 #end
@@ -880,8 +780,6 @@ extern inline function tessellatePath(path:Path, tolerance:Float):PathMesh {
 	return flight._hl._fn.Path.tessellatePath(path, tolerance);
 #elseif cpp
 	return flight._cpp._fn.Path.tessellatePath(path, tolerance);
-#elseif (js && flight_esm)
-	return flight._js._fn.Path.tessellatePath(path, tolerance);
 #else
 	#error "flight.Path: no backend for this target."
 #end
@@ -897,8 +795,6 @@ extern inline function tessellatePathInto(path:Path, out:PathMesh, tolerance:Flo
 	flight._hl._fn.Path.tessellatePathInto(path, out, tolerance);
 #elseif cpp
 	flight._cpp._fn.Path.tessellatePathInto(path, out, tolerance);
-#elseif (js && flight_esm)
-	flight._js._fn.Path.tessellatePathInto(path, out, tolerance);
 #else
 	#error "flight.Path: no backend for this target."
 #end
@@ -914,8 +810,6 @@ extern inline function tessellatePathTyped(path:Path, tolerance:Float):PathMeshT
 	return flight._hl._fn.Path.tessellatePathTyped(path, tolerance);
 #elseif cpp
 	return flight._cpp._fn.Path.tessellatePathTyped(path, tolerance);
-#elseif (js && flight_esm)
-	return flight._js._fn.Path.tessellatePathTyped(path, tolerance);
 #else
 	#error "flight.Path: no backend for this target."
 #end
@@ -931,8 +825,6 @@ extern inline function tessellatePathTypedInto(path:Path, out:PathMeshTyped, tol
 	flight._hl._fn.Path.tessellatePathTypedInto(path, out, tolerance);
 #elseif cpp
 	flight._cpp._fn.Path.tessellatePathTypedInto(path, out, tolerance);
-#elseif (js && flight_esm)
-	flight._js._fn.Path.tessellatePathTypedInto(path, out, tolerance);
 #else
 	#error "flight.Path: no backend for this target."
 #end
@@ -948,8 +840,6 @@ extern inline function tessellateStrokePath(path:Path, style:StrokeStyle, tolera
 	return flight._hl._fn.Path.tessellateStrokePath(path, style, tolerance);
 #elseif cpp
 	return flight._cpp._fn.Path.tessellateStrokePath(path, style, tolerance);
-#elseif (js && flight_esm)
-	return flight._js._fn.Path.tessellateStrokePath(path, style, tolerance);
 #else
 	#error "flight.Path: no backend for this target."
 #end
@@ -965,8 +855,6 @@ extern inline function transformPath(source:Path, matrix:Matrix, out:Path):Void 
 	flight._hl._fn.Path.transformPath(source, matrix, out);
 #elseif cpp
 	flight._cpp._fn.Path.transformPath(source, matrix, out);
-#elseif (js && flight_esm)
-	flight._js._fn.Path.transformPath(source, matrix, out);
 #else
 	#error "flight.Path: no backend for this target."
 #end
@@ -982,25 +870,6 @@ extern inline function translatePath(source:Path, dx:Float, dy:Float, out:Path):
 	flight._hl._fn.Path.translatePath(source, dx, dy, out);
 #elseif cpp
 	flight._cpp._fn.Path.translatePath(source, dx, dy, out);
-#elseif (js && flight_esm)
-	flight._js._fn.Path.translatePath(source, dx, dy, out);
-#else
-	#error "flight.Path: no backend for this target."
-#end
-}
-#end
-#if (js && flight_esm)
-extern inline function freePath(ptr:Path):Void {
-	flight._js._fn.Path.freePath(ptr);
-}
-#else
-extern inline function freePath(ptr:Path):Void {
-#if hl
-	flight._hl._fn.Path.freePath(ptr);
-#elseif cpp
-	flight._cpp._fn.Path.freePath(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Path.freePath(ptr);
 #else
 	#error "flight.Path: no backend for this target."
 #end
@@ -1016,8 +885,6 @@ extern inline function freePathMorphCreationExplanation(ptr:PathMorphCreationExp
 	flight._hl._fn.Path.freePathMorphCreationExplanation(ptr);
 #elseif cpp
 	flight._cpp._fn.Path.freePathMorphCreationExplanation(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Path.freePathMorphCreationExplanation(ptr);
 #else
 	#error "flight.Path: no backend for this target."
 #end
@@ -1033,8 +900,6 @@ extern inline function freeStrokePathTessellationExplanation(ptr:StrokePathTesse
 	flight._hl._fn.Path.freeStrokePathTessellationExplanation(ptr);
 #elseif cpp
 	flight._cpp._fn.Path.freeStrokePathTessellationExplanation(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Path.freeStrokePathTessellationExplanation(ptr);
 #else
 	#error "flight.Path: no backend for this target."
 #end
@@ -1050,8 +915,6 @@ extern inline function freePathMorph(ptr:PathMorph):Void {
 	flight._hl._fn.Path.freePathMorph(ptr);
 #elseif cpp
 	flight._cpp._fn.Path.freePathMorph(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Path.freePathMorph(ptr);
 #else
 	#error "flight.Path: no backend for this target."
 #end
@@ -1067,8 +930,6 @@ extern inline function freePathMesh(ptr:PathMesh):Void {
 	flight._hl._fn.Path.freePathMesh(ptr);
 #elseif cpp
 	flight._cpp._fn.Path.freePathMesh(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Path.freePathMesh(ptr);
 #else
 	#error "flight.Path: no backend for this target."
 #end
@@ -1084,8 +945,6 @@ extern inline function freePathMeshTyped(ptr:PathMeshTyped):Void {
 	flight._hl._fn.Path.freePathMeshTyped(ptr);
 #elseif cpp
 	flight._cpp._fn.Path.freePathMeshTyped(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Path.freePathMeshTyped(ptr);
 #else
 	#error "flight.Path: no backend for this target."
 #end

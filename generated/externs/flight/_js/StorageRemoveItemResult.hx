@@ -1,4 +1,3 @@
 package flight._js;
 
-abstract StorageRemoveItemResult(Dynamic) {
-}
+typedef StorageRemoveItemResult = haxe.extern.EitherType<{ final reason:String; }, { final reason:flight._js.StorageRemoveItemFailureReason; }>;

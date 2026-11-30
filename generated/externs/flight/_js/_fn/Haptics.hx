@@ -22,4 +22,6 @@ extern class Haptics {
 	public static function vibrateDevicePattern(hostHaptics:flight._js.HostHapticsCapability, pattern:Dynamic):Bool;
 	@:native("vibrateDeviceWaveform")
 	public static function vibrateDeviceWaveform(hostHaptics:flight._js.HostHapticsCapability, timings:Dynamic, amplitudes:Dynamic, repeat:Null<Int>):Bool;
+	/** Native allocation release is unnecessary on JavaScript. */
+	public static inline function freeHapticsCapabilities(ptr:flight._js.HapticsCapabilities):Void {}
 }

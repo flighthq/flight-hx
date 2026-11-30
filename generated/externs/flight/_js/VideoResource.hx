@@ -1,7 +1,7 @@
 package flight._js;
 
-abstract VideoResource(Dynamic) {
-	public var ownsElement(get, set):Bool;
-	inline function get_ownsElement():Bool return untyped this.ownsElement;
-	inline function set_ownsElement(value:Bool):Bool return untyped this.ownsElement = value;
-}
+typedef VideoResource = {
+	var element:Dynamic;
+	var objectUrl:Null<String>;
+	var ownsElement:Bool;
+};

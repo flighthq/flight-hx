@@ -1,4 +1,5 @@
 package flight._js;
 
-abstract HostStatusBarColorCapability(Dynamic) {
-}
+typedef HostStatusBarColorCapability = {
+	var setBackgroundColor:(color:Float, ?animated:Bool) -> Void;
+};

@@ -1,8 +1,16 @@
 package flight._cpp._fn;
 
 extern class Skeleton2D {
+	@:native("flight_bounding_box_attachment_2d_kind")
+	public static function boundingBoxAttachment2dKind():cpp.ConstCharStar;
+	@:native("flight_clipping_attachment_2d_kind")
+	public static function clippingAttachment2dKind():cpp.ConstCharStar;
 	@:native("flight_register_skeleton_2d_deform_animation_target")
 	public static function registerSkeleton2dDeformAnimationTarget(registry:flight._cpp.Skeleton2DAnimationTargetBinderRegistry):Void;
+	@:native("flight_mesh_attachment_2d_kind")
+	public static function meshAttachment2dKind():cpp.ConstCharStar;
+	@:native("flight_path_attachment_2d_kind")
+	public static function pathAttachment2dKind():cpp.ConstCharStar;
 	@:native("flight_explain_skeleton_2d_channel_interpolation")
 	public static function explainSkeleton2dChannelInterpolation(channel:flight._cpp.AnimationChannel, subject:cpp.ConstCharStar):flight._cpp.Skeleton2DCoercedInterpolation;
 	@:native("flight_is_skeleton_2d_stepped_channel_subject")
@@ -25,6 +33,10 @@ extern class Skeleton2D {
 	public static function solveSkeleton2dPathConstraintSkeleton2DpathConstraint(skeleton:flight._cpp.Skeleton2D, constraint:flight._cpp.Skeleton2DPathConstraint):Void;
 	@:native("flight_solve_skeleton_2d_path_constraint__skeleton2_dtransform_constraint")
 	public static function solveSkeleton2dPathConstraintSkeleton2DtransformConstraint(skeleton:flight._cpp.Skeleton2D, constraint:flight._cpp.Skeleton2DTransformConstraint):Void;
+	@:native("flight_point_attachment_2d_kind")
+	public static function pointAttachment2dKind():cpp.ConstCharStar;
+	@:native("flight_region_attachment_2d_kind")
+	public static function regionAttachment2dKind():cpp.ConstCharStar;
 	@:native("flight_compute_skeleton_2d_bone_matrices")
 	public static function computeSkeleton2dBoneMatrices(skeleton:flight._cpp.Skeleton2D):Void;
 	@:native("flight_compute_skeleton_2d_bone_world_transform")
@@ -41,6 +53,8 @@ extern class Skeleton2D {
 	public static function getSkeleton2dBoneWorldMatrix(out:flight._cpp.Matrix, skeleton:flight._cpp.Skeleton2D, boneIndex:Int):Bool;
 	@:native("flight_set_skeleton_2d_bind_pose")
 	public static function setSkeleton2dBindPose(skeleton:flight._cpp.Skeleton2D):Void;
+	@:native("flight_skeleton_2d_matrix_stride")
+	public static function skeleton2dMatrixStride():Int;
 	@:native("flight_validate_skeleton_2d")
 	public static function validateSkeleton2d(skeleton:flight._cpp.Skeleton2D):cpp.ConstCharStar;
 	@:native("flight_create_skeleton_2d_bone_animation_target")

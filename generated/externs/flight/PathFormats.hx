@@ -10,8 +10,6 @@ extern inline function appendSvgPathData(path:Path, d:String):Bool {
 	return flight._hl._fn.PathFormats.appendSvgPathData(path, cast d);
 #elseif cpp
 	return flight._cpp._fn.PathFormats.appendSvgPathData(path, cast d);
-#elseif (js && flight_esm)
-	return flight._js._fn.PathFormats.appendSvgPathData(path, d);
 #else
 	#error "flight.PathFormats: no backend for this target."
 #end
@@ -27,8 +25,6 @@ extern inline function explainSvgPathData(d:String):SvgPathDataExplanation {
 	return flight._hl._fn.PathFormats.explainSvgPathData(cast d);
 #elseif cpp
 	return flight._cpp._fn.PathFormats.explainSvgPathData(cast d);
-#elseif (js && flight_esm)
-	return flight._js._fn.PathFormats.explainSvgPathData(d);
 #else
 	#error "flight.PathFormats: no backend for this target."
 #end
@@ -44,8 +40,6 @@ extern inline function formatSvgPathData(path:Path, options:SvgPathDataFormatOpt
 	return cast flight._hl._fn.PathFormats.formatSvgPathData(path, options);
 #elseif cpp
 	return cast flight._cpp._fn.PathFormats.formatSvgPathData(path, options);
-#elseif (js && flight_esm)
-	return cast flight._js._fn.PathFormats.formatSvgPathData(path, options);
 #else
 	#error "flight.PathFormats: no backend for this target."
 #end
@@ -61,8 +55,6 @@ extern inline function parseSvgPathData(d:String):Path {
 	return flight._hl._fn.PathFormats.parseSvgPathData(cast d);
 #elseif cpp
 	return flight._cpp._fn.PathFormats.parseSvgPathData(cast d);
-#elseif (js && flight_esm)
-	return flight._js._fn.PathFormats.parseSvgPathData(d);
 #else
 	#error "flight.PathFormats: no backend for this target."
 #end
@@ -78,8 +70,6 @@ extern inline function freeSvgPathDataExplanation(ptr:SvgPathDataExplanation):Vo
 	flight._hl._fn.PathFormats.freeSvgPathDataExplanation(ptr);
 #elseif cpp
 	flight._cpp._fn.PathFormats.freeSvgPathDataExplanation(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.PathFormats.freeSvgPathDataExplanation(ptr);
 #else
 	#error "flight.PathFormats: no backend for this target."
 #end

@@ -1,0 +1,35 @@
+package flight._js;
+
+typedef ElectronApp = {
+	var addRecentDocument:(path:String) -> Void;
+	var clearRecentDocuments:() -> Void;
+	@:optional var dock:flight._js.ElectronDock;
+	var exit:(?code:Float) -> Void;
+	var focus:() -> Void;
+	var getAppPath:() -> String;
+	var getLocale:() -> String;
+	var getLoginItemSettings:() -> flight._js.ElectronLoginItemSettings;
+	var getName:() -> String;
+	var getPath:(name:String) -> String;
+	var getPreferredSystemLanguages:() -> Array<String>;
+	var getSystemLocale:() -> String;
+	var getVersion:() -> String;
+	var hasSingleInstanceLock:() -> Bool;
+	var hide:() -> Void;
+	var isDefaultProtocolClient:(scheme:String) -> Bool;
+	var isHidden:() -> Bool;
+	var on:(event:String, listener:Dynamic) -> Void;
+	var quit:() -> Void;
+	var relaunch:() -> Void;
+	var releaseSingleInstanceLock:() -> Void;
+	var removeAsDefaultProtocolClient:(scheme:String) -> Bool;
+	var removeListener:(event:String, listener:Dynamic) -> Void;
+	var requestSingleInstanceLock:() -> Bool;
+	var setActivationPolicy:(policy:String) -> Void;
+	var setAppUserModelId:(id:String) -> Void;
+	var setAsDefaultProtocolClient:(scheme:String) -> Bool;
+	var setBadgeCount:(count:Float) -> Bool;
+	var setLoginItemSettings:(settings:flight._js.ElectronLoginItemSettingsLike) -> Void;
+	var setName:(name:String) -> Void;
+	var show:() -> Void;
+};

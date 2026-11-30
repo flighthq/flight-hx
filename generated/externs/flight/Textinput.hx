@@ -10,8 +10,6 @@ extern inline function createSelectableRichTextManager():Dynamic {
 	return flight._hl._fn.Textinput.createSelectableRichTextManager();
 #elseif cpp
 	return flight._cpp._fn.Textinput.createSelectableRichTextManager();
-#elseif (js && flight_esm)
-	return flight._js._fn.Textinput.createSelectableRichTextManager();
 #else
 	#error "flight.Textinput: no backend for this target."
 #end
@@ -27,8 +25,6 @@ extern inline function blurSelectableRichText(manager:Dynamic):Void {
 	flight._hl._fn.Textinput.blurSelectableRichText(manager);
 #elseif cpp
 	flight._cpp._fn.Textinput.blurSelectableRichText(manager);
-#elseif (js && flight_esm)
-	flight._js._fn.Textinput.blurSelectableRichText(manager);
 #else
 	#error "flight.Textinput: no backend for this target."
 #end
@@ -44,8 +40,6 @@ extern inline function dispatchSelectableRichTextPointerDown(manager:Dynamic, ta
 	flight._hl._fn.Textinput.dispatchSelectableRichTextPointerDown(manager, target, x, y, extend);
 #elseif cpp
 	flight._cpp._fn.Textinput.dispatchSelectableRichTextPointerDown(manager, target, x, y, extend);
-#elseif (js && flight_esm)
-	flight._js._fn.Textinput.dispatchSelectableRichTextPointerDown(manager, target, x, y, extend);
 #else
 	#error "flight.Textinput: no backend for this target."
 #end
@@ -61,8 +55,6 @@ extern inline function dispatchSelectableRichTextPointerMove(manager:Dynamic, x:
 	flight._hl._fn.Textinput.dispatchSelectableRichTextPointerMove(manager, x, y);
 #elseif cpp
 	flight._cpp._fn.Textinput.dispatchSelectableRichTextPointerMove(manager, x, y);
-#elseif (js && flight_esm)
-	flight._js._fn.Textinput.dispatchSelectableRichTextPointerMove(manager, x, y);
 #else
 	#error "flight.Textinput: no backend for this target."
 #end
@@ -78,8 +70,6 @@ extern inline function dispatchSelectableRichTextWheel(manager:Dynamic, deltaLin
 	flight._hl._fn.Textinput.dispatchSelectableRichTextWheel(manager, deltaLines);
 #elseif cpp
 	flight._cpp._fn.Textinput.dispatchSelectableRichTextWheel(manager, deltaLines);
-#elseif (js && flight_esm)
-	flight._js._fn.Textinput.dispatchSelectableRichTextWheel(manager, deltaLines);
 #else
 	#error "flight.Textinput: no backend for this target."
 #end
@@ -95,8 +85,6 @@ extern inline function focusSelectableRichText(manager:Dynamic, target:flight.Fl
 	flight._hl._fn.Textinput.focusSelectableRichText(manager, target);
 #elseif cpp
 	flight._cpp._fn.Textinput.focusSelectableRichText(manager, target);
-#elseif (js && flight_esm)
-	flight._js._fn.Textinput.focusSelectableRichText(manager, target);
 #else
 	#error "flight.Textinput: no backend for this target."
 #end
@@ -112,8 +100,6 @@ extern inline function getSelectableRichTextSelectionText(manager:Dynamic):Strin
 	return cast flight._hl._fn.Textinput.getSelectableRichTextSelectionText(manager);
 #elseif cpp
 	return cast flight._cpp._fn.Textinput.getSelectableRichTextSelectionText(manager);
-#elseif (js && flight_esm)
-	return cast flight._js._fn.Textinput.getSelectableRichTextSelectionText(manager);
 #else
 	#error "flight.Textinput: no backend for this target."
 #end
@@ -129,8 +115,6 @@ extern inline function disableTextInput(node:flight.FlightNode):Void {
 	flight._hl._fn.Textinput.disableTextInput(node);
 #elseif cpp
 	flight._cpp._fn.Textinput.disableTextInput(node);
-#elseif (js && flight_esm)
-	flight._js._fn.Textinput.disableTextInput(node);
 #else
 	#error "flight.Textinput: no backend for this target."
 #end
@@ -146,8 +130,6 @@ extern inline function enableTextInput(node:flight.FlightNode, options:TextInput
 	return flight._hl._fn.Textinput.enableTextInput(node, options);
 #elseif cpp
 	return flight._cpp._fn.Textinput.enableTextInput(node, options);
-#elseif (js && flight_esm)
-	return flight._js._fn.Textinput.enableTextInput(node, options);
 #else
 	#error "flight.Textinput: no backend for this target."
 #end
@@ -163,8 +145,6 @@ extern inline function getTextInputState(node:flight.FlightNode):Dynamic {
 	return flight._hl._fn.Textinput.getTextInputState(node);
 #elseif cpp
 	return flight._cpp._fn.Textinput.getTextInputState(node);
-#elseif (js && flight_esm)
-	return flight._js._fn.Textinput.getTextInputState(node);
 #else
 	#error "flight.Textinput: no backend for this target."
 #end
@@ -180,8 +160,6 @@ extern inline function hasTextInput(node:flight.FlightNode):Bool {
 	return flight._hl._fn.Textinput.hasTextInput(node);
 #elseif cpp
 	return flight._cpp._fn.Textinput.hasTextInput(node);
-#elseif (js && flight_esm)
-	return flight._js._fn.Textinput.hasTextInput(node);
 #else
 	#error "flight.Textinput: no backend for this target."
 #end
@@ -197,8 +175,6 @@ extern inline function appendTextInput(source:flight.FlightNode, text:String):Vo
 	flight._hl._fn.Textinput.appendTextInput(source, cast text);
 #elseif cpp
 	flight._cpp._fn.Textinput.appendTextInput(source, cast text);
-#elseif (js && flight_esm)
-	flight._js._fn.Textinput.appendTextInput(source, text);
 #else
 	#error "flight.Textinput: no backend for this target."
 #end
@@ -214,8 +190,6 @@ extern inline function applyTextInputRestriction(source:flight.FlightNode, text:
 	return cast flight._hl._fn.Textinput.applyTextInputRestriction(source, cast text, replaceLength);
 #elseif cpp
 	return cast flight._cpp._fn.Textinput.applyTextInputRestriction(source, cast text, replaceLength);
-#elseif (js && flight_esm)
-	return cast flight._js._fn.Textinput.applyTextInputRestriction(source, text, replaceLength);
 #else
 	#error "flight.Textinput: no backend for this target."
 #end
@@ -231,8 +205,6 @@ extern inline function canRedoTextInput(source:flight.FlightNode):Bool {
 	return flight._hl._fn.Textinput.canRedoTextInput(source);
 #elseif cpp
 	return flight._cpp._fn.Textinput.canRedoTextInput(source);
-#elseif (js && flight_esm)
-	return flight._js._fn.Textinput.canRedoTextInput(source);
 #else
 	#error "flight.Textinput: no backend for this target."
 #end
@@ -248,8 +220,6 @@ extern inline function canUndoTextInput(source:flight.FlightNode):Bool {
 	return flight._hl._fn.Textinput.canUndoTextInput(source);
 #elseif cpp
 	return flight._cpp._fn.Textinput.canUndoTextInput(source);
-#elseif (js && flight_esm)
-	return flight._js._fn.Textinput.canUndoTextInput(source);
 #else
 	#error "flight.Textinput: no backend for this target."
 #end
@@ -265,8 +235,6 @@ extern inline function clearTextInputHistory(source:flight.FlightNode):Void {
 	flight._hl._fn.Textinput.clearTextInputHistory(source);
 #elseif cpp
 	flight._cpp._fn.Textinput.clearTextInputHistory(source);
-#elseif (js && flight_esm)
-	flight._js._fn.Textinput.clearTextInputHistory(source);
 #else
 	#error "flight.Textinput: no backend for this target."
 #end
@@ -282,8 +250,6 @@ extern inline function deleteTextInputBackward(source:flight.FlightNode):Void {
 	flight._hl._fn.Textinput.deleteTextInputBackward(source);
 #elseif cpp
 	flight._cpp._fn.Textinput.deleteTextInputBackward(source);
-#elseif (js && flight_esm)
-	flight._js._fn.Textinput.deleteTextInputBackward(source);
 #else
 	#error "flight.Textinput: no backend for this target."
 #end
@@ -299,8 +265,6 @@ extern inline function deleteTextInputForward(source:flight.FlightNode):Void {
 	flight._hl._fn.Textinput.deleteTextInputForward(source);
 #elseif cpp
 	flight._cpp._fn.Textinput.deleteTextInputForward(source);
-#elseif (js && flight_esm)
-	flight._js._fn.Textinput.deleteTextInputForward(source);
 #else
 	#error "flight.Textinput: no backend for this target."
 #end
@@ -316,8 +280,6 @@ extern inline function deleteTextInputWordBackward(source:flight.FlightNode):Voi
 	flight._hl._fn.Textinput.deleteTextInputWordBackward(source);
 #elseif cpp
 	flight._cpp._fn.Textinput.deleteTextInputWordBackward(source);
-#elseif (js && flight_esm)
-	flight._js._fn.Textinput.deleteTextInputWordBackward(source);
 #else
 	#error "flight.Textinput: no backend for this target."
 #end
@@ -333,8 +295,6 @@ extern inline function deleteTextInputWordForward(source:flight.FlightNode):Void
 	flight._hl._fn.Textinput.deleteTextInputWordForward(source);
 #elseif cpp
 	flight._cpp._fn.Textinput.deleteTextInputWordForward(source);
-#elseif (js && flight_esm)
-	flight._js._fn.Textinput.deleteTextInputWordForward(source);
 #else
 	#error "flight.Textinput: no backend for this target."
 #end
@@ -350,8 +310,6 @@ extern inline function getTextInputCaretIndex(source:flight.FlightNode):Int {
 	return flight._hl._fn.Textinput.getTextInputCaretIndex(source);
 #elseif cpp
 	return flight._cpp._fn.Textinput.getTextInputCaretIndex(source);
-#elseif (js && flight_esm)
-	return flight._js._fn.Textinput.getTextInputCaretIndex(source);
 #else
 	#error "flight.Textinput: no backend for this target."
 #end
@@ -367,8 +325,6 @@ extern inline function getTextInputCaretRectangle(out:TextSelectionRectangle, so
 	flight._hl._fn.Textinput.getTextInputCaretRectangle(out, source, layout);
 #elseif cpp
 	flight._cpp._fn.Textinput.getTextInputCaretRectangle(out, source, layout);
-#elseif (js && flight_esm)
-	flight._js._fn.Textinput.getTextInputCaretRectangle(out, source, layout);
 #else
 	#error "flight.Textinput: no backend for this target."
 #end
@@ -384,8 +340,6 @@ extern inline function getTextInputCharacterIndexAtPoint(source:flight.FlightNod
 	return flight._hl._fn.Textinput.getTextInputCharacterIndexAtPoint(source, layout, x, y);
 #elseif cpp
 	return flight._cpp._fn.Textinput.getTextInputCharacterIndexAtPoint(source, layout, x, y);
-#elseif (js && flight_esm)
-	return flight._js._fn.Textinput.getTextInputCharacterIndexAtPoint(source, layout, x, y);
 #else
 	#error "flight.Textinput: no backend for this target."
 #end
@@ -401,8 +355,6 @@ extern inline function getTextInputDisplayText(source:flight.FlightNode):String 
 	return cast flight._hl._fn.Textinput.getTextInputDisplayText(source);
 #elseif cpp
 	return cast flight._cpp._fn.Textinput.getTextInputDisplayText(source);
-#elseif (js && flight_esm)
-	return cast flight._js._fn.Textinput.getTextInputDisplayText(source);
 #else
 	#error "flight.Textinput: no backend for this target."
 #end
@@ -418,8 +370,6 @@ extern inline function getTextInputSelectionBeginIndex(source:flight.FlightNode)
 	return flight._hl._fn.Textinput.getTextInputSelectionBeginIndex(source);
 #elseif cpp
 	return flight._cpp._fn.Textinput.getTextInputSelectionBeginIndex(source);
-#elseif (js && flight_esm)
-	return flight._js._fn.Textinput.getTextInputSelectionBeginIndex(source);
 #else
 	#error "flight.Textinput: no backend for this target."
 #end
@@ -435,8 +385,6 @@ extern inline function getTextInputSelectionEndIndex(source:flight.FlightNode):I
 	return flight._hl._fn.Textinput.getTextInputSelectionEndIndex(source);
 #elseif cpp
 	return flight._cpp._fn.Textinput.getTextInputSelectionEndIndex(source);
-#elseif (js && flight_esm)
-	return flight._js._fn.Textinput.getTextInputSelectionEndIndex(source);
 #else
 	#error "flight.Textinput: no backend for this target."
 #end
@@ -452,8 +400,6 @@ extern inline function getTextInputSelectionRectangles(out:Dynamic, source:fligh
 	flight._hl._fn.Textinput.getTextInputSelectionRectangles(out, source, layout);
 #elseif cpp
 	flight._cpp._fn.Textinput.getTextInputSelectionRectangles(out, source, layout);
-#elseif (js && flight_esm)
-	flight._js._fn.Textinput.getTextInputSelectionRectangles(out, source, layout);
 #else
 	#error "flight.Textinput: no backend for this target."
 #end
@@ -469,8 +415,6 @@ extern inline function getTextInputSelectionText(source:flight.FlightNode):Strin
 	return cast flight._hl._fn.Textinput.getTextInputSelectionText(source);
 #elseif cpp
 	return cast flight._cpp._fn.Textinput.getTextInputSelectionText(source);
-#elseif (js && flight_esm)
-	return cast flight._js._fn.Textinput.getTextInputSelectionText(source);
 #else
 	#error "flight.Textinput: no backend for this target."
 #end
@@ -486,8 +430,6 @@ extern inline function handleTextInputKeyboard(source:flight.FlightNode, data:In
 	return flight._hl._fn.Textinput.handleTextInputKeyboard(source, data, options);
 #elseif cpp
 	return flight._cpp._fn.Textinput.handleTextInputKeyboard(source, data, options);
-#elseif (js && flight_esm)
-	return flight._js._fn.Textinput.handleTextInputKeyboard(source, data, options);
 #else
 	#error "flight.Textinput: no backend for this target."
 #end
@@ -503,8 +445,6 @@ extern inline function insertTextInput(source:flight.FlightNode, text:String):Vo
 	flight._hl._fn.Textinput.insertTextInput(source, cast text);
 #elseif cpp
 	flight._cpp._fn.Textinput.insertTextInput(source, cast text);
-#elseif (js && flight_esm)
-	flight._js._fn.Textinput.insertTextInput(source, text);
 #else
 	#error "flight.Textinput: no backend for this target."
 #end
@@ -520,8 +460,6 @@ extern inline function moveTextInputCaret(source:flight.FlightNode, index:Int, e
 	flight._hl._fn.Textinput.moveTextInputCaret(source, index, extendSelection);
 #elseif cpp
 	flight._cpp._fn.Textinput.moveTextInputCaret(source, index, extendSelection);
-#elseif (js && flight_esm)
-	flight._js._fn.Textinput.moveTextInputCaret(source, index, extendSelection);
 #else
 	#error "flight.Textinput: no backend for this target."
 #end
@@ -537,8 +475,6 @@ extern inline function moveTextInputCaretByWord(source:flight.FlightNode, direct
 	flight._hl._fn.Textinput.moveTextInputCaretByWord(source, direction, extendSelection);
 #elseif cpp
 	flight._cpp._fn.Textinput.moveTextInputCaretByWord(source, direction, extendSelection);
-#elseif (js && flight_esm)
-	flight._js._fn.Textinput.moveTextInputCaretByWord(source, direction, extendSelection);
 #else
 	#error "flight.Textinput: no backend for this target."
 #end
@@ -554,8 +490,6 @@ extern inline function moveTextInputCaretDown(source:flight.FlightNode, layout:T
 	flight._hl._fn.Textinput.moveTextInputCaretDown(source, layout, extendSelection);
 #elseif cpp
 	flight._cpp._fn.Textinput.moveTextInputCaretDown(source, layout, extendSelection);
-#elseif (js && flight_esm)
-	flight._js._fn.Textinput.moveTextInputCaretDown(source, layout, extendSelection);
 #else
 	#error "flight.Textinput: no backend for this target."
 #end
@@ -571,8 +505,6 @@ extern inline function moveTextInputCaretToLineEnd(source:flight.FlightNode, lay
 	flight._hl._fn.Textinput.moveTextInputCaretToLineEnd(source, layout, extendSelection);
 #elseif cpp
 	flight._cpp._fn.Textinput.moveTextInputCaretToLineEnd(source, layout, extendSelection);
-#elseif (js && flight_esm)
-	flight._js._fn.Textinput.moveTextInputCaretToLineEnd(source, layout, extendSelection);
 #else
 	#error "flight.Textinput: no backend for this target."
 #end
@@ -588,8 +520,6 @@ extern inline function moveTextInputCaretToLineStart(source:flight.FlightNode, l
 	flight._hl._fn.Textinput.moveTextInputCaretToLineStart(source, layout, extendSelection);
 #elseif cpp
 	flight._cpp._fn.Textinput.moveTextInputCaretToLineStart(source, layout, extendSelection);
-#elseif (js && flight_esm)
-	flight._js._fn.Textinput.moveTextInputCaretToLineStart(source, layout, extendSelection);
 #else
 	#error "flight.Textinput: no backend for this target."
 #end
@@ -605,8 +535,6 @@ extern inline function moveTextInputCaretUp(source:flight.FlightNode, layout:Tex
 	flight._hl._fn.Textinput.moveTextInputCaretUp(source, layout, extendSelection);
 #elseif cpp
 	flight._cpp._fn.Textinput.moveTextInputCaretUp(source, layout, extendSelection);
-#elseif (js && flight_esm)
-	flight._js._fn.Textinput.moveTextInputCaretUp(source, layout, extendSelection);
 #else
 	#error "flight.Textinput: no backend for this target."
 #end
@@ -622,8 +550,6 @@ extern inline function redoTextInput(source:flight.FlightNode):Void {
 	flight._hl._fn.Textinput.redoTextInput(source);
 #elseif cpp
 	flight._cpp._fn.Textinput.redoTextInput(source);
-#elseif (js && flight_esm)
-	flight._js._fn.Textinput.redoTextInput(source);
 #else
 	#error "flight.Textinput: no backend for this target."
 #end
@@ -639,8 +565,6 @@ extern inline function replaceSelectedTextInput(source:flight.FlightNode, text:S
 	flight._hl._fn.Textinput.replaceSelectedTextInput(source, cast text, options);
 #elseif cpp
 	flight._cpp._fn.Textinput.replaceSelectedTextInput(source, cast text, options);
-#elseif (js && flight_esm)
-	flight._js._fn.Textinput.replaceSelectedTextInput(source, text, options);
 #else
 	#error "flight.Textinput: no backend for this target."
 #end
@@ -656,8 +580,6 @@ extern inline function replaceTextInput(source:flight.FlightNode, beginIndex:Int
 	flight._hl._fn.Textinput.replaceTextInput(source, beginIndex, endIndex, cast text, options);
 #elseif cpp
 	flight._cpp._fn.Textinput.replaceTextInput(source, beginIndex, endIndex, cast text, options);
-#elseif (js && flight_esm)
-	flight._js._fn.Textinput.replaceTextInput(source, beginIndex, endIndex, text, options);
 #else
 	#error "flight.Textinput: no backend for this target."
 #end
@@ -673,8 +595,6 @@ extern inline function scrollTextInputCaretIntoView(source:flight.FlightNode, la
 	flight._hl._fn.Textinput.scrollTextInputCaretIntoView(source, layout, viewportWidth, viewportHeight);
 #elseif cpp
 	flight._cpp._fn.Textinput.scrollTextInputCaretIntoView(source, layout, viewportWidth, viewportHeight);
-#elseif (js && flight_esm)
-	flight._js._fn.Textinput.scrollTextInputCaretIntoView(source, layout, viewportWidth, viewportHeight);
 #else
 	#error "flight.Textinput: no backend for this target."
 #end
@@ -690,8 +610,6 @@ extern inline function selectAllTextInput(source:flight.FlightNode):Void {
 	flight._hl._fn.Textinput.selectAllTextInput(source);
 #elseif cpp
 	flight._cpp._fn.Textinput.selectAllTextInput(source);
-#elseif (js && flight_esm)
-	flight._js._fn.Textinput.selectAllTextInput(source);
 #else
 	#error "flight.Textinput: no backend for this target."
 #end
@@ -707,8 +625,6 @@ extern inline function selectLineAtTextInputIndex(source:flight.FlightNode, inde
 	flight._hl._fn.Textinput.selectLineAtTextInputIndex(source, index);
 #elseif cpp
 	flight._cpp._fn.Textinput.selectLineAtTextInputIndex(source, index);
-#elseif (js && flight_esm)
-	flight._js._fn.Textinput.selectLineAtTextInputIndex(source, index);
 #else
 	#error "flight.Textinput: no backend for this target."
 #end
@@ -724,8 +640,6 @@ extern inline function selectWordAtTextInputIndex(source:flight.FlightNode, inde
 	flight._hl._fn.Textinput.selectWordAtTextInputIndex(source, index);
 #elseif cpp
 	flight._cpp._fn.Textinput.selectWordAtTextInputIndex(source, index);
-#elseif (js && flight_esm)
-	flight._js._fn.Textinput.selectWordAtTextInputIndex(source, index);
 #else
 	#error "flight.Textinput: no backend for this target."
 #end
@@ -741,8 +655,6 @@ extern inline function setTextInputSelection(source:flight.FlightNode, beginInde
 	flight._hl._fn.Textinput.setTextInputSelection(source, beginIndex, endIndex);
 #elseif cpp
 	flight._cpp._fn.Textinput.setTextInputSelection(source, beginIndex, endIndex);
-#elseif (js && flight_esm)
-	flight._js._fn.Textinput.setTextInputSelection(source, beginIndex, endIndex);
 #else
 	#error "flight.Textinput: no backend for this target."
 #end
@@ -758,8 +670,6 @@ extern inline function undoTextInput(source:flight.FlightNode):Void {
 	flight._hl._fn.Textinput.undoTextInput(source);
 #elseif cpp
 	flight._cpp._fn.Textinput.undoTextInput(source);
-#elseif (js && flight_esm)
-	flight._js._fn.Textinput.undoTextInput(source);
 #else
 	#error "flight.Textinput: no backend for this target."
 #end
@@ -775,8 +685,6 @@ extern inline function createTextInputManager():Dynamic {
 	return flight._hl._fn.Textinput.createTextInputManager();
 #elseif cpp
 	return flight._cpp._fn.Textinput.createTextInputManager();
-#elseif (js && flight_esm)
-	return flight._js._fn.Textinput.createTextInputManager();
 #else
 	#error "flight.Textinput: no backend for this target."
 #end
@@ -792,8 +700,6 @@ extern inline function blurTextInput(manager:Dynamic):Void {
 	flight._hl._fn.Textinput.blurTextInput(manager);
 #elseif cpp
 	flight._cpp._fn.Textinput.blurTextInput(manager);
-#elseif (js && flight_esm)
-	flight._js._fn.Textinput.blurTextInput(manager);
 #else
 	#error "flight.Textinput: no backend for this target."
 #end
@@ -809,8 +715,6 @@ extern inline function connectInputToTextInput(input:TextInputSource, manager:Dy
 	return flight._hl._fn.Textinput.connectInputToTextInput(input, manager);
 #elseif cpp
 	return flight._cpp._fn.Textinput.connectInputToTextInput(input, manager);
-#elseif (js && flight_esm)
-	return flight._js._fn.Textinput.connectInputToTextInput(input, manager);
 #else
 	#error "flight.Textinput: no backend for this target."
 #end
@@ -826,8 +730,6 @@ extern inline function dispatchTextInput(manager:Dynamic, text:String):Bool {
 	return flight._hl._fn.Textinput.dispatchTextInput(manager, cast text);
 #elseif cpp
 	return flight._cpp._fn.Textinput.dispatchTextInput(manager, cast text);
-#elseif (js && flight_esm)
-	return flight._js._fn.Textinput.dispatchTextInput(manager, text);
 #else
 	#error "flight.Textinput: no backend for this target."
 #end
@@ -843,8 +745,6 @@ extern inline function dispatchTextInputPointerDown(manager:Dynamic, target:flig
 	flight._hl._fn.Textinput.dispatchTextInputPointerDown(manager, target, x, y, extend, clickCount);
 #elseif cpp
 	flight._cpp._fn.Textinput.dispatchTextInputPointerDown(manager, target, x, y, extend, clickCount);
-#elseif (js && flight_esm)
-	flight._js._fn.Textinput.dispatchTextInputPointerDown(manager, target, x, y, extend, clickCount);
 #else
 	#error "flight.Textinput: no backend for this target."
 #end
@@ -860,8 +760,6 @@ extern inline function dispatchTextInputPointerMove(manager:Dynamic, x:Float, y:
 	flight._hl._fn.Textinput.dispatchTextInputPointerMove(manager, x, y);
 #elseif cpp
 	flight._cpp._fn.Textinput.dispatchTextInputPointerMove(manager, x, y);
-#elseif (js && flight_esm)
-	flight._js._fn.Textinput.dispatchTextInputPointerMove(manager, x, y);
 #else
 	#error "flight.Textinput: no backend for this target."
 #end
@@ -877,8 +775,6 @@ extern inline function dispatchTextInputWheel(manager:Dynamic, deltaLines:Float)
 	flight._hl._fn.Textinput.dispatchTextInputWheel(manager, deltaLines);
 #elseif cpp
 	flight._cpp._fn.Textinput.dispatchTextInputWheel(manager, deltaLines);
-#elseif (js && flight_esm)
-	flight._js._fn.Textinput.dispatchTextInputWheel(manager, deltaLines);
 #else
 	#error "flight.Textinput: no backend for this target."
 #end
@@ -894,8 +790,6 @@ extern inline function focusTextInput(manager:Dynamic, target:flight.FlightNode)
 	flight._hl._fn.Textinput.focusTextInput(manager, target);
 #elseif cpp
 	flight._cpp._fn.Textinput.focusTextInput(manager, target);
-#elseif (js && flight_esm)
-	flight._js._fn.Textinput.focusTextInput(manager, target);
 #else
 	#error "flight.Textinput: no backend for this target."
 #end
@@ -911,8 +805,6 @@ extern inline function freeSelectableRichTextManagerRef(ptr:SelectableRichTextMa
 	flight._hl._fn.Textinput.freeSelectableRichTextManagerRef(ptr);
 #elseif cpp
 	flight._cpp._fn.Textinput.freeSelectableRichTextManagerRef(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Textinput.freeSelectableRichTextManagerRef(ptr);
 #else
 	#error "flight.Textinput: no backend for this target."
 #end
@@ -928,8 +820,6 @@ extern inline function freeTextInputManagerRef(ptr:TextInputManager):Void {
 	flight._hl._fn.Textinput.freeTextInputManagerRef(ptr);
 #elseif cpp
 	flight._cpp._fn.Textinput.freeTextInputManagerRef(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Textinput.freeTextInputManagerRef(ptr);
 #else
 	#error "flight.Textinput: no backend for this target."
 #end
@@ -945,8 +835,6 @@ extern inline function freeTextInputDisposer(ptr:TextInputDisposer):Void {
 	flight._hl._fn.Textinput.freeTextInputDisposer(ptr);
 #elseif cpp
 	flight._cpp._fn.Textinput.freeTextInputDisposer(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Textinput.freeTextInputDisposer(ptr);
 #else
 	#error "flight.Textinput: no backend for this target."
 #end

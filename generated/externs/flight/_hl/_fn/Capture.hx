@@ -15,6 +15,10 @@ extern class Capture {
 	public static function setCaptureBaselineField(baseline:flight._hl.CaptureBaseline, column:hl.Bytes, field:Int, value:hl.Bytes):Void;
 	@:hlNative("flight", "flight_set_capture_baseline_provenance")
 	public static function setCaptureBaselineProvenance(baseline:flight._hl.CaptureBaseline, column:hl.Bytes, field:Int, provenance:flight._hl.CaptureBaselineProvenance):Void;
+	@:hlNative("flight", "flight_capture_parity_tolerance")
+	public static function captureParityTolerance():Float;
+	@:hlNative("flight", "flight_capture_regression_tolerance")
+	public static function captureRegressionTolerance():Float;
 	@:hlNative("flight", "flight_compare_capture_fingerprints")
 	public static function compareCaptureFingerprints(a:hl.Bytes, b:hl.Bytes):Float;
 	@:hlNative("flight", "flight_evaluate_capture_parity")

@@ -9,10 +9,14 @@ extern class Surface {
 	public static function resizeSurface(capability:flight._cpp.HostSurfaceResizeCapability, surface:flight._cpp.SurfaceRef, width:Single, height:Single):Void;
 	@:native("flight_set_surface_display_size")
 	public static function setSurfaceDisplaySize(capability:flight._cpp.HostSurfaceDisplayCapability, surface:flight._cpp.SurfaceRef, width:Single, height:Single):Void;
+	@:native("flight_create_wgpu_host_acquisition")
+	public static function createWgpuHostAcquisition():flight._cpp.WgpuHostAcquisition;
 	@:native("flight_attach_window_render_state")
 	public static function attachWindowRenderState(hostSurfaceResize:flight._cpp.HostSurfaceResizeCapability, win:cpp.Star<cpp.Void>, surface:flight._cpp.SurfaceRef):Void;
 	@:native("flight_detach_window_render_state")
 	public static function detachWindowRenderState(win:cpp.Star<cpp.Void>):Void;
 	@:native("flight_free_canvas_surface_ref")
 	public static function freeCanvasSurfaceRef(ptr:flight._cpp.CanvasSurface):Void;
+	@:native("flight_free_wgpu_host_acquisition")
+	public static function freeWgpuHostAcquisition(ptr:flight._cpp.WgpuHostAcquisition):Void;
 }

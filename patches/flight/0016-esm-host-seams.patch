@@ -1,8 +1,8 @@
 diff --git a/crates/flight-bindgen/src/haxe_js.rs b/crates/flight-bindgen/src/haxe_js.rs
-index 078fc749b5716310891d6ba014e8d332e15ec585..13c5b26354184cdd161793c51a12d91fc3a2fd6c 100644
+index 53d5ffc4..05384385 100644
 --- a/crates/flight-bindgen/src/haxe_js.rs
 +++ b/crates/flight-bindgen/src/haxe_js.rs
-@@ -115,6 +115,15 @@ pub fn generate(exports: &[CrateExports], out_dir: &Path, ffi_surface: Option<&F
+@@ -126,6 +126,15 @@ pub fn generate(
      let js_dir = out_dir.join("flight").join("_js");
      let fn_dir = js_dir.join("_fn");
      fs::create_dir_all(&fn_dir).unwrap();
@@ -20,7 +20,7 @@ index 078fc749b5716310891d6ba014e8d332e15ec585..13c5b26354184cdd161793c51a12d91f
              &js_dir.join(format!("{BYTE_RESULT_TYPE}.hx")),
 diff --git a/crates/flight-bindgen/src/host_app.hx.in b/crates/flight-bindgen/src/host_app.hx.in
 new file mode 100644
-index 0000000000000000000000000000000000000000..42119f72034f1c67f0cd6aa1a9a56331b99c1f04
+index 00000000..42119f72
 --- /dev/null
 +++ b/crates/flight-bindgen/src/host_app.hx.in
 @@ -0,0 +1,64 @@
@@ -90,7 +90,7 @@ index 0000000000000000000000000000000000000000..42119f72034f1c67f0cd6aa1a9a56331
 +#end
 diff --git a/crates/flight-bindgen/src/host_capacitor.hx.in b/crates/flight-bindgen/src/host_capacitor.hx.in
 new file mode 100644
-index 0000000000000000000000000000000000000000..3d6eed6cd2342bd5ca739f3fc811fbc326998b60
+index 00000000..3d6eed6c
 --- /dev/null
 +++ b/crates/flight-bindgen/src/host_capacitor.hx.in
 @@ -0,0 +1,19 @@
@@ -115,7 +115,7 @@ index 0000000000000000000000000000000000000000..3d6eed6cd2342bd5ca739f3fc811fbc3
 +#end
 diff --git a/crates/flight-bindgen/src/host_electron.hx.in b/crates/flight-bindgen/src/host_electron.hx.in
 new file mode 100644
-index 0000000000000000000000000000000000000000..6bafb2aec160eed9ac989a0c24d95bfb032c883c
+index 00000000..6bafb2ae
 --- /dev/null
 +++ b/crates/flight-bindgen/src/host_electron.hx.in
 @@ -0,0 +1,24 @@
@@ -145,7 +145,7 @@ index 0000000000000000000000000000000000000000..6bafb2aec160eed9ac989a0c24d95bfb
 +#end
 diff --git a/crates/flight-bindgen/src/host_tauri.hx.in b/crates/flight-bindgen/src/host_tauri.hx.in
 new file mode 100644
-index 0000000000000000000000000000000000000000..39426e69ba10233ee6ffb0dccee4d0a147b8d8b1
+index 00000000..39426e69
 --- /dev/null
 +++ b/crates/flight-bindgen/src/host_tauri.hx.in
 @@ -0,0 +1,19 @@
@@ -170,7 +170,7 @@ index 0000000000000000000000000000000000000000..39426e69ba10233ee6ffb0dccee4d0a1
 +#end
 diff --git a/crates/flight-bindgen/src/host_web.hx.in b/crates/flight-bindgen/src/host_web.hx.in
 new file mode 100644
-index 0000000000000000000000000000000000000000..52686b809587b4ce102b5bdb72bffd669a0ae73b
+index 00000000..52686b80
 --- /dev/null
 +++ b/crates/flight-bindgen/src/host_web.hx.in
 @@ -0,0 +1,127 @@

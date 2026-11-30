@@ -1,4 +1,6 @@
 package flight._js;
 
-abstract CanvasSurface(Dynamic) {
-}
+typedef CanvasSurface = {
+	final __brand:String;
+	final context:js.html.CanvasRenderingContext2D;
+};

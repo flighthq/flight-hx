@@ -33,4 +33,7 @@ abstract Environment(hl.Bytes) {
 	inline public function free():Void {
 		flight._hl._fn.Lighting.freeEnvironment(cast this);
 	}
+	inline public function bakeWgpuIbl(state:flight._hl.WgpuRenderState):Void {
+		flight._hl._fn.Scene3dWgpu.bakeWgpuEnvironmentIbl(state, cast this);
+	}
 }

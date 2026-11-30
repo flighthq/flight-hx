@@ -1,7 +1,13 @@
 package flight._js;
 
-abstract VoxelGrid(Dynamic) {
-	public var depth(get, set):Int;
-	inline function get_depth():Int return untyped this.depth;
-	inline function set_depth(value:Int):Int return untyped this.depth = value;
-}
+typedef VoxelGrid = {
+	var alphaType:flight._js.AlphaType;
+	var data:js.lib.Uint8Array;
+	var depth:Float;
+	var format:flight._js.PixelFormat;
+	final gamut:String;
+	var height:Float;
+	final kind:String;
+	var version:Float;
+	var width:Float;
+};

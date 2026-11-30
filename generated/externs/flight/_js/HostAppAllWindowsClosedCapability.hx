@@ -1,4 +1,5 @@
 package flight._js;
 
-abstract HostAppAllWindowsClosedCapability(Dynamic) {
-}
+typedef HostAppAllWindowsClosedCapability = {
+	var subscribe:(listener:(() -> Void)) -> (() -> Void);
+};

@@ -154,9 +154,6 @@ abstract Path(Dynamic) {
 	inline public function translate(dx:Float, dy:Float, out:flight._js.Path):Void {
 		flight._js._fn.Path.translatePath(cast this, dx, dy, out);
 	}
-	inline public function free():Void {
-		flight._js._fn.Path.freePath(cast this);
-	}
 	inline public function explainOffset(pathBooleanKernel:flight._js.PathBooleanKernel, delta:Float, options:Null<flight._js.PathOffsetOptions>):Null<flight._js.PathBooleanExplanation> {
 		return flight._js._fn.PathBoolean.explainOffsetPath(pathBooleanKernel, cast this, delta, options);
 	}

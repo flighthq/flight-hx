@@ -1,4 +1,5 @@
 package flight._js;
 
-abstract HostStatusBarVisibilityCapability(Dynamic) {
-}
+typedef HostStatusBarVisibilityCapability = {
+	var setVisible:(visible:Bool, ?animation:String) -> Void;
+};

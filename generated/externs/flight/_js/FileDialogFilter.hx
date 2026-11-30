@@ -1,7 +1,6 @@
 package flight._js;
 
-abstract FileDialogFilter(Dynamic) {
-	public var name(get, set):String;
-	inline function get_name():String return untyped this.name;
-	inline function set_name(value:String):String return untyped this.name = value;
-}
+typedef FileDialogFilter = {
+	final accept:haxe.DynamicAccess<haxe.ds.ReadOnlyArray<String>>;
+	final name:String;
+};

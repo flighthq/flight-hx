@@ -9,9 +9,9 @@ extern class Selection {
 	@:native("beginLassoSelection")
 	public static function beginLassoSelection(selection:flight._js.LassoSelection, startX:Float, startY:Float):Void;
 	@:native("endLassoSelection")
-	public static function endLassoSelection(selection:flight._js.LassoSelection):flight._js.Path;
+	public static function endLassoSelection(selection:flight._js.LassoSelection):Dynamic;
 	@:native("getLassoSelectionPath")
-	public static function getLassoSelectionPath(selection:flight._js.LassoSelection):flight._js.Path;
+	public static function getLassoSelectionPath(selection:flight._js.LassoSelection):Dynamic;
 	@:native("findNodesInLassoSelection")
 	public static function findNodesInLassoSelection(out:Dynamic, selection:flight._js.LassoSelection, candidates:Dynamic):Void;
 	@:native("createMarqueeSelection")

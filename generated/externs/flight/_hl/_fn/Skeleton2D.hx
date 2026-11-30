@@ -1,8 +1,16 @@
 package flight._hl._fn;
 
 extern class Skeleton2D {
+	@:hlNative("flight", "flight_bounding_box_attachment_2d_kind")
+	public static function boundingBoxAttachment2dKind():hl.Bytes;
+	@:hlNative("flight", "flight_clipping_attachment_2d_kind")
+	public static function clippingAttachment2dKind():hl.Bytes;
 	@:hlNative("flight", "flight_register_skeleton_2d_deform_animation_target")
 	public static function registerSkeleton2dDeformAnimationTarget(registry:flight._hl.Skeleton2DAnimationTargetBinderRegistry):Void;
+	@:hlNative("flight", "flight_mesh_attachment_2d_kind")
+	public static function meshAttachment2dKind():hl.Bytes;
+	@:hlNative("flight", "flight_path_attachment_2d_kind")
+	public static function pathAttachment2dKind():hl.Bytes;
 	@:hlNative("flight", "flight_explain_skeleton_2d_channel_interpolation")
 	public static function explainSkeleton2dChannelInterpolation(channel:flight._hl.AnimationChannel, subject:hl.Bytes):flight._hl.Skeleton2DCoercedInterpolation;
 	@:hlNative("flight", "flight_is_skeleton_2d_stepped_channel_subject")
@@ -25,6 +33,10 @@ extern class Skeleton2D {
 	public static function solveSkeleton2dPathConstraintSkeleton2DpathConstraint(skeleton:flight._hl.Skeleton2D, constraint:flight._hl.Skeleton2DPathConstraint):Void;
 	@:hlNative("flight", "flight_solve_skeleton_2d_path_constraint__skeleton2_dtransform_constraint")
 	public static function solveSkeleton2dPathConstraintSkeleton2DtransformConstraint(skeleton:flight._hl.Skeleton2D, constraint:flight._hl.Skeleton2DTransformConstraint):Void;
+	@:hlNative("flight", "flight_point_attachment_2d_kind")
+	public static function pointAttachment2dKind():hl.Bytes;
+	@:hlNative("flight", "flight_region_attachment_2d_kind")
+	public static function regionAttachment2dKind():hl.Bytes;
 	@:hlNative("flight", "flight_compute_skeleton_2d_bone_matrices")
 	public static function computeSkeleton2dBoneMatrices(skeleton:flight._hl.Skeleton2D):Void;
 	@:hlNative("flight", "flight_compute_skeleton_2d_bone_world_transform")
@@ -41,6 +53,8 @@ extern class Skeleton2D {
 	public static function getSkeleton2dBoneWorldMatrix(out:flight._hl.Matrix, skeleton:flight._hl.Skeleton2D, boneIndex:Int):Bool;
 	@:hlNative("flight", "flight_set_skeleton_2d_bind_pose")
 	public static function setSkeleton2dBindPose(skeleton:flight._hl.Skeleton2D):Void;
+	@:hlNative("flight", "flight_skeleton_2d_matrix_stride")
+	public static function skeleton2dMatrixStride():Int;
 	@:hlNative("flight", "flight_validate_skeleton_2d")
 	public static function validateSkeleton2d(skeleton:flight._hl.Skeleton2D):hl.Bytes;
 	@:hlNative("flight", "flight_create_skeleton_2d_bone_animation_target")

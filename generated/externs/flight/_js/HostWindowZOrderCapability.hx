@@ -1,4 +1,5 @@
 package flight._js;
 
-abstract HostWindowZOrderCapability(Dynamic) {
-}
+typedef HostWindowZOrderCapability = {
+	var setAlwaysOnTop:(win:flight._js.AppWindow, alwaysOnTop:Bool) -> Void;
+};

@@ -8,9 +8,9 @@ extern class Selection {
 	@:hlNative("flight", "flight_begin_lasso_selection")
 	public static function beginLassoSelection(selection:flight._hl.LassoSelection, startX:Float, startY:Float):Void;
 	@:hlNative("flight", "flight_end_lasso_selection")
-	public static function endLassoSelection(selection:flight._hl.LassoSelection):flight._hl.Path;
+	public static function endLassoSelection(selection:flight._hl.LassoSelection):hl.Bytes;
 	@:hlNative("flight", "flight_get_lasso_selection_path")
-	public static function getLassoSelectionPath(selection:flight._hl.LassoSelection):flight._hl.Path;
+	public static function getLassoSelectionPath(selection:flight._hl.LassoSelection):hl.Bytes;
 	@:hlNative("flight", "flight_find_nodes_in_lasso_selection")
 	public static function findNodesInLassoSelection(out:flight._hl.FlightNodeArray, selection:flight._hl.LassoSelection, candidates:flight._hl.FlightNodeArray):Void;
 	@:hlNative("flight", "flight_create_marquee_selection")

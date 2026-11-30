@@ -3,10 +3,18 @@ package flight._hl._fn;
 extern class ParticlesFormats {
 	@:hlNative("flight", "flight_detect_particle_format")
 	public static function detectParticleFormat(registry:flight._hl.ParticleFormatRegistry, text:hl.Bytes):flight._hl.ParticleFormatKind;
+	@:hlNative("flight", "flight_create_particle_format_registry")
+	public static function createParticleFormatRegistry():flight._hl.ParticleFormatRegistry;
 	@:hlNative("flight", "flight_detect_registered_particle_format")
 	public static function detectRegisteredParticleFormat(registry:flight._hl.ParticleFormatRegistry, text:hl.Bytes):flight._hl.ParticleFormatKind;
+	@:hlNative("flight", "flight_get_registered_particle_format_at")
+	public static function getRegisteredParticleFormatAt(registry:flight._hl.ParticleFormatRegistry, index:Int):hl.Bytes;
+	@:hlNative("flight", "flight_get_registered_particle_format_count")
+	public static function getRegisteredParticleFormatCount(registry:flight._hl.ParticleFormatRegistry):Int;
 	@:hlNative("flight", "flight_get_registered_particle_formats")
 	public static function getRegisteredParticleFormats(out:hl.Bytes, registry:flight._hl.ParticleFormatRegistry):Void;
+	@:hlNative("flight", "flight_has_registered_particle_format")
+	public static function hasRegisteredParticleFormat(registry:flight._hl.ParticleFormatRegistry, kind:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_parse_registered_particle_format")
 	public static function parseRegisteredParticleFormat(registry:flight._hl.ParticleFormatRegistry, text:hl.Bytes, kind:hl.Bytes, options:flight._hl.ParseParticleConfigOptions):flight._hl.ParticleConfigParseResult;
 	@:hlNative("flight", "flight_register_particle_format")
@@ -57,6 +65,24 @@ extern class ParticlesFormats {
 	public static function serializeStarlingPex(config:flight._hl.ParticleEmitterConfig, existing:flight._hl.StarlingPexDocument, options:flight._hl.StarlingPexSerializeOptions):hl.Bytes;
 	@:hlNative("flight", "flight_serialize_starling_pex_document")
 	public static function serializeStarlingPexDocument(config:flight._hl.ParticleEmitterConfig, existing:flight._hl.StarlingPexDocument, options:flight._hl.StarlingPexSerializeOptions):flight._hl.ParticleSerializeResult;
+	@:hlNative("flight", "flight_get_particle_config_parse_result_format")
+	public static function getParticleConfigParseResultFormat(result:flight._hl.ParticleConfigParseResult):hl.Bytes;
+	@:hlNative("flight", "flight_get_particle_serialize_result_text")
+	public static function getParticleSerializeResultText(result:flight._hl.ParticleSerializeResult):hl.Bytes;
+	@:hlNative("flight", "flight_libgdx_particle_format_kind")
+	public static function libgdxParticleFormatKind():hl.Bytes;
+	@:hlNative("flight", "flight_particle_designer_format_kind")
+	public static function particleDesignerFormatKind():hl.Bytes;
+	@:hlNative("flight", "flight_particles_requirement_key_namespace")
+	public static function particlesRequirementKeyNamespace():hl.Bytes;
+	@:hlNative("flight", "flight_pixi_particle_format_kind")
+	public static function pixiParticleFormatKind():hl.Bytes;
+	@:hlNative("flight", "flight_spine_particle_format_kind")
+	public static function spineParticleFormatKind():hl.Bytes;
+	@:hlNative("flight", "flight_starling_pex_format_kind")
+	public static function starlingPexFormatKind():hl.Bytes;
+	@:hlNative("flight", "flight_unity_particle_format_kind")
+	public static function unityParticleFormatKind():hl.Bytes;
 	@:hlNative("flight", "flight_parse_unity_particle")
 	public static function parseUnityParticle(json:hl.Bytes, options:flight._hl.UnityParseOptions):flight._hl.ParticleEmitterConfig;
 	@:hlNative("flight", "flight_parse_unity_particle_document")
@@ -67,6 +93,8 @@ extern class ParticlesFormats {
 	public static function serializeUnityParticleDocument(config:flight._hl.ParticleEmitterConfig, existing:flight._hl.UnityParticleDocument, options:flight._hl.UnitySerializeOptions):flight._hl.ParticleSerializeResult;
 	@:hlNative("flight", "flight_free_particle_format_kind")
 	public static function freeParticleFormatKind(ptr:flight._hl.ParticleFormatKind):Void;
+	@:hlNative("flight", "flight_free_particle_format_registry")
+	public static function freeParticleFormatRegistry(ptr:flight._hl.ParticleFormatRegistry):Void;
 	@:hlNative("flight", "flight_free_particle_config_parse_result")
 	public static function freeParticleConfigParseResult(ptr:flight._hl.ParticleConfigParseResult):Void;
 	@:hlNative("flight", "flight_free_libgdx_parse_result")

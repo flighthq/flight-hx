@@ -10,8 +10,6 @@ extern inline function createRequirementCodegenPlan(catalog:RequirementCatalog, 
 	return flight._hl._fn.RequirementCodegen.createRequirementCodegenPlan(catalog, requirements, cast backend);
 #elseif cpp
 	return flight._cpp._fn.RequirementCodegen.createRequirementCodegenPlan(catalog, requirements, cast backend);
-#elseif (js && flight_esm)
-	return flight._js._fn.RequirementCodegen.createRequirementCodegenPlan(catalog, requirements, backend);
 #else
 	#error "flight.RequirementCodegen: no backend for this target."
 #end
@@ -27,8 +25,6 @@ extern inline function freeRequirementCodegenPlan(ptr:RequirementCodegenPlan):Vo
 	flight._hl._fn.RequirementCodegen.freeRequirementCodegenPlan(ptr);
 #elseif cpp
 	flight._cpp._fn.RequirementCodegen.freeRequirementCodegenPlan(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.RequirementCodegen.freeRequirementCodegenPlan(ptr);
 #else
 	#error "flight.RequirementCodegen: no backend for this target."
 #end

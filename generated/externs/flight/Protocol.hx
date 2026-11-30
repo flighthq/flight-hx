@@ -10,8 +10,6 @@ extern inline function createProtocolHandler():ProtocolHandler {
 	return flight._hl._fn.Protocol.createProtocolHandler();
 #elseif cpp
 	return flight._cpp._fn.Protocol.createProtocolHandler();
-#elseif (js && flight_esm)
-	return flight._js._fn.Protocol.createProtocolHandler();
 #else
 	#error "flight.Protocol: no backend for this target."
 #end
@@ -27,8 +25,6 @@ extern inline function createProtocolUrl(parts:ProtocolUrlParts):String {
 	return cast flight._hl._fn.Protocol.createProtocolUrl(parts);
 #elseif cpp
 	return cast flight._cpp._fn.Protocol.createProtocolUrl(parts);
-#elseif (js && flight_esm)
-	return cast flight._js._fn.Protocol.createProtocolUrl(parts);
 #else
 	#error "flight.Protocol: no backend for this target."
 #end
@@ -44,8 +40,6 @@ extern inline function attachProtocolHandler(hostProtocolOpen:HostProtocolOpenCa
 	flight._hl._fn.Protocol.attachProtocolHandler(hostProtocolOpen, handler);
 #elseif cpp
 	flight._cpp._fn.Protocol.attachProtocolHandler(hostProtocolOpen, handler);
-#elseif (js && flight_esm)
-	flight._js._fn.Protocol.attachProtocolHandler(hostProtocolOpen, handler);
 #else
 	#error "flight.Protocol: no backend for this target."
 #end
@@ -61,8 +55,6 @@ extern inline function detachProtocolHandler(handler:ProtocolHandler):Void {
 	flight._hl._fn.Protocol.detachProtocolHandler(handler);
 #elseif cpp
 	flight._cpp._fn.Protocol.detachProtocolHandler(handler);
-#elseif (js && flight_esm)
-	flight._js._fn.Protocol.detachProtocolHandler(handler);
 #else
 	#error "flight.Protocol: no backend for this target."
 #end
@@ -78,8 +70,6 @@ extern inline function disposeProtocolHandler(handler:ProtocolHandler):Void {
 	flight._hl._fn.Protocol.disposeProtocolHandler(handler);
 #elseif cpp
 	flight._cpp._fn.Protocol.disposeProtocolHandler(handler);
-#elseif (js && flight_esm)
-	flight._js._fn.Protocol.disposeProtocolHandler(handler);
 #else
 	#error "flight.Protocol: no backend for this target."
 #end
@@ -95,8 +85,6 @@ extern inline function getProtocolLaunchUrl(hostProtocolLaunch:HostProtocolLaunc
 	return cast flight._hl._fn.Protocol.getProtocolLaunchUrl(hostProtocolLaunch);
 #elseif cpp
 	return cast flight._cpp._fn.Protocol.getProtocolLaunchUrl(hostProtocolLaunch);
-#elseif (js && flight_esm)
-	return cast flight._js._fn.Protocol.getProtocolLaunchUrl(hostProtocolLaunch);
 #else
 	#error "flight.Protocol: no backend for this target."
 #end
@@ -112,8 +100,6 @@ extern inline function getRegisteredProtocolSchemes(out:Dynamic, hostProtocolReg
 	flight._hl._fn.Protocol.getRegisteredProtocolSchemes(out, hostProtocolRegistration);
 #elseif cpp
 	flight._cpp._fn.Protocol.getRegisteredProtocolSchemes(out, hostProtocolRegistration);
-#elseif (js && flight_esm)
-	flight._js._fn.Protocol.getRegisteredProtocolSchemes(out, hostProtocolRegistration);
 #else
 	#error "flight.Protocol: no backend for this target."
 #end
@@ -129,8 +115,6 @@ extern inline function isProtocolSchemeDefault(hostProtocolDefault:HostProtocolD
 	return flight._hl._fn.Protocol.isProtocolSchemeDefault(hostProtocolDefault, cast scheme);
 #elseif cpp
 	return flight._cpp._fn.Protocol.isProtocolSchemeDefault(hostProtocolDefault, cast scheme);
-#elseif (js && flight_esm)
-	return flight._js._fn.Protocol.isProtocolSchemeDefault(hostProtocolDefault, scheme);
 #else
 	#error "flight.Protocol: no backend for this target."
 #end
@@ -146,8 +130,6 @@ extern inline function isProtocolSchemeRegistered(hostProtocolRegistrationQuery:
 	return flight._hl._fn.Protocol.isProtocolSchemeRegistered(hostProtocolRegistrationQuery, cast scheme);
 #elseif cpp
 	return flight._cpp._fn.Protocol.isProtocolSchemeRegistered(hostProtocolRegistrationQuery, cast scheme);
-#elseif (js && flight_esm)
-	return flight._js._fn.Protocol.isProtocolSchemeRegistered(hostProtocolRegistrationQuery, scheme);
 #else
 	#error "flight.Protocol: no backend for this target."
 #end
@@ -163,8 +145,6 @@ extern inline function isValidProtocolScheme(scheme:String):Bool {
 	return flight._hl._fn.Protocol.isValidProtocolScheme(cast scheme);
 #elseif cpp
 	return flight._cpp._fn.Protocol.isValidProtocolScheme(cast scheme);
-#elseif (js && flight_esm)
-	return flight._js._fn.Protocol.isValidProtocolScheme(scheme);
 #else
 	#error "flight.Protocol: no backend for this target."
 #end
@@ -180,8 +160,6 @@ extern inline function parseProtocolUrl(url:String):ParsedProtocolUrl {
 	return flight._hl._fn.Protocol.parseProtocolUrl(cast url);
 #elseif cpp
 	return flight._cpp._fn.Protocol.parseProtocolUrl(cast url);
-#elseif (js && flight_esm)
-	return flight._js._fn.Protocol.parseProtocolUrl(url);
 #else
 	#error "flight.Protocol: no backend for this target."
 #end
@@ -197,8 +175,6 @@ extern inline function registerProtocolScheme(hostProtocolRegistration:HostProto
 	return flight._hl._fn.Protocol.registerProtocolScheme(hostProtocolRegistration, cast scheme);
 #elseif cpp
 	return flight._cpp._fn.Protocol.registerProtocolScheme(hostProtocolRegistration, cast scheme);
-#elseif (js && flight_esm)
-	return flight._js._fn.Protocol.registerProtocolScheme(hostProtocolRegistration, scheme);
 #else
 	#error "flight.Protocol: no backend for this target."
 #end
@@ -214,8 +190,6 @@ extern inline function registerProtocolSchemes(hostProtocolRegistration:HostProt
 	return flight._hl._fn.Protocol.registerProtocolSchemes(hostProtocolRegistration, schemes, schemesLen);
 #elseif cpp
 	return flight._cpp._fn.Protocol.registerProtocolSchemes(hostProtocolRegistration, schemes, schemesLen);
-#elseif (js && flight_esm)
-	return flight._js._fn.Protocol.registerProtocolSchemes(hostProtocolRegistration, schemes, schemesLen);
 #else
 	#error "flight.Protocol: no backend for this target."
 #end
@@ -231,8 +205,6 @@ extern inline function removeProtocolSchemeAsDefault(hostProtocolDefault:HostPro
 	return flight._hl._fn.Protocol.removeProtocolSchemeAsDefault(hostProtocolDefault, cast scheme);
 #elseif cpp
 	return flight._cpp._fn.Protocol.removeProtocolSchemeAsDefault(hostProtocolDefault, cast scheme);
-#elseif (js && flight_esm)
-	return flight._js._fn.Protocol.removeProtocolSchemeAsDefault(hostProtocolDefault, scheme);
 #else
 	#error "flight.Protocol: no backend for this target."
 #end
@@ -248,8 +220,6 @@ extern inline function setProtocolSchemeAsDefault(hostProtocolDefault:HostProtoc
 	return flight._hl._fn.Protocol.setProtocolSchemeAsDefault(hostProtocolDefault, cast scheme);
 #elseif cpp
 	return flight._cpp._fn.Protocol.setProtocolSchemeAsDefault(hostProtocolDefault, cast scheme);
-#elseif (js && flight_esm)
-	return flight._js._fn.Protocol.setProtocolSchemeAsDefault(hostProtocolDefault, scheme);
 #else
 	#error "flight.Protocol: no backend for this target."
 #end
@@ -265,8 +235,6 @@ extern inline function unregisterProtocolScheme(hostProtocolUnregistration:HostP
 	return flight._hl._fn.Protocol.unregisterProtocolScheme(hostProtocolUnregistration, cast scheme);
 #elseif cpp
 	return flight._cpp._fn.Protocol.unregisterProtocolScheme(hostProtocolUnregistration, cast scheme);
-#elseif (js && flight_esm)
-	return flight._js._fn.Protocol.unregisterProtocolScheme(hostProtocolUnregistration, scheme);
 #else
 	#error "flight.Protocol: no backend for this target."
 #end
@@ -282,8 +250,6 @@ extern inline function unregisterProtocolSchemes(hostProtocolUnregistration:Host
 	return flight._hl._fn.Protocol.unregisterProtocolSchemes(hostProtocolUnregistration, schemes, schemesLen);
 #elseif cpp
 	return flight._cpp._fn.Protocol.unregisterProtocolSchemes(hostProtocolUnregistration, schemes, schemesLen);
-#elseif (js && flight_esm)
-	return flight._js._fn.Protocol.unregisterProtocolSchemes(hostProtocolUnregistration, schemes, schemesLen);
 #else
 	#error "flight.Protocol: no backend for this target."
 #end
@@ -299,8 +265,6 @@ extern inline function freeProtocolHandler(ptr:ProtocolHandler):Void {
 	flight._hl._fn.Protocol.freeProtocolHandler(ptr);
 #elseif cpp
 	flight._cpp._fn.Protocol.freeProtocolHandler(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Protocol.freeProtocolHandler(ptr);
 #else
 	#error "flight.Protocol: no backend for this target."
 #end
@@ -316,8 +280,6 @@ extern inline function freeParsedProtocolUrl(ptr:ParsedProtocolUrl):Void {
 	flight._hl._fn.Protocol.freeParsedProtocolUrl(ptr);
 #elseif cpp
 	flight._cpp._fn.Protocol.freeParsedProtocolUrl(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Protocol.freeParsedProtocolUrl(ptr);
 #else
 	#error "flight.Protocol: no backend for this target."
 #end

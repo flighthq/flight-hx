@@ -17,6 +17,14 @@ extern class Spritesheet {
 	public static function createSpritesheetData():flight._hl.SpritesheetData;
 	@:hlNative("flight", "flight_create_spritesheet_frame_data")
 	public static function createSpritesheetFrameData():flight._hl.SpritesheetFrameData;
+	@:hlNative("flight", "flight_get_spritesheet_data_image_file")
+	public static function getSpritesheetDataImageFile(data:flight._hl.SpritesheetData):hl.Bytes;
+	@:hlNative("flight", "flight_get_spritesheet_data_image_height")
+	public static function getSpritesheetDataImageHeight(data:flight._hl.SpritesheetData):Single;
+	@:hlNative("flight", "flight_get_spritesheet_data_image_width")
+	public static function getSpritesheetDataImageWidth(data:flight._hl.SpritesheetData):Single;
+	@:hlNative("flight", "flight_get_spritesheet_data_scale")
+	public static function getSpritesheetDataScale(data:flight._hl.SpritesheetData):Single;
 	@:hlNative("flight", "flight_create_spritesheet_frame")
 	public static function createSpritesheetFrame():hl.Bytes;
 	@:hlNative("flight", "flight_create_spritesheet_from_data")

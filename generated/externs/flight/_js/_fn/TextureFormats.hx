@@ -6,6 +6,8 @@ extern class TextureFormats {
 	public static function detectTextureContainer(bytes:Dynamic):Null<Dynamic>;
 	@:native("explainTextureContainerParse")
 	public static function explainTextureContainerParse(bytes:Dynamic):Null<flight._js.TextureContainerParseExplanation>;
+	@:native("getTextureContainerParseExplanationReason")
+	public static function getTextureContainerParseExplanationReason(explanation:flight._js.TextureContainerParseExplanation):Dynamic;
 	@:native("getAtfParseFailureReason")
 	public static function getAtfParseFailureReason(bytes:Dynamic):Null<Dynamic>;
 	@:native("parseAtf")
@@ -26,6 +28,24 @@ extern class TextureFormats {
 	public static function computeTextureContainerLevels(format:Dynamic, baseWidth:Int, baseHeight:Int, mipLevels:Int, layers:Int, faces:Int, startOffset:Int):Null<flight._js.TextureContainerLevels>;
 	@:native("getTextureContainerLevelByteLength")
 	public static function getTextureContainerLevelByteLength(format:Dynamic, width:Int, height:Int):Float;
+	@:native("getTextureContainerDepth")
+	public static function getTextureContainerDepth(container:flight._js.TextureContainer):Int;
+	@:native("getTextureContainerFaces")
+	public static function getTextureContainerFaces(container:flight._js.TextureContainer):Int;
+	@:native("getTextureContainerHeight")
+	public static function getTextureContainerHeight(container:flight._js.TextureContainer):Int;
+	@:native("getTextureContainerKindFromParseExplanation")
+	public static function getTextureContainerKindFromParseExplanation(explanation:flight._js.TextureContainerParseExplanation):Null<Dynamic>;
+	@:native("getTextureContainerLayers")
+	public static function getTextureContainerLayers(container:flight._js.TextureContainer):Int;
+	@:native("getTextureContainerLevelCount")
+	public static function getTextureContainerLevelCount(container:flight._js.TextureContainer):Int;
+	@:native("getTextureContainerMipLevels")
+	public static function getTextureContainerMipLevels(container:flight._js.TextureContainer):Int;
+	@:native("getTextureContainerSupercompression")
+	public static function getTextureContainerSupercompression(container:flight._js.TextureContainer):Dynamic;
+	@:native("getTextureContainerWidth")
+	public static function getTextureContainerWidth(container:flight._js.TextureContainer):Int;
 	/** Native allocation release is unnecessary on JavaScript. */
 	public static inline function freeTextureContainerParseExplanation(ptr:flight._js.TextureContainerParseExplanation):Void {}
 	/** Native allocation release is unnecessary on JavaScript. */

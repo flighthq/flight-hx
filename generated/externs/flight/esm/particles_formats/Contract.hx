@@ -13,8 +13,13 @@ extern class Contract {
   public static function applyParticleImportOptions(options:flight.esm.types.particles_formats.Types.ParticleImportOptions):Void;
   public static function detectParticleFormat(text:String):Dynamic;
   public static function detectRegisteredParticleFormat(text:String):Null<String>;
+  public static function getParticleConfigParseResultFormat(result:flight.esm.types.particles_formats.Types.ParticleConfigParseResult):Null<String>;
   public static function getParticleFormatCodec(kind:flight.esm.types.particles_formats.Types.ParticleFormatKind):Null<flight.esm.types.particles_formats.Types.ParticleFormatCodec>;
+  public static function getParticleSerializeResultText(result:Null<flight.esm.types.particles_formats.Types.ParticleSerializeResult>):Null<String>;
+  public static function getRegisteredParticleFormatAt(index:Float):Null<String>;
+  public static function getRegisteredParticleFormatCount():Float;
   public static function getRegisteredParticleFormats():Array<String>;
+  public static function hasRegisteredParticleFormat(kind:flight.esm.types.particles_formats.Types.ParticleFormatKind):Bool;
   public static final libgdxParticleFormat:flight.esm.types.particles_formats.Types.ParticleFormatDescriptor;
   public static function parseLibgdxParticle(text:String, ?options:Null<flight.esm.types.particles_formats.Types.LibgdxParseOptions>):flight.esm.types.particles.Types.ParticleEmitterConfig;
   public static function parseLibgdxParticleDocument(text:String, ?options:Null<flight.esm.types.particles_formats.Types.LibgdxParseOptions>):flight.esm.types.particles_formats.Types.LibgdxParseResult;

@@ -29,6 +29,16 @@ extern class Statechart {
 	public static function enableStatechartSignals(instance:hl.Bytes):flight._hl.StatechartSignals;
 	@:hlNative("flight", "flight_get_statechart_signals")
 	public static function getStatechartSignals(instance:hl.Bytes):flight._hl.StatechartSignals;
+	@:hlNative("flight", "flight_statechart_atomic_state_kind")
+	public static function statechartAtomicStateKind():hl.Bytes;
+	@:hlNative("flight", "flight_statechart_comparison")
+	public static function statechartComparison(label:hl.Bytes):haxe.Int64;
+	@:hlNative("flight", "flight_statechart_input_kind")
+	public static function statechartInputKind(label:hl.Bytes):haxe.Int64;
+	@:hlNative("flight", "flight_statechart_nested_state_kind")
+	public static function statechartNestedStateKind():hl.Bytes;
+	@:hlNative("flight", "flight_statechart_transition_status")
+	public static function statechartTransitionStatus(label:hl.Bytes):haxe.Int64;
 	@:hlNative("flight", "flight_free_statechart_instance_raw_ref")
 	public static function freeStatechartInstanceRawRef(ptr:flight._hl.StatechartInstanceRaw):Void;
 	@:hlNative("flight", "flight_free_statechart_transition_explanation")

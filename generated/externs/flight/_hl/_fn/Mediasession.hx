@@ -1,6 +1,8 @@
 package flight._hl._fn;
 
 extern class Mediasession {
+	@:hlNative("flight", "flight_create_default_media_session_metadata")
+	public static function createDefaultMediaSessionMetadata():flight._hl.MediaSessionMetadata;
 	@:hlNative("flight", "flight_create_media_session_action_signal")
 	public static function createMediaSessionActionSignal():flight._hl.MediaSessionActionSignal;
 	@:hlNative("flight", "flight_attach_media_session_action")
@@ -21,6 +23,8 @@ extern class Mediasession {
 	public static function setMediaSessionPlaybackState(hostMediaSession:flight._hl.HostMediaSessionCapability, state:Int):flight._hl.MediaSessionSetPlaybackStateOutcome;
 	@:hlNative("flight", "flight_set_media_session_position_state")
 	public static function setMediaSessionPositionState(hostMediaSession:flight._hl.HostMediaSessionCapability, state:flight._hl.MediaSessionPositionState):flight._hl.MediaSessionSetPositionStateOutcome;
+	@:hlNative("flight", "flight_free_media_session_metadata")
+	public static function freeMediaSessionMetadata(ptr:flight._hl.MediaSessionMetadata):Void;
 	@:hlNative("flight", "flight_free_media_session_action_signal")
 	public static function freeMediaSessionActionSignal(ptr:flight._hl.MediaSessionActionSignal):Void;
 	@:hlNative("flight", "flight_free_media_session_clear_metadata_outcome")

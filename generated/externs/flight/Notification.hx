@@ -32,8 +32,6 @@ extern inline function createNotificationActionSubscription():NotificationAction
 	return flight._hl._fn.Notification.createNotificationActionSubscription();
 #elseif cpp
 	return flight._cpp._fn.Notification.createNotificationActionSubscription();
-#elseif (js && flight_esm)
-	return flight._js._fn.Notification.createNotificationActionSubscription();
 #else
 	#error "flight.Notification: no backend for this target."
 #end
@@ -49,8 +47,6 @@ extern inline function createNotificationClickSubscription():NotificationClickSu
 	return flight._hl._fn.Notification.createNotificationClickSubscription();
 #elseif cpp
 	return flight._cpp._fn.Notification.createNotificationClickSubscription();
-#elseif (js && flight_esm)
-	return flight._js._fn.Notification.createNotificationClickSubscription();
 #else
 	#error "flight.Notification: no backend for this target."
 #end
@@ -66,8 +62,6 @@ extern inline function createNotificationDismissSubscription():NotificationDismi
 	return flight._hl._fn.Notification.createNotificationDismissSubscription();
 #elseif cpp
 	return flight._cpp._fn.Notification.createNotificationDismissSubscription();
-#elseif (js && flight_esm)
-	return flight._js._fn.Notification.createNotificationDismissSubscription();
 #else
 	#error "flight.Notification: no backend for this target."
 #end
@@ -83,8 +77,6 @@ extern inline function createNotificationReceivedSubscription():NotificationRece
 	return flight._hl._fn.Notification.createNotificationReceivedSubscription();
 #elseif cpp
 	return flight._cpp._fn.Notification.createNotificationReceivedSubscription();
-#elseif (js && flight_esm)
-	return flight._js._fn.Notification.createNotificationReceivedSubscription();
 #else
 	#error "flight.Notification: no backend for this target."
 #end
@@ -100,8 +92,6 @@ extern inline function createNotificationReplySubscription():NotificationReplySu
 	return flight._hl._fn.Notification.createNotificationReplySubscription();
 #elseif cpp
 	return flight._cpp._fn.Notification.createNotificationReplySubscription();
-#elseif (js && flight_esm)
-	return flight._js._fn.Notification.createNotificationReplySubscription();
 #else
 	#error "flight.Notification: no backend for this target."
 #end
@@ -117,8 +107,6 @@ extern inline function freeNotificationActionSubscription(ptr:NotificationAction
 	flight._hl._fn.Notification.freeNotificationActionSubscription(ptr);
 #elseif cpp
 	flight._cpp._fn.Notification.freeNotificationActionSubscription(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Notification.freeNotificationActionSubscription(ptr);
 #else
 	#error "flight.Notification: no backend for this target."
 #end
@@ -134,8 +122,6 @@ extern inline function freeNotificationClickSubscription(ptr:NotificationClickSu
 	flight._hl._fn.Notification.freeNotificationClickSubscription(ptr);
 #elseif cpp
 	flight._cpp._fn.Notification.freeNotificationClickSubscription(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Notification.freeNotificationClickSubscription(ptr);
 #else
 	#error "flight.Notification: no backend for this target."
 #end
@@ -151,8 +137,6 @@ extern inline function freeNotificationDismissSubscription(ptr:NotificationDismi
 	flight._hl._fn.Notification.freeNotificationDismissSubscription(ptr);
 #elseif cpp
 	flight._cpp._fn.Notification.freeNotificationDismissSubscription(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Notification.freeNotificationDismissSubscription(ptr);
 #else
 	#error "flight.Notification: no backend for this target."
 #end
@@ -168,8 +152,6 @@ extern inline function freeNotificationReceivedSubscription(ptr:NotificationRece
 	flight._hl._fn.Notification.freeNotificationReceivedSubscription(ptr);
 #elseif cpp
 	flight._cpp._fn.Notification.freeNotificationReceivedSubscription(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Notification.freeNotificationReceivedSubscription(ptr);
 #else
 	#error "flight.Notification: no backend for this target."
 #end
@@ -185,8 +167,6 @@ extern inline function freeNotificationReplySubscription(ptr:NotificationReplySu
 	flight._hl._fn.Notification.freeNotificationReplySubscription(ptr);
 #elseif cpp
 	flight._cpp._fn.Notification.freeNotificationReplySubscription(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Notification.freeNotificationReplySubscription(ptr);
 #else
 	#error "flight.Notification: no backend for this target."
 #end

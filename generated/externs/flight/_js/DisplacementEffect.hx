@@ -1,4 +1,8 @@
 package flight._js;
 
-abstract DisplacementEffect(Dynamic) {
-}
+typedef DisplacementEffect = {
+	@:optional var frequency:Float;
+	@:optional var intensity:Float;
+	var kind:String;
+	@:optional var seed:Float;
+};

@@ -28,4 +28,7 @@ abstract Environment(Dynamic) {
 	inline public function free():Void {
 		flight._js._fn.Lighting.freeEnvironment(cast this);
 	}
+	inline public function bakeWgpuIbl(state:flight._js.WgpuRenderState):Void {
+		flight._js._fn.Scene3dWgpu.bakeWgpuEnvironmentIbl(state, cast this);
+	}
 }

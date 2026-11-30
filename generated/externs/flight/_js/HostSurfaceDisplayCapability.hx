@@ -1,4 +1,5 @@
 package flight._js;
 
-abstract HostSurfaceDisplayCapability(Dynamic) {
-}
+typedef HostSurfaceDisplayCapability = {
+	var setDisplaySize:(surface:flight._js.Surface, width:Float, height:Float) -> Void;
+};

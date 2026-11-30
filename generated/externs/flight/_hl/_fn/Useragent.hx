@@ -1,6 +1,20 @@
 package flight._hl._fn;
 
 extern class Useragent {
+	@:hlNative("flight", "flight_device_form_factor_car")
+	public static function deviceFormFactorCar():hl.Bytes;
+	@:hlNative("flight", "flight_device_form_factor_desktop")
+	public static function deviceFormFactorDesktop():hl.Bytes;
+	@:hlNative("flight", "flight_device_form_factor_phone")
+	public static function deviceFormFactorPhone():hl.Bytes;
+	@:hlNative("flight", "flight_device_form_factor_tablet")
+	public static function deviceFormFactorTablet():hl.Bytes;
+	@:hlNative("flight", "flight_device_form_factor_tv")
+	public static function deviceFormFactorTv():hl.Bytes;
+	@:hlNative("flight", "flight_device_form_factor_unknown")
+	public static function deviceFormFactorUnknown():hl.Bytes;
+	@:hlNative("flight", "flight_device_form_factor_watch")
+	public static function deviceFormFactorWatch():hl.Bytes;
 	@:hlNative("flight", "flight_detect_endianness")
 	public static function detectEndianness():Int;
 	@:hlNative("flight", "flight_parse_user_agent_arch")

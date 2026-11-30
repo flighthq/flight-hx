@@ -24,4 +24,6 @@ extern class Buffer {
 	public static function skipByteReader(reader:flight._js.ByteReader, count:Int):Void;
 	/** Native allocation release is unnecessary on JavaScript. */
 	public static inline function freeOwnedByteReader(ptr:flight._js.ByteReader):Void {}
+	/** Native allocation release is unnecessary on JavaScript. */
+	public static inline function freeArrayBufferView(ptr:flight._js.ArrayBufferView):Void {}
 }

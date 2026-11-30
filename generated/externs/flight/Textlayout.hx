@@ -10,8 +10,6 @@ extern inline function createRichTextContent():RichTextContent {
 	return flight._hl._fn.Textlayout.createRichTextContent();
 #elseif cpp
 	return flight._cpp._fn.Textlayout.createRichTextContent();
-#elseif (js && flight_esm)
-	return flight._js._fn.Textlayout.createRichTextContent();
 #else
 	#error "flight.Textlayout: no backend for this target."
 #end
@@ -27,8 +25,6 @@ extern inline function computeRichTextCharIndexAtPoint(layout:TextLayoutResult, 
 	return flight._hl._fn.Textlayout.computeRichTextCharIndexAtPoint(layout, x, y);
 #elseif cpp
 	return flight._cpp._fn.Textlayout.computeRichTextCharIndexAtPoint(layout, x, y);
-#elseif (js && flight_esm)
-	return flight._js._fn.Textlayout.computeRichTextCharIndexAtPoint(layout, x, y);
 #else
 	#error "flight.Textlayout: no backend for this target."
 #end
@@ -44,8 +40,6 @@ extern inline function computeRichTextLineMetrics(layout:TextLayoutResult, lineI
 	return flight._hl._fn.Textlayout.computeRichTextLineMetrics(layout, lineIndex);
 #elseif cpp
 	return flight._cpp._fn.Textlayout.computeRichTextLineMetrics(layout, lineIndex);
-#elseif (js && flight_esm)
-	return flight._js._fn.Textlayout.computeRichTextLineMetrics(layout, lineIndex);
 #else
 	#error "flight.Textlayout: no backend for this target."
 #end
@@ -61,8 +55,6 @@ extern inline function getRichTextCharBoundaries(out:Rectangle, layout:TextLayou
 	return flight._hl._fn.Textlayout.getRichTextCharBoundaries(out, layout, charIndex);
 #elseif cpp
 	return flight._cpp._fn.Textlayout.getRichTextCharBoundaries(out, layout, charIndex);
-#elseif (js && flight_esm)
-	return flight._js._fn.Textlayout.getRichTextCharBoundaries(out, layout, charIndex);
 #else
 	#error "flight.Textlayout: no backend for this target."
 #end
@@ -78,8 +70,6 @@ extern inline function getRichTextFirstCharInParagraph(text:String, charIndex:In
 	return flight._hl._fn.Textlayout.getRichTextFirstCharInParagraph(cast text, charIndex);
 #elseif cpp
 	return flight._cpp._fn.Textlayout.getRichTextFirstCharInParagraph(cast text, charIndex);
-#elseif (js && flight_esm)
-	return flight._js._fn.Textlayout.getRichTextFirstCharInParagraph(text, charIndex);
 #else
 	#error "flight.Textlayout: no backend for this target."
 #end
@@ -95,8 +85,6 @@ extern inline function getRichTextLineIndexAtPoint(layout:TextLayoutResult, y:Fl
 	return flight._hl._fn.Textlayout.getRichTextLineIndexAtPoint(layout, y);
 #elseif cpp
 	return flight._cpp._fn.Textlayout.getRichTextLineIndexAtPoint(layout, y);
-#elseif (js && flight_esm)
-	return flight._js._fn.Textlayout.getRichTextLineIndexAtPoint(layout, y);
 #else
 	#error "flight.Textlayout: no backend for this target."
 #end
@@ -112,8 +100,6 @@ extern inline function getRichTextLineIndexOfChar(layout:TextLayoutResult, charI
 	return flight._hl._fn.Textlayout.getRichTextLineIndexOfChar(layout, charIndex);
 #elseif cpp
 	return flight._cpp._fn.Textlayout.getRichTextLineIndexOfChar(layout, charIndex);
-#elseif (js && flight_esm)
-	return flight._js._fn.Textlayout.getRichTextLineIndexOfChar(layout, charIndex);
 #else
 	#error "flight.Textlayout: no backend for this target."
 #end
@@ -129,8 +115,6 @@ extern inline function getRichTextLineLength(layout:TextLayoutResult, lineIndex:
 	return flight._hl._fn.Textlayout.getRichTextLineLength(layout, lineIndex);
 #elseif cpp
 	return flight._cpp._fn.Textlayout.getRichTextLineLength(layout, lineIndex);
-#elseif (js && flight_esm)
-	return flight._js._fn.Textlayout.getRichTextLineLength(layout, lineIndex);
 #else
 	#error "flight.Textlayout: no backend for this target."
 #end
@@ -146,8 +130,6 @@ extern inline function getRichTextLineOffset(layout:TextLayoutResult, lineIndex:
 	return flight._hl._fn.Textlayout.getRichTextLineOffset(layout, lineIndex);
 #elseif cpp
 	return flight._cpp._fn.Textlayout.getRichTextLineOffset(layout, lineIndex);
-#elseif (js && flight_esm)
-	return flight._js._fn.Textlayout.getRichTextLineOffset(layout, lineIndex);
 #else
 	#error "flight.Textlayout: no backend for this target."
 #end
@@ -163,8 +145,6 @@ extern inline function getRichTextLineText(text:String, layout:TextLayoutResult,
 	return cast flight._hl._fn.Textlayout.getRichTextLineText(cast text, layout, lineIndex);
 #elseif cpp
 	return cast flight._cpp._fn.Textlayout.getRichTextLineText(cast text, layout, lineIndex);
-#elseif (js && flight_esm)
-	return cast flight._js._fn.Textlayout.getRichTextLineText(text, layout, lineIndex);
 #else
 	#error "flight.Textlayout: no backend for this target."
 #end
@@ -180,8 +160,6 @@ extern inline function getRichTextLinkAtPoint(layout:TextLayoutResult, x:Float, 
 	return cast flight._hl._fn.Textlayout.getRichTextLinkAtPoint(layout, x, y);
 #elseif cpp
 	return cast flight._cpp._fn.Textlayout.getRichTextLinkAtPoint(layout, x, y);
-#elseif (js && flight_esm)
-	return cast flight._js._fn.Textlayout.getRichTextLinkAtPoint(layout, x, y);
 #else
 	#error "flight.Textlayout: no backend for this target."
 #end
@@ -197,8 +175,6 @@ extern inline function getRichTextParagraphLength(text:String, charIndex:Int):In
 	return flight._hl._fn.Textlayout.getRichTextParagraphLength(cast text, charIndex);
 #elseif cpp
 	return flight._cpp._fn.Textlayout.getRichTextParagraphLength(cast text, charIndex);
-#elseif (js && flight_esm)
-	return flight._js._fn.Textlayout.getRichTextParagraphLength(text, charIndex);
 #else
 	#error "flight.Textlayout: no backend for this target."
 #end
@@ -214,8 +190,6 @@ extern inline function getRichTextSelectionRectangles(out:Dynamic, beginIndex:In
 	flight._hl._fn.Textlayout.getRichTextSelectionRectangles(out, beginIndex, endIndex, layout);
 #elseif cpp
 	flight._cpp._fn.Textlayout.getRichTextSelectionRectangles(out, beginIndex, endIndex, layout);
-#elseif (js && flight_esm)
-	flight._js._fn.Textlayout.getRichTextSelectionRectangles(out, beginIndex, endIndex, layout);
 #else
 	#error "flight.Textlayout: no backend for this target."
 #end
@@ -231,8 +205,6 @@ extern inline function computeTextBoundsHeight(spec:TextBoundsSpec, layout:TextL
 	return flight._hl._fn.Textlayout.computeTextBoundsHeight(spec, layout);
 #elseif cpp
 	return flight._cpp._fn.Textlayout.computeTextBoundsHeight(spec, layout);
-#elseif (js && flight_esm)
-	return flight._js._fn.Textlayout.computeTextBoundsHeight(spec, layout);
 #else
 	#error "flight.Textlayout: no backend for this target."
 #end
@@ -248,8 +220,6 @@ extern inline function computeTextBoundsOffsetX(spec:TextBoundsSpec, layout:Text
 	return flight._hl._fn.Textlayout.computeTextBoundsOffsetX(spec, layout);
 #elseif cpp
 	return flight._cpp._fn.Textlayout.computeTextBoundsOffsetX(spec, layout);
-#elseif (js && flight_esm)
-	return flight._js._fn.Textlayout.computeTextBoundsOffsetX(spec, layout);
 #else
 	#error "flight.Textlayout: no backend for this target."
 #end
@@ -265,8 +235,6 @@ extern inline function computeTextBoundsRectangle(out:Rectangle, spec:TextBounds
 	flight._hl._fn.Textlayout.computeTextBoundsRectangle(out, spec, layout);
 #elseif cpp
 	flight._cpp._fn.Textlayout.computeTextBoundsRectangle(out, spec, layout);
-#elseif (js && flight_esm)
-	flight._js._fn.Textlayout.computeTextBoundsRectangle(out, spec, layout);
 #else
 	#error "flight.Textlayout: no backend for this target."
 #end
@@ -282,8 +250,6 @@ extern inline function computeTextBoundsWidth(spec:TextBoundsSpec, layout:TextLa
 	return flight._hl._fn.Textlayout.computeTextBoundsWidth(spec, layout);
 #elseif cpp
 	return flight._cpp._fn.Textlayout.computeTextBoundsWidth(spec, layout);
-#elseif (js && flight_esm)
-	return flight._js._fn.Textlayout.computeTextBoundsWidth(spec, layout);
 #else
 	#error "flight.Textlayout: no backend for this target."
 #end
@@ -299,8 +265,6 @@ extern inline function createTextLayoutResult():TextLayoutResult {
 	return flight._hl._fn.Textlayout.createTextLayoutResult();
 #elseif cpp
 	return flight._cpp._fn.Textlayout.createTextLayoutResult();
-#elseif (js && flight_esm)
-	return flight._js._fn.Textlayout.createTextLayoutResult();
 #else
 	#error "flight.Textlayout: no backend for this target."
 #end
@@ -316,8 +280,6 @@ extern inline function computeTextLayout(out:TextLayoutResult, params:TextLayout
 	flight._hl._fn.Textlayout.computeTextLayout(out, params);
 #elseif cpp
 	flight._cpp._fn.Textlayout.computeTextLayout(out, params);
-#elseif (js && flight_esm)
-	flight._js._fn.Textlayout.computeTextLayout(out, params);
 #else
 	#error "flight.Textlayout: no backend for this target."
 #end
@@ -333,8 +295,6 @@ extern inline function isTextLayoutTruncated(layout:TextLayoutResult, params:Tex
 	return flight._hl._fn.Textlayout.isTextLayoutTruncated(layout, params);
 #elseif cpp
 	return flight._cpp._fn.Textlayout.isTextLayoutTruncated(layout, params);
-#elseif (js && flight_esm)
-	return flight._js._fn.Textlayout.isTextLayoutTruncated(layout, params);
 #else
 	#error "flight.Textlayout: no backend for this target."
 #end
@@ -350,8 +310,6 @@ extern inline function createTextLayoutGroup(format:Dynamic):TextLayoutGroup {
 	return flight._hl._fn.Textlayout.createTextLayoutGroup(format);
 #elseif cpp
 	return flight._cpp._fn.Textlayout.createTextLayoutGroup(format);
-#elseif (js && flight_esm)
-	return flight._js._fn.Textlayout.createTextLayoutGroup(format);
 #else
 	#error "flight.Textlayout: no backend for this target."
 #end
@@ -367,8 +325,6 @@ extern inline function getTextLayoutMeasureProvider(state:TextLayoutMeasureState
 	return flight._hl._fn.Textlayout.getTextLayoutMeasureProvider(state, hostTextShaper);
 #elseif cpp
 	return flight._cpp._fn.Textlayout.getTextLayoutMeasureProvider(state, hostTextShaper);
-#elseif (js && flight_esm)
-	return flight._js._fn.Textlayout.getTextLayoutMeasureProvider(state, hostTextShaper);
 #else
 	#error "flight.Textlayout: no backend for this target."
 #end
@@ -384,8 +340,6 @@ extern inline function getTextLineBreakIndex(lineBreaks:Dynamic, lineBreaksLen:I
 	return flight._hl._fn.Textlayout.getTextLineBreakIndex(lineBreaks, lineBreaksLen, startIndex);
 #elseif cpp
 	return flight._cpp._fn.Textlayout.getTextLineBreakIndex(lineBreaks, lineBreaksLen, startIndex);
-#elseif (js && flight_esm)
-	return flight._js._fn.Textlayout.getTextLineBreakIndex(lineBreaks, lineBreaksLen, startIndex);
 #else
 	#error "flight.Textlayout: no backend for this target."
 #end
@@ -401,8 +355,6 @@ extern inline function getTextLineBreaks(out:Dynamic, text:String):Void {
 	flight._hl._fn.Textlayout.getTextLineBreaks(out, cast text);
 #elseif cpp
 	flight._cpp._fn.Textlayout.getTextLineBreaks(out, cast text);
-#elseif (js && flight_esm)
-	flight._js._fn.Textlayout.getTextLineBreaks(out, text);
 #else
 	#error "flight.Textlayout: no backend for this target."
 #end
@@ -418,8 +370,6 @@ extern inline function createTextMetrics():TextMetrics {
 	return flight._hl._fn.Textlayout.createTextMetrics();
 #elseif cpp
 	return flight._cpp._fn.Textlayout.createTextMetrics();
-#elseif (js && flight_esm)
-	return flight._js._fn.Textlayout.createTextMetrics();
 #else
 	#error "flight.Textlayout: no backend for this target."
 #end
@@ -435,8 +385,6 @@ extern inline function getTextMetrics(out:TextMetrics, layout:TextLayoutResult):
 	flight._hl._fn.Textlayout.getTextMetrics(out, layout);
 #elseif cpp
 	flight._cpp._fn.Textlayout.getTextMetrics(out, layout);
-#elseif (js && flight_esm)
-	flight._js._fn.Textlayout.getTextMetrics(out, layout);
 #else
 	#error "flight.Textlayout: no backend for this target."
 #end
@@ -452,25 +400,6 @@ extern inline function freeRichTextContent(ptr:RichTextContent):Void {
 	flight._hl._fn.Textlayout.freeRichTextContent(ptr);
 #elseif cpp
 	flight._cpp._fn.Textlayout.freeRichTextContent(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Textlayout.freeRichTextContent(ptr);
-#else
-	#error "flight.Textlayout: no backend for this target."
-#end
-}
-#end
-#if (js && flight_esm)
-extern inline function freeTextLayoutResult(ptr:TextLayoutResult):Void {
-	flight._js._fn.Textlayout.freeTextLayoutResult(ptr);
-}
-#else
-extern inline function freeTextLayoutResult(ptr:TextLayoutResult):Void {
-#if hl
-	flight._hl._fn.Textlayout.freeTextLayoutResult(ptr);
-#elseif cpp
-	flight._cpp._fn.Textlayout.freeTextLayoutResult(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Textlayout.freeTextLayoutResult(ptr);
 #else
 	#error "flight.Textlayout: no backend for this target."
 #end
@@ -486,8 +415,6 @@ extern inline function freeTextLayoutGroup(ptr:TextLayoutGroup):Void {
 	flight._hl._fn.Textlayout.freeTextLayoutGroup(ptr);
 #elseif cpp
 	flight._cpp._fn.Textlayout.freeTextLayoutGroup(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Textlayout.freeTextLayoutGroup(ptr);
 #else
 	#error "flight.Textlayout: no backend for this target."
 #end
@@ -503,8 +430,6 @@ extern inline function freeTextMeasureFunction(ptr:TextMeasureFunction):Void {
 	flight._hl._fn.Textlayout.freeTextMeasureFunction(ptr);
 #elseif cpp
 	flight._cpp._fn.Textlayout.freeTextMeasureFunction(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Textlayout.freeTextMeasureFunction(ptr);
 #else
 	#error "flight.Textlayout: no backend for this target."
 #end
@@ -520,8 +445,6 @@ extern inline function freeTextMetrics(ptr:TextMetrics):Void {
 	flight._hl._fn.Textlayout.freeTextMetrics(ptr);
 #elseif cpp
 	flight._cpp._fn.Textlayout.freeTextMetrics(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Textlayout.freeTextMetrics(ptr);
 #else
 	#error "flight.Textlayout: no backend for this target."
 #end
@@ -537,8 +460,6 @@ extern inline function freeTextLayoutParams(ptr:TextLayoutParams):Void {
 	flight._hl._fn.Textlayout.freeTextLayoutParams(ptr);
 #elseif cpp
 	flight._cpp._fn.Textlayout.freeTextLayoutParams(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Textlayout.freeTextLayoutParams(ptr);
 #else
 	#error "flight.Textlayout: no backend for this target."
 #end
@@ -554,8 +475,6 @@ extern inline function freeTextLayoutResultRef(ptr:TextLayoutResult):Void {
 	flight._hl._fn.Textlayout.freeTextLayoutResultRef(ptr);
 #elseif cpp
 	flight._cpp._fn.Textlayout.freeTextLayoutResultRef(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Textlayout.freeTextLayoutResultRef(ptr);
 #else
 	#error "flight.Textlayout: no backend for this target."
 #end
@@ -571,8 +490,6 @@ extern inline function freeTextLineMetrics(ptr:TextLineMetrics):Void {
 	flight._hl._fn.Textlayout.freeTextLineMetrics(ptr);
 #elseif cpp
 	flight._cpp._fn.Textlayout.freeTextLineMetrics(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Textlayout.freeTextLineMetrics(ptr);
 #else
 	#error "flight.Textlayout: no backend for this target."
 #end

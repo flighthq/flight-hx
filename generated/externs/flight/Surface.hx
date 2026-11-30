@@ -10,8 +10,6 @@ extern inline function createCanvasSurface(capability:HostCanvasCapability, wind
 	return flight._hl._fn.Surface.createCanvasSurface(capability, window, width, height, options);
 #elseif cpp
 	return flight._cpp._fn.Surface.createCanvasSurface(capability, window, width, height, options);
-#elseif (js && flight_esm)
-	return flight._js._fn.Surface.createCanvasSurface(capability, window, width, height, options);
 #else
 	#error "flight.Surface: no backend for this target."
 #end
@@ -27,8 +25,6 @@ extern inline function destroyCanvasSurface(capability:HostCanvasCapability, sur
 	flight._hl._fn.Surface.destroyCanvasSurface(capability, surface);
 #elseif cpp
 	flight._cpp._fn.Surface.destroyCanvasSurface(capability, surface);
-#elseif (js && flight_esm)
-	flight._js._fn.Surface.destroyCanvasSurface(capability, surface);
 #else
 	#error "flight.Surface: no backend for this target."
 #end
@@ -44,8 +40,6 @@ extern inline function resizeSurface(capability:HostSurfaceResizeCapability, sur
 	flight._hl._fn.Surface.resizeSurface(capability, surface, width, height);
 #elseif cpp
 	flight._cpp._fn.Surface.resizeSurface(capability, surface, width, height);
-#elseif (js && flight_esm)
-	flight._js._fn.Surface.resizeSurface(capability, surface, width, height);
 #else
 	#error "flight.Surface: no backend for this target."
 #end
@@ -61,8 +55,17 @@ extern inline function setSurfaceDisplaySize(capability:HostSurfaceDisplayCapabi
 	flight._hl._fn.Surface.setSurfaceDisplaySize(capability, surface, width, height);
 #elseif cpp
 	flight._cpp._fn.Surface.setSurfaceDisplaySize(capability, surface, width, height);
-#elseif (js && flight_esm)
-	flight._js._fn.Surface.setSurfaceDisplaySize(capability, surface, width, height);
+#else
+	#error "flight.Surface: no backend for this target."
+#end
+}
+#end
+#if (hl || cpp)
+extern inline function createWgpuHostAcquisition():WgpuHostAcquisition {
+#if hl
+	return flight._hl._fn.Surface.createWgpuHostAcquisition();
+#elseif cpp
+	return flight._cpp._fn.Surface.createWgpuHostAcquisition();
 #else
 	#error "flight.Surface: no backend for this target."
 #end
@@ -78,8 +81,6 @@ extern inline function attachWindowRenderState(hostSurfaceResize:HostSurfaceResi
 	flight._hl._fn.Surface.attachWindowRenderState(hostSurfaceResize, win, surface);
 #elseif cpp
 	flight._cpp._fn.Surface.attachWindowRenderState(hostSurfaceResize, win, surface);
-#elseif (js && flight_esm)
-	flight._js._fn.Surface.attachWindowRenderState(hostSurfaceResize, win, surface);
 #else
 	#error "flight.Surface: no backend for this target."
 #end
@@ -95,8 +96,6 @@ extern inline function detachWindowRenderState(win:Dynamic):Void {
 	flight._hl._fn.Surface.detachWindowRenderState(win);
 #elseif cpp
 	flight._cpp._fn.Surface.detachWindowRenderState(win);
-#elseif (js && flight_esm)
-	flight._js._fn.Surface.detachWindowRenderState(win);
 #else
 	#error "flight.Surface: no backend for this target."
 #end
@@ -112,8 +111,21 @@ extern inline function freeCanvasSurfaceRef(ptr:CanvasSurface):Void {
 	flight._hl._fn.Surface.freeCanvasSurfaceRef(ptr);
 #elseif cpp
 	flight._cpp._fn.Surface.freeCanvasSurfaceRef(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Surface.freeCanvasSurfaceRef(ptr);
+#else
+	#error "flight.Surface: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
+extern inline function freeWgpuHostAcquisition(ptr:WgpuHostAcquisition):Void {
+	flight._js._fn.Surface.freeWgpuHostAcquisition(ptr);
+}
+#else
+extern inline function freeWgpuHostAcquisition(ptr:WgpuHostAcquisition):Void {
+#if hl
+	flight._hl._fn.Surface.freeWgpuHostAcquisition(ptr);
+#elseif cpp
+	flight._cpp._fn.Surface.freeWgpuHostAcquisition(ptr);
 #else
 	#error "flight.Surface: no backend for this target."
 #end

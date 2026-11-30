@@ -5,6 +5,8 @@ extern class TextureatlasFormats {
 	public static function parseTextureAtlasAsepriteDocument(atlas:flight._cpp.TextureAtlas, doc:flight._cpp.TextureAtlasAsepriteDocument):Void;
 	@:native("flight_parse_texture_atlas_aseprite_json")
 	public static function parseTextureAtlasAsepriteJson(atlas:flight._cpp.TextureAtlas, json:cpp.ConstCharStar):Void;
+	@:native("flight_create_texture_atlas_format_registry")
+	public static function createTextureAtlasFormatRegistry():flight._cpp.TextureAtlasFormatRegistry;
 	@:native("flight_apply_texture_atlas_import_options")
 	public static function applyTextureAtlasImportOptions(registry:flight._cpp.TextureAtlasFormatRegistry, options:flight._cpp.TextureAtlasImportOptions):Void;
 	@:native("flight_aseprite_texture_atlas_format")
@@ -35,6 +37,18 @@ extern class TextureatlasFormats {
 	public static function parseTexturePackerAtlasDocument(atlas:flight._cpp.TextureAtlas, doc:flight._cpp.TexturePackerAtlasDocument, options:flight._cpp.TexturePackerAtlasParseOptions):Void;
 	@:native("flight_parse_texture_packer_atlas_json")
 	public static function parseTexturePackerAtlasJson(atlas:flight._cpp.TextureAtlas, json:cpp.ConstCharStar, options:flight._cpp.TexturePackerAtlasParseOptions):Void;
+	@:native("flight_texture_atlas_format_kind_aseprite")
+	public static function textureAtlasFormatKindAseprite():flight._cpp.TextureAtlasFormatKind;
+	@:native("flight_texture_atlas_format_kind_cocos_plist")
+	public static function textureAtlasFormatKindCocosPlist():flight._cpp.TextureAtlasFormatKind;
+	@:native("flight_texture_atlas_format_kind_libgdx_atlas")
+	public static function textureAtlasFormatKindLibgdxAtlas():flight._cpp.TextureAtlasFormatKind;
+	@:native("flight_texture_atlas_format_kind_starling")
+	public static function textureAtlasFormatKindStarling():flight._cpp.TextureAtlasFormatKind;
+	@:native("flight_texture_atlas_format_kind_texture_packer")
+	public static function textureAtlasFormatKindTexturePacker():flight._cpp.TextureAtlasFormatKind;
+	@:native("flight_free_texture_atlas_format_registry")
+	public static function freeTextureAtlasFormatRegistry(ptr:flight._cpp.TextureAtlasFormatRegistry):Void;
 	@:native("flight_free_texture_atlas_format_kind")
 	public static function freeTextureAtlasFormatKind(ptr:flight._cpp.TextureAtlasFormatKind):Void;
 }

@@ -83,10 +83,6 @@ extern class Texture {
 	public static function freeCubeTexture(ptr:flight._cpp.CubeTexture):Void;
 	@:native("flight_free_sampler")
 	public static function freeSampler(ptr:flight._cpp.Sampler):Void;
-	@:native("flight_free_texture")
-	public static function freeTexture(ptr:flight._cpp.Texture):Void;
-	@:native("flight_free_texture2_d")
-	public static function freeTexture2D(ptr:flight._cpp.Texture2D):Void;
 	@:native("flight_free_texture_source_ref")
 	public static function freeTextureSourceRef(ptr:flight._cpp.TextureSource):Void;
 	@:native("flight_free_texture_source_kind")

@@ -10,8 +10,6 @@ extern inline function parseTextureAtlasAsepriteDocument(atlas:TextureAtlas, doc
 	flight._hl._fn.TextureatlasFormats.parseTextureAtlasAsepriteDocument(atlas, doc);
 #elseif cpp
 	flight._cpp._fn.TextureatlasFormats.parseTextureAtlasAsepriteDocument(atlas, doc);
-#elseif (js && flight_esm)
-	flight._js._fn.TextureatlasFormats.parseTextureAtlasAsepriteDocument(atlas, doc);
 #else
 	#error "flight.TextureatlasFormats: no backend for this target."
 #end
@@ -27,8 +25,17 @@ extern inline function parseTextureAtlasAsepriteJson(atlas:TextureAtlas, json:St
 	flight._hl._fn.TextureatlasFormats.parseTextureAtlasAsepriteJson(atlas, cast json);
 #elseif cpp
 	flight._cpp._fn.TextureatlasFormats.parseTextureAtlasAsepriteJson(atlas, cast json);
-#elseif (js && flight_esm)
-	flight._js._fn.TextureatlasFormats.parseTextureAtlasAsepriteJson(atlas, json);
+#else
+	#error "flight.TextureatlasFormats: no backend for this target."
+#end
+}
+#end
+#if (hl || cpp)
+extern inline function createTextureAtlasFormatRegistry():TextureAtlasFormatRegistry {
+#if hl
+	return flight._hl._fn.TextureatlasFormats.createTextureAtlasFormatRegistry();
+#elseif cpp
+	return flight._cpp._fn.TextureatlasFormats.createTextureAtlasFormatRegistry();
 #else
 	#error "flight.TextureatlasFormats: no backend for this target."
 #end
@@ -44,8 +51,6 @@ extern inline function applyTextureAtlasImportOptions(registry:TextureAtlasForma
 	flight._hl._fn.TextureatlasFormats.applyTextureAtlasImportOptions(registry, options);
 #elseif cpp
 	flight._cpp._fn.TextureatlasFormats.applyTextureAtlasImportOptions(registry, options);
-#elseif (js && flight_esm)
-	flight._js._fn.TextureatlasFormats.applyTextureAtlasImportOptions(registry, options);
 #else
 	#error "flight.TextureatlasFormats: no backend for this target."
 #end
@@ -61,8 +66,6 @@ extern inline function asepriteTextureAtlasFormat(registry:TextureAtlasFormatReg
 	return flight._hl._fn.TextureatlasFormats.asepriteTextureAtlasFormat(registry);
 #elseif cpp
 	return flight._cpp._fn.TextureatlasFormats.asepriteTextureAtlasFormat(registry);
-#elseif (js && flight_esm)
-	return flight._js._fn.TextureatlasFormats.asepriteTextureAtlasFormat(registry);
 #else
 	#error "flight.TextureatlasFormats: no backend for this target."
 #end
@@ -78,8 +81,6 @@ extern inline function detectTextureAtlasFormat(registry:TextureAtlasFormatRegis
 	return flight._hl._fn.TextureatlasFormats.detectTextureAtlasFormat(registry, cast content);
 #elseif cpp
 	return flight._cpp._fn.TextureatlasFormats.detectTextureAtlasFormat(registry, cast content);
-#elseif (js && flight_esm)
-	return flight._js._fn.TextureatlasFormats.detectTextureAtlasFormat(registry, content);
 #else
 	#error "flight.TextureatlasFormats: no backend for this target."
 #end
@@ -95,8 +96,6 @@ extern inline function getTextureAtlasFormatKinds(out:Dynamic, registry:TextureA
 	flight._hl._fn.TextureatlasFormats.getTextureAtlasFormatKinds(out, registry);
 #elseif cpp
 	flight._cpp._fn.TextureatlasFormats.getTextureAtlasFormatKinds(out, registry);
-#elseif (js && flight_esm)
-	flight._js._fn.TextureatlasFormats.getTextureAtlasFormatKinds(out, registry);
 #else
 	#error "flight.TextureatlasFormats: no backend for this target."
 #end
@@ -112,8 +111,6 @@ extern inline function libgdxAtlasTextureAtlasFormat(registry:TextureAtlasFormat
 	return flight._hl._fn.TextureatlasFormats.libgdxAtlasTextureAtlasFormat(registry);
 #elseif cpp
 	return flight._cpp._fn.TextureatlasFormats.libgdxAtlasTextureAtlasFormat(registry);
-#elseif (js && flight_esm)
-	return flight._js._fn.TextureatlasFormats.libgdxAtlasTextureAtlasFormat(registry);
 #else
 	#error "flight.TextureatlasFormats: no backend for this target."
 #end
@@ -129,8 +126,6 @@ extern inline function parseTextureAtlas(atlas:TextureAtlas, registry:TextureAtl
 	return flight._hl._fn.TextureatlasFormats.parseTextureAtlas(atlas, registry, cast content, formatKind, options);
 #elseif cpp
 	return flight._cpp._fn.TextureatlasFormats.parseTextureAtlas(atlas, registry, cast content, formatKind, options);
-#elseif (js && flight_esm)
-	return flight._js._fn.TextureatlasFormats.parseTextureAtlas(atlas, registry, content, formatKind, options);
 #else
 	#error "flight.TextureatlasFormats: no backend for this target."
 #end
@@ -146,8 +141,6 @@ extern inline function starlingTextureAtlasFormat(registry:TextureAtlasFormatReg
 	return flight._hl._fn.TextureatlasFormats.starlingTextureAtlasFormat(registry);
 #elseif cpp
 	return flight._cpp._fn.TextureatlasFormats.starlingTextureAtlasFormat(registry);
-#elseif (js && flight_esm)
-	return flight._js._fn.TextureatlasFormats.starlingTextureAtlasFormat(registry);
 #else
 	#error "flight.TextureatlasFormats: no backend for this target."
 #end
@@ -163,8 +156,6 @@ extern inline function texturePackerTextureAtlasFormat(registry:TextureAtlasForm
 	return flight._hl._fn.TextureatlasFormats.texturePackerTextureAtlasFormat(registry);
 #elseif cpp
 	return flight._cpp._fn.TextureatlasFormats.texturePackerTextureAtlasFormat(registry);
-#elseif (js && flight_esm)
-	return flight._js._fn.TextureatlasFormats.texturePackerTextureAtlasFormat(registry);
 #else
 	#error "flight.TextureatlasFormats: no backend for this target."
 #end
@@ -180,8 +171,6 @@ extern inline function unregisterTextureAtlasFormat(registry:TextureAtlasFormatR
 	flight._hl._fn.TextureatlasFormats.unregisterTextureAtlasFormat(registry, kind);
 #elseif cpp
 	flight._cpp._fn.TextureatlasFormats.unregisterTextureAtlasFormat(registry, kind);
-#elseif (js && flight_esm)
-	flight._js._fn.TextureatlasFormats.unregisterTextureAtlasFormat(registry, kind);
 #else
 	#error "flight.TextureatlasFormats: no backend for this target."
 #end
@@ -197,8 +186,6 @@ extern inline function parseTextureAtlasLibgdxAtlas(atlas:TextureAtlas, text:Str
 	flight._hl._fn.TextureatlasFormats.parseTextureAtlasLibgdxAtlas(atlas, cast text);
 #elseif cpp
 	flight._cpp._fn.TextureatlasFormats.parseTextureAtlasLibgdxAtlas(atlas, cast text);
-#elseif (js && flight_esm)
-	flight._js._fn.TextureatlasFormats.parseTextureAtlasLibgdxAtlas(atlas, text);
 #else
 	#error "flight.TextureatlasFormats: no backend for this target."
 #end
@@ -214,8 +201,6 @@ extern inline function readTextureAtlasScale(scale:TextureAtlasScale):Float {
 	return flight._hl._fn.TextureatlasFormats.readTextureAtlasScale(scale);
 #elseif cpp
 	return flight._cpp._fn.TextureatlasFormats.readTextureAtlasScale(scale);
-#elseif (js && flight_esm)
-	return flight._js._fn.TextureatlasFormats.readTextureAtlasScale(scale);
 #else
 	#error "flight.TextureatlasFormats: no backend for this target."
 #end
@@ -231,8 +216,6 @@ extern inline function resetTextureAtlasPageMeta(atlas:TextureAtlas):Void {
 	flight._hl._fn.TextureatlasFormats.resetTextureAtlasPageMeta(atlas);
 #elseif cpp
 	flight._cpp._fn.TextureatlasFormats.resetTextureAtlasPageMeta(atlas);
-#elseif (js && flight_esm)
-	flight._js._fn.TextureatlasFormats.resetTextureAtlasPageMeta(atlas);
 #else
 	#error "flight.TextureatlasFormats: no backend for this target."
 #end
@@ -248,8 +231,6 @@ extern inline function parseTextureAtlasStarlingXml(atlas:TextureAtlas, xml:Stri
 	flight._hl._fn.TextureatlasFormats.parseTextureAtlasStarlingXml(atlas, cast xml);
 #elseif cpp
 	flight._cpp._fn.TextureatlasFormats.parseTextureAtlasStarlingXml(atlas, cast xml);
-#elseif (js && flight_esm)
-	flight._js._fn.TextureatlasFormats.parseTextureAtlasStarlingXml(atlas, xml);
 #else
 	#error "flight.TextureatlasFormats: no backend for this target."
 #end
@@ -265,8 +246,6 @@ extern inline function parseTexturePackerAtlasDocument(atlas:TextureAtlas, doc:T
 	flight._hl._fn.TextureatlasFormats.parseTexturePackerAtlasDocument(atlas, doc, options);
 #elseif cpp
 	flight._cpp._fn.TextureatlasFormats.parseTexturePackerAtlasDocument(atlas, doc, options);
-#elseif (js && flight_esm)
-	flight._js._fn.TextureatlasFormats.parseTexturePackerAtlasDocument(atlas, doc, options);
 #else
 	#error "flight.TextureatlasFormats: no backend for this target."
 #end
@@ -282,8 +261,76 @@ extern inline function parseTexturePackerAtlasJson(atlas:TextureAtlas, json:Stri
 	flight._hl._fn.TextureatlasFormats.parseTexturePackerAtlasJson(atlas, cast json, options);
 #elseif cpp
 	flight._cpp._fn.TextureatlasFormats.parseTexturePackerAtlasJson(atlas, cast json, options);
-#elseif (js && flight_esm)
-	flight._js._fn.TextureatlasFormats.parseTexturePackerAtlasJson(atlas, json, options);
+#else
+	#error "flight.TextureatlasFormats: no backend for this target."
+#end
+}
+#end
+#if (hl || cpp)
+extern inline function textureAtlasFormatKindAseprite():TextureAtlasFormatKind {
+#if hl
+	return flight._hl._fn.TextureatlasFormats.textureAtlasFormatKindAseprite();
+#elseif cpp
+	return flight._cpp._fn.TextureatlasFormats.textureAtlasFormatKindAseprite();
+#else
+	#error "flight.TextureatlasFormats: no backend for this target."
+#end
+}
+#end
+#if (hl || cpp)
+extern inline function textureAtlasFormatKindCocosPlist():TextureAtlasFormatKind {
+#if hl
+	return flight._hl._fn.TextureatlasFormats.textureAtlasFormatKindCocosPlist();
+#elseif cpp
+	return flight._cpp._fn.TextureatlasFormats.textureAtlasFormatKindCocosPlist();
+#else
+	#error "flight.TextureatlasFormats: no backend for this target."
+#end
+}
+#end
+#if (hl || cpp)
+extern inline function textureAtlasFormatKindLibgdxAtlas():TextureAtlasFormatKind {
+#if hl
+	return flight._hl._fn.TextureatlasFormats.textureAtlasFormatKindLibgdxAtlas();
+#elseif cpp
+	return flight._cpp._fn.TextureatlasFormats.textureAtlasFormatKindLibgdxAtlas();
+#else
+	#error "flight.TextureatlasFormats: no backend for this target."
+#end
+}
+#end
+#if (hl || cpp)
+extern inline function textureAtlasFormatKindStarling():TextureAtlasFormatKind {
+#if hl
+	return flight._hl._fn.TextureatlasFormats.textureAtlasFormatKindStarling();
+#elseif cpp
+	return flight._cpp._fn.TextureatlasFormats.textureAtlasFormatKindStarling();
+#else
+	#error "flight.TextureatlasFormats: no backend for this target."
+#end
+}
+#end
+#if (hl || cpp)
+extern inline function textureAtlasFormatKindTexturePacker():TextureAtlasFormatKind {
+#if hl
+	return flight._hl._fn.TextureatlasFormats.textureAtlasFormatKindTexturePacker();
+#elseif cpp
+	return flight._cpp._fn.TextureatlasFormats.textureAtlasFormatKindTexturePacker();
+#else
+	#error "flight.TextureatlasFormats: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
+extern inline function freeTextureAtlasFormatRegistry(ptr:TextureAtlasFormatRegistry):Void {
+	flight._js._fn.TextureatlasFormats.freeTextureAtlasFormatRegistry(ptr);
+}
+#else
+extern inline function freeTextureAtlasFormatRegistry(ptr:TextureAtlasFormatRegistry):Void {
+#if hl
+	flight._hl._fn.TextureatlasFormats.freeTextureAtlasFormatRegistry(ptr);
+#elseif cpp
+	flight._cpp._fn.TextureatlasFormats.freeTextureAtlasFormatRegistry(ptr);
 #else
 	#error "flight.TextureatlasFormats: no backend for this target."
 #end
@@ -299,8 +346,6 @@ extern inline function freeTextureAtlasFormatKind(ptr:TextureAtlasFormatKind):Vo
 	flight._hl._fn.TextureatlasFormats.freeTextureAtlasFormatKind(ptr);
 #elseif cpp
 	flight._cpp._fn.TextureatlasFormats.freeTextureAtlasFormatKind(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.TextureatlasFormats.freeTextureAtlasFormatKind(ptr);
 #else
 	#error "flight.TextureatlasFormats: no backend for this target."
 #end

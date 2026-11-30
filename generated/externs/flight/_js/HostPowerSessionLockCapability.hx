@@ -1,4 +1,6 @@
 package flight._js;
 
-abstract HostPowerSessionLockCapability(Dynamic) {
-}
+typedef HostPowerSessionLockCapability = {
+	var subscribeLock:(listener:(() -> Void)) -> (() -> Void);
+	var subscribeUnlock:(listener:(() -> Void)) -> (() -> Void);
+};

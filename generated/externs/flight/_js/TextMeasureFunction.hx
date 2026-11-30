@@ -1,4 +1,3 @@
 package flight._js;
 
-abstract TextMeasureFunction(Dynamic) {
-}
+typedef TextMeasureFunction = (text:String, format:flight._js.TextFormat) -> Float;

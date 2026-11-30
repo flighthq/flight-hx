@@ -1,4 +1,6 @@
 package flight._js;
 
-abstract HostAppRecentDocumentsCapability(Dynamic) {
-}
+typedef HostAppRecentDocumentsCapability = {
+	var addRecentDocument:(path:String) -> Void;
+	var clearRecentDocuments:() -> Void;
+};

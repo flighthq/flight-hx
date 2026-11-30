@@ -1,10 +1,15 @@
 package flight._js;
 
-abstract LogState(Dynamic) {
-	public var groupDepth(get, set):Int;
-	inline function get_groupDepth():Int return untyped this.groupDepth;
-	inline function set_groupDepth(value:Int):Int return untyped this.groupDepth = value;
-	public var nextSpanId(get, set):Float;
-	inline function get_nextSpanId():Float return untyped this.nextSpanId;
-	inline function set_nextSpanId(value:Float):Float return untyped this.nextSpanId = value;
-}
+typedef LogState = {
+	var channelLevels:js.lib.Map<String, flight._js.LogLevel>;
+	var consoleLevel:flight._js.LogLevel;
+	var groupDepth:Float;
+	var level:flight._js.LogLevel;
+	var nextSpanId:Float;
+	var onceKeys:js.lib.Set<String>;
+	var redactionPaths:Array<String>;
+	var serializers:js.lib.Map<String, flight._js.LogSerializer>;
+	var signals:Null<flight._js.LogSignals>;
+	var sinks:Array<flight._js.LogSink>;
+	var spans:Array<flight._js.LogSpan>;
+};

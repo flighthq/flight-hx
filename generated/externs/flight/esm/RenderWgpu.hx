@@ -35,6 +35,7 @@ extern class RenderWgpu {
   public static function enableWgpuScreenRenderTargetCapture(target:flight.esm.types.render_wgpu_contract.Types.WgpuScreenRenderTarget):Void;
   public static function enableWgpuTextureResolverGuards(state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState, logState:Null<flight.esm.types.log.Types.LogState>):Void;
   public static function endWgpuRenderPass(pass:flight.esm.types.render_wgpu_contract.Types.WgpuRenderPass):Void;
+  public static function endWgpuScreenRenderTargetFrame(target:flight.esm.types.render_wgpu_contract.Types.WgpuScreenRenderTarget):Void;
   public static function explainWgpuRenderTexture(state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState, renderTexture:flight.esm.types.render_contract.Types.RenderTexture):flight.esm.types.render_wgpu_contract.Types.WgpuRenderTextureExplanation;
   public static function explainWgpuTextureResolution(state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState, texture:flight.esm.types.texture_contract.Types.TextureLike):flight.esm.types.texture_contract.Types.TextureResolutionExplanation;
   public static function explainWgpuUniformEndianness():flight.esm.types.render_wgpu_contract.Types.WgpuUniformEndiannessExplanation;
@@ -59,6 +60,7 @@ extern class RenderWgpu {
   public static function resolveWgpuTexture(state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState, texture:flight.esm.types.texture_contract.Types.TextureLike, ?premultiply:Bool, ?workingColorSpace:flight.esm.types.render_contract.Types.RenderTargetColorSpace):Null<flight.esm.types.render_wgpu_contract.Types.WgpuTextureEntry>;
   public static final standardWgpuTextureResolvers:js.lib.Map<String, Dynamic>;
   public static function submitWgpuFrame(state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState):Void;
+  public static function syncWgpuScreenRenderTargetExtent(target:flight.esm.types.render_wgpu_contract.Types.WgpuScreenRenderTarget):Void;
   public static function withWgpuFrameBorrow<T>(ownerState:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState, borrowerState:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState, callback_:(() -> T)):T;
   public static function withWgpuRenderTextures<T>(state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState, pool:flight.esm.types.render_wgpu_contract.Types.WgpuRenderTexturePool, descriptors:Array<flight.esm.types.render_contract.Types.RenderTargetDescriptor>, callback_:((textures:Array<flight.esm.types.render_contract.Types.RenderTexture>) -> T)):T;
 }

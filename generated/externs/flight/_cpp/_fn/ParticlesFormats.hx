@@ -3,10 +3,18 @@ package flight._cpp._fn;
 extern class ParticlesFormats {
 	@:native("flight_detect_particle_format")
 	public static function detectParticleFormat(registry:flight._cpp.ParticleFormatRegistry, text:cpp.ConstCharStar):flight._cpp.ParticleFormatKind;
+	@:native("flight_create_particle_format_registry")
+	public static function createParticleFormatRegistry():flight._cpp.ParticleFormatRegistry;
 	@:native("flight_detect_registered_particle_format")
 	public static function detectRegisteredParticleFormat(registry:flight._cpp.ParticleFormatRegistry, text:cpp.ConstCharStar):flight._cpp.ParticleFormatKind;
+	@:native("flight_get_registered_particle_format_at")
+	public static function getRegisteredParticleFormatAt(registry:flight._cpp.ParticleFormatRegistry, index:Int):cpp.ConstCharStar;
+	@:native("flight_get_registered_particle_format_count")
+	public static function getRegisteredParticleFormatCount(registry:flight._cpp.ParticleFormatRegistry):Int;
 	@:native("flight_get_registered_particle_formats")
 	public static function getRegisteredParticleFormats(out:cpp.Star<cpp.Void>, registry:flight._cpp.ParticleFormatRegistry):Void;
+	@:native("flight_has_registered_particle_format")
+	public static function hasRegisteredParticleFormat(registry:flight._cpp.ParticleFormatRegistry, kind:cpp.ConstCharStar):Bool;
 	@:native("flight_parse_registered_particle_format")
 	public static function parseRegisteredParticleFormat(registry:flight._cpp.ParticleFormatRegistry, text:cpp.ConstCharStar, kind:cpp.ConstCharStar, options:flight._cpp.ParseParticleConfigOptions):flight._cpp.ParticleConfigParseResult;
 	@:native("flight_register_particle_format")
@@ -57,6 +65,24 @@ extern class ParticlesFormats {
 	public static function serializeStarlingPex(config:flight._cpp.ParticleEmitterConfig, existing:flight._cpp.StarlingPexDocument, options:flight._cpp.StarlingPexSerializeOptions):cpp.ConstCharStar;
 	@:native("flight_serialize_starling_pex_document")
 	public static function serializeStarlingPexDocument(config:flight._cpp.ParticleEmitterConfig, existing:flight._cpp.StarlingPexDocument, options:flight._cpp.StarlingPexSerializeOptions):flight._cpp.ParticleSerializeResult;
+	@:native("flight_get_particle_config_parse_result_format")
+	public static function getParticleConfigParseResultFormat(result:flight._cpp.ParticleConfigParseResult):cpp.ConstCharStar;
+	@:native("flight_get_particle_serialize_result_text")
+	public static function getParticleSerializeResultText(result:flight._cpp.ParticleSerializeResult):cpp.ConstCharStar;
+	@:native("flight_libgdx_particle_format_kind")
+	public static function libgdxParticleFormatKind():cpp.ConstCharStar;
+	@:native("flight_particle_designer_format_kind")
+	public static function particleDesignerFormatKind():cpp.ConstCharStar;
+	@:native("flight_particles_requirement_key_namespace")
+	public static function particlesRequirementKeyNamespace():cpp.ConstCharStar;
+	@:native("flight_pixi_particle_format_kind")
+	public static function pixiParticleFormatKind():cpp.ConstCharStar;
+	@:native("flight_spine_particle_format_kind")
+	public static function spineParticleFormatKind():cpp.ConstCharStar;
+	@:native("flight_starling_pex_format_kind")
+	public static function starlingPexFormatKind():cpp.ConstCharStar;
+	@:native("flight_unity_particle_format_kind")
+	public static function unityParticleFormatKind():cpp.ConstCharStar;
 	@:native("flight_parse_unity_particle")
 	public static function parseUnityParticle(json:cpp.ConstCharStar, options:flight._cpp.UnityParseOptions):flight._cpp.ParticleEmitterConfig;
 	@:native("flight_parse_unity_particle_document")
@@ -67,6 +93,8 @@ extern class ParticlesFormats {
 	public static function serializeUnityParticleDocument(config:flight._cpp.ParticleEmitterConfig, existing:flight._cpp.UnityParticleDocument, options:flight._cpp.UnitySerializeOptions):flight._cpp.ParticleSerializeResult;
 	@:native("flight_free_particle_format_kind")
 	public static function freeParticleFormatKind(ptr:flight._cpp.ParticleFormatKind):Void;
+	@:native("flight_free_particle_format_registry")
+	public static function freeParticleFormatRegistry(ptr:flight._cpp.ParticleFormatRegistry):Void;
 	@:native("flight_free_particle_config_parse_result")
 	public static function freeParticleConfigParseResult(ptr:flight._cpp.ParticleConfigParseResult):Void;
 	@:native("flight_free_libgdx_parse_result")

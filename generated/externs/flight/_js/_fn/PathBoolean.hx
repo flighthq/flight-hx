@@ -22,6 +22,8 @@ extern class PathBoolean {
 	public static function getPathBooleanFillRuleString(value:Dynamic):String;
 	@:native("getPathBooleanOperationString")
 	public static function getPathBooleanOperationString(value:Dynamic):String;
+	@:native("martinezPathBooleanKernel")
+	public static function martinezPathBooleanKernel():flight._js.PathBooleanKernel;
 	@:native("parsePathBooleanFillRule")
 	public static function parsePathBooleanFillRule(value:String):Null<Dynamic>;
 	@:native("parsePathBooleanOperation")
@@ -46,8 +48,6 @@ extern class PathBoolean {
 	public static function parsePathOffsetJoin(value:String):Null<Dynamic>;
 	@:native("simplifyPath")
 	public static function simplifyPath(out:flight._js.Path, pathBooleanKernel:flight._js.PathBooleanKernel, path:flight._js.Path, options:Null<flight._js.PathBooleanOptions>):Void;
-	@:native("unionAllPaths")
-	public static function unionAllPaths(out:flight._js.Path, pathBooleanKernel:flight._js.PathBooleanKernel, paths:Dynamic, options:Null<flight._js.PathBooleanOptions>):Void;
 	/** Native allocation release is unnecessary on JavaScript. */
 	public static inline function freePathBooleanExplanation(ptr:flight._js.PathBooleanExplanation):Void {}
 	/** Native allocation release is unnecessary on JavaScript. */

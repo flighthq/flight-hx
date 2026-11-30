@@ -1,4 +1,3 @@
 package flight._js;
 
-abstract SceneCoverageCatalog(Dynamic) {
-}
+typedef SceneCoverageCatalog = haxe.ds.ReadOnlyArray<flight._js.CatalogEntry>;

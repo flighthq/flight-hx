@@ -23,6 +23,8 @@ extern class Mediasession {
 	@:native("setMediaSessionPositionState")
 	public static function setMediaSessionPositionState(hostMediaSession:flight._js.HostMediaSessionCapability, state:flight._js.MediaSessionPositionState):flight._js.MediaSessionSetPositionStateOutcome;
 	/** Native allocation release is unnecessary on JavaScript. */
+	public static inline function freeMediaSessionMetadata(ptr:flight._js.MediaSessionMetadata):Void {}
+	/** Native allocation release is unnecessary on JavaScript. */
 	public static inline function freeMediaSessionActionSignal(ptr:flight._js.MediaSessionActionSignal):Void {}
 	/** Native allocation release is unnecessary on JavaScript. */
 	public static inline function freeMediaSessionClearMetadataOutcome(ptr:flight._js.MediaSessionClearMetadataOutcome):Void {}

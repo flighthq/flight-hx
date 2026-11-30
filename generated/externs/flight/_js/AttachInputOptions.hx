@@ -1,4 +1,5 @@
 package flight._js;
 
-abstract AttachInputOptions(Dynamic) {
-}
+typedef AttachInputOptions = {
+	@:optional var preventDefault:Bool;
+};

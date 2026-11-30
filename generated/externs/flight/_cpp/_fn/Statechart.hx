@@ -29,6 +29,16 @@ extern class Statechart {
 	public static function enableStatechartSignals(instance:cpp.Star<cpp.Void>):flight._cpp.StatechartSignals;
 	@:native("flight_get_statechart_signals")
 	public static function getStatechartSignals(instance:cpp.Star<cpp.Void>):flight._cpp.StatechartSignals;
+	@:native("flight_statechart_atomic_state_kind")
+	public static function statechartAtomicStateKind():cpp.ConstCharStar;
+	@:native("flight_statechart_comparison")
+	public static function statechartComparison(label:cpp.ConstCharStar):haxe.Int64;
+	@:native("flight_statechart_input_kind")
+	public static function statechartInputKind(label:cpp.ConstCharStar):haxe.Int64;
+	@:native("flight_statechart_nested_state_kind")
+	public static function statechartNestedStateKind():cpp.ConstCharStar;
+	@:native("flight_statechart_transition_status")
+	public static function statechartTransitionStatus(label:cpp.ConstCharStar):haxe.Int64;
 	@:native("flight_free_statechart_instance_raw_ref")
 	public static function freeStatechartInstanceRawRef(ptr:flight._cpp.StatechartInstanceRaw):Void;
 	@:native("flight_free_statechart_transition_explanation")

@@ -129,4 +129,6 @@ extern class Lighting {
 	public static function freeScene3Dlights(ptr:flight._hl.Scene3DLights):Void;
 	@:hlNative("flight", "flight_free_spot_light")
 	public static function freeSpotLight(ptr:flight._hl.SpotLight):Void;
+	@:hlNative("flight", "flight_free_scene3_dforward_light_selection_explanation")
+	public static function freeScene3DforwardLightSelectionExplanation(ptr:flight._hl.Scene3DForwardLightSelectionExplanation):Void;
 }

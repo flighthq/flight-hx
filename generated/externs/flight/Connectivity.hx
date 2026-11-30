@@ -32,8 +32,6 @@ extern inline function createConnectivity():Connectivity {
 	return flight._hl._fn.Connectivity.createConnectivity();
 #elseif cpp
 	return flight._cpp._fn.Connectivity.createConnectivity();
-#elseif (js && flight_esm)
-	return flight._js._fn.Connectivity.createConnectivity();
 #else
 	#error "flight.Connectivity: no backend for this target."
 #end
@@ -49,8 +47,6 @@ extern inline function attachConnectivity(hostConnectivityStatus:HostConnectivit
 	return flight._hl._fn.Connectivity.attachConnectivity(hostConnectivityStatus, hostConnectivityChange, connectivity);
 #elseif cpp
 	return flight._cpp._fn.Connectivity.attachConnectivity(hostConnectivityStatus, hostConnectivityChange, connectivity);
-#elseif (js && flight_esm)
-	return flight._js._fn.Connectivity.attachConnectivity(hostConnectivityStatus, hostConnectivityChange, connectivity);
 #else
 	#error "flight.Connectivity: no backend for this target."
 #end
@@ -66,8 +62,6 @@ extern inline function destroyConnectivity(hostConnectivityChange:HostConnectivi
 	flight._hl._fn.Connectivity.destroyConnectivity(hostConnectivityChange);
 #elseif cpp
 	flight._cpp._fn.Connectivity.destroyConnectivity(hostConnectivityChange);
-#elseif (js && flight_esm)
-	flight._js._fn.Connectivity.destroyConnectivity(hostConnectivityChange);
 #else
 	#error "flight.Connectivity: no backend for this target."
 #end
@@ -83,8 +77,6 @@ extern inline function detachConnectivity(connectivity:Connectivity):Void {
 	flight._hl._fn.Connectivity.detachConnectivity(connectivity);
 #elseif cpp
 	flight._cpp._fn.Connectivity.detachConnectivity(connectivity);
-#elseif (js && flight_esm)
-	flight._js._fn.Connectivity.detachConnectivity(connectivity);
 #else
 	#error "flight.Connectivity: no backend for this target."
 #end
@@ -100,8 +92,6 @@ extern inline function disposeConnectivity(connectivity:Connectivity):Void {
 	flight._hl._fn.Connectivity.disposeConnectivity(connectivity);
 #elseif cpp
 	flight._cpp._fn.Connectivity.disposeConnectivity(connectivity);
-#elseif (js && flight_esm)
-	flight._js._fn.Connectivity.disposeConnectivity(connectivity);
 #else
 	#error "flight.Connectivity: no backend for this target."
 #end
@@ -117,8 +107,6 @@ extern inline function getConnectivityStatus(out:ConnectivityStatus, hostConnect
 	flight._hl._fn.Connectivity.getConnectivityStatus(out, hostConnectivityStatus);
 #elseif cpp
 	flight._cpp._fn.Connectivity.getConnectivityStatus(out, hostConnectivityStatus);
-#elseif (js && flight_esm)
-	flight._js._fn.Connectivity.getConnectivityStatus(out, hostConnectivityStatus);
 #else
 	#error "flight.Connectivity: no backend for this target."
 #end
@@ -134,8 +122,6 @@ extern inline function hasConnectivityStatusChanged(a:ConnectivityStatus, b:Conn
 	return flight._hl._fn.Connectivity.hasConnectivityStatusChanged(a, b);
 #elseif cpp
 	return flight._cpp._fn.Connectivity.hasConnectivityStatusChanged(a, b);
-#elseif (js && flight_esm)
-	return flight._js._fn.Connectivity.hasConnectivityStatusChanged(a, b);
 #else
 	#error "flight.Connectivity: no backend for this target."
 #end
@@ -151,8 +137,6 @@ extern inline function isConnectivityMetered(hostConnectivityStatus:HostConnecti
 	return flight._hl._fn.Connectivity.isConnectivityMetered(hostConnectivityStatus);
 #elseif cpp
 	return flight._cpp._fn.Connectivity.isConnectivityMetered(hostConnectivityStatus);
-#elseif (js && flight_esm)
-	return flight._js._fn.Connectivity.isConnectivityMetered(hostConnectivityStatus);
 #else
 	#error "flight.Connectivity: no backend for this target."
 #end
@@ -168,8 +152,6 @@ extern inline function isConnectivitySaveDataEnabled(hostConnectivityStatus:Host
 	return flight._hl._fn.Connectivity.isConnectivitySaveDataEnabled(hostConnectivityStatus);
 #elseif cpp
 	return flight._cpp._fn.Connectivity.isConnectivitySaveDataEnabled(hostConnectivityStatus);
-#elseif (js && flight_esm)
-	return flight._js._fn.Connectivity.isConnectivitySaveDataEnabled(hostConnectivityStatus);
 #else
 	#error "flight.Connectivity: no backend for this target."
 #end
@@ -185,8 +167,6 @@ extern inline function freeConnectivity(ptr:Connectivity):Void {
 	flight._hl._fn.Connectivity.freeConnectivity(ptr);
 #elseif cpp
 	flight._cpp._fn.Connectivity.freeConnectivity(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Connectivity.freeConnectivity(ptr);
 #else
 	#error "flight.Connectivity: no backend for this target."
 #end

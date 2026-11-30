@@ -1,4 +1,7 @@
 package flight._js;
 
-abstract HostAppSingleInstanceCapability(Dynamic) {
-}
+typedef HostAppSingleInstanceCapability = {
+	var hasSingleInstanceLock:() -> Bool;
+	var releaseSingleInstanceLock:() -> Void;
+	var requestSingleInstanceLock:() -> Bool;
+};

@@ -1,0 +1,35 @@
+package flight._js;
+
+typedef WgpuSupportedLimits = {
+	final maxBindGroups:Float;
+	final maxBindGroupsPlusVertexBuffers:Float;
+	final maxBindingsPerBindGroup:Float;
+	final maxBufferSize:Float;
+	final maxColorAttachmentBytesPerSample:Float;
+	final maxColorAttachments:Float;
+	final maxComputeInvocationsPerWorkgroup:Float;
+	final maxComputeWorkgroupSizeX:Float;
+	final maxComputeWorkgroupSizeY:Float;
+	final maxComputeWorkgroupSizeZ:Float;
+	final maxComputeWorkgroupsPerDimension:Float;
+	final maxComputeWorkgroupStorageSize:Float;
+	final maxDynamicStorageBuffersPerPipelineLayout:Float;
+	final maxDynamicUniformBuffersPerPipelineLayout:Float;
+	final maxInterStageShaderVariables:Float;
+	final maxSampledTexturesPerShaderStage:Float;
+	final maxSamplersPerShaderStage:Float;
+	final maxStorageBufferBindingSize:Float;
+	final maxStorageBuffersPerShaderStage:Float;
+	final maxStorageTexturesPerShaderStage:Float;
+	final maxTextureArrayLayers:Float;
+	final maxTextureDimension1D:Float;
+	final maxTextureDimension2D:Float;
+	final maxTextureDimension3D:Float;
+	final maxUniformBufferBindingSize:Float;
+	final maxUniformBuffersPerShaderStage:Float;
+	final maxVertexAttributes:Float;
+	final maxVertexBufferArrayStride:Float;
+	final maxVertexBuffers:Float;
+	final minStorageBufferOffsetAlignment:Float;
+	final minUniformBufferOffsetAlignment:Float;
+};

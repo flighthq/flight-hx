@@ -130,4 +130,6 @@ extern class Lighting {
 	public static inline function freeScene3Dlights(ptr:flight._js.Scene3DLights):Void {}
 	/** Native allocation release is unnecessary on JavaScript. */
 	public static inline function freeSpotLight(ptr:flight._js.SpotLight):Void {}
+	/** Native allocation release is unnecessary on JavaScript. */
+	public static inline function freeScene3DforwardLightSelectionExplanation(ptr:flight._js.Scene3DForwardLightSelectionExplanation):Void {}
 }

@@ -1,0 +1,48 @@
+package flight._js;
+
+enum abstract ElectronMenuItemRole(String) to String {
+	var Hide = "hide";
+	var Copy = "copy";
+	var Quit = "quit";
+	var RecentDocuments = "recentDocuments";
+	var Window = "window";
+	var Close = "close";
+	var About = "about";
+	var AppMenu = "appMenu";
+	var ClearRecentDocuments = "clearRecentDocuments";
+	var Cut = "cut";
+	var Delete = "delete";
+	var EditMenu = "editMenu";
+	var FileMenu = "fileMenu";
+	var ForceReload = "forceReload";
+	var Front = "front";
+	var Help = "help";
+	var HideOthers = "hideOthers";
+	var MergeAllWindows = "mergeAllWindows";
+	var Minimize = "minimize";
+	var MoveTabToNewWindow = "moveTabToNewWindow";
+	var Paste = "paste";
+	var PasteAndMatchStyle = "pasteAndMatchStyle";
+	var Redo = "redo";
+	var Reload = "reload";
+	var ResetZoom = "resetZoom";
+	var SelectAll = "selectAll";
+	var SelectNextTab = "selectNextTab";
+	var SelectPreviousTab = "selectPreviousTab";
+	var Services = "services";
+	var ShareMenu = "shareMenu";
+	var ShowAllTabs = "showAllTabs";
+	var StartSpeaking = "startSpeaking";
+	var StopSpeaking = "stopSpeaking";
+	var ToggleDevTools = "toggleDevTools";
+	var ToggleSpellChecker = "toggleSpellChecker";
+	var ToggleTabBar = "toggleTabBar";
+	var Togglefullscreen = "togglefullscreen";
+	var Undo = "undo";
+	var Unhide = "unhide";
+	var ViewMenu = "viewMenu";
+	var WindowMenu = "windowMenu";
+	var Zoom = "zoom";
+	var ZoomIn = "zoomIn";
+	var ZoomOut = "zoomOut";
+}

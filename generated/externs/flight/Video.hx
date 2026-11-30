@@ -10,8 +10,6 @@ extern inline function canPlayVideoType(backend:HostVideoCapability, mimeType:St
 	return flight._hl._fn.Video.canPlayVideoType(backend, cast mimeType);
 #elseif cpp
 	return flight._cpp._fn.Video.canPlayVideoType(backend, cast mimeType);
-#elseif (js && flight_esm)
-	return flight._js._fn.Video.canPlayVideoType(backend, mimeType);
 #else
 	#error "flight.Video: no backend for this target."
 #end
@@ -27,8 +25,6 @@ extern inline function inferVideoMimeType(url:String):String {
 	return cast flight._hl._fn.Video.inferVideoMimeType(cast url);
 #elseif cpp
 	return cast flight._cpp._fn.Video.inferVideoMimeType(cast url);
-#elseif (js && flight_esm)
-	return cast flight._js._fn.Video.inferVideoMimeType(url);
 #else
 	#error "flight.Video: no backend for this target."
 #end
@@ -44,8 +40,6 @@ extern inline function createVideoResource():VideoResource {
 	return flight._hl._fn.Video.createVideoResource();
 #elseif cpp
 	return flight._cpp._fn.Video.createVideoResource();
-#elseif (js && flight_esm)
-	return flight._js._fn.Video.createVideoResource();
 #else
 	#error "flight.Video: no backend for this target."
 #end
@@ -61,8 +55,6 @@ extern inline function destroyVideoResource(hostVideo:HostVideoCapability, resou
 	flight._hl._fn.Video.destroyVideoResource(hostVideo, resource);
 #elseif cpp
 	flight._cpp._fn.Video.destroyVideoResource(hostVideo, resource);
-#elseif (js && flight_esm)
-	flight._js._fn.Video.destroyVideoResource(hostVideo, resource);
 #else
 	#error "flight.Video: no backend for this target."
 #end
@@ -78,8 +70,6 @@ extern inline function disposeVideoResource(hostVideo:HostVideoCapability, resou
 	flight._hl._fn.Video.disposeVideoResource(hostVideo, resource);
 #elseif cpp
 	flight._cpp._fn.Video.disposeVideoResource(hostVideo, resource);
-#elseif (js && flight_esm)
-	flight._js._fn.Video.disposeVideoResource(hostVideo, resource);
 #else
 	#error "flight.Video: no backend for this target."
 #end
@@ -95,8 +85,6 @@ extern inline function getVideoResourceDuration(hostVideo:HostVideoCapability, r
 	return flight._hl._fn.Video.getVideoResourceDuration(hostVideo, resource);
 #elseif cpp
 	return flight._cpp._fn.Video.getVideoResourceDuration(hostVideo, resource);
-#elseif (js && flight_esm)
-	return flight._js._fn.Video.getVideoResourceDuration(hostVideo, resource);
 #else
 	#error "flight.Video: no backend for this target."
 #end
@@ -112,8 +100,6 @@ extern inline function getVideoResourceHeight(hostVideo:HostVideoCapability, res
 	return flight._hl._fn.Video.getVideoResourceHeight(hostVideo, resource);
 #elseif cpp
 	return flight._cpp._fn.Video.getVideoResourceHeight(hostVideo, resource);
-#elseif (js && flight_esm)
-	return flight._js._fn.Video.getVideoResourceHeight(hostVideo, resource);
 #else
 	#error "flight.Video: no backend for this target."
 #end
@@ -129,8 +115,6 @@ extern inline function getVideoResourceWidth(hostVideo:HostVideoCapability, reso
 	return flight._hl._fn.Video.getVideoResourceWidth(hostVideo, resource);
 #elseif cpp
 	return flight._cpp._fn.Video.getVideoResourceWidth(hostVideo, resource);
-#elseif (js && flight_esm)
-	return flight._js._fn.Video.getVideoResourceWidth(hostVideo, resource);
 #else
 	#error "flight.Video: no backend for this target."
 #end
@@ -146,8 +130,6 @@ extern inline function hasVideoResourceElement(resource:VideoResource):Bool {
 	return flight._hl._fn.Video.hasVideoResourceElement(resource);
 #elseif cpp
 	return flight._cpp._fn.Video.hasVideoResourceElement(resource);
-#elseif (js && flight_esm)
-	return flight._js._fn.Video.hasVideoResourceElement(resource);
 #else
 	#error "flight.Video: no backend for this target."
 #end
@@ -163,8 +145,6 @@ extern inline function isVideoResourceEmpty(hostVideo:HostVideoCapability, resou
 	return flight._hl._fn.Video.isVideoResourceEmpty(hostVideo, resource);
 #elseif cpp
 	return flight._cpp._fn.Video.isVideoResourceEmpty(hostVideo, resource);
-#elseif (js && flight_esm)
-	return flight._js._fn.Video.isVideoResourceEmpty(hostVideo, resource);
 #else
 	#error "flight.Video: no backend for this target."
 #end
@@ -180,8 +160,6 @@ extern inline function isVideoResourceReady(hostVideo:HostVideoCapability, resou
 	return flight._hl._fn.Video.isVideoResourceReady(hostVideo, resource);
 #elseif cpp
 	return flight._cpp._fn.Video.isVideoResourceReady(hostVideo, resource);
-#elseif (js && flight_esm)
-	return flight._js._fn.Video.isVideoResourceReady(hostVideo, resource);
 #else
 	#error "flight.Video: no backend for this target."
 #end
@@ -197,8 +175,6 @@ extern inline function freeVideoResource(ptr:VideoResource):Void {
 	flight._hl._fn.Video.freeVideoResource(ptr);
 #elseif cpp
 	flight._cpp._fn.Video.freeVideoResource(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Video.freeVideoResource(ptr);
 #else
 	#error "flight.Video: no backend for this target."
 #end

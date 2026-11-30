@@ -64,7 +64,4 @@ abstract Texture(cpp.Star<cpp.Void>) {
 	extern inline public function transformTextureUv(out:flight._cpp.Vector2, u:Single, v:Single):Void {
 		flight._cpp._fn.Texture.transformTextureUvTexture(out, cast this, u, v);
 	}
-	extern inline public function free():Void {
-		flight._cpp._fn.Texture.freeTexture(cast this);
-	}
 }

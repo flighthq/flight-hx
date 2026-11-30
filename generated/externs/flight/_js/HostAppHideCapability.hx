@@ -1,4 +1,5 @@
 package flight._js;
 
-abstract HostAppHideCapability(Dynamic) {
-}
+typedef HostAppHideCapability = {
+	var hideApp:() -> Void;
+};

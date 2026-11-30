@@ -16,4 +16,6 @@ extern class Keyboard {
 	public static function isSoftKeyboardVisible(hostSoftKeyboardInfo:flight._js.HostSoftKeyboardInfoCapability):Bool;
 	/** Native allocation release is unnecessary on JavaScript. */
 	public static inline function freeSoftKeyboard(ptr:flight._js.SoftKeyboard):Void {}
+	/** Native allocation release is unnecessary on JavaScript. */
+	public static inline function freeSoftKeyboardInfo(ptr:flight._js.SoftKeyboardInfo):Void {}
 }

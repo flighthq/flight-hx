@@ -16,4 +16,6 @@ extern class Surface {
 	public static function detachWindowRenderState(win:Dynamic):Void;
 	/** Native allocation release is unnecessary on JavaScript. */
 	public static inline function freeCanvasSurfaceRef(ptr:flight._js.CanvasSurface):Void {}
+	/** Native allocation release is unnecessary on JavaScript. */
+	public static inline function freeWgpuHostAcquisition(ptr:flight._js.WgpuHostAcquisition):Void {}
 }

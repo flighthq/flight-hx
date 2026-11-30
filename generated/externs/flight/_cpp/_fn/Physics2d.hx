@@ -87,6 +87,24 @@ extern class Physics2d {
 	public static function removePhysics2dJoint(world:flight._cpp.Physics2DWorld, joint:flight._cpp.Physics2DJointRef):Bool;
 	@:native("flight_write_physics2d_soft_row_parameters")
 	public static function writePhysics2dSoftRowParameters(out:cpp.Star<cpp.Void>, outLen:Int, mass:Float, frequencyHz:Float, dampingRatio:Float, dt:Float, hardBiasFactor:Float):Void;
+	@:native("flight_physics2d_distance_joint_kind")
+	public static function physics2dDistanceJointKind():cpp.ConstCharStar;
+	@:native("flight_physics2d_gear_joint_kind")
+	public static function physics2dGearJointKind():cpp.ConstCharStar;
+	@:native("flight_physics2d_mouse_joint_kind")
+	public static function physics2dMouseJointKind():cpp.ConstCharStar;
+	@:native("flight_physics2d_prismatic_joint_kind")
+	public static function physics2dPrismaticJointKind():cpp.ConstCharStar;
+	@:native("flight_physics2d_pulley_joint_kind")
+	public static function physics2dPulleyJointKind():cpp.ConstCharStar;
+	@:native("flight_physics2d_revolute_joint_kind")
+	public static function physics2dRevoluteJointKind():cpp.ConstCharStar;
+	@:native("flight_physics2d_rope_joint_kind")
+	public static function physics2dRopeJointKind():cpp.ConstCharStar;
+	@:native("flight_physics2d_weld_joint_kind")
+	public static function physics2dWeldJointKind():cpp.ConstCharStar;
+	@:native("flight_physics2d_wheel_joint_kind")
+	public static function physics2dWheelJointKind():cpp.ConstCharStar;
 	@:native("flight_compute_physics2d_collider_mass_data")
 	public static function computePhysics2dColliderMassData(out:flight._cpp.Physics2DMassData, collider:flight._cpp.Physics2DCollider):Void;
 	@:native("flight_update_rigid_body2d_mass_data")

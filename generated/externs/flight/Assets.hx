@@ -10,8 +10,6 @@ extern inline function explainAssetLoad(library:Dynamic, id:String):AssetLoadExp
 	return flight._hl._fn.Assets.explainAssetLoad(library, cast id);
 #elseif cpp
 	return flight._cpp._fn.Assets.explainAssetLoad(library, cast id);
-#elseif (js && flight_esm)
-	return flight._js._fn.Assets.explainAssetLoad(library, id);
 #else
 	#error "flight.Assets: no backend for this target."
 #end
@@ -27,8 +25,6 @@ extern inline function freeAssetLoadExplanation(ptr:AssetLoadExplanation):Void {
 	flight._hl._fn.Assets.freeAssetLoadExplanation(ptr);
 #elseif cpp
 	flight._cpp._fn.Assets.freeAssetLoadExplanation(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Assets.freeAssetLoadExplanation(ptr);
 #else
 	#error "flight.Assets: no backend for this target."
 #end

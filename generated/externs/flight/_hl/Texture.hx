@@ -64,7 +64,4 @@ abstract Texture(hl.Bytes) {
 	inline public function transformTextureUv(out:flight._hl.Vector2, u:Single, v:Single):Void {
 		flight._hl._fn.Texture.transformTextureUvTexture(out, cast this, u, v);
 	}
-	inline public function free():Void {
-		flight._hl._fn.Texture.freeTexture(cast this);
-	}
 }

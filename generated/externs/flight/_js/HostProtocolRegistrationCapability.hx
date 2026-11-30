@@ -1,4 +1,6 @@
 package flight._js;
 
-abstract HostProtocolRegistrationCapability(Dynamic) {
-}
+typedef HostProtocolRegistrationCapability = {
+	var getRegisteredSchemes:() -> haxe.ds.ReadOnlyArray<String>;
+	var register:(scheme:String) -> Bool;
+};

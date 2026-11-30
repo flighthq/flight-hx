@@ -109,8 +109,6 @@ extern class Animation {
 	/** Native allocation release is unnecessary on JavaScript. */
 	public static inline function freeAnimationChannel(ptr:flight._js.AnimationChannel):Void {}
 	/** Native allocation release is unnecessary on JavaScript. */
-	public static inline function freeAnimationClip(ptr:flight._js.AnimationClip):Void {}
-	/** Native allocation release is unnecessary on JavaScript. */
 	public static inline function freeAnimationClipEvent(ptr:flight._js.AnimationClipEvent):Void {}
 	/** Native allocation release is unnecessary on JavaScript. */
 	public static inline function freeAnimationCrossfade(ptr:flight._js.AnimationCrossfade):Void {}

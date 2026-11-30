@@ -1,4 +1,5 @@
 package flight._js;
 
-abstract HostWindowContentProtectionCapability(Dynamic) {
-}
+typedef HostWindowContentProtectionCapability = {
+	var setContentProtection:(win:flight._js.AppWindow, enabled:Bool) -> Void;
+};

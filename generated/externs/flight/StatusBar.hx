@@ -32,8 +32,6 @@ extern inline function createStatusBar():StatusBar {
 	return flight._hl._fn.StatusBar.createStatusBar();
 #elseif cpp
 	return flight._cpp._fn.StatusBar.createStatusBar();
-#elseif (js && flight_esm)
-	return flight._js._fn.StatusBar.createStatusBar();
 #else
 	#error "flight.StatusBar: no backend for this target."
 #end
@@ -49,8 +47,6 @@ extern inline function attachStatusBar(hostStatusBarChange:HostStatusBarChangeCa
 	flight._hl._fn.StatusBar.attachStatusBar(hostStatusBarChange, hostStatusBarInfo, bar);
 #elseif cpp
 	flight._cpp._fn.StatusBar.attachStatusBar(hostStatusBarChange, hostStatusBarInfo, bar);
-#elseif (js && flight_esm)
-	flight._js._fn.StatusBar.attachStatusBar(hostStatusBarChange, hostStatusBarInfo, bar);
 #else
 	#error "flight.StatusBar: no backend for this target."
 #end
@@ -66,8 +62,6 @@ extern inline function clearStatusBarStyleStack(stacks:StatusBarStyleStacks, hos
 	flight._hl._fn.StatusBar.clearStatusBarStyleStack(stacks, hostStatusBarInfo);
 #elseif cpp
 	flight._cpp._fn.StatusBar.clearStatusBarStyleStack(stacks, hostStatusBarInfo);
-#elseif (js && flight_esm)
-	flight._js._fn.StatusBar.clearStatusBarStyleStack(stacks, hostStatusBarInfo);
 #else
 	#error "flight.StatusBar: no backend for this target."
 #end
@@ -83,8 +77,6 @@ extern inline function detachStatusBar(bar:StatusBar):Void {
 	flight._hl._fn.StatusBar.detachStatusBar(bar);
 #elseif cpp
 	flight._cpp._fn.StatusBar.detachStatusBar(bar);
-#elseif (js && flight_esm)
-	flight._js._fn.StatusBar.detachStatusBar(bar);
 #else
 	#error "flight.StatusBar: no backend for this target."
 #end
@@ -100,8 +92,6 @@ extern inline function disposeStatusBar(bar:StatusBar):Void {
 	flight._hl._fn.StatusBar.disposeStatusBar(bar);
 #elseif cpp
 	flight._cpp._fn.StatusBar.disposeStatusBar(bar);
-#elseif (js && flight_esm)
-	flight._js._fn.StatusBar.disposeStatusBar(bar);
 #else
 	#error "flight.StatusBar: no backend for this target."
 #end
@@ -117,8 +107,6 @@ extern inline function getStatusBarHeight(hostStatusBarInfo:HostStatusBarInfoCap
 	return flight._hl._fn.StatusBar.getStatusBarHeight(hostStatusBarInfo);
 #elseif cpp
 	return flight._cpp._fn.StatusBar.getStatusBarHeight(hostStatusBarInfo);
-#elseif (js && flight_esm)
-	return flight._js._fn.StatusBar.getStatusBarHeight(hostStatusBarInfo);
 #else
 	#error "flight.StatusBar: no backend for this target."
 #end
@@ -134,8 +122,6 @@ extern inline function getStatusBarInfo(out:StatusBarInfo, hostStatusBarInfo:Hos
 	flight._hl._fn.StatusBar.getStatusBarInfo(out, hostStatusBarInfo);
 #elseif cpp
 	flight._cpp._fn.StatusBar.getStatusBarInfo(out, hostStatusBarInfo);
-#elseif (js && flight_esm)
-	flight._js._fn.StatusBar.getStatusBarInfo(out, hostStatusBarInfo);
 #else
 	#error "flight.StatusBar: no backend for this target."
 #end
@@ -151,8 +137,6 @@ extern inline function hasStatusBarStyleEntry(stacks:StatusBarStyleStacks, hostS
 	return flight._hl._fn.StatusBar.hasStatusBarStyleEntry(stacks, hostStatusBarInfo, handle);
 #elseif cpp
 	return flight._cpp._fn.StatusBar.hasStatusBarStyleEntry(stacks, hostStatusBarInfo, handle);
-#elseif (js && flight_esm)
-	return flight._js._fn.StatusBar.hasStatusBarStyleEntry(stacks, hostStatusBarInfo, handle);
 #else
 	#error "flight.StatusBar: no backend for this target."
 #end
@@ -168,8 +152,6 @@ extern inline function popStatusBarStyleEntry(stacks:StatusBarStyleStacks, hostS
 	flight._hl._fn.StatusBar.popStatusBarStyleEntry(stacks, hostStatusBarInfo, handle);
 #elseif cpp
 	flight._cpp._fn.StatusBar.popStatusBarStyleEntry(stacks, hostStatusBarInfo, handle);
-#elseif (js && flight_esm)
-	flight._js._fn.StatusBar.popStatusBarStyleEntry(stacks, hostStatusBarInfo, handle);
 #else
 	#error "flight.StatusBar: no backend for this target."
 #end
@@ -185,8 +167,6 @@ extern inline function pushStatusBarStyleEntry(stacks:StatusBarStyleStacks, host
 	return flight._hl._fn.StatusBar.pushStatusBarStyleEntry(stacks, hostStatusBarColor, hostStatusBarInfo, hostStatusBarOverlays, hostStatusBarStyle, hostStatusBarVisibility, entry);
 #elseif cpp
 	return flight._cpp._fn.StatusBar.pushStatusBarStyleEntry(stacks, hostStatusBarColor, hostStatusBarInfo, hostStatusBarOverlays, hostStatusBarStyle, hostStatusBarVisibility, entry);
-#elseif (js && flight_esm)
-	return flight._js._fn.StatusBar.pushStatusBarStyleEntry(stacks, hostStatusBarColor, hostStatusBarInfo, hostStatusBarOverlays, hostStatusBarStyle, hostStatusBarVisibility, entry);
 #else
 	#error "flight.StatusBar: no backend for this target."
 #end
@@ -202,8 +182,6 @@ extern inline function setStatusBarColor(hostStatusBarColor:HostStatusBarColorCa
 	flight._hl._fn.StatusBar.setStatusBarColor(hostStatusBarColor, color, animated);
 #elseif cpp
 	flight._cpp._fn.StatusBar.setStatusBarColor(hostStatusBarColor, color, animated);
-#elseif (js && flight_esm)
-	flight._js._fn.StatusBar.setStatusBarColor(hostStatusBarColor, color, animated);
 #else
 	#error "flight.StatusBar: no backend for this target."
 #end
@@ -219,8 +197,6 @@ extern inline function setStatusBarOverlaysContent(hostStatusBarOverlays:HostSta
 	flight._hl._fn.StatusBar.setStatusBarOverlaysContent(hostStatusBarOverlays, overlay);
 #elseif cpp
 	flight._cpp._fn.StatusBar.setStatusBarOverlaysContent(hostStatusBarOverlays, overlay);
-#elseif (js && flight_esm)
-	flight._js._fn.StatusBar.setStatusBarOverlaysContent(hostStatusBarOverlays, overlay);
 #else
 	#error "flight.StatusBar: no backend for this target."
 #end
@@ -236,8 +212,6 @@ extern inline function setStatusBarStyle(hostStatusBarStyle:HostStatusBarStyleCa
 	flight._hl._fn.StatusBar.setStatusBarStyle(hostStatusBarStyle, style);
 #elseif cpp
 	flight._cpp._fn.StatusBar.setStatusBarStyle(hostStatusBarStyle, style);
-#elseif (js && flight_esm)
-	flight._js._fn.StatusBar.setStatusBarStyle(hostStatusBarStyle, style);
 #else
 	#error "flight.StatusBar: no backend for this target."
 #end
@@ -253,8 +227,6 @@ extern inline function setStatusBarVisible(hostStatusBarVisibility:HostStatusBar
 	flight._hl._fn.StatusBar.setStatusBarVisible(hostStatusBarVisibility, visible, animation);
 #elseif cpp
 	flight._cpp._fn.StatusBar.setStatusBarVisible(hostStatusBarVisibility, visible, animation);
-#elseif (js && flight_esm)
-	flight._js._fn.StatusBar.setStatusBarVisible(hostStatusBarVisibility, visible, animation);
 #else
 	#error "flight.StatusBar: no backend for this target."
 #end
@@ -270,8 +242,6 @@ extern inline function freeStatusBar(ptr:StatusBar):Void {
 	flight._hl._fn.StatusBar.freeStatusBar(ptr);
 #elseif cpp
 	flight._cpp._fn.StatusBar.freeStatusBar(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.StatusBar.freeStatusBar(ptr);
 #else
 	#error "flight.StatusBar: no backend for this target."
 #end
@@ -287,8 +257,6 @@ extern inline function freeStatusBarStyleEntryHandle(ptr:StatusBarStyleEntryHand
 	flight._hl._fn.StatusBar.freeStatusBarStyleEntryHandle(ptr);
 #elseif cpp
 	flight._cpp._fn.StatusBar.freeStatusBarStyleEntryHandle(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.StatusBar.freeStatusBarStyleEntryHandle(ptr);
 #else
 	#error "flight.StatusBar: no backend for this target."
 #end

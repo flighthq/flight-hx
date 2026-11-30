@@ -32,8 +32,21 @@ extern inline function createBitmapFont(guardState:BitmapFontGuardStateRef, data
 	return flight._hl._fn.BitmapFont.createBitmapFont(guardState, data);
 #elseif cpp
 	return flight._cpp._fn.BitmapFont.createBitmapFont(guardState, data);
-#elseif (js && flight_esm)
-	return flight._js._fn.BitmapFont.createBitmapFont(guardState, data);
+#else
+	#error "flight.BitmapFont: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
+extern inline function getBitmapFontEncoding(font:Dynamic):Dynamic {
+	return flight._js._fn.BitmapFont.getBitmapFontEncoding(font);
+}
+#else
+extern inline function getBitmapFontEncoding(font:Dynamic):flight.BitmapFontEncoding {
+#if hl
+	return flight._hl._fn.BitmapFont.getBitmapFontEncoding(font);
+#elseif cpp
+	return flight._cpp._fn.BitmapFont.getBitmapFontEncoding(font);
 #else
 	#error "flight.BitmapFont: no backend for this target."
 #end
@@ -49,8 +62,6 @@ extern inline function getBitmapFontGlyph(font:Dynamic, codepoint:Int):Dynamic {
 	return flight._hl._fn.BitmapFont.getBitmapFontGlyph(font, codepoint);
 #elseif cpp
 	return flight._cpp._fn.BitmapFont.getBitmapFontGlyph(font, codepoint);
-#elseif (js && flight_esm)
-	return flight._js._fn.BitmapFont.getBitmapFontGlyph(font, codepoint);
 #else
 	#error "flight.BitmapFont: no backend for this target."
 #end
@@ -66,8 +77,6 @@ extern inline function getBitmapFontKerning(font:Dynamic, left:Int, right:Int):F
 	return flight._hl._fn.BitmapFont.getBitmapFontKerning(font, left, right);
 #elseif cpp
 	return flight._cpp._fn.BitmapFont.getBitmapFontKerning(font, left, right);
-#elseif (js && flight_esm)
-	return flight._js._fn.BitmapFont.getBitmapFontKerning(font, left, right);
 #else
 	#error "flight.BitmapFont: no backend for this target."
 #end
@@ -83,8 +92,6 @@ extern inline function getBitmapFontPage(font:Dynamic, page:Int):Dynamic {
 	return flight._hl._fn.BitmapFont.getBitmapFontPage(font, page);
 #elseif cpp
 	return flight._cpp._fn.BitmapFont.getBitmapFontPage(font, page);
-#elseif (js && flight_esm)
-	return flight._js._fn.BitmapFont.getBitmapFontPage(font, page);
 #else
 	#error "flight.BitmapFont: no backend for this target."
 #end
@@ -100,8 +107,6 @@ extern inline function hasBitmapFontGlyph(font:Dynamic, codepoint:Int):Bool {
 	return flight._hl._fn.BitmapFont.hasBitmapFontGlyph(font, codepoint);
 #elseif cpp
 	return flight._cpp._fn.BitmapFont.hasBitmapFontGlyph(font, codepoint);
-#elseif (js && flight_esm)
-	return flight._js._fn.BitmapFont.hasBitmapFontGlyph(font, codepoint);
 #else
 	#error "flight.BitmapFont: no backend for this target."
 #end
@@ -117,8 +122,6 @@ extern inline function packBitmapFontKerningKey(left:Int, right:Int):haxe.Int64 
 	return flight._hl._fn.BitmapFont.packBitmapFontKerningKey(left, right);
 #elseif cpp
 	return flight._cpp._fn.BitmapFont.packBitmapFontKerningKey(left, right);
-#elseif (js && flight_esm)
-	return flight._js._fn.BitmapFont.packBitmapFontKerningKey(left, right);
 #else
 	#error "flight.BitmapFont: no backend for this target."
 #end
@@ -134,8 +137,6 @@ extern inline function unpackBitmapFontKerningKey(out:BitmapFontKerningPair, key
 	flight._hl._fn.BitmapFont.unpackBitmapFontKerningKey(out, key);
 #elseif cpp
 	flight._cpp._fn.BitmapFont.unpackBitmapFontKerningKey(out, key);
-#elseif (js && flight_esm)
-	flight._js._fn.BitmapFont.unpackBitmapFontKerningKey(out, key);
 #else
 	#error "flight.BitmapFont: no backend for this target."
 #end
@@ -151,8 +152,6 @@ extern inline function createBitmapFontFromGlyphAtlas(guardState:BitmapFontGuard
 	return flight._hl._fn.BitmapFont.createBitmapFontFromGlyphAtlas(guardState, atlas);
 #elseif cpp
 	return flight._cpp._fn.BitmapFont.createBitmapFontFromGlyphAtlas(guardState, atlas);
-#elseif (js && flight_esm)
-	return flight._js._fn.BitmapFont.createBitmapFontFromGlyphAtlas(guardState, atlas);
 #else
 	#error "flight.BitmapFont: no backend for this target."
 #end
@@ -168,8 +167,6 @@ extern inline function createGlyphSourceFromBitmapFont(font:Dynamic):Dynamic {
 	return flight._hl._fn.BitmapFont.createGlyphSourceFromBitmapFont(font);
 #elseif cpp
 	return flight._cpp._fn.BitmapFont.createGlyphSourceFromBitmapFont(font);
-#elseif (js && flight_esm)
-	return flight._js._fn.BitmapFont.createGlyphSourceFromBitmapFont(font);
 #else
 	#error "flight.BitmapFont: no backend for this target."
 #end
@@ -185,8 +182,6 @@ extern inline function disableBitmapFontGuards(guardState:BitmapFontGuardStateRe
 	flight._hl._fn.BitmapFont.disableBitmapFontGuards(guardState);
 #elseif cpp
 	flight._cpp._fn.BitmapFont.disableBitmapFontGuards(guardState);
-#elseif (js && flight_esm)
-	flight._js._fn.BitmapFont.disableBitmapFontGuards(guardState);
 #else
 	#error "flight.BitmapFont: no backend for this target."
 #end
@@ -202,8 +197,6 @@ extern inline function enableBitmapFontGuards(guardState:BitmapFontGuardStateRef
 	flight._hl._fn.BitmapFont.enableBitmapFontGuards(guardState, logState, clock);
 #elseif cpp
 	flight._cpp._fn.BitmapFont.enableBitmapFontGuards(guardState, logState, clock);
-#elseif (js && flight_esm)
-	flight._js._fn.BitmapFont.enableBitmapFontGuards(guardState, logState, clock);
 #else
 	#error "flight.BitmapFont: no backend for this target."
 #end
@@ -219,8 +212,6 @@ extern inline function explainBitmapFontGlyph(font:Dynamic, codepoint:Int):Bitma
 	return flight._hl._fn.BitmapFont.explainBitmapFontGlyph(font, codepoint);
 #elseif cpp
 	return flight._cpp._fn.BitmapFont.explainBitmapFontGlyph(font, codepoint);
-#elseif (js && flight_esm)
-	return flight._js._fn.BitmapFont.explainBitmapFontGlyph(font, codepoint);
 #else
 	#error "flight.BitmapFont: no backend for this target."
 #end
@@ -236,8 +227,6 @@ extern inline function summarizeBitmapFont(font:Dynamic):BitmapFontSummary {
 	return flight._hl._fn.BitmapFont.summarizeBitmapFont(font);
 #elseif cpp
 	return flight._cpp._fn.BitmapFont.summarizeBitmapFont(font);
-#elseif (js && flight_esm)
-	return flight._js._fn.BitmapFont.summarizeBitmapFont(font);
 #else
 	#error "flight.BitmapFont: no backend for this target."
 #end
@@ -253,8 +242,6 @@ extern inline function freeBitmapFontRef(ptr:BitmapFont):Void {
 	flight._hl._fn.BitmapFont.freeBitmapFontRef(ptr);
 #elseif cpp
 	flight._cpp._fn.BitmapFont.freeBitmapFontRef(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.BitmapFont.freeBitmapFontRef(ptr);
 #else
 	#error "flight.BitmapFont: no backend for this target."
 #end
@@ -270,8 +257,6 @@ extern inline function freeGlyphSourceRef(ptr:GlyphSource):Void {
 	flight._hl._fn.BitmapFont.freeGlyphSourceRef(ptr);
 #elseif cpp
 	flight._cpp._fn.BitmapFont.freeGlyphSourceRef(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.BitmapFont.freeGlyphSourceRef(ptr);
 #else
 	#error "flight.BitmapFont: no backend for this target."
 #end
@@ -287,8 +272,6 @@ extern inline function freeBitmapFontGlyphExplanation(ptr:BitmapFontGlyphExplana
 	flight._hl._fn.BitmapFont.freeBitmapFontGlyphExplanation(ptr);
 #elseif cpp
 	flight._cpp._fn.BitmapFont.freeBitmapFontGlyphExplanation(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.BitmapFont.freeBitmapFontGlyphExplanation(ptr);
 #else
 	#error "flight.BitmapFont: no backend for this target."
 #end
@@ -304,8 +287,6 @@ extern inline function freeBitmapFontSummary(ptr:BitmapFontSummary):Void {
 	flight._hl._fn.BitmapFont.freeBitmapFontSummary(ptr);
 #elseif cpp
 	flight._cpp._fn.BitmapFont.freeBitmapFontSummary(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.BitmapFont.freeBitmapFontSummary(ptr);
 #else
 	#error "flight.BitmapFont: no backend for this target."
 #end

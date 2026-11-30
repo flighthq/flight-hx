@@ -4,6 +4,8 @@ package flight._js._fn;
 extern class BitmapFont {
 	@:native("createBitmapFont")
 	public static function createBitmapFont(guardState:flight._js.BitmapFontGuardStateRef, data:flight._js.BitmapFontData):Dynamic;
+	@:native("getBitmapFontEncoding")
+	public static function getBitmapFontEncoding(font:Dynamic):Dynamic;
 	@:native("getBitmapFontGlyph")
 	public static function getBitmapFontGlyph(font:Dynamic, codepoint:Int):Null<Dynamic>;
 	@:native("getBitmapFontKerning")

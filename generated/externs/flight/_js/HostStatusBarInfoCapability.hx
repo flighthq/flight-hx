@@ -1,4 +1,5 @@
 package flight._js;
 
-abstract HostStatusBarInfoCapability(Dynamic) {
-}
+typedef HostStatusBarInfoCapability = {
+	var getInfo:(out:flight._js.StatusBarInfo) -> Void;
+};

@@ -1,4 +1,5 @@
 package flight._js;
 
-abstract HostProtocolRegistrationQueryCapability(Dynamic) {
-}
+typedef HostProtocolRegistrationQueryCapability = {
+	var isRegistered:(scheme:String) -> Bool;
+};

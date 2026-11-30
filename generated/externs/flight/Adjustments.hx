@@ -10,8 +10,6 @@ extern inline function createBrightnessContrastAdjustment(options:BrightnessCont
 	return flight._hl._fn.Adjustments.createBrightnessContrastAdjustment(options);
 #elseif cpp
 	return flight._cpp._fn.Adjustments.createBrightnessContrastAdjustment(options);
-#elseif (js && flight_esm)
-	return flight._js._fn.Adjustments.createBrightnessContrastAdjustment(options);
 #else
 	#error "flight.Adjustments: no backend for this target."
 #end
@@ -27,8 +25,6 @@ extern inline function createChannelMixerAdjustment(options:ChannelMixerAdjustme
 	return flight._hl._fn.Adjustments.createChannelMixerAdjustment(options);
 #elseif cpp
 	return flight._cpp._fn.Adjustments.createChannelMixerAdjustment(options);
-#elseif (js && flight_esm)
-	return flight._js._fn.Adjustments.createChannelMixerAdjustment(options);
 #else
 	#error "flight.Adjustments: no backend for this target."
 #end
@@ -44,8 +40,6 @@ extern inline function isAffineColorMatrix(matrix:Dynamic):Bool {
 	return flight._hl._fn.Adjustments.isAffineColorMatrix(matrix);
 #elseif cpp
 	return flight._cpp._fn.Adjustments.isAffineColorMatrix(matrix);
-#elseif (js && flight_esm)
-	return flight._js._fn.Adjustments.isAffineColorMatrix(matrix);
 #else
 	#error "flight.Adjustments: no backend for this target."
 #end
@@ -61,8 +55,6 @@ extern inline function createColorBlindSimulationAdjustment(options:ColorBlindSi
 	return flight._hl._fn.Adjustments.createColorBlindSimulationAdjustment(options);
 #elseif cpp
 	return flight._cpp._fn.Adjustments.createColorBlindSimulationAdjustment(options);
-#elseif (js && flight_esm)
-	return flight._js._fn.Adjustments.createColorBlindSimulationAdjustment(options);
 #else
 	#error "flight.Adjustments: no backend for this target."
 #end
@@ -78,8 +70,6 @@ extern inline function createColorGradeAdjustment(options:ColorGradeAdjustmentOp
 	return flight._hl._fn.Adjustments.createColorGradeAdjustment(options);
 #elseif cpp
 	return flight._cpp._fn.Adjustments.createColorGradeAdjustment(options);
-#elseif (js && flight_esm)
-	return flight._js._fn.Adjustments.createColorGradeAdjustment(options);
 #else
 	#error "flight.Adjustments: no backend for this target."
 #end
@@ -95,8 +85,6 @@ extern inline function bakeColorLut(transforms:Dynamic, transformsLen:Int, size:
 	return flight._hl._fn.Adjustments.bakeColorLut(transforms, transformsLen, size);
 #elseif cpp
 	return flight._cpp._fn.Adjustments.bakeColorLut(transforms, transformsLen, size);
-#elseif (js && flight_esm)
-	return flight._js._fn.Adjustments.bakeColorLut(transforms, transformsLen, size);
 #else
 	#error "flight.Adjustments: no backend for this target."
 #end
@@ -112,8 +100,6 @@ extern inline function sampleColorLut(lut:ColorLut, out:Dynamic, r:Float, g:Floa
 	flight._hl._fn.Adjustments.sampleColorLut(lut, out, r, g, b);
 #elseif cpp
 	flight._cpp._fn.Adjustments.sampleColorLut(lut, out, r, g, b);
-#elseif (js && flight_esm)
-	flight._js._fn.Adjustments.sampleColorLut(lut, out, r, g, b);
 #else
 	#error "flight.Adjustments: no backend for this target."
 #end
@@ -129,8 +115,6 @@ extern inline function getAdjustmentColorTransformBrightnessContrastAdjustment(o
 	return flight._hl._fn.Adjustments.getAdjustmentColorTransformBrightnessContrastAdjustment(operation);
 #elseif cpp
 	return flight._cpp._fn.Adjustments.getAdjustmentColorTransformBrightnessContrastAdjustment(operation);
-#elseif (js && flight_esm)
-	return flight._js._fn.Adjustments.getAdjustmentColorTransformBrightnessContrastAdjustment(operation);
 #else
 	#error "flight.Adjustments: no backend for this target."
 #end
@@ -146,8 +130,6 @@ extern inline function getAdjustmentColorTransformChannelMixerAdjustment(operati
 	return flight._hl._fn.Adjustments.getAdjustmentColorTransformChannelMixerAdjustment(operation);
 #elseif cpp
 	return flight._cpp._fn.Adjustments.getAdjustmentColorTransformChannelMixerAdjustment(operation);
-#elseif (js && flight_esm)
-	return flight._js._fn.Adjustments.getAdjustmentColorTransformChannelMixerAdjustment(operation);
 #else
 	#error "flight.Adjustments: no backend for this target."
 #end
@@ -163,8 +145,6 @@ extern inline function getAdjustmentColorTransformColorBlindSimulationAdjustment
 	return flight._hl._fn.Adjustments.getAdjustmentColorTransformColorBlindSimulationAdjustment(operation);
 #elseif cpp
 	return flight._cpp._fn.Adjustments.getAdjustmentColorTransformColorBlindSimulationAdjustment(operation);
-#elseif (js && flight_esm)
-	return flight._js._fn.Adjustments.getAdjustmentColorTransformColorBlindSimulationAdjustment(operation);
 #else
 	#error "flight.Adjustments: no backend for this target."
 #end
@@ -180,8 +160,6 @@ extern inline function getAdjustmentColorTransformColorGradeAdjustment(operation
 	return flight._hl._fn.Adjustments.getAdjustmentColorTransformColorGradeAdjustment(operation);
 #elseif cpp
 	return flight._cpp._fn.Adjustments.getAdjustmentColorTransformColorGradeAdjustment(operation);
-#elseif (js && flight_esm)
-	return flight._js._fn.Adjustments.getAdjustmentColorTransformColorGradeAdjustment(operation);
 #else
 	#error "flight.Adjustments: no backend for this target."
 #end
@@ -197,8 +175,6 @@ extern inline function getAdjustmentColorTransformColorMatrixAdjustment(operatio
 	return flight._hl._fn.Adjustments.getAdjustmentColorTransformColorMatrixAdjustment(operation);
 #elseif cpp
 	return flight._cpp._fn.Adjustments.getAdjustmentColorTransformColorMatrixAdjustment(operation);
-#elseif (js && flight_esm)
-	return flight._js._fn.Adjustments.getAdjustmentColorTransformColorMatrixAdjustment(operation);
 #else
 	#error "flight.Adjustments: no backend for this target."
 #end
@@ -214,8 +190,6 @@ extern inline function getAdjustmentColorTransformColorScaleBiasAdjustment(opera
 	return flight._hl._fn.Adjustments.getAdjustmentColorTransformColorScaleBiasAdjustment(operation);
 #elseif cpp
 	return flight._cpp._fn.Adjustments.getAdjustmentColorTransformColorScaleBiasAdjustment(operation);
-#elseif (js && flight_esm)
-	return flight._js._fn.Adjustments.getAdjustmentColorTransformColorScaleBiasAdjustment(operation);
 #else
 	#error "flight.Adjustments: no backend for this target."
 #end
@@ -231,8 +205,6 @@ extern inline function getAdjustmentColorTransformExposureAdjustment(operation:E
 	return flight._hl._fn.Adjustments.getAdjustmentColorTransformExposureAdjustment(operation);
 #elseif cpp
 	return flight._cpp._fn.Adjustments.getAdjustmentColorTransformExposureAdjustment(operation);
-#elseif (js && flight_esm)
-	return flight._js._fn.Adjustments.getAdjustmentColorTransformExposureAdjustment(operation);
 #else
 	#error "flight.Adjustments: no backend for this target."
 #end
@@ -248,8 +220,6 @@ extern inline function getAdjustmentColorTransformGrayscaleAdjustment(operation:
 	return flight._hl._fn.Adjustments.getAdjustmentColorTransformGrayscaleAdjustment(operation);
 #elseif cpp
 	return flight._cpp._fn.Adjustments.getAdjustmentColorTransformGrayscaleAdjustment(operation);
-#elseif (js && flight_esm)
-	return flight._js._fn.Adjustments.getAdjustmentColorTransformGrayscaleAdjustment(operation);
 #else
 	#error "flight.Adjustments: no backend for this target."
 #end
@@ -265,8 +235,6 @@ extern inline function getAdjustmentColorTransformHueSaturationAdjustment(operat
 	return flight._hl._fn.Adjustments.getAdjustmentColorTransformHueSaturationAdjustment(operation);
 #elseif cpp
 	return flight._cpp._fn.Adjustments.getAdjustmentColorTransformHueSaturationAdjustment(operation);
-#elseif (js && flight_esm)
-	return flight._js._fn.Adjustments.getAdjustmentColorTransformHueSaturationAdjustment(operation);
 #else
 	#error "flight.Adjustments: no backend for this target."
 #end
@@ -282,8 +250,6 @@ extern inline function getAdjustmentColorTransformInvertAdjustment(operation:Inv
 	return flight._hl._fn.Adjustments.getAdjustmentColorTransformInvertAdjustment(operation);
 #elseif cpp
 	return flight._cpp._fn.Adjustments.getAdjustmentColorTransformInvertAdjustment(operation);
-#elseif (js && flight_esm)
-	return flight._js._fn.Adjustments.getAdjustmentColorTransformInvertAdjustment(operation);
 #else
 	#error "flight.Adjustments: no backend for this target."
 #end
@@ -299,8 +265,6 @@ extern inline function getAdjustmentColorTransformLiftGammaGainAdjustment(operat
 	return flight._hl._fn.Adjustments.getAdjustmentColorTransformLiftGammaGainAdjustment(operation);
 #elseif cpp
 	return flight._cpp._fn.Adjustments.getAdjustmentColorTransformLiftGammaGainAdjustment(operation);
-#elseif (js && flight_esm)
-	return flight._js._fn.Adjustments.getAdjustmentColorTransformLiftGammaGainAdjustment(operation);
 #else
 	#error "flight.Adjustments: no backend for this target."
 #end
@@ -316,8 +280,6 @@ extern inline function getAdjustmentColorTransformLookupTableGradeAdjustment(ope
 	return flight._hl._fn.Adjustments.getAdjustmentColorTransformLookupTableGradeAdjustment(operation);
 #elseif cpp
 	return flight._cpp._fn.Adjustments.getAdjustmentColorTransformLookupTableGradeAdjustment(operation);
-#elseif (js && flight_esm)
-	return flight._js._fn.Adjustments.getAdjustmentColorTransformLookupTableGradeAdjustment(operation);
 #else
 	#error "flight.Adjustments: no backend for this target."
 #end
@@ -333,8 +295,6 @@ extern inline function getAdjustmentColorTransformSepiaAdjustment(operation:Sepi
 	return flight._hl._fn.Adjustments.getAdjustmentColorTransformSepiaAdjustment(operation);
 #elseif cpp
 	return flight._cpp._fn.Adjustments.getAdjustmentColorTransformSepiaAdjustment(operation);
-#elseif (js && flight_esm)
-	return flight._js._fn.Adjustments.getAdjustmentColorTransformSepiaAdjustment(operation);
 #else
 	#error "flight.Adjustments: no backend for this target."
 #end
@@ -350,8 +310,6 @@ extern inline function getAdjustmentColorTransformTintAdjustment(operation:TintA
 	return flight._hl._fn.Adjustments.getAdjustmentColorTransformTintAdjustment(operation);
 #elseif cpp
 	return flight._cpp._fn.Adjustments.getAdjustmentColorTransformTintAdjustment(operation);
-#elseif (js && flight_esm)
-	return flight._js._fn.Adjustments.getAdjustmentColorTransformTintAdjustment(operation);
 #else
 	#error "flight.Adjustments: no backend for this target."
 #end
@@ -367,8 +325,6 @@ extern inline function isColorLutAdjustmentBrightnessContrastAdjustment(operatio
 	return flight._hl._fn.Adjustments.isColorLutAdjustmentBrightnessContrastAdjustment(operation);
 #elseif cpp
 	return flight._cpp._fn.Adjustments.isColorLutAdjustmentBrightnessContrastAdjustment(operation);
-#elseif (js && flight_esm)
-	return flight._js._fn.Adjustments.isColorLutAdjustmentBrightnessContrastAdjustment(operation);
 #else
 	#error "flight.Adjustments: no backend for this target."
 #end
@@ -384,8 +340,6 @@ extern inline function isColorLutAdjustmentChannelMixerAdjustment(operation:Chan
 	return flight._hl._fn.Adjustments.isColorLutAdjustmentChannelMixerAdjustment(operation);
 #elseif cpp
 	return flight._cpp._fn.Adjustments.isColorLutAdjustmentChannelMixerAdjustment(operation);
-#elseif (js && flight_esm)
-	return flight._js._fn.Adjustments.isColorLutAdjustmentChannelMixerAdjustment(operation);
 #else
 	#error "flight.Adjustments: no backend for this target."
 #end
@@ -401,8 +355,6 @@ extern inline function isColorLutAdjustmentColorBlindSimulationAdjustment(operat
 	return flight._hl._fn.Adjustments.isColorLutAdjustmentColorBlindSimulationAdjustment(operation);
 #elseif cpp
 	return flight._cpp._fn.Adjustments.isColorLutAdjustmentColorBlindSimulationAdjustment(operation);
-#elseif (js && flight_esm)
-	return flight._js._fn.Adjustments.isColorLutAdjustmentColorBlindSimulationAdjustment(operation);
 #else
 	#error "flight.Adjustments: no backend for this target."
 #end
@@ -418,8 +370,6 @@ extern inline function isColorLutAdjustmentColorGradeAdjustment(operation:ColorG
 	return flight._hl._fn.Adjustments.isColorLutAdjustmentColorGradeAdjustment(operation);
 #elseif cpp
 	return flight._cpp._fn.Adjustments.isColorLutAdjustmentColorGradeAdjustment(operation);
-#elseif (js && flight_esm)
-	return flight._js._fn.Adjustments.isColorLutAdjustmentColorGradeAdjustment(operation);
 #else
 	#error "flight.Adjustments: no backend for this target."
 #end
@@ -435,8 +385,6 @@ extern inline function isColorLutAdjustmentColorMatrixAdjustment(operation:Color
 	return flight._hl._fn.Adjustments.isColorLutAdjustmentColorMatrixAdjustment(operation);
 #elseif cpp
 	return flight._cpp._fn.Adjustments.isColorLutAdjustmentColorMatrixAdjustment(operation);
-#elseif (js && flight_esm)
-	return flight._js._fn.Adjustments.isColorLutAdjustmentColorMatrixAdjustment(operation);
 #else
 	#error "flight.Adjustments: no backend for this target."
 #end
@@ -452,8 +400,6 @@ extern inline function isColorLutAdjustmentColorScaleBiasAdjustment(operation:Co
 	return flight._hl._fn.Adjustments.isColorLutAdjustmentColorScaleBiasAdjustment(operation);
 #elseif cpp
 	return flight._cpp._fn.Adjustments.isColorLutAdjustmentColorScaleBiasAdjustment(operation);
-#elseif (js && flight_esm)
-	return flight._js._fn.Adjustments.isColorLutAdjustmentColorScaleBiasAdjustment(operation);
 #else
 	#error "flight.Adjustments: no backend for this target."
 #end
@@ -469,8 +415,6 @@ extern inline function isColorLutAdjustmentExposureAdjustment(operation:Exposure
 	return flight._hl._fn.Adjustments.isColorLutAdjustmentExposureAdjustment(operation);
 #elseif cpp
 	return flight._cpp._fn.Adjustments.isColorLutAdjustmentExposureAdjustment(operation);
-#elseif (js && flight_esm)
-	return flight._js._fn.Adjustments.isColorLutAdjustmentExposureAdjustment(operation);
 #else
 	#error "flight.Adjustments: no backend for this target."
 #end
@@ -486,8 +430,6 @@ extern inline function isColorLutAdjustmentGrayscaleAdjustment(operation:Graysca
 	return flight._hl._fn.Adjustments.isColorLutAdjustmentGrayscaleAdjustment(operation);
 #elseif cpp
 	return flight._cpp._fn.Adjustments.isColorLutAdjustmentGrayscaleAdjustment(operation);
-#elseif (js && flight_esm)
-	return flight._js._fn.Adjustments.isColorLutAdjustmentGrayscaleAdjustment(operation);
 #else
 	#error "flight.Adjustments: no backend for this target."
 #end
@@ -503,8 +445,6 @@ extern inline function isColorLutAdjustmentHueSaturationAdjustment(operation:Hue
 	return flight._hl._fn.Adjustments.isColorLutAdjustmentHueSaturationAdjustment(operation);
 #elseif cpp
 	return flight._cpp._fn.Adjustments.isColorLutAdjustmentHueSaturationAdjustment(operation);
-#elseif (js && flight_esm)
-	return flight._js._fn.Adjustments.isColorLutAdjustmentHueSaturationAdjustment(operation);
 #else
 	#error "flight.Adjustments: no backend for this target."
 #end
@@ -520,8 +460,6 @@ extern inline function isColorLutAdjustmentInvertAdjustment(operation:InvertAdju
 	return flight._hl._fn.Adjustments.isColorLutAdjustmentInvertAdjustment(operation);
 #elseif cpp
 	return flight._cpp._fn.Adjustments.isColorLutAdjustmentInvertAdjustment(operation);
-#elseif (js && flight_esm)
-	return flight._js._fn.Adjustments.isColorLutAdjustmentInvertAdjustment(operation);
 #else
 	#error "flight.Adjustments: no backend for this target."
 #end
@@ -537,8 +475,6 @@ extern inline function isColorLutAdjustmentLiftGammaGainAdjustment(operation:Lif
 	return flight._hl._fn.Adjustments.isColorLutAdjustmentLiftGammaGainAdjustment(operation);
 #elseif cpp
 	return flight._cpp._fn.Adjustments.isColorLutAdjustmentLiftGammaGainAdjustment(operation);
-#elseif (js && flight_esm)
-	return flight._js._fn.Adjustments.isColorLutAdjustmentLiftGammaGainAdjustment(operation);
 #else
 	#error "flight.Adjustments: no backend for this target."
 #end
@@ -554,8 +490,6 @@ extern inline function isColorLutAdjustmentLookupTableGradeAdjustment(operation:
 	return flight._hl._fn.Adjustments.isColorLutAdjustmentLookupTableGradeAdjustment(operation);
 #elseif cpp
 	return flight._cpp._fn.Adjustments.isColorLutAdjustmentLookupTableGradeAdjustment(operation);
-#elseif (js && flight_esm)
-	return flight._js._fn.Adjustments.isColorLutAdjustmentLookupTableGradeAdjustment(operation);
 #else
 	#error "flight.Adjustments: no backend for this target."
 #end
@@ -571,8 +505,6 @@ extern inline function isColorLutAdjustmentSepiaAdjustment(operation:SepiaAdjust
 	return flight._hl._fn.Adjustments.isColorLutAdjustmentSepiaAdjustment(operation);
 #elseif cpp
 	return flight._cpp._fn.Adjustments.isColorLutAdjustmentSepiaAdjustment(operation);
-#elseif (js && flight_esm)
-	return flight._js._fn.Adjustments.isColorLutAdjustmentSepiaAdjustment(operation);
 #else
 	#error "flight.Adjustments: no backend for this target."
 #end
@@ -588,8 +520,6 @@ extern inline function isColorLutAdjustmentTintAdjustment(operation:TintAdjustme
 	return flight._hl._fn.Adjustments.isColorLutAdjustmentTintAdjustment(operation);
 #elseif cpp
 	return flight._cpp._fn.Adjustments.isColorLutAdjustmentTintAdjustment(operation);
-#elseif (js && flight_esm)
-	return flight._js._fn.Adjustments.isColorLutAdjustmentTintAdjustment(operation);
 #else
 	#error "flight.Adjustments: no backend for this target."
 #end
@@ -605,8 +535,6 @@ extern inline function createColorLutCache():ColorLutCache {
 	return flight._hl._fn.Adjustments.createColorLutCache();
 #elseif cpp
 	return flight._cpp._fn.Adjustments.createColorLutCache();
-#elseif (js && flight_esm)
-	return flight._js._fn.Adjustments.createColorLutCache();
 #else
 	#error "flight.Adjustments: no backend for this target."
 #end
@@ -622,8 +550,6 @@ extern inline function createColorMatrixAdjustment(colorMatrix:Dynamic):ColorMat
 	return flight._hl._fn.Adjustments.createColorMatrixAdjustment(colorMatrix);
 #elseif cpp
 	return flight._cpp._fn.Adjustments.createColorMatrixAdjustment(colorMatrix);
-#elseif (js && flight_esm)
-	return flight._js._fn.Adjustments.createColorMatrixAdjustment(colorMatrix);
 #else
 	#error "flight.Adjustments: no backend for this target."
 #end
@@ -639,8 +565,6 @@ extern inline function isColorMatrixAdjustmentBrightnessContrastAdjustment(opera
 	return flight._hl._fn.Adjustments.isColorMatrixAdjustmentBrightnessContrastAdjustment(operation);
 #elseif cpp
 	return flight._cpp._fn.Adjustments.isColorMatrixAdjustmentBrightnessContrastAdjustment(operation);
-#elseif (js && flight_esm)
-	return flight._js._fn.Adjustments.isColorMatrixAdjustmentBrightnessContrastAdjustment(operation);
 #else
 	#error "flight.Adjustments: no backend for this target."
 #end
@@ -656,8 +580,6 @@ extern inline function isColorMatrixAdjustmentChannelMixerAdjustment(operation:C
 	return flight._hl._fn.Adjustments.isColorMatrixAdjustmentChannelMixerAdjustment(operation);
 #elseif cpp
 	return flight._cpp._fn.Adjustments.isColorMatrixAdjustmentChannelMixerAdjustment(operation);
-#elseif (js && flight_esm)
-	return flight._js._fn.Adjustments.isColorMatrixAdjustmentChannelMixerAdjustment(operation);
 #else
 	#error "flight.Adjustments: no backend for this target."
 #end
@@ -673,8 +595,6 @@ extern inline function isColorMatrixAdjustmentColorBlindSimulationAdjustment(ope
 	return flight._hl._fn.Adjustments.isColorMatrixAdjustmentColorBlindSimulationAdjustment(operation);
 #elseif cpp
 	return flight._cpp._fn.Adjustments.isColorMatrixAdjustmentColorBlindSimulationAdjustment(operation);
-#elseif (js && flight_esm)
-	return flight._js._fn.Adjustments.isColorMatrixAdjustmentColorBlindSimulationAdjustment(operation);
 #else
 	#error "flight.Adjustments: no backend for this target."
 #end
@@ -690,8 +610,6 @@ extern inline function isColorMatrixAdjustmentColorGradeAdjustment(operation:Col
 	return flight._hl._fn.Adjustments.isColorMatrixAdjustmentColorGradeAdjustment(operation);
 #elseif cpp
 	return flight._cpp._fn.Adjustments.isColorMatrixAdjustmentColorGradeAdjustment(operation);
-#elseif (js && flight_esm)
-	return flight._js._fn.Adjustments.isColorMatrixAdjustmentColorGradeAdjustment(operation);
 #else
 	#error "flight.Adjustments: no backend for this target."
 #end
@@ -707,8 +625,6 @@ extern inline function isColorMatrixAdjustmentColorMatrixAdjustment(operation:Co
 	return flight._hl._fn.Adjustments.isColorMatrixAdjustmentColorMatrixAdjustment(operation);
 #elseif cpp
 	return flight._cpp._fn.Adjustments.isColorMatrixAdjustmentColorMatrixAdjustment(operation);
-#elseif (js && flight_esm)
-	return flight._js._fn.Adjustments.isColorMatrixAdjustmentColorMatrixAdjustment(operation);
 #else
 	#error "flight.Adjustments: no backend for this target."
 #end
@@ -724,8 +640,6 @@ extern inline function isColorMatrixAdjustmentColorScaleBiasAdjustment(operation
 	return flight._hl._fn.Adjustments.isColorMatrixAdjustmentColorScaleBiasAdjustment(operation);
 #elseif cpp
 	return flight._cpp._fn.Adjustments.isColorMatrixAdjustmentColorScaleBiasAdjustment(operation);
-#elseif (js && flight_esm)
-	return flight._js._fn.Adjustments.isColorMatrixAdjustmentColorScaleBiasAdjustment(operation);
 #else
 	#error "flight.Adjustments: no backend for this target."
 #end
@@ -741,8 +655,6 @@ extern inline function isColorMatrixAdjustmentExposureAdjustment(operation:Expos
 	return flight._hl._fn.Adjustments.isColorMatrixAdjustmentExposureAdjustment(operation);
 #elseif cpp
 	return flight._cpp._fn.Adjustments.isColorMatrixAdjustmentExposureAdjustment(operation);
-#elseif (js && flight_esm)
-	return flight._js._fn.Adjustments.isColorMatrixAdjustmentExposureAdjustment(operation);
 #else
 	#error "flight.Adjustments: no backend for this target."
 #end
@@ -758,8 +670,6 @@ extern inline function isColorMatrixAdjustmentGrayscaleAdjustment(operation:Gray
 	return flight._hl._fn.Adjustments.isColorMatrixAdjustmentGrayscaleAdjustment(operation);
 #elseif cpp
 	return flight._cpp._fn.Adjustments.isColorMatrixAdjustmentGrayscaleAdjustment(operation);
-#elseif (js && flight_esm)
-	return flight._js._fn.Adjustments.isColorMatrixAdjustmentGrayscaleAdjustment(operation);
 #else
 	#error "flight.Adjustments: no backend for this target."
 #end
@@ -775,8 +685,6 @@ extern inline function isColorMatrixAdjustmentHueSaturationAdjustment(operation:
 	return flight._hl._fn.Adjustments.isColorMatrixAdjustmentHueSaturationAdjustment(operation);
 #elseif cpp
 	return flight._cpp._fn.Adjustments.isColorMatrixAdjustmentHueSaturationAdjustment(operation);
-#elseif (js && flight_esm)
-	return flight._js._fn.Adjustments.isColorMatrixAdjustmentHueSaturationAdjustment(operation);
 #else
 	#error "flight.Adjustments: no backend for this target."
 #end
@@ -792,8 +700,6 @@ extern inline function isColorMatrixAdjustmentInvertAdjustment(operation:InvertA
 	return flight._hl._fn.Adjustments.isColorMatrixAdjustmentInvertAdjustment(operation);
 #elseif cpp
 	return flight._cpp._fn.Adjustments.isColorMatrixAdjustmentInvertAdjustment(operation);
-#elseif (js && flight_esm)
-	return flight._js._fn.Adjustments.isColorMatrixAdjustmentInvertAdjustment(operation);
 #else
 	#error "flight.Adjustments: no backend for this target."
 #end
@@ -809,8 +715,6 @@ extern inline function isColorMatrixAdjustmentLiftGammaGainAdjustment(operation:
 	return flight._hl._fn.Adjustments.isColorMatrixAdjustmentLiftGammaGainAdjustment(operation);
 #elseif cpp
 	return flight._cpp._fn.Adjustments.isColorMatrixAdjustmentLiftGammaGainAdjustment(operation);
-#elseif (js && flight_esm)
-	return flight._js._fn.Adjustments.isColorMatrixAdjustmentLiftGammaGainAdjustment(operation);
 #else
 	#error "flight.Adjustments: no backend for this target."
 #end
@@ -826,8 +730,6 @@ extern inline function isColorMatrixAdjustmentLookupTableGradeAdjustment(operati
 	return flight._hl._fn.Adjustments.isColorMatrixAdjustmentLookupTableGradeAdjustment(operation);
 #elseif cpp
 	return flight._cpp._fn.Adjustments.isColorMatrixAdjustmentLookupTableGradeAdjustment(operation);
-#elseif (js && flight_esm)
-	return flight._js._fn.Adjustments.isColorMatrixAdjustmentLookupTableGradeAdjustment(operation);
 #else
 	#error "flight.Adjustments: no backend for this target."
 #end
@@ -843,8 +745,6 @@ extern inline function isColorMatrixAdjustmentSepiaAdjustment(operation:SepiaAdj
 	return flight._hl._fn.Adjustments.isColorMatrixAdjustmentSepiaAdjustment(operation);
 #elseif cpp
 	return flight._cpp._fn.Adjustments.isColorMatrixAdjustmentSepiaAdjustment(operation);
-#elseif (js && flight_esm)
-	return flight._js._fn.Adjustments.isColorMatrixAdjustmentSepiaAdjustment(operation);
 #else
 	#error "flight.Adjustments: no backend for this target."
 #end
@@ -860,8 +760,6 @@ extern inline function isColorMatrixAdjustmentTintAdjustment(operation:TintAdjus
 	return flight._hl._fn.Adjustments.isColorMatrixAdjustmentTintAdjustment(operation);
 #elseif cpp
 	return flight._cpp._fn.Adjustments.isColorMatrixAdjustmentTintAdjustment(operation);
-#elseif (js && flight_esm)
-	return flight._js._fn.Adjustments.isColorMatrixAdjustmentTintAdjustment(operation);
 #else
 	#error "flight.Adjustments: no backend for this target."
 #end
@@ -877,8 +775,6 @@ extern inline function createBrightnessColorMatrix(amount:Float):Dynamic {
 	return flight._hl._fn.Adjustments.createBrightnessColorMatrix(amount);
 #elseif cpp
 	return flight._cpp._fn.Adjustments.createBrightnessColorMatrix(amount);
-#elseif (js && flight_esm)
-	return flight._js._fn.Adjustments.createBrightnessColorMatrix(amount);
 #else
 	#error "flight.Adjustments: no backend for this target."
 #end
@@ -894,8 +790,6 @@ extern inline function createChannelMixerColorMatrix(redOut:Dynamic, greenOut:Dy
 	return flight._hl._fn.Adjustments.createChannelMixerColorMatrix(redOut, greenOut, blueOut);
 #elseif cpp
 	return flight._cpp._fn.Adjustments.createChannelMixerColorMatrix(redOut, greenOut, blueOut);
-#elseif (js && flight_esm)
-	return flight._js._fn.Adjustments.createChannelMixerColorMatrix(redOut, greenOut, blueOut);
 #else
 	#error "flight.Adjustments: no backend for this target."
 #end
@@ -911,8 +805,6 @@ extern inline function createColorBalanceColorMatrix(shadows:Dynamic, midtones:D
 	return flight._hl._fn.Adjustments.createColorBalanceColorMatrix(shadows, midtones, highlights);
 #elseif cpp
 	return flight._cpp._fn.Adjustments.createColorBalanceColorMatrix(shadows, midtones, highlights);
-#elseif (js && flight_esm)
-	return flight._js._fn.Adjustments.createColorBalanceColorMatrix(shadows, midtones, highlights);
 #else
 	#error "flight.Adjustments: no backend for this target."
 #end
@@ -928,8 +820,6 @@ extern inline function createColorMatrixFromTint(packedRgba:Int, amount:Float):D
 	return flight._hl._fn.Adjustments.createColorMatrixFromTint(packedRgba, amount);
 #elseif cpp
 	return flight._cpp._fn.Adjustments.createColorMatrixFromTint(packedRgba, amount);
-#elseif (js && flight_esm)
-	return flight._js._fn.Adjustments.createColorMatrixFromTint(packedRgba, amount);
 #else
 	#error "flight.Adjustments: no backend for this target."
 #end
@@ -945,8 +835,6 @@ extern inline function createContrastColorMatrix(amount:Float):Dynamic {
 	return flight._hl._fn.Adjustments.createContrastColorMatrix(amount);
 #elseif cpp
 	return flight._cpp._fn.Adjustments.createContrastColorMatrix(amount);
-#elseif (js && flight_esm)
-	return flight._js._fn.Adjustments.createContrastColorMatrix(amount);
 #else
 	#error "flight.Adjustments: no backend for this target."
 #end
@@ -962,8 +850,6 @@ extern inline function createDesaturateColorMatrix(amount:Float):Dynamic {
 	return flight._hl._fn.Adjustments.createDesaturateColorMatrix(amount);
 #elseif cpp
 	return flight._cpp._fn.Adjustments.createDesaturateColorMatrix(amount);
-#elseif (js && flight_esm)
-	return flight._js._fn.Adjustments.createDesaturateColorMatrix(amount);
 #else
 	#error "flight.Adjustments: no backend for this target."
 #end
@@ -979,8 +865,6 @@ extern inline function createGrayscaleColorMatrix():Dynamic {
 	return flight._hl._fn.Adjustments.createGrayscaleColorMatrix();
 #elseif cpp
 	return flight._cpp._fn.Adjustments.createGrayscaleColorMatrix();
-#elseif (js && flight_esm)
-	return flight._js._fn.Adjustments.createGrayscaleColorMatrix();
 #else
 	#error "flight.Adjustments: no backend for this target."
 #end
@@ -996,8 +880,6 @@ extern inline function createHueRotateColorMatrix(degrees:Float):Dynamic {
 	return flight._hl._fn.Adjustments.createHueRotateColorMatrix(degrees);
 #elseif cpp
 	return flight._cpp._fn.Adjustments.createHueRotateColorMatrix(degrees);
-#elseif (js && flight_esm)
-	return flight._js._fn.Adjustments.createHueRotateColorMatrix(degrees);
 #else
 	#error "flight.Adjustments: no backend for this target."
 #end
@@ -1013,8 +895,6 @@ extern inline function createIdentityColorMatrix():Dynamic {
 	return flight._hl._fn.Adjustments.createIdentityColorMatrix();
 #elseif cpp
 	return flight._cpp._fn.Adjustments.createIdentityColorMatrix();
-#elseif (js && flight_esm)
-	return flight._js._fn.Adjustments.createIdentityColorMatrix();
 #else
 	#error "flight.Adjustments: no backend for this target."
 #end
@@ -1030,8 +910,6 @@ extern inline function createInvertColorMatrix():Dynamic {
 	return flight._hl._fn.Adjustments.createInvertColorMatrix();
 #elseif cpp
 	return flight._cpp._fn.Adjustments.createInvertColorMatrix();
-#elseif (js && flight_esm)
-	return flight._js._fn.Adjustments.createInvertColorMatrix();
 #else
 	#error "flight.Adjustments: no backend for this target."
 #end
@@ -1047,8 +925,6 @@ extern inline function createLevelsColorMatrix(inBlack:Float, inWhite:Float, out
 	return flight._hl._fn.Adjustments.createLevelsColorMatrix(inBlack, inWhite, outBlack, outWhite, gamma);
 #elseif cpp
 	return flight._cpp._fn.Adjustments.createLevelsColorMatrix(inBlack, inWhite, outBlack, outWhite, gamma);
-#elseif (js && flight_esm)
-	return flight._js._fn.Adjustments.createLevelsColorMatrix(inBlack, inWhite, outBlack, outWhite, gamma);
 #else
 	#error "flight.Adjustments: no backend for this target."
 #end
@@ -1064,8 +940,6 @@ extern inline function createOpacityColorMatrix(alpha:Float):Dynamic {
 	return flight._hl._fn.Adjustments.createOpacityColorMatrix(alpha);
 #elseif cpp
 	return flight._cpp._fn.Adjustments.createOpacityColorMatrix(alpha);
-#elseif (js && flight_esm)
-	return flight._js._fn.Adjustments.createOpacityColorMatrix(alpha);
 #else
 	#error "flight.Adjustments: no backend for this target."
 #end
@@ -1081,8 +955,6 @@ extern inline function createPolaroidColorMatrix():Dynamic {
 	return flight._hl._fn.Adjustments.createPolaroidColorMatrix();
 #elseif cpp
 	return flight._cpp._fn.Adjustments.createPolaroidColorMatrix();
-#elseif (js && flight_esm)
-	return flight._js._fn.Adjustments.createPolaroidColorMatrix();
 #else
 	#error "flight.Adjustments: no backend for this target."
 #end
@@ -1098,8 +970,6 @@ extern inline function createSaturationColorMatrix(amount:Float):Dynamic {
 	return flight._hl._fn.Adjustments.createSaturationColorMatrix(amount);
 #elseif cpp
 	return flight._cpp._fn.Adjustments.createSaturationColorMatrix(amount);
-#elseif (js && flight_esm)
-	return flight._js._fn.Adjustments.createSaturationColorMatrix(amount);
 #else
 	#error "flight.Adjustments: no backend for this target."
 #end
@@ -1115,8 +985,6 @@ extern inline function createSepiaColorMatrix():Dynamic {
 	return flight._hl._fn.Adjustments.createSepiaColorMatrix();
 #elseif cpp
 	return flight._cpp._fn.Adjustments.createSepiaColorMatrix();
-#elseif (js && flight_esm)
-	return flight._js._fn.Adjustments.createSepiaColorMatrix();
 #else
 	#error "flight.Adjustments: no backend for this target."
 #end
@@ -1132,8 +1000,6 @@ extern inline function createTechnicolorColorMatrix():Dynamic {
 	return flight._hl._fn.Adjustments.createTechnicolorColorMatrix();
 #elseif cpp
 	return flight._cpp._fn.Adjustments.createTechnicolorColorMatrix();
-#elseif (js && flight_esm)
-	return flight._js._fn.Adjustments.createTechnicolorColorMatrix();
 #else
 	#error "flight.Adjustments: no backend for this target."
 #end
@@ -1149,8 +1015,6 @@ extern inline function createVintageColorMatrix():Dynamic {
 	return flight._hl._fn.Adjustments.createVintageColorMatrix();
 #elseif cpp
 	return flight._cpp._fn.Adjustments.createVintageColorMatrix();
-#elseif (js && flight_esm)
-	return flight._js._fn.Adjustments.createVintageColorMatrix();
 #else
 	#error "flight.Adjustments: no backend for this target."
 #end
@@ -1166,8 +1030,6 @@ extern inline function createWhiteBalanceColorMatrix(temperature:Float, tint:Flo
 	return flight._hl._fn.Adjustments.createWhiteBalanceColorMatrix(temperature, tint);
 #elseif cpp
 	return flight._cpp._fn.Adjustments.createWhiteBalanceColorMatrix(temperature, tint);
-#elseif (js && flight_esm)
-	return flight._js._fn.Adjustments.createWhiteBalanceColorMatrix(temperature, tint);
 #else
 	#error "flight.Adjustments: no backend for this target."
 #end
@@ -1183,8 +1045,6 @@ extern inline function applyColorMatrixToColor(matrix:Dynamic, packedRgba:Int):I
 	return flight._hl._fn.Adjustments.applyColorMatrixToColor(matrix, packedRgba);
 #elseif cpp
 	return flight._cpp._fn.Adjustments.applyColorMatrixToColor(matrix, packedRgba);
-#elseif (js && flight_esm)
-	return flight._js._fn.Adjustments.applyColorMatrixToColor(matrix, packedRgba);
 #else
 	#error "flight.Adjustments: no backend for this target."
 #end
@@ -1200,8 +1060,6 @@ extern inline function concatColorMatrix(target:Dynamic, source:Dynamic):Void {
 	flight._hl._fn.Adjustments.concatColorMatrix(target, source);
 #elseif cpp
 	flight._cpp._fn.Adjustments.concatColorMatrix(target, source);
-#elseif (js && flight_esm)
-	flight._js._fn.Adjustments.concatColorMatrix(target, source);
 #else
 	#error "flight.Adjustments: no backend for this target."
 #end
@@ -1217,8 +1075,6 @@ extern inline function fuseColorMatrices(matrices:Dynamic, matricesLen:Int):Dyna
 	return flight._hl._fn.Adjustments.fuseColorMatrices(matrices, matricesLen);
 #elseif cpp
 	return flight._cpp._fn.Adjustments.fuseColorMatrices(matrices, matricesLen);
-#elseif (js && flight_esm)
-	return flight._js._fn.Adjustments.fuseColorMatrices(matrices, matricesLen);
 #else
 	#error "flight.Adjustments: no backend for this target."
 #end
@@ -1234,8 +1090,6 @@ extern inline function multiplyColorMatrix(out:Dynamic, a:Dynamic, b:Dynamic):Vo
 	flight._hl._fn.Adjustments.multiplyColorMatrix(out, a, b);
 #elseif cpp
 	flight._cpp._fn.Adjustments.multiplyColorMatrix(out, a, b);
-#elseif (js && flight_esm)
-	flight._js._fn.Adjustments.multiplyColorMatrix(out, a, b);
 #else
 	#error "flight.Adjustments: no backend for this target."
 #end
@@ -1251,8 +1105,6 @@ extern inline function createColorScaleBiasAdjustment(colorScaleBias:ColorScaleB
 	return flight._hl._fn.Adjustments.createColorScaleBiasAdjustment(colorScaleBias);
 #elseif cpp
 	return flight._cpp._fn.Adjustments.createColorScaleBiasAdjustment(colorScaleBias);
-#elseif (js && flight_esm)
-	return flight._js._fn.Adjustments.createColorScaleBiasAdjustment(colorScaleBias);
 #else
 	#error "flight.Adjustments: no backend for this target."
 #end
@@ -1268,8 +1120,6 @@ extern inline function createExposureAdjustment(options:ExposureAdjustmentOption
 	return flight._hl._fn.Adjustments.createExposureAdjustment(options);
 #elseif cpp
 	return flight._cpp._fn.Adjustments.createExposureAdjustment(options);
-#elseif (js && flight_esm)
-	return flight._js._fn.Adjustments.createExposureAdjustment(options);
 #else
 	#error "flight.Adjustments: no backend for this target."
 #end
@@ -1285,8 +1135,6 @@ extern inline function createGrayscaleAdjustment(options:GrayscaleAdjustmentOpti
 	return flight._hl._fn.Adjustments.createGrayscaleAdjustment(options);
 #elseif cpp
 	return flight._cpp._fn.Adjustments.createGrayscaleAdjustment(options);
-#elseif (js && flight_esm)
-	return flight._js._fn.Adjustments.createGrayscaleAdjustment(options);
 #else
 	#error "flight.Adjustments: no backend for this target."
 #end
@@ -1302,8 +1150,6 @@ extern inline function createHueSaturationAdjustment(options:HueSaturationAdjust
 	return flight._hl._fn.Adjustments.createHueSaturationAdjustment(options);
 #elseif cpp
 	return flight._cpp._fn.Adjustments.createHueSaturationAdjustment(options);
-#elseif (js && flight_esm)
-	return flight._js._fn.Adjustments.createHueSaturationAdjustment(options);
 #else
 	#error "flight.Adjustments: no backend for this target."
 #end
@@ -1319,8 +1165,6 @@ extern inline function createInvertAdjustment(options:InvertAdjustmentOptions):I
 	return flight._hl._fn.Adjustments.createInvertAdjustment(options);
 #elseif cpp
 	return flight._cpp._fn.Adjustments.createInvertAdjustment(options);
-#elseif (js && flight_esm)
-	return flight._js._fn.Adjustments.createInvertAdjustment(options);
 #else
 	#error "flight.Adjustments: no backend for this target."
 #end
@@ -1336,8 +1180,6 @@ extern inline function createLiftGammaGainAdjustment(options:LiftGammaGainAdjust
 	return flight._hl._fn.Adjustments.createLiftGammaGainAdjustment(options);
 #elseif cpp
 	return flight._cpp._fn.Adjustments.createLiftGammaGainAdjustment(options);
-#elseif (js && flight_esm)
-	return flight._js._fn.Adjustments.createLiftGammaGainAdjustment(options);
 #else
 	#error "flight.Adjustments: no backend for this target."
 #end
@@ -1353,8 +1195,6 @@ extern inline function createLookupTableGradeAdjustment(options:LookupTableGrade
 	return flight._hl._fn.Adjustments.createLookupTableGradeAdjustment(options);
 #elseif cpp
 	return flight._cpp._fn.Adjustments.createLookupTableGradeAdjustment(options);
-#elseif (js && flight_esm)
-	return flight._js._fn.Adjustments.createLookupTableGradeAdjustment(options);
 #else
 	#error "flight.Adjustments: no backend for this target."
 #end
@@ -1370,8 +1210,6 @@ extern inline function createSepiaAdjustment(options:SepiaAdjustmentOptions):Sep
 	return flight._hl._fn.Adjustments.createSepiaAdjustment(options);
 #elseif cpp
 	return flight._cpp._fn.Adjustments.createSepiaAdjustment(options);
-#elseif (js && flight_esm)
-	return flight._js._fn.Adjustments.createSepiaAdjustment(options);
 #else
 	#error "flight.Adjustments: no backend for this target."
 #end
@@ -1387,8 +1225,6 @@ extern inline function createTintAdjustment(rgba:Int):TintAdjustment {
 	return flight._hl._fn.Adjustments.createTintAdjustment(rgba);
 #elseif cpp
 	return flight._cpp._fn.Adjustments.createTintAdjustment(rgba);
-#elseif (js && flight_esm)
-	return flight._js._fn.Adjustments.createTintAdjustment(rgba);
 #else
 	#error "flight.Adjustments: no backend for this target."
 #end
@@ -1404,8 +1240,6 @@ extern inline function freeBrightnessContrastAdjustment(ptr:BrightnessContrastAd
 	flight._hl._fn.Adjustments.freeBrightnessContrastAdjustment(ptr);
 #elseif cpp
 	flight._cpp._fn.Adjustments.freeBrightnessContrastAdjustment(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Adjustments.freeBrightnessContrastAdjustment(ptr);
 #else
 	#error "flight.Adjustments: no backend for this target."
 #end
@@ -1421,8 +1255,6 @@ extern inline function freeChannelMixerAdjustment(ptr:ChannelMixerAdjustment):Vo
 	flight._hl._fn.Adjustments.freeChannelMixerAdjustment(ptr);
 #elseif cpp
 	flight._cpp._fn.Adjustments.freeChannelMixerAdjustment(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Adjustments.freeChannelMixerAdjustment(ptr);
 #else
 	#error "flight.Adjustments: no backend for this target."
 #end
@@ -1438,8 +1270,6 @@ extern inline function freeColorBlindSimulationAdjustment(ptr:ColorBlindSimulati
 	flight._hl._fn.Adjustments.freeColorBlindSimulationAdjustment(ptr);
 #elseif cpp
 	flight._cpp._fn.Adjustments.freeColorBlindSimulationAdjustment(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Adjustments.freeColorBlindSimulationAdjustment(ptr);
 #else
 	#error "flight.Adjustments: no backend for this target."
 #end
@@ -1455,8 +1285,6 @@ extern inline function freeColorGradeAdjustment(ptr:ColorGradeAdjustment):Void {
 	flight._hl._fn.Adjustments.freeColorGradeAdjustment(ptr);
 #elseif cpp
 	flight._cpp._fn.Adjustments.freeColorGradeAdjustment(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Adjustments.freeColorGradeAdjustment(ptr);
 #else
 	#error "flight.Adjustments: no backend for this target."
 #end
@@ -1472,8 +1300,6 @@ extern inline function freeColorLut(ptr:ColorLut):Void {
 	flight._hl._fn.Adjustments.freeColorLut(ptr);
 #elseif cpp
 	flight._cpp._fn.Adjustments.freeColorLut(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Adjustments.freeColorLut(ptr);
 #else
 	#error "flight.Adjustments: no backend for this target."
 #end
@@ -1489,8 +1315,6 @@ extern inline function freeColorTransformFunction(ptr:ColorTransformFunction):Vo
 	flight._hl._fn.Adjustments.freeColorTransformFunction(ptr);
 #elseif cpp
 	flight._cpp._fn.Adjustments.freeColorTransformFunction(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Adjustments.freeColorTransformFunction(ptr);
 #else
 	#error "flight.Adjustments: no backend for this target."
 #end
@@ -1506,8 +1330,6 @@ extern inline function freeColorLutCache(ptr:ColorLutCache):Void {
 	flight._hl._fn.Adjustments.freeColorLutCache(ptr);
 #elseif cpp
 	flight._cpp._fn.Adjustments.freeColorLutCache(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Adjustments.freeColorLutCache(ptr);
 #else
 	#error "flight.Adjustments: no backend for this target."
 #end
@@ -1523,8 +1345,6 @@ extern inline function freeColorMatrixAdjustment(ptr:ColorMatrixAdjustment):Void
 	flight._hl._fn.Adjustments.freeColorMatrixAdjustment(ptr);
 #elseif cpp
 	flight._cpp._fn.Adjustments.freeColorMatrixAdjustment(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Adjustments.freeColorMatrixAdjustment(ptr);
 #else
 	#error "flight.Adjustments: no backend for this target."
 #end
@@ -1540,8 +1360,6 @@ extern inline function freeColorScaleBiasAdjustment(ptr:ColorScaleBiasAdjustment
 	flight._hl._fn.Adjustments.freeColorScaleBiasAdjustment(ptr);
 #elseif cpp
 	flight._cpp._fn.Adjustments.freeColorScaleBiasAdjustment(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Adjustments.freeColorScaleBiasAdjustment(ptr);
 #else
 	#error "flight.Adjustments: no backend for this target."
 #end
@@ -1557,8 +1375,6 @@ extern inline function freeExposureAdjustment(ptr:ExposureAdjustment):Void {
 	flight._hl._fn.Adjustments.freeExposureAdjustment(ptr);
 #elseif cpp
 	flight._cpp._fn.Adjustments.freeExposureAdjustment(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Adjustments.freeExposureAdjustment(ptr);
 #else
 	#error "flight.Adjustments: no backend for this target."
 #end
@@ -1574,8 +1390,6 @@ extern inline function freeGrayscaleAdjustment(ptr:GrayscaleAdjustment):Void {
 	flight._hl._fn.Adjustments.freeGrayscaleAdjustment(ptr);
 #elseif cpp
 	flight._cpp._fn.Adjustments.freeGrayscaleAdjustment(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Adjustments.freeGrayscaleAdjustment(ptr);
 #else
 	#error "flight.Adjustments: no backend for this target."
 #end
@@ -1591,8 +1405,6 @@ extern inline function freeHueSaturationAdjustment(ptr:HueSaturationAdjustment):
 	flight._hl._fn.Adjustments.freeHueSaturationAdjustment(ptr);
 #elseif cpp
 	flight._cpp._fn.Adjustments.freeHueSaturationAdjustment(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Adjustments.freeHueSaturationAdjustment(ptr);
 #else
 	#error "flight.Adjustments: no backend for this target."
 #end
@@ -1608,8 +1420,6 @@ extern inline function freeInvertAdjustment(ptr:InvertAdjustment):Void {
 	flight._hl._fn.Adjustments.freeInvertAdjustment(ptr);
 #elseif cpp
 	flight._cpp._fn.Adjustments.freeInvertAdjustment(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Adjustments.freeInvertAdjustment(ptr);
 #else
 	#error "flight.Adjustments: no backend for this target."
 #end
@@ -1625,8 +1435,6 @@ extern inline function freeLiftGammaGainAdjustment(ptr:LiftGammaGainAdjustment):
 	flight._hl._fn.Adjustments.freeLiftGammaGainAdjustment(ptr);
 #elseif cpp
 	flight._cpp._fn.Adjustments.freeLiftGammaGainAdjustment(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Adjustments.freeLiftGammaGainAdjustment(ptr);
 #else
 	#error "flight.Adjustments: no backend for this target."
 #end
@@ -1642,8 +1450,6 @@ extern inline function freeLookupTableGradeAdjustment(ptr:LookupTableGradeAdjust
 	flight._hl._fn.Adjustments.freeLookupTableGradeAdjustment(ptr);
 #elseif cpp
 	flight._cpp._fn.Adjustments.freeLookupTableGradeAdjustment(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Adjustments.freeLookupTableGradeAdjustment(ptr);
 #else
 	#error "flight.Adjustments: no backend for this target."
 #end
@@ -1659,8 +1465,6 @@ extern inline function freeSepiaAdjustment(ptr:SepiaAdjustment):Void {
 	flight._hl._fn.Adjustments.freeSepiaAdjustment(ptr);
 #elseif cpp
 	flight._cpp._fn.Adjustments.freeSepiaAdjustment(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Adjustments.freeSepiaAdjustment(ptr);
 #else
 	#error "flight.Adjustments: no backend for this target."
 #end
@@ -1676,8 +1480,6 @@ extern inline function freeTintAdjustment(ptr:TintAdjustment):Void {
 	flight._hl._fn.Adjustments.freeTintAdjustment(ptr);
 #elseif cpp
 	flight._cpp._fn.Adjustments.freeTintAdjustment(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Adjustments.freeTintAdjustment(ptr);
 #else
 	#error "flight.Adjustments: no backend for this target."
 #end

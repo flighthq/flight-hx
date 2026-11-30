@@ -17,6 +17,14 @@ extern class Spritesheet {
 	public static function createSpritesheetData():flight._cpp.SpritesheetData;
 	@:native("flight_create_spritesheet_frame_data")
 	public static function createSpritesheetFrameData():flight._cpp.SpritesheetFrameData;
+	@:native("flight_get_spritesheet_data_image_file")
+	public static function getSpritesheetDataImageFile(data:flight._cpp.SpritesheetData):cpp.ConstCharStar;
+	@:native("flight_get_spritesheet_data_image_height")
+	public static function getSpritesheetDataImageHeight(data:flight._cpp.SpritesheetData):Single;
+	@:native("flight_get_spritesheet_data_image_width")
+	public static function getSpritesheetDataImageWidth(data:flight._cpp.SpritesheetData):Single;
+	@:native("flight_get_spritesheet_data_scale")
+	public static function getSpritesheetDataScale(data:flight._cpp.SpritesheetData):Single;
 	@:native("flight_create_spritesheet_frame")
 	public static function createSpritesheetFrame():cpp.Star<cpp.Void>;
 	@:native("flight_create_spritesheet_from_data")

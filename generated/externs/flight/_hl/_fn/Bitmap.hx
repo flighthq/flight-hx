@@ -107,6 +107,8 @@ extern class Bitmap {
 	public static function floodFillBitmap(out:flight._hl.Bitmap, x:Int, y:Int, color:Int):Void;
 	@:hlNative("flight", "flight_create_bitmap_fingerprint")
 	public static function createBitmapFingerprint(source:flight._hl.Bitmap, gridSize:Int):flight._hl.BitmapFingerprint;
+	@:hlNative("flight", "flight_bitmap_fingerprint_computation_id")
+	public static function bitmapFingerprintComputationId():hl.Bytes;
 	@:hlNative("flight", "flight_compare_bitmap_fingerprints")
 	public static function compareBitmapFingerprints(a:flight._hl.BitmapFingerprint, b:flight._hl.BitmapFingerprint):Float;
 	@:hlNative("flight", "flight_format_bitmap_fingerprint")
@@ -137,12 +139,22 @@ extern class Bitmap {
 	public static function equalizeBitmapHistogram(dest:flight._hl.BitmapRegion, source:flight._hl.BitmapRegion):Void;
 	@:hlNative("flight", "flight_get_bitmap_histogram")
 	public static function getBitmapHistogram(source:flight._hl.BitmapRegion):flight._hl.BitmapHistogram;
+	@:hlNative("flight", "flight_image_channel")
+	public static function imageChannel(label:hl.Bytes):haxe.Int64;
 	@:hlNative("flight", "flight_median_bitmap")
 	public static function medianBitmap(out:hl.Bytes, outLen:Int, source:flight._hl.BitmapRegion, radius:Int):Void;
 	@:hlNative("flight", "flight_dilate_bitmap")
 	public static function dilateBitmap(out:hl.Bytes, outLen:Int, source:flight._hl.BitmapRegion, radius:Int):Void;
 	@:hlNative("flight", "flight_erode_bitmap")
 	public static function erodeBitmap(out:hl.Bytes, outLen:Int, source:flight._hl.BitmapRegion, radius:Int):Void;
+	@:hlNative("flight", "flight_bitmap_noise_channel_a")
+	public static function bitmapNoiseChannelA():Int;
+	@:hlNative("flight", "flight_bitmap_noise_channel_b")
+	public static function bitmapNoiseChannelB():Int;
+	@:hlNative("flight", "flight_bitmap_noise_channel_g")
+	public static function bitmapNoiseChannelG():Int;
+	@:hlNative("flight", "flight_bitmap_noise_channel_r")
+	public static function bitmapNoiseChannelR():Int;
 	@:hlNative("flight", "flight_fill_bitmap_noise")
 	public static function fillBitmapNoise(dest:flight._hl.BitmapRegion, seed:Int, low:Int, high:Int, grayScale:Bool):Void;
 	@:hlNative("flight", "flight_fill_bitmap_perlin_noise")
@@ -207,8 +219,6 @@ extern class Bitmap {
 	public static function warpBitmap(dest:flight._hl.BitmapRegion, source:flight._hl.BitmapRegion, matrix:hl.Bytes, edgeMode:Int, sampleMode:Int):Void;
 	@:hlNative("flight", "flight_warp_bitmap_quad")
 	public static function warpBitmapQuad(dest:flight._hl.BitmapRegion, source:flight._hl.BitmapRegion, dstQuad:hl.Bytes, edgeMode:Int, sampleMode:Int):Void;
-	@:hlNative("flight", "flight_free_bitmap")
-	public static function freeBitmap(ptr:flight._hl.Bitmap):Void;
 	@:hlNative("flight", "flight_free_bitmap_ref")
 	public static function freeBitmapRef(ptr:flight._hl.Bitmap):Void;
 	@:hlNative("flight", "flight_free_bitmap_mismatch")

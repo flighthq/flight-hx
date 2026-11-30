@@ -1,4 +1,5 @@
 package flight._js;
 
-abstract HostAppUserModelIdCapability(Dynamic) {
-}
+typedef HostAppUserModelIdCapability = {
+	var setUserModelId:(id:String) -> Void;
+};

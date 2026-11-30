@@ -37,6 +37,12 @@ extern class Spring {
 	public static function createSpringConfig(frequency:Float, dampingRatio:Float):flight._hl.SpringConfig;
 	@:hlNative("flight", "flight_create_spring_config_from_physical")
 	public static function createSpringConfigFromPhysical(stiffness:Float, damping:Float, mass:Float):flight._hl.SpringConfig;
+	@:hlNative("flight", "flight_spring_preset_bouncy")
+	public static function springPresetBouncy():flight._hl.SpringConfig;
+	@:hlNative("flight", "flight_spring_preset_gentle")
+	public static function springPresetGentle():flight._hl.SpringConfig;
+	@:hlNative("flight", "flight_spring_preset_stiff")
+	public static function springPresetStiff():flight._hl.SpringConfig;
 	@:hlNative("flight", "flight_free_spring")
 	public static function freeSpring(ptr:flight._hl.Spring):Void;
 	@:hlNative("flight", "flight_free_spring2_d")

@@ -10,8 +10,17 @@ extern inline function detectParticleFormat(registry:ParticleFormatRegistry, tex
 	return flight._hl._fn.ParticlesFormats.detectParticleFormat(registry, cast text);
 #elseif cpp
 	return flight._cpp._fn.ParticlesFormats.detectParticleFormat(registry, cast text);
-#elseif (js && flight_esm)
-	return flight._js._fn.ParticlesFormats.detectParticleFormat(registry, text);
+#else
+	#error "flight.ParticlesFormats: no backend for this target."
+#end
+}
+#end
+#if (hl || cpp)
+extern inline function createParticleFormatRegistry():ParticleFormatRegistry {
+#if hl
+	return flight._hl._fn.ParticlesFormats.createParticleFormatRegistry();
+#elseif cpp
+	return flight._cpp._fn.ParticlesFormats.createParticleFormatRegistry();
 #else
 	#error "flight.ParticlesFormats: no backend for this target."
 #end
@@ -27,8 +36,36 @@ extern inline function detectRegisteredParticleFormat(registry:ParticleFormatReg
 	return flight._hl._fn.ParticlesFormats.detectRegisteredParticleFormat(registry, cast text);
 #elseif cpp
 	return flight._cpp._fn.ParticlesFormats.detectRegisteredParticleFormat(registry, cast text);
-#elseif (js && flight_esm)
-	return flight._js._fn.ParticlesFormats.detectRegisteredParticleFormat(registry, text);
+#else
+	#error "flight.ParticlesFormats: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
+extern inline function getRegisteredParticleFormatAt(registry:ParticleFormatRegistry, index:Int):Null<String> {
+	return flight._js._fn.ParticlesFormats.getRegisteredParticleFormatAt(registry, index);
+}
+#else
+extern inline function getRegisteredParticleFormatAt(registry:ParticleFormatRegistry, index:Int):String {
+#if hl
+	return cast flight._hl._fn.ParticlesFormats.getRegisteredParticleFormatAt(registry, index);
+#elseif cpp
+	return cast flight._cpp._fn.ParticlesFormats.getRegisteredParticleFormatAt(registry, index);
+#else
+	#error "flight.ParticlesFormats: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
+extern inline function getRegisteredParticleFormatCount(registry:ParticleFormatRegistry):Int {
+	return flight._js._fn.ParticlesFormats.getRegisteredParticleFormatCount(registry);
+}
+#else
+extern inline function getRegisteredParticleFormatCount(registry:ParticleFormatRegistry):Int {
+#if hl
+	return flight._hl._fn.ParticlesFormats.getRegisteredParticleFormatCount(registry);
+#elseif cpp
+	return flight._cpp._fn.ParticlesFormats.getRegisteredParticleFormatCount(registry);
 #else
 	#error "flight.ParticlesFormats: no backend for this target."
 #end
@@ -44,8 +81,21 @@ extern inline function getRegisteredParticleFormats(out:Dynamic, registry:Partic
 	flight._hl._fn.ParticlesFormats.getRegisteredParticleFormats(out, registry);
 #elseif cpp
 	flight._cpp._fn.ParticlesFormats.getRegisteredParticleFormats(out, registry);
-#elseif (js && flight_esm)
-	flight._js._fn.ParticlesFormats.getRegisteredParticleFormats(out, registry);
+#else
+	#error "flight.ParticlesFormats: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
+extern inline function hasRegisteredParticleFormat(registry:ParticleFormatRegistry, kind:String):Bool {
+	return flight._js._fn.ParticlesFormats.hasRegisteredParticleFormat(registry, kind);
+}
+#else
+extern inline function hasRegisteredParticleFormat(registry:ParticleFormatRegistry, kind:String):Bool {
+#if hl
+	return flight._hl._fn.ParticlesFormats.hasRegisteredParticleFormat(registry, cast kind);
+#elseif cpp
+	return flight._cpp._fn.ParticlesFormats.hasRegisteredParticleFormat(registry, cast kind);
 #else
 	#error "flight.ParticlesFormats: no backend for this target."
 #end
@@ -61,8 +111,6 @@ extern inline function parseRegisteredParticleFormat(registry:ParticleFormatRegi
 	return flight._hl._fn.ParticlesFormats.parseRegisteredParticleFormat(registry, cast text, cast kind, options);
 #elseif cpp
 	return flight._cpp._fn.ParticlesFormats.parseRegisteredParticleFormat(registry, cast text, cast kind, options);
-#elseif (js && flight_esm)
-	return flight._js._fn.ParticlesFormats.parseRegisteredParticleFormat(registry, text, kind, options);
 #else
 	#error "flight.ParticlesFormats: no backend for this target."
 #end
@@ -78,8 +126,6 @@ extern inline function registerParticleFormat(registry:ParticleFormatRegistry, k
 	flight._hl._fn.ParticlesFormats.registerParticleFormat(registry, cast kind, codec);
 #elseif cpp
 	flight._cpp._fn.ParticlesFormats.registerParticleFormat(registry, cast kind, codec);
-#elseif (js && flight_esm)
-	flight._js._fn.ParticlesFormats.registerParticleFormat(registry, kind, codec);
 #else
 	#error "flight.ParticlesFormats: no backend for this target."
 #end
@@ -95,8 +141,6 @@ extern inline function unregisterParticleFormat(registry:ParticleFormatRegistry,
 	return flight._hl._fn.ParticlesFormats.unregisterParticleFormat(registry, cast kind);
 #elseif cpp
 	return flight._cpp._fn.ParticlesFormats.unregisterParticleFormat(registry, cast kind);
-#elseif (js && flight_esm)
-	return flight._js._fn.ParticlesFormats.unregisterParticleFormat(registry, kind);
 #else
 	#error "flight.ParticlesFormats: no backend for this target."
 #end
@@ -112,8 +156,6 @@ extern inline function parseLibgdxParticle(text:String, options:LibgdxParseOptio
 	return flight._hl._fn.ParticlesFormats.parseLibgdxParticle(cast text, options);
 #elseif cpp
 	return flight._cpp._fn.ParticlesFormats.parseLibgdxParticle(cast text, options);
-#elseif (js && flight_esm)
-	return flight._js._fn.ParticlesFormats.parseLibgdxParticle(text, options);
 #else
 	#error "flight.ParticlesFormats: no backend for this target."
 #end
@@ -129,8 +171,6 @@ extern inline function parseLibgdxParticleDocument(text:String, options:LibgdxPa
 	return flight._hl._fn.ParticlesFormats.parseLibgdxParticleDocument(cast text, options);
 #elseif cpp
 	return flight._cpp._fn.ParticlesFormats.parseLibgdxParticleDocument(cast text, options);
-#elseif (js && flight_esm)
-	return flight._js._fn.ParticlesFormats.parseLibgdxParticleDocument(text, options);
 #else
 	#error "flight.ParticlesFormats: no backend for this target."
 #end
@@ -146,8 +186,6 @@ extern inline function serializeLibgdxParticle(config:ParticleEmitterConfig, exi
 	return cast flight._hl._fn.ParticlesFormats.serializeLibgdxParticle(config, existing, options);
 #elseif cpp
 	return cast flight._cpp._fn.ParticlesFormats.serializeLibgdxParticle(config, existing, options);
-#elseif (js && flight_esm)
-	return cast flight._js._fn.ParticlesFormats.serializeLibgdxParticle(config, existing, options);
 #else
 	#error "flight.ParticlesFormats: no backend for this target."
 #end
@@ -163,8 +201,6 @@ extern inline function serializeLibgdxParticleDocument(config:ParticleEmitterCon
 	return flight._hl._fn.ParticlesFormats.serializeLibgdxParticleDocument(config, existing, options);
 #elseif cpp
 	return flight._cpp._fn.ParticlesFormats.serializeLibgdxParticleDocument(config, existing, options);
-#elseif (js && flight_esm)
-	return flight._js._fn.ParticlesFormats.serializeLibgdxParticleDocument(config, existing, options);
 #else
 	#error "flight.ParticlesFormats: no backend for this target."
 #end
@@ -180,8 +216,6 @@ extern inline function parseParticleConfig(registry:ParticleFormatRegistry, text
 	return flight._hl._fn.ParticlesFormats.parseParticleConfig(registry, cast text, options);
 #elseif cpp
 	return flight._cpp._fn.ParticlesFormats.parseParticleConfig(registry, cast text, options);
-#elseif (js && flight_esm)
-	return flight._js._fn.ParticlesFormats.parseParticleConfig(registry, text, options);
 #else
 	#error "flight.ParticlesFormats: no backend for this target."
 #end
@@ -197,8 +231,6 @@ extern inline function parseParticleConfigDocument(registry:ParticleFormatRegist
 	return flight._hl._fn.ParticlesFormats.parseParticleConfigDocument(registry, cast text, options);
 #elseif cpp
 	return flight._cpp._fn.ParticlesFormats.parseParticleConfigDocument(registry, cast text, options);
-#elseif (js && flight_esm)
-	return flight._js._fn.ParticlesFormats.parseParticleConfigDocument(registry, text, options);
 #else
 	#error "flight.ParticlesFormats: no backend for this target."
 #end
@@ -214,8 +246,6 @@ extern inline function parseParticleDesignerPlist(plistXml:String, options:Parti
 	return flight._hl._fn.ParticlesFormats.parseParticleDesignerPlist(cast plistXml, options);
 #elseif cpp
 	return flight._cpp._fn.ParticlesFormats.parseParticleDesignerPlist(cast plistXml, options);
-#elseif (js && flight_esm)
-	return flight._js._fn.ParticlesFormats.parseParticleDesignerPlist(plistXml, options);
 #else
 	#error "flight.ParticlesFormats: no backend for this target."
 #end
@@ -231,8 +261,6 @@ extern inline function parseParticleDesignerPlistDocument(plistXml:String, optio
 	return flight._hl._fn.ParticlesFormats.parseParticleDesignerPlistDocument(cast plistXml, options);
 #elseif cpp
 	return flight._cpp._fn.ParticlesFormats.parseParticleDesignerPlistDocument(cast plistXml, options);
-#elseif (js && flight_esm)
-	return flight._js._fn.ParticlesFormats.parseParticleDesignerPlistDocument(plistXml, options);
 #else
 	#error "flight.ParticlesFormats: no backend for this target."
 #end
@@ -248,8 +276,6 @@ extern inline function serializeParticleDesignerPlist(config:ParticleEmitterConf
 	return cast flight._hl._fn.ParticlesFormats.serializeParticleDesignerPlist(config, existing, options);
 #elseif cpp
 	return cast flight._cpp._fn.ParticlesFormats.serializeParticleDesignerPlist(config, existing, options);
-#elseif (js && flight_esm)
-	return cast flight._js._fn.ParticlesFormats.serializeParticleDesignerPlist(config, existing, options);
 #else
 	#error "flight.ParticlesFormats: no backend for this target."
 #end
@@ -265,8 +291,6 @@ extern inline function serializeParticleDesignerPlistDocument(config:ParticleEmi
 	return flight._hl._fn.ParticlesFormats.serializeParticleDesignerPlistDocument(config, existing, options);
 #elseif cpp
 	return flight._cpp._fn.ParticlesFormats.serializeParticleDesignerPlistDocument(config, existing, options);
-#elseif (js && flight_esm)
-	return flight._js._fn.ParticlesFormats.serializeParticleDesignerPlistDocument(config, existing, options);
 #else
 	#error "flight.ParticlesFormats: no backend for this target."
 #end
@@ -282,8 +306,6 @@ extern inline function parsePixiParticle(json:String):ParticleEmitterConfig {
 	return flight._hl._fn.ParticlesFormats.parsePixiParticle(cast json);
 #elseif cpp
 	return flight._cpp._fn.ParticlesFormats.parsePixiParticle(cast json);
-#elseif (js && flight_esm)
-	return flight._js._fn.ParticlesFormats.parsePixiParticle(json);
 #else
 	#error "flight.ParticlesFormats: no backend for this target."
 #end
@@ -299,8 +321,6 @@ extern inline function parsePixiParticleDocument(json:String):PixiParseResult {
 	return flight._hl._fn.ParticlesFormats.parsePixiParticleDocument(cast json);
 #elseif cpp
 	return flight._cpp._fn.ParticlesFormats.parsePixiParticleDocument(cast json);
-#elseif (js && flight_esm)
-	return flight._js._fn.ParticlesFormats.parsePixiParticleDocument(json);
 #else
 	#error "flight.ParticlesFormats: no backend for this target."
 #end
@@ -316,8 +336,6 @@ extern inline function applyParticleImportOptions(registry:ParticleFormatRegistr
 	flight._hl._fn.ParticlesFormats.applyParticleImportOptions(registry, options);
 #elseif cpp
 	flight._cpp._fn.ParticlesFormats.applyParticleImportOptions(registry, options);
-#elseif (js && flight_esm)
-	flight._js._fn.ParticlesFormats.applyParticleImportOptions(registry, options);
 #else
 	#error "flight.ParticlesFormats: no backend for this target."
 #end
@@ -333,8 +351,6 @@ extern inline function registerBuiltInParticleFormats(registry:ParticleFormatReg
 	flight._hl._fn.ParticlesFormats.registerBuiltInParticleFormats(registry);
 #elseif cpp
 	flight._cpp._fn.ParticlesFormats.registerBuiltInParticleFormats(registry);
-#elseif (js && flight_esm)
-	flight._js._fn.ParticlesFormats.registerBuiltInParticleFormats(registry);
 #else
 	#error "flight.ParticlesFormats: no backend for this target."
 #end
@@ -350,8 +366,6 @@ extern inline function parseSpineParticle(json:String):ParticleEmitterConfig {
 	return flight._hl._fn.ParticlesFormats.parseSpineParticle(cast json);
 #elseif cpp
 	return flight._cpp._fn.ParticlesFormats.parseSpineParticle(cast json);
-#elseif (js && flight_esm)
-	return flight._js._fn.ParticlesFormats.parseSpineParticle(json);
 #else
 	#error "flight.ParticlesFormats: no backend for this target."
 #end
@@ -367,8 +381,6 @@ extern inline function parseSpineParticleDocument(json:String):SpineParseResult 
 	return flight._hl._fn.ParticlesFormats.parseSpineParticleDocument(cast json);
 #elseif cpp
 	return flight._cpp._fn.ParticlesFormats.parseSpineParticleDocument(cast json);
-#elseif (js && flight_esm)
-	return flight._js._fn.ParticlesFormats.parseSpineParticleDocument(json);
 #else
 	#error "flight.ParticlesFormats: no backend for this target."
 #end
@@ -384,8 +396,6 @@ extern inline function serializeSpineParticle(config:ParticleEmitterConfig, exis
 	return cast flight._hl._fn.ParticlesFormats.serializeSpineParticle(config, existing);
 #elseif cpp
 	return cast flight._cpp._fn.ParticlesFormats.serializeSpineParticle(config, existing);
-#elseif (js && flight_esm)
-	return cast flight._js._fn.ParticlesFormats.serializeSpineParticle(config, existing);
 #else
 	#error "flight.ParticlesFormats: no backend for this target."
 #end
@@ -401,8 +411,6 @@ extern inline function serializeSpineParticleDocument(config:ParticleEmitterConf
 	return flight._hl._fn.ParticlesFormats.serializeSpineParticleDocument(config, existing);
 #elseif cpp
 	return flight._cpp._fn.ParticlesFormats.serializeSpineParticleDocument(config, existing);
-#elseif (js && flight_esm)
-	return flight._js._fn.ParticlesFormats.serializeSpineParticleDocument(config, existing);
 #else
 	#error "flight.ParticlesFormats: no backend for this target."
 #end
@@ -418,8 +426,6 @@ extern inline function parseStarlingPex(xml:String, options:StarlingPexParseOpti
 	return flight._hl._fn.ParticlesFormats.parseStarlingPex(cast xml, options);
 #elseif cpp
 	return flight._cpp._fn.ParticlesFormats.parseStarlingPex(cast xml, options);
-#elseif (js && flight_esm)
-	return flight._js._fn.ParticlesFormats.parseStarlingPex(xml, options);
 #else
 	#error "flight.ParticlesFormats: no backend for this target."
 #end
@@ -435,8 +441,6 @@ extern inline function parseStarlingPexDocument(xml:String, options:StarlingPexP
 	return flight._hl._fn.ParticlesFormats.parseStarlingPexDocument(cast xml, options);
 #elseif cpp
 	return flight._cpp._fn.ParticlesFormats.parseStarlingPexDocument(cast xml, options);
-#elseif (js && flight_esm)
-	return flight._js._fn.ParticlesFormats.parseStarlingPexDocument(xml, options);
 #else
 	#error "flight.ParticlesFormats: no backend for this target."
 #end
@@ -452,8 +456,6 @@ extern inline function serializeStarlingPex(config:ParticleEmitterConfig, existi
 	return cast flight._hl._fn.ParticlesFormats.serializeStarlingPex(config, existing, options);
 #elseif cpp
 	return cast flight._cpp._fn.ParticlesFormats.serializeStarlingPex(config, existing, options);
-#elseif (js && flight_esm)
-	return cast flight._js._fn.ParticlesFormats.serializeStarlingPex(config, existing, options);
 #else
 	#error "flight.ParticlesFormats: no backend for this target."
 #end
@@ -469,8 +471,113 @@ extern inline function serializeStarlingPexDocument(config:ParticleEmitterConfig
 	return flight._hl._fn.ParticlesFormats.serializeStarlingPexDocument(config, existing, options);
 #elseif cpp
 	return flight._cpp._fn.ParticlesFormats.serializeStarlingPexDocument(config, existing, options);
-#elseif (js && flight_esm)
-	return flight._js._fn.ParticlesFormats.serializeStarlingPexDocument(config, existing, options);
+#else
+	#error "flight.ParticlesFormats: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
+extern inline function getParticleConfigParseResultFormat(result:ParticleConfigParseResult):Null<String> {
+	return flight._js._fn.ParticlesFormats.getParticleConfigParseResultFormat(result);
+}
+#else
+extern inline function getParticleConfigParseResultFormat(result:ParticleConfigParseResult):String {
+#if hl
+	return cast flight._hl._fn.ParticlesFormats.getParticleConfigParseResultFormat(result);
+#elseif cpp
+	return cast flight._cpp._fn.ParticlesFormats.getParticleConfigParseResultFormat(result);
+#else
+	#error "flight.ParticlesFormats: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
+extern inline function getParticleSerializeResultText(result:Null<ParticleSerializeResult>):Null<String> {
+	return flight._js._fn.ParticlesFormats.getParticleSerializeResultText(result);
+}
+#else
+extern inline function getParticleSerializeResultText(result:ParticleSerializeResult):String {
+#if hl
+	return cast flight._hl._fn.ParticlesFormats.getParticleSerializeResultText(result);
+#elseif cpp
+	return cast flight._cpp._fn.ParticlesFormats.getParticleSerializeResultText(result);
+#else
+	#error "flight.ParticlesFormats: no backend for this target."
+#end
+}
+#end
+#if (hl || cpp)
+extern inline function libgdxParticleFormatKind():String {
+#if hl
+	return cast flight._hl._fn.ParticlesFormats.libgdxParticleFormatKind();
+#elseif cpp
+	return cast flight._cpp._fn.ParticlesFormats.libgdxParticleFormatKind();
+#else
+	#error "flight.ParticlesFormats: no backend for this target."
+#end
+}
+#end
+#if (hl || cpp)
+extern inline function particleDesignerFormatKind():String {
+#if hl
+	return cast flight._hl._fn.ParticlesFormats.particleDesignerFormatKind();
+#elseif cpp
+	return cast flight._cpp._fn.ParticlesFormats.particleDesignerFormatKind();
+#else
+	#error "flight.ParticlesFormats: no backend for this target."
+#end
+}
+#end
+#if (hl || cpp)
+extern inline function particlesRequirementKeyNamespace():String {
+#if hl
+	return cast flight._hl._fn.ParticlesFormats.particlesRequirementKeyNamespace();
+#elseif cpp
+	return cast flight._cpp._fn.ParticlesFormats.particlesRequirementKeyNamespace();
+#else
+	#error "flight.ParticlesFormats: no backend for this target."
+#end
+}
+#end
+#if (hl || cpp)
+extern inline function pixiParticleFormatKind():String {
+#if hl
+	return cast flight._hl._fn.ParticlesFormats.pixiParticleFormatKind();
+#elseif cpp
+	return cast flight._cpp._fn.ParticlesFormats.pixiParticleFormatKind();
+#else
+	#error "flight.ParticlesFormats: no backend for this target."
+#end
+}
+#end
+#if (hl || cpp)
+extern inline function spineParticleFormatKind():String {
+#if hl
+	return cast flight._hl._fn.ParticlesFormats.spineParticleFormatKind();
+#elseif cpp
+	return cast flight._cpp._fn.ParticlesFormats.spineParticleFormatKind();
+#else
+	#error "flight.ParticlesFormats: no backend for this target."
+#end
+}
+#end
+#if (hl || cpp)
+extern inline function starlingPexFormatKind():String {
+#if hl
+	return cast flight._hl._fn.ParticlesFormats.starlingPexFormatKind();
+#elseif cpp
+	return cast flight._cpp._fn.ParticlesFormats.starlingPexFormatKind();
+#else
+	#error "flight.ParticlesFormats: no backend for this target."
+#end
+}
+#end
+#if (hl || cpp)
+extern inline function unityParticleFormatKind():String {
+#if hl
+	return cast flight._hl._fn.ParticlesFormats.unityParticleFormatKind();
+#elseif cpp
+	return cast flight._cpp._fn.ParticlesFormats.unityParticleFormatKind();
 #else
 	#error "flight.ParticlesFormats: no backend for this target."
 #end
@@ -486,8 +593,6 @@ extern inline function parseUnityParticle(json:String, options:UnityParseOptions
 	return flight._hl._fn.ParticlesFormats.parseUnityParticle(cast json, options);
 #elseif cpp
 	return flight._cpp._fn.ParticlesFormats.parseUnityParticle(cast json, options);
-#elseif (js && flight_esm)
-	return flight._js._fn.ParticlesFormats.parseUnityParticle(json, options);
 #else
 	#error "flight.ParticlesFormats: no backend for this target."
 #end
@@ -503,8 +608,6 @@ extern inline function parseUnityParticleDocument(json:String, options:UnityPars
 	return flight._hl._fn.ParticlesFormats.parseUnityParticleDocument(cast json, options);
 #elseif cpp
 	return flight._cpp._fn.ParticlesFormats.parseUnityParticleDocument(cast json, options);
-#elseif (js && flight_esm)
-	return flight._js._fn.ParticlesFormats.parseUnityParticleDocument(json, options);
 #else
 	#error "flight.ParticlesFormats: no backend for this target."
 #end
@@ -520,8 +623,6 @@ extern inline function serializeUnityParticle(config:ParticleEmitterConfig, exis
 	return cast flight._hl._fn.ParticlesFormats.serializeUnityParticle(config, existing, options);
 #elseif cpp
 	return cast flight._cpp._fn.ParticlesFormats.serializeUnityParticle(config, existing, options);
-#elseif (js && flight_esm)
-	return cast flight._js._fn.ParticlesFormats.serializeUnityParticle(config, existing, options);
 #else
 	#error "flight.ParticlesFormats: no backend for this target."
 #end
@@ -537,8 +638,6 @@ extern inline function serializeUnityParticleDocument(config:ParticleEmitterConf
 	return flight._hl._fn.ParticlesFormats.serializeUnityParticleDocument(config, existing, options);
 #elseif cpp
 	return flight._cpp._fn.ParticlesFormats.serializeUnityParticleDocument(config, existing, options);
-#elseif (js && flight_esm)
-	return flight._js._fn.ParticlesFormats.serializeUnityParticleDocument(config, existing, options);
 #else
 	#error "flight.ParticlesFormats: no backend for this target."
 #end
@@ -554,8 +653,21 @@ extern inline function freeParticleFormatKind(ptr:ParticleFormatKind):Void {
 	flight._hl._fn.ParticlesFormats.freeParticleFormatKind(ptr);
 #elseif cpp
 	flight._cpp._fn.ParticlesFormats.freeParticleFormatKind(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.ParticlesFormats.freeParticleFormatKind(ptr);
+#else
+	#error "flight.ParticlesFormats: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
+extern inline function freeParticleFormatRegistry(ptr:ParticleFormatRegistry):Void {
+	flight._js._fn.ParticlesFormats.freeParticleFormatRegistry(ptr);
+}
+#else
+extern inline function freeParticleFormatRegistry(ptr:ParticleFormatRegistry):Void {
+#if hl
+	flight._hl._fn.ParticlesFormats.freeParticleFormatRegistry(ptr);
+#elseif cpp
+	flight._cpp._fn.ParticlesFormats.freeParticleFormatRegistry(ptr);
 #else
 	#error "flight.ParticlesFormats: no backend for this target."
 #end
@@ -571,8 +683,6 @@ extern inline function freeParticleConfigParseResult(ptr:ParticleConfigParseResu
 	flight._hl._fn.ParticlesFormats.freeParticleConfigParseResult(ptr);
 #elseif cpp
 	flight._cpp._fn.ParticlesFormats.freeParticleConfigParseResult(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.ParticlesFormats.freeParticleConfigParseResult(ptr);
 #else
 	#error "flight.ParticlesFormats: no backend for this target."
 #end
@@ -588,8 +698,6 @@ extern inline function freeLibgdxParseResult(ptr:LibgdxParseResult):Void {
 	flight._hl._fn.ParticlesFormats.freeLibgdxParseResult(ptr);
 #elseif cpp
 	flight._cpp._fn.ParticlesFormats.freeLibgdxParseResult(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.ParticlesFormats.freeLibgdxParseResult(ptr);
 #else
 	#error "flight.ParticlesFormats: no backend for this target."
 #end
@@ -605,8 +713,6 @@ extern inline function freeParticleSerializeResult(ptr:ParticleSerializeResult):
 	flight._hl._fn.ParticlesFormats.freeParticleSerializeResult(ptr);
 #elseif cpp
 	flight._cpp._fn.ParticlesFormats.freeParticleSerializeResult(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.ParticlesFormats.freeParticleSerializeResult(ptr);
 #else
 	#error "flight.ParticlesFormats: no backend for this target."
 #end
@@ -622,8 +728,6 @@ extern inline function freeParticleDesignerParseResult(ptr:ParticleDesignerParse
 	flight._hl._fn.ParticlesFormats.freeParticleDesignerParseResult(ptr);
 #elseif cpp
 	flight._cpp._fn.ParticlesFormats.freeParticleDesignerParseResult(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.ParticlesFormats.freeParticleDesignerParseResult(ptr);
 #else
 	#error "flight.ParticlesFormats: no backend for this target."
 #end
@@ -639,8 +743,6 @@ extern inline function freePixiParseResult(ptr:PixiParseResult):Void {
 	flight._hl._fn.ParticlesFormats.freePixiParseResult(ptr);
 #elseif cpp
 	flight._cpp._fn.ParticlesFormats.freePixiParseResult(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.ParticlesFormats.freePixiParseResult(ptr);
 #else
 	#error "flight.ParticlesFormats: no backend for this target."
 #end
@@ -656,8 +758,6 @@ extern inline function freeSpineParseResult(ptr:SpineParseResult):Void {
 	flight._hl._fn.ParticlesFormats.freeSpineParseResult(ptr);
 #elseif cpp
 	flight._cpp._fn.ParticlesFormats.freeSpineParseResult(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.ParticlesFormats.freeSpineParseResult(ptr);
 #else
 	#error "flight.ParticlesFormats: no backend for this target."
 #end
@@ -673,8 +773,6 @@ extern inline function freeStarlingPexParseResult(ptr:StarlingPexParseResult):Vo
 	flight._hl._fn.ParticlesFormats.freeStarlingPexParseResult(ptr);
 #elseif cpp
 	flight._cpp._fn.ParticlesFormats.freeStarlingPexParseResult(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.ParticlesFormats.freeStarlingPexParseResult(ptr);
 #else
 	#error "flight.ParticlesFormats: no backend for this target."
 #end
@@ -690,8 +788,6 @@ extern inline function freeUnityParseResult(ptr:UnityParseResult):Void {
 	flight._hl._fn.ParticlesFormats.freeUnityParseResult(ptr);
 #elseif cpp
 	flight._cpp._fn.ParticlesFormats.freeUnityParseResult(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.ParticlesFormats.freeUnityParseResult(ptr);
 #else
 	#error "flight.ParticlesFormats: no backend for this target."
 #end

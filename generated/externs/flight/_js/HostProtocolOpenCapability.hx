@@ -1,4 +1,5 @@
 package flight._js;
 
-abstract HostProtocolOpenCapability(Dynamic) {
-}
+typedef HostProtocolOpenCapability = {
+	var subscribe:(listener:((url:String) -> Void)) -> (() -> Void);
+};

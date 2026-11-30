@@ -47,6 +47,8 @@ extern class MovieClip {
 	public static function createSpritesheetTimelineSource(guards:flight._cpp.MovieClipGuardState, spritesheet:cpp.Star<cpp.Void>, animation:cpp.Star<cpp.Void>):flight._cpp.TimelineSourceRef;
 	@:native("flight_explain_spritesheet_timeline_source")
 	public static function explainSpritesheetTimelineSource(animation:cpp.Star<cpp.Void>):flight._cpp.SpritesheetTimelineSourceExplanation;
+	@:native("flight_movie_clip_kind")
+	public static function movieClipKind():cpp.ConstCharStar;
 	@:native("flight_free_movie_clip_signals")
 	public static function freeMovieClipSignals(ptr:flight._cpp.MovieClipSignals):Void;
 	@:native("flight_free_frame_script")

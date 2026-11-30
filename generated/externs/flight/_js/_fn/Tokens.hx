@@ -13,11 +13,11 @@ extern class Tokens {
 	@:native("substituteFlightDocumentSceneTokens")
 	public static function substituteFlightDocumentSceneTokens(scene:flight._js.FlightDocumentScene, resolution:flight._js.FlightDocumentTokenResolution):Null<flight._js.FlightDocumentScene>;
 	/** Native allocation release is unnecessary on JavaScript. */
-	public static inline function freeFlightDocumentTokenResolverRegistry(ptr:flight._js.FlightDocumentTokenResolverRegistry):Void {}
-	/** Native allocation release is unnecessary on JavaScript. */
-	public static inline function freeFlightDocumentRefusalExplanation(ptr:flight._js.FlightDocumentRefusalExplanation):Void {}
+	public static inline function freeFlightDocumentScene(ptr:flight._js.FlightDocumentScene):Void {}
 	/** Native allocation release is unnecessary on JavaScript. */
 	public static inline function freeFlightDocumentTokenResolution(ptr:flight._js.FlightDocumentTokenResolution):Void {}
 	/** Native allocation release is unnecessary on JavaScript. */
-	public static inline function freeFlightDocumentScene(ptr:flight._js.FlightDocumentScene):Void {}
+	public static inline function freeFlightDocumentTokenResolverRegistry(ptr:flight._js.FlightDocumentTokenResolverRegistry):Void {}
+	/** Native allocation release is unnecessary on JavaScript. */
+	public static inline function freeFlightDocumentRefusalExplanation(ptr:flight._js.FlightDocumentRefusalExplanation):Void {}
 }

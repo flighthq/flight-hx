@@ -32,8 +32,6 @@ extern inline function disableGlyphAtlasGuards(atlas:Dynamic):Void {
 	flight._hl._fn.GlyphAtlas.disableGlyphAtlasGuards(atlas);
 #elseif cpp
 	flight._cpp._fn.GlyphAtlas.disableGlyphAtlasGuards(atlas);
-#elseif (js && flight_esm)
-	flight._js._fn.GlyphAtlas.disableGlyphAtlasGuards(atlas);
 #else
 	#error "flight.GlyphAtlas: no backend for this target."
 #end
@@ -49,8 +47,6 @@ extern inline function enableGlyphAtlasGuards(atlas:Dynamic, logState:Dynamic, c
 	flight._hl._fn.GlyphAtlas.enableGlyphAtlasGuards(atlas, logState, clock);
 #elseif cpp
 	flight._cpp._fn.GlyphAtlas.enableGlyphAtlasGuards(atlas, logState, clock);
-#elseif (js && flight_esm)
-	flight._js._fn.GlyphAtlas.enableGlyphAtlasGuards(atlas, logState, clock);
 #else
 	#error "flight.GlyphAtlas: no backend for this target."
 #end
@@ -66,8 +62,6 @@ extern inline function explainGlyphAtlasEntry(atlas:Dynamic, codepoint:Int):Glyp
 	return flight._hl._fn.GlyphAtlas.explainGlyphAtlasEntry(atlas, codepoint);
 #elseif cpp
 	return flight._cpp._fn.GlyphAtlas.explainGlyphAtlasEntry(atlas, codepoint);
-#elseif (js && flight_esm)
-	return flight._js._fn.GlyphAtlas.explainGlyphAtlasEntry(atlas, codepoint);
 #else
 	#error "flight.GlyphAtlas: no backend for this target."
 #end
@@ -83,8 +77,6 @@ extern inline function createGlyphAtlas(options:GlyphAtlasOptions):Dynamic {
 	return flight._hl._fn.GlyphAtlas.createGlyphAtlas(options);
 #elseif cpp
 	return flight._cpp._fn.GlyphAtlas.createGlyphAtlas(options);
-#elseif (js && flight_esm)
-	return flight._js._fn.GlyphAtlas.createGlyphAtlas(options);
 #else
 	#error "flight.GlyphAtlas: no backend for this target."
 #end
@@ -100,8 +92,6 @@ extern inline function deriveGlyphMetricsFromFontSize(fontSize:Float):GlyphMetri
 	return flight._hl._fn.GlyphAtlas.deriveGlyphMetricsFromFontSize(fontSize);
 #elseif cpp
 	return flight._cpp._fn.GlyphAtlas.deriveGlyphMetricsFromFontSize(fontSize);
-#elseif (js && flight_esm)
-	return flight._js._fn.GlyphAtlas.deriveGlyphMetricsFromFontSize(fontSize);
 #else
 	#error "flight.GlyphAtlas: no backend for this target."
 #end
@@ -117,8 +107,6 @@ extern inline function disposeGlyphAtlas(atlas:Dynamic):Void {
 	flight._hl._fn.GlyphAtlas.disposeGlyphAtlas(atlas);
 #elseif cpp
 	flight._cpp._fn.GlyphAtlas.disposeGlyphAtlas(atlas);
-#elseif (js && flight_esm)
-	flight._js._fn.GlyphAtlas.disposeGlyphAtlas(atlas);
 #else
 	#error "flight.GlyphAtlas: no backend for this target."
 #end
@@ -134,8 +122,6 @@ extern inline function getGlyphAtlasBitmap(atlas:Dynamic):Dynamic {
 	return flight._hl._fn.GlyphAtlas.getGlyphAtlasBitmap(atlas);
 #elseif cpp
 	return flight._cpp._fn.GlyphAtlas.getGlyphAtlasBitmap(atlas);
-#elseif (js && flight_esm)
-	return flight._js._fn.GlyphAtlas.getGlyphAtlasBitmap(atlas);
 #else
 	#error "flight.GlyphAtlas: no backend for this target."
 #end
@@ -151,8 +137,6 @@ extern inline function getGlyphAtlasLayoutVersion(atlas:Dynamic):Int {
 	return flight._hl._fn.GlyphAtlas.getGlyphAtlasLayoutVersion(atlas);
 #elseif cpp
 	return flight._cpp._fn.GlyphAtlas.getGlyphAtlasLayoutVersion(atlas);
-#elseif (js && flight_esm)
-	return flight._js._fn.GlyphAtlas.getGlyphAtlasLayoutVersion(atlas);
 #else
 	#error "flight.GlyphAtlas: no backend for this target."
 #end
@@ -168,8 +152,6 @@ extern inline function clearGlyphAtlasDirty(atlas:Dynamic):Void {
 	flight._hl._fn.GlyphAtlas.clearGlyphAtlasDirty(atlas);
 #elseif cpp
 	flight._cpp._fn.GlyphAtlas.clearGlyphAtlasDirty(atlas);
-#elseif (js && flight_esm)
-	flight._js._fn.GlyphAtlas.clearGlyphAtlasDirty(atlas);
 #else
 	#error "flight.GlyphAtlas: no backend for this target."
 #end
@@ -185,8 +167,6 @@ extern inline function getGlyphAtlasDirtyRegion(atlas:Dynamic):Rectangle {
 	return flight._hl._fn.GlyphAtlas.getGlyphAtlasDirtyRegion(atlas);
 #elseif cpp
 	return flight._cpp._fn.GlyphAtlas.getGlyphAtlasDirtyRegion(atlas);
-#elseif (js && flight_esm)
-	return flight._js._fn.GlyphAtlas.getGlyphAtlasDirtyRegion(atlas);
 #else
 	#error "flight.GlyphAtlas: no backend for this target."
 #end
@@ -202,8 +182,6 @@ extern inline function getGlyphAtlasEntry(atlas:Dynamic, codepoint:Int):Dynamic 
 	return flight._hl._fn.GlyphAtlas.getGlyphAtlasEntry(atlas, codepoint);
 #elseif cpp
 	return flight._cpp._fn.GlyphAtlas.getGlyphAtlasEntry(atlas, codepoint);
-#elseif (js && flight_esm)
-	return flight._js._fn.GlyphAtlas.getGlyphAtlasEntry(atlas, codepoint);
 #else
 	#error "flight.GlyphAtlas: no backend for this target."
 #end
@@ -219,8 +197,6 @@ extern inline function getGlyphAtlasKerning(atlas:Dynamic, left:Int, right:Int):
 	return flight._hl._fn.GlyphAtlas.getGlyphAtlasKerning(atlas, left, right);
 #elseif cpp
 	return flight._cpp._fn.GlyphAtlas.getGlyphAtlasKerning(atlas, left, right);
-#elseif (js && flight_esm)
-	return flight._js._fn.GlyphAtlas.getGlyphAtlasKerning(atlas, left, right);
 #else
 	#error "flight.GlyphAtlas: no backend for this target."
 #end
@@ -236,8 +212,6 @@ extern inline function allocateStubGlyphRasterizerBackend():HostGlyphRasterizerC
 	return flight._hl._fn.GlyphAtlas.allocateStubGlyphRasterizerBackend();
 #elseif cpp
 	return flight._cpp._fn.GlyphAtlas.allocateStubGlyphRasterizerBackend();
-#elseif (js && flight_esm)
-	return flight._js._fn.GlyphAtlas.allocateStubGlyphRasterizerBackend();
 #else
 	#error "flight.GlyphAtlas: no backend for this target."
 #end
@@ -253,8 +227,6 @@ extern inline function createGlyphSourceFromGlyphAtlas(atlas:Dynamic):Dynamic {
 	return flight._hl._fn.GlyphAtlas.createGlyphSourceFromGlyphAtlas(atlas);
 #elseif cpp
 	return flight._cpp._fn.GlyphAtlas.createGlyphSourceFromGlyphAtlas(atlas);
-#elseif (js && flight_esm)
-	return flight._js._fn.GlyphAtlas.createGlyphSourceFromGlyphAtlas(atlas);
 #else
 	#error "flight.GlyphAtlas: no backend for this target."
 #end
@@ -270,8 +242,6 @@ extern inline function freeGlyphAtlasEntryExplanation(ptr:GlyphAtlasEntryExplana
 	flight._hl._fn.GlyphAtlas.freeGlyphAtlasEntryExplanation(ptr);
 #elseif cpp
 	flight._cpp._fn.GlyphAtlas.freeGlyphAtlasEntryExplanation(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.GlyphAtlas.freeGlyphAtlasEntryExplanation(ptr);
 #else
 	#error "flight.GlyphAtlas: no backend for this target."
 #end
@@ -287,8 +257,6 @@ extern inline function freeGlyphAtlasRef(ptr:GlyphAtlas):Void {
 	flight._hl._fn.GlyphAtlas.freeGlyphAtlasRef(ptr);
 #elseif cpp
 	flight._cpp._fn.GlyphAtlas.freeGlyphAtlasRef(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.GlyphAtlas.freeGlyphAtlasRef(ptr);
 #else
 	#error "flight.GlyphAtlas: no backend for this target."
 #end
@@ -304,8 +272,6 @@ extern inline function freeHostGlyphRasterizerCapability(ptr:HostGlyphRasterizer
 	flight._hl._fn.GlyphAtlas.freeHostGlyphRasterizerCapability(ptr);
 #elseif cpp
 	flight._cpp._fn.GlyphAtlas.freeHostGlyphRasterizerCapability(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.GlyphAtlas.freeHostGlyphRasterizerCapability(ptr);
 #else
 	#error "flight.GlyphAtlas: no backend for this target."
 #end
@@ -321,8 +287,6 @@ extern inline function freeGlyphEntryRef(ptr:GlyphEntry):Void {
 	flight._hl._fn.GlyphAtlas.freeGlyphEntryRef(ptr);
 #elseif cpp
 	flight._cpp._fn.GlyphAtlas.freeGlyphEntryRef(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.GlyphAtlas.freeGlyphEntryRef(ptr);
 #else
 	#error "flight.GlyphAtlas: no backend for this target."
 #end

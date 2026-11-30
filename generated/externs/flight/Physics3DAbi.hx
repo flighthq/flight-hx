@@ -32,8 +32,6 @@ extern inline function createPhysics3dAbi():Physics3DAbi {
 	return flight._hl._fn.Physics3DAbi.createPhysics3dAbi();
 #elseif cpp
 	return flight._cpp._fn.Physics3DAbi.createPhysics3dAbi();
-#elseif (js && flight_esm)
-	return flight._js._fn.Physics3DAbi.createPhysics3dAbi();
 #else
 	#error "flight.Physics3DAbi: no backend for this target."
 #end
@@ -49,8 +47,6 @@ extern inline function createPhysics3dAbiWorld(abi:Physics3DAbi):Int {
 	return flight._hl._fn.Physics3DAbi.createPhysics3dAbiWorld(abi);
 #elseif cpp
 	return flight._cpp._fn.Physics3DAbi.createPhysics3dAbiWorld(abi);
-#elseif (js && flight_esm)
-	return flight._js._fn.Physics3DAbi.createPhysics3dAbiWorld(abi);
 #else
 	#error "flight.Physics3DAbi: no backend for this target."
 #end
@@ -66,8 +62,6 @@ extern inline function destroyPhysics3dAbiWorld(abi:Physics3DAbi, world:Int):Boo
 	return flight._hl._fn.Physics3DAbi.destroyPhysics3dAbiWorld(abi, world);
 #elseif cpp
 	return flight._cpp._fn.Physics3DAbi.destroyPhysics3dAbiWorld(abi, world);
-#elseif (js && flight_esm)
-	return flight._js._fn.Physics3DAbi.destroyPhysics3dAbiWorld(abi, world);
 #else
 	#error "flight.Physics3DAbi: no backend for this target."
 #end
@@ -83,8 +77,6 @@ extern inline function executePhysics3dAbiCommands(out:Physics3DAbiExecutionResu
 	return flight._hl._fn.Physics3DAbi.executePhysics3dAbiCommands(out, abi, world, commands);
 #elseif cpp
 	return flight._cpp._fn.Physics3DAbi.executePhysics3dAbiCommands(out, abi, world, commands);
-#elseif (js && flight_esm)
-	return flight._js._fn.Physics3DAbi.executePhysics3dAbiCommands(out, abi, world, commands);
 #else
 	#error "flight.Physics3DAbi: no backend for this target."
 #end
@@ -100,8 +92,6 @@ extern inline function getPhysics3dAbiWorldStatus(abi:Physics3DAbi, world:Int):f
 	return flight._hl._fn.Physics3DAbi.getPhysics3dAbiWorldStatus(abi, world);
 #elseif cpp
 	return flight._cpp._fn.Physics3DAbi.getPhysics3dAbiWorldStatus(abi, world);
-#elseif (js && flight_esm)
-	return flight._js._fn.Physics3DAbi.getPhysics3dAbiWorldStatus(abi, world);
 #else
 	#error "flight.Physics3DAbi: no backend for this target."
 #end
@@ -117,8 +107,6 @@ extern inline function readPhysics3dAbiBodies(out:Physics3DAbiBodyBuffer, abi:Ph
 	return flight._hl._fn.Physics3DAbi.readPhysics3dAbiBodies(out, abi, world, bodyIds, bodyIdsLen);
 #elseif cpp
 	return flight._cpp._fn.Physics3DAbi.readPhysics3dAbiBodies(out, abi, world, bodyIds, bodyIdsLen);
-#elseif (js && flight_esm)
-	return flight._js._fn.Physics3DAbi.readPhysics3dAbiBodies(out, abi, world, bodyIds, bodyIdsLen);
 #else
 	#error "flight.Physics3DAbi: no backend for this target."
 #end
@@ -134,8 +122,6 @@ extern inline function readPhysics3dAbiContacts(out:Physics3DAbiContactBuffer, a
 	return flight._hl._fn.Physics3DAbi.readPhysics3dAbiContacts(out, abi, world, selection);
 #elseif cpp
 	return flight._cpp._fn.Physics3DAbi.readPhysics3dAbiContacts(out, abi, world, selection);
-#elseif (js && flight_esm)
-	return flight._js._fn.Physics3DAbi.readPhysics3dAbiContacts(out, abi, world, selection);
 #else
 	#error "flight.Physics3DAbi: no backend for this target."
 #end
@@ -151,8 +137,6 @@ extern inline function readPhysics3dAbiJoints(out:Physics3DAbiJointBuffer, abi:P
 	return flight._hl._fn.Physics3DAbi.readPhysics3dAbiJoints(out, abi, world);
 #elseif cpp
 	return flight._cpp._fn.Physics3DAbi.readPhysics3dAbiJoints(out, abi, world);
-#elseif (js && flight_esm)
-	return flight._js._fn.Physics3DAbi.readPhysics3dAbiJoints(out, abi, world);
 #else
 	#error "flight.Physics3DAbi: no backend for this target."
 #end
@@ -168,8 +152,6 @@ extern inline function stepPhysics3dAbiWorld(abi:Physics3DAbi, world:Int, dt:Flo
 	return flight._hl._fn.Physics3DAbi.stepPhysics3dAbiWorld(abi, world, dt, hooks);
 #elseif cpp
 	return flight._cpp._fn.Physics3DAbi.stepPhysics3dAbiWorld(abi, world, dt, hooks);
-#elseif (js && flight_esm)
-	return flight._js._fn.Physics3DAbi.stepPhysics3dAbiWorld(abi, world, dt, hooks);
 #else
 	#error "flight.Physics3DAbi: no backend for this target."
 #end
@@ -185,8 +167,6 @@ extern inline function createPhysics3dAbiBodyBuffer(capacity:Int):Physics3DAbiBo
 	return flight._hl._fn.Physics3DAbi.createPhysics3dAbiBodyBuffer(capacity);
 #elseif cpp
 	return flight._cpp._fn.Physics3DAbi.createPhysics3dAbiBodyBuffer(capacity);
-#elseif (js && flight_esm)
-	return flight._js._fn.Physics3DAbi.createPhysics3dAbiBodyBuffer(capacity);
 #else
 	#error "flight.Physics3DAbi: no backend for this target."
 #end
@@ -202,8 +182,6 @@ extern inline function createPhysics3dAbiCommandBuffer(byteCapacity:haxe.Int64):
 	return flight._hl._fn.Physics3DAbi.createPhysics3dAbiCommandBuffer(byteCapacity);
 #elseif cpp
 	return flight._cpp._fn.Physics3DAbi.createPhysics3dAbiCommandBuffer(byteCapacity);
-#elseif (js && flight_esm)
-	return flight._js._fn.Physics3DAbi.createPhysics3dAbiCommandBuffer(byteCapacity);
 #else
 	#error "flight.Physics3DAbi: no backend for this target."
 #end
@@ -219,8 +197,6 @@ extern inline function createPhysics3dAbiContactBuffer(contactCapacity:Int, poin
 	return flight._hl._fn.Physics3DAbi.createPhysics3dAbiContactBuffer(contactCapacity, pointCapacity);
 #elseif cpp
 	return flight._cpp._fn.Physics3DAbi.createPhysics3dAbiContactBuffer(contactCapacity, pointCapacity);
-#elseif (js && flight_esm)
-	return flight._js._fn.Physics3DAbi.createPhysics3dAbiContactBuffer(contactCapacity, pointCapacity);
 #else
 	#error "flight.Physics3DAbi: no backend for this target."
 #end
@@ -236,8 +212,6 @@ extern inline function createPhysics3dAbiExecutionResult():Physics3DAbiExecution
 	return flight._hl._fn.Physics3DAbi.createPhysics3dAbiExecutionResult();
 #elseif cpp
 	return flight._cpp._fn.Physics3DAbi.createPhysics3dAbiExecutionResult();
-#elseif (js && flight_esm)
-	return flight._js._fn.Physics3DAbi.createPhysics3dAbiExecutionResult();
 #else
 	#error "flight.Physics3DAbi: no backend for this target."
 #end
@@ -253,8 +227,6 @@ extern inline function createPhysics3dAbiJointBuffer(capacity:Int):Physics3DAbiJ
 	return flight._hl._fn.Physics3DAbi.createPhysics3dAbiJointBuffer(capacity);
 #elseif cpp
 	return flight._cpp._fn.Physics3DAbi.createPhysics3dAbiJointBuffer(capacity);
-#elseif (js && flight_esm)
-	return flight._js._fn.Physics3DAbi.createPhysics3dAbiJointBuffer(capacity);
 #else
 	#error "flight.Physics3DAbi: no backend for this target."
 #end
@@ -270,8 +242,6 @@ extern inline function createPhysics3dAbiQueryBuffer(capacity:Int):Physics3DAbiQ
 	return flight._hl._fn.Physics3DAbi.createPhysics3dAbiQueryBuffer(capacity);
 #elseif cpp
 	return flight._cpp._fn.Physics3DAbi.createPhysics3dAbiQueryBuffer(capacity);
-#elseif (js && flight_esm)
-	return flight._js._fn.Physics3DAbi.createPhysics3dAbiQueryBuffer(capacity);
 #else
 	#error "flight.Physics3DAbi: no backend for this target."
 #end
@@ -287,8 +257,6 @@ extern inline function clearPhysics3dAbiCommandBuffer(out:Physics3DAbiCommandBuf
 	flight._hl._fn.Physics3DAbi.clearPhysics3dAbiCommandBuffer(out);
 #elseif cpp
 	flight._cpp._fn.Physics3DAbi.clearPhysics3dAbiCommandBuffer(out);
-#elseif (js && flight_esm)
-	flight._js._fn.Physics3DAbi.clearPhysics3dAbiCommandBuffer(out);
 #else
 	#error "flight.Physics3DAbi: no backend for this target."
 #end
@@ -304,8 +272,6 @@ extern inline function getPhysics3dAbiCommandBufferRemainingByteLength(buffer:Ph
 	return flight._hl._fn.Physics3DAbi.getPhysics3dAbiCommandBufferRemainingByteLength(buffer);
 #elseif cpp
 	return flight._cpp._fn.Physics3DAbi.getPhysics3dAbiCommandBufferRemainingByteLength(buffer);
-#elseif (js && flight_esm)
-	return flight._js._fn.Physics3DAbi.getPhysics3dAbiCommandBufferRemainingByteLength(buffer);
 #else
 	#error "flight.Physics3DAbi: no backend for this target."
 #end
@@ -321,8 +287,6 @@ extern inline function getPhysics3dAbiSetColliderCommandByteLength(collider:Phys
 	return flight._hl._fn.Physics3DAbi.getPhysics3dAbiSetColliderCommandByteLength(collider);
 #elseif cpp
 	return flight._cpp._fn.Physics3DAbi.getPhysics3dAbiSetColliderCommandByteLength(collider);
-#elseif (js && flight_esm)
-	return flight._js._fn.Physics3DAbi.getPhysics3dAbiSetColliderCommandByteLength(collider);
 #else
 	#error "flight.Physics3DAbi: no backend for this target."
 #end
@@ -338,8 +302,6 @@ extern inline function writePhysics3dAbiApplyForceAtPointCommand(out:Physics3DAb
 	return flight._hl._fn.Physics3DAbi.writePhysics3dAbiApplyForceAtPointCommand(out, bodyId, x, y, z, pointX, pointY, pointZ);
 #elseif cpp
 	return flight._cpp._fn.Physics3DAbi.writePhysics3dAbiApplyForceAtPointCommand(out, bodyId, x, y, z, pointX, pointY, pointZ);
-#elseif (js && flight_esm)
-	return flight._js._fn.Physics3DAbi.writePhysics3dAbiApplyForceAtPointCommand(out, bodyId, x, y, z, pointX, pointY, pointZ);
 #else
 	#error "flight.Physics3DAbi: no backend for this target."
 #end
@@ -355,8 +317,6 @@ extern inline function writePhysics3dAbiApplyForceCommand(out:Physics3DAbiComman
 	return flight._hl._fn.Physics3DAbi.writePhysics3dAbiApplyForceCommand(out, bodyId, x, y, z);
 #elseif cpp
 	return flight._cpp._fn.Physics3DAbi.writePhysics3dAbiApplyForceCommand(out, bodyId, x, y, z);
-#elseif (js && flight_esm)
-	return flight._js._fn.Physics3DAbi.writePhysics3dAbiApplyForceCommand(out, bodyId, x, y, z);
 #else
 	#error "flight.Physics3DAbi: no backend for this target."
 #end
@@ -372,8 +332,6 @@ extern inline function writePhysics3dAbiApplyLinearImpulseAtPointCommand(out:Phy
 	return flight._hl._fn.Physics3DAbi.writePhysics3dAbiApplyLinearImpulseAtPointCommand(out, bodyId, x, y, z, pointX, pointY, pointZ);
 #elseif cpp
 	return flight._cpp._fn.Physics3DAbi.writePhysics3dAbiApplyLinearImpulseAtPointCommand(out, bodyId, x, y, z, pointX, pointY, pointZ);
-#elseif (js && flight_esm)
-	return flight._js._fn.Physics3DAbi.writePhysics3dAbiApplyLinearImpulseAtPointCommand(out, bodyId, x, y, z, pointX, pointY, pointZ);
 #else
 	#error "flight.Physics3DAbi: no backend for this target."
 #end
@@ -389,8 +347,6 @@ extern inline function writePhysics3dAbiApplyLinearImpulseCommand(out:Physics3DA
 	return flight._hl._fn.Physics3DAbi.writePhysics3dAbiApplyLinearImpulseCommand(out, bodyId, x, y, z);
 #elseif cpp
 	return flight._cpp._fn.Physics3DAbi.writePhysics3dAbiApplyLinearImpulseCommand(out, bodyId, x, y, z);
-#elseif (js && flight_esm)
-	return flight._js._fn.Physics3DAbi.writePhysics3dAbiApplyLinearImpulseCommand(out, bodyId, x, y, z);
 #else
 	#error "flight.Physics3DAbi: no backend for this target."
 #end
@@ -406,8 +362,6 @@ extern inline function writePhysics3dAbiApplyTorqueCommand(out:Physics3DAbiComma
 	return flight._hl._fn.Physics3DAbi.writePhysics3dAbiApplyTorqueCommand(out, bodyId, x, y, z);
 #elseif cpp
 	return flight._cpp._fn.Physics3DAbi.writePhysics3dAbiApplyTorqueCommand(out, bodyId, x, y, z);
-#elseif (js && flight_esm)
-	return flight._js._fn.Physics3DAbi.writePhysics3dAbiApplyTorqueCommand(out, bodyId, x, y, z);
 #else
 	#error "flight.Physics3DAbi: no backend for this target."
 #end
@@ -423,8 +377,6 @@ extern inline function writePhysics3dAbiDestroyBodyCommand(out:Physics3DAbiComma
 	return flight._hl._fn.Physics3DAbi.writePhysics3dAbiDestroyBodyCommand(out, bodyId);
 #elseif cpp
 	return flight._cpp._fn.Physics3DAbi.writePhysics3dAbiDestroyBodyCommand(out, bodyId);
-#elseif (js && flight_esm)
-	return flight._js._fn.Physics3DAbi.writePhysics3dAbiDestroyBodyCommand(out, bodyId);
 #else
 	#error "flight.Physics3DAbi: no backend for this target."
 #end
@@ -440,8 +392,6 @@ extern inline function writePhysics3dAbiDestroyColliderCommand(out:Physics3DAbiC
 	return flight._hl._fn.Physics3DAbi.writePhysics3dAbiDestroyColliderCommand(out, colliderId);
 #elseif cpp
 	return flight._cpp._fn.Physics3DAbi.writePhysics3dAbiDestroyColliderCommand(out, colliderId);
-#elseif (js && flight_esm)
-	return flight._js._fn.Physics3DAbi.writePhysics3dAbiDestroyColliderCommand(out, colliderId);
 #else
 	#error "flight.Physics3DAbi: no backend for this target."
 #end
@@ -457,8 +407,6 @@ extern inline function writePhysics3dAbiDestroyJointCommand(out:Physics3DAbiComm
 	return flight._hl._fn.Physics3DAbi.writePhysics3dAbiDestroyJointCommand(out, jointId);
 #elseif cpp
 	return flight._cpp._fn.Physics3DAbi.writePhysics3dAbiDestroyJointCommand(out, jointId);
-#elseif (js && flight_esm)
-	return flight._js._fn.Physics3DAbi.writePhysics3dAbiDestroyJointCommand(out, jointId);
 #else
 	#error "flight.Physics3DAbi: no backend for this target."
 #end
@@ -474,8 +422,6 @@ extern inline function writePhysics3dAbiSetBodyCommand(out:Physics3DAbiCommandBu
 	return flight._hl._fn.Physics3DAbi.writePhysics3dAbiSetBodyCommand(out, bodyId, body);
 #elseif cpp
 	return flight._cpp._fn.Physics3DAbi.writePhysics3dAbiSetBodyCommand(out, bodyId, body);
-#elseif (js && flight_esm)
-	return flight._js._fn.Physics3DAbi.writePhysics3dAbiSetBodyCommand(out, bodyId, body);
 #else
 	#error "flight.Physics3DAbi: no backend for this target."
 #end
@@ -491,8 +437,6 @@ extern inline function writePhysics3dAbiSetColliderCommand(out:Physics3DAbiComma
 	return flight._hl._fn.Physics3DAbi.writePhysics3dAbiSetColliderCommand(out, colliderId, bodyId, collider);
 #elseif cpp
 	return flight._cpp._fn.Physics3DAbi.writePhysics3dAbiSetColliderCommand(out, colliderId, bodyId, collider);
-#elseif (js && flight_esm)
-	return flight._js._fn.Physics3DAbi.writePhysics3dAbiSetColliderCommand(out, colliderId, bodyId, collider);
 #else
 	#error "flight.Physics3DAbi: no backend for this target."
 #end
@@ -508,8 +452,6 @@ extern inline function writePhysics3dAbiSetGravityCommand(out:Physics3DAbiComman
 	return flight._hl._fn.Physics3DAbi.writePhysics3dAbiSetGravityCommand(out, x, y, z);
 #elseif cpp
 	return flight._cpp._fn.Physics3DAbi.writePhysics3dAbiSetGravityCommand(out, x, y, z);
-#elseif (js && flight_esm)
-	return flight._js._fn.Physics3DAbi.writePhysics3dAbiSetGravityCommand(out, x, y, z);
 #else
 	#error "flight.Physics3DAbi: no backend for this target."
 #end
@@ -525,8 +467,6 @@ extern inline function writePhysics3dAbiSetJointCommandPhysics3DballAndSocketJoi
 	return flight._hl._fn.Physics3DAbi.writePhysics3dAbiSetJointCommandPhysics3DballAndSocketJoint(out, jointId, joint);
 #elseif cpp
 	return flight._cpp._fn.Physics3DAbi.writePhysics3dAbiSetJointCommandPhysics3DballAndSocketJoint(out, jointId, joint);
-#elseif (js && flight_esm)
-	return flight._js._fn.Physics3DAbi.writePhysics3dAbiSetJointCommandPhysics3DballAndSocketJoint(out, jointId, joint);
 #else
 	#error "flight.Physics3DAbi: no backend for this target."
 #end
@@ -542,8 +482,6 @@ extern inline function writePhysics3dAbiSetJointCommandPhysics3DconeTwistJoint(o
 	return flight._hl._fn.Physics3DAbi.writePhysics3dAbiSetJointCommandPhysics3DconeTwistJoint(out, jointId, joint);
 #elseif cpp
 	return flight._cpp._fn.Physics3DAbi.writePhysics3dAbiSetJointCommandPhysics3DconeTwistJoint(out, jointId, joint);
-#elseif (js && flight_esm)
-	return flight._js._fn.Physics3DAbi.writePhysics3dAbiSetJointCommandPhysics3DconeTwistJoint(out, jointId, joint);
 #else
 	#error "flight.Physics3DAbi: no backend for this target."
 #end
@@ -559,8 +497,6 @@ extern inline function writePhysics3dAbiSetJointCommandPhysics3DdistanceJoint(ou
 	return flight._hl._fn.Physics3DAbi.writePhysics3dAbiSetJointCommandPhysics3DdistanceJoint(out, jointId, joint);
 #elseif cpp
 	return flight._cpp._fn.Physics3DAbi.writePhysics3dAbiSetJointCommandPhysics3DdistanceJoint(out, jointId, joint);
-#elseif (js && flight_esm)
-	return flight._js._fn.Physics3DAbi.writePhysics3dAbiSetJointCommandPhysics3DdistanceJoint(out, jointId, joint);
 #else
 	#error "flight.Physics3DAbi: no backend for this target."
 #end
@@ -576,8 +512,6 @@ extern inline function writePhysics3dAbiSetJointCommandPhysics3DfixedJoint(out:P
 	return flight._hl._fn.Physics3DAbi.writePhysics3dAbiSetJointCommandPhysics3DfixedJoint(out, jointId, joint);
 #elseif cpp
 	return flight._cpp._fn.Physics3DAbi.writePhysics3dAbiSetJointCommandPhysics3DfixedJoint(out, jointId, joint);
-#elseif (js && flight_esm)
-	return flight._js._fn.Physics3DAbi.writePhysics3dAbiSetJointCommandPhysics3DfixedJoint(out, jointId, joint);
 #else
 	#error "flight.Physics3DAbi: no backend for this target."
 #end
@@ -593,8 +527,6 @@ extern inline function writePhysics3dAbiSetJointCommandPhysics3Dgeneric6DofJoint
 	return flight._hl._fn.Physics3DAbi.writePhysics3dAbiSetJointCommandPhysics3Dgeneric6DofJoint(out, jointId, joint);
 #elseif cpp
 	return flight._cpp._fn.Physics3DAbi.writePhysics3dAbiSetJointCommandPhysics3Dgeneric6DofJoint(out, jointId, joint);
-#elseif (js && flight_esm)
-	return flight._js._fn.Physics3DAbi.writePhysics3dAbiSetJointCommandPhysics3Dgeneric6DofJoint(out, jointId, joint);
 #else
 	#error "flight.Physics3DAbi: no backend for this target."
 #end
@@ -610,8 +542,6 @@ extern inline function writePhysics3dAbiSetJointCommandPhysics3DhingeJoint(out:P
 	return flight._hl._fn.Physics3DAbi.writePhysics3dAbiSetJointCommandPhysics3DhingeJoint(out, jointId, joint);
 #elseif cpp
 	return flight._cpp._fn.Physics3DAbi.writePhysics3dAbiSetJointCommandPhysics3DhingeJoint(out, jointId, joint);
-#elseif (js && flight_esm)
-	return flight._js._fn.Physics3DAbi.writePhysics3dAbiSetJointCommandPhysics3DhingeJoint(out, jointId, joint);
 #else
 	#error "flight.Physics3DAbi: no backend for this target."
 #end
@@ -627,8 +557,6 @@ extern inline function writePhysics3dAbiSetJointCommandPhysics3DsliderJoint(out:
 	return flight._hl._fn.Physics3DAbi.writePhysics3dAbiSetJointCommandPhysics3DsliderJoint(out, jointId, joint);
 #elseif cpp
 	return flight._cpp._fn.Physics3DAbi.writePhysics3dAbiSetJointCommandPhysics3DsliderJoint(out, jointId, joint);
-#elseif (js && flight_esm)
-	return flight._js._fn.Physics3DAbi.writePhysics3dAbiSetJointCommandPhysics3DsliderJoint(out, jointId, joint);
 #else
 	#error "flight.Physics3DAbi: no backend for this target."
 #end
@@ -644,8 +572,6 @@ extern inline function writePhysics3dAbiSetSolverConfigCommand(out:Physics3DAbiC
 	return flight._hl._fn.Physics3DAbi.writePhysics3dAbiSetSolverConfigCommand(out, config);
 #elseif cpp
 	return flight._cpp._fn.Physics3DAbi.writePhysics3dAbiSetSolverConfigCommand(out, config);
-#elseif (js && flight_esm)
-	return flight._js._fn.Physics3DAbi.writePhysics3dAbiSetSolverConfigCommand(out, config);
 #else
 	#error "flight.Physics3DAbi: no backend for this target."
 #end
@@ -661,8 +587,270 @@ extern inline function writePhysics3dAbiWakeBodyCommand(out:Physics3DAbiCommandB
 	return flight._hl._fn.Physics3DAbi.writePhysics3dAbiWakeBodyCommand(out, bodyId);
 #elseif cpp
 	return flight._cpp._fn.Physics3DAbi.writePhysics3dAbiWakeBodyCommand(out, bodyId);
-#elseif (js && flight_esm)
-	return flight._js._fn.Physics3DAbi.writePhysics3dAbiWakeBodyCommand(out, bodyId);
+#else
+	#error "flight.Physics3DAbi: no backend for this target."
+#end
+}
+#end
+#if (hl || cpp)
+extern inline function physics3dAbiBodyFlag(label:String):haxe.Int64 {
+#if hl
+	return flight._hl._fn.Physics3DAbi.physics3dAbiBodyFlag(cast label);
+#elseif cpp
+	return flight._cpp._fn.Physics3DAbi.physics3dAbiBodyFlag(cast label);
+#else
+	#error "flight.Physics3DAbi: no backend for this target."
+#end
+}
+#end
+#if (hl || cpp)
+extern inline function physics3dAbiBodyType(label:String):haxe.Int64 {
+#if hl
+	return flight._hl._fn.Physics3DAbi.physics3dAbiBodyType(cast label);
+#elseif cpp
+	return flight._cpp._fn.Physics3DAbi.physics3dAbiBodyType(cast label);
+#else
+	#error "flight.Physics3DAbi: no backend for this target."
+#end
+}
+#end
+#if (hl || cpp)
+extern inline function physics3dAbiBodyValueStride():Int {
+#if hl
+	return flight._hl._fn.Physics3DAbi.physics3dAbiBodyValueStride();
+#elseif cpp
+	return flight._cpp._fn.Physics3DAbi.physics3dAbiBodyValueStride();
+#else
+	#error "flight.Physics3DAbi: no backend for this target."
+#end
+}
+#end
+#if (hl || cpp)
+extern inline function physics3dAbiCapability(label:String):haxe.Int64 {
+#if hl
+	return flight._hl._fn.Physics3DAbi.physics3dAbiCapability(cast label);
+#elseif cpp
+	return flight._cpp._fn.Physics3DAbi.physics3dAbiCapability(cast label);
+#else
+	#error "flight.Physics3DAbi: no backend for this target."
+#end
+}
+#end
+#if (hl || cpp)
+extern inline function physics3dAbiCommandHeaderByteLength():Int {
+#if hl
+	return flight._hl._fn.Physics3DAbi.physics3dAbiCommandHeaderByteLength();
+#elseif cpp
+	return flight._cpp._fn.Physics3DAbi.physics3dAbiCommandHeaderByteLength();
+#else
+	#error "flight.Physics3DAbi: no backend for this target."
+#end
+}
+#end
+#if (hl || cpp)
+extern inline function physics3dAbiCommandHeaderOffset(label:String):haxe.Int64 {
+#if hl
+	return flight._hl._fn.Physics3DAbi.physics3dAbiCommandHeaderOffset(cast label);
+#elseif cpp
+	return flight._cpp._fn.Physics3DAbi.physics3dAbiCommandHeaderOffset(cast label);
+#else
+	#error "flight.Physics3DAbi: no backend for this target."
+#end
+}
+#end
+#if (hl || cpp)
+extern inline function physics3dAbiCommandMagic():Int {
+#if hl
+	return flight._hl._fn.Physics3DAbi.physics3dAbiCommandMagic();
+#elseif cpp
+	return flight._cpp._fn.Physics3DAbi.physics3dAbiCommandMagic();
+#else
+	#error "flight.Physics3DAbi: no backend for this target."
+#end
+}
+#end
+#if (hl || cpp)
+extern inline function physics3dAbiCommandRecordHeaderByteLength():Int {
+#if hl
+	return flight._hl._fn.Physics3DAbi.physics3dAbiCommandRecordHeaderByteLength();
+#elseif cpp
+	return flight._cpp._fn.Physics3DAbi.physics3dAbiCommandRecordHeaderByteLength();
+#else
+	#error "flight.Physics3DAbi: no backend for this target."
+#end
+}
+#end
+#if (hl || cpp)
+extern inline function physics3dAbiCommandRecordOffset(label:String):haxe.Int64 {
+#if hl
+	return flight._hl._fn.Physics3DAbi.physics3dAbiCommandRecordOffset(cast label);
+#elseif cpp
+	return flight._cpp._fn.Physics3DAbi.physics3dAbiCommandRecordOffset(cast label);
+#else
+	#error "flight.Physics3DAbi: no backend for this target."
+#end
+}
+#end
+#if (hl || cpp)
+extern inline function physics3dAbiContactFlag(label:String):haxe.Int64 {
+#if hl
+	return flight._hl._fn.Physics3DAbi.physics3dAbiContactFlag(cast label);
+#elseif cpp
+	return flight._cpp._fn.Physics3DAbi.physics3dAbiContactFlag(cast label);
+#else
+	#error "flight.Physics3DAbi: no backend for this target."
+#end
+}
+#end
+#if (hl || cpp)
+extern inline function physics3dAbiContactId(label:String):haxe.Int64 {
+#if hl
+	return flight._hl._fn.Physics3DAbi.physics3dAbiContactId(cast label);
+#elseif cpp
+	return flight._cpp._fn.Physics3DAbi.physics3dAbiContactId(cast label);
+#else
+	#error "flight.Physics3DAbi: no backend for this target."
+#end
+}
+#end
+#if (hl || cpp)
+extern inline function physics3dAbiContactIdStride():Int {
+#if hl
+	return flight._hl._fn.Physics3DAbi.physics3dAbiContactIdStride();
+#elseif cpp
+	return flight._cpp._fn.Physics3DAbi.physics3dAbiContactIdStride();
+#else
+	#error "flight.Physics3DAbi: no backend for this target."
+#end
+}
+#end
+#if (hl || cpp)
+extern inline function physics3dAbiContactPointValueStride():Int {
+#if hl
+	return flight._hl._fn.Physics3DAbi.physics3dAbiContactPointValueStride();
+#elseif cpp
+	return flight._cpp._fn.Physics3DAbi.physics3dAbiContactPointValueStride();
+#else
+	#error "flight.Physics3DAbi: no backend for this target."
+#end
+}
+#end
+#if (hl || cpp)
+extern inline function physics3dAbiContactValue(label:String):haxe.Int64 {
+#if hl
+	return flight._hl._fn.Physics3DAbi.physics3dAbiContactValue(cast label);
+#elseif cpp
+	return flight._cpp._fn.Physics3DAbi.physics3dAbiContactValue(cast label);
+#else
+	#error "flight.Physics3DAbi: no backend for this target."
+#end
+}
+#end
+#if (hl || cpp)
+extern inline function physics3dAbiContactValueStride():Int {
+#if hl
+	return flight._hl._fn.Physics3DAbi.physics3dAbiContactValueStride();
+#elseif cpp
+	return flight._cpp._fn.Physics3DAbi.physics3dAbiContactValueStride();
+#else
+	#error "flight.Physics3DAbi: no backend for this target."
+#end
+}
+#end
+#if (hl || cpp)
+extern inline function physics3dAbiJointFlag(label:String):haxe.Int64 {
+#if hl
+	return flight._hl._fn.Physics3DAbi.physics3dAbiJointFlag(cast label);
+#elseif cpp
+	return flight._cpp._fn.Physics3DAbi.physics3dAbiJointFlag(cast label);
+#else
+	#error "flight.Physics3DAbi: no backend for this target."
+#end
+}
+#end
+#if (hl || cpp)
+extern inline function physics3dAbiJointValue(label:String):haxe.Int64 {
+#if hl
+	return flight._hl._fn.Physics3DAbi.physics3dAbiJointValue(cast label);
+#elseif cpp
+	return flight._cpp._fn.Physics3DAbi.physics3dAbiJointValue(cast label);
+#else
+	#error "flight.Physics3DAbi: no backend for this target."
+#end
+}
+#end
+#if (hl || cpp)
+extern inline function physics3dAbiJointValueStride():Int {
+#if hl
+	return flight._hl._fn.Physics3DAbi.physics3dAbiJointValueStride();
+#elseif cpp
+	return flight._cpp._fn.Physics3DAbi.physics3dAbiJointValueStride();
+#else
+	#error "flight.Physics3DAbi: no backend for this target."
+#end
+}
+#end
+#if (hl || cpp)
+extern inline function physics3dAbiMaxContactPoints():Int {
+#if hl
+	return flight._hl._fn.Physics3DAbi.physics3dAbiMaxContactPoints();
+#elseif cpp
+	return flight._cpp._fn.Physics3DAbi.physics3dAbiMaxContactPoints();
+#else
+	#error "flight.Physics3DAbi: no backend for this target."
+#end
+}
+#end
+#if (hl || cpp)
+extern inline function physics3dAbiQueryValueStride():Int {
+#if hl
+	return flight._hl._fn.Physics3DAbi.physics3dAbiQueryValueStride();
+#elseif cpp
+	return flight._cpp._fn.Physics3DAbi.physics3dAbiQueryValueStride();
+#else
+	#error "flight.Physics3DAbi: no backend for this target."
+#end
+}
+#end
+#if (hl || cpp)
+extern inline function physics3dAbiSetBodyPayloadOffset(label:String):haxe.Int64 {
+#if hl
+	return flight._hl._fn.Physics3DAbi.physics3dAbiSetBodyPayloadOffset(cast label);
+#elseif cpp
+	return flight._cpp._fn.Physics3DAbi.physics3dAbiSetBodyPayloadOffset(cast label);
+#else
+	#error "flight.Physics3DAbi: no backend for this target."
+#end
+}
+#end
+#if (hl || cpp)
+extern inline function physics3dAbiShapeHeaderByteLength():Int {
+#if hl
+	return flight._hl._fn.Physics3DAbi.physics3dAbiShapeHeaderByteLength();
+#elseif cpp
+	return flight._cpp._fn.Physics3DAbi.physics3dAbiShapeHeaderByteLength();
+#else
+	#error "flight.Physics3DAbi: no backend for this target."
+#end
+}
+#end
+#if (hl || cpp)
+extern inline function physics3dAbiShapeHeaderOffset(label:String):haxe.Int64 {
+#if hl
+	return flight._hl._fn.Physics3DAbi.physics3dAbiShapeHeaderOffset(cast label);
+#elseif cpp
+	return flight._cpp._fn.Physics3DAbi.physics3dAbiShapeHeaderOffset(cast label);
+#else
+	#error "flight.Physics3DAbi: no backend for this target."
+#end
+}
+#end
+#if (hl || cpp)
+extern inline function physics3dAbiVersion():Int {
+#if hl
+	return flight._hl._fn.Physics3DAbi.physics3dAbiVersion();
+#elseif cpp
+	return flight._cpp._fn.Physics3DAbi.physics3dAbiVersion();
 #else
 	#error "flight.Physics3DAbi: no backend for this target."
 #end
@@ -678,8 +866,6 @@ extern inline function queryPhysics3dAbiPoint(out:Physics3DAbiQueryBuffer, abi:P
 	return flight._hl._fn.Physics3DAbi.queryPhysics3dAbiPoint(out, abi, world, x, y, z, filter);
 #elseif cpp
 	return flight._cpp._fn.Physics3DAbi.queryPhysics3dAbiPoint(out, abi, world, x, y, z, filter);
-#elseif (js && flight_esm)
-	return flight._js._fn.Physics3DAbi.queryPhysics3dAbiPoint(out, abi, world, x, y, z, filter);
 #else
 	#error "flight.Physics3DAbi: no backend for this target."
 #end
@@ -695,8 +881,6 @@ extern inline function queryPhysics3dAbiRay(out:Physics3DAbiQueryBuffer, abi:Phy
 	return flight._hl._fn.Physics3DAbi.queryPhysics3dAbiRay(out, abi, world, originX, originY, originZ, directionX, directionY, directionZ, maxFraction, filter);
 #elseif cpp
 	return flight._cpp._fn.Physics3DAbi.queryPhysics3dAbiRay(out, abi, world, originX, originY, originZ, directionX, directionY, directionZ, maxFraction, filter);
-#elseif (js && flight_esm)
-	return flight._js._fn.Physics3DAbi.queryPhysics3dAbiRay(out, abi, world, originX, originY, originZ, directionX, directionY, directionZ, maxFraction, filter);
 #else
 	#error "flight.Physics3DAbi: no backend for this target."
 #end
@@ -712,8 +896,6 @@ extern inline function queryPhysics3dAbiRayClosest(out:Physics3DAbiQueryBuffer, 
 	return flight._hl._fn.Physics3DAbi.queryPhysics3dAbiRayClosest(out, abi, world, originX, originY, originZ, directionX, directionY, directionZ, maxFraction, filter);
 #elseif cpp
 	return flight._cpp._fn.Physics3DAbi.queryPhysics3dAbiRayClosest(out, abi, world, originX, originY, originZ, directionX, directionY, directionZ, maxFraction, filter);
-#elseif (js && flight_esm)
-	return flight._js._fn.Physics3DAbi.queryPhysics3dAbiRayClosest(out, abi, world, originX, originY, originZ, directionX, directionY, directionZ, maxFraction, filter);
 #else
 	#error "flight.Physics3DAbi: no backend for this target."
 #end
@@ -729,8 +911,6 @@ extern inline function queryPhysics3dAbiRegion(out:Physics3DAbiQueryBuffer, abi:
 	return flight._hl._fn.Physics3DAbi.queryPhysics3dAbiRegion(out, abi, world, region, filter);
 #elseif cpp
 	return flight._cpp._fn.Physics3DAbi.queryPhysics3dAbiRegion(out, abi, world, region, filter);
-#elseif (js && flight_esm)
-	return flight._js._fn.Physics3DAbi.queryPhysics3dAbiRegion(out, abi, world, region, filter);
 #else
 	#error "flight.Physics3DAbi: no backend for this target."
 #end
@@ -746,8 +926,6 @@ extern inline function queryPhysics3dAbiShapeCast(out:Physics3DAbiQueryBuffer, a
 	return flight._hl._fn.Physics3DAbi.queryPhysics3dAbiShapeCast(out, abi, world, shape, dx, dy, dz, maxFraction, filter);
 #elseif cpp
 	return flight._cpp._fn.Physics3DAbi.queryPhysics3dAbiShapeCast(out, abi, world, shape, dx, dy, dz, maxFraction, filter);
-#elseif (js && flight_esm)
-	return flight._js._fn.Physics3DAbi.queryPhysics3dAbiShapeCast(out, abi, world, shape, dx, dy, dz, maxFraction, filter);
 #else
 	#error "flight.Physics3DAbi: no backend for this target."
 #end
@@ -763,8 +941,6 @@ extern inline function createReferencePhysics3dAbi():Physics3DAbi {
 	return flight._hl._fn.Physics3DAbi.createReferencePhysics3dAbi();
 #elseif cpp
 	return flight._cpp._fn.Physics3DAbi.createReferencePhysics3dAbi();
-#elseif (js && flight_esm)
-	return flight._js._fn.Physics3DAbi.createReferencePhysics3dAbi();
 #else
 	#error "flight.Physics3DAbi: no backend for this target."
 #end
@@ -780,8 +956,6 @@ extern inline function freePhysics3Dabi(ptr:Physics3DAbi):Void {
 	flight._hl._fn.Physics3DAbi.freePhysics3Dabi(ptr);
 #elseif cpp
 	flight._cpp._fn.Physics3DAbi.freePhysics3Dabi(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Physics3DAbi.freePhysics3Dabi(ptr);
 #else
 	#error "flight.Physics3DAbi: no backend for this target."
 #end
@@ -797,8 +971,6 @@ extern inline function freePhysics3DabiBodyBuffer(ptr:Physics3DAbiBodyBuffer):Vo
 	flight._hl._fn.Physics3DAbi.freePhysics3DabiBodyBuffer(ptr);
 #elseif cpp
 	flight._cpp._fn.Physics3DAbi.freePhysics3DabiBodyBuffer(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Physics3DAbi.freePhysics3DabiBodyBuffer(ptr);
 #else
 	#error "flight.Physics3DAbi: no backend for this target."
 #end
@@ -814,8 +986,6 @@ extern inline function freePhysics3DabiCommandBuffer(ptr:Physics3DAbiCommandBuff
 	flight._hl._fn.Physics3DAbi.freePhysics3DabiCommandBuffer(ptr);
 #elseif cpp
 	flight._cpp._fn.Physics3DAbi.freePhysics3DabiCommandBuffer(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Physics3DAbi.freePhysics3DabiCommandBuffer(ptr);
 #else
 	#error "flight.Physics3DAbi: no backend for this target."
 #end
@@ -831,8 +1001,6 @@ extern inline function freePhysics3DabiContactBuffer(ptr:Physics3DAbiContactBuff
 	flight._hl._fn.Physics3DAbi.freePhysics3DabiContactBuffer(ptr);
 #elseif cpp
 	flight._cpp._fn.Physics3DAbi.freePhysics3DabiContactBuffer(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Physics3DAbi.freePhysics3DabiContactBuffer(ptr);
 #else
 	#error "flight.Physics3DAbi: no backend for this target."
 #end
@@ -848,8 +1016,6 @@ extern inline function freePhysics3DabiExecutionResult(ptr:Physics3DAbiExecution
 	flight._hl._fn.Physics3DAbi.freePhysics3DabiExecutionResult(ptr);
 #elseif cpp
 	flight._cpp._fn.Physics3DAbi.freePhysics3DabiExecutionResult(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Physics3DAbi.freePhysics3DabiExecutionResult(ptr);
 #else
 	#error "flight.Physics3DAbi: no backend for this target."
 #end
@@ -865,8 +1031,6 @@ extern inline function freePhysics3DabiJointBuffer(ptr:Physics3DAbiJointBuffer):
 	flight._hl._fn.Physics3DAbi.freePhysics3DabiJointBuffer(ptr);
 #elseif cpp
 	flight._cpp._fn.Physics3DAbi.freePhysics3DabiJointBuffer(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Physics3DAbi.freePhysics3DabiJointBuffer(ptr);
 #else
 	#error "flight.Physics3DAbi: no backend for this target."
 #end
@@ -882,8 +1046,6 @@ extern inline function freePhysics3DabiQueryBuffer(ptr:Physics3DAbiQueryBuffer):
 	flight._hl._fn.Physics3DAbi.freePhysics3DabiQueryBuffer(ptr);
 #elseif cpp
 	flight._cpp._fn.Physics3DAbi.freePhysics3DabiQueryBuffer(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Physics3DAbi.freePhysics3DabiQueryBuffer(ptr);
 #else
 	#error "flight.Physics3DAbi: no backend for this target."
 #end

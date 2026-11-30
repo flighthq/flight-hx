@@ -113,8 +113,6 @@ extern class Path {
 	public static function transformPath(source:flight._cpp.Path, matrix:flight._cpp.Matrix, out:flight._cpp.Path):Void;
 	@:native("flight_translate_path")
 	public static function translatePath(source:flight._cpp.Path, dx:Float, dy:Float, out:flight._cpp.Path):Void;
-	@:native("flight_free_path")
-	public static function freePath(ptr:flight._cpp.Path):Void;
 	@:native("flight_free_path_morph_creation_explanation")
 	public static function freePathMorphCreationExplanation(ptr:flight._cpp.PathMorphCreationExplanation):Void;
 	@:native("flight_free_stroke_path_tessellation_explanation")

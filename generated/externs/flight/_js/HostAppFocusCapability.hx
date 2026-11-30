@@ -1,4 +1,5 @@
 package flight._js;
 
-abstract HostAppFocusCapability(Dynamic) {
-}
+typedef HostAppFocusCapability = {
+	var focus:() -> Void;
+};

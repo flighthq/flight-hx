@@ -10,8 +10,6 @@ extern inline function computeParticleEmitter2dLocalBoundsRectangle(out:Rectangl
 	flight._hl._fn.Particleemitter.computeParticleEmitter2dLocalBoundsRectangle(out, source);
 #elseif cpp
 	flight._cpp._fn.Particleemitter.computeParticleEmitter2dLocalBoundsRectangle(out, source);
-#elseif (js && flight_esm)
-	flight._js._fn.Particleemitter.computeParticleEmitter2dLocalBoundsRectangle(out, source);
 #else
 	#error "flight.Particleemitter: no backend for this target."
 #end
@@ -27,8 +25,6 @@ extern inline function createParticleEmitter2d():flight.FlightNode {
 	return flight._hl._fn.Particleemitter.createParticleEmitter2d();
 #elseif cpp
 	return flight._cpp._fn.Particleemitter.createParticleEmitter2d();
-#elseif (js && flight_esm)
-	return flight._js._fn.Particleemitter.createParticleEmitter2d();
 #else
 	#error "flight.Particleemitter: no backend for this target."
 #end
@@ -44,8 +40,6 @@ extern inline function createParticleEmitter3d():flight.FlightNode {
 	return flight._hl._fn.Particleemitter.createParticleEmitter3d();
 #elseif cpp
 	return flight._cpp._fn.Particleemitter.createParticleEmitter3d();
-#elseif (js && flight_esm)
-	return flight._js._fn.Particleemitter.createParticleEmitter3d();
 #else
 	#error "flight.Particleemitter: no backend for this target."
 #end
@@ -61,8 +55,6 @@ extern inline function appendParticleEmitter2dParticle(target:flight.FlightNode,
 	return flight._hl._fn.Particleemitter.appendParticleEmitter2dParticle(target, id, x, y, rotation, scale);
 #elseif cpp
 	return flight._cpp._fn.Particleemitter.appendParticleEmitter2dParticle(target, id, x, y, rotation, scale);
-#elseif (js && flight_esm)
-	return flight._js._fn.Particleemitter.appendParticleEmitter2dParticle(target, id, x, y, rotation, scale);
 #else
 	#error "flight.Particleemitter: no backend for this target."
 #end
@@ -78,8 +70,6 @@ extern inline function clearParticleEmitter2d(target:flight.FlightNode):Void {
 	flight._hl._fn.Particleemitter.clearParticleEmitter2d(target);
 #elseif cpp
 	flight._cpp._fn.Particleemitter.clearParticleEmitter2d(target);
-#elseif (js && flight_esm)
-	flight._js._fn.Particleemitter.clearParticleEmitter2d(target);
 #else
 	#error "flight.Particleemitter: no backend for this target."
 #end
@@ -95,8 +85,6 @@ extern inline function cloneParticleEmitter2d(source:flight.FlightNode):flight.F
 	return flight._hl._fn.Particleemitter.cloneParticleEmitter2d(source);
 #elseif cpp
 	return flight._cpp._fn.Particleemitter.cloneParticleEmitter2d(source);
-#elseif (js && flight_esm)
-	return flight._js._fn.Particleemitter.cloneParticleEmitter2d(source);
 #else
 	#error "flight.Particleemitter: no backend for this target."
 #end
@@ -112,8 +100,6 @@ extern inline function cloneParticleEmitter3d(source:flight.FlightNode):flight.F
 	return flight._hl._fn.Particleemitter.cloneParticleEmitter3d(source);
 #elseif cpp
 	return flight._cpp._fn.Particleemitter.cloneParticleEmitter3d(source);
-#elseif (js && flight_esm)
-	return flight._js._fn.Particleemitter.cloneParticleEmitter3d(source);
 #else
 	#error "flight.Particleemitter: no backend for this target."
 #end
@@ -129,8 +115,6 @@ extern inline function compactParticleEmitter2d(target:flight.FlightNode):Void {
 	flight._hl._fn.Particleemitter.compactParticleEmitter2d(target);
 #elseif cpp
 	flight._cpp._fn.Particleemitter.compactParticleEmitter2d(target);
-#elseif (js && flight_esm)
-	flight._js._fn.Particleemitter.compactParticleEmitter2d(target);
 #else
 	#error "flight.Particleemitter: no backend for this target."
 #end
@@ -146,8 +130,6 @@ extern inline function emitParticleBurst2d(emitter:flight.FlightNode, state:Part
 	return flight._hl._fn.Particleemitter.emitParticleBurst2d(emitter, state, config, count, x, y, tint);
 #elseif cpp
 	return flight._cpp._fn.Particleemitter.emitParticleBurst2d(emitter, state, config, count, x, y, tint);
-#elseif (js && flight_esm)
-	return flight._js._fn.Particleemitter.emitParticleBurst2d(emitter, state, config, count, x, y, tint);
 #else
 	#error "flight.Particleemitter: no backend for this target."
 #end
@@ -163,8 +145,6 @@ extern inline function getParticleEmitter2dCapacity(source:flight.FlightNode):In
 	return flight._hl._fn.Particleemitter.getParticleEmitter2dCapacity(source);
 #elseif cpp
 	return flight._cpp._fn.Particleemitter.getParticleEmitter2dCapacity(source);
-#elseif (js && flight_esm)
-	return flight._js._fn.Particleemitter.getParticleEmitter2dCapacity(source);
 #else
 	#error "flight.Particleemitter: no backend for this target."
 #end
@@ -180,8 +160,6 @@ extern inline function getParticleEmitter2dParticleAlpha(source:flight.FlightNod
 	return flight._hl._fn.Particleemitter.getParticleEmitter2dParticleAlpha(source, index);
 #elseif cpp
 	return flight._cpp._fn.Particleemitter.getParticleEmitter2dParticleAlpha(source, index);
-#elseif (js && flight_esm)
-	return flight._js._fn.Particleemitter.getParticleEmitter2dParticleAlpha(source, index);
 #else
 	#error "flight.Particleemitter: no backend for this target."
 #end
@@ -197,8 +175,6 @@ extern inline function getParticleEmitter2dParticleId(source:flight.FlightNode, 
 	return flight._hl._fn.Particleemitter.getParticleEmitter2dParticleId(source, index);
 #elseif cpp
 	return flight._cpp._fn.Particleemitter.getParticleEmitter2dParticleId(source, index);
-#elseif (js && flight_esm)
-	return flight._js._fn.Particleemitter.getParticleEmitter2dParticleId(source, index);
 #else
 	#error "flight.Particleemitter: no backend for this target."
 #end
@@ -214,8 +190,6 @@ extern inline function getParticleEmitter2dParticleVelocity(out:Vector2, source:
 	return flight._hl._fn.Particleemitter.getParticleEmitter2dParticleVelocity(out, source, index);
 #elseif cpp
 	return flight._cpp._fn.Particleemitter.getParticleEmitter2dParticleVelocity(out, source, index);
-#elseif (js && flight_esm)
-	return flight._js._fn.Particleemitter.getParticleEmitter2dParticleVelocity(out, source, index);
 #else
 	#error "flight.Particleemitter: no backend for this target."
 #end
@@ -231,8 +205,6 @@ extern inline function isParticleEmitter3d(node:flight.FlightNode):Bool {
 	return flight._hl._fn.Particleemitter.isParticleEmitter3d(node);
 #elseif cpp
 	return flight._cpp._fn.Particleemitter.isParticleEmitter3d(node);
-#elseif (js && flight_esm)
-	return flight._js._fn.Particleemitter.isParticleEmitter3d(node);
 #else
 	#error "flight.Particleemitter: no backend for this target."
 #end
@@ -248,8 +220,6 @@ extern inline function removeParticleEmitter2dParticle(target:flight.FlightNode,
 	flight._hl._fn.Particleemitter.removeParticleEmitter2dParticle(target, index);
 #elseif cpp
 	flight._cpp._fn.Particleemitter.removeParticleEmitter2dParticle(target, index);
-#elseif (js && flight_esm)
-	flight._js._fn.Particleemitter.removeParticleEmitter2dParticle(target, index);
 #else
 	#error "flight.Particleemitter: no backend for this target."
 #end
@@ -265,8 +235,6 @@ extern inline function reserveParticleEmitter2d(target:flight.FlightNode, capaci
 	flight._hl._fn.Particleemitter.reserveParticleEmitter2d(target, capacity);
 #elseif cpp
 	flight._cpp._fn.Particleemitter.reserveParticleEmitter2d(target, capacity);
-#elseif (js && flight_esm)
-	flight._js._fn.Particleemitter.reserveParticleEmitter2d(target, capacity);
 #else
 	#error "flight.Particleemitter: no backend for this target."
 #end
@@ -282,8 +250,6 @@ extern inline function setParticleEmitter2dLocalBoundsRectangle(target:flight.Fl
 	flight._hl._fn.Particleemitter.setParticleEmitter2dLocalBoundsRectangle(target, rect);
 #elseif cpp
 	flight._cpp._fn.Particleemitter.setParticleEmitter2dLocalBoundsRectangle(target, rect);
-#elseif (js && flight_esm)
-	flight._js._fn.Particleemitter.setParticleEmitter2dLocalBoundsRectangle(target, rect);
 #else
 	#error "flight.Particleemitter: no backend for this target."
 #end
@@ -299,8 +265,6 @@ extern inline function setParticleEmitter2dParticle(target:flight.FlightNode, in
 	flight._hl._fn.Particleemitter.setParticleEmitter2dParticle(target, index, id, x, y, rotation, scale);
 #elseif cpp
 	flight._cpp._fn.Particleemitter.setParticleEmitter2dParticle(target, index, id, x, y, rotation, scale);
-#elseif (js && flight_esm)
-	flight._js._fn.Particleemitter.setParticleEmitter2dParticle(target, index, id, x, y, rotation, scale);
 #else
 	#error "flight.Particleemitter: no backend for this target."
 #end
@@ -316,8 +280,6 @@ extern inline function setParticleEmitter2dParticleAlpha(target:flight.FlightNod
 	flight._hl._fn.Particleemitter.setParticleEmitter2dParticleAlpha(target, index, alpha);
 #elseif cpp
 	flight._cpp._fn.Particleemitter.setParticleEmitter2dParticleAlpha(target, index, alpha);
-#elseif (js && flight_esm)
-	flight._js._fn.Particleemitter.setParticleEmitter2dParticleAlpha(target, index, alpha);
 #else
 	#error "flight.Particleemitter: no backend for this target."
 #end
@@ -333,8 +295,6 @@ extern inline function setParticleEmitter2dParticleColor(target:flight.FlightNod
 	flight._hl._fn.Particleemitter.setParticleEmitter2dParticleColor(target, index, r, g, b);
 #elseif cpp
 	flight._cpp._fn.Particleemitter.setParticleEmitter2dParticleColor(target, index, r, g, b);
-#elseif (js && flight_esm)
-	flight._js._fn.Particleemitter.setParticleEmitter2dParticleColor(target, index, r, g, b);
 #else
 	#error "flight.Particleemitter: no backend for this target."
 #end
@@ -350,8 +310,6 @@ extern inline function setParticleEmitter2dParticleVelocity(target:flight.Flight
 	flight._hl._fn.Particleemitter.setParticleEmitter2dParticleVelocity(target, index, vx, vy);
 #elseif cpp
 	flight._cpp._fn.Particleemitter.setParticleEmitter2dParticleVelocity(target, index, vx, vy);
-#elseif (js && flight_esm)
-	flight._js._fn.Particleemitter.setParticleEmitter2dParticleVelocity(target, index, vx, vy);
 #else
 	#error "flight.Particleemitter: no backend for this target."
 #end
@@ -367,8 +325,6 @@ extern inline function appendParticleEmitter3dParticle(target:flight.FlightNode,
 	return flight._hl._fn.Particleemitter.appendParticleEmitter3dParticle(target, id, x, y, z, rotation, scale);
 #elseif cpp
 	return flight._cpp._fn.Particleemitter.appendParticleEmitter3dParticle(target, id, x, y, z, rotation, scale);
-#elseif (js && flight_esm)
-	return flight._js._fn.Particleemitter.appendParticleEmitter3dParticle(target, id, x, y, z, rotation, scale);
 #else
 	#error "flight.Particleemitter: no backend for this target."
 #end
@@ -384,8 +340,6 @@ extern inline function clearParticleEmitter3d(target:flight.FlightNode):Void {
 	flight._hl._fn.Particleemitter.clearParticleEmitter3d(target);
 #elseif cpp
 	flight._cpp._fn.Particleemitter.clearParticleEmitter3d(target);
-#elseif (js && flight_esm)
-	flight._js._fn.Particleemitter.clearParticleEmitter3d(target);
 #else
 	#error "flight.Particleemitter: no backend for this target."
 #end
@@ -401,8 +355,6 @@ extern inline function compactParticleEmitter3d(target:flight.FlightNode):Void {
 	flight._hl._fn.Particleemitter.compactParticleEmitter3d(target);
 #elseif cpp
 	flight._cpp._fn.Particleemitter.compactParticleEmitter3d(target);
-#elseif (js && flight_esm)
-	flight._js._fn.Particleemitter.compactParticleEmitter3d(target);
 #else
 	#error "flight.Particleemitter: no backend for this target."
 #end
@@ -418,8 +370,6 @@ extern inline function computeParticleEmitter3dLocalBoundsAabb(out:Aabb, source:
 	flight._hl._fn.Particleemitter.computeParticleEmitter3dLocalBoundsAabb(out, source);
 #elseif cpp
 	flight._cpp._fn.Particleemitter.computeParticleEmitter3dLocalBoundsAabb(out, source);
-#elseif (js && flight_esm)
-	flight._js._fn.Particleemitter.computeParticleEmitter3dLocalBoundsAabb(out, source);
 #else
 	#error "flight.Particleemitter: no backend for this target."
 #end
@@ -435,8 +385,6 @@ extern inline function emitParticleBurst3d(emitter:flight.FlightNode, state:Part
 	return flight._hl._fn.Particleemitter.emitParticleBurst3d(emitter, state, config, count, x, y, z, tint);
 #elseif cpp
 	return flight._cpp._fn.Particleemitter.emitParticleBurst3d(emitter, state, config, count, x, y, z, tint);
-#elseif (js && flight_esm)
-	return flight._js._fn.Particleemitter.emitParticleBurst3d(emitter, state, config, count, x, y, z, tint);
 #else
 	#error "flight.Particleemitter: no backend for this target."
 #end
@@ -452,8 +400,6 @@ extern inline function getParticleEmitter3dCapacity(source:flight.FlightNode):In
 	return flight._hl._fn.Particleemitter.getParticleEmitter3dCapacity(source);
 #elseif cpp
 	return flight._cpp._fn.Particleemitter.getParticleEmitter3dCapacity(source);
-#elseif (js && flight_esm)
-	return flight._js._fn.Particleemitter.getParticleEmitter3dCapacity(source);
 #else
 	#error "flight.Particleemitter: no backend for this target."
 #end
@@ -469,8 +415,6 @@ extern inline function getParticleEmitter3dParticleAlpha(source:flight.FlightNod
 	return flight._hl._fn.Particleemitter.getParticleEmitter3dParticleAlpha(source, index);
 #elseif cpp
 	return flight._cpp._fn.Particleemitter.getParticleEmitter3dParticleAlpha(source, index);
-#elseif (js && flight_esm)
-	return flight._js._fn.Particleemitter.getParticleEmitter3dParticleAlpha(source, index);
 #else
 	#error "flight.Particleemitter: no backend for this target."
 #end
@@ -486,8 +430,6 @@ extern inline function getParticleEmitter3dParticleId(source:flight.FlightNode, 
 	return flight._hl._fn.Particleemitter.getParticleEmitter3dParticleId(source, index);
 #elseif cpp
 	return flight._cpp._fn.Particleemitter.getParticleEmitter3dParticleId(source, index);
-#elseif (js && flight_esm)
-	return flight._js._fn.Particleemitter.getParticleEmitter3dParticleId(source, index);
 #else
 	#error "flight.Particleemitter: no backend for this target."
 #end
@@ -503,8 +445,6 @@ extern inline function getParticleEmitter3dParticleVelocity(out:Dynamic, source:
 	return flight._hl._fn.Particleemitter.getParticleEmitter3dParticleVelocity(out, source, index);
 #elseif cpp
 	return flight._cpp._fn.Particleemitter.getParticleEmitter3dParticleVelocity(out, source, index);
-#elseif (js && flight_esm)
-	return flight._js._fn.Particleemitter.getParticleEmitter3dParticleVelocity(out, source, index);
 #else
 	#error "flight.Particleemitter: no backend for this target."
 #end
@@ -520,8 +460,6 @@ extern inline function removeParticleEmitter3dParticle(target:flight.FlightNode,
 	flight._hl._fn.Particleemitter.removeParticleEmitter3dParticle(target, index);
 #elseif cpp
 	flight._cpp._fn.Particleemitter.removeParticleEmitter3dParticle(target, index);
-#elseif (js && flight_esm)
-	flight._js._fn.Particleemitter.removeParticleEmitter3dParticle(target, index);
 #else
 	#error "flight.Particleemitter: no backend for this target."
 #end
@@ -537,8 +475,6 @@ extern inline function reserveParticleEmitter3d(target:flight.FlightNode, capaci
 	flight._hl._fn.Particleemitter.reserveParticleEmitter3d(target, capacity);
 #elseif cpp
 	flight._cpp._fn.Particleemitter.reserveParticleEmitter3d(target, capacity);
-#elseif (js && flight_esm)
-	flight._js._fn.Particleemitter.reserveParticleEmitter3d(target, capacity);
 #else
 	#error "flight.Particleemitter: no backend for this target."
 #end
@@ -554,8 +490,6 @@ extern inline function setParticleEmitter3dParticle(target:flight.FlightNode, in
 	flight._hl._fn.Particleemitter.setParticleEmitter3dParticle(target, index, id, x, y, z, rotation, scale);
 #elseif cpp
 	flight._cpp._fn.Particleemitter.setParticleEmitter3dParticle(target, index, id, x, y, z, rotation, scale);
-#elseif (js && flight_esm)
-	flight._js._fn.Particleemitter.setParticleEmitter3dParticle(target, index, id, x, y, z, rotation, scale);
 #else
 	#error "flight.Particleemitter: no backend for this target."
 #end
@@ -571,8 +505,6 @@ extern inline function setParticleEmitter3dParticleAlpha(target:flight.FlightNod
 	flight._hl._fn.Particleemitter.setParticleEmitter3dParticleAlpha(target, index, alpha);
 #elseif cpp
 	flight._cpp._fn.Particleemitter.setParticleEmitter3dParticleAlpha(target, index, alpha);
-#elseif (js && flight_esm)
-	flight._js._fn.Particleemitter.setParticleEmitter3dParticleAlpha(target, index, alpha);
 #else
 	#error "flight.Particleemitter: no backend for this target."
 #end
@@ -588,8 +520,6 @@ extern inline function setParticleEmitter3dParticleColor(target:flight.FlightNod
 	flight._hl._fn.Particleemitter.setParticleEmitter3dParticleColor(target, index, r, g, b);
 #elseif cpp
 	flight._cpp._fn.Particleemitter.setParticleEmitter3dParticleColor(target, index, r, g, b);
-#elseif (js && flight_esm)
-	flight._js._fn.Particleemitter.setParticleEmitter3dParticleColor(target, index, r, g, b);
 #else
 	#error "flight.Particleemitter: no backend for this target."
 #end
@@ -605,8 +535,6 @@ extern inline function setParticleEmitter3dParticleVelocity(target:flight.Flight
 	flight._hl._fn.Particleemitter.setParticleEmitter3dParticleVelocity(target, index, vx, vy, vz);
 #elseif cpp
 	flight._cpp._fn.Particleemitter.setParticleEmitter3dParticleVelocity(target, index, vx, vy, vz);
-#elseif (js && flight_esm)
-	flight._js._fn.Particleemitter.setParticleEmitter3dParticleVelocity(target, index, vx, vy, vz);
 #else
 	#error "flight.Particleemitter: no backend for this target."
 #end
@@ -622,8 +550,6 @@ extern inline function sortParticleEmitter3dIndicesByViewDepth(outIndices:Dynami
 	return flight._hl._fn.Particleemitter.sortParticleEmitter3dIndicesByViewDepth(outIndices, outIndicesLen, outViewDepths, outViewDepthsLen, source, positionToView);
 #elseif cpp
 	return flight._cpp._fn.Particleemitter.sortParticleEmitter3dIndicesByViewDepth(outIndices, outIndicesLen, outViewDepths, outViewDepthsLen, source, positionToView);
-#elseif (js && flight_esm)
-	return flight._js._fn.Particleemitter.sortParticleEmitter3dIndicesByViewDepth(outIndices, outIndicesLen, outViewDepths, outViewDepthsLen, source, positionToView);
 #else
 	#error "flight.Particleemitter: no backend for this target."
 #end
@@ -639,8 +565,6 @@ extern inline function prewarmParticleEmitter2d(emitter:flight.FlightNode, state
 	flight._hl._fn.Particleemitter.prewarmParticleEmitter2d(emitter, state, config, duration, stepDeltaTime, callbacks);
 #elseif cpp
 	flight._cpp._fn.Particleemitter.prewarmParticleEmitter2d(emitter, state, config, duration, stepDeltaTime, callbacks);
-#elseif (js && flight_esm)
-	flight._js._fn.Particleemitter.prewarmParticleEmitter2d(emitter, state, config, duration, stepDeltaTime, callbacks);
 #else
 	#error "flight.Particleemitter: no backend for this target."
 #end
@@ -656,8 +580,6 @@ extern inline function prewarmParticleEmitter3d(emitter:flight.FlightNode, state
 	flight._hl._fn.Particleemitter.prewarmParticleEmitter3d(emitter, state, config, duration, stepDeltaTime, callbacks);
 #elseif cpp
 	flight._cpp._fn.Particleemitter.prewarmParticleEmitter3d(emitter, state, config, duration, stepDeltaTime, callbacks);
-#elseif (js && flight_esm)
-	flight._js._fn.Particleemitter.prewarmParticleEmitter3d(emitter, state, config, duration, stepDeltaTime, callbacks);
 #else
 	#error "flight.Particleemitter: no backend for this target."
 #end
@@ -673,8 +595,6 @@ extern inline function stepParticleEmitter2d(emitter:flight.FlightNode, state:Pa
 	flight._hl._fn.Particleemitter.stepParticleEmitter2d(emitter, state, config, deltaTime, forces, forcesLen, colliders, collidersLen, callbacks);
 #elseif cpp
 	flight._cpp._fn.Particleemitter.stepParticleEmitter2d(emitter, state, config, deltaTime, forces, forcesLen, colliders, collidersLen, callbacks);
-#elseif (js && flight_esm)
-	flight._js._fn.Particleemitter.stepParticleEmitter2d(emitter, state, config, deltaTime, forces, forcesLen, colliders, collidersLen, callbacks);
 #else
 	#error "flight.Particleemitter: no backend for this target."
 #end
@@ -690,8 +610,6 @@ extern inline function stepParticleEmitter3d(emitter:flight.FlightNode, state:Pa
 	flight._hl._fn.Particleemitter.stepParticleEmitter3d(emitter, state, config, deltaTime, forces, forcesLen, colliders, collidersLen, callbacks);
 #elseif cpp
 	flight._cpp._fn.Particleemitter.stepParticleEmitter3d(emitter, state, config, deltaTime, forces, forcesLen, colliders, collidersLen, callbacks);
-#elseif (js && flight_esm)
-	flight._js._fn.Particleemitter.stepParticleEmitter3d(emitter, state, config, deltaTime, forces, forcesLen, colliders, collidersLen, callbacks);
 #else
 	#error "flight.Particleemitter: no backend for this target."
 #end
@@ -707,8 +625,6 @@ extern inline function isParticleEmitter2dComplete(emitter:flight.FlightNode, st
 	return flight._hl._fn.Particleemitter.isParticleEmitter2dComplete(emitter, state, config);
 #elseif cpp
 	return flight._cpp._fn.Particleemitter.isParticleEmitter2dComplete(emitter, state, config);
-#elseif (js && flight_esm)
-	return flight._js._fn.Particleemitter.isParticleEmitter2dComplete(emitter, state, config);
 #else
 	#error "flight.Particleemitter: no backend for this target."
 #end
@@ -724,8 +640,6 @@ extern inline function updateParticleEmitter2d(emitter:flight.FlightNode, state:
 	flight._hl._fn.Particleemitter.updateParticleEmitter2d(emitter, state, config, deltaTime, callbacks);
 #elseif cpp
 	flight._cpp._fn.Particleemitter.updateParticleEmitter2d(emitter, state, config, deltaTime, callbacks);
-#elseif (js && flight_esm)
-	flight._js._fn.Particleemitter.updateParticleEmitter2d(emitter, state, config, deltaTime, callbacks);
 #else
 	#error "flight.Particleemitter: no backend for this target."
 #end
@@ -741,8 +655,6 @@ extern inline function isParticleEmitter3dComplete(emitter:flight.FlightNode, st
 	return flight._hl._fn.Particleemitter.isParticleEmitter3dComplete(emitter, state, config);
 #elseif cpp
 	return flight._cpp._fn.Particleemitter.isParticleEmitter3dComplete(emitter, state, config);
-#elseif (js && flight_esm)
-	return flight._js._fn.Particleemitter.isParticleEmitter3dComplete(emitter, state, config);
 #else
 	#error "flight.Particleemitter: no backend for this target."
 #end
@@ -758,8 +670,6 @@ extern inline function updateParticleEmitter3d(emitter:flight.FlightNode, state:
 	flight._hl._fn.Particleemitter.updateParticleEmitter3d(emitter, state, config, deltaTime, callbacks);
 #elseif cpp
 	flight._cpp._fn.Particleemitter.updateParticleEmitter3d(emitter, state, config, deltaTime, callbacks);
-#elseif (js && flight_esm)
-	flight._js._fn.Particleemitter.updateParticleEmitter3d(emitter, state, config, deltaTime, callbacks);
 #else
 	#error "flight.Particleemitter: no backend for this target."
 #end

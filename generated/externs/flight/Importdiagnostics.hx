@@ -9,14 +9,13 @@ extern inline function collectImportDiagnostics(out:Dynamic, run:Dynamic):Void {
 extern inline function formatImportDiagnostic(diagnostic:ImportDiagnostic):String {
 	return flight._js._fn.Importdiagnostics.formatImportDiagnostic(diagnostic);
 }
-#else
-extern inline function formatImportDiagnostic(diagnostic:ImportDiagnostic):String {
+#end
+#if (hl || cpp)
+extern inline function importDiagnosticSeverity(label:String):Int {
 #if hl
-	return cast flight._hl._fn.Importdiagnostics.formatImportDiagnostic(diagnostic);
+	return flight._hl._fn.Importdiagnostics.importDiagnosticSeverity(cast label);
 #elseif cpp
-	return cast flight._cpp._fn.Importdiagnostics.formatImportDiagnostic(diagnostic);
-#elseif (js && flight_esm)
-	return cast flight._js._fn.Importdiagnostics.formatImportDiagnostic(diagnostic);
+	return flight._cpp._fn.Importdiagnostics.importDiagnosticSeverity(cast label);
 #else
 	#error "flight.Importdiagnostics: no backend for this target."
 #end

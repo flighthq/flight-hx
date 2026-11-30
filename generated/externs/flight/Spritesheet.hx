@@ -32,8 +32,6 @@ extern inline function createSpritesheet():Spritesheet {
 	return flight._hl._fn.Spritesheet.createSpritesheet();
 #elseif cpp
 	return flight._cpp._fn.Spritesheet.createSpritesheet();
-#elseif (js && flight_esm)
-	return flight._js._fn.Spritesheet.createSpritesheet();
 #else
 	#error "flight.Spritesheet: no backend for this target."
 #end
@@ -49,8 +47,6 @@ extern inline function cloneSpritesheet(spritesheet:Spritesheet):Spritesheet {
 	return flight._hl._fn.Spritesheet.cloneSpritesheet(spritesheet);
 #elseif cpp
 	return flight._cpp._fn.Spritesheet.cloneSpritesheet(spritesheet);
-#elseif (js && flight_esm)
-	return flight._js._fn.Spritesheet.cloneSpritesheet(spritesheet);
 #else
 	#error "flight.Spritesheet: no backend for this target."
 #end
@@ -66,8 +62,6 @@ extern inline function getSpritesheetAnimation(spritesheet:Spritesheet, label:St
 	return flight._hl._fn.Spritesheet.getSpritesheetAnimation(spritesheet, cast label);
 #elseif cpp
 	return flight._cpp._fn.Spritesheet.getSpritesheetAnimation(spritesheet, cast label);
-#elseif (js && flight_esm)
-	return flight._js._fn.Spritesheet.getSpritesheetAnimation(spritesheet, label);
 #else
 	#error "flight.Spritesheet: no backend for this target."
 #end
@@ -83,8 +77,6 @@ extern inline function createSpritesheetAnimation():Dynamic {
 	return flight._hl._fn.Spritesheet.createSpritesheetAnimation();
 #elseif cpp
 	return flight._cpp._fn.Spritesheet.createSpritesheetAnimation();
-#elseif (js && flight_esm)
-	return flight._js._fn.Spritesheet.createSpritesheetAnimation();
 #else
 	#error "flight.Spritesheet: no backend for this target."
 #end
@@ -100,8 +92,6 @@ extern inline function createSpritesheetAnimationFromFrameNames(spritesheet:Spri
 	return flight._hl._fn.Spritesheet.createSpritesheetAnimationFromFrameNames(spritesheet, pattern, options);
 #elseif cpp
 	return flight._cpp._fn.Spritesheet.createSpritesheetAnimationFromFrameNames(spritesheet, pattern, options);
-#elseif (js && flight_esm)
-	return flight._js._fn.Spritesheet.createSpritesheetAnimationFromFrameNames(spritesheet, pattern, options);
 #else
 	#error "flight.Spritesheet: no backend for this target."
 #end
@@ -117,8 +107,6 @@ extern inline function createSpritesheetAnimationData():SpritesheetAnimationData
 	return flight._hl._fn.Spritesheet.createSpritesheetAnimationData();
 #elseif cpp
 	return flight._cpp._fn.Spritesheet.createSpritesheetAnimationData();
-#elseif (js && flight_esm)
-	return flight._js._fn.Spritesheet.createSpritesheetAnimationData();
 #else
 	#error "flight.Spritesheet: no backend for this target."
 #end
@@ -134,8 +122,6 @@ extern inline function createSpritesheetData():SpritesheetData {
 	return flight._hl._fn.Spritesheet.createSpritesheetData();
 #elseif cpp
 	return flight._cpp._fn.Spritesheet.createSpritesheetData();
-#elseif (js && flight_esm)
-	return flight._js._fn.Spritesheet.createSpritesheetData();
 #else
 	#error "flight.Spritesheet: no backend for this target."
 #end
@@ -151,8 +137,66 @@ extern inline function createSpritesheetFrameData():SpritesheetFrameData {
 	return flight._hl._fn.Spritesheet.createSpritesheetFrameData();
 #elseif cpp
 	return flight._cpp._fn.Spritesheet.createSpritesheetFrameData();
-#elseif (js && flight_esm)
-	return flight._js._fn.Spritesheet.createSpritesheetFrameData();
+#else
+	#error "flight.Spritesheet: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
+extern inline function getSpritesheetDataImageFile(data:SpritesheetData):String {
+	return flight._js._fn.Spritesheet.getSpritesheetDataImageFile(data);
+}
+#else
+extern inline function getSpritesheetDataImageFile(data:SpritesheetData):String {
+#if hl
+	return cast flight._hl._fn.Spritesheet.getSpritesheetDataImageFile(data);
+#elseif cpp
+	return cast flight._cpp._fn.Spritesheet.getSpritesheetDataImageFile(data);
+#else
+	#error "flight.Spritesheet: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
+extern inline function getSpritesheetDataImageHeight(data:SpritesheetData):Float {
+	return flight._js._fn.Spritesheet.getSpritesheetDataImageHeight(data);
+}
+#else
+extern inline function getSpritesheetDataImageHeight(data:SpritesheetData):Float {
+#if hl
+	return flight._hl._fn.Spritesheet.getSpritesheetDataImageHeight(data);
+#elseif cpp
+	return flight._cpp._fn.Spritesheet.getSpritesheetDataImageHeight(data);
+#else
+	#error "flight.Spritesheet: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
+extern inline function getSpritesheetDataImageWidth(data:SpritesheetData):Float {
+	return flight._js._fn.Spritesheet.getSpritesheetDataImageWidth(data);
+}
+#else
+extern inline function getSpritesheetDataImageWidth(data:SpritesheetData):Float {
+#if hl
+	return flight._hl._fn.Spritesheet.getSpritesheetDataImageWidth(data);
+#elseif cpp
+	return flight._cpp._fn.Spritesheet.getSpritesheetDataImageWidth(data);
+#else
+	#error "flight.Spritesheet: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
+extern inline function getSpritesheetDataScale(data:SpritesheetData):Float {
+	return flight._js._fn.Spritesheet.getSpritesheetDataScale(data);
+}
+#else
+extern inline function getSpritesheetDataScale(data:SpritesheetData):Float {
+#if hl
+	return flight._hl._fn.Spritesheet.getSpritesheetDataScale(data);
+#elseif cpp
+	return flight._cpp._fn.Spritesheet.getSpritesheetDataScale(data);
 #else
 	#error "flight.Spritesheet: no backend for this target."
 #end
@@ -168,8 +212,6 @@ extern inline function createSpritesheetFrame():Dynamic {
 	return flight._hl._fn.Spritesheet.createSpritesheetFrame();
 #elseif cpp
 	return flight._cpp._fn.Spritesheet.createSpritesheetFrame();
-#elseif (js && flight_esm)
-	return flight._js._fn.Spritesheet.createSpritesheetFrame();
 #else
 	#error "flight.Spritesheet: no backend for this target."
 #end
@@ -185,8 +227,6 @@ extern inline function createSpritesheetFromData(data:SpritesheetData, atlas:Dyn
 	return flight._hl._fn.Spritesheet.createSpritesheetFromData(data, atlas);
 #elseif cpp
 	return flight._cpp._fn.Spritesheet.createSpritesheetFromData(data, atlas);
-#elseif (js && flight_esm)
-	return flight._js._fn.Spritesheet.createSpritesheetFromData(data, atlas);
 #else
 	#error "flight.Spritesheet: no backend for this target."
 #end
@@ -202,8 +242,6 @@ extern inline function createSpritesheetFromGrid(options:GridSliceOptions):Sprit
 	return flight._hl._fn.Spritesheet.createSpritesheetFromGrid(options);
 #elseif cpp
 	return flight._cpp._fn.Spritesheet.createSpritesheetFromGrid(options);
-#elseif (js && flight_esm)
-	return flight._js._fn.Spritesheet.createSpritesheetFromGrid(options);
 #else
 	#error "flight.Spritesheet: no backend for this target."
 #end
@@ -219,8 +257,6 @@ extern inline function createSpritesheetPlayer():Dynamic {
 	return flight._hl._fn.Spritesheet.createSpritesheetPlayer();
 #elseif cpp
 	return flight._cpp._fn.Spritesheet.createSpritesheetPlayer();
-#elseif (js && flight_esm)
-	return flight._js._fn.Spritesheet.createSpritesheetPlayer();
 #else
 	#error "flight.Spritesheet: no backend for this target."
 #end
@@ -236,8 +272,6 @@ extern inline function acquireSpritesheetPlayer(pool:SpritesheetPlayerPool):Dyna
 	return flight._hl._fn.Spritesheet.acquireSpritesheetPlayer(pool);
 #elseif cpp
 	return flight._cpp._fn.Spritesheet.acquireSpritesheetPlayer(pool);
-#elseif (js && flight_esm)
-	return flight._js._fn.Spritesheet.acquireSpritesheetPlayer(pool);
 #else
 	#error "flight.Spritesheet: no backend for this target."
 #end
@@ -253,8 +287,6 @@ extern inline function cloneSpritesheetPlayer(player:SpritesheetPlayer):Dynamic 
 	return flight._hl._fn.Spritesheet.cloneSpritesheetPlayer(player);
 #elseif cpp
 	return flight._cpp._fn.Spritesheet.cloneSpritesheetPlayer(player);
-#elseif (js && flight_esm)
-	return flight._js._fn.Spritesheet.cloneSpritesheetPlayer(player);
 #else
 	#error "flight.Spritesheet: no backend for this target."
 #end
@@ -270,8 +302,6 @@ extern inline function disposeSpritesheetPlayer(player:SpritesheetPlayer):Void {
 	flight._hl._fn.Spritesheet.disposeSpritesheetPlayer(player);
 #elseif cpp
 	flight._cpp._fn.Spritesheet.disposeSpritesheetPlayer(player);
-#elseif (js && flight_esm)
-	flight._js._fn.Spritesheet.disposeSpritesheetPlayer(player);
 #else
 	#error "flight.Spritesheet: no backend for this target."
 #end
@@ -287,8 +317,6 @@ extern inline function getSpritesheetPlayerFrame(player:SpritesheetPlayer, sprit
 	return flight._hl._fn.Spritesheet.getSpritesheetPlayerFrame(player, spritesheet);
 #elseif cpp
 	return flight._cpp._fn.Spritesheet.getSpritesheetPlayerFrame(player, spritesheet);
-#elseif (js && flight_esm)
-	return flight._js._fn.Spritesheet.getSpritesheetPlayerFrame(player, spritesheet);
 #else
 	#error "flight.Spritesheet: no backend for this target."
 #end
@@ -304,8 +332,6 @@ extern inline function getSpritesheetPlayerFrameAt(player:SpritesheetPlayer, spr
 	return flight._hl._fn.Spritesheet.getSpritesheetPlayerFrameAt(player, spritesheet, frameOffset);
 #elseif cpp
 	return flight._cpp._fn.Spritesheet.getSpritesheetPlayerFrameAt(player, spritesheet, frameOffset);
-#elseif (js && flight_esm)
-	return flight._js._fn.Spritesheet.getSpritesheetPlayerFrameAt(player, spritesheet, frameOffset);
 #else
 	#error "flight.Spritesheet: no backend for this target."
 #end
@@ -321,8 +347,6 @@ extern inline function pauseSpritesheetPlayer(player:SpritesheetPlayer):Void {
 	flight._hl._fn.Spritesheet.pauseSpritesheetPlayer(player);
 #elseif cpp
 	flight._cpp._fn.Spritesheet.pauseSpritesheetPlayer(player);
-#elseif (js && flight_esm)
-	flight._js._fn.Spritesheet.pauseSpritesheetPlayer(player);
 #else
 	#error "flight.Spritesheet: no backend for this target."
 #end
@@ -338,8 +362,6 @@ extern inline function playSpritesheetAnimation(player:SpritesheetPlayer, animat
 	flight._hl._fn.Spritesheet.playSpritesheetAnimation(player, animation, restart);
 #elseif cpp
 	flight._cpp._fn.Spritesheet.playSpritesheetAnimation(player, animation, restart);
-#elseif (js && flight_esm)
-	flight._js._fn.Spritesheet.playSpritesheetAnimation(player, animation, restart);
 #else
 	#error "flight.Spritesheet: no backend for this target."
 #end
@@ -355,8 +377,6 @@ extern inline function queueSpritesheetAnimation(player:SpritesheetPlayer, anima
 	flight._hl._fn.Spritesheet.queueSpritesheetAnimation(player, animation);
 #elseif cpp
 	flight._cpp._fn.Spritesheet.queueSpritesheetAnimation(player, animation);
-#elseif (js && flight_esm)
-	flight._js._fn.Spritesheet.queueSpritesheetAnimation(player, animation);
 #else
 	#error "flight.Spritesheet: no backend for this target."
 #end
@@ -372,8 +392,6 @@ extern inline function releaseSpritesheetPlayer(pool:SpritesheetPlayerPool, play
 	flight._hl._fn.Spritesheet.releaseSpritesheetPlayer(pool, player);
 #elseif cpp
 	flight._cpp._fn.Spritesheet.releaseSpritesheetPlayer(pool, player);
-#elseif (js && flight_esm)
-	flight._js._fn.Spritesheet.releaseSpritesheetPlayer(pool, player);
 #else
 	#error "flight.Spritesheet: no backend for this target."
 #end
@@ -389,8 +407,6 @@ extern inline function resumeSpritesheetPlayer(player:SpritesheetPlayer):Void {
 	flight._hl._fn.Spritesheet.resumeSpritesheetPlayer(player);
 #elseif cpp
 	flight._cpp._fn.Spritesheet.resumeSpritesheetPlayer(player);
-#elseif (js && flight_esm)
-	flight._js._fn.Spritesheet.resumeSpritesheetPlayer(player);
 #else
 	#error "flight.Spritesheet: no backend for this target."
 #end
@@ -406,8 +422,6 @@ extern inline function seekSpritesheetPlayerToFrame(player:SpritesheetPlayer, fr
 	flight._hl._fn.Spritesheet.seekSpritesheetPlayerToFrame(player, frameIndex);
 #elseif cpp
 	flight._cpp._fn.Spritesheet.seekSpritesheetPlayerToFrame(player, frameIndex);
-#elseif (js && flight_esm)
-	flight._js._fn.Spritesheet.seekSpritesheetPlayerToFrame(player, frameIndex);
 #else
 	#error "flight.Spritesheet: no backend for this target."
 #end
@@ -423,8 +437,6 @@ extern inline function seekSpritesheetPlayerToTime(player:SpritesheetPlayer, tim
 	flight._hl._fn.Spritesheet.seekSpritesheetPlayerToTime(player, time);
 #elseif cpp
 	flight._cpp._fn.Spritesheet.seekSpritesheetPlayerToTime(player, time);
-#elseif (js && flight_esm)
-	flight._js._fn.Spritesheet.seekSpritesheetPlayerToTime(player, time);
 #else
 	#error "flight.Spritesheet: no backend for this target."
 #end
@@ -440,8 +452,6 @@ extern inline function stopSpritesheetPlayer(player:SpritesheetPlayer):Void {
 	flight._hl._fn.Spritesheet.stopSpritesheetPlayer(player);
 #elseif cpp
 	flight._cpp._fn.Spritesheet.stopSpritesheetPlayer(player);
-#elseif (js && flight_esm)
-	flight._js._fn.Spritesheet.stopSpritesheetPlayer(player);
 #else
 	#error "flight.Spritesheet: no backend for this target."
 #end
@@ -457,8 +467,6 @@ extern inline function updateSpritesheetPlayer(player:SpritesheetPlayer, deltaTi
 	return flight._hl._fn.Spritesheet.updateSpritesheetPlayer(player, deltaTime);
 #elseif cpp
 	return flight._cpp._fn.Spritesheet.updateSpritesheetPlayer(player, deltaTime);
-#elseif (js && flight_esm)
-	return flight._js._fn.Spritesheet.updateSpritesheetPlayer(player, deltaTime);
 #else
 	#error "flight.Spritesheet: no backend for this target."
 #end
@@ -474,8 +482,6 @@ extern inline function validateSpritesheet(out:Dynamic, spritesheet:Spritesheet)
 	return flight._hl._fn.Spritesheet.validateSpritesheet(out, spritesheet);
 #elseif cpp
 	return flight._cpp._fn.Spritesheet.validateSpritesheet(out, spritesheet);
-#elseif (js && flight_esm)
-	return flight._js._fn.Spritesheet.validateSpritesheet(out, spritesheet);
 #else
 	#error "flight.Spritesheet: no backend for this target."
 #end
@@ -491,8 +497,6 @@ extern inline function validateSpritesheetData(out:Dynamic, data:SpritesheetData
 	return flight._hl._fn.Spritesheet.validateSpritesheetData(out, data);
 #elseif cpp
 	return flight._cpp._fn.Spritesheet.validateSpritesheetData(out, data);
-#elseif (js && flight_esm)
-	return flight._js._fn.Spritesheet.validateSpritesheetData(out, data);
 #else
 	#error "flight.Spritesheet: no backend for this target."
 #end
@@ -508,8 +512,6 @@ extern inline function freeSpritesheet(ptr:Spritesheet):Void {
 	flight._hl._fn.Spritesheet.freeSpritesheet(ptr);
 #elseif cpp
 	flight._cpp._fn.Spritesheet.freeSpritesheet(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Spritesheet.freeSpritesheet(ptr);
 #else
 	#error "flight.Spritesheet: no backend for this target."
 #end
@@ -525,8 +527,6 @@ extern inline function freeSpritesheetAnimationRef(ptr:SpritesheetAnimation):Voi
 	flight._hl._fn.Spritesheet.freeSpritesheetAnimationRef(ptr);
 #elseif cpp
 	flight._cpp._fn.Spritesheet.freeSpritesheetAnimationRef(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Spritesheet.freeSpritesheetAnimationRef(ptr);
 #else
 	#error "flight.Spritesheet: no backend for this target."
 #end
@@ -542,8 +542,6 @@ extern inline function freeSpritesheetAnimationData(ptr:SpritesheetAnimationData
 	flight._hl._fn.Spritesheet.freeSpritesheetAnimationData(ptr);
 #elseif cpp
 	flight._cpp._fn.Spritesheet.freeSpritesheetAnimationData(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Spritesheet.freeSpritesheetAnimationData(ptr);
 #else
 	#error "flight.Spritesheet: no backend for this target."
 #end
@@ -559,8 +557,6 @@ extern inline function freeSpritesheetData(ptr:SpritesheetData):Void {
 	flight._hl._fn.Spritesheet.freeSpritesheetData(ptr);
 #elseif cpp
 	flight._cpp._fn.Spritesheet.freeSpritesheetData(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Spritesheet.freeSpritesheetData(ptr);
 #else
 	#error "flight.Spritesheet: no backend for this target."
 #end
@@ -576,8 +572,6 @@ extern inline function freeSpritesheetFrameData(ptr:SpritesheetFrameData):Void {
 	flight._hl._fn.Spritesheet.freeSpritesheetFrameData(ptr);
 #elseif cpp
 	flight._cpp._fn.Spritesheet.freeSpritesheetFrameData(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Spritesheet.freeSpritesheetFrameData(ptr);
 #else
 	#error "flight.Spritesheet: no backend for this target."
 #end
@@ -593,8 +587,6 @@ extern inline function freeSpritesheetFrameRef(ptr:SpritesheetFrame):Void {
 	flight._hl._fn.Spritesheet.freeSpritesheetFrameRef(ptr);
 #elseif cpp
 	flight._cpp._fn.Spritesheet.freeSpritesheetFrameRef(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Spritesheet.freeSpritesheetFrameRef(ptr);
 #else
 	#error "flight.Spritesheet: no backend for this target."
 #end
@@ -610,8 +602,6 @@ extern inline function freeSpritesheetPlayerRef(ptr:SpritesheetPlayer):Void {
 	flight._hl._fn.Spritesheet.freeSpritesheetPlayerRef(ptr);
 #elseif cpp
 	flight._cpp._fn.Spritesheet.freeSpritesheetPlayerRef(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Spritesheet.freeSpritesheetPlayerRef(ptr);
 #else
 	#error "flight.Spritesheet: no backend for this target."
 #end

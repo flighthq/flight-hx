@@ -47,6 +47,8 @@ extern class MovieClip {
 	public static function createSpritesheetTimelineSource(guards:flight._hl.MovieClipGuardState, spritesheet:hl.Bytes, animation:hl.Bytes):flight._hl.TimelineSourceRef;
 	@:hlNative("flight", "flight_explain_spritesheet_timeline_source")
 	public static function explainSpritesheetTimelineSource(animation:hl.Bytes):flight._hl.SpritesheetTimelineSourceExplanation;
+	@:hlNative("flight", "flight_movie_clip_kind")
+	public static function movieClipKind():hl.Bytes;
 	@:hlNative("flight", "flight_free_movie_clip_signals")
 	public static function freeMovieClipSignals(ptr:flight._hl.MovieClipSignals):Void;
 	@:hlNative("flight", "flight_free_frame_script")

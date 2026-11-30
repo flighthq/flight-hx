@@ -1,0 +1,40 @@
+package flight._js;
+
+abstract WgpuRenderStateRuntime(Dynamic) {
+	public var modifierSnippetRevision(get, set):Int;
+	inline function get_modifierSnippetRevision():Int return untyped this.modifierSnippetRevision;
+	inline function set_modifierSnippetRevision(value:Int):Int return untyped this.modifierSnippetRevision = value;
+	public var uniformOffset(get, set):Int;
+	inline function get_uniformOffset():Int return untyped this.uniformOffset;
+	inline function set_uniformOffset(value:Int):Int return untyped this.uniformOffset = value;
+	public var uniformStride(get, set):Int;
+	inline function get_uniformStride():Int return untyped this.uniformStride;
+	inline function set_uniformStride(value:Int):Int return untyped this.uniformStride = value;
+	public var particleInstanceCapacity(get, set):Int;
+	inline function get_particleInstanceCapacity():Int return untyped this.particleInstanceCapacity;
+	inline function set_particleInstanceCapacity(value:Int):Int return untyped this.particleInstanceCapacity = value;
+	public var quadBatchWriterMaterialFloats(get, set):Int;
+	inline function get_quadBatchWriterMaterialFloats():Int return untyped this.quadBatchWriterMaterialFloats;
+	inline function set_quadBatchWriterMaterialFloats(value:Int):Int return untyped this.quadBatchWriterMaterialFloats = value;
+	public var quadBatchWriterCount(get, set):Int;
+	inline function get_quadBatchWriterCount():Int return untyped this.quadBatchWriterCount;
+	inline function set_quadBatchWriterCount(value:Int):Int return untyped this.quadBatchWriterCount = value;
+	public var quadBatchWriterBufferCursor(get, set):Int;
+	inline function get_quadBatchWriterBufferCursor():Int return untyped this.quadBatchWriterBufferCursor;
+	inline function set_quadBatchWriterBufferCursor(value:Int):Int return untyped this.quadBatchWriterBufferCursor = value;
+	public var meshInstanceBufferCursor(get, set):Int;
+	inline function get_meshInstanceBufferCursor():Int return untyped this.meshInstanceBufferCursor;
+	inline function set_meshInstanceBufferCursor(value:Int):Int return untyped this.meshInstanceBufferCursor = value;
+	public var commandEncoderSerial(get, set):Float;
+	inline function get_commandEncoderSerial():Float return untyped this.commandEncoderSerial;
+	inline function set_commandEncoderSerial(value:Float):Float return untyped this.commandEncoderSerial = value;
+	public var currentMaskDepth(get, set):Int;
+	inline function get_currentMaskDepth():Int return untyped this.currentMaskDepth;
+	inline function set_currentMaskDepth(value:Int):Int return untyped this.currentMaskDepth = value;
+	public var maskWriteMode(get, set):Bool;
+	inline function get_maskWriteMode():Bool return untyped this.maskWriteMode;
+	inline function set_maskWriteMode(value:Bool):Bool return untyped this.maskWriteMode = value;
+	public var destroyed(get, set):Bool;
+	inline function get_destroyed():Bool return untyped this.destroyed;
+	inline function set_destroyed(value:Bool):Bool return untyped this.destroyed = value;
+}

@@ -1,4 +1,5 @@
 package flight._js;
 
-abstract HostIpcMessageCapability(Dynamic) {
-}
+typedef HostIpcMessageCapability = {
+	var subscribe:(channel:String, listener:((args:haxe.ds.ReadOnlyArray<Dynamic>) -> Void)) -> (() -> Void);
+};

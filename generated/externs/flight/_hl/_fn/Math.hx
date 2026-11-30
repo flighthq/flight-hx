@@ -21,6 +21,14 @@ extern class Math {
 	public static function approxEqualRelative(a:Float, b:Float, relativeEpsilon:Float):Bool;
 	@:hlNative("flight", "flight_approx_zero")
 	public static function approxZero(value:Float, epsilon:Float):Bool;
+	@:hlNative("flight", "flight_circle_kappa")
+	public static function circleKappa():Float;
+	@:hlNative("flight", "flight_epsilon")
+	public static function epsilon():Float;
+	@:hlNative("flight", "flight_half_pi")
+	public static function halfPi():Float;
+	@:hlNative("flight", "flight_tau")
+	public static function tau():Float;
 	@:hlNative("flight", "flight_create_random_source_from_hash")
 	public static function createRandomSourceFromHash(x:Int, y:Int):flight._hl.RandomSource;
 	@:hlNative("flight", "flight_hash_2d")

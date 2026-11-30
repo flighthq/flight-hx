@@ -1,5 +1,82 @@
 package flight;
 
+#if (hl || cpp)
+extern inline function deviceFormFactorCar():String {
+#if hl
+	return cast flight._hl._fn.Useragent.deviceFormFactorCar();
+#elseif cpp
+	return cast flight._cpp._fn.Useragent.deviceFormFactorCar();
+#else
+	#error "flight.Useragent: no backend for this target."
+#end
+}
+#end
+#if (hl || cpp)
+extern inline function deviceFormFactorDesktop():String {
+#if hl
+	return cast flight._hl._fn.Useragent.deviceFormFactorDesktop();
+#elseif cpp
+	return cast flight._cpp._fn.Useragent.deviceFormFactorDesktop();
+#else
+	#error "flight.Useragent: no backend for this target."
+#end
+}
+#end
+#if (hl || cpp)
+extern inline function deviceFormFactorPhone():String {
+#if hl
+	return cast flight._hl._fn.Useragent.deviceFormFactorPhone();
+#elseif cpp
+	return cast flight._cpp._fn.Useragent.deviceFormFactorPhone();
+#else
+	#error "flight.Useragent: no backend for this target."
+#end
+}
+#end
+#if (hl || cpp)
+extern inline function deviceFormFactorTablet():String {
+#if hl
+	return cast flight._hl._fn.Useragent.deviceFormFactorTablet();
+#elseif cpp
+	return cast flight._cpp._fn.Useragent.deviceFormFactorTablet();
+#else
+	#error "flight.Useragent: no backend for this target."
+#end
+}
+#end
+#if (hl || cpp)
+extern inline function deviceFormFactorTv():String {
+#if hl
+	return cast flight._hl._fn.Useragent.deviceFormFactorTv();
+#elseif cpp
+	return cast flight._cpp._fn.Useragent.deviceFormFactorTv();
+#else
+	#error "flight.Useragent: no backend for this target."
+#end
+}
+#end
+#if (hl || cpp)
+extern inline function deviceFormFactorUnknown():String {
+#if hl
+	return cast flight._hl._fn.Useragent.deviceFormFactorUnknown();
+#elseif cpp
+	return cast flight._cpp._fn.Useragent.deviceFormFactorUnknown();
+#else
+	#error "flight.Useragent: no backend for this target."
+#end
+}
+#end
+#if (hl || cpp)
+extern inline function deviceFormFactorWatch():String {
+#if hl
+	return cast flight._hl._fn.Useragent.deviceFormFactorWatch();
+#elseif cpp
+	return cast flight._cpp._fn.Useragent.deviceFormFactorWatch();
+#else
+	#error "flight.Useragent: no backend for this target."
+#end
+}
+#end
 #if (js && flight_esm)
 extern inline function detectEndianness():Dynamic {
 	return flight._js._fn.Useragent.detectEndianness();
@@ -10,8 +87,6 @@ extern inline function detectEndianness():flight.PlatformEndianness {
 	return flight._hl._fn.Useragent.detectEndianness();
 #elseif cpp
 	return flight._cpp._fn.Useragent.detectEndianness();
-#elseif (js && flight_esm)
-	return flight._js._fn.Useragent.detectEndianness();
 #else
 	#error "flight.Useragent: no backend for this target."
 #end
@@ -27,8 +102,6 @@ extern inline function parseUserAgentArch(ua:String, uadPlatform:String):String 
 	return cast flight._hl._fn.Useragent.parseUserAgentArch(cast ua, cast uadPlatform);
 #elseif cpp
 	return cast flight._cpp._fn.Useragent.parseUserAgentArch(cast ua, cast uadPlatform);
-#elseif (js && flight_esm)
-	return cast flight._js._fn.Useragent.parseUserAgentArch(ua, uadPlatform);
 #else
 	#error "flight.Useragent: no backend for this target."
 #end
@@ -44,8 +117,6 @@ extern inline function parseUserAgentEngine(ua:String):flight.PlatformEngine {
 	return flight._hl._fn.Useragent.parseUserAgentEngine(cast ua);
 #elseif cpp
 	return flight._cpp._fn.Useragent.parseUserAgentEngine(cast ua);
-#elseif (js && flight_esm)
-	return flight._js._fn.Useragent.parseUserAgentEngine(ua);
 #else
 	#error "flight.Useragent: no backend for this target."
 #end
@@ -61,8 +132,6 @@ extern inline function parseUserAgentEngineVersion(ua:String, engine:flight.Plat
 	return cast flight._hl._fn.Useragent.parseUserAgentEngineVersion(cast ua, engine);
 #elseif cpp
 	return cast flight._cpp._fn.Useragent.parseUserAgentEngineVersion(cast ua, engine);
-#elseif (js && flight_esm)
-	return cast flight._js._fn.Useragent.parseUserAgentEngineVersion(ua, engine);
 #else
 	#error "flight.Useragent: no backend for this target."
 #end
@@ -78,8 +147,6 @@ extern inline function parseUserAgentKind(name:flight.PlatformName):flight.Platf
 	return flight._hl._fn.Useragent.parseUserAgentKind(name);
 #elseif cpp
 	return flight._cpp._fn.Useragent.parseUserAgentKind(name);
-#elseif (js && flight_esm)
-	return flight._js._fn.Useragent.parseUserAgentKind(name);
 #else
 	#error "flight.Useragent: no backend for this target."
 #end
@@ -95,8 +162,6 @@ extern inline function parseUserAgentName(ua:String):flight.PlatformName {
 	return flight._hl._fn.Useragent.parseUserAgentName(cast ua);
 #elseif cpp
 	return flight._cpp._fn.Useragent.parseUserAgentName(cast ua);
-#elseif (js && flight_esm)
-	return flight._js._fn.Useragent.parseUserAgentName(ua);
 #else
 	#error "flight.Useragent: no backend for this target."
 #end
@@ -112,8 +177,6 @@ extern inline function parseUserAgentPointerWidth(arch:String):UserAgentPointerW
 	return flight._hl._fn.Useragent.parseUserAgentPointerWidth(cast arch);
 #elseif cpp
 	return flight._cpp._fn.Useragent.parseUserAgentPointerWidth(cast arch);
-#elseif (js && flight_esm)
-	return flight._js._fn.Useragent.parseUserAgentPointerWidth(arch);
 #else
 	#error "flight.Useragent: no backend for this target."
 #end
@@ -129,8 +192,6 @@ extern inline function parseUserAgentVersion(ua:String, name:flight.PlatformName
 	return cast flight._hl._fn.Useragent.parseUserAgentVersion(cast ua, name);
 #elseif cpp
 	return cast flight._cpp._fn.Useragent.parseUserAgentVersion(cast ua, name);
-#elseif (js && flight_esm)
-	return cast flight._js._fn.Useragent.parseUserAgentVersion(ua, name);
 #else
 	#error "flight.Useragent: no backend for this target."
 #end
@@ -146,8 +207,6 @@ extern inline function parseUserAgentFormFactor(ua:String, maxTouchPoints:Int):D
 	return flight._hl._fn.Useragent.parseUserAgentFormFactor(cast ua, maxTouchPoints);
 #elseif cpp
 	return flight._cpp._fn.Useragent.parseUserAgentFormFactor(cast ua, maxTouchPoints);
-#elseif (js && flight_esm)
-	return flight._js._fn.Useragent.parseUserAgentFormFactor(ua, maxTouchPoints);
 #else
 	#error "flight.Useragent: no backend for this target."
 #end
@@ -163,8 +222,6 @@ extern inline function parseUserAgentOsName(ua:String):String {
 	return cast flight._hl._fn.Useragent.parseUserAgentOsName(cast ua);
 #elseif cpp
 	return cast flight._cpp._fn.Useragent.parseUserAgentOsName(cast ua);
-#elseif (js && flight_esm)
-	return cast flight._js._fn.Useragent.parseUserAgentOsName(ua);
 #else
 	#error "flight.Useragent: no backend for this target."
 #end
@@ -180,8 +237,6 @@ extern inline function parseUserAgentOsVersion(ua:String):String {
 	return cast flight._hl._fn.Useragent.parseUserAgentOsVersion(cast ua);
 #elseif cpp
 	return cast flight._cpp._fn.Useragent.parseUserAgentOsVersion(cast ua);
-#elseif (js && flight_esm)
-	return cast flight._js._fn.Useragent.parseUserAgentOsVersion(ua);
 #else
 	#error "flight.Useragent: no backend for this target."
 #end
@@ -197,8 +252,6 @@ extern inline function freeUserAgentPointerWidth(ptr:UserAgentPointerWidth):Void
 	flight._hl._fn.Useragent.freeUserAgentPointerWidth(ptr);
 #elseif cpp
 	flight._cpp._fn.Useragent.freeUserAgentPointerWidth(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Useragent.freeUserAgentPointerWidth(ptr);
 #else
 	#error "flight.Useragent: no backend for this target."
 #end
@@ -214,8 +267,6 @@ extern inline function freeDeviceFormFactor(ptr:DeviceFormFactor):Void {
 	flight._hl._fn.Useragent.freeDeviceFormFactor(ptr);
 #elseif cpp
 	flight._cpp._fn.Useragent.freeDeviceFormFactor(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Useragent.freeDeviceFormFactor(ptr);
 #else
 	#error "flight.Useragent: no backend for this target."
 #end

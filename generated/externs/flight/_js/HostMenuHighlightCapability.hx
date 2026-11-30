@@ -1,4 +1,5 @@
 package flight._js;
 
-abstract HostMenuHighlightCapability(Dynamic) {
-}
+typedef HostMenuHighlightCapability = {
+	var subscribe:(listener:((id:String) -> Void)) -> (() -> Void);
+};

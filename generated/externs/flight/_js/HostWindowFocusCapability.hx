@@ -1,4 +1,5 @@
 package flight._js;
 
-abstract HostWindowFocusCapability(Dynamic) {
-}
+typedef HostWindowFocusCapability = {
+	var focus:(win:flight._js.AppWindow) -> Void;
+};

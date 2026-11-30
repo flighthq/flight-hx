@@ -1,6 +1,6 @@
 diff --git a/crates/flight-bindgen/esm/generate.mjs b/crates/flight-bindgen/esm/generate.mjs
 new file mode 100644
-index 0000000000000000000000000000000000000000..59e0e1c2283d3fdfa477aca9d72554931a639dd7
+index 00000000..59e0e1c2
 --- /dev/null
 +++ b/crates/flight-bindgen/esm/generate.mjs
 @@ -0,0 +1,197 @@
@@ -203,7 +203,7 @@ index 0000000000000000000000000000000000000000..59e0e1c2283d3fdfa477aca9d7255493
 +}
 diff --git a/crates/flight-bindgen/esm/haxe-types.mjs b/crates/flight-bindgen/esm/haxe-types.mjs
 new file mode 100644
-index 0000000000000000000000000000000000000000..66fd499c1a7f8bedcd6343320a56fe7bdb59fa9b
+index 00000000..66fd499c
 --- /dev/null
 +++ b/crates/flight-bindgen/esm/haxe-types.mjs
 @@ -0,0 +1,231 @@
@@ -439,10 +439,10 @@ index 0000000000000000000000000000000000000000..66fd499c1a7f8bedcd6343320a56fe7b
 +  }
 +}
 diff --git a/crates/flight-bindgen/src/main.rs b/crates/flight-bindgen/src/main.rs
-index 11b5f6b1f46ced8f20e52d2b9df4c6e1997413d4..72eddfcc527075cf0b23daf93b160701e1bf90bb 100644
+index 52154062..aa6704f1 100644
 --- a/crates/flight-bindgen/src/main.rs
 +++ b/crates/flight-bindgen/src/main.rs
-@@ -125,6 +125,20 @@ fn main() {
+@@ -133,6 +133,20 @@ fn main() {
          other => unreachable!("cli accepted unknown target {other}"),
      }
  
@@ -464,7 +464,7 @@ index 11b5f6b1f46ced8f20e52d2b9df4c6e1997413d4..72eddfcc527075cf0b23daf93b160701
          "{total_fns} functions from {total_crates} crates → {}",
          out_dir.display()
 diff --git a/scripts/check-haxe-bindings.sh b/scripts/check-haxe-bindings.sh
-index 81e680b003a9df7bd613b0a8571fea989786a449..a46297542af8bea53d0679c9f40845d11b733488 100755
+index 81e680b0..a4629754 100755
 --- a/scripts/check-haxe-bindings.sh
 +++ b/scripts/check-haxe-bindings.sh
 @@ -15,14 +15,14 @@ echo "==> Type-checking HL target..."

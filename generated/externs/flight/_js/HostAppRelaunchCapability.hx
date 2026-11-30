@@ -1,4 +1,5 @@
 package flight._js;
 
-abstract HostAppRelaunchCapability(Dynamic) {
-}
+typedef HostAppRelaunchCapability = {
+	var relaunch:() -> Void;
+};

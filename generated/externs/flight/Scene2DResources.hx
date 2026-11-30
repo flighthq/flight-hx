@@ -32,8 +32,6 @@ extern inline function areScene2dResourceFailureGuardsEnabled(guardState:Dynamic
 	return flight._hl._fn.Scene2DResources.areScene2dResourceFailureGuardsEnabled(guardState);
 #elseif cpp
 	return flight._cpp._fn.Scene2DResources.areScene2dResourceFailureGuardsEnabled(guardState);
-#elseif (js && flight_esm)
-	return flight._js._fn.Scene2DResources.areScene2dResourceFailureGuardsEnabled(guardState);
 #else
 	#error "flight.Scene2DResources: no backend for this target."
 #end
@@ -49,8 +47,6 @@ extern inline function disableScene2dResourceFailureGuards(guardState:Dynamic):V
 	flight._hl._fn.Scene2DResources.disableScene2dResourceFailureGuards(guardState);
 #elseif cpp
 	flight._cpp._fn.Scene2DResources.disableScene2dResourceFailureGuards(guardState);
-#elseif (js && flight_esm)
-	flight._js._fn.Scene2DResources.disableScene2dResourceFailureGuards(guardState);
 #else
 	#error "flight.Scene2DResources: no backend for this target."
 #end
@@ -71,8 +67,6 @@ extern inline function resolveScene2dResources(out:Scene2DResources, document:Dy
 	flight._hl._fn.Scene2DResources.resolveScene2dResources(out, document, options, guardState);
 #elseif cpp
 	flight._cpp._fn.Scene2DResources.resolveScene2dResources(out, document, options, guardState);
-#elseif (js && flight_esm)
-	flight._js._fn.Scene2DResources.resolveScene2dResources(out, document, options, guardState);
 #else
 	#error "flight.Scene2DResources: no backend for this target."
 #end
@@ -88,8 +82,6 @@ extern inline function createScene2dDocument():Dynamic {
 	return flight._hl._fn.Scene2DResources.createScene2dDocument();
 #elseif cpp
 	return flight._cpp._fn.Scene2DResources.createScene2dDocument();
-#elseif (js && flight_esm)
-	return flight._js._fn.Scene2DResources.createScene2dDocument();
 #else
 	#error "flight.Scene2DResources: no backend for this target."
 #end
@@ -105,8 +97,6 @@ extern inline function createScene2dSlotReference():Dynamic {
 	return flight._hl._fn.Scene2DResources.createScene2dSlotReference();
 #elseif cpp
 	return flight._cpp._fn.Scene2DResources.createScene2dSlotReference();
-#elseif (js && flight_esm)
-	return flight._js._fn.Scene2DResources.createScene2dSlotReference();
 #else
 	#error "flight.Scene2DResources: no backend for this target."
 #end
@@ -122,8 +112,6 @@ extern inline function createScene2dDocumentFromBytes(source:Dynamic, sourceLen:
 	return flight._hl._fn.Scene2DResources.createScene2dDocumentFromBytes(source, sourceLen, registry, context, guardState);
 #elseif cpp
 	return flight._cpp._fn.Scene2DResources.createScene2dDocumentFromBytes(source, sourceLen, registry, context, guardState);
-#elseif (js && flight_esm)
-	return flight._js._fn.Scene2DResources.createScene2dDocumentFromBytes(source, sourceLen, registry, context, guardState);
 #else
 	#error "flight.Scene2DResources: no backend for this target."
 #end
@@ -139,8 +127,6 @@ extern inline function createScene2dDocumentImporterRegistry():Scene2DDocumentIm
 	return flight._hl._fn.Scene2DResources.createScene2dDocumentImporterRegistry();
 #elseif cpp
 	return flight._cpp._fn.Scene2DResources.createScene2dDocumentImporterRegistry();
-#elseif (js && flight_esm)
-	return flight._js._fn.Scene2DResources.createScene2dDocumentImporterRegistry();
 #else
 	#error "flight.Scene2DResources: no backend for this target."
 #end
@@ -156,8 +142,6 @@ extern inline function registerScene2dDocumentImporter(registry:Scene2DDocumentI
 	flight._hl._fn.Scene2DResources.registerScene2dDocumentImporter(registry, cast kind, matches, importDocument);
 #elseif cpp
 	flight._cpp._fn.Scene2DResources.registerScene2dDocumentImporter(registry, cast kind, matches, importDocument);
-#elseif (js && flight_esm)
-	flight._js._fn.Scene2DResources.registerScene2dDocumentImporter(registry, kind, matches, importDocument);
 #else
 	#error "flight.Scene2DResources: no backend for this target."
 #end
@@ -173,8 +157,6 @@ extern inline function unregisterScene2dDocumentImporter(registry:Scene2DDocumen
 	return flight._hl._fn.Scene2DResources.unregisterScene2dDocumentImporter(registry, cast kind);
 #elseif cpp
 	return flight._cpp._fn.Scene2DResources.unregisterScene2dDocumentImporter(registry, cast kind);
-#elseif (js && flight_esm)
-	return flight._js._fn.Scene2DResources.unregisterScene2dDocumentImporter(registry, kind);
 #else
 	#error "flight.Scene2DResources: no backend for this target."
 #end
@@ -190,8 +172,6 @@ extern inline function explainScene2dResourceCoverage(out:Scene2DResourceCoverag
 	flight._hl._fn.Scene2DResources.explainScene2dResourceCoverage(out, document);
 #elseif cpp
 	flight._cpp._fn.Scene2DResources.explainScene2dResourceCoverage(out, document);
-#elseif (js && flight_esm)
-	flight._js._fn.Scene2DResources.explainScene2dResourceCoverage(out, document);
 #else
 	#error "flight.Scene2DResources: no backend for this target."
 #end
@@ -207,8 +187,6 @@ extern inline function setScene2dSlotReferenceContent(reference:Scene2DSlotRefer
 	flight._hl._fn.Scene2DResources.setScene2dSlotReferenceContent(reference, content);
 #elseif cpp
 	flight._cpp._fn.Scene2DResources.setScene2dSlotReferenceContent(reference, content);
-#elseif (js && flight_esm)
-	flight._js._fn.Scene2DResources.setScene2dSlotReferenceContent(reference, content);
 #else
 	#error "flight.Scene2DResources: no backend for this target."
 #end
@@ -224,8 +202,6 @@ extern inline function freeScene2DdocumentRef(ptr:Scene2DDocument):Void {
 	flight._hl._fn.Scene2DResources.freeScene2DdocumentRef(ptr);
 #elseif cpp
 	flight._cpp._fn.Scene2DResources.freeScene2DdocumentRef(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Scene2DResources.freeScene2DdocumentRef(ptr);
 #else
 	#error "flight.Scene2DResources: no backend for this target."
 #end
@@ -241,8 +217,6 @@ extern inline function freeScene2DdocumentImporterRegistry(ptr:Scene2DDocumentIm
 	flight._hl._fn.Scene2DResources.freeScene2DdocumentImporterRegistry(ptr);
 #elseif cpp
 	flight._cpp._fn.Scene2DResources.freeScene2DdocumentImporterRegistry(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Scene2DResources.freeScene2DdocumentImporterRegistry(ptr);
 #else
 	#error "flight.Scene2DResources: no backend for this target."
 #end

@@ -10,8 +10,6 @@ extern inline function createGeolocationPosition():GeolocationPosition {
 	return flight._hl._fn.Geolocation.createGeolocationPosition();
 #elseif cpp
 	return flight._cpp._fn.Geolocation.createGeolocationPosition();
-#elseif (js && flight_esm)
-	return flight._js._fn.Geolocation.createGeolocationPosition();
 #else
 	#error "flight.Geolocation: no backend for this target."
 #end
@@ -27,8 +25,6 @@ extern inline function clearGeolocationWatch(hostGeolocation:HostGeolocationCapa
 	flight._hl._fn.Geolocation.clearGeolocationWatch(hostGeolocation, id);
 #elseif cpp
 	flight._cpp._fn.Geolocation.clearGeolocationWatch(hostGeolocation, id);
-#elseif (js && flight_esm)
-	flight._js._fn.Geolocation.clearGeolocationWatch(hostGeolocation, id);
 #else
 	#error "flight.Geolocation: no backend for this target."
 #end
@@ -44,8 +40,6 @@ extern inline function isGeolocationAvailable(hostGeolocation:HostGeolocationCap
 	return flight._hl._fn.Geolocation.isGeolocationAvailable(hostGeolocation);
 #elseif cpp
 	return flight._cpp._fn.Geolocation.isGeolocationAvailable(hostGeolocation);
-#elseif (js && flight_esm)
-	return flight._js._fn.Geolocation.isGeolocationAvailable(hostGeolocation);
 #else
 	#error "flight.Geolocation: no backend for this target."
 #end
@@ -66,8 +60,6 @@ extern inline function freeGeolocationPosition(ptr:GeolocationPosition):Void {
 	flight._hl._fn.Geolocation.freeGeolocationPosition(ptr);
 #elseif cpp
 	flight._cpp._fn.Geolocation.freeGeolocationPosition(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Geolocation.freeGeolocationPosition(ptr);
 #else
 	#error "flight.Geolocation: no backend for this target."
 #end

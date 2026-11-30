@@ -9,6 +9,7 @@ extern class Contract {
   public static function disableBitmapFontGuards():Void;
   public static function enableBitmapFontGuards(logState:flight.esm.types.log.Types.LogState, clock:(() -> Float)):Void;
   public static function explainBitmapFontGlyph(font:flight.esm.types.bitmapfont_contract.Types.BitmapFont, codepoint:Float):flight.esm.types.bitmapfont_contract.Types.BitmapFontGlyphExplanation;
+  public static function getBitmapFontEncoding(font:flight.esm.types.bitmapfont_contract.Types.BitmapFont):flight.esm.types.bitmapfont_contract.Types.BitmapFontEncoding;
   public static function getBitmapFontGlyph(font:flight.esm.types.bitmapfont_contract.Types.BitmapFont, codepoint:Float):Null<flight.esm.types.glyphatlas_contract.Types.GlyphEntry>;
   public static function getBitmapFontKerning(font:flight.esm.types.bitmapfont_contract.Types.BitmapFont, left:Float, right:Float):Float;
   public static function getBitmapFontMetrics(font:flight.esm.types.bitmapfont_contract.Types.BitmapFont):flight.esm.types.font.Types.GlyphMetrics;

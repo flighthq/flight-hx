@@ -1,4 +1,6 @@
 package flight._js;
 
-abstract PathMesh(Dynamic) {
-}
+typedef PathMesh = {
+	var indices:Array<Float>;
+	var vertices:Array<Float>;
+};

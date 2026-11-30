@@ -1,32 +1,32 @@
 diff --git a/Cargo.lock b/Cargo.lock
-index 23c85ca798a54e316806fa3074fe0e2e4019663e..8d95b02eca64d4183b53b8cdeef22ffe759a7fb3 100644
+index 06842cdf..af1be4ee 100644
 --- a/Cargo.lock
 +++ b/Cargo.lock
-@@ -550,6 +550,7 @@ name = "flight-bindgen"
- version = "0.6.0"
+@@ -566,6 +566,7 @@ version = "0.6.0"
  dependencies = [
   "flight-compiler",
+  "serde_json",
 + "syn 2.0.119",
  ]
  
  [[package]]
 diff --git a/crates/flight-bindgen/Cargo.toml b/crates/flight-bindgen/Cargo.toml
-index 841ec39d580a1996b55c84342fd884d2d7036c67..a76702ba5e2c20a779e25447da247bbfbb6c3250 100644
+index 15ec8a74..3e91f0be 100644
 --- a/crates/flight-bindgen/Cargo.toml
 +++ b/crates/flight-bindgen/Cargo.toml
-@@ -21,6 +21,7 @@ doctest = false
- 
+@@ -22,6 +22,7 @@ doctest = false
  [dependencies]
  flight-compiler = { path = "../flight-compiler" }
+ serde_json = "1"
 +syn = { version = "2", features = ["full"] }
  
  [lints]
  workspace = true
 diff --git a/crates/flight-bindgen/src/dispatch.rs b/crates/flight-bindgen/src/dispatch.rs
-index 550e63e3466d402b6dbab785e0e890c73fc76100..2e2e16a701bd80e8399a205800e6a0914aeab555 100644
+index c3a16c0a..db8c485b 100644
 --- a/crates/flight-bindgen/src/dispatch.rs
 +++ b/crates/flight-bindgen/src/dispatch.rs
-@@ -342,8 +342,7 @@ fn emit_dispatch_function(
+@@ -354,8 +354,7 @@ fn emit_dispatch_function(
      // Logical JavaScript SDK signatures differ from native ABI carriers (arrays, callbacks,
      // options). Keep that difference in the producer instead of requiring a fake C ABI JS module.
      let (js_params, mut js_ret) = crate::haxe_js::signature(func, "")?;
@@ -36,7 +36,7 @@ index 550e63e3466d402b6dbab785e0e890c73fc76100..2e2e16a701bd80e8399a205800e6a091
          .iter()
          .map(|p| to_camel_case(&p.name))
          .collect::<Vec<_>>()
-@@ -818,7 +817,7 @@ extern inline function getLastPoint(randomFn:Dynamic, randomCtx:Dynamic, mean:Fl
+@@ -832,7 +831,7 @@ extern inline function getLastPoint(randomFn:Dynamic, randomCtx:Dynamic, mean:Fl
          assert_eq!(policy, Ok(()));
          crate::haxe_hl::generate(&exports, &directory, &BTreeMap::new(), Some(&surface));
          crate::haxe_cpp::generate(&exports, &directory, Some(&surface));
@@ -45,7 +45,7 @@ index 550e63e3466d402b6dbab785e0e890c73fc76100..2e2e16a701bd80e8399a205800e6a091
          generate(&exports, &directory, Some(&surface));
          let read = |path: &str| fs::read_to_string(directory.join(path)).unwrap();
          let hl = read("flight/_hl/_fn/Audio.hx");
-@@ -989,7 +988,7 @@ extern inline function getLastPoint(randomFn:Dynamic, randomCtx:Dynamic, mean:Fl
+@@ -1004,7 +1003,7 @@ extern inline function getLastPoint(randomFn:Dynamic, randomCtx:Dynamic, mean:Fl
          assert!(triples.errors.is_empty(), "{triples:?}");
          crate::haxe_hl::generate(&exports, &directory, &BTreeMap::new(), Some(&surface));
          crate::haxe_cpp::generate(&exports, &directory, Some(&surface));
@@ -55,10 +55,10 @@ index 550e63e3466d402b6dbab785e0e890c73fc76100..2e2e16a701bd80e8399a205800e6a091
          return (directory, triples.bound);
      }
 diff --git a/crates/flight-bindgen/src/ffi_surface.rs b/crates/flight-bindgen/src/ffi_surface.rs
-index 8c7a22cda4f40eb923846ebb8b0ed9232f94a7bf..21041e4e50019c51bbc7c4f25cce793ec3f13fa4 100644
+index ef42cb36..3c71776a 100644
 --- a/crates/flight-bindgen/src/ffi_surface.rs
 +++ b/crates/flight-bindgen/src/ffi_surface.rs
-@@ -195,6 +195,15 @@ pub fn get_ffi_field_access(
+@@ -206,6 +206,15 @@ pub fn get_ffi_field_access(
      };
  }
  
@@ -75,10 +75,10 @@ index 8c7a22cda4f40eb923846ebb8b0ed9232f94a7bf..21041e4e50019c51bbc7c4f25cce793e
  // reviewed native skip.
  pub fn has_native_ffi_symbol(surface: &FfiSurface, symbol: &str) -> bool {
 diff --git a/crates/flight-bindgen/src/haxe_common.rs b/crates/flight-bindgen/src/haxe_common.rs
-index 235bf3270bada2a88bc26e06c6129ef13ba762c9..d072778269f1cd4b445d9764c4e8edb08e712496 100644
+index f7a9616b..a13cce01 100644
 --- a/crates/flight-bindgen/src/haxe_common.rs
 +++ b/crates/flight-bindgen/src/haxe_common.rs
-@@ -929,7 +929,7 @@ pub fn enforce_native_binding_policy(
+@@ -930,7 +930,7 @@ pub fn enforce_native_binding_policy(
      for crate_export in exports {
          for parsed in &crate_export.structs {
              let snake = to_snake_case(&parsed.name);
@@ -87,7 +87,7 @@ index 235bf3270bada2a88bc26e06c6129ef13ba762c9..d072778269f1cd4b445d9764c4e8edb0
                  let getter = format!("flight_get_{snake}_{}", field.name);
                  let setter = format!("flight_set_{snake}_{}", field.name);
                  if symbol_has_native_node(surface, &getter)
-@@ -1497,6 +1497,13 @@ pub fn resolve_ffi_field_access(
+@@ -1498,6 +1498,13 @@ pub fn resolve_ffi_field_access(
          };
      };
      let snake = to_snake_case(type_name);
@@ -101,7 +101,7 @@ index 235bf3270bada2a88bc26e06c6129ef13ba762c9..d072778269f1cd4b445d9764c4e8edb0
      return get_ffi_field_access(
          surface,
          &format!("flight_get_{snake}_{}", field.name),
-@@ -1505,6 +1512,28 @@ pub fn resolve_ffi_field_access(
+@@ -1506,6 +1513,28 @@ pub fn resolve_ffi_field_access(
      );
  }
  
@@ -131,7 +131,7 @@ index 235bf3270bada2a88bc26e06c6129ef13ba762c9..d072778269f1cd4b445d9764c4e8edb0
      match ty {
          "f32" => "Single",
 diff --git a/crates/flight-bindgen/src/haxe_cpp.rs b/crates/flight-bindgen/src/haxe_cpp.rs
-index c5406d55aef008a5f92c3931ee3b9cbf2b3dcac5..0162eb581f590c04839b28fa75ebf4b7e1baf67c 100644
+index 63a350bf..3cdde5bc 100644
 --- a/crates/flight-bindgen/src/haxe_cpp.rs
 +++ b/crates/flight-bindgen/src/haxe_cpp.rs
 @@ -154,6 +154,10 @@ fn emit_type_file(
@@ -168,7 +168,7 @@ index c5406d55aef008a5f92c3931ee3b9cbf2b3dcac5..0162eb581f590c04839b28fa75ebf4b7
          let haxe_name = to_camel_case(&field.name);
          let getter_ffi = format!("flight_get_{snake}_{}", field.name);
 diff --git a/crates/flight-bindgen/src/haxe_hl.rs b/crates/flight-bindgen/src/haxe_hl.rs
-index 35d76df8043dbbc9866e8f5f0994e9509ae53146..b4f65748ef970b5c9f9cc5b9f6fb774cd040ffde 100644
+index 7690a37d..5e6e72fb 100644
 --- a/crates/flight-bindgen/src/haxe_hl.rs
 +++ b/crates/flight-bindgen/src/haxe_hl.rs
 @@ -297,10 +297,17 @@ fn emit_type_file(
@@ -234,7 +234,7 @@ index 35d76df8043dbbc9866e8f5f0994e9509ae53146..b4f65748ef970b5c9f9cc5b9f6fb774c
          writeln!(
              output,
 diff --git a/crates/flight-bindgen/src/haxe_js.rs b/crates/flight-bindgen/src/haxe_js.rs
-index 13c5b26354184cdd161793c51a12d91fc3a2fd6c..5878b69d3d1f9615fa735dc231f88f54e8d67c7b 100644
+index 05384385..642f1d49 100644
 --- a/crates/flight-bindgen/src/haxe_js.rs
 +++ b/crates/flight-bindgen/src/haxe_js.rs
 @@ -1,4 +1,5 @@
@@ -288,29 +288,23 @@ index 13c5b26354184cdd161793c51a12d91fc3a2fd6c..5878b69d3d1f9615fa735dc231f88f54
          .map(|p| {
              Some(format!(
                  "{}:{}",
-@@ -111,7 +120,12 @@ pub fn signature(func: &ParsedFn, prefix: &str) -> Option<(Vec<String>, String)>
-     Some((params, return_type(func.ret.as_deref(), prefix)?))
- }
- 
--pub fn generate(exports: &[CrateExports], out_dir: &Path, ffi_surface: Option<&FfiSurface>) {
-+pub fn generate(
-+    exports: &[CrateExports],
-+    out_dir: &Path,
-+    ffi_surface: Option<&FfiSurface>,
+@@ -122,6 +131,7 @@ pub fn generate(
+     exports: &[CrateExports],
+     out_dir: &Path,
+     ffi_surface: Option<&FfiSurface>,
 +    node_types: &BTreeMap<String, NodeKind>,
-+) {
+ ) -> RustJsNames {
      let js_dir = out_dir.join("flight").join("_js");
      let fn_dir = js_dir.join("_fn");
-     fs::create_dir_all(&fn_dir).unwrap();
-@@ -139,6 +153,7 @@ pub fn generate(exports: &[CrateExports], out_dir: &Path, ffi_surface: Option<&F
+@@ -150,6 +160,7 @@ pub fn generate(
              types.insert(s.name.clone());
          }
      }
 +    types.extend(node_types.keys().cloned());
      let structs = build_struct_map(exports);
      let methods = build_type_methods(exports, &types);
-     for ty in &types {
-@@ -147,6 +162,7 @@ pub fn generate(exports: &[CrateExports], out_dir: &Path, ffi_surface: Option<&F
+     let mut modules = BTreeSet::new();
+@@ -159,6 +170,7 @@ pub fn generate(
              structs.get(ty.as_str()).copied(),
              methods.get(ty).map(|v| v.as_slice()).unwrap_or(&[]),
              ffi_surface,
@@ -318,7 +312,7 @@ index 13c5b26354184cdd161793c51a12d91fc3a2fd6c..5878b69d3d1f9615fa735dc231f88f54
          );
          write_if_changed(&js_dir.join(format!("{ty}.hx")), &content);
      }
-@@ -186,7 +202,14 @@ fn emit_function(func: &ParsedFn) -> Option<String> {
+@@ -203,7 +215,14 @@ fn emit_function(func: &ParsedFn) -> Option<String> {
      let name = to_camel_case(&func.name);
      let params = params.join(", ");
      if let Some(source_name) = &func.source_name {
@@ -334,7 +328,7 @@ index 13c5b26354184cdd161793c51a12d91fc3a2fd6c..5878b69d3d1f9615fa735dc231f88f54
          Some(format!(
              "\t@:native(\"{js_name}\")\n\tpublic static function {name}({params}):{ret};\n"
          ))
-@@ -203,33 +226,35 @@ fn emit_type(
+@@ -220,33 +239,35 @@ fn emit_type(
      parsed: Option<&ParsedStruct>,
      methods: &[TypeMethod<'_>],
      ffi_surface: Option<&FfiSurface>,
@@ -388,7 +382,7 @@ index 13c5b26354184cdd161793c51a12d91fc3a2fd6c..5878b69d3d1f9615fa735dc231f88f54
          }
      }
      let mut seen = BTreeSet::new();
-@@ -356,3 +381,10 @@ mod tests {
+@@ -373,3 +394,10 @@ mod tests {
          assert!(emit_function(&f).unwrap().contains("):Void {}"));
      }
  }
@@ -400,49 +394,50 @@ index 13c5b26354184cdd161793c51a12d91fc3a2fd6c..5878b69d3d1f9615fa735dc231f88f54
 +    writeln!(out, "\tinline function set_{name}(value:{ty}):{ty} {{ untyped this.{name} = value;{invalidate} return value; }}").unwrap();
 +}
 diff --git a/crates/flight-bindgen/src/main.rs b/crates/flight-bindgen/src/main.rs
-index 633e9312bf48232fd965e98a4990eaf1299d8a57..11b5f6b1f46ced8f20e52d2b9df4c6e1997413d4 100644
+index c194131c..52154062 100644
 --- a/crates/flight-bindgen/src/main.rs
 +++ b/crates/flight-bindgen/src/main.rs
-@@ -6,6 +6,8 @@ mod haxe_common;
- mod haxe_cpp;
- mod haxe_hl;
+@@ -8,6 +8,8 @@ mod haxe_hl;
+ mod haxe_host;
  mod haxe_js;
+ mod haxe_js_typed;
 +#[path = "../../flight-ffi/node_types.rs"]
 +mod node_types;
  mod offsets;
  mod parse;
  
-@@ -101,13 +103,23 @@ fn main() {
+@@ -106,14 +108,24 @@ fn main() {
              dispatch::generate(&exports, &out_dir, ffi_surface.as_ref());
          }
          "haxe-js" => {
--            haxe_js::generate(&exports, &out_dir, ffi_surface.as_ref());
-+            haxe_js::generate(
+-            let rust_js = haxe_js::generate(&exports, &out_dir, ffi_surface.as_ref());
++            let rust_js = haxe_js::generate(
 +                &exports,
 +                &out_dir,
 +                ffi_surface.as_ref(),
 +                &node_types::collect_node_types(&crates_dir, parse::SCAN_CRATES),
 +            );
-             dispatch::generate(&exports, &out_dir, ffi_surface.as_ref());
+             let facades = dispatch::generate(&exports, &out_dir, ffi_surface.as_ref());
+             generate_typed_js(&crates_dir, &out_dir, &rust_js, &facades);
          }
          "haxe" => {
              haxe_hl::generate(&exports, &out_dir, &field_offsets, ffi_surface.as_ref());
              haxe_cpp::generate(&exports, &out_dir, ffi_surface.as_ref());
--            haxe_js::generate(&exports, &out_dir, ffi_surface.as_ref());
-+            haxe_js::generate(
+-            let rust_js = haxe_js::generate(&exports, &out_dir, ffi_surface.as_ref());
++            let rust_js = haxe_js::generate(
 +                &exports,
 +                &out_dir,
 +                ffi_surface.as_ref(),
 +                &node_types::collect_node_types(&crates_dir, parse::SCAN_CRATES),
 +            );
-             dispatch::generate(&exports, &out_dir, ffi_surface.as_ref());
-         }
-         other => unreachable!("cli accepted unknown target {other}"),
+             haxe_host::generate(&out_dir, ffi_surface.as_ref(), true, true);
+             let facades = dispatch::generate(&exports, &out_dir, ffi_surface.as_ref());
+             generate_typed_js(&crates_dir, &out_dir, &rust_js, &facades);
 diff --git a/crates/flight-bindgen/src/parse.rs b/crates/flight-bindgen/src/parse.rs
-index fb088f2fe76a8cac0456bc38caab2dbbe8c8fefe..07ebd5f79b63d2ddbb2442fa5790b39711ea6e53 100644
+index 5b469495..89301337 100644
 --- a/crates/flight-bindgen/src/parse.rs
 +++ b/crates/flight-bindgen/src/parse.rs
-@@ -521,6 +521,12 @@ pub fn scan_all_crates(crates_dir: &Path) -> Vec<CrateExports> {
+@@ -525,6 +525,12 @@ pub fn scan_all_crates(crates_dir: &Path) -> Vec<CrateExports> {
                          needs_free_string = true;
                          None
                      }
@@ -455,7 +450,7 @@ index fb088f2fe76a8cac0456bc38caab2dbbe8c8fefe..07ebd5f79b63d2ddbb2442fa5790b397
                      _ => None,
                  };
                  if let Some(ty) = free_type {
-@@ -532,7 +538,11 @@ pub fn scan_all_crates(crates_dir: &Path) -> Vec<CrateExports> {
+@@ -536,7 +542,11 @@ pub fn scan_all_crates(crates_dir: &Path) -> Vec<CrateExports> {
                      {
                          continue;
                      }
@@ -468,7 +463,7 @@ index fb088f2fe76a8cac0456bc38caab2dbbe8c8fefe..07ebd5f79b63d2ddbb2442fa5790b397
                      let free_name = format!("free_{snake}");
                      let ffi_name = format!("flight_{free_name}");
                      if !seen_names.contains(&ffi_name) && free_seen.insert(free_name.clone()) {
-@@ -542,7 +552,11 @@ pub fn scan_all_crates(crates_dir: &Path) -> Vec<CrateExports> {
+@@ -546,7 +556,11 @@ pub fn scan_all_crates(crates_dir: &Path) -> Vec<CrateExports> {
                              source_name: None,
                              params: vec![Param {
                                  name: "ptr".to_string(),
@@ -481,7 +476,7 @@ index fb088f2fe76a8cac0456bc38caab2dbbe8c8fefe..07ebd5f79b63d2ddbb2442fa5790b397
                              }],
                              ret: None,
                          });
-@@ -742,7 +756,7 @@ fn strip_lifetimes(ty: &str) -> String {
+@@ -746,7 +760,7 @@ fn strip_lifetimes(ty: &str) -> String {
              .unwrap_or(result.len());
          result = format!("{}{}", &result[..start], result[end..].trim_start());
      }
@@ -490,7 +485,7 @@ index fb088f2fe76a8cac0456bc38caab2dbbe8c8fefe..07ebd5f79b63d2ddbb2442fa5790b397
  }
  
  fn strip_crate_path(ty: &str) -> String {
-@@ -928,7 +942,7 @@ fn resolve_type_alias(ty: &str) -> String {
+@@ -932,7 +946,7 @@ fn resolve_type_alias(ty: &str) -> String {
  
  pub fn classify_param(ty: &str) -> Option<ParamKind> {
      let raw_ty = strip_lifetimes(ty.trim());
@@ -499,7 +494,7 @@ index fb088f2fe76a8cac0456bc38caab2dbbe8c8fefe..07ebd5f79b63d2ddbb2442fa5790b397
      let ty = ty.as_str();
  
      if ty == "&str" {
-@@ -1297,9 +1311,16 @@ pub fn classify_param(ty: &str) -> Option<ParamKind> {
+@@ -1301,9 +1315,16 @@ pub fn classify_param(ty: &str) -> Option<ParamKind> {
  }
  
  pub fn classify_return(ty: &str) -> Option<ReturnKind> {
@@ -517,7 +512,7 @@ index fb088f2fe76a8cac0456bc38caab2dbbe8c8fefe..07ebd5f79b63d2ddbb2442fa5790b397
      // Mirrors flight-ffi's tuple policy: only scalar tuples (plain or optional) are bridged, and no
      // tuple may fall through to the struct arms.
      if ty.starts_with('(') && ty.ends_with(')') {
-@@ -1644,6 +1665,17 @@ fn collect_glob_type_names(file: &Path, src_dir: &Path, names: &mut BTreeSet<Str
+@@ -1648,6 +1669,17 @@ fn collect_glob_type_names(file: &Path, src_dir: &Path, names: &mut BTreeSet<Str
          Ok(c) => c,
          Err(_) => return,
      };
@@ -535,7 +530,7 @@ index fb088f2fe76a8cac0456bc38caab2dbbe8c8fefe..07ebd5f79b63d2ddbb2442fa5790b397
      for line in content.lines() {
          let line = line.trim();
          let glob_mod = if line.ends_with("::*;") {
-@@ -1801,6 +1833,10 @@ pub fn parse_pub_structs(content: &str, out: &mut Vec<ParsedStruct>) {
+@@ -1805,6 +1837,10 @@ pub fn parse_pub_structs(content: &str, out: &mut Vec<ParsedStruct>) {
              continue;
          }
  
@@ -546,7 +541,7 @@ index fb088f2fe76a8cac0456bc38caab2dbbe8c8fefe..07ebd5f79b63d2ddbb2442fa5790b397
          let name_part = line.strip_prefix("pub struct ").unwrap();
          let name_end = name_part.find(|c: char| c == '{' || c == '<' || c == ' ');
          let name = match name_end {
-@@ -2035,7 +2071,7 @@ fn parse_struct_field(line: &str) -> Option<StructField> {
+@@ -2039,7 +2075,7 @@ fn parse_struct_field(line: &str) -> Option<StructField> {
      if is_ffi_incompatible(&ty) {
          return None;
      }
@@ -555,7 +550,7 @@ index fb088f2fe76a8cac0456bc38caab2dbbe8c8fefe..07ebd5f79b63d2ddbb2442fa5790b397
          return None;
      }
      Some(StructField { name, ty })
-@@ -2048,11 +2084,17 @@ fn parse_fn_signature(sig: &str) -> Option<ParsedFn> {
+@@ -2052,11 +2088,17 @@ fn parse_fn_signature(sig: &str) -> Option<ParsedFn> {
      let name_end = after_pub_fn.find(|c: char| c == '(' || c == '<')?;
      let name = after_pub_fn[..name_end].trim().to_string();
  
@@ -577,19 +572,7 @@ index fb088f2fe76a8cac0456bc38caab2dbbe8c8fefe..07ebd5f79b63d2ddbb2442fa5790b397
      let params_end = find_matching_paren(after_pub_fn, params_start)?;
      let params_str = &after_pub_fn[params_start + 1..params_end];
  
-@@ -2332,14 +2374,17 @@ mod native_abi_tests {
-                 }
-             }
-         }
--        assert_eq!(synthesized_count, 413);
--        assert_eq!(unique_owner_count, 180);
--        assert_eq!(zero_owner_count, 233);
--        assert_eq!(multiple_owner_count, 0);
-+        assert_eq!(
-+            (synthesized_count, unique_owner_count, zero_owner_count, multiple_owner_count),
-+            (573, 251, 322, 0)
-+        );
-         assert_eq!(mismatches, Vec::new());
+@@ -2344,6 +2386,9 @@ mod native_abi_tests {
  
          for (function_name, type_name, owner) in [
              ("free_rectangle", "Rectangle", "flight-geometry"),
@@ -600,10 +583,10 @@ index fb088f2fe76a8cac0456bc38caab2dbbe8c8fefe..07ebd5f79b63d2ddbb2442fa5790b397
              ("free_glyph_metrics", "GlyphMetrics", "flight-font"),
              ("free_slot_id", "SlotId", "flight-signals"),
 diff --git a/crates/flight-ffi/build.rs b/crates/flight-ffi/build.rs
-index 71445c3e98432e294588f70d7d3dfd2118cd8c9c..e92b4ba37afb43af1f7749cc7bd6ebf3a5518483 100644
+index 99a870dc..ea9a185c 100644
 --- a/crates/flight-ffi/build.rs
 +++ b/crates/flight-ffi/build.rs
-@@ -112,12 +112,8 @@ static NODE_TYPES: OnceLock<BTreeMap<String, NodeKind>> = OnceLock::new();
+@@ -295,12 +295,8 @@ static NODE_TYPES: OnceLock<BTreeMap<String, NodeKind>> = OnceLock::new();
  // reported with the exact generated functions that borrow them.
  static BORROW_PRODUCTION: OnceLock<BorrowProduction> = OnceLock::new();
  
@@ -618,7 +601,7 @@ index 71445c3e98432e294588f70d7d3dfd2118cd8c9c..e92b4ba37afb43af1f7749cc7bd6ebf3
  
  #[derive(Default)]
  struct BorrowProduction {
-@@ -836,101 +832,6 @@ const DECLARED_CARRIERS: &[DeclaredCarrier] = &[DeclaredCarrier {
+@@ -1785,101 +1781,6 @@ const DECLARED_CARRIERS: &[DeclaredCarrier] = &[DeclaredCarrier {
      free_name: "flight_free_wgpu_scene_2d_render_proxies",
  }];
  
@@ -698,7 +681,7 @@ index 71445c3e98432e294588f70d7d3dfd2118cd8c9c..e92b4ba37afb43af1f7749cc7bd6ebf3
 -    }
 -
 -    let mut out = BTreeMap::new();
--    for dir_name in SCAN_CRATES {
+-    for dir_name in get_scan_crates() {
 -        let src_dir = crates_dir.join(dir_name).join("src");
 -        let Ok(entries) = fs::read_dir(src_dir) else {
 -            continue;
@@ -720,34 +703,17 @@ index 71445c3e98432e294588f70d7d3dfd2118cd8c9c..e92b4ba37afb43af1f7749cc7bd6ebf3
  
  fn simple_ref_inner(ty: &str) -> Option<String> {
      let resolved = strip_crate_paths(&strip_lifetimes(&resolve_type_alias(ty.trim())));
-@@ -1161,7 +1062,7 @@ fn main() {
-     }
-     let _ = KNOWN_ENUMS.set(known_enums);
-     let _ = TYPE_DEFINITIONS.set(type_definitions);
+@@ -2236,7 +2137,7 @@ fn main() {
+     let (root_type_names, contract_only_type_modules) = collect_type_lanes(crates_dir);
+     let _ = ROOT_TYPE_NAMES.set(root_type_names);
+     let _ = CONTRACT_ONLY_TYPE_MODULES.set(contract_only_type_modules);
 -    let _ = NODE_TYPES.set(collect_node_types(crates_dir));
 +    let _ = NODE_TYPES.set(collect_node_types(crates_dir, SCAN_CRATES));
      let borrow_production = collect_borrow_production(crates_dir);
-     fs::write(
-         out_dir.join("ffi_dual_produced_types.tsv"),
-@@ -1601,7 +1502,11 @@ fn main() {
-         }
-         let structs = collect_pub_structs(&src_dir);
-         for s in &structs {
--            if s.fields.is_empty() {
-+            // These FFI pointers reference a handle, not the value's in-memory fields.
-+            if is_ref_only_borrow_type(&s.name)
-+                || NODE_TYPES.get().is_some_and(|types| types.contains_key(&s.name))
-+                || !s.fields.iter().any(|field| is_scalar(&field.ty))
-+            {
-                 continue;
-             }
-             let qualified = qualify_type(&s.name);
-@@ -1621,10 +1526,10 @@ fn main() {
-                 "    out.push_str(&format!(\"\\\"_size\\\": {{}}\", std::mem::size_of::<{qualified}>()));"
-             )
-             .unwrap();
--            for field in &s.fields {
-+            for field in s.fields.iter().filter(|field| is_scalar(&field.ty)) {
+     let dual_report = generate_dual_produced_report(&borrow_production);
+     fs::write(out_dir.join("ffi_dual_produced_types.tsv"), &dual_report).unwrap();
+@@ -3009,7 +2910,7 @@ fn main() {
+             for field in s.fields.iter().filter(|field| is_scalar(&field.ty)) {
                  writeln!(
                      offsets_src,
 -                    "    out.push_str(&format!(\", \\\"{field_name}\\\": {{}}\", std::mem::offset_of!({qualified}, {field_name})));",
@@ -755,7 +721,7 @@ index 71445c3e98432e294588f70d7d3dfd2118cd8c9c..e92b4ba37afb43af1f7749cc7bd6ebf3
                      field_name = field.name
                  )
                  .unwrap();
-@@ -2567,6 +2472,17 @@ fn collect_glob_type_names(file: &Path, src_dir: &Path, names: &mut BTreeSet<Str
+@@ -4104,6 +4005,17 @@ fn collect_glob_type_names(file: &Path, src_dir: &Path, names: &mut BTreeSet<Str
          Ok(c) => c,
          Err(_) => return,
      };
@@ -773,18 +739,20 @@ index 71445c3e98432e294588f70d7d3dfd2118cd8c9c..e92b4ba37afb43af1f7749cc7bd6ebf3
      for line in content.lines() {
          let line = line.trim();
          if line.starts_with("pub use super::") && line.ends_with("::*;") {
-@@ -2604,6 +2520,10 @@ fn parse_pub_structs(content: &str, out: &mut Vec<ParsedStruct>) {
-             i += 1;
-             continue;
-         }
-+        if line.split_once('{').is_some_and(|(_, body)| body.trim() == "}") {
-+            i += 1;
-+            continue;
-+        }
-         let after = &line["pub struct ".len()..];
-         let name_end = after
-             .find(|c: char| c == '{' || c == '(' || c == '<' || c == ' ')
-@@ -2647,9 +2567,10 @@ fn parse_struct_field(line: &str) -> Option<StructField> {
+@@ -4151,9 +4063,10 @@ fn parse_pub_structs(content: &str, out: &mut Vec<ParsedStruct>) {
+             .iter()
+             .filter(|field| matches!(field.vis, syn::Visibility::Public(_)))
+             .filter_map(|field| {
+-                let name = field.ident.as_ref()?.to_string();
++                let ident = field.ident.as_ref()?.to_string();
++                let name = ident.strip_prefix("r#").unwrap_or(&ident).to_string();
+                 let ty = normalize_token_type(&field.ty.to_token_stream().to_string());
+-                (is_scalar(&ty) || ty.starts_with("Option<")).then_some(StructField { name, ty })
++                (is_scalar(&ty) || ty.starts_with("Option<") || ty == "String").then_some(StructField { name, ty })
+             })
+             .collect();
+         out.push(ParsedStruct {
+@@ -4184,9 +4097,10 @@ fn parse_struct_field(line: &str) -> Option<StructField> {
      }
      let after_pub = &line[4..];
      let colon = after_pub.find(':')?;
@@ -792,15 +760,15 @@ index 71445c3e98432e294588f70d7d3dfd2118cd8c9c..e92b4ba37afb43af1f7749cc7bd6ebf3
 +    let field_name = after_pub[..colon].trim();
 +    let name = field_name.strip_prefix("r#").unwrap_or(field_name).to_string();
      let ty = after_pub[colon + 1..].trim().to_string();
--    if is_scalar(&ty) {
-+    if is_scalar(&ty) || ty == "String" {
+-    if is_scalar(&ty) || ty.starts_with("Option<") {
++    if is_scalar(&ty) || ty.starts_with("Option<") || ty == "String" {
          Some(StructField { name, ty })
      } else {
          None
-@@ -3926,6 +3847,30 @@ fn generate_field_accessors(
-     let mut output = String::new();
- 
-     for field in fields {
+@@ -5538,6 +5452,30 @@ fn generate_field_accessors(
+             }
+             continue;
+         }
 +        if field.ty == "String" {
 +            let name = &field.name;
 +            let getter = format!("flight_field_get_{snake}_{name}");
@@ -828,7 +796,7 @@ index 71445c3e98432e294588f70d7d3dfd2118cd8c9c..e92b4ba37afb43af1f7749cc7bd6ebf3
          let getter_name = format!("flight_get_{snake}_{}", field.name);
          let setter_name = format!("flight_set_{snake}_{}", field.name);
  
-@@ -3935,14 +3880,14 @@ fn generate_field_accessors(
+@@ -5547,14 +5485,14 @@ fn generate_field_accessors(
              if ref_only {
                  writeln!(
                      output,
@@ -845,7 +813,7 @@ index 71445c3e98432e294588f70d7d3dfd2118cd8c9c..e92b4ba37afb43af1f7749cc7bd6ebf3
                      field.name
                  )
                  .unwrap();
-@@ -3952,14 +3897,14 @@ fn generate_field_accessors(
+@@ -5564,14 +5502,14 @@ fn generate_field_accessors(
              if ref_only {
                  writeln!(
                      output,
@@ -862,7 +830,7 @@ index 71445c3e98432e294588f70d7d3dfd2118cd8c9c..e92b4ba37afb43af1f7749cc7bd6ebf3
                      field.name
                  )
                  .unwrap();
-@@ -3997,7 +3942,7 @@ fn generate_node_field_accessors(
+@@ -5817,7 +5755,7 @@ fn generate_node_field_accessors(
          _ => unreachable!(),
      };
  
@@ -873,7 +841,7 @@ index 71445c3e98432e294588f70d7d3dfd2118cd8c9c..e92b4ba37afb43af1f7749cc7bd6ebf3
          // These are the two current collisions; non-colliding fields keep their concise names.
 diff --git a/crates/flight-ffi/node_types.rs b/crates/flight-ffi/node_types.rs
 new file mode 100644
-index 0000000000000000000000000000000000000000..b9646561e3404f39d0e052fda59b3e1c31147ef9
+index 00000000..b9646561
 --- /dev/null
 +++ b/crates/flight-ffi/node_types.rs
 @@ -0,0 +1,104 @@

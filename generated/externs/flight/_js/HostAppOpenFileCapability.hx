@@ -1,4 +1,5 @@
 package flight._js;
 
-abstract HostAppOpenFileCapability(Dynamic) {
-}
+typedef HostAppOpenFileCapability = {
+	var subscribe:(listener:((path:String) -> Void)) -> (() -> Void);
+};

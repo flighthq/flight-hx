@@ -10,8 +10,6 @@ extern inline function booleanPaths(out:Path, pathBooleanKernel:PathBooleanKerne
 	flight._hl._fn.PathBoolean.booleanPaths(out, pathBooleanKernel, subject, clip, operation, options);
 #elseif cpp
 	flight._cpp._fn.PathBoolean.booleanPaths(out, pathBooleanKernel, subject, clip, operation, options);
-#elseif (js && flight_esm)
-	flight._js._fn.PathBoolean.booleanPaths(out, pathBooleanKernel, subject, clip, operation, options);
 #else
 	#error "flight.PathBoolean: no backend for this target."
 #end
@@ -27,8 +25,6 @@ extern inline function differencePaths(out:Path, pathBooleanKernel:PathBooleanKe
 	flight._hl._fn.PathBoolean.differencePaths(out, pathBooleanKernel, a, b, options);
 #elseif cpp
 	flight._cpp._fn.PathBoolean.differencePaths(out, pathBooleanKernel, a, b, options);
-#elseif (js && flight_esm)
-	flight._js._fn.PathBoolean.differencePaths(out, pathBooleanKernel, a, b, options);
 #else
 	#error "flight.PathBoolean: no backend for this target."
 #end
@@ -44,8 +40,6 @@ extern inline function intersectPaths(out:Path, pathBooleanKernel:PathBooleanKer
 	flight._hl._fn.PathBoolean.intersectPaths(out, pathBooleanKernel, a, b, options);
 #elseif cpp
 	flight._cpp._fn.PathBoolean.intersectPaths(out, pathBooleanKernel, a, b, options);
-#elseif (js && flight_esm)
-	flight._js._fn.PathBoolean.intersectPaths(out, pathBooleanKernel, a, b, options);
 #else
 	#error "flight.PathBoolean: no backend for this target."
 #end
@@ -61,8 +55,6 @@ extern inline function unionPaths(out:Path, pathBooleanKernel:PathBooleanKernel,
 	flight._hl._fn.PathBoolean.unionPaths(out, pathBooleanKernel, a, b, options);
 #elseif cpp
 	flight._cpp._fn.PathBoolean.unionPaths(out, pathBooleanKernel, a, b, options);
-#elseif (js && flight_esm)
-	flight._js._fn.PathBoolean.unionPaths(out, pathBooleanKernel, a, b, options);
 #else
 	#error "flight.PathBoolean: no backend for this target."
 #end
@@ -78,8 +70,6 @@ extern inline function xorPaths(out:Path, pathBooleanKernel:PathBooleanKernel, a
 	flight._hl._fn.PathBoolean.xorPaths(out, pathBooleanKernel, a, b, options);
 #elseif cpp
 	flight._cpp._fn.PathBoolean.xorPaths(out, pathBooleanKernel, a, b, options);
-#elseif (js && flight_esm)
-	flight._js._fn.PathBoolean.xorPaths(out, pathBooleanKernel, a, b, options);
 #else
 	#error "flight.PathBoolean: no backend for this target."
 #end
@@ -95,8 +85,6 @@ extern inline function explainOffsetPath(pathBooleanKernel:PathBooleanKernel, pa
 	return flight._hl._fn.PathBoolean.explainOffsetPath(pathBooleanKernel, path, delta, options);
 #elseif cpp
 	return flight._cpp._fn.PathBoolean.explainOffsetPath(pathBooleanKernel, path, delta, options);
-#elseif (js && flight_esm)
-	return flight._js._fn.PathBoolean.explainOffsetPath(pathBooleanKernel, path, delta, options);
 #else
 	#error "flight.PathBoolean: no backend for this target."
 #end
@@ -112,8 +100,6 @@ extern inline function explainSimplifyPath(pathBooleanKernel:PathBooleanKernel, 
 	return flight._hl._fn.PathBoolean.explainSimplifyPath(pathBooleanKernel, path, options);
 #elseif cpp
 	return flight._cpp._fn.PathBoolean.explainSimplifyPath(pathBooleanKernel, path, options);
-#elseif (js && flight_esm)
-	return flight._js._fn.PathBoolean.explainSimplifyPath(pathBooleanKernel, path, options);
 #else
 	#error "flight.PathBoolean: no backend for this target."
 #end
@@ -129,8 +115,6 @@ extern inline function createMartinezPathBooleanKernel():PathBooleanKernel {
 	return flight._hl._fn.PathBoolean.createMartinezPathBooleanKernel();
 #elseif cpp
 	return flight._cpp._fn.PathBoolean.createMartinezPathBooleanKernel();
-#elseif (js && flight_esm)
-	return flight._js._fn.PathBoolean.createMartinezPathBooleanKernel();
 #else
 	#error "flight.PathBoolean: no backend for this target."
 #end
@@ -146,8 +130,6 @@ extern inline function getPathBooleanFillRuleString(value:flight.PathBooleanFill
 	return cast flight._hl._fn.PathBoolean.getPathBooleanFillRuleString(value);
 #elseif cpp
 	return cast flight._cpp._fn.PathBoolean.getPathBooleanFillRuleString(value);
-#elseif (js && flight_esm)
-	return cast flight._js._fn.PathBoolean.getPathBooleanFillRuleString(value);
 #else
 	#error "flight.PathBoolean: no backend for this target."
 #end
@@ -163,8 +145,21 @@ extern inline function getPathBooleanOperationString(value:flight.PathBooleanOpe
 	return cast flight._hl._fn.PathBoolean.getPathBooleanOperationString(value);
 #elseif cpp
 	return cast flight._cpp._fn.PathBoolean.getPathBooleanOperationString(value);
-#elseif (js && flight_esm)
-	return cast flight._js._fn.PathBoolean.getPathBooleanOperationString(value);
+#else
+	#error "flight.PathBoolean: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
+extern inline function martinezPathBooleanKernel():PathBooleanKernel {
+	return flight._js._fn.PathBoolean.martinezPathBooleanKernel();
+}
+#else
+extern inline function martinezPathBooleanKernel():PathBooleanKernel {
+#if hl
+	return flight._hl._fn.PathBoolean.martinezPathBooleanKernel();
+#elseif cpp
+	return flight._cpp._fn.PathBoolean.martinezPathBooleanKernel();
 #else
 	#error "flight.PathBoolean: no backend for this target."
 #end
@@ -180,8 +175,6 @@ extern inline function parsePathBooleanFillRule(value:String):Int {
 	return flight._hl._fn.PathBoolean.parsePathBooleanFillRule(cast value);
 #elseif cpp
 	return flight._cpp._fn.PathBoolean.parsePathBooleanFillRule(cast value);
-#elseif (js && flight_esm)
-	return flight._js._fn.PathBoolean.parsePathBooleanFillRule(value);
 #else
 	#error "flight.PathBoolean: no backend for this target."
 #end
@@ -197,8 +190,6 @@ extern inline function parsePathBooleanOperation(value:String):Int {
 	return flight._hl._fn.PathBoolean.parsePathBooleanOperation(cast value);
 #elseif cpp
 	return flight._cpp._fn.PathBoolean.parsePathBooleanOperation(cast value);
-#elseif (js && flight_esm)
-	return flight._js._fn.PathBoolean.parsePathBooleanOperation(value);
 #else
 	#error "flight.PathBoolean: no backend for this target."
 #end
@@ -214,8 +205,6 @@ extern inline function offsetPath(out:Path, pathBooleanKernel:PathBooleanKernel,
 	flight._hl._fn.PathBoolean.offsetPath(out, pathBooleanKernel, path, delta, options);
 #elseif cpp
 	flight._cpp._fn.PathBoolean.offsetPath(out, pathBooleanKernel, path, delta, options);
-#elseif (js && flight_esm)
-	flight._js._fn.PathBoolean.offsetPath(out, pathBooleanKernel, path, delta, options);
 #else
 	#error "flight.PathBoolean: no backend for this target."
 #end
@@ -231,8 +220,6 @@ extern inline function getPathBooleanExplanationOperationString(value:flight.Pat
 	return cast flight._hl._fn.PathBoolean.getPathBooleanExplanationOperationString(value);
 #elseif cpp
 	return cast flight._cpp._fn.PathBoolean.getPathBooleanExplanationOperationString(value);
-#elseif (js && flight_esm)
-	return cast flight._js._fn.PathBoolean.getPathBooleanExplanationOperationString(value);
 #else
 	#error "flight.PathBoolean: no backend for this target."
 #end
@@ -248,8 +235,6 @@ extern inline function getPathBooleanExplanationReasonString(value:flight.PathBo
 	return cast flight._hl._fn.PathBoolean.getPathBooleanExplanationReasonString(value);
 #elseif cpp
 	return cast flight._cpp._fn.PathBoolean.getPathBooleanExplanationReasonString(value);
-#elseif (js && flight_esm)
-	return cast flight._js._fn.PathBoolean.getPathBooleanExplanationReasonString(value);
 #else
 	#error "flight.PathBoolean: no backend for this target."
 #end
@@ -265,8 +250,6 @@ extern inline function getPathOffsetEndString(value:flight.PathOffsetEnd):String
 	return cast flight._hl._fn.PathBoolean.getPathOffsetEndString(value);
 #elseif cpp
 	return cast flight._cpp._fn.PathBoolean.getPathOffsetEndString(value);
-#elseif (js && flight_esm)
-	return cast flight._js._fn.PathBoolean.getPathOffsetEndString(value);
 #else
 	#error "flight.PathBoolean: no backend for this target."
 #end
@@ -282,8 +265,6 @@ extern inline function getPathOffsetJoinString(value:flight.PathOffsetJoin):Stri
 	return cast flight._hl._fn.PathBoolean.getPathOffsetJoinString(value);
 #elseif cpp
 	return cast flight._cpp._fn.PathBoolean.getPathOffsetJoinString(value);
-#elseif (js && flight_esm)
-	return cast flight._js._fn.PathBoolean.getPathOffsetJoinString(value);
 #else
 	#error "flight.PathBoolean: no backend for this target."
 #end
@@ -299,8 +280,6 @@ extern inline function parsePathBooleanExplanationOperation(value:String):Int {
 	return flight._hl._fn.PathBoolean.parsePathBooleanExplanationOperation(cast value);
 #elseif cpp
 	return flight._cpp._fn.PathBoolean.parsePathBooleanExplanationOperation(cast value);
-#elseif (js && flight_esm)
-	return flight._js._fn.PathBoolean.parsePathBooleanExplanationOperation(value);
 #else
 	#error "flight.PathBoolean: no backend for this target."
 #end
@@ -316,8 +295,6 @@ extern inline function parsePathBooleanExplanationReason(value:String):Int {
 	return flight._hl._fn.PathBoolean.parsePathBooleanExplanationReason(cast value);
 #elseif cpp
 	return flight._cpp._fn.PathBoolean.parsePathBooleanExplanationReason(cast value);
-#elseif (js && flight_esm)
-	return flight._js._fn.PathBoolean.parsePathBooleanExplanationReason(value);
 #else
 	#error "flight.PathBoolean: no backend for this target."
 #end
@@ -333,8 +310,6 @@ extern inline function parsePathOffsetEnd(value:String):Int {
 	return flight._hl._fn.PathBoolean.parsePathOffsetEnd(cast value);
 #elseif cpp
 	return flight._cpp._fn.PathBoolean.parsePathOffsetEnd(cast value);
-#elseif (js && flight_esm)
-	return flight._js._fn.PathBoolean.parsePathOffsetEnd(value);
 #else
 	#error "flight.PathBoolean: no backend for this target."
 #end
@@ -350,8 +325,6 @@ extern inline function parsePathOffsetJoin(value:String):Int {
 	return flight._hl._fn.PathBoolean.parsePathOffsetJoin(cast value);
 #elseif cpp
 	return flight._cpp._fn.PathBoolean.parsePathOffsetJoin(cast value);
-#elseif (js && flight_esm)
-	return flight._js._fn.PathBoolean.parsePathOffsetJoin(value);
 #else
 	#error "flight.PathBoolean: no backend for this target."
 #end
@@ -367,25 +340,6 @@ extern inline function simplifyPath(out:Path, pathBooleanKernel:PathBooleanKerne
 	flight._hl._fn.PathBoolean.simplifyPath(out, pathBooleanKernel, path, options);
 #elseif cpp
 	flight._cpp._fn.PathBoolean.simplifyPath(out, pathBooleanKernel, path, options);
-#elseif (js && flight_esm)
-	flight._js._fn.PathBoolean.simplifyPath(out, pathBooleanKernel, path, options);
-#else
-	#error "flight.PathBoolean: no backend for this target."
-#end
-}
-#end
-#if (js && flight_esm)
-extern inline function unionAllPaths(out:Path, pathBooleanKernel:PathBooleanKernel, paths:Dynamic, options:Null<PathBooleanOptions>):Void {
-	flight._js._fn.PathBoolean.unionAllPaths(out, pathBooleanKernel, paths, options);
-}
-#else
-extern inline function unionAllPaths(out:Path, pathBooleanKernel:PathBooleanKernel, paths:Dynamic, pathsLen:Int, options:PathBooleanOptions):Void {
-#if hl
-	flight._hl._fn.PathBoolean.unionAllPaths(out, pathBooleanKernel, paths, pathsLen, options);
-#elseif cpp
-	flight._cpp._fn.PathBoolean.unionAllPaths(out, pathBooleanKernel, paths, pathsLen, options);
-#elseif (js && flight_esm)
-	flight._js._fn.PathBoolean.unionAllPaths(out, pathBooleanKernel, paths, pathsLen, options);
 #else
 	#error "flight.PathBoolean: no backend for this target."
 #end
@@ -401,8 +355,6 @@ extern inline function freePathBooleanExplanation(ptr:PathBooleanExplanation):Vo
 	flight._hl._fn.PathBoolean.freePathBooleanExplanation(ptr);
 #elseif cpp
 	flight._cpp._fn.PathBoolean.freePathBooleanExplanation(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.PathBoolean.freePathBooleanExplanation(ptr);
 #else
 	#error "flight.PathBoolean: no backend for this target."
 #end
@@ -418,8 +370,6 @@ extern inline function freePathBooleanKernel(ptr:PathBooleanKernel):Void {
 	flight._hl._fn.PathBoolean.freePathBooleanKernel(ptr);
 #elseif cpp
 	flight._cpp._fn.PathBoolean.freePathBooleanKernel(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.PathBoolean.freePathBooleanKernel(ptr);
 #else
 	#error "flight.PathBoolean: no backend for this target."
 #end

@@ -32,8 +32,6 @@ extern inline function createBitmapText(glyphSource:Dynamic):flight.FlightNode {
 	return flight._hl._fn.BitmapText.createBitmapText(glyphSource);
 #elseif cpp
 	return flight._cpp._fn.BitmapText.createBitmapText(glyphSource);
-#elseif (js && flight_esm)
-	return flight._js._fn.BitmapText.createBitmapText(glyphSource);
 #else
 	#error "flight.BitmapText: no backend for this target."
 #end
@@ -49,8 +47,6 @@ extern inline function computeBitmapTextLocalBoundsRectangle(out:Rectangle, sour
 	flight._hl._fn.BitmapText.computeBitmapTextLocalBoundsRectangle(out, source);
 #elseif cpp
 	flight._cpp._fn.BitmapText.computeBitmapTextLocalBoundsRectangle(out, source);
-#elseif (js && flight_esm)
-	flight._js._fn.BitmapText.computeBitmapTextLocalBoundsRectangle(out, source);
 #else
 	#error "flight.BitmapText: no backend for this target."
 #end
@@ -66,8 +62,6 @@ extern inline function getBitmapTextBounds(source:flight.FlightNode):Rectangle {
 	return flight._hl._fn.BitmapText.getBitmapTextBounds(source);
 #elseif cpp
 	return flight._cpp._fn.BitmapText.getBitmapTextBounds(source);
-#elseif (js && flight_esm)
-	return flight._js._fn.BitmapText.getBitmapTextBounds(source);
 #else
 	#error "flight.BitmapText: no backend for this target."
 #end
@@ -83,8 +77,6 @@ extern inline function getBitmapTextLineCount(source:flight.FlightNode):Int {
 	return flight._hl._fn.BitmapText.getBitmapTextLineCount(source);
 #elseif cpp
 	return flight._cpp._fn.BitmapText.getBitmapTextLineCount(source);
-#elseif (js && flight_esm)
-	return flight._js._fn.BitmapText.getBitmapTextLineCount(source);
 #else
 	#error "flight.BitmapText: no backend for this target."
 #end
@@ -100,8 +92,6 @@ extern inline function isBitmapTextGlyphLayoutStale(source:flight.FlightNode):Bo
 	return flight._hl._fn.BitmapText.isBitmapTextGlyphLayoutStale(source);
 #elseif cpp
 	return flight._cpp._fn.BitmapText.isBitmapTextGlyphLayoutStale(source);
-#elseif (js && flight_esm)
-	return flight._js._fn.BitmapText.isBitmapTextGlyphLayoutStale(source);
 #else
 	#error "flight.BitmapText: no backend for this target."
 #end
@@ -117,8 +107,6 @@ extern inline function isBitmapTextTruncated(source:flight.FlightNode):Bool {
 	return flight._hl._fn.BitmapText.isBitmapTextTruncated(source);
 #elseif cpp
 	return flight._cpp._fn.BitmapText.isBitmapTextTruncated(source);
-#elseif (js && flight_esm)
-	return flight._js._fn.BitmapText.isBitmapTextTruncated(source);
 #else
 	#error "flight.BitmapText: no backend for this target."
 #end
@@ -134,8 +122,6 @@ extern inline function reserveBitmapText(target:flight.FlightNode, glyphCapacity
 	flight._hl._fn.BitmapText.reserveBitmapText(target, glyphCapacity);
 #elseif cpp
 	flight._cpp._fn.BitmapText.reserveBitmapText(target, glyphCapacity);
-#elseif (js && flight_esm)
-	flight._js._fn.BitmapText.reserveBitmapText(target, glyphCapacity);
 #else
 	#error "flight.BitmapText: no backend for this target."
 #end
@@ -151,8 +137,6 @@ extern inline function setBitmapTextAlign(target:flight.FlightNode, align:flight
 	flight._hl._fn.BitmapText.setBitmapTextAlign(target, align);
 #elseif cpp
 	flight._cpp._fn.BitmapText.setBitmapTextAlign(target, align);
-#elseif (js && flight_esm)
-	flight._js._fn.BitmapText.setBitmapTextAlign(target, align);
 #else
 	#error "flight.BitmapText: no backend for this target."
 #end
@@ -168,8 +152,6 @@ extern inline function setBitmapTextEllipsis(target:flight.FlightNode, ellipsis:
 	flight._hl._fn.BitmapText.setBitmapTextEllipsis(target, cast ellipsis);
 #elseif cpp
 	flight._cpp._fn.BitmapText.setBitmapTextEllipsis(target, cast ellipsis);
-#elseif (js && flight_esm)
-	flight._js._fn.BitmapText.setBitmapTextEllipsis(target, ellipsis);
 #else
 	#error "flight.BitmapText: no backend for this target."
 #end
@@ -185,8 +167,6 @@ extern inline function setBitmapTextGlyphSource(target:flight.FlightNode, glyphS
 	flight._hl._fn.BitmapText.setBitmapTextGlyphSource(target, glyphSource);
 #elseif cpp
 	flight._cpp._fn.BitmapText.setBitmapTextGlyphSource(target, glyphSource);
-#elseif (js && flight_esm)
-	flight._js._fn.BitmapText.setBitmapTextGlyphSource(target, glyphSource);
 #else
 	#error "flight.BitmapText: no backend for this target."
 #end
@@ -202,8 +182,6 @@ extern inline function setBitmapTextLetterSpacing(target:flight.FlightNode, lett
 	flight._hl._fn.BitmapText.setBitmapTextLetterSpacing(target, letterSpacing);
 #elseif cpp
 	flight._cpp._fn.BitmapText.setBitmapTextLetterSpacing(target, letterSpacing);
-#elseif (js && flight_esm)
-	flight._js._fn.BitmapText.setBitmapTextLetterSpacing(target, letterSpacing);
 #else
 	#error "flight.BitmapText: no backend for this target."
 #end
@@ -219,8 +197,6 @@ extern inline function setBitmapTextLineHeight(target:flight.FlightNode, lineHei
 	flight._hl._fn.BitmapText.setBitmapTextLineHeight(target, lineHeight);
 #elseif cpp
 	flight._cpp._fn.BitmapText.setBitmapTextLineHeight(target, lineHeight);
-#elseif (js && flight_esm)
-	flight._js._fn.BitmapText.setBitmapTextLineHeight(target, lineHeight);
 #else
 	#error "flight.BitmapText: no backend for this target."
 #end
@@ -236,8 +212,6 @@ extern inline function setBitmapTextMaxLines(target:flight.FlightNode, maxLines:
 	flight._hl._fn.BitmapText.setBitmapTextMaxLines(target, maxLines);
 #elseif cpp
 	flight._cpp._fn.BitmapText.setBitmapTextMaxLines(target, maxLines);
-#elseif (js && flight_esm)
-	flight._js._fn.BitmapText.setBitmapTextMaxLines(target, maxLines);
 #else
 	#error "flight.BitmapText: no backend for this target."
 #end
@@ -253,8 +227,6 @@ extern inline function setBitmapTextText(target:flight.FlightNode, text:String):
 	flight._hl._fn.BitmapText.setBitmapTextText(target, cast text);
 #elseif cpp
 	flight._cpp._fn.BitmapText.setBitmapTextText(target, cast text);
-#elseif (js && flight_esm)
-	flight._js._fn.BitmapText.setBitmapTextText(target, text);
 #else
 	#error "flight.BitmapText: no backend for this target."
 #end
@@ -270,8 +242,6 @@ extern inline function setBitmapTextWrapWidth(target:flight.FlightNode, wrapWidt
 	flight._hl._fn.BitmapText.setBitmapTextWrapWidth(target, wrapWidth);
 #elseif cpp
 	flight._cpp._fn.BitmapText.setBitmapTextWrapWidth(target, wrapWidth);
-#elseif (js && flight_esm)
-	flight._js._fn.BitmapText.setBitmapTextWrapWidth(target, wrapWidth);
 #else
 	#error "flight.BitmapText: no backend for this target."
 #end
@@ -287,8 +257,6 @@ extern inline function disableBitmapTextGuards(guardState:BitmapTextGuardState):
 	flight._hl._fn.BitmapText.disableBitmapTextGuards(guardState);
 #elseif cpp
 	flight._cpp._fn.BitmapText.disableBitmapTextGuards(guardState);
-#elseif (js && flight_esm)
-	flight._js._fn.BitmapText.disableBitmapTextGuards(guardState);
 #else
 	#error "flight.BitmapText: no backend for this target."
 #end
@@ -309,8 +277,6 @@ extern inline function explainBitmapTextMissingGlyphs(glyphSource:Dynamic, text:
 	return flight._hl._fn.BitmapText.explainBitmapTextMissingGlyphs(glyphSource, cast text);
 #elseif cpp
 	return flight._cpp._fn.BitmapText.explainBitmapTextMissingGlyphs(glyphSource, cast text);
-#elseif (js && flight_esm)
-	return flight._js._fn.BitmapText.explainBitmapTextMissingGlyphs(glyphSource, text);
 #else
 	#error "flight.BitmapText: no backend for this target."
 #end
@@ -326,8 +292,6 @@ extern inline function refreshBitmapTextGlyphLayout(bitmapText:flight.FlightNode
 	return flight._hl._fn.BitmapText.refreshBitmapTextGlyphLayout(bitmapText, guardState);
 #elseif cpp
 	return flight._cpp._fn.BitmapText.refreshBitmapTextGlyphLayout(bitmapText, guardState);
-#elseif (js && flight_esm)
-	return flight._js._fn.BitmapText.refreshBitmapTextGlyphLayout(bitmapText, guardState);
 #else
 	#error "flight.BitmapText: no backend for this target."
 #end
@@ -343,8 +307,6 @@ extern inline function updateBitmapText(bitmapText:flight.FlightNode, guardState
 	flight._hl._fn.BitmapText.updateBitmapText(bitmapText, guardState);
 #elseif cpp
 	flight._cpp._fn.BitmapText.updateBitmapText(bitmapText, guardState);
-#elseif (js && flight_esm)
-	flight._js._fn.BitmapText.updateBitmapText(bitmapText, guardState);
 #else
 	#error "flight.BitmapText: no backend for this target."
 #end
@@ -360,8 +322,6 @@ extern inline function freeBitmapTextMissingGlyphs(ptr:BitmapTextMissingGlyphs):
 	flight._hl._fn.BitmapText.freeBitmapTextMissingGlyphs(ptr);
 #elseif cpp
 	flight._cpp._fn.BitmapText.freeBitmapTextMissingGlyphs(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.BitmapText.freeBitmapTextMissingGlyphs(ptr);
 #else
 	#error "flight.BitmapText: no backend for this target."
 #end

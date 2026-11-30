@@ -1,4 +1,5 @@
 package flight._js;
 
-abstract HostProtocolUnregistrationCapability(Dynamic) {
-}
+typedef HostProtocolUnregistrationCapability = {
+	var unregister:(scheme:String) -> Bool;
+};

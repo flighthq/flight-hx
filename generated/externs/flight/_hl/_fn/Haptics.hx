@@ -3,6 +3,8 @@ package flight._hl._fn;
 extern class Haptics {
 	@:hlNative("flight", "flight_cancel_device_vibration")
 	public static function cancelDeviceVibration(hostHaptics:flight._hl.HostHapticsCapability):Bool;
+	@:hlNative("flight", "flight_create_haptics_capabilities")
+	public static function createHapticsCapabilities():flight._hl.HapticsCapabilities;
 	@:hlNative("flight", "flight_get_haptics_capabilities")
 	public static function getHapticsCapabilities(out:flight._hl.HapticsCapabilities, hostHaptics:flight._hl.HostHapticsCapability):Void;
 	@:hlNative("flight", "flight_is_haptics_supported")
@@ -21,4 +23,6 @@ extern class Haptics {
 	public static function vibrateDevicePattern(hostHaptics:flight._hl.HostHapticsCapability, pattern:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_vibrate_device_waveform")
 	public static function vibrateDeviceWaveform(hostHaptics:flight._hl.HostHapticsCapability, timings:hl.Bytes, amplitudes:hl.Bytes, repeat:Int):Bool;
+	@:hlNative("flight", "flight_free_haptics_capabilities")
+	public static function freeHapticsCapabilities(ptr:flight._hl.HapticsCapabilities):Void;
 }

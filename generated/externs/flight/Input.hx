@@ -10,8 +10,6 @@ extern inline function attachGamepadInput(hostInputIngress:HostInputIngressCapab
 	flight._hl._fn.Input.attachGamepadInput(hostInputIngress, manager, source, options);
 #elseif cpp
 	flight._cpp._fn.Input.attachGamepadInput(hostInputIngress, manager, source, options);
-#elseif (js && flight_esm)
-	flight._js._fn.Input.attachGamepadInput(hostInputIngress, manager, source, options);
 #else
 	#error "flight.Input: no backend for this target."
 #end
@@ -27,8 +25,6 @@ extern inline function attachKeyboardInput(hostInputIngress:HostInputIngressCapa
 	flight._hl._fn.Input.attachKeyboardInput(hostInputIngress, manager, source, options);
 #elseif cpp
 	flight._cpp._fn.Input.attachKeyboardInput(hostInputIngress, manager, source, options);
-#elseif (js && flight_esm)
-	flight._js._fn.Input.attachKeyboardInput(hostInputIngress, manager, source, options);
 #else
 	#error "flight.Input: no backend for this target."
 #end
@@ -44,8 +40,6 @@ extern inline function attachPointerInput(hostInputIngress:HostInputIngressCapab
 	flight._hl._fn.Input.attachPointerInput(hostInputIngress, manager, source, options);
 #elseif cpp
 	flight._cpp._fn.Input.attachPointerInput(hostInputIngress, manager, source, options);
-#elseif (js && flight_esm)
-	flight._js._fn.Input.attachPointerInput(hostInputIngress, manager, source, options);
 #else
 	#error "flight.Input: no backend for this target."
 #end
@@ -61,8 +55,6 @@ extern inline function attachRelativePointerInput(hostInputIngress:HostInputIngr
 	flight._hl._fn.Input.attachRelativePointerInput(hostInputIngress, manager, source, options);
 #elseif cpp
 	flight._cpp._fn.Input.attachRelativePointerInput(hostInputIngress, manager, source, options);
-#elseif (js && flight_esm)
-	flight._js._fn.Input.attachRelativePointerInput(hostInputIngress, manager, source, options);
 #else
 	#error "flight.Input: no backend for this target."
 #end
@@ -78,8 +70,6 @@ extern inline function attachTextInput(hostInputIngress:HostInputIngressCapabili
 	flight._hl._fn.Input.attachTextInput(hostInputIngress, manager, source, options);
 #elseif cpp
 	flight._cpp._fn.Input.attachTextInput(hostInputIngress, manager, source, options);
-#elseif (js && flight_esm)
-	flight._js._fn.Input.attachTextInput(hostInputIngress, manager, source, options);
 #else
 	#error "flight.Input: no backend for this target."
 #end
@@ -95,8 +85,6 @@ extern inline function attachWheelInput(hostInputIngress:HostInputIngressCapabil
 	flight._hl._fn.Input.attachWheelInput(hostInputIngress, manager, source, options);
 #elseif cpp
 	flight._cpp._fn.Input.attachWheelInput(hostInputIngress, manager, source, options);
-#elseif (js && flight_esm)
-	flight._js._fn.Input.attachWheelInput(hostInputIngress, manager, source, options);
 #else
 	#error "flight.Input: no backend for this target."
 #end
@@ -112,8 +100,6 @@ extern inline function detachGamepadInput(manager:Dynamic, source:InputIngressSo
 	flight._hl._fn.Input.detachGamepadInput(manager, source);
 #elseif cpp
 	flight._cpp._fn.Input.detachGamepadInput(manager, source);
-#elseif (js && flight_esm)
-	flight._js._fn.Input.detachGamepadInput(manager, source);
 #else
 	#error "flight.Input: no backend for this target."
 #end
@@ -129,8 +115,6 @@ extern inline function detachKeyboardInput(manager:Dynamic, source:InputIngressS
 	flight._hl._fn.Input.detachKeyboardInput(manager, source);
 #elseif cpp
 	flight._cpp._fn.Input.detachKeyboardInput(manager, source);
-#elseif (js && flight_esm)
-	flight._js._fn.Input.detachKeyboardInput(manager, source);
 #else
 	#error "flight.Input: no backend for this target."
 #end
@@ -146,8 +130,6 @@ extern inline function detachPointerInput(manager:Dynamic, source:InputIngressSo
 	flight._hl._fn.Input.detachPointerInput(manager, source);
 #elseif cpp
 	flight._cpp._fn.Input.detachPointerInput(manager, source);
-#elseif (js && flight_esm)
-	flight._js._fn.Input.detachPointerInput(manager, source);
 #else
 	#error "flight.Input: no backend for this target."
 #end
@@ -163,8 +145,6 @@ extern inline function detachRelativePointerInput(manager:Dynamic, source:InputI
 	flight._hl._fn.Input.detachRelativePointerInput(manager, source);
 #elseif cpp
 	flight._cpp._fn.Input.detachRelativePointerInput(manager, source);
-#elseif (js && flight_esm)
-	flight._js._fn.Input.detachRelativePointerInput(manager, source);
 #else
 	#error "flight.Input: no backend for this target."
 #end
@@ -180,8 +160,6 @@ extern inline function detachTextInput(manager:Dynamic, source:InputIngressSourc
 	flight._hl._fn.Input.detachTextInput(manager, source);
 #elseif cpp
 	flight._cpp._fn.Input.detachTextInput(manager, source);
-#elseif (js && flight_esm)
-	flight._js._fn.Input.detachTextInput(manager, source);
 #else
 	#error "flight.Input: no backend for this target."
 #end
@@ -197,8 +175,6 @@ extern inline function detachWheelInput(manager:Dynamic, source:InputIngressSour
 	flight._hl._fn.Input.detachWheelInput(manager, source);
 #elseif cpp
 	flight._cpp._fn.Input.detachWheelInput(manager, source);
-#elseif (js && flight_esm)
-	flight._js._fn.Input.detachWheelInput(manager, source);
 #else
 	#error "flight.Input: no backend for this target."
 #end
@@ -214,8 +190,6 @@ extern inline function applyGamepadAxisDeadZone(value:Float, deadZone:Float):Flo
 	return flight._hl._fn.Input.applyGamepadAxisDeadZone(value, deadZone);
 #elseif cpp
 	return flight._cpp._fn.Input.applyGamepadAxisDeadZone(value, deadZone);
-#elseif (js && flight_esm)
-	return flight._js._fn.Input.applyGamepadAxisDeadZone(value, deadZone);
 #else
 	#error "flight.Input: no backend for this target."
 #end
@@ -231,8 +205,6 @@ extern inline function applyGamepadStickDeadZone(out:GamepadStickOutput, x:Float
 	flight._hl._fn.Input.applyGamepadStickDeadZone(out, x, y, deadZone);
 #elseif cpp
 	flight._cpp._fn.Input.applyGamepadStickDeadZone(out, x, y, deadZone);
-#elseif (js && flight_esm)
-	flight._js._fn.Input.applyGamepadStickDeadZone(out, x, y, deadZone);
 #else
 	#error "flight.Input: no backend for this target."
 #end
@@ -248,8 +220,6 @@ extern inline function getGamepadAxisName(mapping:flight.GamepadMapping, index:I
 	return flight._hl._fn.Input.getGamepadAxisName(mapping, index);
 #elseif cpp
 	return flight._cpp._fn.Input.getGamepadAxisName(mapping, index);
-#elseif (js && flight_esm)
-	return flight._js._fn.Input.getGamepadAxisName(mapping, index);
 #else
 	#error "flight.Input: no backend for this target."
 #end
@@ -265,8 +235,6 @@ extern inline function getGamepadButtonName(mapping:flight.GamepadMapping, index
 	return flight._hl._fn.Input.getGamepadButtonName(mapping, index);
 #elseif cpp
 	return flight._cpp._fn.Input.getGamepadButtonName(mapping, index);
-#elseif (js && flight_esm)
-	return flight._js._fn.Input.getGamepadButtonName(mapping, index);
 #else
 	#error "flight.Input: no backend for this target."
 #end
@@ -282,8 +250,6 @@ extern inline function createInputManager():Dynamic {
 	return flight._hl._fn.Input.createInputManager();
 #elseif cpp
 	return flight._cpp._fn.Input.createInputManager();
-#elseif (js && flight_esm)
-	return flight._js._fn.Input.createInputManager();
 #else
 	#error "flight.Input: no backend for this target."
 #end
@@ -299,8 +265,6 @@ extern inline function createInputState():Dynamic {
 	return flight._hl._fn.Input.createInputState();
 #elseif cpp
 	return flight._cpp._fn.Input.createInputState();
-#elseif (js && flight_esm)
-	return flight._js._fn.Input.createInputState();
 #else
 	#error "flight.Input: no backend for this target."
 #end
@@ -316,8 +280,6 @@ extern inline function connectInputStateToInputManager(state:Dynamic, manager:Dy
 	return flight._hl._fn.Input.connectInputStateToInputManager(state, manager);
 #elseif cpp
 	return flight._cpp._fn.Input.connectInputStateToInputManager(state, manager);
-#elseif (js && flight_esm)
-	return flight._js._fn.Input.connectInputStateToInputManager(state, manager);
 #else
 	#error "flight.Input: no backend for this target."
 #end
@@ -333,8 +295,6 @@ extern inline function endInputStateFrame(state:Dynamic):Void {
 	flight._hl._fn.Input.endInputStateFrame(state);
 #elseif cpp
 	flight._cpp._fn.Input.endInputStateFrame(state);
-#elseif (js && flight_esm)
-	flight._js._fn.Input.endInputStateFrame(state);
 #else
 	#error "flight.Input: no backend for this target."
 #end
@@ -350,8 +310,6 @@ extern inline function getInputGamepadAxis(state:Dynamic, gamepad:Int, axis:Int)
 	return flight._hl._fn.Input.getInputGamepadAxis(state, gamepad, axis);
 #elseif cpp
 	return flight._cpp._fn.Input.getInputGamepadAxis(state, gamepad, axis);
-#elseif (js && flight_esm)
-	return flight._js._fn.Input.getInputGamepadAxis(state, gamepad, axis);
 #else
 	#error "flight.Input: no backend for this target."
 #end
@@ -367,8 +325,6 @@ extern inline function isInputGamepadButtonDown(state:Dynamic, gamepad:Int, butt
 	return flight._hl._fn.Input.isInputGamepadButtonDown(state, gamepad, button);
 #elseif cpp
 	return flight._cpp._fn.Input.isInputGamepadButtonDown(state, gamepad, button);
-#elseif (js && flight_esm)
-	return flight._js._fn.Input.isInputGamepadButtonDown(state, gamepad, button);
 #else
 	#error "flight.Input: no backend for this target."
 #end
@@ -384,8 +340,6 @@ extern inline function isInputKeyDown(state:Dynamic, keyCode:Int):Bool {
 	return flight._hl._fn.Input.isInputKeyDown(state, keyCode);
 #elseif cpp
 	return flight._cpp._fn.Input.isInputKeyDown(state, keyCode);
-#elseif (js && flight_esm)
-	return flight._js._fn.Input.isInputKeyDown(state, keyCode);
 #else
 	#error "flight.Input: no backend for this target."
 #end
@@ -401,8 +355,6 @@ extern inline function isInputPointerButtonDown(state:Dynamic, pointerId:Int, bu
 	return flight._hl._fn.Input.isInputPointerButtonDown(state, pointerId, button);
 #elseif cpp
 	return flight._cpp._fn.Input.isInputPointerButtonDown(state, pointerId, button);
-#elseif (js && flight_esm)
-	return flight._js._fn.Input.isInputPointerButtonDown(state, pointerId, button);
 #else
 	#error "flight.Input: no backend for this target."
 #end
@@ -418,8 +370,6 @@ extern inline function wasInputGamepadButtonPressed(state:Dynamic, gamepad:Int, 
 	return flight._hl._fn.Input.wasInputGamepadButtonPressed(state, gamepad, button);
 #elseif cpp
 	return flight._cpp._fn.Input.wasInputGamepadButtonPressed(state, gamepad, button);
-#elseif (js && flight_esm)
-	return flight._js._fn.Input.wasInputGamepadButtonPressed(state, gamepad, button);
 #else
 	#error "flight.Input: no backend for this target."
 #end
@@ -435,8 +385,6 @@ extern inline function wasInputGamepadButtonReleased(state:Dynamic, gamepad:Int,
 	return flight._hl._fn.Input.wasInputGamepadButtonReleased(state, gamepad, button);
 #elseif cpp
 	return flight._cpp._fn.Input.wasInputGamepadButtonReleased(state, gamepad, button);
-#elseif (js && flight_esm)
-	return flight._js._fn.Input.wasInputGamepadButtonReleased(state, gamepad, button);
 #else
 	#error "flight.Input: no backend for this target."
 #end
@@ -452,8 +400,6 @@ extern inline function wasInputKeyPressed(state:Dynamic, keyCode:Int):Bool {
 	return flight._hl._fn.Input.wasInputKeyPressed(state, keyCode);
 #elseif cpp
 	return flight._cpp._fn.Input.wasInputKeyPressed(state, keyCode);
-#elseif (js && flight_esm)
-	return flight._js._fn.Input.wasInputKeyPressed(state, keyCode);
 #else
 	#error "flight.Input: no backend for this target."
 #end
@@ -469,8 +415,6 @@ extern inline function wasInputKeyReleased(state:Dynamic, keyCode:Int):Bool {
 	return flight._hl._fn.Input.wasInputKeyReleased(state, keyCode);
 #elseif cpp
 	return flight._cpp._fn.Input.wasInputKeyReleased(state, keyCode);
-#elseif (js && flight_esm)
-	return flight._js._fn.Input.wasInputKeyReleased(state, keyCode);
 #else
 	#error "flight.Input: no backend for this target."
 #end
@@ -486,8 +430,6 @@ extern inline function createInputTargetHandle():Dynamic {
 	return flight._hl._fn.Input.createInputTargetHandle();
 #elseif cpp
 	return flight._cpp._fn.Input.createInputTargetHandle();
-#elseif (js && flight_esm)
-	return flight._js._fn.Input.createInputTargetHandle();
 #else
 	#error "flight.Input: no backend for this target."
 #end
@@ -503,8 +445,6 @@ extern inline function createInputKeyRepeatTimer(options:InputKeyRepeatOptions):
 	return flight._hl._fn.Input.createInputKeyRepeatTimer(options);
 #elseif cpp
 	return flight._cpp._fn.Input.createInputKeyRepeatTimer(options);
-#elseif (js && flight_esm)
-	return flight._js._fn.Input.createInputKeyRepeatTimer(options);
 #else
 	#error "flight.Input: no backend for this target."
 #end
@@ -520,8 +460,6 @@ extern inline function advanceInputKeyRepeatTimer(timer:Dynamic, nowMs:Float):Vo
 	flight._hl._fn.Input.advanceInputKeyRepeatTimer(timer, nowMs);
 #elseif cpp
 	flight._cpp._fn.Input.advanceInputKeyRepeatTimer(timer, nowMs);
-#elseif (js && flight_esm)
-	flight._js._fn.Input.advanceInputKeyRepeatTimer(timer, nowMs);
 #else
 	#error "flight.Input: no backend for this target."
 #end
@@ -542,8 +480,6 @@ extern inline function stopInputKeyRepeatTimer(timer:Dynamic):Void {
 	flight._hl._fn.Input.stopInputKeyRepeatTimer(timer);
 #elseif cpp
 	flight._cpp._fn.Input.stopInputKeyRepeatTimer(timer);
-#elseif (js && flight_esm)
-	flight._js._fn.Input.stopInputKeyRepeatTimer(timer);
 #else
 	#error "flight.Input: no backend for this target."
 #end
@@ -559,8 +495,6 @@ extern inline function freeInputManagerRef(ptr:InputManager):Void {
 	flight._hl._fn.Input.freeInputManagerRef(ptr);
 #elseif cpp
 	flight._cpp._fn.Input.freeInputManagerRef(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Input.freeInputManagerRef(ptr);
 #else
 	#error "flight.Input: no backend for this target."
 #end
@@ -576,8 +510,6 @@ extern inline function freeInputStateRef(ptr:InputState):Void {
 	flight._hl._fn.Input.freeInputStateRef(ptr);
 #elseif cpp
 	flight._cpp._fn.Input.freeInputStateRef(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Input.freeInputStateRef(ptr);
 #else
 	#error "flight.Input: no backend for this target."
 #end
@@ -593,8 +525,6 @@ extern inline function freeInputDisposer(ptr:InputDisposer):Void {
 	flight._hl._fn.Input.freeInputDisposer(ptr);
 #elseif cpp
 	flight._cpp._fn.Input.freeInputDisposer(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Input.freeInputDisposer(ptr);
 #else
 	#error "flight.Input: no backend for this target."
 #end
@@ -610,8 +540,6 @@ extern inline function freeInputTargetHandleRef(ptr:InputTargetHandle):Void {
 	flight._hl._fn.Input.freeInputTargetHandleRef(ptr);
 #elseif cpp
 	flight._cpp._fn.Input.freeInputTargetHandleRef(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Input.freeInputTargetHandleRef(ptr);
 #else
 	#error "flight.Input: no backend for this target."
 #end
@@ -627,8 +555,6 @@ extern inline function freeInputKeyRepeatTimerRef(ptr:InputKeyRepeatTimer):Void 
 	flight._hl._fn.Input.freeInputKeyRepeatTimerRef(ptr);
 #elseif cpp
 	flight._cpp._fn.Input.freeInputKeyRepeatTimerRef(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Input.freeInputKeyRepeatTimerRef(ptr);
 #else
 	#error "flight.Input: no backend for this target."
 #end

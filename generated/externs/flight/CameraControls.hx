@@ -10,8 +10,6 @@ extern inline function createCameraShake():CameraShake {
 	return flight._hl._fn.CameraControls.createCameraShake();
 #elseif cpp
 	return flight._cpp._fn.CameraControls.createCameraShake();
-#elseif (js && flight_esm)
-	return flight._js._fn.CameraControls.createCameraShake();
 #else
 	#error "flight.CameraControls: no backend for this target."
 #end
@@ -27,8 +25,6 @@ extern inline function createCameraShakeOffset():CameraShakeOffset {
 	return flight._hl._fn.CameraControls.createCameraShakeOffset();
 #elseif cpp
 	return flight._cpp._fn.CameraControls.createCameraShakeOffset();
-#elseif (js && flight_esm)
-	return flight._js._fn.CameraControls.createCameraShakeOffset();
 #else
 	#error "flight.CameraControls: no backend for this target."
 #end
@@ -44,8 +40,6 @@ extern inline function addCameraShakeTrauma(shake:CameraShake, amount:Float):Voi
 	flight._hl._fn.CameraControls.addCameraShakeTrauma(shake, amount);
 #elseif cpp
 	flight._cpp._fn.CameraControls.addCameraShakeTrauma(shake, amount);
-#elseif (js && flight_esm)
-	flight._js._fn.CameraControls.addCameraShakeTrauma(shake, amount);
 #else
 	#error "flight.CameraControls: no backend for this target."
 #end
@@ -61,8 +55,6 @@ extern inline function resetCameraShake(shake:CameraShake):Void {
 	flight._hl._fn.CameraControls.resetCameraShake(shake);
 #elseif cpp
 	flight._cpp._fn.CameraControls.resetCameraShake(shake);
-#elseif (js && flight_esm)
-	flight._js._fn.CameraControls.resetCameraShake(shake);
 #else
 	#error "flight.CameraControls: no backend for this target."
 #end
@@ -78,8 +70,6 @@ extern inline function updateCameraShake(shake:CameraShake, dt:Float, out:Camera
 	flight._hl._fn.CameraControls.updateCameraShake(shake, dt, out);
 #elseif cpp
 	flight._cpp._fn.CameraControls.updateCameraShake(shake, dt, out);
-#elseif (js && flight_esm)
-	flight._js._fn.CameraControls.updateCameraShake(shake, dt, out);
 #else
 	#error "flight.CameraControls: no backend for this target."
 #end
@@ -95,8 +85,6 @@ extern inline function createFlyCameraController(options:FlyCameraControllerOpti
 	return flight._hl._fn.CameraControls.createFlyCameraController(options);
 #elseif cpp
 	return flight._cpp._fn.CameraControls.createFlyCameraController(options);
-#elseif (js && flight_esm)
-	return flight._js._fn.CameraControls.createFlyCameraController(options);
 #else
 	#error "flight.CameraControls: no backend for this target."
 #end
@@ -112,8 +100,6 @@ extern inline function cloneFlyCameraController(source:FlyCameraController):FlyC
 	return flight._hl._fn.CameraControls.cloneFlyCameraController(source);
 #elseif cpp
 	return flight._cpp._fn.CameraControls.cloneFlyCameraController(source);
-#elseif (js && flight_esm)
-	return flight._js._fn.CameraControls.cloneFlyCameraController(source);
 #else
 	#error "flight.CameraControls: no backend for this target."
 #end
@@ -129,8 +115,6 @@ extern inline function copyFlyCameraController(out:FlyCameraController, source:F
 	flight._hl._fn.CameraControls.copyFlyCameraController(out, source);
 #elseif cpp
 	flight._cpp._fn.CameraControls.copyFlyCameraController(out, source);
-#elseif (js && flight_esm)
-	flight._js._fn.CameraControls.copyFlyCameraController(out, source);
 #else
 	#error "flight.CameraControls: no backend for this target."
 #end
@@ -146,8 +130,6 @@ extern inline function lookFlyCameraController(controller:FlyCameraController, d
 	flight._hl._fn.CameraControls.lookFlyCameraController(controller, deltaYaw, deltaPitch);
 #elseif cpp
 	flight._cpp._fn.CameraControls.lookFlyCameraController(controller, deltaYaw, deltaPitch);
-#elseif (js && flight_esm)
-	flight._js._fn.CameraControls.lookFlyCameraController(controller, deltaYaw, deltaPitch);
 #else
 	#error "flight.CameraControls: no backend for this target."
 #end
@@ -163,8 +145,6 @@ extern inline function moveFlyCameraController(controller:FlyCameraController, f
 	flight._hl._fn.CameraControls.moveFlyCameraController(controller, forward, right, up);
 #elseif cpp
 	flight._cpp._fn.CameraControls.moveFlyCameraController(controller, forward, right, up);
-#elseif (js && flight_esm)
-	flight._js._fn.CameraControls.moveFlyCameraController(controller, forward, right, up);
 #else
 	#error "flight.CameraControls: no backend for this target."
 #end
@@ -180,8 +160,6 @@ extern inline function resetFlyCameraController(controller:FlyCameraController, 
 	flight._hl._fn.CameraControls.resetFlyCameraController(controller, options);
 #elseif cpp
 	flight._cpp._fn.CameraControls.resetFlyCameraController(controller, options);
-#elseif (js && flight_esm)
-	flight._js._fn.CameraControls.resetFlyCameraController(controller, options);
 #else
 	#error "flight.CameraControls: no backend for this target."
 #end
@@ -197,8 +175,6 @@ extern inline function snapFlyCameraController(controller:FlyCameraController):V
 	flight._hl._fn.CameraControls.snapFlyCameraController(controller);
 #elseif cpp
 	flight._cpp._fn.CameraControls.snapFlyCameraController(controller);
-#elseif (js && flight_esm)
-	flight._js._fn.CameraControls.snapFlyCameraController(controller);
 #else
 	#error "flight.CameraControls: no backend for this target."
 #end
@@ -214,8 +190,6 @@ extern inline function updateFlyCameraController(controller:FlyCameraController,
 	flight._hl._fn.CameraControls.updateFlyCameraController(controller, camera, deltaTime);
 #elseif cpp
 	flight._cpp._fn.CameraControls.updateFlyCameraController(controller, camera, deltaTime);
-#elseif (js && flight_esm)
-	flight._js._fn.CameraControls.updateFlyCameraController(controller, camera, deltaTime);
 #else
 	#error "flight.CameraControls: no backend for this target."
 #end
@@ -231,8 +205,6 @@ extern inline function updateCamera2dFollow(guardState:Dynamic, camera:Camera2D,
 	flight._hl._fn.CameraControls.updateCamera2dFollow(guardState, camera, viewportWidth, viewportHeight, targetX, targetY, deltaTime, options);
 #elseif cpp
 	flight._cpp._fn.CameraControls.updateCamera2dFollow(guardState, camera, viewportWidth, viewportHeight, targetX, targetY, deltaTime, options);
-#elseif (js && flight_esm)
-	flight._js._fn.CameraControls.updateCamera2dFollow(guardState, camera, viewportWidth, viewportHeight, targetX, targetY, deltaTime, options);
 #else
 	#error "flight.CameraControls: no backend for this target."
 #end
@@ -248,8 +220,6 @@ extern inline function frameOrbitCameraControllerToSphere(controller:OrbitCamera
 	return flight._hl._fn.CameraControls.frameOrbitCameraControllerToSphere(controller, projection, sphere, aspect, padding);
 #elseif cpp
 	return flight._cpp._fn.CameraControls.frameOrbitCameraControllerToSphere(controller, projection, sphere, aspect, padding);
-#elseif (js && flight_esm)
-	return flight._js._fn.CameraControls.frameOrbitCameraControllerToSphere(controller, projection, sphere, aspect, padding);
 #else
 	#error "flight.CameraControls: no backend for this target."
 #end
@@ -265,8 +235,6 @@ extern inline function getPerspectiveProjectionFrameDistanceToSphere(projection:
 	return flight._hl._fn.CameraControls.getPerspectiveProjectionFrameDistanceToSphere(projection, radius, aspect, padding);
 #elseif cpp
 	return flight._cpp._fn.CameraControls.getPerspectiveProjectionFrameDistanceToSphere(projection, radius, aspect, padding);
-#elseif (js && flight_esm)
-	return flight._js._fn.CameraControls.getPerspectiveProjectionFrameDistanceToSphere(projection, radius, aspect, padding);
 #else
 	#error "flight.CameraControls: no backend for this target."
 #end
@@ -282,8 +250,6 @@ extern inline function setOrthographicProjectionFrameToSphere(projection:Orthogr
 	flight._hl._fn.CameraControls.setOrthographicProjectionFrameToSphere(projection, radius, aspect, padding);
 #elseif cpp
 	flight._cpp._fn.CameraControls.setOrthographicProjectionFrameToSphere(projection, radius, aspect, padding);
-#elseif (js && flight_esm)
-	flight._js._fn.CameraControls.setOrthographicProjectionFrameToSphere(projection, radius, aspect, padding);
 #else
 	#error "flight.CameraControls: no backend for this target."
 #end
@@ -299,8 +265,6 @@ extern inline function createOrbitCameraController(options:OrbitCameraController
 	return flight._hl._fn.CameraControls.createOrbitCameraController(options);
 #elseif cpp
 	return flight._cpp._fn.CameraControls.createOrbitCameraController(options);
-#elseif (js && flight_esm)
-	return flight._js._fn.CameraControls.createOrbitCameraController(options);
 #else
 	#error "flight.CameraControls: no backend for this target."
 #end
@@ -316,8 +280,6 @@ extern inline function cloneOrbitCameraController(source:OrbitCameraController):
 	return flight._hl._fn.CameraControls.cloneOrbitCameraController(source);
 #elseif cpp
 	return flight._cpp._fn.CameraControls.cloneOrbitCameraController(source);
-#elseif (js && flight_esm)
-	return flight._js._fn.CameraControls.cloneOrbitCameraController(source);
 #else
 	#error "flight.CameraControls: no backend for this target."
 #end
@@ -333,8 +295,6 @@ extern inline function copyOrbitCameraController(out:OrbitCameraController, sour
 	flight._hl._fn.CameraControls.copyOrbitCameraController(out, source);
 #elseif cpp
 	flight._cpp._fn.CameraControls.copyOrbitCameraController(out, source);
-#elseif (js && flight_esm)
-	flight._js._fn.CameraControls.copyOrbitCameraController(out, source);
 #else
 	#error "flight.CameraControls: no backend for this target."
 #end
@@ -350,8 +310,6 @@ extern inline function dollyOrbitCameraController(controller:OrbitCameraControll
 	flight._hl._fn.CameraControls.dollyOrbitCameraController(controller, deltaDistance);
 #elseif cpp
 	flight._cpp._fn.CameraControls.dollyOrbitCameraController(controller, deltaDistance);
-#elseif (js && flight_esm)
-	flight._js._fn.CameraControls.dollyOrbitCameraController(controller, deltaDistance);
 #else
 	#error "flight.CameraControls: no backend for this target."
 #end
@@ -367,8 +325,6 @@ extern inline function panOrbitCameraController(controller:OrbitCameraController
 	flight._hl._fn.CameraControls.panOrbitCameraController(controller, deltaRight, deltaUp);
 #elseif cpp
 	flight._cpp._fn.CameraControls.panOrbitCameraController(controller, deltaRight, deltaUp);
-#elseif (js && flight_esm)
-	flight._js._fn.CameraControls.panOrbitCameraController(controller, deltaRight, deltaUp);
 #else
 	#error "flight.CameraControls: no backend for this target."
 #end
@@ -384,8 +340,6 @@ extern inline function panOrbitCameraControllerInViewPlane(controller:OrbitCamer
 	flight._hl._fn.CameraControls.panOrbitCameraControllerInViewPlane(controller, deltaRight, deltaUp);
 #elseif cpp
 	flight._cpp._fn.CameraControls.panOrbitCameraControllerInViewPlane(controller, deltaRight, deltaUp);
-#elseif (js && flight_esm)
-	flight._js._fn.CameraControls.panOrbitCameraControllerInViewPlane(controller, deltaRight, deltaUp);
 #else
 	#error "flight.CameraControls: no backend for this target."
 #end
@@ -401,8 +355,6 @@ extern inline function resetOrbitCameraController(controller:OrbitCameraControll
 	flight._hl._fn.CameraControls.resetOrbitCameraController(controller, options);
 #elseif cpp
 	flight._cpp._fn.CameraControls.resetOrbitCameraController(controller, options);
-#elseif (js && flight_esm)
-	flight._js._fn.CameraControls.resetOrbitCameraController(controller, options);
 #else
 	#error "flight.CameraControls: no backend for this target."
 #end
@@ -418,8 +370,6 @@ extern inline function rotateOrbitCameraController(controller:OrbitCameraControl
 	flight._hl._fn.CameraControls.rotateOrbitCameraController(controller, deltaAzimuth, deltaPolar);
 #elseif cpp
 	flight._cpp._fn.CameraControls.rotateOrbitCameraController(controller, deltaAzimuth, deltaPolar);
-#elseif (js && flight_esm)
-	flight._js._fn.CameraControls.rotateOrbitCameraController(controller, deltaAzimuth, deltaPolar);
 #else
 	#error "flight.CameraControls: no backend for this target."
 #end
@@ -435,8 +385,6 @@ extern inline function snapOrbitCameraController(controller:OrbitCameraControlle
 	flight._hl._fn.CameraControls.snapOrbitCameraController(controller);
 #elseif cpp
 	flight._cpp._fn.CameraControls.snapOrbitCameraController(controller);
-#elseif (js && flight_esm)
-	flight._js._fn.CameraControls.snapOrbitCameraController(controller);
 #else
 	#error "flight.CameraControls: no backend for this target."
 #end
@@ -452,8 +400,6 @@ extern inline function updateOrbitCameraController(controller:OrbitCameraControl
 	flight._hl._fn.CameraControls.updateOrbitCameraController(controller, camera, deltaTime);
 #elseif cpp
 	flight._cpp._fn.CameraControls.updateOrbitCameraController(controller, camera, deltaTime);
-#elseif (js && flight_esm)
-	flight._js._fn.CameraControls.updateOrbitCameraController(controller, camera, deltaTime);
 #else
 	#error "flight.CameraControls: no backend for this target."
 #end
@@ -469,8 +415,6 @@ extern inline function freeCameraShake(ptr:CameraShake):Void {
 	flight._hl._fn.CameraControls.freeCameraShake(ptr);
 #elseif cpp
 	flight._cpp._fn.CameraControls.freeCameraShake(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.CameraControls.freeCameraShake(ptr);
 #else
 	#error "flight.CameraControls: no backend for this target."
 #end
@@ -486,8 +430,6 @@ extern inline function freeCameraShakeOffset(ptr:CameraShakeOffset):Void {
 	flight._hl._fn.CameraControls.freeCameraShakeOffset(ptr);
 #elseif cpp
 	flight._cpp._fn.CameraControls.freeCameraShakeOffset(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.CameraControls.freeCameraShakeOffset(ptr);
 #else
 	#error "flight.CameraControls: no backend for this target."
 #end
@@ -503,8 +445,6 @@ extern inline function freeFlyCameraController(ptr:FlyCameraController):Void {
 	flight._hl._fn.CameraControls.freeFlyCameraController(ptr);
 #elseif cpp
 	flight._cpp._fn.CameraControls.freeFlyCameraController(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.CameraControls.freeFlyCameraController(ptr);
 #else
 	#error "flight.CameraControls: no backend for this target."
 #end
@@ -520,8 +460,6 @@ extern inline function freeOrbitCameraController(ptr:OrbitCameraController):Void
 	flight._hl._fn.CameraControls.freeOrbitCameraController(ptr);
 #elseif cpp
 	flight._cpp._fn.CameraControls.freeOrbitCameraController(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.CameraControls.freeOrbitCameraController(ptr);
 #else
 	#error "flight.CameraControls: no backend for this target."
 #end

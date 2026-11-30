@@ -1,4 +1,5 @@
 package flight._js;
 
-abstract DownloadedUpdate(Dynamic) {
-}
+typedef DownloadedUpdate = {
+	final info:flight._js.UpdateInfo;
+};

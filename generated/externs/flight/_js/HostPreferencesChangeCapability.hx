@@ -1,4 +1,6 @@
 package flight._js;
 
-abstract HostPreferencesChangeCapability(Dynamic) {
-}
+typedef HostPreferencesChangeCapability = {
+	var destroy:() -> Void;
+	var subscribe:(listener:((change:flight._js.StorageChange) -> Void)) -> Null<() -> Void>;
+};

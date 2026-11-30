@@ -32,8 +32,6 @@ extern inline function areTextureAtlasGuardsEnabled(state:TextureAtlasGuardState
 	return flight._hl._fn.TextureAtlas.areTextureAtlasGuardsEnabled(state);
 #elseif cpp
 	return flight._cpp._fn.TextureAtlas.areTextureAtlasGuardsEnabled(state);
-#elseif (js && flight_esm)
-	return flight._js._fn.TextureAtlas.areTextureAtlasGuardsEnabled(state);
 #else
 	#error "flight.TextureAtlas: no backend for this target."
 #end
@@ -49,8 +47,6 @@ extern inline function disableTextureAtlasGuards(state:TextureAtlasGuardState):V
 	flight._hl._fn.TextureAtlas.disableTextureAtlasGuards(state);
 #elseif cpp
 	flight._cpp._fn.TextureAtlas.disableTextureAtlasGuards(state);
-#elseif (js && flight_esm)
-	flight._js._fn.TextureAtlas.disableTextureAtlasGuards(state);
 #else
 	#error "flight.TextureAtlas: no backend for this target."
 #end
@@ -71,8 +67,6 @@ extern inline function createTextureAtlas():Dynamic {
 	return flight._hl._fn.TextureAtlas.createTextureAtlas();
 #elseif cpp
 	return flight._cpp._fn.TextureAtlas.createTextureAtlas();
-#elseif (js && flight_esm)
-	return flight._js._fn.TextureAtlas.createTextureAtlas();
 #else
 	#error "flight.TextureAtlas: no backend for this target."
 #end
@@ -88,8 +82,6 @@ extern inline function disposeTextureAtlas(atlas:TextureAtlas):Void {
 	flight._hl._fn.TextureAtlas.disposeTextureAtlas(atlas);
 #elseif cpp
 	flight._cpp._fn.TextureAtlas.disposeTextureAtlas(atlas);
-#elseif (js && flight_esm)
-	flight._js._fn.TextureAtlas.disposeTextureAtlas(atlas);
 #else
 	#error "flight.TextureAtlas: no backend for this target."
 #end
@@ -105,8 +97,6 @@ extern inline function getTextureAtlasByteSize(atlas:TextureAtlas):Int {
 	return flight._hl._fn.TextureAtlas.getTextureAtlasByteSize(atlas);
 #elseif cpp
 	return flight._cpp._fn.TextureAtlas.getTextureAtlasByteSize(atlas);
-#elseif (js && flight_esm)
-	return flight._js._fn.TextureAtlas.getTextureAtlasByteSize(atlas);
 #else
 	#error "flight.TextureAtlas: no backend for this target."
 #end
@@ -122,8 +112,6 @@ extern inline function createTextureAtlasFromImageResource(resource:Dynamic):Dyn
 	return flight._hl._fn.TextureAtlas.createTextureAtlasFromImageResource(resource);
 #elseif cpp
 	return flight._cpp._fn.TextureAtlas.createTextureAtlasFromImageResource(resource);
-#elseif (js && flight_esm)
-	return flight._js._fn.TextureAtlas.createTextureAtlasFromImageResource(resource);
 #else
 	#error "flight.TextureAtlas: no backend for this target."
 #end
@@ -139,8 +127,6 @@ extern inline function createTextureAtlasFromGrid(options:GridSliceOptions, text
 	return flight._hl._fn.TextureAtlas.createTextureAtlasFromGrid(options, texture);
 #elseif cpp
 	return flight._cpp._fn.TextureAtlas.createTextureAtlasFromGrid(options, texture);
-#elseif (js && flight_esm)
-	return flight._js._fn.TextureAtlas.createTextureAtlasFromGrid(options, texture);
 #else
 	#error "flight.TextureAtlas: no backend for this target."
 #end
@@ -156,8 +142,6 @@ extern inline function createTextureAtlasRegion():Dynamic {
 	return flight._hl._fn.TextureAtlas.createTextureAtlasRegion();
 #elseif cpp
 	return flight._cpp._fn.TextureAtlas.createTextureAtlasRegion();
-#elseif (js && flight_esm)
-	return flight._js._fn.TextureAtlas.createTextureAtlasRegion();
 #else
 	#error "flight.TextureAtlas: no backend for this target."
 #end
@@ -173,8 +157,6 @@ extern inline function addTextureAtlasRegion(target:TextureAtlas, x:Float, y:Flo
 	flight._hl._fn.TextureAtlas.addTextureAtlasRegion(target, x, y, width, height, pivotX, pivotY, cast name);
 #elseif cpp
 	flight._cpp._fn.TextureAtlas.addTextureAtlasRegion(target, x, y, width, height, pivotX, pivotY, cast name);
-#elseif (js && flight_esm)
-	flight._js._fn.TextureAtlas.addTextureAtlasRegion(target, x, y, width, height, pivotX, pivotY, name);
 #else
 	#error "flight.TextureAtlas: no backend for this target."
 #end
@@ -190,8 +172,6 @@ extern inline function addTextureAtlasRegionCorners(target:TextureAtlas, ax:Floa
 	flight._hl._fn.TextureAtlas.addTextureAtlasRegionCorners(target, ax, ay, bx, by, pivotX, pivotY, cast name);
 #elseif cpp
 	flight._cpp._fn.TextureAtlas.addTextureAtlasRegionCorners(target, ax, ay, bx, by, pivotX, pivotY, cast name);
-#elseif (js && flight_esm)
-	flight._js._fn.TextureAtlas.addTextureAtlasRegionCorners(target, ax, ay, bx, by, pivotX, pivotY, name);
 #else
 	#error "flight.TextureAtlas: no backend for this target."
 #end
@@ -207,8 +187,6 @@ extern inline function addTextureAtlasRegionRectangle(target:TextureAtlas, rect:
 	flight._hl._fn.TextureAtlas.addTextureAtlasRegionRectangle(target, rect, pivot, cast name);
 #elseif cpp
 	flight._cpp._fn.TextureAtlas.addTextureAtlasRegionRectangle(target, rect, pivot, cast name);
-#elseif (js && flight_esm)
-	flight._js._fn.TextureAtlas.addTextureAtlasRegionRectangle(target, rect, pivot, name);
 #else
 	#error "flight.TextureAtlas: no backend for this target."
 #end
@@ -224,8 +202,6 @@ extern inline function addTextureAtlasRegionVector2(target:TextureAtlas, a:Vecto
 	flight._hl._fn.TextureAtlas.addTextureAtlasRegionVector2(target, a, b, pivot, cast name);
 #elseif cpp
 	flight._cpp._fn.TextureAtlas.addTextureAtlasRegionVector2(target, a, b, pivot, cast name);
-#elseif (js && flight_esm)
-	flight._js._fn.TextureAtlas.addTextureAtlasRegionVector2(target, a, b, pivot, name);
 #else
 	#error "flight.TextureAtlas: no backend for this target."
 #end
@@ -241,8 +217,6 @@ extern inline function clearTextureAtlasRegions(target:TextureAtlas):Void {
 	flight._hl._fn.TextureAtlas.clearTextureAtlasRegions(target);
 #elseif cpp
 	flight._cpp._fn.TextureAtlas.clearTextureAtlasRegions(target);
-#elseif (js && flight_esm)
-	flight._js._fn.TextureAtlas.clearTextureAtlasRegions(target);
 #else
 	#error "flight.TextureAtlas: no backend for this target."
 #end
@@ -258,8 +232,6 @@ extern inline function explainTextureAtlasRegionTexture(atlas:TextureAtlas, regi
 	return flight._hl._fn.TextureAtlas.explainTextureAtlasRegionTexture(atlas, regionId);
 #elseif cpp
 	return flight._cpp._fn.TextureAtlas.explainTextureAtlasRegionTexture(atlas, regionId);
-#elseif (js && flight_esm)
-	return flight._js._fn.TextureAtlas.explainTextureAtlasRegionTexture(atlas, regionId);
 #else
 	#error "flight.TextureAtlas: no backend for this target."
 #end
@@ -275,8 +247,6 @@ extern inline function getTextureAtlasRegionById(atlas:TextureAtlas, id:Int):Dyn
 	return flight._hl._fn.TextureAtlas.getTextureAtlasRegionById(atlas, id);
 #elseif cpp
 	return flight._cpp._fn.TextureAtlas.getTextureAtlasRegionById(atlas, id);
-#elseif (js && flight_esm)
-	return flight._js._fn.TextureAtlas.getTextureAtlasRegionById(atlas, id);
 #else
 	#error "flight.TextureAtlas: no backend for this target."
 #end
@@ -292,8 +262,6 @@ extern inline function getTextureAtlasRegionByName(atlas:TextureAtlas, name:Stri
 	return flight._hl._fn.TextureAtlas.getTextureAtlasRegionByName(atlas, cast name);
 #elseif cpp
 	return flight._cpp._fn.TextureAtlas.getTextureAtlasRegionByName(atlas, cast name);
-#elseif (js && flight_esm)
-	return flight._js._fn.TextureAtlas.getTextureAtlasRegionByName(atlas, name);
 #else
 	#error "flight.TextureAtlas: no backend for this target."
 #end
@@ -309,8 +277,6 @@ extern inline function getTextureAtlasRegionByOrdinal(atlas:TextureAtlas, prefix
 	return flight._hl._fn.TextureAtlas.getTextureAtlasRegionByOrdinal(atlas, cast prefix, ordinal);
 #elseif cpp
 	return flight._cpp._fn.TextureAtlas.getTextureAtlasRegionByOrdinal(atlas, cast prefix, ordinal);
-#elseif (js && flight_esm)
-	return flight._js._fn.TextureAtlas.getTextureAtlasRegionByOrdinal(atlas, prefix, ordinal);
 #else
 	#error "flight.TextureAtlas: no backend for this target."
 #end
@@ -326,8 +292,6 @@ extern inline function getTextureAtlasRegionCount(atlas:TextureAtlas):Int {
 	return flight._hl._fn.TextureAtlas.getTextureAtlasRegionCount(atlas);
 #elseif cpp
 	return flight._cpp._fn.TextureAtlas.getTextureAtlasRegionCount(atlas);
-#elseif (js && flight_esm)
-	return flight._js._fn.TextureAtlas.getTextureAtlasRegionCount(atlas);
 #else
 	#error "flight.TextureAtlas: no backend for this target."
 #end
@@ -343,8 +307,6 @@ extern inline function getTextureAtlasRegionFrame(out:Rectangle, region:TextureA
 	flight._hl._fn.TextureAtlas.getTextureAtlasRegionFrame(out, region);
 #elseif cpp
 	flight._cpp._fn.TextureAtlas.getTextureAtlasRegionFrame(out, region);
-#elseif (js && flight_esm)
-	flight._js._fn.TextureAtlas.getTextureAtlasRegionFrame(out, region);
 #else
 	#error "flight.TextureAtlas: no backend for this target."
 #end
@@ -360,8 +322,6 @@ extern inline function getTextureAtlasRegionOrdinal(region:TextureAtlasRegion):F
 	return flight._hl._fn.TextureAtlas.getTextureAtlasRegionOrdinal(region);
 #elseif cpp
 	return flight._cpp._fn.TextureAtlas.getTextureAtlasRegionOrdinal(region);
-#elseif (js && flight_esm)
-	return flight._js._fn.TextureAtlas.getTextureAtlasRegionOrdinal(region);
 #else
 	#error "flight.TextureAtlas: no backend for this target."
 #end
@@ -377,8 +337,6 @@ extern inline function getTextureAtlasRegionTexture(atlas:Dynamic, regionId:Int,
 	return flight._hl._fn.TextureAtlas.getTextureAtlasRegionTexture(atlas, regionId, guards);
 #elseif cpp
 	return flight._cpp._fn.TextureAtlas.getTextureAtlasRegionTexture(atlas, regionId, guards);
-#elseif (js && flight_esm)
-	return flight._js._fn.TextureAtlas.getTextureAtlasRegionTexture(atlas, regionId, guards);
 #else
 	#error "flight.TextureAtlas: no backend for this target."
 #end
@@ -394,8 +352,6 @@ extern inline function getTextureAtlasRegionUv(out:Rectangle, region:TextureAtla
 	flight._hl._fn.TextureAtlas.getTextureAtlasRegionUv(out, region, imageWidth, imageHeight);
 #elseif cpp
 	flight._cpp._fn.TextureAtlas.getTextureAtlasRegionUv(out, region, imageWidth, imageHeight);
-#elseif (js && flight_esm)
-	flight._js._fn.TextureAtlas.getTextureAtlasRegionUv(out, region, imageWidth, imageHeight);
 #else
 	#error "flight.TextureAtlas: no backend for this target."
 #end
@@ -411,8 +367,6 @@ extern inline function getTextureAtlasRegionUvQuad(out:Dynamic, region:TextureAt
 	flight._hl._fn.TextureAtlas.getTextureAtlasRegionUvQuad(out, region, imageWidth, imageHeight);
 #elseif cpp
 	flight._cpp._fn.TextureAtlas.getTextureAtlasRegionUvQuad(out, region, imageWidth, imageHeight);
-#elseif (js && flight_esm)
-	flight._js._fn.TextureAtlas.getTextureAtlasRegionUvQuad(out, region, imageWidth, imageHeight);
 #else
 	#error "flight.TextureAtlas: no backend for this target."
 #end
@@ -428,8 +382,6 @@ extern inline function hasTextureAtlasRegion(atlas:TextureAtlas, name:String):Bo
 	return flight._hl._fn.TextureAtlas.hasTextureAtlasRegion(atlas, cast name);
 #elseif cpp
 	return flight._cpp._fn.TextureAtlas.hasTextureAtlasRegion(atlas, cast name);
-#elseif (js && flight_esm)
-	return flight._js._fn.TextureAtlas.hasTextureAtlasRegion(atlas, name);
 #else
 	#error "flight.TextureAtlas: no backend for this target."
 #end
@@ -445,8 +397,6 @@ extern inline function removeTextureAtlasRegion(target:TextureAtlas, id:Int):Boo
 	return flight._hl._fn.TextureAtlas.removeTextureAtlasRegion(target, id);
 #elseif cpp
 	return flight._cpp._fn.TextureAtlas.removeTextureAtlasRegion(target, id);
-#elseif (js && flight_esm)
-	return flight._js._fn.TextureAtlas.removeTextureAtlasRegion(target, id);
 #else
 	#error "flight.TextureAtlas: no backend for this target."
 #end
@@ -462,8 +412,17 @@ extern inline function setTextureAtlasRegion(out:TextureAtlasRegion, source:Text
 	flight._hl._fn.TextureAtlas.setTextureAtlasRegion(out, source);
 #elseif cpp
 	flight._cpp._fn.TextureAtlas.setTextureAtlasRegion(out, source);
-#elseif (js && flight_esm)
-	flight._js._fn.TextureAtlas.setTextureAtlasRegion(out, source);
+#else
+	#error "flight.TextureAtlas: no backend for this target."
+#end
+}
+#end
+#if (hl || cpp)
+extern inline function textureAtlasRotation(label:String):haxe.Int64 {
+#if hl
+	return flight._hl._fn.TextureAtlas.textureAtlasRotation(cast label);
+#elseif cpp
+	return flight._cpp._fn.TextureAtlas.textureAtlasRotation(cast label);
 #else
 	#error "flight.TextureAtlas: no backend for this target."
 #end
@@ -479,8 +438,6 @@ extern inline function freeTextureAtlasRegionRef(ptr:TextureAtlasRegion):Void {
 	flight._hl._fn.TextureAtlas.freeTextureAtlasRegionRef(ptr);
 #elseif cpp
 	flight._cpp._fn.TextureAtlas.freeTextureAtlasRegionRef(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.TextureAtlas.freeTextureAtlasRegionRef(ptr);
 #else
 	#error "flight.TextureAtlas: no backend for this target."
 #end
@@ -496,8 +453,6 @@ extern inline function freeTextureAtlasRegionTextureExplanation(ptr:TextureAtlas
 	flight._hl._fn.TextureAtlas.freeTextureAtlasRegionTextureExplanation(ptr);
 #elseif cpp
 	flight._cpp._fn.TextureAtlas.freeTextureAtlasRegionTextureExplanation(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.TextureAtlas.freeTextureAtlasRegionTextureExplanation(ptr);
 #else
 	#error "flight.TextureAtlas: no backend for this target."
 #end
@@ -513,8 +468,6 @@ extern inline function freeTextureAtlasRef(ptr:TextureAtlas):Void {
 	flight._hl._fn.TextureAtlas.freeTextureAtlasRef(ptr);
 #elseif cpp
 	flight._cpp._fn.TextureAtlas.freeTextureAtlasRef(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.TextureAtlas.freeTextureAtlasRef(ptr);
 #else
 	#error "flight.TextureAtlas: no backend for this target."
 #end

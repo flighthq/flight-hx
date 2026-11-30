@@ -10,8 +10,6 @@ extern inline function getBackendExplanationLayerString(value:flight.BackendExpl
 	return cast flight._hl._fn.Host.getBackendExplanationLayerString(value);
 #elseif cpp
 	return cast flight._cpp._fn.Host.getBackendExplanationLayerString(value);
-#elseif (js && flight_esm)
-	return cast flight._js._fn.Host.getBackendExplanationLayerString(value);
 #else
 	#error "flight.Host: no backend for this target."
 #end
@@ -27,8 +25,6 @@ extern inline function getBackendExplanationViabilityString(value:flight.Backend
 	return cast flight._hl._fn.Host.getBackendExplanationViabilityString(value);
 #elseif cpp
 	return cast flight._cpp._fn.Host.getBackendExplanationViabilityString(value);
-#elseif (js && flight_esm)
-	return cast flight._js._fn.Host.getBackendExplanationViabilityString(value);
 #else
 	#error "flight.Host: no backend for this target."
 #end
@@ -44,8 +40,6 @@ extern inline function parseBackendExplanationLayer(value:String):Int {
 	return flight._hl._fn.Host.parseBackendExplanationLayer(cast value);
 #elseif cpp
 	return flight._cpp._fn.Host.parseBackendExplanationLayer(cast value);
-#elseif (js && flight_esm)
-	return flight._js._fn.Host.parseBackendExplanationLayer(value);
 #else
 	#error "flight.Host: no backend for this target."
 #end
@@ -61,8 +55,6 @@ extern inline function parseBackendExplanationViability(value:String):Int {
 	return flight._hl._fn.Host.parseBackendExplanationViability(cast value);
 #elseif cpp
 	return flight._cpp._fn.Host.parseBackendExplanationViability(cast value);
-#elseif (js && flight_esm)
-	return flight._js._fn.Host.parseBackendExplanationViability(value);
 #else
 	#error "flight.Host: no backend for this target."
 #end
@@ -78,8 +70,6 @@ extern inline function getBackendOperationExplanationLayerString(value:flight.Ba
 	return cast flight._hl._fn.Host.getBackendOperationExplanationLayerString(value);
 #elseif cpp
 	return cast flight._cpp._fn.Host.getBackendOperationExplanationLayerString(value);
-#elseif (js && flight_esm)
-	return cast flight._js._fn.Host.getBackendOperationExplanationLayerString(value);
 #else
 	#error "flight.Host: no backend for this target."
 #end
@@ -95,8 +85,6 @@ extern inline function parseBackendOperationExplanationLayer(value:String):Int {
 	return flight._hl._fn.Host.parseBackendOperationExplanationLayer(cast value);
 #elseif cpp
 	return flight._cpp._fn.Host.parseBackendOperationExplanationLayer(cast value);
-#elseif (js && flight_esm)
-	return flight._js._fn.Host.parseBackendOperationExplanationLayer(value);
 #else
 	#error "flight.Host: no backend for this target."
 #end
@@ -112,8 +100,6 @@ extern inline function freeBackendOperationExplanation(ptr:BackendOperationExpla
 	flight._hl._fn.Host.freeBackendOperationExplanation(ptr);
 #elseif cpp
 	flight._cpp._fn.Host.freeBackendOperationExplanation(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Host.freeBackendOperationExplanation(ptr);
 #else
 	#error "flight.Host: no backend for this target."
 #end

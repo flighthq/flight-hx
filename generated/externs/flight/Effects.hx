@@ -10,8 +10,6 @@ extern inline function createAutoExposureEffect():Dynamic {
 	return flight._hl._fn.Effects.createAutoExposureEffect();
 #elseif cpp
 	return flight._cpp._fn.Effects.createAutoExposureEffect();
-#elseif (js && flight_esm)
-	return flight._js._fn.Effects.createAutoExposureEffect();
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -27,8 +25,6 @@ extern inline function createBarrelDistortionEffect():Dynamic {
 	return flight._hl._fn.Effects.createBarrelDistortionEffect();
 #elseif cpp
 	return flight._cpp._fn.Effects.createBarrelDistortionEffect();
-#elseif (js && flight_esm)
-	return flight._js._fn.Effects.createBarrelDistortionEffect();
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -44,8 +40,6 @@ extern inline function createBevelEffect():Dynamic {
 	return flight._hl._fn.Effects.createBevelEffect();
 #elseif cpp
 	return flight._cpp._fn.Effects.createBevelEffect();
-#elseif (js && flight_esm)
-	return flight._js._fn.Effects.createBevelEffect();
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -61,8 +55,6 @@ extern inline function getBevelEffectPadding(out:EffectPadding, effect:BevelEffe
 	flight._hl._fn.Effects.getBevelEffectPadding(out, effect);
 #elseif cpp
 	flight._cpp._fn.Effects.getBevelEffectPadding(out, effect);
-#elseif (js && flight_esm)
-	flight._js._fn.Effects.getBevelEffectPadding(out, effect);
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -78,8 +70,6 @@ extern inline function createBitmapDisplacementEffect():Dynamic {
 	return flight._hl._fn.Effects.createBitmapDisplacementEffect();
 #elseif cpp
 	return flight._cpp._fn.Effects.createBitmapDisplacementEffect();
-#elseif (js && flight_esm)
-	return flight._js._fn.Effects.createBitmapDisplacementEffect();
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -95,8 +85,6 @@ extern inline function getBitmapDisplacementEffectPadding(out:EffectPadding, eff
 	flight._hl._fn.Effects.getBitmapDisplacementEffectPadding(out, effect);
 #elseif cpp
 	flight._cpp._fn.Effects.getBitmapDisplacementEffectPadding(out, effect);
-#elseif (js && flight_esm)
-	flight._js._fn.Effects.getBitmapDisplacementEffectPadding(out, effect);
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -112,8 +100,6 @@ extern inline function createBlendEffect():Dynamic {
 	return flight._hl._fn.Effects.createBlendEffect();
 #elseif cpp
 	return flight._cpp._fn.Effects.createBlendEffect();
-#elseif (js && flight_esm)
-	return flight._js._fn.Effects.createBlendEffect();
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -129,8 +115,6 @@ extern inline function blendNonSeparableRgb(out:Dynamic, outLen:Int, mode:String
 	flight._hl._fn.Effects.blendNonSeparableRgb(out, outLen, cast mode, cbR, cbG, cbB, csR, csG, csB);
 #elseif cpp
 	flight._cpp._fn.Effects.blendNonSeparableRgb(out, outLen, cast mode, cbR, cbG, cbB, csR, csG, csB);
-#elseif (js && flight_esm)
-	flight._js._fn.Effects.blendNonSeparableRgb(out, outLen, mode, cbR, cbG, cbB, csR, csG, csB);
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -146,8 +130,6 @@ extern inline function getAdvancedBlendRgb(out:Dynamic, outLen:Int, mode:String,
 	flight._hl._fn.Effects.getAdvancedBlendRgb(out, outLen, cast mode, cbR, cbG, cbB, csR, csG, csB);
 #elseif cpp
 	flight._cpp._fn.Effects.getAdvancedBlendRgb(out, outLen, cast mode, cbR, cbG, cbB, csR, csG, csB);
-#elseif (js && flight_esm)
-	flight._js._fn.Effects.getAdvancedBlendRgb(out, outLen, mode, cbR, cbG, cbB, csR, csG, csB);
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -163,8 +145,6 @@ extern inline function getSeparableBlendChannel(mode:String, cb:Float, cs:Float)
 	return flight._hl._fn.Effects.getSeparableBlendChannel(cast mode, cb, cs);
 #elseif cpp
 	return flight._cpp._fn.Effects.getSeparableBlendChannel(cast mode, cb, cs);
-#elseif (js && flight_esm)
-	return flight._js._fn.Effects.getSeparableBlendChannel(mode, cb, cs);
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -180,8 +160,6 @@ extern inline function isNonSeparableBlendMode(mode:String):Bool {
 	return flight._hl._fn.Effects.isNonSeparableBlendMode(cast mode);
 #elseif cpp
 	return flight._cpp._fn.Effects.isNonSeparableBlendMode(cast mode);
-#elseif (js && flight_esm)
-	return flight._js._fn.Effects.isNonSeparableBlendMode(mode);
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -197,8 +175,6 @@ extern inline function createBloomEffect():Dynamic {
 	return flight._hl._fn.Effects.createBloomEffect();
 #elseif cpp
 	return flight._cpp._fn.Effects.createBloomEffect();
-#elseif (js && flight_esm)
-	return flight._js._fn.Effects.createBloomEffect();
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -214,8 +190,6 @@ extern inline function computeBloomBlurRadius(effect:BloomEffect):Float {
 	return flight._hl._fn.Effects.computeBloomBlurRadius(effect);
 #elseif cpp
 	return flight._cpp._fn.Effects.computeBloomBlurRadius(effect);
-#elseif (js && flight_esm)
-	return flight._js._fn.Effects.computeBloomBlurRadius(effect);
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -231,8 +205,6 @@ extern inline function computeBloomIntensity(effect:BloomEffect):Float {
 	return flight._hl._fn.Effects.computeBloomIntensity(effect);
 #elseif cpp
 	return flight._cpp._fn.Effects.computeBloomIntensity(effect);
-#elseif (js && flight_esm)
-	return flight._js._fn.Effects.computeBloomIntensity(effect);
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -248,8 +220,6 @@ extern inline function computeBloomThreshold(effect:BloomEffect):Float {
 	return flight._hl._fn.Effects.computeBloomThreshold(effect);
 #elseif cpp
 	return flight._cpp._fn.Effects.computeBloomThreshold(effect);
-#elseif (js && flight_esm)
-	return flight._js._fn.Effects.computeBloomThreshold(effect);
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -265,8 +235,6 @@ extern inline function getBloomEffectPadding(out:EffectPadding, effect:BloomEffe
 	flight._hl._fn.Effects.getBloomEffectPadding(out, effect);
 #elseif cpp
 	flight._cpp._fn.Effects.getBloomEffectPadding(out, effect);
-#elseif (js && flight_esm)
-	flight._js._fn.Effects.getBloomEffectPadding(out, effect);
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -282,8 +250,6 @@ extern inline function getBlurDownsampleLevel(sigma:Float):Int {
 	return flight._hl._fn.Effects.getBlurDownsampleLevel(sigma);
 #elseif cpp
 	return flight._cpp._fn.Effects.getBlurDownsampleLevel(sigma);
-#elseif (js && flight_esm)
-	return flight._js._fn.Effects.getBlurDownsampleLevel(sigma);
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -299,8 +265,6 @@ extern inline function getBlurResidualSigma(sigma:Float, level:Int):Float {
 	return flight._hl._fn.Effects.getBlurResidualSigma(sigma, level);
 #elseif cpp
 	return flight._cpp._fn.Effects.getBlurResidualSigma(sigma, level);
-#elseif (js && flight_esm)
-	return flight._js._fn.Effects.getBlurResidualSigma(sigma, level);
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -316,8 +280,6 @@ extern inline function createBlurEffect():Dynamic {
 	return flight._hl._fn.Effects.createBlurEffect();
 #elseif cpp
 	return flight._cpp._fn.Effects.createBlurEffect();
-#elseif (js && flight_esm)
-	return flight._js._fn.Effects.createBlurEffect();
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -333,8 +295,6 @@ extern inline function getBlurEffectPadding(out:EffectPadding, effect:BlurEffect
 	flight._hl._fn.Effects.getBlurEffectPadding(out, effect);
 #elseif cpp
 	flight._cpp._fn.Effects.getBlurEffectPadding(out, effect);
-#elseif (js && flight_esm)
-	flight._js._fn.Effects.getBlurEffectPadding(out, effect);
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -350,8 +310,6 @@ extern inline function createBokehDepthOfFieldEffect():Dynamic {
 	return flight._hl._fn.Effects.createBokehDepthOfFieldEffect();
 #elseif cpp
 	return flight._cpp._fn.Effects.createBokehDepthOfFieldEffect();
-#elseif (js && flight_esm)
-	return flight._js._fn.Effects.createBokehDepthOfFieldEffect();
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -367,8 +325,6 @@ extern inline function getBokehDepthOfFieldEffectPadding(out:EffectPadding, effe
 	flight._hl._fn.Effects.getBokehDepthOfFieldEffectPadding(out, effect);
 #elseif cpp
 	flight._cpp._fn.Effects.getBokehDepthOfFieldEffectPadding(out, effect);
-#elseif (js && flight_esm)
-	flight._js._fn.Effects.getBokehDepthOfFieldEffectPadding(out, effect);
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -384,8 +340,6 @@ extern inline function computeBoxBlurPassRadius(sigma:Float, passes:Float, pass:
 	return flight._hl._fn.Effects.computeBoxBlurPassRadius(sigma, passes, pass);
 #elseif cpp
 	return flight._cpp._fn.Effects.computeBoxBlurPassRadius(sigma, passes, pass);
-#elseif (js && flight_esm)
-	return flight._js._fn.Effects.computeBoxBlurPassRadius(sigma, passes, pass);
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -401,8 +355,6 @@ extern inline function computeBoxBlurRadius(sigma:Float, passes:Float):Float {
 	return flight._hl._fn.Effects.computeBoxBlurRadius(sigma, passes);
 #elseif cpp
 	return flight._cpp._fn.Effects.computeBoxBlurRadius(sigma, passes);
-#elseif (js && flight_esm)
-	return flight._js._fn.Effects.computeBoxBlurRadius(sigma, passes);
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -418,8 +370,6 @@ extern inline function computeGaussianSigmaForBlurRadius(radius:Float, passes:Fl
 	return flight._hl._fn.Effects.computeGaussianSigmaForBlurRadius(radius, passes);
 #elseif cpp
 	return flight._cpp._fn.Effects.computeGaussianSigmaForBlurRadius(radius, passes);
-#elseif (js && flight_esm)
-	return flight._js._fn.Effects.computeGaussianSigmaForBlurRadius(radius, passes);
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -435,8 +385,6 @@ extern inline function createCameraMotionBlurEffect():Dynamic {
 	return flight._hl._fn.Effects.createCameraMotionBlurEffect();
 #elseif cpp
 	return flight._cpp._fn.Effects.createCameraMotionBlurEffect();
-#elseif (js && flight_esm)
-	return flight._js._fn.Effects.createCameraMotionBlurEffect();
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -452,8 +400,6 @@ extern inline function createChromaticAberrationEffect():Dynamic {
 	return flight._hl._fn.Effects.createChromaticAberrationEffect();
 #elseif cpp
 	return flight._cpp._fn.Effects.createChromaticAberrationEffect();
-#elseif (js && flight_esm)
-	return flight._js._fn.Effects.createChromaticAberrationEffect();
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -469,8 +415,6 @@ extern inline function computeColorTemperatureRgb(out:Dynamic, kelvin:Float):Voi
 	flight._hl._fn.Effects.computeColorTemperatureRgb(out, kelvin);
 #elseif cpp
 	flight._cpp._fn.Effects.computeColorTemperatureRgb(out, kelvin);
-#elseif (js && flight_esm)
-	flight._js._fn.Effects.computeColorTemperatureRgb(out, kelvin);
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -486,8 +430,6 @@ extern inline function computeWhiteBalanceMultipliers(out:Dynamic, temperature:F
 	flight._hl._fn.Effects.computeWhiteBalanceMultipliers(out, temperature, tint);
 #elseif cpp
 	flight._cpp._fn.Effects.computeWhiteBalanceMultipliers(out, temperature, tint);
-#elseif (js && flight_esm)
-	flight._js._fn.Effects.computeWhiteBalanceMultipliers(out, temperature, tint);
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -503,8 +445,6 @@ extern inline function createCompositeEffect():Dynamic {
 	return flight._hl._fn.Effects.createCompositeEffect();
 #elseif cpp
 	return flight._cpp._fn.Effects.createCompositeEffect();
-#elseif (js && flight_esm)
-	return flight._js._fn.Effects.createCompositeEffect();
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -520,8 +460,6 @@ extern inline function getCompositeOperatorFactors(out:Dynamic, outLen:Int, oper
 	flight._hl._fn.Effects.getCompositeOperatorFactors(out, outLen, cast operator_, sourceAlpha, backdropAlpha);
 #elseif cpp
 	flight._cpp._fn.Effects.getCompositeOperatorFactors(out, outLen, cast operator_, sourceAlpha, backdropAlpha);
-#elseif (js && flight_esm)
-	flight._js._fn.Effects.getCompositeOperatorFactors(out, outLen, operator_, sourceAlpha, backdropAlpha);
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -537,8 +475,6 @@ extern inline function createContactShadowsEffect():Dynamic {
 	return flight._hl._fn.Effects.createContactShadowsEffect();
 #elseif cpp
 	return flight._cpp._fn.Effects.createContactShadowsEffect();
-#elseif (js && flight_esm)
-	return flight._js._fn.Effects.createContactShadowsEffect();
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -554,8 +490,6 @@ extern inline function getContactShadowsEffectPadding(out:EffectPadding, effect:
 	flight._hl._fn.Effects.getContactShadowsEffectPadding(out, effect);
 #elseif cpp
 	flight._cpp._fn.Effects.getContactShadowsEffectPadding(out, effect);
-#elseif (js && flight_esm)
-	flight._js._fn.Effects.getContactShadowsEffectPadding(out, effect);
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -571,8 +505,6 @@ extern inline function createConvolutionEffect():Dynamic {
 	return flight._hl._fn.Effects.createConvolutionEffect();
 #elseif cpp
 	return flight._cpp._fn.Effects.createConvolutionEffect();
-#elseif (js && flight_esm)
-	return flight._js._fn.Effects.createConvolutionEffect();
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -588,8 +520,6 @@ extern inline function getConvolutionEffectPadding(out:EffectPadding, effect:Con
 	flight._hl._fn.Effects.getConvolutionEffectPadding(out, effect);
 #elseif cpp
 	flight._cpp._fn.Effects.getConvolutionEffectPadding(out, effect);
-#elseif (js && flight_esm)
-	flight._js._fn.Effects.getConvolutionEffectPadding(out, effect);
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -605,8 +535,6 @@ extern inline function createCrtEffect():Dynamic {
 	return flight._hl._fn.Effects.createCrtEffect();
 #elseif cpp
 	return flight._cpp._fn.Effects.createCrtEffect();
-#elseif (js && flight_esm)
-	return flight._js._fn.Effects.createCrtEffect();
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -622,8 +550,6 @@ extern inline function createCustomShaderEffect():Dynamic {
 	return flight._hl._fn.Effects.createCustomShaderEffect();
 #elseif cpp
 	return flight._cpp._fn.Effects.createCustomShaderEffect();
-#elseif (js && flight_esm)
-	return flight._js._fn.Effects.createCustomShaderEffect();
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -639,8 +565,6 @@ extern inline function computeDepthOfFieldCoc(depth:Float, focusDistance:Float, 
 	return flight._hl._fn.Effects.computeDepthOfFieldCoc(depth, focusDistance, aperture, focalLength);
 #elseif cpp
 	return flight._cpp._fn.Effects.computeDepthOfFieldCoc(depth, focusDistance, aperture, focalLength);
-#elseif (js && flight_esm)
-	return flight._js._fn.Effects.computeDepthOfFieldCoc(depth, focusDistance, aperture, focalLength);
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -656,8 +580,6 @@ extern inline function computeLinearDepthFromNonlinear(depth:Float, near:Float, 
 	return flight._hl._fn.Effects.computeLinearDepthFromNonlinear(depth, near, far);
 #elseif cpp
 	return flight._cpp._fn.Effects.computeLinearDepthFromNonlinear(depth, near, far);
-#elseif (js && flight_esm)
-	return flight._js._fn.Effects.computeLinearDepthFromNonlinear(depth, near, far);
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -673,8 +595,6 @@ extern inline function computeSsaoSampleKernel(out:Dynamic, outLen:Int, samples:
 	return flight._hl._fn.Effects.computeSsaoSampleKernel(out, outLen, samples);
 #elseif cpp
 	return flight._cpp._fn.Effects.computeSsaoSampleKernel(out, outLen, samples);
-#elseif (js && flight_esm)
-	return flight._js._fn.Effects.computeSsaoSampleKernel(out, outLen, samples);
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -690,8 +610,6 @@ extern inline function createDirectionalBlurEffect():Dynamic {
 	return flight._hl._fn.Effects.createDirectionalBlurEffect();
 #elseif cpp
 	return flight._cpp._fn.Effects.createDirectionalBlurEffect();
-#elseif (js && flight_esm)
-	return flight._js._fn.Effects.createDirectionalBlurEffect();
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -707,8 +625,6 @@ extern inline function getDirectionalBlurEffectPadding(out:EffectPadding, effect
 	flight._hl._fn.Effects.getDirectionalBlurEffectPadding(out, effect);
 #elseif cpp
 	flight._cpp._fn.Effects.getDirectionalBlurEffectPadding(out, effect);
-#elseif (js && flight_esm)
-	flight._js._fn.Effects.getDirectionalBlurEffectPadding(out, effect);
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -724,8 +640,6 @@ extern inline function createDisplacementEffect():Dynamic {
 	return flight._hl._fn.Effects.createDisplacementEffect();
 #elseif cpp
 	return flight._cpp._fn.Effects.createDisplacementEffect();
-#elseif (js && flight_esm)
-	return flight._js._fn.Effects.createDisplacementEffect();
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -741,8 +655,6 @@ extern inline function getDisplacementEffectPadding(out:EffectPadding, effect:Di
 	flight._hl._fn.Effects.getDisplacementEffectPadding(out, effect);
 #elseif cpp
 	flight._cpp._fn.Effects.getDisplacementEffectPadding(out, effect);
-#elseif (js && flight_esm)
-	flight._js._fn.Effects.getDisplacementEffectPadding(out, effect);
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -758,8 +670,6 @@ extern inline function createDitherEffect():Dynamic {
 	return flight._hl._fn.Effects.createDitherEffect();
 #elseif cpp
 	return flight._cpp._fn.Effects.createDitherEffect();
-#elseif (js && flight_esm)
-	return flight._js._fn.Effects.createDitherEffect();
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -775,8 +685,6 @@ extern inline function createDropShadowEffect():Dynamic {
 	return flight._hl._fn.Effects.createDropShadowEffect();
 #elseif cpp
 	return flight._cpp._fn.Effects.createDropShadowEffect();
-#elseif (js && flight_esm)
-	return flight._js._fn.Effects.createDropShadowEffect();
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -792,8 +700,6 @@ extern inline function getDropShadowEffectPadding(out:EffectPadding, effect:Drop
 	flight._hl._fn.Effects.getDropShadowEffectPadding(out, effect);
 #elseif cpp
 	flight._cpp._fn.Effects.getDropShadowEffectPadding(out, effect);
-#elseif (js && flight_esm)
-	flight._js._fn.Effects.getDropShadowEffectPadding(out, effect);
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -809,8 +715,6 @@ extern inline function computeOutlineEdgeParams(out:Dynamic, effect:OutlineEffec
 	flight._hl._fn.Effects.computeOutlineEdgeParams(out, effect);
 #elseif cpp
 	flight._cpp._fn.Effects.computeOutlineEdgeParams(out, effect);
-#elseif (js && flight_esm)
-	flight._js._fn.Effects.computeOutlineEdgeParams(out, effect);
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -826,8 +730,6 @@ extern inline function computeOutlineThicknessPx(effect:OutlineEffect):Float {
 	return flight._hl._fn.Effects.computeOutlineThicknessPx(effect);
 #elseif cpp
 	return flight._cpp._fn.Effects.computeOutlineThicknessPx(effect);
-#elseif (js && flight_esm)
-	return flight._js._fn.Effects.computeOutlineThicknessPx(effect);
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -843,8 +745,6 @@ extern inline function computeSketchEdgeParams(out:Dynamic, effect:SketchEffect)
 	flight._hl._fn.Effects.computeSketchEdgeParams(out, effect);
 #elseif cpp
 	flight._cpp._fn.Effects.computeSketchEdgeParams(out, effect);
-#elseif (js && flight_esm)
-	flight._js._fn.Effects.computeSketchEdgeParams(out, effect);
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -860,8 +760,6 @@ extern inline function getSobelKernelCoefficients(out:Dynamic, outLen:Int):Void 
 	flight._hl._fn.Effects.getSobelKernelCoefficients(out, outLen);
 #elseif cpp
 	flight._cpp._fn.Effects.getSobelKernelCoefficients(out, outLen);
-#elseif (js && flight_esm)
-	flight._js._fn.Effects.getSobelKernelCoefficients(out, outLen);
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -877,8 +775,6 @@ extern inline function getEffectDefaults(out:EffectDefaults, kind:String):Void {
 	flight._hl._fn.Effects.getEffectDefaults(out, cast kind);
 #elseif cpp
 	flight._cpp._fn.Effects.getEffectDefaults(out, cast kind);
-#elseif (js && flight_esm)
-	flight._js._fn.Effects.getEffectDefaults(out, kind);
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -894,8 +790,6 @@ extern inline function normalizeEffect(effect:EffectRef, out:EffectRef):Bool {
 	return flight._hl._fn.Effects.normalizeEffect(effect, out);
 #elseif cpp
 	return flight._cpp._fn.Effects.normalizeEffect(effect, out);
-#elseif (js && flight_esm)
-	return flight._js._fn.Effects.normalizeEffect(effect, out);
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -911,8 +805,6 @@ extern inline function canLerpEffects(a:EffectRef, b:EffectRef):Bool {
 	return flight._hl._fn.Effects.canLerpEffects(a, b);
 #elseif cpp
 	return flight._cpp._fn.Effects.canLerpEffects(a, b);
-#elseif (js && flight_esm)
-	return flight._js._fn.Effects.canLerpEffects(a, b);
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -928,8 +820,6 @@ extern inline function getDirectionalEffectPadding(out:EffectPadding, blurX:Floa
 	flight._hl._fn.Effects.getDirectionalEffectPadding(out, blurX, blurY, offsetX, offsetY);
 #elseif cpp
 	flight._cpp._fn.Effects.getDirectionalEffectPadding(out, blurX, blurY, offsetX, offsetY);
-#elseif (js && flight_esm)
-	flight._js._fn.Effects.getDirectionalEffectPadding(out, blurX, blurY, offsetX, offsetY);
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -945,8 +835,6 @@ extern inline function getGaussianEffectPadding(out:EffectPadding, blurX:Float, 
 	flight._hl._fn.Effects.getGaussianEffectPadding(out, blurX, blurY);
 #elseif cpp
 	flight._cpp._fn.Effects.getGaussianEffectPadding(out, blurX, blurY);
-#elseif (js && flight_esm)
-	flight._js._fn.Effects.getGaussianEffectPadding(out, blurX, blurY);
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -962,8 +850,6 @@ extern inline function validateEffectList(effects:Dynamic, effectsLen:Int, avail
 	return flight._hl._fn.Effects.validateEffectList(effects, effectsLen, available, availableLen);
 #elseif cpp
 	return flight._cpp._fn.Effects.validateEffectList(effects, effectsLen, available, availableLen);
-#elseif (js && flight_esm)
-	return flight._js._fn.Effects.validateEffectList(effects, effectsLen, available, availableLen);
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -979,8 +865,6 @@ extern inline function createFilmEmulationEffect():Dynamic {
 	return flight._hl._fn.Effects.createFilmEmulationEffect();
 #elseif cpp
 	return flight._cpp._fn.Effects.createFilmEmulationEffect();
-#elseif (js && flight_esm)
-	return flight._js._fn.Effects.createFilmEmulationEffect();
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -996,8 +880,6 @@ extern inline function createFilmGrainEffect():Dynamic {
 	return flight._hl._fn.Effects.createFilmGrainEffect();
 #elseif cpp
 	return flight._cpp._fn.Effects.createFilmGrainEffect();
-#elseif (js && flight_esm)
-	return flight._js._fn.Effects.createFilmGrainEffect();
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -1013,8 +895,6 @@ extern inline function createFxaaEffect():Dynamic {
 	return flight._hl._fn.Effects.createFxaaEffect();
 #elseif cpp
 	return flight._cpp._fn.Effects.createFxaaEffect();
-#elseif (js && flight_esm)
-	return flight._js._fn.Effects.createFxaaEffect();
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -1030,8 +910,6 @@ extern inline function computeGaussianKernelWeights(out:Dynamic, sigma:Float):Vo
 	flight._hl._fn.Effects.computeGaussianKernelWeights(out, sigma);
 #elseif cpp
 	flight._cpp._fn.Effects.computeGaussianKernelWeights(out, sigma);
-#elseif (js && flight_esm)
-	flight._js._fn.Effects.computeGaussianKernelWeights(out, sigma);
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -1047,8 +925,6 @@ extern inline function getGaussianKernelSize(sigma:Float):Int {
 	return flight._hl._fn.Effects.getGaussianKernelSize(sigma);
 #elseif cpp
 	return flight._cpp._fn.Effects.getGaussianKernelSize(sigma);
-#elseif (js && flight_esm)
-	return flight._js._fn.Effects.getGaussianKernelSize(sigma);
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -1064,8 +940,6 @@ extern inline function createGaussianKernelWeights(out:Dynamic, outLen:Int, radi
 	return flight._hl._fn.Effects.createGaussianKernelWeights(out, outLen, radius, sigma);
 #elseif cpp
 	return flight._cpp._fn.Effects.createGaussianKernelWeights(out, outLen, radius, sigma);
-#elseif (js && flight_esm)
-	return flight._js._fn.Effects.createGaussianKernelWeights(out, outLen, radius, sigma);
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -1081,8 +955,6 @@ extern inline function computeGaussianRadiusFromSigma(sigma:Float):Float {
 	return flight._hl._fn.Effects.computeGaussianRadiusFromSigma(sigma);
 #elseif cpp
 	return flight._cpp._fn.Effects.computeGaussianRadiusFromSigma(sigma);
-#elseif (js && flight_esm)
-	return flight._js._fn.Effects.computeGaussianRadiusFromSigma(sigma);
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -1098,8 +970,6 @@ extern inline function computeGaussianSigmaFromRadius(radius:Float):Float {
 	return flight._hl._fn.Effects.computeGaussianSigmaFromRadius(radius);
 #elseif cpp
 	return flight._cpp._fn.Effects.computeGaussianSigmaFromRadius(radius);
-#elseif (js && flight_esm)
-	return flight._js._fn.Effects.computeGaussianSigmaFromRadius(radius);
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -1115,8 +985,6 @@ extern inline function computeSeparableBlurPassCount(samples:Float):Float {
 	return flight._hl._fn.Effects.computeSeparableBlurPassCount(samples);
 #elseif cpp
 	return flight._cpp._fn.Effects.computeSeparableBlurPassCount(samples);
-#elseif (js && flight_esm)
-	return flight._js._fn.Effects.computeSeparableBlurPassCount(samples);
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -1132,8 +1000,6 @@ extern inline function createGlitchEffect():Dynamic {
 	return flight._hl._fn.Effects.createGlitchEffect();
 #elseif cpp
 	return flight._cpp._fn.Effects.createGlitchEffect();
-#elseif (js && flight_esm)
-	return flight._js._fn.Effects.createGlitchEffect();
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -1149,8 +1015,6 @@ extern inline function getGlitchEffectPadding(out:EffectPadding, effect:GlitchEf
 	flight._hl._fn.Effects.getGlitchEffectPadding(out, effect);
 #elseif cpp
 	flight._cpp._fn.Effects.getGlitchEffectPadding(out, effect);
-#elseif (js && flight_esm)
-	flight._js._fn.Effects.getGlitchEffectPadding(out, effect);
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -1166,8 +1030,6 @@ extern inline function createGodRaysEffect():Dynamic {
 	return flight._hl._fn.Effects.createGodRaysEffect();
 #elseif cpp
 	return flight._cpp._fn.Effects.createGodRaysEffect();
-#elseif (js && flight_esm)
-	return flight._js._fn.Effects.createGodRaysEffect();
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -1183,8 +1045,6 @@ extern inline function computeGodRaysAccumulationScale(effect:GodRaysEffect):Flo
 	return flight._hl._fn.Effects.computeGodRaysAccumulationScale(effect);
 #elseif cpp
 	return flight._cpp._fn.Effects.computeGodRaysAccumulationScale(effect);
-#elseif (js && flight_esm)
-	return flight._js._fn.Effects.computeGodRaysAccumulationScale(effect);
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -1200,8 +1060,6 @@ extern inline function computeGodRaysLightCenter(out:Dynamic, effect:GodRaysEffe
 	flight._hl._fn.Effects.computeGodRaysLightCenter(out, effect);
 #elseif cpp
 	flight._cpp._fn.Effects.computeGodRaysLightCenter(out, effect);
-#elseif (js && flight_esm)
-	flight._js._fn.Effects.computeGodRaysLightCenter(out, effect);
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -1217,8 +1075,6 @@ extern inline function computeGodRaysSampleWeight(effect:GodRaysEffect, sampleIn
 	return flight._hl._fn.Effects.computeGodRaysSampleWeight(effect, sampleIndex);
 #elseif cpp
 	return flight._cpp._fn.Effects.computeGodRaysSampleWeight(effect, sampleIndex);
-#elseif (js && flight_esm)
-	return flight._js._fn.Effects.computeGodRaysSampleWeight(effect, sampleIndex);
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -1234,8 +1090,6 @@ extern inline function computeGodRaysStepSize(out:Dynamic, effect:GodRaysEffect,
 	flight._hl._fn.Effects.computeGodRaysStepSize(out, effect, px, py);
 #elseif cpp
 	flight._cpp._fn.Effects.computeGodRaysStepSize(out, effect, px, py);
-#elseif (js && flight_esm)
-	flight._js._fn.Effects.computeGodRaysStepSize(out, effect, px, py);
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -1251,8 +1105,6 @@ extern inline function createGradientBevelEffect():Dynamic {
 	return flight._hl._fn.Effects.createGradientBevelEffect();
 #elseif cpp
 	return flight._cpp._fn.Effects.createGradientBevelEffect();
-#elseif (js && flight_esm)
-	return flight._js._fn.Effects.createGradientBevelEffect();
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -1268,8 +1120,6 @@ extern inline function getGradientBevelEffectPadding(out:EffectPadding, effect:G
 	flight._hl._fn.Effects.getGradientBevelEffectPadding(out, effect);
 #elseif cpp
 	flight._cpp._fn.Effects.getGradientBevelEffectPadding(out, effect);
-#elseif (js && flight_esm)
-	flight._js._fn.Effects.getGradientBevelEffectPadding(out, effect);
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -1285,8 +1135,6 @@ extern inline function createGradientGlowEffect():Dynamic {
 	return flight._hl._fn.Effects.createGradientGlowEffect();
 #elseif cpp
 	return flight._cpp._fn.Effects.createGradientGlowEffect();
-#elseif (js && flight_esm)
-	return flight._js._fn.Effects.createGradientGlowEffect();
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -1302,8 +1150,6 @@ extern inline function getGradientGlowEffectPadding(out:EffectPadding, effect:Gr
 	flight._hl._fn.Effects.getGradientGlowEffectPadding(out, effect);
 #elseif cpp
 	flight._cpp._fn.Effects.getGradientGlowEffectPadding(out, effect);
-#elseif (js && flight_esm)
-	flight._js._fn.Effects.getGradientGlowEffectPadding(out, effect);
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -1319,8 +1165,6 @@ extern inline function createHalftoneEffect():Dynamic {
 	return flight._hl._fn.Effects.createHalftoneEffect();
 #elseif cpp
 	return flight._cpp._fn.Effects.createHalftoneEffect();
-#elseif (js && flight_esm)
-	return flight._js._fn.Effects.createHalftoneEffect();
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -1336,8 +1180,6 @@ extern inline function createInnerGlowEffect():Dynamic {
 	return flight._hl._fn.Effects.createInnerGlowEffect();
 #elseif cpp
 	return flight._cpp._fn.Effects.createInnerGlowEffect();
-#elseif (js && flight_esm)
-	return flight._js._fn.Effects.createInnerGlowEffect();
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -1353,8 +1195,6 @@ extern inline function getInnerGlowEffectPadding(out:EffectPadding, effect:Inner
 	flight._hl._fn.Effects.getInnerGlowEffectPadding(out, effect);
 #elseif cpp
 	flight._cpp._fn.Effects.getInnerGlowEffectPadding(out, effect);
-#elseif (js && flight_esm)
-	flight._js._fn.Effects.getInnerGlowEffectPadding(out, effect);
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -1370,8 +1210,6 @@ extern inline function createInnerShadowEffect():Dynamic {
 	return flight._hl._fn.Effects.createInnerShadowEffect();
 #elseif cpp
 	return flight._cpp._fn.Effects.createInnerShadowEffect();
-#elseif (js && flight_esm)
-	return flight._js._fn.Effects.createInnerShadowEffect();
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -1387,8 +1225,6 @@ extern inline function getInnerShadowEffectPadding(out:EffectPadding, effect:Inn
 	flight._hl._fn.Effects.getInnerShadowEffectPadding(out, effect);
 #elseif cpp
 	flight._cpp._fn.Effects.getInnerShadowEffectPadding(out, effect);
-#elseif (js && flight_esm)
-	flight._js._fn.Effects.getInnerShadowEffectPadding(out, effect);
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -1404,8 +1240,6 @@ extern inline function createKuwaharaEffect():Dynamic {
 	return flight._hl._fn.Effects.createKuwaharaEffect();
 #elseif cpp
 	return flight._cpp._fn.Effects.createKuwaharaEffect();
-#elseif (js && flight_esm)
-	return flight._js._fn.Effects.createKuwaharaEffect();
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -1421,8 +1255,6 @@ extern inline function computeKuwaharaGaussianWeights(out:Dynamic, outLen:Int, r
 	return flight._hl._fn.Effects.computeKuwaharaGaussianWeights(out, outLen, radius);
 #elseif cpp
 	return flight._cpp._fn.Effects.computeKuwaharaGaussianWeights(out, outLen, radius);
-#elseif (js && flight_esm)
-	return flight._js._fn.Effects.computeKuwaharaGaussianWeights(out, outLen, radius);
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -1438,8 +1270,6 @@ extern inline function computeKuwaharaSectorOffsets(out:Dynamic, radius:Float):V
 	flight._hl._fn.Effects.computeKuwaharaSectorOffsets(out, radius);
 #elseif cpp
 	flight._cpp._fn.Effects.computeKuwaharaSectorOffsets(out, radius);
-#elseif (js && flight_esm)
-	flight._js._fn.Effects.computeKuwaharaSectorOffsets(out, radius);
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -1455,8 +1285,6 @@ extern inline function computeKuwaharaSectorPixelCount(effect:KuwaharaEffect):In
 	return flight._hl._fn.Effects.computeKuwaharaSectorPixelCount(effect);
 #elseif cpp
 	return flight._cpp._fn.Effects.computeKuwaharaSectorPixelCount(effect);
-#elseif (js && flight_esm)
-	return flight._js._fn.Effects.computeKuwaharaSectorPixelCount(effect);
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -1472,8 +1300,6 @@ extern inline function computeKuwaharaSectorSize(effect:KuwaharaEffect):Int {
 	return flight._hl._fn.Effects.computeKuwaharaSectorSize(effect);
 #elseif cpp
 	return flight._cpp._fn.Effects.computeKuwaharaSectorSize(effect);
-#elseif (js && flight_esm)
-	return flight._js._fn.Effects.computeKuwaharaSectorSize(effect);
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -1489,8 +1315,6 @@ extern inline function createLensDirtEffect():Dynamic {
 	return flight._hl._fn.Effects.createLensDirtEffect();
 #elseif cpp
 	return flight._cpp._fn.Effects.createLensDirtEffect();
-#elseif (js && flight_esm)
-	return flight._js._fn.Effects.createLensDirtEffect();
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -1506,8 +1330,6 @@ extern inline function createLensDistortionEffect():Dynamic {
 	return flight._hl._fn.Effects.createLensDistortionEffect();
 #elseif cpp
 	return flight._cpp._fn.Effects.createLensDistortionEffect();
-#elseif (js && flight_esm)
-	return flight._js._fn.Effects.createLensDistortionEffect();
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -1523,8 +1345,6 @@ extern inline function createLensFlareEffect():Dynamic {
 	return flight._hl._fn.Effects.createLensFlareEffect();
 #elseif cpp
 	return flight._cpp._fn.Effects.createLensFlareEffect();
-#elseif (js && flight_esm)
-	return flight._js._fn.Effects.createLensFlareEffect();
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -1540,8 +1360,6 @@ extern inline function computeLinearSampledGaussian(outWeights:Dynamic, outOffse
 	flight._hl._fn.Effects.computeLinearSampledGaussian(outWeights, outOffsets, sigma);
 #elseif cpp
 	flight._cpp._fn.Effects.computeLinearSampledGaussian(outWeights, outOffsets, sigma);
-#elseif (js && flight_esm)
-	flight._js._fn.Effects.computeLinearSampledGaussian(outWeights, outOffsets, sigma);
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -1557,8 +1375,6 @@ extern inline function getLinearSampledGaussianTapCount(sigma:Float):Int {
 	return flight._hl._fn.Effects.getLinearSampledGaussianTapCount(sigma);
 #elseif cpp
 	return flight._cpp._fn.Effects.getLinearSampledGaussianTapCount(sigma);
-#elseif (js && flight_esm)
-	return flight._js._fn.Effects.getLinearSampledGaussianTapCount(sigma);
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -1574,8 +1390,6 @@ extern inline function createMedianEffect():Dynamic {
 	return flight._hl._fn.Effects.createMedianEffect();
 #elseif cpp
 	return flight._cpp._fn.Effects.createMedianEffect();
-#elseif (js && flight_esm)
-	return flight._js._fn.Effects.createMedianEffect();
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -1591,8 +1405,6 @@ extern inline function getMedianEffectPadding(out:EffectPadding, effect:MedianEf
 	flight._hl._fn.Effects.getMedianEffectPadding(out, effect);
 #elseif cpp
 	flight._cpp._fn.Effects.getMedianEffectPadding(out, effect);
-#elseif (js && flight_esm)
-	flight._js._fn.Effects.getMedianEffectPadding(out, effect);
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -1608,8 +1420,6 @@ extern inline function createMotionBlurEffect():Dynamic {
 	return flight._hl._fn.Effects.createMotionBlurEffect();
 #elseif cpp
 	return flight._cpp._fn.Effects.createMotionBlurEffect();
-#elseif (js && flight_esm)
-	return flight._js._fn.Effects.createMotionBlurEffect();
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -1625,8 +1435,6 @@ extern inline function createOuterGlowEffect():Dynamic {
 	return flight._hl._fn.Effects.createOuterGlowEffect();
 #elseif cpp
 	return flight._cpp._fn.Effects.createOuterGlowEffect();
-#elseif (js && flight_esm)
-	return flight._js._fn.Effects.createOuterGlowEffect();
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -1642,8 +1450,6 @@ extern inline function getOuterGlowEffectPadding(out:EffectPadding, effect:Outer
 	flight._hl._fn.Effects.getOuterGlowEffectPadding(out, effect);
 #elseif cpp
 	flight._cpp._fn.Effects.getOuterGlowEffectPadding(out, effect);
-#elseif (js && flight_esm)
-	flight._js._fn.Effects.getOuterGlowEffectPadding(out, effect);
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -1659,8 +1465,6 @@ extern inline function createOutlineEffect():Dynamic {
 	return flight._hl._fn.Effects.createOutlineEffect();
 #elseif cpp
 	return flight._cpp._fn.Effects.createOutlineEffect();
-#elseif (js && flight_esm)
-	return flight._js._fn.Effects.createOutlineEffect();
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -1676,8 +1480,6 @@ extern inline function getOutlineEffectPadding(out:EffectPadding, effect:Outline
 	flight._hl._fn.Effects.getOutlineEffectPadding(out, effect);
 #elseif cpp
 	flight._cpp._fn.Effects.getOutlineEffectPadding(out, effect);
-#elseif (js && flight_esm)
-	flight._js._fn.Effects.getOutlineEffectPadding(out, effect);
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -1693,8 +1495,6 @@ extern inline function createPanniniProjectionEffect():Dynamic {
 	return flight._hl._fn.Effects.createPanniniProjectionEffect();
 #elseif cpp
 	return flight._cpp._fn.Effects.createPanniniProjectionEffect();
-#elseif (js && flight_esm)
-	return flight._js._fn.Effects.createPanniniProjectionEffect();
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -1710,8 +1510,6 @@ extern inline function createPixelateEffect():Dynamic {
 	return flight._hl._fn.Effects.createPixelateEffect();
 #elseif cpp
 	return flight._cpp._fn.Effects.createPixelateEffect();
-#elseif (js && flight_esm)
-	return flight._js._fn.Effects.createPixelateEffect();
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -1727,8 +1525,6 @@ extern inline function createPosterizeEffect():Dynamic {
 	return flight._hl._fn.Effects.createPosterizeEffect();
 #elseif cpp
 	return flight._cpp._fn.Effects.createPosterizeEffect();
-#elseif (js && flight_esm)
-	return flight._js._fn.Effects.createPosterizeEffect();
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -1744,8 +1540,6 @@ extern inline function createRadialBlurEffect():Dynamic {
 	return flight._hl._fn.Effects.createRadialBlurEffect();
 #elseif cpp
 	return flight._cpp._fn.Effects.createRadialBlurEffect();
-#elseif (js && flight_esm)
-	return flight._js._fn.Effects.createRadialBlurEffect();
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -1761,8 +1555,6 @@ extern inline function createScanlinesEffect():Dynamic {
 	return flight._hl._fn.Effects.createScanlinesEffect();
 #elseif cpp
 	return flight._cpp._fn.Effects.createScanlinesEffect();
-#elseif (js && flight_esm)
-	return flight._js._fn.Effects.createScanlinesEffect();
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -1778,8 +1570,6 @@ extern inline function createScreenSpaceFogEffect():Dynamic {
 	return flight._hl._fn.Effects.createScreenSpaceFogEffect();
 #elseif cpp
 	return flight._cpp._fn.Effects.createScreenSpaceFogEffect();
-#elseif (js && flight_esm)
-	return flight._js._fn.Effects.createScreenSpaceFogEffect();
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -1795,8 +1585,6 @@ extern inline function createSharpenEffect():Dynamic {
 	return flight._hl._fn.Effects.createSharpenEffect();
 #elseif cpp
 	return flight._cpp._fn.Effects.createSharpenEffect();
-#elseif (js && flight_esm)
-	return flight._js._fn.Effects.createSharpenEffect();
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -1812,8 +1600,6 @@ extern inline function createSketchEffect():Dynamic {
 	return flight._hl._fn.Effects.createSketchEffect();
 #elseif cpp
 	return flight._cpp._fn.Effects.createSketchEffect();
-#elseif (js && flight_esm)
-	return flight._js._fn.Effects.createSketchEffect();
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -1829,8 +1615,6 @@ extern inline function createSmaaEffect():Dynamic {
 	return flight._hl._fn.Effects.createSmaaEffect();
 #elseif cpp
 	return flight._cpp._fn.Effects.createSmaaEffect();
-#elseif (js && flight_esm)
-	return flight._js._fn.Effects.createSmaaEffect();
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -1846,8 +1630,6 @@ extern inline function createSsaoEffect():Dynamic {
 	return flight._hl._fn.Effects.createSsaoEffect();
 #elseif cpp
 	return flight._cpp._fn.Effects.createSsaoEffect();
-#elseif (js && flight_esm)
-	return flight._js._fn.Effects.createSsaoEffect();
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -1863,8 +1645,6 @@ extern inline function createSsrEffect():Dynamic {
 	return flight._hl._fn.Effects.createSsrEffect();
 #elseif cpp
 	return flight._cpp._fn.Effects.createSsrEffect();
-#elseif (js && flight_esm)
-	return flight._js._fn.Effects.createSsrEffect();
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -1880,8 +1660,6 @@ extern inline function createBayerMatrix(out:Dynamic, outLen:Int, order:Float):I
 	return flight._hl._fn.Effects.createBayerMatrix(out, outLen, order);
 #elseif cpp
 	return flight._cpp._fn.Effects.createBayerMatrix(out, outLen, order);
-#elseif (js && flight_esm)
-	return flight._js._fn.Effects.createBayerMatrix(out, outLen, order);
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -1897,8 +1675,6 @@ extern inline function computeCrtMaskParams(out:Dynamic, resolution:Float, curva
 	flight._hl._fn.Effects.computeCrtMaskParams(out, resolution, curvature);
 #elseif cpp
 	flight._cpp._fn.Effects.computeCrtMaskParams(out, resolution, curvature);
-#elseif (js && flight_esm)
-	flight._js._fn.Effects.computeCrtMaskParams(out, resolution, curvature);
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -1914,8 +1690,6 @@ extern inline function computeHalftoneCellParams(out:Dynamic, frequency:Float, a
 	flight._hl._fn.Effects.computeHalftoneCellParams(out, frequency, angle);
 #elseif cpp
 	flight._cpp._fn.Effects.computeHalftoneCellParams(out, frequency, angle);
-#elseif (js && flight_esm)
-	flight._js._fn.Effects.computeHalftoneCellParams(out, frequency, angle);
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -1931,8 +1705,6 @@ extern inline function computeScanlineParams(out:Dynamic, resolution:Float, inte
 	flight._hl._fn.Effects.computeScanlineParams(out, resolution, intensity);
 #elseif cpp
 	flight._cpp._fn.Effects.computeScanlineParams(out, resolution, intensity);
-#elseif (js && flight_esm)
-	flight._js._fn.Effects.computeScanlineParams(out, resolution, intensity);
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -1948,8 +1720,6 @@ extern inline function createTaaEffect():Dynamic {
 	return flight._hl._fn.Effects.createTaaEffect();
 #elseif cpp
 	return flight._cpp._fn.Effects.createTaaEffect();
-#elseif (js && flight_esm)
-	return flight._js._fn.Effects.createTaaEffect();
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -1965,8 +1735,6 @@ extern inline function createTiltShiftEffect():Dynamic {
 	return flight._hl._fn.Effects.createTiltShiftEffect();
 #elseif cpp
 	return flight._cpp._fn.Effects.createTiltShiftEffect();
-#elseif (js && flight_esm)
-	return flight._js._fn.Effects.createTiltShiftEffect();
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -1982,8 +1750,6 @@ extern inline function getTiltShiftEffectPadding(out:EffectPadding, effect:TiltS
 	flight._hl._fn.Effects.getTiltShiftEffectPadding(out, effect);
 #elseif cpp
 	flight._cpp._fn.Effects.getTiltShiftEffectPadding(out, effect);
-#elseif (js && flight_esm)
-	flight._js._fn.Effects.getTiltShiftEffectPadding(out, effect);
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -1999,8 +1765,6 @@ extern inline function createToneMapEffect():Dynamic {
 	return flight._hl._fn.Effects.createToneMapEffect();
 #elseif cpp
 	return flight._cpp._fn.Effects.createToneMapEffect();
-#elseif (js && flight_esm)
-	return flight._js._fn.Effects.createToneMapEffect();
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -2016,8 +1780,6 @@ extern inline function computeAcesToneMap(x:Float):Float {
 	return flight._hl._fn.Effects.computeAcesToneMap(x);
 #elseif cpp
 	return flight._cpp._fn.Effects.computeAcesToneMap(x);
-#elseif (js && flight_esm)
-	return flight._js._fn.Effects.computeAcesToneMap(x);
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -2033,8 +1795,6 @@ extern inline function computeAgxToneMap(x:Float, options:AgxToneMapOptions):Flo
 	return flight._hl._fn.Effects.computeAgxToneMap(x, options);
 #elseif cpp
 	return flight._cpp._fn.Effects.computeAgxToneMap(x, options);
-#elseif (js && flight_esm)
-	return flight._js._fn.Effects.computeAgxToneMap(x, options);
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -2050,8 +1810,6 @@ extern inline function computeExposureScale(exposure:Float):Float {
 	return flight._hl._fn.Effects.computeExposureScale(exposure);
 #elseif cpp
 	return flight._cpp._fn.Effects.computeExposureScale(exposure);
-#elseif (js && flight_esm)
-	return flight._js._fn.Effects.computeExposureScale(exposure);
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -2067,8 +1825,6 @@ extern inline function computeFilmicToneMap(x:Float, options:FilmicToneMapOption
 	return flight._hl._fn.Effects.computeFilmicToneMap(x, options);
 #elseif cpp
 	return flight._cpp._fn.Effects.computeFilmicToneMap(x, options);
-#elseif (js && flight_esm)
-	return flight._js._fn.Effects.computeFilmicToneMap(x, options);
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -2084,8 +1840,6 @@ extern inline function computeReinhardExtendedToneMap(x:Float, white:Float):Floa
 	return flight._hl._fn.Effects.computeReinhardExtendedToneMap(x, white);
 #elseif cpp
 	return flight._cpp._fn.Effects.computeReinhardExtendedToneMap(x, white);
-#elseif (js && flight_esm)
-	return flight._js._fn.Effects.computeReinhardExtendedToneMap(x, white);
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -2101,8 +1855,6 @@ extern inline function computeReinhardToneMap(x:Float):Float {
 	return flight._hl._fn.Effects.computeReinhardToneMap(x);
 #elseif cpp
 	return flight._cpp._fn.Effects.computeReinhardToneMap(x);
-#elseif (js && flight_esm)
-	return flight._js._fn.Effects.computeReinhardToneMap(x);
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -2118,8 +1870,6 @@ extern inline function computeUncharted2ToneMap(x:Float):Float {
 	return flight._hl._fn.Effects.computeUncharted2ToneMap(x);
 #elseif cpp
 	return flight._cpp._fn.Effects.computeUncharted2ToneMap(x);
-#elseif (js && flight_esm)
-	return flight._js._fn.Effects.computeUncharted2ToneMap(x);
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -2135,8 +1885,6 @@ extern inline function getAcesInputMatrix(out:Dynamic, outLen:Int):Void {
 	flight._hl._fn.Effects.getAcesInputMatrix(out, outLen);
 #elseif cpp
 	flight._cpp._fn.Effects.getAcesInputMatrix(out, outLen);
-#elseif (js && flight_esm)
-	flight._js._fn.Effects.getAcesInputMatrix(out, outLen);
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -2152,8 +1900,6 @@ extern inline function getAcesOutputMatrix(out:Dynamic, outLen:Int):Void {
 	flight._hl._fn.Effects.getAcesOutputMatrix(out, outLen);
 #elseif cpp
 	flight._cpp._fn.Effects.getAcesOutputMatrix(out, outLen);
-#elseif (js && flight_esm)
-	flight._js._fn.Effects.getAcesOutputMatrix(out, outLen);
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -2169,8 +1915,6 @@ extern inline function createVignetteEffect():Dynamic {
 	return flight._hl._fn.Effects.createVignetteEffect();
 #elseif cpp
 	return flight._cpp._fn.Effects.createVignetteEffect();
-#elseif (js && flight_esm)
-	return flight._js._fn.Effects.createVignetteEffect();
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -2186,8 +1930,6 @@ extern inline function createVolumetricLightEffect():Dynamic {
 	return flight._hl._fn.Effects.createVolumetricLightEffect();
 #elseif cpp
 	return flight._cpp._fn.Effects.createVolumetricLightEffect();
-#elseif (js && flight_esm)
-	return flight._js._fn.Effects.createVolumetricLightEffect();
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -2203,8 +1945,6 @@ extern inline function createWhiteBalanceEffect():Dynamic {
 	return flight._hl._fn.Effects.createWhiteBalanceEffect();
 #elseif cpp
 	return flight._cpp._fn.Effects.createWhiteBalanceEffect();
-#elseif (js && flight_esm)
-	return flight._js._fn.Effects.createWhiteBalanceEffect();
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -2220,8 +1960,6 @@ extern inline function freeAutoExposureEffectRef(ptr:AutoExposureEffect):Void {
 	flight._hl._fn.Effects.freeAutoExposureEffectRef(ptr);
 #elseif cpp
 	flight._cpp._fn.Effects.freeAutoExposureEffectRef(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Effects.freeAutoExposureEffectRef(ptr);
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -2237,8 +1975,6 @@ extern inline function freeBarrelDistortionEffectRef(ptr:BarrelDistortionEffect)
 	flight._hl._fn.Effects.freeBarrelDistortionEffectRef(ptr);
 #elseif cpp
 	flight._cpp._fn.Effects.freeBarrelDistortionEffectRef(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Effects.freeBarrelDistortionEffectRef(ptr);
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -2254,8 +1990,6 @@ extern inline function freeBevelEffectRef(ptr:BevelEffect):Void {
 	flight._hl._fn.Effects.freeBevelEffectRef(ptr);
 #elseif cpp
 	flight._cpp._fn.Effects.freeBevelEffectRef(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Effects.freeBevelEffectRef(ptr);
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -2271,8 +2005,6 @@ extern inline function freeBitmapDisplacementEffectRef(ptr:BitmapDisplacementEff
 	flight._hl._fn.Effects.freeBitmapDisplacementEffectRef(ptr);
 #elseif cpp
 	flight._cpp._fn.Effects.freeBitmapDisplacementEffectRef(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Effects.freeBitmapDisplacementEffectRef(ptr);
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -2288,8 +2020,6 @@ extern inline function freeBlendEffectRef(ptr:BlendEffect):Void {
 	flight._hl._fn.Effects.freeBlendEffectRef(ptr);
 #elseif cpp
 	flight._cpp._fn.Effects.freeBlendEffectRef(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Effects.freeBlendEffectRef(ptr);
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -2305,8 +2035,6 @@ extern inline function freeBloomEffectRef(ptr:BloomEffect):Void {
 	flight._hl._fn.Effects.freeBloomEffectRef(ptr);
 #elseif cpp
 	flight._cpp._fn.Effects.freeBloomEffectRef(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Effects.freeBloomEffectRef(ptr);
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -2322,8 +2050,6 @@ extern inline function freeBlurEffectRef(ptr:BlurEffect):Void {
 	flight._hl._fn.Effects.freeBlurEffectRef(ptr);
 #elseif cpp
 	flight._cpp._fn.Effects.freeBlurEffectRef(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Effects.freeBlurEffectRef(ptr);
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -2339,8 +2065,6 @@ extern inline function freeBokehDepthOfFieldEffectRef(ptr:BokehDepthOfFieldEffec
 	flight._hl._fn.Effects.freeBokehDepthOfFieldEffectRef(ptr);
 #elseif cpp
 	flight._cpp._fn.Effects.freeBokehDepthOfFieldEffectRef(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Effects.freeBokehDepthOfFieldEffectRef(ptr);
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -2356,8 +2080,6 @@ extern inline function freeCameraMotionBlurEffectRef(ptr:CameraMotionBlurEffect)
 	flight._hl._fn.Effects.freeCameraMotionBlurEffectRef(ptr);
 #elseif cpp
 	flight._cpp._fn.Effects.freeCameraMotionBlurEffectRef(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Effects.freeCameraMotionBlurEffectRef(ptr);
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -2373,8 +2095,6 @@ extern inline function freeChromaticAberrationEffectRef(ptr:ChromaticAberrationE
 	flight._hl._fn.Effects.freeChromaticAberrationEffectRef(ptr);
 #elseif cpp
 	flight._cpp._fn.Effects.freeChromaticAberrationEffectRef(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Effects.freeChromaticAberrationEffectRef(ptr);
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -2390,8 +2110,6 @@ extern inline function freeCompositeEffectRef(ptr:CompositeEffect):Void {
 	flight._hl._fn.Effects.freeCompositeEffectRef(ptr);
 #elseif cpp
 	flight._cpp._fn.Effects.freeCompositeEffectRef(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Effects.freeCompositeEffectRef(ptr);
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -2407,8 +2125,6 @@ extern inline function freeContactShadowsEffectRef(ptr:ContactShadowsEffect):Voi
 	flight._hl._fn.Effects.freeContactShadowsEffectRef(ptr);
 #elseif cpp
 	flight._cpp._fn.Effects.freeContactShadowsEffectRef(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Effects.freeContactShadowsEffectRef(ptr);
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -2424,8 +2140,6 @@ extern inline function freeConvolutionEffectRef(ptr:ConvolutionEffect):Void {
 	flight._hl._fn.Effects.freeConvolutionEffectRef(ptr);
 #elseif cpp
 	flight._cpp._fn.Effects.freeConvolutionEffectRef(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Effects.freeConvolutionEffectRef(ptr);
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -2441,8 +2155,6 @@ extern inline function freeCrtEffectRef(ptr:CrtEffect):Void {
 	flight._hl._fn.Effects.freeCrtEffectRef(ptr);
 #elseif cpp
 	flight._cpp._fn.Effects.freeCrtEffectRef(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Effects.freeCrtEffectRef(ptr);
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -2458,8 +2170,6 @@ extern inline function freeCustomShaderEffectRef(ptr:CustomShaderEffect):Void {
 	flight._hl._fn.Effects.freeCustomShaderEffectRef(ptr);
 #elseif cpp
 	flight._cpp._fn.Effects.freeCustomShaderEffectRef(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Effects.freeCustomShaderEffectRef(ptr);
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -2475,8 +2185,6 @@ extern inline function freeDirectionalBlurEffectRef(ptr:DirectionalBlurEffect):V
 	flight._hl._fn.Effects.freeDirectionalBlurEffectRef(ptr);
 #elseif cpp
 	flight._cpp._fn.Effects.freeDirectionalBlurEffectRef(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Effects.freeDirectionalBlurEffectRef(ptr);
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -2492,8 +2200,6 @@ extern inline function freeDisplacementEffectRef(ptr:DisplacementEffect):Void {
 	flight._hl._fn.Effects.freeDisplacementEffectRef(ptr);
 #elseif cpp
 	flight._cpp._fn.Effects.freeDisplacementEffectRef(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Effects.freeDisplacementEffectRef(ptr);
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -2509,8 +2215,6 @@ extern inline function freeDitherEffectRef(ptr:DitherEffect):Void {
 	flight._hl._fn.Effects.freeDitherEffectRef(ptr);
 #elseif cpp
 	flight._cpp._fn.Effects.freeDitherEffectRef(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Effects.freeDitherEffectRef(ptr);
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -2526,8 +2230,6 @@ extern inline function freeDropShadowEffectRef(ptr:DropShadowEffect):Void {
 	flight._hl._fn.Effects.freeDropShadowEffectRef(ptr);
 #elseif cpp
 	flight._cpp._fn.Effects.freeDropShadowEffectRef(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Effects.freeDropShadowEffectRef(ptr);
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -2543,8 +2245,6 @@ extern inline function freeFilmEmulationEffectRef(ptr:FilmEmulationEffect):Void 
 	flight._hl._fn.Effects.freeFilmEmulationEffectRef(ptr);
 #elseif cpp
 	flight._cpp._fn.Effects.freeFilmEmulationEffectRef(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Effects.freeFilmEmulationEffectRef(ptr);
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -2560,8 +2260,6 @@ extern inline function freeFilmGrainEffectRef(ptr:FilmGrainEffect):Void {
 	flight._hl._fn.Effects.freeFilmGrainEffectRef(ptr);
 #elseif cpp
 	flight._cpp._fn.Effects.freeFilmGrainEffectRef(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Effects.freeFilmGrainEffectRef(ptr);
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -2577,8 +2275,6 @@ extern inline function freeFxaaEffectRef(ptr:FxaaEffect):Void {
 	flight._hl._fn.Effects.freeFxaaEffectRef(ptr);
 #elseif cpp
 	flight._cpp._fn.Effects.freeFxaaEffectRef(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Effects.freeFxaaEffectRef(ptr);
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -2594,8 +2290,6 @@ extern inline function freeGlitchEffectRef(ptr:GlitchEffect):Void {
 	flight._hl._fn.Effects.freeGlitchEffectRef(ptr);
 #elseif cpp
 	flight._cpp._fn.Effects.freeGlitchEffectRef(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Effects.freeGlitchEffectRef(ptr);
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -2611,8 +2305,6 @@ extern inline function freeGodRaysEffectRef(ptr:GodRaysEffect):Void {
 	flight._hl._fn.Effects.freeGodRaysEffectRef(ptr);
 #elseif cpp
 	flight._cpp._fn.Effects.freeGodRaysEffectRef(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Effects.freeGodRaysEffectRef(ptr);
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -2628,8 +2320,6 @@ extern inline function freeGradientBevelEffectRef(ptr:GradientBevelEffect):Void 
 	flight._hl._fn.Effects.freeGradientBevelEffectRef(ptr);
 #elseif cpp
 	flight._cpp._fn.Effects.freeGradientBevelEffectRef(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Effects.freeGradientBevelEffectRef(ptr);
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -2645,8 +2335,6 @@ extern inline function freeGradientGlowEffectRef(ptr:GradientGlowEffect):Void {
 	flight._hl._fn.Effects.freeGradientGlowEffectRef(ptr);
 #elseif cpp
 	flight._cpp._fn.Effects.freeGradientGlowEffectRef(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Effects.freeGradientGlowEffectRef(ptr);
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -2662,8 +2350,6 @@ extern inline function freeHalftoneEffectRef(ptr:HalftoneEffect):Void {
 	flight._hl._fn.Effects.freeHalftoneEffectRef(ptr);
 #elseif cpp
 	flight._cpp._fn.Effects.freeHalftoneEffectRef(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Effects.freeHalftoneEffectRef(ptr);
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -2679,8 +2365,6 @@ extern inline function freeInnerGlowEffectRef(ptr:InnerGlowEffect):Void {
 	flight._hl._fn.Effects.freeInnerGlowEffectRef(ptr);
 #elseif cpp
 	flight._cpp._fn.Effects.freeInnerGlowEffectRef(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Effects.freeInnerGlowEffectRef(ptr);
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -2696,8 +2380,6 @@ extern inline function freeInnerShadowEffectRef(ptr:InnerShadowEffect):Void {
 	flight._hl._fn.Effects.freeInnerShadowEffectRef(ptr);
 #elseif cpp
 	flight._cpp._fn.Effects.freeInnerShadowEffectRef(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Effects.freeInnerShadowEffectRef(ptr);
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -2713,8 +2395,6 @@ extern inline function freeKuwaharaEffectRef(ptr:KuwaharaEffect):Void {
 	flight._hl._fn.Effects.freeKuwaharaEffectRef(ptr);
 #elseif cpp
 	flight._cpp._fn.Effects.freeKuwaharaEffectRef(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Effects.freeKuwaharaEffectRef(ptr);
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -2730,8 +2410,6 @@ extern inline function freeLensDirtEffectRef(ptr:LensDirtEffect):Void {
 	flight._hl._fn.Effects.freeLensDirtEffectRef(ptr);
 #elseif cpp
 	flight._cpp._fn.Effects.freeLensDirtEffectRef(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Effects.freeLensDirtEffectRef(ptr);
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -2747,8 +2425,6 @@ extern inline function freeLensDistortionEffectRef(ptr:LensDistortionEffect):Voi
 	flight._hl._fn.Effects.freeLensDistortionEffectRef(ptr);
 #elseif cpp
 	flight._cpp._fn.Effects.freeLensDistortionEffectRef(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Effects.freeLensDistortionEffectRef(ptr);
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -2764,8 +2440,6 @@ extern inline function freeLensFlareEffectRef(ptr:LensFlareEffect):Void {
 	flight._hl._fn.Effects.freeLensFlareEffectRef(ptr);
 #elseif cpp
 	flight._cpp._fn.Effects.freeLensFlareEffectRef(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Effects.freeLensFlareEffectRef(ptr);
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -2781,8 +2455,6 @@ extern inline function freeMedianEffectRef(ptr:MedianEffect):Void {
 	flight._hl._fn.Effects.freeMedianEffectRef(ptr);
 #elseif cpp
 	flight._cpp._fn.Effects.freeMedianEffectRef(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Effects.freeMedianEffectRef(ptr);
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -2798,8 +2470,6 @@ extern inline function freeMotionBlurEffectRef(ptr:MotionBlurEffect):Void {
 	flight._hl._fn.Effects.freeMotionBlurEffectRef(ptr);
 #elseif cpp
 	flight._cpp._fn.Effects.freeMotionBlurEffectRef(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Effects.freeMotionBlurEffectRef(ptr);
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -2815,8 +2485,6 @@ extern inline function freeOuterGlowEffectRef(ptr:OuterGlowEffect):Void {
 	flight._hl._fn.Effects.freeOuterGlowEffectRef(ptr);
 #elseif cpp
 	flight._cpp._fn.Effects.freeOuterGlowEffectRef(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Effects.freeOuterGlowEffectRef(ptr);
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -2832,8 +2500,6 @@ extern inline function freeOutlineEffectRef(ptr:OutlineEffect):Void {
 	flight._hl._fn.Effects.freeOutlineEffectRef(ptr);
 #elseif cpp
 	flight._cpp._fn.Effects.freeOutlineEffectRef(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Effects.freeOutlineEffectRef(ptr);
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -2849,8 +2515,6 @@ extern inline function freePanniniProjectionEffectRef(ptr:PanniniProjectionEffec
 	flight._hl._fn.Effects.freePanniniProjectionEffectRef(ptr);
 #elseif cpp
 	flight._cpp._fn.Effects.freePanniniProjectionEffectRef(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Effects.freePanniniProjectionEffectRef(ptr);
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -2866,8 +2530,6 @@ extern inline function freePixelateEffectRef(ptr:PixelateEffect):Void {
 	flight._hl._fn.Effects.freePixelateEffectRef(ptr);
 #elseif cpp
 	flight._cpp._fn.Effects.freePixelateEffectRef(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Effects.freePixelateEffectRef(ptr);
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -2883,8 +2545,6 @@ extern inline function freePosterizeEffectRef(ptr:PosterizeEffect):Void {
 	flight._hl._fn.Effects.freePosterizeEffectRef(ptr);
 #elseif cpp
 	flight._cpp._fn.Effects.freePosterizeEffectRef(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Effects.freePosterizeEffectRef(ptr);
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -2900,8 +2560,6 @@ extern inline function freeRadialBlurEffectRef(ptr:RadialBlurEffect):Void {
 	flight._hl._fn.Effects.freeRadialBlurEffectRef(ptr);
 #elseif cpp
 	flight._cpp._fn.Effects.freeRadialBlurEffectRef(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Effects.freeRadialBlurEffectRef(ptr);
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -2917,8 +2575,6 @@ extern inline function freeScanlinesEffectRef(ptr:ScanlinesEffect):Void {
 	flight._hl._fn.Effects.freeScanlinesEffectRef(ptr);
 #elseif cpp
 	flight._cpp._fn.Effects.freeScanlinesEffectRef(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Effects.freeScanlinesEffectRef(ptr);
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -2934,8 +2590,6 @@ extern inline function freeScreenSpaceFogEffectRef(ptr:ScreenSpaceFogEffect):Voi
 	flight._hl._fn.Effects.freeScreenSpaceFogEffectRef(ptr);
 #elseif cpp
 	flight._cpp._fn.Effects.freeScreenSpaceFogEffectRef(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Effects.freeScreenSpaceFogEffectRef(ptr);
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -2951,8 +2605,6 @@ extern inline function freeSharpenEffectRef(ptr:SharpenEffect):Void {
 	flight._hl._fn.Effects.freeSharpenEffectRef(ptr);
 #elseif cpp
 	flight._cpp._fn.Effects.freeSharpenEffectRef(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Effects.freeSharpenEffectRef(ptr);
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -2968,8 +2620,6 @@ extern inline function freeSketchEffectRef(ptr:SketchEffect):Void {
 	flight._hl._fn.Effects.freeSketchEffectRef(ptr);
 #elseif cpp
 	flight._cpp._fn.Effects.freeSketchEffectRef(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Effects.freeSketchEffectRef(ptr);
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -2985,8 +2635,6 @@ extern inline function freeSmaaEffectRef(ptr:SmaaEffect):Void {
 	flight._hl._fn.Effects.freeSmaaEffectRef(ptr);
 #elseif cpp
 	flight._cpp._fn.Effects.freeSmaaEffectRef(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Effects.freeSmaaEffectRef(ptr);
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -3002,8 +2650,6 @@ extern inline function freeSsaoEffectRef(ptr:SsaoEffect):Void {
 	flight._hl._fn.Effects.freeSsaoEffectRef(ptr);
 #elseif cpp
 	flight._cpp._fn.Effects.freeSsaoEffectRef(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Effects.freeSsaoEffectRef(ptr);
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -3019,8 +2665,6 @@ extern inline function freeSsrEffectRef(ptr:SsrEffect):Void {
 	flight._hl._fn.Effects.freeSsrEffectRef(ptr);
 #elseif cpp
 	flight._cpp._fn.Effects.freeSsrEffectRef(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Effects.freeSsrEffectRef(ptr);
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -3036,8 +2680,6 @@ extern inline function freeTaaEffectRef(ptr:TaaEffect):Void {
 	flight._hl._fn.Effects.freeTaaEffectRef(ptr);
 #elseif cpp
 	flight._cpp._fn.Effects.freeTaaEffectRef(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Effects.freeTaaEffectRef(ptr);
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -3053,8 +2695,6 @@ extern inline function freeTiltShiftEffectRef(ptr:TiltShiftEffect):Void {
 	flight._hl._fn.Effects.freeTiltShiftEffectRef(ptr);
 #elseif cpp
 	flight._cpp._fn.Effects.freeTiltShiftEffectRef(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Effects.freeTiltShiftEffectRef(ptr);
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -3070,8 +2710,6 @@ extern inline function freeToneMapEffectRef(ptr:ToneMapEffect):Void {
 	flight._hl._fn.Effects.freeToneMapEffectRef(ptr);
 #elseif cpp
 	flight._cpp._fn.Effects.freeToneMapEffectRef(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Effects.freeToneMapEffectRef(ptr);
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -3087,8 +2725,6 @@ extern inline function freeVignetteEffectRef(ptr:VignetteEffect):Void {
 	flight._hl._fn.Effects.freeVignetteEffectRef(ptr);
 #elseif cpp
 	flight._cpp._fn.Effects.freeVignetteEffectRef(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Effects.freeVignetteEffectRef(ptr);
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -3104,8 +2740,6 @@ extern inline function freeVolumetricLightEffectRef(ptr:VolumetricLightEffect):V
 	flight._hl._fn.Effects.freeVolumetricLightEffectRef(ptr);
 #elseif cpp
 	flight._cpp._fn.Effects.freeVolumetricLightEffectRef(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Effects.freeVolumetricLightEffectRef(ptr);
 #else
 	#error "flight.Effects: no backend for this target."
 #end
@@ -3121,8 +2755,6 @@ extern inline function freeWhiteBalanceEffectRef(ptr:WhiteBalanceEffect):Void {
 	flight._hl._fn.Effects.freeWhiteBalanceEffectRef(ptr);
 #elseif cpp
 	flight._cpp._fn.Effects.freeWhiteBalanceEffectRef(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Effects.freeWhiteBalanceEffectRef(ptr);
 #else
 	#error "flight.Effects: no backend for this target."
 #end

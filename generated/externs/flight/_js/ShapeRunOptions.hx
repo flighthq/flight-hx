@@ -1,4 +1,6 @@
 package flight._js;
 
-abstract ShapeRunOptions(Dynamic) {
-}
+typedef ShapeRunOptions = {
+	@:optional var direction:String;
+	@:optional var script:String;
+};

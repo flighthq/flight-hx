@@ -1,4 +1,5 @@
 package flight._js;
 
-abstract HostProtocolLaunchCapability(Dynamic) {
-}
+typedef HostProtocolLaunchCapability = {
+	var getLaunchUrl:() -> Null<String>;
+};

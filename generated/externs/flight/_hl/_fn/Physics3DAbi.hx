@@ -77,6 +77,54 @@ extern class Physics3DAbi {
 	public static function writePhysics3dAbiSetSolverConfigCommand(out:flight._hl.Physics3DAbiCommandBuffer, config:flight._hl.Physics3DSolverConfig):Bool;
 	@:hlNative("flight", "flight_write_physics3d_abi_wake_body_command")
 	public static function writePhysics3dAbiWakeBodyCommand(out:flight._hl.Physics3DAbiCommandBuffer, bodyId:Int):Bool;
+	@:hlNative("flight", "flight_physics3d_abi_body_flag")
+	public static function physics3dAbiBodyFlag(label:hl.Bytes):haxe.Int64;
+	@:hlNative("flight", "flight_physics3d_abi_body_type")
+	public static function physics3dAbiBodyType(label:hl.Bytes):haxe.Int64;
+	@:hlNative("flight", "flight_physics3d_abi_body_value_stride")
+	public static function physics3dAbiBodyValueStride():Int;
+	@:hlNative("flight", "flight_physics3d_abi_capability")
+	public static function physics3dAbiCapability(label:hl.Bytes):haxe.Int64;
+	@:hlNative("flight", "flight_physics3d_abi_command_header_byte_length")
+	public static function physics3dAbiCommandHeaderByteLength():Int;
+	@:hlNative("flight", "flight_physics3d_abi_command_header_offset")
+	public static function physics3dAbiCommandHeaderOffset(label:hl.Bytes):haxe.Int64;
+	@:hlNative("flight", "flight_physics3d_abi_command_magic")
+	public static function physics3dAbiCommandMagic():Int;
+	@:hlNative("flight", "flight_physics3d_abi_command_record_header_byte_length")
+	public static function physics3dAbiCommandRecordHeaderByteLength():Int;
+	@:hlNative("flight", "flight_physics3d_abi_command_record_offset")
+	public static function physics3dAbiCommandRecordOffset(label:hl.Bytes):haxe.Int64;
+	@:hlNative("flight", "flight_physics3d_abi_contact_flag")
+	public static function physics3dAbiContactFlag(label:hl.Bytes):haxe.Int64;
+	@:hlNative("flight", "flight_physics3d_abi_contact_id")
+	public static function physics3dAbiContactId(label:hl.Bytes):haxe.Int64;
+	@:hlNative("flight", "flight_physics3d_abi_contact_id_stride")
+	public static function physics3dAbiContactIdStride():Int;
+	@:hlNative("flight", "flight_physics3d_abi_contact_point_value_stride")
+	public static function physics3dAbiContactPointValueStride():Int;
+	@:hlNative("flight", "flight_physics3d_abi_contact_value")
+	public static function physics3dAbiContactValue(label:hl.Bytes):haxe.Int64;
+	@:hlNative("flight", "flight_physics3d_abi_contact_value_stride")
+	public static function physics3dAbiContactValueStride():Int;
+	@:hlNative("flight", "flight_physics3d_abi_joint_flag")
+	public static function physics3dAbiJointFlag(label:hl.Bytes):haxe.Int64;
+	@:hlNative("flight", "flight_physics3d_abi_joint_value")
+	public static function physics3dAbiJointValue(label:hl.Bytes):haxe.Int64;
+	@:hlNative("flight", "flight_physics3d_abi_joint_value_stride")
+	public static function physics3dAbiJointValueStride():Int;
+	@:hlNative("flight", "flight_physics3d_abi_max_contact_points")
+	public static function physics3dAbiMaxContactPoints():Int;
+	@:hlNative("flight", "flight_physics3d_abi_query_value_stride")
+	public static function physics3dAbiQueryValueStride():Int;
+	@:hlNative("flight", "flight_physics3d_abi_set_body_payload_offset")
+	public static function physics3dAbiSetBodyPayloadOffset(label:hl.Bytes):haxe.Int64;
+	@:hlNative("flight", "flight_physics3d_abi_shape_header_byte_length")
+	public static function physics3dAbiShapeHeaderByteLength():Int;
+	@:hlNative("flight", "flight_physics3d_abi_shape_header_offset")
+	public static function physics3dAbiShapeHeaderOffset(label:hl.Bytes):haxe.Int64;
+	@:hlNative("flight", "flight_physics3d_abi_version")
+	public static function physics3dAbiVersion():Int;
 	@:hlNative("flight", "flight_query_physics3d_abi_point")
 	public static function queryPhysics3dAbiPoint(out:flight._hl.Physics3DAbiQueryBuffer, abi:flight._hl.Physics3DAbi, world:Int, x:Float, y:Float, z:Float, filter:flight._hl.Physics3DQueryFilter):Bool;
 	@:hlNative("flight", "flight_query_physics3d_abi_ray")

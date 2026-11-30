@@ -1,4 +1,5 @@
 package flight._js;
 
-abstract HostAppQuitCapability(Dynamic) {
-}
+typedef HostAppQuitCapability = {
+	var quit:() -> Void;
+};

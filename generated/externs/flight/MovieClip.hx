@@ -32,8 +32,6 @@ extern inline function areMovieClipGuardsEnabled(guards:MovieClipGuardState):Boo
 	return flight._hl._fn.MovieClip.areMovieClipGuardsEnabled(guards);
 #elseif cpp
 	return flight._cpp._fn.MovieClip.areMovieClipGuardsEnabled(guards);
-#elseif (js && flight_esm)
-	return flight._js._fn.MovieClip.areMovieClipGuardsEnabled(guards);
 #else
 	#error "flight.MovieClip: no backend for this target."
 #end
@@ -49,8 +47,6 @@ extern inline function disableMovieClipGuards(guards:MovieClipGuardState):Void {
 	flight._hl._fn.MovieClip.disableMovieClipGuards(guards);
 #elseif cpp
 	flight._cpp._fn.MovieClip.disableMovieClipGuards(guards);
-#elseif (js && flight_esm)
-	flight._js._fn.MovieClip.disableMovieClipGuards(guards);
 #else
 	#error "flight.MovieClip: no backend for this target."
 #end
@@ -71,8 +67,6 @@ extern inline function createMovieClip():flight.FlightNode {
 	return flight._hl._fn.MovieClip.createMovieClip();
 #elseif cpp
 	return flight._cpp._fn.MovieClip.createMovieClip();
-#elseif (js && flight_esm)
-	return flight._js._fn.MovieClip.createMovieClip();
 #else
 	#error "flight.MovieClip: no backend for this target."
 #end
@@ -88,8 +82,6 @@ extern inline function addMovieClipFrameScript(clip:flight.FlightNode, frame:Tim
 	flight._hl._fn.MovieClip.addMovieClipFrameScript(clip, frame, script);
 #elseif cpp
 	flight._cpp._fn.MovieClip.addMovieClipFrameScript(clip, frame, script);
-#elseif (js && flight_esm)
-	flight._js._fn.MovieClip.addMovieClipFrameScript(clip, frame, script);
 #else
 	#error "flight.MovieClip: no backend for this target."
 #end
@@ -105,8 +97,6 @@ extern inline function disposeMovieClipSignals(clip:flight.FlightNode):Void {
 	flight._hl._fn.MovieClip.disposeMovieClipSignals(clip);
 #elseif cpp
 	flight._cpp._fn.MovieClip.disposeMovieClipSignals(clip);
-#elseif (js && flight_esm)
-	flight._js._fn.MovieClip.disposeMovieClipSignals(clip);
 #else
 	#error "flight.MovieClip: no backend for this target."
 #end
@@ -122,8 +112,6 @@ extern inline function enableMovieClipSignals(clip:flight.FlightNode):MovieClipS
 	return flight._hl._fn.MovieClip.enableMovieClipSignals(clip);
 #elseif cpp
 	return flight._cpp._fn.MovieClip.enableMovieClipSignals(clip);
-#elseif (js && flight_esm)
-	return flight._js._fn.MovieClip.enableMovieClipSignals(clip);
 #else
 	#error "flight.MovieClip: no backend for this target."
 #end
@@ -139,8 +127,6 @@ extern inline function getMovieClipCurrentFrame(clip:flight.FlightNode):Int {
 	return flight._hl._fn.MovieClip.getMovieClipCurrentFrame(clip);
 #elseif cpp
 	return flight._cpp._fn.MovieClip.getMovieClipCurrentFrame(clip);
-#elseif (js && flight_esm)
-	return flight._js._fn.MovieClip.getMovieClipCurrentFrame(clip);
 #else
 	#error "flight.MovieClip: no backend for this target."
 #end
@@ -156,8 +142,6 @@ extern inline function getMovieClipCurrentLabel(clip:flight.FlightNode):Timeline
 	return flight._hl._fn.MovieClip.getMovieClipCurrentLabel(clip);
 #elseif cpp
 	return flight._cpp._fn.MovieClip.getMovieClipCurrentLabel(clip);
-#elseif (js && flight_esm)
-	return flight._js._fn.MovieClip.getMovieClipCurrentLabel(clip);
 #else
 	#error "flight.MovieClip: no backend for this target."
 #end
@@ -173,8 +157,6 @@ extern inline function getMovieClipFrameScript(clip:flight.FlightNode, frame:Tim
 	return flight._hl._fn.MovieClip.getMovieClipFrameScript(clip, frame);
 #elseif cpp
 	return flight._cpp._fn.MovieClip.getMovieClipFrameScript(clip, frame);
-#elseif (js && flight_esm)
-	return flight._js._fn.MovieClip.getMovieClipFrameScript(clip, frame);
 #else
 	#error "flight.MovieClip: no backend for this target."
 #end
@@ -190,8 +172,6 @@ extern inline function getMovieClipSignals(clip:flight.FlightNode):MovieClipSign
 	return flight._hl._fn.MovieClip.getMovieClipSignals(clip);
 #elseif cpp
 	return flight._cpp._fn.MovieClip.getMovieClipSignals(clip);
-#elseif (js && flight_esm)
-	return flight._js._fn.MovieClip.getMovieClipSignals(clip);
 #else
 	#error "flight.MovieClip: no backend for this target."
 #end
@@ -207,8 +187,6 @@ extern inline function getMovieClipTotalFrames(clip:flight.FlightNode):Int {
 	return flight._hl._fn.MovieClip.getMovieClipTotalFrames(clip);
 #elseif cpp
 	return flight._cpp._fn.MovieClip.getMovieClipTotalFrames(clip);
-#elseif (js && flight_esm)
-	return flight._js._fn.MovieClip.getMovieClipTotalFrames(clip);
 #else
 	#error "flight.MovieClip: no backend for this target."
 #end
@@ -224,8 +202,6 @@ extern inline function gotoAndPlayMovieClip(clip:flight.FlightNode, frame:Timeli
 	flight._hl._fn.MovieClip.gotoAndPlayMovieClip(clip, frame);
 #elseif cpp
 	flight._cpp._fn.MovieClip.gotoAndPlayMovieClip(clip, frame);
-#elseif (js && flight_esm)
-	flight._js._fn.MovieClip.gotoAndPlayMovieClip(clip, frame);
 #else
 	#error "flight.MovieClip: no backend for this target."
 #end
@@ -241,8 +217,6 @@ extern inline function gotoAndStopMovieClip(clip:flight.FlightNode, frame:Timeli
 	flight._hl._fn.MovieClip.gotoAndStopMovieClip(clip, frame);
 #elseif cpp
 	flight._cpp._fn.MovieClip.gotoAndStopMovieClip(clip, frame);
-#elseif (js && flight_esm)
-	flight._js._fn.MovieClip.gotoAndStopMovieClip(clip, frame);
 #else
 	#error "flight.MovieClip: no backend for this target."
 #end
@@ -258,8 +232,6 @@ extern inline function isMovieClipPlaying(clip:flight.FlightNode):Bool {
 	return flight._hl._fn.MovieClip.isMovieClipPlaying(clip);
 #elseif cpp
 	return flight._cpp._fn.MovieClip.isMovieClipPlaying(clip);
-#elseif (js && flight_esm)
-	return flight._js._fn.MovieClip.isMovieClipPlaying(clip);
 #else
 	#error "flight.MovieClip: no backend for this target."
 #end
@@ -275,8 +247,6 @@ extern inline function nextFrameMovieClip(clip:flight.FlightNode):Void {
 	flight._hl._fn.MovieClip.nextFrameMovieClip(clip);
 #elseif cpp
 	flight._cpp._fn.MovieClip.nextFrameMovieClip(clip);
-#elseif (js && flight_esm)
-	flight._js._fn.MovieClip.nextFrameMovieClip(clip);
 #else
 	#error "flight.MovieClip: no backend for this target."
 #end
@@ -292,8 +262,6 @@ extern inline function playMovieClip(clip:flight.FlightNode):Void {
 	flight._hl._fn.MovieClip.playMovieClip(clip);
 #elseif cpp
 	flight._cpp._fn.MovieClip.playMovieClip(clip);
-#elseif (js && flight_esm)
-	flight._js._fn.MovieClip.playMovieClip(clip);
 #else
 	#error "flight.MovieClip: no backend for this target."
 #end
@@ -309,8 +277,6 @@ extern inline function prevFrameMovieClip(clip:flight.FlightNode):Void {
 	flight._hl._fn.MovieClip.prevFrameMovieClip(clip);
 #elseif cpp
 	flight._cpp._fn.MovieClip.prevFrameMovieClip(clip);
-#elseif (js && flight_esm)
-	flight._js._fn.MovieClip.prevFrameMovieClip(clip);
 #else
 	#error "flight.MovieClip: no backend for this target."
 #end
@@ -326,8 +292,6 @@ extern inline function removeMovieClipFrameScript(clip:flight.FlightNode, frame:
 	flight._hl._fn.MovieClip.removeMovieClipFrameScript(clip, frame);
 #elseif cpp
 	flight._cpp._fn.MovieClip.removeMovieClipFrameScript(clip, frame);
-#elseif (js && flight_esm)
-	flight._js._fn.MovieClip.removeMovieClipFrameScript(clip, frame);
 #else
 	#error "flight.MovieClip: no backend for this target."
 #end
@@ -343,8 +307,6 @@ extern inline function setMovieClipSource(clip:flight.FlightNode, source:Timelin
 	flight._hl._fn.MovieClip.setMovieClipSource(clip, source);
 #elseif cpp
 	flight._cpp._fn.MovieClip.setMovieClipSource(clip, source);
-#elseif (js && flight_esm)
-	flight._js._fn.MovieClip.setMovieClipSource(clip, source);
 #else
 	#error "flight.MovieClip: no backend for this target."
 #end
@@ -360,8 +322,6 @@ extern inline function stopMovieClip(clip:flight.FlightNode):Void {
 	flight._hl._fn.MovieClip.stopMovieClip(clip);
 #elseif cpp
 	flight._cpp._fn.MovieClip.stopMovieClip(clip);
-#elseif (js && flight_esm)
-	flight._js._fn.MovieClip.stopMovieClip(clip);
 #else
 	#error "flight.MovieClip: no backend for this target."
 #end
@@ -377,8 +337,6 @@ extern inline function updateMovieClip(clip:flight.FlightNode, deltaTime:Float):
 	flight._hl._fn.MovieClip.updateMovieClip(clip, deltaTime);
 #elseif cpp
 	flight._cpp._fn.MovieClip.updateMovieClip(clip, deltaTime);
-#elseif (js && flight_esm)
-	flight._js._fn.MovieClip.updateMovieClip(clip, deltaTime);
 #else
 	#error "flight.MovieClip: no backend for this target."
 #end
@@ -394,8 +352,6 @@ extern inline function createSpritesheetTimelineSource(guards:MovieClipGuardStat
 	return flight._hl._fn.MovieClip.createSpritesheetTimelineSource(guards, spritesheet, animation);
 #elseif cpp
 	return flight._cpp._fn.MovieClip.createSpritesheetTimelineSource(guards, spritesheet, animation);
-#elseif (js && flight_esm)
-	return flight._js._fn.MovieClip.createSpritesheetTimelineSource(guards, spritesheet, animation);
 #else
 	#error "flight.MovieClip: no backend for this target."
 #end
@@ -411,8 +367,17 @@ extern inline function explainSpritesheetTimelineSource(animation:Dynamic):Sprit
 	return flight._hl._fn.MovieClip.explainSpritesheetTimelineSource(animation);
 #elseif cpp
 	return flight._cpp._fn.MovieClip.explainSpritesheetTimelineSource(animation);
-#elseif (js && flight_esm)
-	return flight._js._fn.MovieClip.explainSpritesheetTimelineSource(animation);
+#else
+	#error "flight.MovieClip: no backend for this target."
+#end
+}
+#end
+#if (hl || cpp)
+extern inline function movieClipKind():String {
+#if hl
+	return cast flight._hl._fn.MovieClip.movieClipKind();
+#elseif cpp
+	return cast flight._cpp._fn.MovieClip.movieClipKind();
 #else
 	#error "flight.MovieClip: no backend for this target."
 #end
@@ -428,8 +393,6 @@ extern inline function freeMovieClipSignals(ptr:MovieClipSignals):Void {
 	flight._hl._fn.MovieClip.freeMovieClipSignals(ptr);
 #elseif cpp
 	flight._cpp._fn.MovieClip.freeMovieClipSignals(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.MovieClip.freeMovieClipSignals(ptr);
 #else
 	#error "flight.MovieClip: no backend for this target."
 #end
@@ -445,8 +408,6 @@ extern inline function freeFrameScript(ptr:FrameScript):Void {
 	flight._hl._fn.MovieClip.freeFrameScript(ptr);
 #elseif cpp
 	flight._cpp._fn.MovieClip.freeFrameScript(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.MovieClip.freeFrameScript(ptr);
 #else
 	#error "flight.MovieClip: no backend for this target."
 #end
@@ -462,8 +423,6 @@ extern inline function freeSpritesheetTimelineSourceExplanation(ptr:SpritesheetT
 	flight._hl._fn.MovieClip.freeSpritesheetTimelineSourceExplanation(ptr);
 #elseif cpp
 	flight._cpp._fn.MovieClip.freeSpritesheetTimelineSourceExplanation(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.MovieClip.freeSpritesheetTimelineSourceExplanation(ptr);
 #else
 	#error "flight.MovieClip: no backend for this target."
 #end

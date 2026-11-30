@@ -10,8 +10,6 @@ extern inline function createCaptureBaseline():CaptureBaseline {
 	return flight._hl._fn.Capture.createCaptureBaseline();
 #elseif cpp
 	return flight._cpp._fn.Capture.createCaptureBaseline();
-#elseif (js && flight_esm)
-	return flight._js._fn.Capture.createCaptureBaseline();
 #else
 	#error "flight.Capture: no backend for this target."
 #end
@@ -27,8 +25,6 @@ extern inline function formatCaptureBaseline(baseline:CaptureBaseline):String {
 	return cast flight._hl._fn.Capture.formatCaptureBaseline(baseline);
 #elseif cpp
 	return cast flight._cpp._fn.Capture.formatCaptureBaseline(baseline);
-#elseif (js && flight_esm)
-	return cast flight._js._fn.Capture.formatCaptureBaseline(baseline);
 #else
 	#error "flight.Capture: no backend for this target."
 #end
@@ -44,8 +40,6 @@ extern inline function getCaptureBaselineField(baseline:CaptureBaseline, column:
 	return cast flight._hl._fn.Capture.getCaptureBaselineField(baseline, cast column, field);
 #elseif cpp
 	return cast flight._cpp._fn.Capture.getCaptureBaselineField(baseline, cast column, field);
-#elseif (js && flight_esm)
-	return cast flight._js._fn.Capture.getCaptureBaselineField(baseline, column, field);
 #else
 	#error "flight.Capture: no backend for this target."
 #end
@@ -61,8 +55,6 @@ extern inline function getCaptureBaselineProvenance(baseline:CaptureBaseline, co
 	return flight._hl._fn.Capture.getCaptureBaselineProvenance(baseline, cast column, field);
 #elseif cpp
 	return flight._cpp._fn.Capture.getCaptureBaselineProvenance(baseline, cast column, field);
-#elseif (js && flight_esm)
-	return flight._js._fn.Capture.getCaptureBaselineProvenance(baseline, column, field);
 #else
 	#error "flight.Capture: no backend for this target."
 #end
@@ -78,8 +70,6 @@ extern inline function parseCaptureBaseline(text:String):CaptureBaseline {
 	return flight._hl._fn.Capture.parseCaptureBaseline(cast text);
 #elseif cpp
 	return flight._cpp._fn.Capture.parseCaptureBaseline(cast text);
-#elseif (js && flight_esm)
-	return flight._js._fn.Capture.parseCaptureBaseline(text);
 #else
 	#error "flight.Capture: no backend for this target."
 #end
@@ -95,8 +85,6 @@ extern inline function setCaptureBaselineField(baseline:CaptureBaseline, column:
 	flight._hl._fn.Capture.setCaptureBaselineField(baseline, cast column, field, cast value);
 #elseif cpp
 	flight._cpp._fn.Capture.setCaptureBaselineField(baseline, cast column, field, cast value);
-#elseif (js && flight_esm)
-	flight._js._fn.Capture.setCaptureBaselineField(baseline, column, field, value);
 #else
 	#error "flight.Capture: no backend for this target."
 #end
@@ -112,8 +100,28 @@ extern inline function setCaptureBaselineProvenance(baseline:CaptureBaseline, co
 	flight._hl._fn.Capture.setCaptureBaselineProvenance(baseline, cast column, field, provenance);
 #elseif cpp
 	flight._cpp._fn.Capture.setCaptureBaselineProvenance(baseline, cast column, field, provenance);
-#elseif (js && flight_esm)
-	flight._js._fn.Capture.setCaptureBaselineProvenance(baseline, column, field, provenance);
+#else
+	#error "flight.Capture: no backend for this target."
+#end
+}
+#end
+#if (hl || cpp)
+extern inline function captureParityTolerance():Float {
+#if hl
+	return flight._hl._fn.Capture.captureParityTolerance();
+#elseif cpp
+	return flight._cpp._fn.Capture.captureParityTolerance();
+#else
+	#error "flight.Capture: no backend for this target."
+#end
+}
+#end
+#if (hl || cpp)
+extern inline function captureRegressionTolerance():Float {
+#if hl
+	return flight._hl._fn.Capture.captureRegressionTolerance();
+#elseif cpp
+	return flight._cpp._fn.Capture.captureRegressionTolerance();
 #else
 	#error "flight.Capture: no backend for this target."
 #end
@@ -129,8 +137,6 @@ extern inline function compareCaptureFingerprints(a:String, b:String):Float {
 	return flight._hl._fn.Capture.compareCaptureFingerprints(cast a, cast b);
 #elseif cpp
 	return flight._cpp._fn.Capture.compareCaptureFingerprints(cast a, cast b);
-#elseif (js && flight_esm)
-	return flight._js._fn.Capture.compareCaptureFingerprints(a, b);
 #else
 	#error "flight.Capture: no backend for this target."
 #end
@@ -146,8 +152,6 @@ extern inline function evaluateCaptureParity(a:String, b:String, tolerance:Float
 	return flight._hl._fn.Capture.evaluateCaptureParity(cast a, cast b, tolerance);
 #elseif cpp
 	return flight._cpp._fn.Capture.evaluateCaptureParity(cast a, cast b, tolerance);
-#elseif (js && flight_esm)
-	return flight._js._fn.Capture.evaluateCaptureParity(a, b, tolerance);
 #else
 	#error "flight.Capture: no backend for this target."
 #end
@@ -163,8 +167,6 @@ extern inline function evaluateCaptureRegression(fingerprint:String, baselineFin
 	return flight._hl._fn.Capture.evaluateCaptureRegression(cast fingerprint, cast baselineFingerprint, tolerance);
 #elseif cpp
 	return flight._cpp._fn.Capture.evaluateCaptureRegression(cast fingerprint, cast baselineFingerprint, tolerance);
-#elseif (js && flight_esm)
-	return flight._js._fn.Capture.evaluateCaptureRegression(fingerprint, baselineFingerprint, tolerance);
 #else
 	#error "flight.Capture: no backend for this target."
 #end
@@ -180,8 +182,6 @@ extern inline function freeCaptureBaseline(ptr:CaptureBaseline):Void {
 	flight._hl._fn.Capture.freeCaptureBaseline(ptr);
 #elseif cpp
 	flight._cpp._fn.Capture.freeCaptureBaseline(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Capture.freeCaptureBaseline(ptr);
 #else
 	#error "flight.Capture: no backend for this target."
 #end
@@ -197,8 +197,6 @@ extern inline function freeCaptureBaselineProvenance(ptr:CaptureBaselineProvenan
 	flight._hl._fn.Capture.freeCaptureBaselineProvenance(ptr);
 #elseif cpp
 	flight._cpp._fn.Capture.freeCaptureBaselineProvenance(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Capture.freeCaptureBaselineProvenance(ptr);
 #else
 	#error "flight.Capture: no backend for this target."
 #end
@@ -214,8 +212,6 @@ extern inline function freeCaptureCheckResult(ptr:CaptureCheckResult):Void {
 	flight._hl._fn.Capture.freeCaptureCheckResult(ptr);
 #elseif cpp
 	flight._cpp._fn.Capture.freeCaptureCheckResult(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Capture.freeCaptureCheckResult(ptr);
 #else
 	#error "flight.Capture: no backend for this target."
 #end

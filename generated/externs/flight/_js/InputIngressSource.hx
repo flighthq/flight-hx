@@ -1,4 +1,6 @@
 package flight._js;
 
-abstract InputIngressSource(Dynamic) {
-}
+typedef InputIngressSource = {
+	var handle:Dynamic;
+	var provider:Dynamic;
+};

@@ -10,8 +10,6 @@ extern inline function serializeAsepriteSpritesheet(data:SpritesheetData, existi
 	return cast flight._hl._fn.SpritesheetFormats.serializeAsepriteSpritesheet(data, existing, options);
 #elseif cpp
 	return cast flight._cpp._fn.SpritesheetFormats.serializeAsepriteSpritesheet(data, existing, options);
-#elseif (js && flight_esm)
-	return cast flight._js._fn.SpritesheetFormats.serializeAsepriteSpritesheet(data, existing, options);
 #else
 	#error "flight.SpritesheetFormats: no backend for this target."
 #end
@@ -27,8 +25,6 @@ extern inline function serializeCocosPlistSpritesheet(data:SpritesheetData, exis
 	return cast flight._hl._fn.SpritesheetFormats.serializeCocosPlistSpritesheet(data, existing);
 #elseif cpp
 	return cast flight._cpp._fn.SpritesheetFormats.serializeCocosPlistSpritesheet(data, existing);
-#elseif (js && flight_esm)
-	return cast flight._js._fn.SpritesheetFormats.serializeCocosPlistSpritesheet(data, existing);
 #else
 	#error "flight.SpritesheetFormats: no backend for this target."
 #end
@@ -44,8 +40,6 @@ extern inline function formatLibgdxAtlas(data:SpritesheetData):String {
 	return cast flight._hl._fn.SpritesheetFormats.formatLibgdxAtlas(data);
 #elseif cpp
 	return cast flight._cpp._fn.SpritesheetFormats.formatLibgdxAtlas(data);
-#elseif (js && flight_esm)
-	return cast flight._js._fn.SpritesheetFormats.formatLibgdxAtlas(data);
 #else
 	#error "flight.SpritesheetFormats: no backend for this target."
 #end
@@ -61,8 +55,6 @@ extern inline function applySpritesheetImportOptions(registry:SpritesheetFormatR
 	flight._hl._fn.SpritesheetFormats.applySpritesheetImportOptions(registry, options);
 #elseif cpp
 	flight._cpp._fn.SpritesheetFormats.applySpritesheetImportOptions(registry, options);
-#elseif (js && flight_esm)
-	flight._js._fn.SpritesheetFormats.applySpritesheetImportOptions(registry, options);
 #else
 	#error "flight.SpritesheetFormats: no backend for this target."
 #end
@@ -78,8 +70,6 @@ extern inline function asepriteSpritesheetFormat(registry:SpritesheetFormatRegis
 	return flight._hl._fn.SpritesheetFormats.asepriteSpritesheetFormat(registry);
 #elseif cpp
 	return flight._cpp._fn.SpritesheetFormats.asepriteSpritesheetFormat(registry);
-#elseif (js && flight_esm)
-	return flight._js._fn.SpritesheetFormats.asepriteSpritesheetFormat(registry);
 #else
 	#error "flight.SpritesheetFormats: no backend for this target."
 #end
@@ -95,8 +85,6 @@ extern inline function cocosPlistSpritesheetFormat(registry:SpritesheetFormatReg
 	return flight._hl._fn.SpritesheetFormats.cocosPlistSpritesheetFormat(registry);
 #elseif cpp
 	return flight._cpp._fn.SpritesheetFormats.cocosPlistSpritesheetFormat(registry);
-#elseif (js && flight_esm)
-	return flight._js._fn.SpritesheetFormats.cocosPlistSpritesheetFormat(registry);
 #else
 	#error "flight.SpritesheetFormats: no backend for this target."
 #end
@@ -112,8 +100,6 @@ extern inline function detectSpritesheetFormat(registry:SpritesheetFormatRegistr
 	return flight._hl._fn.SpritesheetFormats.detectSpritesheetFormat(registry, cast text);
 #elseif cpp
 	return flight._cpp._fn.SpritesheetFormats.detectSpritesheetFormat(registry, cast text);
-#elseif (js && flight_esm)
-	return flight._js._fn.SpritesheetFormats.detectSpritesheetFormat(registry, text);
 #else
 	#error "flight.SpritesheetFormats: no backend for this target."
 #end
@@ -129,8 +115,6 @@ extern inline function getSpritesheetFormatKinds(out:Dynamic, registry:Spriteshe
 	flight._hl._fn.SpritesheetFormats.getSpritesheetFormatKinds(out, registry);
 #elseif cpp
 	flight._cpp._fn.SpritesheetFormats.getSpritesheetFormatKinds(out, registry);
-#elseif (js && flight_esm)
-	flight._js._fn.SpritesheetFormats.getSpritesheetFormatKinds(out, registry);
 #else
 	#error "flight.SpritesheetFormats: no backend for this target."
 #end
@@ -146,8 +130,6 @@ extern inline function libgdxAtlasSpritesheetFormat(registry:SpritesheetFormatRe
 	return flight._hl._fn.SpritesheetFormats.libgdxAtlasSpritesheetFormat(registry);
 #elseif cpp
 	return flight._cpp._fn.SpritesheetFormats.libgdxAtlasSpritesheetFormat(registry);
-#elseif (js && flight_esm)
-	return flight._js._fn.SpritesheetFormats.libgdxAtlasSpritesheetFormat(registry);
 #else
 	#error "flight.SpritesheetFormats: no backend for this target."
 #end
@@ -163,8 +145,6 @@ extern inline function parseSpritesheet(registry:SpritesheetFormatRegistry, text
 	return flight._hl._fn.SpritesheetFormats.parseSpritesheet(registry, cast text, formatKind, options);
 #elseif cpp
 	return flight._cpp._fn.SpritesheetFormats.parseSpritesheet(registry, cast text, formatKind, options);
-#elseif (js && flight_esm)
-	return flight._js._fn.SpritesheetFormats.parseSpritesheet(registry, text, formatKind, options);
 #else
 	#error "flight.SpritesheetFormats: no backend for this target."
 #end
@@ -180,8 +160,6 @@ extern inline function starlingSpritesheetFormat(registry:SpritesheetFormatRegis
 	return flight._hl._fn.SpritesheetFormats.starlingSpritesheetFormat(registry);
 #elseif cpp
 	return flight._cpp._fn.SpritesheetFormats.starlingSpritesheetFormat(registry);
-#elseif (js && flight_esm)
-	return flight._js._fn.SpritesheetFormats.starlingSpritesheetFormat(registry);
 #else
 	#error "flight.SpritesheetFormats: no backend for this target."
 #end
@@ -197,8 +175,6 @@ extern inline function texturePackerSpritesheetFormat(registry:SpritesheetFormat
 	return flight._hl._fn.SpritesheetFormats.texturePackerSpritesheetFormat(registry);
 #elseif cpp
 	return flight._cpp._fn.SpritesheetFormats.texturePackerSpritesheetFormat(registry);
-#elseif (js && flight_esm)
-	return flight._js._fn.SpritesheetFormats.texturePackerSpritesheetFormat(registry);
 #else
 	#error "flight.SpritesheetFormats: no backend for this target."
 #end
@@ -214,8 +190,6 @@ extern inline function unregisterSpritesheetFormat(registry:SpritesheetFormatReg
 	flight._hl._fn.SpritesheetFormats.unregisterSpritesheetFormat(registry, kind);
 #elseif cpp
 	flight._cpp._fn.SpritesheetFormats.unregisterSpritesheetFormat(registry, kind);
-#elseif (js && flight_esm)
-	flight._js._fn.SpritesheetFormats.unregisterSpritesheetFormat(registry, kind);
 #else
 	#error "flight.SpritesheetFormats: no backend for this target."
 #end
@@ -231,8 +205,6 @@ extern inline function serializeStarlingSpritesheet(data:SpritesheetData, existi
 	return cast flight._hl._fn.SpritesheetFormats.serializeStarlingSpritesheet(data, existing);
 #elseif cpp
 	return cast flight._cpp._fn.SpritesheetFormats.serializeStarlingSpritesheet(data, existing);
-#elseif (js && flight_esm)
-	return cast flight._js._fn.SpritesheetFormats.serializeStarlingSpritesheet(data, existing);
 #else
 	#error "flight.SpritesheetFormats: no backend for this target."
 #end
@@ -248,8 +220,6 @@ extern inline function serializeTexturePackerSpritesheet(data:SpritesheetData, e
 	return cast flight._hl._fn.SpritesheetFormats.serializeTexturePackerSpritesheet(data, existing, options);
 #elseif cpp
 	return cast flight._cpp._fn.SpritesheetFormats.serializeTexturePackerSpritesheet(data, existing, options);
-#elseif (js && flight_esm)
-	return cast flight._js._fn.SpritesheetFormats.serializeTexturePackerSpritesheet(data, existing, options);
 #else
 	#error "flight.SpritesheetFormats: no backend for this target."
 #end
@@ -265,8 +235,6 @@ extern inline function freeSpritesheetFormatKind(ptr:SpritesheetFormatKind):Void
 	flight._hl._fn.SpritesheetFormats.freeSpritesheetFormatKind(ptr);
 #elseif cpp
 	flight._cpp._fn.SpritesheetFormats.freeSpritesheetFormatKind(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.SpritesheetFormats.freeSpritesheetFormatKind(ptr);
 #else
 	#error "flight.SpritesheetFormats: no backend for this target."
 #end

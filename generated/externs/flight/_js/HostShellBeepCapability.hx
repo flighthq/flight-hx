@@ -1,4 +1,5 @@
 package flight._js;
 
-abstract HostShellBeepCapability(Dynamic) {
-}
+typedef HostShellBeepCapability = {
+	var beep:() -> Void;
+};

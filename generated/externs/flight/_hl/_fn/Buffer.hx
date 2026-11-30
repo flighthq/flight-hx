@@ -23,4 +23,6 @@ extern class Buffer {
 	public static function skipByteReader(reader:flight._hl.ByteReader, count:Int):Void;
 	@:hlNative("flight", "flight_free_owned_byte_reader")
 	public static function freeOwnedByteReader(ptr:flight._hl.ByteReader):Void;
+	@:hlNative("flight", "flight_free_array_buffer_view")
+	public static function freeArrayBufferView(ptr:flight._hl.ArrayBufferView):Void;
 }

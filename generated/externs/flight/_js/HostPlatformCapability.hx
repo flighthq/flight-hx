@@ -1,4 +1,5 @@
 package flight._js;
 
-abstract HostPlatformCapability(Dynamic) {
-}
+typedef HostPlatformCapability = {
+	var getInfo:(out:flight._js.PlatformInfo) -> Void;
+};

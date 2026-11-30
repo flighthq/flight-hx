@@ -10,8 +10,6 @@ extern inline function cloneImageResource(resource:Dynamic):Dynamic {
 	return flight._hl._fn.Image.cloneImageResource(resource);
 #elseif cpp
 	return flight._cpp._fn.Image.cloneImageResource(resource);
-#elseif (js && flight_esm)
-	return flight._js._fn.Image.cloneImageResource(resource);
 #else
 	#error "flight.Image: no backend for this target."
 #end
@@ -27,8 +25,6 @@ extern inline function invalidateImageResource(resource:Dynamic, state:ImageReso
 	flight._hl._fn.Image.invalidateImageResource(resource, state);
 #elseif cpp
 	flight._cpp._fn.Image.invalidateImageResource(resource, state);
-#elseif (js && flight_esm)
-	flight._js._fn.Image.invalidateImageResource(resource, state);
 #else
 	#error "flight.Image: no backend for this target."
 #end
@@ -44,8 +40,6 @@ extern inline function isImageResourceEmpty(resource:Dynamic):Bool {
 	return flight._hl._fn.Image.isImageResourceEmpty(resource);
 #elseif cpp
 	return flight._cpp._fn.Image.isImageResourceEmpty(resource);
-#elseif (js && flight_esm)
-	return flight._js._fn.Image.isImageResourceEmpty(resource);
 #else
 	#error "flight.Image: no backend for this target."
 #end
@@ -61,8 +55,6 @@ extern inline function createImageResourceFromBitmap(hostImage:HostImageCapabili
 	return flight._hl._fn.Image.createImageResourceFromBitmap(hostImage, bitmap);
 #elseif cpp
 	return flight._cpp._fn.Image.createImageResourceFromBitmap(hostImage, bitmap);
-#elseif (js && flight_esm)
-	return flight._js._fn.Image.createImageResourceFromBitmap(hostImage, bitmap);
 #else
 	#error "flight.Image: no backend for this target."
 #end
@@ -78,8 +70,6 @@ extern inline function isImageUrlSameOrigin(url:String, context:ImageUrlOriginCo
 	return flight._hl._fn.Image.isImageUrlSameOrigin(cast url, context);
 #elseif cpp
 	return flight._cpp._fn.Image.isImageUrlSameOrigin(cast url, context);
-#elseif (js && flight_esm)
-	return flight._js._fn.Image.isImageUrlSameOrigin(url, context);
 #else
 	#error "flight.Image: no backend for this target."
 #end
@@ -95,8 +85,6 @@ extern inline function createExternalImageResourceReference(uri:String):Dynamic 
 	return flight._hl._fn.Image.createExternalImageResourceReference(cast uri);
 #elseif cpp
 	return flight._cpp._fn.Image.createExternalImageResourceReference(cast uri);
-#elseif (js && flight_esm)
-	return flight._js._fn.Image.createExternalImageResourceReference(uri);
 #else
 	#error "flight.Image: no backend for this target."
 #end
@@ -112,8 +100,6 @@ extern inline function createImageResourceFailure(cause:Unknown):Dynamic {
 	return flight._hl._fn.Image.createImageResourceFailure(cause);
 #elseif cpp
 	return flight._cpp._fn.Image.createImageResourceFailure(cause);
-#elseif (js && flight_esm)
-	return flight._js._fn.Image.createImageResourceFailure(cause);
 #else
 	#error "flight.Image: no backend for this target."
 #end
@@ -129,8 +115,6 @@ extern inline function explainImageResourceReferenceResolution(reference:ImageRe
 	return flight._hl._fn.Image.explainImageResourceReferenceResolution(reference);
 #elseif cpp
 	return flight._cpp._fn.Image.explainImageResourceReferenceResolution(reference);
-#elseif (js && flight_esm)
-	return flight._js._fn.Image.explainImageResourceReferenceResolution(reference);
 #else
 	#error "flight.Image: no backend for this target."
 #end
@@ -146,8 +130,17 @@ extern inline function resetFailedImageResourceReference(reference:ImageResource
 	return flight._hl._fn.Image.resetFailedImageResourceReference(reference);
 #elseif cpp
 	return flight._cpp._fn.Image.resetFailedImageResourceReference(reference);
-#elseif (js && flight_esm)
-	return flight._js._fn.Image.resetFailedImageResourceReference(reference);
+#else
+	#error "flight.Image: no backend for this target."
+#end
+}
+#end
+#if (hl || cpp)
+extern inline function createImageResolverState():ImageResolverState {
+#if hl
+	return flight._hl._fn.Image.createImageResolverState();
+#elseif cpp
+	return flight._cpp._fn.Image.createImageResolverState();
 #else
 	#error "flight.Image: no backend for this target."
 #end
@@ -163,8 +156,6 @@ extern inline function freeImageResourceRef(ptr:ImageResource):Void {
 	flight._hl._fn.Image.freeImageResourceRef(ptr);
 #elseif cpp
 	flight._cpp._fn.Image.freeImageResourceRef(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Image.freeImageResourceRef(ptr);
 #else
 	#error "flight.Image: no backend for this target."
 #end
@@ -180,8 +171,6 @@ extern inline function freeExternalImageResourceReferenceRef(ptr:ExternalImageRe
 	flight._hl._fn.Image.freeExternalImageResourceReferenceRef(ptr);
 #elseif cpp
 	flight._cpp._fn.Image.freeExternalImageResourceReferenceRef(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Image.freeExternalImageResourceReferenceRef(ptr);
 #else
 	#error "flight.Image: no backend for this target."
 #end
@@ -197,8 +186,6 @@ extern inline function freeImageResourceFailureRef(ptr:ImageResourceFailure):Voi
 	flight._hl._fn.Image.freeImageResourceFailureRef(ptr);
 #elseif cpp
 	flight._cpp._fn.Image.freeImageResourceFailureRef(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Image.freeImageResourceFailureRef(ptr);
 #else
 	#error "flight.Image: no backend for this target."
 #end
@@ -214,8 +201,21 @@ extern inline function freeImageResourceReferenceResolutionExplanation(ptr:Image
 	flight._hl._fn.Image.freeImageResourceReferenceResolutionExplanation(ptr);
 #elseif cpp
 	flight._cpp._fn.Image.freeImageResourceReferenceResolutionExplanation(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Image.freeImageResourceReferenceResolutionExplanation(ptr);
+#else
+	#error "flight.Image: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
+extern inline function freeImageResolverState(ptr:ImageResolverState):Void {
+	flight._js._fn.Image.freeImageResolverState(ptr);
+}
+#else
+extern inline function freeImageResolverState(ptr:ImageResolverState):Void {
+#if hl
+	flight._hl._fn.Image.freeImageResolverState(ptr);
+#elseif cpp
+	flight._cpp._fn.Image.freeImageResolverState(ptr);
 #else
 	#error "flight.Image: no backend for this target."
 #end
@@ -231,8 +231,6 @@ extern inline function freeTextureRef(ptr:Texture):Void {
 	flight._hl._fn.Image.freeTextureRef(ptr);
 #elseif cpp
 	flight._cpp._fn.Image.freeTextureRef(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Image.freeTextureRef(ptr);
 #else
 	#error "flight.Image: no backend for this target."
 #end

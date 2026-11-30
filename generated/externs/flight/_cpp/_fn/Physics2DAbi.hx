@@ -11,6 +11,50 @@ extern class Physics2DAbi {
 	public static function executePhysics2dAbiCommands(out:flight._cpp.Physics2DAbiExecutionResult, abi:flight._cpp.Physics2DAbi, world:Int, commands:flight._cpp.Physics2DAbiCommandBuffer):Bool;
 	@:native("flight_get_physics2d_abi_world_status")
 	public static function getPhysics2dAbiWorldStatus(abi:flight._cpp.Physics2DAbi, world:Int):Int;
+	@:native("flight_physics2d_abi_body_flag")
+	public static function physics2dAbiBodyFlag(out0:cpp.RawPointer<cpp.UInt32>, out1:cpp.RawPointer<cpp.UInt32>, out2:cpp.RawPointer<cpp.UInt32>, out3:cpp.RawPointer<cpp.UInt32>, out4:cpp.RawPointer<cpp.UInt32>):Void;
+	@:native("flight_physics2d_abi_body_type")
+	public static function physics2dAbiBodyType(out0:cpp.RawPointer<cpp.UInt32>, out1:cpp.RawPointer<cpp.UInt32>, out2:cpp.RawPointer<cpp.UInt32>):Void;
+	@:native("flight_physics2d_abi_body_value_stride")
+	public static function physics2dAbiBodyValueStride():Int;
+	@:native("flight_physics2d_abi_capability")
+	public static function physics2dAbiCapability(out0:cpp.RawPointer<cpp.UInt32>, out1:cpp.RawPointer<cpp.UInt32>, out2:cpp.RawPointer<cpp.UInt32>, out3:cpp.RawPointer<cpp.UInt32>):Void;
+	@:native("flight_physics2d_abi_command_header_byte_length")
+	public static function physics2dAbiCommandHeaderByteLength():Int;
+	@:native("flight_physics2d_abi_command_kind")
+	public static function physics2dAbiCommandKind(out0:cpp.RawPointer<cpp.UInt32>, out1:cpp.RawPointer<cpp.UInt32>, out2:cpp.RawPointer<cpp.UInt32>, out3:cpp.RawPointer<cpp.UInt32>, out4:cpp.RawPointer<cpp.UInt32>, out5:cpp.RawPointer<cpp.UInt32>, out6:cpp.RawPointer<cpp.UInt32>, out7:cpp.RawPointer<cpp.UInt32>, out8:cpp.RawPointer<cpp.UInt32>, out9:cpp.RawPointer<cpp.UInt32>, out10:cpp.RawPointer<cpp.UInt32>, out11:cpp.RawPointer<cpp.UInt32>, out12:cpp.RawPointer<cpp.UInt32>, out13:cpp.RawPointer<cpp.UInt32>):Void;
+	@:native("flight_physics2d_abi_command_magic")
+	public static function physics2dAbiCommandMagic():Int;
+	@:native("flight_physics2d_abi_command_record_header_byte_length")
+	public static function physics2dAbiCommandRecordHeaderByteLength():Int;
+	@:native("flight_physics2d_abi_contact_flag")
+	public static function physics2dAbiContactFlag(out0:cpp.RawPointer<cpp.UInt32>, out1:cpp.RawPointer<cpp.UInt32>, out2:cpp.RawPointer<cpp.UInt32>):Void;
+	@:native("flight_physics2d_abi_contact_id_stride")
+	public static function physics2dAbiContactIdStride():Int;
+	@:native("flight_physics2d_abi_contact_point_value_stride")
+	public static function physics2dAbiContactPointValueStride():Int;
+	@:native("flight_physics2d_abi_contact_value_stride")
+	public static function physics2dAbiContactValueStride():Int;
+	@:native("flight_physics2d_abi_joint_flag")
+	public static function physics2dAbiJointFlag(out0:cpp.RawPointer<cpp.UInt32>, out1:cpp.RawPointer<cpp.UInt32>, out2:cpp.RawPointer<cpp.UInt32>, out3:cpp.RawPointer<cpp.UInt32>, out4:cpp.RawPointer<cpp.UInt32>, out5:cpp.RawPointer<cpp.UInt32>, out6:cpp.RawPointer<cpp.UInt32>):Void;
+	@:native("flight_physics2d_abi_joint_kind")
+	public static function physics2dAbiJointKind(out0:cpp.RawPointer<cpp.UInt32>, out1:cpp.RawPointer<cpp.UInt32>, out2:cpp.RawPointer<cpp.UInt32>, out3:cpp.RawPointer<cpp.UInt32>, out4:cpp.RawPointer<cpp.UInt32>, out5:cpp.RawPointer<cpp.UInt32>, out6:cpp.RawPointer<cpp.UInt32>, out7:cpp.RawPointer<cpp.UInt32>, out8:cpp.RawPointer<cpp.UInt32>):Void;
+	@:native("flight_physics2d_abi_joint_kind_value_count")
+	public static function physics2dAbiJointKindValueCount():Int;
+	@:native("flight_physics2d_abi_joint_value_stride")
+	public static function physics2dAbiJointValueStride():Int;
+	@:native("flight_physics2d_abi_max_contact_points")
+	public static function physics2dAbiMaxContactPoints():Int;
+	@:native("flight_physics2d_abi_query_value_stride")
+	public static function physics2dAbiQueryValueStride():Int;
+	@:native("flight_physics2d_abi_shape_header_byte_length")
+	public static function physics2dAbiShapeHeaderByteLength():Int;
+	@:native("flight_physics2d_abi_shape_kind")
+	public static function physics2dAbiShapeKind(out0:cpp.RawPointer<cpp.UInt32>, out1:cpp.RawPointer<cpp.UInt32>, out2:cpp.RawPointer<cpp.UInt32>, out3:cpp.RawPointer<cpp.UInt32>, out4:cpp.RawPointer<cpp.UInt32>, out5:cpp.RawPointer<cpp.UInt32>, out6:cpp.RawPointer<cpp.UInt32>):Void;
+	@:native("flight_physics2d_abi_solver_config_flag")
+	public static function physics2dAbiSolverConfigFlag(out0:cpp.RawPointer<cpp.UInt32>, out1:cpp.RawPointer<cpp.UInt32>, out2:cpp.RawPointer<cpp.UInt32>):Void;
+	@:native("flight_physics2d_abi_version")
+	public static function physics2dAbiVersion():Int;
 	@:native("flight_read_physics2d_abi_bodies")
 	public static function readPhysics2dAbiBodies(out:flight._cpp.Physics2DAbiBodyBuffer, abi:flight._cpp.Physics2DAbi, world:Int, bodyIds:cpp.Star<cpp.Void>, bodyIdsLen:Int):Bool;
 	@:native("flight_read_physics2d_abi_contacts")

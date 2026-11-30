@@ -87,6 +87,24 @@ extern class Physics2d {
 	public static function removePhysics2dJoint(world:flight._hl.Physics2DWorld, joint:flight._hl.Physics2DJointRef):Bool;
 	@:hlNative("flight", "flight_write_physics2d_soft_row_parameters")
 	public static function writePhysics2dSoftRowParameters(out:hl.Bytes, outLen:Int, mass:Float, frequencyHz:Float, dampingRatio:Float, dt:Float, hardBiasFactor:Float):Void;
+	@:hlNative("flight", "flight_physics2d_distance_joint_kind")
+	public static function physics2dDistanceJointKind():hl.Bytes;
+	@:hlNative("flight", "flight_physics2d_gear_joint_kind")
+	public static function physics2dGearJointKind():hl.Bytes;
+	@:hlNative("flight", "flight_physics2d_mouse_joint_kind")
+	public static function physics2dMouseJointKind():hl.Bytes;
+	@:hlNative("flight", "flight_physics2d_prismatic_joint_kind")
+	public static function physics2dPrismaticJointKind():hl.Bytes;
+	@:hlNative("flight", "flight_physics2d_pulley_joint_kind")
+	public static function physics2dPulleyJointKind():hl.Bytes;
+	@:hlNative("flight", "flight_physics2d_revolute_joint_kind")
+	public static function physics2dRevoluteJointKind():hl.Bytes;
+	@:hlNative("flight", "flight_physics2d_rope_joint_kind")
+	public static function physics2dRopeJointKind():hl.Bytes;
+	@:hlNative("flight", "flight_physics2d_weld_joint_kind")
+	public static function physics2dWeldJointKind():hl.Bytes;
+	@:hlNative("flight", "flight_physics2d_wheel_joint_kind")
+	public static function physics2dWheelJointKind():hl.Bytes;
 	@:hlNative("flight", "flight_compute_physics2d_collider_mass_data")
 	public static function computePhysics2dColliderMassData(out:flight._hl.Physics2DMassData, collider:flight._hl.Physics2DCollider):Void;
 	@:hlNative("flight", "flight_update_rigid_body2d_mass_data")

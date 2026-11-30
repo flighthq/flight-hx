@@ -10,8 +10,6 @@ extern inline function createAnimatedNormalModifier():AnimatedNormalModifier {
 	return flight._hl._fn.Shading.createAnimatedNormalModifier();
 #elseif cpp
 	return flight._cpp._fn.Shading.createAnimatedNormalModifier();
-#elseif (js && flight_esm)
-	return flight._js._fn.Shading.createAnimatedNormalModifier();
 #else
 	#error "flight.Shading: no backend for this target."
 #end
@@ -27,8 +25,6 @@ extern inline function createDissolveModifier():DissolveModifier {
 	return flight._hl._fn.Shading.createDissolveModifier();
 #elseif cpp
 	return flight._cpp._fn.Shading.createDissolveModifier();
-#elseif (js && flight_esm)
-	return flight._js._fn.Shading.createDissolveModifier();
 #else
 	#error "flight.Shading: no backend for this target."
 #end
@@ -44,8 +40,6 @@ extern inline function createEmissiveModifier():EmissiveModifier {
 	return flight._hl._fn.Shading.createEmissiveModifier();
 #elseif cpp
 	return flight._cpp._fn.Shading.createEmissiveModifier();
-#elseif (js && flight_esm)
-	return flight._js._fn.Shading.createEmissiveModifier();
 #else
 	#error "flight.Shading: no backend for this target."
 #end
@@ -61,8 +55,6 @@ extern inline function createEnvReflectModifier():EnvReflectModifier {
 	return flight._hl._fn.Shading.createEnvReflectModifier();
 #elseif cpp
 	return flight._cpp._fn.Shading.createEnvReflectModifier();
-#elseif (js && flight_esm)
-	return flight._js._fn.Shading.createEnvReflectModifier();
 #else
 	#error "flight.Shading: no backend for this target."
 #end
@@ -78,8 +70,6 @@ extern inline function createFogModifier():FogModifier {
 	return flight._hl._fn.Shading.createFogModifier();
 #elseif cpp
 	return flight._cpp._fn.Shading.createFogModifier();
-#elseif (js && flight_esm)
-	return flight._js._fn.Shading.createFogModifier();
 #else
 	#error "flight.Shading: no backend for this target."
 #end
@@ -95,8 +85,6 @@ extern inline function isBuiltInModifierSlot(value:String):Bool {
 	return flight._hl._fn.Shading.isBuiltInModifierSlot(cast value);
 #elseif cpp
 	return flight._cpp._fn.Shading.isBuiltInModifierSlot(cast value);
-#elseif (js && flight_esm)
-	return flight._js._fn.Shading.isBuiltInModifierSlot(value);
 #else
 	#error "flight.Shading: no backend for this target."
 #end
@@ -112,8 +100,6 @@ extern inline function registerModifier(registry:ModifierRegistry, definition:Dy
 	flight._hl._fn.Shading.registerModifier(registry, definition);
 #elseif cpp
 	flight._cpp._fn.Shading.registerModifier(registry, definition);
-#elseif (js && flight_esm)
-	flight._js._fn.Shading.registerModifier(registry, definition);
 #else
 	#error "flight.Shading: no backend for this target."
 #end
@@ -129,8 +115,6 @@ extern inline function resolveModifier(registry:ModifierRegistry, kind:String):D
 	return flight._hl._fn.Shading.resolveModifier(registry, cast kind);
 #elseif cpp
 	return flight._cpp._fn.Shading.resolveModifier(registry, cast kind);
-#elseif (js && flight_esm)
-	return flight._js._fn.Shading.resolveModifier(registry, kind);
 #else
 	#error "flight.Shading: no backend for this target."
 #end
@@ -146,8 +130,6 @@ extern inline function registerBuiltInModifiers(registry:ModifierRegistry):Void 
 	flight._hl._fn.Shading.registerBuiltInModifiers(registry);
 #elseif cpp
 	flight._cpp._fn.Shading.registerBuiltInModifiers(registry);
-#elseif (js && flight_esm)
-	flight._js._fn.Shading.registerBuiltInModifiers(registry);
 #else
 	#error "flight.Shading: no backend for this target."
 #end
@@ -163,8 +145,6 @@ extern inline function createRimModifier():RimModifier {
 	return flight._hl._fn.Shading.createRimModifier();
 #elseif cpp
 	return flight._cpp._fn.Shading.createRimModifier();
-#elseif (js && flight_esm)
-	return flight._js._fn.Shading.createRimModifier();
 #else
 	#error "flight.Shading: no backend for this target."
 #end
@@ -180,8 +160,6 @@ extern inline function createShadedMaterial():ShadedMaterial {
 	return flight._hl._fn.Shading.createShadedMaterial();
 #elseif cpp
 	return flight._cpp._fn.Shading.createShadedMaterial();
-#elseif (js && flight_esm)
-	return flight._js._fn.Shading.createShadedMaterial();
 #else
 	#error "flight.Shading: no backend for this target."
 #end
@@ -197,8 +175,6 @@ extern inline function createToonModifier():ToonModifier {
 	return flight._hl._fn.Shading.createToonModifier();
 #elseif cpp
 	return flight._cpp._fn.Shading.createToonModifier();
-#elseif (js && flight_esm)
-	return flight._js._fn.Shading.createToonModifier();
 #else
 	#error "flight.Shading: no backend for this target."
 #end
@@ -214,8 +190,6 @@ extern inline function createVertexDisplaceModifier():VertexDisplaceModifier {
 	return flight._hl._fn.Shading.createVertexDisplaceModifier();
 #elseif cpp
 	return flight._cpp._fn.Shading.createVertexDisplaceModifier();
-#elseif (js && flight_esm)
-	return flight._js._fn.Shading.createVertexDisplaceModifier();
 #else
 	#error "flight.Shading: no backend for this target."
 #end
@@ -231,8 +205,6 @@ extern inline function freeAnimatedNormalModifier(ptr:AnimatedNormalModifier):Vo
 	flight._hl._fn.Shading.freeAnimatedNormalModifier(ptr);
 #elseif cpp
 	flight._cpp._fn.Shading.freeAnimatedNormalModifier(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Shading.freeAnimatedNormalModifier(ptr);
 #else
 	#error "flight.Shading: no backend for this target."
 #end
@@ -248,8 +220,6 @@ extern inline function freeDissolveModifier(ptr:DissolveModifier):Void {
 	flight._hl._fn.Shading.freeDissolveModifier(ptr);
 #elseif cpp
 	flight._cpp._fn.Shading.freeDissolveModifier(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Shading.freeDissolveModifier(ptr);
 #else
 	#error "flight.Shading: no backend for this target."
 #end
@@ -265,8 +235,6 @@ extern inline function freeEmissiveModifier(ptr:EmissiveModifier):Void {
 	flight._hl._fn.Shading.freeEmissiveModifier(ptr);
 #elseif cpp
 	flight._cpp._fn.Shading.freeEmissiveModifier(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Shading.freeEmissiveModifier(ptr);
 #else
 	#error "flight.Shading: no backend for this target."
 #end
@@ -282,8 +250,6 @@ extern inline function freeEnvReflectModifier(ptr:EnvReflectModifier):Void {
 	flight._hl._fn.Shading.freeEnvReflectModifier(ptr);
 #elseif cpp
 	flight._cpp._fn.Shading.freeEnvReflectModifier(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Shading.freeEnvReflectModifier(ptr);
 #else
 	#error "flight.Shading: no backend for this target."
 #end
@@ -299,8 +265,6 @@ extern inline function freeFogModifier(ptr:FogModifier):Void {
 	flight._hl._fn.Shading.freeFogModifier(ptr);
 #elseif cpp
 	flight._cpp._fn.Shading.freeFogModifier(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Shading.freeFogModifier(ptr);
 #else
 	#error "flight.Shading: no backend for this target."
 #end
@@ -316,8 +280,6 @@ extern inline function freeModifierDefinitionRef(ptr:ModifierDefinition):Void {
 	flight._hl._fn.Shading.freeModifierDefinitionRef(ptr);
 #elseif cpp
 	flight._cpp._fn.Shading.freeModifierDefinitionRef(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Shading.freeModifierDefinitionRef(ptr);
 #else
 	#error "flight.Shading: no backend for this target."
 #end
@@ -333,8 +295,6 @@ extern inline function freeRimModifier(ptr:RimModifier):Void {
 	flight._hl._fn.Shading.freeRimModifier(ptr);
 #elseif cpp
 	flight._cpp._fn.Shading.freeRimModifier(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Shading.freeRimModifier(ptr);
 #else
 	#error "flight.Shading: no backend for this target."
 #end
@@ -350,8 +310,6 @@ extern inline function freeShadedMaterial(ptr:ShadedMaterial):Void {
 	flight._hl._fn.Shading.freeShadedMaterial(ptr);
 #elseif cpp
 	flight._cpp._fn.Shading.freeShadedMaterial(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Shading.freeShadedMaterial(ptr);
 #else
 	#error "flight.Shading: no backend for this target."
 #end
@@ -367,8 +325,6 @@ extern inline function freeToonModifier(ptr:ToonModifier):Void {
 	flight._hl._fn.Shading.freeToonModifier(ptr);
 #elseif cpp
 	flight._cpp._fn.Shading.freeToonModifier(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Shading.freeToonModifier(ptr);
 #else
 	#error "flight.Shading: no backend for this target."
 #end
@@ -384,8 +340,6 @@ extern inline function freeVertexDisplaceModifier(ptr:VertexDisplaceModifier):Vo
 	flight._hl._fn.Shading.freeVertexDisplaceModifier(ptr);
 #elseif cpp
 	flight._cpp._fn.Shading.freeVertexDisplaceModifier(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Shading.freeVertexDisplaceModifier(ptr);
 #else
 	#error "flight.Shading: no backend for this target."
 #end

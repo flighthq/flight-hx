@@ -18,6 +18,10 @@ extern class Contract {
   public static function createSpritesheetPlayer(?obj:Dynamic):flight.esm.types.spritesheet.Types.SpritesheetPlayer;
   public static function disposeSpritesheetPlayer(player:flight.esm.types.spritesheet.Types.SpritesheetPlayer):Void;
   public static function getSpritesheetAnimation(spritesheet:flight.esm.types.spritesheet.Types.Spritesheet, label:String):Null<flight.esm.types.spritesheet.Types.SpritesheetAnimation>;
+  public static function getSpritesheetDataImageFile(data:flight.esm.types.spritesheet.Types.SpritesheetData):String;
+  public static function getSpritesheetDataImageHeight(data:flight.esm.types.spritesheet.Types.SpritesheetData):Float;
+  public static function getSpritesheetDataImageWidth(data:flight.esm.types.spritesheet.Types.SpritesheetData):Float;
+  public static function getSpritesheetDataScale(data:flight.esm.types.spritesheet.Types.SpritesheetData):Float;
   public static function getSpritesheetPlayerFrame(player:flight.esm.types.spritesheet.Types.SpritesheetPlayer, spritesheet:flight.esm.types.spritesheet.Types.Spritesheet):Null<flight.esm.types.spritesheet.Types.SpritesheetFrame>;
   public static function getSpritesheetPlayerFrameAt(player:flight.esm.types.spritesheet.Types.SpritesheetPlayer, spritesheet:flight.esm.types.spritesheet.Types.Spritesheet, frameOffset:Float):Null<flight.esm.types.spritesheet.Types.SpritesheetFrame>;
   public static function initializeSpritesheet(out:flight.esm.types.entity_contract.Types.EntityConstruction<flight.esm.types.spritesheet.Types.Spritesheet>, ?obj:Dynamic):Void;

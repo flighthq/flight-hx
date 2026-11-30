@@ -1,4 +1,5 @@
 package flight._js;
 
-abstract HostAppActivationPolicyCapability(Dynamic) {
-}
+typedef HostAppActivationPolicyCapability = {
+	var setActivationPolicy:(policy:flight._js.AppActivationPolicy) -> Void;
+};

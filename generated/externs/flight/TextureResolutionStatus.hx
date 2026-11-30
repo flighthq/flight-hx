@@ -1,7 +1,15 @@
 package flight;
 
-abstract TextureResolutionStatus(Int) from Int to Int {
-	public static inline var MissingKind:TextureResolutionStatus = 0;
-	public static inline var MissingResolver:TextureResolutionStatus = 1;
-	public static inline var Registered:TextureResolutionStatus = 2;
-}
+#if (js && flight_esm)
+
+typedef TextureResolutionStatus = flight._js.TextureResolutionStatus;
+
+#elseif js
+
+#error "flight.TextureResolutionStatus on js requires flight_esm."
+
+#else
+
+// flight.TextureResolutionStatus is JavaScript-only: @flighthq/texture has no native backend.
+
+#end

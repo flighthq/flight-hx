@@ -1,4 +1,6 @@
 package flight._js;
 
-abstract HostPowerIdleCapability(Dynamic) {
-}
+typedef HostPowerIdleCapability = {
+	var getIdleState:(thresholdSeconds:Float) -> flight._js.PowerIdleState;
+	var getIdleTimeSeconds:() -> Float;
+};

@@ -11,6 +11,50 @@ extern class Physics2DAbi {
 	public static function executePhysics2dAbiCommands(out:flight._hl.Physics2DAbiExecutionResult, abi:flight._hl.Physics2DAbi, world:Int, commands:flight._hl.Physics2DAbiCommandBuffer):Bool;
 	@:hlNative("flight", "flight_get_physics2d_abi_world_status")
 	public static function getPhysics2dAbiWorldStatus(abi:flight._hl.Physics2DAbi, world:Int):Int;
+	@:hlNative("flight", "flight_physics2d_abi_body_flag")
+	public static function physics2dAbiBodyFlag(out0:hl.Ref<Int>, out1:hl.Ref<Int>, out2:hl.Ref<Int>, out3:hl.Ref<Int>, out4:hl.Ref<Int>):Void;
+	@:hlNative("flight", "flight_physics2d_abi_body_type")
+	public static function physics2dAbiBodyType(out0:hl.Ref<Int>, out1:hl.Ref<Int>, out2:hl.Ref<Int>):Void;
+	@:hlNative("flight", "flight_physics2d_abi_body_value_stride")
+	public static function physics2dAbiBodyValueStride():Int;
+	@:hlNative("flight", "flight_physics2d_abi_capability")
+	public static function physics2dAbiCapability(out0:hl.Ref<Int>, out1:hl.Ref<Int>, out2:hl.Ref<Int>, out3:hl.Ref<Int>):Void;
+	@:hlNative("flight", "flight_physics2d_abi_command_header_byte_length")
+	public static function physics2dAbiCommandHeaderByteLength():Int;
+	@:hlNative("flight", "flight_physics2d_abi_command_kind")
+	public static function physics2dAbiCommandKind(out0:hl.Ref<Int>, out1:hl.Ref<Int>, out2:hl.Ref<Int>, out3:hl.Ref<Int>, out4:hl.Ref<Int>, out5:hl.Ref<Int>, out6:hl.Ref<Int>, out7:hl.Ref<Int>, out8:hl.Ref<Int>, out9:hl.Ref<Int>, out10:hl.Ref<Int>, out11:hl.Ref<Int>, out12:hl.Ref<Int>, out13:hl.Ref<Int>):Void;
+	@:hlNative("flight", "flight_physics2d_abi_command_magic")
+	public static function physics2dAbiCommandMagic():Int;
+	@:hlNative("flight", "flight_physics2d_abi_command_record_header_byte_length")
+	public static function physics2dAbiCommandRecordHeaderByteLength():Int;
+	@:hlNative("flight", "flight_physics2d_abi_contact_flag")
+	public static function physics2dAbiContactFlag(out0:hl.Ref<Int>, out1:hl.Ref<Int>, out2:hl.Ref<Int>):Void;
+	@:hlNative("flight", "flight_physics2d_abi_contact_id_stride")
+	public static function physics2dAbiContactIdStride():Int;
+	@:hlNative("flight", "flight_physics2d_abi_contact_point_value_stride")
+	public static function physics2dAbiContactPointValueStride():Int;
+	@:hlNative("flight", "flight_physics2d_abi_contact_value_stride")
+	public static function physics2dAbiContactValueStride():Int;
+	@:hlNative("flight", "flight_physics2d_abi_joint_flag")
+	public static function physics2dAbiJointFlag(out0:hl.Ref<Int>, out1:hl.Ref<Int>, out2:hl.Ref<Int>, out3:hl.Ref<Int>, out4:hl.Ref<Int>, out5:hl.Ref<Int>, out6:hl.Ref<Int>):Void;
+	@:hlNative("flight", "flight_physics2d_abi_joint_kind")
+	public static function physics2dAbiJointKind(out0:hl.Ref<Int>, out1:hl.Ref<Int>, out2:hl.Ref<Int>, out3:hl.Ref<Int>, out4:hl.Ref<Int>, out5:hl.Ref<Int>, out6:hl.Ref<Int>, out7:hl.Ref<Int>, out8:hl.Ref<Int>):Void;
+	@:hlNative("flight", "flight_physics2d_abi_joint_kind_value_count")
+	public static function physics2dAbiJointKindValueCount():Int;
+	@:hlNative("flight", "flight_physics2d_abi_joint_value_stride")
+	public static function physics2dAbiJointValueStride():Int;
+	@:hlNative("flight", "flight_physics2d_abi_max_contact_points")
+	public static function physics2dAbiMaxContactPoints():Int;
+	@:hlNative("flight", "flight_physics2d_abi_query_value_stride")
+	public static function physics2dAbiQueryValueStride():Int;
+	@:hlNative("flight", "flight_physics2d_abi_shape_header_byte_length")
+	public static function physics2dAbiShapeHeaderByteLength():Int;
+	@:hlNative("flight", "flight_physics2d_abi_shape_kind")
+	public static function physics2dAbiShapeKind(out0:hl.Ref<Int>, out1:hl.Ref<Int>, out2:hl.Ref<Int>, out3:hl.Ref<Int>, out4:hl.Ref<Int>, out5:hl.Ref<Int>, out6:hl.Ref<Int>):Void;
+	@:hlNative("flight", "flight_physics2d_abi_solver_config_flag")
+	public static function physics2dAbiSolverConfigFlag(out0:hl.Ref<Int>, out1:hl.Ref<Int>, out2:hl.Ref<Int>):Void;
+	@:hlNative("flight", "flight_physics2d_abi_version")
+	public static function physics2dAbiVersion():Int;
 	@:hlNative("flight", "flight_read_physics2d_abi_bodies")
 	public static function readPhysics2dAbiBodies(out:flight._hl.Physics2DAbiBodyBuffer, abi:flight._hl.Physics2DAbi, world:Int, bodyIds:hl.Bytes, bodyIdsLen:Int):Bool;
 	@:hlNative("flight", "flight_read_physics2d_abi_contacts")

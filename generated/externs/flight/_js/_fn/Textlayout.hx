@@ -57,8 +57,6 @@ extern class Textlayout {
 	/** Native allocation release is unnecessary on JavaScript. */
 	public static inline function freeRichTextContent(ptr:flight._js.RichTextContent):Void {}
 	/** Native allocation release is unnecessary on JavaScript. */
-	public static inline function freeTextLayoutResult(ptr:flight._js.TextLayoutResult):Void {}
-	/** Native allocation release is unnecessary on JavaScript. */
 	public static inline function freeTextLayoutGroup(ptr:flight._js.TextLayoutGroup):Void {}
 	/** Native allocation release is unnecessary on JavaScript. */
 	public static inline function freeTextMeasureFunction(ptr:flight._js.TextMeasureFunction):Void {}

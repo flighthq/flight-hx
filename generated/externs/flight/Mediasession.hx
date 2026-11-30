@@ -1,5 +1,16 @@
 package flight;
 
+#if (hl || cpp)
+extern inline function createDefaultMediaSessionMetadata():MediaSessionMetadata {
+#if hl
+	return flight._hl._fn.Mediasession.createDefaultMediaSessionMetadata();
+#elseif cpp
+	return flight._cpp._fn.Mediasession.createDefaultMediaSessionMetadata();
+#else
+	#error "flight.Mediasession: no backend for this target."
+#end
+}
+#end
 #if (js && flight_esm)
 extern inline function createMediaSessionActionSignal():MediaSessionActionSignal {
 	return flight._js._fn.Mediasession.createMediaSessionActionSignal();
@@ -10,8 +21,6 @@ extern inline function createMediaSessionActionSignal():MediaSessionActionSignal
 	return flight._hl._fn.Mediasession.createMediaSessionActionSignal();
 #elseif cpp
 	return flight._cpp._fn.Mediasession.createMediaSessionActionSignal();
-#elseif (js && flight_esm)
-	return flight._js._fn.Mediasession.createMediaSessionActionSignal();
 #else
 	#error "flight.Mediasession: no backend for this target."
 #end
@@ -27,8 +36,6 @@ extern inline function attachMediaSessionAction(hostMediaSessionAction:HostMedia
 	return flight._hl._fn.Mediasession.attachMediaSessionAction(hostMediaSessionAction, signal);
 #elseif cpp
 	return flight._cpp._fn.Mediasession.attachMediaSessionAction(hostMediaSessionAction, signal);
-#elseif (js && flight_esm)
-	return flight._js._fn.Mediasession.attachMediaSessionAction(hostMediaSessionAction, signal);
 #else
 	#error "flight.Mediasession: no backend for this target."
 #end
@@ -44,8 +51,6 @@ extern inline function clearMediaSessionMetadata(hostMediaSession:HostMediaSessi
 	return flight._hl._fn.Mediasession.clearMediaSessionMetadata(hostMediaSession);
 #elseif cpp
 	return flight._cpp._fn.Mediasession.clearMediaSessionMetadata(hostMediaSession);
-#elseif (js && flight_esm)
-	return flight._js._fn.Mediasession.clearMediaSessionMetadata(hostMediaSession);
 #else
 	#error "flight.Mediasession: no backend for this target."
 #end
@@ -61,8 +66,6 @@ extern inline function clearMediaSessionPositionState(hostMediaSession:HostMedia
 	return flight._hl._fn.Mediasession.clearMediaSessionPositionState(hostMediaSession);
 #elseif cpp
 	return flight._cpp._fn.Mediasession.clearMediaSessionPositionState(hostMediaSession);
-#elseif (js && flight_esm)
-	return flight._js._fn.Mediasession.clearMediaSessionPositionState(hostMediaSession);
 #else
 	#error "flight.Mediasession: no backend for this target."
 #end
@@ -78,8 +81,6 @@ extern inline function destroyMediaSession(hostMediaSession:HostMediaSessionCapa
 	flight._hl._fn.Mediasession.destroyMediaSession(hostMediaSession, hostMediaSessionAction);
 #elseif cpp
 	flight._cpp._fn.Mediasession.destroyMediaSession(hostMediaSession, hostMediaSessionAction);
-#elseif (js && flight_esm)
-	flight._js._fn.Mediasession.destroyMediaSession(hostMediaSession, hostMediaSessionAction);
 #else
 	#error "flight.Mediasession: no backend for this target."
 #end
@@ -95,8 +96,6 @@ extern inline function detachMediaSessionAction(signal:MediaSessionActionSignal)
 	flight._hl._fn.Mediasession.detachMediaSessionAction(signal);
 #elseif cpp
 	flight._cpp._fn.Mediasession.detachMediaSessionAction(signal);
-#elseif (js && flight_esm)
-	flight._js._fn.Mediasession.detachMediaSessionAction(signal);
 #else
 	#error "flight.Mediasession: no backend for this target."
 #end
@@ -112,8 +111,6 @@ extern inline function disposeMediaSessionActionSignal(signal:MediaSessionAction
 	flight._hl._fn.Mediasession.disposeMediaSessionActionSignal(signal);
 #elseif cpp
 	flight._cpp._fn.Mediasession.disposeMediaSessionActionSignal(signal);
-#elseif (js && flight_esm)
-	flight._js._fn.Mediasession.disposeMediaSessionActionSignal(signal);
 #else
 	#error "flight.Mediasession: no backend for this target."
 #end
@@ -129,8 +126,6 @@ extern inline function setMediaSessionMetadata(hostMediaSession:HostMediaSession
 	return flight._hl._fn.Mediasession.setMediaSessionMetadata(hostMediaSession, metadata);
 #elseif cpp
 	return flight._cpp._fn.Mediasession.setMediaSessionMetadata(hostMediaSession, metadata);
-#elseif (js && flight_esm)
-	return flight._js._fn.Mediasession.setMediaSessionMetadata(hostMediaSession, metadata);
 #else
 	#error "flight.Mediasession: no backend for this target."
 #end
@@ -146,8 +141,6 @@ extern inline function setMediaSessionPlaybackState(hostMediaSession:HostMediaSe
 	return flight._hl._fn.Mediasession.setMediaSessionPlaybackState(hostMediaSession, state);
 #elseif cpp
 	return flight._cpp._fn.Mediasession.setMediaSessionPlaybackState(hostMediaSession, state);
-#elseif (js && flight_esm)
-	return flight._js._fn.Mediasession.setMediaSessionPlaybackState(hostMediaSession, state);
 #else
 	#error "flight.Mediasession: no backend for this target."
 #end
@@ -163,8 +156,21 @@ extern inline function setMediaSessionPositionState(hostMediaSession:HostMediaSe
 	return flight._hl._fn.Mediasession.setMediaSessionPositionState(hostMediaSession, state);
 #elseif cpp
 	return flight._cpp._fn.Mediasession.setMediaSessionPositionState(hostMediaSession, state);
-#elseif (js && flight_esm)
-	return flight._js._fn.Mediasession.setMediaSessionPositionState(hostMediaSession, state);
+#else
+	#error "flight.Mediasession: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
+extern inline function freeMediaSessionMetadata(ptr:MediaSessionMetadata):Void {
+	flight._js._fn.Mediasession.freeMediaSessionMetadata(ptr);
+}
+#else
+extern inline function freeMediaSessionMetadata(ptr:MediaSessionMetadata):Void {
+#if hl
+	flight._hl._fn.Mediasession.freeMediaSessionMetadata(ptr);
+#elseif cpp
+	flight._cpp._fn.Mediasession.freeMediaSessionMetadata(ptr);
 #else
 	#error "flight.Mediasession: no backend for this target."
 #end
@@ -180,8 +186,6 @@ extern inline function freeMediaSessionActionSignal(ptr:MediaSessionActionSignal
 	flight._hl._fn.Mediasession.freeMediaSessionActionSignal(ptr);
 #elseif cpp
 	flight._cpp._fn.Mediasession.freeMediaSessionActionSignal(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Mediasession.freeMediaSessionActionSignal(ptr);
 #else
 	#error "flight.Mediasession: no backend for this target."
 #end
@@ -197,8 +201,6 @@ extern inline function freeMediaSessionClearMetadataOutcome(ptr:MediaSessionClea
 	flight._hl._fn.Mediasession.freeMediaSessionClearMetadataOutcome(ptr);
 #elseif cpp
 	flight._cpp._fn.Mediasession.freeMediaSessionClearMetadataOutcome(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Mediasession.freeMediaSessionClearMetadataOutcome(ptr);
 #else
 	#error "flight.Mediasession: no backend for this target."
 #end
@@ -214,8 +216,6 @@ extern inline function freeMediaSessionClearPositionStateOutcome(ptr:MediaSessio
 	flight._hl._fn.Mediasession.freeMediaSessionClearPositionStateOutcome(ptr);
 #elseif cpp
 	flight._cpp._fn.Mediasession.freeMediaSessionClearPositionStateOutcome(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Mediasession.freeMediaSessionClearPositionStateOutcome(ptr);
 #else
 	#error "flight.Mediasession: no backend for this target."
 #end
@@ -231,8 +231,6 @@ extern inline function freeMediaSessionSetMetadataOutcome(ptr:MediaSessionSetMet
 	flight._hl._fn.Mediasession.freeMediaSessionSetMetadataOutcome(ptr);
 #elseif cpp
 	flight._cpp._fn.Mediasession.freeMediaSessionSetMetadataOutcome(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Mediasession.freeMediaSessionSetMetadataOutcome(ptr);
 #else
 	#error "flight.Mediasession: no backend for this target."
 #end
@@ -248,8 +246,6 @@ extern inline function freeMediaSessionSetPlaybackStateOutcome(ptr:MediaSessionS
 	flight._hl._fn.Mediasession.freeMediaSessionSetPlaybackStateOutcome(ptr);
 #elseif cpp
 	flight._cpp._fn.Mediasession.freeMediaSessionSetPlaybackStateOutcome(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Mediasession.freeMediaSessionSetPlaybackStateOutcome(ptr);
 #else
 	#error "flight.Mediasession: no backend for this target."
 #end
@@ -265,8 +261,6 @@ extern inline function freeMediaSessionSetPositionStateOutcome(ptr:MediaSessionS
 	flight._hl._fn.Mediasession.freeMediaSessionSetPositionStateOutcome(ptr);
 #elseif cpp
 	flight._cpp._fn.Mediasession.freeMediaSessionSetPositionStateOutcome(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Mediasession.freeMediaSessionSetPositionStateOutcome(ptr);
 #else
 	#error "flight.Mediasession: no backend for this target."
 #end

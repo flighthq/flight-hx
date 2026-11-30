@@ -1,4 +1,5 @@
 package flight._js;
 
-abstract HostPowerBatteryHealthCapability(Dynamic) {
-}
+typedef HostPowerBatteryHealthCapability = {
+	var getBatteryHealth:(out:flight._js.PowerBatteryHealth) -> flight._js.PowerBatteryHealth;
+};

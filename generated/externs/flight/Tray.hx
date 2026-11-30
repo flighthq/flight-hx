@@ -10,8 +10,6 @@ extern inline function disableTrayGuards(state:TrayAnimationState):Void {
 	flight._hl._fn.Tray.disableTrayGuards(state);
 #elseif cpp
 	flight._cpp._fn.Tray.disableTrayGuards(state);
-#elseif (js && flight_esm)
-	flight._js._fn.Tray.disableTrayGuards(state);
 #else
 	#error "flight.Tray: no backend for this target."
 #end
@@ -32,8 +30,6 @@ extern inline function isTrayDestroyed(tray:Dynamic):Bool {
 	return flight._hl._fn.Tray.isTrayDestroyed(tray);
 #elseif cpp
 	return flight._cpp._fn.Tray.isTrayDestroyed(tray);
-#elseif (js && flight_esm)
-	return flight._js._fn.Tray.isTrayDestroyed(tray);
 #else
 	#error "flight.Tray: no backend for this target."
 #end
@@ -49,8 +45,6 @@ extern inline function isTrayIconAnimating(tray:Dynamic):Bool {
 	return flight._hl._fn.Tray.isTrayIconAnimating(tray);
 #elseif cpp
 	return flight._cpp._fn.Tray.isTrayIconAnimating(tray);
-#elseif (js && flight_esm)
-	return flight._js._fn.Tray.isTrayIconAnimating(tray);
 #else
 	#error "flight.Tray: no backend for this target."
 #end
@@ -66,8 +60,6 @@ extern inline function stopTrayIconAnimation(tray:Dynamic):flight.TrayAnimationS
 	return flight._hl._fn.Tray.stopTrayIconAnimation(tray);
 #elseif cpp
 	return flight._cpp._fn.Tray.stopTrayIconAnimation(tray);
-#elseif (js && flight_esm)
-	return flight._js._fn.Tray.stopTrayIconAnimation(tray);
 #else
 	#error "flight.Tray: no backend for this target."
 #end

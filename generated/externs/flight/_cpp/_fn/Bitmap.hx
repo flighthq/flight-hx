@@ -107,6 +107,8 @@ extern class Bitmap {
 	public static function floodFillBitmap(out:flight._cpp.Bitmap, x:Int, y:Int, color:Int):Void;
 	@:native("flight_create_bitmap_fingerprint")
 	public static function createBitmapFingerprint(source:flight._cpp.Bitmap, gridSize:Int):flight._cpp.BitmapFingerprint;
+	@:native("flight_bitmap_fingerprint_computation_id")
+	public static function bitmapFingerprintComputationId():cpp.ConstCharStar;
 	@:native("flight_compare_bitmap_fingerprints")
 	public static function compareBitmapFingerprints(a:flight._cpp.BitmapFingerprint, b:flight._cpp.BitmapFingerprint):Float;
 	@:native("flight_format_bitmap_fingerprint")
@@ -137,12 +139,22 @@ extern class Bitmap {
 	public static function equalizeBitmapHistogram(dest:flight._cpp.BitmapRegion, source:flight._cpp.BitmapRegion):Void;
 	@:native("flight_get_bitmap_histogram")
 	public static function getBitmapHistogram(source:flight._cpp.BitmapRegion):flight._cpp.BitmapHistogram;
+	@:native("flight_image_channel")
+	public static function imageChannel(label:cpp.ConstCharStar):haxe.Int64;
 	@:native("flight_median_bitmap")
 	public static function medianBitmap(out:cpp.Star<cpp.Void>, outLen:Int, source:flight._cpp.BitmapRegion, radius:Int):Void;
 	@:native("flight_dilate_bitmap")
 	public static function dilateBitmap(out:cpp.Star<cpp.Void>, outLen:Int, source:flight._cpp.BitmapRegion, radius:Int):Void;
 	@:native("flight_erode_bitmap")
 	public static function erodeBitmap(out:cpp.Star<cpp.Void>, outLen:Int, source:flight._cpp.BitmapRegion, radius:Int):Void;
+	@:native("flight_bitmap_noise_channel_a")
+	public static function bitmapNoiseChannelA():Int;
+	@:native("flight_bitmap_noise_channel_b")
+	public static function bitmapNoiseChannelB():Int;
+	@:native("flight_bitmap_noise_channel_g")
+	public static function bitmapNoiseChannelG():Int;
+	@:native("flight_bitmap_noise_channel_r")
+	public static function bitmapNoiseChannelR():Int;
 	@:native("flight_fill_bitmap_noise")
 	public static function fillBitmapNoise(dest:flight._cpp.BitmapRegion, seed:Int, low:Int, high:Int, grayScale:Bool):Void;
 	@:native("flight_fill_bitmap_perlin_noise")
@@ -207,8 +219,6 @@ extern class Bitmap {
 	public static function warpBitmap(dest:flight._cpp.BitmapRegion, source:flight._cpp.BitmapRegion, matrix:cpp.Star<cpp.Void>, edgeMode:Int, sampleMode:Int):Void;
 	@:native("flight_warp_bitmap_quad")
 	public static function warpBitmapQuad(dest:flight._cpp.BitmapRegion, source:flight._cpp.BitmapRegion, dstQuad:cpp.Star<cpp.Void>, edgeMode:Int, sampleMode:Int):Void;
-	@:native("flight_free_bitmap")
-	public static function freeBitmap(ptr:flight._cpp.Bitmap):Void;
 	@:native("flight_free_bitmap_ref")
 	public static function freeBitmapRef(ptr:flight._cpp.Bitmap):Void;
 	@:native("flight_free_bitmap_mismatch")

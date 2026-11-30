@@ -1,4 +1,5 @@
 package flight._js;
 
-abstract MediaSessionSetPositionStateOutcome(Dynamic) {
-}
+typedef MediaSessionSetPositionStateOutcome = {
+	final reason:String;
+};

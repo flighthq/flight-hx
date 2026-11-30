@@ -32,8 +32,6 @@ extern inline function createQuadBatch():flight.FlightNode {
 	return flight._hl._fn.QuadBatch.createQuadBatch();
 #elseif cpp
 	return flight._cpp._fn.QuadBatch.createQuadBatch();
-#elseif (js && flight_esm)
-	return flight._js._fn.QuadBatch.createQuadBatch();
 #else
 	#error "flight.QuadBatch: no backend for this target."
 #end
@@ -49,8 +47,6 @@ extern inline function appendQuadBatchInstance(target:flight.FlightNode, id:Int,
 	return flight._hl._fn.QuadBatch.appendQuadBatchInstance(target, id, x, y);
 #elseif cpp
 	return flight._cpp._fn.QuadBatch.appendQuadBatchInstance(target, id, x, y);
-#elseif (js && flight_esm)
-	return flight._js._fn.QuadBatch.appendQuadBatchInstance(target, id, x, y);
 #else
 	#error "flight.QuadBatch: no backend for this target."
 #end
@@ -66,8 +62,6 @@ extern inline function clearQuadBatch(target:flight.FlightNode):Void {
 	flight._hl._fn.QuadBatch.clearQuadBatch(target);
 #elseif cpp
 	flight._cpp._fn.QuadBatch.clearQuadBatch(target);
-#elseif (js && flight_esm)
-	flight._js._fn.QuadBatch.clearQuadBatch(target);
 #else
 	#error "flight.QuadBatch: no backend for this target."
 #end
@@ -83,8 +77,6 @@ extern inline function cloneQuadBatch(source:flight.FlightNode):flight.FlightNod
 	return flight._hl._fn.QuadBatch.cloneQuadBatch(source);
 #elseif cpp
 	return flight._cpp._fn.QuadBatch.cloneQuadBatch(source);
-#elseif (js && flight_esm)
-	return flight._js._fn.QuadBatch.cloneQuadBatch(source);
 #else
 	#error "flight.QuadBatch: no backend for this target."
 #end
@@ -100,8 +92,6 @@ extern inline function compactQuadBatch(target:flight.FlightNode):Void {
 	flight._hl._fn.QuadBatch.compactQuadBatch(target);
 #elseif cpp
 	flight._cpp._fn.QuadBatch.compactQuadBatch(target);
-#elseif (js && flight_esm)
-	flight._js._fn.QuadBatch.compactQuadBatch(target);
 #else
 	#error "flight.QuadBatch: no backend for this target."
 #end
@@ -117,8 +107,6 @@ extern inline function computeQuadBatchLocalBoundsRectangle(out:Rectangle, sourc
 	flight._hl._fn.QuadBatch.computeQuadBatchLocalBoundsRectangle(out, source);
 #elseif cpp
 	flight._cpp._fn.QuadBatch.computeQuadBatchLocalBoundsRectangle(out, source);
-#elseif (js && flight_esm)
-	flight._js._fn.QuadBatch.computeQuadBatchLocalBoundsRectangle(out, source);
 #else
 	#error "flight.QuadBatch: no backend for this target."
 #end
@@ -134,8 +122,6 @@ extern inline function enableQuadBatchSignals(target:flight.FlightNode):Dynamic 
 	return flight._hl._fn.QuadBatch.enableQuadBatchSignals(target);
 #elseif cpp
 	return flight._cpp._fn.QuadBatch.enableQuadBatchSignals(target);
-#elseif (js && flight_esm)
-	return flight._js._fn.QuadBatch.enableQuadBatchSignals(target);
 #else
 	#error "flight.QuadBatch: no backend for this target."
 #end
@@ -151,8 +137,6 @@ extern inline function getQuadBatchCapacity(source:flight.FlightNode):Int {
 	return flight._hl._fn.QuadBatch.getQuadBatchCapacity(source);
 #elseif cpp
 	return flight._cpp._fn.QuadBatch.getQuadBatchCapacity(source);
-#elseif (js && flight_esm)
-	return flight._js._fn.QuadBatch.getQuadBatchCapacity(source);
 #else
 	#error "flight.QuadBatch: no backend for this target."
 #end
@@ -168,8 +152,6 @@ extern inline function getQuadBatchInstanceId(source:flight.FlightNode, index:In
 	return flight._hl._fn.QuadBatch.getQuadBatchInstanceId(source, index);
 #elseif cpp
 	return flight._cpp._fn.QuadBatch.getQuadBatchInstanceId(source, index);
-#elseif (js && flight_esm)
-	return flight._js._fn.QuadBatch.getQuadBatchInstanceId(source, index);
 #else
 	#error "flight.QuadBatch: no backend for this target."
 #end
@@ -185,8 +167,6 @@ extern inline function getQuadBatchInstanceTransform(out:Vector2, source:flight.
 	return flight._hl._fn.QuadBatch.getQuadBatchInstanceTransform(out, source, index);
 #elseif cpp
 	return flight._cpp._fn.QuadBatch.getQuadBatchInstanceTransform(out, source, index);
-#elseif (js && flight_esm)
-	return flight._js._fn.QuadBatch.getQuadBatchInstanceTransform(out, source, index);
 #else
 	#error "flight.QuadBatch: no backend for this target."
 #end
@@ -202,8 +182,6 @@ extern inline function getQuadBatchSignals(source:flight.FlightNode):Dynamic {
 	return flight._hl._fn.QuadBatch.getQuadBatchSignals(source);
 #elseif cpp
 	return flight._cpp._fn.QuadBatch.getQuadBatchSignals(source);
-#elseif (js && flight_esm)
-	return flight._js._fn.QuadBatch.getQuadBatchSignals(source);
 #else
 	#error "flight.QuadBatch: no backend for this target."
 #end
@@ -219,8 +197,6 @@ extern inline function getQuadBatchTransformStride(transformType:flight.QuadTran
 	return flight._hl._fn.QuadBatch.getQuadBatchTransformStride(transformType);
 #elseif cpp
 	return flight._cpp._fn.QuadBatch.getQuadBatchTransformStride(transformType);
-#elseif (js && flight_esm)
-	return flight._js._fn.QuadBatch.getQuadBatchTransformStride(transformType);
 #else
 	#error "flight.QuadBatch: no backend for this target."
 #end
@@ -236,8 +212,6 @@ extern inline function hitTestQuadBatchPoint(source:flight.FlightNode, point:Vec
 	return flight._hl._fn.QuadBatch.hitTestQuadBatchPoint(source, point);
 #elseif cpp
 	return flight._cpp._fn.QuadBatch.hitTestQuadBatchPoint(source, point);
-#elseif (js && flight_esm)
-	return flight._js._fn.QuadBatch.hitTestQuadBatchPoint(source, point);
 #else
 	#error "flight.QuadBatch: no backend for this target."
 #end
@@ -253,8 +227,6 @@ extern inline function hitTestQuadBatchPointExact(source:flight.FlightNode, poin
 	return flight._hl._fn.QuadBatch.hitTestQuadBatchPointExact(source, point);
 #elseif cpp
 	return flight._cpp._fn.QuadBatch.hitTestQuadBatchPointExact(source, point);
-#elseif (js && flight_esm)
-	return flight._js._fn.QuadBatch.hitTestQuadBatchPointExact(source, point);
 #else
 	#error "flight.QuadBatch: no backend for this target."
 #end
@@ -270,8 +242,6 @@ extern inline function hitTestQuadBatchPointExactXy(source:flight.FlightNode, x:
 	return flight._hl._fn.QuadBatch.hitTestQuadBatchPointExactXy(source, x, y);
 #elseif cpp
 	return flight._cpp._fn.QuadBatch.hitTestQuadBatchPointExactXy(source, x, y);
-#elseif (js && flight_esm)
-	return flight._js._fn.QuadBatch.hitTestQuadBatchPointExactXy(source, x, y);
 #else
 	#error "flight.QuadBatch: no backend for this target."
 #end
@@ -287,8 +257,6 @@ extern inline function hitTestQuadBatchPointXy(source:flight.FlightNode, x:Float
 	return flight._hl._fn.QuadBatch.hitTestQuadBatchPointXy(source, x, y);
 #elseif cpp
 	return flight._cpp._fn.QuadBatch.hitTestQuadBatchPointXy(source, x, y);
-#elseif (js && flight_esm)
-	return flight._js._fn.QuadBatch.hitTestQuadBatchPointXy(source, x, y);
 #else
 	#error "flight.QuadBatch: no backend for this target."
 #end
@@ -304,8 +272,17 @@ extern inline function iterateQuadBatchInstances(source:flight.FlightNode, visit
 	flight._hl._fn.QuadBatch.iterateQuadBatchInstances(source, visitorFn, visitorCtx);
 #elseif cpp
 	flight._cpp._fn.QuadBatch.iterateQuadBatchInstances(source, visitorFn, visitorCtx);
-#elseif (js && flight_esm)
-	flight._js._fn.QuadBatch.iterateQuadBatchInstances(source, visitorFn, visitorCtx);
+#else
+	#error "flight.QuadBatch: no backend for this target."
+#end
+}
+#end
+#if (hl || cpp)
+extern inline function quadBatchKind():String {
+#if hl
+	return cast flight._hl._fn.QuadBatch.quadBatchKind();
+#elseif cpp
+	return cast flight._cpp._fn.QuadBatch.quadBatchKind();
 #else
 	#error "flight.QuadBatch: no backend for this target."
 #end
@@ -321,8 +298,6 @@ extern inline function removeQuadBatchInstance(target:flight.FlightNode, index:I
 	flight._hl._fn.QuadBatch.removeQuadBatchInstance(target, index);
 #elseif cpp
 	flight._cpp._fn.QuadBatch.removeQuadBatchInstance(target, index);
-#elseif (js && flight_esm)
-	flight._js._fn.QuadBatch.removeQuadBatchInstance(target, index);
 #else
 	#error "flight.QuadBatch: no backend for this target."
 #end
@@ -338,8 +313,6 @@ extern inline function reserveQuadBatch(target:flight.FlightNode, capacity:Int):
 	flight._hl._fn.QuadBatch.reserveQuadBatch(target, capacity);
 #elseif cpp
 	flight._cpp._fn.QuadBatch.reserveQuadBatch(target, capacity);
-#elseif (js && flight_esm)
-	flight._js._fn.QuadBatch.reserveQuadBatch(target, capacity);
 #else
 	#error "flight.QuadBatch: no backend for this target."
 #end
@@ -355,8 +328,6 @@ extern inline function resizeQuadBatch(target:flight.FlightNode, instanceCount:I
 	flight._hl._fn.QuadBatch.resizeQuadBatch(target, instanceCount);
 #elseif cpp
 	flight._cpp._fn.QuadBatch.resizeQuadBatch(target, instanceCount);
-#elseif (js && flight_esm)
-	flight._js._fn.QuadBatch.resizeQuadBatch(target, instanceCount);
 #else
 	#error "flight.QuadBatch: no backend for this target."
 #end
@@ -372,8 +343,6 @@ extern inline function setQuadBatchInstance(target:flight.FlightNode, index:Int,
 	flight._hl._fn.QuadBatch.setQuadBatchInstance(target, index, id, x, y);
 #elseif cpp
 	flight._cpp._fn.QuadBatch.setQuadBatchInstance(target, index, id, x, y);
-#elseif (js && flight_esm)
-	flight._js._fn.QuadBatch.setQuadBatchInstance(target, index, id, x, y);
 #else
 	#error "flight.QuadBatch: no backend for this target."
 #end
@@ -389,8 +358,6 @@ extern inline function setQuadBatchInstanceMatrix(target:flight.FlightNode, inde
 	flight._hl._fn.QuadBatch.setQuadBatchInstanceMatrix(target, index, id, a, b, c, d, tx, ty);
 #elseif cpp
 	flight._cpp._fn.QuadBatch.setQuadBatchInstanceMatrix(target, index, id, a, b, c, d, tx, ty);
-#elseif (js && flight_esm)
-	flight._js._fn.QuadBatch.setQuadBatchInstanceMatrix(target, index, id, a, b, c, d, tx, ty);
 #else
 	#error "flight.QuadBatch: no backend for this target."
 #end
@@ -406,8 +373,6 @@ extern inline function setQuadBatchInstanceRange(target:flight.FlightNode, start
 	flight._hl._fn.QuadBatch.setQuadBatchInstanceRange(target, startIndex, count, source, sourceLen);
 #elseif cpp
 	flight._cpp._fn.QuadBatch.setQuadBatchInstanceRange(target, startIndex, count, source, sourceLen);
-#elseif (js && flight_esm)
-	flight._js._fn.QuadBatch.setQuadBatchInstanceRange(target, startIndex, count, source, sourceLen);
 #else
 	#error "flight.QuadBatch: no backend for this target."
 #end
@@ -423,8 +388,6 @@ extern inline function setQuadBatchInstanceTint(target:flight.FlightNode, index:
 	flight._hl._fn.QuadBatch.setQuadBatchInstanceTint(target, index, rgba);
 #elseif cpp
 	flight._cpp._fn.QuadBatch.setQuadBatchInstanceTint(target, index, rgba);
-#elseif (js && flight_esm)
-	flight._js._fn.QuadBatch.setQuadBatchInstanceTint(target, index, rgba);
 #else
 	#error "flight.QuadBatch: no backend for this target."
 #end
@@ -440,8 +403,6 @@ extern inline function setQuadBatchLocalBoundsRectangle(target:flight.FlightNode
 	flight._hl._fn.QuadBatch.setQuadBatchLocalBoundsRectangle(target, rect);
 #elseif cpp
 	flight._cpp._fn.QuadBatch.setQuadBatchLocalBoundsRectangle(target, rect);
-#elseif (js && flight_esm)
-	flight._js._fn.QuadBatch.setQuadBatchLocalBoundsRectangle(target, rect);
 #else
 	#error "flight.QuadBatch: no backend for this target."
 #end
@@ -457,8 +418,6 @@ extern inline function setQuadBatchTransformType(target:flight.FlightNode, newTy
 	flight._hl._fn.QuadBatch.setQuadBatchTransformType(target, newType);
 #elseif cpp
 	flight._cpp._fn.QuadBatch.setQuadBatchTransformType(target, newType);
-#elseif (js && flight_esm)
-	flight._js._fn.QuadBatch.setQuadBatchTransformType(target, newType);
 #else
 	#error "flight.QuadBatch: no backend for this target."
 #end
@@ -474,8 +433,6 @@ extern inline function freeQuadBatchSignalsRef(ptr:QuadBatchSignals):Void {
 	flight._hl._fn.QuadBatch.freeQuadBatchSignalsRef(ptr);
 #elseif cpp
 	flight._cpp._fn.QuadBatch.freeQuadBatchSignalsRef(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.QuadBatch.freeQuadBatchSignalsRef(ptr);
 #else
 	#error "flight.QuadBatch: no backend for this target."
 #end

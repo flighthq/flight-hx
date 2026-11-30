@@ -18,6 +18,14 @@ extern class Spritesheet {
 	public static function createSpritesheetData():flight._js.SpritesheetData;
 	@:native("createSpritesheetFrameData")
 	public static function createSpritesheetFrameData():flight._js.SpritesheetFrameData;
+	@:native("getSpritesheetDataImageFile")
+	public static function getSpritesheetDataImageFile(data:flight._js.SpritesheetData):String;
+	@:native("getSpritesheetDataImageHeight")
+	public static function getSpritesheetDataImageHeight(data:flight._js.SpritesheetData):Float;
+	@:native("getSpritesheetDataImageWidth")
+	public static function getSpritesheetDataImageWidth(data:flight._js.SpritesheetData):Float;
+	@:native("getSpritesheetDataScale")
+	public static function getSpritesheetDataScale(data:flight._js.SpritesheetData):Float;
 	@:native("createSpritesheetFrame")
 	public static function createSpritesheetFrame():Dynamic;
 	@:native("createSpritesheetFromData")

@@ -32,8 +32,6 @@ extern inline function createSensors():Sensors {
 	return flight._hl._fn.Sensors.createSensors();
 #elseif cpp
 	return flight._cpp._fn.Sensors.createSensors();
-#elseif (js && flight_esm)
-	return flight._js._fn.Sensors.createSensors();
 #else
 	#error "flight.Sensors: no backend for this target."
 #end
@@ -49,8 +47,6 @@ extern inline function attachSensors(hostSensors:HostSensorsCapability, sensors:
 	flight._hl._fn.Sensors.attachSensors(hostSensors, sensors);
 #elseif cpp
 	flight._cpp._fn.Sensors.attachSensors(hostSensors, sensors);
-#elseif (js && flight_esm)
-	flight._js._fn.Sensors.attachSensors(hostSensors, sensors);
 #else
 	#error "flight.Sensors: no backend for this target."
 #end
@@ -66,8 +62,6 @@ extern inline function computeEulerFromQuaternion(out:OrientationReading, quater
 	flight._hl._fn.Sensors.computeEulerFromQuaternion(out, quaternion);
 #elseif cpp
 	flight._cpp._fn.Sensors.computeEulerFromQuaternion(out, quaternion);
-#elseif (js && flight_esm)
-	flight._js._fn.Sensors.computeEulerFromQuaternion(out, quaternion);
 #else
 	#error "flight.Sensors: no backend for this target."
 #end
@@ -83,8 +77,6 @@ extern inline function computeGravityFromOrientation(out:MotionReading, orientat
 	flight._hl._fn.Sensors.computeGravityFromOrientation(out, orientation);
 #elseif cpp
 	flight._cpp._fn.Sensors.computeGravityFromOrientation(out, orientation);
-#elseif (js && flight_esm)
-	flight._js._fn.Sensors.computeGravityFromOrientation(out, orientation);
 #else
 	#error "flight.Sensors: no backend for this target."
 #end
@@ -100,8 +92,6 @@ extern inline function computeQuaternionFromOrientationReading(out:QuaternionRea
 	flight._hl._fn.Sensors.computeQuaternionFromOrientationReading(out, orientation);
 #elseif cpp
 	flight._cpp._fn.Sensors.computeQuaternionFromOrientationReading(out, orientation);
-#elseif (js && flight_esm)
-	flight._js._fn.Sensors.computeQuaternionFromOrientationReading(out, orientation);
 #else
 	#error "flight.Sensors: no backend for this target."
 #end
@@ -117,8 +107,6 @@ extern inline function computeRotationMatrixFromQuaternion(out:Dynamic, quaterni
 	flight._hl._fn.Sensors.computeRotationMatrixFromQuaternion(out, quaternion);
 #elseif cpp
 	flight._cpp._fn.Sensors.computeRotationMatrixFromQuaternion(out, quaternion);
-#elseif (js && flight_esm)
-	flight._js._fn.Sensors.computeRotationMatrixFromQuaternion(out, quaternion);
 #else
 	#error "flight.Sensors: no backend for this target."
 #end
@@ -134,8 +122,6 @@ extern inline function computeScreenRelativeOrientation(out:OrientationReading, 
 	flight._hl._fn.Sensors.computeScreenRelativeOrientation(out, orientation, screenAngle);
 #elseif cpp
 	flight._cpp._fn.Sensors.computeScreenRelativeOrientation(out, orientation, screenAngle);
-#elseif (js && flight_esm)
-	flight._js._fn.Sensors.computeScreenRelativeOrientation(out, orientation, screenAngle);
 #else
 	#error "flight.Sensors: no backend for this target."
 #end
@@ -151,8 +137,6 @@ extern inline function computeWorldAccelerationFromDeviceAcceleration(out:Motion
 	flight._hl._fn.Sensors.computeWorldAccelerationFromDeviceAcceleration(out, acceleration, quaternion);
 #elseif cpp
 	flight._cpp._fn.Sensors.computeWorldAccelerationFromDeviceAcceleration(out, acceleration, quaternion);
-#elseif (js && flight_esm)
-	flight._js._fn.Sensors.computeWorldAccelerationFromDeviceAcceleration(out, acceleration, quaternion);
 #else
 	#error "flight.Sensors: no backend for this target."
 #end
@@ -168,8 +152,6 @@ extern inline function detachSensors(sensors:Sensors):Void {
 	flight._hl._fn.Sensors.detachSensors(sensors);
 #elseif cpp
 	flight._cpp._fn.Sensors.detachSensors(sensors);
-#elseif (js && flight_esm)
-	flight._js._fn.Sensors.detachSensors(sensors);
 #else
 	#error "flight.Sensors: no backend for this target."
 #end
@@ -185,8 +167,6 @@ extern inline function disposeSensors(sensors:Sensors):Void {
 	flight._hl._fn.Sensors.disposeSensors(sensors);
 #elseif cpp
 	flight._cpp._fn.Sensors.disposeSensors(sensors);
-#elseif (js && flight_esm)
-	flight._js._fn.Sensors.disposeSensors(sensors);
 #else
 	#error "flight.Sensors: no backend for this target."
 #end
@@ -202,8 +182,6 @@ extern inline function hasAccelerometer(hostSensors:HostSensorsCapability):Bool 
 	return flight._hl._fn.Sensors.hasAccelerometer(hostSensors);
 #elseif cpp
 	return flight._cpp._fn.Sensors.hasAccelerometer(hostSensors);
-#elseif (js && flight_esm)
-	return flight._js._fn.Sensors.hasAccelerometer(hostSensors);
 #else
 	#error "flight.Sensors: no backend for this target."
 #end
@@ -219,8 +197,6 @@ extern inline function hasAmbientLightSensor(hostSensors:HostSensorsCapability):
 	return flight._hl._fn.Sensors.hasAmbientLightSensor(hostSensors);
 #elseif cpp
 	return flight._cpp._fn.Sensors.hasAmbientLightSensor(hostSensors);
-#elseif (js && flight_esm)
-	return flight._js._fn.Sensors.hasAmbientLightSensor(hostSensors);
 #else
 	#error "flight.Sensors: no backend for this target."
 #end
@@ -236,8 +212,6 @@ extern inline function hasBarometer(hostSensors:HostSensorsCapability):Bool {
 	return flight._hl._fn.Sensors.hasBarometer(hostSensors);
 #elseif cpp
 	return flight._cpp._fn.Sensors.hasBarometer(hostSensors);
-#elseif (js && flight_esm)
-	return flight._js._fn.Sensors.hasBarometer(hostSensors);
 #else
 	#error "flight.Sensors: no backend for this target."
 #end
@@ -253,8 +227,6 @@ extern inline function hasGravitySensor(hostSensors:HostSensorsCapability):Bool 
 	return flight._hl._fn.Sensors.hasGravitySensor(hostSensors);
 #elseif cpp
 	return flight._cpp._fn.Sensors.hasGravitySensor(hostSensors);
-#elseif (js && flight_esm)
-	return flight._js._fn.Sensors.hasGravitySensor(hostSensors);
 #else
 	#error "flight.Sensors: no backend for this target."
 #end
@@ -270,8 +242,6 @@ extern inline function hasGyroscope(hostSensors:HostSensorsCapability):Bool {
 	return flight._hl._fn.Sensors.hasGyroscope(hostSensors);
 #elseif cpp
 	return flight._cpp._fn.Sensors.hasGyroscope(hostSensors);
-#elseif (js && flight_esm)
-	return flight._js._fn.Sensors.hasGyroscope(hostSensors);
 #else
 	#error "flight.Sensors: no backend for this target."
 #end
@@ -287,8 +257,6 @@ extern inline function hasLinearAccelerationSensor(hostSensors:HostSensorsCapabi
 	return flight._hl._fn.Sensors.hasLinearAccelerationSensor(hostSensors);
 #elseif cpp
 	return flight._cpp._fn.Sensors.hasLinearAccelerationSensor(hostSensors);
-#elseif (js && flight_esm)
-	return flight._js._fn.Sensors.hasLinearAccelerationSensor(hostSensors);
 #else
 	#error "flight.Sensors: no backend for this target."
 #end
@@ -304,8 +272,6 @@ extern inline function hasMagnetometer(hostSensors:HostSensorsCapability):Bool {
 	return flight._hl._fn.Sensors.hasMagnetometer(hostSensors);
 #elseif cpp
 	return flight._cpp._fn.Sensors.hasMagnetometer(hostSensors);
-#elseif (js && flight_esm)
-	return flight._js._fn.Sensors.hasMagnetometer(hostSensors);
 #else
 	#error "flight.Sensors: no backend for this target."
 #end
@@ -321,8 +287,6 @@ extern inline function hasOrientationSensor(hostSensors:HostSensorsCapability):B
 	return flight._hl._fn.Sensors.hasOrientationSensor(hostSensors);
 #elseif cpp
 	return flight._cpp._fn.Sensors.hasOrientationSensor(hostSensors);
-#elseif (js && flight_esm)
-	return flight._js._fn.Sensors.hasOrientationSensor(hostSensors);
 #else
 	#error "flight.Sensors: no backend for this target."
 #end
@@ -338,8 +302,6 @@ extern inline function hasProximitySensor(hostSensors:HostSensorsCapability):Boo
 	return flight._hl._fn.Sensors.hasProximitySensor(hostSensors);
 #elseif cpp
 	return flight._cpp._fn.Sensors.hasProximitySensor(hostSensors);
-#elseif (js && flight_esm)
-	return flight._js._fn.Sensors.hasProximitySensor(hostSensors);
 #else
 	#error "flight.Sensors: no backend for this target."
 #end
@@ -355,8 +317,6 @@ extern inline function isSensorsSupported(hostSensors:HostSensorsCapability):Boo
 	return flight._hl._fn.Sensors.isSensorsSupported(hostSensors);
 #elseif cpp
 	return flight._cpp._fn.Sensors.isSensorsSupported(hostSensors);
-#elseif (js && flight_esm)
-	return flight._js._fn.Sensors.isSensorsSupported(hostSensors);
 #else
 	#error "flight.Sensors: no backend for this target."
 #end
@@ -372,8 +332,6 @@ extern inline function freeSensors(ptr:Sensors):Void {
 	flight._hl._fn.Sensors.freeSensors(ptr);
 #elseif cpp
 	flight._cpp._fn.Sensors.freeSensors(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Sensors.freeSensors(ptr);
 #else
 	#error "flight.Sensors: no backend for this target."
 #end

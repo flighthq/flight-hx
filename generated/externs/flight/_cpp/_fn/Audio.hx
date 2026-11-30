@@ -45,6 +45,10 @@ extern class Audio {
 	public static function findAudioResourceReferenceByName(references:cpp.Star<cpp.Void>, referencesLen:Int, name:cpp.ConstCharStar):flight._cpp.AudioResourceReference;
 	@:native("flight_reset_failed_audio_resource_reference")
 	public static function resetFailedAudioResourceReference(reference:flight._cpp.AudioResourceReference):Bool;
+	@:native("flight_audio_resource_failure_kind")
+	public static function audioResourceFailureKind(label:cpp.ConstCharStar):haxe.Int64;
+	@:native("flight_audio_resource_reference_kind")
+	public static function audioResourceReferenceKind(label:cpp.ConstCharStar):haxe.Int64;
 	@:native("flight_free_audio_buffer_ref")
 	public static function freeAudioBufferRef(ptr:flight._cpp.AudioBuffer):Void;
 	@:native("flight_free_audio_resource_ref")

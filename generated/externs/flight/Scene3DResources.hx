@@ -32,8 +32,6 @@ extern inline function areScene3dResourceFailureGuardsEnabled(resolver:Dynamic):
 	return flight._hl._fn.Scene3DResources.areScene3dResourceFailureGuardsEnabled(resolver);
 #elseif cpp
 	return flight._cpp._fn.Scene3DResources.areScene3dResourceFailureGuardsEnabled(resolver);
-#elseif (js && flight_esm)
-	return flight._js._fn.Scene3DResources.areScene3dResourceFailureGuardsEnabled(resolver);
 #else
 	#error "flight.Scene3DResources: no backend for this target."
 #end
@@ -49,8 +47,6 @@ extern inline function disableScene3dResourceFailureGuards(resolver:Dynamic):Voi
 	flight._hl._fn.Scene3DResources.disableScene3dResourceFailureGuards(resolver);
 #elseif cpp
 	flight._cpp._fn.Scene3DResources.disableScene3dResourceFailureGuards(resolver);
-#elseif (js && flight_esm)
-	flight._js._fn.Scene3DResources.disableScene3dResourceFailureGuards(resolver);
 #else
 	#error "flight.Scene3DResources: no backend for this target."
 #end
@@ -66,8 +62,6 @@ extern inline function explainScene3dResourceCoverage(out:Dynamic, resolver:Dyna
 	flight._hl._fn.Scene3DResources.explainScene3dResourceCoverage(out, resolver, usage, catalog);
 #elseif cpp
 	flight._cpp._fn.Scene3DResources.explainScene3dResourceCoverage(out, resolver, usage, catalog);
-#elseif (js && flight_esm)
-	flight._js._fn.Scene3DResources.explainScene3dResourceCoverage(out, resolver, usage, catalog);
 #else
 	#error "flight.Scene3DResources: no backend for this target."
 #end
@@ -83,8 +77,6 @@ extern inline function createWebImageResourceFetch(hostImage:HostImageCapability
 	return flight._hl._fn.Scene3DResources.createWebImageResourceFetch(hostImage);
 #elseif cpp
 	return flight._cpp._fn.Scene3DResources.createWebImageResourceFetch(hostImage);
-#elseif (js && flight_esm)
-	return flight._js._fn.Scene3DResources.createWebImageResourceFetch(hostImage);
 #else
 	#error "flight.Scene3DResources: no backend for this target."
 #end
@@ -100,8 +92,6 @@ extern inline function resolveImageResourceUri(uri:String, basePath:String):Stri
 	return cast flight._hl._fn.Scene3DResources.resolveImageResourceUri(cast uri, cast basePath);
 #elseif cpp
 	return cast flight._cpp._fn.Scene3DResources.resolveImageResourceUri(cast uri, cast basePath);
-#elseif (js && flight_esm)
-	return cast flight._js._fn.Scene3DResources.resolveImageResourceUri(uri, basePath);
 #else
 	#error "flight.Scene3DResources: no backend for this target."
 #end
@@ -117,8 +107,6 @@ extern inline function resolveScene3dResources(scene:Dynamic, resolver:Dynamic, 
 	return flight._hl._fn.Scene3DResources.resolveScene3dResources(scene, resolver, options);
 #elseif cpp
 	return flight._cpp._fn.Scene3DResources.resolveScene3dResources(scene, resolver, options);
-#elseif (js && flight_esm)
-	return flight._js._fn.Scene3DResources.resolveScene3dResources(scene, resolver, options);
 #else
 	#error "flight.Scene3DResources: no backend for this target."
 #end
@@ -134,8 +122,6 @@ extern inline function updateScene3dResourceStreaming(scene:Dynamic, resolver:Dy
 	return flight._hl._fn.Scene3DResources.updateScene3dResourceStreaming(scene, resolver, options);
 #elseif cpp
 	return flight._cpp._fn.Scene3DResources.updateScene3dResourceStreaming(scene, resolver, options);
-#elseif (js && flight_esm)
-	return flight._js._fn.Scene3DResources.updateScene3dResourceStreaming(scene, resolver, options);
 #else
 	#error "flight.Scene3DResources: no backend for this target."
 #end
@@ -151,8 +137,6 @@ extern inline function getScene3dDocumentBasePathFromUrl(url:String):String {
 	return cast flight._hl._fn.Scene3DResources.getScene3dDocumentBasePathFromUrl(cast url);
 #elseif cpp
 	return cast flight._cpp._fn.Scene3DResources.getScene3dDocumentBasePathFromUrl(cast url);
-#elseif (js && flight_esm)
-	return cast flight._js._fn.Scene3DResources.getScene3dDocumentBasePathFromUrl(url);
 #else
 	#error "flight.Scene3DResources: no backend for this target."
 #end
@@ -168,8 +152,6 @@ extern inline function setScene3dDocumentResourceBasePathFromUrl(document:Scene3
 	flight._hl._fn.Scene3DResources.setScene3dDocumentResourceBasePathFromUrl(document, cast url);
 #elseif cpp
 	flight._cpp._fn.Scene3DResources.setScene3dDocumentResourceBasePathFromUrl(document, cast url);
-#elseif (js && flight_esm)
-	flight._js._fn.Scene3DResources.setScene3dDocumentResourceBasePathFromUrl(document, url);
 #else
 	#error "flight.Scene3DResources: no backend for this target."
 #end
@@ -185,8 +167,6 @@ extern inline function retryFailedScene3dResources(scene:Dynamic, resolver:Dynam
 	return flight._hl._fn.Scene3DResources.retryFailedScene3dResources(scene, resolver, options);
 #elseif cpp
 	return flight._cpp._fn.Scene3DResources.retryFailedScene3dResources(scene, resolver, options);
-#elseif (js && flight_esm)
-	return flight._js._fn.Scene3DResources.retryFailedScene3dResources(scene, resolver, options);
 #else
 	#error "flight.Scene3DResources: no backend for this target."
 #end
@@ -202,8 +182,6 @@ extern inline function createBuiltInScene3dResourceResolver(hostImage:HostImageC
 	return flight._hl._fn.Scene3DResources.createBuiltInScene3dResourceResolver(hostImage, options, context);
 #elseif cpp
 	return flight._cpp._fn.Scene3DResources.createBuiltInScene3dResourceResolver(hostImage, options, context);
-#elseif (js && flight_esm)
-	return flight._js._fn.Scene3DResources.createBuiltInScene3dResourceResolver(hostImage, options, context);
 #else
 	#error "flight.Scene3DResources: no backend for this target."
 #end
@@ -219,8 +197,6 @@ extern inline function createScene3dResourceResolver(hostImage:HostImageCapabili
 	return flight._hl._fn.Scene3DResources.createScene3dResourceResolver(hostImage, options, context);
 #elseif cpp
 	return flight._cpp._fn.Scene3DResources.createScene3dResourceResolver(hostImage, options, context);
-#elseif (js && flight_esm)
-	return flight._js._fn.Scene3DResources.createScene3dResourceResolver(hostImage, options, context);
 #else
 	#error "flight.Scene3DResources: no backend for this target."
 #end
@@ -236,8 +212,6 @@ extern inline function disposeScene3dResourceResolver(resolver:Dynamic):Void {
 	flight._hl._fn.Scene3DResources.disposeScene3dResourceResolver(resolver);
 #elseif cpp
 	flight._cpp._fn.Scene3DResources.disposeScene3dResourceResolver(resolver);
-#elseif (js && flight_esm)
-	flight._js._fn.Scene3DResources.disposeScene3dResourceResolver(resolver);
 #else
 	#error "flight.Scene3DResources: no backend for this target."
 #end
@@ -253,8 +227,6 @@ extern inline function enableScene3dResourceSignals(resolver:Dynamic):Dynamic {
 	return flight._hl._fn.Scene3DResources.enableScene3dResourceSignals(resolver);
 #elseif cpp
 	return flight._cpp._fn.Scene3DResources.enableScene3dResourceSignals(resolver);
-#elseif (js && flight_esm)
-	return flight._js._fn.Scene3DResources.enableScene3dResourceSignals(resolver);
 #else
 	#error "flight.Scene3DResources: no backend for this target."
 #end
@@ -270,8 +242,6 @@ extern inline function getScene3dResourceSignals(resolver:Dynamic):Dynamic {
 	return flight._hl._fn.Scene3DResources.getScene3dResourceSignals(resolver);
 #elseif cpp
 	return flight._cpp._fn.Scene3DResources.getScene3dResourceSignals(resolver);
-#elseif (js && flight_esm)
-	return flight._js._fn.Scene3DResources.getScene3dResourceSignals(resolver);
 #else
 	#error "flight.Scene3DResources: no backend for this target."
 #end
@@ -287,8 +257,6 @@ extern inline function freeImageResourceFetch(ptr:ImageResourceFetch):Void {
 	flight._hl._fn.Scene3DResources.freeImageResourceFetch(ptr);
 #elseif cpp
 	flight._cpp._fn.Scene3DResources.freeImageResourceFetch(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Scene3DResources.freeImageResourceFetch(ptr);
 #else
 	#error "flight.Scene3DResources: no backend for this target."
 #end
@@ -304,8 +272,6 @@ extern inline function freeScene3Dresources(ptr:Scene3DResources):Void {
 	flight._hl._fn.Scene3DResources.freeScene3Dresources(ptr);
 #elseif cpp
 	flight._cpp._fn.Scene3DResources.freeScene3Dresources(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Scene3DResources.freeScene3Dresources(ptr);
 #else
 	#error "flight.Scene3DResources: no backend for this target."
 #end
@@ -321,8 +287,6 @@ extern inline function freeScene3DresourceResolverRef(ptr:Scene3DResourceResolve
 	flight._hl._fn.Scene3DResources.freeScene3DresourceResolverRef(ptr);
 #elseif cpp
 	flight._cpp._fn.Scene3DResources.freeScene3DresourceResolverRef(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Scene3DResources.freeScene3DresourceResolverRef(ptr);
 #else
 	#error "flight.Scene3DResources: no backend for this target."
 #end
@@ -338,8 +302,6 @@ extern inline function freeScene3DresourceSignalsRef(ptr:Scene3DResourceSignals)
 	flight._hl._fn.Scene3DResources.freeScene3DresourceSignalsRef(ptr);
 #elseif cpp
 	flight._cpp._fn.Scene3DResources.freeScene3DresourceSignalsRef(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Scene3DResources.freeScene3DresourceSignalsRef(ptr);
 #else
 	#error "flight.Scene3DResources: no backend for this target."
 #end

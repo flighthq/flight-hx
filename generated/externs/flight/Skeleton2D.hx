@@ -22,6 +22,28 @@ typedef Skeleton2D = flight._js.Skeleton2D;
 
 #end
 
+#if (hl || cpp)
+extern inline function boundingBoxAttachment2dKind():String {
+#if hl
+	return cast flight._hl._fn.Skeleton2D.boundingBoxAttachment2dKind();
+#elseif cpp
+	return cast flight._cpp._fn.Skeleton2D.boundingBoxAttachment2dKind();
+#else
+	#error "flight.Skeleton2D: no backend for this target."
+#end
+}
+#end
+#if (hl || cpp)
+extern inline function clippingAttachment2dKind():String {
+#if hl
+	return cast flight._hl._fn.Skeleton2D.clippingAttachment2dKind();
+#elseif cpp
+	return cast flight._cpp._fn.Skeleton2D.clippingAttachment2dKind();
+#else
+	#error "flight.Skeleton2D: no backend for this target."
+#end
+}
+#end
 #if (js && flight_esm)
 extern inline function registerSkeleton2dDeformAnimationTarget(registry:Skeleton2DAnimationTargetBinderRegistry):Void {
 	flight._js._fn.Skeleton2D.registerSkeleton2dDeformAnimationTarget(registry);
@@ -32,8 +54,28 @@ extern inline function registerSkeleton2dDeformAnimationTarget(registry:Skeleton
 	flight._hl._fn.Skeleton2D.registerSkeleton2dDeformAnimationTarget(registry);
 #elseif cpp
 	flight._cpp._fn.Skeleton2D.registerSkeleton2dDeformAnimationTarget(registry);
-#elseif (js && flight_esm)
-	flight._js._fn.Skeleton2D.registerSkeleton2dDeformAnimationTarget(registry);
+#else
+	#error "flight.Skeleton2D: no backend for this target."
+#end
+}
+#end
+#if (hl || cpp)
+extern inline function meshAttachment2dKind():String {
+#if hl
+	return cast flight._hl._fn.Skeleton2D.meshAttachment2dKind();
+#elseif cpp
+	return cast flight._cpp._fn.Skeleton2D.meshAttachment2dKind();
+#else
+	#error "flight.Skeleton2D: no backend for this target."
+#end
+}
+#end
+#if (hl || cpp)
+extern inline function pathAttachment2dKind():String {
+#if hl
+	return cast flight._hl._fn.Skeleton2D.pathAttachment2dKind();
+#elseif cpp
+	return cast flight._cpp._fn.Skeleton2D.pathAttachment2dKind();
 #else
 	#error "flight.Skeleton2D: no backend for this target."
 #end
@@ -49,8 +91,6 @@ extern inline function explainSkeleton2dChannelInterpolation(channel:AnimationCh
 	return flight._hl._fn.Skeleton2D.explainSkeleton2dChannelInterpolation(channel, cast subject);
 #elseif cpp
 	return flight._cpp._fn.Skeleton2D.explainSkeleton2dChannelInterpolation(channel, cast subject);
-#elseif (js && flight_esm)
-	return flight._js._fn.Skeleton2D.explainSkeleton2dChannelInterpolation(channel, subject);
 #else
 	#error "flight.Skeleton2D: no backend for this target."
 #end
@@ -66,8 +106,6 @@ extern inline function isSkeleton2dSteppedChannelSubject(subject:String):Bool {
 	return flight._hl._fn.Skeleton2D.isSkeleton2dSteppedChannelSubject(cast subject);
 #elseif cpp
 	return flight._cpp._fn.Skeleton2D.isSkeleton2dSteppedChannelSubject(cast subject);
-#elseif (js && flight_esm)
-	return flight._js._fn.Skeleton2D.isSkeleton2dSteppedChannelSubject(subject);
 #else
 	#error "flight.Skeleton2D: no backend for this target."
 #end
@@ -83,8 +121,6 @@ extern inline function explainSkeleton2dDeformLength(skin:Skin2D, vertices:Dynam
 	return flight._hl._fn.Skeleton2D.explainSkeleton2dDeformLength(skin, vertices, verticesLen, deform, deformLen);
 #elseif cpp
 	return flight._cpp._fn.Skeleton2D.explainSkeleton2dDeformLength(skin, vertices, verticesLen, deform, deformLen);
-#elseif (js && flight_esm)
-	return flight._js._fn.Skeleton2D.explainSkeleton2dDeformLength(skin, vertices, verticesLen, deform, deformLen);
 #else
 	#error "flight.Skeleton2D: no backend for this target."
 #end
@@ -100,8 +136,6 @@ extern inline function registerSkeleton2dIkConstraintSolver(registry:Skeleton2DC
 	flight._hl._fn.Skeleton2D.registerSkeleton2dIkConstraintSolver(registry);
 #elseif cpp
 	flight._cpp._fn.Skeleton2D.registerSkeleton2dIkConstraintSolver(registry);
-#elseif (js && flight_esm)
-	flight._js._fn.Skeleton2D.registerSkeleton2dIkConstraintSolver(registry);
 #else
 	#error "flight.Skeleton2D: no backend for this target."
 #end
@@ -117,8 +151,6 @@ extern inline function solveSkeleton2dIkConstraintSkeleton2DikConstraint(skeleto
 	flight._hl._fn.Skeleton2D.solveSkeleton2dIkConstraintSkeleton2DikConstraint(skeleton, constraint);
 #elseif cpp
 	flight._cpp._fn.Skeleton2D.solveSkeleton2dIkConstraintSkeleton2DikConstraint(skeleton, constraint);
-#elseif (js && flight_esm)
-	flight._js._fn.Skeleton2D.solveSkeleton2dIkConstraintSkeleton2DikConstraint(skeleton, constraint);
 #else
 	#error "flight.Skeleton2D: no backend for this target."
 #end
@@ -134,8 +166,6 @@ extern inline function solveSkeleton2dIkConstraintSkeleton2DpathConstraint(skele
 	flight._hl._fn.Skeleton2D.solveSkeleton2dIkConstraintSkeleton2DpathConstraint(skeleton, constraint);
 #elseif cpp
 	flight._cpp._fn.Skeleton2D.solveSkeleton2dIkConstraintSkeleton2DpathConstraint(skeleton, constraint);
-#elseif (js && flight_esm)
-	flight._js._fn.Skeleton2D.solveSkeleton2dIkConstraintSkeleton2DpathConstraint(skeleton, constraint);
 #else
 	#error "flight.Skeleton2D: no backend for this target."
 #end
@@ -151,8 +181,6 @@ extern inline function solveSkeleton2dIkConstraintSkeleton2DtransformConstraint(
 	flight._hl._fn.Skeleton2D.solveSkeleton2dIkConstraintSkeleton2DtransformConstraint(skeleton, constraint);
 #elseif cpp
 	flight._cpp._fn.Skeleton2D.solveSkeleton2dIkConstraintSkeleton2DtransformConstraint(skeleton, constraint);
-#elseif (js && flight_esm)
-	flight._js._fn.Skeleton2D.solveSkeleton2dIkConstraintSkeleton2DtransformConstraint(skeleton, constraint);
 #else
 	#error "flight.Skeleton2D: no backend for this target."
 #end
@@ -168,8 +196,6 @@ extern inline function registerSkeleton2dPathConstraintSolver(registry:Skeleton2
 	flight._hl._fn.Skeleton2D.registerSkeleton2dPathConstraintSolver(registry);
 #elseif cpp
 	flight._cpp._fn.Skeleton2D.registerSkeleton2dPathConstraintSolver(registry);
-#elseif (js && flight_esm)
-	flight._js._fn.Skeleton2D.registerSkeleton2dPathConstraintSolver(registry);
 #else
 	#error "flight.Skeleton2D: no backend for this target."
 #end
@@ -185,8 +211,6 @@ extern inline function solveSkeleton2dPathConstraintSkeleton2DikConstraint(skele
 	flight._hl._fn.Skeleton2D.solveSkeleton2dPathConstraintSkeleton2DikConstraint(skeleton, constraint);
 #elseif cpp
 	flight._cpp._fn.Skeleton2D.solveSkeleton2dPathConstraintSkeleton2DikConstraint(skeleton, constraint);
-#elseif (js && flight_esm)
-	flight._js._fn.Skeleton2D.solveSkeleton2dPathConstraintSkeleton2DikConstraint(skeleton, constraint);
 #else
 	#error "flight.Skeleton2D: no backend for this target."
 #end
@@ -202,8 +226,6 @@ extern inline function solveSkeleton2dPathConstraintSkeleton2DpathConstraint(ske
 	flight._hl._fn.Skeleton2D.solveSkeleton2dPathConstraintSkeleton2DpathConstraint(skeleton, constraint);
 #elseif cpp
 	flight._cpp._fn.Skeleton2D.solveSkeleton2dPathConstraintSkeleton2DpathConstraint(skeleton, constraint);
-#elseif (js && flight_esm)
-	flight._js._fn.Skeleton2D.solveSkeleton2dPathConstraintSkeleton2DpathConstraint(skeleton, constraint);
 #else
 	#error "flight.Skeleton2D: no backend for this target."
 #end
@@ -219,8 +241,28 @@ extern inline function solveSkeleton2dPathConstraintSkeleton2DtransformConstrain
 	flight._hl._fn.Skeleton2D.solveSkeleton2dPathConstraintSkeleton2DtransformConstraint(skeleton, constraint);
 #elseif cpp
 	flight._cpp._fn.Skeleton2D.solveSkeleton2dPathConstraintSkeleton2DtransformConstraint(skeleton, constraint);
-#elseif (js && flight_esm)
-	flight._js._fn.Skeleton2D.solveSkeleton2dPathConstraintSkeleton2DtransformConstraint(skeleton, constraint);
+#else
+	#error "flight.Skeleton2D: no backend for this target."
+#end
+}
+#end
+#if (hl || cpp)
+extern inline function pointAttachment2dKind():String {
+#if hl
+	return cast flight._hl._fn.Skeleton2D.pointAttachment2dKind();
+#elseif cpp
+	return cast flight._cpp._fn.Skeleton2D.pointAttachment2dKind();
+#else
+	#error "flight.Skeleton2D: no backend for this target."
+#end
+}
+#end
+#if (hl || cpp)
+extern inline function regionAttachment2dKind():String {
+#if hl
+	return cast flight._hl._fn.Skeleton2D.regionAttachment2dKind();
+#elseif cpp
+	return cast flight._cpp._fn.Skeleton2D.regionAttachment2dKind();
 #else
 	#error "flight.Skeleton2D: no backend for this target."
 #end
@@ -236,8 +278,6 @@ extern inline function computeSkeleton2dBoneMatrices(skeleton:Skeleton2D):Void {
 	flight._hl._fn.Skeleton2D.computeSkeleton2dBoneMatrices(skeleton);
 #elseif cpp
 	flight._cpp._fn.Skeleton2D.computeSkeleton2dBoneMatrices(skeleton);
-#elseif (js && flight_esm)
-	flight._js._fn.Skeleton2D.computeSkeleton2dBoneMatrices(skeleton);
 #else
 	#error "flight.Skeleton2D: no backend for this target."
 #end
@@ -253,8 +293,6 @@ extern inline function computeSkeleton2dBoneWorldTransform(skeleton:Skeleton2D, 
 	flight._hl._fn.Skeleton2D.computeSkeleton2dBoneWorldTransform(skeleton, boneIndex);
 #elseif cpp
 	flight._cpp._fn.Skeleton2D.computeSkeleton2dBoneWorldTransform(skeleton, boneIndex);
-#elseif (js && flight_esm)
-	flight._js._fn.Skeleton2D.computeSkeleton2dBoneWorldTransform(skeleton, boneIndex);
 #else
 	#error "flight.Skeleton2D: no backend for this target."
 #end
@@ -270,8 +308,6 @@ extern inline function computeSkeleton2dWorldTransforms(skeleton:Skeleton2D):Voi
 	flight._hl._fn.Skeleton2D.computeSkeleton2dWorldTransforms(skeleton);
 #elseif cpp
 	flight._cpp._fn.Skeleton2D.computeSkeleton2dWorldTransforms(skeleton);
-#elseif (js && flight_esm)
-	flight._js._fn.Skeleton2D.computeSkeleton2dWorldTransforms(skeleton);
 #else
 	#error "flight.Skeleton2D: no backend for this target."
 #end
@@ -287,8 +323,6 @@ extern inline function disposeSkeleton2d(skeleton:Skeleton2D):Void {
 	flight._hl._fn.Skeleton2D.disposeSkeleton2d(skeleton);
 #elseif cpp
 	flight._cpp._fn.Skeleton2D.disposeSkeleton2d(skeleton);
-#elseif (js && flight_esm)
-	flight._js._fn.Skeleton2D.disposeSkeleton2d(skeleton);
 #else
 	#error "flight.Skeleton2D: no backend for this target."
 #end
@@ -304,8 +338,6 @@ extern inline function equalsSkeleton2d(a:Skeleton2D, b:Skeleton2D):Bool {
 	return flight._hl._fn.Skeleton2D.equalsSkeleton2d(a, b);
 #elseif cpp
 	return flight._cpp._fn.Skeleton2D.equalsSkeleton2d(a, b);
-#elseif (js && flight_esm)
-	return flight._js._fn.Skeleton2D.equalsSkeleton2d(a, b);
 #else
 	#error "flight.Skeleton2D: no backend for this target."
 #end
@@ -321,8 +353,6 @@ extern inline function getSkeleton2dBoneIndexByName(skeleton:Skeleton2D, name:St
 	return flight._hl._fn.Skeleton2D.getSkeleton2dBoneIndexByName(skeleton, cast name);
 #elseif cpp
 	return flight._cpp._fn.Skeleton2D.getSkeleton2dBoneIndexByName(skeleton, cast name);
-#elseif (js && flight_esm)
-	return flight._js._fn.Skeleton2D.getSkeleton2dBoneIndexByName(skeleton, name);
 #else
 	#error "flight.Skeleton2D: no backend for this target."
 #end
@@ -338,8 +368,6 @@ extern inline function getSkeleton2dBoneWorldMatrix(out:Matrix, skeleton:Skeleto
 	return flight._hl._fn.Skeleton2D.getSkeleton2dBoneWorldMatrix(out, skeleton, boneIndex);
 #elseif cpp
 	return flight._cpp._fn.Skeleton2D.getSkeleton2dBoneWorldMatrix(out, skeleton, boneIndex);
-#elseif (js && flight_esm)
-	return flight._js._fn.Skeleton2D.getSkeleton2dBoneWorldMatrix(out, skeleton, boneIndex);
 #else
 	#error "flight.Skeleton2D: no backend for this target."
 #end
@@ -355,8 +383,17 @@ extern inline function setSkeleton2dBindPose(skeleton:Skeleton2D):Void {
 	flight._hl._fn.Skeleton2D.setSkeleton2dBindPose(skeleton);
 #elseif cpp
 	flight._cpp._fn.Skeleton2D.setSkeleton2dBindPose(skeleton);
-#elseif (js && flight_esm)
-	flight._js._fn.Skeleton2D.setSkeleton2dBindPose(skeleton);
+#else
+	#error "flight.Skeleton2D: no backend for this target."
+#end
+}
+#end
+#if (hl || cpp)
+extern inline function skeleton2dMatrixStride():Int {
+#if hl
+	return flight._hl._fn.Skeleton2D.skeleton2dMatrixStride();
+#elseif cpp
+	return flight._cpp._fn.Skeleton2D.skeleton2dMatrixStride();
 #else
 	#error "flight.Skeleton2D: no backend for this target."
 #end
@@ -372,8 +409,6 @@ extern inline function validateSkeleton2d(skeleton:Skeleton2D):String {
 	return cast flight._hl._fn.Skeleton2D.validateSkeleton2d(skeleton);
 #elseif cpp
 	return cast flight._cpp._fn.Skeleton2D.validateSkeleton2d(skeleton);
-#elseif (js && flight_esm)
-	return cast flight._js._fn.Skeleton2D.validateSkeleton2d(skeleton);
 #else
 	#error "flight.Skeleton2D: no backend for this target."
 #end
@@ -389,8 +424,6 @@ extern inline function createSkeleton2dBoneAnimationTarget(boneIndex:Int, path:S
 	return flight._hl._fn.Skeleton2D.createSkeleton2dBoneAnimationTarget(boneIndex, cast path);
 #elseif cpp
 	return flight._cpp._fn.Skeleton2D.createSkeleton2dBoneAnimationTarget(boneIndex, cast path);
-#elseif (js && flight_esm)
-	return flight._js._fn.Skeleton2D.createSkeleton2dBoneAnimationTarget(boneIndex, path);
 #else
 	#error "flight.Skeleton2D: no backend for this target."
 #end
@@ -406,8 +439,6 @@ extern inline function createSkeleton2dSlotAnimationTarget():Skeleton2DSlotAnima
 	return flight._hl._fn.Skeleton2D.createSkeleton2dSlotAnimationTarget();
 #elseif cpp
 	return flight._cpp._fn.Skeleton2D.createSkeleton2dSlotAnimationTarget();
-#elseif (js && flight_esm)
-	return flight._js._fn.Skeleton2D.createSkeleton2dSlotAnimationTarget();
 #else
 	#error "flight.Skeleton2D: no backend for this target."
 #end
@@ -423,8 +454,6 @@ extern inline function findSkeleton2dStepKeyframe(times:Dynamic, timesLen:Int, t
 	return flight._hl._fn.Skeleton2D.findSkeleton2dStepKeyframe(times, timesLen, time);
 #elseif cpp
 	return flight._cpp._fn.Skeleton2D.findSkeleton2dStepKeyframe(times, timesLen, time);
-#elseif (js && flight_esm)
-	return flight._js._fn.Skeleton2D.findSkeleton2dStepKeyframe(times, timesLen, time);
 #else
 	#error "flight.Skeleton2D: no backend for this target."
 #end
@@ -440,8 +469,6 @@ extern inline function getSkeleton2dAnimationTargetBinder(registry:Skeleton2DAni
 	return flight._hl._fn.Skeleton2D.getSkeleton2dAnimationTargetBinder(registry, cast kind);
 #elseif cpp
 	return flight._cpp._fn.Skeleton2D.getSkeleton2dAnimationTargetBinder(registry, cast kind);
-#elseif (js && flight_esm)
-	return flight._js._fn.Skeleton2D.getSkeleton2dAnimationTargetBinder(registry, kind);
 #else
 	#error "flight.Skeleton2D: no backend for this target."
 #end
@@ -457,8 +484,6 @@ extern inline function getSkeleton2dAnimationTargetBinderKinds(out:Dynamic, regi
 	flight._hl._fn.Skeleton2D.getSkeleton2dAnimationTargetBinderKinds(out, registry);
 #elseif cpp
 	flight._cpp._fn.Skeleton2D.getSkeleton2dAnimationTargetBinderKinds(out, registry);
-#elseif (js && flight_esm)
-	flight._js._fn.Skeleton2D.getSkeleton2dAnimationTargetBinderKinds(out, registry);
 #else
 	#error "flight.Skeleton2D: no backend for this target."
 #end
@@ -474,8 +499,6 @@ extern inline function registerSkeleton2dAnimationTargetBinder(registry:Skeleton
 	flight._hl._fn.Skeleton2D.registerSkeleton2dAnimationTargetBinder(registry, cast kind, bind);
 #elseif cpp
 	flight._cpp._fn.Skeleton2D.registerSkeleton2dAnimationTargetBinder(registry, cast kind, bind);
-#elseif (js && flight_esm)
-	flight._js._fn.Skeleton2D.registerSkeleton2dAnimationTargetBinder(registry, kind, bind);
 #else
 	#error "flight.Skeleton2D: no backend for this target."
 #end
@@ -491,8 +514,6 @@ extern inline function unregisterSkeleton2dAnimationTargetBinder(registry:Skelet
 	flight._hl._fn.Skeleton2D.unregisterSkeleton2dAnimationTargetBinder(registry, cast kind);
 #elseif cpp
 	flight._cpp._fn.Skeleton2D.unregisterSkeleton2dAnimationTargetBinder(registry, cast kind);
-#elseif (js && flight_esm)
-	flight._js._fn.Skeleton2D.unregisterSkeleton2dAnimationTargetBinder(registry, kind);
 #else
 	#error "flight.Skeleton2D: no backend for this target."
 #end
@@ -508,8 +529,6 @@ extern inline function getSkeleton2dConstraintSolver(registry:Skeleton2DConstrai
 	return flight._hl._fn.Skeleton2D.getSkeleton2dConstraintSolver(registry, cast kind);
 #elseif cpp
 	return flight._cpp._fn.Skeleton2D.getSkeleton2dConstraintSolver(registry, cast kind);
-#elseif (js && flight_esm)
-	return flight._js._fn.Skeleton2D.getSkeleton2dConstraintSolver(registry, kind);
 #else
 	#error "flight.Skeleton2D: no backend for this target."
 #end
@@ -525,8 +544,6 @@ extern inline function registerSkeleton2dConstraintSolver(registry:Skeleton2DCon
 	flight._hl._fn.Skeleton2D.registerSkeleton2dConstraintSolver(registry, cast kind, solve);
 #elseif cpp
 	flight._cpp._fn.Skeleton2D.registerSkeleton2dConstraintSolver(registry, cast kind, solve);
-#elseif (js && flight_esm)
-	flight._js._fn.Skeleton2D.registerSkeleton2dConstraintSolver(registry, kind, solve);
 #else
 	#error "flight.Skeleton2D: no backend for this target."
 #end
@@ -542,8 +559,6 @@ extern inline function solveSkeleton2dConstraints(registry:Skeleton2DConstraintR
 	flight._hl._fn.Skeleton2D.solveSkeleton2dConstraints(registry, skeleton, constraints, constraintsLen);
 #elseif cpp
 	flight._cpp._fn.Skeleton2D.solveSkeleton2dConstraints(registry, skeleton, constraints, constraintsLen);
-#elseif (js && flight_esm)
-	flight._js._fn.Skeleton2D.solveSkeleton2dConstraints(registry, skeleton, constraints, constraintsLen);
 #else
 	#error "flight.Skeleton2D: no backend for this target."
 #end
@@ -559,8 +574,6 @@ extern inline function unregisterSkeleton2dConstraintSolver(registry:Skeleton2DC
 	flight._hl._fn.Skeleton2D.unregisterSkeleton2dConstraintSolver(registry, cast kind);
 #elseif cpp
 	flight._cpp._fn.Skeleton2D.unregisterSkeleton2dConstraintSolver(registry, cast kind);
-#elseif (js && flight_esm)
-	flight._js._fn.Skeleton2D.unregisterSkeleton2dConstraintSolver(registry, kind);
 #else
 	#error "flight.Skeleton2D: no backend for this target."
 #end
@@ -576,8 +589,6 @@ extern inline function registerSkeleton2dDrawOrderAnimationBinder(registry:Skele
 	flight._hl._fn.Skeleton2D.registerSkeleton2dDrawOrderAnimationBinder(registry);
 #elseif cpp
 	flight._cpp._fn.Skeleton2D.registerSkeleton2dDrawOrderAnimationBinder(registry);
-#elseif (js && flight_esm)
-	flight._js._fn.Skeleton2D.registerSkeleton2dDrawOrderAnimationBinder(registry);
 #else
 	#error "flight.Skeleton2D: no backend for this target."
 #end
@@ -593,8 +604,6 @@ extern inline function unregisterSkeleton2dDrawOrderAnimationBinder(registry:Ske
 	flight._hl._fn.Skeleton2D.unregisterSkeleton2dDrawOrderAnimationBinder(registry);
 #elseif cpp
 	flight._cpp._fn.Skeleton2D.unregisterSkeleton2dDrawOrderAnimationBinder(registry);
-#elseif (js && flight_esm)
-	flight._js._fn.Skeleton2D.unregisterSkeleton2dDrawOrderAnimationBinder(registry);
 #else
 	#error "flight.Skeleton2D: no backend for this target."
 #end
@@ -610,8 +619,6 @@ extern inline function registerSkeleton2dTransformConstraintSolver(registry:Skel
 	flight._hl._fn.Skeleton2D.registerSkeleton2dTransformConstraintSolver(registry);
 #elseif cpp
 	flight._cpp._fn.Skeleton2D.registerSkeleton2dTransformConstraintSolver(registry);
-#elseif (js && flight_esm)
-	flight._js._fn.Skeleton2D.registerSkeleton2dTransformConstraintSolver(registry);
 #else
 	#error "flight.Skeleton2D: no backend for this target."
 #end
@@ -627,8 +634,6 @@ extern inline function solveSkeleton2dTransformConstraintSkeleton2DikConstraint(
 	flight._hl._fn.Skeleton2D.solveSkeleton2dTransformConstraintSkeleton2DikConstraint(skeleton, constraint);
 #elseif cpp
 	flight._cpp._fn.Skeleton2D.solveSkeleton2dTransformConstraintSkeleton2DikConstraint(skeleton, constraint);
-#elseif (js && flight_esm)
-	flight._js._fn.Skeleton2D.solveSkeleton2dTransformConstraintSkeleton2DikConstraint(skeleton, constraint);
 #else
 	#error "flight.Skeleton2D: no backend for this target."
 #end
@@ -644,8 +649,6 @@ extern inline function solveSkeleton2dTransformConstraintSkeleton2DpathConstrain
 	flight._hl._fn.Skeleton2D.solveSkeleton2dTransformConstraintSkeleton2DpathConstraint(skeleton, constraint);
 #elseif cpp
 	flight._cpp._fn.Skeleton2D.solveSkeleton2dTransformConstraintSkeleton2DpathConstraint(skeleton, constraint);
-#elseif (js && flight_esm)
-	flight._js._fn.Skeleton2D.solveSkeleton2dTransformConstraintSkeleton2DpathConstraint(skeleton, constraint);
 #else
 	#error "flight.Skeleton2D: no backend for this target."
 #end
@@ -661,8 +664,6 @@ extern inline function solveSkeleton2dTransformConstraintSkeleton2DtransformCons
 	flight._hl._fn.Skeleton2D.solveSkeleton2dTransformConstraintSkeleton2DtransformConstraint(skeleton, constraint);
 #elseif cpp
 	flight._cpp._fn.Skeleton2D.solveSkeleton2dTransformConstraintSkeleton2DtransformConstraint(skeleton, constraint);
-#elseif (js && flight_esm)
-	flight._js._fn.Skeleton2D.solveSkeleton2dTransformConstraintSkeleton2DtransformConstraint(skeleton, constraint);
 #else
 	#error "flight.Skeleton2D: no backend for this target."
 #end
@@ -678,8 +679,6 @@ extern inline function freeSkeleton2DcoercedInterpolation(ptr:Skeleton2DCoercedI
 	flight._hl._fn.Skeleton2D.freeSkeleton2DcoercedInterpolation(ptr);
 #elseif cpp
 	flight._cpp._fn.Skeleton2D.freeSkeleton2DcoercedInterpolation(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Skeleton2D.freeSkeleton2DcoercedInterpolation(ptr);
 #else
 	#error "flight.Skeleton2D: no backend for this target."
 #end
@@ -695,8 +694,6 @@ extern inline function freeSkeleton2DdeformLengthExplanation(ptr:Skeleton2DDefor
 	flight._hl._fn.Skeleton2D.freeSkeleton2DdeformLengthExplanation(ptr);
 #elseif cpp
 	flight._cpp._fn.Skeleton2D.freeSkeleton2DdeformLengthExplanation(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Skeleton2D.freeSkeleton2DdeformLengthExplanation(ptr);
 #else
 	#error "flight.Skeleton2D: no backend for this target."
 #end
@@ -712,8 +709,6 @@ extern inline function freeSkeleton2DanimationTarget(ptr:Skeleton2DAnimationTarg
 	flight._hl._fn.Skeleton2D.freeSkeleton2DanimationTarget(ptr);
 #elseif cpp
 	flight._cpp._fn.Skeleton2D.freeSkeleton2DanimationTarget(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Skeleton2D.freeSkeleton2DanimationTarget(ptr);
 #else
 	#error "flight.Skeleton2D: no backend for this target."
 #end
@@ -729,8 +724,6 @@ extern inline function freeSkeleton2DslotAnimationTarget(ptr:Skeleton2DSlotAnima
 	flight._hl._fn.Skeleton2D.freeSkeleton2DslotAnimationTarget(ptr);
 #elseif cpp
 	flight._cpp._fn.Skeleton2D.freeSkeleton2DslotAnimationTarget(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Skeleton2D.freeSkeleton2DslotAnimationTarget(ptr);
 #else
 	#error "flight.Skeleton2D: no backend for this target."
 #end
@@ -746,8 +739,6 @@ extern inline function freeSkeleton2DanimationTargetBinder(ptr:Skeleton2DAnimati
 	flight._hl._fn.Skeleton2D.freeSkeleton2DanimationTargetBinder(ptr);
 #elseif cpp
 	flight._cpp._fn.Skeleton2D.freeSkeleton2DanimationTargetBinder(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Skeleton2D.freeSkeleton2DanimationTargetBinder(ptr);
 #else
 	#error "flight.Skeleton2D: no backend for this target."
 #end
@@ -763,8 +754,6 @@ extern inline function freeSkeleton2DconstraintSolver(ptr:Skeleton2DConstraintSo
 	flight._hl._fn.Skeleton2D.freeSkeleton2DconstraintSolver(ptr);
 #elseif cpp
 	flight._cpp._fn.Skeleton2D.freeSkeleton2DconstraintSolver(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Skeleton2D.freeSkeleton2DconstraintSolver(ptr);
 #else
 	#error "flight.Skeleton2D: no backend for this target."
 #end
@@ -780,8 +769,6 @@ extern inline function freeSkin2D(ptr:Skin2D):Void {
 	flight._hl._fn.Skeleton2D.freeSkin2D(ptr);
 #elseif cpp
 	flight._cpp._fn.Skeleton2D.freeSkin2D(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Skeleton2D.freeSkin2D(ptr);
 #else
 	#error "flight.Skeleton2D: no backend for this target."
 #end

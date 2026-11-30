@@ -1,0 +1,34 @@
+package flight._js;
+
+typedef TextureSourceCubeFaces = {
+	@:native("0") var _0:Null<flight._js.TextureSource>;
+	@:native("1") var _1:Null<flight._js.TextureSource>;
+	@:native("2") var _2:Null<flight._js.TextureSource>;
+	@:native("3") var _3:Null<flight._js.TextureSource>;
+	@:native("4") var _4:Null<flight._js.TextureSource>;
+	@:native("5") var _5:Null<flight._js.TextureSource>;
+	var at:(index:Float) -> Null<flight._js.TextureSource>;
+	var concat:Dynamic;
+	var entries:() -> Dynamic;
+	var every:Dynamic;
+	var filter:Dynamic;
+	var find:Dynamic;
+	var findIndex:(predicate:((value:Null<flight._js.TextureSource>, index:Float, obj:haxe.ds.ReadOnlyArray<Null<flight._js.TextureSource>>) -> Dynamic), ?thisArg:Dynamic) -> Float;
+	var flat:(?depth:Dynamic) -> Array<Dynamic>;
+	var flatMap:(callback_:((value:Null<flight._js.TextureSource>, index:Float, array:Array<Null<flight._js.TextureSource>>) -> Dynamic), ?thisArg:Dynamic) -> Array<Dynamic>;
+	var forEach:(callbackfn:((value:Null<flight._js.TextureSource>, index:Float, array:haxe.ds.ReadOnlyArray<Null<flight._js.TextureSource>>) -> Void), ?thisArg:Dynamic) -> Void;
+	var includes:(searchElement:Null<flight._js.TextureSource>, ?fromIndex:Float) -> Bool;
+	var indexOf:(searchElement:Null<flight._js.TextureSource>, ?fromIndex:Float) -> Float;
+	var join:(?separator:String) -> String;
+	var keys:() -> Dynamic;
+	var lastIndexOf:(searchElement:Null<flight._js.TextureSource>, ?fromIndex:Float) -> Float;
+	var length:Float;
+	var map:(callbackfn:((value:Null<flight._js.TextureSource>, index:Float, array:haxe.ds.ReadOnlyArray<Null<flight._js.TextureSource>>) -> Dynamic), ?thisArg:Dynamic) -> Array<Dynamic>;
+	var reduce:Dynamic;
+	var reduceRight:Dynamic;
+	var slice:(?start:Float, ?end:Float) -> Array<Null<flight._js.TextureSource>>;
+	var some:(predicate:((value:Null<flight._js.TextureSource>, index:Float, array:haxe.ds.ReadOnlyArray<Null<flight._js.TextureSource>>) -> Dynamic), ?thisArg:Dynamic) -> Bool;
+	var toLocaleString:Dynamic;
+	var toString:() -> String;
+	var values:() -> Dynamic;
+};

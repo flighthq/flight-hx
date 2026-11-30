@@ -1,4 +1,5 @@
 package flight._js;
 
-abstract HostAppSecondInstanceCapability(Dynamic) {
-}
+typedef HostAppSecondInstanceCapability = {
+	var subscribe:(listener:((argv:haxe.ds.ReadOnlyArray<String>) -> Void)) -> (() -> Void);
+};

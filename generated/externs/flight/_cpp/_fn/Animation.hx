@@ -99,6 +99,16 @@ extern class Animation {
 	public static function trimAnimationTrack(track:flight._cpp.AnimationTrack, startTime:Float, endTime:Float):flight._cpp.AnimationTrack;
 	@:native("flight_validate_animation_track")
 	public static function validateAnimationTrack(out:cpp.Star<cpp.Void>, track:flight._cpp.AnimationTrack):Bool;
+	@:native("flight_animation_interpolation_cubic")
+	public static function animationInterpolationCubic():Int;
+	@:native("flight_animation_interpolation_linear")
+	public static function animationInterpolationLinear():Int;
+	@:native("flight_animation_interpolation_step")
+	public static function animationInterpolationStep():Int;
+	@:native("flight_animation_loop_mode_ping_pong")
+	public static function animationLoopModePingPong():Int;
+	@:native("flight_animation_loop_mode_repeat")
+	public static function animationLoopModeRepeat():Int;
 	@:native("flight_free_animation_sample_accumulator")
 	public static function freeAnimationSampleAccumulator(ptr:flight._cpp.AnimationSampleAccumulator):Void;
 	@:native("flight_free_animation_blend_tree")
@@ -107,8 +117,6 @@ extern class Animation {
 	public static function freeAnimationBlendTreeInput(ptr:flight._cpp.AnimationBlendTreeInput):Void;
 	@:native("flight_free_animation_channel")
 	public static function freeAnimationChannel(ptr:flight._cpp.AnimationChannel):Void;
-	@:native("flight_free_animation_clip")
-	public static function freeAnimationClip(ptr:flight._cpp.AnimationClip):Void;
 	@:native("flight_free_animation_clip_event")
 	public static function freeAnimationClipEvent(ptr:flight._cpp.AnimationClipEvent):Void;
 	@:native("flight_free_animation_crossfade")

@@ -1,7 +1,12 @@
 package flight._js;
 
-abstract AccessibilityNode(Dynamic) {
-	public var id(get, set):String;
-	inline function get_id():String return untyped this.id;
-	inline function set_id(value:String):String return untyped this.id = value;
-}
+typedef AccessibilityNode = {
+	@:optional var bounds:flight._js.Rectangle;
+	@:optional var description:String;
+	var id:String;
+	@:optional var label:String;
+	@:optional var parentId:String;
+	var role:flight._js.AccessibilityRole;
+	@:optional var states:flight._js.AccessibilityState;
+	@:optional var value:String;
+};

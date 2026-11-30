@@ -10,8 +10,6 @@ extern inline function createBvhSpatialBackend3d(margin:Float):SpatialIndexBacke
 	return flight._hl._fn.Spatial.createBvhSpatialBackend3d(margin);
 #elseif cpp
 	return flight._cpp._fn.Spatial.createBvhSpatialBackend3d(margin);
-#elseif (js && flight_esm)
-	return flight._js._fn.Spatial.createBvhSpatialBackend3d(margin);
 #else
 	#error "flight.Spatial: no backend for this target."
 #end
@@ -27,8 +25,6 @@ extern inline function explainSpatialIndexing2d(index:SpatialIndex2D, id:Int):Sp
 	return flight._hl._fn.Spatial.explainSpatialIndexing2d(index, id);
 #elseif cpp
 	return flight._cpp._fn.Spatial.explainSpatialIndexing2d(index, id);
-#elseif (js && flight_esm)
-	return flight._js._fn.Spatial.explainSpatialIndexing2d(index, id);
 #else
 	#error "flight.Spatial: no backend for this target."
 #end
@@ -44,8 +40,6 @@ extern inline function explainSpatialIndexing3d(index:SpatialIndex3D, id:Int):Sp
 	return flight._hl._fn.Spatial.explainSpatialIndexing3d(index, id);
 #elseif cpp
 	return flight._cpp._fn.Spatial.explainSpatialIndexing3d(index, id);
-#elseif (js && flight_esm)
-	return flight._js._fn.Spatial.explainSpatialIndexing3d(index, id);
 #else
 	#error "flight.Spatial: no backend for this target."
 #end
@@ -61,8 +55,6 @@ extern inline function formatSpatialIndexingNotice(notice:SpatialIndexingNotice)
 	return cast flight._hl._fn.Spatial.formatSpatialIndexingNotice(notice);
 #elseif cpp
 	return cast flight._cpp._fn.Spatial.formatSpatialIndexingNotice(notice);
-#elseif (js && flight_esm)
-	return cast flight._js._fn.Spatial.formatSpatialIndexingNotice(notice);
 #else
 	#error "flight.Spatial: no backend for this target."
 #end
@@ -78,8 +70,6 @@ extern inline function freeSpatialIndexBackend3D(ptr:SpatialIndexBackend3D):Void
 	flight._hl._fn.Spatial.freeSpatialIndexBackend3D(ptr);
 #elseif cpp
 	flight._cpp._fn.Spatial.freeSpatialIndexBackend3D(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Spatial.freeSpatialIndexBackend3D(ptr);
 #else
 	#error "flight.Spatial: no backend for this target."
 #end
@@ -95,8 +85,6 @@ extern inline function freeSpatialIndexingExplanation(ptr:SpatialIndexingExplana
 	flight._hl._fn.Spatial.freeSpatialIndexingExplanation(ptr);
 #elseif cpp
 	flight._cpp._fn.Spatial.freeSpatialIndexingExplanation(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Spatial.freeSpatialIndexingExplanation(ptr);
 #else
 	#error "flight.Spatial: no backend for this target."
 #end

@@ -1,4 +1,5 @@
 package flight._js;
 
-abstract HostAppShowCapability(Dynamic) {
-}
+typedef HostAppShowCapability = {
+	var showApp:() -> Void;
+};

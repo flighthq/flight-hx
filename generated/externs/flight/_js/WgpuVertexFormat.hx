@@ -1,0 +1,45 @@
+package flight._js;
+
+enum abstract WgpuVertexFormat(String) to String {
+	var Uint16 = "uint16";
+	var Uint32 = "uint32";
+	var Float32x2 = "float32x2";
+	var Float32x3 = "float32x3";
+	var Float32x4 = "float32x4";
+	var Uint16x4 = "uint16x4";
+	var Uint8x4 = "uint8x4";
+	var Unorm8x4 = "unorm8x4";
+	var Float16 = "float16";
+	var Float16x2 = "float16x2";
+	var Float16x4 = "float16x4";
+	var Float32 = "float32";
+	var Sint16 = "sint16";
+	var Sint16x2 = "sint16x2";
+	var Sint16x4 = "sint16x4";
+	var Sint32 = "sint32";
+	var Sint32x2 = "sint32x2";
+	var Sint32x3 = "sint32x3";
+	var Sint32x4 = "sint32x4";
+	var Sint8 = "sint8";
+	var Sint8x2 = "sint8x2";
+	var Sint8x4 = "sint8x4";
+	var Snorm16 = "snorm16";
+	var Snorm16x2 = "snorm16x2";
+	var Snorm16x4 = "snorm16x4";
+	var Snorm8 = "snorm8";
+	var Snorm8x2 = "snorm8x2";
+	var Snorm8x4 = "snorm8x4";
+	var Uint16x2 = "uint16x2";
+	var Uint32x2 = "uint32x2";
+	var Uint32x3 = "uint32x3";
+	var Uint32x4 = "uint32x4";
+	var Uint8 = "uint8";
+	var Uint8x2 = "uint8x2";
+	var Unorm1010102 = "unorm10-10-10-2";
+	var Unorm16 = "unorm16";
+	var Unorm16x2 = "unorm16x2";
+	var Unorm16x4 = "unorm16x4";
+	var Unorm8 = "unorm8";
+	var Unorm8x2 = "unorm8x2";
+	var Unorm8x4Bgra = "unorm8x4-bgra";
+}

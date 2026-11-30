@@ -1,6 +1,20 @@
 package flight._cpp._fn;
 
 extern class Useragent {
+	@:native("flight_device_form_factor_car")
+	public static function deviceFormFactorCar():cpp.ConstCharStar;
+	@:native("flight_device_form_factor_desktop")
+	public static function deviceFormFactorDesktop():cpp.ConstCharStar;
+	@:native("flight_device_form_factor_phone")
+	public static function deviceFormFactorPhone():cpp.ConstCharStar;
+	@:native("flight_device_form_factor_tablet")
+	public static function deviceFormFactorTablet():cpp.ConstCharStar;
+	@:native("flight_device_form_factor_tv")
+	public static function deviceFormFactorTv():cpp.ConstCharStar;
+	@:native("flight_device_form_factor_unknown")
+	public static function deviceFormFactorUnknown():cpp.ConstCharStar;
+	@:native("flight_device_form_factor_watch")
+	public static function deviceFormFactorWatch():cpp.ConstCharStar;
 	@:native("flight_detect_endianness")
 	public static function detectEndianness():Int;
 	@:native("flight_parse_user_agent_arch")

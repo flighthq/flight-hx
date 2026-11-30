@@ -35,6 +35,8 @@ extern class QuadBatch {
 	public static function hitTestQuadBatchPointXy(source:flight._hl.FlightNode, x:Float, y:Float):Int;
 	@:hlNative("flight", "flight_iterate_quad_batch_instances")
 	public static function iterateQuadBatchInstances(source:flight._hl.FlightNode, visitorFn:hl.Bytes, visitorCtx:hl.Bytes):Void;
+	@:hlNative("flight", "flight_quad_batch_kind")
+	public static function quadBatchKind():hl.Bytes;
 	@:hlNative("flight", "flight_remove_quad_batch_instance")
 	public static function removeQuadBatchInstance(target:flight._hl.FlightNode, index:Int):Void;
 	@:hlNative("flight", "flight_reserve_quad_batch")

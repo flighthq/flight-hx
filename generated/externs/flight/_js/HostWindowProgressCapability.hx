@@ -1,4 +1,5 @@
 package flight._js;
 
-abstract HostWindowProgressCapability(Dynamic) {
-}
+typedef HostWindowProgressCapability = {
+	var setProgress:(win:flight._js.AppWindow, progress:Float) -> Void;
+};

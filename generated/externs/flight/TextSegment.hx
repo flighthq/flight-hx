@@ -32,8 +32,6 @@ extern inline function disableTextSegmentGuards():Void {
 	flight._hl._fn.TextSegment.disableTextSegmentGuards();
 #elseif cpp
 	flight._cpp._fn.TextSegment.disableTextSegmentGuards();
-#elseif (js && flight_esm)
-	flight._js._fn.TextSegment.disableTextSegmentGuards();
 #else
 	#error "flight.TextSegment: no backend for this target."
 #end
@@ -54,8 +52,6 @@ extern inline function segmentGraphemes(out:Dynamic, hostTextSegmenter:HostTextS
 	flight._hl._fn.TextSegment.segmentGraphemes(out, hostTextSegmenter, cast text, cast locale);
 #elseif cpp
 	flight._cpp._fn.TextSegment.segmentGraphemes(out, hostTextSegmenter, cast text, cast locale);
-#elseif (js && flight_esm)
-	flight._js._fn.TextSegment.segmentGraphemes(out, hostTextSegmenter, text, locale);
 #else
 	#error "flight.TextSegment: no backend for this target."
 #end
@@ -71,8 +67,6 @@ extern inline function segmentSentences(out:Dynamic, hostTextSegmenter:HostTextS
 	flight._hl._fn.TextSegment.segmentSentences(out, hostTextSegmenter, cast text, cast locale);
 #elseif cpp
 	flight._cpp._fn.TextSegment.segmentSentences(out, hostTextSegmenter, cast text, cast locale);
-#elseif (js && flight_esm)
-	flight._js._fn.TextSegment.segmentSentences(out, hostTextSegmenter, text, locale);
 #else
 	#error "flight.TextSegment: no backend for this target."
 #end
@@ -88,8 +82,6 @@ extern inline function segmentWords(out:Dynamic, hostTextSegmenter:HostTextSegme
 	flight._hl._fn.TextSegment.segmentWords(out, hostTextSegmenter, cast text, cast locale);
 #elseif cpp
 	flight._cpp._fn.TextSegment.segmentWords(out, hostTextSegmenter, cast text, cast locale);
-#elseif (js && flight_esm)
-	flight._js._fn.TextSegment.segmentWords(out, hostTextSegmenter, text, locale);
 #else
 	#error "flight.TextSegment: no backend for this target."
 #end
@@ -105,8 +97,6 @@ extern inline function getNextGraphemeBoundary(textSegmenter:HostTextSegmenterCa
 	return flight._hl._fn.TextSegment.getNextGraphemeBoundary(textSegmenter, cast text, index, cast locale);
 #elseif cpp
 	return flight._cpp._fn.TextSegment.getNextGraphemeBoundary(textSegmenter, cast text, index, cast locale);
-#elseif (js && flight_esm)
-	return flight._js._fn.TextSegment.getNextGraphemeBoundary(textSegmenter, text, index, locale);
 #else
 	#error "flight.TextSegment: no backend for this target."
 #end
@@ -122,8 +112,6 @@ extern inline function getNextSentenceBoundary(textSegmenter:HostTextSegmenterCa
 	return flight._hl._fn.TextSegment.getNextSentenceBoundary(textSegmenter, cast text, index, cast locale);
 #elseif cpp
 	return flight._cpp._fn.TextSegment.getNextSentenceBoundary(textSegmenter, cast text, index, cast locale);
-#elseif (js && flight_esm)
-	return flight._js._fn.TextSegment.getNextSentenceBoundary(textSegmenter, text, index, locale);
 #else
 	#error "flight.TextSegment: no backend for this target."
 #end
@@ -139,8 +127,6 @@ extern inline function getNextWordBoundary(textSegmenter:HostTextSegmenterCapabi
 	return flight._hl._fn.TextSegment.getNextWordBoundary(textSegmenter, cast text, index, cast locale);
 #elseif cpp
 	return flight._cpp._fn.TextSegment.getNextWordBoundary(textSegmenter, cast text, index, cast locale);
-#elseif (js && flight_esm)
-	return flight._js._fn.TextSegment.getNextWordBoundary(textSegmenter, text, index, locale);
 #else
 	#error "flight.TextSegment: no backend for this target."
 #end
@@ -156,8 +142,6 @@ extern inline function getPreviousGraphemeBoundary(textSegmenter:HostTextSegment
 	return flight._hl._fn.TextSegment.getPreviousGraphemeBoundary(textSegmenter, cast text, index, cast locale);
 #elseif cpp
 	return flight._cpp._fn.TextSegment.getPreviousGraphemeBoundary(textSegmenter, cast text, index, cast locale);
-#elseif (js && flight_esm)
-	return flight._js._fn.TextSegment.getPreviousGraphemeBoundary(textSegmenter, text, index, locale);
 #else
 	#error "flight.TextSegment: no backend for this target."
 #end
@@ -173,8 +157,6 @@ extern inline function getPreviousSentenceBoundary(textSegmenter:HostTextSegment
 	return flight._hl._fn.TextSegment.getPreviousSentenceBoundary(textSegmenter, cast text, index, cast locale);
 #elseif cpp
 	return flight._cpp._fn.TextSegment.getPreviousSentenceBoundary(textSegmenter, cast text, index, cast locale);
-#elseif (js && flight_esm)
-	return flight._js._fn.TextSegment.getPreviousSentenceBoundary(textSegmenter, text, index, locale);
 #else
 	#error "flight.TextSegment: no backend for this target."
 #end
@@ -190,8 +172,6 @@ extern inline function getPreviousWordBoundary(textSegmenter:HostTextSegmenterCa
 	return flight._hl._fn.TextSegment.getPreviousWordBoundary(textSegmenter, cast text, index, cast locale);
 #elseif cpp
 	return flight._cpp._fn.TextSegment.getPreviousWordBoundary(textSegmenter, cast text, index, cast locale);
-#elseif (js && flight_esm)
-	return flight._js._fn.TextSegment.getPreviousWordBoundary(textSegmenter, text, index, locale);
 #else
 	#error "flight.TextSegment: no backend for this target."
 #end
@@ -207,8 +187,6 @@ extern inline function getWordRangeAt(textSegmenter:HostTextSegmenterCapability,
 	return flight._hl._fn.TextSegment.getWordRangeAt(textSegmenter, cast text, index, cast locale);
 #elseif cpp
 	return flight._cpp._fn.TextSegment.getWordRangeAt(textSegmenter, cast text, index, cast locale);
-#elseif (js && flight_esm)
-	return flight._js._fn.TextSegment.getWordRangeAt(textSegmenter, text, index, locale);
 #else
 	#error "flight.TextSegment: no backend for this target."
 #end
@@ -224,8 +202,28 @@ extern inline function explainTextSegmenterBackend(textSegmenter:HostTextSegment
 	return flight._hl._fn.TextSegment.explainTextSegmenterBackend(textSegmenter);
 #elseif cpp
 	return flight._cpp._fn.TextSegment.explainTextSegmenterBackend(textSegmenter);
-#elseif (js && flight_esm)
-	return flight._js._fn.TextSegment.explainTextSegmenterBackend(textSegmenter);
+#else
+	#error "flight.TextSegment: no backend for this target."
+#end
+}
+#end
+#if (hl || cpp)
+extern inline function textSegmentGranularity(label:String):haxe.Int64 {
+#if hl
+	return flight._hl._fn.TextSegment.textSegmentGranularity(cast label);
+#elseif cpp
+	return flight._cpp._fn.TextSegment.textSegmentGranularity(cast label);
+#else
+	#error "flight.TextSegment: no backend for this target."
+#end
+}
+#end
+#if (hl || cpp)
+extern inline function textSegmenterKind(label:String):haxe.Int64 {
+#if hl
+	return flight._hl._fn.TextSegment.textSegmenterKind(cast label);
+#elseif cpp
+	return flight._cpp._fn.TextSegment.textSegmenterKind(cast label);
 #else
 	#error "flight.TextSegment: no backend for this target."
 #end
@@ -241,8 +239,6 @@ extern inline function freeTextSegmentRange(ptr:TextSegmentRange):Void {
 	flight._hl._fn.TextSegment.freeTextSegmentRange(ptr);
 #elseif cpp
 	flight._cpp._fn.TextSegment.freeTextSegmentRange(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.TextSegment.freeTextSegmentRange(ptr);
 #else
 	#error "flight.TextSegment: no backend for this target."
 #end
@@ -258,8 +254,6 @@ extern inline function freeTextSegmenterExplanation(ptr:TextSegmenterExplanation
 	flight._hl._fn.TextSegment.freeTextSegmenterExplanation(ptr);
 #elseif cpp
 	flight._cpp._fn.TextSegment.freeTextSegmenterExplanation(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.TextSegment.freeTextSegmenterExplanation(ptr);
 #else
 	#error "flight.TextSegment: no backend for this target."
 #end

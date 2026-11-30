@@ -1,4 +1,5 @@
 package flight._js;
 
-abstract HostAppActivateCapability(Dynamic) {
-}
+typedef HostAppActivateCapability = {
+	var subscribe:(listener:(() -> Void)) -> (() -> Void);
+};

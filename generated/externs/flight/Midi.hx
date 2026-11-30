@@ -10,8 +10,6 @@ extern inline function getMidiPortConnection(port:MidiPort):MidiPortConnectionOu
 	return flight._hl._fn.Midi.getMidiPortConnection(port);
 #elseif cpp
 	return flight._cpp._fn.Midi.getMidiPortConnection(port);
-#elseif (js && flight_esm)
-	return flight._js._fn.Midi.getMidiPortConnection(port);
 #else
 	#error "flight.Midi: no backend for this target."
 #end
@@ -27,8 +25,6 @@ extern inline function getMidiPortState(port:MidiPort):MidiPortStateOutcome {
 	return flight._hl._fn.Midi.getMidiPortState(port);
 #elseif cpp
 	return flight._cpp._fn.Midi.getMidiPortState(port);
-#elseif (js && flight_esm)
-	return flight._js._fn.Midi.getMidiPortState(port);
 #else
 	#error "flight.Midi: no backend for this target."
 #end
@@ -44,8 +40,6 @@ extern inline function sendMidiMessage(port:Dynamic, data:Dynamic, dataLen:Int, 
 	return flight._hl._fn.Midi.sendMidiMessage(port, data, dataLen, timestamp);
 #elseif cpp
 	return flight._cpp._fn.Midi.sendMidiMessage(port, data, dataLen, timestamp);
-#elseif (js && flight_esm)
-	return flight._js._fn.Midi.sendMidiMessage(port, data, dataLen, timestamp);
 #else
 	#error "flight.Midi: no backend for this target."
 #end
@@ -61,8 +55,6 @@ extern inline function createMidiAccessStateSubscription():Dynamic {
 	return flight._hl._fn.Midi.createMidiAccessStateSubscription();
 #elseif cpp
 	return flight._cpp._fn.Midi.createMidiAccessStateSubscription();
-#elseif (js && flight_esm)
-	return flight._js._fn.Midi.createMidiAccessStateSubscription();
 #else
 	#error "flight.Midi: no backend for this target."
 #end
@@ -78,8 +70,6 @@ extern inline function createMidiInputMessageSubscription():Dynamic {
 	return flight._hl._fn.Midi.createMidiInputMessageSubscription();
 #elseif cpp
 	return flight._cpp._fn.Midi.createMidiInputMessageSubscription();
-#elseif (js && flight_esm)
-	return flight._js._fn.Midi.createMidiInputMessageSubscription();
 #else
 	#error "flight.Midi: no backend for this target."
 #end
@@ -95,8 +85,6 @@ extern inline function createMidiPortStateSubscription():Dynamic {
 	return flight._hl._fn.Midi.createMidiPortStateSubscription();
 #elseif cpp
 	return flight._cpp._fn.Midi.createMidiPortStateSubscription();
-#elseif (js && flight_esm)
-	return flight._js._fn.Midi.createMidiPortStateSubscription();
 #else
 	#error "flight.Midi: no backend for this target."
 #end
@@ -112,8 +100,6 @@ extern inline function freeMidiPortConnectionOutcome(ptr:MidiPortConnectionOutco
 	flight._hl._fn.Midi.freeMidiPortConnectionOutcome(ptr);
 #elseif cpp
 	flight._cpp._fn.Midi.freeMidiPortConnectionOutcome(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Midi.freeMidiPortConnectionOutcome(ptr);
 #else
 	#error "flight.Midi: no backend for this target."
 #end
@@ -129,8 +115,6 @@ extern inline function freeMidiPortStateOutcome(ptr:MidiPortStateOutcome):Void {
 	flight._hl._fn.Midi.freeMidiPortStateOutcome(ptr);
 #elseif cpp
 	flight._cpp._fn.Midi.freeMidiPortStateOutcome(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Midi.freeMidiPortStateOutcome(ptr);
 #else
 	#error "flight.Midi: no backend for this target."
 #end
@@ -146,8 +130,6 @@ extern inline function freeMidiMessageSendOutcome(ptr:MidiMessageSendOutcome):Vo
 	flight._hl._fn.Midi.freeMidiMessageSendOutcome(ptr);
 #elseif cpp
 	flight._cpp._fn.Midi.freeMidiMessageSendOutcome(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Midi.freeMidiMessageSendOutcome(ptr);
 #else
 	#error "flight.Midi: no backend for this target."
 #end
@@ -163,8 +145,6 @@ extern inline function freeMidiAccessStateSubscriptionRef(ptr:MidiAccessStateSub
 	flight._hl._fn.Midi.freeMidiAccessStateSubscriptionRef(ptr);
 #elseif cpp
 	flight._cpp._fn.Midi.freeMidiAccessStateSubscriptionRef(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Midi.freeMidiAccessStateSubscriptionRef(ptr);
 #else
 	#error "flight.Midi: no backend for this target."
 #end
@@ -180,8 +160,6 @@ extern inline function freeMidiInputMessageSubscriptionRef(ptr:MidiInputMessageS
 	flight._hl._fn.Midi.freeMidiInputMessageSubscriptionRef(ptr);
 #elseif cpp
 	flight._cpp._fn.Midi.freeMidiInputMessageSubscriptionRef(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Midi.freeMidiInputMessageSubscriptionRef(ptr);
 #else
 	#error "flight.Midi: no backend for this target."
 #end
@@ -197,8 +175,6 @@ extern inline function freeMidiPortStateSubscriptionRef(ptr:MidiPortStateSubscri
 	flight._hl._fn.Midi.freeMidiPortStateSubscriptionRef(ptr);
 #elseif cpp
 	flight._cpp._fn.Midi.freeMidiPortStateSubscriptionRef(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Midi.freeMidiPortStateSubscriptionRef(ptr);
 #else
 	#error "flight.Midi: no backend for this target."
 #end

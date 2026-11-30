@@ -32,8 +32,6 @@ extern inline function createDisplayObject():flight.FlightNode {
 	return flight._hl._fn.Scene2D.createDisplayObject();
 #elseif cpp
 	return flight._cpp._fn.Scene2D.createDisplayObject();
-#elseif (js && flight_esm)
-	return flight._js._fn.Scene2D.createDisplayObject();
 #else
 	#error "flight.Scene2D: no backend for this target."
 #end
@@ -49,8 +47,6 @@ extern inline function isNode2d(node:flight.FlightNode):Bool {
 	return flight._hl._fn.Scene2D.isNode2d(node);
 #elseif cpp
 	return flight._cpp._fn.Scene2D.isNode2d(node);
-#elseif (js && flight_esm)
-	return flight._js._fn.Scene2D.isNode2d(node);
 #else
 	#error "flight.Scene2D: no backend for this target."
 #end
@@ -66,8 +62,6 @@ extern inline function setNode2dClip(source:flight.FlightNode, value:Dynamic):Bo
 	return flight._hl._fn.Scene2D.setNode2dClip(source, value);
 #elseif cpp
 	return flight._cpp._fn.Scene2D.setNode2dClip(source, value);
-#elseif (js && flight_esm)
-	return flight._js._fn.Scene2D.setNode2dClip(source, value);
 #else
 	#error "flight.Scene2D: no backend for this target."
 #end
@@ -83,8 +77,6 @@ extern inline function applyAnimationClipToNode2d(clip:AnimationClip, time:Float
 	flight._hl._fn.Scene2D.applyAnimationClipToNode2d(clip, time);
 #elseif cpp
 	flight._cpp._fn.Scene2D.applyAnimationClipToNode2d(clip, time);
-#elseif (js && flight_esm)
-	flight._js._fn.Scene2D.applyAnimationClipToNode2d(clip, time);
 #else
 	#error "flight.Scene2D: no backend for this target."
 #end
@@ -100,8 +92,6 @@ extern inline function createHtmlView():flight.FlightNode {
 	return flight._hl._fn.Scene2D.createHtmlView();
 #elseif cpp
 	return flight._cpp._fn.Scene2D.createHtmlView();
-#elseif (js && flight_esm)
-	return flight._js._fn.Scene2D.createHtmlView();
 #else
 	#error "flight.Scene2D: no backend for this target."
 #end
@@ -117,8 +107,6 @@ extern inline function computeHtmlViewLocalBoundsRectangle(out:Rectangle, source
 	flight._hl._fn.Scene2D.computeHtmlViewLocalBoundsRectangle(out, source);
 #elseif cpp
 	flight._cpp._fn.Scene2D.computeHtmlViewLocalBoundsRectangle(out, source);
-#elseif (js && flight_esm)
-	flight._js._fn.Scene2D.computeHtmlViewLocalBoundsRectangle(out, source);
 #else
 	#error "flight.Scene2D: no backend for this target."
 #end
@@ -134,8 +122,6 @@ extern inline function setHtmlViewSize(source:flight.FlightNode, width:Float, he
 	flight._hl._fn.Scene2D.setHtmlViewSize(source, width, height);
 #elseif cpp
 	flight._cpp._fn.Scene2D.setHtmlViewSize(source, width, height);
-#elseif (js && flight_esm)
-	flight._js._fn.Scene2D.setHtmlViewSize(source, width, height);
 #else
 	#error "flight.Scene2D: no backend for this target."
 #end
@@ -151,8 +137,6 @@ extern inline function createScale9Sprite(scale9Grid:Rectangle):flight.FlightNod
 	return flight._hl._fn.Scene2D.createScale9Sprite(scale9Grid);
 #elseif cpp
 	return flight._cpp._fn.Scene2D.createScale9Sprite(scale9Grid);
-#elseif (js && flight_esm)
-	return flight._js._fn.Scene2D.createScale9Sprite(scale9Grid);
 #else
 	#error "flight.Scene2D: no backend for this target."
 #end
@@ -168,8 +152,6 @@ extern inline function createScene2d():Dynamic {
 	return flight._hl._fn.Scene2D.createScene2d();
 #elseif cpp
 	return flight._cpp._fn.Scene2D.createScene2d();
-#elseif (js && flight_esm)
-	return flight._js._fn.Scene2D.createScene2d();
 #else
 	#error "flight.Scene2D: no backend for this target."
 #end
@@ -185,8 +167,6 @@ extern inline function enableScene2dSignals(source:Scene2D):Dynamic {
 	return flight._hl._fn.Scene2D.enableScene2dSignals(source);
 #elseif cpp
 	return flight._cpp._fn.Scene2D.enableScene2dSignals(source);
-#elseif (js && flight_esm)
-	return flight._js._fn.Scene2D.enableScene2dSignals(source);
 #else
 	#error "flight.Scene2D: no backend for this target."
 #end
@@ -202,8 +182,6 @@ extern inline function getScene2dRoot(source:flight.FlightNode):Dynamic {
 	return flight._hl._fn.Scene2D.getScene2dRoot(source);
 #elseif cpp
 	return flight._cpp._fn.Scene2D.getScene2dRoot(source);
-#elseif (js && flight_esm)
-	return flight._js._fn.Scene2D.getScene2dRoot(source);
 #else
 	#error "flight.Scene2D: no backend for this target."
 #end
@@ -219,8 +197,6 @@ extern inline function getScene2dSignals(source:Scene2D):Dynamic {
 	return flight._hl._fn.Scene2D.getScene2dSignals(source);
 #elseif cpp
 	return flight._cpp._fn.Scene2D.getScene2dSignals(source);
-#elseif (js && flight_esm)
-	return flight._js._fn.Scene2D.getScene2dSignals(source);
 #else
 	#error "flight.Scene2D: no backend for this target."
 #end
@@ -236,8 +212,6 @@ extern inline function setScene2dSize(source:Dynamic, width:Float, height:Float)
 	flight._hl._fn.Scene2D.setScene2dSize(source, width, height);
 #elseif cpp
 	flight._cpp._fn.Scene2D.setScene2dSize(source, width, height);
-#elseif (js && flight_esm)
-	flight._js._fn.Scene2D.setScene2dSize(source, width, height);
 #else
 	#error "flight.Scene2D: no backend for this target."
 #end
@@ -253,8 +227,6 @@ extern inline function createScene2dKindUsage():Scene2DKindUsage {
 	return flight._hl._fn.Scene2D.createScene2dKindUsage();
 #elseif cpp
 	return flight._cpp._fn.Scene2D.createScene2dKindUsage();
-#elseif (js && flight_esm)
-	return flight._js._fn.Scene2D.createScene2dKindUsage();
 #else
 	#error "flight.Scene2D: no backend for this target."
 #end
@@ -270,8 +242,6 @@ extern inline function getScene2dKindUsage(out:Scene2DKindUsage, scene:Scene2D):
 	flight._hl._fn.Scene2D.getScene2dKindUsage(out, scene);
 #elseif cpp
 	flight._cpp._fn.Scene2D.getScene2dKindUsage(out, scene);
-#elseif (js && flight_esm)
-	flight._js._fn.Scene2D.getScene2dKindUsage(out, scene);
 #else
 	#error "flight.Scene2D: no backend for this target."
 #end
@@ -287,8 +257,6 @@ extern inline function createSprite():flight.FlightNode {
 	return flight._hl._fn.Scene2D.createSprite();
 #elseif cpp
 	return flight._cpp._fn.Scene2D.createSprite();
-#elseif (js && flight_esm)
-	return flight._js._fn.Scene2D.createSprite();
 #else
 	#error "flight.Scene2D: no backend for this target."
 #end
@@ -304,8 +272,6 @@ extern inline function cloneSprite(source:flight.FlightNode):flight.FlightNode {
 	return flight._hl._fn.Scene2D.cloneSprite(source);
 #elseif cpp
 	return flight._cpp._fn.Scene2D.cloneSprite(source);
-#elseif (js && flight_esm)
-	return flight._js._fn.Scene2D.cloneSprite(source);
 #else
 	#error "flight.Scene2D: no backend for this target."
 #end
@@ -321,8 +287,6 @@ extern inline function computeSpriteLocalBoundsRectangle(out:Rectangle, source:f
 	flight._hl._fn.Scene2D.computeSpriteLocalBoundsRectangle(out, source);
 #elseif cpp
 	flight._cpp._fn.Scene2D.computeSpriteLocalBoundsRectangle(out, source);
-#elseif (js && flight_esm)
-	flight._js._fn.Scene2D.computeSpriteLocalBoundsRectangle(out, source);
 #else
 	#error "flight.Scene2D: no backend for this target."
 #end
@@ -338,8 +302,6 @@ extern inline function freeScene2DsignalsRef(ptr:Scene2DSignals):Void {
 	flight._hl._fn.Scene2D.freeScene2DsignalsRef(ptr);
 #elseif cpp
 	flight._cpp._fn.Scene2D.freeScene2DsignalsRef(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Scene2D.freeScene2DsignalsRef(ptr);
 #else
 	#error "flight.Scene2D: no backend for this target."
 #end
@@ -355,8 +317,6 @@ extern inline function freeScene2DkindUsage(ptr:Scene2DKindUsage):Void {
 	flight._hl._fn.Scene2D.freeScene2DkindUsage(ptr);
 #elseif cpp
 	flight._cpp._fn.Scene2D.freeScene2DkindUsage(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Scene2D.freeScene2DkindUsage(ptr);
 #else
 	#error "flight.Scene2D: no backend for this target."
 #end
@@ -372,8 +332,6 @@ extern inline function freeScene2DslotReferenceRef(ptr:Scene2DSlotReference):Voi
 	flight._hl._fn.Scene2D.freeScene2DslotReferenceRef(ptr);
 #elseif cpp
 	flight._cpp._fn.Scene2D.freeScene2DslotReferenceRef(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Scene2D.freeScene2DslotReferenceRef(ptr);
 #else
 	#error "flight.Scene2D: no backend for this target."
 #end

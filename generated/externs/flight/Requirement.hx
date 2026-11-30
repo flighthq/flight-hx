@@ -32,8 +32,6 @@ extern inline function collectScene2dRequirements(runFn:Dynamic, runCtx:Dynamic)
 	return flight._hl._fn.Requirement.collectScene2dRequirements(runFn, runCtx);
 #elseif cpp
 	return flight._cpp._fn.Requirement.collectScene2dRequirements(runFn, runCtx);
-#elseif (js && flight_esm)
-	return flight._js._fn.Requirement.collectScene2dRequirements(runFn, runCtx);
 #else
 	#error "flight.Requirement: no backend for this target."
 #end
@@ -42,18 +40,6 @@ extern inline function collectScene2dRequirements(runFn:Dynamic, runCtx:Dynamic)
 #if (js && flight_esm)
 extern inline function createRequirementSet(covers:Dynamic, requirements:Dynamic):RequirementSet {
 	return flight._js._fn.Requirement.createRequirementSet(covers, requirements);
-}
-#else
-extern inline function createRequirementSet(covers:Dynamic, coversLen:Int, requirements:Dynamic, requirementsLen:Int):RequirementSet {
-#if hl
-	return flight._hl._fn.Requirement.createRequirementSet(covers, coversLen, requirements, requirementsLen);
-#elseif cpp
-	return flight._cpp._fn.Requirement.createRequirementSet(covers, coversLen, requirements, requirementsLen);
-#elseif (js && flight_esm)
-	return flight._js._fn.Requirement.createRequirementSet(covers, coversLen, requirements, requirementsLen);
-#else
-	#error "flight.Requirement: no backend for this target."
-#end
 }
 #end
 #if (js && flight_esm)
@@ -66,8 +52,6 @@ extern inline function diffRequirementSets(requirements:RequirementSet, baseline
 	return flight._hl._fn.Requirement.diffRequirementSets(requirements, baseline);
 #elseif cpp
 	return flight._cpp._fn.Requirement.diffRequirementSets(requirements, baseline);
-#elseif (js && flight_esm)
-	return flight._js._fn.Requirement.diffRequirementSets(requirements, baseline);
 #else
 	#error "flight.Requirement: no backend for this target."
 #end
@@ -83,8 +67,6 @@ extern inline function mergeRequirementSets(requirementSets:Dynamic, requirement
 	return flight._hl._fn.Requirement.mergeRequirementSets(requirementSets, requirementSetsLen);
 #elseif cpp
 	return flight._cpp._fn.Requirement.mergeRequirementSets(requirementSets, requirementSetsLen);
-#elseif (js && flight_esm)
-	return flight._js._fn.Requirement.mergeRequirementSets(requirementSets, requirementSetsLen);
 #else
 	#error "flight.Requirement: no backend for this target."
 #end
@@ -100,8 +82,6 @@ extern inline function freeRequirementSet(ptr:RequirementSet):Void {
 	flight._hl._fn.Requirement.freeRequirementSet(ptr);
 #elseif cpp
 	flight._cpp._fn.Requirement.freeRequirementSet(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Requirement.freeRequirementSet(ptr);
 #else
 	#error "flight.Requirement: no backend for this target."
 #end

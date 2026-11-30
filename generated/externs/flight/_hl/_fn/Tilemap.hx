@@ -35,4 +35,6 @@ extern class Tilemap {
 	public static function setTilemapTileTint(tilemap:flight._hl.FlightNode, column:Int, row:Int, rgba:Int):Void;
 	@:hlNative("flight", "flight_set_tilemap_tiles")
 	public static function setTilemapTiles(tilemap:flight._hl.FlightNode, ids:hl.Bytes, idsLen:Int, offsetColumn:Int, offsetRow:Int, width:Int, height:Int):Void;
+	@:hlNative("flight", "flight_tilemap_kind")
+	public static function tilemapKind():hl.Bytes;
 }

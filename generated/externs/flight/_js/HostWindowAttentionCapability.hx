@@ -1,4 +1,6 @@
 package flight._js;
 
-abstract HostWindowAttentionCapability(Dynamic) {
-}
+typedef HostWindowAttentionCapability = {
+	@:optional var flashWindowFrame:(win:flight._js.AppWindow) -> Void;
+	var requestAttention:(win:flight._js.AppWindow, attention:Bool) -> Void;
+};

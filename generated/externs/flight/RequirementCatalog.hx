@@ -32,8 +32,6 @@ extern inline function createRequirementCatalog(entries:Dynamic, entriesLen:Int,
 	return flight._hl._fn.RequirementCatalog.createRequirementCatalog(entries, entriesLen, translations, translationsLen, dispositions, dispositionsLen);
 #elseif cpp
 	return flight._cpp._fn.RequirementCatalog.createRequirementCatalog(entries, entriesLen, translations, translationsLen, dispositions, dispositionsLen);
-#elseif (js && flight_esm)
-	return flight._js._fn.RequirementCatalog.createRequirementCatalog(entries, entriesLen, translations, translationsLen, dispositions, dispositionsLen);
 #else
 	#error "flight.RequirementCatalog: no backend for this target."
 #end
@@ -54,8 +52,6 @@ extern inline function getRequirementCatalogEntries(out:Dynamic, catalog:Require
 	flight._hl._fn.RequirementCatalog.getRequirementCatalogEntries(out, catalog);
 #elseif cpp
 	flight._cpp._fn.RequirementCatalog.getRequirementCatalogEntries(out, catalog);
-#elseif (js && flight_esm)
-	flight._js._fn.RequirementCatalog.getRequirementCatalogEntries(out, catalog);
 #else
 	#error "flight.RequirementCatalog: no backend for this target."
 #end
@@ -71,8 +67,6 @@ extern inline function registerRequirementCatalogEntry(catalog:RequirementCatalo
 	flight._hl._fn.RequirementCatalog.registerRequirementCatalogEntry(catalog, entry);
 #elseif cpp
 	flight._cpp._fn.RequirementCatalog.registerRequirementCatalogEntry(catalog, entry);
-#elseif (js && flight_esm)
-	flight._js._fn.RequirementCatalog.registerRequirementCatalogEntry(catalog, entry);
 #else
 	#error "flight.RequirementCatalog: no backend for this target."
 #end
@@ -88,8 +82,6 @@ extern inline function unregisterRequirementCatalogEntry(catalog:RequirementCata
 	return flight._hl._fn.RequirementCatalog.unregisterRequirementCatalogEntry(catalog, entry);
 #elseif cpp
 	return flight._cpp._fn.RequirementCatalog.unregisterRequirementCatalogEntry(catalog, entry);
-#elseif (js && flight_esm)
-	return flight._js._fn.RequirementCatalog.unregisterRequirementCatalogEntry(catalog, entry);
 #else
 	#error "flight.RequirementCatalog: no backend for this target."
 #end
@@ -105,8 +97,6 @@ extern inline function freeRequirementCatalog(ptr:RequirementCatalog):Void {
 	flight._hl._fn.RequirementCatalog.freeRequirementCatalog(ptr);
 #elseif cpp
 	flight._cpp._fn.RequirementCatalog.freeRequirementCatalog(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.RequirementCatalog.freeRequirementCatalog(ptr);
 #else
 	#error "flight.RequirementCatalog: no backend for this target."
 #end

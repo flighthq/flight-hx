@@ -21,6 +21,8 @@ extern class PathBoolean {
 	public static function getPathBooleanFillRuleString(value:Int):cpp.ConstCharStar;
 	@:native("flight_get_path_boolean_operation_string")
 	public static function getPathBooleanOperationString(value:Int):cpp.ConstCharStar;
+	@:native("flight_martinez_path_boolean_kernel")
+	public static function martinezPathBooleanKernel():flight._cpp.PathBooleanKernel;
 	@:native("flight_parse_path_boolean_fill_rule")
 	public static function parsePathBooleanFillRule(value:cpp.ConstCharStar):Int;
 	@:native("flight_parse_path_boolean_operation")
@@ -45,8 +47,6 @@ extern class PathBoolean {
 	public static function parsePathOffsetJoin(value:cpp.ConstCharStar):Int;
 	@:native("flight_simplify_path")
 	public static function simplifyPath(out:flight._cpp.Path, pathBooleanKernel:flight._cpp.PathBooleanKernel, path:flight._cpp.Path, options:flight._cpp.PathBooleanOptions):Void;
-	@:native("flight_union_all_paths")
-	public static function unionAllPaths(out:flight._cpp.Path, pathBooleanKernel:flight._cpp.PathBooleanKernel, paths:cpp.Star<cpp.Void>, pathsLen:Int, options:flight._cpp.PathBooleanOptions):Void;
 	@:native("flight_free_path_boolean_explanation")
 	public static function freePathBooleanExplanation(ptr:flight._cpp.PathBooleanExplanation):Void;
 	@:native("flight_free_path_boolean_kernel")

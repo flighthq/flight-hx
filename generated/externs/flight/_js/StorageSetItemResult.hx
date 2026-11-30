@@ -1,4 +1,3 @@
 package flight._js;
 
-abstract StorageSetItemResult(Dynamic) {
-}
+typedef StorageSetItemResult = haxe.extern.EitherType<{ final reason:String; }, { final reason:flight._js.StorageSetItemFailureReason; }>;

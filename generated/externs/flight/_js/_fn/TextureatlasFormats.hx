@@ -37,5 +37,7 @@ extern class TextureatlasFormats {
 	@:native("parseTexturePackerAtlasJson")
 	public static function parseTexturePackerAtlasJson(atlas:flight._js.TextureAtlas, json:String, options:Null<flight._js.TexturePackerAtlasParseOptions>):Void;
 	/** Native allocation release is unnecessary on JavaScript. */
+	public static inline function freeTextureAtlasFormatRegistry(ptr:flight._js.TextureAtlasFormatRegistry):Void {}
+	/** Native allocation release is unnecessary on JavaScript. */
 	public static inline function freeTextureAtlasFormatKind(ptr:flight._js.TextureAtlasFormatKind):Void {}
 }

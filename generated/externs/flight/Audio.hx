@@ -10,8 +10,6 @@ extern inline function createAudioBuffer(length:Int, numberOfChannels:Int, sampl
 	return flight._hl._fn.Audio.createAudioBuffer(length, numberOfChannels, sampleRate);
 #elseif cpp
 	return flight._cpp._fn.Audio.createAudioBuffer(length, numberOfChannels, sampleRate);
-#elseif (js && flight_esm)
-	return flight._js._fn.Audio.createAudioBuffer(length, numberOfChannels, sampleRate);
 #else
 	#error "flight.Audio: no backend for this target."
 #end
@@ -27,8 +25,6 @@ extern inline function copyToAudioBufferChannel(buffer:Dynamic, source:Dynamic, 
 	flight._hl._fn.Audio.copyToAudioBufferChannel(buffer, source, sourceLen, channel);
 #elseif cpp
 	flight._cpp._fn.Audio.copyToAudioBufferChannel(buffer, source, sourceLen, channel);
-#elseif (js && flight_esm)
-	flight._js._fn.Audio.copyToAudioBufferChannel(buffer, source, sourceLen, channel);
 #else
 	#error "flight.Audio: no backend for this target."
 #end
@@ -44,8 +40,6 @@ extern inline function hasAudioDecodeSlot(audioDecode:HostAudioDecodeCapabilitie
 	return flight._hl._fn.Audio.hasAudioDecodeSlot(audioDecode, cast mimeType);
 #elseif cpp
 	return flight._cpp._fn.Audio.hasAudioDecodeSlot(audioDecode, cast mimeType);
-#elseif (js && flight_esm)
-	return flight._js._fn.Audio.hasAudioDecodeSlot(audioDecode, mimeType);
 #else
 	#error "flight.Audio: no backend for this target."
 #end
@@ -61,8 +55,6 @@ extern inline function canPlayAudioType(hostAudioCodec:HostAudioCodecCapability,
 	return flight._hl._fn.Audio.canPlayAudioType(hostAudioCodec, cast mimeType);
 #elseif cpp
 	return flight._cpp._fn.Audio.canPlayAudioType(hostAudioCodec, cast mimeType);
-#elseif (js && flight_esm)
-	return flight._js._fn.Audio.canPlayAudioType(hostAudioCodec, mimeType);
 #else
 	#error "flight.Audio: no backend for this target."
 #end
@@ -78,8 +70,6 @@ extern inline function getAudioMimeTypeEssence(mimeType:String):String {
 	return cast flight._hl._fn.Audio.getAudioMimeTypeEssence(cast mimeType);
 #elseif cpp
 	return cast flight._cpp._fn.Audio.getAudioMimeTypeEssence(cast mimeType);
-#elseif (js && flight_esm)
-	return cast flight._js._fn.Audio.getAudioMimeTypeEssence(mimeType);
 #else
 	#error "flight.Audio: no backend for this target."
 #end
@@ -95,8 +85,6 @@ extern inline function getAudioMimeTypeParameter(mimeType:String, name:String):S
 	return cast flight._hl._fn.Audio.getAudioMimeTypeParameter(cast mimeType, cast name);
 #elseif cpp
 	return cast flight._cpp._fn.Audio.getAudioMimeTypeParameter(cast mimeType, cast name);
-#elseif (js && flight_esm)
-	return cast flight._js._fn.Audio.getAudioMimeTypeParameter(mimeType, name);
 #else
 	#error "flight.Audio: no backend for this target."
 #end
@@ -112,8 +100,6 @@ extern inline function inferAudioMimeType(url:String):String {
 	return cast flight._hl._fn.Audio.inferAudioMimeType(cast url);
 #elseif cpp
 	return cast flight._cpp._fn.Audio.inferAudioMimeType(cast url);
-#elseif (js && flight_esm)
-	return cast flight._js._fn.Audio.inferAudioMimeType(url);
 #else
 	#error "flight.Audio: no backend for this target."
 #end
@@ -129,8 +115,6 @@ extern inline function createAudioResource(buffer:Dynamic):Dynamic {
 	return flight._hl._fn.Audio.createAudioResource(buffer);
 #elseif cpp
 	return flight._cpp._fn.Audio.createAudioResource(buffer);
-#elseif (js && flight_esm)
-	return flight._js._fn.Audio.createAudioResource(buffer);
 #else
 	#error "flight.Audio: no backend for this target."
 #end
@@ -146,8 +130,6 @@ extern inline function cloneAudioResource(resource:Dynamic):Dynamic {
 	return flight._hl._fn.Audio.cloneAudioResource(resource);
 #elseif cpp
 	return flight._cpp._fn.Audio.cloneAudioResource(resource);
-#elseif (js && flight_esm)
-	return flight._js._fn.Audio.cloneAudioResource(resource);
 #else
 	#error "flight.Audio: no backend for this target."
 #end
@@ -163,8 +145,6 @@ extern inline function disposeAudioResource(resource:Dynamic):Void {
 	flight._hl._fn.Audio.disposeAudioResource(resource);
 #elseif cpp
 	flight._cpp._fn.Audio.disposeAudioResource(resource);
-#elseif (js && flight_esm)
-	flight._js._fn.Audio.disposeAudioResource(resource);
 #else
 	#error "flight.Audio: no backend for this target."
 #end
@@ -180,8 +160,6 @@ extern inline function getAudioResourceByteSize(resource:Dynamic):Int {
 	return flight._hl._fn.Audio.getAudioResourceByteSize(resource);
 #elseif cpp
 	return flight._cpp._fn.Audio.getAudioResourceByteSize(resource);
-#elseif (js && flight_esm)
-	return flight._js._fn.Audio.getAudioResourceByteSize(resource);
 #else
 	#error "flight.Audio: no backend for this target."
 #end
@@ -197,8 +175,6 @@ extern inline function getAudioResourceChannelCount(resource:Dynamic):Int {
 	return flight._hl._fn.Audio.getAudioResourceChannelCount(resource);
 #elseif cpp
 	return flight._cpp._fn.Audio.getAudioResourceChannelCount(resource);
-#elseif (js && flight_esm)
-	return flight._js._fn.Audio.getAudioResourceChannelCount(resource);
 #else
 	#error "flight.Audio: no backend for this target."
 #end
@@ -214,8 +190,6 @@ extern inline function getAudioResourceDuration(resource:Dynamic):Float {
 	return flight._hl._fn.Audio.getAudioResourceDuration(resource);
 #elseif cpp
 	return flight._cpp._fn.Audio.getAudioResourceDuration(resource);
-#elseif (js && flight_esm)
-	return flight._js._fn.Audio.getAudioResourceDuration(resource);
 #else
 	#error "flight.Audio: no backend for this target."
 #end
@@ -231,8 +205,6 @@ extern inline function getAudioResourceSampleRate(resource:Dynamic):Float {
 	return flight._hl._fn.Audio.getAudioResourceSampleRate(resource);
 #elseif cpp
 	return flight._cpp._fn.Audio.getAudioResourceSampleRate(resource);
-#elseif (js && flight_esm)
-	return flight._js._fn.Audio.getAudioResourceSampleRate(resource);
 #else
 	#error "flight.Audio: no backend for this target."
 #end
@@ -248,8 +220,6 @@ extern inline function hasAudioResourceBuffer(resource:Dynamic):Bool {
 	return flight._hl._fn.Audio.hasAudioResourceBuffer(resource);
 #elseif cpp
 	return flight._cpp._fn.Audio.hasAudioResourceBuffer(resource);
-#elseif (js && flight_esm)
-	return flight._js._fn.Audio.hasAudioResourceBuffer(resource);
 #else
 	#error "flight.Audio: no backend for this target."
 #end
@@ -265,8 +235,6 @@ extern inline function isAudioResourceEmpty(resource:Dynamic):Bool {
 	return flight._hl._fn.Audio.isAudioResourceEmpty(resource);
 #elseif cpp
 	return flight._cpp._fn.Audio.isAudioResourceEmpty(resource);
-#elseif (js && flight_esm)
-	return flight._js._fn.Audio.isAudioResourceEmpty(resource);
 #else
 	#error "flight.Audio: no backend for this target."
 #end
@@ -282,8 +250,6 @@ extern inline function selectAudioResourceUrl(hostAudioCodec:HostAudioCodecCapab
 	return cast flight._hl._fn.Audio.selectAudioResourceUrl(hostAudioCodec, sources, sourcesLen, decoders);
 #elseif cpp
 	return cast flight._cpp._fn.Audio.selectAudioResourceUrl(hostAudioCodec, sources, sourcesLen, decoders);
-#elseif (js && flight_esm)
-	return cast flight._js._fn.Audio.selectAudioResourceUrl(hostAudioCodec, sources, sourcesLen, decoders);
 #else
 	#error "flight.Audio: no backend for this target."
 #end
@@ -299,8 +265,6 @@ extern inline function createAudioResourceFailure(cause:Unknown):Dynamic {
 	return flight._hl._fn.Audio.createAudioResourceFailure(cause);
 #elseif cpp
 	return flight._cpp._fn.Audio.createAudioResourceFailure(cause);
-#elseif (js && flight_esm)
-	return flight._js._fn.Audio.createAudioResourceFailure(cause);
 #else
 	#error "flight.Audio: no backend for this target."
 #end
@@ -316,8 +280,6 @@ extern inline function createExternalAudioResourceReference(uri:String):Dynamic 
 	return flight._hl._fn.Audio.createExternalAudioResourceReference(cast uri);
 #elseif cpp
 	return flight._cpp._fn.Audio.createExternalAudioResourceReference(cast uri);
-#elseif (js && flight_esm)
-	return flight._js._fn.Audio.createExternalAudioResourceReference(uri);
 #else
 	#error "flight.Audio: no backend for this target."
 #end
@@ -333,8 +295,6 @@ extern inline function explainAudioResourceReferenceResolution(reference:AudioRe
 	return flight._hl._fn.Audio.explainAudioResourceReferenceResolution(reference);
 #elseif cpp
 	return flight._cpp._fn.Audio.explainAudioResourceReferenceResolution(reference);
-#elseif (js && flight_esm)
-	return flight._js._fn.Audio.explainAudioResourceReferenceResolution(reference);
 #else
 	#error "flight.Audio: no backend for this target."
 #end
@@ -350,8 +310,6 @@ extern inline function findAudioResourceReferenceByName(references:Dynamic, refe
 	return flight._hl._fn.Audio.findAudioResourceReferenceByName(references, referencesLen, cast name);
 #elseif cpp
 	return flight._cpp._fn.Audio.findAudioResourceReferenceByName(references, referencesLen, cast name);
-#elseif (js && flight_esm)
-	return flight._js._fn.Audio.findAudioResourceReferenceByName(references, referencesLen, name);
 #else
 	#error "flight.Audio: no backend for this target."
 #end
@@ -367,8 +325,28 @@ extern inline function resetFailedAudioResourceReference(reference:AudioResource
 	return flight._hl._fn.Audio.resetFailedAudioResourceReference(reference);
 #elseif cpp
 	return flight._cpp._fn.Audio.resetFailedAudioResourceReference(reference);
-#elseif (js && flight_esm)
-	return flight._js._fn.Audio.resetFailedAudioResourceReference(reference);
+#else
+	#error "flight.Audio: no backend for this target."
+#end
+}
+#end
+#if (hl || cpp)
+extern inline function audioResourceFailureKind(label:String):haxe.Int64 {
+#if hl
+	return flight._hl._fn.Audio.audioResourceFailureKind(cast label);
+#elseif cpp
+	return flight._cpp._fn.Audio.audioResourceFailureKind(cast label);
+#else
+	#error "flight.Audio: no backend for this target."
+#end
+}
+#end
+#if (hl || cpp)
+extern inline function audioResourceReferenceKind(label:String):haxe.Int64 {
+#if hl
+	return flight._hl._fn.Audio.audioResourceReferenceKind(cast label);
+#elseif cpp
+	return flight._cpp._fn.Audio.audioResourceReferenceKind(cast label);
 #else
 	#error "flight.Audio: no backend for this target."
 #end
@@ -384,8 +362,6 @@ extern inline function freeAudioBufferRef(ptr:AudioBuffer):Void {
 	flight._hl._fn.Audio.freeAudioBufferRef(ptr);
 #elseif cpp
 	flight._cpp._fn.Audio.freeAudioBufferRef(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Audio.freeAudioBufferRef(ptr);
 #else
 	#error "flight.Audio: no backend for this target."
 #end
@@ -401,8 +377,6 @@ extern inline function freeAudioResourceRef(ptr:AudioResource):Void {
 	flight._hl._fn.Audio.freeAudioResourceRef(ptr);
 #elseif cpp
 	flight._cpp._fn.Audio.freeAudioResourceRef(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Audio.freeAudioResourceRef(ptr);
 #else
 	#error "flight.Audio: no backend for this target."
 #end
@@ -418,8 +392,6 @@ extern inline function freeAudioResourceFailureRef(ptr:AudioResourceFailure):Voi
 	flight._hl._fn.Audio.freeAudioResourceFailureRef(ptr);
 #elseif cpp
 	flight._cpp._fn.Audio.freeAudioResourceFailureRef(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Audio.freeAudioResourceFailureRef(ptr);
 #else
 	#error "flight.Audio: no backend for this target."
 #end
@@ -435,8 +407,6 @@ extern inline function freeExternalAudioResourceReferenceRef(ptr:ExternalAudioRe
 	flight._hl._fn.Audio.freeExternalAudioResourceReferenceRef(ptr);
 #elseif cpp
 	flight._cpp._fn.Audio.freeExternalAudioResourceReferenceRef(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Audio.freeExternalAudioResourceReferenceRef(ptr);
 #else
 	#error "flight.Audio: no backend for this target."
 #end
@@ -452,8 +422,6 @@ extern inline function freeAudioResourceReferenceResolutionExplanation(ptr:Audio
 	flight._hl._fn.Audio.freeAudioResourceReferenceResolutionExplanation(ptr);
 #elseif cpp
 	flight._cpp._fn.Audio.freeAudioResourceReferenceResolutionExplanation(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Audio.freeAudioResourceReferenceResolutionExplanation(ptr);
 #else
 	#error "flight.Audio: no backend for this target."
 #end
@@ -469,8 +437,6 @@ extern inline function freeAudioResourceReference(ptr:AudioResourceReference):Vo
 	flight._hl._fn.Audio.freeAudioResourceReference(ptr);
 #elseif cpp
 	flight._cpp._fn.Audio.freeAudioResourceReference(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Audio.freeAudioResourceReference(ptr);
 #else
 	#error "flight.Audio: no backend for this target."
 #end

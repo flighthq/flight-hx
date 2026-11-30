@@ -77,6 +77,54 @@ extern class Physics3DAbi {
 	public static function writePhysics3dAbiSetSolverConfigCommand(out:flight._cpp.Physics3DAbiCommandBuffer, config:flight._cpp.Physics3DSolverConfig):Bool;
 	@:native("flight_write_physics3d_abi_wake_body_command")
 	public static function writePhysics3dAbiWakeBodyCommand(out:flight._cpp.Physics3DAbiCommandBuffer, bodyId:Int):Bool;
+	@:native("flight_physics3d_abi_body_flag")
+	public static function physics3dAbiBodyFlag(label:cpp.ConstCharStar):haxe.Int64;
+	@:native("flight_physics3d_abi_body_type")
+	public static function physics3dAbiBodyType(label:cpp.ConstCharStar):haxe.Int64;
+	@:native("flight_physics3d_abi_body_value_stride")
+	public static function physics3dAbiBodyValueStride():Int;
+	@:native("flight_physics3d_abi_capability")
+	public static function physics3dAbiCapability(label:cpp.ConstCharStar):haxe.Int64;
+	@:native("flight_physics3d_abi_command_header_byte_length")
+	public static function physics3dAbiCommandHeaderByteLength():Int;
+	@:native("flight_physics3d_abi_command_header_offset")
+	public static function physics3dAbiCommandHeaderOffset(label:cpp.ConstCharStar):haxe.Int64;
+	@:native("flight_physics3d_abi_command_magic")
+	public static function physics3dAbiCommandMagic():Int;
+	@:native("flight_physics3d_abi_command_record_header_byte_length")
+	public static function physics3dAbiCommandRecordHeaderByteLength():Int;
+	@:native("flight_physics3d_abi_command_record_offset")
+	public static function physics3dAbiCommandRecordOffset(label:cpp.ConstCharStar):haxe.Int64;
+	@:native("flight_physics3d_abi_contact_flag")
+	public static function physics3dAbiContactFlag(label:cpp.ConstCharStar):haxe.Int64;
+	@:native("flight_physics3d_abi_contact_id")
+	public static function physics3dAbiContactId(label:cpp.ConstCharStar):haxe.Int64;
+	@:native("flight_physics3d_abi_contact_id_stride")
+	public static function physics3dAbiContactIdStride():Int;
+	@:native("flight_physics3d_abi_contact_point_value_stride")
+	public static function physics3dAbiContactPointValueStride():Int;
+	@:native("flight_physics3d_abi_contact_value")
+	public static function physics3dAbiContactValue(label:cpp.ConstCharStar):haxe.Int64;
+	@:native("flight_physics3d_abi_contact_value_stride")
+	public static function physics3dAbiContactValueStride():Int;
+	@:native("flight_physics3d_abi_joint_flag")
+	public static function physics3dAbiJointFlag(label:cpp.ConstCharStar):haxe.Int64;
+	@:native("flight_physics3d_abi_joint_value")
+	public static function physics3dAbiJointValue(label:cpp.ConstCharStar):haxe.Int64;
+	@:native("flight_physics3d_abi_joint_value_stride")
+	public static function physics3dAbiJointValueStride():Int;
+	@:native("flight_physics3d_abi_max_contact_points")
+	public static function physics3dAbiMaxContactPoints():Int;
+	@:native("flight_physics3d_abi_query_value_stride")
+	public static function physics3dAbiQueryValueStride():Int;
+	@:native("flight_physics3d_abi_set_body_payload_offset")
+	public static function physics3dAbiSetBodyPayloadOffset(label:cpp.ConstCharStar):haxe.Int64;
+	@:native("flight_physics3d_abi_shape_header_byte_length")
+	public static function physics3dAbiShapeHeaderByteLength():Int;
+	@:native("flight_physics3d_abi_shape_header_offset")
+	public static function physics3dAbiShapeHeaderOffset(label:cpp.ConstCharStar):haxe.Int64;
+	@:native("flight_physics3d_abi_version")
+	public static function physics3dAbiVersion():Int;
 	@:native("flight_query_physics3d_abi_point")
 	public static function queryPhysics3dAbiPoint(out:flight._cpp.Physics3DAbiQueryBuffer, abi:flight._cpp.Physics3DAbi, world:Int, x:Float, y:Float, z:Float, filter:flight._cpp.Physics3DQueryFilter):Bool;
 	@:native("flight_query_physics3d_abi_ray")

@@ -117,8 +117,6 @@ extern class Path {
 	@:native("translatePath")
 	public static function translatePath(source:flight._js.Path, dx:Float, dy:Float, out:flight._js.Path):Void;
 	/** Native allocation release is unnecessary on JavaScript. */
-	public static inline function freePath(ptr:flight._js.Path):Void {}
-	/** Native allocation release is unnecessary on JavaScript. */
 	public static inline function freePathMorphCreationExplanation(ptr:flight._js.PathMorphCreationExplanation):Void {}
 	/** Native allocation release is unnecessary on JavaScript. */
 	public static inline function freeStrokePathTessellationExplanation(ptr:flight._js.StrokePathTessellationExplanation):Void {}

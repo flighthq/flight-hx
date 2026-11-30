@@ -10,8 +10,6 @@ extern inline function equalsAccelerator(a:String, b:String):Bool {
 	return flight._hl._fn.Shortcut.equalsAccelerator(cast a, cast b);
 #elseif cpp
 	return flight._cpp._fn.Shortcut.equalsAccelerator(cast a, cast b);
-#elseif (js && flight_esm)
-	return flight._js._fn.Shortcut.equalsAccelerator(a, b);
 #else
 	#error "flight.Shortcut: no backend for this target."
 #end
@@ -27,8 +25,6 @@ extern inline function findAcceleratorConflict(accelerator:String, candidates:Dy
 	return cast flight._hl._fn.Shortcut.findAcceleratorConflict(cast accelerator, candidates, candidatesLen);
 #elseif cpp
 	return cast flight._cpp._fn.Shortcut.findAcceleratorConflict(cast accelerator, candidates, candidatesLen);
-#elseif (js && flight_esm)
-	return cast flight._js._fn.Shortcut.findAcceleratorConflict(accelerator, candidates, candidatesLen);
 #else
 	#error "flight.Shortcut: no backend for this target."
 #end
@@ -44,8 +40,6 @@ extern inline function formatAcceleratorForDisplay(accelerator:String, platform:
 	return cast flight._hl._fn.Shortcut.formatAcceleratorForDisplay(cast accelerator, platform);
 #elseif cpp
 	return cast flight._cpp._fn.Shortcut.formatAcceleratorForDisplay(cast accelerator, platform);
-#elseif (js && flight_esm)
-	return cast flight._js._fn.Shortcut.formatAcceleratorForDisplay(accelerator, platform);
 #else
 	#error "flight.Shortcut: no backend for this target."
 #end
@@ -61,8 +55,6 @@ extern inline function getAcceleratorKey(accelerator:String):Int {
 	return flight._hl._fn.Shortcut.getAcceleratorKey(cast accelerator);
 #elseif cpp
 	return flight._cpp._fn.Shortcut.getAcceleratorKey(cast accelerator);
-#elseif (js && flight_esm)
-	return flight._js._fn.Shortcut.getAcceleratorKey(accelerator);
 #else
 	#error "flight.Shortcut: no backend for this target."
 #end
@@ -78,8 +70,6 @@ extern inline function getAcceleratorKeyLabel(key:flight.ShortcutKeyName):String
 	return cast flight._hl._fn.Shortcut.getAcceleratorKeyLabel(key);
 #elseif cpp
 	return cast flight._cpp._fn.Shortcut.getAcceleratorKeyLabel(key);
-#elseif (js && flight_esm)
-	return cast flight._js._fn.Shortcut.getAcceleratorKeyLabel(key);
 #else
 	#error "flight.Shortcut: no backend for this target."
 #end
@@ -95,8 +85,6 @@ extern inline function getAcceleratorModifierLabel(modifier:flight.ShortcutModif
 	return cast flight._hl._fn.Shortcut.getAcceleratorModifierLabel(modifier, platform);
 #elseif cpp
 	return cast flight._cpp._fn.Shortcut.getAcceleratorModifierLabel(modifier, platform);
-#elseif (js && flight_esm)
-	return cast flight._js._fn.Shortcut.getAcceleratorModifierLabel(modifier, platform);
 #else
 	#error "flight.Shortcut: no backend for this target."
 #end
@@ -112,8 +100,6 @@ extern inline function getAcceleratorModifiers(out:Dynamic, accelerator:String):
 	return flight._hl._fn.Shortcut.getAcceleratorModifiers(out, cast accelerator);
 #elseif cpp
 	return flight._cpp._fn.Shortcut.getAcceleratorModifiers(out, cast accelerator);
-#elseif (js && flight_esm)
-	return flight._js._fn.Shortcut.getAcceleratorModifiers(out, accelerator);
 #else
 	#error "flight.Shortcut: no backend for this target."
 #end
@@ -129,8 +115,6 @@ extern inline function isAcceleratorValid(input:String):Bool {
 	return flight._hl._fn.Shortcut.isAcceleratorValid(cast input);
 #elseif cpp
 	return flight._cpp._fn.Shortcut.isAcceleratorValid(cast input);
-#elseif (js && flight_esm)
-	return flight._js._fn.Shortcut.isAcceleratorValid(input);
 #else
 	#error "flight.Shortcut: no backend for this target."
 #end
@@ -146,8 +130,6 @@ extern inline function makeParsedAccelerator():ParsedAccelerator {
 	return flight._hl._fn.Shortcut.makeParsedAccelerator();
 #elseif cpp
 	return flight._cpp._fn.Shortcut.makeParsedAccelerator();
-#elseif (js && flight_esm)
-	return flight._js._fn.Shortcut.makeParsedAccelerator();
 #else
 	#error "flight.Shortcut: no backend for this target."
 #end
@@ -163,8 +145,6 @@ extern inline function normalizeAccelerator(input:String):Accelerator {
 	return flight._hl._fn.Shortcut.normalizeAccelerator(cast input);
 #elseif cpp
 	return flight._cpp._fn.Shortcut.normalizeAccelerator(cast input);
-#elseif (js && flight_esm)
-	return flight._js._fn.Shortcut.normalizeAccelerator(input);
 #else
 	#error "flight.Shortcut: no backend for this target."
 #end
@@ -180,8 +160,6 @@ extern inline function parseAccelerator(out:ParsedAccelerator, input:String):Boo
 	return flight._hl._fn.Shortcut.parseAccelerator(out, cast input);
 #elseif cpp
 	return flight._cpp._fn.Shortcut.parseAccelerator(out, cast input);
-#elseif (js && flight_esm)
-	return flight._js._fn.Shortcut.parseAccelerator(out, input);
 #else
 	#error "flight.Shortcut: no backend for this target."
 #end
@@ -197,8 +175,6 @@ extern inline function parseAcceleratorDetailed(out:ParsedAccelerator, input:Str
 	return flight._hl._fn.Shortcut.parseAcceleratorDetailed(out, cast input);
 #elseif cpp
 	return flight._cpp._fn.Shortcut.parseAcceleratorDetailed(out, cast input);
-#elseif (js && flight_esm)
-	return flight._js._fn.Shortcut.parseAcceleratorDetailed(out, input);
 #else
 	#error "flight.Shortcut: no backend for this target."
 #end
@@ -214,8 +190,6 @@ extern inline function resolveCommandOrControlModifier(platform:flight.PlatformN
 	return flight._hl._fn.Shortcut.resolveCommandOrControlModifier(platform);
 #elseif cpp
 	return flight._cpp._fn.Shortcut.resolveCommandOrControlModifier(platform);
-#elseif (js && flight_esm)
-	return flight._js._fn.Shortcut.resolveCommandOrControlModifier(platform);
 #else
 	#error "flight.Shortcut: no backend for this target."
 #end
@@ -231,8 +205,6 @@ extern inline function createGlobalShortcut(accelerator:String):CreateGlobalShor
 	return flight._hl._fn.Shortcut.createGlobalShortcut(cast accelerator);
 #elseif cpp
 	return flight._cpp._fn.Shortcut.createGlobalShortcut(cast accelerator);
-#elseif (js && flight_esm)
-	return flight._js._fn.Shortcut.createGlobalShortcut(accelerator);
 #else
 	#error "flight.Shortcut: no backend for this target."
 #end
@@ -248,8 +220,6 @@ extern inline function freeParsedAccelerator(ptr:ParsedAccelerator):Void {
 	flight._hl._fn.Shortcut.freeParsedAccelerator(ptr);
 #elseif cpp
 	flight._cpp._fn.Shortcut.freeParsedAccelerator(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Shortcut.freeParsedAccelerator(ptr);
 #else
 	#error "flight.Shortcut: no backend for this target."
 #end
@@ -265,8 +235,6 @@ extern inline function freeAccelerator(ptr:Accelerator):Void {
 	flight._hl._fn.Shortcut.freeAccelerator(ptr);
 #elseif cpp
 	flight._cpp._fn.Shortcut.freeAccelerator(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Shortcut.freeAccelerator(ptr);
 #else
 	#error "flight.Shortcut: no backend for this target."
 #end
@@ -282,8 +250,6 @@ extern inline function freeAcceleratorParseError(ptr:AcceleratorParseError):Void
 	flight._hl._fn.Shortcut.freeAcceleratorParseError(ptr);
 #elseif cpp
 	flight._cpp._fn.Shortcut.freeAcceleratorParseError(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Shortcut.freeAcceleratorParseError(ptr);
 #else
 	#error "flight.Shortcut: no backend for this target."
 #end
@@ -299,8 +265,6 @@ extern inline function freeCreateGlobalShortcutOutcome(ptr:CreateGlobalShortcutO
 	flight._hl._fn.Shortcut.freeCreateGlobalShortcutOutcome(ptr);
 #elseif cpp
 	flight._cpp._fn.Shortcut.freeCreateGlobalShortcutOutcome(ptr);
-#elseif (js && flight_esm)
-	flight._js._fn.Shortcut.freeCreateGlobalShortcutOutcome(ptr);
 #else
 	#error "flight.Shortcut: no backend for this target."
 #end
