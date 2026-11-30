@@ -26,7 +26,11 @@
       },
       {
         "path": "patches/flight/0021-validate-public-esm-exports.patch",
-        "sha256": "17568ff142a7998a454055844c5b95035d434c886c244ec377f9dff6411442cb"
+        "sha256": "c1918bf8bb36d5979fc963d6105e7745239fff665371bec99ad1cdf373b075b9"
+      },
+      {
+        "path": "patches/flight/0022-preserve-path-release.patch",
+        "sha256": "4cd5d1f52f8f57fb27599b0fc3abe181f9def7251f61fbd0c76e15313050777a"
       }
     ]
   },
@@ -5756,7 +5760,7 @@
     },
     {
       "path": "flight/Path.hx",
-      "sha256": "3a1f53e7221c54703c356faa1193dafc452fc33c2d14228770701e08dbb7f9e7"
+      "sha256": "a48acd4860ba1ba307ffb340975f4143bf1a7e05ad932df807d763f0437eed35"
     },
     {
       "path": "flight/PathBoolean.hx",

@@ -21,5 +21,7 @@ artifact manifests record their hashes.
   need dedicated lowering, and keeps JS-only facades out of native typing.
 - `0021-validate-public-esm-exports.patch` checks JS bindings against public
   SDK exports and preserves the Haxe host helpers and node property setters.
+- `0022-preserve-path-release.patch` keeps `flight.Path.freePath` available
+  through the new shared path release function.
 
 Flight provides desktop and headless C APIs through optional Cargo features.

@@ -1,5 +1,5 @@
 diff --git a/crates/flight-bindgen/src/dispatch.rs b/crates/flight-bindgen/src/dispatch.rs
-index db8c485b..a54f27e5 100644
+index db8c485b..3db346f7 100644
 --- a/crates/flight-bindgen/src/dispatch.rs
 +++ b/crates/flight-bindgen/src/dispatch.rs
 @@ -24,6 +24,7 @@ pub fn generate(
@@ -166,7 +166,28 @@ index db8c485b..a54f27e5 100644
          let content = fs::read_to_string(directory.join("flight/Math.hx")).unwrap();
          fs::remove_dir_all(&directory).unwrap();
          let expected = "\
-@@ -773,7 +773,7 @@ extern inline function getLastPoint(randomFn:Dynamic, randomCtx:Dynamic, mean:Fl
+@@ -709,9 +709,6 @@ extern inline function randomGaussianPair(randomFn:Dynamic, randomCtx:Dynamic, m
+ 	var out1:cpp.Float32 = 0;
+ 	flight._cpp._fn.Math.randomGaussianPair(randomFn, randomCtx, mean, standardDeviation, cpp.RawPointer.addressOf(out0), cpp.RawPointer.addressOf(out1));
+ 	return { _0: out0, _1: out1 };
+-#elseif (js && flight_esm)
+-	var result = flight._js._fn.Math.randomGaussianPair(randomFn, randomCtx, mean, standardDeviation);
+-	return { _0: result[0], _1: result[1] };
+ #else
+ 	#error \"flight.Math: no backend for this target.\"
+ #end
+@@ -738,10 +735,6 @@ extern inline function getLastPoint(randomFn:Dynamic, randomCtx:Dynamic, mean:Fl
+ 	var out1:cpp.Float64 = 0;
+ 	if (!flight._cpp._fn.Math.getLastPoint(randomFn, randomCtx, mean, standardDeviation, cpp.RawPointer.addressOf(out0), cpp.RawPointer.addressOf(out1))) return null;
+ 	return { _0: out0, _1: out1 };
+-#elseif (js && flight_esm)
+-	var result = flight._js._fn.Math.getLastPoint(randomFn, randomCtx, mean, standardDeviation);
+-	if (result == null) return null;
+-	return { _0: result[0], _1: result[1] };
+ #else
+ 	#error \"flight.Math: no backend for this target.\"
+ #end
+@@ -773,7 +766,7 @@ extern inline function getLastPoint(randomFn:Dynamic, randomCtx:Dynamic, mean:Fl
              }],
              enums: vec![],
          }];
@@ -175,7 +196,7 @@ index db8c485b..a54f27e5 100644
          let files: Vec<_> = fs::read_dir(directory.join("flight"))
              .unwrap()
              .map(|e| e.unwrap().file_name().to_string_lossy().to_string())
-@@ -831,8 +831,8 @@ extern inline function getLastPoint(randomFn:Dynamic, randomCtx:Dynamic, mean:Fl
+@@ -831,8 +824,8 @@ extern inline function getLastPoint(randomFn:Dynamic, randomCtx:Dynamic, mean:Fl
          assert_eq!(policy, Ok(()));
          crate::haxe_hl::generate(&exports, &directory, &BTreeMap::new(), Some(&surface));
          crate::haxe_cpp::generate(&exports, &directory, Some(&surface));
@@ -186,7 +207,7 @@ index db8c485b..a54f27e5 100644
          let read = |path: &str| fs::read_to_string(directory.join(path)).unwrap();
          let hl = read("flight/_hl/_fn/Audio.hx");
          let cpp = read("flight/_cpp/_fn/Audio.hx");
-@@ -873,10 +873,10 @@ extern inline function getLastPoint(randomFn:Dynamic, randomCtx:Dynamic, mean:Fl
+@@ -873,10 +866,10 @@ extern inline function getLastPoint(randomFn:Dynamic, randomCtx:Dynamic, mean:Fl
      fn native_skip_keeps_only_the_js_esm_branch() {
          let function = crate::parse::random_gaussian_pair_fixture();
          let (native, _) =
@@ -199,7 +220,7 @@ index db8c485b..a54f27e5 100644
          assert!(js_only.starts_with("#if (js && flight_esm)\n"), "{js_only}");
          assert!(js_only.contains("flight._js._fn.Math.randomGaussianPair("));
          assert!(!js_only.contains("flight._hl"), "{js_only}");
-@@ -884,6 +884,17 @@ extern inline function getLastPoint(randomFn:Dynamic, randomCtx:Dynamic, mean:Fl
+@@ -884,6 +877,17 @@ extern inline function getLastPoint(randomFn:Dynamic, randomCtx:Dynamic, mean:Fl
          assert!(js_only.ends_with("}\n#end"), "{js_only}");
      }
      #[test]
@@ -217,7 +238,7 @@ index db8c485b..a54f27e5 100644
      fn byte_results_generate_typed_and_verified_on_every_backend() {
          let (directory, bound) = generate_byte_result_fixture("typed");
          assert_eq!(
-@@ -1003,8 +1014,8 @@ extern inline function getLastPoint(randomFn:Dynamic, randomCtx:Dynamic, mean:Fl
+@@ -1003,8 +1007,8 @@ extern inline function getLastPoint(randomFn:Dynamic, randomCtx:Dynamic, mean:Fl
          assert!(triples.errors.is_empty(), "{triples:?}");
          crate::haxe_hl::generate(&exports, &directory, &BTreeMap::new(), Some(&surface));
          crate::haxe_cpp::generate(&exports, &directory, Some(&surface));

@@ -6,6 +6,7 @@
     "patches/flight/0018-typescript-esm-externs.patch",
     "patches/flight/0019-typed-esm-records.patch",
     "patches/flight/0020-refresh-native-carrier-policy.patch",
-    "patches/flight/0021-validate-public-esm-exports.patch"
+    "patches/flight/0021-validate-public-esm-exports.patch",
+    "patches/flight/0022-preserve-path-release.patch"
   ]
 }
