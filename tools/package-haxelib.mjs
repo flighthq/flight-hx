@@ -11,6 +11,7 @@ import {
 import path from 'node:path';
 import process from 'node:process';
 import { deflateRawSync } from 'node:zlib';
+import { hostProfile } from './native/host-profile.mjs';
 import { nativePayload } from './native/artifacts.mjs';
 import { assertPortablePaths } from './externs/portable-paths.mjs';
 
@@ -28,12 +29,18 @@ const crcTable = Array.from({ length: 256 }, (_, value) => {
 });
 const options = process.argv.slice(2);
 let outputArgument;
+let profileName;
 for (let index = 0; index < options.length; index++) {
   if (options[index] === '--out' && options[index + 1] && !options[index + 1].startsWith('--') && outputArgument === undefined) outputArgument = options[++index];
-  else if (options[index] !== '--externs-only') throw new Error('Usage: node tools/package-haxelib.mjs [--out <archive.zip>] [--externs-only]');
+  else if (options[index] === '--host-profile' && options[index + 1] && !options[index + 1].startsWith('--') && !profileName) profileName = options[++index];
+  else if (options[index] !== '--externs-only') throw new Error('Usage: node tools/package-haxelib.mjs [--out <archive.zip>] [--externs-only] [--host-profile default|desktop]');
 }
+const host = hostProfile(root, profileName);
+const provenance = JSON.parse(readFileSync(path.join(host.artifactRoot, 'generated/externs/provenance.json'), 'utf8'));
+if (JSON.stringify(provenance.nativeHost) !== JSON.stringify(host.provenance))
+  throw new Error('The selected host profile differs from the generated externs');
 const output = path.resolve(
-  outputArgument ?? path.join(root, 'dist', `flight-${manifest.version}.zip`),
+  outputArgument ?? path.join(root, 'dist', 'flight-' + manifest.version + (host.provenance ? '-' + host.name : '') + '.zip'),
 );
 const temporary = `${output}.tmp-${String(process.pid)}`;
 const files = packageFiles();
@@ -46,7 +53,7 @@ try {
   archive = openSync(temporary, 'w');
   for (const filename of files) {
     const name = Buffer.from(portable(filename), 'utf8');
-    const contents = readFileSync(path.join(root, filename));
+    const contents = readFileSync(sourcePath(filename));
     const compressed = deflateRawSync(contents, { level: 9 });
     const checksum = crc32(contents);
     const localOffset = offset;
@@ -116,15 +123,20 @@ function packageFiles() {
   const roots = ['examples/ffi-smoke', 'examples/esm-smoke', 'generated/externs', 'lib', 'project'];
   const fixed = ['extraParams.hxml', 'haxelib.json', 'LICENSE.md', 'README.md', 'include.xml'];
   const esm = filesUnder('tools/esm').filter((filename) => filename.endsWith('.hx'));
-  const native = options.includes('--externs-only') ? [] : nativePayload(root);
+  const native = options.includes('--externs-only') ? [] : nativePayload(host.artifactRoot);
   const result = [...fixed, ...roots.flatMap(filesUnder), ...esm, ...native].sort(compareText);
   assertPortablePaths(result);
   if (result.length > 0xffff) throw new Error('Haxelib archive exceeds the ZIP32 entry limit');
   return result;
 }
 
+function sourcePath(relative) {
+  const first = portable(relative).split('/')[0];
+  return path.join(['generated', 'native', 'ndll'].includes(first) ? host.artifactRoot : root, relative);
+}
+
 function filesUnder(relativeDirectory) {
-  const directory = path.join(root, relativeDirectory);
+  const directory = sourcePath(relativeDirectory);
   return readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
     const relative = path.join(relativeDirectory, entry.name);
     return entry.isDirectory() ? filesUnder(relative) : [relative];

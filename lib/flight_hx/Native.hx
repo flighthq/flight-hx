@@ -40,7 +40,24 @@ class Native {
           }
         }
       });
-      Context.onAfterInitMacros(function() Context.getType('flight_hx.NativeLink'));
+      final provenancePath = Path.join([root, 'generated/externs/provenance.json']);
+      final provenance:Dynamic = haxe.Json.parse(File.getContent(provenancePath));
+      final defines:Array<String> = provenance.nativeHost == null ? [] : cast provenance.nativeHost.defines;
+      final flags = [for (define in defines) {
+        if (!~/^FLIGHT_HOST_[A-Z_]+$/.match(define)) Context.fatalError('Invalid Flight native host define', Context.currentPos());
+        '<compilerflag value="-D' + define + '" />';
+      }];
+      Context.onAfterInitMacros(function() {
+        final link = Context.getType('flight_hx.NativeLink');
+        if (flags.length > 0) switch link {
+          case TInst(reference, _):
+            final declaration = reference.get();
+            final xml = '<files id="haxe">' + flags.join('') + '</files>';
+            declaration.meta.add(':buildXml', [macro $v{xml}], declaration.pos);
+          case _:
+            Context.fatalError('Flight native link module is unavailable', Context.currentPos());
+        }
+      });
     }
     // --no-output surface checks never run this callback. Real builds validate the artifact
     // identity and deploy the shared dependencies beside ordinary Haxe output, independently of Lime.

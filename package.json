@@ -25,6 +25,7 @@
     "native:build": "node tools/native/build.mjs",
     "native:build:test": "node tools/native/build.mjs --profile dev",
     "test:native-packaging": "node --test tests/native/artifacts.test.mjs tests/native/source.test.mjs",
+    "gate:native-host": "node tests/native/desktop.mjs",
     "gate:native-runtime": "node tests/native/runtime.mjs",
     "gate:web": "node tests/esm/runtime.mjs",
     "test:native-producer": "node tools/native/producer-check.mjs"

@@ -7,22 +7,24 @@ import {
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { prepareFlight, preparedIdentity } from '../flight-source.mjs';
+import { hostProfile, validateHostHeader } from '../native/host-profile.mjs';
 import { assertPortablePaths } from './portable-paths.mjs';
 
 const root = path.resolve(import.meta.dirname, '../..');
-const usage = `Usage: node tools/externs/generate.mjs [--flight-root <path>] [--check] [--validate-upstream] [--fetch-dependencies] [--allow-network]
+const usage = `Usage: node tools/externs/generate.mjs [--flight-root <path>] [--check] [--validate-upstream] [--fetch-dependencies] [--host-profile default|desktop] [--allow-network]
 
 Uses the Rust workspace in FLIGHT_ROOT or .dependencies/flight.
 Copies unmodified flight-bindgen output to generated/externs, with provenance.json.
 --check regenerates in a temporary directory and rejects any file/content drift.
 --validate-upstream runs Flight's scripts/check-haxe-bindings.sh instead of copying.
 --fetch-dependencies fetches dependencies of the patched workspace without generating.
+The desktop profile copies into .artifacts/host-profiles/desktop.
 Generation runs Cargo offline unless --allow-network is explicitly supplied.
 `;
 
-export function run(command, args, cwd) {
+export function run(command, args, cwd, environment = toolEnvironment()) {
   const result = spawnSync(command, args, {
-    cwd, env: toolEnvironment(), encoding: 'utf8', maxBuffer: 64 * 1024 * 1024,
+    cwd, env: environment, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024,
   });
   if (result.stderr) process.stderr.write(result.stderr);
   if (result.error) throw new Error(`Cannot run ${command}: ${result.error.message}`);
@@ -53,7 +55,7 @@ export function toolEnvironment() {
 }
 
 // This driver owns transport and provenance. The prepared Flight producer emits the bindings.
-export function generate({ repoRoot = root, flightRoot, check = false, offline = true, execute = run }) {
+export function generate({ repoRoot = root, flightRoot, check = false, offline = true, host = hostProfile(repoRoot), execute = run }) {
   requireWorkspace(flightRoot);
   const revision = execute('git', ['rev-parse', 'HEAD'], flightRoot).trim();
   if (!/^[a-f0-9]{40}$/u.test(revision)) throw new Error('Flight has no full Git revision');
@@ -68,10 +70,10 @@ export function generate({ repoRoot = root, flightRoot, check = false, offline =
   const artifactRoot = path.join(repoRoot, '.artifacts');
   mkdirSync(artifactRoot, { recursive: true });
   const temporary = mkdtempSync(path.join(artifactRoot, 'flight-externs-'));
-  const output = path.join(repoRoot, 'generated/externs');
+  const output = path.join(host.artifactRoot, 'generated/externs');
   const cargo = (args) => execute('cargo', [...args, '--locked', ...(offline ? ['--offline'] : [])], flightRoot);
   try {
-    const messages = cargo(['build', '-p', 'flight-ffi', '--message-format=json']);
+    const messages = cargo(['build', '-p', 'flight-ffi', ...host.cargoArgs, '--message-format=json']);
     const ffiFiles = new Set();
     const offsetsBinaries = new Set();
     for (const line of messages.split(/\r?\n/u).filter(Boolean)) {
@@ -97,7 +99,8 @@ export function generate({ repoRoot = root, flightRoot, check = false, offline =
       throw new Error('Flight did not emit flight_ffi.h and flight_hl.c in its build-script output');
     }
     const nativeHeader = readFileSync(nativeHeaderPath);
-    const copiedHeader = path.join(repoRoot, 'native/include/flight_ffi.h');
+    validateHostHeader(nativeHeader, host);
+    const copiedHeader = path.join(host.artifactRoot, 'native/include/flight_ffi.h');
     if (check && (!existsSync(copiedHeader) || !nativeHeader.equals(readFileSync(copiedHeader)))) {
       throw new Error('Generated native C header drift: native/include/flight_ffi.h');
     }
@@ -130,6 +133,7 @@ export function generate({ repoRoot = root, flightRoot, check = false, offline =
       source: { repository: 'https://github.com/flighthq/flight', commit: revision, ...(patches.length ? { patches } : {}) },
       generator: 'flight-bindgen --target haxe',
       toolchain,
+      ...(host.provenance ? { nativeHost: host.provenance } : {}),
       nativeHeaderSha256: sha256(nativeHeader),
       offsetsSha256: sha256(offsets), ffiNamesSha256: sha256(ffiNames),
       ffiFunctionCount: names.length, files,
@@ -202,15 +206,21 @@ function compareTrees(expected, actual) {
 
 export function main(args) {
   if (args.includes('--help')) { process.stdout.write(usage); return; }
+  let profileName;
   let flightRoot = process.env.FLIGHT_ROOT ?? path.join(root, '.dependencies/flight');
   for (let index = 0; index < args.length; index += 1) {
     if (args[index] === '--flight-root') {
       if (!args[index + 1] || args[index + 1].startsWith('--')) throw new Error('--flight-root requires a path');
       flightRoot = args[++index];
+    } else if (args[index] === '--host-profile') {
+      if (profileName || !args[index + 1] || args[index + 1].startsWith('--')) throw new Error('--host-profile requires one profile name');
+      profileName = args[++index];
     } else if (!['--check', '--validate-upstream', '--fetch-dependencies', '--allow-network'].includes(args[index])) {
       throw new Error(`Unknown option ${args[index]}\n${usage}`);
     }
   }
+  const host = hostProfile(root, profileName);
+  if (host.cargoTarget && args.includes('--validate-upstream')) throw new Error('Use --check to validate desktop profile regeneration');
   flightRoot = path.resolve(flightRoot);
   requireWorkspace(flightRoot);
   flightRoot = prepareFlight(root, flightRoot, run);
@@ -234,7 +244,10 @@ export function main(args) {
     if (result.status !== 0) throw new Error(`Upstream Haxe binding check failed (${result.signal ?? result.status})`);
     return;
   }
-  const result = generate({ flightRoot, check: args.includes('--check'), offline: !args.includes('--allow-network') });
+  const environment = toolEnvironment();
+  if (host.cargoTarget) environment.CARGO_TARGET_DIR = host.cargoTarget;
+  const execute = (command, commandArgs, cwd) => run(command, commandArgs, cwd, environment);
+  const result = generate({ flightRoot, host, check: args.includes('--check'), offline: !args.includes('--allow-network'), execute });
   process.stdout.write(`Rust externs ${args.includes('--check') ? 'match' : 'copied'}: ${result.files} files, ${result.ffiFunctions} FFI functions, Flight ${result.revision}.\n`);
 }
 

@@ -75,6 +75,38 @@ and HashLink shim. The upstream policy still lists retained callbacks and
 selected native carriers that require dedicated Haxe support. Flight provides
 desktop and headless C APIs through optional Cargo features.
 
+## Desktop Flight hosts
+
+The opt-in desktop profile builds Flight with `native,host-winit`. Its
+externs, header and native payload are staged under `.artifacts/host-profiles/desktop`.
+Use the same profile for all three steps:
+
+```sh
+npm run generate -- --host-profile desktop
+npm run native:build -- --host-profile desktop --hl-include /path/to/hashlink/include
+npm run package:haxelib -- --host-profile desktop
+```
+
+Install the resulting `dist/flight-<version>-desktop.zip` as the `flight`
+haxelib. The profile uses the desktop C toolchain and CMake to build SDL3.
+HashLink needs the target SDK's headers at build time and a compatible `hl`
+runtime at execution time. See Flight's SDL and Winit dependencies for the
+target system libraries.
+
+With a desktop display and a WGPU adapter available, run
+`npm run gate:native-host -- hl` against the staged profile. Set
+`FLIGHT_HL_RUNTIME` to the HashLink executable if it is outside `PATH`.
+Pass `cpp` for the hxcpp consumer or omit the targets to run both. The gate
+builds from the extracted package, creates a Winit window, obtains the render
+and input carriers, and pumps Winit and SDL services on their creator thread.
+It checks teardown and invalidation of both hosts. Start with
+`npm run setup:native-tests` if you need the local Haxe and hxcpp test toolchain.
+
+The window gate establishes host startup, carrier availability and event-pump
+coexistence. An OpenFL port still needs an end-to-end frame and input test on
+its renderer, and a service call that completes through the Haxe callback
+boundary.
+
 ## Native layout
 
 ```text

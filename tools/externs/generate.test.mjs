@@ -3,6 +3,7 @@ import { mkdtempSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSyn
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { test } from 'node:test';
+import { hostProfile } from '../native/host-profile.mjs';
 import { generate } from './generate.mjs';
 import { assertPortablePaths } from './portable-paths.mjs';
 
@@ -133,4 +134,23 @@ test('rejects a Rust Flight snapshot without the requested binding crates before
   rmSync(path.join(state.options.flightRoot, 'crates/flight-bindgen'), { recursive: true });
   assert.throws(() => generate(state.options), /missing flight-bindgen/u);
   assert.equal(state.calls.length, 0);
+});
+
+test('isolates desktop profile output and rejects an incomplete host header', (t) => {
+  const state = fixture(t);
+  generate(state.options);
+  const host = hostProfile(state.options.repoRoot, 'desktop');
+  const header = path.join(state.out, 'flight_ffi.h');
+  const stockHeader = readFileSync(header, 'utf8');
+  const stockProvenance = readFileSync(path.join(state.output, 'provenance.json'), 'utf8');
+  const desktop = { ...state.options, host };
+  assert.throws(() => generate(desktop), /Unexpected C header sections/u);
+  const guardSections = host.defines.map((guard) => '#ifdef ' + guard + '\n#endif\n').join('');
+  writeFileSync(header, stockHeader + guardSections);
+  generate(desktop);
+  assert.ok(state.calls.some(({ args }) => args.includes('native,host-winit')));
+  assert.equal(readFileSync(path.join(state.output, 'provenance.json'), 'utf8'), stockProvenance);
+  const provenance = JSON.parse(readFileSync(path.join(host.artifactRoot, 'generated/externs/provenance.json'), 'utf8'));
+  assert.deepEqual(provenance.nativeHost, { name: 'desktop', defines: host.defines });
+  generate({ ...desktop, check: true });
 });
