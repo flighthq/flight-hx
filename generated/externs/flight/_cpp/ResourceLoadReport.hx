@@ -8,8 +8,8 @@ private extern class ResourceLoadReport_Ffi {
 	@:native("flight_set_resource_load_report_bytes") static function set_bytes(ptr:cpp.Star<cpp.Void>, value:Single):Single;
 	@:native("flight_get_resource_load_report_elapsed_ms") static function get_elapsedMs(ptr:cpp.Star<cpp.Void>):Float;
 	@:native("flight_set_resource_load_report_elapsed_ms") static function set_elapsedMs(ptr:cpp.Star<cpp.Void>, value:Float):Float;
-	@:native("flight_field_get_resource_load_report_key") static function get_key(ptr:cpp.Star<cpp.Void>):cpp.RawPointer<cpp.Char>;
-	@:native("flight_field_set_resource_load_report_key") static function set_key(ptr:cpp.Star<cpp.Void>, value:cpp.ConstCharStar):Void;
+	@:native("flight_get_resource_load_report_key") static function get_key(ptr:cpp.Star<cpp.Void>):cpp.RawPointer<cpp.Char>;
+	@:native("flight_set_resource_load_report_key") static function set_key(ptr:cpp.Star<cpp.Void>, value:cpp.ConstCharStar):Bool;
 }
 
 abstract ResourceLoadReport(cpp.Star<cpp.Void>) {
@@ -30,5 +30,5 @@ abstract ResourceLoadReport(cpp.Star<cpp.Void>) {
 	inline function set_elapsedMs(value:Float):Float { ResourceLoadReport_Ffi.set_elapsedMs(this, value); return value; }
 	public var key(get, set):String;
 	inline function get_key():String { var raw = ResourceLoadReport_Ffi.get_key(this); if (raw == null) return null; var value:String = (cast raw : cpp.ConstCharStar); ResourceLoadReport_Ffi.freeString(raw); return value; }
-	inline function set_key(value:String):String { var raw:cpp.ConstCharStar = cast value; ResourceLoadReport_Ffi.set_key(this, raw); return value; }
+	inline function set_key(value:String):String { var raw:cpp.ConstCharStar = cast (value == null ? "" : value); ResourceLoadReport_Ffi.set_key(this, raw); return value; }
 }

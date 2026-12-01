@@ -37,4 +37,6 @@ extern class Mediasession {
 	public static function freeMediaSessionSetPlaybackStateOutcome(ptr:flight._hl.MediaSessionSetPlaybackStateOutcome):Void;
 	@:hlNative("flight", "flight_free_media_session_set_position_state_outcome")
 	public static function freeMediaSessionSetPositionStateOutcome(ptr:flight._hl.MediaSessionSetPositionStateOutcome):Void;
+	@:hlNative("flight", "flight_free_media_session_position_state")
+	public static function freeMediaSessionPositionState(ptr:flight._hl.MediaSessionPositionState):Void;
 }

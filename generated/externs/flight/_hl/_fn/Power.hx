@@ -3,6 +3,8 @@ package flight._hl._fn;
 extern class Power {
 	@:hlNative("flight", "flight_create_power")
 	public static function createPower():flight._hl.Power;
+	@:hlNative("flight", "flight_create_power_context")
+	public static function createPowerContext():flight._hl.PowerContext;
 	@:hlNative("flight", "flight_acquire_power_keep_awake")
 	public static function acquirePowerKeepAwake(hostPowerKeepAwake:flight._hl.HostPowerKeepAwakeCapability, mode:Int):flight._hl.PowerKeepAwakeAcquireFuture;
 	@:hlNative("flight", "flight_attach_power")
@@ -39,6 +41,8 @@ extern class Power {
 	public static function setPowerIdlePollingIntervalMs(context:flight._hl.PowerContext, intervalMs:Single):Void;
 	@:hlNative("flight", "flight_free_power")
 	public static function freePower(ptr:flight._hl.Power):Void;
+	@:hlNative("flight", "flight_free_power_context")
+	public static function freePowerContext(ptr:flight._hl.PowerContext):Void;
 	@:hlNative("flight", "flight_free_power_keep_awake_acquire_future")
 	public static function freePowerKeepAwakeAcquireFuture(ptr:flight._hl.PowerKeepAwakeAcquireFuture):Void;
 	@:hlNative("flight", "flight_free_power_battery_health")

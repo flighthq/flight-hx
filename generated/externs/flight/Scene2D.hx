@@ -292,6 +292,50 @@ extern inline function computeSpriteLocalBoundsRectangle(out:Rectangle, source:f
 #end
 }
 #end
+#if (hl || cpp)
+extern inline function displayObjectKind():String {
+#if hl
+	return cast flight._hl._fn.Scene2D.displayObjectKind();
+#elseif cpp
+	return cast flight._cpp._fn.Scene2D.displayObjectKind();
+#else
+	#error "flight.Scene2D: no backend for this target."
+#end
+}
+#end
+#if (hl || cpp)
+extern inline function htmlViewKind():String {
+#if hl
+	return cast flight._hl._fn.Scene2D.htmlViewKind();
+#elseif cpp
+	return cast flight._cpp._fn.Scene2D.htmlViewKind();
+#else
+	#error "flight.Scene2D: no backend for this target."
+#end
+}
+#end
+#if (hl || cpp)
+extern inline function scale9SpriteKind():String {
+#if hl
+	return cast flight._hl._fn.Scene2D.scale9SpriteKind();
+#elseif cpp
+	return cast flight._cpp._fn.Scene2D.scale9SpriteKind();
+#else
+	#error "flight.Scene2D: no backend for this target."
+#end
+}
+#end
+#if (hl || cpp)
+extern inline function spriteKind():String {
+#if hl
+	return cast flight._hl._fn.Scene2D.spriteKind();
+#elseif cpp
+	return cast flight._cpp._fn.Scene2D.spriteKind();
+#else
+	#error "flight.Scene2D: no backend for this target."
+#end
+}
+#end
 #if (js && flight_esm)
 extern inline function freeScene2DsignalsRef(ptr:Scene2DSignals):Void {
 	flight._js._fn.Scene2D.freeScene2DsignalsRef(ptr);

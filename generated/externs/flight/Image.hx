@@ -146,6 +146,28 @@ extern inline function createImageResolverState():ImageResolverState {
 #end
 }
 #end
+#if (hl || cpp)
+extern inline function imageResourceFailureKind(label:String):haxe.Int64 {
+#if hl
+	return flight._hl._fn.Image.imageResourceFailureKind(cast label);
+#elseif cpp
+	return flight._cpp._fn.Image.imageResourceFailureKind(cast label);
+#else
+	#error "flight.Image: no backend for this target."
+#end
+}
+#end
+#if (hl || cpp)
+extern inline function imageResourceReferenceKind(label:String):haxe.Int64 {
+#if hl
+	return flight._hl._fn.Image.imageResourceReferenceKind(cast label);
+#elseif cpp
+	return flight._cpp._fn.Image.imageResourceReferenceKind(cast label);
+#else
+	#error "flight.Image: no backend for this target."
+#end
+}
+#end
 #if (js && flight_esm)
 extern inline function freeImageResourceRef(ptr:ImageResource):Void {
 	flight._js._fn.Image.freeImageResourceRef(ptr);

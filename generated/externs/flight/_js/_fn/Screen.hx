@@ -59,5 +59,7 @@ extern class Screen {
 	/** Native allocation release is unnecessary on JavaScript. */
 	public static inline function freeScreenPermissionChange(ptr:flight._js.ScreenPermissionChange):Void {}
 	/** Native allocation release is unnecessary on JavaScript. */
+	public static inline function freeScreenQueryScratch(ptr:flight._js.ScreenQueryScratch):Void {}
+	/** Native allocation release is unnecessary on JavaScript. */
 	public static inline function freeScreenSignals(ptr:flight._js.ScreenSignals):Void {}
 }

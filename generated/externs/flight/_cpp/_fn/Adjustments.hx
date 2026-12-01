@@ -5,6 +5,12 @@ extern class Adjustments {
 	public static function createBrightnessContrastAdjustment(options:flight._cpp.BrightnessContrastAdjustmentOptions):flight._cpp.BrightnessContrastAdjustment;
 	@:native("flight_create_channel_mixer_adjustment")
 	public static function createChannelMixerAdjustment(options:flight._cpp.ChannelMixerAdjustmentOptions):flight._cpp.ChannelMixerAdjustment;
+	@:native("flight_color_adjustment_affine")
+	public static function colorAdjustmentAffine():Int;
+	@:native("flight_color_adjustment_channel_mixing")
+	public static function colorAdjustmentChannelMixing():Int;
+	@:native("flight_color_adjustment_none")
+	public static function colorAdjustmentNone():Int;
 	@:native("flight_is_affine_color_matrix")
 	public static function isAffineColorMatrix(matrix:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_create_color_blind_simulation_adjustment")
@@ -13,6 +19,8 @@ extern class Adjustments {
 	public static function createColorGradeAdjustment(options:flight._cpp.ColorGradeAdjustmentOptions):flight._cpp.ColorGradeAdjustment;
 	@:native("flight_bake_color_lut")
 	public static function bakeColorLut(transforms:cpp.Star<cpp.Void>, transformsLen:Int, size:haxe.Int64):flight._cpp.ColorLut;
+	@:native("flight_color_lut_default_size")
+	public static function colorLutDefaultSize():Int;
 	@:native("flight_sample_color_lut")
 	public static function sampleColorLut(lut:flight._cpp.ColorLut, out:cpp.Star<cpp.Void>, r:Single, g:Single, b:Single):Void;
 	@:native("flight_get_adjustment_color_transform__brightness_contrast_adjustment")
@@ -141,6 +149,8 @@ extern class Adjustments {
 	public static function createWhiteBalanceColorMatrix(temperature:Single, tint:Single):cpp.Star<cpp.Void>;
 	@:native("flight_apply_color_matrix_to_color")
 	public static function applyColorMatrixToColor(matrix:cpp.Star<cpp.Void>, packedRgba:Int):Int;
+	@:native("flight_color_matrix_length")
+	public static function colorMatrixLength():Int;
 	@:native("flight_concat_color_matrix")
 	public static function concatColorMatrix(target:cpp.Star<cpp.Void>, source:cpp.Star<cpp.Void>):Void;
 	@:native("flight_fuse_color_matrices")

@@ -661,12 +661,42 @@ extern inline function physics2dDistanceJointKind():String {
 #end
 }
 #end
+#if (js && flight_esm)
+extern inline function physics2dDistanceJointSolver():Physics2DJointSolverRef {
+	return flight._js._fn.Physics2d.physics2dDistanceJointSolver();
+}
+#else
+extern inline function physics2dDistanceJointSolver():Physics2DJointSolverRef {
+#if hl
+	return flight._hl._fn.Physics2d.physics2dDistanceJointSolver();
+#elseif cpp
+	return flight._cpp._fn.Physics2d.physics2dDistanceJointSolver();
+#else
+	#error "flight.Physics2d: no backend for this target."
+#end
+}
+#end
 #if (hl || cpp)
 extern inline function physics2dGearJointKind():String {
 #if hl
 	return cast flight._hl._fn.Physics2d.physics2dGearJointKind();
 #elseif cpp
 	return cast flight._cpp._fn.Physics2d.physics2dGearJointKind();
+#else
+	#error "flight.Physics2d: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
+extern inline function physics2dGearJointSolver():Physics2DJointSolverRef {
+	return flight._js._fn.Physics2d.physics2dGearJointSolver();
+}
+#else
+extern inline function physics2dGearJointSolver():Physics2DJointSolverRef {
+#if hl
+	return flight._hl._fn.Physics2d.physics2dGearJointSolver();
+#elseif cpp
+	return flight._cpp._fn.Physics2d.physics2dGearJointSolver();
 #else
 	#error "flight.Physics2d: no backend for this target."
 #end
@@ -683,12 +713,42 @@ extern inline function physics2dMouseJointKind():String {
 #end
 }
 #end
+#if (js && flight_esm)
+extern inline function physics2dMouseJointSolver():Physics2DJointSolverRef {
+	return flight._js._fn.Physics2d.physics2dMouseJointSolver();
+}
+#else
+extern inline function physics2dMouseJointSolver():Physics2DJointSolverRef {
+#if hl
+	return flight._hl._fn.Physics2d.physics2dMouseJointSolver();
+#elseif cpp
+	return flight._cpp._fn.Physics2d.physics2dMouseJointSolver();
+#else
+	#error "flight.Physics2d: no backend for this target."
+#end
+}
+#end
 #if (hl || cpp)
 extern inline function physics2dPrismaticJointKind():String {
 #if hl
 	return cast flight._hl._fn.Physics2d.physics2dPrismaticJointKind();
 #elseif cpp
 	return cast flight._cpp._fn.Physics2d.physics2dPrismaticJointKind();
+#else
+	#error "flight.Physics2d: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
+extern inline function physics2dPrismaticJointSolver():Physics2DJointSolverRef {
+	return flight._js._fn.Physics2d.physics2dPrismaticJointSolver();
+}
+#else
+extern inline function physics2dPrismaticJointSolver():Physics2DJointSolverRef {
+#if hl
+	return flight._hl._fn.Physics2d.physics2dPrismaticJointSolver();
+#elseif cpp
+	return flight._cpp._fn.Physics2d.physics2dPrismaticJointSolver();
 #else
 	#error "flight.Physics2d: no backend for this target."
 #end
@@ -705,12 +765,42 @@ extern inline function physics2dPulleyJointKind():String {
 #end
 }
 #end
+#if (js && flight_esm)
+extern inline function physics2dPulleyJointSolver():Physics2DJointSolverRef {
+	return flight._js._fn.Physics2d.physics2dPulleyJointSolver();
+}
+#else
+extern inline function physics2dPulleyJointSolver():Physics2DJointSolverRef {
+#if hl
+	return flight._hl._fn.Physics2d.physics2dPulleyJointSolver();
+#elseif cpp
+	return flight._cpp._fn.Physics2d.physics2dPulleyJointSolver();
+#else
+	#error "flight.Physics2d: no backend for this target."
+#end
+}
+#end
 #if (hl || cpp)
 extern inline function physics2dRevoluteJointKind():String {
 #if hl
 	return cast flight._hl._fn.Physics2d.physics2dRevoluteJointKind();
 #elseif cpp
 	return cast flight._cpp._fn.Physics2d.physics2dRevoluteJointKind();
+#else
+	#error "flight.Physics2d: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
+extern inline function physics2dRevoluteJointSolver():Physics2DJointSolverRef {
+	return flight._js._fn.Physics2d.physics2dRevoluteJointSolver();
+}
+#else
+extern inline function physics2dRevoluteJointSolver():Physics2DJointSolverRef {
+#if hl
+	return flight._hl._fn.Physics2d.physics2dRevoluteJointSolver();
+#elseif cpp
+	return flight._cpp._fn.Physics2d.physics2dRevoluteJointSolver();
 #else
 	#error "flight.Physics2d: no backend for this target."
 #end
@@ -727,6 +817,21 @@ extern inline function physics2dRopeJointKind():String {
 #end
 }
 #end
+#if (js && flight_esm)
+extern inline function physics2dRopeJointSolver():Physics2DJointSolverRef {
+	return flight._js._fn.Physics2d.physics2dRopeJointSolver();
+}
+#else
+extern inline function physics2dRopeJointSolver():Physics2DJointSolverRef {
+#if hl
+	return flight._hl._fn.Physics2d.physics2dRopeJointSolver();
+#elseif cpp
+	return flight._cpp._fn.Physics2d.physics2dRopeJointSolver();
+#else
+	#error "flight.Physics2d: no backend for this target."
+#end
+}
+#end
 #if (hl || cpp)
 extern inline function physics2dWeldJointKind():String {
 #if hl
@@ -738,12 +843,42 @@ extern inline function physics2dWeldJointKind():String {
 #end
 }
 #end
+#if (js && flight_esm)
+extern inline function physics2dWeldJointSolver():Physics2DJointSolverRef {
+	return flight._js._fn.Physics2d.physics2dWeldJointSolver();
+}
+#else
+extern inline function physics2dWeldJointSolver():Physics2DJointSolverRef {
+#if hl
+	return flight._hl._fn.Physics2d.physics2dWeldJointSolver();
+#elseif cpp
+	return flight._cpp._fn.Physics2d.physics2dWeldJointSolver();
+#else
+	#error "flight.Physics2d: no backend for this target."
+#end
+}
+#end
 #if (hl || cpp)
 extern inline function physics2dWheelJointKind():String {
 #if hl
 	return cast flight._hl._fn.Physics2d.physics2dWheelJointKind();
 #elseif cpp
 	return cast flight._cpp._fn.Physics2d.physics2dWheelJointKind();
+#else
+	#error "flight.Physics2d: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
+extern inline function physics2dWheelJointSolver():Physics2DJointSolverRef {
+	return flight._js._fn.Physics2d.physics2dWheelJointSolver();
+}
+#else
+extern inline function physics2dWheelJointSolver():Physics2DJointSolverRef {
+#if hl
+	return flight._hl._fn.Physics2d.physics2dWheelJointSolver();
+#elseif cpp
+	return flight._cpp._fn.Physics2d.physics2dWheelJointSolver();
 #else
 	#error "flight.Physics2d: no backend for this target."
 #end
@@ -1329,6 +1464,17 @@ extern inline function isPhysics2dPairOrdered(a:RigidBody2D, b:RigidBody2D):Bool
 	return flight._hl._fn.Physics2d.isPhysics2dPairOrdered(a, b);
 #elseif cpp
 	return flight._cpp._fn.Physics2d.isPhysics2dPairOrdered(a, b);
+#else
+	#error "flight.Physics2d: no backend for this target."
+#end
+}
+#end
+#if (hl || cpp)
+extern inline function physics2dWorldVersion():Int {
+#if hl
+	return flight._hl._fn.Physics2d.physics2dWorldVersion();
+#elseif cpp
+	return flight._cpp._fn.Physics2d.physics2dWorldVersion();
 #else
 	#error "flight.Physics2d: no backend for this target."
 #end

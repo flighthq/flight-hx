@@ -40,12 +40,12 @@ private extern class ScreenInfo_Ffi {
 	@:native("flight_set_screen_info_depth_per_component") static function set_depthPerComponent(ptr:cpp.Star<cpp.Void>, value:Float):Float;
 	@:native("flight_get_screen_info_dpi") static function get_dpi(ptr:cpp.Star<cpp.Void>):Float;
 	@:native("flight_set_screen_info_dpi") static function set_dpi(ptr:cpp.Star<cpp.Void>, value:Float):Float;
-	@:native("flight_field_get_screen_info_label") static function get_label(ptr:cpp.Star<cpp.Void>):cpp.RawPointer<cpp.Char>;
-	@:native("flight_field_set_screen_info_label") static function set_label(ptr:cpp.Star<cpp.Void>, value:cpp.ConstCharStar):Void;
+	@:native("flight_get_screen_info_label") static function get_label(ptr:cpp.Star<cpp.Void>):cpp.RawPointer<cpp.Char>;
+	@:native("flight_set_screen_info_label") static function set_label(ptr:cpp.Star<cpp.Void>, value:cpp.ConstCharStar):Bool;
 	@:native("flight_get_screen_info_internal") static function get_internal(ptr:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_set_screen_info_internal") static function set_internal(ptr:cpp.Star<cpp.Void>, value:Bool):Bool;
-	@:native("flight_field_get_screen_info_touch_support") static function get_touchSupport(ptr:cpp.Star<cpp.Void>):cpp.RawPointer<cpp.Char>;
-	@:native("flight_field_set_screen_info_touch_support") static function set_touchSupport(ptr:cpp.Star<cpp.Void>, value:cpp.ConstCharStar):Void;
+	@:native("flight_get_screen_info_touch_support") static function get_touchSupport(ptr:cpp.Star<cpp.Void>):cpp.RawPointer<cpp.Char>;
+	@:native("flight_set_screen_info_touch_support") static function set_touchSupport(ptr:cpp.Star<cpp.Void>, value:cpp.ConstCharStar):Bool;
 	@:native("flight_get_screen_info_monochrome") static function get_monochrome(ptr:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_set_screen_info_monochrome") static function set_monochrome(ptr:cpp.Star<cpp.Void>, value:Bool):Bool;
 }
@@ -148,7 +148,7 @@ abstract ScreenInfo(cpp.Star<cpp.Void>) {
 	inline function set_dpi(value:Float):Float { ScreenInfo_Ffi.set_dpi(this, value); return value; }
 	public var label(get, set):String;
 	inline function get_label():String { var raw = ScreenInfo_Ffi.get_label(this); if (raw == null) return null; var value:String = (cast raw : cpp.ConstCharStar); ScreenInfo_Ffi.freeString(raw); return value; }
-	inline function set_label(value:String):String { var raw:cpp.ConstCharStar = cast value; ScreenInfo_Ffi.set_label(this, raw); return value; }
+	inline function set_label(value:String):String { var raw:cpp.ConstCharStar = cast (value == null ? "" : value); ScreenInfo_Ffi.set_label(this, raw); return value; }
 	public var internal(get, set):Bool;
 
 	inline function get_internal():Bool return ScreenInfo_Ffi.get_internal(this);
@@ -156,7 +156,7 @@ abstract ScreenInfo(cpp.Star<cpp.Void>) {
 	inline function set_internal(value:Bool):Bool { ScreenInfo_Ffi.set_internal(this, value); return value; }
 	public var touchSupport(get, set):String;
 	inline function get_touchSupport():String { var raw = ScreenInfo_Ffi.get_touchSupport(this); if (raw == null) return null; var value:String = (cast raw : cpp.ConstCharStar); ScreenInfo_Ffi.freeString(raw); return value; }
-	inline function set_touchSupport(value:String):String { var raw:cpp.ConstCharStar = cast value; ScreenInfo_Ffi.set_touchSupport(this, raw); return value; }
+	inline function set_touchSupport(value:String):String { var raw:cpp.ConstCharStar = cast (value == null ? "" : value); ScreenInfo_Ffi.set_touchSupport(this, raw); return value; }
 	public var monochrome(get, set):Bool;
 
 	inline function get_monochrome():Bool return ScreenInfo_Ffi.get_monochrome(this);

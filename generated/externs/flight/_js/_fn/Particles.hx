@@ -40,6 +40,30 @@ extern class Particles {
 	public static function getParticleEmitterConfigBurstCount(config:flight._js.ParticleEmitterConfig):Float;
 	@:native("getParticleEmitterConfigBurstInterval")
 	public static function getParticleEmitterConfigBurstInterval(config:flight._js.ParticleEmitterConfig):Float;
+	@:native("getParticleEmitterConfigColorEndB")
+	public static function getParticleEmitterConfigColorEndB(config:flight._js.ParticleEmitterConfig):Float;
+	@:native("getParticleEmitterConfigColorEndG")
+	public static function getParticleEmitterConfigColorEndG(config:flight._js.ParticleEmitterConfig):Float;
+	@:native("getParticleEmitterConfigColorEndR")
+	public static function getParticleEmitterConfigColorEndR(config:flight._js.ParticleEmitterConfig):Float;
+	@:native("getParticleEmitterConfigColorEndVarianceB")
+	public static function getParticleEmitterConfigColorEndVarianceB(config:flight._js.ParticleEmitterConfig):Float;
+	@:native("getParticleEmitterConfigColorEndVarianceG")
+	public static function getParticleEmitterConfigColorEndVarianceG(config:flight._js.ParticleEmitterConfig):Float;
+	@:native("getParticleEmitterConfigColorEndVarianceR")
+	public static function getParticleEmitterConfigColorEndVarianceR(config:flight._js.ParticleEmitterConfig):Float;
+	@:native("getParticleEmitterConfigColorStartB")
+	public static function getParticleEmitterConfigColorStartB(config:flight._js.ParticleEmitterConfig):Float;
+	@:native("getParticleEmitterConfigColorStartG")
+	public static function getParticleEmitterConfigColorStartG(config:flight._js.ParticleEmitterConfig):Float;
+	@:native("getParticleEmitterConfigColorStartR")
+	public static function getParticleEmitterConfigColorStartR(config:flight._js.ParticleEmitterConfig):Float;
+	@:native("getParticleEmitterConfigColorStartVarianceB")
+	public static function getParticleEmitterConfigColorStartVarianceB(config:flight._js.ParticleEmitterConfig):Float;
+	@:native("getParticleEmitterConfigColorStartVarianceG")
+	public static function getParticleEmitterConfigColorStartVarianceG(config:flight._js.ParticleEmitterConfig):Float;
+	@:native("getParticleEmitterConfigColorStartVarianceR")
+	public static function getParticleEmitterConfigColorStartVarianceR(config:flight._js.ParticleEmitterConfig):Float;
 	@:native("getParticleEmitterConfigDirectionX")
 	public static function getParticleEmitterConfigDirectionX(config:flight._js.ParticleEmitterConfig):Float;
 	@:native("getParticleEmitterConfigDirectionY")

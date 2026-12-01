@@ -165,6 +165,17 @@ extern inline function hasTextInput(node:flight.FlightNode):Bool {
 #end
 }
 #end
+#if (hl || cpp)
+extern inline function createTextInputCaretRectangle():TextSelectionRectangle {
+#if hl
+	return flight._hl._fn.Textinput.createTextInputCaretRectangle();
+#elseif cpp
+	return flight._cpp._fn.Textinput.createTextInputCaretRectangle();
+#else
+	#error "flight.Textinput: no backend for this target."
+#end
+}
+#end
 #if (js && flight_esm)
 extern inline function appendTextInput(source:Dynamic, text:String):Void {
 	flight._js._fn.Textinput.appendTextInput(source, text);
@@ -670,6 +681,17 @@ extern inline function undoTextInput(source:flight.FlightNode):Void {
 	flight._hl._fn.Textinput.undoTextInput(source);
 #elseif cpp
 	flight._cpp._fn.Textinput.undoTextInput(source);
+#else
+	#error "flight.Textinput: no backend for this target."
+#end
+}
+#end
+#if (hl || cpp)
+extern inline function createTextInputKeyboardData():InputKeyboardData {
+#if hl
+	return flight._hl._fn.Textinput.createTextInputKeyboardData();
+#elseif cpp
+	return flight._cpp._fn.Textinput.createTextInputKeyboardData();
 #else
 	#error "flight.Textinput: no backend for this target."
 #end

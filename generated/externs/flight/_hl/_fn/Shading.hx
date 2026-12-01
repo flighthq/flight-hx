@@ -23,6 +23,8 @@ extern class Shading {
 	public static function createRimModifier():flight._hl.RimModifier;
 	@:hlNative("flight", "flight_create_shaded_material")
 	public static function createShadedMaterial():flight._hl.ShadedMaterial;
+	@:hlNative("flight", "flight_shaded_material_kind")
+	public static function shadedMaterialKind():hl.Bytes;
 	@:hlNative("flight", "flight_create_toon_modifier")
 	public static function createToonModifier():flight._hl.ToonModifier;
 	@:hlNative("flight", "flight_create_vertex_displace_modifier")

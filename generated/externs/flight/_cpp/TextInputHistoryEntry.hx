@@ -10,10 +10,10 @@ private extern class TextInputHistoryEntry_Ffi {
 	@:native("flight_set_text_input_history_entry_selection_index_after") static function set_selectionIndexAfter(ptr:cpp.Star<cpp.Void>, value:Int):Int;
 	@:native("flight_get_text_input_history_entry_selection_index_before") static function get_selectionIndexBefore(ptr:cpp.Star<cpp.Void>):Int;
 	@:native("flight_set_text_input_history_entry_selection_index_before") static function set_selectionIndexBefore(ptr:cpp.Star<cpp.Void>, value:Int):Int;
-	@:native("flight_field_get_text_input_history_entry_text_after") static function get_textAfter(ptr:cpp.Star<cpp.Void>):cpp.RawPointer<cpp.Char>;
-	@:native("flight_field_set_text_input_history_entry_text_after") static function set_textAfter(ptr:cpp.Star<cpp.Void>, value:cpp.ConstCharStar):Void;
-	@:native("flight_field_get_text_input_history_entry_text_before") static function get_textBefore(ptr:cpp.Star<cpp.Void>):cpp.RawPointer<cpp.Char>;
-	@:native("flight_field_set_text_input_history_entry_text_before") static function set_textBefore(ptr:cpp.Star<cpp.Void>, value:cpp.ConstCharStar):Void;
+	@:native("flight_get_text_input_history_entry_text_after") static function get_textAfter(ptr:cpp.Star<cpp.Void>):cpp.RawPointer<cpp.Char>;
+	@:native("flight_set_text_input_history_entry_text_after") static function set_textAfter(ptr:cpp.Star<cpp.Void>, value:cpp.ConstCharStar):Bool;
+	@:native("flight_get_text_input_history_entry_text_before") static function get_textBefore(ptr:cpp.Star<cpp.Void>):cpp.RawPointer<cpp.Char>;
+	@:native("flight_set_text_input_history_entry_text_before") static function set_textBefore(ptr:cpp.Star<cpp.Void>, value:cpp.ConstCharStar):Bool;
 }
 
 abstract TextInputHistoryEntry(cpp.Star<cpp.Void>) {
@@ -39,8 +39,8 @@ abstract TextInputHistoryEntry(cpp.Star<cpp.Void>) {
 	inline function set_selectionIndexBefore(value:Int):Int { TextInputHistoryEntry_Ffi.set_selectionIndexBefore(this, value); return value; }
 	public var textAfter(get, set):String;
 	inline function get_textAfter():String { var raw = TextInputHistoryEntry_Ffi.get_textAfter(this); if (raw == null) return null; var value:String = (cast raw : cpp.ConstCharStar); TextInputHistoryEntry_Ffi.freeString(raw); return value; }
-	inline function set_textAfter(value:String):String { var raw:cpp.ConstCharStar = cast value; TextInputHistoryEntry_Ffi.set_textAfter(this, raw); return value; }
+	inline function set_textAfter(value:String):String { var raw:cpp.ConstCharStar = cast (value == null ? "" : value); TextInputHistoryEntry_Ffi.set_textAfter(this, raw); return value; }
 	public var textBefore(get, set):String;
 	inline function get_textBefore():String { var raw = TextInputHistoryEntry_Ffi.get_textBefore(this); if (raw == null) return null; var value:String = (cast raw : cpp.ConstCharStar); TextInputHistoryEntry_Ffi.freeString(raw); return value; }
-	inline function set_textBefore(value:String):String { var raw:cpp.ConstCharStar = cast value; TextInputHistoryEntry_Ffi.set_textBefore(this, raw); return value; }
+	inline function set_textBefore(value:String):String { var raw:cpp.ConstCharStar = cast (value == null ? "" : value); TextInputHistoryEntry_Ffi.set_textBefore(this, raw); return value; }
 }

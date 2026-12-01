@@ -98,7 +98,7 @@ extern inline function isMotionPathAtEnd(mp:MotionPath):Bool {
 }
 #end
 #if (js && flight_esm)
-extern inline function setMotionPathDirection(mp:MotionPath, direction:Int):Void {
+extern inline function setMotionPathDirection(mp:MotionPath, direction:Dynamic):Void {
 	flight._js._fn.MotionPath.setMotionPathDirection(mp, direction);
 }
 #else

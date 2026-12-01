@@ -26,8 +26,8 @@ private extern class RichTextData_Ffi {
 	@:native("flight_set_rich_text_data_scroll_v") static function set_scrollV(ptr:cpp.Star<cpp.Void>, value:Float):Float;
 	@:native("flight_get_rich_text_data_selectable") static function get_selectable(ptr:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_set_rich_text_data_selectable") static function set_selectable(ptr:cpp.Star<cpp.Void>, value:Bool):Bool;
-	@:native("flight_field_get_rich_text_data_text") static function get_text(ptr:cpp.Star<cpp.Void>):cpp.RawPointer<cpp.Char>;
-	@:native("flight_field_set_rich_text_data_text") static function set_text(ptr:cpp.Star<cpp.Void>, value:cpp.ConstCharStar):Void;
+	@:native("flight_get_rich_text_data_text") static function get_text(ptr:cpp.Star<cpp.Void>):cpp.RawPointer<cpp.Char>;
+	@:native("flight_set_rich_text_data_text") static function set_text(ptr:cpp.Star<cpp.Void>, value:cpp.ConstCharStar):Bool;
 	@:native("flight_get_rich_text_data_text_color") static function get_textColor(ptr:cpp.Star<cpp.Void>):Int;
 	@:native("flight_set_rich_text_data_text_color") static function set_textColor(ptr:cpp.Star<cpp.Void>, value:Int):Int;
 	@:native("flight_get_rich_text_data_width") static function get_width(ptr:cpp.Star<cpp.Void>):Float;
@@ -99,7 +99,7 @@ abstract RichTextData(cpp.Star<cpp.Void>) {
 	inline function set_selectable(value:Bool):Bool { RichTextData_Ffi.set_selectable(this, value); return value; }
 	public var text(get, set):String;
 	inline function get_text():String { var raw = RichTextData_Ffi.get_text(this); if (raw == null) return null; var value:String = (cast raw : cpp.ConstCharStar); RichTextData_Ffi.freeString(raw); return value; }
-	inline function set_text(value:String):String { var raw:cpp.ConstCharStar = cast value; RichTextData_Ffi.set_text(this, raw); return value; }
+	inline function set_text(value:String):String { var raw:cpp.ConstCharStar = cast (value == null ? "" : value); RichTextData_Ffi.set_text(this, raw); return value; }
 	public var textColor(get, set):Int;
 
 	inline function get_textColor():Int return RichTextData_Ffi.get_textColor(this);

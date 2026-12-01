@@ -1,6 +1,6 @@
 # Flight producer patches
 
-`manifest.json` lists the active patch stack for Flight `67103119f68b656e41d93a98c7612b2f3608194b`. The prepare step
+`manifest.json` lists the active patch stack for Flight `6a8cec10890408e9b494b6c53bd2471a6b0433a0`. The prepare step
 applies the patches in order to an isolated checkout. The extern and native
 artifact manifests record their hashes.
 
@@ -16,14 +16,15 @@ artifact manifests record their hashes.
 - `0019-typed-esm-records.patch` projects object-literal values, mapped and
   intersected host capabilities, and shared fields of tagged unions into typed
   Haxe records.
-- `0020-refresh-native-carrier-policy.patch` matches Flight's small optional
-  integer returns and unsigned tuple carriers, records native signatures that
-  need dedicated lowering, and keeps JS-only facades out of native typing.
+- `0020-refresh-native-carrier-policy.patch` keeps JS-only facades out
+  of native typing.
 - `0021-validate-public-esm-exports.patch` checks JS bindings against public
   SDK exports and preserves the Haxe host helpers and node property setters.
 - `0022-preserve-path-release.patch` keeps `flight.Path.freePath` available
   through the new shared path release function.
 - `0023-guard-hashlink-field-offsets.patch` routes field access on shared
   and node handles through native accessors.
+- `0024-use-upstream-string-field-accessors.patch` binds string properties
+  to Flight's canonical UTF-8 field accessors.
 
 Flight provides desktop and headless C APIs through optional Cargo features.

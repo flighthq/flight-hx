@@ -41,6 +41,8 @@ extern class Power {
 	/** Native allocation release is unnecessary on JavaScript. */
 	public static inline function freePower(ptr:flight._js.Power):Void {}
 	/** Native allocation release is unnecessary on JavaScript. */
+	public static inline function freePowerContext(ptr:flight._js.PowerContext):Void {}
+	/** Native allocation release is unnecessary on JavaScript. */
 	public static inline function freePowerKeepAwakeAcquireFuture(ptr:flight._js.PowerKeepAwakeAcquireFuture):Void {}
 	/** Native allocation release is unnecessary on JavaScript. */
 	public static inline function freePowerBatteryHealth(ptr:flight._js.PowerBatteryHealth):Void {}

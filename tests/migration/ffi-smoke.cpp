@@ -58,9 +58,9 @@ int main() {
   if (flight_decompress_deflate(nullptr, 0, 4, 1)) return 16;
   void* font = flight_create_font_resource();
   const char* family = "Sans Ω";
-  flight_field_set_font_resource_family(font, family);
-  char* family_copy = flight_field_get_font_resource_family(font);
-  flight_field_set_font_resource_family(font, nullptr);
+  if (!flight_set_font_resource_family(font, family)) return 21;
+  char* family_copy = flight_get_font_resource_family(font);
+  if (flight_set_font_resource_family(font, nullptr)) return 22;
   flight_free_font_resource(font);
   if (!family_copy || std::strcmp(family, family_copy) != 0) return 17;
   flight_free_string(family_copy);

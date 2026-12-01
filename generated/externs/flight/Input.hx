@@ -485,6 +485,61 @@ extern inline function stopInputKeyRepeatTimer(timer:Dynamic):Void {
 #end
 }
 #end
+#if (hl || cpp)
+extern inline function keyCode(label:String):haxe.Int64 {
+#if hl
+	return flight._hl._fn.Input.keyCode(cast label);
+#elseif cpp
+	return flight._cpp._fn.Input.keyCode(cast label);
+#else
+	#error "flight.Input: no backend for this target."
+#end
+}
+#end
+#if (hl || cpp)
+extern inline function keyModifier(label:String):haxe.Int64 {
+#if hl
+	return flight._hl._fn.Input.keyModifier(cast label);
+#elseif cpp
+	return flight._cpp._fn.Input.keyModifier(cast label);
+#else
+	#error "flight.Input: no backend for this target."
+#end
+}
+#end
+#if (hl || cpp)
+extern inline function gamepadAxisKind(label:String):haxe.Int64 {
+#if hl
+	return flight._hl._fn.Input.gamepadAxisKind(cast label);
+#elseif cpp
+	return flight._cpp._fn.Input.gamepadAxisKind(cast label);
+#else
+	#error "flight.Input: no backend for this target."
+#end
+}
+#end
+#if (hl || cpp)
+extern inline function gamepadButtonKind(label:String):haxe.Int64 {
+#if hl
+	return flight._hl._fn.Input.gamepadButtonKind(cast label);
+#elseif cpp
+	return flight._cpp._fn.Input.gamepadButtonKind(cast label);
+#else
+	#error "flight.Input: no backend for this target."
+#end
+}
+#end
+#if (hl || cpp)
+extern inline function gamepadMapping(label:String):haxe.Int64 {
+#if hl
+	return flight._hl._fn.Input.gamepadMapping(cast label);
+#elseif cpp
+	return flight._cpp._fn.Input.gamepadMapping(cast label);
+#else
+	#error "flight.Input: no backend for this target."
+#end
+}
+#end
 #if (js && flight_esm)
 extern inline function freeInputManagerRef(ptr:InputManager):Void {
 	flight._js._fn.Input.freeInputManagerRef(ptr);
@@ -555,6 +610,21 @@ extern inline function freeInputKeyRepeatTimerRef(ptr:InputKeyRepeatTimer):Void 
 	flight._hl._fn.Input.freeInputKeyRepeatTimerRef(ptr);
 #elseif cpp
 	flight._cpp._fn.Input.freeInputKeyRepeatTimerRef(ptr);
+#else
+	#error "flight.Input: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
+extern inline function freeInputKeyboardData(ptr:InputKeyboardData):Void {
+	flight._js._fn.Input.freeInputKeyboardData(ptr);
+}
+#else
+extern inline function freeInputKeyboardData(ptr:InputKeyboardData):Void {
+#if hl
+	flight._hl._fn.Input.freeInputKeyboardData(ptr);
+#elseif cpp
+	flight._cpp._fn.Input.freeInputKeyboardData(ptr);
 #else
 	#error "flight.Input: no backend for this target."
 #end

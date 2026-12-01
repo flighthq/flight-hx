@@ -101,6 +101,8 @@ extern class Camera {
 	/** Native allocation release is unnecessary on JavaScript. */
 	public static inline function freeCamera3D(ptr:flight._js.Camera3D):Void {}
 	/** Native allocation release is unnecessary on JavaScript. */
+	public static inline function freeProjection(ptr:flight._js.Projection):Void {}
+	/** Native allocation release is unnecessary on JavaScript. */
 	public static inline function freeCamera2D(ptr:flight._js.Camera2D):Void {}
 	/** Native allocation release is unnecessary on JavaScript. */
 	public static inline function freeCamera3DviewExplanation(ptr:flight._js.Camera3DViewExplanation):Void {}

@@ -15,6 +15,8 @@ extern class Text {
 	public static function getNativeTextString(source:flight._hl.FlightNode):hl.Bytes;
 	@:hlNative("flight", "flight_get_native_text_style")
 	public static function getNativeTextStyle(source:flight._hl.FlightNode):hl.Bytes;
+	@:hlNative("flight", "flight_native_text_kind")
+	public static function nativeTextKind():hl.Bytes;
 	@:hlNative("flight", "flight_patch_native_text_style")
 	public static function patchNativeTextStyle(source:flight._hl.FlightNode, patch:flight._hl.NativeTextStyle):Void;
 	@:hlNative("flight", "flight_set_native_text_auto_size")
@@ -83,6 +85,8 @@ extern class Text {
 	public static function removeRichTextFormatRangesIn(source:flight._hl.FlightNode, begin:Int, end:Int):Void;
 	@:hlNative("flight", "flight_replace_rich_text_string")
 	public static function replaceRichTextString(source:flight._hl.FlightNode, beginIndex:Int, endIndex:Int, value:hl.Bytes):Void;
+	@:hlNative("flight", "flight_rich_text_kind")
+	public static function richTextKind():hl.Bytes;
 	@:hlNative("flight", "flight_set_rich_text_background")
 	public static function setRichTextBackground(source:flight._hl.FlightNode, value:Bool):Void;
 	@:hlNative("flight", "flight_set_rich_text_background_color")
@@ -145,6 +149,8 @@ extern class Text {
 	public static function setTextLabelVerticalAlign(source:flight._hl.FlightNode, value:Int):Void;
 	@:hlNative("flight", "flight_set_text_label_width")
 	public static function setTextLabelWidth(source:flight._hl.FlightNode, value:Float):Void;
+	@:hlNative("flight", "flight_text_label_kind")
+	public static function textLabelKind():hl.Bytes;
 	@:hlNative("flight", "flight_get_text_layout")
 	public static function getTextLayout(source:flight._hl.FlightNode):hl.Bytes;
 	@:hlNative("flight", "flight_get_text_layout_metrics")

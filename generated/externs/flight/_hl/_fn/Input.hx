@@ -65,6 +65,16 @@ extern class Input {
 	public static function advanceInputKeyRepeatTimer(timer:hl.Bytes, nowMs:Float):Void;
 	@:hlNative("flight", "flight_stop_input_key_repeat_timer")
 	public static function stopInputKeyRepeatTimer(timer:hl.Bytes):Void;
+	@:hlNative("flight", "flight_key_code")
+	public static function keyCode(label:hl.Bytes):haxe.Int64;
+	@:hlNative("flight", "flight_key_modifier")
+	public static function keyModifier(label:hl.Bytes):haxe.Int64;
+	@:hlNative("flight", "flight_gamepad_axis_kind")
+	public static function gamepadAxisKind(label:hl.Bytes):haxe.Int64;
+	@:hlNative("flight", "flight_gamepad_button_kind")
+	public static function gamepadButtonKind(label:hl.Bytes):haxe.Int64;
+	@:hlNative("flight", "flight_gamepad_mapping")
+	public static function gamepadMapping(label:hl.Bytes):haxe.Int64;
 	@:hlNative("flight", "flight_free_input_manager_ref")
 	public static function freeInputManagerRef(ptr:flight._hl.InputManager):Void;
 	@:hlNative("flight", "flight_free_input_state_ref")
@@ -75,4 +85,6 @@ extern class Input {
 	public static function freeInputTargetHandleRef(ptr:flight._hl.InputTargetHandle):Void;
 	@:hlNative("flight", "flight_free_input_key_repeat_timer_ref")
 	public static function freeInputKeyRepeatTimerRef(ptr:flight._hl.InputKeyRepeatTimer):Void;
+	@:hlNative("flight", "flight_free_input_keyboard_data")
+	public static function freeInputKeyboardData(ptr:flight._hl.InputKeyboardData):Void;
 }

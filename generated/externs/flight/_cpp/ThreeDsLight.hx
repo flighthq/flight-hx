@@ -10,8 +10,8 @@ private extern class ThreeDsLight_Ffi {
 	@:native("flight_set_three_ds_light_hotspot") static function set_hotspot(ptr:cpp.Star<cpp.Void>, value:Float):Float;
 	@:native("flight_get_three_ds_light_multiplier") static function get_multiplier(ptr:cpp.Star<cpp.Void>):Float;
 	@:native("flight_set_three_ds_light_multiplier") static function set_multiplier(ptr:cpp.Star<cpp.Void>, value:Float):Float;
-	@:native("flight_field_get_three_ds_light_name") static function get_name(ptr:cpp.Star<cpp.Void>):cpp.RawPointer<cpp.Char>;
-	@:native("flight_field_set_three_ds_light_name") static function set_name(ptr:cpp.Star<cpp.Void>, value:cpp.ConstCharStar):Void;
+	@:native("flight_get_three_ds_light_name") static function get_name(ptr:cpp.Star<cpp.Void>):cpp.RawPointer<cpp.Char>;
+	@:native("flight_set_three_ds_light_name") static function set_name(ptr:cpp.Star<cpp.Void>, value:cpp.ConstCharStar):Bool;
 }
 
 abstract ThreeDsLight(cpp.Star<cpp.Void>) {
@@ -37,5 +37,5 @@ abstract ThreeDsLight(cpp.Star<cpp.Void>) {
 	inline function set_multiplier(value:Float):Float { ThreeDsLight_Ffi.set_multiplier(this, value); return value; }
 	public var name(get, set):String;
 	inline function get_name():String { var raw = ThreeDsLight_Ffi.get_name(this); if (raw == null) return null; var value:String = (cast raw : cpp.ConstCharStar); ThreeDsLight_Ffi.freeString(raw); return value; }
-	inline function set_name(value:String):String { var raw:cpp.ConstCharStar = cast value; ThreeDsLight_Ffi.set_name(this, raw); return value; }
+	inline function set_name(value:String):String { var raw:cpp.ConstCharStar = cast (value == null ? "" : value); ThreeDsLight_Ffi.set_name(this, raw); return value; }
 }

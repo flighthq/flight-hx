@@ -78,4 +78,6 @@ extern class Input {
 	public static inline function freeInputTargetHandleRef(ptr:flight._js.InputTargetHandle):Void {}
 	/** Native allocation release is unnecessary on JavaScript. */
 	public static inline function freeInputKeyRepeatTimerRef(ptr:flight._js.InputKeyRepeatTimer):Void {}
+	/** Native allocation release is unnecessary on JavaScript. */
+	public static inline function freeInputKeyboardData(ptr:flight._js.InputKeyboardData):Void {}
 }

@@ -29,6 +29,10 @@ extern class Particleemitter {
 	public static function getParticleEmitter2dParticleVelocity(out:flight._cpp.Vector2, source:flight._cpp.FlightNode, index:Int):Bool;
 	@:native("flight_is_particle_emitter_3d")
 	public static function isParticleEmitter3d(node:flight._cpp.FlightNode):Bool;
+	@:native("flight_particle_emitter_2d_kind")
+	public static function particleEmitter2dKind():cpp.ConstCharStar;
+	@:native("flight_particle_emitter_3d_kind")
+	public static function particleEmitter3dKind():cpp.ConstCharStar;
 	@:native("flight_remove_particle_emitter_2d_particle")
 	public static function removeParticleEmitter2dParticle(target:flight._cpp.FlightNode, index:Int):Void;
 	@:native("flight_reserve_particle_emitter_2d")

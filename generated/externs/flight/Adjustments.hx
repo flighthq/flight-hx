@@ -30,6 +30,39 @@ extern inline function createChannelMixerAdjustment(options:ChannelMixerAdjustme
 #end
 }
 #end
+#if (hl || cpp)
+extern inline function colorAdjustmentAffine():Int {
+#if hl
+	return flight._hl._fn.Adjustments.colorAdjustmentAffine();
+#elseif cpp
+	return flight._cpp._fn.Adjustments.colorAdjustmentAffine();
+#else
+	#error "flight.Adjustments: no backend for this target."
+#end
+}
+#end
+#if (hl || cpp)
+extern inline function colorAdjustmentChannelMixing():Int {
+#if hl
+	return flight._hl._fn.Adjustments.colorAdjustmentChannelMixing();
+#elseif cpp
+	return flight._cpp._fn.Adjustments.colorAdjustmentChannelMixing();
+#else
+	#error "flight.Adjustments: no backend for this target."
+#end
+}
+#end
+#if (hl || cpp)
+extern inline function colorAdjustmentNone():Int {
+#if hl
+	return flight._hl._fn.Adjustments.colorAdjustmentNone();
+#elseif cpp
+	return flight._cpp._fn.Adjustments.colorAdjustmentNone();
+#else
+	#error "flight.Adjustments: no backend for this target."
+#end
+}
+#end
 #if (js && flight_esm)
 extern inline function isAffineColorMatrix(matrix:Dynamic):Bool {
 	return flight._js._fn.Adjustments.isAffineColorMatrix(matrix);
@@ -85,6 +118,17 @@ extern inline function bakeColorLut(transforms:Dynamic, transformsLen:Int, size:
 	return flight._hl._fn.Adjustments.bakeColorLut(transforms, transformsLen, size);
 #elseif cpp
 	return flight._cpp._fn.Adjustments.bakeColorLut(transforms, transformsLen, size);
+#else
+	#error "flight.Adjustments: no backend for this target."
+#end
+}
+#end
+#if (hl || cpp)
+extern inline function colorLutDefaultSize():Int {
+#if hl
+	return flight._hl._fn.Adjustments.colorLutDefaultSize();
+#elseif cpp
+	return flight._cpp._fn.Adjustments.colorLutDefaultSize();
 #else
 	#error "flight.Adjustments: no backend for this target."
 #end
@@ -1045,6 +1089,17 @@ extern inline function applyColorMatrixToColor(matrix:Dynamic, packedRgba:Int):I
 	return flight._hl._fn.Adjustments.applyColorMatrixToColor(matrix, packedRgba);
 #elseif cpp
 	return flight._cpp._fn.Adjustments.applyColorMatrixToColor(matrix, packedRgba);
+#else
+	#error "flight.Adjustments: no backend for this target."
+#end
+}
+#end
+#if (hl || cpp)
+extern inline function colorMatrixLength():Int {
+#if hl
+	return flight._hl._fn.Adjustments.colorMatrixLength();
+#elseif cpp
+	return flight._cpp._fn.Adjustments.colorMatrixLength();
 #else
 	#error "flight.Adjustments: no backend for this target."
 #end

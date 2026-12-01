@@ -37,6 +37,17 @@ extern inline function createPower():Power {
 #end
 }
 #end
+#if (hl || cpp)
+extern inline function createPowerContext():PowerContext {
+#if hl
+	return flight._hl._fn.Power.createPowerContext();
+#elseif cpp
+	return flight._cpp._fn.Power.createPowerContext();
+#else
+	#error "flight.Power: no backend for this target."
+#end
+}
+#end
 #if (js && flight_esm)
 extern inline function acquirePowerKeepAwake(hostPowerKeepAwake:HostPowerKeepAwakeCapability, mode:Null<Dynamic>):PowerKeepAwakeAcquireFuture {
 	return flight._js._fn.Power.acquirePowerKeepAwake(hostPowerKeepAwake, mode);
@@ -302,6 +313,21 @@ extern inline function freePower(ptr:Power):Void {
 	flight._hl._fn.Power.freePower(ptr);
 #elseif cpp
 	flight._cpp._fn.Power.freePower(ptr);
+#else
+	#error "flight.Power: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
+extern inline function freePowerContext(ptr:PowerContext):Void {
+	flight._js._fn.Power.freePowerContext(ptr);
+}
+#else
+extern inline function freePowerContext(ptr:PowerContext):Void {
+#if hl
+	flight._hl._fn.Power.freePowerContext(ptr);
+#elseif cpp
+	flight._cpp._fn.Power.freePowerContext(ptr);
 #else
 	#error "flight.Power: no backend for this target."
 #end

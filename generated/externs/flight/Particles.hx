@@ -276,6 +276,186 @@ extern inline function getParticleEmitterConfigBurstInterval(config:ParticleEmit
 }
 #end
 #if (js && flight_esm)
+extern inline function getParticleEmitterConfigColorEndB(config:ParticleEmitterConfig):Float {
+	return flight._js._fn.Particles.getParticleEmitterConfigColorEndB(config);
+}
+#else
+extern inline function getParticleEmitterConfigColorEndB(config:ParticleEmitterConfig):Float {
+#if hl
+	return flight._hl._fn.Particles.getParticleEmitterConfigColorEndB(config);
+#elseif cpp
+	return flight._cpp._fn.Particles.getParticleEmitterConfigColorEndB(config);
+#else
+	#error "flight.Particles: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
+extern inline function getParticleEmitterConfigColorEndG(config:ParticleEmitterConfig):Float {
+	return flight._js._fn.Particles.getParticleEmitterConfigColorEndG(config);
+}
+#else
+extern inline function getParticleEmitterConfigColorEndG(config:ParticleEmitterConfig):Float {
+#if hl
+	return flight._hl._fn.Particles.getParticleEmitterConfigColorEndG(config);
+#elseif cpp
+	return flight._cpp._fn.Particles.getParticleEmitterConfigColorEndG(config);
+#else
+	#error "flight.Particles: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
+extern inline function getParticleEmitterConfigColorEndR(config:ParticleEmitterConfig):Float {
+	return flight._js._fn.Particles.getParticleEmitterConfigColorEndR(config);
+}
+#else
+extern inline function getParticleEmitterConfigColorEndR(config:ParticleEmitterConfig):Float {
+#if hl
+	return flight._hl._fn.Particles.getParticleEmitterConfigColorEndR(config);
+#elseif cpp
+	return flight._cpp._fn.Particles.getParticleEmitterConfigColorEndR(config);
+#else
+	#error "flight.Particles: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
+extern inline function getParticleEmitterConfigColorEndVarianceB(config:ParticleEmitterConfig):Float {
+	return flight._js._fn.Particles.getParticleEmitterConfigColorEndVarianceB(config);
+}
+#else
+extern inline function getParticleEmitterConfigColorEndVarianceB(config:ParticleEmitterConfig):Float {
+#if hl
+	return flight._hl._fn.Particles.getParticleEmitterConfigColorEndVarianceB(config);
+#elseif cpp
+	return flight._cpp._fn.Particles.getParticleEmitterConfigColorEndVarianceB(config);
+#else
+	#error "flight.Particles: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
+extern inline function getParticleEmitterConfigColorEndVarianceG(config:ParticleEmitterConfig):Float {
+	return flight._js._fn.Particles.getParticleEmitterConfigColorEndVarianceG(config);
+}
+#else
+extern inline function getParticleEmitterConfigColorEndVarianceG(config:ParticleEmitterConfig):Float {
+#if hl
+	return flight._hl._fn.Particles.getParticleEmitterConfigColorEndVarianceG(config);
+#elseif cpp
+	return flight._cpp._fn.Particles.getParticleEmitterConfigColorEndVarianceG(config);
+#else
+	#error "flight.Particles: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
+extern inline function getParticleEmitterConfigColorEndVarianceR(config:ParticleEmitterConfig):Float {
+	return flight._js._fn.Particles.getParticleEmitterConfigColorEndVarianceR(config);
+}
+#else
+extern inline function getParticleEmitterConfigColorEndVarianceR(config:ParticleEmitterConfig):Float {
+#if hl
+	return flight._hl._fn.Particles.getParticleEmitterConfigColorEndVarianceR(config);
+#elseif cpp
+	return flight._cpp._fn.Particles.getParticleEmitterConfigColorEndVarianceR(config);
+#else
+	#error "flight.Particles: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
+extern inline function getParticleEmitterConfigColorStartB(config:ParticleEmitterConfig):Float {
+	return flight._js._fn.Particles.getParticleEmitterConfigColorStartB(config);
+}
+#else
+extern inline function getParticleEmitterConfigColorStartB(config:ParticleEmitterConfig):Float {
+#if hl
+	return flight._hl._fn.Particles.getParticleEmitterConfigColorStartB(config);
+#elseif cpp
+	return flight._cpp._fn.Particles.getParticleEmitterConfigColorStartB(config);
+#else
+	#error "flight.Particles: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
+extern inline function getParticleEmitterConfigColorStartG(config:ParticleEmitterConfig):Float {
+	return flight._js._fn.Particles.getParticleEmitterConfigColorStartG(config);
+}
+#else
+extern inline function getParticleEmitterConfigColorStartG(config:ParticleEmitterConfig):Float {
+#if hl
+	return flight._hl._fn.Particles.getParticleEmitterConfigColorStartG(config);
+#elseif cpp
+	return flight._cpp._fn.Particles.getParticleEmitterConfigColorStartG(config);
+#else
+	#error "flight.Particles: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
+extern inline function getParticleEmitterConfigColorStartR(config:ParticleEmitterConfig):Float {
+	return flight._js._fn.Particles.getParticleEmitterConfigColorStartR(config);
+}
+#else
+extern inline function getParticleEmitterConfigColorStartR(config:ParticleEmitterConfig):Float {
+#if hl
+	return flight._hl._fn.Particles.getParticleEmitterConfigColorStartR(config);
+#elseif cpp
+	return flight._cpp._fn.Particles.getParticleEmitterConfigColorStartR(config);
+#else
+	#error "flight.Particles: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
+extern inline function getParticleEmitterConfigColorStartVarianceB(config:ParticleEmitterConfig):Float {
+	return flight._js._fn.Particles.getParticleEmitterConfigColorStartVarianceB(config);
+}
+#else
+extern inline function getParticleEmitterConfigColorStartVarianceB(config:ParticleEmitterConfig):Float {
+#if hl
+	return flight._hl._fn.Particles.getParticleEmitterConfigColorStartVarianceB(config);
+#elseif cpp
+	return flight._cpp._fn.Particles.getParticleEmitterConfigColorStartVarianceB(config);
+#else
+	#error "flight.Particles: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
+extern inline function getParticleEmitterConfigColorStartVarianceG(config:ParticleEmitterConfig):Float {
+	return flight._js._fn.Particles.getParticleEmitterConfigColorStartVarianceG(config);
+}
+#else
+extern inline function getParticleEmitterConfigColorStartVarianceG(config:ParticleEmitterConfig):Float {
+#if hl
+	return flight._hl._fn.Particles.getParticleEmitterConfigColorStartVarianceG(config);
+#elseif cpp
+	return flight._cpp._fn.Particles.getParticleEmitterConfigColorStartVarianceG(config);
+#else
+	#error "flight.Particles: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
+extern inline function getParticleEmitterConfigColorStartVarianceR(config:ParticleEmitterConfig):Float {
+	return flight._js._fn.Particles.getParticleEmitterConfigColorStartVarianceR(config);
+}
+#else
+extern inline function getParticleEmitterConfigColorStartVarianceR(config:ParticleEmitterConfig):Float {
+#if hl
+	return flight._hl._fn.Particles.getParticleEmitterConfigColorStartVarianceR(config);
+#elseif cpp
+	return flight._cpp._fn.Particles.getParticleEmitterConfigColorStartVarianceR(config);
+#else
+	#error "flight.Particles: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
 extern inline function getParticleEmitterConfigDirectionX(config:ParticleEmitterConfig):Float {
 	return flight._js._fn.Particles.getParticleEmitterConfigDirectionX(config);
 }

@@ -90,8 +90,8 @@ private extern class ParticleDesignerDocument_Ffi {
 	@:native("flight_set_particle_designer_document_start_particle_size") static function set_startParticleSize(ptr:cpp.Star<cpp.Void>, value:Single):Single;
 	@:native("flight_get_particle_designer_document_start_particle_size_variance") static function get_startParticleSizeVariance(ptr:cpp.Star<cpp.Void>):Single;
 	@:native("flight_set_particle_designer_document_start_particle_size_variance") static function set_startParticleSizeVariance(ptr:cpp.Star<cpp.Void>, value:Single):Single;
-	@:native("flight_field_get_particle_designer_document_texture_file_name") static function get_textureFileName(ptr:cpp.Star<cpp.Void>):cpp.RawPointer<cpp.Char>;
-	@:native("flight_field_set_particle_designer_document_texture_file_name") static function set_textureFileName(ptr:cpp.Star<cpp.Void>, value:cpp.ConstCharStar):Void;
+	@:native("flight_get_particle_designer_document_texture_file_name") static function get_textureFileName(ptr:cpp.Star<cpp.Void>):cpp.RawPointer<cpp.Char>;
+	@:native("flight_set_particle_designer_document_texture_file_name") static function set_textureFileName(ptr:cpp.Star<cpp.Void>, value:cpp.ConstCharStar):Bool;
 }
 
 abstract ParticleDesignerDocument(cpp.Star<cpp.Void>) {
@@ -317,5 +317,5 @@ abstract ParticleDesignerDocument(cpp.Star<cpp.Void>) {
 	inline function set_startParticleSizeVariance(value:Single):Single { ParticleDesignerDocument_Ffi.set_startParticleSizeVariance(this, value); return value; }
 	public var textureFileName(get, set):String;
 	inline function get_textureFileName():String { var raw = ParticleDesignerDocument_Ffi.get_textureFileName(this); if (raw == null) return null; var value:String = (cast raw : cpp.ConstCharStar); ParticleDesignerDocument_Ffi.freeString(raw); return value; }
-	inline function set_textureFileName(value:String):String { var raw:cpp.ConstCharStar = cast value; ParticleDesignerDocument_Ffi.set_textureFileName(this, raw); return value; }
+	inline function set_textureFileName(value:String):String { var raw:cpp.ConstCharStar = cast (value == null ? "" : value); ParticleDesignerDocument_Ffi.set_textureFileName(this, raw); return value; }
 }

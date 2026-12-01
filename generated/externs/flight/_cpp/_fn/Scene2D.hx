@@ -37,6 +37,14 @@ extern class Scene2D {
 	public static function cloneSprite(source:flight._cpp.FlightNode):flight._cpp.FlightNode;
 	@:native("flight_compute_sprite_local_bounds_rectangle")
 	public static function computeSpriteLocalBoundsRectangle(out:flight._cpp.Rectangle, source:flight._cpp.FlightNode):Void;
+	@:native("flight_display_object_kind")
+	public static function displayObjectKind():cpp.ConstCharStar;
+	@:native("flight_html_view_kind")
+	public static function htmlViewKind():cpp.ConstCharStar;
+	@:native("flight_scale9_sprite_kind")
+	public static function scale9SpriteKind():cpp.ConstCharStar;
+	@:native("flight_sprite_kind")
+	public static function spriteKind():cpp.ConstCharStar;
 	@:native("flight_free_scene2_dsignals_ref")
 	public static function freeScene2DsignalsRef(ptr:flight._cpp.Scene2DSignals):Void;
 	@:native("flight_free_scene2_dkind_usage")

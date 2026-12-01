@@ -570,6 +570,17 @@ extern inline function writeVertexListSupport3d(vertices:Dynamic, verticesLen:In
 #end
 }
 #end
+#if (hl || cpp)
+extern inline function featureIndexLimit():haxe.Int64 {
+#if hl
+	return flight._hl._fn.Collision.featureIndexLimit();
+#elseif cpp
+	return flight._cpp._fn.Collision.featureIndexLimit();
+#else
+	#error "flight.Collision: no backend for this target."
+#end
+}
+#end
 #if (js && flight_esm)
 extern inline function packContactFeatureId(referenceIsA:Bool, referenceEdge:Float, incidentEdge:Float, secondPoint:Bool):Float {
 	return flight._js._fn.Collision.packContactFeatureId(referenceIsA, referenceEdge, incidentEdge, secondPoint);
@@ -1740,6 +1751,17 @@ extern inline function writeCollisionTriangleMeshBounds3d(mesh:CollisionTriangle
 	flight._hl._fn.Collision.writeCollisionTriangleMeshBounds3d(mesh, out);
 #elseif cpp
 	flight._cpp._fn.Collision.writeCollisionTriangleMeshBounds3d(mesh, out);
+#else
+	#error "flight.Collision: no backend for this target."
+#end
+}
+#end
+#if (hl || cpp)
+extern inline function maxCollisionContactPoints3d():Int {
+#if hl
+	return flight._hl._fn.Collision.maxCollisionContactPoints3d();
+#elseif cpp
+	return flight._cpp._fn.Collision.maxCollisionContactPoints3d();
 #else
 	#error "flight.Collision: no backend for this target."
 #end

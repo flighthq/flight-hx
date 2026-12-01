@@ -105,6 +105,39 @@ extern inline function resolveLayoutTree(out:Dynamic, outLen:Int, state:LayoutSt
 #end
 }
 #end
+#if (hl || cpp)
+extern inline function anchorLayoutKind():String {
+#if hl
+	return cast flight._hl._fn.Layout.anchorLayoutKind();
+#elseif cpp
+	return cast flight._cpp._fn.Layout.anchorLayoutKind();
+#else
+	#error "flight.Layout: no backend for this target."
+#end
+}
+#end
+#if (hl || cpp)
+extern inline function flexLayoutKind():String {
+#if hl
+	return cast flight._hl._fn.Layout.flexLayoutKind();
+#elseif cpp
+	return cast flight._cpp._fn.Layout.flexLayoutKind();
+#else
+	#error "flight.Layout: no backend for this target."
+#end
+}
+#end
+#if (hl || cpp)
+extern inline function gridLayoutKind():String {
+#if hl
+	return cast flight._hl._fn.Layout.gridLayoutKind();
+#elseif cpp
+	return cast flight._cpp._fn.Layout.gridLayoutKind();
+#else
+	#error "flight.Layout: no backend for this target."
+#end
+}
+#end
 #if (js && flight_esm)
 extern inline function freeLayoutState(ptr:LayoutState):Void {
 	flight._js._fn.Layout.freeLayoutState(ptr);

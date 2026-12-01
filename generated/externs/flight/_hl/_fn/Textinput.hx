@@ -23,6 +23,8 @@ extern class Textinput {
 	public static function getTextInputState(node:flight._hl.FlightNode):hl.Bytes;
 	@:hlNative("flight", "flight_has_text_input")
 	public static function hasTextInput(node:flight._hl.FlightNode):Bool;
+	@:hlNative("flight", "flight_create_text_input_caret_rectangle")
+	public static function createTextInputCaretRectangle():flight._hl.TextSelectionRectangle;
 	@:hlNative("flight", "flight_append_text_input")
 	public static function appendTextInput(source:flight._hl.FlightNode, text:hl.Bytes):Void;
 	@:hlNative("flight", "flight_apply_text_input_restriction")
@@ -91,6 +93,8 @@ extern class Textinput {
 	public static function setTextInputSelection(source:flight._hl.FlightNode, beginIndex:Int, endIndex:Int):Void;
 	@:hlNative("flight", "flight_undo_text_input")
 	public static function undoTextInput(source:flight._hl.FlightNode):Void;
+	@:hlNative("flight", "flight_create_text_input_keyboard_data")
+	public static function createTextInputKeyboardData():flight._hl.InputKeyboardData;
 	@:hlNative("flight", "flight_create_text_input_manager")
 	public static function createTextInputManager():hl.Bytes;
 	@:hlNative("flight", "flight_blur_text_input")

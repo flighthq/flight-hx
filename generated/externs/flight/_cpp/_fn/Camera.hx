@@ -61,6 +61,8 @@ extern class Camera {
 	public static function getCamera3dScreenToWorldRay(out:flight._cpp.Ray3D, camera:flight._cpp.Camera3D, ndcX:Float, ndcY:Float, aspect:Float):Bool;
 	@:native("flight_get_camera_3d_world_to_screen")
 	public static function getCamera3dWorldToScreen(out:flight._cpp.Vector3, camera:flight._cpp.Camera3D, worldPoint:flight._cpp.Vector3, aspect:Float):Bool;
+	@:native("flight_create_identity_projection")
+	public static function createIdentityProjection():flight._cpp.Projection;
 	@:native("flight_create_orthographic_projection")
 	public static function createOrthographicProjection():cpp.Star<cpp.Void>;
 	@:native("flight_create_perspective_projection")
@@ -97,6 +99,8 @@ extern class Camera {
 	public static function zoomCamera2dAtScreenPoint(camera:flight._cpp.Camera2D, viewportWidth:Float, viewportHeight:Float, screenX:Float, screenY:Float, zoom:Float):Void;
 	@:native("flight_free_camera3_d")
 	public static function freeCamera3D(ptr:flight._cpp.Camera3D):Void;
+	@:native("flight_free_projection")
+	public static function freeProjection(ptr:flight._cpp.Projection):Void;
 	@:native("flight_free_camera2_d")
 	public static function freeCamera2D(ptr:flight._cpp.Camera2D):Void;
 	@:native("flight_free_camera3_dview_explanation")

@@ -22,4 +22,6 @@ extern class Connectivity {
 	public static function isConnectivitySaveDataEnabled(hostConnectivityStatus:flight._js.HostConnectivityStatusCapability):Bool;
 	/** Native allocation release is unnecessary on JavaScript. */
 	public static inline function freeConnectivity(ptr:flight._js.Connectivity):Void {}
+	/** Native allocation release is unnecessary on JavaScript. */
+	public static inline function freeConnectivityStatus(ptr:flight._js.ConnectivityStatus):Void {}
 }

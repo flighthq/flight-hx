@@ -3,6 +3,8 @@ package flight._hl._fn;
 extern class Connectivity {
 	@:hlNative("flight", "flight_create_connectivity")
 	public static function createConnectivity():flight._hl.Connectivity;
+	@:hlNative("flight", "flight_create_connectivity_status")
+	public static function createConnectivityStatus():flight._hl.ConnectivityStatus;
 	@:hlNative("flight", "flight_attach_connectivity")
 	public static function attachConnectivity(hostConnectivityStatus:flight._hl.HostConnectivityStatusCapability, hostConnectivityChange:flight._hl.HostConnectivityChangeCapability, connectivity:flight._hl.Connectivity):Bool;
 	@:hlNative("flight", "flight_destroy_connectivity")
@@ -21,4 +23,6 @@ extern class Connectivity {
 	public static function isConnectivitySaveDataEnabled(hostConnectivityStatus:flight._hl.HostConnectivityStatusCapability):Bool;
 	@:hlNative("flight", "flight_free_connectivity")
 	public static function freeConnectivity(ptr:flight._hl.Connectivity):Void;
+	@:hlNative("flight", "flight_free_connectivity_status")
+	public static function freeConnectivityStatus(ptr:flight._hl.ConnectivityStatus):Void;
 }

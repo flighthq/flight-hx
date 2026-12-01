@@ -89,22 +89,40 @@ extern class Physics2d {
 	public static function writePhysics2dSoftRowParameters(out:hl.Bytes, outLen:Int, mass:Float, frequencyHz:Float, dampingRatio:Float, dt:Float, hardBiasFactor:Float):Void;
 	@:hlNative("flight", "flight_physics2d_distance_joint_kind")
 	public static function physics2dDistanceJointKind():hl.Bytes;
+	@:hlNative("flight", "flight_physics2d_distance_joint_solver")
+	public static function physics2dDistanceJointSolver():flight._hl.Physics2DJointSolverRef;
 	@:hlNative("flight", "flight_physics2d_gear_joint_kind")
 	public static function physics2dGearJointKind():hl.Bytes;
+	@:hlNative("flight", "flight_physics2d_gear_joint_solver")
+	public static function physics2dGearJointSolver():flight._hl.Physics2DJointSolverRef;
 	@:hlNative("flight", "flight_physics2d_mouse_joint_kind")
 	public static function physics2dMouseJointKind():hl.Bytes;
+	@:hlNative("flight", "flight_physics2d_mouse_joint_solver")
+	public static function physics2dMouseJointSolver():flight._hl.Physics2DJointSolverRef;
 	@:hlNative("flight", "flight_physics2d_prismatic_joint_kind")
 	public static function physics2dPrismaticJointKind():hl.Bytes;
+	@:hlNative("flight", "flight_physics2d_prismatic_joint_solver")
+	public static function physics2dPrismaticJointSolver():flight._hl.Physics2DJointSolverRef;
 	@:hlNative("flight", "flight_physics2d_pulley_joint_kind")
 	public static function physics2dPulleyJointKind():hl.Bytes;
+	@:hlNative("flight", "flight_physics2d_pulley_joint_solver")
+	public static function physics2dPulleyJointSolver():flight._hl.Physics2DJointSolverRef;
 	@:hlNative("flight", "flight_physics2d_revolute_joint_kind")
 	public static function physics2dRevoluteJointKind():hl.Bytes;
+	@:hlNative("flight", "flight_physics2d_revolute_joint_solver")
+	public static function physics2dRevoluteJointSolver():flight._hl.Physics2DJointSolverRef;
 	@:hlNative("flight", "flight_physics2d_rope_joint_kind")
 	public static function physics2dRopeJointKind():hl.Bytes;
+	@:hlNative("flight", "flight_physics2d_rope_joint_solver")
+	public static function physics2dRopeJointSolver():flight._hl.Physics2DJointSolverRef;
 	@:hlNative("flight", "flight_physics2d_weld_joint_kind")
 	public static function physics2dWeldJointKind():hl.Bytes;
+	@:hlNative("flight", "flight_physics2d_weld_joint_solver")
+	public static function physics2dWeldJointSolver():flight._hl.Physics2DJointSolverRef;
 	@:hlNative("flight", "flight_physics2d_wheel_joint_kind")
 	public static function physics2dWheelJointKind():hl.Bytes;
+	@:hlNative("flight", "flight_physics2d_wheel_joint_solver")
+	public static function physics2dWheelJointSolver():flight._hl.Physics2DJointSolverRef;
 	@:hlNative("flight", "flight_compute_physics2d_collider_mass_data")
 	public static function computePhysics2dColliderMassData(out:flight._hl.Physics2DMassData, collider:flight._hl.Physics2DCollider):Void;
 	@:hlNative("flight", "flight_update_rigid_body2d_mass_data")
@@ -183,6 +201,8 @@ extern class Physics2d {
 	public static function invalidatePhysics2dCollider(world:flight._hl.Physics2DWorld, body:hl.Bytes, collider:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_is_physics2d_pair_ordered")
 	public static function isPhysics2dPairOrdered(a:flight._hl.RigidBody2D, b:flight._hl.RigidBody2D):Bool;
+	@:hlNative("flight", "flight_physics2d_world_version")
+	public static function physics2dWorldVersion():Int;
 	@:hlNative("flight", "flight_remove_physics2d_body")
 	public static function removePhysics2dBody(world:flight._hl.Physics2DWorld, body:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_remove_physics2d_collider")

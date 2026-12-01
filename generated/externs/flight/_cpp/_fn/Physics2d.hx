@@ -89,22 +89,40 @@ extern class Physics2d {
 	public static function writePhysics2dSoftRowParameters(out:cpp.Star<cpp.Void>, outLen:Int, mass:Float, frequencyHz:Float, dampingRatio:Float, dt:Float, hardBiasFactor:Float):Void;
 	@:native("flight_physics2d_distance_joint_kind")
 	public static function physics2dDistanceJointKind():cpp.ConstCharStar;
+	@:native("flight_physics2d_distance_joint_solver")
+	public static function physics2dDistanceJointSolver():flight._cpp.Physics2DJointSolverRef;
 	@:native("flight_physics2d_gear_joint_kind")
 	public static function physics2dGearJointKind():cpp.ConstCharStar;
+	@:native("flight_physics2d_gear_joint_solver")
+	public static function physics2dGearJointSolver():flight._cpp.Physics2DJointSolverRef;
 	@:native("flight_physics2d_mouse_joint_kind")
 	public static function physics2dMouseJointKind():cpp.ConstCharStar;
+	@:native("flight_physics2d_mouse_joint_solver")
+	public static function physics2dMouseJointSolver():flight._cpp.Physics2DJointSolverRef;
 	@:native("flight_physics2d_prismatic_joint_kind")
 	public static function physics2dPrismaticJointKind():cpp.ConstCharStar;
+	@:native("flight_physics2d_prismatic_joint_solver")
+	public static function physics2dPrismaticJointSolver():flight._cpp.Physics2DJointSolverRef;
 	@:native("flight_physics2d_pulley_joint_kind")
 	public static function physics2dPulleyJointKind():cpp.ConstCharStar;
+	@:native("flight_physics2d_pulley_joint_solver")
+	public static function physics2dPulleyJointSolver():flight._cpp.Physics2DJointSolverRef;
 	@:native("flight_physics2d_revolute_joint_kind")
 	public static function physics2dRevoluteJointKind():cpp.ConstCharStar;
+	@:native("flight_physics2d_revolute_joint_solver")
+	public static function physics2dRevoluteJointSolver():flight._cpp.Physics2DJointSolverRef;
 	@:native("flight_physics2d_rope_joint_kind")
 	public static function physics2dRopeJointKind():cpp.ConstCharStar;
+	@:native("flight_physics2d_rope_joint_solver")
+	public static function physics2dRopeJointSolver():flight._cpp.Physics2DJointSolverRef;
 	@:native("flight_physics2d_weld_joint_kind")
 	public static function physics2dWeldJointKind():cpp.ConstCharStar;
+	@:native("flight_physics2d_weld_joint_solver")
+	public static function physics2dWeldJointSolver():flight._cpp.Physics2DJointSolverRef;
 	@:native("flight_physics2d_wheel_joint_kind")
 	public static function physics2dWheelJointKind():cpp.ConstCharStar;
+	@:native("flight_physics2d_wheel_joint_solver")
+	public static function physics2dWheelJointSolver():flight._cpp.Physics2DJointSolverRef;
 	@:native("flight_compute_physics2d_collider_mass_data")
 	public static function computePhysics2dColliderMassData(out:flight._cpp.Physics2DMassData, collider:flight._cpp.Physics2DCollider):Void;
 	@:native("flight_update_rigid_body2d_mass_data")
@@ -183,6 +201,8 @@ extern class Physics2d {
 	public static function invalidatePhysics2dCollider(world:flight._cpp.Physics2DWorld, body:cpp.Star<cpp.Void>, collider:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_is_physics2d_pair_ordered")
 	public static function isPhysics2dPairOrdered(a:flight._cpp.RigidBody2D, b:flight._cpp.RigidBody2D):Bool;
+	@:native("flight_physics2d_world_version")
+	public static function physics2dWorldVersion():Int;
 	@:native("flight_remove_physics2d_body")
 	public static function removePhysics2dBody(world:flight._cpp.Physics2DWorld, body:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_remove_physics2d_collider")

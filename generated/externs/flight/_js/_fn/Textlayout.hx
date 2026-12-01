@@ -68,4 +68,6 @@ extern class Textlayout {
 	public static inline function freeTextLayoutResultRef(ptr:flight._js.TextLayoutResult):Void {}
 	/** Native allocation release is unnecessary on JavaScript. */
 	public static inline function freeTextLineMetrics(ptr:flight._js.TextLineMetrics):Void {}
+	/** Native allocation release is unnecessary on JavaScript. */
+	public static inline function freeTextSelectionRectangle(ptr:flight._js.TextSelectionRectangle):Void {}
 }

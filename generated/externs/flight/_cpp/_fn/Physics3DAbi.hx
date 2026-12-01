@@ -81,14 +81,20 @@ extern class Physics3DAbi {
 	public static function physics3dAbiBodyFlag(label:cpp.ConstCharStar):haxe.Int64;
 	@:native("flight_physics3d_abi_body_type")
 	public static function physics3dAbiBodyType(label:cpp.ConstCharStar):haxe.Int64;
+	@:native("flight_physics3d_abi_body_value")
+	public static function physics3dAbiBodyValue(label:cpp.ConstCharStar):haxe.Int64;
 	@:native("flight_physics3d_abi_body_value_stride")
 	public static function physics3dAbiBodyValueStride():Int;
 	@:native("flight_physics3d_abi_capability")
 	public static function physics3dAbiCapability(label:cpp.ConstCharStar):haxe.Int64;
+	@:native("flight_physics3d_abi_command_byte_length")
+	public static function physics3dAbiCommandByteLength(label:cpp.ConstCharStar):haxe.Int64;
 	@:native("flight_physics3d_abi_command_header_byte_length")
 	public static function physics3dAbiCommandHeaderByteLength():Int;
 	@:native("flight_physics3d_abi_command_header_offset")
 	public static function physics3dAbiCommandHeaderOffset(label:cpp.ConstCharStar):haxe.Int64;
+	@:native("flight_physics3d_abi_command_kind")
+	public static function physics3dAbiCommandKind(label:cpp.ConstCharStar):haxe.Int64;
 	@:native("flight_physics3d_abi_command_magic")
 	public static function physics3dAbiCommandMagic():Int;
 	@:native("flight_physics3d_abi_command_record_header_byte_length")
@@ -101,6 +107,8 @@ extern class Physics3DAbi {
 	public static function physics3dAbiContactId(label:cpp.ConstCharStar):haxe.Int64;
 	@:native("flight_physics3d_abi_contact_id_stride")
 	public static function physics3dAbiContactIdStride():Int;
+	@:native("flight_physics3d_abi_contact_point_value")
+	public static function physics3dAbiContactPointValue(label:cpp.ConstCharStar):haxe.Int64;
 	@:native("flight_physics3d_abi_contact_point_value_stride")
 	public static function physics3dAbiContactPointValueStride():Int;
 	@:native("flight_physics3d_abi_contact_value")
@@ -109,20 +117,32 @@ extern class Physics3DAbi {
 	public static function physics3dAbiContactValueStride():Int;
 	@:native("flight_physics3d_abi_joint_flag")
 	public static function physics3dAbiJointFlag(label:cpp.ConstCharStar):haxe.Int64;
+	@:native("flight_physics3d_abi_joint_kind")
+	public static function physics3dAbiJointKind(label:cpp.ConstCharStar):haxe.Int64;
 	@:native("flight_physics3d_abi_joint_value")
 	public static function physics3dAbiJointValue(label:cpp.ConstCharStar):haxe.Int64;
 	@:native("flight_physics3d_abi_joint_value_stride")
 	public static function physics3dAbiJointValueStride():Int;
 	@:native("flight_physics3d_abi_max_contact_points")
 	public static function physics3dAbiMaxContactPoints():Int;
+	@:native("flight_physics3d_abi_query_value")
+	public static function physics3dAbiQueryValue(label:cpp.ConstCharStar):haxe.Int64;
 	@:native("flight_physics3d_abi_query_value_stride")
 	public static function physics3dAbiQueryValueStride():Int;
 	@:native("flight_physics3d_abi_set_body_payload_offset")
 	public static function physics3dAbiSetBodyPayloadOffset(label:cpp.ConstCharStar):haxe.Int64;
+	@:native("flight_physics3d_abi_set_collider_payload_offset")
+	public static function physics3dAbiSetColliderPayloadOffset(label:cpp.ConstCharStar):haxe.Int64;
+	@:native("flight_physics3d_abi_set_joint_payload_offset")
+	public static function physics3dAbiSetJointPayloadOffset(label:cpp.ConstCharStar):haxe.Int64;
+	@:native("flight_physics3d_abi_set_solver_config_payload_offset")
+	public static function physics3dAbiSetSolverConfigPayloadOffset(label:cpp.ConstCharStar):haxe.Int64;
 	@:native("flight_physics3d_abi_shape_header_byte_length")
 	public static function physics3dAbiShapeHeaderByteLength():Int;
 	@:native("flight_physics3d_abi_shape_header_offset")
 	public static function physics3dAbiShapeHeaderOffset(label:cpp.ConstCharStar):haxe.Int64;
+	@:native("flight_physics3d_abi_shape_kind")
+	public static function physics3dAbiShapeKind(label:cpp.ConstCharStar):haxe.Int64;
 	@:native("flight_physics3d_abi_version")
 	public static function physics3dAbiVersion():Int;
 	@:native("flight_query_physics3d_abi_point")

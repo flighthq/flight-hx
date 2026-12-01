@@ -165,6 +165,17 @@ extern inline function createShadedMaterial():ShadedMaterial {
 #end
 }
 #end
+#if (hl || cpp)
+extern inline function shadedMaterialKind():String {
+#if hl
+	return cast flight._hl._fn.Shading.shadedMaterialKind();
+#elseif cpp
+	return cast flight._cpp._fn.Shading.shadedMaterialKind();
+#else
+	#error "flight.Shading: no backend for this target."
+#end
+}
+#end
 #if (js && flight_esm)
 extern inline function createToonModifier():ToonModifier {
 	return flight._js._fn.Shading.createToonModifier();

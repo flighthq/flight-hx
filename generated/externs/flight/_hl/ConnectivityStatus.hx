@@ -3,10 +3,10 @@ package flight._hl;
 private extern class ConnectivityStatus_Ffi {
 	@:hlNative("flight", "flight_free_string")
 	static function freeString(value:hl.Bytes):Void;
-	@:hlNative("flight", "flight_field_get_connectivity_status_effective_type")
+	@:hlNative("flight", "flight_get_connectivity_status_effective_type")
 	static function get_effectiveType(ptr:hl.Bytes):hl.Bytes;
-	@:hlNative("flight", "flight_field_set_connectivity_status_effective_type")
-	static function set_effectiveType(ptr:hl.Bytes, value:hl.Bytes):Void;
+	@:hlNative("flight", "flight_set_connectivity_status_effective_type")
+	static function set_effectiveType(ptr:hl.Bytes, value:hl.Bytes):Bool;
 }
 
 abstract ConnectivityStatus(hl.Bytes) {
@@ -22,7 +22,7 @@ abstract ConnectivityStatus(hl.Bytes) {
 	inline function set_downlinkMax(value:Single):Single { this.setF32(32, value); return value; }
 	public var effectiveType(get, set):String;
 	inline function get_effectiveType():String { var raw = ConnectivityStatus_Ffi.get_effectiveType(this); if (raw == null) return null; var value:String = @:privateAccess String.fromUTF8(raw); ConnectivityStatus_Ffi.freeString(raw); return value; }
-	inline function set_effectiveType(value:String):String { var raw:hl.Bytes = null; if (value != null) { var bytes = haxe.io.Bytes.ofString(value); raw = new hl.Bytes(bytes.length + 1); raw.blit(0, bytes.getData(), 0, bytes.length); raw.setUI8(bytes.length, 0); } ConnectivityStatus_Ffi.set_effectiveType(this, raw); return value; }
+	inline function set_effectiveType(value:String):String { var bytes = haxe.io.Bytes.ofString(value == null ? "" : value); var raw = new hl.Bytes(bytes.length + 1); raw.blit(0, bytes.getData(), 0, bytes.length); raw.setUI8(bytes.length, 0); ConnectivityStatus_Ffi.set_effectiveType(this, raw); return value; }
 	public var rtt(get, set):Single;
 
 	inline function get_rtt():Single return this.getF32(36);

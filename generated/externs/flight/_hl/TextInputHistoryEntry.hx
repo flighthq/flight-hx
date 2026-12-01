@@ -3,14 +3,14 @@ package flight._hl;
 private extern class TextInputHistoryEntry_Ffi {
 	@:hlNative("flight", "flight_free_string")
 	static function freeString(value:hl.Bytes):Void;
-	@:hlNative("flight", "flight_field_get_text_input_history_entry_text_after")
+	@:hlNative("flight", "flight_get_text_input_history_entry_text_after")
 	static function get_textAfter(ptr:hl.Bytes):hl.Bytes;
-	@:hlNative("flight", "flight_field_set_text_input_history_entry_text_after")
-	static function set_textAfter(ptr:hl.Bytes, value:hl.Bytes):Void;
-	@:hlNative("flight", "flight_field_get_text_input_history_entry_text_before")
+	@:hlNative("flight", "flight_set_text_input_history_entry_text_after")
+	static function set_textAfter(ptr:hl.Bytes, value:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_get_text_input_history_entry_text_before")
 	static function get_textBefore(ptr:hl.Bytes):hl.Bytes;
-	@:hlNative("flight", "flight_field_set_text_input_history_entry_text_before")
-	static function set_textBefore(ptr:hl.Bytes, value:hl.Bytes):Void;
+	@:hlNative("flight", "flight_set_text_input_history_entry_text_before")
+	static function set_textBefore(ptr:hl.Bytes, value:hl.Bytes):Bool;
 }
 
 abstract TextInputHistoryEntry(hl.Bytes) {
@@ -36,8 +36,8 @@ abstract TextInputHistoryEntry(hl.Bytes) {
 	inline function set_selectionIndexBefore(value:Int):Int { this.setI32(48, value); return value; }
 	public var textAfter(get, set):String;
 	inline function get_textAfter():String { var raw = TextInputHistoryEntry_Ffi.get_textAfter(this); if (raw == null) return null; var value:String = @:privateAccess String.fromUTF8(raw); TextInputHistoryEntry_Ffi.freeString(raw); return value; }
-	inline function set_textAfter(value:String):String { var raw:hl.Bytes = null; if (value != null) { var bytes = haxe.io.Bytes.ofString(value); raw = new hl.Bytes(bytes.length + 1); raw.blit(0, bytes.getData(), 0, bytes.length); raw.setUI8(bytes.length, 0); } TextInputHistoryEntry_Ffi.set_textAfter(this, raw); return value; }
+	inline function set_textAfter(value:String):String { var bytes = haxe.io.Bytes.ofString(value == null ? "" : value); var raw = new hl.Bytes(bytes.length + 1); raw.blit(0, bytes.getData(), 0, bytes.length); raw.setUI8(bytes.length, 0); TextInputHistoryEntry_Ffi.set_textAfter(this, raw); return value; }
 	public var textBefore(get, set):String;
 	inline function get_textBefore():String { var raw = TextInputHistoryEntry_Ffi.get_textBefore(this); if (raw == null) return null; var value:String = @:privateAccess String.fromUTF8(raw); TextInputHistoryEntry_Ffi.freeString(raw); return value; }
-	inline function set_textBefore(value:String):String { var raw:hl.Bytes = null; if (value != null) { var bytes = haxe.io.Bytes.ofString(value); raw = new hl.Bytes(bytes.length + 1); raw.blit(0, bytes.getData(), 0, bytes.length); raw.setUI8(bytes.length, 0); } TextInputHistoryEntry_Ffi.set_textBefore(this, raw); return value; }
+	inline function set_textBefore(value:String):String { var bytes = haxe.io.Bytes.ofString(value == null ? "" : value); var raw = new hl.Bytes(bytes.length + 1); raw.blit(0, bytes.getData(), 0, bytes.length); raw.setUI8(bytes.length, 0); TextInputHistoryEntry_Ffi.set_textBefore(this, raw); return value; }
 }

@@ -2,8 +2,8 @@ package flight._cpp;
 
 private extern class TiledImageLayerData_Ffi {
 	@:native("flight_free_string") static function freeString(value:cpp.RawPointer<cpp.Char>):Void;
-	@:native("flight_field_get_tiled_image_layer_data_image") static function get_image(ptr:cpp.Star<cpp.Void>):cpp.RawPointer<cpp.Char>;
-	@:native("flight_field_set_tiled_image_layer_data_image") static function set_image(ptr:cpp.Star<cpp.Void>, value:cpp.ConstCharStar):Void;
+	@:native("flight_get_tiled_image_layer_data_image") static function get_image(ptr:cpp.Star<cpp.Void>):cpp.RawPointer<cpp.Char>;
+	@:native("flight_set_tiled_image_layer_data_image") static function set_image(ptr:cpp.Star<cpp.Void>, value:cpp.ConstCharStar):Bool;
 	@:native("flight_get_tiled_image_layer_data_repeat_x") static function get_repeatX(ptr:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_set_tiled_image_layer_data_repeat_x") static function set_repeatX(ptr:cpp.Star<cpp.Void>, value:Bool):Bool;
 	@:native("flight_get_tiled_image_layer_data_repeat_y") static function get_repeatY(ptr:cpp.Star<cpp.Void>):Bool;
@@ -13,7 +13,7 @@ private extern class TiledImageLayerData_Ffi {
 abstract TiledImageLayerData(cpp.Star<cpp.Void>) {
 	public var image(get, set):String;
 	inline function get_image():String { var raw = TiledImageLayerData_Ffi.get_image(this); if (raw == null) return null; var value:String = (cast raw : cpp.ConstCharStar); TiledImageLayerData_Ffi.freeString(raw); return value; }
-	inline function set_image(value:String):String { var raw:cpp.ConstCharStar = cast value; TiledImageLayerData_Ffi.set_image(this, raw); return value; }
+	inline function set_image(value:String):String { var raw:cpp.ConstCharStar = cast (value == null ? "" : value); TiledImageLayerData_Ffi.set_image(this, raw); return value; }
 	public var repeatX(get, set):Bool;
 
 	inline function get_repeatX():Bool return TiledImageLayerData_Ffi.get_repeatX(this);

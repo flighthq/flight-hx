@@ -13,7 +13,7 @@ extern class MotionPath {
 	@:native("isMotionPathAtEnd")
 	public static function isMotionPathAtEnd(mp:flight._js.MotionPath):Bool;
 	@:native("setMotionPathDirection")
-	public static function setMotionPathDirection(mp:flight._js.MotionPath, direction:Int):Void;
+	public static function setMotionPathDirection(mp:flight._js.MotionPath, direction:Dynamic):Void;
 	@:native("setMotionPathDistance")
 	public static function setMotionPathDistance(mp:flight._js.MotionPath, distance:Float):Void;
 	@:native("setMotionPathProgress")

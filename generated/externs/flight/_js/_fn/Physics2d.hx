@@ -90,6 +90,24 @@ extern class Physics2d {
 	public static function removePhysics2dJoint(world:flight._js.Physics2DWorld, joint:flight._js.Physics2DJointRef):Bool;
 	@:native("writePhysics2DSoftRowParameters")
 	public static function writePhysics2dSoftRowParameters(out:Dynamic, mass:Float, frequencyHz:Float, dampingRatio:Float, dt:Float, hardBiasFactor:Float):Void;
+	@:native("physics2DDistanceJointSolver")
+	public static function physics2dDistanceJointSolver():flight._js.Physics2DJointSolverRef;
+	@:native("physics2DGearJointSolver")
+	public static function physics2dGearJointSolver():flight._js.Physics2DJointSolverRef;
+	@:native("physics2DMouseJointSolver")
+	public static function physics2dMouseJointSolver():flight._js.Physics2DJointSolverRef;
+	@:native("physics2DPrismaticJointSolver")
+	public static function physics2dPrismaticJointSolver():flight._js.Physics2DJointSolverRef;
+	@:native("physics2DPulleyJointSolver")
+	public static function physics2dPulleyJointSolver():flight._js.Physics2DJointSolverRef;
+	@:native("physics2DRevoluteJointSolver")
+	public static function physics2dRevoluteJointSolver():flight._js.Physics2DJointSolverRef;
+	@:native("physics2DRopeJointSolver")
+	public static function physics2dRopeJointSolver():flight._js.Physics2DJointSolverRef;
+	@:native("physics2DWeldJointSolver")
+	public static function physics2dWeldJointSolver():flight._js.Physics2DJointSolverRef;
+	@:native("physics2DWheelJointSolver")
+	public static function physics2dWheelJointSolver():flight._js.Physics2DJointSolverRef;
 	@:native("computePhysics2DColliderMassData")
 	public static function computePhysics2dColliderMassData(out:flight._js.Physics2DMassData, collider:flight._js.Physics2DCollider):Void;
 	@:native("updateRigidBody2DMassData")

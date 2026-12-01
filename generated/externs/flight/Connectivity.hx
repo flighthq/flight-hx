@@ -37,6 +37,17 @@ extern inline function createConnectivity():Connectivity {
 #end
 }
 #end
+#if (hl || cpp)
+extern inline function createConnectivityStatus():ConnectivityStatus {
+#if hl
+	return flight._hl._fn.Connectivity.createConnectivityStatus();
+#elseif cpp
+	return flight._cpp._fn.Connectivity.createConnectivityStatus();
+#else
+	#error "flight.Connectivity: no backend for this target."
+#end
+}
+#end
 #if (js && flight_esm)
 extern inline function attachConnectivity(hostConnectivityStatus:HostConnectivityStatusCapability, hostConnectivityChange:HostConnectivityChangeCapability, connectivity:Connectivity):Bool {
 	return flight._js._fn.Connectivity.attachConnectivity(hostConnectivityStatus, hostConnectivityChange, connectivity);
@@ -167,6 +178,21 @@ extern inline function freeConnectivity(ptr:Connectivity):Void {
 	flight._hl._fn.Connectivity.freeConnectivity(ptr);
 #elseif cpp
 	flight._cpp._fn.Connectivity.freeConnectivity(ptr);
+#else
+	#error "flight.Connectivity: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
+extern inline function freeConnectivityStatus(ptr:ConnectivityStatus):Void {
+	flight._js._fn.Connectivity.freeConnectivityStatus(ptr);
+}
+#else
+extern inline function freeConnectivityStatus(ptr:ConnectivityStatus):Void {
+#if hl
+	flight._hl._fn.Connectivity.freeConnectivityStatus(ptr);
+#elseif cpp
+	flight._cpp._fn.Connectivity.freeConnectivityStatus(ptr);
 #else
 	#error "flight.Connectivity: no backend for this target."
 #end

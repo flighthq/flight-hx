@@ -225,6 +225,61 @@ extern inline function serializeTexturePackerSpritesheet(data:SpritesheetData, e
 #end
 }
 #end
+#if (hl || cpp)
+extern inline function spritesheetFormatKindAseprite():String {
+#if hl
+	return cast flight._hl._fn.SpritesheetFormats.spritesheetFormatKindAseprite();
+#elseif cpp
+	return cast flight._cpp._fn.SpritesheetFormats.spritesheetFormatKindAseprite();
+#else
+	#error "flight.SpritesheetFormats: no backend for this target."
+#end
+}
+#end
+#if (hl || cpp)
+extern inline function spritesheetFormatKindCocosPlist():String {
+#if hl
+	return cast flight._hl._fn.SpritesheetFormats.spritesheetFormatKindCocosPlist();
+#elseif cpp
+	return cast flight._cpp._fn.SpritesheetFormats.spritesheetFormatKindCocosPlist();
+#else
+	#error "flight.SpritesheetFormats: no backend for this target."
+#end
+}
+#end
+#if (hl || cpp)
+extern inline function spritesheetFormatKindLibgdxAtlas():String {
+#if hl
+	return cast flight._hl._fn.SpritesheetFormats.spritesheetFormatKindLibgdxAtlas();
+#elseif cpp
+	return cast flight._cpp._fn.SpritesheetFormats.spritesheetFormatKindLibgdxAtlas();
+#else
+	#error "flight.SpritesheetFormats: no backend for this target."
+#end
+}
+#end
+#if (hl || cpp)
+extern inline function spritesheetFormatKindStarling():String {
+#if hl
+	return cast flight._hl._fn.SpritesheetFormats.spritesheetFormatKindStarling();
+#elseif cpp
+	return cast flight._cpp._fn.SpritesheetFormats.spritesheetFormatKindStarling();
+#else
+	#error "flight.SpritesheetFormats: no backend for this target."
+#end
+}
+#end
+#if (hl || cpp)
+extern inline function spritesheetFormatKindTexturePacker():String {
+#if hl
+	return cast flight._hl._fn.SpritesheetFormats.spritesheetFormatKindTexturePacker();
+#elseif cpp
+	return cast flight._cpp._fn.SpritesheetFormats.spritesheetFormatKindTexturePacker();
+#else
+	#error "flight.SpritesheetFormats: no backend for this target."
+#end
+}
+#end
 #if (js && flight_esm)
 extern inline function freeSpritesheetFormatKind(ptr:SpritesheetFormatKind):Void {
 	flight._js._fn.SpritesheetFormats.freeSpritesheetFormatKind(ptr);

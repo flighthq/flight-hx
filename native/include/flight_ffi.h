@@ -63,6 +63,10 @@ size_t flight_get_abc_instruction_offset(void * arg0);
 size_t flight_set_abc_instruction_offset(void * arg0, size_t arg1);
 uint8_t flight_get_abc_instruction_opcode(void * arg0);
 uint8_t flight_set_abc_instruction_opcode(void * arg0, uint8_t arg1);
+/* Reports the operands length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_abc_instruction_operands(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces operands with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_abc_instruction_operands(void * arg0, void * arg1, size_t arg2);
 bool flight_announce_accessibility(void * arg0, const char * arg1, int32_t arg2, uint32_t * arg3);
 bool flight_clear_accessibility_tree(void * arg0, uint32_t * arg1);
 void flight_destroy_accessibility(void * arg0);
@@ -121,9 +125,11 @@ bool flight_has_accessibility_state_value_now(void * arg0);
 bool flight_clear_accessibility_state_value_now(void * arg0);
 bool flight_get_accessibility_state_value_now(void * arg0, void * arg1);
 bool flight_set_accessibility_state_value_now(void * arg0, float arg1);
+/* Returns an owned copy of the id text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_accessibility_node_id(void * arg0);
-void flight_field_set_accessibility_node_id(void * arg0, const char * arg1);
+char * flight_get_accessibility_node_id(void * arg0);
+/* Copies the borrowed UTF-8 text into id and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_accessibility_node_id(void * arg0, const char * arg1);
 bool flight_has_accessibility_node_label(void * arg0);
 bool flight_clear_accessibility_node_label(void * arg0);
 /* Caller owns the return value; call flight_free_string when done. */
@@ -162,6 +168,9 @@ bool flight_set_accessibility_descriptor_tab_focusable(void * arg0, bool arg1);
 void * flight_create_brightness_contrast_adjustment(void * arg0);
 /* Caller owns the return value; call flight_free_channel_mixer_adjustment when done. */
 void * flight_create_channel_mixer_adjustment(void * arg0);
+uint32_t flight_color_adjustment_affine(void);
+uint32_t flight_color_adjustment_channel_mixing(void);
+uint32_t flight_color_adjustment_none(void);
 bool flight_is_affine_color_matrix(void * arg0);
 /* Caller owns the return value; call flight_free_f32_array_20 when done. */
 void * flight_resolve_color_adjustments_color_matrix(const void * const * arg0, size_t arg1);
@@ -172,6 +181,7 @@ void * flight_create_color_blind_simulation_adjustment(void * arg0);
 void * flight_create_color_grade_adjustment(void * arg0);
 /* Caller owns the return value; call flight_free_color_lut when done. */
 void * flight_bake_color_lut(void * arg0, size_t arg1, int64_t arg2);
+uint32_t flight_color_lut_default_size(void);
 void flight_sample_color_lut(void * arg0, void * arg1, float arg2, float arg3, float arg4);
 /* Caller owns the return value; call flight_free_color_transform_function when done. */
 void * flight_get_adjustment_color_transform__brightness_contrast_adjustment(void * arg0);
@@ -300,6 +310,7 @@ void * flight_create_vintage_color_matrix(void);
 /* Caller owns the return value; call flight_free_f32_array_20 when done. */
 void * flight_create_white_balance_color_matrix(float arg0, float arg1);
 uint32_t flight_apply_color_matrix_to_color(void * arg0, uint32_t arg1);
+size_t flight_color_matrix_length(void);
 void flight_concat_color_matrix(void * arg0, void * arg1);
 /* Caller owns the return value; call flight_free_f32_array_20 when done. */
 void * flight_fuse_color_matrices(const void * const * arg0, size_t arg1);
@@ -394,6 +405,10 @@ bool flight_get_color_grade_adjustment_options_gain(void * arg0, void * arg1);
 bool flight_set_color_grade_adjustment_options_gain(void * arg0, uint32_t arg1);
 uint32_t flight_get_color_lut_size(void * arg0);
 uint32_t flight_set_color_lut_size(void * arg0, uint32_t arg1);
+/* Reports the samples length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_color_lut_samples(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces samples with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_color_lut_samples(void * arg0, void * arg1, size_t arg2);
 bool flight_has_color_lut_cache_signature(void * arg0);
 bool flight_clear_color_lut_cache_signature(void * arg0);
 /* Caller owns the return value; call flight_free_string when done. */
@@ -537,6 +552,10 @@ uint8_t flight_animation_interpolation_linear(void);
 uint8_t flight_animation_interpolation_step(void);
 uint8_t flight_animation_loop_mode_ping_pong(void);
 uint8_t flight_animation_loop_mode_repeat(void);
+/* Reports the sample_scratch length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_animation_blend_tree_sample_scratch(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces sample_scratch with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_animation_blend_tree_sample_scratch(void * arg0, void * arg1, size_t arg2);
 size_t flight_get_animation_blend_tree_channel_source_channel_index(void * arg0);
 size_t flight_set_animation_blend_tree_channel_source_channel_index(void * arg0, size_t arg1);
 size_t flight_get_animation_blend_tree_channel_source_input_index(void * arg0);
@@ -545,15 +564,25 @@ bool flight_get_animation_blend_tree_input_additive(void * arg0);
 bool flight_set_animation_blend_tree_input_additive(void * arg0, bool arg1);
 float flight_get_animation_blend_tree_input_weight(void * arg0);
 double flight_set_animation_clip_duration(void * arg0, double arg1);
+/* Returns an owned copy of the name text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_animation_clip_event_name(void * arg0);
-void flight_field_set_animation_clip_event_name(void * arg0, const char * arg1);
+char * flight_get_animation_clip_event_name(void * arg0);
+/* Copies the borrowed UTF-8 text into name and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_animation_clip_event_name(void * arg0, const char * arg1);
 double flight_get_animation_clip_event_time(void * arg0);
 double flight_set_animation_clip_event_time(void * arg0, double arg1);
 double flight_get_animation_crossfade_duration(void * arg0);
 double flight_set_animation_crossfade_duration(void * arg0, double arg1);
 double flight_get_animation_crossfade_elapsed(void * arg0);
 double flight_set_animation_crossfade_elapsed(void * arg0, double arg1);
+/* Reports the from_sample length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_animation_crossfade_from_sample(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces from_sample with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_animation_crossfade_from_sample(void * arg0, void * arg1, size_t arg2);
+/* Reports the to_sample length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_animation_crossfade_to_sample(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces to_sample with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_animation_crossfade_to_sample(void * arg0, void * arg1, size_t arg2);
 float flight_get_animation_crossfade_weight(void * arg0);
 float flight_set_animation_crossfade_weight(void * arg0, float arg1);
 bool flight_has_animation_crossfade_channel_from_index(void * arg0);
@@ -583,6 +612,10 @@ bool flight_has_animation_layer_options_weight(void * arg0);
 bool flight_clear_animation_layer_options_weight(void * arg0);
 bool flight_get_animation_layer_options_weight(void * arg0, void * arg1);
 bool flight_set_animation_layer_options_weight(void * arg0, float arg1);
+/* Reports the sample_scratch length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_animation_layer_stack_sample_scratch(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces sample_scratch with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_animation_layer_stack_sample_scratch(void * arg0, void * arg1, size_t arg2);
 size_t flight_get_animation_layer_stack_channel_source_channel_index(void * arg0);
 size_t flight_set_animation_layer_stack_channel_source_channel_index(void * arg0, size_t arg1);
 size_t flight_get_animation_layer_stack_channel_source_layer_index(void * arg0);
@@ -599,14 +632,54 @@ double flight_get_animation_player_time(void * arg0);
 double flight_set_animation_player_time(void * arg0, double arg1);
 size_t flight_get_animation_root_motion_extractor_channel_index(void * arg0);
 size_t flight_set_animation_root_motion_extractor_channel_index(void * arg0, size_t arg1);
+/* Reports the cycle_delta length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_animation_root_motion_extractor_cycle_delta(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces cycle_delta with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_animation_root_motion_extractor_cycle_delta(void * arg0, void * arg1, size_t arg2);
+/* Reports the from_motion length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_animation_root_motion_extractor_from_motion(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces from_motion with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_animation_root_motion_extractor_from_motion(void * arg0, void * arg1, size_t arg2);
+/* Reports the from_sample length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_animation_root_motion_extractor_from_sample(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces from_sample with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_animation_root_motion_extractor_from_sample(void * arg0, void * arg1, size_t arg2);
+/* Reports the power_scratch length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_animation_root_motion_extractor_power_scratch(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces power_scratch with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_animation_root_motion_extractor_power_scratch(void * arg0, void * arg1, size_t arg2);
+/* Reports the start_sample length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_animation_root_motion_extractor_start_sample(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces start_sample with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_animation_root_motion_extractor_start_sample(void * arg0, void * arg1, size_t arg2);
+/* Reports the to_motion length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_animation_root_motion_extractor_to_motion(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces to_motion with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_animation_root_motion_extractor_to_motion(void * arg0, void * arg1, size_t arg2);
+/* Reports the to_sample length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_animation_root_motion_extractor_to_sample(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces to_sample with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_animation_root_motion_extractor_to_sample(void * arg0, void * arg1, size_t arg2);
 size_t flight_get_animation_sample_accumulator_components(void * arg0);
 size_t flight_set_animation_sample_accumulator_components(void * arg0, size_t arg1);
 bool flight_get_animation_sample_accumulator_quaternion(void * arg0);
 bool flight_set_animation_sample_accumulator_quaternion(void * arg0, bool arg1);
+/* Reports the values length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_animation_sample_accumulator_values(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces values with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_animation_sample_accumulator_values(void * arg0, void * arg1, size_t arg2);
 float flight_get_animation_sample_accumulator_weight(void * arg0);
 float flight_set_animation_sample_accumulator_weight(void * arg0, float arg1);
 size_t flight_get_animation_state_machine_current_state_index(void * arg0);
 size_t flight_set_animation_state_machine_current_state_index(void * arg0, size_t arg1);
+/* Reports the from_sample length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_animation_state_machine_from_sample(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces from_sample with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_animation_state_machine_from_sample(void * arg0, void * arg1, size_t arg2);
+/* Reports the to_sample length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_animation_state_machine_to_sample(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces to_sample with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_animation_state_machine_to_sample(void * arg0, void * arg1, size_t arg2);
 double flight_get_animation_state_machine_transition_duration(void * arg0);
 double flight_set_animation_state_machine_transition_duration(void * arg0, double arg1);
 double flight_get_animation_state_machine_transition_elapsed(void * arg0);
@@ -621,23 +694,37 @@ bool flight_get_animation_state_machine_transition_to_state_index(void * arg0, v
 bool flight_set_animation_state_machine_transition_to_state_index(void * arg0, size_t arg1);
 float flight_get_animation_state_machine_transition_weight(void * arg0);
 float flight_set_animation_state_machine_transition_weight(void * arg0, float arg1);
+/* Returns an owned copy of the name text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_animation_state_machine_state_name(void * arg0);
-void flight_field_set_animation_state_machine_state_name(void * arg0, const char * arg1);
+char * flight_get_animation_state_machine_state_name(void * arg0);
+/* Copies the borrowed UTF-8 text into name and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_animation_state_machine_state_name(void * arg0, const char * arg1);
+/* Reports the times length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_animation_track_times(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces times with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_animation_track_times(void * arg0, void * arg1, size_t arg2);
+/* Reports the values length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_animation_track_values(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces values with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_animation_track_values(void * arg0, void * arg1, size_t arg2);
 size_t flight_get_animation_track_components(void * arg0);
 size_t flight_set_animation_track_components(void * arg0, size_t arg1);
 bool flight_get_animation_track_quaternion(void * arg0);
 bool flight_set_animation_track_quaternion(void * arg0, bool arg1);
+/* Returns an owned copy of the code text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_animation_track_validation_diagnostic_code(void * arg0);
-void flight_field_set_animation_track_validation_diagnostic_code(void * arg0, const char * arg1);
+char * flight_get_animation_track_validation_diagnostic_code(void * arg0);
+/* Copies the borrowed UTF-8 text into code and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_animation_track_validation_diagnostic_code(void * arg0, const char * arg1);
 bool flight_has_animation_track_validation_diagnostic_index(void * arg0);
 bool flight_clear_animation_track_validation_diagnostic_index(void * arg0);
 bool flight_get_animation_track_validation_diagnostic_index(void * arg0, void * arg1);
 bool flight_set_animation_track_validation_diagnostic_index(void * arg0, size_t arg1);
+/* Returns an owned copy of the message text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_animation_track_validation_diagnostic_message(void * arg0);
-void flight_field_set_animation_track_validation_diagnostic_message(void * arg0, const char * arg1);
+char * flight_get_animation_track_validation_diagnostic_message(void * arg0);
+/* Copies the borrowed UTF-8 text into message and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_animation_track_validation_diagnostic_message(void * arg0, const char * arg1);
 /* Caller owns the return value; call flight_free_app_events when done. */
 void * flight_create_app_events(void);
 void flight_add_app_recent_document(void * arg0, const char * arg1);
@@ -814,9 +901,11 @@ bool flight_get_app_login_item_open_at_login(void * arg0);
 bool flight_set_app_login_item_open_at_login(void * arg0, bool arg1);
 bool flight_get_app_login_item_open_as_hidden(void * arg0);
 bool flight_set_app_login_item_open_as_hidden(void * arg0, bool arg1);
+/* Returns an owned copy of the path text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_app_login_item_path(void * arg0);
-void flight_field_set_app_login_item_path(void * arg0, const char * arg1);
+char * flight_get_app_login_item_path(void * arg0);
+/* Copies the borrowed UTF-8 text into path and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_app_login_item_path(void * arg0, const char * arg1);
 bool flight_has_app_login_item_like_open_at_login(void * arg0);
 bool flight_clear_app_login_item_like_open_at_login(void * arg0);
 bool flight_get_app_login_item_like_open_at_login(void * arg0, void * arg1);
@@ -830,9 +919,11 @@ bool flight_clear_app_login_item_like_path(void * arg0);
 /* Caller owns the return value; call flight_free_string when done. */
 char * flight_get_app_login_item_like_path(void * arg0);
 bool flight_set_app_login_item_like_path(void * arg0, const char * arg1);
+/* Returns an owned copy of the title text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_app_window_title(void * arg0);
-void flight_field_set_app_window_title(void * arg0, const char * arg1);
+char * flight_get_app_window_title(void * arg0);
+/* Copies the borrowed UTF-8 text into title and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_app_window_title(void * arg0, const char * arg1);
 float flight_get_app_window_x(void * arg0);
 float flight_set_app_window_x(void * arg0, float arg1);
 float flight_get_app_window_y(void * arg0);
@@ -861,9 +952,11 @@ bool flight_get_app_window_skip_taskbar(void * arg0);
 bool flight_set_app_window_skip_taskbar(void * arg0, bool arg1);
 float flight_get_app_window_opacity(void * arg0);
 float flight_set_app_window_opacity(void * arg0, float arg1);
+/* Returns an owned copy of the icon text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_app_window_icon(void * arg0);
-void flight_field_set_app_window_icon(void * arg0, const char * arg1);
+char * flight_get_app_window_icon(void * arg0);
+/* Copies the borrowed UTF-8 text into icon and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_app_window_icon(void * arg0, const char * arg1);
 float flight_get_app_window_min_width(void * arg0);
 float flight_set_app_window_min_width(void * arg0, float arg1);
 float flight_get_app_window_min_height(void * arg0);
@@ -970,19 +1063,25 @@ void flight_disable_asset_guards(void * arg0);
 void flight_enable_asset_guards(void * arg0, void * arg1);
 /* Caller owns the return value; call flight_free_asset_load_explanation when done. */
 void * flight_explain_asset_load(void * arg0, const char * arg1);
+/* Returns an owned copy of the id text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_asset_descriptor_id(void * arg0);
-void flight_field_set_asset_descriptor_id(void * arg0, const char * arg1);
+char * flight_get_asset_descriptor_id(void * arg0);
+/* Copies the borrowed UTF-8 text into id and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_asset_descriptor_id(void * arg0, const char * arg1);
+/* Returns an owned copy of the url text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_asset_descriptor_url(void * arg0);
-void flight_field_set_asset_descriptor_url(void * arg0, const char * arg1);
+char * flight_get_asset_descriptor_url(void * arg0);
+/* Copies the borrowed UTF-8 text into url and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_asset_descriptor_url(void * arg0, const char * arg1);
 size_t flight_get_asset_entry_refcount(void * arg0);
 size_t flight_set_asset_entry_refcount(void * arg0, size_t arg1);
 bool flight_get_asset_entry_resident(void * arg0);
 bool flight_set_asset_entry_resident(void * arg0, bool arg1);
+/* Returns an owned copy of the id text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_asset_load_explanation_id(void * arg0);
-void flight_field_set_asset_load_explanation_id(void * arg0, const char * arg1);
+char * flight_get_asset_load_explanation_id(void * arg0);
+/* Copies the borrowed UTF-8 text into id and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_asset_load_explanation_id(void * arg0, const char * arg1);
 size_t flight_get_asset_load_explanation_ref_count(void * arg0);
 size_t flight_set_asset_load_explanation_ref_count(void * arg0, size_t arg1);
 size_t flight_get_asset_load_progress_loaded(void * arg0);
@@ -1019,6 +1118,14 @@ bool flight_has_audio_resource_buffer(void * arg0);
 bool flight_is_audio_resource_empty(void * arg0);
 /* Caller owns the return value; call flight_free_audio_resource_ref when done. */
 void * flight_create_audio_resource_from_samples(const void * const * arg0, size_t arg1, float arg2);
+/* On successful completion, caller owns the callback value; call flight_free_audio_resource_ref when done. */
+void flight_load_audio_resource_from_base64(void * arg0, const char * arg1, const char * arg2, void * arg3, void * arg4, void (*arg5)(void *, void *, char *), void * arg6);
+/* On successful completion, caller owns the callback value; call flight_free_audio_resource_ref when done. */
+void flight_load_audio_resource_from_bytes(void * arg0, void * arg1, const char * arg2, void * arg3, void * arg4, void (*arg5)(void *, void *, char *), void * arg6);
+/* On successful completion, caller owns the callback value; call flight_free_audio_resource_ref when done. */
+void flight_load_audio_resource_from_url(void * arg0, void * arg1, const char * arg2, void * arg3, void * arg4, void * arg5, void (*arg6)(void *, void *, char *), void * arg7);
+/* On successful completion, caller owns the callback value; call flight_free_audio_resource_ref when done. */
+void flight_load_audio_resource_from_urls(void * arg0, void * arg1, void * arg2, void * arg3, size_t arg4, void * arg5, void * arg6, void * arg7, void (*arg8)(void *, void *, char *), void * arg9);
 /* Caller owns the return value; call flight_free_string when done. */
 char * flight_select_audio_resource_url(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Caller owns the return value; call flight_free_audio_resource_failure_ref when done. */
@@ -1032,6 +1139,8 @@ void * flight_explain_audio_resource_reference_resolution(void * arg0);
 /* Caller owns the return value; call flight_free_audio_resource_reference when done. */
 void * flight_find_audio_resource_reference_by_name(void * arg0, size_t arg1, const char * arg2);
 bool flight_reset_failed_audio_resource_reference(void * arg0);
+/* On successful completion, caller owns the callback value; call flight_free_audio_resource_ref when done. */
+void flight_resolve_audio_resource_reference(void * arg0, void * arg1, void * arg2, void * arg3, void * arg4, void (*arg5)(void *, void *, char *), void * arg6);
 int64_t flight_audio_resource_failure_kind(const char * arg0);
 int64_t flight_audio_resource_reference_kind(const char * arg0);
 bool flight_has_audio_play_options_current_time(void * arg0);
@@ -1050,9 +1159,11 @@ bool flight_has_audio_play_options_playback_rate(void * arg0);
 bool flight_clear_audio_play_options_playback_rate(void * arg0);
 bool flight_get_audio_play_options_playback_rate(void * arg0, void * arg1);
 bool flight_set_audio_play_options_playback_rate(void * arg0, float arg1);
+/* Returns an owned copy of the url text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_audio_resource_url_url(void * arg0);
-void flight_field_set_audio_resource_url_url(void * arg0, const char * arg1);
+char * flight_get_audio_resource_url_url(void * arg0);
+/* Copies the borrowed UTF-8 text into url and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_audio_resource_url_url(void * arg0, const char * arg1);
 bool flight_has_audio_resource_url_type_(void * arg0);
 bool flight_clear_audio_resource_url_type_(void * arg0);
 /* Caller owns the return value; call flight_free_string when done. */
@@ -1062,9 +1173,11 @@ float flight_get_audio_buffer_sample_rate(void * arg0);
 float flight_set_audio_buffer_sample_rate(void * arg0, float arg1);
 size_t flight_get_audio_buffer_length(void * arg0);
 size_t flight_set_audio_buffer_length(void * arg0, size_t arg1);
+/* Returns an owned copy of the message text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_audio_resource_failure_message(void * arg0);
-void flight_field_set_audio_resource_failure_message(void * arg0, const char * arg1);
+char * flight_get_audio_resource_failure_message(void * arg0);
+/* Copies the borrowed UTF-8 text into message and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_audio_resource_failure_message(void * arg0, const char * arg1);
 bool flight_has_audio_resource_failure_name(void * arg0);
 bool flight_clear_audio_resource_failure_name(void * arg0);
 /* Caller owns the return value; call flight_free_string when done. */
@@ -1080,9 +1193,11 @@ bool flight_clear_embedded_audio_resource_reference_name(void * arg0);
 /* Caller owns the return value; call flight_free_string when done. */
 char * flight_get_embedded_audio_resource_reference_name(void * arg0);
 bool flight_set_embedded_audio_resource_reference_name(void * arg0, const char * arg1);
+/* Returns an owned copy of the uri text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_external_audio_resource_reference_uri(void * arg0);
-void flight_field_set_external_audio_resource_reference_uri(void * arg0, const char * arg1);
+char * flight_get_external_audio_resource_reference_uri(void * arg0);
+/* Copies the borrowed UTF-8 text into uri and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_external_audio_resource_reference_uri(void * arg0, const char * arg1);
 bool flight_has_external_audio_resource_reference_base_path(void * arg0);
 bool flight_clear_external_audio_resource_reference_base_path(void * arg0);
 /* Caller owns the return value; call flight_free_string when done. */
@@ -1254,6 +1369,8 @@ void flight_premultiply_bitmap_pixels(void * arg0, size_t arg1, void * arg2, siz
 void flight_unpremultiply_bitmap_pixels(void * arg0, size_t arg1, void * arg2, size_t arg3, size_t arg4);
 /* Caller owns the return value; call flight_free_bitmap_ref when done. */
 void * flight_create_bitmap_from_image_source(void * arg0, void * arg1, uint32_t arg2, uint32_t arg3);
+/* Caller owns the return value; call flight_free_bitmap_gradient_glow_options when done. */
+void * flight_create_bitmap_gradient_glow_options(void);
 void flight_build_bitmap_gradient_ramp(void * arg0, size_t arg1, void * arg2, size_t arg3, void * arg4, size_t arg5, void * arg6, size_t arg7);
 void flight_gradient_bevel_bitmap(void * arg0, size_t arg1, void * arg2, size_t arg3, void * arg4, void * arg5, size_t arg6, void * arg7);
 void flight_gradient_glow_bitmap(void * arg0, size_t arg1, void * arg2, size_t arg3, void * arg4, void * arg5, size_t arg6, void * arg7);
@@ -1298,10 +1415,20 @@ void flight_rotate_bitmap_180(void * arg0, void * arg1);
 void flight_rotate_bitmap_clockwise(void * arg0, void * arg1);
 /* An input may be the same object as out: the call reads its value as it was before the call and writes out as for distinct objects. NULL out or input is refused without writing anything. */
 void flight_rotate_bitmap_counter_clockwise(void * arg0, void * arg1);
+/* Caller owns the return value; call flight_free_bitmap_drop_shadow_options when done. */
+void * flight_create_bitmap_drop_shadow_options(void);
+/* Caller owns the return value; call flight_free_bitmap_glow_options when done. */
+void * flight_create_bitmap_glow_options(void);
+/* Caller owns the return value; call flight_free_bitmap_inner_glow_options when done. */
+void * flight_create_bitmap_inner_glow_options(void);
+/* Caller owns the return value; call flight_free_bitmap_inner_shadow_options when done. */
+void * flight_create_bitmap_inner_shadow_options(void);
 void flight_drop_shadow_bitmap(void * arg0, size_t arg1, void * arg2, size_t arg3, void * arg4, void * arg5);
 void flight_glow_bitmap(void * arg0, size_t arg1, void * arg2, size_t arg3, void * arg4, void * arg5);
 void flight_inner_glow_bitmap(void * arg0, size_t arg1, void * arg2, size_t arg3, void * arg4, void * arg5);
 void flight_inner_shadow_bitmap(void * arg0, size_t arg1, void * arg2, size_t arg3, void * arg4, void * arg5);
+/* Caller owns the return value; call flight_free_bitmap_sharpen_options when done. */
+void * flight_create_bitmap_sharpen_options(void);
 void flight_sharpen_bitmap(void * arg0, size_t arg1, void * arg2, size_t arg3, void * arg4, void * arg5);
 /* An input may be the same object as out: the call reads its value as it was before the call and writes out as for distinct objects. NULL out or input is refused without writing anything. */
 void flight_apply_bitmap_curve(void * arg0, void * arg1, void * arg2, size_t arg3, void * arg4, size_t arg5, void * arg6, size_t arg7, void * arg8, size_t arg9);
@@ -1336,8 +1463,28 @@ double flight_get_bitmap_mismatch_fraction(void * arg0);
 double flight_set_bitmap_mismatch_fraction(void * arg0, double arg1);
 uint32_t flight_get_bitmap_mismatch_max_channel_delta(void * arg0);
 uint32_t flight_set_bitmap_mismatch_max_channel_delta(void * arg0, uint32_t arg1);
+/* Reports the red length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_bitmap_histogram_red(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces red with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_bitmap_histogram_red(void * arg0, void * arg1, size_t arg2);
+/* Reports the green length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_bitmap_histogram_green(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces green with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_bitmap_histogram_green(void * arg0, void * arg1, size_t arg2);
+/* Reports the blue length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_bitmap_histogram_blue(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces blue with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_bitmap_histogram_blue(void * arg0, void * arg1, size_t arg2);
+/* Reports the alpha length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_bitmap_histogram_alpha(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces alpha with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_bitmap_histogram_alpha(void * arg0, void * arg1, size_t arg2);
 uint32_t flight_get_bitmap_fingerprint_grid_size(void * arg0);
 uint32_t flight_set_bitmap_fingerprint_grid_size(void * arg0, uint32_t arg1);
+/* Reports the cells length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_bitmap_fingerprint_cells(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces cells with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_bitmap_fingerprint_cells(void * arg0, void * arg1, size_t arg2);
 bool flight_has_bitmap_box_blur_options_radius_x(void * arg0);
 bool flight_clear_bitmap_box_blur_options_radius_x(void * arg0);
 bool flight_get_bitmap_box_blur_options_radius_x(void * arg0, void * arg1);
@@ -1398,6 +1545,10 @@ bool flight_has_bitmap_bevel_options_passes(void * arg0);
 bool flight_clear_bitmap_bevel_options_passes(void * arg0);
 bool flight_get_bitmap_bevel_options_passes(void * arg0, void * arg1);
 bool flight_set_bitmap_bevel_options_passes(void * arg0, int32_t arg1);
+/* Reports the matrix length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_bitmap_convolution_options_matrix(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces matrix with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_bitmap_convolution_options_matrix(void * arg0, void * arg1, size_t arg2);
 int32_t flight_get_bitmap_convolution_options_matrix_x(void * arg0);
 int32_t flight_set_bitmap_convolution_options_matrix_x(void * arg0, int32_t arg1);
 int32_t flight_get_bitmap_convolution_options_matrix_y(void * arg0);
@@ -1606,9 +1757,11 @@ bool flight_has_bitmap_resize_options_premultiplied(void * arg0);
 bool flight_clear_bitmap_resize_options_premultiplied(void * arg0);
 bool flight_get_bitmap_resize_options_premultiplied(void * arg0, void * arg1);
 bool flight_set_bitmap_resize_options_premultiplied(void * arg0, bool arg1);
+/* Returns an owned copy of the reason text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_bitmap_encode_failure_explanation_reason(void * arg0);
-void flight_field_set_bitmap_encode_failure_explanation_reason(void * arg0, const char * arg1);
+char * flight_get_bitmap_encode_failure_explanation_reason(void * arg0);
+/* Copies the borrowed UTF-8 text into reason and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_bitmap_encode_failure_explanation_reason(void * arg0, const char * arg1);
 bool flight_get_bitmap_readback_explanation_readable(void * arg0);
 bool flight_set_bitmap_readback_explanation_readable(void * arg0, bool arg1);
 /* Caller owns the return value; call flight_free_bitmap_font_ref when done. */
@@ -1635,6 +1788,14 @@ void flight_enable_bitmap_font_guards(void * arg0, void * arg1, void * arg2 /* c
 void * flight_explain_bitmap_font_glyph(void * arg0, uint32_t arg1);
 /* Caller owns the return value; call flight_free_bitmap_font_summary when done. */
 void * flight_summarize_bitmap_font(void * arg0);
+/* Reports the glyph_order length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_bitmap_font_glyph_order(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces glyph_order with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_bitmap_font_glyph_order(void * arg0, void * arg1, size_t arg2);
+/* Reports the kerning_order length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_bitmap_font_kerning_order(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces kerning_order with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_bitmap_font_kerning_order(void * arg0, void * arg1, size_t arg2);
 bool flight_has_bitmap_font_data_encoding(void * arg0);
 bool flight_clear_bitmap_font_data_encoding(void * arg0);
 bool flight_get_bitmap_font_data_encoding(void * arg0, void * arg1);
@@ -1725,12 +1886,22 @@ void flight_unregister_bitmap_font_format(void * arg0, void * arg1);
 char * flight_format_bitmap_font_fnt(void * arg0);
 /* Caller owns the return value; call flight_free_bitmap_font_ref when done. */
 void * flight_parse_bitmap_font_fnt(void * arg0, const char * arg1, void * arg2, void * arg3);
+/* Caller owns the return value; call flight_free_string when done. */
+char * flight_bitmap_font_format_kind_bm_font_binary(void);
+/* Caller owns the return value; call flight_free_string when done. */
+char * flight_bitmap_font_format_kind_bm_font_json(void);
+/* Caller owns the return value; call flight_free_string when done. */
+char * flight_bitmap_font_format_kind_bm_font_text(void);
+/* Caller owns the return value; call flight_free_string when done. */
+char * flight_bitmap_font_format_kind_bm_font_xml(void);
 /* Caller owns the return value; call flight_free_bitmap_font_format_kind when done. */
 void * flight_read_bitmap_font_format_kind(void * arg0, size_t arg1);
 /* Caller owns the return value; call flight_free_bitmap_font_ref when done. */
 void * flight_parse_bitmap_font_json(void * arg0, const char * arg1, void * arg2, void * arg3);
 /* Caller owns the return value; call flight_free_bitmap_font_ref when done. */
 void * flight_parse_bitmap_font_xml(void * arg0, const char * arg1, void * arg2, void * arg3);
+/* Caller owns the return value; call flight_free_string when done. */
+char * flight_bitmap_font_requirement_key_namespace(void);
 /* Caller owns the return value; call flight_free_bitmap_font_parse_explanation when done. */
 void * flight_explain_bitmap_font_parse(const char * arg0, void * arg1);
 uint32_t flight_get_bitmap_font_char_record_height(void * arg0);
@@ -1757,9 +1928,11 @@ uint32_t flight_get_bitmap_font_kerning_record_first(void * arg0);
 uint32_t flight_set_bitmap_font_kerning_record_first(void * arg0, uint32_t arg1);
 uint32_t flight_get_bitmap_font_kerning_record_second(void * arg0);
 uint32_t flight_set_bitmap_font_kerning_record_second(void * arg0, uint32_t arg1);
+/* Returns an owned copy of the file text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_bitmap_font_page_record_file(void * arg0);
-void flight_field_set_bitmap_font_page_record_file(void * arg0, const char * arg1);
+char * flight_get_bitmap_font_page_record_file(void * arg0);
+/* Copies the borrowed UTF-8 text into file and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_bitmap_font_page_record_file(void * arg0, const char * arg1);
 int32_t flight_get_bitmap_font_page_record_id(void * arg0);
 int32_t flight_set_bitmap_font_page_record_id(void * arg0, int32_t arg1);
 float flight_get_bitmap_font_record_base(void * arg0);
@@ -1774,6 +1947,10 @@ size_t flight_get_bitmap_font_parse_explanation_page_count(void * arg0);
 size_t flight_set_bitmap_font_parse_explanation_page_count(void * arg0, size_t arg1);
 bool flight_get_bitmap_font_parse_explanation_success(void * arg0);
 bool flight_set_bitmap_font_parse_explanation_success(void * arg0, bool arg1);
+/* Reports the unresolved_pages length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_bitmap_font_parse_explanation_unresolved_pages(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces unresolved_pages with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_bitmap_font_parse_explanation_unresolved_pages(void * arg0, void * arg1, size_t arg2);
 /* Caller owns the return value; call flight_free_node when done. */
 FlightNode * flight_create_bitmap_text(void * arg0 /* cloned; caller retains its handle */);
 void flight_compute_bitmap_text_local_bounds_rectangle(void * arg0, const FlightNode * arg1);
@@ -1799,9 +1976,11 @@ void flight_enable_bitmap_text_guards(void * arg0, void * arg1, double (*arg2)(v
 void * flight_explain_bitmap_text_missing_glyphs(void * arg0, const char * arg1);
 bool flight_refresh_bitmap_text_glyph_layout(FlightNode * arg0, void * arg1);
 void flight_update_bitmap_text(FlightNode * arg0, void * arg1);
+/* Returns an owned copy of the ellipsis text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_bitmap_text_data_ellipsis(void * arg0);
-void flight_field_set_bitmap_text_data_ellipsis(void * arg0, const char * arg1);
+char * flight_get_bitmap_text_data_ellipsis(void * arg0);
+/* Copies the borrowed UTF-8 text into ellipsis and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_bitmap_text_data_ellipsis(void * arg0, const char * arg1);
 float flight_get_bitmap_text_data_letter_spacing(void * arg0);
 float flight_set_bitmap_text_data_letter_spacing(void * arg0, float arg1);
 float flight_get_bitmap_text_data_line_height(void * arg0);
@@ -1810,9 +1989,11 @@ bool flight_has_bitmap_text_data_max_lines(void * arg0);
 bool flight_clear_bitmap_text_data_max_lines(void * arg0);
 bool flight_get_bitmap_text_data_max_lines(void * arg0, void * arg1);
 bool flight_set_bitmap_text_data_max_lines(void * arg0, size_t arg1);
+/* Returns an owned copy of the text text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_bitmap_text_data_text(void * arg0);
-void flight_field_set_bitmap_text_data_text(void * arg0, const char * arg1);
+char * flight_get_bitmap_text_data_text(void * arg0);
+/* Copies the borrowed UTF-8 text into text and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_bitmap_text_data_text(void * arg0, const char * arg1);
 bool flight_has_bitmap_text_data_wrap_width(void * arg0);
 bool flight_clear_bitmap_text_data_wrap_width(void * arg0);
 bool flight_get_bitmap_text_data_wrap_width(void * arg0, void * arg1);
@@ -1847,6 +2028,10 @@ size_t flight_get_bitmap_text_runtime_line_count(void * arg0);
 size_t flight_set_bitmap_text_runtime_line_count(void * arg0, size_t arg1);
 bool flight_get_bitmap_text_runtime_truncated(void * arg0);
 bool flight_set_bitmap_text_runtime_truncated(void * arg0, bool arg1);
+/* Reports the missing_codepoints length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_bitmap_text_missing_glyphs_missing_codepoints(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces missing_codepoints with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_bitmap_text_missing_glyphs_missing_codepoints(void * arg0, void * arg1, size_t arg2);
 size_t flight_get_bitmap_text_missing_glyphs_total_codepoints(void * arg0);
 size_t flight_set_bitmap_text_missing_glyphs_total_codepoints(void * arg0, size_t arg1);
 /* Caller owns the return value; call flight_free_owned_byte_reader when done. */
@@ -1864,9 +2049,11 @@ size_t flight_get_array_buffer_view_byte_offset(void * arg0);
 size_t flight_set_array_buffer_view_byte_offset(void * arg0, size_t arg1);
 size_t flight_get_array_buffer_view_byte_length(void * arg0);
 size_t flight_set_array_buffer_view_byte_length(void * arg0, size_t arg1);
+/* Returns an owned copy of the mime_type text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_blob_mime_type(void * arg0);
-void flight_field_set_blob_mime_type(void * arg0, const char * arg1);
+char * flight_get_blob_mime_type(void * arg0);
+/* Copies the borrowed UTF-8 text into mime_type and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_blob_mime_type(void * arg0, const char * arg1);
 size_t flight_get_blob_size(void * arg0);
 size_t flight_set_blob_size(void * arg0, size_t arg1);
 void flight_get_camera_3d_forward(void * arg0, void * arg1);
@@ -1904,6 +2091,8 @@ void flight_get_camera_2d_parallax_point(void * arg0, double arg1, double arg2, 
 bool flight_get_camera_3d_screen_to_world_ray(void * arg0, void * arg1, double arg2, double arg3, double arg4);
 /* An input may be the same object as out: the call reads its value as it was before the call and writes out as for distinct objects. NULL out or input is refused without writing anything. */
 bool flight_get_camera_3d_world_to_screen(void * arg0, void * arg1, void * arg2, double arg3);
+/* Caller owns the return value; call flight_free_projection when done. */
+void * flight_create_identity_projection(void);
 /* Caller owns the return value; call flight_free_orthographic_projection_ref when done. */
 void * flight_create_orthographic_projection(void);
 /* Caller owns the return value; call flight_free_perspective_projection_ref when done. */
@@ -2320,18 +2509,26 @@ char * flight_clipboard_format_rtf(void);
 char * flight_clipboard_format_text(void);
 /* Caller owns the return value; call flight_free_string when done. */
 char * flight_clipboard_format_uri_list(void);
+/* Returns an owned copy of the title text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_clipboard_bookmark_title(void * arg0);
-void flight_field_set_clipboard_bookmark_title(void * arg0, const char * arg1);
+char * flight_get_clipboard_bookmark_title(void * arg0);
+/* Copies the borrowed UTF-8 text into title and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_clipboard_bookmark_title(void * arg0, const char * arg1);
+/* Returns an owned copy of the url text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_clipboard_bookmark_url(void * arg0);
-void flight_field_set_clipboard_bookmark_url(void * arg0, const char * arg1);
+char * flight_get_clipboard_bookmark_url(void * arg0);
+/* Copies the borrowed UTF-8 text into url and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_clipboard_bookmark_url(void * arg0, const char * arg1);
+/* Returns an owned copy of the format text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_clipboard_write_item_format(void * arg0);
-void flight_field_set_clipboard_write_item_format(void * arg0, const char * arg1);
+char * flight_get_clipboard_write_item_format(void * arg0);
+/* Copies the borrowed UTF-8 text into format and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_clipboard_write_item_format(void * arg0, const char * arg1);
+/* Returns an owned copy of the data text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_clipboard_write_item_data(void * arg0);
-void flight_field_set_clipboard_write_item_data(void * arg0, const char * arg1);
+char * flight_get_clipboard_write_item_data(void * arg0);
+/* Copies the borrowed UTF-8 text into data and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_clipboard_write_item_data(void * arg0, const char * arg1);
 /* Caller owns the return value; call flight_free_clock_ref when done. */
 void * flight_create_child_clock(void * arg0, void * arg1);
 /* Caller owns the return value; call flight_free_clock_ref when done. */
@@ -2413,6 +2610,7 @@ void flight_support_collision_convex3d(void * arg0, double arg1, double arg2, do
 void flight_support_collision_cylinder3d(void * arg0, double arg1, double arg2, double arg3, void * arg4);
 void flight_support_collision_sphere3d(void * arg0, double arg1, double arg2, double arg3, void * arg4);
 void flight_write_vertex_list_support3d(void * arg0, size_t arg1, size_t arg2, double arg3, double arg4, double arg5, void * arg6);
+int64_t flight_feature_index_limit(void);
 int64_t flight_pack_contact_feature_id(bool arg0, int64_t arg1, int64_t arg2, bool arg3);
 /* Caller owns the return value; call flight_free_collision_contact_manifold2_d when done. */
 void * flight_create_collision_contact_manifold2d(void);
@@ -2492,8 +2690,12 @@ bool flight_sweep_collision_shape2d(void * arg0, void * arg1, void * arg2, doubl
 /* Caller owns the return value; call flight_free_collision_time_of_impact3_d when done. */
 void * flight_create_collision_time_of_impact3d(void);
 bool flight_sweep_collision_shape3d(void * arg0, void * arg1, void * arg2, double arg3, double arg4, double arg5, void * arg6, double arg7, double arg8, double arg9, double arg10);
+/* Caller owns the return value; call flight_free_collision_registry2_d when done. */
+void * flight_create_collision_registry2d(void);
 void flight_set_collision_test_guard2d(void * arg0, void * arg1 /* cloned; caller retains its handle */);
 bool flight_test_collision2d(void * arg0, void * arg1, void * arg2, void * arg3);
+/* Caller owns the return value; call flight_free_collision_registry3_d when done. */
+void * flight_create_collision_registry3d(void);
 void flight_set_collision_test_guard3d(void * arg0, void * arg1 /* cloned; caller retains its handle */);
 bool flight_test_collision3d(void * arg0, void * arg1, void * arg2, void * arg3);
 /* Caller owns the return value; call flight_free_collision_heightfield3_d when done. */
@@ -2514,6 +2716,7 @@ bool flight_sweep_collision_heightfield3d(void * arg0, void * arg1, void * arg2,
 bool flight_sweep_collision_triangle_mesh3d(void * arg0, void * arg1, void * arg2, double arg3, double arg4, double arg5, void * arg6, double arg7);
 void flight_write_collision_heightfield_bounds3d(void * arg0, void * arg1);
 void flight_write_collision_triangle_mesh_bounds3d(void * arg0, void * arg1);
+size_t flight_max_collision_contact_points_3d(void);
 double flight_get_collision_circle2_d_x(void * arg0);
 double flight_set_collision_circle2_d_x(void * arg0, double arg1);
 double flight_get_collision_circle2_d_y(void * arg0);
@@ -2538,6 +2741,10 @@ double flight_get_collision_obb2_d_half_h(void * arg0);
 double flight_set_collision_obb2_d_half_h(void * arg0, double arg1);
 double flight_get_collision_obb2_d_rotation(void * arg0);
 double flight_set_collision_obb2_d_rotation(void * arg0, double arg1);
+/* Reports the points length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_collision_polygon2_d_points(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces points with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_collision_polygon2_d_points(void * arg0, void * arg1, size_t arg2);
 double flight_get_collision_capsule2_d_x0(void * arg0);
 double flight_set_collision_capsule2_d_x0(void * arg0, double arg1);
 double flight_get_collision_capsule2_d_y0(void * arg0);
@@ -2642,6 +2849,10 @@ double flight_get_collision_cone3_d_z1(void * arg0);
 double flight_set_collision_cone3_d_z1(void * arg0, double arg1);
 double flight_get_collision_cone3_d_radius(void * arg0);
 double flight_set_collision_cone3_d_radius(void * arg0, double arg1);
+/* Reports the points length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_collision_convex3_d_points(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces points with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_collision_convex3_d_points(void * arg0, void * arg1, size_t arg2);
 bool flight_get_collision_manifold2_d_overlapping(void * arg0);
 bool flight_set_collision_manifold2_d_overlapping(void * arg0, bool arg1);
 double flight_get_collision_manifold2_d_normal_x(void * arg0);
@@ -2788,6 +2999,14 @@ bool flight_has_collision_test_explanation3_d_shape_index(void * arg0);
 bool flight_clear_collision_test_explanation3_d_shape_index(void * arg0);
 bool flight_get_collision_test_explanation3_d_shape_index(void * arg0, void * arg1);
 bool flight_set_collision_test_explanation3_d_shape_index(void * arg0, size_t arg1);
+/* Reports the points length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_collision_triangle_mesh3_d_points(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces points with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_collision_triangle_mesh3_d_points(void * arg0, void * arg1, size_t arg2);
+/* Reports the indices length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_collision_triangle_mesh3_d_indices(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces indices with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_collision_triangle_mesh3_d_indices(void * arg0, void * arg1, size_t arg2);
 int64_t flight_get_collision_triangle_mesh3_d_version(void * arg0);
 int64_t flight_set_collision_triangle_mesh3_d_version(void * arg0, int64_t arg1);
 double flight_get_collision_triangle_mesh3_d_x(void * arg0);
@@ -2808,6 +3027,10 @@ size_t flight_get_collision_heightfield3_d_columns(void * arg0);
 size_t flight_set_collision_heightfield3_d_columns(void * arg0, size_t arg1);
 size_t flight_get_collision_heightfield3_d_rows(void * arg0);
 size_t flight_set_collision_heightfield3_d_rows(void * arg0, size_t arg1);
+/* Reports the heights length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_collision_heightfield3_d_heights(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces heights with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_collision_heightfield3_d_heights(void * arg0, void * arg1, size_t arg2);
 double flight_get_collision_heightfield3_d_cell_size_x(void * arg0);
 double flight_set_collision_heightfield3_d_cell_size_x(void * arg0, double arg1);
 double flight_get_collision_heightfield3_d_cell_size_z(void * arg0);
@@ -2904,6 +3127,16 @@ void * flight_create_reorder_node_child_command(const FlightNode * arg0, const F
 void * flight_create_set_node_property_command(const FlightNode * arg0, const char * arg1, void * arg2 /* cloned; caller retains its handle */, void * arg3);
 /* Caller owns the return value; call flight_free_set_node_property_command_ref when done. */
 void * flight_create_set_node_property_command_batch(void * arg0, size_t arg1, void * arg2);
+/* Caller owns the return value; call flight_free_string when done. */
+char * flight_add_node_child_command_kind(void);
+/* Caller owns the return value; call flight_free_string when done. */
+char * flight_composite_command_kind(void);
+/* Caller owns the return value; call flight_free_string when done. */
+char * flight_remove_node_child_command_kind(void);
+/* Caller owns the return value; call flight_free_string when done. */
+char * flight_reorder_node_child_command_kind(void);
+/* Caller owns the return value; call flight_free_string when done. */
+char * flight_set_node_property_command_kind(void);
 /* Caller owns the return value; call flight_free_command_binding_table when done. */
 void * flight_create_command_binding_table(void);
 /* Caller owns the return value; call flight_free_command_binding_ref when done. */
@@ -2936,15 +3169,21 @@ bool flight_end_command_transaction(void * arg0);
 bool flight_is_command_transaction_open(void * arg0);
 /* Caller owns the return value; call flight_free_command_dispatch_explanation when done. */
 void * flight_explain_command_dispatch(void * arg0, void * arg1);
+/* Returns an owned copy of the label text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_command_fields_label(void * arg0);
-void flight_field_set_command_fields_label(void * arg0, const char * arg1);
+char * flight_get_command_fields_label(void * arg0);
+/* Copies the borrowed UTF-8 text into label and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_command_fields_label(void * arg0, const char * arg1);
+/* Returns an owned copy of the property text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_command_property_entry_property(void * arg0);
-void flight_field_set_command_property_entry_property(void * arg0, const char * arg1);
+char * flight_get_command_property_entry_property(void * arg0);
+/* Copies the borrowed UTF-8 text into property and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_command_property_entry_property(void * arg0, const char * arg1);
+/* Returns an owned copy of the property text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_command_property_assignment_property(void * arg0);
-void flight_field_set_command_property_assignment_property(void * arg0, const char * arg1);
+char * flight_get_command_property_assignment_property(void * arg0);
+/* Copies the borrowed UTF-8 text into property and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_command_property_assignment_property(void * arg0, const char * arg1);
 int32_t flight_get_add_node_child_command_index(void * arg0);
 int32_t flight_set_add_node_child_command_index(void * arg0, int32_t arg1);
 int32_t flight_get_remove_node_child_command_index(void * arg0);
@@ -3008,6 +3247,8 @@ void * flight_compress_lzma_result_get(void * arg0, size_t arg1);
 void flight_compress_lzma_result_free(void * arg0);
 /* Caller owns the return value; call flight_free_connectivity when done. */
 void * flight_create_connectivity(void);
+/* Caller owns the return value; call flight_free_connectivity_status when done. */
+void * flight_create_connectivity_status(void);
 bool flight_attach_connectivity(void * arg0, void * arg1, void * arg2);
 void flight_destroy_connectivity(void * arg0);
 void flight_detach_connectivity(void * arg0);
@@ -3024,9 +3265,11 @@ float flight_get_connectivity_status_downlink(void * arg0);
 float flight_set_connectivity_status_downlink(void * arg0, float arg1);
 float flight_get_connectivity_status_downlink_max(void * arg0);
 float flight_set_connectivity_status_downlink_max(void * arg0, float arg1);
+/* Returns an owned copy of the effective_type text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_connectivity_status_effective_type(void * arg0);
-void flight_field_set_connectivity_status_effective_type(void * arg0, const char * arg1);
+char * flight_get_connectivity_status_effective_type(void * arg0);
+/* Copies the borrowed UTF-8 text into effective_type and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_connectivity_status_effective_type(void * arg0, const char * arg1);
 float flight_get_connectivity_status_rtt(void * arg0);
 float flight_set_connectivity_status_rtt(void * arg0, float arg1);
 bool flight_get_connectivity_status_save_data(void * arg0);
@@ -3037,9 +3280,11 @@ bool flight_get_connectivity_reachability_reachable(void * arg0);
 bool flight_set_connectivity_reachability_reachable(void * arg0, bool arg1);
 float flight_get_connectivity_reachability_latency(void * arg0);
 float flight_set_connectivity_reachability_latency(void * arg0, float arg1);
+/* Returns an owned copy of the url text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_connectivity_reachability_options_url(void * arg0);
-void flight_field_set_connectivity_reachability_options_url(void * arg0, const char * arg1);
+char * flight_get_connectivity_reachability_options_url(void * arg0);
+/* Copies the borrowed UTF-8 text into url and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_connectivity_reachability_options_url(void * arg0, const char * arg1);
 bool flight_has_connectivity_reachability_options_timeout(void * arg0);
 bool flight_clear_connectivity_reachability_options_timeout(void * arg0);
 bool flight_get_connectivity_reachability_options_timeout(void * arg0, void * arg1);
@@ -3070,27 +3315,37 @@ char * flight_get_device_id(void * arg0);
 void flight_get_device_info(void * arg0, void * arg1);
 void flight_get_safe_area_insets(void * arg0, void * arg1);
 void flight_refresh_device_info(void * arg0);
+/* Returns an owned copy of the arch text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_device_info_arch(void * arg0);
-void flight_field_set_device_info_arch(void * arg0, const char * arg1);
+char * flight_get_device_info_arch(void * arg0);
+/* Copies the borrowed UTF-8 text into arch and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_device_info_arch(void * arg0, const char * arg1);
 double flight_get_device_info_available_memory(void * arg0);
 double flight_set_device_info_available_memory(void * arg0, double arg1);
+/* Returns an owned copy of the board_name text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_device_info_board_name(void * arg0);
-void flight_field_set_device_info_board_name(void * arg0, const char * arg1);
+char * flight_get_device_info_board_name(void * arg0);
+/* Copies the borrowed UTF-8 text into board_name and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_device_info_board_name(void * arg0, const char * arg1);
+/* Returns an owned copy of the color_gamut text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_device_info_color_gamut(void * arg0);
-void flight_field_set_device_info_color_gamut(void * arg0, const char * arg1);
+char * flight_get_device_info_color_gamut(void * arg0);
+/* Copies the borrowed UTF-8 text into color_gamut and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_device_info_color_gamut(void * arg0, const char * arg1);
 int32_t flight_get_device_info_cpu_cores(void * arg0);
 int32_t flight_set_device_info_cpu_cores(void * arg0, int32_t arg1);
 float flight_get_device_info_font_scale(void * arg0);
 float flight_set_device_info_font_scale(void * arg0, float arg1);
+/* Returns an owned copy of the gpu_renderer text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_device_info_gpu_renderer(void * arg0);
-void flight_field_set_device_info_gpu_renderer(void * arg0, const char * arg1);
+char * flight_get_device_info_gpu_renderer(void * arg0);
+/* Copies the borrowed UTF-8 text into gpu_renderer and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_device_info_gpu_renderer(void * arg0, const char * arg1);
+/* Returns an owned copy of the gpu_vendor text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_device_info_gpu_vendor(void * arg0);
-void flight_field_set_device_info_gpu_vendor(void * arg0, const char * arg1);
+char * flight_get_device_info_gpu_vendor(void * arg0);
+/* Copies the borrowed UTF-8 text into gpu_vendor and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_device_info_gpu_vendor(void * arg0, const char * arg1);
 bool flight_get_device_info_is_hdr(void * arg0);
 bool flight_set_device_info_is_hdr(void * arg0, bool arg1);
 bool flight_get_device_info_is_jailbroken(void * arg0);
@@ -3101,35 +3356,53 @@ bool flight_get_device_info_is_rooted(void * arg0);
 bool flight_set_device_info_is_rooted(void * arg0, bool arg1);
 bool flight_get_device_info_is_virtual(void * arg0);
 bool flight_set_device_info_is_virtual(void * arg0, bool arg1);
+/* Returns an owned copy of the manufacturer text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_device_info_manufacturer(void * arg0);
-void flight_field_set_device_info_manufacturer(void * arg0, const char * arg1);
+char * flight_get_device_info_manufacturer(void * arg0);
+/* Copies the borrowed UTF-8 text into manufacturer and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_device_info_manufacturer(void * arg0, const char * arg1);
+/* Returns an owned copy of the marketing_name text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_device_info_marketing_name(void * arg0);
-void flight_field_set_device_info_marketing_name(void * arg0, const char * arg1);
+char * flight_get_device_info_marketing_name(void * arg0);
+/* Copies the borrowed UTF-8 text into marketing_name and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_device_info_marketing_name(void * arg0, const char * arg1);
+/* Returns an owned copy of the model text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_device_info_model(void * arg0);
-void flight_field_set_device_info_model(void * arg0, const char * arg1);
+char * flight_get_device_info_model(void * arg0);
+/* Copies the borrowed UTF-8 text into model and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_device_info_model(void * arg0, const char * arg1);
+/* Returns an owned copy of the os_build text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_device_info_os_build(void * arg0);
-void flight_field_set_device_info_os_build(void * arg0, const char * arg1);
+char * flight_get_device_info_os_build(void * arg0);
+/* Copies the borrowed UTF-8 text into os_build and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_device_info_os_build(void * arg0, const char * arg1);
+/* Returns an owned copy of the os_name text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_device_info_os_name(void * arg0);
-void flight_field_set_device_info_os_name(void * arg0, const char * arg1);
+char * flight_get_device_info_os_name(void * arg0);
+/* Copies the borrowed UTF-8 text into os_name and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_device_info_os_name(void * arg0, const char * arg1);
+/* Returns an owned copy of the os_version text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_device_info_os_version(void * arg0);
-void flight_field_set_device_info_os_version(void * arg0, const char * arg1);
+char * flight_get_device_info_os_version(void * arg0);
+/* Copies the borrowed UTF-8 text into os_version and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_device_info_os_version(void * arg0, const char * arg1);
+/* Returns an owned copy of the platform_string text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_device_info_platform_string(void * arg0);
-void flight_field_set_device_info_platform_string(void * arg0, const char * arg1);
+char * flight_get_device_info_platform_string(void * arg0);
+/* Copies the borrowed UTF-8 text into platform_string and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_device_info_platform_string(void * arg0, const char * arg1);
+/* Returns an owned copy of the product_name text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_device_info_product_name(void * arg0);
-void flight_field_set_device_info_product_name(void * arg0, const char * arg1);
+char * flight_get_device_info_product_name(void * arg0);
+/* Copies the borrowed UTF-8 text into product_name and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_device_info_product_name(void * arg0, const char * arg1);
 double flight_get_device_info_total_memory(void * arg0);
 double flight_set_device_info_total_memory(void * arg0, double arg1);
+/* Returns an owned copy of the web_view_version text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_device_info_web_view_version(void * arg0);
-void flight_field_set_device_info_web_view_version(void * arg0, const char * arg1);
+char * flight_get_device_info_web_view_version(void * arg0);
+/* Copies the borrowed UTF-8 text into web_view_version and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_device_info_web_view_version(void * arg0, const char * arg1);
 float flight_get_safe_area_insets_top(void * arg0);
 float flight_set_safe_area_insets_top(void * arg0, float arg1);
 float flight_get_safe_area_insets_right(void * arg0);
@@ -3171,6 +3444,10 @@ void flight_show_message_dialog(void * arg0, void * arg1, void (*arg2)(void *, v
 void flight_show_prompt_dialog(void * arg0, void * arg1, void (*arg2)(void *, char *, char *), void * arg3);
 /* On successful completion, caller owns the callback value; call flight_free_message_dialog_result when done. */
 void flight_show_warning_dialog(void * arg0, void * arg1, void (*arg2)(void *, void *, char *), void * arg3);
+/* Caller owns the return value; call flight_free_open_file_dialog_options when done. */
+void * flight_create_open_file_dialog_options(void);
+/* Caller owns the return value; call flight_free_save_file_dialog_options when done. */
+void * flight_create_save_file_dialog_options(void);
 /* Caller owns the return value; call flight_free_file_dialog_handle_operations when done. */
 void * flight_get_file_dialog_handle_operations(void * arg0);
 /* On successful completion, caller owns the callback value; call flight_free_directory_open_dialog_result when done. */
@@ -3185,12 +3462,16 @@ void flight_show_capture_photo_dialog(void * arg0, void * arg1, void (*arg2)(voi
 void flight_show_capture_video_dialog(void * arg0, void * arg1, void (*arg2)(void *, void *, char *), void * arg3);
 /* On successful completion, caller owns the callback value; call flight_free_image_open_dialog_result when done. */
 void flight_show_open_image_dialog(void * arg0, void * arg1, void (*arg2)(void *, void *, char *), void * arg3);
+/* Returns an owned copy of the name text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_file_dialog_filter_name(void * arg0);
-void flight_field_set_file_dialog_filter_name(void * arg0, const char * arg1);
+char * flight_get_file_dialog_filter_name(void * arg0);
+/* Copies the borrowed UTF-8 text into name and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_file_dialog_filter_name(void * arg0, const char * arg1);
+/* Returns an owned copy of the name text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_file_dialog_handle_name(void * arg0);
-void flight_field_set_file_dialog_handle_name(void * arg0, const char * arg1);
+char * flight_get_file_dialog_handle_name(void * arg0);
+/* Copies the borrowed UTF-8 text into name and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_file_dialog_handle_name(void * arg0, const char * arg1);
 bool flight_has_file_dialog_handle_path(void * arg0);
 bool flight_clear_file_dialog_handle_path(void * arg0);
 /* Caller owns the return value; call flight_free_string when done. */
@@ -3213,32 +3494,42 @@ bool flight_has_capture_video_dialog_options_facing_mode(void * arg0);
 bool flight_clear_capture_video_dialog_options_facing_mode(void * arg0);
 bool flight_get_capture_video_dialog_options_facing_mode(void * arg0, void * arg1);
 bool flight_set_capture_video_dialog_options_facing_mode(void * arg0, uint32_t arg1);
+/* Returns an owned copy of the data_url text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_dialog_image_data_url(void * arg0);
-void flight_field_set_dialog_image_data_url(void * arg0, const char * arg1);
+char * flight_get_dialog_image_data_url(void * arg0);
+/* Copies the borrowed UTF-8 text into data_url and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_dialog_image_data_url(void * arg0, const char * arg1);
 float flight_get_dialog_image_height(void * arg0);
 float flight_set_dialog_image_height(void * arg0, float arg1);
+/* Returns an owned copy of the mime_type text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_dialog_image_mime_type(void * arg0);
-void flight_field_set_dialog_image_mime_type(void * arg0, const char * arg1);
+char * flight_get_dialog_image_mime_type(void * arg0);
+/* Copies the borrowed UTF-8 text into mime_type and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_dialog_image_mime_type(void * arg0, const char * arg1);
 float flight_get_dialog_image_width(void * arg0);
 float flight_set_dialog_image_width(void * arg0, float arg1);
+/* Returns an owned copy of the data_url text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_dialog_video_data_url(void * arg0);
-void flight_field_set_dialog_video_data_url(void * arg0, const char * arg1);
+char * flight_get_dialog_video_data_url(void * arg0);
+/* Copies the borrowed UTF-8 text into data_url and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_dialog_video_data_url(void * arg0, const char * arg1);
 float flight_get_dialog_video_duration(void * arg0);
 float flight_set_dialog_video_duration(void * arg0, float arg1);
+/* Returns an owned copy of the mime_type text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_dialog_video_mime_type(void * arg0);
-void flight_field_set_dialog_video_mime_type(void * arg0, const char * arg1);
+char * flight_get_dialog_video_mime_type(void * arg0);
+/* Copies the borrowed UTF-8 text into mime_type and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_dialog_video_mime_type(void * arg0, const char * arg1);
 bool flight_has_prompt_dialog_options_title(void * arg0);
 bool flight_clear_prompt_dialog_options_title(void * arg0);
 /* Caller owns the return value; call flight_free_string when done. */
 char * flight_get_prompt_dialog_options_title(void * arg0);
 bool flight_set_prompt_dialog_options_title(void * arg0, const char * arg1);
+/* Returns an owned copy of the message text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_prompt_dialog_options_message(void * arg0);
-void flight_field_set_prompt_dialog_options_message(void * arg0, const char * arg1);
+char * flight_get_prompt_dialog_options_message(void * arg0);
+/* Copies the borrowed UTF-8 text into message and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_prompt_dialog_options_message(void * arg0, const char * arg1);
 bool flight_has_prompt_dialog_options_default_value(void * arg0);
 bool flight_clear_prompt_dialog_options_default_value(void * arg0);
 /* Caller owns the return value; call flight_free_string when done. */
@@ -3254,9 +3545,11 @@ bool flight_clear_message_dialog_options_title(void * arg0);
 /* Caller owns the return value; call flight_free_string when done. */
 char * flight_get_message_dialog_options_title(void * arg0);
 bool flight_set_message_dialog_options_title(void * arg0, const char * arg1);
+/* Returns an owned copy of the message text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_message_dialog_options_message(void * arg0);
-void flight_field_set_message_dialog_options_message(void * arg0, const char * arg1);
+char * flight_get_message_dialog_options_message(void * arg0);
+/* Copies the borrowed UTF-8 text into message and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_message_dialog_options_message(void * arg0, const char * arg1);
 bool flight_has_message_dialog_options_detail(void * arg0);
 bool flight_clear_message_dialog_options_detail(void * arg0);
 /* Caller owns the return value; call flight_free_string when done. */
@@ -3641,9 +3934,11 @@ bool flight_has_bitmap_displacement_effect_edge_mode(void * arg0);
 bool flight_clear_bitmap_displacement_effect_edge_mode(void * arg0);
 bool flight_get_bitmap_displacement_effect_edge_mode(void * arg0, void * arg1);
 bool flight_set_bitmap_displacement_effect_edge_mode(void * arg0, uint32_t arg1);
+/* Returns an owned copy of the mode text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_blend_effect_mode(void * arg0);
-void flight_field_set_blend_effect_mode(void * arg0, const char * arg1);
+char * flight_get_blend_effect_mode(void * arg0);
+/* Copies the borrowed UTF-8 text into mode and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_blend_effect_mode(void * arg0, const char * arg1);
 bool flight_has_blend_effect_backdrop_key(void * arg0);
 bool flight_clear_blend_effect_backdrop_key(void * arg0);
 /* Caller owns the return value; call flight_free_string when done. */
@@ -3705,9 +4000,11 @@ bool flight_has_chromatic_aberration_effect_radial(void * arg0);
 bool flight_clear_chromatic_aberration_effect_radial(void * arg0);
 bool flight_get_chromatic_aberration_effect_radial(void * arg0, void * arg1);
 bool flight_set_chromatic_aberration_effect_radial(void * arg0, bool arg1);
+/* Returns an owned copy of the operator text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_composite_effect_operator(void * arg0);
-void flight_field_set_composite_effect_operator(void * arg0, const char * arg1);
+char * flight_get_composite_effect_operator(void * arg0);
+/* Copies the borrowed UTF-8 text into operator and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_composite_effect_operator(void * arg0, const char * arg1);
 bool flight_has_composite_effect_backdrop_key(void * arg0);
 bool flight_clear_composite_effect_backdrop_key(void * arg0);
 /* Caller owns the return value; call flight_free_string when done. */
@@ -3729,6 +4026,10 @@ bool flight_has_contact_shadows_effect_smoothness(void * arg0);
 bool flight_clear_contact_shadows_effect_smoothness(void * arg0);
 bool flight_get_contact_shadows_effect_smoothness(void * arg0, void * arg1);
 bool flight_set_contact_shadows_effect_smoothness(void * arg0, float arg1);
+/* Reports the matrix length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_convolution_effect_matrix(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces matrix with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_convolution_effect_matrix(void * arg0, void * arg1, size_t arg2);
 double flight_get_convolution_effect_matrix_x(void * arg0);
 double flight_set_convolution_effect_matrix_x(void * arg0, double arg1);
 double flight_get_convolution_effect_matrix_y(void * arg0);
@@ -3769,9 +4070,11 @@ bool flight_has_crt_effect_aberration(void * arg0);
 bool flight_clear_crt_effect_aberration(void * arg0);
 bool flight_get_crt_effect_aberration(void * arg0, void * arg1);
 bool flight_set_crt_effect_aberration(void * arg0, float arg1);
+/* Returns an owned copy of the shader_key text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_custom_shader_effect_shader_key(void * arg0);
-void flight_field_set_custom_shader_effect_shader_key(void * arg0, const char * arg1);
+char * flight_get_custom_shader_effect_shader_key(void * arg0);
+/* Copies the borrowed UTF-8 text into shader_key and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_custom_shader_effect_shader_key(void * arg0, const char * arg1);
 bool flight_has_directional_blur_effect_angle(void * arg0);
 bool flight_clear_directional_blur_effect_angle(void * arg0);
 bool flight_get_directional_blur_effect_angle(void * arg0, void * arg1);
@@ -3964,6 +4267,10 @@ bool flight_has_god_rays_effect_samples(void * arg0);
 bool flight_clear_god_rays_effect_samples(void * arg0);
 bool flight_get_god_rays_effect_samples(void * arg0, void * arg1);
 bool flight_set_god_rays_effect_samples(void * arg0, float arg1);
+/* Reports the alphas length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_gradient_bevel_effect_alphas(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces alphas with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_gradient_bevel_effect_alphas(void * arg0, void * arg1, size_t arg2);
 bool flight_has_gradient_bevel_effect_angle(void * arg0);
 bool flight_clear_gradient_bevel_effect_angle(void * arg0);
 bool flight_get_gradient_bevel_effect_angle(void * arg0, void * arg1);
@@ -3980,6 +4287,10 @@ bool flight_has_gradient_bevel_effect_blur_y(void * arg0);
 bool flight_clear_gradient_bevel_effect_blur_y(void * arg0);
 bool flight_get_gradient_bevel_effect_blur_y(void * arg0, void * arg1);
 bool flight_set_gradient_bevel_effect_blur_y(void * arg0, double arg1);
+/* Reports the colors length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_gradient_bevel_effect_colors(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces colors with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_gradient_bevel_effect_colors(void * arg0, void * arg1, size_t arg2);
 bool flight_has_gradient_bevel_effect_distance(void * arg0);
 bool flight_clear_gradient_bevel_effect_distance(void * arg0);
 bool flight_get_gradient_bevel_effect_distance(void * arg0, void * arg1);
@@ -3988,6 +4299,10 @@ bool flight_has_gradient_bevel_effect_quality(void * arg0);
 bool flight_clear_gradient_bevel_effect_quality(void * arg0);
 bool flight_get_gradient_bevel_effect_quality(void * arg0, void * arg1);
 bool flight_set_gradient_bevel_effect_quality(void * arg0, float arg1);
+/* Reports the ratios length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_gradient_bevel_effect_ratios(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces ratios with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_gradient_bevel_effect_ratios(void * arg0, void * arg1, size_t arg2);
 bool flight_has_gradient_bevel_effect_source_mode(void * arg0);
 bool flight_clear_gradient_bevel_effect_source_mode(void * arg0);
 bool flight_get_gradient_bevel_effect_source_mode(void * arg0, void * arg1);
@@ -3996,6 +4311,10 @@ bool flight_has_gradient_bevel_effect_strength(void * arg0);
 bool flight_clear_gradient_bevel_effect_strength(void * arg0);
 bool flight_get_gradient_bevel_effect_strength(void * arg0, void * arg1);
 bool flight_set_gradient_bevel_effect_strength(void * arg0, float arg1);
+/* Reports the alphas length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_gradient_glow_effect_alphas(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces alphas with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_gradient_glow_effect_alphas(void * arg0, void * arg1, size_t arg2);
 bool flight_has_gradient_glow_effect_blur_x(void * arg0);
 bool flight_clear_gradient_glow_effect_blur_x(void * arg0);
 bool flight_get_gradient_glow_effect_blur_x(void * arg0, void * arg1);
@@ -4004,10 +4323,18 @@ bool flight_has_gradient_glow_effect_blur_y(void * arg0);
 bool flight_clear_gradient_glow_effect_blur_y(void * arg0);
 bool flight_get_gradient_glow_effect_blur_y(void * arg0, void * arg1);
 bool flight_set_gradient_glow_effect_blur_y(void * arg0, double arg1);
+/* Reports the colors length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_gradient_glow_effect_colors(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces colors with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_gradient_glow_effect_colors(void * arg0, void * arg1, size_t arg2);
 bool flight_has_gradient_glow_effect_quality(void * arg0);
 bool flight_clear_gradient_glow_effect_quality(void * arg0);
 bool flight_get_gradient_glow_effect_quality(void * arg0, void * arg1);
 bool flight_set_gradient_glow_effect_quality(void * arg0, float arg1);
+/* Reports the ratios length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_gradient_glow_effect_ratios(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces ratios with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_gradient_glow_effect_ratios(void * arg0, void * arg1, size_t arg2);
 bool flight_has_gradient_glow_effect_source_mode(void * arg0);
 bool flight_clear_gradient_glow_effect_source_mode(void * arg0);
 bool flight_get_gradient_glow_effect_source_mode(void * arg0, void * arg1);
@@ -4478,6 +4805,10 @@ size_t flight_get_wgpu_effect_application_explanation_registered_count(void * ar
 size_t flight_set_wgpu_effect_application_explanation_registered_count(void * arg0, size_t arg1);
 size_t flight_get_wgpu_effect_application_explanation_requested_count(void * arg0);
 size_t flight_set_wgpu_effect_application_explanation_requested_count(void * arg0, size_t arg1);
+/* Reports the unresolved_indexes length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_wgpu_effect_application_explanation_unresolved_indexes(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces unresolved_indexes with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_wgpu_effect_application_explanation_unresolved_indexes(void * arg0, void * arg1, size_t arg2);
 /* Caller owns the return value; call flight_free_string when done. */
 char * flight_decode_utf8(void * arg0, size_t arg1, int64_t arg2, int64_t arg3);
 /* Caller owns the return value; call flight_encode_utf8_result_free when done. */
@@ -4492,17 +4823,21 @@ void flight_enable_entity_runtime_guards(void * arg0);
 void * flight_explain_entity_runtime_write(uint32_t arg0);
 bool flight_are_entity_runtime_guards_enabled(void);
 void flight_set_entity_runtime_guard_mode(bool arg0);
+/* Returns an owned copy of the message text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_flight_error_message(void * arg0);
-void flight_field_set_flight_error_message(void * arg0, const char * arg1);
+char * flight_get_flight_error_message(void * arg0);
+/* Copies the borrowed UTF-8 text into message and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_flight_error_message(void * arg0, const char * arg1);
 bool flight_has_entity_runtime_uid(void * arg0);
 bool flight_clear_entity_runtime_uid(void * arg0);
 /* Caller owns the return value; call flight_free_string when done. */
 char * flight_get_entity_runtime_uid(void * arg0);
 bool flight_set_entity_runtime_uid(void * arg0, const char * arg1);
+/* Returns an owned copy of the message text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_entity_runtime_write_explanation_message(void * arg0);
-void flight_field_set_entity_runtime_write_explanation_message(void * arg0, const char * arg1);
+char * flight_get_entity_runtime_write_explanation_message(void * arg0);
+/* Copies the borrowed UTF-8 text into message and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_entity_runtime_write_explanation_message(void * arg0, const char * arg1);
 void flight_create_file_symlink(const char * arg0, const char * arg1, void (*arg2)(void *, bool, char *), void * arg3);
 void flight_append_text_file(void * arg0, const char * arg1, const char * arg2, void * arg3, void (*arg4)(void *, bool, char *), void * arg5);
 void flight_can_access_file(void * arg0, const char * arg1, uint32_t arg2, void (*arg3)(void *, bool, char *), void * arg4);
@@ -4589,12 +4924,16 @@ void flight_write_dialog_handle_text_file(void * arg0, void * arg1, const char *
 /* data_kind tag: 0 means bytes; 1 means UTF-8 text; all other tags are invalid. */
 void flight_write_file_atomic(void * arg0, const char * arg1, uint32_t arg2, const uint8_t * arg3, size_t arg4, void * arg5, void (*arg6)(void *, bool, char *), void * arg7);
 void flight_write_text_file(void * arg0, const char * arg1, const char * arg2, void * arg3, void (*arg4)(void *, bool, char *), void * arg5);
+/* Returns an owned copy of the name text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_file_entry_name(void * arg0);
-void flight_field_set_file_entry_name(void * arg0, const char * arg1);
+char * flight_get_file_entry_name(void * arg0);
+/* Copies the borrowed UTF-8 text into name and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_file_entry_name(void * arg0, const char * arg1);
+/* Returns an owned copy of the path text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_file_entry_path(void * arg0);
-void flight_field_set_file_entry_path(void * arg0, const char * arg1);
+char * flight_get_file_entry_path(void * arg0);
+/* Copies the borrowed UTF-8 text into path and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_file_entry_path(void * arg0, const char * arg1);
 bool flight_get_file_entry_is_directory(void * arg0);
 bool flight_set_file_entry_is_directory(void * arg0, bool arg1);
 bool flight_get_file_permissions_readable(void * arg0);
@@ -4621,9 +4960,11 @@ bool flight_has_file_walk_options_max_depth(void * arg0);
 bool flight_clear_file_walk_options_max_depth(void * arg0);
 bool flight_get_file_walk_options_max_depth(void * arg0, void * arg1);
 bool flight_set_file_walk_options_max_depth(void * arg0, double arg1);
+/* Returns an owned copy of the path text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_file_watch_event_path(void * arg0);
-void flight_field_set_file_watch_event_path(void * arg0, const char * arg1);
+char * flight_get_file_watch_event_path(void * arg0);
+/* Copies the borrowed UTF-8 text into path and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_file_watch_event_path(void * arg0, const char * arg1);
 /* Caller owns the return value; call flight_free_flow_stack_ref when done. */
 void * flight_create_flow_stack(void);
 void flight_clear_flow_stack(void * arg0);
@@ -4668,35 +5009,47 @@ void flight_initialize_font_resource(void * arg0);
 /* Caller owns the return value; call flight_free_string when done. */
 char * flight_get_font_shorthand(const char * arg0, const char * arg1);
 bool flight_is_font_loaded(void * arg0, const char * arg1, const char * arg2);
+/* Returns an owned copy of the family text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_font_face_family(void * arg0);
-void flight_field_set_font_face_family(void * arg0, const char * arg1);
+char * flight_get_font_face_family(void * arg0);
+/* Copies the borrowed UTF-8 text into family and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_font_face_family(void * arg0, const char * arg1);
+/* Returns an owned copy of the value text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_font_face_source_url_value(void * arg0);
-void flight_field_set_font_face_source_url_value(void * arg0, const char * arg1);
+char * flight_get_font_face_source_url_value(void * arg0);
+/* Copies the borrowed UTF-8 text into value and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_font_face_source_url_value(void * arg0, const char * arg1);
+/* Returns an owned copy of the family text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_font_resource_family(void * arg0);
-void flight_field_set_font_resource_family(void * arg0, const char * arg1);
+char * flight_get_font_resource_family(void * arg0);
+/* Copies the borrowed UTF-8 text into family and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_font_resource_family(void * arg0, const char * arg1);
 bool flight_has_font_url_format(void * arg0);
 bool flight_clear_font_url_format(void * arg0);
 /* Caller owns the return value; call flight_free_string when done. */
 char * flight_get_font_url_format(void * arg0);
 bool flight_set_font_url_format(void * arg0, const char * arg1);
+/* Returns an owned copy of the url text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_font_url_url(void * arg0);
-void flight_field_set_font_url_url(void * arg0, const char * arg1);
+char * flight_get_font_url_url(void * arg0);
+/* Copies the borrowed UTF-8 text into url and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_font_url_url(void * arg0, const char * arg1);
 float flight_get_font_variation_axis_default_value(void * arg0);
 float flight_set_font_variation_axis_default_value(void * arg0, float arg1);
 float flight_get_font_variation_axis_max(void * arg0);
 float flight_set_font_variation_axis_max(void * arg0, float arg1);
 float flight_get_font_variation_axis_min(void * arg0);
 float flight_set_font_variation_axis_min(void * arg0, float arg1);
+/* Returns an owned copy of the name text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_font_variation_axis_name(void * arg0);
-void flight_field_set_font_variation_axis_name(void * arg0, const char * arg1);
+char * flight_get_font_variation_axis_name(void * arg0);
+/* Copies the borrowed UTF-8 text into name and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_font_variation_axis_name(void * arg0, const char * arg1);
+/* Returns an owned copy of the tag text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_font_variation_axis_tag(void * arg0);
-void flight_field_set_font_variation_axis_tag(void * arg0, const char * arg1);
+char * flight_get_font_variation_axis_tag(void * arg0);
+/* Copies the borrowed UTF-8 text into tag and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_font_variation_axis_tag(void * arg0, const char * arg1);
 float flight_get_glyph_metrics_ascent(void * arg0);
 float flight_set_glyph_metrics_ascent(void * arg0, float arg1);
 float flight_get_glyph_metrics_descent(void * arg0);
@@ -4713,12 +5066,16 @@ float flight_get_glyph_outline_metrics_units_per_em(void * arg0);
 float flight_set_glyph_outline_metrics_units_per_em(void * arg0, float arg1);
 float flight_get_glyph_rasterize_font_weight_number_value(void * arg0);
 float flight_set_glyph_rasterize_font_weight_number_value(void * arg0, float arg1);
+/* Returns an owned copy of the value text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_glyph_rasterize_font_weight_string_value(void * arg0);
-void flight_field_set_glyph_rasterize_font_weight_string_value(void * arg0, const char * arg1);
+char * flight_get_glyph_rasterize_font_weight_string_value(void * arg0);
+/* Copies the borrowed UTF-8 text into value and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_glyph_rasterize_font_weight_string_value(void * arg0, const char * arg1);
+/* Returns an owned copy of the font_family text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_glyph_rasterize_options_font_family(void * arg0);
-void flight_field_set_glyph_rasterize_options_font_family(void * arg0, const char * arg1);
+char * flight_get_glyph_rasterize_options_font_family(void * arg0);
+/* Copies the borrowed UTF-8 text into font_family and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_glyph_rasterize_options_font_family(void * arg0, const char * arg1);
 float flight_get_glyph_rasterize_options_font_size(void * arg0);
 float flight_set_glyph_rasterize_options_font_size(void * arg0, float arg1);
 bool flight_has_glyph_rasterize_options_font_style(void * arg0);
@@ -4726,6 +5083,8 @@ bool flight_clear_glyph_rasterize_options_font_style(void * arg0);
 /* Caller owns the return value; call flight_free_string when done. */
 char * flight_get_glyph_rasterize_options_font_style(void * arg0);
 bool flight_set_glyph_rasterize_options_font_style(void * arg0, const char * arg1);
+bool flight_has_glyph_rasterize_options_font_weight(void * arg0);
+int64_t flight_get_glyph_rasterize_options_font_weight_kind(void * arg0);
 float flight_get_glyph_rasterized_bitmap_advance(void * arg0);
 float flight_set_glyph_rasterized_bitmap_advance(void * arg0, float arg1);
 int32_t flight_get_glyph_rasterized_bitmap_bearing_x(void * arg0);
@@ -4846,6 +5205,7 @@ void * flight_read_woff2_font_result_get(void * arg0, size_t arg1);
 void flight_read_woff2_font_result_free(void * arg0);
 /* Caller owns the return value; call flight_free_woff2_table_directory when done. */
 void * flight_read_woff2_table_directory(void * arg0, size_t arg1);
+uint32_t flight_woff2_compression(void);
 /* Caller owns the return value; call flight_free_woff2_cursor when done. */
 void * flight_create_woff2_cursor(void);
 /* Caller owns the return value; call flight_free_woff2_transform_reverser when done. */
@@ -4874,24 +5234,37 @@ size_t flight_read_woff_font_result_len(void * arg0);
 /* Borrowed return; do not free; valid while the flight_read_woff_font result handle remains alive. */
 void * flight_read_woff_font_result_get(void * arg0, size_t arg1);
 void flight_read_woff_font_result_free(void * arg0);
+uint32_t flight_woff_compression(void);
 bool flight_get_open_type_font_explanation_accepted(void * arg0);
 bool flight_set_open_type_font_explanation_accepted(void * arg0, bool arg1);
+/* Returns an owned copy of the format text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_open_type_font_explanation_format(void * arg0);
-void flight_field_set_open_type_font_explanation_format(void * arg0, const char * arg1);
+char * flight_get_open_type_font_explanation_format(void * arg0);
+/* Copies the borrowed UTF-8 text into format and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_open_type_font_explanation_format(void * arg0, const char * arg1);
+/* Returns an owned copy of the table text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_open_type_font_explanation_table(void * arg0);
-void flight_field_set_open_type_font_explanation_table(void * arg0, const char * arg1);
+char * flight_get_open_type_font_explanation_table(void * arg0);
+/* Copies the borrowed UTF-8 text into table and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_open_type_font_explanation_table(void * arg0, const char * arg1);
 size_t flight_get_open_type_font_explanation_table_count(void * arg0);
 size_t flight_set_open_type_font_explanation_table_count(void * arg0, size_t arg1);
 size_t flight_get_open_type_font_explanation_readable_table_count(void * arg0);
 size_t flight_set_open_type_font_explanation_readable_table_count(void * arg0, size_t arg1);
+/* Reports the end_points length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_synthetic_glyph_end_points(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces end_points with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_synthetic_glyph_end_points(void * arg0, void * arg1, size_t arg2);
 float flight_get_synthetic_glyph_point_x(void * arg0);
 float flight_set_synthetic_glyph_point_x(void * arg0, float arg1);
 float flight_get_synthetic_glyph_point_y(void * arg0);
 float flight_set_synthetic_glyph_point_y(void * arg0, float arg1);
 bool flight_get_synthetic_glyph_point_on_curve(void * arg0);
 bool flight_set_synthetic_glyph_point_on_curve(void * arg0, bool arg1);
+/* Reports the fd_select length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_synthetic_cid_options_fd_select(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces fd_select with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_synthetic_cid_options_fd_select(void * arg0, void * arg1, size_t arg2);
 bool flight_has_synthetic_font_options_advances(void * arg0);
 bool flight_clear_synthetic_font_options_advances(void * arg0);
 bool flight_get_synthetic_font_options_advances(void * arg0, void * arg1, size_t arg2, void * arg3);
@@ -4939,9 +5312,11 @@ size_t flight_get_woff2_table_directory_total_uncompressed_length(void * arg0);
 size_t flight_set_woff2_table_directory_total_uncompressed_length(void * arg0, size_t arg1);
 size_t flight_get_woff2_table_entry_original_length(void * arg0);
 size_t flight_set_woff2_table_entry_original_length(void * arg0, size_t arg1);
+/* Returns an owned copy of the tag text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_woff2_table_entry_tag(void * arg0);
-void flight_field_set_woff2_table_entry_tag(void * arg0, const char * arg1);
+char * flight_get_woff2_table_entry_tag(void * arg0);
+/* Copies the borrowed UTF-8 text into tag and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_woff2_table_entry_tag(void * arg0, const char * arg1);
 size_t flight_get_woff2_table_entry_transform_length(void * arg0);
 size_t flight_set_woff2_table_entry_transform_length(void * arg0, size_t arg1);
 uint8_t flight_get_woff2_table_entry_transform_version(void * arg0);
@@ -4952,9 +5327,11 @@ uint32_t flight_get_woff_checksum_mismatch_stored(void * arg0);
 uint32_t flight_set_woff_checksum_mismatch_stored(void * arg0, uint32_t arg1);
 uint32_t flight_get_woff_checksum_mismatch_computed(void * arg0);
 uint32_t flight_set_woff_checksum_mismatch_computed(void * arg0, uint32_t arg1);
+/* Returns an owned copy of the tag text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_woff_checksum_mismatch_tag(void * arg0);
-void flight_field_set_woff_checksum_mismatch_tag(void * arg0, const char * arg1);
+char * flight_get_woff_checksum_mismatch_tag(void * arg0);
+/* Copies the borrowed UTF-8 text into tag and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_woff_checksum_mismatch_tag(void * arg0, const char * arg1);
 size_t flight_get_woff2_glyf_streams_glyph_count(void * arg0);
 size_t flight_set_woff2_glyf_streams_glyph_count(void * arg0, size_t arg1);
 int32_t flight_get_woff2_glyf_streams_index_format(void * arg0);
@@ -5102,6 +5479,8 @@ void flight_inverse_matrix_transform_point_xy(void * arg0, void * arg1, double a
 /* An input may be the same object as out: the call reads its value as it was before the call and writes out as for distinct objects. NULL out or input is refused without writing anything. */
 void flight_inverse_matrix_transform_vector(void * arg0, void * arg1, void * arg2);
 void flight_inverse_matrix_transform_vector_xy(void * arg0, void * arg1, double arg2, double arg3);
+/* Caller owns the return value; call flight_free_matrix when done. */
+void * flight_matrix_identity(void);
 void flight_matrix_transform_bounds(void * arg0, void * arg1, double arg2, double arg3, double arg4, double arg5);
 void flight_matrix_transform_bounds_vector2(void * arg0, void * arg1, void * arg2, void * arg3);
 /* An input may be the same object as out: the call reads its value as it was before the call and writes out as for distinct objects. NULL out or input is refused without writing anything. */
@@ -5469,6 +5848,10 @@ void flight_set_vector2_from_polar(void * arg0, double arg1, double arg2);
 void flight_set_vector2_from_vector3(void * arg0, void * arg1);
 /* An input may be the same object as out: the call reads its value as it was before the call and writes out as for distinct objects. NULL out or input is refused without writing anything. */
 void flight_subtract_vector2(void * arg0, void * arg1, void * arg2);
+/* Caller owns the return value; call flight_free_vector2 when done. */
+void * flight_vector2_x_axis(void);
+/* Caller owns the return value; call flight_free_vector2 when done. */
+void * flight_vector2_y_axis(void);
 void flight_write_vector2_to_float32_array(void * arg0, size_t arg1, size_t arg2, void * arg3);
 /* Caller owns the return value; call flight_free_vector2 when done. */
 void * flight_acquire_empty_vector2(void);
@@ -5529,6 +5912,12 @@ void flight_set_vector3_from_vector4(void * arg0, void * arg1);
 void flight_subtract_vector3(void * arg0, void * arg1, void * arg2);
 /* An input may be the same object as out: the call reads its value as it was before the call and writes out as for distinct objects. NULL out or input is refused without writing anything. */
 void flight_transform_vector3_by_matrix3(void * arg0, void * arg1, void * arg2);
+/* Caller owns the return value; call flight_free_vector3 when done. */
+void * flight_vector3_x_axis(void);
+/* Caller owns the return value; call flight_free_vector3 when done. */
+void * flight_vector3_y_axis(void);
+/* Caller owns the return value; call flight_free_vector3 when done. */
+void * flight_vector3_z_axis(void);
 void flight_write_vector3_to_float32_array(void * arg0, size_t arg1, size_t arg2, void * arg3);
 /* Caller owns the return value; call flight_free_vector3 when done. */
 void * flight_acquire_empty_vector3(void);
@@ -5580,6 +5969,14 @@ void flight_set_vector4_from_float32_array(void * arg0, size_t arg1, void * arg2
 void flight_set_vector4_from_vector3(void * arg0, void * arg1, double arg2);
 /* An input may be the same object as out: the call reads its value as it was before the call and writes out as for distinct objects. NULL out or input is refused without writing anything. */
 void flight_subtract_vector4(void * arg0, void * arg1, void * arg2);
+/* Caller owns the return value; call flight_free_vector4 when done. */
+void * flight_vector4_w_unit(void);
+/* Caller owns the return value; call flight_free_vector4 when done. */
+void * flight_vector4_x_axis(void);
+/* Caller owns the return value; call flight_free_vector4 when done. */
+void * flight_vector4_y_axis(void);
+/* Caller owns the return value; call flight_free_vector4 when done. */
+void * flight_vector4_z_axis(void);
 void flight_write_vector4_to_float32_array(void * arg0, size_t arg1, size_t arg2, void * arg3);
 /* Caller owns the return value; call flight_free_vector4 when done. */
 void * flight_acquire_empty_vector4(void);
@@ -5756,9 +6153,11 @@ void * flight_get_glyph_atlas_metrics(void * arg0);
 void * flight_allocate_stub_glyph_rasterizer_backend(void);
 /* Caller owns the return value; call flight_free_glyph_source_ref when done. */
 void * flight_create_glyph_source_from_glyph_atlas(void * arg0);
+/* Returns an owned copy of the font_family text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_glyph_atlas_options_font_family(void * arg0);
-void flight_field_set_glyph_atlas_options_font_family(void * arg0, const char * arg1);
+char * flight_get_glyph_atlas_options_font_family(void * arg0);
+/* Copies the borrowed UTF-8 text into font_family and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_glyph_atlas_options_font_family(void * arg0, const char * arg1);
 float flight_get_glyph_atlas_options_font_size(void * arg0);
 float flight_set_glyph_atlas_options_font_size(void * arg0, float arg1);
 bool flight_has_glyph_atlas_options_font_style(void * arg0);
@@ -5837,8 +6236,16 @@ uint32_t flight_get_glyph_atlas_runtime_dirty_min_x(void * arg0);
 uint32_t flight_set_glyph_atlas_runtime_dirty_min_x(void * arg0, uint32_t arg1);
 uint32_t flight_get_glyph_atlas_runtime_dirty_min_y(void * arg0);
 uint32_t flight_set_glyph_atlas_runtime_dirty_min_y(void * arg0, uint32_t arg1);
+/* Reports the entry_order length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_glyph_atlas_runtime_entry_order(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces entry_order with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_glyph_atlas_runtime_entry_order(void * arg0, void * arg1, size_t arg2);
 uint32_t flight_get_glyph_atlas_runtime_layout_version(void * arg0);
 uint32_t flight_set_glyph_atlas_runtime_layout_version(void * arg0, uint32_t arg1);
+/* Reports the lru length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_glyph_atlas_runtime_lru(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces lru with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_glyph_atlas_runtime_lru(void * arg0, void * arg1, size_t arg2);
 size_t flight_get_glyph_atlas_runtime_max_area(void * arg0);
 size_t flight_set_glyph_atlas_runtime_max_area(void * arg0, size_t arg1);
 size_t flight_get_glyph_atlas_runtime_max_bytes(void * arg0);
@@ -5989,16 +6396,20 @@ bool flight_has_combo_box_controller_options_open(void * arg0);
 bool flight_clear_combo_box_controller_options_open(void * arg0);
 bool flight_get_combo_box_controller_options_open(void * arg0, void * arg1);
 bool flight_set_combo_box_controller_options_open(void * arg0, bool arg1);
+/* Returns an owned copy of the entry_id text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_gui_dialog_close_result_entry_id(void * arg0);
-void flight_field_set_gui_dialog_close_result_entry_id(void * arg0, const char * arg1);
+char * flight_get_gui_dialog_close_result_entry_id(void * arg0);
+/* Copies the borrowed UTF-8 text into entry_id and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_gui_dialog_close_result_entry_id(void * arg0, const char * arg1);
 bool flight_has_gui_dialog_entry_dismiss_on_backdrop(void * arg0);
 bool flight_clear_gui_dialog_entry_dismiss_on_backdrop(void * arg0);
 bool flight_get_gui_dialog_entry_dismiss_on_backdrop(void * arg0, void * arg1);
 bool flight_set_gui_dialog_entry_dismiss_on_backdrop(void * arg0, bool arg1);
+/* Returns an owned copy of the id text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_gui_dialog_entry_id(void * arg0);
-void flight_field_set_gui_dialog_entry_id(void * arg0, const char * arg1);
+char * flight_get_gui_dialog_entry_id(void * arg0);
+/* Copies the borrowed UTF-8 text into id and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_gui_dialog_entry_id(void * arg0, const char * arg1);
 bool flight_has_gui_pointer_options_alt_key(void * arg0);
 bool flight_clear_gui_pointer_options_alt_key(void * arg0);
 bool flight_get_gui_pointer_options_alt_key(void * arg0, void * arg1);
@@ -6238,46 +6649,70 @@ char * flight_get_backend_explanation_operation(void * arg0);
 bool flight_set_backend_explanation_operation(void * arg0, const char * arg1);
 bool flight_get_backend_operation_explanation_implemented(void * arg0);
 bool flight_set_backend_operation_explanation_implemented(void * arg0, bool arg1);
+/* Returns an owned copy of the operation text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_backend_operation_explanation_operation(void * arg0);
-void flight_field_set_backend_operation_explanation_operation(void * arg0, const char * arg1);
+char * flight_get_backend_operation_explanation_operation(void * arg0);
+/* Copies the borrowed UTF-8 text into operation and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_backend_operation_explanation_operation(void * arg0, const char * arg1);
+/* Returns an owned copy of the entry_point text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_host_capability_backend_entry_point(void * arg0);
-void flight_field_set_host_capability_backend_entry_point(void * arg0, const char * arg1);
+char * flight_get_host_capability_backend_entry_point(void * arg0);
+/* Copies the borrowed UTF-8 text into entry_point and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_host_capability_backend_entry_point(void * arg0, const char * arg1);
+/* Returns an owned copy of the package_name text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_host_capability_backend_package_name(void * arg0);
-void flight_field_set_host_capability_backend_package_name(void * arg0, const char * arg1);
+char * flight_get_host_capability_backend_package_name(void * arg0);
+/* Copies the borrowed UTF-8 text into package_name and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_host_capability_backend_package_name(void * arg0, const char * arg1);
+/* Returns an owned copy of the platform text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_host_capability_backend_platform(void * arg0);
-void flight_field_set_host_capability_backend_platform(void * arg0, const char * arg1);
+char * flight_get_host_capability_backend_platform(void * arg0);
+/* Copies the borrowed UTF-8 text into platform and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_host_capability_backend_platform(void * arg0, const char * arg1);
+/* Returns an owned copy of the capability text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_host_capability_coverage_capability(void * arg0);
-void flight_field_set_host_capability_coverage_capability(void * arg0, const char * arg1);
+char * flight_get_host_capability_coverage_capability(void * arg0);
+/* Copies the borrowed UTF-8 text into capability and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_host_capability_coverage_capability(void * arg0, const char * arg1);
+/* Returns an owned copy of the group text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_host_capability_coverage_group(void * arg0);
-void flight_field_set_host_capability_coverage_group(void * arg0, const char * arg1);
+char * flight_get_host_capability_coverage_group(void * arg0);
+/* Copies the borrowed UTF-8 text into group and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_host_capability_coverage_group(void * arg0, const char * arg1);
 bool flight_get_host_capability_coverage_is_present(void * arg0);
 bool flight_set_host_capability_coverage_is_present(void * arg0, bool arg1);
+/* Returns an owned copy of the slot text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_host_capability_coverage_slot(void * arg0);
-void flight_field_set_host_capability_coverage_slot(void * arg0, const char * arg1);
+char * flight_get_host_capability_coverage_slot(void * arg0);
+/* Copies the borrowed UTF-8 text into slot and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_host_capability_coverage_slot(void * arg0, const char * arg1);
+/* Returns an owned copy of the capability text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_host_capability_explanation_capability(void * arg0);
-void flight_field_set_host_capability_explanation_capability(void * arg0, const char * arg1);
+char * flight_get_host_capability_explanation_capability(void * arg0);
+/* Copies the borrowed UTF-8 text into capability and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_host_capability_explanation_capability(void * arg0, const char * arg1);
+/* Returns an owned copy of the group text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_host_capability_explanation_group(void * arg0);
-void flight_field_set_host_capability_explanation_group(void * arg0, const char * arg1);
+char * flight_get_host_capability_explanation_group(void * arg0);
+/* Copies the borrowed UTF-8 text into group and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_host_capability_explanation_group(void * arg0, const char * arg1);
 bool flight_get_host_capability_explanation_is_present(void * arg0);
 bool flight_set_host_capability_explanation_is_present(void * arg0, bool arg1);
+/* Returns an owned copy of the message text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_host_capability_explanation_message(void * arg0);
-void flight_field_set_host_capability_explanation_message(void * arg0, const char * arg1);
+char * flight_get_host_capability_explanation_message(void * arg0);
+/* Copies the borrowed UTF-8 text into message and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_host_capability_explanation_message(void * arg0, const char * arg1);
+/* Returns an owned copy of the slot text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_host_capability_explanation_slot(void * arg0);
-void flight_field_set_host_capability_explanation_slot(void * arg0, const char * arg1);
+char * flight_get_host_capability_explanation_slot(void * arg0);
+/* Copies the borrowed UTF-8 text into slot and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_host_capability_explanation_slot(void * arg0, const char * arg1);
+/* Returns an owned copy of the group text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_host_capability_group_explanation_group(void * arg0);
-void flight_field_set_host_capability_group_explanation_group(void * arg0, const char * arg1);
+char * flight_get_host_capability_group_explanation_group(void * arg0);
+/* Copies the borrowed UTF-8 text into group and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_host_capability_group_explanation_group(void * arg0, const char * arg1);
 float flight_get_canvas_text_metrics_width(void * arg0);
 float flight_set_canvas_text_metrics_width(void * arg0, float arg1);
 /* Caller owns the return value; call flight_free_compressed_image_resource_ref when done. */
@@ -6294,6 +6729,8 @@ bool flight_is_image_url_same_origin(const char * arg0, void * arg1);
 /* On successful completion, caller owns the callback value; call flight_free_image_resource_ref when done. */
 void flight_load_image_resource_from_base64(void * arg0, const char * arg1, const char * arg2, void * arg3, void (*arg4)(void *, void *, char *), void * arg5);
 /* On successful completion, caller owns the callback value; call flight_free_image_resource_ref when done. */
+void flight_load_image_resource_from_bytes(void * arg0, void * arg1, size_t arg2, const char * arg3, void * arg4, void (*arg5)(void *, void *, char *), void * arg6);
+/* On successful completion, caller owns the callback value; call flight_free_image_resource_ref when done. */
 void flight_load_image_resource_from_url(void * arg0, const char * arg1, int32_t arg2, void * arg3, void (*arg4)(void *, void *, char *), void * arg5);
 /* Caller owns the return value; call flight_free_embedded_image_resource_reference_ref when done. */
 void * flight_create_embedded_image_resource_reference(void * arg0 /* cloned; caller retains its handle */);
@@ -6304,23 +6741,31 @@ void * flight_create_image_resource_failure(void * arg0);
 /* Caller owns the return value; call flight_free_image_resource_reference_resolution_explanation when done. */
 void * flight_explain_image_resource_reference_resolution(void * arg0);
 bool flight_reset_failed_image_resource_reference(void * arg0);
+/* On successful completion, caller owns the callback value; call flight_free_texture_source_ref when done. */
+void flight_resolve_image_resource_reference(void * arg0, void * arg1, void * arg2, void * arg3, void * arg4, void * arg5, void (*arg6)(void *, void *, char *), void * arg7);
 /* Caller owns the return value; call flight_free_image_resolver_state when done. */
 void * flight_create_image_resolver_state(void);
+int64_t flight_image_resource_failure_kind(const char * arg0);
+int64_t flight_image_resource_reference_kind(const char * arg0);
 uint32_t flight_get_host_image_dimensions_height(void * arg0);
 uint32_t flight_set_host_image_dimensions_height(void * arg0, uint32_t arg1);
 uint32_t flight_get_host_image_dimensions_width(void * arg0);
 uint32_t flight_set_host_image_dimensions_width(void * arg0, uint32_t arg1);
+/* Returns an owned copy of the message text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_image_resource_failure_message(void * arg0);
-void flight_field_set_image_resource_failure_message(void * arg0, const char * arg1);
+char * flight_get_image_resource_failure_message(void * arg0);
+/* Copies the borrowed UTF-8 text into message and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_image_resource_failure_message(void * arg0, const char * arg1);
 bool flight_has_image_resource_failure_name(void * arg0);
 bool flight_clear_image_resource_failure_name(void * arg0);
 /* Caller owns the return value; call flight_free_string when done. */
 char * flight_get_image_resource_failure_name(void * arg0);
 bool flight_set_image_resource_failure_name(void * arg0, const char * arg1);
+/* Returns an owned copy of the kind text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_image_bitmap_composition_kind(void * arg0);
-void flight_field_set_image_bitmap_composition_kind(void * arg0, const char * arg1);
+char * flight_get_image_bitmap_composition_kind(void * arg0);
+/* Copies the borrowed UTF-8 text into kind and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_image_bitmap_composition_kind(void * arg0, const char * arg1);
 bool flight_has_embedded_image_resource_reference_mime_type(void * arg0);
 bool flight_clear_embedded_image_resource_reference_mime_type(void * arg0);
 /* Caller owns the return value; call flight_free_string when done. */
@@ -6336,19 +6781,39 @@ bool flight_clear_external_image_resource_reference_mime_type(void * arg0);
 /* Caller owns the return value; call flight_free_string when done. */
 char * flight_get_external_image_resource_reference_mime_type(void * arg0);
 bool flight_set_external_image_resource_reference_mime_type(void * arg0, const char * arg1);
+/* Returns an owned copy of the uri text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_external_image_resource_reference_uri(void * arg0);
-void flight_field_set_external_image_resource_reference_uri(void * arg0, const char * arg1);
+char * flight_get_external_image_resource_reference_uri(void * arg0);
+/* Copies the borrowed UTF-8 text into uri and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_external_image_resource_reference_uri(void * arg0, const char * arg1);
 bool flight_get_image_resource_reference_resolution_explanation_retryable(void * arg0);
 bool flight_set_image_resource_reference_resolution_explanation_retryable(void * arg0, bool arg1);
+/* Returns an owned copy of the href text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_image_url_origin_context_href(void * arg0);
-void flight_field_set_image_url_origin_context_href(void * arg0, const char * arg1);
+char * flight_get_image_url_origin_context_href(void * arg0);
+/* Copies the borrowed UTF-8 text into href and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_image_url_origin_context_href(void * arg0, const char * arg1);
+/* Returns an owned copy of the origin text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_image_url_origin_context_origin(void * arg0);
-void flight_field_set_image_url_origin_context_origin(void * arg0, const char * arg1);
+char * flight_get_image_url_origin_context_origin(void * arg0);
+/* Copies the borrowed UTF-8 text into origin and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_image_url_origin_context_origin(void * arg0, const char * arg1);
+/* On successful completion, caller owns the callback value; call flight_free_decoded_image when done. */
+void flight_decode_image(void * arg0, void * arg1, size_t arg2, const char * arg3, void (*arg4)(void *, void *, char *), void * arg5);
+/* On successful completion, caller owns the callback value; call flight_free_decoded_image when done. */
+void flight_decode_image_premultiplied(void * arg0, void * arg1, size_t arg2, const char * arg3, void (*arg4)(void *, void *, char *), void * arg5);
 /* Caller owns the return value; call flight_free_string when done. */
 char * flight_detect_image_mime_type(void * arg0, size_t arg1);
+/* On successful completion, caller owns the callback value; call flight_encode_image_result_free when done. */
+void flight_encode_image(void * arg0, void * arg1, const char * arg2, void * arg3, void (*arg4)(void *, void *, char *), void * arg5);
+size_t flight_encode_image_result_len(void * arg0);
+/* Borrowed return; do not free; valid while the flight_encode_image result handle remains alive. */
+void * flight_encode_image_result_get(void * arg0, size_t arg1);
+void flight_encode_image_result_free(void * arg0);
+/* Reports the data length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_decoded_image_data(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces data with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_decoded_image_data(void * arg0, void * arg1, size_t arg2);
 size_t flight_get_decoded_image_height(void * arg0);
 size_t flight_set_decoded_image_height(void * arg0, size_t arg1);
 size_t flight_get_decoded_image_width(void * arg0);
@@ -6367,12 +6832,16 @@ bool flight_collect_import_diagnostics(void * arg0, bool (*arg1)(void *, void *)
 /* Caller owns the return value; call flight_free_string when done. */
 char * flight_format_import_diagnostic(void * arg0, size_t arg1);
 int32_t flight_import_diagnostic_severity(const char * arg0);
+/* Returns an owned copy of the kind text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_import_diagnostic_kind(void * arg0);
-void flight_field_set_import_diagnostic_kind(void * arg0, const char * arg1);
+char * flight_get_import_diagnostic_kind(void * arg0);
+/* Copies the borrowed UTF-8 text into kind and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_import_diagnostic_kind(void * arg0, const char * arg1);
+/* Returns an owned copy of the origin text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_import_diagnostic_origin(void * arg0);
-void flight_field_set_import_diagnostic_origin(void * arg0, const char * arg1);
+char * flight_get_import_diagnostic_origin(void * arg0);
+/* Copies the borrowed UTF-8 text into origin and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_import_diagnostic_origin(void * arg0, const char * arg1);
 void flight_attach_gamepad_input(void * arg0, void * arg1, void * arg2, void * arg3);
 void flight_attach_keyboard_input(void * arg0, void * arg1, void * arg2, void * arg3);
 void flight_attach_pointer_input(void * arg0, void * arg1, void * arg2, void * arg3);
@@ -6411,6 +6880,11 @@ void * flight_create_input_key_repeat_timer(void * arg0);
 void flight_advance_input_key_repeat_timer(void * arg0, double arg1);
 void flight_start_input_key_repeat_timer(void * arg0, void (*arg1)(void *), void * arg2, void (*arg3)(void *), double arg4);
 void flight_stop_input_key_repeat_timer(void * arg0);
+int64_t flight_key_code(const char * arg0);
+int64_t flight_key_modifier(const char * arg0);
+int64_t flight_gamepad_axis_kind(const char * arg0);
+int64_t flight_gamepad_button_kind(const char * arg0);
+int64_t flight_gamepad_mapping(const char * arg0);
 int32_t flight_get_input_gamepad_axis_data_axis(void * arg0);
 int32_t flight_set_input_gamepad_axis_data_axis(void * arg0, int32_t arg1);
 int32_t flight_get_input_gamepad_axis_data_gamepad(void * arg0);
@@ -6429,21 +6903,27 @@ float flight_get_input_gamepad_button_data_value(void * arg0);
 float flight_set_input_gamepad_button_data_value(void * arg0, float arg1);
 int32_t flight_get_input_gamepad_connect_data_gamepad(void * arg0);
 int32_t flight_set_input_gamepad_connect_data_gamepad(void * arg0, int32_t arg1);
+/* Returns an owned copy of the id text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_input_gamepad_connect_data_id(void * arg0);
-void flight_field_set_input_gamepad_connect_data_id(void * arg0, const char * arg1);
+char * flight_get_input_gamepad_connect_data_id(void * arg0);
+/* Copies the borrowed UTF-8 text into id and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_input_gamepad_connect_data_id(void * arg0, const char * arg1);
 bool flight_get_input_keyboard_data_alt_key(void * arg0);
 bool flight_set_input_keyboard_data_alt_key(void * arg0, bool arg1);
 bool flight_get_input_keyboard_data_caps_lock(void * arg0);
 bool flight_set_input_keyboard_data_caps_lock(void * arg0, bool arg1);
+/* Returns an owned copy of the code text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_input_keyboard_data_code(void * arg0);
-void flight_field_set_input_keyboard_data_code(void * arg0, const char * arg1);
+char * flight_get_input_keyboard_data_code(void * arg0);
+/* Copies the borrowed UTF-8 text into code and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_input_keyboard_data_code(void * arg0, const char * arg1);
 bool flight_get_input_keyboard_data_ctrl_key(void * arg0);
 bool flight_set_input_keyboard_data_ctrl_key(void * arg0, bool arg1);
+/* Returns an owned copy of the key text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_input_keyboard_data_key(void * arg0);
-void flight_field_set_input_keyboard_data_key(void * arg0, const char * arg1);
+char * flight_get_input_keyboard_data_key(void * arg0);
+/* Copies the borrowed UTF-8 text into key and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_input_keyboard_data_key(void * arg0, const char * arg1);
 int32_t flight_get_input_keyboard_data_key_code(void * arg0);
 int32_t flight_set_input_keyboard_data_key_code(void * arg0, int32_t arg1);
 int32_t flight_get_input_keyboard_data_location(void * arg0);
@@ -6500,9 +6980,11 @@ double flight_get_input_pointer_data_y(void * arg0);
 double flight_set_input_pointer_data_y(void * arg0, double arg1);
 bool flight_get_input_text_data_is_composing(void * arg0);
 bool flight_set_input_text_data_is_composing(void * arg0, bool arg1);
+/* Returns an owned copy of the text text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_input_text_data_text(void * arg0);
-void flight_field_set_input_text_data_text(void * arg0, const char * arg1);
+char * flight_get_input_text_data_text(void * arg0);
+/* Copies the borrowed UTF-8 text into text and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_input_text_data_text(void * arg0, const char * arg1);
 bool flight_has_attach_input_options_prevent_default(void * arg0);
 bool flight_clear_attach_input_options_prevent_default(void * arg0);
 bool flight_get_attach_input_options_prevent_default(void * arg0, void * arg1);
@@ -6682,9 +7164,11 @@ bool flight_get_keyboard_event_data_alt_key(void * arg0);
 bool flight_set_keyboard_event_data_alt_key(void * arg0, bool arg1);
 bool flight_get_keyboard_event_data_ctrl_key(void * arg0);
 bool flight_set_keyboard_event_data_ctrl_key(void * arg0, bool arg1);
+/* Returns an owned copy of the key text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_keyboard_event_data_key(void * arg0);
-void flight_field_set_keyboard_event_data_key(void * arg0, const char * arg1);
+char * flight_get_keyboard_event_data_key(void * arg0);
+/* Copies the borrowed UTF-8 text into key and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_keyboard_event_data_key(void * arg0, const char * arg1);
 int32_t flight_get_keyboard_event_data_key_code(void * arg0);
 int32_t flight_set_keyboard_event_data_key_code(void * arg0, int32_t arg1);
 bool flight_get_keyboard_event_data_meta_key(void * arg0);
@@ -6695,6 +7179,8 @@ bool flight_get_node_interaction_state_children_hit_test_enabled(void * arg0);
 bool flight_set_node_interaction_state_children_hit_test_enabled(void * arg0, bool arg1);
 bool flight_get_node_interaction_state_focusable(void * arg0);
 bool flight_set_node_interaction_state_focusable(void * arg0, bool arg1);
+bool flight_has_node_interaction_state_hit_area(void * arg0);
+int64_t flight_get_node_interaction_state_hit_area_kind(void * arg0);
 bool flight_get_node_interaction_state_hit_test_enabled(void * arg0);
 bool flight_set_node_interaction_state_hit_test_enabled(void * arg0, bool arg1);
 bool flight_get_node_interaction_state_pointer_double_click_enabled(void * arg0);
@@ -6991,6 +7477,8 @@ bool flight_has_number_format_options_compact_display(void * arg0);
 bool flight_clear_number_format_options_compact_display(void * arg0);
 bool flight_get_number_format_options_compact_display(void * arg0, void * arg1);
 bool flight_set_number_format_options_compact_display(void * arg0, uint32_t arg1);
+bool flight_has_number_format_options_use_grouping(void * arg0);
+int64_t flight_get_number_format_options_use_grouping_kind(void * arg0);
 bool flight_has_number_format_options_sign_display(void * arg0);
 bool flight_clear_number_format_options_sign_display(void * arg0);
 bool flight_get_number_format_options_sign_display(void * arg0, void * arg1);
@@ -7093,6 +7581,12 @@ void * flight_create_layout_state(void);
 /* Caller owns the return value; call flight_free_layout_resolution_explanation when done. */
 void * flight_explain_layout_resolution(void * arg0, void * arg1, int32_t arg2);
 bool flight_resolve_layout_tree(void * arg0, size_t arg1, void * arg2, void * arg3, void * arg4, size_t arg5, double arg6, double arg7);
+/* Caller owns the return value; call flight_free_string when done. */
+char * flight_anchor_layout_kind(void);
+/* Caller owns the return value; call flight_free_string when done. */
+char * flight_flex_layout_kind(void);
+/* Caller owns the return value; call flight_free_string when done. */
+char * flight_grid_layout_kind(void);
 bool flight_has_anchor_layout_item_style_bottom(void * arg0);
 bool flight_clear_anchor_layout_item_style_bottom(void * arg0);
 bool flight_get_anchor_layout_item_style_bottom(void * arg0, void * arg1);
@@ -7137,6 +7631,10 @@ bool flight_has_flex_layout_container_style_padding_top(void * arg0);
 bool flight_clear_flex_layout_container_style_padding_top(void * arg0);
 bool flight_get_flex_layout_container_style_padding_top(void * arg0, void * arg1);
 bool flight_set_flex_layout_container_style_padding_top(void * arg0, double arg1);
+bool flight_has_flex_layout_item_style_align_self(void * arg0);
+int64_t flight_get_flex_layout_item_style_align_self_kind(void * arg0);
+bool flight_has_flex_layout_item_style_basis(void * arg0);
+int64_t flight_get_flex_layout_item_style_basis_kind(void * arg0);
 bool flight_has_flex_layout_item_style_grow(void * arg0);
 bool flight_clear_flex_layout_item_style_grow(void * arg0);
 bool flight_get_flex_layout_item_style_grow(void * arg0, void * arg1);
@@ -7185,9 +7683,11 @@ bool flight_has_grid_layout_item_style_row_span(void * arg0);
 bool flight_clear_grid_layout_item_style_row_span(void * arg0);
 bool flight_get_grid_layout_item_style_row_span(void * arg0, void * arg1);
 bool flight_set_grid_layout_item_style_row_span(void * arg0, int32_t arg1);
+/* Returns an owned copy of the kind text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_layout_node_kind(void * arg0);
-void flight_field_set_layout_node_kind(void * arg0, const char * arg1);
+char * flight_get_layout_node_kind(void * arg0);
+/* Copies the borrowed UTF-8 text into kind and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_layout_node_kind(void * arg0, const char * arg1);
 int32_t flight_get_layout_node_parent_index(void * arg0);
 int32_t flight_set_layout_node_parent_index(void * arg0, int32_t arg1);
 int32_t flight_get_layout_resolution_explanation_actual_length(void * arg0);
@@ -7291,6 +7791,8 @@ void flight_set_light_probe_sh_from_colors(void * arg0, void * arg1, size_t arg2
 void * flight_create_point_light(void);
 /* Caller owns the return value; call flight_free_point_light when done. */
 void * flight_clone_point_light(void * arg0);
+/* Caller owns the return value; call flight_free_scene3_dforward_light_selection when done. */
+void * flight_create_scene_3d_forward_light_selection(void);
 void flight_select_scene_3d_forward_lights(void * arg0, void * arg1, void * arg2, int32_t arg3);
 /* Caller owns the return value; call flight_free_scene3_dlights when done. */
 void * flight_create_scene_3d_lights(void);
@@ -7327,6 +7829,10 @@ bool flight_get_ambient_light_options_intensity_unit(void * arg0, void * arg1);
 bool flight_set_ambient_light_options_intensity_unit(void * arg0, uint32_t arg1);
 uint32_t flight_get_directional_light_cascade_count(void * arg0);
 uint32_t flight_set_directional_light_cascade_count(void * arg0, uint32_t arg1);
+/* Reports the cascade_splits length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_directional_light_cascade_splits(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces cascade_splits with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_directional_light_cascade_splits(void * arg0, void * arg1, size_t arg2);
 bool flight_get_directional_light_casts_shadow(void * arg0);
 bool flight_set_directional_light_casts_shadow(void * arg0, bool arg1);
 uint32_t flight_get_directional_light_color(void * arg0);
@@ -7741,6 +8247,10 @@ bool flight_get_light_probe_enabled(void * arg0);
 bool flight_set_light_probe_enabled(void * arg0, bool arg1);
 bool flight_get_light_probe_grid_enabled(void * arg0);
 bool flight_set_light_probe_grid_enabled(void * arg0, bool arg1);
+/* Reports the indices length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_scene3_dforward_light_selection_indices(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces indices with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_scene3_dforward_light_selection_indices(void * arg0, void * arg1, size_t arg2);
 size_t flight_get_scene3_dforward_light_selection_explanation_point_light_count(void * arg0);
 size_t flight_set_scene3_dforward_light_selection_explanation_point_light_count(void * arg0, size_t arg1);
 bool flight_get_scene3_dforward_light_selection_explanation_selection_prepared(void * arg0);
@@ -7781,9 +8291,11 @@ void flight_resume_resource_load(void * arg0);
 void flight_set_resource_load_priority(void * arg0, const char * arg1, float arg2);
 void flight_set_resource_loader_concurrency(void * arg0, float arg1);
 void flight_start_resource_load(void * arg0);
+/* Returns an owned copy of the url text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_load_progress_url(void * arg0);
-void flight_field_set_load_progress_url(void * arg0, const char * arg1);
+char * flight_get_load_progress_url(void * arg0);
+/* Copies the borrowed UTF-8 text into url and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_load_progress_url(void * arg0, const char * arg1);
 size_t flight_get_load_progress_loaded(void * arg0);
 size_t flight_set_load_progress_loaded(void * arg0, size_t arg1);
 size_t flight_get_load_progress_total(void * arg0);
@@ -7813,9 +8325,11 @@ bool flight_clear_resource_load_report_group(void * arg0);
 /* Caller owns the return value; call flight_free_string when done. */
 char * flight_get_resource_load_report_group(void * arg0);
 bool flight_set_resource_load_report_group(void * arg0, const char * arg1);
+/* Returns an owned copy of the key text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_resource_load_report_key(void * arg0);
-void flight_field_set_resource_load_report_key(void * arg0, const char * arg1);
+char * flight_get_resource_load_report_key(void * arg0);
+/* Copies the borrowed UTF-8 text into key and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_resource_load_report_key(void * arg0, const char * arg1);
 bool flight_has_resource_loader_options_dedupe(void * arg0);
 bool flight_clear_resource_loader_options_dedupe(void * arg0);
 bool flight_get_resource_loader_options_dedupe(void * arg0, void * arg1);
@@ -7934,17 +8448,21 @@ char * flight_get_log_context_channel(void * arg0);
 bool flight_set_log_context_channel(void * arg0, const char * arg1);
 uint64_t flight_get_log_span_id(void * arg0);
 uint64_t flight_set_log_span_id(void * arg0, uint64_t arg1);
+/* Returns an owned copy of the name text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_log_span_name(void * arg0);
-void flight_field_set_log_span_name(void * arg0, const char * arg1);
+char * flight_get_log_span_name(void * arg0);
+/* Copies the borrowed UTF-8 text into name and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_log_span_name(void * arg0, const char * arg1);
 bool flight_has_log_span_channel(void * arg0);
 bool flight_clear_log_span_channel(void * arg0);
 /* Caller owns the return value; call flight_free_string when done. */
 char * flight_get_log_span_channel(void * arg0);
 bool flight_set_log_span_channel(void * arg0, const char * arg1);
+/* Returns an owned copy of the label text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_log_timer_label(void * arg0);
-void flight_field_set_log_timer_label(void * arg0, const char * arg1);
+char * flight_get_log_timer_label(void * arg0);
+/* Copies the borrowed UTF-8 text into label and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_log_timer_label(void * arg0, const char * arg1);
 bool flight_has_log_timer_channel(void * arg0);
 bool flight_clear_log_timer_channel(void * arg0);
 /* Caller owns the return value; call flight_free_string when done. */
@@ -7991,6 +8509,12 @@ void * flight_create_blinn_phong_material(void);
 void * flight_create_lambert_material(void);
 /* Caller owns the return value; call flight_free_phong_material when done. */
 void * flight_create_phong_material(void);
+/* Caller owns the return value; call flight_free_string when done. */
+char * flight_blinn_phong_material_kind(void);
+/* Caller owns the return value; call flight_free_string when done. */
+char * flight_lambert_material_kind(void);
+/* Caller owns the return value; call flight_free_string when done. */
+char * flight_phong_material_kind(void);
 /* Caller owns the return value; call flight_free_clearcoat_pbr_extension when done. */
 void * flight_create_clearcoat_pbr_extension(void);
 bool flight_is_valid_clearcoat_pbr_extension(void * arg0);
@@ -8017,6 +8541,8 @@ void flight_set_color_scale_bias_bias_rgba(void * arg0, uint32_t arg1);
 void flight_set_color_scale_bias_identity(void * arg0);
 /* Caller owns the return value; call flight_free_custom_shader_material when done. */
 void * flight_create_custom_shader_material(void);
+/* Caller owns the return value; call flight_free_string when done. */
+char * flight_custom_shader_material_kind(void);
 void flight_disable_material_conversion_guards(void);
 /* Caller owns the return value; call flight_free_material_conversion_context when done. */
 void * flight_enable_material_conversion_guards(void * arg0 /* cloned; caller retains its handle */, double (*arg1)(void *), void * arg2, void (*arg3)(void *));
@@ -8026,6 +8552,8 @@ void * flight_explain_phong_conversion(void * arg0);
 void * flight_explain_specular_glossiness_conversion(void * arg0);
 /* Caller owns the return value; call flight_free_extended_pbr_material when done. */
 void * flight_create_extended_pbr_material(void);
+/* Caller owns the return value; call flight_free_string when done. */
+char * flight_extended_pbr_material_kind(void);
 /* Caller owns the return value; call flight_free_iridescence_pbr_extension when done. */
 void * flight_create_iridescence_pbr_extension(void);
 bool flight_is_valid_iridescence_pbr_extension(void * arg0);
@@ -8130,7 +8658,21 @@ bool flight_is_valid_material_clearcoat(float arg0);
 bool flight_is_valid_material_ior(float arg0);
 bool flight_is_valid_material_iridescence_thickness(float arg0);
 bool flight_is_valid_material_weight(float arg0);
+/* Caller owns the return value; call flight_free_string when done. */
+char * flight_anisotropy_pbr_extension_kind(void);
+/* Caller owns the return value; call flight_free_string when done. */
+char * flight_clearcoat_pbr_extension_kind(void);
+/* Caller owns the return value; call flight_free_string when done. */
+char * flight_iridescence_pbr_extension_kind(void);
 bool flight_is_valid_pbr_uv_set(uint32_t arg0);
+/* Caller owns the return value; call flight_free_string when done. */
+char * flight_sheen_pbr_extension_kind(void);
+/* Caller owns the return value; call flight_free_string when done. */
+char * flight_specular_pbr_extension_kind(void);
+/* Caller owns the return value; call flight_free_string when done. */
+char * flight_transmission_volume_pbr_extension_kind(void);
+/* Caller owns the return value; call flight_free_string when done. */
+char * flight_wrapped_diffuse_pbr_extension_kind(void);
 /* Caller owns the return value; call flight_free_specular_glossiness_pbr_material when done. */
 void * flight_create_specular_glossiness_pbr_material(void);
 /* Caller owns the return value; call flight_free_standard_pbr_material when done. */
@@ -8138,6 +8680,10 @@ void * flight_create_standard_pbr_material(void);
 /* Caller owns the return value; call flight_free_standard_pbr_material_properties when done. */
 void * flight_create_standard_pbr_material_properties(void * arg0);
 void flight_convert_specular_glossiness_to_standard_pbr(void * arg0, void * arg1, void * arg2);
+/* Caller owns the return value; call flight_free_string when done. */
+char * flight_specular_glossiness_pbr_material_kind(void);
+/* Caller owns the return value; call flight_free_string when done. */
+char * flight_standard_pbr_material_kind(void);
 /* Caller owns the return value; call flight_free_standard_pbr_material when done. */
 void * flight_convert_phong_to_standard_pbr_material(void * arg0, void * arg1, void * arg2);
 float flight_get_pbr_metallic_from_phong_specular(uint32_t arg0, uint32_t arg1);
@@ -8151,6 +8697,8 @@ void * flight_create_specular_pbr_extension(void);
 bool flight_is_valid_specular_pbr_extension(void * arg0);
 /* Caller owns the return value; call flight_free_standard_material when done. */
 void * flight_create_standard_material(void);
+/* Caller owns the return value; call flight_free_string when done. */
+char * flight_standard_material_kind(void);
 /* Caller owns the return value; call flight_free_transmission_volume_pbr_extension when done. */
 void * flight_create_transmission_volume_pbr_extension(void);
 bool flight_is_valid_transmission_volume_pbr_extension(void * arg0);
@@ -8170,6 +8718,22 @@ void * flight_create_unlit_material(void);
 void * flight_create_vertex_color_material(void);
 /* Caller owns the return value; call flight_free_wireframe_material when done. */
 void * flight_create_wireframe_material(void);
+/* Caller owns the return value; call flight_free_string when done. */
+char * flight_depth_material_kind(void);
+/* Caller owns the return value; call flight_free_string when done. */
+char * flight_emissive_material_kind(void);
+/* Caller owns the return value; call flight_free_string when done. */
+char * flight_matcap_material_kind(void);
+/* Caller owns the return value; call flight_free_string when done. */
+char * flight_normal_material_kind(void);
+/* Caller owns the return value; call flight_free_string when done. */
+char * flight_toon_material_kind(void);
+/* Caller owns the return value; call flight_free_string when done. */
+char * flight_unlit_material_kind(void);
+/* Caller owns the return value; call flight_free_string when done. */
+char * flight_vertex_color_material_kind(void);
+/* Caller owns the return value; call flight_free_string when done. */
+char * flight_wireframe_material_kind(void);
 /* Caller owns the return value; call flight_free_wrapped_diffuse_pbr_extension when done. */
 void * flight_create_wrapped_diffuse_pbr_extension(void);
 bool flight_is_valid_wrapped_diffuse_pbr_extension(void * arg0);
@@ -8274,9 +8838,11 @@ float flight_get_specular_glossiness_pbr_material_occlusion_strength(void * arg0
 float flight_set_specular_glossiness_pbr_material_occlusion_strength(void * arg0, float arg1);
 uint32_t flight_get_specular_glossiness_pbr_material_specular(void * arg0);
 uint32_t flight_set_specular_glossiness_pbr_material_specular(void * arg0, uint32_t arg1);
+/* Returns an owned copy of the shader_key text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_custom_shader_material_shader_key(void * arg0);
-void flight_field_set_custom_shader_material_shader_key(void * arg0, const char * arg1);
+char * flight_get_custom_shader_material_shader_key(void * arg0);
+/* Copies the borrowed UTF-8 text into shader_key and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_custom_shader_material_shader_key(void * arg0, const char * arg1);
 float flight_get_anisotropy_pbr_extension_anisotropy_rotation(void * arg0);
 float flight_set_anisotropy_pbr_extension_anisotropy_rotation(void * arg0, float arg1);
 float flight_get_anisotropy_pbr_extension_anisotropy_strength(void * arg0);
@@ -8625,9 +9191,11 @@ bool flight_get_audio_mixer_options_master_muted(void * arg0, void * arg1);
 bool flight_set_audio_mixer_options_master_muted(void * arg0, bool arg1);
 float flight_get_audio_bus_gain(void * arg0);
 bool flight_get_audio_bus_muted(void * arg0);
+/* Returns an owned copy of the name text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_audio_bus_name(void * arg0);
-void flight_field_set_audio_bus_name(void * arg0, const char * arg1);
+char * flight_get_audio_bus_name(void * arg0);
+/* Copies the borrowed UTF-8 text into name and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_audio_bus_name(void * arg0, const char * arg1);
 float flight_get_audio_bus_pan(void * arg0);
 float flight_get_audio_mixer_master_gain(void * arg0);
 bool flight_get_audio_mixer_master_muted(void * arg0);
@@ -8651,9 +9219,11 @@ void * flight_set_media_session_metadata(void * arg0, void * arg1);
 void * flight_set_media_session_playback_state(void * arg0, uint32_t arg1);
 /* Caller owns the return value; call flight_free_media_session_set_position_state_outcome when done. */
 void * flight_set_media_session_position_state(void * arg0, void * arg1);
+/* Returns an owned copy of the src text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_media_session_artwork_src(void * arg0);
-void flight_field_set_media_session_artwork_src(void * arg0, const char * arg1);
+char * flight_get_media_session_artwork_src(void * arg0);
+/* Copies the borrowed UTF-8 text into src and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_media_session_artwork_src(void * arg0, const char * arg1);
 bool flight_has_media_session_artwork_sizes(void * arg0);
 bool flight_clear_media_session_artwork_sizes(void * arg0);
 /* Caller owns the return value; call flight_free_string when done. */
@@ -8664,15 +9234,21 @@ bool flight_clear_media_session_artwork_type_(void * arg0);
 /* Caller owns the return value; call flight_free_string when done. */
 char * flight_get_media_session_artwork_type_(void * arg0);
 bool flight_set_media_session_artwork_type_(void * arg0, const char * arg1);
+/* Returns an owned copy of the title text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_media_session_metadata_title(void * arg0);
-void flight_field_set_media_session_metadata_title(void * arg0, const char * arg1);
+char * flight_get_media_session_metadata_title(void * arg0);
+/* Copies the borrowed UTF-8 text into title and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_media_session_metadata_title(void * arg0, const char * arg1);
+/* Returns an owned copy of the artist text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_media_session_metadata_artist(void * arg0);
-void flight_field_set_media_session_metadata_artist(void * arg0, const char * arg1);
+char * flight_get_media_session_metadata_artist(void * arg0);
+/* Copies the borrowed UTF-8 text into artist and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_media_session_metadata_artist(void * arg0, const char * arg1);
+/* Returns an owned copy of the album text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_media_session_metadata_album(void * arg0);
-void flight_field_set_media_session_metadata_album(void * arg0, const char * arg1);
+char * flight_get_media_session_metadata_album(void * arg0);
+/* Copies the borrowed UTF-8 text into album and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_media_session_metadata_album(void * arg0, const char * arg1);
 bool flight_has_media_session_action_details_seek_time(void * arg0);
 bool flight_clear_media_session_action_details_seek_time(void * arg0);
 bool flight_get_media_session_action_details_seek_time(void * arg0, void * arg1);
@@ -8863,6 +9439,10 @@ void * flight_expand_mesh_geometry_indices(void * arg0);
 void * flight_index_mesh_geometry_vertices(void * arg0);
 /* Caller owns the return value; call flight_free_mesh_geometry when done. */
 void * flight_weld_mesh_geometry_vertices(void * arg0);
+/* Caller owns the return value; call flight_free_vertex_attribute_layout_ref when done. */
+void * flight_canonical_mesh_geometry_layout(void);
+/* Caller owns the return value; call flight_free_vertex_attribute_layout_ref when done. */
+void * flight_canonical_skinned_mesh_geometry_layout(void);
 /* Caller owns the return value; call flight_free_mesh_geometry when done. */
 void * flight_convert_mesh_geometry_layout(void * arg0, void * arg1);
 uint32_t flight_get_mesh_geometry_triangle_count(void * arg0);
@@ -8889,6 +9469,60 @@ uint32_t flight_get_mesh_subset_index_count(void * arg0);
 uint32_t flight_set_mesh_subset_index_count(void * arg0, uint32_t arg1);
 uint32_t flight_get_mesh_subset_index_offset(void * arg0);
 uint32_t flight_set_mesh_subset_index_offset(void * arg0, uint32_t arg1);
+/* Reports the blended_positions length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_mesh_morph_bind_pose_blended_positions(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces blended_positions with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_mesh_morph_bind_pose_blended_positions(void * arg0, void * arg1, size_t arg2);
+/* Reports the positions length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_mesh_morph_bind_pose_positions(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces positions with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_mesh_morph_bind_pose_positions(void * arg0, void * arg1, size_t arg2);
+/* Reports the joints length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_mesh_skin_bind_pose_joints(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces joints with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_mesh_skin_bind_pose_joints(void * arg0, void * arg1, size_t arg2);
+/* Reports the normals length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_mesh_skin_bind_pose_normals(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces normals with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_mesh_skin_bind_pose_normals(void * arg0, void * arg1, size_t arg2);
+/* Reports the positions length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_mesh_skin_bind_pose_positions(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces positions with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_mesh_skin_bind_pose_positions(void * arg0, void * arg1, size_t arg2);
+/* Reports the skinned_normals length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_mesh_skin_bind_pose_skinned_normals(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces skinned_normals with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_mesh_skin_bind_pose_skinned_normals(void * arg0, void * arg1, size_t arg2);
+/* Reports the skinned_positions length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_mesh_skin_bind_pose_skinned_positions(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces skinned_positions with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_mesh_skin_bind_pose_skinned_positions(void * arg0, void * arg1, size_t arg2);
+/* Reports the skinned_tangents length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_mesh_skin_bind_pose_skinned_tangents(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces skinned_tangents with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_mesh_skin_bind_pose_skinned_tangents(void * arg0, void * arg1, size_t arg2);
+/* Reports the tangents length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_mesh_skin_bind_pose_tangents(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces tangents with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_mesh_skin_bind_pose_tangents(void * arg0, void * arg1, size_t arg2);
+/* Reports the weights length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_mesh_skin_bind_pose_weights(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces weights with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_mesh_skin_bind_pose_weights(void * arg0, void * arg1, size_t arg2);
+/* Reports the position_deltas length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_mesh_morph_target_position_deltas(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces position_deltas with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_mesh_morph_target_position_deltas(void * arg0, void * arg1, size_t arg2);
+/* Reports the weights length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_mesh_morph_weights(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces weights with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_mesh_morph_weights(void * arg0, void * arg1, size_t arg2);
+/* Reports the vertices length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_mesh_geometry_options_vertices(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces vertices with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_mesh_geometry_options_vertices(void * arg0, void * arg1, size_t arg2);
+bool flight_has_mesh_geometry_options_indices(void * arg0);
+int64_t flight_get_mesh_geometry_options_indices_kind(void * arg0);
 bool flight_has_mesh_geometry_options_subsets(void * arg0);
 bool flight_clear_mesh_geometry_options_subsets(void * arg0);
 bool flight_get_mesh_geometry_options_subsets_len(void * arg0, void * arg1);
@@ -8900,6 +9534,10 @@ bool flight_has_mesh_geometry_options_topology(void * arg0);
 bool flight_clear_mesh_geometry_options_topology(void * arg0);
 bool flight_get_mesh_geometry_options_topology(void * arg0, void * arg1);
 bool flight_set_mesh_geometry_options_topology(void * arg0, uint32_t arg1);
+/* Reports the positions length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_mesh_geometry_from_attributes_options_positions(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces positions with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_mesh_geometry_from_attributes_options_positions(void * arg0, void * arg1, size_t arg2);
 bool flight_has_mesh_geometry_from_attributes_options_normals(void * arg0);
 bool flight_clear_mesh_geometry_from_attributes_options_normals(void * arg0);
 bool flight_get_mesh_geometry_from_attributes_options_normals(void * arg0, void * arg1, size_t arg2, void * arg3);
@@ -8908,12 +9546,18 @@ bool flight_has_mesh_geometry_from_attributes_options_uvs(void * arg0);
 bool flight_clear_mesh_geometry_from_attributes_options_uvs(void * arg0);
 bool flight_get_mesh_geometry_from_attributes_options_uvs(void * arg0, void * arg1, size_t arg2, void * arg3);
 bool flight_set_mesh_geometry_from_attributes_options_uvs(void * arg0, void * arg1, size_t arg2);
+bool flight_has_mesh_geometry_from_attributes_options_indices(void * arg0);
+int64_t flight_get_mesh_geometry_from_attributes_options_indices_kind(void * arg0);
 uint32_t flight_get_mesh_triangle_vertex_indices_i0(void * arg0);
 uint32_t flight_set_mesh_triangle_vertex_indices_i0(void * arg0, uint32_t arg1);
 uint32_t flight_get_mesh_triangle_vertex_indices_i1(void * arg0);
 uint32_t flight_set_mesh_triangle_vertex_indices_i1(void * arg0, uint32_t arg1);
 uint32_t flight_get_mesh_triangle_vertex_indices_i2(void * arg0);
 uint32_t flight_set_mesh_triangle_vertex_indices_i2(void * arg0, uint32_t arg1);
+/* Reports the vertices length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_mesh_geometry_vertices(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces vertices with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_mesh_geometry_vertices(void * arg0, void * arg1, size_t arg2);
 uint32_t flight_get_mesh_geometry_version(void * arg0);
 uint32_t flight_set_mesh_geometry_version(void * arg0, uint32_t arg1);
 uint32_t flight_get_vertex_attribute_byte_offset(void * arg0);
@@ -8993,9 +9637,11 @@ bool flight_get_midi_event_backend_attach_outcome_release_failed(void * arg0, vo
 bool flight_set_midi_event_backend_attach_outcome_release_failed(void * arg0, bool arg1);
 double flight_get_midi_input_message_timestamp(void * arg0);
 double flight_set_midi_input_message_timestamp(void * arg0, double arg1);
+/* Returns an owned copy of the id text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_midi_input_port_id(void * arg0);
-void flight_field_set_midi_input_port_id(void * arg0, const char * arg1);
+char * flight_get_midi_input_port_id(void * arg0);
+/* Copies the borrowed UTF-8 text into id and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_midi_input_port_id(void * arg0, const char * arg1);
 bool flight_has_midi_input_port_manufacturer(void * arg0);
 bool flight_clear_midi_input_port_manufacturer(void * arg0);
 /* Caller owns the return value; call flight_free_string when done. */
@@ -9011,9 +9657,11 @@ bool flight_clear_midi_input_port_version(void * arg0);
 /* Caller owns the return value; call flight_free_string when done. */
 char * flight_get_midi_input_port_version(void * arg0);
 bool flight_set_midi_input_port_version(void * arg0, const char * arg1);
+/* Returns an owned copy of the id text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_midi_output_port_id(void * arg0);
-void flight_field_set_midi_output_port_id(void * arg0, const char * arg1);
+char * flight_get_midi_output_port_id(void * arg0);
+/* Copies the borrowed UTF-8 text into id and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_midi_output_port_id(void * arg0, const char * arg1);
 bool flight_has_midi_output_port_manufacturer(void * arg0);
 bool flight_clear_midi_output_port_manufacturer(void * arg0);
 /* Caller owns the return value; call flight_free_string when done. */
@@ -9112,6 +9760,8 @@ bool flight_get_movie_clip_guard_state_movie_clip_guards_enabled(void * arg0);
 bool flight_set_movie_clip_guard_state_movie_clip_guards_enabled(void * arg0, bool arg1);
 bool flight_get_spritesheet_timeline_source_explanation_direction_materialized(void * arg0);
 bool flight_set_spritesheet_timeline_source_explanation_direction_materialized(void * arg0, bool arg1);
+/* Caller owns the return value; call flight_free_net_state when done. */
+void * flight_create_net_state(void);
 bool flight_are_net_guards_enabled(void * arg0);
 void flight_disable_net_guards(void * arg0);
 void flight_enable_net_guards(void * arg0, void * arg1, void * arg2 /* cloned; caller retains its handle */);
@@ -9123,9 +9773,16 @@ void flight_send_net_request(void * arg0, void * arg1, void * arg2, void * arg3,
 char * flight_format_net_form_body(void * arg0);
 /* Caller owns the return value; call flight_free_string when done. */
 char * flight_net_form_content_type(void);
+/* Returns an owned copy of the method text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_net_request_url(void * arg0);
-void flight_field_set_net_request_url(void * arg0, const char * arg1);
+char * flight_get_net_request_method(void * arg0);
+/* Copies the borrowed UTF-8 text into method and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_net_request_method(void * arg0, const char * arg1);
+/* Returns an owned copy of the url text, or NULL for a NULL handle. */
+/* Caller owns the return value; call flight_free_string when done. */
+char * flight_get_net_request_url(void * arg0);
+/* Copies the borrowed UTF-8 text into url and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_net_request_url(void * arg0, const char * arg1);
 bool flight_has_net_request_response_type(void * arg0);
 bool flight_clear_net_request_response_type(void * arg0);
 bool flight_get_net_request_response_type(void * arg0, void * arg1);
@@ -9144,22 +9801,35 @@ bool flight_get_net_request_redirect(void * arg0, void * arg1);
 bool flight_set_net_request_redirect(void * arg0, uint32_t arg1);
 uint32_t flight_get_net_response_status(void * arg0);
 uint32_t flight_set_net_response_status(void * arg0, uint32_t arg1);
+/* Returns an owned copy of the status_text text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_net_response_status_text(void * arg0);
-void flight_field_set_net_response_status_text(void * arg0, const char * arg1);
+char * flight_get_net_response_status_text(void * arg0);
+/* Copies the borrowed UTF-8 text into status_text and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_net_response_status_text(void * arg0, const char * arg1);
 bool flight_get_net_response_ok(void * arg0);
 bool flight_set_net_response_ok(void * arg0, bool arg1);
+bool flight_has_net_response_body(void * arg0);
+int64_t flight_get_net_response_body_kind(void * arg0);
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_net_response_url(void * arg0);
-void flight_field_set_net_response_url(void * arg0, const char * arg1);
+char * flight_get_net_response_body_text(void * arg0);
+bool flight_get_net_response_body_buffer(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Returns an owned copy of the url text, or NULL for a NULL handle. */
+/* Caller owns the return value; call flight_free_string when done. */
+char * flight_get_net_response_url(void * arg0);
+/* Copies the borrowed UTF-8 text into url and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_net_response_url(void * arg0, const char * arg1);
 uint32_t flight_get_net_response_explanation_status(void * arg0);
 uint32_t flight_set_net_response_explanation_status(void * arg0, uint32_t arg1);
+/* Returns an owned copy of the status_text text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_net_response_explanation_status_text(void * arg0);
-void flight_field_set_net_response_explanation_status_text(void * arg0, const char * arg1);
+char * flight_get_net_response_explanation_status_text(void * arg0);
+/* Copies the borrowed UTF-8 text into status_text and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_net_response_explanation_status_text(void * arg0, const char * arg1);
+/* Returns an owned copy of the url text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_net_response_explanation_url(void * arg0);
-void flight_field_set_net_response_explanation_url(void * arg0, const char * arg1);
+char * flight_get_net_response_explanation_url(void * arg0);
+/* Copies the borrowed UTF-8 text into url and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_net_response_explanation_url(void * arg0, const char * arg1);
 size_t flight_get_net_progress_loaded(void * arg0);
 size_t flight_set_net_progress_loaded(void * arg0, size_t arg1);
 size_t flight_get_net_progress_total(void * arg0);
@@ -9467,6 +10137,10 @@ bool flight_get_has_transform3_druntime_local_matrix4_detached(void * arg0);
 bool flight_set_has_transform3_druntime_local_matrix4_detached(void * arg0, bool arg1);
 size_t flight_get_node_order_list_entry_count(void * arg0);
 size_t flight_set_node_order_list_entry_count(void * arg0, size_t arg1);
+/* Reports the sort_keys length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_node_order_list_sort_keys(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces sort_keys with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_node_order_list_sort_keys(void * arg0, void * arg1, size_t arg2);
 double flight_get_viewport_device_pixel_ratio(void * arg0);
 double flight_set_viewport_device_pixel_ratio(void * arg0, double arg1);
 double flight_get_viewport_height(void * arg0);
@@ -9505,21 +10179,31 @@ void flight_request_notification_permission(void * arg0, void (*arg1)(void *, vo
 void flight_schedule_notification(void * arg0, void * arg1, void * arg2, void (*arg3)(void *, void *, char *), void * arg4);
 /* On successful completion, caller owns the callback value; call flight_free_notification_delivery_outcome when done. */
 void flight_show_notification(void * arg0, void * arg1, void (*arg2)(void *, void *, char *), void * arg3);
+/* Returns an owned copy of the id text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_notification_id(void * arg0);
-void flight_field_set_notification_id(void * arg0, const char * arg1);
+char * flight_get_notification_id(void * arg0);
+/* Copies the borrowed UTF-8 text into id and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_notification_id(void * arg0, const char * arg1);
+/* Returns an owned copy of the tag text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_notification_tag(void * arg0);
-void flight_field_set_notification_tag(void * arg0, const char * arg1);
+char * flight_get_notification_tag(void * arg0);
+/* Copies the borrowed UTF-8 text into tag and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_notification_tag(void * arg0, const char * arg1);
+/* Returns an owned copy of the title text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_notification_title(void * arg0);
-void flight_field_set_notification_title(void * arg0, const char * arg1);
+char * flight_get_notification_title(void * arg0);
+/* Copies the borrowed UTF-8 text into title and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_notification_title(void * arg0, const char * arg1);
+/* Returns an owned copy of the id text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_notification_action_id(void * arg0);
-void flight_field_set_notification_action_id(void * arg0, const char * arg1);
+char * flight_get_notification_action_id(void * arg0);
+/* Copies the borrowed UTF-8 text into id and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_notification_action_id(void * arg0, const char * arg1);
+/* Returns an owned copy of the title text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_notification_action_title(void * arg0);
-void flight_field_set_notification_action_title(void * arg0, const char * arg1);
+char * flight_get_notification_action_title(void * arg0);
+/* Copies the borrowed UTF-8 text into title and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_notification_action_title(void * arg0, const char * arg1);
 bool flight_has_notification_action_icon(void * arg0);
 bool flight_clear_notification_action_icon(void * arg0);
 /* Caller owns the return value; call flight_free_string when done. */
@@ -9529,16 +10213,20 @@ bool flight_has_notification_event_backend_attach_result_release_failed(void * a
 bool flight_clear_notification_event_backend_attach_result_release_failed(void * arg0);
 bool flight_get_notification_event_backend_attach_result_release_failed(void * arg0, void * arg1);
 bool flight_set_notification_event_backend_attach_result_release_failed(void * arg0, bool arg1);
+/* Returns an owned copy of the id text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_notification_lifecycle_failure_id(void * arg0);
-void flight_field_set_notification_lifecycle_failure_id(void * arg0, const char * arg1);
+char * flight_get_notification_lifecycle_failure_id(void * arg0);
+/* Copies the borrowed UTF-8 text into id and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_notification_lifecycle_failure_id(void * arg0, const char * arg1);
 bool flight_has_notification_permission_query_outcome_permission(void * arg0);
 bool flight_clear_notification_permission_query_outcome_permission(void * arg0);
 bool flight_get_notification_permission_query_outcome_permission(void * arg0, void * arg1);
 bool flight_set_notification_permission_query_outcome_permission(void * arg0, uint32_t arg1);
+/* Returns an owned copy of the title text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_notification_request_title(void * arg0);
-void flight_field_set_notification_request_title(void * arg0, const char * arg1);
+char * flight_get_notification_request_title(void * arg0);
+/* Copies the borrowed UTF-8 text into title and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_notification_request_title(void * arg0, const char * arg1);
 bool flight_has_notification_request_id(void * arg0);
 bool flight_clear_notification_request_id(void * arg0);
 /* Caller owns the return value; call flight_free_string when done. */
@@ -9628,9 +10316,11 @@ bool flight_has_notification_subscription_dispose_outcome_release_failed(void * 
 bool flight_clear_notification_subscription_dispose_outcome_release_failed(void * arg0);
 bool flight_get_notification_subscription_dispose_outcome_release_failed(void * arg0, void * arg1);
 bool flight_set_notification_subscription_dispose_outcome_release_failed(void * arg0, bool arg1);
+/* Returns an owned copy of the id text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_scheduled_notification_id(void * arg0);
-void flight_field_set_scheduled_notification_id(void * arg0, const char * arg1);
+char * flight_get_scheduled_notification_id(void * arg0);
+/* Copies the borrowed UTF-8 text into id and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_scheduled_notification_id(void * arg0, const char * arg1);
 void flight_compute_particle_emitter_2d_local_bounds_rectangle(void * arg0, const FlightNode * arg1);
 /* Caller owns the return value; call flight_free_node when done. */
 FlightNode * flight_create_particle_emitter_2d(void);
@@ -9649,6 +10339,10 @@ float flight_get_particle_emitter_2d_particle_alpha(const FlightNode * arg0, siz
 int32_t flight_get_particle_emitter_2d_particle_id(const FlightNode * arg0, size_t arg1);
 bool flight_get_particle_emitter_2d_particle_velocity(void * arg0, const FlightNode * arg1, size_t arg2);
 bool flight_is_particle_emitter_3d(const FlightNode * arg0);
+/* Caller owns the return value; call flight_free_string when done. */
+char * flight_particle_emitter_2d_kind(void);
+/* Caller owns the return value; call flight_free_string when done. */
+char * flight_particle_emitter_3d_kind(void);
 void flight_remove_particle_emitter_2d_particle(const FlightNode * arg0, size_t arg1);
 void flight_reserve_particle_emitter_2d(const FlightNode * arg0, size_t arg1);
 void flight_set_particle_emitter_2d_local_bounds_rectangle(const FlightNode * arg0, void * arg1);
@@ -9680,8 +10374,32 @@ bool flight_is_particle_emitter_2d_complete(const FlightNode * arg0, void * arg1
 void flight_update_particle_emitter_2d(const FlightNode * arg0, void * arg1, void * arg2, float arg3, void * arg4);
 bool flight_is_particle_emitter_3d_complete(const FlightNode * arg0, void * arg1, void * arg2);
 void flight_update_particle_emitter_3d(const FlightNode * arg0, void * arg1, void * arg2, float arg3, void * arg4);
+/* Reports the alphas length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_particle_emitter_data_alphas(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces alphas with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_particle_emitter_data_alphas(void * arg0, void * arg1, size_t arg2);
+/* Reports the colors length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_particle_emitter_data_colors(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces colors with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_particle_emitter_data_colors(void * arg0, void * arg1, size_t arg2);
+/* Reports the ids length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_particle_emitter_data_ids(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces ids with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_particle_emitter_data_ids(void * arg0, void * arg1, size_t arg2);
 size_t flight_get_particle_emitter_data_particle_count(void * arg0);
 size_t flight_set_particle_emitter_data_particle_count(void * arg0, size_t arg1);
+/* Reports the positions_z length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_particle_emitter_data_positions_z(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces positions_z with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_particle_emitter_data_positions_z(void * arg0, void * arg1, size_t arg2);
+/* Reports the transforms length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_particle_emitter_data_transforms(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces transforms with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_particle_emitter_data_transforms(void * arg0, void * arg1, size_t arg2);
+/* Reports the velocities length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_particle_emitter_data_velocities(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces velocities with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_particle_emitter_data_velocities(void * arg0, void * arg1, size_t arg2);
 bool flight_get_particle_emitter_data_world_space(void * arg0);
 bool flight_set_particle_emitter_data_world_space(void * arg0, bool arg1);
 bool flight_has_particle_emitter3_d_blend_mode(void * arg0);
@@ -9715,6 +10433,18 @@ float flight_get_particle_emitter_config_alpha_end(void * arg0);
 float flight_get_particle_emitter_config_alpha_start(void * arg0);
 float flight_get_particle_emitter_config_burst_count(void * arg0);
 float flight_get_particle_emitter_config_burst_interval(void * arg0);
+float flight_get_particle_emitter_config_color_end_b(void * arg0);
+float flight_get_particle_emitter_config_color_end_g(void * arg0);
+float flight_get_particle_emitter_config_color_end_r(void * arg0);
+float flight_get_particle_emitter_config_color_end_variance_b(void * arg0);
+float flight_get_particle_emitter_config_color_end_variance_g(void * arg0);
+float flight_get_particle_emitter_config_color_end_variance_r(void * arg0);
+float flight_get_particle_emitter_config_color_start_b(void * arg0);
+float flight_get_particle_emitter_config_color_start_g(void * arg0);
+float flight_get_particle_emitter_config_color_start_r(void * arg0);
+float flight_get_particle_emitter_config_color_start_variance_b(void * arg0);
+float flight_get_particle_emitter_config_color_start_variance_g(void * arg0);
+float flight_get_particle_emitter_config_color_start_variance_r(void * arg0);
 float flight_get_particle_emitter_config_direction_x(void * arg0);
 float flight_get_particle_emitter_config_direction_y(void * arg0);
 float flight_get_particle_emitter_config_direction_z(void * arg0);
@@ -9807,29 +10537,17 @@ bool flight_has_particle_emitter_config_color_curve(void * arg0);
 bool flight_clear_particle_emitter_config_color_curve(void * arg0);
 bool flight_get_particle_emitter_config_color_curve(void * arg0, void * arg1, size_t arg2, void * arg3);
 bool flight_set_particle_emitter_config_color_curve(void * arg0, void * arg1, size_t arg2);
-float flight_get_particle_emitter_config_color_end_b(void * arg0);
 float flight_set_particle_emitter_config_color_end_b(void * arg0, float arg1);
-float flight_get_particle_emitter_config_color_end_g(void * arg0);
 float flight_set_particle_emitter_config_color_end_g(void * arg0, float arg1);
-float flight_get_particle_emitter_config_color_end_r(void * arg0);
 float flight_set_particle_emitter_config_color_end_r(void * arg0, float arg1);
-float flight_get_particle_emitter_config_color_end_variance_b(void * arg0);
 float flight_set_particle_emitter_config_color_end_variance_b(void * arg0, float arg1);
-float flight_get_particle_emitter_config_color_end_variance_g(void * arg0);
 float flight_set_particle_emitter_config_color_end_variance_g(void * arg0, float arg1);
-float flight_get_particle_emitter_config_color_end_variance_r(void * arg0);
 float flight_set_particle_emitter_config_color_end_variance_r(void * arg0, float arg1);
-float flight_get_particle_emitter_config_color_start_b(void * arg0);
 float flight_set_particle_emitter_config_color_start_b(void * arg0, float arg1);
-float flight_get_particle_emitter_config_color_start_g(void * arg0);
 float flight_set_particle_emitter_config_color_start_g(void * arg0, float arg1);
-float flight_get_particle_emitter_config_color_start_r(void * arg0);
 float flight_set_particle_emitter_config_color_start_r(void * arg0, float arg1);
-float flight_get_particle_emitter_config_color_start_variance_b(void * arg0);
 float flight_set_particle_emitter_config_color_start_variance_b(void * arg0, float arg1);
-float flight_get_particle_emitter_config_color_start_variance_g(void * arg0);
 float flight_set_particle_emitter_config_color_start_variance_g(void * arg0, float arg1);
-float flight_get_particle_emitter_config_color_start_variance_r(void * arg0);
 float flight_set_particle_emitter_config_color_start_variance_r(void * arg0, float arg1);
 float flight_set_particle_emitter_config_direction_x(void * arg0, float arg1);
 float flight_set_particle_emitter_config_direction_y(void * arg0, float arg1);
@@ -10057,26 +10775,66 @@ bool flight_get_particle_emitter_config_options_world_space(void * arg0, void * 
 bool flight_set_particle_emitter_config_options_world_space(void * arg0, bool arg1);
 float flight_get_particle_emitter_state_burst_timer(void * arg0);
 float flight_set_particle_emitter_state_burst_timer(void * arg0, float arg1);
+/* Reports the color_birth length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_particle_emitter_state_color_birth(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces color_birth with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_particle_emitter_state_color_birth(void * arg0, void * arg1, size_t arg2);
+/* Reports the color_death length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_particle_emitter_state_color_death(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces color_death with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_particle_emitter_state_color_death(void * arg0, void * arg1, size_t arg2);
 float flight_get_particle_emitter_state_emitter_age(void * arg0);
 float flight_set_particle_emitter_state_emitter_age(void * arg0, float arg1);
+/* Reports the lifetimes length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_particle_emitter_state_lifetimes(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces lifetimes with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_particle_emitter_state_lifetimes(void * arg0, void * arg1, size_t arg2);
 float flight_get_particle_emitter_state_prev_x(void * arg0);
 float flight_set_particle_emitter_state_prev_x(void * arg0, float arg1);
 float flight_get_particle_emitter_state_prev_y(void * arg0);
 float flight_set_particle_emitter_state_prev_y(void * arg0, float arg1);
 float flight_get_particle_emitter_state_prev_z(void * arg0);
 float flight_set_particle_emitter_state_prev_z(void * arg0, float arg1);
+/* Reports the rotation_speeds length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_particle_emitter_state_rotation_speeds(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces rotation_speeds with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_particle_emitter_state_rotation_speeds(void * arg0, void * arg1, size_t arg2);
+/* Reports the scales length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_particle_emitter_state_scales(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces scales with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_particle_emitter_state_scales(void * arg0, void * arg1, size_t arg2);
 float flight_get_particle_emitter_state_spawn_accumulator(void * arg0);
 float flight_set_particle_emitter_state_spawn_accumulator(void * arg0, float arg1);
+/* Reports the velocities length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_particle_emitter_state_velocities(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces velocities with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_particle_emitter_state_velocities(void * arg0, void * arg1, size_t arg2);
 float flight_get_particle_objects_state_burst_timer(void * arg0);
 float flight_set_particle_objects_state_burst_timer(void * arg0, float arg1);
 float flight_get_particle_objects_state_emitter_age(void * arg0);
 float flight_set_particle_objects_state_emitter_age(void * arg0, float arg1);
+/* Reports the lifetimes length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_particle_objects_state_lifetimes(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces lifetimes with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_particle_objects_state_lifetimes(void * arg0, void * arg1, size_t arg2);
 float flight_get_particle_objects_state_prev_x(void * arg0);
 float flight_set_particle_objects_state_prev_x(void * arg0, float arg1);
 float flight_get_particle_objects_state_prev_y(void * arg0);
 float flight_set_particle_objects_state_prev_y(void * arg0, float arg1);
+/* Reports the rotation_speeds length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_particle_objects_state_rotation_speeds(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces rotation_speeds with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_particle_objects_state_rotation_speeds(void * arg0, void * arg1, size_t arg2);
+/* Reports the scales length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_particle_objects_state_scales(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces scales with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_particle_objects_state_scales(void * arg0, void * arg1, size_t arg2);
 float flight_get_particle_objects_state_spawn_accumulator(void * arg0);
 float flight_set_particle_objects_state_spawn_accumulator(void * arg0, float arg1);
+/* Reports the velocities length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_particle_objects_state_velocities(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces velocities with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_particle_objects_state_velocities(void * arg0, void * arg1, size_t arg2);
 float flight_get_particle_object_alpha(void * arg0);
 float flight_set_particle_object_alpha(void * arg0, float arg1);
 bool flight_has_particle_object_blend_mode(void * arg0);
@@ -10099,15 +10857,21 @@ float flight_get_particle_object_x(void * arg0);
 float flight_set_particle_object_x(void * arg0, float arg1);
 float flight_get_particle_object_y(void * arg0);
 float flight_set_particle_object_y(void * arg0, float arg1);
+/* Returns an owned copy of the field text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_particle_config_issue_field(void * arg0);
-void flight_field_set_particle_config_issue_field(void * arg0, const char * arg1);
+char * flight_get_particle_config_issue_field(void * arg0);
+/* Copies the borrowed UTF-8 text into field and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_particle_config_issue_field(void * arg0, const char * arg1);
+/* Returns an owned copy of the message text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_particle_config_issue_message(void * arg0);
-void flight_field_set_particle_config_issue_message(void * arg0, const char * arg1);
+char * flight_get_particle_config_issue_message(void * arg0);
+/* Copies the borrowed UTF-8 text into message and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_particle_config_issue_message(void * arg0, const char * arg1);
+/* Returns an owned copy of the severity text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_particle_config_issue_severity(void * arg0);
-void flight_field_set_particle_config_issue_severity(void * arg0, const char * arg1);
+char * flight_get_particle_config_issue_severity(void * arg0);
+/* Copies the borrowed UTF-8 text into severity and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_particle_config_issue_severity(void * arg0, const char * arg1);
 float flight_get_particle_objects_update_options_emitter_x(void * arg0);
 float flight_set_particle_objects_update_options_emitter_x(void * arg0, float arg1);
 float flight_get_particle_objects_update_options_emitter_y(void * arg0);
@@ -10207,6 +10971,14 @@ float flight_get_libgdx_range_value_high_max(void * arg0);
 float flight_set_libgdx_range_value_high_max(void * arg0, float arg1);
 bool flight_get_libgdx_range_value_relative(void * arg0);
 bool flight_set_libgdx_range_value_relative(void * arg0, bool arg1);
+/* Reports the scaling length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_libgdx_range_value_scaling(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces scaling with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_libgdx_range_value_scaling(void * arg0, void * arg1, size_t arg2);
+/* Reports the timeline length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_libgdx_range_value_timeline(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces timeline with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_libgdx_range_value_timeline(void * arg0, void * arg1, size_t arg2);
 bool flight_get_libgdx_active_range_value_active(void * arg0);
 bool flight_set_libgdx_active_range_value_active(void * arg0, bool arg1);
 float flight_get_libgdx_active_range_value_low_min(void * arg0);
@@ -10219,22 +10991,38 @@ float flight_get_libgdx_active_range_value_high_max(void * arg0);
 float flight_set_libgdx_active_range_value_high_max(void * arg0, float arg1);
 bool flight_get_libgdx_active_range_value_relative(void * arg0);
 bool flight_set_libgdx_active_range_value_relative(void * arg0, bool arg1);
+/* Reports the scaling length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_libgdx_active_range_value_scaling(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces scaling with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_libgdx_active_range_value_scaling(void * arg0, void * arg1, size_t arg2);
+/* Reports the timeline length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_libgdx_active_range_value_timeline(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces timeline with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_libgdx_active_range_value_timeline(void * arg0, void * arg1, size_t arg2);
 bool flight_get_libgdx_spawn_shape_value_edges(void * arg0);
 bool flight_set_libgdx_spawn_shape_value_edges(void * arg0, bool arg1);
+/* Reports the timeline length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_libgdx_tint_timeline(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces timeline with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_libgdx_tint_timeline(void * arg0, void * arg1, size_t arg2);
 bool flight_get_libgdx_particle_document_additive(void * arg0);
 bool flight_set_libgdx_particle_document_additive(void * arg0, bool arg1);
 float flight_get_libgdx_particle_document_image_count(void * arg0);
 float flight_set_libgdx_particle_document_image_count(void * arg0, float arg1);
+/* Returns an owned copy of the image_path text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_libgdx_particle_document_image_path(void * arg0);
-void flight_field_set_libgdx_particle_document_image_path(void * arg0, const char * arg1);
+char * flight_get_libgdx_particle_document_image_path(void * arg0);
+/* Copies the borrowed UTF-8 text into image_path and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_libgdx_particle_document_image_path(void * arg0, const char * arg1);
 float flight_get_libgdx_particle_document_max_particle_count(void * arg0);
 float flight_set_libgdx_particle_document_max_particle_count(void * arg0, float arg1);
 float flight_get_libgdx_particle_document_min_particle_count(void * arg0);
 float flight_set_libgdx_particle_document_min_particle_count(void * arg0, float arg1);
+/* Returns an owned copy of the name text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_libgdx_particle_document_name(void * arg0);
-void flight_field_set_libgdx_particle_document_name(void * arg0, const char * arg1);
+char * flight_get_libgdx_particle_document_name(void * arg0);
+/* Copies the borrowed UTF-8 text into name and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_libgdx_particle_document_name(void * arg0, const char * arg1);
 bool flight_get_libgdx_particle_document_premultiplied_alpha(void * arg0);
 bool flight_set_libgdx_particle_document_premultiplied_alpha(void * arg0, bool arg1);
 bool flight_has_libgdx_parse_options_texture_size(void * arg0);
@@ -10333,9 +11121,11 @@ float flight_get_particle_designer_document_start_particle_size(void * arg0);
 float flight_set_particle_designer_document_start_particle_size(void * arg0, float arg1);
 float flight_get_particle_designer_document_start_particle_size_variance(void * arg0);
 float flight_set_particle_designer_document_start_particle_size_variance(void * arg0, float arg1);
+/* Returns an owned copy of the texture_file_name text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_particle_designer_document_texture_file_name(void * arg0);
-void flight_field_set_particle_designer_document_texture_file_name(void * arg0, const char * arg1);
+char * flight_get_particle_designer_document_texture_file_name(void * arg0);
+/* Copies the borrowed UTF-8 text into texture_file_name and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_particle_designer_document_texture_file_name(void * arg0, const char * arg1);
 bool flight_has_particle_designer_parse_options_texture_size(void * arg0);
 bool flight_clear_particle_designer_parse_options_texture_size(void * arg0);
 bool flight_get_particle_designer_parse_options_texture_size(void * arg0, void * arg1);
@@ -10352,9 +11142,11 @@ float flight_get_spine_alpha_keyframe_alpha(void * arg0);
 float flight_set_spine_alpha_keyframe_alpha(void * arg0, float arg1);
 float flight_get_spine_alpha_keyframe_time(void * arg0);
 float flight_set_spine_alpha_keyframe_time(void * arg0, float arg1);
+/* Returns an owned copy of the color text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_spine_tint_keyframe_color(void * arg0);
-void flight_field_set_spine_tint_keyframe_color(void * arg0, const char * arg1);
+char * flight_get_spine_tint_keyframe_color(void * arg0);
+/* Copies the borrowed UTF-8 text into color and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_spine_tint_keyframe_color(void * arg0, const char * arg1);
 float flight_get_spine_tint_keyframe_time(void * arg0);
 float flight_set_spine_tint_keyframe_time(void * arg0, float arg1);
 bool flight_get_spine_particle_document_continuous(void * arg0);
@@ -10363,9 +11155,11 @@ float flight_get_spine_particle_document_duration(void * arg0);
 float flight_set_spine_particle_document_duration(void * arg0, float arg1);
 float flight_get_spine_particle_document_max_particles(void * arg0);
 float flight_set_spine_particle_document_max_particles(void * arg0, float arg1);
+/* Returns an owned copy of the name text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_spine_particle_document_name(void * arg0);
-void flight_field_set_spine_particle_document_name(void * arg0, const char * arg1);
+char * flight_get_spine_particle_document_name(void * arg0);
+/* Copies the borrowed UTF-8 text into name and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_spine_particle_document_name(void * arg0, const char * arg1);
 bool flight_get_spine_particle_document_premultiplied(void * arg0);
 bool flight_set_spine_particle_document_premultiplied(void * arg0, bool arg1);
 float flight_get_starling_pex_color_red(void * arg0);
@@ -10440,9 +11234,11 @@ float flight_get_starling_pex_document_tangential_accel_variance(void * arg0);
 float flight_set_starling_pex_document_tangential_accel_variance(void * arg0, float arg1);
 float flight_get_starling_pex_document_tangential_acceleration(void * arg0);
 float flight_set_starling_pex_document_tangential_acceleration(void * arg0, float arg1);
+/* Returns an owned copy of the texture_file_name text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_starling_pex_document_texture_file_name(void * arg0);
-void flight_field_set_starling_pex_document_texture_file_name(void * arg0, const char * arg1);
+char * flight_get_starling_pex_document_texture_file_name(void * arg0);
+/* Copies the borrowed UTF-8 text into texture_file_name and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_starling_pex_document_texture_file_name(void * arg0, const char * arg1);
 bool flight_has_starling_pex_parse_options_texture_size(void * arg0);
 bool flight_clear_starling_pex_parse_options_texture_size(void * arg0);
 bool flight_get_starling_pex_parse_options_texture_size(void * arg0, void * arg1);
@@ -10459,15 +11255,18 @@ bool flight_has_parse_particle_config_options_texture_size(void * arg0);
 bool flight_clear_parse_particle_config_options_texture_size(void * arg0);
 bool flight_get_parse_particle_config_options_texture_size(void * arg0, void * arg1);
 bool flight_set_parse_particle_config_options_texture_size(void * arg0, float arg1);
+/* Copies the borrowed UTF-8 text into text and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_particle_serialize_result_text(void * arg0, const char * arg1);
+/* Returns an owned copy of the code text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_particle_serialize_result_text(void * arg0);
-void flight_field_set_particle_serialize_result_text(void * arg0, const char * arg1);
+char * flight_get_particle_format_warning_code(void * arg0);
+/* Copies the borrowed UTF-8 text into code and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_particle_format_warning_code(void * arg0, const char * arg1);
+/* Returns an owned copy of the message text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_particle_format_warning_code(void * arg0);
-void flight_field_set_particle_format_warning_code(void * arg0, const char * arg1);
-/* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_particle_format_warning_message(void * arg0);
-void flight_field_set_particle_format_warning_message(void * arg0, const char * arg1);
+char * flight_get_particle_format_warning_message(void * arg0);
+/* Copies the borrowed UTF-8 text into message and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_particle_format_warning_message(void * arg0, const char * arg1);
 float flight_get_unity_color_a(void * arg0);
 float flight_set_unity_color_a(void * arg0, float arg1);
 float flight_get_unity_color_b(void * arg0);
@@ -10542,9 +11341,11 @@ bool flight_get_unity_particle_document_looping(void * arg0);
 bool flight_set_unity_particle_document_looping(void * arg0, bool arg1);
 float flight_get_unity_particle_document_max_particles(void * arg0);
 float flight_set_unity_particle_document_max_particles(void * arg0, float arg1);
+/* Returns an owned copy of the name text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_unity_particle_document_name(void * arg0);
-void flight_field_set_unity_particle_document_name(void * arg0, const char * arg1);
+char * flight_get_unity_particle_document_name(void * arg0);
+/* Copies the borrowed UTF-8 text into name and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_unity_particle_document_name(void * arg0, const char * arg1);
 float flight_get_unity_particle_document_physics_gravity(void * arg0);
 float flight_set_unity_particle_document_physics_gravity(void * arg0, float arg1);
 bool flight_get_unity_particle_document_prewarm(void * arg0);
@@ -10641,12 +11442,23 @@ void flight_sample_path_morph(void * arg0, void * arg1, double arg2);
 /* Borrowed handles are compared by allocation before locking. Shared aliases take one read lock; any pair containing a mutable borrow returns this function's ordinary invalid-parameter sentinel when both handles refer to one allocation. Distinct allocations are locked in allocation order. */
 /* Caller owns the return value; call flight_free_path_morph_build_result when done. */
 void * flight_build_path_morph(void * arg0, void * arg1);
+uint8_t flight_path_morph_issue_contour_closedness_mismatch(void);
+uint8_t flight_path_morph_issue_contour_count_mismatch(void);
+uint8_t flight_path_morph_issue_contour_orientation_mismatch(void);
+uint8_t flight_path_morph_issue_none(void);
+uint8_t flight_path_morph_issue_winding_mismatch(void);
 /* Borrowed handles are compared by allocation before locking. Shared aliases take one read lock; any pair containing a mutable borrow returns this function's ordinary invalid-parameter sentinel when both handles refer to one allocation. Distinct allocations are locked in allocation order. */
 void flight_reverse_path(void * arg0, void * arg1);
 /* Caller owns the return value; call flight_free_path_ref when done. */
 void * flight_stroke_path(void * arg0, void * arg1, double arg2);
 /* Caller owns the return value; call flight_free_stroke_path_geometry when done. */
 void * flight_build_stroke_path_geometry(void * arg0, void * arg1, double arg2);
+uint8_t flight_stroke_path_tessellation_issue_invalid_path(void);
+uint8_t flight_stroke_path_tessellation_issue_invalid_style(void);
+uint8_t flight_stroke_path_tessellation_issue_none(void);
+uint8_t flight_stroke_path_tessellation_issue_reversing_join(void);
+uint8_t flight_stroke_path_tessellation_issue_self_intersecting_centerline(void);
+uint8_t flight_stroke_path_tessellation_issue_self_intersecting_outline(void);
 /* Caller owns the return value; call flight_free_path_mesh when done. */
 void * flight_tessellate_path(void * arg0, double arg1);
 void flight_tessellate_path_into(void * arg0, void * arg1, double arg2);
@@ -10659,6 +11471,22 @@ void * flight_tessellate_stroke_path(void * arg0, void * arg1, double arg2);
 void flight_transform_path(void * arg0, void * arg1, void * arg2);
 /* Borrowed handles are compared by allocation before locking. Shared aliases take one read lock; any pair containing a mutable borrow returns this function's ordinary invalid-parameter sentinel when both handles refer to one allocation. Distinct allocations are locked in allocation order. */
 void flight_translate_path(void * arg0, double arg1, double arg2, void * arg3);
+/* Reports the commands length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_path_commands(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces commands with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_path_commands(void * arg0, void * arg1, size_t arg2);
+/* Reports the data length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_path_data(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces data with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_path_data(void * arg0, void * arg1, size_t arg2);
+/* Reports the vertices length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_path_mesh_vertices(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces vertices with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_path_mesh_vertices(void * arg0, void * arg1, size_t arg2);
+/* Reports the indices length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_path_mesh_indices(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces indices with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_path_mesh_indices(void * arg0, void * arg1, size_t arg2);
 bool flight_has_stroke_style_width(void * arg0);
 bool flight_clear_stroke_style_width(void * arg0);
 bool flight_get_stroke_style_width(void * arg0, void * arg1);
@@ -10683,6 +11511,18 @@ bool flight_has_stroke_style_dash_offset(void * arg0);
 bool flight_clear_stroke_style_dash_offset(void * arg0);
 bool flight_get_stroke_style_dash_offset(void * arg0, void * arg1);
 bool flight_set_stroke_style_dash_offset(void * arg0, double arg1);
+/* Reports the commands length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_path_morph_commands(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces commands with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_path_morph_commands(void * arg0, void * arg1, size_t arg2);
+/* Reports the start_data length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_path_morph_start_data(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces start_data with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_path_morph_start_data(void * arg0, void * arg1, size_t arg2);
+/* Reports the end_data length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_path_morph_end_data(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces end_data with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_path_morph_end_data(void * arg0, void * arg1, size_t arg2);
 bool flight_get_path_morph_creation_explanation_supported(void * arg0);
 bool flight_set_path_morph_creation_explanation_supported(void * arg0, bool arg1);
 bool flight_has_path_morph_creation_explanation_contour(void * arg0);
@@ -10773,9 +11613,11 @@ bool flight_get_svg_path_data_format_options_precision(void * arg0, void * arg1)
 bool flight_set_svg_path_data_format_options_precision(void * arg0, double arg1);
 size_t flight_get_svg_path_data_explanation_position(void * arg0);
 size_t flight_set_svg_path_data_explanation_position(void * arg0, size_t arg1);
+/* Returns an owned copy of the reason text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_svg_path_data_explanation_reason(void * arg0);
-void flight_field_set_svg_path_data_explanation_reason(void * arg0, const char * arg1);
+char * flight_get_svg_path_data_explanation_reason(void * arg0);
+/* Copies the borrowed UTF-8 text into reason and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_svg_path_data_explanation_reason(void * arg0, const char * arg1);
 /* On successful completion, caller owns the callback value; call flight_free_permission_query_outcome when done. */
 void flight_get_permission_state(void * arg0, void * arg1, void * arg2, const char * arg3, void (*arg4)(void *, void *, char *), void * arg5);
 /* On successful completion, caller owns the callback value; call flight_get_permission_states_result_free when done. */
@@ -10861,22 +11703,40 @@ bool flight_remove_physics2d_joint(void * arg0, void * arg1);
 void flight_write_physics2d_soft_row_parameters(void * arg0, size_t arg1, double arg2, double arg3, double arg4, double arg5, double arg6);
 /* Caller owns the return value; call flight_free_string when done. */
 char * flight_physics2d_distance_joint_kind(void);
+/* Caller owns the return value; call flight_free_physics2_djoint_solver_ref when done. */
+void * flight_physics2d_distance_joint_solver(void);
 /* Caller owns the return value; call flight_free_string when done. */
 char * flight_physics2d_gear_joint_kind(void);
+/* Caller owns the return value; call flight_free_physics2_djoint_solver_ref when done. */
+void * flight_physics2d_gear_joint_solver(void);
 /* Caller owns the return value; call flight_free_string when done. */
 char * flight_physics2d_mouse_joint_kind(void);
+/* Caller owns the return value; call flight_free_physics2_djoint_solver_ref when done. */
+void * flight_physics2d_mouse_joint_solver(void);
 /* Caller owns the return value; call flight_free_string when done. */
 char * flight_physics2d_prismatic_joint_kind(void);
+/* Caller owns the return value; call flight_free_physics2_djoint_solver_ref when done. */
+void * flight_physics2d_prismatic_joint_solver(void);
 /* Caller owns the return value; call flight_free_string when done. */
 char * flight_physics2d_pulley_joint_kind(void);
+/* Caller owns the return value; call flight_free_physics2_djoint_solver_ref when done. */
+void * flight_physics2d_pulley_joint_solver(void);
 /* Caller owns the return value; call flight_free_string when done. */
 char * flight_physics2d_revolute_joint_kind(void);
+/* Caller owns the return value; call flight_free_physics2_djoint_solver_ref when done. */
+void * flight_physics2d_revolute_joint_solver(void);
 /* Caller owns the return value; call flight_free_string when done. */
 char * flight_physics2d_rope_joint_kind(void);
+/* Caller owns the return value; call flight_free_physics2_djoint_solver_ref when done. */
+void * flight_physics2d_rope_joint_solver(void);
 /* Caller owns the return value; call flight_free_string when done. */
 char * flight_physics2d_weld_joint_kind(void);
+/* Caller owns the return value; call flight_free_physics2_djoint_solver_ref when done. */
+void * flight_physics2d_weld_joint_solver(void);
 /* Caller owns the return value; call flight_free_string when done. */
 char * flight_physics2d_wheel_joint_kind(void);
+/* Caller owns the return value; call flight_free_physics2_djoint_solver_ref when done. */
+void * flight_physics2d_wheel_joint_solver(void);
 void flight_compute_physics2d_collider_mass_data(void * arg0, void * arg1);
 void flight_update_rigid_body2d_mass_data(void * arg0);
 double flight_mix_physics2d_friction(double arg0, double arg1);
@@ -10924,6 +11784,7 @@ bool flight_hydrate_physics2d_world(void * arg0);
 bool flight_invalidate_physics2d_collider(void * arg0, void * arg1, void * arg2);
 /* Borrowed handles are compared by allocation before locking. Shared aliases take one read lock; any pair containing a mutable borrow returns this function's ordinary invalid-parameter sentinel when both handles refer to one allocation. Distinct allocations are locked in allocation order. */
 bool flight_is_physics2d_pair_ordered(void * arg0, void * arg1);
+uint32_t flight_physics2d_world_version(void);
 bool flight_remove_physics2d_body(void * arg0, void * arg1);
 bool flight_remove_physics2d_collider(void * arg0, void * arg1, void * arg2);
 bool flight_set_physics2d_body_bullet(void * arg0, void * arg1, bool arg2);
@@ -11168,6 +12029,50 @@ int32_t flight_get_physics2_dworld_next_body_index(void * arg0);
 int32_t flight_set_physics2_dworld_next_body_index(void * arg0, int32_t arg1);
 double flight_get_physics2_dworld_previous_timestep(void * arg0);
 double flight_set_physics2_dworld_previous_timestep(void * arg0, double arg1);
+/* Reports the solve_island_body_counts length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_physics2_dworld_solve_island_body_counts(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces solve_island_body_counts with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_physics2_dworld_solve_island_body_counts(void * arg0, void * arg1, size_t arg2);
+/* Reports the solve_island_body_indices length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_physics2_dworld_solve_island_body_indices(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces solve_island_body_indices with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_physics2_dworld_solve_island_body_indices(void * arg0, void * arg1, size_t arg2);
+/* Reports the solve_island_body_starts length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_physics2_dworld_solve_island_body_starts(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces solve_island_body_starts with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_physics2_dworld_solve_island_body_starts(void * arg0, void * arg1, size_t arg2);
+/* Reports the solve_island_contact_counts length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_physics2_dworld_solve_island_contact_counts(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces solve_island_contact_counts with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_physics2_dworld_solve_island_contact_counts(void * arg0, void * arg1, size_t arg2);
+/* Reports the solve_island_contact_indices length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_physics2_dworld_solve_island_contact_indices(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces solve_island_contact_indices with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_physics2_dworld_solve_island_contact_indices(void * arg0, void * arg1, size_t arg2);
+/* Reports the solve_island_contact_starts length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_physics2_dworld_solve_island_contact_starts(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces solve_island_contact_starts with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_physics2_dworld_solve_island_contact_starts(void * arg0, void * arg1, size_t arg2);
+/* Reports the solve_island_cursors length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_physics2_dworld_solve_island_cursors(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces solve_island_cursors with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_physics2_dworld_solve_island_cursors(void * arg0, void * arg1, size_t arg2);
+/* Reports the solve_island_joint_counts length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_physics2_dworld_solve_island_joint_counts(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces solve_island_joint_counts with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_physics2_dworld_solve_island_joint_counts(void * arg0, void * arg1, size_t arg2);
+/* Reports the solve_island_joint_indices length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_physics2_dworld_solve_island_joint_indices(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces solve_island_joint_indices with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_physics2_dworld_solve_island_joint_indices(void * arg0, void * arg1, size_t arg2);
+/* Reports the solve_island_joint_starts length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_physics2_dworld_solve_island_joint_starts(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces solve_island_joint_starts with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_physics2_dworld_solve_island_joint_starts(void * arg0, void * arg1, size_t arg2);
+/* Reports the solve_island_roots length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_physics2_dworld_solve_island_roots(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces solve_island_roots with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_physics2_dworld_solve_island_roots(void * arg0, void * arg1, size_t arg2);
 uint32_t flight_get_physics2_dworld_version(void * arg0);
 uint32_t flight_set_physics2_dworld_version(void * arg0, uint32_t arg1);
 int32_t flight_get_physics2_djoint_fields_body_a(void * arg0);
@@ -11692,8 +12597,10 @@ bool flight_execute_physics2d_abi_commands(void * arg0, void * arg1, uint32_t ar
 uint32_t flight_get_physics2d_abi_world_status(void * arg0, uint32_t arg1);
 void flight_physics2d_abi_body_flag(uint32_t * arg0, uint32_t * arg1, uint32_t * arg2, uint32_t * arg3, uint32_t * arg4);
 void flight_physics2d_abi_body_type(uint32_t * arg0, uint32_t * arg1, uint32_t * arg2);
+void flight_physics2d_abi_body_value(size_t * arg0, size_t * arg1, size_t * arg2, size_t * arg3, size_t * arg4, size_t * arg5, size_t * arg6, size_t * arg7, size_t * arg8, size_t * arg9, size_t * arg10, size_t * arg11, size_t * arg12, size_t * arg13, size_t * arg14, size_t * arg15, size_t * arg16);
 size_t flight_physics2d_abi_body_value_stride(void);
 void flight_physics2d_abi_capability(uint32_t * arg0, uint32_t * arg1, uint32_t * arg2, uint32_t * arg3);
+void flight_physics2d_abi_command_byte_length(size_t * arg0, size_t * arg1, size_t * arg2, size_t * arg3, size_t * arg4, size_t * arg5, size_t * arg6, size_t * arg7, size_t * arg8, size_t * arg9);
 size_t flight_physics2d_abi_command_header_byte_length(void);
 void flight_physics2d_abi_command_header_offset(size_t * arg0, size_t * arg1, size_t * arg2, size_t * arg3);
 void flight_physics2d_abi_command_kind(uint32_t * arg0, uint32_t * arg1, uint32_t * arg2, uint32_t * arg3, uint32_t * arg4, uint32_t * arg5, uint32_t * arg6, uint32_t * arg7, uint32_t * arg8, uint32_t * arg9, uint32_t * arg10, uint32_t * arg11, uint32_t * arg12, uint32_t * arg13);
@@ -11701,6 +12608,7 @@ uint32_t flight_physics2d_abi_command_magic(void);
 size_t flight_physics2d_abi_command_record_header_byte_length(void);
 void flight_physics2d_abi_command_record_offset(size_t * arg0, size_t * arg1, size_t * arg2, size_t * arg3);
 void flight_physics2d_abi_contact_flag(uint32_t * arg0, uint32_t * arg1, uint32_t * arg2);
+void flight_physics2d_abi_contact_id(size_t * arg0, size_t * arg1, size_t * arg2, size_t * arg3);
 size_t flight_physics2d_abi_contact_id_stride(void);
 void flight_physics2d_abi_contact_point_value(size_t * arg0, size_t * arg1, size_t * arg2, size_t * arg3, size_t * arg4, size_t * arg5, size_t * arg6);
 size_t flight_physics2d_abi_contact_point_value_stride(void);
@@ -11710,9 +12618,11 @@ void flight_physics2d_abi_joint_common_value(size_t * arg0, size_t * arg1, size_
 void flight_physics2d_abi_joint_flag(uint32_t * arg0, uint32_t * arg1, uint32_t * arg2, uint32_t * arg3, uint32_t * arg4, uint32_t * arg5, uint32_t * arg6);
 void flight_physics2d_abi_joint_kind(uint32_t * arg0, uint32_t * arg1, uint32_t * arg2, uint32_t * arg3, uint32_t * arg4, uint32_t * arg5, uint32_t * arg6, uint32_t * arg7, uint32_t * arg8);
 size_t flight_physics2d_abi_joint_kind_value_count(void);
+void flight_physics2d_abi_joint_value(size_t * arg0, size_t * arg1, size_t * arg2);
 size_t flight_physics2d_abi_joint_value_stride(void);
 size_t flight_physics2d_abi_max_contact_points(void);
 size_t flight_physics2d_abi_query_value_stride(void);
+void flight_physics2d_abi_set_body_payload_offset(size_t * arg0, size_t * arg1, size_t * arg2);
 void flight_physics2d_abi_set_collider_payload_offset(size_t * arg0, size_t * arg1, size_t * arg2, size_t * arg3, size_t * arg4, size_t * arg5, size_t * arg6, size_t * arg7);
 void flight_physics2d_abi_set_joint_payload_offset(size_t * arg0, size_t * arg1, size_t * arg2, size_t * arg3, size_t * arg4, size_t * arg5);
 void flight_physics2d_abi_set_solver_config_payload_offset(size_t * arg0, size_t * arg1, size_t * arg2, size_t * arg3, size_t * arg4, size_t * arg5, size_t * arg6, size_t * arg7, size_t * arg8);
@@ -12424,18 +13334,22 @@ bool flight_get_physics3_dstep_explanation_velocity_iterations_valid(void * arg0
 bool flight_set_physics3_dstep_explanation_velocity_iterations_valid(void * arg0, bool arg1);
 bool flight_get_physics3_dstep_explanation_position_iterations_valid(void * arg0);
 bool flight_set_physics3_dstep_explanation_position_iterations_valid(void * arg0, bool arg1);
+/* Returns an owned copy of the kind text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_physics3_djoint_explanation_kind(void * arg0);
-void flight_field_set_physics3_djoint_explanation_kind(void * arg0, const char * arg1);
+char * flight_get_physics3_djoint_explanation_kind(void * arg0);
+/* Copies the borrowed UTF-8 text into kind and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_physics3_djoint_explanation_kind(void * arg0, const char * arg1);
 size_t flight_get_physics3_djoint_explanation_index(void * arg0);
 size_t flight_set_physics3_djoint_explanation_index(void * arg0, size_t arg1);
 bool flight_get_physics3_djoint_explanation_has_solver(void * arg0);
 bool flight_set_physics3_djoint_explanation_has_solver(void * arg0, bool arg1);
 bool flight_get_physics3_djoint_explanation_bodies_resolvable(void * arg0);
 bool flight_set_physics3_djoint_explanation_bodies_resolvable(void * arg0, bool arg1);
+/* Returns an owned copy of the kind text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_physics3_djoint_fields_kind(void * arg0);
-void flight_field_set_physics3_djoint_fields_kind(void * arg0, const char * arg1);
+char * flight_get_physics3_djoint_fields_kind(void * arg0);
+/* Copies the borrowed UTF-8 text into kind and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_physics3_djoint_fields_kind(void * arg0, const char * arg1);
 int32_t flight_get_physics3_djoint_fields_body_a(void * arg0);
 int32_t flight_set_physics3_djoint_fields_body_a(void * arg0, int32_t arg1);
 int32_t flight_get_physics3_djoint_fields_body_b(void * arg0);
@@ -12712,6 +13626,14 @@ double flight_get_physics3_dgeneric6_dof_joint_limit_frequency_hz(void * arg0);
 double flight_set_physics3_dgeneric6_dof_joint_limit_frequency_hz(void * arg0, double arg1);
 double flight_get_physics3_dgeneric6_dof_joint_limit_damping_ratio(void * arg0);
 double flight_set_physics3_dgeneric6_dof_joint_limit_damping_ratio(void * arg0, double arg1);
+/* Reports the lower_limit_impulses length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_physics3_dgeneric6_dof_joint_lower_limit_impulses(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces lower_limit_impulses with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_physics3_dgeneric6_dof_joint_lower_limit_impulses(void * arg0, void * arg1, size_t arg2);
+/* Reports the upper_limit_impulses length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_physics3_dgeneric6_dof_joint_upper_limit_impulses(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces upper_limit_impulses with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_physics3_dgeneric6_dof_joint_upper_limit_impulses(void * arg0, void * arg1, size_t arg2);
 bool flight_has_physics3_ddistance_joint_options_length(void * arg0);
 bool flight_clear_physics3_ddistance_joint_options_length(void * arg0);
 bool flight_get_physics3_ddistance_joint_options_length(void * arg0, void * arg1);
@@ -12910,6 +13832,50 @@ bool flight_get_physics3_dgeneric6_dof_joint_options_limit_damping_ratio(void * 
 bool flight_set_physics3_dgeneric6_dof_joint_options_limit_damping_ratio(void * arg0, double arg1);
 size_t flight_get_physics3_dworld_version(void * arg0);
 size_t flight_set_physics3_dworld_version(void * arg0, size_t arg1);
+/* Reports the solve_island_roots length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_physics3_dworld_solve_island_roots(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces solve_island_roots with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_physics3_dworld_solve_island_roots(void * arg0, void * arg1, size_t arg2);
+/* Reports the solve_island_body_starts length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_physics3_dworld_solve_island_body_starts(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces solve_island_body_starts with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_physics3_dworld_solve_island_body_starts(void * arg0, void * arg1, size_t arg2);
+/* Reports the solve_island_body_counts length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_physics3_dworld_solve_island_body_counts(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces solve_island_body_counts with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_physics3_dworld_solve_island_body_counts(void * arg0, void * arg1, size_t arg2);
+/* Reports the solve_island_contact_starts length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_physics3_dworld_solve_island_contact_starts(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces solve_island_contact_starts with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_physics3_dworld_solve_island_contact_starts(void * arg0, void * arg1, size_t arg2);
+/* Reports the solve_island_contact_counts length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_physics3_dworld_solve_island_contact_counts(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces solve_island_contact_counts with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_physics3_dworld_solve_island_contact_counts(void * arg0, void * arg1, size_t arg2);
+/* Reports the solve_island_joint_starts length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_physics3_dworld_solve_island_joint_starts(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces solve_island_joint_starts with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_physics3_dworld_solve_island_joint_starts(void * arg0, void * arg1, size_t arg2);
+/* Reports the solve_island_joint_counts length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_physics3_dworld_solve_island_joint_counts(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces solve_island_joint_counts with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_physics3_dworld_solve_island_joint_counts(void * arg0, void * arg1, size_t arg2);
+/* Reports the solve_island_body_indices length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_physics3_dworld_solve_island_body_indices(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces solve_island_body_indices with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_physics3_dworld_solve_island_body_indices(void * arg0, void * arg1, size_t arg2);
+/* Reports the solve_island_contact_indices length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_physics3_dworld_solve_island_contact_indices(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces solve_island_contact_indices with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_physics3_dworld_solve_island_contact_indices(void * arg0, void * arg1, size_t arg2);
+/* Reports the solve_island_joint_indices length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_physics3_dworld_solve_island_joint_indices(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces solve_island_joint_indices with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_physics3_dworld_solve_island_joint_indices(void * arg0, void * arg1, size_t arg2);
+/* Reports the solve_island_cursors length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_physics3_dworld_solve_island_cursors(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces solve_island_cursors with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_physics3_dworld_solve_island_cursors(void * arg0, void * arg1, size_t arg2);
 double flight_get_physics3_dworld_gravity_x(void * arg0);
 double flight_set_physics3_dworld_gravity_x(void * arg0, double arg1);
 double flight_get_physics3_dworld_gravity_y(void * arg0);
@@ -13063,27 +14029,37 @@ bool flight_write_physics3d_abi_set_solver_config_command(void * arg0, void * ar
 bool flight_write_physics3d_abi_wake_body_command(void * arg0, uint32_t arg1);
 int64_t flight_physics3d_abi_body_flag(const char * arg0);
 int64_t flight_physics3d_abi_body_type(const char * arg0);
+int64_t flight_physics3d_abi_body_value(const char * arg0);
 size_t flight_physics3d_abi_body_value_stride(void);
 int64_t flight_physics3d_abi_capability(const char * arg0);
+int64_t flight_physics3d_abi_command_byte_length(const char * arg0);
 size_t flight_physics3d_abi_command_header_byte_length(void);
 int64_t flight_physics3d_abi_command_header_offset(const char * arg0);
+int64_t flight_physics3d_abi_command_kind(const char * arg0);
 uint32_t flight_physics3d_abi_command_magic(void);
 size_t flight_physics3d_abi_command_record_header_byte_length(void);
 int64_t flight_physics3d_abi_command_record_offset(const char * arg0);
 int64_t flight_physics3d_abi_contact_flag(const char * arg0);
 int64_t flight_physics3d_abi_contact_id(const char * arg0);
 size_t flight_physics3d_abi_contact_id_stride(void);
+int64_t flight_physics3d_abi_contact_point_value(const char * arg0);
 size_t flight_physics3d_abi_contact_point_value_stride(void);
 int64_t flight_physics3d_abi_contact_value(const char * arg0);
 size_t flight_physics3d_abi_contact_value_stride(void);
 int64_t flight_physics3d_abi_joint_flag(const char * arg0);
+int64_t flight_physics3d_abi_joint_kind(const char * arg0);
 int64_t flight_physics3d_abi_joint_value(const char * arg0);
 size_t flight_physics3d_abi_joint_value_stride(void);
 size_t flight_physics3d_abi_max_contact_points(void);
+int64_t flight_physics3d_abi_query_value(const char * arg0);
 size_t flight_physics3d_abi_query_value_stride(void);
 int64_t flight_physics3d_abi_set_body_payload_offset(const char * arg0);
+int64_t flight_physics3d_abi_set_collider_payload_offset(const char * arg0);
+int64_t flight_physics3d_abi_set_joint_payload_offset(const char * arg0);
+int64_t flight_physics3d_abi_set_solver_config_payload_offset(const char * arg0);
 size_t flight_physics3d_abi_shape_header_byte_length(void);
 int64_t flight_physics3d_abi_shape_header_offset(const char * arg0);
+int64_t flight_physics3d_abi_shape_kind(const char * arg0);
 uint32_t flight_physics3d_abi_version(void);
 bool flight_query_physics3d_abi_point(void * arg0, void * arg1, uint32_t arg2, double arg3, double arg4, double arg5, void * arg6);
 bool flight_query_physics3d_abi_ray(void * arg0, void * arg1, uint32_t arg2, double arg3, double arg4, double arg5, double arg6, double arg7, double arg8, double arg9, void * arg10);
@@ -13183,33 +14159,49 @@ bool flight_is_platform_native(void * arg0);
 bool flight_is_platform_touch(void * arg0);
 bool flight_is_platform_version_at_least(void * arg0, const char * arg1);
 bool flight_is_platform_web(void * arg0);
+/* Returns an owned copy of the version text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_platform_info_version(void * arg0);
-void flight_field_set_platform_info_version(void * arg0, const char * arg1);
+char * flight_get_platform_info_version(void * arg0);
+/* Copies the borrowed UTF-8 text into version and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_platform_info_version(void * arg0, const char * arg1);
+/* Returns an owned copy of the arch text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_platform_info_arch(void * arg0);
-void flight_field_set_platform_info_arch(void * arg0, const char * arg1);
+char * flight_get_platform_info_arch(void * arg0);
+/* Copies the borrowed UTF-8 text into arch and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_platform_info_arch(void * arg0, const char * arg1);
+/* Returns an owned copy of the locale text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_platform_info_locale(void * arg0);
-void flight_field_set_platform_info_locale(void * arg0, const char * arg1);
+char * flight_get_platform_info_locale(void * arg0);
+/* Copies the borrowed UTF-8 text into locale and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_platform_info_locale(void * arg0, const char * arg1);
 bool flight_get_platform_info_is_touch(void * arg0);
 bool flight_set_platform_info_is_touch(void * arg0, bool arg1);
+/* Returns an owned copy of the engine_version text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_platform_info_engine_version(void * arg0);
-void flight_field_set_platform_info_engine_version(void * arg0, const char * arg1);
+char * flight_get_platform_info_engine_version(void * arg0);
+/* Copies the borrowed UTF-8 text into engine_version and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_platform_info_engine_version(void * arg0, const char * arg1);
 int32_t flight_get_platform_info_pointer_width(void * arg0);
 int32_t flight_set_platform_info_pointer_width(void * arg0, int32_t arg1);
+/* Returns an owned copy of the os_build text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_platform_info_os_build(void * arg0);
-void flight_field_set_platform_info_os_build(void * arg0, const char * arg1);
+char * flight_get_platform_info_os_build(void * arg0);
+/* Copies the borrowed UTF-8 text into os_build and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_platform_info_os_build(void * arg0, const char * arg1);
+/* Returns an owned copy of the distro text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_platform_info_distro(void * arg0);
-void flight_field_set_platform_info_distro(void * arg0, const char * arg1);
+char * flight_get_platform_info_distro(void * arg0);
+/* Copies the borrowed UTF-8 text into distro and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_platform_info_distro(void * arg0, const char * arg1);
+/* Returns an owned copy of the distro_version text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_platform_info_distro_version(void * arg0);
-void flight_field_set_platform_info_distro_version(void * arg0, const char * arg1);
+char * flight_get_platform_info_distro_version(void * arg0);
+/* Copies the borrowed UTF-8 text into distro_version and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_platform_info_distro_version(void * arg0, const char * arg1);
 /* Caller owns the return value; call flight_free_power when done. */
 void * flight_create_power(void);
+/* Caller owns the return value; call flight_free_power_context when done. */
+void * flight_create_power_context(void);
 /* Caller owns the return value; call flight_free_power_keep_awake_acquire_future when done. */
 void * flight_acquire_power_keep_awake(void * arg0, int32_t arg1);
 void flight_attach_power(void * arg0, void * arg1, void * arg2, void * arg3, void * arg4, void * arg5, void * arg6, float arg7);
@@ -13344,9 +14336,11 @@ uint32_t flight_get_storage_migration_checkpoint_failed_version(void * arg0);
 uint32_t flight_set_storage_migration_checkpoint_failed_version(void * arg0, uint32_t arg1);
 uint32_t flight_get_storage_migration_ok_version(void * arg0);
 uint32_t flight_set_storage_migration_ok_version(void * arg0, uint32_t arg1);
+/* Returns an owned copy of the prefix text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_storage_namespace_prefix(void * arg0);
-void flight_field_set_storage_namespace_prefix(void * arg0, const char * arg1);
+char * flight_get_storage_namespace_prefix(void * arg0);
+/* Copies the borrowed UTF-8 text into prefix and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_storage_namespace_prefix(void * arg0, const char * arg1);
 bool flight_has_storage_query_err_failed_key(void * arg0);
 bool flight_clear_storage_query_err_failed_key(void * arg0);
 /* Caller owns the return value; call flight_free_string when done. */
@@ -13390,15 +14384,21 @@ bool flight_clear_protocol_url_parts_path(void * arg0);
 /* Caller owns the return value; call flight_free_string when done. */
 char * flight_get_protocol_url_parts_path(void * arg0);
 bool flight_set_protocol_url_parts_path(void * arg0, const char * arg1);
+/* Returns an owned copy of the scheme text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_parsed_protocol_url_scheme(void * arg0);
-void flight_field_set_parsed_protocol_url_scheme(void * arg0, const char * arg1);
+char * flight_get_parsed_protocol_url_scheme(void * arg0);
+/* Copies the borrowed UTF-8 text into scheme and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_parsed_protocol_url_scheme(void * arg0, const char * arg1);
+/* Returns an owned copy of the host text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_parsed_protocol_url_host(void * arg0);
-void flight_field_set_parsed_protocol_url_host(void * arg0, const char * arg1);
+char * flight_get_parsed_protocol_url_host(void * arg0);
+/* Copies the borrowed UTF-8 text into host and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_parsed_protocol_url_host(void * arg0, const char * arg1);
+/* Returns an owned copy of the path text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_parsed_protocol_url_path(void * arg0);
-void flight_field_set_parsed_protocol_url_path(void * arg0, const char * arg1);
+char * flight_get_parsed_protocol_url_path(void * arg0);
+/* Copies the borrowed UTF-8 text into path and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_parsed_protocol_url_path(void * arg0, const char * arg1);
 /* Caller owns the return value; call flight_free_node when done. */
 FlightNode * flight_create_quad_batch(void);
 size_t flight_append_quad_batch_instance(FlightNode * arg0, uint16_t arg1, double arg2, double arg3);
@@ -13431,8 +14431,16 @@ void flight_set_quad_batch_instance_range(FlightNode * arg0, int32_t arg1, int32
 void flight_set_quad_batch_instance_tint(FlightNode * arg0, int32_t arg1, uint32_t arg2);
 void flight_set_quad_batch_local_bounds_rectangle(const FlightNode * arg0, void * arg1);
 void flight_set_quad_batch_transform_type(FlightNode * arg0, uint32_t arg1);
+/* Reports the ids length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_quad_batch_data_ids(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces ids with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_quad_batch_data_ids(void * arg0, void * arg1, size_t arg2);
 size_t flight_get_quad_batch_data_instance_count(void * arg0);
 size_t flight_set_quad_batch_data_instance_count(void * arg0, size_t arg1);
+/* Reports the transforms length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_quad_batch_data_transforms(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces transforms with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_quad_batch_data_transforms(void * arg0, void * arg1, size_t arg2);
 bool flight_has_quad_batch_runtime_instance_velocities(void * arg0);
 bool flight_clear_quad_batch_runtime_instance_velocities(void * arg0);
 bool flight_get_quad_batch_runtime_instance_velocities(void * arg0, void * arg1, size_t arg2, void * arg3);
@@ -13443,17 +14451,23 @@ size_t flight_get_reg_exp_match_range_start(void * arg0);
 size_t flight_set_reg_exp_match_range_start(void * arg0, size_t arg1);
 size_t flight_get_reg_exp_exec_result_index(void * arg0);
 size_t flight_set_reg_exp_exec_result_index(void * arg0, size_t arg1);
+/* Returns an owned copy of the input text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_reg_exp_exec_result_input(void * arg0);
-void flight_field_set_reg_exp_exec_result_input(void * arg0, const char * arg1);
+char * flight_get_reg_exp_exec_result_input(void * arg0);
+/* Copies the borrowed UTF-8 text into input and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_reg_exp_exec_result_input(void * arg0, const char * arg1);
+/* Returns an owned copy of the flags text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_reg_exp_flags(void * arg0);
-void flight_field_set_reg_exp_flags(void * arg0, const char * arg1);
+char * flight_get_reg_exp_flags(void * arg0);
+/* Copies the borrowed UTF-8 text into flags and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_reg_exp_flags(void * arg0, const char * arg1);
 size_t flight_get_reg_exp_last_index(void * arg0);
 size_t flight_set_reg_exp_last_index(void * arg0, size_t arg1);
+/* Returns an owned copy of the source text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_reg_exp_source(void * arg0);
-void flight_field_set_reg_exp_source(void * arg0, const char * arg1);
+char * flight_get_reg_exp_source(void * arg0);
+/* Copies the borrowed UTF-8 text into source and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_reg_exp_source(void * arg0, const char * arg1);
 /* Caller owns the return value; call flight_free_canvas_surface_ref when done. */
 void * flight_create_canvas_host_surface(void * arg0, void * arg1, double arg2, double arg3);
 void flight_destroy_canvas_host_surface(void * arg0, void * arg1);
@@ -13502,12 +14516,16 @@ double flight_get_effect_padding_right(void * arg0);
 double flight_set_effect_padding_right(void * arg0, double arg1);
 double flight_get_effect_padding_top(void * arg0);
 double flight_set_effect_padding_top(void * arg0, double arg1);
+/* Returns an owned copy of the module text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_catalog_registration_module(void * arg0);
-void flight_field_set_catalog_registration_module(void * arg0, const char * arg1);
+char * flight_get_catalog_registration_module(void * arg0);
+/* Copies the borrowed UTF-8 text into module and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_catalog_registration_module(void * arg0, const char * arg1);
+/* Returns an owned copy of the registrar text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_catalog_registration_registrar(void * arg0);
-void flight_field_set_catalog_registration_registrar(void * arg0, const char * arg1);
+char * flight_get_catalog_registration_registrar(void * arg0);
+/* Copies the borrowed UTF-8 text into registrar and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_catalog_registration_registrar(void * arg0, const char * arg1);
 bool flight_has_scene_coverage_entry_module(void * arg0);
 bool flight_clear_scene_coverage_entry_module(void * arg0);
 /* Caller owns the return value; call flight_free_string when done. */
@@ -13712,6 +14730,8 @@ void * flight_resolve_wgpu_quad_material_renderer__shaded_material(void * arg0, 
 /* Returns without touching state, with its failure value where it returns one, when state is NULL, another call on any thread holds state, or an open render pass handle borrows state. */
 /* Caller owns the return value; call flight_free_wgpu_quad_material_renderer when done. */
 void * flight_resolve_wgpu_quad_material_renderer__standard_material(void * arg0, void * arg1);
+/* On successful completion, caller owns the callback value; call flight_free_wgpu_host_acquisition when done. */
+void flight_create_wgpu_acquisition(void * arg0, void * arg1, void * arg2, void (*arg3)(void *, void *, char *), void * arg4);
 /* Caller owns the return value; call flight_free_wgpu_device_state when done. */
 void * flight_create_wgpu_device_state(void * arg0);
 /* Returns without touching state, with its failure value where it returns one, when state is NULL, another call on any thread holds state, or an open render pass handle borrows state. */
@@ -13766,25 +14786,49 @@ void flight_register_wgpu_texture_resolver(void * arg0, void * arg1 /* ownership
 /* Returns without touching state, with its failure value where it returns one, when state is NULL, another call on any thread holds state, or an open render pass handle borrows state. */
 /* Caller owns the return value; call flight_free_wgpu_texture_entry_ref when done. */
 void * flight_resolve_wgpu_texture__texture(void * arg0, void * arg1, int32_t arg2, int32_t arg3);
+/* Returns an owned copy of the message text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_wgpu_device_lost_info_message(void * arg0);
-void flight_field_set_wgpu_device_lost_info_message(void * arg0, const char * arg1);
+char * flight_get_wgpu_device_lost_info_message(void * arg0);
+/* Copies the borrowed UTF-8 text into message and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_wgpu_device_lost_info_message(void * arg0, const char * arg1);
 uint32_t flight_get_wgpu_device_runtime_references(void * arg0);
 uint32_t flight_set_wgpu_device_runtime_references(void * arg0, uint32_t arg1);
+/* Reports the vertices length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_wgpu_shape_mesh_vertices(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces vertices with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_wgpu_shape_mesh_vertices(void * arg0, void * arg1, size_t arg2);
+/* Reports the indices length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_wgpu_shape_mesh_indices(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces indices with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_wgpu_shape_mesh_indices(void * arg0, void * arg1, size_t arg2);
 uint32_t flight_get_wgpu_shape_mesh_color(void * arg0);
 uint32_t flight_set_wgpu_shape_mesh_color(void * arg0, uint32_t arg1);
 float flight_get_wgpu_shape_mesh_alpha(void * arg0);
 float flight_set_wgpu_shape_mesh_alpha(void * arg0, float arg1);
+/* Reports the values length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_wgpu_color_scale_bias_values_values(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces values with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_wgpu_color_scale_bias_values_values(void * arg0, void * arg1, size_t arg2);
 uint32_t flight_get_wgpu_color_adjustment_flush_floats(void * arg0);
 uint32_t flight_set_wgpu_color_adjustment_flush_floats(void * arg0, uint32_t arg1);
+/* Reports the data length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_wgpu_color_adjustment_flush_f32_data(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces data with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_wgpu_color_adjustment_flush_f32_data(void * arg0, void * arg1, size_t arg2);
+/* Reports the data length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_wgpu_color_adjustment_flush_u32_data(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces data with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_wgpu_color_adjustment_flush_u32_data(void * arg0, void * arg1, size_t arg2);
 bool flight_has_wgpu_modifier_contribution_declarations(void * arg0);
 bool flight_clear_wgpu_modifier_contribution_declarations(void * arg0);
 /* Caller owns the return value; call flight_free_string when done. */
 char * flight_get_wgpu_modifier_contribution_declarations(void * arg0);
 bool flight_set_wgpu_modifier_contribution_declarations(void * arg0, const char * arg1);
+/* Returns an owned copy of the source text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_wgpu_modifier_contribution_source(void * arg0);
-void flight_field_set_wgpu_modifier_contribution_source(void * arg0, const char * arg1);
+char * flight_get_wgpu_modifier_contribution_source(void * arg0);
+/* Copies the borrowed UTF-8 text into source and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_wgpu_modifier_contribution_source(void * arg0, const char * arg1);
 uint32_t flight_get_wgpu_mesh_upload_index_count(void * arg0);
 uint32_t flight_set_wgpu_mesh_upload_index_count(void * arg0, uint32_t arg1);
 bool flight_has_wgpu_mesh_upload_skin_bind_uploaded(void * arg0);
@@ -13821,6 +14865,14 @@ float flight_get_wgpu_scissor_rect_x(void * arg0);
 float flight_set_wgpu_scissor_rect_x(void * arg0, float arg1);
 float flight_get_wgpu_scissor_rect_y(void * arg0);
 float flight_set_wgpu_scissor_rect_y(void * arg0, float arg1);
+/* Reports the vertex_capacities length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_wgpu_shape_mesh_buffers_vertex_capacities(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces vertex_capacities with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_wgpu_shape_mesh_buffers_vertex_capacities(void * arg0, void * arg1, size_t arg2);
+/* Reports the index_capacities length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_wgpu_shape_mesh_buffers_index_capacities(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces index_capacities with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_wgpu_shape_mesh_buffers_index_capacities(void * arg0, void * arg1, size_t arg2);
 uint64_t flight_get_wgpu_quad_batch_writer_buffer_slot_instance_capacity(void * arg0);
 uint64_t flight_set_wgpu_quad_batch_writer_buffer_slot_instance_capacity(void * arg0, uint64_t arg1);
 uint64_t flight_get_wgpu_quad_batch_writer_buffer_slot_material_capacity(void * arg0);
@@ -13883,6 +14935,8 @@ uint32_t flight_get_wgpu_saved_pass_state_current_mask_depth(void * arg0);
 uint32_t flight_set_wgpu_saved_pass_state_current_mask_depth(void * arg0, uint32_t arg1);
 bool flight_get_wgpu_saved_pass_state_mask_write_mode(void * arg0);
 bool flight_set_wgpu_saved_pass_state_mask_write_mode(void * arg0, bool arg1);
+bool flight_has_wgpu_saved_pass_state_render_target(void * arg0);
+int64_t flight_get_wgpu_saved_pass_state_render_target_kind(void * arg0);
 bool flight_get_wgpu_render_pass_record_has_encoder(void * arg0);
 bool flight_set_wgpu_render_pass_record_has_encoder(void * arg0, bool arg1);
 bool flight_get_wgpu_render_pass_record_owns_frame(void * arg0);
@@ -13907,6 +14961,10 @@ bool flight_get_wgpu_render_state_options_round_pixels(void * arg0, void * arg1)
 bool flight_set_wgpu_render_state_options_round_pixels(void * arg0, bool arg1);
 uint32_t flight_get_wgpu_render_state_runtime_modifier_snippet_revision(void * arg0);
 uint32_t flight_set_wgpu_render_state_runtime_modifier_snippet_revision(void * arg0, uint32_t arg1);
+/* Reports the uniform_data length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_wgpu_render_state_runtime_uniform_data(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces uniform_data with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_wgpu_render_state_runtime_uniform_data(void * arg0, void * arg1, size_t arg2);
 uint32_t flight_get_wgpu_render_state_runtime_uniform_offset(void * arg0);
 uint32_t flight_set_wgpu_render_state_runtime_uniform_offset(void * arg0, uint32_t arg1);
 uint32_t flight_get_wgpu_render_state_runtime_uniform_stride(void * arg0);
@@ -13921,6 +14979,14 @@ uint32_t flight_get_wgpu_render_state_runtime_quad_batch_writer_material_floats(
 uint32_t flight_set_wgpu_render_state_runtime_quad_batch_writer_material_floats(void * arg0, uint32_t arg1);
 uint32_t flight_get_wgpu_render_state_runtime_quad_batch_writer_count(void * arg0);
 uint32_t flight_set_wgpu_render_state_runtime_quad_batch_writer_count(void * arg0, uint32_t arg1);
+/* Reports the quad_batch_writer_instance_data length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_wgpu_render_state_runtime_quad_batch_writer_instance_data(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces quad_batch_writer_instance_data with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_wgpu_render_state_runtime_quad_batch_writer_instance_data(void * arg0, void * arg1, size_t arg2);
+/* Reports the quad_batch_writer_material_data length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_wgpu_render_state_runtime_quad_batch_writer_material_data(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces quad_batch_writer_material_data with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_wgpu_render_state_runtime_quad_batch_writer_material_data(void * arg0, void * arg1, size_t arg2);
 bool flight_has_wgpu_render_state_runtime_quad_batch_writer_smoothing(void * arg0);
 bool flight_clear_wgpu_render_state_runtime_quad_batch_writer_smoothing(void * arg0);
 bool flight_get_wgpu_render_state_runtime_quad_batch_writer_smoothing(void * arg0, void * arg1);
@@ -13929,6 +14995,8 @@ bool flight_has_wgpu_render_state_runtime_quad_batch_writer_color_scale_bias_mod
 bool flight_clear_wgpu_render_state_runtime_quad_batch_writer_color_scale_bias_mode(void * arg0);
 bool flight_get_wgpu_render_state_runtime_quad_batch_writer_color_scale_bias_mode(void * arg0, void * arg1);
 bool flight_set_wgpu_render_state_runtime_quad_batch_writer_color_scale_bias_mode(void * arg0, uint32_t arg1);
+bool flight_has_wgpu_render_state_runtime_quad_batch_writer_uniform_color_scale_bias(void * arg0);
+int64_t flight_get_wgpu_render_state_runtime_quad_batch_writer_uniform_color_scale_bias_kind(void * arg0);
 bool flight_has_wgpu_render_state_runtime_quad_batch_writer_color_scale_bias_data(void * arg0);
 bool flight_clear_wgpu_render_state_runtime_quad_batch_writer_color_scale_bias_data(void * arg0);
 bool flight_get_wgpu_render_state_runtime_quad_batch_writer_color_scale_bias_data(void * arg0, void * arg1, size_t arg2, void * arg3);
@@ -13951,6 +15019,8 @@ uint32_t flight_get_wgpu_render_state_runtime_current_mask_depth(void * arg0);
 uint32_t flight_set_wgpu_render_state_runtime_current_mask_depth(void * arg0, uint32_t arg1);
 bool flight_get_wgpu_render_state_runtime_mask_write_mode(void * arg0);
 bool flight_set_wgpu_render_state_runtime_mask_write_mode(void * arg0, bool arg1);
+bool flight_has_wgpu_render_state_runtime_current_render_target(void * arg0);
+int64_t flight_get_wgpu_render_state_runtime_current_render_target_kind(void * arg0);
 bool flight_get_wgpu_render_state_runtime_destroyed(void * arg0);
 bool flight_set_wgpu_render_state_runtime_destroyed(void * arg0, bool arg1);
 uint32_t flight_get_wgpu_canvas_configuration_height(void * arg0);
@@ -13981,6 +15051,10 @@ uint32_t flight_get_wgpu_draw_record_vertex_count(void * arg0);
 uint32_t flight_set_wgpu_draw_record_vertex_count(void * arg0, uint32_t arg1);
 uint32_t flight_get_wgpu_set_bind_group_record_index(void * arg0);
 uint32_t flight_set_wgpu_set_bind_group_record_index(void * arg0, uint32_t arg1);
+/* Reports the offsets length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_wgpu_set_bind_group_record_offsets(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces offsets with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_wgpu_set_bind_group_record_offsets(void * arg0, void * arg1, size_t arg2);
 uint16_t flight_get_wgpu_sampler_record_anisotropy_clamp(void * arg0);
 uint16_t flight_set_wgpu_sampler_record_anisotropy_clamp(void * arg0, uint16_t arg1);
 uint32_t flight_get_wgpu_scissor_rect_record_height(void * arg0);
@@ -13991,12 +15065,20 @@ uint32_t flight_get_wgpu_scissor_rect_record_x(void * arg0);
 uint32_t flight_set_wgpu_scissor_rect_record_x(void * arg0, uint32_t arg1);
 uint32_t flight_get_wgpu_scissor_rect_record_y(void * arg0);
 uint32_t flight_set_wgpu_scissor_rect_record_y(void * arg0, uint32_t arg1);
+/* Reports the data length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_wgpu_buffer_write_record_data(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces data with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_wgpu_buffer_write_record_data(void * arg0, void * arg1, size_t arg2);
 uint64_t flight_get_wgpu_buffer_write_record_offset(void * arg0);
 uint64_t flight_set_wgpu_buffer_write_record_offset(void * arg0, uint64_t arg1);
 bool flight_has_wgpu_texture_write_record_bytes_per_row(void * arg0);
 bool flight_clear_wgpu_texture_write_record_bytes_per_row(void * arg0);
 bool flight_get_wgpu_texture_write_record_bytes_per_row(void * arg0, void * arg1);
 bool flight_set_wgpu_texture_write_record_bytes_per_row(void * arg0, uint32_t arg1);
+/* Reports the data length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_wgpu_texture_write_record_data(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces data with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_wgpu_texture_write_record_data(void * arg0, void * arg1, size_t arg2);
 uint32_t flight_get_wgpu_texture_write_record_mip_level(void * arg0);
 uint32_t flight_set_wgpu_texture_write_record_mip_level(void * arg0, uint32_t arg1);
 bool flight_has_wgpu_texture_write_record_rows_per_image(void * arg0);
@@ -14025,9 +15107,11 @@ bool flight_clear_wgpu_render_pipeline_descriptor_record_vertex_entry_point(void
 /* Caller owns the return value; call flight_free_string when done. */
 char * flight_get_wgpu_render_pipeline_descriptor_record_vertex_entry_point(void * arg0);
 bool flight_set_wgpu_render_pipeline_descriptor_record_vertex_entry_point(void * arg0, const char * arg1);
+/* Returns an owned copy of the source text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_wgpu_shader_module_record_source(void * arg0);
-void flight_field_set_wgpu_shader_module_record_source(void * arg0, const char * arg1);
+char * flight_get_wgpu_shader_module_record_source(void * arg0);
+/* Copies the borrowed UTF-8 text into source and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_wgpu_shader_module_record_source(void * arg0, const char * arg1);
 uint32_t flight_get_wgpu_texture_record_mip_level_count(void * arg0);
 uint32_t flight_set_wgpu_texture_record_mip_level_count(void * arg0, uint32_t arg1);
 uint32_t flight_get_wgpu_texture_record_sample_count(void * arg0);
@@ -14067,24 +15151,32 @@ void * flight_create_requirement_set(const char * const * arg0, size_t arg1, voi
 void * flight_diff_requirement_sets(void * arg0, void * arg1);
 /* Caller owns the return value; call flight_free_requirement_set when done. */
 void * flight_merge_requirement_sets(const void * const * arg0, size_t arg1);
+/* Returns an owned copy of the key text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_requirement_key(void * arg0);
-void flight_field_set_requirement_key(void * arg0, const char * arg1);
+char * flight_get_requirement_key(void * arg0);
+/* Copies the borrowed UTF-8 text into key and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_requirement_key(void * arg0, const char * arg1);
 /* Caller owns the return value; call flight_free_requirement_catalog when done. */
 void * flight_create_requirement_catalog(void * arg0, size_t arg1, void * arg2, size_t arg3, void * arg4, size_t arg5);
 void flight_find_requirement_catalog_entries(void * arg0, void * arg1, const char * arg2, uint32_t arg3, const char * arg4);
 void flight_get_requirement_catalog_entries(void * arg0, void * arg1);
 void flight_register_requirement_catalog_entry(void * arg0, void * arg1);
 bool flight_unregister_requirement_catalog_entry(void * arg0, void * arg1);
+/* Returns an owned copy of the backend text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_requirement_catalog_entry_backend(void * arg0);
-void flight_field_set_requirement_catalog_entry_backend(void * arg0, const char * arg1);
+char * flight_get_requirement_catalog_entry_backend(void * arg0);
+/* Copies the borrowed UTF-8 text into backend and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_requirement_catalog_entry_backend(void * arg0, const char * arg1);
+/* Returns an owned copy of the implementation_import text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_requirement_catalog_entry_implementation_import(void * arg0);
-void flight_field_set_requirement_catalog_entry_implementation_import(void * arg0, const char * arg1);
+char * flight_get_requirement_catalog_entry_implementation_import(void * arg0);
+/* Copies the borrowed UTF-8 text into implementation_import and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_requirement_catalog_entry_implementation_import(void * arg0, const char * arg1);
+/* Returns an owned copy of the implementation_symbol text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_requirement_catalog_entry_implementation_symbol(void * arg0);
-void flight_field_set_requirement_catalog_entry_implementation_symbol(void * arg0, const char * arg1);
+char * flight_get_requirement_catalog_entry_implementation_symbol(void * arg0);
+/* Copies the borrowed UTF-8 text into implementation_symbol and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_requirement_catalog_entry_implementation_symbol(void * arg0, const char * arg1);
 bool flight_has_requirement_catalog_entry_family_order(void * arg0);
 bool flight_clear_requirement_catalog_entry_family_order(void * arg0);
 bool flight_get_requirement_catalog_entry_family_order(void * arg0, void * arg1);
@@ -14113,21 +15205,31 @@ bool flight_clear_requirement_catalog_entry_registrar_symbol(void * arg0);
 /* Caller owns the return value; call flight_free_string when done. */
 char * flight_get_requirement_catalog_entry_registrar_symbol(void * arg0);
 bool flight_set_requirement_catalog_entry_registrar_symbol(void * arg0, const char * arg1);
+/* Returns an owned copy of the infrastructure_import text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_requirement_backend_infrastructure_import(void * arg0);
-void flight_field_set_requirement_backend_infrastructure_import(void * arg0, const char * arg1);
+char * flight_get_requirement_backend_infrastructure_import(void * arg0);
+/* Copies the borrowed UTF-8 text into infrastructure_import and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_requirement_backend_infrastructure_import(void * arg0, const char * arg1);
+/* Returns an owned copy of the infrastructure_symbol text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_requirement_backend_infrastructure_symbol(void * arg0);
-void flight_field_set_requirement_backend_infrastructure_symbol(void * arg0, const char * arg1);
+char * flight_get_requirement_backend_infrastructure_symbol(void * arg0);
+/* Copies the borrowed UTF-8 text into infrastructure_symbol and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_requirement_backend_infrastructure_symbol(void * arg0, const char * arg1);
+/* Returns an owned copy of the name text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_requirement_backend_name(void * arg0);
-void flight_field_set_requirement_backend_name(void * arg0, const char * arg1);
+char * flight_get_requirement_backend_name(void * arg0);
+/* Copies the borrowed UTF-8 text into name and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_requirement_backend_name(void * arg0, const char * arg1);
+/* Returns an owned copy of the backend text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_requirement_disposition_backend(void * arg0);
-void flight_field_set_requirement_disposition_backend(void * arg0, const char * arg1);
+char * flight_get_requirement_disposition_backend(void * arg0);
+/* Copies the borrowed UTF-8 text into backend and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_requirement_disposition_backend(void * arg0, const char * arg1);
+/* Returns an owned copy of the reason text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_requirement_disposition_reason(void * arg0);
-void flight_field_set_requirement_disposition_reason(void * arg0, const char * arg1);
+char * flight_get_requirement_disposition_reason(void * arg0);
+/* Copies the borrowed UTF-8 text into reason and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_requirement_disposition_reason(void * arg0, const char * arg1);
 bool flight_has_requirement_catalog_backends(void * arg0);
 bool flight_clear_requirement_catalog_backends(void * arg0);
 bool flight_get_requirement_catalog_backends_len(void * arg0, void * arg1);
@@ -14141,12 +15243,16 @@ char * flight_get_requirement_catalog_backends_name(void * arg0, size_t arg1);
 bool flight_set_requirement_catalog_backends(void * arg0, const char * const * arg1, const char * const * arg2, const char * const * arg3, size_t arg4);
 /* Caller owns the return value; call flight_free_requirement_codegen_plan when done. */
 void * flight_create_requirement_codegen_plan(void * arg0, void * arg1, const char * arg2);
+/* Returns an owned copy of the backend text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_requirement_codegen_plan_backend(void * arg0);
-void flight_field_set_requirement_codegen_plan_backend(void * arg0, const char * arg1);
+char * flight_get_requirement_codegen_plan_backend(void * arg0);
+/* Copies the borrowed UTF-8 text into backend and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_requirement_codegen_plan_backend(void * arg0, const char * arg1);
+/* Returns an owned copy of the reason text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_requirement_declination_reason(void * arg0);
-void flight_field_set_requirement_declination_reason(void * arg0, const char * arg1);
+char * flight_get_requirement_declination_reason(void * arg0);
+/* Copies the borrowed UTF-8 text into reason and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_requirement_declination_reason(void * arg0, const char * arg1);
 int32_t flight_resource_resolution_state(const char * arg0);
 /* Caller owns the return value; call flight_free_flight_document_refusal_explanation when done. */
 void * flight_explain_flight_document_text(const char * arg0);
@@ -14210,6 +15316,8 @@ void * flight_explain_flight_document_scene3d_refusal(void * arg0, void * arg1, 
 void * flight_explain_flight_document_scene3d_refusal_from_text(const char * arg0, void * arg1, void * arg2);
 /* Caller owns the return value; call flight_free_scene_document_yaml_subset_result when done. */
 void * flight_parse_scene_document_yaml_subset(const char * arg0);
+/* Caller owns the return value; call flight_free_flight_document_schema_registry when done. */
+void * flight_create_flight_document_schema_registry(void);
 bool flight_has_scene_document_yaml_subset_refusal_limit(void * arg0);
 bool flight_clear_scene_document_yaml_subset_refusal_limit(void * arg0);
 bool flight_get_scene_document_yaml_subset_refusal_limit(void * arg0, void * arg1);
@@ -14224,9 +15332,15 @@ size_t flight_get_scene_document_yaml_subset_refusal_line(void * arg0);
 size_t flight_set_scene_document_yaml_subset_refusal_line(void * arg0, size_t arg1);
 size_t flight_get_scene_document_yaml_subset_refusal_column(void * arg0);
 size_t flight_set_scene_document_yaml_subset_refusal_column(void * arg0, size_t arg1);
+bool flight_has_flight_document_field_schema_default_value(void * arg0);
+int64_t flight_get_flight_document_field_schema_default_value_kind(void * arg0);
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_flight_document_field_schema_name(void * arg0);
-void flight_field_set_flight_document_field_schema_name(void * arg0, const char * arg1);
+char * flight_get_flight_document_field_schema_default_value_string(void * arg0);
+/* Returns an owned copy of the name text, or NULL for a NULL handle. */
+/* Caller owns the return value; call flight_free_string when done. */
+char * flight_get_flight_document_field_schema_name(void * arg0);
+/* Copies the borrowed UTF-8 text into name and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_flight_document_field_schema_name(void * arg0, const char * arg1);
 bool flight_get_flight_document_field_schema_required(void * arg0);
 bool flight_set_flight_document_field_schema_required(void * arg0, bool arg1);
 int64_t flight_get_flight_document_default_scene(void * arg0);
@@ -14293,9 +15407,11 @@ bool flight_has_flight_document_refusal_explanation_offset(void * arg0);
 bool flight_clear_flight_document_refusal_explanation_offset(void * arg0);
 bool flight_get_flight_document_refusal_explanation_offset(void * arg0, void * arg1);
 bool flight_set_flight_document_refusal_explanation_offset(void * arg0, size_t arg1);
+/* Returns an owned copy of the path text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_flight_document_refusal_explanation_path(void * arg0);
-void flight_field_set_flight_document_refusal_explanation_path(void * arg0, const char * arg1);
+char * flight_get_flight_document_refusal_explanation_path(void * arg0);
+/* Copies the borrowed UTF-8 text into path and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_flight_document_refusal_explanation_path(void * arg0, const char * arg1);
 bool flight_has_flight_document_refusal_explanation_resource_key(void * arg0);
 bool flight_clear_flight_document_refusal_explanation_resource_key(void * arg0);
 /* Caller owns the return value; call flight_free_string when done. */
@@ -14310,15 +15426,21 @@ bool flight_has_flight_document_refusal_explanation_version(void * arg0);
 bool flight_clear_flight_document_refusal_explanation_version(void * arg0);
 bool flight_get_flight_document_refusal_explanation_version(void * arg0, void * arg1);
 bool flight_set_flight_document_refusal_explanation_version(void * arg0, double arg1);
+/* Returns an owned copy of the key text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_flight_document_resource_descriptor_key(void * arg0);
-void flight_field_set_flight_document_resource_descriptor_key(void * arg0, const char * arg1);
+char * flight_get_flight_document_resource_descriptor_key(void * arg0);
+/* Copies the borrowed UTF-8 text into key and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_flight_document_resource_descriptor_key(void * arg0, const char * arg1);
+/* Returns an owned copy of the key text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_flight_document_token_key(void * arg0);
-void flight_field_set_flight_document_token_key(void * arg0, const char * arg1);
+char * flight_get_flight_document_token_key(void * arg0);
+/* Copies the borrowed UTF-8 text into key and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_flight_document_token_key(void * arg0, const char * arg1);
+/* Returns an owned copy of the mode text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_flight_document_token_resolution_mode(void * arg0);
-void flight_field_set_flight_document_token_resolution_mode(void * arg0, const char * arg1);
+char * flight_get_flight_document_token_resolution_mode(void * arg0);
+/* Copies the borrowed UTF-8 text into mode and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_flight_document_token_resolution_mode(void * arg0, const char * arg1);
 bool flight_get_node_interactive_state_binding_runtime_disposed(void * arg0);
 bool flight_set_node_interactive_state_binding_runtime_disposed(void * arg0, bool arg1);
 bool flight_get_node_interactive_state_flags_disabled(void * arg0);
@@ -14327,12 +15449,16 @@ bool flight_get_node_interactive_state_flags_hovered(void * arg0);
 bool flight_set_node_interactive_state_flags_hovered(void * arg0, bool arg1);
 bool flight_get_node_interactive_state_flags_pressed(void * arg0);
 bool flight_set_node_interactive_state_flags_pressed(void * arg0, bool arg1);
+/* Returns an owned copy of the property text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_node_interactive_state_transition_request_property(void * arg0);
-void flight_field_set_node_interactive_state_transition_request_property(void * arg0, const char * arg1);
+char * flight_get_node_interactive_state_transition_request_property(void * arg0);
+/* Copies the borrowed UTF-8 text into property and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_node_interactive_state_transition_request_property(void * arg0, const char * arg1);
+/* Returns an owned copy of the kind text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_node_interactive_state_explanation_kind(void * arg0);
-void flight_field_set_node_interactive_state_explanation_kind(void * arg0, const char * arg1);
+char * flight_get_node_interactive_state_explanation_kind(void * arg0);
+/* Copies the borrowed UTF-8 text into kind and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_node_interactive_state_explanation_kind(void * arg0, const char * arg1);
 bool flight_has_node_interactive_state_explanation_property(void * arg0);
 bool flight_clear_node_interactive_state_explanation_property(void * arg0);
 bool flight_get_node_interactive_state_explanation_property(void * arg0, void * arg1);
@@ -14366,6 +15492,14 @@ FlightNode * flight_create_sprite(void);
 /* Caller owns the return value; call flight_free_node when done. */
 FlightNode * flight_clone_sprite(const FlightNode * arg0);
 void flight_compute_sprite_local_bounds_rectangle(void * arg0, const FlightNode * arg1);
+/* Caller owns the return value; call flight_free_string when done. */
+char * flight_display_object_kind(void);
+/* Caller owns the return value; call flight_free_string when done. */
+char * flight_html_view_kind(void);
+/* Caller owns the return value; call flight_free_string when done. */
+char * flight_scale9_sprite_kind(void);
+/* Caller owns the return value; call flight_free_string when done. */
+char * flight_sprite_kind(void);
 /* Reads node2d.alpha through the handle's read lock. NULL or a handle without the required node view returns the field type's default value (0, 0.0, or false). */
 float flight_get_node2d_alpha(const FlightNode * arg0);
 /* Assigns node2d.alpha through the handle's write lock without implicit invalidation. Returns true after assignment; NULL or a handle without the required node view returns false and changes nothing. */
@@ -14431,8 +15565,18 @@ void * flight_get_node2d_material_data(const FlightNode * arg0);
 bool flight_set_node2d_material_data(FlightNode * arg0, void * arg1);
 void flight_free_material2_d_ref(void * arg0);
 void flight_free_material_data_ref(void * arg0);
+/* Returns an owned clone of Sprite.data.texture, or NULL when absent, the node handle is NULL, or the node has another kind. Release a non-NULL result with flight_free_texture_ref. */
+/* Caller owns the return value; call flight_free_texture_ref when done. */
+void * flight_get_sprite_texture(const FlightNode * arg0);
+/* Assigns Sprite.data.texture without implicit invalidation. NULL clears it; a non-NULL Texture handle remains caller-owned and is cloned. A NULL or wrong-kind node handle returns false and changes nothing; true means assigned or cleared. */
+bool flight_set_sprite_texture(FlightNode * arg0, void * arg1);
 int64_t flight_get_sprite_runtime_local_bounds_texture_version(void * arg0);
 int64_t flight_set_sprite_runtime_local_bounds_texture_version(void * arg0, int64_t arg1);
+/* Returns an owned clone of Scale9Sprite.data.texture, or NULL when absent, the node handle is NULL, or the node has another kind. Release a non-NULL result with flight_free_texture_ref. */
+/* Caller owns the return value; call flight_free_texture_ref when done. */
+void * flight_get_scale9_sprite_texture(const FlightNode * arg0);
+/* Assigns Scale9Sprite.data.texture without implicit invalidation. NULL clears it; a non-NULL Texture handle remains caller-owned and is cloned. A NULL or wrong-kind node handle returns false and changes nothing; true means assigned or cleared. */
+bool flight_set_scale9_sprite_texture(FlightNode * arg0, void * arg1);
 double flight_get_html_view_data_height(void * arg0);
 double flight_set_html_view_data_height(void * arg0, double arg1);
 double flight_get_html_view_data_width(void * arg0);
@@ -14452,9 +15596,11 @@ bool flight_clear_scene2_dslot_reference_linkage(void * arg0);
 /* Caller owns the return value; call flight_free_string when done. */
 char * flight_get_scene2_dslot_reference_linkage(void * arg0);
 bool flight_set_scene2_dslot_reference_linkage(void * arg0, const char * arg1);
+/* Returns an owned copy of the name text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_scene2_dslot_reference_name(void * arg0);
-void flight_field_set_scene2_dslot_reference_name(void * arg0, const char * arg1);
+char * flight_get_scene2_dslot_reference_name(void * arg0);
+/* Copies the borrowed UTF-8 text into name and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_scene2_dslot_reference_name(void * arg0, const char * arg1);
 bool flight_get_scene2_dslot_reference_required(void * arg0);
 bool flight_set_scene2_dslot_reference_required(void * arg0, bool arg1);
 bool flight_collect_lottie_counts(void * arg0, const char * arg1);
@@ -14482,6 +15628,8 @@ bool flight_unregister_lottie_layer_handler(void * arg0, void * arg1);
 bool flight_unregister_lottie_mask_handler(void * arg0, const char * arg1);
 bool flight_unregister_lottie_shape_item_handler(void * arg0, const char * arg1);
 bool flight_is_readable_lottie(const char * arg0);
+/* Caller owns the return value; call flight_free_string when done. */
+char * flight_lottie_requirement_key_namespace(void);
 /* Caller owns the return value; call flight_free_requirement_set when done. */
 void * flight_parse_lottie_requirements(const char * arg0);
 void flight_register_lottie_shape_item_handlers(void * arg0);
@@ -14528,6 +15676,8 @@ void * flight_create_rive_import_registry_from_options(void * arg0, void * arg1)
 void flight_apply_rive_import_options(void * arg0, void * arg1, void * arg2);
 /* Caller owns the return value; call flight_free_requirement_set when done. */
 void * flight_parse_rive_requirements(void * arg0, size_t arg1, void * arg2);
+/* Caller owns the return value; call flight_free_string when done. */
+char * flight_rive_requirement_key_namespace(void);
 /* Caller owns the return value; call flight_free_rive_document_import_result when done. */
 void * flight_create_rive_document_import_result(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Caller owns the return value; call flight_free_rive_scene2_ddocument_result when done. */
@@ -14570,6 +15720,8 @@ bool flight_unregister_svg_element_handler(void * arg0, const char * arg1);
 bool flight_is_readable_svg(const char * arg0);
 /* Caller owns the return value; call flight_free_requirement_set when done. */
 void * flight_parse_svg_requirements(const char * arg0);
+/* Caller owns the return value; call flight_free_string when done. */
+char * flight_svg_requirement_key_namespace(void);
 uint64_t flight_get_rive_property_key(void * arg0);
 uint64_t flight_set_rive_property_key(void * arg0, uint64_t arg1);
 uint64_t flight_get_rive_core_object_type_key(void * arg0);
@@ -14582,6 +15734,10 @@ uint64_t flight_get_rive_document_header_major_version(void * arg0);
 uint64_t flight_set_rive_document_header_major_version(void * arg0, uint64_t arg1);
 uint64_t flight_get_rive_document_header_minor_version(void * arg0);
 uint64_t flight_set_rive_document_header_minor_version(void * arg0, uint64_t arg1);
+/* Reports the parent_indices length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_rive_artboard_graph_parent_indices(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces parent_indices with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_rive_artboard_graph_parent_indices(void * arg0, void * arg1, size_t arg2);
 size_t flight_get_rive_artboard_graph_stream_end(void * arg0);
 size_t flight_set_rive_artboard_graph_stream_end(void * arg0, size_t arg1);
 size_t flight_get_rive_artboard_graph_stream_start(void * arg0);
@@ -14596,12 +15752,16 @@ double flight_get_rive_weighted_point_x(void * arg0);
 double flight_set_rive_weighted_point_x(void * arg0, double arg1);
 double flight_get_rive_weighted_point_y(void * arg0);
 double flight_set_rive_weighted_point_y(void * arg0, double arg1);
+/* Returns an owned copy of the mode text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_rive_advanced_blend_mode(void * arg0);
-void flight_field_set_rive_advanced_blend_mode(void * arg0, const char * arg1);
+char * flight_get_rive_advanced_blend_mode(void * arg0);
+/* Copies the borrowed UTF-8 text into mode and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_rive_advanced_blend_mode(void * arg0, const char * arg1);
+/* Returns an owned copy of the name text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_rive_animation_clip_name(void * arg0);
-void flight_field_set_rive_animation_clip_name(void * arg0, const char * arg1);
+char * flight_get_rive_animation_clip_name(void * arg0);
+/* Copies the borrowed UTF-8 text into name and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_rive_animation_clip_name(void * arg0, const char * arg1);
 double flight_get_rive_animation_clip_speed(void * arg0);
 double flight_set_rive_animation_clip_speed(void * arg0, double arg1);
 bool flight_has_rive_animation_clip_work_area_end(void * arg0);
@@ -14614,26 +15774,46 @@ bool flight_get_rive_animation_clip_work_area_start(void * arg0, void * arg1);
 bool flight_set_rive_animation_clip_work_area_start(void * arg0, double arg1);
 double flight_get_rive_artboard_import_height(void * arg0);
 double flight_set_rive_artboard_import_height(void * arg0, double arg1);
+/* Returns an owned copy of the name text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_rive_artboard_import_name(void * arg0);
-void flight_field_set_rive_artboard_import_name(void * arg0, const char * arg1);
+char * flight_get_rive_artboard_import_name(void * arg0);
+/* Copies the borrowed UTF-8 text into name and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_rive_artboard_import_name(void * arg0, const char * arg1);
 double flight_get_rive_artboard_import_width(void * arg0);
 double flight_set_rive_artboard_import_width(void * arg0, double arg1);
+/* Returns an owned copy of the cdn_base_url text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_rive_file_asset_cdn_base_url(void * arg0);
-void flight_field_set_rive_file_asset_cdn_base_url(void * arg0, const char * arg1);
+char * flight_get_rive_file_asset_cdn_base_url(void * arg0);
+/* Copies the borrowed UTF-8 text into cdn_base_url and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_rive_file_asset_cdn_base_url(void * arg0, const char * arg1);
 double flight_get_rive_file_asset_height(void * arg0);
 double flight_set_rive_file_asset_height(void * arg0, double arg1);
+/* Returns an owned copy of the kind text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_rive_file_asset_kind(void * arg0);
-void flight_field_set_rive_file_asset_kind(void * arg0, const char * arg1);
+char * flight_get_rive_file_asset_kind(void * arg0);
+/* Copies the borrowed UTF-8 text into kind and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_rive_file_asset_kind(void * arg0, const char * arg1);
+/* Returns an owned copy of the name text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_rive_file_asset_name(void * arg0);
-void flight_field_set_rive_file_asset_name(void * arg0, const char * arg1);
+char * flight_get_rive_file_asset_name(void * arg0);
+/* Copies the borrowed UTF-8 text into name and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_rive_file_asset_name(void * arg0, const char * arg1);
 double flight_get_rive_file_asset_width(void * arg0);
 double flight_set_rive_file_asset_width(void * arg0, double arg1);
+/* Reports the commands length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_rive_path_record_commands(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces commands with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_rive_path_record_commands(void * arg0, void * arg1, size_t arg2);
+/* Reports the data length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_rive_path_record_data(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces data with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_rive_path_record_data(void * arg0, void * arg1, size_t arg2);
 size_t flight_get_rive_path_record_path_index(void * arg0);
 size_t flight_set_rive_path_record_path_index(void * arg0, size_t arg1);
+/* Reports the bone_indices length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_rive_skeleton2_dimport_bone_indices(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces bone_indices with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_rive_skeleton2_dimport_bone_indices(void * arg0, void * arg1, size_t arg2);
 double flight_get_rive_state_machine_transition_duration(void * arg0);
 double flight_set_rive_state_machine_transition_duration(void * arg0, double arg1);
 double flight_get_rive_state_machine_transition_exit_time(void * arg0);
@@ -14644,32 +15824,58 @@ double flight_get_rive_state_machine_transition_to_state_id(void * arg0);
 double flight_set_rive_state_machine_transition_to_state_id(void * arg0, double arg1);
 double flight_get_rive_state_machine_state_animation_id(void * arg0);
 double flight_set_rive_state_machine_state_animation_id(void * arg0, double arg1);
+/* Returns an owned copy of the kind text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_rive_state_machine_state_kind(void * arg0);
-void flight_field_set_rive_state_machine_state_kind(void * arg0, const char * arg1);
+char * flight_get_rive_state_machine_state_kind(void * arg0);
+/* Copies the borrowed UTF-8 text into kind and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_rive_state_machine_state_kind(void * arg0, const char * arg1);
+/* Returns an owned copy of the name text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_rive_state_machine_layer_name(void * arg0);
-void flight_field_set_rive_state_machine_layer_name(void * arg0, const char * arg1);
+char * flight_get_rive_state_machine_layer_name(void * arg0);
+/* Copies the borrowed UTF-8 text into name and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_rive_state_machine_layer_name(void * arg0, const char * arg1);
+/* Returns an owned copy of the kind text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_rive_state_machine_input_kind(void * arg0);
-void flight_field_set_rive_state_machine_input_kind(void * arg0, const char * arg1);
+char * flight_get_rive_state_machine_input_kind(void * arg0);
+/* Copies the borrowed UTF-8 text into kind and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_rive_state_machine_input_kind(void * arg0, const char * arg1);
+/* Returns an owned copy of the name text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_rive_state_machine_input_name(void * arg0);
-void flight_field_set_rive_state_machine_input_name(void * arg0, const char * arg1);
+char * flight_get_rive_state_machine_input_name(void * arg0);
+/* Copies the borrowed UTF-8 text into name and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_rive_state_machine_input_name(void * arg0, const char * arg1);
+bool flight_has_rive_state_machine_input_value(void * arg0);
+int64_t flight_get_rive_state_machine_input_value_kind(void * arg0);
+/* Returns an owned copy of the name text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_rive_state_machine_descriptor_name(void * arg0);
-void flight_field_set_rive_state_machine_descriptor_name(void * arg0, const char * arg1);
+char * flight_get_rive_state_machine_descriptor_name(void * arg0);
+/* Copies the borrowed UTF-8 text into name and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_rive_state_machine_descriptor_name(void * arg0, const char * arg1);
 int32_t flight_get_rive_core_object_handler_entry_type_key(void * arg0);
 int32_t flight_set_rive_core_object_handler_entry_type_key(void * arg0, int32_t arg1);
 bool flight_get_lottie_shape_path_c(void * arg0);
 bool flight_set_lottie_shape_path_c(void * arg0, bool arg1);
+/* Returns an owned copy of the mode text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_lottie_advanced_blend_mode(void * arg0);
-void flight_field_set_lottie_advanced_blend_mode(void * arg0, const char * arg1);
+char * flight_get_lottie_advanced_blend_mode(void * arg0);
+/* Copies the borrowed UTF-8 text into mode and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_lottie_advanced_blend_mode(void * arg0, const char * arg1);
 double flight_get_lottie_document_import_result_duration(void * arg0);
 double flight_set_lottie_document_import_result_duration(void * arg0, double arg1);
 double flight_get_lottie_document_import_result_frame_rate(void * arg0);
 double flight_set_lottie_document_import_result_frame_rate(void * arg0, double arg1);
+/* Reports the alphas length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_lottie_gradient_paint_alphas(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces alphas with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_lottie_gradient_paint_alphas(void * arg0, void * arg1, size_t arg2);
+/* Reports the colors length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_lottie_gradient_paint_colors(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces colors with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_lottie_gradient_paint_colors(void * arg0, void * arg1, size_t arg2);
+/* Reports the ratios length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_lottie_gradient_paint_ratios(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces ratios with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_lottie_gradient_paint_ratios(void * arg0, void * arg1, size_t arg2);
 double flight_get_lottie_gradient_opacity_stop_alpha(void * arg0);
 double flight_set_lottie_gradient_opacity_stop_alpha(void * arg0, double arg1);
 double flight_get_lottie_gradient_opacity_stop_offset(void * arg0);
@@ -14680,9 +15886,11 @@ uint32_t flight_get_svg_color_rgb(void * arg0);
 uint32_t flight_set_svg_color_rgb(void * arg0, uint32_t arg1);
 size_t flight_get_svg_css_rule_order(void * arg0);
 size_t flight_set_svg_css_rule_order(void * arg0, size_t arg1);
+/* Returns an owned copy of the selector text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_svg_css_rule_selector(void * arg0);
-void flight_field_set_svg_css_rule_selector(void * arg0, const char * arg1);
+char * flight_get_svg_css_rule_selector(void * arg0);
+/* Copies the borrowed UTF-8 text into selector and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_svg_css_rule_selector(void * arg0, const char * arg1);
 size_t flight_get_svg_css_rule_specificity(void * arg0);
 size_t flight_set_svg_css_rule_specificity(void * arg0, size_t arg1);
 double flight_get_svg_gradient_cx(void * arg0);
@@ -14705,59 +15913,85 @@ double flight_get_svg_gradient_y2(void * arg0);
 double flight_set_svg_gradient_y2(void * arg0, double arg1);
 double flight_get_svg_gradient_stop_offset(void * arg0);
 double flight_set_svg_gradient_stop_offset(void * arg0, double arg1);
+/* Returns an owned copy of the color text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_svg_style_color(void * arg0);
-void flight_field_set_svg_style_color(void * arg0, const char * arg1);
+char * flight_get_svg_style_color(void * arg0);
+/* Copies the borrowed UTF-8 text into color and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_svg_style_color(void * arg0, const char * arg1);
+/* Returns an owned copy of the display text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_svg_style_display(void * arg0);
-void flight_field_set_svg_style_display(void * arg0, const char * arg1);
+char * flight_get_svg_style_display(void * arg0);
+/* Copies the borrowed UTF-8 text into display and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_svg_style_display(void * arg0, const char * arg1);
+/* Returns an owned copy of the fill text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_svg_style_fill(void * arg0);
-void flight_field_set_svg_style_fill(void * arg0, const char * arg1);
+char * flight_get_svg_style_fill(void * arg0);
+/* Copies the borrowed UTF-8 text into fill and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_svg_style_fill(void * arg0, const char * arg1);
 double flight_get_svg_style_fill_opacity(void * arg0);
 double flight_set_svg_style_fill_opacity(void * arg0, double arg1);
+/* Returns an owned copy of the filter text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_svg_style_filter(void * arg0);
-void flight_field_set_svg_style_filter(void * arg0, const char * arg1);
+char * flight_get_svg_style_filter(void * arg0);
+/* Copies the borrowed UTF-8 text into filter and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_svg_style_filter(void * arg0, const char * arg1);
+/* Returns an owned copy of the font_family text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_svg_style_font_family(void * arg0);
-void flight_field_set_svg_style_font_family(void * arg0, const char * arg1);
+char * flight_get_svg_style_font_family(void * arg0);
+/* Copies the borrowed UTF-8 text into font_family and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_svg_style_font_family(void * arg0, const char * arg1);
 double flight_get_svg_style_font_size(void * arg0);
 double flight_set_svg_style_font_size(void * arg0, double arg1);
+/* Returns an owned copy of the font_style text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_svg_style_font_style(void * arg0);
-void flight_field_set_svg_style_font_style(void * arg0, const char * arg1);
+char * flight_get_svg_style_font_style(void * arg0);
+/* Copies the borrowed UTF-8 text into font_style and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_svg_style_font_style(void * arg0, const char * arg1);
+/* Returns an owned copy of the font_weight text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_svg_style_font_weight(void * arg0);
-void flight_field_set_svg_style_font_weight(void * arg0, const char * arg1);
+char * flight_get_svg_style_font_weight(void * arg0);
+/* Copies the borrowed UTF-8 text into font_weight and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_svg_style_font_weight(void * arg0, const char * arg1);
 double flight_get_svg_style_opacity(void * arg0);
 double flight_set_svg_style_opacity(void * arg0, double arg1);
+/* Returns an owned copy of the stroke text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_svg_style_stroke(void * arg0);
-void flight_field_set_svg_style_stroke(void * arg0, const char * arg1);
+char * flight_get_svg_style_stroke(void * arg0);
+/* Copies the borrowed UTF-8 text into stroke and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_svg_style_stroke(void * arg0, const char * arg1);
+/* Returns an owned copy of the stroke_dasharray text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_svg_style_stroke_dasharray(void * arg0);
-void flight_field_set_svg_style_stroke_dasharray(void * arg0, const char * arg1);
+char * flight_get_svg_style_stroke_dasharray(void * arg0);
+/* Copies the borrowed UTF-8 text into stroke_dasharray and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_svg_style_stroke_dasharray(void * arg0, const char * arg1);
 double flight_get_svg_style_stroke_dashoffset(void * arg0);
 double flight_set_svg_style_stroke_dashoffset(void * arg0, double arg1);
+/* Returns an owned copy of the stroke_linecap text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_svg_style_stroke_linecap(void * arg0);
-void flight_field_set_svg_style_stroke_linecap(void * arg0, const char * arg1);
+char * flight_get_svg_style_stroke_linecap(void * arg0);
+/* Copies the borrowed UTF-8 text into stroke_linecap and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_svg_style_stroke_linecap(void * arg0, const char * arg1);
+/* Returns an owned copy of the stroke_linejoin text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_svg_style_stroke_linejoin(void * arg0);
-void flight_field_set_svg_style_stroke_linejoin(void * arg0, const char * arg1);
+char * flight_get_svg_style_stroke_linejoin(void * arg0);
+/* Copies the borrowed UTF-8 text into stroke_linejoin and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_svg_style_stroke_linejoin(void * arg0, const char * arg1);
 double flight_get_svg_style_stroke_miterlimit(void * arg0);
 double flight_set_svg_style_stroke_miterlimit(void * arg0, double arg1);
 double flight_get_svg_style_stroke_opacity(void * arg0);
 double flight_set_svg_style_stroke_opacity(void * arg0, double arg1);
 double flight_get_svg_style_stroke_width(void * arg0);
 double flight_set_svg_style_stroke_width(void * arg0, double arg1);
+/* Returns an owned copy of the text_anchor text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_svg_style_text_anchor(void * arg0);
-void flight_field_set_svg_style_text_anchor(void * arg0, const char * arg1);
+char * flight_get_svg_style_text_anchor(void * arg0);
+/* Copies the borrowed UTF-8 text into text_anchor and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_svg_style_text_anchor(void * arg0, const char * arg1);
+/* Returns an owned copy of the visibility text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_svg_style_visibility(void * arg0);
-void flight_field_set_svg_style_visibility(void * arg0, const char * arg1);
+char * flight_get_svg_style_visibility(void * arg0);
+/* Copies the borrowed UTF-8 text into visibility and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_svg_style_visibility(void * arg0, const char * arg1);
 double flight_get_svg_viewport_height(void * arg0);
 double flight_set_svg_viewport_height(void * arg0, double arg1);
 double flight_get_svg_viewport_width(void * arg0);
@@ -14788,6 +16022,10 @@ void flight_register_svg_scene2d_document_importer(void * arg0);
 bool flight_are_scene2d_resource_failure_guards_enabled(void * arg0);
 void flight_disable_scene2d_resource_failure_guards(void * arg0);
 void flight_enable_scene2d_resource_failure_guards(void * arg0, void * arg1, double (*arg2)(void *), void * arg3, void (*arg4)(void *));
+/* On successful completion, caller owns the callback value; call flight_free_scene2_daudio_resources when done. */
+void flight_load_scene2d_audio_resources(void * arg0, void * arg1, void * arg2, void (*arg3)(void *, void *, char *), void * arg4);
+/* On successful completion, caller owns the callback value; call flight_free_scene2_dimage_resources when done. */
+void flight_load_scene2d_image_resources(void * arg0, void * arg1, void * arg2, void * arg3, void * arg4, void (*arg5)(void *, void *, char *), void * arg6);
 void flight_resolve_scene2d_resources(void * arg0, void * arg1, void * arg2, void * arg3);
 /* Caller owns the return value; call flight_free_scene2_ddocument_ref when done. */
 void * flight_create_scene2d_document(void);
@@ -14799,6 +16037,8 @@ void * flight_create_scene2d_document_from_bytes(void * arg0, size_t arg1, void 
 void * flight_create_scene2d_document_importer_registry(void);
 void flight_register_scene2d_document_importer(void * arg0, const char * arg1, void * arg2 /* cloned; caller retains its handle */, void * arg3 /* cloned; caller retains its handle */);
 bool flight_unregister_scene2d_document_importer(void * arg0, const char * arg1);
+/* On successful completion, caller owns the callback value; call flight_free_scene2_ddocument_ref when done. */
+void flight_load_scene2d_document_from_url(const char * arg0, void * arg1, void * arg2, void * arg3, void * arg4, void (*arg5)(void *, void *, char *), void * arg6);
 void flight_explain_scene2d_resource_coverage(void * arg0, void * arg1);
 void flight_set_scene2d_slot_reference_content(void * arg0, const FlightNode * arg1 /* cloned; caller retains its handle */);
 bool flight_has_scene2_ddocument_background_color(void * arg0);
@@ -14814,9 +16054,11 @@ size_t flight_get_scene2_ddocument_fetch_progress_loaded(void * arg0);
 size_t flight_set_scene2_ddocument_fetch_progress_loaded(void * arg0, size_t arg1);
 size_t flight_get_scene2_ddocument_fetch_progress_total(void * arg0);
 size_t flight_set_scene2_ddocument_fetch_progress_total(void * arg0, size_t arg1);
+/* Returns an owned copy of the url text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_scene2_ddocument_fetch_progress_url(void * arg0);
-void flight_field_set_scene2_ddocument_fetch_progress_url(void * arg0, const char * arg1);
+char * flight_get_scene2_ddocument_fetch_progress_url(void * arg0);
+/* Copies the borrowed UTF-8 text into url and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_scene2_ddocument_fetch_progress_url(void * arg0, const char * arg1);
 bool flight_has_scene2_ddocument_import_context_mime_type(void * arg0);
 bool flight_clear_scene2_ddocument_import_context_mime_type(void * arg0);
 /* Caller owns the return value; call flight_free_string when done. */
@@ -14827,9 +16069,11 @@ bool flight_clear_scene2_ddocument_import_context_url(void * arg0);
 /* Caller owns the return value; call flight_free_string when done. */
 char * flight_get_scene2_ddocument_import_context_url(void * arg0);
 bool flight_set_scene2_ddocument_import_context_url(void * arg0, const char * arg1);
+/* Returns an owned copy of the kind text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_scene2_ddocument_importer_entry_kind(void * arg0);
-void flight_field_set_scene2_ddocument_importer_entry_kind(void * arg0, const char * arg1);
+char * flight_get_scene2_ddocument_importer_entry_kind(void * arg0);
+/* Copies the borrowed UTF-8 text into kind and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_scene2_ddocument_importer_entry_kind(void * arg0, const char * arg1);
 bool flight_has_scene2_ddocument_load_options_mime_type(void * arg0);
 bool flight_clear_scene2_ddocument_load_options_mime_type(void * arg0);
 /* Caller owns the return value; call flight_free_string when done. */
@@ -15029,6 +16273,10 @@ bool flight_clear_scene3_ddocument_material_fields_name(void * arg0);
 /* Caller owns the return value; call flight_free_string when done. */
 char * flight_get_scene3_ddocument_material_fields_name(void * arg0);
 bool flight_set_scene3_ddocument_material_fields_name(void * arg0, const char * arg1);
+/* Reports the materials length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_scene3_ddocument_mesh_materials(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces materials with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_scene3_ddocument_mesh_materials(void * arg0, void * arg1, size_t arg2);
 bool flight_has_scene3_ddocument_mesh_name(void * arg0);
 bool flight_clear_scene3_ddocument_mesh_name(void * arg0);
 /* Caller owns the return value; call flight_free_string when done. */
@@ -15038,6 +16286,10 @@ bool flight_has_scene3_ddocument_mesh_skin(void * arg0);
 bool flight_clear_scene3_ddocument_mesh_skin(void * arg0);
 bool flight_get_scene3_ddocument_mesh_skin(void * arg0, void * arg1);
 bool flight_set_scene3_ddocument_mesh_skin(void * arg0, int32_t arg1);
+/* Reports the children length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_scene3_ddocument_node_children(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces children with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_scene3_ddocument_node_children(void * arg0, void * arg1, size_t arg2);
 bool flight_has_scene3_ddocument_node_mesh(void * arg0);
 bool flight_clear_scene3_ddocument_node_mesh(void * arg0);
 bool flight_get_scene3_ddocument_node_mesh(void * arg0, void * arg1);
@@ -15052,6 +16304,14 @@ bool flight_clear_scene3_ddocument_scene_name(void * arg0);
 /* Caller owns the return value; call flight_free_string when done. */
 char * flight_get_scene3_ddocument_scene_name(void * arg0);
 bool flight_set_scene3_ddocument_scene_name(void * arg0, const char * arg1);
+/* Reports the root_nodes length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_scene3_ddocument_scene_root_nodes(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces root_nodes with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_scene3_ddocument_scene_root_nodes(void * arg0, void * arg1, size_t arg2);
+/* Reports the joints length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_scene3_ddocument_skin_joints(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces joints with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_scene3_ddocument_skin_joints(void * arg0, void * arg1, size_t arg2);
 bool flight_get_scene3_dguard_state_enabled(void * arg0);
 bool flight_set_scene3_dguard_state_enabled(void * arg0, bool arg1);
 int32_t flight_get_instanced_mesh_instance_count(void * arg0);
@@ -15177,6 +16437,7 @@ size_t flight_awd2_block_header_bytes(void);
 uint8_t flight_awd2_compression_deflate(void);
 uint8_t flight_awd2_compression_lzma(void);
 uint8_t flight_awd2_compression_none(void);
+size_t flight_awd2_header_bytes(void);
 /* Caller owns the return value; call flight_decode_collada_animations_result_free when done. */
 void * flight_decode_collada_animations(const char * arg0, void * arg1);
 size_t flight_decode_collada_animations_result_len(void * arg0);
@@ -15350,9 +16611,11 @@ size_t flight_get_awd2_properties_read_end(void * arg0);
 size_t flight_set_awd2_properties_read_end(void * arg0, size_t arg1);
 size_t flight_get_awd2_string_read_end(void * arg0);
 size_t flight_set_awd2_string_read_end(void * arg0, size_t arg1);
+/* Returns an owned copy of the value text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_awd2_string_read_value(void * arg0);
-void flight_field_set_awd2_string_read_value(void * arg0, const char * arg1);
+char * flight_get_awd2_string_read_value(void * arg0);
+/* Copies the borrowed UTF-8 text into value and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_awd2_string_read_value(void * arg0, const char * arg1);
 size_t flight_get_awd2_transform_read_end(void * arg0);
 size_t flight_set_awd2_transform_read_end(void * arg0, size_t arg1);
 uint32_t flight_get_awd2_header_body_length(void * arg0);
@@ -15379,6 +16642,10 @@ bool flight_get_awd2_block_matrix_wide(void * arg0);
 bool flight_set_awd2_block_matrix_wide(void * arg0, bool arg1);
 uint8_t flight_get_awd2_block_dispatch_entry_block_type(void * arg0);
 uint8_t flight_set_awd2_block_dispatch_entry_block_type(void * arg0, uint8_t arg1);
+/* Reports the block_types length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_awd2_block_handler_block_types(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces block_types with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_awd2_block_handler_block_types(void * arg0, void * arg1, size_t arg2);
 bool flight_has_awd2_block_handler_build_phase(void * arg0);
 bool flight_clear_awd2_block_handler_build_phase(void * arg0);
 bool flight_get_awd2_block_handler_build_phase(void * arg0, void * arg1);
@@ -15387,6 +16654,10 @@ bool flight_has_awd2_block_handler_deferred(void * arg0);
 bool flight_clear_awd2_block_handler_deferred(void * arg0);
 bool flight_get_awd2_block_handler_deferred(void * arg0, void * arg1);
 bool flight_set_awd2_block_handler_deferred(void * arg0, bool arg1);
+/* Reports the skeleton_joint_node_indices length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_awd2_parse_state_skeleton_joint_node_indices(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces skeleton_joint_node_indices with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_awd2_parse_state_skeleton_joint_node_indices(void * arg0, void * arg1, size_t arg2);
 bool flight_has_awd2_parse_state_skin_index(void * arg0);
 bool flight_clear_awd2_parse_state_skin_index(void * arg0);
 bool flight_get_awd2_parse_state_skin_index(void * arg0, void * arg1);
@@ -15397,9 +16668,11 @@ double flight_get_awd2_parsed_camera_fov(void * arg0);
 double flight_set_awd2_parsed_camera_fov(void * arg0, double arg1);
 double flight_get_awd2_parsed_camera_left(void * arg0);
 double flight_set_awd2_parsed_camera_left(void * arg0, double arg1);
+/* Returns an owned copy of the name text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_awd2_parsed_camera_name(void * arg0);
-void flight_field_set_awd2_parsed_camera_name(void * arg0, const char * arg1);
+char * flight_get_awd2_parsed_camera_name(void * arg0);
+/* Copies the borrowed UTF-8 text into name and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_awd2_parsed_camera_name(void * arg0, const char * arg1);
 uint32_t flight_get_awd2_parsed_camera_parent_id(void * arg0);
 uint32_t flight_set_awd2_parsed_camera_parent_id(void * arg0, uint32_t arg1);
 int16_t flight_get_awd2_parsed_camera_projection_type(void * arg0);
@@ -15408,16 +16681,20 @@ double flight_get_awd2_parsed_camera_right(void * arg0);
 double flight_set_awd2_parsed_camera_right(void * arg0, double arg1);
 double flight_get_awd2_parsed_camera_top(void * arg0);
 double flight_set_awd2_parsed_camera_top(void * arg0, double arg1);
+/* Returns an owned copy of the name text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_awd2_parsed_container_name(void * arg0);
-void flight_field_set_awd2_parsed_container_name(void * arg0, const char * arg1);
+char * flight_get_awd2_parsed_container_name(void * arg0);
+/* Copies the borrowed UTF-8 text into name and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_awd2_parsed_container_name(void * arg0, const char * arg1);
 uint32_t flight_get_awd2_parsed_container_parent_id(void * arg0);
 uint32_t flight_set_awd2_parsed_container_parent_id(void * arg0, uint32_t arg1);
 bool flight_get_awd2_parsed_geometry_skinned(void * arg0);
 bool flight_set_awd2_parsed_geometry_skinned(void * arg0, bool arg1);
+/* Returns an owned copy of the name text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_awd2_parsed_joint_name(void * arg0);
-void flight_field_set_awd2_parsed_joint_name(void * arg0, const char * arg1);
+char * flight_get_awd2_parsed_joint_name(void * arg0);
+/* Copies the borrowed UTF-8 text into name and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_awd2_parsed_joint_name(void * arg0, const char * arg1);
 uint16_t flight_get_awd2_parsed_joint_parent_index(void * arg0);
 uint16_t flight_set_awd2_parsed_joint_parent_index(void * arg0, uint16_t arg1);
 double flight_get_awd2_parsed_light_ambient(void * arg0);
@@ -15440,9 +16717,11 @@ bool flight_get_awd2_parsed_light_has_radius(void * arg0);
 bool flight_set_awd2_parsed_light_has_radius(void * arg0, bool arg1);
 uint8_t flight_get_awd2_parsed_light_light_type(void * arg0);
 uint8_t flight_set_awd2_parsed_light_light_type(void * arg0, uint8_t arg1);
+/* Returns an owned copy of the name text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_awd2_parsed_light_name(void * arg0);
-void flight_field_set_awd2_parsed_light_name(void * arg0, const char * arg1);
+char * flight_get_awd2_parsed_light_name(void * arg0);
+/* Copies the borrowed UTF-8 text into name and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_awd2_parsed_light_name(void * arg0, const char * arg1);
 uint32_t flight_get_awd2_parsed_light_parent_id(void * arg0);
 uint32_t flight_set_awd2_parsed_light_parent_id(void * arg0, uint32_t arg1);
 double flight_get_awd2_parsed_light_radius(void * arg0);
@@ -15451,9 +16730,15 @@ uint32_t flight_get_awd2_parsed_light_rgb(void * arg0);
 uint32_t flight_set_awd2_parsed_light_rgb(void * arg0, uint32_t arg1);
 double flight_get_awd2_parsed_light_specular(void * arg0);
 double flight_set_awd2_parsed_light_specular(void * arg0, double arg1);
+/* Reports the light_ids length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_awd2_parsed_light_picker_light_ids(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces light_ids with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_awd2_parsed_light_picker_light_ids(void * arg0, void * arg1, size_t arg2);
+/* Returns an owned copy of the name text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_awd2_parsed_light_picker_name(void * arg0);
-void flight_field_set_awd2_parsed_light_picker_name(void * arg0, const char * arg1);
+char * flight_get_awd2_parsed_light_picker_name(void * arg0);
+/* Copies the borrowed UTF-8 text into name and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_awd2_parsed_light_picker_name(void * arg0, const char * arg1);
 bool flight_has_awd2_parsed_material_alpha(void * arg0);
 bool flight_clear_awd2_parsed_material_alpha(void * arg0);
 bool flight_get_awd2_parsed_material_alpha(void * arg0, void * arg1);
@@ -15468,9 +16753,11 @@ bool flight_has_awd2_parsed_material_gloss(void * arg0);
 bool flight_clear_awd2_parsed_material_gloss(void * arg0);
 bool flight_get_awd2_parsed_material_gloss(void * arg0, void * arg1);
 bool flight_set_awd2_parsed_material_gloss(void * arg0, double arg1);
+/* Returns an owned copy of the name text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_awd2_parsed_material_name(void * arg0);
-void flight_field_set_awd2_parsed_material_name(void * arg0, const char * arg1);
+char * flight_get_awd2_parsed_material_name(void * arg0);
+/* Copies the borrowed UTF-8 text into name and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_awd2_parsed_material_name(void * arg0, const char * arg1);
 uint32_t flight_get_awd2_parsed_material_normal_texture_id(void * arg0);
 uint32_t flight_set_awd2_parsed_material_normal_texture_id(void * arg0, uint32_t arg1);
 uint8_t flight_get_awd2_parsed_material_num_methods(void * arg0);
@@ -15487,32 +16774,46 @@ uint32_t flight_get_awd2_parsed_material_specular_texture_id(void * arg0);
 uint32_t flight_set_awd2_parsed_material_specular_texture_id(void * arg0, uint32_t arg1);
 uint32_t flight_get_awd2_parsed_mesh_instance_geometry_id(void * arg0);
 uint32_t flight_set_awd2_parsed_mesh_instance_geometry_id(void * arg0, uint32_t arg1);
+/* Reports the material_ids length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_awd2_parsed_mesh_instance_material_ids(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces material_ids with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_awd2_parsed_mesh_instance_material_ids(void * arg0, void * arg1, size_t arg2);
+/* Returns an owned copy of the name text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_awd2_parsed_mesh_instance_name(void * arg0);
-void flight_field_set_awd2_parsed_mesh_instance_name(void * arg0, const char * arg1);
+char * flight_get_awd2_parsed_mesh_instance_name(void * arg0);
+/* Copies the borrowed UTF-8 text into name and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_awd2_parsed_mesh_instance_name(void * arg0, const char * arg1);
 uint32_t flight_get_awd2_parsed_mesh_instance_parent_id(void * arg0);
 uint32_t flight_set_awd2_parsed_mesh_instance_parent_id(void * arg0, uint32_t arg1);
+/* Returns an owned copy of the name text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_awd2_parsed_skeleton_name(void * arg0);
-void flight_field_set_awd2_parsed_skeleton_name(void * arg0, const char * arg1);
+char * flight_get_awd2_parsed_skeleton_name(void * arg0);
+/* Copies the borrowed UTF-8 text into name and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_awd2_parsed_skeleton_name(void * arg0, const char * arg1);
+/* Returns an owned copy of the name text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_awd2_parsed_skeleton_animation_name(void * arg0);
-void flight_field_set_awd2_parsed_skeleton_animation_name(void * arg0, const char * arg1);
+char * flight_get_awd2_parsed_skeleton_animation_name(void * arg0);
+/* Copies the borrowed UTF-8 text into name and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_awd2_parsed_skeleton_animation_name(void * arg0, const char * arg1);
 double flight_get_awd2_skeleton_animation_pose_duration(void * arg0);
 double flight_set_awd2_skeleton_animation_pose_duration(void * arg0, double arg1);
 uint32_t flight_get_awd2_skeleton_animation_pose_pose_block_id(void * arg0);
 uint32_t flight_set_awd2_skeleton_animation_pose_pose_block_id(void * arg0, uint32_t arg1);
+/* Returns an owned copy of the name text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_awd2_parsed_skeleton_pose_name(void * arg0);
-void flight_field_set_awd2_parsed_skeleton_pose_name(void * arg0, const char * arg1);
+char * flight_get_awd2_parsed_skeleton_pose_name(void * arg0);
+/* Copies the borrowed UTF-8 text into name and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_awd2_parsed_skeleton_pose_name(void * arg0, const char * arg1);
 bool flight_has_awd2_parsed_texture_mime_type(void * arg0);
 bool flight_clear_awd2_parsed_texture_mime_type(void * arg0);
 /* Caller owns the return value; call flight_free_string when done. */
 char * flight_get_awd2_parsed_texture_mime_type(void * arg0);
 bool flight_set_awd2_parsed_texture_mime_type(void * arg0, const char * arg1);
+/* Returns an owned copy of the name text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_awd2_parsed_texture_name(void * arg0);
-void flight_field_set_awd2_parsed_texture_name(void * arg0, const char * arg1);
+char * flight_get_awd2_parsed_texture_name(void * arg0);
+/* Copies the borrowed UTF-8 text into name and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_awd2_parsed_texture_name(void * arg0, const char * arg1);
 bool flight_has_awd2_parsed_texture_url(void * arg0);
 bool flight_clear_awd2_parsed_texture_url(void * arg0);
 /* Caller owns the return value; call flight_free_string when done. */
@@ -15544,40 +16845,88 @@ uint32_t flight_get_awd2_skeleton_pose_entry_key(void * arg0);
 uint32_t flight_set_awd2_skeleton_pose_entry_key(void * arg0, uint32_t arg1);
 uint32_t flight_get_awd2_texture_entry_key(void * arg0);
 uint32_t flight_set_awd2_texture_entry_key(void * arg0, uint32_t arg1);
+/* Returns an owned copy of the feature text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_collada_element_count_feature(void * arg0);
-void flight_field_set_collada_element_count_feature(void * arg0, const char * arg1);
+char * flight_get_collada_element_count_feature(void * arg0);
+/* Copies the borrowed UTF-8 text into feature and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_collada_element_count_feature(void * arg0, const char * arg1);
 size_t flight_get_collada_element_count_count(void * arg0);
 size_t flight_set_collada_element_count_count(void * arg0, size_t arg1);
+/* Returns an owned copy of the feature text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_collada_feature_elements_feature(void * arg0);
-void flight_field_set_collada_feature_elements_feature(void * arg0, const char * arg1);
+char * flight_get_collada_feature_elements_feature(void * arg0);
+/* Copies the borrowed UTF-8 text into feature and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_collada_feature_elements_feature(void * arg0, const char * arg1);
+/* Reports the root_node_indices length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_collada_build_context_root_node_indices(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces root_node_indices with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_collada_build_context_root_node_indices(void * arg0, void * arg1, size_t arg2);
+/* Returns an owned copy of the key text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_collada_camera_entry_key(void * arg0);
-void flight_field_set_collada_camera_entry_key(void * arg0, const char * arg1);
+char * flight_get_collada_camera_entry_key(void * arg0);
+/* Copies the borrowed UTF-8 text into key and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_collada_camera_entry_key(void * arg0, const char * arg1);
+/* Returns an owned copy of the target text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_collada_decoded_animation_channel_target(void * arg0);
-void flight_field_set_collada_decoded_animation_channel_target(void * arg0, const char * arg1);
+char * flight_get_collada_decoded_animation_channel_target(void * arg0);
+/* Copies the borrowed UTF-8 text into target and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_collada_decoded_animation_channel_target(void * arg0, const char * arg1);
+/* Reports the times length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_collada_decoded_animation_channel_times(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces times with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_collada_decoded_animation_channel_times(void * arg0, void * arg1, size_t arg2);
+/* Reports the values length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_collada_decoded_animation_channel_values(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces values with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_collada_decoded_animation_channel_values(void * arg0, void * arg1, size_t arg2);
+/* Reports the in_tangents length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_collada_decoded_animation_channel_in_tangents(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces in_tangents with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_collada_decoded_animation_channel_in_tangents(void * arg0, void * arg1, size_t arg2);
+/* Reports the out_tangents length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_collada_decoded_animation_channel_out_tangents(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces out_tangents with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_collada_decoded_animation_channel_out_tangents(void * arg0, void * arg1, size_t arg2);
+/* Returns an owned copy of the controller_id text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_collada_decoded_morph_controller_id(void * arg0);
-void flight_field_set_collada_decoded_morph_controller_id(void * arg0, const char * arg1);
+char * flight_get_collada_decoded_morph_controller_id(void * arg0);
+/* Copies the borrowed UTF-8 text into controller_id and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_collada_decoded_morph_controller_id(void * arg0, const char * arg1);
+/* Returns an owned copy of the base_geometry text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_collada_decoded_morph_base_geometry(void * arg0);
-void flight_field_set_collada_decoded_morph_base_geometry(void * arg0, const char * arg1);
+char * flight_get_collada_decoded_morph_base_geometry(void * arg0);
+/* Copies the borrowed UTF-8 text into base_geometry and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_collada_decoded_morph_base_geometry(void * arg0, const char * arg1);
+/* Reports the weights length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_collada_decoded_morph_weights(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces weights with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_collada_decoded_morph_weights(void * arg0, void * arg1, size_t arg2);
+/* Reports the bind_shape_matrix length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_collada_decoded_skin_bind_shape_matrix(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces bind_shape_matrix with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_collada_decoded_skin_bind_shape_matrix(void * arg0, void * arg1, size_t arg2);
+/* Returns an owned copy of the controller_id text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_collada_decoded_skin_controller_id(void * arg0);
-void flight_field_set_collada_decoded_skin_controller_id(void * arg0, const char * arg1);
+char * flight_get_collada_decoded_skin_controller_id(void * arg0);
+/* Copies the borrowed UTF-8 text into controller_id and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_collada_decoded_skin_controller_id(void * arg0, const char * arg1);
+/* Returns an owned copy of the geometry_ref text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_collada_decoded_skin_geometry_ref(void * arg0);
-void flight_field_set_collada_decoded_skin_geometry_ref(void * arg0, const char * arg1);
+char * flight_get_collada_decoded_skin_geometry_ref(void * arg0);
+/* Copies the borrowed UTF-8 text into geometry_ref and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_collada_decoded_skin_geometry_ref(void * arg0, const char * arg1);
+/* Returns an owned copy of the camera_id text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_collada_deferred_camera_binding_camera_id(void * arg0);
-void flight_field_set_collada_deferred_camera_binding_camera_id(void * arg0, const char * arg1);
+char * flight_get_collada_deferred_camera_binding_camera_id(void * arg0);
+/* Copies the borrowed UTF-8 text into camera_id and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_collada_deferred_camera_binding_camera_id(void * arg0, const char * arg1);
 int32_t flight_get_collada_deferred_camera_binding_node_index(void * arg0);
 int32_t flight_set_collada_deferred_camera_binding_node_index(void * arg0, int32_t arg1);
+/* Returns an owned copy of the controller_id text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_collada_deferred_controller_binding_controller_id(void * arg0);
-void flight_field_set_collada_deferred_controller_binding_controller_id(void * arg0, const char * arg1);
+char * flight_get_collada_deferred_controller_binding_controller_id(void * arg0);
+/* Copies the borrowed UTF-8 text into controller_id and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_collada_deferred_controller_binding_controller_id(void * arg0, const char * arg1);
 int32_t flight_get_collada_deferred_controller_binding_node_index(void * arg0);
 int32_t flight_set_collada_deferred_controller_binding_node_index(void * arg0, int32_t arg1);
 bool flight_has_collada_deferred_controller_binding_skeleton_root(void * arg0);
@@ -15587,16 +16936,20 @@ char * flight_get_collada_deferred_controller_binding_skeleton_root(void * arg0)
 bool flight_set_collada_deferred_controller_binding_skeleton_root(void * arg0, const char * arg1);
 int32_t flight_get_collada_deferred_light_binding_node_index(void * arg0);
 int32_t flight_set_collada_deferred_light_binding_node_index(void * arg0, int32_t arg1);
+/* Returns an owned copy of the url text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_collada_deferred_light_binding_url(void * arg0);
-void flight_field_set_collada_deferred_light_binding_url(void * arg0, const char * arg1);
+char * flight_get_collada_deferred_light_binding_url(void * arg0);
+/* Copies the borrowed UTF-8 text into url and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_collada_deferred_light_binding_url(void * arg0, const char * arg1);
 bool flight_has_collada_element_decoder_build_phase(void * arg0);
 bool flight_clear_collada_element_decoder_build_phase(void * arg0);
 bool flight_get_collada_element_decoder_build_phase(void * arg0, void * arg1);
 bool flight_set_collada_element_decoder_build_phase(void * arg0, double arg1);
+/* Returns an owned copy of the key text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_collada_float_array_entry_key(void * arg0);
-void flight_field_set_collada_float_array_entry_key(void * arg0, const char * arg1);
+char * flight_get_collada_float_array_entry_key(void * arg0);
+/* Copies the borrowed UTF-8 text into key and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_collada_float_array_entry_key(void * arg0, const char * arg1);
 bool flight_has_collada_import_options_base_url(void * arg0);
 bool flight_clear_collada_import_options_base_url(void * arg0);
 /* Caller owns the return value; call flight_free_string when done. */
@@ -15619,12 +16972,16 @@ double flight_get_collada_light_definition_outer_cone_degrees(void * arg0);
 double flight_set_collada_light_definition_outer_cone_degrees(void * arg0, double arg1);
 double flight_get_collada_light_definition_spot_blend(void * arg0);
 double flight_set_collada_light_definition_spot_blend(void * arg0, double arg1);
+/* Returns an owned copy of the key text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_collada_light_entry_key(void * arg0);
-void flight_field_set_collada_light_entry_key(void * arg0, const char * arg1);
+char * flight_get_collada_light_entry_key(void * arg0);
+/* Copies the borrowed UTF-8 text into key and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_collada_light_entry_key(void * arg0, const char * arg1);
+/* Returns an owned copy of the key text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_collada_morph_entry_key(void * arg0);
-void flight_field_set_collada_morph_entry_key(void * arg0, const char * arg1);
+char * flight_get_collada_morph_entry_key(void * arg0);
+/* Copies the borrowed UTF-8 text into key and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_collada_morph_entry_key(void * arg0, const char * arg1);
 double flight_get_collada_orthographic_camera_definition_far(void * arg0);
 double flight_set_collada_orthographic_camera_definition_far(void * arg0, double arg1);
 double flight_get_collada_orthographic_camera_definition_half_height(void * arg0);
@@ -15656,20 +17013,28 @@ char * flight_get_collada_perspective_camera_definition_name(void * arg0);
 bool flight_set_collada_perspective_camera_definition_name(void * arg0, const char * arg1);
 double flight_get_collada_perspective_camera_definition_near(void * arg0);
 double flight_set_collada_perspective_camera_definition_near(void * arg0, double arg1);
+/* Returns an owned copy of the key text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_collada_skin_entry_key(void * arg0);
-void flight_field_set_collada_skin_entry_key(void * arg0, const char * arg1);
+char * flight_get_collada_skin_entry_key(void * arg0);
+/* Copies the borrowed UTF-8 text into key and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_collada_skin_entry_key(void * arg0, const char * arg1);
+/* Returns an owned copy of the joint text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_collada_skin_influence_joint(void * arg0);
-void flight_field_set_collada_skin_influence_joint(void * arg0, const char * arg1);
+char * flight_get_collada_skin_influence_joint(void * arg0);
+/* Copies the borrowed UTF-8 text into joint and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_collada_skin_influence_joint(void * arg0, const char * arg1);
 double flight_get_collada_skin_influence_weight(void * arg0);
 double flight_set_collada_skin_influence_weight(void * arg0, double arg1);
+/* Returns an owned copy of the key text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_collada_string_array_entry_key(void * arg0);
-void flight_field_set_collada_string_array_entry_key(void * arg0, const char * arg1);
+char * flight_get_collada_string_array_entry_key(void * arg0);
+/* Copies the borrowed UTF-8 text into key and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_collada_string_array_entry_key(void * arg0, const char * arg1);
+/* Returns an owned copy of the feature text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_scene3_dformat_feature_requirements_feature(void * arg0);
-void flight_field_set_scene3_dformat_feature_requirements_feature(void * arg0, const char * arg1);
+char * flight_get_scene3_dformat_feature_requirements_feature(void * arg0);
+/* Copies the borrowed UTF-8 text into feature and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_scene3_dformat_feature_requirements_feature(void * arg0, const char * arg1);
 bool flight_has_gltf_accessor_buffer_view(void * arg0);
 bool flight_clear_gltf_accessor_buffer_view(void * arg0);
 bool flight_get_gltf_accessor_buffer_view(void * arg0, void * arg1);
@@ -15684,9 +17049,11 @@ bool flight_has_gltf_accessor_normalized(void * arg0);
 bool flight_clear_gltf_accessor_normalized(void * arg0);
 bool flight_get_gltf_accessor_normalized(void * arg0, void * arg1);
 bool flight_set_gltf_accessor_normalized(void * arg0, bool arg1);
+/* Returns an owned copy of the type text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_gltf_accessor_type(void * arg0);
-void flight_field_set_gltf_accessor_type(void * arg0, const char * arg1);
+char * flight_get_gltf_accessor_type(void * arg0);
+/* Copies the borrowed UTF-8 text into type and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_gltf_accessor_type(void * arg0, const char * arg1);
 double flight_get_gltf_accessor_sparse_count(void * arg0);
 double flight_set_gltf_accessor_sparse_count(void * arg0, double arg1);
 double flight_get_gltf_accessor_sparse_indices_buffer_view(void * arg0);
@@ -15721,12 +17088,16 @@ bool flight_has_gltf_animation_target_node(void * arg0);
 bool flight_clear_gltf_animation_target_node(void * arg0);
 bool flight_get_gltf_animation_target_node(void * arg0, void * arg1);
 bool flight_set_gltf_animation_target_node(void * arg0, double arg1);
+/* Returns an owned copy of the path text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_gltf_animation_target_path(void * arg0);
-void flight_field_set_gltf_animation_target_path(void * arg0, const char * arg1);
+char * flight_get_gltf_animation_target_path(void * arg0);
+/* Copies the borrowed UTF-8 text into path and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_gltf_animation_target_path(void * arg0, const char * arg1);
+/* Returns an owned copy of the version text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_gltf_asset_version(void * arg0);
-void flight_field_set_gltf_asset_version(void * arg0, const char * arg1);
+char * flight_get_gltf_asset_version(void * arg0);
+/* Copies the borrowed UTF-8 text into version and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_gltf_asset_version(void * arg0, const char * arg1);
 double flight_get_gltf_buffer_byte_length(void * arg0);
 double flight_set_gltf_buffer_byte_length(void * arg0, double arg1);
 bool flight_has_gltf_buffer_uri(void * arg0);
@@ -15751,9 +17122,11 @@ bool flight_clear_gltf_camera_name(void * arg0);
 /* Caller owns the return value; call flight_free_string when done. */
 char * flight_get_gltf_camera_name(void * arg0);
 bool flight_set_gltf_camera_name(void * arg0, const char * arg1);
+/* Returns an owned copy of the type text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_gltf_camera_type(void * arg0);
-void flight_field_set_gltf_camera_type(void * arg0, const char * arg1);
+char * flight_get_gltf_camera_type(void * arg0);
+/* Copies the borrowed UTF-8 text into type and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_gltf_camera_type(void * arg0, const char * arg1);
 bool flight_has_gltf_document_scene(void * arg0);
 bool flight_clear_gltf_document_scene(void * arg0);
 bool flight_get_gltf_document_scene(void * arg0, void * arg1);
@@ -16033,9 +17406,11 @@ bool flight_has_gltf_punctual_light_range(void * arg0);
 bool flight_clear_gltf_punctual_light_range(void * arg0);
 bool flight_get_gltf_punctual_light_range(void * arg0, void * arg1);
 bool flight_set_gltf_punctual_light_range(void * arg0, double arg1);
+/* Returns an owned copy of the type text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_gltf_punctual_light_type(void * arg0);
-void flight_field_set_gltf_punctual_light_type(void * arg0, const char * arg1);
+char * flight_get_gltf_punctual_light_type(void * arg0);
+/* Copies the borrowed UTF-8 text into type and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_gltf_punctual_light_type(void * arg0, const char * arg1);
 bool flight_has_gltf_punctual_light_spot_inner_cone_angle(void * arg0);
 bool flight_clear_gltf_punctual_light_spot_inner_cone_angle(void * arg0);
 bool flight_get_gltf_punctual_light_spot_inner_cone_angle(void * arg0, void * arg1);
@@ -16078,6 +17453,10 @@ bool flight_has_gltf_skin_inverse_bind_matrices(void * arg0);
 bool flight_clear_gltf_skin_inverse_bind_matrices(void * arg0);
 bool flight_get_gltf_skin_inverse_bind_matrices(void * arg0, void * arg1);
 bool flight_set_gltf_skin_inverse_bind_matrices(void * arg0, double arg1);
+/* Reports the joints length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_gltf_skin_joints(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces joints with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_gltf_skin_joints(void * arg0, void * arg1, size_t arg2);
 bool flight_has_gltf_skin_skeleton(void * arg0);
 bool flight_clear_gltf_skin_skeleton(void * arg0);
 bool flight_get_gltf_skin_skeleton(void * arg0, void * arg1);
@@ -16116,39 +17495,55 @@ bool flight_get_gltf_texture_transform_tex_coord(void * arg0, void * arg1);
 bool flight_set_gltf_texture_transform_tex_coord(void * arg0, double arg1);
 size_t flight_get_gltf_accessor_data_count(void * arg0);
 size_t flight_set_gltf_accessor_data_count(void * arg0, size_t arg1);
+/* Returns an owned copy of the kind text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_gltf_accessor_fault_kind(void * arg0);
-void flight_field_set_gltf_accessor_fault_kind(void * arg0, const char * arg1);
+char * flight_get_gltf_accessor_fault_kind(void * arg0);
+/* Copies the borrowed UTF-8 text into kind and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_gltf_accessor_fault_kind(void * arg0, const char * arg1);
+/* Returns an owned copy of the kind text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_gltf_core_feature_handler_kind(void * arg0);
-void flight_field_set_gltf_core_feature_handler_kind(void * arg0, const char * arg1);
+char * flight_get_gltf_core_feature_handler_kind(void * arg0);
+/* Copies the borrowed UTF-8 text into kind and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_gltf_core_feature_handler_kind(void * arg0, const char * arg1);
 size_t flight_get_gltf_draco_mesh_vertex_count(void * arg0);
 size_t flight_set_gltf_draco_mesh_vertex_count(void * arg0, size_t arg1);
+/* Returns an owned copy of the kind text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_gltf_extension_handler_kind(void * arg0);
-void flight_field_set_gltf_extension_handler_kind(void * arg0, const char * arg1);
+char * flight_get_gltf_extension_handler_kind(void * arg0);
+/* Copies the borrowed UTF-8 text into kind and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_gltf_extension_handler_kind(void * arg0, const char * arg1);
 bool flight_has_gltf_import_options_base_path(void * arg0);
 bool flight_clear_gltf_import_options_base_path(void * arg0);
 /* Caller owns the return value; call flight_free_string when done. */
 char * flight_get_gltf_import_options_base_path(void * arg0);
 bool flight_set_gltf_import_options_base_path(void * arg0, const char * arg1);
+/* Returns an owned copy of the name text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_md2_frame_name(void * arg0);
-void flight_field_set_md2_frame_name(void * arg0, const char * arg1);
+char * flight_get_md2_frame_name(void * arg0);
+/* Copies the borrowed UTF-8 text into name and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_md2_frame_name(void * arg0, const char * arg1);
+/* Returns an owned copy of the feature text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_md2_section_handler_feature(void * arg0);
-void flight_field_set_md2_section_handler_feature(void * arg0, const char * arg1);
+char * flight_get_md2_section_handler_feature(void * arg0);
+/* Copies the borrowed UTF-8 text into feature and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_md2_section_handler_feature(void * arg0, const char * arg1);
 size_t flight_get_md5_drop_tally_count(void * arg0);
 size_t flight_set_md5_drop_tally_count(void * arg0, size_t arg1);
+/* Returns an owned copy of the kind text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_md5_drop_tally_kind(void * arg0);
-void flight_field_set_md5_drop_tally_kind(void * arg0, const char * arg1);
+char * flight_get_md5_drop_tally_kind(void * arg0);
+/* Copies the borrowed UTF-8 text into kind and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_md5_drop_tally_kind(void * arg0, const char * arg1);
+/* Returns an owned copy of the key text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_md5_drop_tally_entry_key(void * arg0);
-void flight_field_set_md5_drop_tally_entry_key(void * arg0, const char * arg1);
+char * flight_get_md5_drop_tally_entry_key(void * arg0);
+/* Copies the borrowed UTF-8 text into key and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_md5_drop_tally_entry_key(void * arg0, const char * arg1);
+/* Returns an owned copy of the name text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_md5_joint_name(void * arg0);
-void flight_field_set_md5_joint_name(void * arg0, const char * arg1);
+char * flight_get_md5_joint_name(void * arg0);
+/* Copies the borrowed UTF-8 text into name and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_md5_joint_name(void * arg0, const char * arg1);
 double flight_get_md5_joint_orientation_w(void * arg0);
 double flight_set_md5_joint_orientation_w(void * arg0, double arg1);
 double flight_get_md5_joint_orientation_x(void * arg0);
@@ -16165,12 +17560,20 @@ double flight_get_md5_joint_position_y(void * arg0);
 double flight_set_md5_joint_position_y(void * arg0, double arg1);
 double flight_get_md5_joint_position_z(void * arg0);
 double flight_set_md5_joint_position_z(void * arg0, double arg1);
+/* Reports the indices length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_md5_mesh_indices(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces indices with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_md5_mesh_indices(void * arg0, void * arg1, size_t arg2);
+/* Returns an owned copy of the shader text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_md5_mesh_shader(void * arg0);
-void flight_field_set_md5_mesh_shader(void * arg0, const char * arg1);
+char * flight_get_md5_mesh_shader(void * arg0);
+/* Copies the borrowed UTF-8 text into shader and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_md5_mesh_shader(void * arg0, const char * arg1);
+/* Returns an owned copy of the feature text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_md5_section_handler_feature(void * arg0);
-void flight_field_set_md5_section_handler_feature(void * arg0, const char * arg1);
+char * flight_get_md5_section_handler_feature(void * arg0);
+/* Copies the borrowed UTF-8 text into feature and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_md5_section_handler_feature(void * arg0, const char * arg1);
 int32_t flight_get_md5_vertex_count_weights(void * arg0);
 int32_t flight_set_md5_vertex_count_weights(void * arg0, int32_t arg1);
 int32_t flight_get_md5_vertex_start_weight(void * arg0);
@@ -16189,9 +17592,11 @@ double flight_get_md5_weight_position_y(void * arg0);
 double flight_set_md5_weight_position_y(void * arg0, double arg1);
 double flight_get_md5_weight_position_z(void * arg0);
 double flight_set_md5_weight_position_z(void * arg0, double arg1);
+/* Returns an owned copy of the feature text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_obj_feature_directives_feature(void * arg0);
-void flight_field_set_obj_feature_directives_feature(void * arg0, const char * arg1);
+char * flight_get_obj_feature_directives_feature(void * arg0);
+/* Copies the borrowed UTF-8 text into feature and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_obj_feature_directives_feature(void * arg0, const char * arg1);
 bool flight_has_obj_material_anisotropy(void * arg0);
 bool flight_clear_obj_material_anisotropy(void * arg0);
 bool flight_get_obj_material_anisotropy(void * arg0, void * arg1);
@@ -16261,9 +17666,11 @@ bool flight_has_obj_material_metallic(void * arg0);
 bool flight_clear_obj_material_metallic(void * arg0);
 bool flight_get_obj_material_metallic(void * arg0, void * arg1);
 bool flight_set_obj_material_metallic(void * arg0, float arg1);
+/* Returns an owned copy of the name text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_obj_material_name(void * arg0);
-void flight_field_set_obj_material_name(void * arg0, const char * arg1);
+char * flight_get_obj_material_name(void * arg0);
+/* Copies the borrowed UTF-8 text into name and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_obj_material_name(void * arg0, const char * arg1);
 bool flight_has_obj_material_roughness(void * arg0);
 bool flight_clear_obj_material_roughness(void * arg0);
 bool flight_get_obj_material_roughness(void * arg0, void * arg1);
@@ -16274,12 +17681,16 @@ bool flight_get_obj_material_sheen(void * arg0, void * arg1);
 bool flight_set_obj_material_sheen(void * arg0, float arg1);
 float flight_get_obj_material_specular_exponent(void * arg0);
 float flight_set_obj_material_specular_exponent(void * arg0, float arg1);
+/* Returns an owned copy of the key text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_obj_material_entry_key(void * arg0);
-void flight_field_set_obj_material_entry_key(void * arg0, const char * arg1);
+char * flight_get_obj_material_entry_key(void * arg0);
+/* Copies the borrowed UTF-8 text into key and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_obj_material_entry_key(void * arg0, const char * arg1);
+/* Returns an owned copy of the feature text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_obj_material_handler_feature(void * arg0);
-void flight_field_set_obj_material_handler_feature(void * arg0, const char * arg1);
+char * flight_get_obj_material_handler_feature(void * arg0);
+/* Copies the borrowed UTF-8 text into feature and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_obj_material_handler_feature(void * arg0, const char * arg1);
 double flight_get_skin_influence_joint_index(void * arg0);
 double flight_set_skin_influence_joint_index(void * arg0, double arg1);
 double flight_get_skin_influence_weight(void * arg0);
@@ -16300,9 +17711,11 @@ bool flight_get_three_ds_camera_far(void * arg0, void * arg1);
 bool flight_set_three_ds_camera_far(void * arg0, double arg1);
 double flight_get_three_ds_camera_focal_length(void * arg0);
 double flight_set_three_ds_camera_focal_length(void * arg0, double arg1);
+/* Returns an owned copy of the name text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_three_ds_camera_name(void * arg0);
-void flight_field_set_three_ds_camera_name(void * arg0, const char * arg1);
+char * flight_get_three_ds_camera_name(void * arg0);
+/* Copies the borrowed UTF-8 text into name and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_three_ds_camera_name(void * arg0, const char * arg1);
 bool flight_has_three_ds_camera_near(void * arg0);
 bool flight_clear_three_ds_camera_near(void * arg0);
 bool flight_get_three_ds_camera_near(void * arg0, void * arg1);
@@ -16311,9 +17724,11 @@ double flight_get_three_ds_camera_roll(void * arg0);
 double flight_set_three_ds_camera_roll(void * arg0, double arg1);
 size_t flight_get_three_ds_drop_tally_count(void * arg0);
 size_t flight_set_three_ds_drop_tally_count(void * arg0, size_t arg1);
+/* Returns an owned copy of the kind text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_three_ds_drop_tally_kind(void * arg0);
-void flight_field_set_three_ds_drop_tally_kind(void * arg0, const char * arg1);
+char * flight_get_three_ds_drop_tally_kind(void * arg0);
+/* Copies the borrowed UTF-8 text into kind and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_three_ds_drop_tally_kind(void * arg0, const char * arg1);
 bool flight_get_three_ds_light_enabled(void * arg0);
 bool flight_set_three_ds_light_enabled(void * arg0, bool arg1);
 double flight_get_three_ds_light_falloff(void * arg0);
@@ -16326,9 +17741,11 @@ bool flight_get_three_ds_light_inner_range(void * arg0, void * arg1);
 bool flight_set_three_ds_light_inner_range(void * arg0, double arg1);
 double flight_get_three_ds_light_multiplier(void * arg0);
 double flight_set_three_ds_light_multiplier(void * arg0, double arg1);
+/* Returns an owned copy of the name text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_three_ds_light_name(void * arg0);
-void flight_field_set_three_ds_light_name(void * arg0, const char * arg1);
+char * flight_get_three_ds_light_name(void * arg0);
+/* Copies the borrowed UTF-8 text into name and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_three_ds_light_name(void * arg0, const char * arg1);
 bool flight_has_three_ds_light_outer_range(void * arg0);
 bool flight_clear_three_ds_light_outer_range(void * arg0);
 bool flight_get_three_ds_light_outer_range(void * arg0, void * arg1);
@@ -16338,9 +17755,11 @@ bool flight_clear_three_ds_material_bump_filename(void * arg0);
 /* Caller owns the return value; call flight_free_string when done. */
 char * flight_get_three_ds_material_bump_filename(void * arg0);
 bool flight_set_three_ds_material_bump_filename(void * arg0, const char * arg1);
+/* Returns an owned copy of the name text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_three_ds_material_name(void * arg0);
-void flight_field_set_three_ds_material_name(void * arg0, const char * arg1);
+char * flight_get_three_ds_material_name(void * arg0);
+/* Copies the borrowed UTF-8 text into name and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_three_ds_material_name(void * arg0, const char * arg1);
 double flight_get_three_ds_material_opacity(void * arg0);
 double flight_set_three_ds_material_opacity(void * arg0, double arg1);
 bool flight_has_three_ds_material_opacity_filename(void * arg0);
@@ -16357,23 +17776,37 @@ bool flight_clear_three_ds_material_texture_filename(void * arg0);
 /* Caller owns the return value; call flight_free_string when done. */
 char * flight_get_three_ds_material_texture_filename(void * arg0);
 bool flight_set_three_ds_material_texture_filename(void * arg0, const char * arg1);
+/* Returns an owned copy of the name text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_three_ds_material_group_name(void * arg0);
-void flight_field_set_three_ds_material_group_name(void * arg0, const char * arg1);
+char * flight_get_three_ds_material_group_name(void * arg0);
+/* Copies the borrowed UTF-8 text into name and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_three_ds_material_group_name(void * arg0, const char * arg1);
+/* Returns an owned copy of the name text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_three_ds_mesh_name(void * arg0);
-void flight_field_set_three_ds_mesh_name(void * arg0, const char * arg1);
+char * flight_get_three_ds_mesh_name(void * arg0);
+/* Copies the borrowed UTF-8 text into name and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_three_ds_mesh_name(void * arg0, const char * arg1);
 uint16_t flight_get_three_ds_chunk_dispatch_entry_chunk_id(void * arg0);
 uint16_t flight_set_three_ds_chunk_dispatch_entry_chunk_id(void * arg0, uint16_t arg1);
+/* Reports the chunk_ids length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_three_ds_chunk_handler_chunk_ids(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces chunk_ids with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_three_ds_chunk_handler_chunk_ids(void * arg0, void * arg1, size_t arg2);
+/* Returns an owned copy of the key text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_three_ds_drop_tally_entry_key(void * arg0);
-void flight_field_set_three_ds_drop_tally_entry_key(void * arg0, const char * arg1);
+char * flight_get_three_ds_drop_tally_entry_key(void * arg0);
+/* Copies the borrowed UTF-8 text into key and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_three_ds_drop_tally_entry_key(void * arg0, const char * arg1);
+/* Returns an owned copy of the key text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_three_ds_material_entry_key(void * arg0);
-void flight_field_set_three_ds_material_entry_key(void * arg0, const char * arg1);
+char * flight_get_three_ds_material_entry_key(void * arg0);
+/* Copies the borrowed UTF-8 text into key and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_three_ds_material_entry_key(void * arg0, const char * arg1);
+/* Returns an owned copy of the key text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_three_ds_pivot_entry_key(void * arg0);
-void flight_field_set_three_ds_pivot_entry_key(void * arg0, const char * arg1);
+char * flight_get_three_ds_pivot_entry_key(void * arg0);
+/* Copies the borrowed UTF-8 text into key and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_three_ds_pivot_entry_key(void * arg0, const char * arg1);
 bool flight_are_scene3d_resource_failure_guards_enabled(void * arg0);
 void flight_disable_scene3d_resource_failure_guards(void * arg0);
 void flight_explain_scene3d_resource_coverage(void * arg0, void * arg1, void * arg2, void * arg3);
@@ -16555,6 +17988,8 @@ void * flight_create_screen_info(void);
 void * flight_create_screen_mode(void);
 /* Caller owns the return value; call flight_free_screen_permission_change when done. */
 void * flight_create_screen_permission_change(void);
+/* Caller owns the return value; call flight_free_screen_query_scratch when done. */
+void * flight_create_screen_query_scratch(void);
 /* Caller owns the return value; call flight_free_screen_signals when done. */
 void * flight_create_screen_signals(void);
 void flight_attach_screen_permission_change(void * arg0, void * arg1);
@@ -16622,14 +18057,18 @@ double flight_get_screen_info_depth_per_component(void * arg0);
 double flight_set_screen_info_depth_per_component(void * arg0, double arg1);
 double flight_get_screen_info_dpi(void * arg0);
 double flight_set_screen_info_dpi(void * arg0, double arg1);
+/* Returns an owned copy of the label text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_screen_info_label(void * arg0);
-void flight_field_set_screen_info_label(void * arg0, const char * arg1);
+char * flight_get_screen_info_label(void * arg0);
+/* Copies the borrowed UTF-8 text into label and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_screen_info_label(void * arg0, const char * arg1);
 bool flight_get_screen_info_internal(void * arg0);
 bool flight_set_screen_info_internal(void * arg0, bool arg1);
+/* Returns an owned copy of the touch_support text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_screen_info_touch_support(void * arg0);
-void flight_field_set_screen_info_touch_support(void * arg0, const char * arg1);
+char * flight_get_screen_info_touch_support(void * arg0);
+/* Copies the borrowed UTF-8 text into touch_support and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_screen_info_touch_support(void * arg0, const char * arg1);
 bool flight_get_screen_info_monochrome(void * arg0);
 bool flight_set_screen_info_monochrome(void * arg0, bool arg1);
 double flight_get_screen_mode_width(void * arg0);
@@ -16640,9 +18079,11 @@ double flight_get_screen_mode_refresh_rate(void * arg0);
 double flight_set_screen_mode_refresh_rate(void * arg0, double arg1);
 double flight_get_screen_mode_color_depth(void * arg0);
 double flight_set_screen_mode_color_depth(void * arg0, double arg1);
+/* Returns an owned copy of the pixel_format text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_screen_mode_pixel_format(void * arg0);
-void flight_field_set_screen_mode_pixel_format(void * arg0, const char * arg1);
+char * flight_get_screen_mode_pixel_format(void * arg0);
+/* Copies the borrowed UTF-8 text into pixel_format and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_screen_mode_pixel_format(void * arg0, const char * arg1);
 bool flight_get_screen_changed_metrics_bounds(void * arg0);
 bool flight_set_screen_changed_metrics_bounds(void * arg0, bool arg1);
 bool flight_get_screen_changed_metrics_work_area(void * arg0);
@@ -16822,6 +18263,8 @@ void flight_register_built_in_modifiers(void * arg0);
 void * flight_create_rim_modifier(void);
 /* Caller owns the return value; call flight_free_shaded_material when done. */
 void * flight_create_shaded_material(void);
+/* Caller owns the return value; call flight_free_string when done. */
+char * flight_shaded_material_kind(void);
 /* Caller owns the return value; call flight_free_toon_modifier when done. */
 void * flight_create_toon_modifier(void);
 /* Caller owns the return value; call flight_free_vertex_displace_modifier when done. */
@@ -17096,10 +18539,22 @@ bool flight_get_morph_shape_color_endpoint_alpha(void * arg0, void * arg1);
 bool flight_set_morph_shape_color_endpoint_alpha(void * arg0, float arg1);
 uint32_t flight_get_morph_shape_color_endpoint_color(void * arg0);
 uint32_t flight_set_morph_shape_color_endpoint_color(void * arg0, uint32_t arg1);
+/* Reports the alphas length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_morph_shape_gradient_endpoint_alphas(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces alphas with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_morph_shape_gradient_endpoint_alphas(void * arg0, void * arg1, size_t arg2);
+/* Reports the colors length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_morph_shape_gradient_endpoint_colors(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces colors with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_morph_shape_gradient_endpoint_colors(void * arg0, void * arg1, size_t arg2);
 bool flight_has_morph_shape_gradient_endpoint_focal_point_ratio(void * arg0);
 bool flight_clear_morph_shape_gradient_endpoint_focal_point_ratio(void * arg0);
 bool flight_get_morph_shape_gradient_endpoint_focal_point_ratio(void * arg0, void * arg1);
 bool flight_set_morph_shape_gradient_endpoint_focal_point_ratio(void * arg0, double arg1);
+/* Reports the ratios length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_morph_shape_gradient_endpoint_ratios(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces ratios with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_morph_shape_gradient_endpoint_ratios(void * arg0, void * arg1, size_t arg2);
 bool flight_has_morph_shape_line_endpoint_alpha(void * arg0);
 bool flight_clear_morph_shape_line_endpoint_alpha(void * arg0);
 bool flight_get_morph_shape_line_endpoint_alpha(void * arg0, void * arg1);
@@ -17120,13 +18575,39 @@ uint32_t flight_get_morph_shape_color_paint_binding_start_color(void * arg0);
 uint32_t flight_set_morph_shape_color_paint_binding_start_color(void * arg0, uint32_t arg1);
 size_t flight_get_morph_shape_gradient_paint_binding_command_index(void * arg0);
 size_t flight_set_morph_shape_gradient_paint_binding_command_index(void * arg0, size_t arg1);
+/* Returns an owned copy of the command_key text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_morph_shape_gradient_paint_binding_command_key(void * arg0);
-void flight_field_set_morph_shape_gradient_paint_binding_command_key(void * arg0, const char * arg1);
+char * flight_get_morph_shape_gradient_paint_binding_command_key(void * arg0);
+/* Copies the borrowed UTF-8 text into command_key and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_morph_shape_gradient_paint_binding_command_key(void * arg0, const char * arg1);
+/* Reports the end_alphas length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_morph_shape_gradient_paint_binding_end_alphas(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces end_alphas with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_morph_shape_gradient_paint_binding_end_alphas(void * arg0, void * arg1, size_t arg2);
+/* Reports the end_colors length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_morph_shape_gradient_paint_binding_end_colors(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces end_colors with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_morph_shape_gradient_paint_binding_end_colors(void * arg0, void * arg1, size_t arg2);
 double flight_get_morph_shape_gradient_paint_binding_end_focal_point_ratio(void * arg0);
 double flight_set_morph_shape_gradient_paint_binding_end_focal_point_ratio(void * arg0, double arg1);
+/* Reports the end_ratios length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_morph_shape_gradient_paint_binding_end_ratios(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces end_ratios with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_morph_shape_gradient_paint_binding_end_ratios(void * arg0, void * arg1, size_t arg2);
+/* Reports the start_alphas length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_morph_shape_gradient_paint_binding_start_alphas(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces start_alphas with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_morph_shape_gradient_paint_binding_start_alphas(void * arg0, void * arg1, size_t arg2);
+/* Reports the start_colors length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_morph_shape_gradient_paint_binding_start_colors(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces start_colors with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_morph_shape_gradient_paint_binding_start_colors(void * arg0, void * arg1, size_t arg2);
 double flight_get_morph_shape_gradient_paint_binding_start_focal_point_ratio(void * arg0);
 double flight_set_morph_shape_gradient_paint_binding_start_focal_point_ratio(void * arg0, double arg1);
+/* Reports the start_ratios length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_morph_shape_gradient_paint_binding_start_ratios(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces start_ratios with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_morph_shape_gradient_paint_binding_start_ratios(void * arg0, void * arg1, size_t arg2);
 size_t flight_get_morph_shape_line_paint_binding_command_index(void * arg0);
 size_t flight_set_morph_shape_line_paint_binding_command_index(void * arg0, size_t arg1);
 float flight_get_morph_shape_line_paint_binding_end_alpha(void * arg0);
@@ -17143,9 +18624,11 @@ double flight_get_morph_shape_line_paint_binding_start_thickness(void * arg0);
 double flight_set_morph_shape_line_paint_binding_start_thickness(void * arg0, double arg1);
 size_t flight_get_morph_shape_texture_paint_binding_command_index(void * arg0);
 size_t flight_set_morph_shape_texture_paint_binding_command_index(void * arg0, size_t arg1);
+/* Returns an owned copy of the command_key text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_morph_shape_texture_paint_binding_command_key(void * arg0);
-void flight_field_set_morph_shape_texture_paint_binding_command_key(void * arg0, const char * arg1);
+char * flight_get_morph_shape_texture_paint_binding_command_key(void * arg0);
+/* Copies the borrowed UTF-8 text into command_key and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_morph_shape_texture_paint_binding_command_key(void * arg0, const char * arg1);
 double flight_get_shape_scale9_grid_x(void * arg0);
 double flight_set_shape_scale9_grid_x(void * arg0, double arg1);
 double flight_get_shape_scale9_grid_y(void * arg0);
@@ -17154,9 +18637,11 @@ double flight_get_shape_scale9_grid_width(void * arg0);
 double flight_set_shape_scale9_grid_width(void * arg0, double arg1);
 double flight_get_shape_scale9_grid_height(void * arg0);
 double flight_set_shape_scale9_grid_height(void * arg0, double arg1);
+/* Returns an owned copy of the key text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_shape_bounds_command_key(void * arg0);
-void flight_field_set_shape_bounds_command_key(void * arg0, const char * arg1);
+char * flight_get_shape_bounds_command_key(void * arg0);
+/* Copies the borrowed UTF-8 text into key and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_shape_bounds_command_key(void * arg0, const char * arg1);
 bool flight_get_shape_bounds_explanation_complete(void * arg0);
 bool flight_set_shape_bounds_explanation_complete(void * arg0, bool arg1);
 float flight_get_shape_fill_region_alpha(void * arg0);
@@ -17173,6 +18658,8 @@ size_t flight_get_morph_shape_gradient_endpoint_explanation_start_stop_count(voi
 size_t flight_set_morph_shape_gradient_endpoint_explanation_start_stop_count(void * arg0, size_t arg1);
 bool flight_get_morph_shape_gradient_endpoint_explanation_supported(void * arg0);
 bool flight_set_morph_shape_gradient_endpoint_explanation_supported(void * arg0, bool arg1);
+/* Caller owns the return value; call flight_free_string when done. */
+char * flight_default_shape_command_schemas(void);
 /* Caller owns the return value; call flight_free_string when done. */
 char * flight_format_shape_json(const FlightNode * arg0, void * arg1);
 /* Caller owns the return value; call flight_free_node when done. */
@@ -17199,17 +18686,21 @@ bool flight_clear_share_title_content_text(void * arg0);
 /* Caller owns the return value; call flight_free_string when done. */
 char * flight_get_share_title_content_text(void * arg0);
 bool flight_set_share_title_content_text(void * arg0, const char * arg1);
+/* Returns an owned copy of the title text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_share_title_content_title(void * arg0);
-void flight_field_set_share_title_content_title(void * arg0, const char * arg1);
+char * flight_get_share_title_content_title(void * arg0);
+/* Copies the borrowed UTF-8 text into title and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_share_title_content_title(void * arg0, const char * arg1);
 bool flight_has_share_title_content_url(void * arg0);
 bool flight_clear_share_title_content_url(void * arg0);
 /* Caller owns the return value; call flight_free_string when done. */
 char * flight_get_share_title_content_url(void * arg0);
 bool flight_set_share_title_content_url(void * arg0, const char * arg1);
+/* Returns an owned copy of the text text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_share_text_content_text(void * arg0);
-void flight_field_set_share_text_content_text(void * arg0, const char * arg1);
+char * flight_get_share_text_content_text(void * arg0);
+/* Copies the borrowed UTF-8 text into text and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_share_text_content_text(void * arg0, const char * arg1);
 bool flight_has_share_text_content_title(void * arg0);
 bool flight_clear_share_text_content_title(void * arg0);
 /* Caller owns the return value; call flight_free_string when done. */
@@ -17230,18 +18721,26 @@ bool flight_clear_share_url_content_title(void * arg0);
 /* Caller owns the return value; call flight_free_string when done. */
 char * flight_get_share_url_content_title(void * arg0);
 bool flight_set_share_url_content_title(void * arg0, const char * arg1);
+/* Returns an owned copy of the url text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_share_url_content_url(void * arg0);
-void flight_field_set_share_url_content_url(void * arg0, const char * arg1);
+char * flight_get_share_url_content_url(void * arg0);
+/* Copies the borrowed UTF-8 text into url and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_share_url_content_url(void * arg0, const char * arg1);
+/* Returns an owned copy of the name text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_share_file_name(void * arg0);
-void flight_field_set_share_file_name(void * arg0, const char * arg1);
+char * flight_get_share_file_name(void * arg0);
+/* Copies the borrowed UTF-8 text into name and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_share_file_name(void * arg0, const char * arg1);
+/* Returns an owned copy of the mime_type text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_share_file_mime_type(void * arg0);
-void flight_field_set_share_file_mime_type(void * arg0, const char * arg1);
+char * flight_get_share_file_mime_type(void * arg0);
+/* Copies the borrowed UTF-8 text into mime_type and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_share_file_mime_type(void * arg0, const char * arg1);
+/* Returns an owned copy of the data_url text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_share_file_data_url(void * arg0);
-void flight_field_set_share_file_data_url(void * arg0, const char * arg1);
+char * flight_get_share_file_data_url(void * arg0);
+/* Copies the borrowed UTF-8 text into data_url and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_share_file_data_url(void * arg0, const char * arg1);
 bool flight_has_share_files_content_text(void * arg0);
 bool flight_clear_share_files_content_text(void * arg0);
 /* Caller owns the return value; call flight_free_string when done. */
@@ -17288,12 +18787,16 @@ void flight_shell_beep(void * arg0);
 void * flight_spawn_shell_process(void * arg0, const char * arg1, const char * const * arg2, size_t arg3, void * arg4);
 /* On successful completion, caller owns the callback value; call flight_free_shell_shortcut_link_write_outcome when done. */
 void flight_write_shell_shortcut_link(void * arg0, const char * arg1, void * arg2, uint32_t arg3, void (*arg4)(void *, void *, char *), void * arg5);
+/* Returns an owned copy of the message text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_shell_path_open_outcome_operation_failed_message(void * arg0);
-void flight_field_set_shell_path_open_outcome_operation_failed_message(void * arg0, const char * arg1);
+char * flight_get_shell_path_open_outcome_operation_failed_message(void * arg0);
+/* Copies the borrowed UTF-8 text into message and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_shell_path_open_outcome_operation_failed_message(void * arg0, const char * arg1);
+/* Returns an owned copy of the target text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_shell_shortcut_link_target(void * arg0);
-void flight_field_set_shell_shortcut_link_target(void * arg0, const char * arg1);
+char * flight_get_shell_shortcut_link_target(void * arg0);
+/* Copies the borrowed UTF-8 text into target and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_shell_shortcut_link_target(void * arg0, const char * arg1);
 bool flight_has_shell_shortcut_link_app_user_model_id(void * arg0);
 bool flight_clear_shell_shortcut_link_app_user_model_id(void * arg0);
 /* Caller owns the return value; call flight_free_string when done. */
@@ -17323,9 +18826,11 @@ bool flight_clear_shell_shortcut_link_working_directory(void * arg0);
 /* Caller owns the return value; call flight_free_string when done. */
 char * flight_get_shell_shortcut_link_working_directory(void * arg0);
 bool flight_set_shell_shortcut_link_working_directory(void * arg0, const char * arg1);
+/* Returns an owned copy of the message text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_shell_shortcut_link_read_outcome_operation_failed_message(void * arg0);
-void flight_field_set_shell_shortcut_link_read_outcome_operation_failed_message(void * arg0, const char * arg1);
+char * flight_get_shell_shortcut_link_read_outcome_operation_failed_message(void * arg0);
+/* Copies the borrowed UTF-8 text into message and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_shell_shortcut_link_read_outcome_operation_failed_message(void * arg0, const char * arg1);
 bool flight_has_shell_process_options_cwd(void * arg0);
 bool flight_clear_shell_process_options_cwd(void * arg0);
 /* Caller owns the return value; call flight_free_string when done. */
@@ -17374,12 +18879,16 @@ void flight_dispose_global_shortcut(void * arg0, void * arg1, void (*arg2)(void 
 void flight_query_global_shortcut_conflict(void * arg0, const char * arg1, void (*arg2)(void *, void *, char *), void * arg3);
 /* On successful completion, caller owns the callback value; call flight_free_global_shortcut_query_outcome when done. */
 void flight_query_global_shortcut_registration(void * arg0, const char * arg1, void (*arg2)(void *, void *, char *), void * arg3);
+/* Returns an owned copy of the token text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_accelerator_parse_error_token(void * arg0);
-void flight_field_set_accelerator_parse_error_token(void * arg0, const char * arg1);
+char * flight_get_accelerator_parse_error_token(void * arg0);
+/* Copies the borrowed UTF-8 text into token and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_accelerator_parse_error_token(void * arg0, const char * arg1);
+/* Returns an owned copy of the key text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_parsed_accelerator_key(void * arg0);
-void flight_field_set_parsed_accelerator_key(void * arg0, const char * arg1);
+char * flight_get_parsed_accelerator_key(void * arg0);
+/* Copies the borrowed UTF-8 text into key and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_parsed_accelerator_key(void * arg0, const char * arg1);
 void flight_disconnect_signal_connection(void * arg0);
 void flight_pause_signal_connection(void * arg0);
 void flight_resume_signal_connection(void * arg0);
@@ -17516,8 +19025,36 @@ void flight_register_skeleton_2d_transform_constraint_solver(void * arg0);
 void flight_solve_skeleton_2d_transform_constraint__skeleton2_dik_constraint(void * arg0, void * arg1);
 void flight_solve_skeleton_2d_transform_constraint__skeleton2_dpath_constraint(void * arg0, void * arg1);
 void flight_solve_skeleton_2d_transform_constraint__skeleton2_dtransform_constraint(void * arg0, void * arg1);
+/* Reports the offsets length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_skeleton2_dslot_deform_offsets(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces offsets with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_skeleton2_dslot_deform_offsets(void * arg0, void * arg1, size_t arg2);
+/* Reports the bone_matrices length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_skeleton2_d_bone_matrices(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces bone_matrices with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_skeleton2_d_bone_matrices(void * arg0, void * arg1, size_t arg2);
+/* Reports the inverse_bind_matrices length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_skeleton2_d_inverse_bind_matrices(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces inverse_bind_matrices with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_skeleton2_d_inverse_bind_matrices(void * arg0, void * arg1, size_t arg2);
+/* Reports the world_matrices length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_skeleton2_d_world_matrices(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces world_matrices with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_skeleton2_d_world_matrices(void * arg0, void * arg1, size_t arg2);
+/* Reports the influence_counts length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_skin2_d_influence_counts(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces influence_counts with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_skin2_d_influence_counts(void * arg0, void * arg1, size_t arg2);
+/* Reports the influences length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_skin2_d_influences(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces influences with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_skin2_d_influences(void * arg0, void * arg1, size_t arg2);
 bool flight_get_skeleton2_dik_constraint_bend_positive(void * arg0);
 bool flight_set_skeleton2_dik_constraint_bend_positive(void * arg0, bool arg1);
+/* Reports the bone_indices length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_skeleton2_dik_constraint_bone_indices(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces bone_indices with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_skeleton2_dik_constraint_bone_indices(void * arg0, void * arg1, size_t arg2);
 bool flight_get_skeleton2_dik_constraint_compress(void * arg0);
 bool flight_set_skeleton2_dik_constraint_compress(void * arg0, bool arg1);
 double flight_get_skeleton2_dik_constraint_mix(void * arg0);
@@ -17526,6 +19063,10 @@ bool flight_get_skeleton2_dik_constraint_stretch(void * arg0);
 bool flight_set_skeleton2_dik_constraint_stretch(void * arg0, bool arg1);
 int32_t flight_get_skeleton2_dik_constraint_target_bone_index(void * arg0);
 int32_t flight_set_skeleton2_dik_constraint_target_bone_index(void * arg0, int32_t arg1);
+/* Reports the bone_indices length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_skeleton2_dpath_constraint_bone_indices(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces bone_indices with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_skeleton2_dpath_constraint_bone_indices(void * arg0, void * arg1, size_t arg2);
 double flight_get_skeleton2_dpath_constraint_mix(void * arg0);
 double flight_set_skeleton2_dpath_constraint_mix(void * arg0, double arg1);
 double flight_get_skeleton2_dpath_constraint_mix_rotate(void * arg0);
@@ -17536,19 +19077,29 @@ double flight_get_skeleton2_dpath_constraint_mix_y(void * arg0);
 double flight_set_skeleton2_dpath_constraint_mix_y(void * arg0, double arg1);
 double flight_get_skeleton2_dpath_constraint_position(void * arg0);
 double flight_set_skeleton2_dpath_constraint_position(void * arg0, double arg1);
+/* Returns an owned copy of the position_mode text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_skeleton2_dpath_constraint_position_mode(void * arg0);
-void flight_field_set_skeleton2_dpath_constraint_position_mode(void * arg0, const char * arg1);
+char * flight_get_skeleton2_dpath_constraint_position_mode(void * arg0);
+/* Copies the borrowed UTF-8 text into position_mode and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_skeleton2_dpath_constraint_position_mode(void * arg0, const char * arg1);
+/* Returns an owned copy of the rotate_mode text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_skeleton2_dpath_constraint_rotate_mode(void * arg0);
-void flight_field_set_skeleton2_dpath_constraint_rotate_mode(void * arg0, const char * arg1);
+char * flight_get_skeleton2_dpath_constraint_rotate_mode(void * arg0);
+/* Copies the borrowed UTF-8 text into rotate_mode and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_skeleton2_dpath_constraint_rotate_mode(void * arg0, const char * arg1);
 double flight_get_skeleton2_dpath_constraint_spacing(void * arg0);
 double flight_set_skeleton2_dpath_constraint_spacing(void * arg0, double arg1);
+/* Returns an owned copy of the spacing_mode text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_skeleton2_dpath_constraint_spacing_mode(void * arg0);
-void flight_field_set_skeleton2_dpath_constraint_spacing_mode(void * arg0, const char * arg1);
+char * flight_get_skeleton2_dpath_constraint_spacing_mode(void * arg0);
+/* Copies the borrowed UTF-8 text into spacing_mode and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_skeleton2_dpath_constraint_spacing_mode(void * arg0, const char * arg1);
 int32_t flight_get_skeleton2_dpath_constraint_target_slot_index(void * arg0);
 int32_t flight_set_skeleton2_dpath_constraint_target_slot_index(void * arg0, int32_t arg1);
+/* Reports the bone_indices length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_skeleton2_dtransform_constraint_bone_indices(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces bone_indices with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_skeleton2_dtransform_constraint_bone_indices(void * arg0, void * arg1, size_t arg2);
 double flight_get_skeleton2_dtransform_constraint_mix(void * arg0);
 double flight_set_skeleton2_dtransform_constraint_mix(void * arg0, double arg1);
 double flight_get_skeleton2_dtransform_constraint_mix_rotate(void * arg0);
@@ -17581,30 +19132,46 @@ size_t flight_get_skeleton2_ddeform_length_mismatch_addressed(void * arg0);
 size_t flight_set_skeleton2_ddeform_length_mismatch_addressed(void * arg0, size_t arg1);
 size_t flight_get_skeleton2_ddeform_length_mismatch_offsets(void * arg0);
 size_t flight_set_skeleton2_ddeform_length_mismatch_offsets(void * arg0, size_t arg1);
+/* Returns an owned copy of the subject text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_skeleton2_ddeform_length_mismatch_subject(void * arg0);
-void flight_field_set_skeleton2_ddeform_length_mismatch_subject(void * arg0, const char * arg1);
+char * flight_get_skeleton2_ddeform_length_mismatch_subject(void * arg0);
+/* Copies the borrowed UTF-8 text into subject and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_skeleton2_ddeform_length_mismatch_subject(void * arg0, const char * arg1);
 bool flight_get_skeleton2_ddeform_length_explanation_accepted(void * arg0);
 bool flight_set_skeleton2_ddeform_length_explanation_accepted(void * arg0, bool arg1);
 size_t flight_get_skeleton2_ddeform_length_explanation_addressed(void * arg0);
 size_t flight_set_skeleton2_ddeform_length_explanation_addressed(void * arg0, size_t arg1);
+/* Returns an owned copy of the addressing text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_skeleton2_ddeform_length_explanation_addressing(void * arg0);
-void flight_field_set_skeleton2_ddeform_length_explanation_addressing(void * arg0, const char * arg1);
+char * flight_get_skeleton2_ddeform_length_explanation_addressing(void * arg0);
+/* Copies the borrowed UTF-8 text into addressing and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_skeleton2_ddeform_length_explanation_addressing(void * arg0, const char * arg1);
 size_t flight_get_skeleton2_ddeform_length_explanation_offsets(void * arg0);
 size_t flight_set_skeleton2_ddeform_length_explanation_offsets(void * arg0, size_t arg1);
 int32_t flight_get_skeleton2_danimation_target_bone_index(void * arg0);
 int32_t flight_set_skeleton2_danimation_target_bone_index(void * arg0, int32_t arg1);
+/* Returns an owned copy of the path text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_skeleton2_danimation_target_path(void * arg0);
-void flight_field_set_skeleton2_danimation_target_path(void * arg0, const char * arg1);
+char * flight_get_skeleton2_danimation_target_path(void * arg0);
+/* Copies the borrowed UTF-8 text into path and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_skeleton2_danimation_target_path(void * arg0, const char * arg1);
+/* Returns an owned copy of the path text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_skeleton2_dslot_animation_target_path(void * arg0);
-void flight_field_set_skeleton2_dslot_animation_target_path(void * arg0, const char * arg1);
+char * flight_get_skeleton2_dslot_animation_target_path(void * arg0);
+/* Copies the borrowed UTF-8 text into path and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_skeleton2_dslot_animation_target_path(void * arg0, const char * arg1);
 int32_t flight_get_skeleton2_dslot_animation_target_slot_index(void * arg0);
 int32_t flight_set_skeleton2_dslot_animation_target_slot_index(void * arg0, int32_t arg1);
 int32_t flight_get_skeleton2_ddeform_animation_target_slot_index(void * arg0);
 int32_t flight_set_skeleton2_ddeform_animation_target_slot_index(void * arg0, int32_t arg1);
+/* Reports the orderings length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_skeleton2_ddraw_order_timeline_orderings(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces orderings with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_skeleton2_ddraw_order_timeline_orderings(void * arg0, void * arg1, size_t arg2);
+/* Reports the times length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_skeleton2_ddraw_order_timeline_times(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces times with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_skeleton2_ddraw_order_timeline_times(void * arg0, void * arg1, size_t arg2);
 /* Caller owns the return value; call flight_free_skeleton2_dimport when done. */
 void * flight_parse_dragon_bones_skeleton(const char * arg0, void * arg1);
 void flight_register_all_dragon_bones_handlers(void * arg0);
@@ -17748,16 +19315,28 @@ double flight_get_dragon_bones_bone_transform_x(void * arg0);
 double flight_set_dragon_bones_bone_transform_x(void * arg0, double arg1);
 double flight_get_dragon_bones_bone_transform_y(void * arg0);
 double flight_set_dragon_bones_bone_transform_y(void * arg0, double arg1);
+/* Reports the times length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_spine_binary_value_timeline_times(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces times with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_spine_binary_value_timeline_times(void * arg0, void * arg1, size_t arg2);
+/* Reports the values length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_spine_binary_value_timeline_values(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces values with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_spine_binary_value_timeline_values(void * arg0, void * arg1, size_t arg2);
 int32_t flight_get_spine_draw_order_move_offset(void * arg0);
 int32_t flight_set_spine_draw_order_move_offset(void * arg0, int32_t arg1);
 int32_t flight_get_spine_draw_order_move_slot_index(void * arg0);
 int32_t flight_set_spine_draw_order_move_slot_index(void * arg0, int32_t arg1);
+/* Returns an owned copy of the name text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_skeleton2_dimport_animation_name(void * arg0);
-void flight_field_set_skeleton2_dimport_animation_name(void * arg0, const char * arg1);
+char * flight_get_skeleton2_dimport_animation_name(void * arg0);
+/* Copies the borrowed UTF-8 text into name and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_skeleton2_dimport_animation_name(void * arg0, const char * arg1);
+/* Returns an owned copy of the format text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_skeleton2_djson_analysis_format(void * arg0);
-void flight_field_set_skeleton2_djson_analysis_format(void * arg0, const char * arg1);
+char * flight_get_skeleton2_djson_analysis_format(void * arg0);
+/* Copies the borrowed UTF-8 text into format and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_skeleton2_djson_analysis_format(void * arg0, const char * arg1);
 size_t flight_get_spine_binary_version_failure_bytes(void * arg0);
 size_t flight_set_spine_binary_version_failure_bytes(void * arg0, size_t arg1);
 bool flight_has_spine_binary_version_failure_v3_candidate(void * arg0);
@@ -17770,24 +19349,36 @@ bool flight_clear_spine_binary_version_failure_v4_candidate(void * arg0);
 /* Caller owns the return value; call flight_free_string when done. */
 char * flight_get_spine_binary_version_failure_v4_candidate(void * arg0);
 bool flight_set_spine_binary_version_failure_v4_candidate(void * arg0, const char * arg1);
+/* Returns an owned copy of the kind text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_spine_json_section_handler_entry_kind(void * arg0);
-void flight_field_set_spine_json_section_handler_entry_kind(void * arg0, const char * arg1);
+char * flight_get_spine_json_section_handler_entry_kind(void * arg0);
+/* Copies the borrowed UTF-8 text into kind and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_spine_json_section_handler_entry_kind(void * arg0, const char * arg1);
+/* Returns an owned copy of the kind text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_spine_json_timeline_handler_entry_kind(void * arg0);
-void flight_field_set_spine_json_timeline_handler_entry_kind(void * arg0, const char * arg1);
+char * flight_get_spine_json_timeline_handler_entry_kind(void * arg0);
+/* Copies the borrowed UTF-8 text into kind and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_spine_json_timeline_handler_entry_kind(void * arg0, const char * arg1);
+/* Returns an owned copy of the kind text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_spine_binary_section_handler_entry_kind(void * arg0);
-void flight_field_set_spine_binary_section_handler_entry_kind(void * arg0, const char * arg1);
+char * flight_get_spine_binary_section_handler_entry_kind(void * arg0);
+/* Copies the borrowed UTF-8 text into kind and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_spine_binary_section_handler_entry_kind(void * arg0, const char * arg1);
+/* Returns an owned copy of the kind text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_spine_binary_timeline_handler_entry_kind(void * arg0);
-void flight_field_set_spine_binary_timeline_handler_entry_kind(void * arg0, const char * arg1);
+char * flight_get_spine_binary_timeline_handler_entry_kind(void * arg0);
+/* Copies the borrowed UTF-8 text into kind and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_spine_binary_timeline_handler_entry_kind(void * arg0, const char * arg1);
+/* Returns an owned copy of the kind text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_dragon_bones_section_handler_entry_kind(void * arg0);
-void flight_field_set_dragon_bones_section_handler_entry_kind(void * arg0, const char * arg1);
+char * flight_get_dragon_bones_section_handler_entry_kind(void * arg0);
+/* Copies the borrowed UTF-8 text into kind and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_dragon_bones_section_handler_entry_kind(void * arg0, const char * arg1);
+/* Returns an owned copy of the kind text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_dragon_bones_timeline_handler_entry_kind(void * arg0);
-void flight_field_set_dragon_bones_timeline_handler_entry_kind(void * arg0, const char * arg1);
+char * flight_get_dragon_bones_timeline_handler_entry_kind(void * arg0);
+/* Copies the borrowed UTF-8 text into kind and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_dragon_bones_timeline_handler_entry_kind(void * arg0, const char * arg1);
 bool flight_are_skeleton3d_guards_enabled(void * arg0);
 void flight_disable_skeleton3d_guards(void * arg0);
 void flight_enable_skeleton3d_guards(void * arg0, void * arg1, double (*arg2)(void *), void * arg3, void (*arg4)(void *));
@@ -17824,9 +19415,11 @@ size_t flight_get_skeleton3_dvalidation_diagnostic_inverse_bind_matrices_length(
 size_t flight_set_skeleton3_dvalidation_diagnostic_inverse_bind_matrices_length(void * arg0, size_t arg1);
 size_t flight_get_skeleton3_dvalidation_diagnostic_expected_inverse_bind_matrices_length(void * arg0);
 size_t flight_set_skeleton3_dvalidation_diagnostic_expected_inverse_bind_matrices_length(void * arg0, size_t arg1);
+/* Returns an owned copy of the message text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_skeleton3_dvalidation_diagnostic_message(void * arg0);
-void flight_field_set_skeleton3_dvalidation_diagnostic_message(void * arg0, const char * arg1);
+char * flight_get_skeleton3_dvalidation_diagnostic_message(void * arg0);
+/* Copies the borrowed UTF-8 text into message and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_skeleton3_dvalidation_diagnostic_message(void * arg0, const char * arg1);
 bool flight_get_skeleton3_dguard_state_enabled(void * arg0);
 bool flight_set_skeleton3_dguard_state_enabled(void * arg0, bool arg1);
 /* Caller owns the return value; call flight_free_snapshot_guard_state when done. */
@@ -17857,31 +19450,41 @@ void * flight_open_tcp_socket(void * arg0, void * arg1);
 bool flight_send_socket_message(void * arg0, void * arg1, void * arg2);
 bool flight_get_socket_message_binary(void * arg0);
 bool flight_set_socket_message_binary(void * arg0, bool arg1);
+/* Returns an owned copy of the url text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_socket_options_url(void * arg0);
-void flight_field_set_socket_options_url(void * arg0, const char * arg1);
+char * flight_get_socket_options_url(void * arg0);
+/* Copies the borrowed UTF-8 text into url and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_socket_options_url(void * arg0, const char * arg1);
 int32_t flight_get_socket_close_info_code(void * arg0);
 int32_t flight_set_socket_close_info_code(void * arg0, int32_t arg1);
+/* Returns an owned copy of the reason text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_socket_close_info_reason(void * arg0);
-void flight_field_set_socket_close_info_reason(void * arg0, const char * arg1);
+char * flight_get_socket_close_info_reason(void * arg0);
+/* Copies the borrowed UTF-8 text into reason and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_socket_close_info_reason(void * arg0, const char * arg1);
 bool flight_get_socket_close_info_was_clean(void * arg0);
 bool flight_set_socket_close_info_was_clean(void * arg0, bool arg1);
+/* Returns an owned copy of the host text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_tcp_socket_options_host(void * arg0);
-void flight_field_set_tcp_socket_options_host(void * arg0, const char * arg1);
+char * flight_get_tcp_socket_options_host(void * arg0);
+/* Copies the borrowed UTF-8 text into host and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_tcp_socket_options_host(void * arg0, const char * arg1);
 int32_t flight_get_tcp_socket_options_port(void * arg0);
 int32_t flight_set_tcp_socket_options_port(void * arg0, int32_t arg1);
 bool flight_get_socket_runtime_delivering(void * arg0);
 bool flight_set_socket_runtime_delivering(void * arg0, bool arg1);
 bool flight_get_socket_runtime_disposed(void * arg0);
 bool flight_set_socket_runtime_disposed(void * arg0, bool arg1);
+/* Returns an owned copy of the url text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_socket_url(void * arg0);
-void flight_field_set_socket_url(void * arg0, const char * arg1);
+char * flight_get_socket_url(void * arg0);
+/* Copies the borrowed UTF-8 text into url and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_socket_url(void * arg0, const char * arg1);
+/* Returns an owned copy of the url text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_socket_send_failure_explanation_url(void * arg0);
-void flight_field_set_socket_send_failure_explanation_url(void * arg0, const char * arg1);
+char * flight_get_socket_send_failure_explanation_url(void * arg0);
+/* Copies the borrowed UTF-8 text into url and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_socket_send_failure_explanation_url(void * arg0, const char * arg1);
 bool flight_get_socket_guard_state_enabled(void * arg0);
 bool flight_set_socket_guard_state_enabled(void * arg0, bool arg1);
 /* Caller owns the return value; call flight_free_spatial_index_backend3_d when done. */
@@ -17922,6 +19525,9 @@ void flight_report_spatial_indexing(void * arg0);
 void flight_set_spatial_indexing_guard(void * arg0 /* cloned; caller retains its handle */);
 /* Caller owns the return value; call flight_free_spatial_index_backend2_d when done. */
 void * flight_create_uniform_grid_spatial_backend_2d(double arg0);
+uint32_t flight_max_indexed_cells_per_object(void);
+/* Caller owns the return value; call flight_free_spatial_aabb3_d when done. */
+void * flight_create_spatial_aabb_3d(void);
 /* Caller owns the return value; call flight_free_spatial_index_backend3_d when done. */
 void * flight_create_uniform_grid_spatial_backend_3d(double arg0);
 double flight_get_spatial_aabb2_d_min_x(void * arg0);
@@ -18044,9 +19650,11 @@ void flight_stop_spritesheet_player(void * arg0);
 bool flight_update_spritesheet_player(void * arg0, double arg1);
 bool flight_validate_spritesheet(void * arg0, void * arg1);
 bool flight_validate_spritesheet_data(void * arg0, void * arg1);
+/* Returns an owned copy of the value text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_spritesheet_frame_pattern_name_value(void * arg0);
-void flight_field_set_spritesheet_frame_pattern_name_value(void * arg0, const char * arg1);
+char * flight_get_spritesheet_frame_pattern_name_value(void * arg0);
+/* Copies the borrowed UTF-8 text into value and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_spritesheet_frame_pattern_name_value(void * arg0, const char * arg1);
 bool flight_has_spritesheet_validation_diagnostic_animation_name(void * arg0);
 bool flight_clear_spritesheet_validation_diagnostic_animation_name(void * arg0);
 /* Caller owns the return value; call flight_free_string when done. */
@@ -18056,9 +19664,11 @@ bool flight_has_spritesheet_validation_diagnostic_frame_index(void * arg0);
 bool flight_clear_spritesheet_validation_diagnostic_frame_index(void * arg0);
 bool flight_get_spritesheet_validation_diagnostic_frame_index(void * arg0, void * arg1);
 bool flight_set_spritesheet_validation_diagnostic_frame_index(void * arg0, size_t arg1);
+/* Returns an owned copy of the message text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_spritesheet_validation_diagnostic_message(void * arg0);
-void flight_field_set_spritesheet_validation_diagnostic_message(void * arg0, const char * arg1);
+char * flight_get_spritesheet_validation_diagnostic_message(void * arg0);
+/* Copies the borrowed UTF-8 text into message and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_spritesheet_validation_diagnostic_message(void * arg0, const char * arg1);
 int32_t flight_get_spritesheet_frame_id(void * arg0);
 int32_t flight_set_spritesheet_frame_id(void * arg0, int32_t arg1);
 float flight_get_spritesheet_frame_offset_x(void * arg0);
@@ -18075,6 +19685,10 @@ bool flight_get_spritesheet_frame_pivot_y(void * arg0, void * arg1);
 bool flight_set_spritesheet_frame_pivot_y(void * arg0, float arg1);
 bool flight_get_spritesheet_frame_rotated(void * arg0);
 bool flight_set_spritesheet_frame_rotated(void * arg0, bool arg1);
+/* Reports the frames length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_spritesheet_animation_frames(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces frames with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_spritesheet_animation_frames(void * arg0, void * arg1, size_t arg2);
 double flight_get_spritesheet_animation_frame_duration(void * arg0);
 double flight_set_spritesheet_animation_frame_duration(void * arg0, double arg1);
 bool flight_has_spritesheet_animation_frame_durations(void * arg0);
@@ -18113,9 +19727,11 @@ bool flight_get_spritesheet_animation_frame_name_options_repeat_count(void * arg
 bool flight_set_spritesheet_animation_frame_name_options_repeat_count(void * arg0, int32_t arg1);
 float flight_get_spritesheet_frame_data_height(void * arg0);
 float flight_set_spritesheet_frame_data_height(void * arg0, float arg1);
+/* Returns an owned copy of the name text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_spritesheet_frame_data_name(void * arg0);
-void flight_field_set_spritesheet_frame_data_name(void * arg0, const char * arg1);
+char * flight_get_spritesheet_frame_data_name(void * arg0);
+/* Copies the borrowed UTF-8 text into name and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_spritesheet_frame_data_name(void * arg0, const char * arg1);
 float flight_get_spritesheet_frame_data_offset_x(void * arg0);
 float flight_set_spritesheet_frame_data_offset_x(void * arg0, float arg1);
 float flight_get_spritesheet_frame_data_offset_y(void * arg0);
@@ -18148,16 +19764,17 @@ bool flight_get_spritesheet_animation_data_frame_durations(void * arg0, void * a
 bool flight_set_spritesheet_animation_data_frame_durations(void * arg0, void * arg1, size_t arg2);
 int32_t flight_get_spritesheet_animation_data_repeat_count(void * arg0);
 int32_t flight_set_spritesheet_animation_data_repeat_count(void * arg0, int32_t arg1);
+/* Returns an owned copy of the name text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_spritesheet_animation_data_name(void * arg0);
-void flight_field_set_spritesheet_animation_data_name(void * arg0, const char * arg1);
+char * flight_get_spritesheet_animation_data_name(void * arg0);
+/* Copies the borrowed UTF-8 text into name and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_spritesheet_animation_data_name(void * arg0, const char * arg1);
 float flight_get_spritesheet_animation_data_origin_x(void * arg0);
 float flight_set_spritesheet_animation_data_origin_x(void * arg0, float arg1);
 float flight_get_spritesheet_animation_data_origin_y(void * arg0);
 float flight_set_spritesheet_animation_data_origin_y(void * arg0, float arg1);
-/* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_spritesheet_data_image_file(void * arg0);
-void flight_field_set_spritesheet_data_image_file(void * arg0, const char * arg1);
+/* Copies the borrowed UTF-8 text into image_file and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_spritesheet_data_image_file(void * arg0, const char * arg1);
 float flight_set_spritesheet_data_image_height(void * arg0, float arg1);
 float flight_set_spritesheet_data_image_width(void * arg0, float arg1);
 float flight_set_spritesheet_data_scale(void * arg0, float arg1);
@@ -18218,22 +19835,42 @@ void * flight_parse_texture_packer_spritesheet_document(const char * arg0, void 
 /* Caller owns the return value; call flight_free_string when done. */
 char * flight_serialize_texture_packer_spritesheet(void * arg0, void * arg1, void * arg2);
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_aseprite_layer_blend_mode(void * arg0);
-void flight_field_set_aseprite_layer_blend_mode(void * arg0, const char * arg1);
+char * flight_spritesheet_format_kind_aseprite(void);
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_aseprite_layer_name(void * arg0);
-void flight_field_set_aseprite_layer_name(void * arg0, const char * arg1);
+char * flight_spritesheet_format_kind_cocos_plist(void);
+/* Caller owns the return value; call flight_free_string when done. */
+char * flight_spritesheet_format_kind_libgdx_atlas(void);
+/* Caller owns the return value; call flight_free_string when done. */
+char * flight_spritesheet_format_kind_starling(void);
+/* Caller owns the return value; call flight_free_string when done. */
+char * flight_spritesheet_format_kind_texture_packer(void);
+/* Returns an owned copy of the blend_mode text, or NULL for a NULL handle. */
+/* Caller owns the return value; call flight_free_string when done. */
+char * flight_get_aseprite_layer_blend_mode(void * arg0);
+/* Copies the borrowed UTF-8 text into blend_mode and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_aseprite_layer_blend_mode(void * arg0, const char * arg1);
+/* Returns an owned copy of the name text, or NULL for a NULL handle. */
+/* Caller owns the return value; call flight_free_string when done. */
+char * flight_get_aseprite_layer_name(void * arg0);
+/* Copies the borrowed UTF-8 text into name and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_aseprite_layer_name(void * arg0, const char * arg1);
 float flight_get_aseprite_layer_opacity(void * arg0);
 float flight_set_aseprite_layer_opacity(void * arg0, float arg1);
+/* Returns an owned copy of the app text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_aseprite_meta_app(void * arg0);
-void flight_field_set_aseprite_meta_app(void * arg0, const char * arg1);
+char * flight_get_aseprite_meta_app(void * arg0);
+/* Copies the borrowed UTF-8 text into app and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_aseprite_meta_app(void * arg0, const char * arg1);
+/* Returns an owned copy of the format text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_aseprite_meta_format(void * arg0);
-void flight_field_set_aseprite_meta_format(void * arg0, const char * arg1);
+char * flight_get_aseprite_meta_format(void * arg0);
+/* Copies the borrowed UTF-8 text into format and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_aseprite_meta_format(void * arg0, const char * arg1);
+/* Returns an owned copy of the image text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_aseprite_meta_image(void * arg0);
-void flight_field_set_aseprite_meta_image(void * arg0, const char * arg1);
+char * flight_get_aseprite_meta_image(void * arg0);
+/* Copies the borrowed UTF-8 text into image and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_aseprite_meta_image(void * arg0, const char * arg1);
 bool flight_has_aseprite_meta_layers(void * arg0);
 bool flight_clear_aseprite_meta_layers(void * arg0);
 bool flight_get_aseprite_meta_layers_len(void * arg0, void * arg1);
@@ -18244,21 +19881,27 @@ char * flight_get_aseprite_meta_layers_name(void * arg0, size_t arg1);
 bool flight_get_aseprite_meta_layers_opacity(void * arg0, size_t arg1, void * arg2);
 /* Sets the list from parallel arrays of len items, one per record field in declaration order; a NULL array with len 0 sets an empty list, and NULL or invalid UTF-8 text refuses the call without change. */
 bool flight_set_aseprite_meta_layers(void * arg0, const char * const * arg1, const char * const * arg2, void * arg3, size_t arg4);
+/* Returns an owned copy of the version text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_aseprite_meta_version(void * arg0);
-void flight_field_set_aseprite_meta_version(void * arg0, const char * arg1);
+char * flight_get_aseprite_meta_version(void * arg0);
+/* Copies the borrowed UTF-8 text into version and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_aseprite_meta_version(void * arg0, const char * arg1);
 float flight_get_aseprite_array_frame_duration(void * arg0);
 float flight_set_aseprite_array_frame_duration(void * arg0, float arg1);
+/* Returns an owned copy of the filename text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_aseprite_array_frame_filename(void * arg0);
-void flight_field_set_aseprite_array_frame_filename(void * arg0, const char * arg1);
+char * flight_get_aseprite_array_frame_filename(void * arg0);
+/* Copies the borrowed UTF-8 text into filename and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_aseprite_array_frame_filename(void * arg0, const char * arg1);
 bool flight_get_aseprite_array_frame_rotated(void * arg0);
 bool flight_set_aseprite_array_frame_rotated(void * arg0, bool arg1);
 bool flight_get_aseprite_array_frame_trimmed(void * arg0);
 bool flight_set_aseprite_array_frame_trimmed(void * arg0, bool arg1);
+/* Returns an owned copy of the name text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_aseprite_named_frame_name(void * arg0);
-void flight_field_set_aseprite_named_frame_name(void * arg0, const char * arg1);
+char * flight_get_aseprite_named_frame_name(void * arg0);
+/* Copies the borrowed UTF-8 text into name and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_aseprite_named_frame_name(void * arg0, const char * arg1);
 bool flight_has_aseprite_serialize_options_variant(void * arg0);
 bool flight_clear_aseprite_serialize_options_variant(void * arg0);
 bool flight_get_aseprite_serialize_options_variant(void * arg0, void * arg1);
@@ -18267,30 +19910,42 @@ bool flight_has_texture_packer_serialize_options_variant(void * arg0);
 bool flight_clear_texture_packer_serialize_options_variant(void * arg0);
 bool flight_get_texture_packer_serialize_options_variant(void * arg0, void * arg1);
 bool flight_set_texture_packer_serialize_options_variant(void * arg0, uint32_t arg1);
+/* Returns an owned copy of the frame text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_cocos_plist_frame_frame(void * arg0);
-void flight_field_set_cocos_plist_frame_frame(void * arg0, const char * arg1);
+char * flight_get_cocos_plist_frame_frame(void * arg0);
+/* Copies the borrowed UTF-8 text into frame and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_cocos_plist_frame_frame(void * arg0, const char * arg1);
+/* Returns an owned copy of the sprite_offset text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_cocos_plist_frame_sprite_offset(void * arg0);
-void flight_field_set_cocos_plist_frame_sprite_offset(void * arg0, const char * arg1);
+char * flight_get_cocos_plist_frame_sprite_offset(void * arg0);
+/* Copies the borrowed UTF-8 text into sprite_offset and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_cocos_plist_frame_sprite_offset(void * arg0, const char * arg1);
+/* Returns an owned copy of the sprite_size text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_cocos_plist_frame_sprite_size(void * arg0);
-void flight_field_set_cocos_plist_frame_sprite_size(void * arg0, const char * arg1);
+char * flight_get_cocos_plist_frame_sprite_size(void * arg0);
+/* Copies the borrowed UTF-8 text into sprite_size and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_cocos_plist_frame_sprite_size(void * arg0, const char * arg1);
+/* Returns an owned copy of the sprite_source_size text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_cocos_plist_frame_sprite_source_size(void * arg0);
-void flight_field_set_cocos_plist_frame_sprite_source_size(void * arg0, const char * arg1);
+char * flight_get_cocos_plist_frame_sprite_source_size(void * arg0);
+/* Copies the borrowed UTF-8 text into sprite_source_size and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_cocos_plist_frame_sprite_source_size(void * arg0, const char * arg1);
 bool flight_get_cocos_plist_frame_sprite_trimmed(void * arg0);
 bool flight_set_cocos_plist_frame_sprite_trimmed(void * arg0, bool arg1);
 bool flight_get_cocos_plist_frame_texture_rotated(void * arg0);
 bool flight_set_cocos_plist_frame_texture_rotated(void * arg0, bool arg1);
 int32_t flight_get_cocos_plist_metadata_format(void * arg0);
 int32_t flight_set_cocos_plist_metadata_format(void * arg0, int32_t arg1);
+/* Returns an owned copy of the size text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_cocos_plist_metadata_size(void * arg0);
-void flight_field_set_cocos_plist_metadata_size(void * arg0, const char * arg1);
+char * flight_get_cocos_plist_metadata_size(void * arg0);
+/* Copies the borrowed UTF-8 text into size and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_cocos_plist_metadata_size(void * arg0, const char * arg1);
+/* Returns an owned copy of the texture_file_name text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_cocos_plist_metadata_texture_file_name(void * arg0);
-void flight_field_set_cocos_plist_metadata_texture_file_name(void * arg0, const char * arg1);
+char * flight_get_cocos_plist_metadata_texture_file_name(void * arg0);
+/* Copies the borrowed UTF-8 text into texture_file_name and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_cocos_plist_metadata_texture_file_name(void * arg0, const char * arg1);
 bool flight_has_starling_sub_texture_frame_height(void * arg0);
 bool flight_clear_starling_sub_texture_frame_height(void * arg0);
 bool flight_get_starling_sub_texture_frame_height(void * arg0, void * arg1);
@@ -18309,9 +19964,11 @@ bool flight_get_starling_sub_texture_frame_y(void * arg0, void * arg1);
 bool flight_set_starling_sub_texture_frame_y(void * arg0, float arg1);
 float flight_get_starling_sub_texture_height(void * arg0);
 float flight_set_starling_sub_texture_height(void * arg0, float arg1);
+/* Returns an owned copy of the name text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_starling_sub_texture_name(void * arg0);
-void flight_field_set_starling_sub_texture_name(void * arg0, const char * arg1);
+char * flight_get_starling_sub_texture_name(void * arg0);
+/* Copies the borrowed UTF-8 text into name and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_starling_sub_texture_name(void * arg0, const char * arg1);
 bool flight_has_starling_sub_texture_pivot_x(void * arg0);
 bool flight_clear_starling_sub_texture_pivot_x(void * arg0);
 bool flight_get_starling_sub_texture_pivot_x(void * arg0, void * arg1);
@@ -18330,9 +19987,11 @@ float flight_get_starling_sub_texture_x(void * arg0);
 float flight_set_starling_sub_texture_x(void * arg0, float arg1);
 float flight_get_starling_sub_texture_y(void * arg0);
 float flight_set_starling_sub_texture_y(void * arg0, float arg1);
+/* Returns an owned copy of the image_path text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_starling_document_image_path(void * arg0);
-void flight_field_set_starling_document_image_path(void * arg0, const char * arg1);
+char * flight_get_starling_document_image_path(void * arg0);
+/* Copies the borrowed UTF-8 text into image_path and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_starling_document_image_path(void * arg0, const char * arg1);
 bool flight_has_starling_parse_options_frame_duration(void * arg0);
 bool flight_clear_starling_parse_options_frame_duration(void * arg0);
 bool flight_get_starling_parse_options_frame_duration(void * arg0, void * arg1);
@@ -18403,9 +20062,11 @@ bool flight_clear_statechart_input_name(void * arg0);
 /* Caller owns the return value; call flight_free_string when done. */
 char * flight_get_statechart_input_name(void * arg0);
 bool flight_set_statechart_input_name(void * arg0, const char * arg1);
+/* Returns an owned copy of the kind text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_statechart_state_kind(void * arg0);
-void flight_field_set_statechart_state_kind(void * arg0, const char * arg1);
+char * flight_get_statechart_state_kind(void * arg0);
+/* Copies the borrowed UTF-8 text into kind and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_statechart_state_kind(void * arg0, const char * arg1);
 bool flight_has_statechart_state_name(void * arg0);
 bool flight_clear_statechart_state_name(void * arg0);
 /* Caller owns the return value; call flight_free_string when done. */
@@ -18435,6 +20096,30 @@ int32_t flight_get_statechart_transition_explanation_target_state_index(void * a
 int32_t flight_set_statechart_transition_explanation_target_state_index(void * arg0, int32_t arg1);
 int32_t flight_get_statechart_transition_explanation_transition_index(void * arg0);
 int32_t flight_set_statechart_transition_explanation_transition_index(void * arg0, int32_t arg1);
+/* Reports the input_values length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_statechart_instance_raw_input_values(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces input_values with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_statechart_instance_raw_input_values(void * arg0, void * arg1, size_t arg2);
+/* Reports the region_blend length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_statechart_instance_raw_region_blend(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces region_blend with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_statechart_instance_raw_region_blend(void * arg0, void * arg1, size_t arg2);
+/* Reports the region_duration length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_statechart_instance_raw_region_duration(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces region_duration with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_statechart_instance_raw_region_duration(void * arg0, void * arg1, size_t arg2);
+/* Reports the region_elapsed length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_statechart_instance_raw_region_elapsed(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces region_elapsed with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_statechart_instance_raw_region_elapsed(void * arg0, void * arg1, size_t arg2);
+/* Reports the region_states length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_statechart_instance_raw_region_states(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces region_states with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_statechart_instance_raw_region_states(void * arg0, void * arg1, size_t arg2);
+/* Reports the region_transitions length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_statechart_instance_raw_region_transitions(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces region_transitions with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_statechart_instance_raw_region_transitions(void * arg0, void * arg1, size_t arg2);
 /* Caller owns the return value; call flight_free_status_bar when done. */
 void * flight_create_status_bar(void);
 /* Caller owns the return value; call flight_free_status_bar_info when done. */
@@ -18483,12 +20168,16 @@ bool flight_get_status_bar_style_entry_visible(void * arg0, void * arg1);
 bool flight_set_status_bar_style_entry_visible(void * arg0, bool arg1);
 /* Caller owns the return value; call flight_free_abort_signal when done. */
 void * flight_create_abort_signal(void);
+/* Returns an owned copy of the name text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_abort_error_name(void * arg0);
-void flight_field_set_abort_error_name(void * arg0, const char * arg1);
+char * flight_get_abort_error_name(void * arg0);
+/* Copies the borrowed UTF-8 text into name and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_abort_error_name(void * arg0, const char * arg1);
+/* Returns an owned copy of the message text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_abort_error_message(void * arg0);
-void flight_field_set_abort_error_message(void * arg0, const char * arg1);
+char * flight_get_abort_error_message(void * arg0);
+/* Copies the borrowed UTF-8 text into message and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_abort_error_message(void * arg0, const char * arg1);
 /* Caller owns the return value; call flight_free_canvas_surface_ref when done. */
 void * flight_create_canvas_surface(void * arg0, void * arg1, double arg2, double arg3, void * arg4);
 void flight_destroy_canvas_surface(void * arg0, void * arg1);
@@ -18603,6 +20292,8 @@ void flight_read_swf_abc_frame_scripts_result_free(void * arg0);
 void * flight_read_swf_frame_actions(void * arg0);
 /* Caller owns the return value; call flight_free_swf_header when done. */
 void * flight_parse_swf_header(void * arg0, void * arg1, void * arg2);
+/* On successful completion, caller owns the callback value; call flight_free_decoded_image when done. */
+void flight_decode_swf_image(void * arg0, size_t arg1, const char * arg2, void * arg3, void * arg4, void (*arg5)(void *, void *, char *), void * arg6);
 /* Caller owns the return value; call flight_free_string when done. */
 char * flight_swf_lossless_alpha_mime_type(void);
 /* Caller owns the return value; call flight_free_string when done. */
@@ -18640,6 +20331,8 @@ double flight_get_native_text_measured_width(const FlightNode * arg0);
 char * flight_get_native_text_string(const FlightNode * arg0);
 /* Caller owns the return value; call flight_free_native_text_style_ref when done. */
 void * flight_get_native_text_style(const FlightNode * arg0);
+/* Caller owns the return value; call flight_free_string when done. */
+char * flight_native_text_kind(void);
 void flight_patch_native_text_style(const FlightNode * arg0, void * arg1);
 void flight_set_native_text_auto_size(const FlightNode * arg0, uint32_t arg1);
 void flight_set_native_text_height(const FlightNode * arg0, double arg1);
@@ -18685,6 +20378,8 @@ void * flight_get_text_field_signals(const FlightNode * arg0);
 void flight_insert_rich_text_string(const FlightNode * arg0, int32_t arg1, const char * arg2);
 void flight_remove_rich_text_format_ranges_in(const FlightNode * arg0, size_t arg1, size_t arg2);
 void flight_replace_rich_text_string(const FlightNode * arg0, int32_t arg1, int32_t arg2, const char * arg3);
+/* Caller owns the return value; call flight_free_string when done. */
+char * flight_rich_text_kind(void);
 void flight_set_rich_text_background(const FlightNode * arg0, bool arg1);
 void flight_set_rich_text_background_color(const FlightNode * arg0, uint32_t arg1);
 void flight_set_rich_text_border(const FlightNode * arg0, bool arg1);
@@ -18722,14 +20417,18 @@ void flight_set_text_label_height(const FlightNode * arg0, double arg1);
 void flight_set_text_label_string(const FlightNode * arg0, const char * arg1);
 void flight_set_text_label_vertical_align(const FlightNode * arg0, uint32_t arg1);
 void flight_set_text_label_width(const FlightNode * arg0, double arg1);
+/* Caller owns the return value; call flight_free_string when done. */
+char * flight_text_label_kind(void);
 /* Caller owns the return value; call flight_free_text_layout_result_ref when done. */
 void * flight_get_text_layout(const FlightNode * arg0);
 void flight_get_text_layout_metrics(void * arg0, const FlightNode * arg1);
 double flight_get_text_label_data_height(void * arg0);
 double flight_set_text_label_data_height(void * arg0, double arg1);
+/* Returns an owned copy of the text text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_text_label_data_text(void * arg0);
-void flight_field_set_text_label_data_text(void * arg0, const char * arg1);
+char * flight_get_text_label_data_text(void * arg0);
+/* Copies the borrowed UTF-8 text into text and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_text_label_data_text(void * arg0, const char * arg1);
 double flight_get_text_label_data_width(void * arg0);
 double flight_set_text_label_data_width(void * arg0, double arg1);
 bool flight_has_native_text_style_align(void * arg0);
@@ -18763,9 +20462,11 @@ bool flight_get_native_text_style_size(void * arg0, void * arg1);
 bool flight_set_native_text_style_size(void * arg0, float arg1);
 double flight_get_native_text_data_height(void * arg0);
 double flight_set_native_text_data_height(void * arg0, double arg1);
+/* Returns an owned copy of the text text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_native_text_data_text(void * arg0);
-void flight_field_set_native_text_data_text(void * arg0, const char * arg1);
+char * flight_get_native_text_data_text(void * arg0);
+/* Copies the borrowed UTF-8 text into text and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_native_text_data_text(void * arg0, const char * arg1);
 double flight_get_native_text_data_width(void * arg0);
 double flight_set_native_text_data_width(void * arg0, double arg1);
 bool flight_get_rich_text_data_background(void * arg0);
@@ -18792,9 +20493,11 @@ double flight_get_rich_text_data_scroll_v(void * arg0);
 double flight_set_rich_text_data_scroll_v(void * arg0, double arg1);
 bool flight_get_rich_text_data_selectable(void * arg0);
 bool flight_set_rich_text_data_selectable(void * arg0, bool arg1);
+/* Returns an owned copy of the text text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_rich_text_data_text(void * arg0);
-void flight_field_set_rich_text_data_text(void * arg0, const char * arg1);
+char * flight_get_rich_text_data_text(void * arg0);
+/* Copies the borrowed UTF-8 text into text and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_rich_text_data_text(void * arg0, const char * arg1);
 uint32_t flight_get_rich_text_data_text_color(void * arg0);
 uint32_t flight_set_rich_text_data_text_color(void * arg0, uint32_t arg1);
 double flight_get_rich_text_data_width(void * arg0);
@@ -18814,12 +20517,16 @@ size_t flight_get_text_input_history_entry_selection_index_after(void * arg0);
 size_t flight_set_text_input_history_entry_selection_index_after(void * arg0, size_t arg1);
 size_t flight_get_text_input_history_entry_selection_index_before(void * arg0);
 size_t flight_set_text_input_history_entry_selection_index_before(void * arg0, size_t arg1);
+/* Returns an owned copy of the text_after text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_text_input_history_entry_text_after(void * arg0);
-void flight_field_set_text_input_history_entry_text_after(void * arg0, const char * arg1);
+char * flight_get_text_input_history_entry_text_after(void * arg0);
+/* Copies the borrowed UTF-8 text into text_after and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_text_input_history_entry_text_after(void * arg0, const char * arg1);
+/* Returns an owned copy of the text_before text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_text_input_history_entry_text_before(void * arg0);
-void flight_field_set_text_input_history_entry_text_before(void * arg0, const char * arg1);
+char * flight_get_text_input_history_entry_text_before(void * arg0);
+/* Copies the borrowed UTF-8 text into text_before and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_text_input_history_entry_text_before(void * arg0, const char * arg1);
 bool flight_get_text_input_state_always_show_selection(void * arg0);
 bool flight_set_text_input_state_always_show_selection(void * arg0, bool arg1);
 uint32_t flight_get_text_input_state_caret_color(void * arg0);
@@ -18838,12 +20545,16 @@ int32_t flight_get_text_input_state_history_index(void * arg0);
 int32_t flight_set_text_input_state_history_index(void * arg0, int32_t arg1);
 size_t flight_get_text_input_state_history_limit(void * arg0);
 size_t flight_set_text_input_state_history_limit(void * arg0, size_t arg1);
+/* Returns an owned copy of the password_character text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_text_input_state_password_character(void * arg0);
-void flight_field_set_text_input_state_password_character(void * arg0, const char * arg1);
+char * flight_get_text_input_state_password_character(void * arg0);
+/* Copies the borrowed UTF-8 text into password_character and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_text_input_state_password_character(void * arg0, const char * arg1);
+/* Returns an owned copy of the restrict text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_text_input_state_restrict(void * arg0);
-void flight_field_set_text_input_state_restrict(void * arg0, const char * arg1);
+char * flight_get_text_input_state_restrict(void * arg0);
+/* Copies the borrowed UTF-8 text into restrict and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_text_input_state_restrict(void * arg0, const char * arg1);
 float flight_get_text_input_state_selection_alpha(void * arg0);
 float flight_set_text_input_state_selection_alpha(void * arg0, float arg1);
 uint32_t flight_get_text_input_state_selection_color(void * arg0);
@@ -18888,15 +20599,21 @@ bool flight_has_text_input_options_selection_color(void * arg0);
 bool flight_clear_text_input_options_selection_color(void * arg0);
 bool flight_get_text_input_options_selection_color(void * arg0, void * arg1);
 bool flight_set_text_input_options_selection_color(void * arg0, uint32_t arg1);
+/* Returns an owned copy of the previous_text text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_text_field_change_event_previous_text(void * arg0);
-void flight_field_set_text_field_change_event_previous_text(void * arg0, const char * arg1);
+char * flight_get_text_field_change_event_previous_text(void * arg0);
+/* Copies the borrowed UTF-8 text into previous_text and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_text_field_change_event_previous_text(void * arg0, const char * arg1);
+/* Returns an owned copy of the text text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_text_field_change_event_text(void * arg0);
-void flight_field_set_text_field_change_event_text(void * arg0, const char * arg1);
+char * flight_get_text_field_change_event_text(void * arg0);
+/* Copies the borrowed UTF-8 text into text and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_text_field_change_event_text(void * arg0, const char * arg1);
+/* Returns an owned copy of the url text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_text_field_link_event_url(void * arg0);
-void flight_field_set_text_field_link_event_url(void * arg0, const char * arg1);
+char * flight_get_text_field_link_event_url(void * arg0);
+/* Copies the borrowed UTF-8 text into url and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_text_field_link_event_url(void * arg0, const char * arg1);
 double flight_get_text_field_link_event_x(void * arg0);
 double flight_set_text_field_link_event_x(void * arg0, double arg1);
 double flight_get_text_field_link_event_y(void * arg0);
@@ -18911,9 +20628,11 @@ double flight_get_text_field_scroll_event_scroll_v(void * arg0);
 double flight_set_text_field_scroll_event_scroll_v(void * arg0, double arg1);
 bool flight_get_text_label_content_explanation_agreement(void * arg0);
 bool flight_set_text_label_content_explanation_agreement(void * arg0, bool arg1);
+/* Returns an owned copy of the live_string text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_text_label_content_explanation_live_string(void * arg0);
-void flight_field_set_text_label_content_explanation_live_string(void * arg0, const char * arg1);
+char * flight_get_text_label_content_explanation_live_string(void * arg0);
+/* Copies the borrowed UTF-8 text into live_string and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_text_label_content_explanation_live_string(void * arg0, const char * arg1);
 bool flight_has_text_label_content_explanation_rasterized_string(void * arg0);
 bool flight_clear_text_label_content_explanation_rasterized_string(void * arg0);
 /* Caller owns the return value; call flight_free_string when done. */
@@ -18969,9 +20688,11 @@ float flight_get_text_format_leading(void * arg0);
 void * flight_merge_text_format(void * arg0, void * arg1);
 /* Caller owns the return value; call flight_free_text_format_range when done. */
 void * flight_create_text_format_range(void * arg0 /* cloned; caller retains its handle */, size_t arg1, size_t arg2);
+/* Returns an owned copy of the axis text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_font_variation_axis(void * arg0);
-void flight_field_set_font_variation_axis(void * arg0, const char * arg1);
+char * flight_get_font_variation_axis(void * arg0);
+/* Copies the borrowed UTF-8 text into axis and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_font_variation_axis(void * arg0, const char * arg1);
 float flight_get_font_variation_value(void * arg0);
 float flight_set_font_variation_value(void * arg0, float arg1);
 bool flight_has_text_format_align(void * arg0);
@@ -19083,6 +20804,8 @@ void * flight_enable_text_input(const FlightNode * arg0, void * arg1);
 /* Caller owns the return value; call flight_free_text_input_state_ref when done. */
 void * flight_get_text_input_state(const FlightNode * arg0);
 bool flight_has_text_input(const FlightNode * arg0);
+/* Caller owns the return value; call flight_free_text_selection_rectangle when done. */
+void * flight_create_text_input_caret_rectangle(void);
 void flight_append_text_input(const FlightNode * arg0, const char * arg1);
 /* Caller owns the return value; call flight_free_string when done. */
 char * flight_apply_text_input_restriction(const FlightNode * arg0, const char * arg1, size_t arg2);
@@ -19120,6 +20843,8 @@ void flight_select_line_at_text_input_index(const FlightNode * arg0, int32_t arg
 void flight_select_word_at_text_input_index(const FlightNode * arg0, int32_t arg1);
 void flight_set_text_input_selection(const FlightNode * arg0, int32_t arg1, int32_t arg2);
 void flight_undo_text_input(const FlightNode * arg0);
+/* Caller owns the return value; call flight_free_input_keyboard_data when done. */
+void * flight_create_text_input_keyboard_data(void);
 /* Caller owns the return value; call flight_free_text_input_manager_ref when done. */
 void * flight_create_text_input_manager(void);
 void flight_blur_text_input(void * arg0);
@@ -19161,12 +20886,16 @@ size_t flight_get_text_input_edit_record_selection_index_after(void * arg0);
 size_t flight_set_text_input_edit_record_selection_index_after(void * arg0, size_t arg1);
 size_t flight_get_text_input_edit_record_selection_index_before(void * arg0);
 size_t flight_set_text_input_edit_record_selection_index_before(void * arg0, size_t arg1);
+/* Returns an owned copy of the text_after text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_text_input_edit_record_text_after(void * arg0);
-void flight_field_set_text_input_edit_record_text_after(void * arg0, const char * arg1);
+char * flight_get_text_input_edit_record_text_after(void * arg0);
+/* Copies the borrowed UTF-8 text into text_after and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_text_input_edit_record_text_after(void * arg0, const char * arg1);
+/* Returns an owned copy of the text_before text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_text_input_edit_record_text_before(void * arg0);
-void flight_field_set_text_input_edit_record_text_before(void * arg0, const char * arg1);
+char * flight_get_text_input_edit_record_text_before(void * arg0);
+/* Copies the borrowed UTF-8 text into text_before and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_text_input_edit_record_text_before(void * arg0, const char * arg1);
 bool flight_get_text_input_manager_enabled(void * arg0);
 bool flight_set_text_input_manager_enabled(void * arg0, bool arg1);
 /* Caller owns the return value; call flight_free_rich_text_content when done. */
@@ -19190,10 +20919,12 @@ float flight_compute_text_bounds_height(void * arg0, void * arg1);
 float flight_compute_text_bounds_offset_x(void * arg0, void * arg1);
 void flight_compute_text_bounds_rectangle(void * arg0, void * arg1, void * arg2);
 float flight_compute_text_bounds_width(void * arg0, void * arg1);
+float flight_text_bounds_gutter(void);
 /* Caller owns the return value; call flight_free_text_layout_result_ref when done. */
 void * flight_create_text_layout_result(void);
 void flight_compute_text_layout(void * arg0, void * arg1);
 bool flight_is_text_layout_truncated(void * arg0, void * arg1);
+float flight_text_layout_gutter(void);
 /* Caller owns the return value; call flight_free_text_layout_group when done. */
 void * flight_create_text_layout_group(void * arg0 /* cloned; caller retains its handle */);
 /* Caller owns the return value; call flight_free_text_layout_measure_state when done. */
@@ -19206,9 +20937,11 @@ void flight_get_text_line_breaks(void * arg0, const char * arg1);
 /* Caller owns the return value; call flight_free_text_metrics when done. */
 void * flight_create_text_metrics(void);
 void flight_get_text_metrics(void * arg0, void * arg1);
+/* Returns an owned copy of the text text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_rich_text_content_text(void * arg0);
-void flight_field_set_rich_text_content_text(void * arg0, const char * arg1);
+char * flight_get_rich_text_content_text(void * arg0);
+/* Copies the borrowed UTF-8 text into text and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_rich_text_content_text(void * arg0, const char * arg1);
 float flight_get_text_bounds_spec_height(void * arg0);
 float flight_set_text_bounds_spec_height(void * arg0, float arg1);
 float flight_get_text_bounds_spec_width(void * arg0);
@@ -19233,6 +20966,10 @@ float flight_get_text_layout_group_offset_x(void * arg0);
 float flight_set_text_layout_group_offset_x(void * arg0, float arg1);
 float flight_get_text_layout_group_offset_y(void * arg0);
 float flight_set_text_layout_group_offset_y(void * arg0, float arg1);
+/* Reports the positions length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_text_layout_group_positions(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces positions with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_text_layout_group_positions(void * arg0, void * arg1, size_t arg2);
 size_t flight_get_text_layout_group_start_index(void * arg0);
 size_t flight_set_text_layout_group_start_index(void * arg0, size_t arg1);
 float flight_get_text_layout_group_width(void * arg0);
@@ -19263,9 +21000,11 @@ bool flight_has_text_layout_params_multiline(void * arg0);
 bool flight_clear_text_layout_params_multiline(void * arg0);
 bool flight_get_text_layout_params_multiline(void * arg0, void * arg1);
 bool flight_set_text_layout_params_multiline(void * arg0, bool arg1);
+/* Returns an owned copy of the text text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_text_layout_params_text(void * arg0);
-void flight_field_set_text_layout_params_text(void * arg0, const char * arg1);
+char * flight_get_text_layout_params_text(void * arg0);
+/* Copies the borrowed UTF-8 text into text and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_text_layout_params_text(void * arg0, const char * arg1);
 bool flight_has_text_layout_params_truncation_character(void * arg0);
 bool flight_clear_text_layout_params_truncation_character(void * arg0);
 /* Caller owns the return value; call flight_free_string when done. */
@@ -19281,6 +21020,26 @@ bool flight_has_text_layout_params_word_wrap(void * arg0);
 bool flight_clear_text_layout_params_word_wrap(void * arg0);
 bool flight_get_text_layout_params_word_wrap(void * arg0, void * arg1);
 bool flight_set_text_layout_params_word_wrap(void * arg0, bool arg1);
+/* Reports the line_ascents length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_text_layout_result_line_ascents(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces line_ascents with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_text_layout_result_line_ascents(void * arg0, void * arg1, size_t arg2);
+/* Reports the line_descents length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_text_layout_result_line_descents(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces line_descents with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_text_layout_result_line_descents(void * arg0, void * arg1, size_t arg2);
+/* Reports the line_heights length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_text_layout_result_line_heights(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces line_heights with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_text_layout_result_line_heights(void * arg0, void * arg1, size_t arg2);
+/* Reports the line_leadings length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_text_layout_result_line_leadings(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces line_leadings with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_text_layout_result_line_leadings(void * arg0, void * arg1, size_t arg2);
+/* Reports the line_widths length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_text_layout_result_line_widths(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces line_widths with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_text_layout_result_line_widths(void * arg0, void * arg1, size_t arg2);
 size_t flight_get_text_layout_result_num_lines(void * arg0);
 size_t flight_set_text_layout_result_num_lines(void * arg0, size_t arg1);
 float flight_get_text_layout_result_text_height(void * arg0);
@@ -19336,9 +21095,11 @@ size_t flight_get_text_segment_start(void * arg0);
 size_t flight_set_text_segment_start(void * arg0, size_t arg1);
 size_t flight_get_text_segment_end(void * arg0);
 size_t flight_set_text_segment_end(void * arg0, size_t arg1);
+/* Returns an owned copy of the text text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_text_segment_text(void * arg0);
-void flight_field_set_text_segment_text(void * arg0, const char * arg1);
+char * flight_get_text_segment_text(void * arg0);
+/* Copies the borrowed UTF-8 text into text and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_text_segment_text(void * arg0, const char * arg1);
 bool flight_has_text_segment_is_word_like(void * arg0);
 bool flight_clear_text_segment_is_word_like(void * arg0);
 bool flight_get_text_segment_is_word_like(void * arg0, void * arg1);
@@ -19394,6 +21155,8 @@ char * flight_get_glyph_name(void * arg0, int32_t arg1, void * arg2);
 /* Caller owns the return value; call flight_free_shaped_run_ref when done. */
 void * flight_shape_text_run(void * arg0, const char * arg1, void * arg2, void * arg3);
 bool flight_shape_text_run_into(void * arg0, void * arg1, const char * arg2, void * arg3, void * arg4);
+/* Caller owns the return value; call flight_free_text_shaper_signals_state when done. */
+void * flight_create_text_shaper_signals_state(void);
 void flight_dispose_text_shaper_signals(void * arg0);
 /* Caller owns the return value; call flight_free_text_shaper_signals_ref when done. */
 void * flight_enable_text_shaper_signals(void * arg0);
@@ -19448,9 +21211,11 @@ float flight_get_shaped_run_advance_width(void * arg0);
 float flight_set_shaped_run_advance_width(void * arg0, float arg1);
 size_t flight_get_shaped_run_glyph_count(void * arg0);
 size_t flight_set_shaped_run_glyph_count(void * arg0, size_t arg1);
+/* Returns an owned copy of the script text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_shaped_run_script(void * arg0);
-void flight_field_set_shaped_run_script(void * arg0, const char * arg1);
+char * flight_get_shaped_run_script(void * arg0);
+/* Copies the borrowed UTF-8 text into script and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_shaped_run_script(void * arg0, const char * arg1);
 bool flight_has_text_feature_end(void * arg0);
 bool flight_clear_text_feature_end(void * arg0);
 bool flight_get_text_feature_end(void * arg0, void * arg1);
@@ -19459,16 +21224,20 @@ bool flight_has_text_feature_start(void * arg0);
 bool flight_clear_text_feature_start(void * arg0);
 bool flight_get_text_feature_start(void * arg0, void * arg1);
 bool flight_set_text_feature_start(void * arg0, int32_t arg1);
+/* Returns an owned copy of the tag text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_text_feature_tag(void * arg0);
-void flight_field_set_text_feature_tag(void * arg0, const char * arg1);
+char * flight_get_text_feature_tag(void * arg0);
+/* Copies the borrowed UTF-8 text into tag and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_text_feature_tag(void * arg0, const char * arg1);
 int32_t flight_get_text_feature_value(void * arg0);
 int32_t flight_set_text_feature_value(void * arg0, int32_t arg1);
 size_t flight_get_text_item_end(void * arg0);
 size_t flight_set_text_item_end(void * arg0, size_t arg1);
+/* Returns an owned copy of the script text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_text_item_script(void * arg0);
-void flight_field_set_text_item_script(void * arg0, const char * arg1);
+char * flight_get_text_item_script(void * arg0);
+/* Copies the borrowed UTF-8 text into script and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_text_item_script(void * arg0, const char * arg1);
 size_t flight_get_text_item_start(void * arg0);
 size_t flight_set_text_item_start(void * arg0, size_t arg1);
 bool flight_has_text_shaper_options_direction(void * arg0);
@@ -19559,6 +21328,8 @@ void flight_transform_texture_uv__texture(void * arg0, void * arg1, float arg2, 
 uint32_t flight_get_texture_sample_color_space(uint32_t arg0, uint32_t arg1);
 bool flight_should_decode_texture_on_sample(uint32_t arg0, uint32_t arg1);
 bool flight_should_premultiply_texture_on_upload(uint32_t arg0, uint32_t arg1);
+/* Caller owns the return value; call flight_free_voxel_grid when done. */
+void * flight_create_voxel_grid(void);
 void flight_invalidate_voxel_grid(void * arg0);
 /* Caller owns the return value; call flight_free_string when done. */
 char * flight_voxel_grid_texture_source_kind(void);
@@ -19658,6 +21429,8 @@ size_t flight_get_texture_atlas_byte_size(void * arg0);
 void * flight_create_texture_atlas_from_image_resource(void * arg0);
 /* On successful completion, caller owns the callback value; call flight_free_texture_atlas_ref when done. */
 void flight_load_texture_atlas_from_base64(void * arg0, const char * arg1, const char * arg2, void * arg3, void (*arg4)(void *, void *, char *), void * arg5);
+/* On successful completion, caller owns the callback value; call flight_free_texture_atlas_ref when done. */
+void flight_load_texture_atlas_from_bytes(void * arg0, void * arg1, size_t arg2, const char * arg3, void * arg4, void (*arg5)(void *, void *, char *), void * arg6);
 /* On successful completion, caller owns the callback value; call flight_free_texture_atlas_ref when done. */
 void flight_load_texture_atlas_from_url(void * arg0, const char * arg1, int32_t arg2, void * arg3, void (*arg4)(void *, void *, char *), void * arg5);
 /* Caller owns the return value; call flight_free_texture_atlas_ref when done. */
@@ -19872,9 +21645,11 @@ bool flight_has_grid_slice_options_frame_width(void * arg0);
 bool flight_clear_grid_slice_options_frame_width(void * arg0);
 bool flight_get_grid_slice_options_frame_width(void * arg0, void * arg1);
 bool flight_set_grid_slice_options_frame_width(void * arg0, float arg1);
+/* Returns an owned copy of the image_file text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_grid_slice_options_image_file(void * arg0);
-void flight_field_set_grid_slice_options_image_file(void * arg0, const char * arg1);
+char * flight_get_grid_slice_options_image_file(void * arg0);
+/* Copies the borrowed UTF-8 text into image_file and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_grid_slice_options_image_file(void * arg0, const char * arg1);
 float flight_get_grid_slice_options_image_height(void * arg0);
 float flight_set_grid_slice_options_image_height(void * arg0, float arg1);
 float flight_get_grid_slice_options_image_width(void * arg0);
@@ -19943,9 +21718,11 @@ void * flight_texture_atlas_format_kind_starling(void);
 void * flight_texture_atlas_format_kind_texture_packer(void);
 float flight_get_texture_atlas_scale_number_value(void * arg0);
 float flight_set_texture_atlas_scale_number_value(void * arg0, float arg1);
+/* Returns an owned copy of the value text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_texture_atlas_scale_string_value(void * arg0);
-void flight_field_set_texture_atlas_scale_string_value(void * arg0, const char * arg1);
+char * flight_get_texture_atlas_scale_string_value(void * arg0);
+/* Copies the borrowed UTF-8 text into value and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_texture_atlas_scale_string_value(void * arg0, const char * arg1);
 float flight_get_texture_atlas_aseprite_rect_h(void * arg0);
 float flight_set_texture_atlas_aseprite_rect_h(void * arg0, float arg1);
 float flight_get_texture_atlas_aseprite_rect_w(void * arg0);
@@ -19965,9 +21742,11 @@ char * flight_get_texture_atlas_aseprite_frame_tag_color(void * arg0);
 bool flight_set_texture_atlas_aseprite_frame_tag_color(void * arg0, const char * arg1);
 int32_t flight_get_texture_atlas_aseprite_frame_tag_from(void * arg0);
 int32_t flight_set_texture_atlas_aseprite_frame_tag_from(void * arg0, int32_t arg1);
+/* Returns an owned copy of the name text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_texture_atlas_aseprite_frame_tag_name(void * arg0);
-void flight_field_set_texture_atlas_aseprite_frame_tag_name(void * arg0, const char * arg1);
+char * flight_get_texture_atlas_aseprite_frame_tag_name(void * arg0);
+/* Copies the borrowed UTF-8 text into name and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_texture_atlas_aseprite_frame_tag_name(void * arg0, const char * arg1);
 int32_t flight_get_texture_atlas_aseprite_frame_tag_to(void * arg0);
 int32_t flight_set_texture_atlas_aseprite_frame_tag_to(void * arg0, int32_t arg1);
 float flight_get_texture_atlas_aseprite_base_frame_duration(void * arg0);
@@ -19978,28 +21757,40 @@ bool flight_get_texture_atlas_aseprite_base_frame_trimmed(void * arg0);
 bool flight_set_texture_atlas_aseprite_base_frame_trimmed(void * arg0, bool arg1);
 float flight_get_texture_atlas_aseprite_array_frame_duration(void * arg0);
 float flight_set_texture_atlas_aseprite_array_frame_duration(void * arg0, float arg1);
+/* Returns an owned copy of the filename text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_texture_atlas_aseprite_array_frame_filename(void * arg0);
-void flight_field_set_texture_atlas_aseprite_array_frame_filename(void * arg0, const char * arg1);
+char * flight_get_texture_atlas_aseprite_array_frame_filename(void * arg0);
+/* Copies the borrowed UTF-8 text into filename and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_texture_atlas_aseprite_array_frame_filename(void * arg0, const char * arg1);
 bool flight_get_texture_atlas_aseprite_array_frame_rotated(void * arg0);
 bool flight_set_texture_atlas_aseprite_array_frame_rotated(void * arg0, bool arg1);
 bool flight_get_texture_atlas_aseprite_array_frame_trimmed(void * arg0);
 bool flight_set_texture_atlas_aseprite_array_frame_trimmed(void * arg0, bool arg1);
+/* Returns an owned copy of the app text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_texture_atlas_aseprite_meta_app(void * arg0);
-void flight_field_set_texture_atlas_aseprite_meta_app(void * arg0, const char * arg1);
+char * flight_get_texture_atlas_aseprite_meta_app(void * arg0);
+/* Copies the borrowed UTF-8 text into app and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_texture_atlas_aseprite_meta_app(void * arg0, const char * arg1);
+/* Returns an owned copy of the format text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_texture_atlas_aseprite_meta_format(void * arg0);
-void flight_field_set_texture_atlas_aseprite_meta_format(void * arg0, const char * arg1);
+char * flight_get_texture_atlas_aseprite_meta_format(void * arg0);
+/* Copies the borrowed UTF-8 text into format and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_texture_atlas_aseprite_meta_format(void * arg0, const char * arg1);
+/* Returns an owned copy of the image text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_texture_atlas_aseprite_meta_image(void * arg0);
-void flight_field_set_texture_atlas_aseprite_meta_image(void * arg0, const char * arg1);
+char * flight_get_texture_atlas_aseprite_meta_image(void * arg0);
+/* Copies the borrowed UTF-8 text into image and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_texture_atlas_aseprite_meta_image(void * arg0, const char * arg1);
+/* Returns an owned copy of the version text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_texture_atlas_aseprite_meta_version(void * arg0);
-void flight_field_set_texture_atlas_aseprite_meta_version(void * arg0, const char * arg1);
+char * flight_get_texture_atlas_aseprite_meta_version(void * arg0);
+/* Copies the borrowed UTF-8 text into version and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_texture_atlas_aseprite_meta_version(void * arg0, const char * arg1);
+/* Returns an owned copy of the name text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_texture_atlas_aseprite_named_frame_name(void * arg0);
-void flight_field_set_texture_atlas_aseprite_named_frame_name(void * arg0, const char * arg1);
+char * flight_get_texture_atlas_aseprite_named_frame_name(void * arg0);
+/* Copies the borrowed UTF-8 text into name and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_texture_atlas_aseprite_named_frame_name(void * arg0, const char * arg1);
 float flight_get_texture_packer_atlas_rect_h(void * arg0);
 float flight_set_texture_packer_atlas_rect_h(void * arg0, float arg1);
 float flight_get_texture_packer_atlas_rect_w(void * arg0);
@@ -20022,37 +21813,51 @@ bool flight_get_texture_packer_atlas_frame_tag_direction(void * arg0, void * arg
 bool flight_set_texture_packer_atlas_frame_tag_direction(void * arg0, uint32_t arg1);
 int32_t flight_get_texture_packer_atlas_frame_tag_from(void * arg0);
 int32_t flight_set_texture_packer_atlas_frame_tag_from(void * arg0, int32_t arg1);
+/* Returns an owned copy of the name text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_texture_packer_atlas_frame_tag_name(void * arg0);
-void flight_field_set_texture_packer_atlas_frame_tag_name(void * arg0, const char * arg1);
+char * flight_get_texture_packer_atlas_frame_tag_name(void * arg0);
+/* Copies the borrowed UTF-8 text into name and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_texture_packer_atlas_frame_tag_name(void * arg0, const char * arg1);
 int32_t flight_get_texture_packer_atlas_frame_tag_to(void * arg0);
 int32_t flight_set_texture_packer_atlas_frame_tag_to(void * arg0, int32_t arg1);
 bool flight_get_texture_packer_atlas_hash_frame_rotated(void * arg0);
 bool flight_set_texture_packer_atlas_hash_frame_rotated(void * arg0, bool arg1);
 bool flight_get_texture_packer_atlas_hash_frame_trimmed(void * arg0);
 bool flight_set_texture_packer_atlas_hash_frame_trimmed(void * arg0, bool arg1);
+/* Returns an owned copy of the filename text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_texture_packer_atlas_array_frame_filename(void * arg0);
-void flight_field_set_texture_packer_atlas_array_frame_filename(void * arg0, const char * arg1);
+char * flight_get_texture_packer_atlas_array_frame_filename(void * arg0);
+/* Copies the borrowed UTF-8 text into filename and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_texture_packer_atlas_array_frame_filename(void * arg0, const char * arg1);
 bool flight_get_texture_packer_atlas_array_frame_rotated(void * arg0);
 bool flight_set_texture_packer_atlas_array_frame_rotated(void * arg0, bool arg1);
 bool flight_get_texture_packer_atlas_array_frame_trimmed(void * arg0);
 bool flight_set_texture_packer_atlas_array_frame_trimmed(void * arg0, bool arg1);
+/* Returns an owned copy of the app text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_texture_packer_atlas_meta_app(void * arg0);
-void flight_field_set_texture_packer_atlas_meta_app(void * arg0, const char * arg1);
+char * flight_get_texture_packer_atlas_meta_app(void * arg0);
+/* Copies the borrowed UTF-8 text into app and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_texture_packer_atlas_meta_app(void * arg0, const char * arg1);
+/* Returns an owned copy of the format text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_texture_packer_atlas_meta_format(void * arg0);
-void flight_field_set_texture_packer_atlas_meta_format(void * arg0, const char * arg1);
+char * flight_get_texture_packer_atlas_meta_format(void * arg0);
+/* Copies the borrowed UTF-8 text into format and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_texture_packer_atlas_meta_format(void * arg0, const char * arg1);
+/* Returns an owned copy of the image text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_texture_packer_atlas_meta_image(void * arg0);
-void flight_field_set_texture_packer_atlas_meta_image(void * arg0, const char * arg1);
+char * flight_get_texture_packer_atlas_meta_image(void * arg0);
+/* Copies the borrowed UTF-8 text into image and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_texture_packer_atlas_meta_image(void * arg0, const char * arg1);
+/* Returns an owned copy of the version text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_texture_packer_atlas_meta_version(void * arg0);
-void flight_field_set_texture_packer_atlas_meta_version(void * arg0, const char * arg1);
+char * flight_get_texture_packer_atlas_meta_version(void * arg0);
+/* Copies the borrowed UTF-8 text into version and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_texture_packer_atlas_meta_version(void * arg0, const char * arg1);
+/* Returns an owned copy of the name text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_texture_packer_atlas_named_frame_name(void * arg0);
-void flight_field_set_texture_packer_atlas_named_frame_name(void * arg0, const char * arg1);
+char * flight_get_texture_packer_atlas_named_frame_name(void * arg0);
+/* Copies the borrowed UTF-8 text into name and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_texture_packer_atlas_named_frame_name(void * arg0, const char * arg1);
 bool flight_has_texture_packer_atlas_parse_options_strip_path_prefix(void * arg0);
 bool flight_clear_texture_packer_atlas_parse_options_strip_path_prefix(void * arg0);
 bool flight_get_texture_packer_atlas_parse_options_strip_path_prefix(void * arg0, void * arg1);
@@ -20089,6 +21894,10 @@ double flight_get_tilemap_data_tile_height(void * arg0);
 double flight_set_tilemap_data_tile_height(void * arg0, double arg1);
 double flight_get_tilemap_data_tile_width(void * arg0);
 double flight_set_tilemap_data_tile_width(void * arg0, double arg1);
+/* Reports the tiles length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_tilemap_data_tiles(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces tiles with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_tilemap_data_tiles(void * arg0, void * arg1, size_t arg2);
 void flight_disable_tilemap_formats_guards(void * arg0);
 void flight_enable_tilemap_formats_guards(void * arg0, void * arg1, double arg2);
 /* Caller owns the return value; call flight_free_string when done. */
@@ -20218,33 +22027,42 @@ int32_t flight_get_tiled_tileset_tile_height(void * arg0);
 int32_t flight_get_tiled_tileset_tile_offset_x(void * arg0);
 int32_t flight_get_tiled_tileset_tile_offset_y(void * arg0);
 int32_t flight_get_tiled_tileset_tile_width(void * arg0);
+/* Reports the data length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_tiled_tile_layer_data_data(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces data with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_tiled_tile_layer_data_data(void * arg0, void * arg1, size_t arg2);
 int32_t flight_get_tiled_tile_layer_data_height(void * arg0);
 int32_t flight_set_tiled_tile_layer_data_height(void * arg0, int32_t arg1);
 int32_t flight_get_tiled_tile_layer_data_width(void * arg0);
 int32_t flight_set_tiled_tile_layer_data_width(void * arg0, int32_t arg1);
+/* Returns an owned copy of the image text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_tiled_image_layer_data_image(void * arg0);
-void flight_field_set_tiled_image_layer_data_image(void * arg0, const char * arg1);
+char * flight_get_tiled_image_layer_data_image(void * arg0);
+/* Copies the borrowed UTF-8 text into image and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_tiled_image_layer_data_image(void * arg0, const char * arg1);
 bool flight_get_tiled_image_layer_data_repeat_x(void * arg0);
 bool flight_set_tiled_image_layer_data_repeat_x(void * arg0, bool arg1);
 bool flight_get_tiled_image_layer_data_repeat_y(void * arg0);
 bool flight_set_tiled_image_layer_data_repeat_y(void * arg0, bool arg1);
 bool flight_set_tiled_layer_data_explanation_preserved_as_zero_grid(void * arg0, bool arg1);
-/* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_tiled_layer_data_explanation_reason(void * arg0);
-void flight_field_set_tiled_layer_data_explanation_reason(void * arg0, const char * arg1);
+/* Copies the borrowed UTF-8 text into reason and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_tiled_layer_data_explanation_reason(void * arg0, const char * arg1);
 bool flight_set_tiled_gid_flip_diagonal(void * arg0, bool arg1);
 bool flight_set_tiled_gid_flip_horizontal(void * arg0, bool arg1);
 bool flight_set_tiled_gid_flip_vertical(void * arg0, bool arg1);
 uint32_t flight_set_tiled_gid_tile_id(void * arg0, uint32_t arg1);
+/* Returns an owned copy of the class text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_tiled_layer_base_class(void * arg0);
-void flight_field_set_tiled_layer_base_class(void * arg0, const char * arg1);
+char * flight_get_tiled_layer_base_class(void * arg0);
+/* Copies the borrowed UTF-8 text into class and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_tiled_layer_base_class(void * arg0, const char * arg1);
 int32_t flight_get_tiled_layer_base_id(void * arg0);
 int32_t flight_set_tiled_layer_base_id(void * arg0, int32_t arg1);
+/* Returns an owned copy of the name text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_tiled_layer_base_name(void * arg0);
-void flight_field_set_tiled_layer_base_name(void * arg0, const char * arg1);
+char * flight_get_tiled_layer_base_name(void * arg0);
+/* Copies the borrowed UTF-8 text into name and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_tiled_layer_base_name(void * arg0, const char * arg1);
 double flight_get_tiled_layer_base_offset_x(void * arg0);
 double flight_set_tiled_layer_base_offset_x(void * arg0, double arg1);
 double flight_get_tiled_layer_base_offset_y(void * arg0);
@@ -20286,9 +22104,8 @@ bool flight_clear_tiled_map_tiled_version(void * arg0);
 /* Caller owns the return value; call flight_free_string when done. */
 char * flight_get_tiled_map_tiled_version(void * arg0);
 bool flight_set_tiled_map_tiled_version(void * arg0, const char * arg1);
-/* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_tiled_map_version(void * arg0);
-void flight_field_set_tiled_map_version(void * arg0, const char * arg1);
+/* Copies the borrowed UTF-8 text into version and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_tiled_map_version(void * arg0, const char * arg1);
 int32_t flight_set_tiled_map_width(void * arg0, int32_t arg1);
 bool flight_get_tiled_object_ellipse(void * arg0);
 bool flight_set_tiled_object_ellipse(void * arg0, bool arg1);
@@ -20300,16 +22117,20 @@ double flight_get_tiled_object_height(void * arg0);
 double flight_set_tiled_object_height(void * arg0, double arg1);
 int32_t flight_get_tiled_object_id(void * arg0);
 int32_t flight_set_tiled_object_id(void * arg0, int32_t arg1);
+/* Returns an owned copy of the name text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_tiled_object_name(void * arg0);
-void flight_field_set_tiled_object_name(void * arg0, const char * arg1);
+char * flight_get_tiled_object_name(void * arg0);
+/* Copies the borrowed UTF-8 text into name and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_tiled_object_name(void * arg0, const char * arg1);
 bool flight_get_tiled_object_point(void * arg0);
 bool flight_set_tiled_object_point(void * arg0, bool arg1);
 double flight_get_tiled_object_rotation(void * arg0);
 double flight_set_tiled_object_rotation(void * arg0, double arg1);
+/* Returns an owned copy of the object_type text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_tiled_object_object_type(void * arg0);
-void flight_field_set_tiled_object_object_type(void * arg0, const char * arg1);
+char * flight_get_tiled_object_object_type(void * arg0);
+/* Copies the borrowed UTF-8 text into object_type and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_tiled_object_object_type(void * arg0, const char * arg1);
 bool flight_get_tiled_object_visible(void * arg0);
 bool flight_set_tiled_object_visible(void * arg0, bool arg1);
 double flight_get_tiled_object_width(void * arg0);
@@ -20318,9 +22139,11 @@ double flight_get_tiled_object_x(void * arg0);
 double flight_set_tiled_object_x(void * arg0, double arg1);
 double flight_get_tiled_object_y(void * arg0);
 double flight_set_tiled_object_y(void * arg0, double arg1);
+/* Returns an owned copy of the name text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_tiled_property_name(void * arg0);
-void flight_field_set_tiled_property_name(void * arg0, const char * arg1);
+char * flight_get_tiled_property_name(void * arg0);
+/* Copies the borrowed UTF-8 text into name and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_tiled_property_name(void * arg0, const char * arg1);
 int32_t flight_set_tiled_tileset_columns(void * arg0, int32_t arg1);
 bool flight_has_tiled_tileset_image(void * arg0);
 bool flight_clear_tiled_tileset_image(void * arg0);
@@ -20330,9 +22153,8 @@ bool flight_set_tiled_tileset_image(void * arg0, const char * arg1);
 int32_t flight_set_tiled_tileset_image_height(void * arg0, int32_t arg1);
 int32_t flight_set_tiled_tileset_image_width(void * arg0, int32_t arg1);
 int32_t flight_set_tiled_tileset_margin(void * arg0, int32_t arg1);
-/* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_tiled_tileset_name(void * arg0);
-void flight_field_set_tiled_tileset_name(void * arg0, const char * arg1);
+/* Copies the borrowed UTF-8 text into name and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_tiled_tileset_name(void * arg0, const char * arg1);
 int32_t flight_set_tiled_tileset_spacing(void * arg0, int32_t arg1);
 int32_t flight_set_tiled_tileset_tile_offset_x(void * arg0, int32_t arg1);
 int32_t flight_set_tiled_tileset_tile_offset_y(void * arg0, int32_t arg1);
@@ -20363,9 +22185,11 @@ bool flight_clear_tiled_tileset_tile_image(void * arg0);
 /* Caller owns the return value; call flight_free_string when done. */
 char * flight_get_tiled_tileset_tile_image(void * arg0);
 bool flight_set_tiled_tileset_tile_image(void * arg0, const char * arg1);
+/* Returns an owned copy of the tile_type text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_tiled_tileset_tile_tile_type(void * arg0);
-void flight_field_set_tiled_tileset_tile_tile_type(void * arg0, const char * arg1);
+char * flight_get_tiled_tileset_tile_tile_type(void * arg0);
+/* Copies the borrowed UTF-8 text into tile_type and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_tiled_tileset_tile_tile_type(void * arg0, const char * arg1);
 int32_t flight_get_tiled_tileset_tile_frame_duration(void * arg0);
 int32_t flight_set_tiled_tileset_tile_frame_duration(void * arg0, int32_t arg1);
 int32_t flight_get_tiled_tileset_tile_frame_tile_id(void * arg0);
@@ -20400,11 +22224,27 @@ void flight_prev_frame_timeline(void * arg0);
 void flight_remove_timeline_frame_script(void * arg0, void * arg1);
 void flight_stop_timeline(void * arg0);
 bool flight_update_timeline(void * arg0, double arg1);
+/* Caller owns the return value; call flight_free_string when done. */
+char * flight_timeline_audio_cue_kind(void);
+/* Caller owns the return value; call flight_free_string when done. */
+char * flight_timeline_goto_cue_kind(void);
+/* Caller owns the return value; call flight_free_string when done. */
+char * flight_timeline_next_frame_cue_kind(void);
+/* Caller owns the return value; call flight_free_string when done. */
+char * flight_timeline_play_cue_kind(void);
+/* Caller owns the return value; call flight_free_string when done. */
+char * flight_timeline_previous_frame_cue_kind(void);
+/* Caller owns the return value; call flight_free_string when done. */
+char * flight_timeline_stop_cue_kind(void);
+/* Caller owns the return value; call flight_free_string when done. */
+char * flight_timeline_stream_audio_cue_kind(void);
 int32_t flight_get_timeline_label_frame(void * arg0);
 int32_t flight_set_timeline_label_frame(void * arg0, int32_t arg1);
+/* Returns an owned copy of the name text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_timeline_label_name(void * arg0);
-void flight_field_set_timeline_label_name(void * arg0, const char * arg1);
+char * flight_get_timeline_label_name(void * arg0);
+/* Copies the borrowed UTF-8 text into name and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_timeline_label_name(void * arg0, const char * arg1);
 int32_t flight_get_timeline_frame_event_frame(void * arg0);
 int32_t flight_set_timeline_frame_event_frame(void * arg0, int32_t arg1);
 int32_t flight_get_timeline_frame_event_previous_frame(void * arg0);
@@ -20537,21 +22377,31 @@ bool flight_has_tray_balloon_options_respect_quiet_time(void * arg0);
 bool flight_clear_tray_balloon_options_respect_quiet_time(void * arg0);
 bool flight_get_tray_balloon_options_respect_quiet_time(void * arg0, void * arg1);
 bool flight_set_tray_balloon_options_respect_quiet_time(void * arg0, bool arg1);
+/* Returns an owned copy of the text text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_tray_balloon_options_text(void * arg0);
-void flight_field_set_tray_balloon_options_text(void * arg0, const char * arg1);
+char * flight_get_tray_balloon_options_text(void * arg0);
+/* Copies the borrowed UTF-8 text into text and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_tray_balloon_options_text(void * arg0, const char * arg1);
+/* Returns an owned copy of the title text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_tray_balloon_options_title(void * arg0);
-void flight_field_set_tray_balloon_options_title(void * arg0, const char * arg1);
+char * flight_get_tray_balloon_options_title(void * arg0);
+/* Copies the borrowed UTF-8 text into title and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_tray_balloon_options_title(void * arg0, const char * arg1);
+/* Returns an owned copy of the title text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_tray_title_reading_title(void * arg0);
-void flight_field_set_tray_title_reading_title(void * arg0, const char * arg1);
+char * flight_get_tray_title_reading_title(void * arg0);
+/* Copies the borrowed UTF-8 text into title and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_tray_title_reading_title(void * arg0, const char * arg1);
+/* Returns an owned copy of the tooltip text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_tray_tooltip_reading_tooltip(void * arg0);
-void flight_field_set_tray_tooltip_reading_tooltip(void * arg0, const char * arg1);
+char * flight_get_tray_tooltip_reading_tooltip(void * arg0);
+/* Copies the borrowed UTF-8 text into tooltip and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_tray_tooltip_reading_tooltip(void * arg0, const char * arg1);
+/* Returns an owned copy of the text text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_tray_drop_text_text(void * arg0);
-void flight_field_set_tray_drop_text_text(void * arg0, const char * arg1);
+char * flight_get_tray_drop_text_text(void * arg0);
+/* Copies the borrowed UTF-8 text into text and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_tray_drop_text_text(void * arg0, const char * arg1);
 bool flight_get_tray_interaction_event_alt_key(void * arg0);
 bool flight_set_tray_interaction_event_alt_key(void * arg0, bool arg1);
 bool flight_get_tray_interaction_event_ctrl_key(void * arg0);
@@ -20560,9 +22410,11 @@ bool flight_get_tray_interaction_event_meta_key(void * arg0);
 bool flight_set_tray_interaction_event_meta_key(void * arg0, bool arg1);
 bool flight_get_tray_interaction_event_shift_key(void * arg0);
 bool flight_set_tray_interaction_event_shift_key(void * arg0, bool arg1);
+/* Returns an owned copy of the id text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_tray_menu_selection_event_id(void * arg0);
-void flight_field_set_tray_menu_selection_event_id(void * arg0, const char * arg1);
+char * flight_get_tray_menu_selection_event_id(void * arg0);
+/* Copies the borrowed UTF-8 text into id and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_tray_menu_selection_event_id(void * arg0, const char * arg1);
 /* Caller owns the return value; call flight_free_timer_target_tween when done. */
 void * flight_create_tween_timer(void * arg0, double arg1, void * arg2);
 size_t flight_get_active_tween_count(void * arg0);
@@ -20612,18 +22464,24 @@ bool flight_get_tween_options_snapping(void * arg0, void * arg1);
 bool flight_set_tween_options_snapping(void * arg0, bool arg1);
 double flight_get_tween_property_detail_change(void * arg0);
 double flight_set_tween_property_detail_change(void * arg0, double arg1);
+/* Returns an owned copy of the key text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_tween_property_detail_key(void * arg0);
-void flight_field_set_tween_property_detail_key(void * arg0, const char * arg1);
+char * flight_get_tween_property_detail_key(void * arg0);
+/* Copies the borrowed UTF-8 text into key and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_tween_property_detail_key(void * arg0, const char * arg1);
 double flight_get_tween_property_detail_start(void * arg0);
 double flight_set_tween_property_detail_start(void * arg0, double arg1);
 bool flight_has_tween_stagger_options_each(void * arg0);
 bool flight_clear_tween_stagger_options_each(void * arg0);
 bool flight_get_tween_stagger_options_each(void * arg0, void * arg1);
 bool flight_set_tween_stagger_options_each(void * arg0, double arg1);
+bool flight_has_tween_stagger_options_from(void * arg0);
+int64_t flight_get_tween_stagger_options_from_kind(void * arg0);
+/* Returns an owned copy of the __brand text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_tween_manager_data___brand(void * arg0);
-void flight_field_set_tween_manager_data___brand(void * arg0, const char * arg1);
+char * flight_get_tween_manager_data___brand(void * arg0);
+/* Copies the borrowed UTF-8 text into __brand and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_tween_manager_data___brand(void * arg0, const char * arg1);
 double flight_get_color_components_r(void * arg0);
 double flight_set_color_components_r(void * arg0, double arg1);
 double flight_get_color_components_g(void * arg0);
@@ -20821,9 +22679,11 @@ bool flight_has_video_resource_load_options_readiness(void * arg0);
 bool flight_clear_video_resource_load_options_readiness(void * arg0);
 bool flight_get_video_resource_load_options_readiness(void * arg0, void * arg1);
 bool flight_set_video_resource_load_options_readiness(void * arg0, uint32_t arg1);
+/* Returns an owned copy of the url text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_video_resource_url_url(void * arg0);
-void flight_field_set_video_resource_url_url(void * arg0, const char * arg1);
+char * flight_get_video_resource_url_url(void * arg0);
+/* Copies the borrowed UTF-8 text into url and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_video_resource_url_url(void * arg0, const char * arg1);
 bool flight_has_video_resource_url_type_(void * arg0);
 bool flight_clear_video_resource_url_type_(void * arg0);
 /* Caller owns the return value; call flight_free_string when done. */
@@ -20852,12 +22712,16 @@ size_t flight_get_xml_element_children_by_name_result_len(void * arg0);
 /* Borrowed return; do not free; valid while the flight_get_xml_element_children_by_name result handle remains alive. */
 void * flight_get_xml_element_children_by_name_result_get(void * arg0, size_t arg1);
 void flight_get_xml_element_children_by_name_result_free(void * arg0);
+/* Returns an owned copy of the name text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_xml_element_name(void * arg0);
-void flight_field_set_xml_element_name(void * arg0, const char * arg1);
+char * flight_get_xml_element_name(void * arg0);
+/* Copies the borrowed UTF-8 text into name and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_xml_element_name(void * arg0, const char * arg1);
+/* Returns an owned copy of the text text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_field_get_xml_element_text(void * arg0);
-void flight_field_set_xml_element_text(void * arg0, const char * arg1);
+char * flight_get_xml_element_text(void * arg0);
+/* Copies the borrowed UTF-8 text into text and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_xml_element_text(void * arg0, const char * arg1);
 /* Returns without touching state, with its failure value where it returns one, when state is NULL, another call on any thread holds state, or an open render pass handle borrows state. */
 bool flight_prepare_wgpu_scene_2d_render(void * arg0, void * arg1, const FlightNode * arg2);
 /* Binds a built-in node renderer to kind on state, so nodes of that kind, a standard one or the caller's own, draw with it; registering the renderer a kind already holds changes nothing. A renderer handle that is NULL, of another backend or family, stale or forged, a NULL kind, or a kind that is not valid UTF-8, is refused without being read, and state is left unchanged. The empty kind is a valid kind of its own. */
@@ -21070,6 +22934,9 @@ const FlightBuiltinWgpuMeshMaterialRenderer * flight_get_wgpu_wireframe_mesh_mat
 /* Registers a built-in wgpu render preset's node renderers and registry tables on state, overlaying the tables the state already holds. A preset handle that is NULL, of another family or backend, stale or forged is refused without being read, and state is left unchanged. */
 /* Returns without touching state, with its failure value where it returns one, when state is NULL, another call on any thread holds state, or an open render pass handle borrows state. */
 void flight_register_wgpu_render_preset(void * arg0, const FlightBuiltinWgpuRenderPreset * arg1);
+/* Creates a NetRequest with every field at its default (every optional field absent) and returns its one shared handle. */
+/* Caller owns the return value; call flight_free_net_request_ref when done. */
+void * flight_create_net_request(void);
 /* Handles are registry tokens, never pointers, and no token is ever reissued: a NULL, freed, forged or other-family handle is refused with the failure value and nothing is read or changed. */
 /* Creates a TextFormat with every field at its default (every optional field absent) and returns its one shared handle. */
 /* Caller owns the return value; call flight_free_text_format_ref when done. */
@@ -21255,6 +23122,13 @@ void * flight_create_empty_requirement_catalog(void);
 /* Caller owns the return value; call flight_free_requirement_catalog_entry when done. */
 void * flight_create_requirement_catalog_entry(const char * arg0, const char * arg1, const char * arg2, const char * arg3, const char * arg4);
 void flight_free_requirement_catalog_entry(void * arg0);
+/* Creates an empty caller-owned output list for requirement catalog entry queries. */
+/* Caller owns the return value; call flight_free_requirement_catalog_entry_list when done. */
+void * flight_create_requirement_catalog_entry_list(void);
+size_t flight_get_requirement_catalog_entry_list_length(void * arg0);
+/* Borrowed return; do not free; valid while the requirement catalog entry list remains alive and unmodified. */
+void * flight_get_requirement_catalog_entry_list_item(void * arg0, size_t arg1);
+void flight_free_requirement_catalog_entry_list(void * arg0);
 void flight_clear_import_diagnostic_list(void * arg0);
 /* Caller owns the return value; call flight_destroy_import_diagnostic_list when done. */
 void * flight_create_import_diagnostic_list(void);
@@ -21282,6 +23156,13 @@ void * flight_create_capture_baseline_provenance(void);
 /* Creates an empty texture container for a canonical TextureContainerFormat string. Dimensions, levels, layers and faces start at zero; supercompression is None. NULL, invalid UTF-8 and unknown formats are programmer errors. */
 /* Caller owns the return value; call flight_free_texture_container when done. */
 void * flight_create_texture_container(const char * arg0);
+/* Returns an owned TextureSourceRef view of the same Bitmap allocation. The Bitmap handle remains caller-owned; either handle keeps the allocation alive independently. NULL returns NULL. */
+/* Caller owns the return value; call flight_free_texture_source_ref when done. */
+void * flight_bitmap_as_texture_source(void * arg0);
+/* Creates an accessibility-node record with the required id and role; every optional field starts absent. NULL, invalid UTF-8 id or role are programmer errors. */
+/* Caller owns the return value; call flight_free_accessibility_node_handle when done. */
+void * flight_create_accessibility_node_handle(const char * arg0, const char * arg1);
+void flight_free_accessibility_node_handle(void * arg0);
 /* Caller owns the return value; call flight_free_float32_array_ref when done. */
 void * flight_create_float32_array_ref(void * arg0, size_t arg1);
 void flight_free_float32_array_ref(void * arg0);
@@ -22232,6 +24113,7 @@ void flight_free_awd2_rehydrated_body(void * arg0);
 void flight_free_awd2_string_read(void * arg0);
 void flight_free_awd2_transform_read(void * arg0);
 void flight_free_backend_operation_explanation(void * arg0);
+void flight_free_bitmap_drop_shadow_options(void * arg0);
 void flight_free_bitmap_encode_failure_explanation(void * arg0);
 void flight_free_bitmap_fingerprint(void * arg0);
 void flight_free_bitmap_font_format_entry(void * arg0);
@@ -22239,10 +24121,15 @@ void flight_free_bitmap_font_format_kind(void * arg0);
 void flight_free_bitmap_font_glyph_explanation(void * arg0);
 void flight_free_bitmap_font_parse_explanation(void * arg0);
 void flight_free_bitmap_font_summary(void * arg0);
+void flight_free_bitmap_glow_options(void * arg0);
+void flight_free_bitmap_gradient_glow_options(void * arg0);
 void flight_free_bitmap_histogram(void * arg0);
+void flight_free_bitmap_inner_glow_options(void * arg0);
+void flight_free_bitmap_inner_shadow_options(void * arg0);
 void flight_free_bitmap_mismatch(void * arg0);
 void flight_free_bitmap_readback_explanation(void * arg0);
 void flight_free_bitmap_region(void * arg0);
+void flight_free_bitmap_sharpen_options(void * arg0);
 void flight_free_bitmap_text_missing_glyphs(void * arg0);
 void flight_free_blinn_phong_material(void * arg0);
 void flight_free_bounding_sphere(void * arg0);
@@ -22277,6 +24164,8 @@ void flight_free_collision_manifold2_d(void * arg0);
 void flight_free_collision_manifold3_d(void * arg0);
 void flight_free_collision_raycast_hit2_d(void * arg0);
 void flight_free_collision_raycast_hit3_d(void * arg0);
+void flight_free_collision_registry2_d(void * arg0);
+void flight_free_collision_registry3_d(void * arg0);
 void flight_free_collision_shape2_d(void * arg0);
 void flight_free_collision_test_explanation2_d(void * arg0);
 void flight_free_collision_test_explanation3_d(void * arg0);
@@ -22296,11 +24185,13 @@ void flight_free_command_binding_ref(void * arg0);
 void flight_free_command_binding_table(void * arg0);
 void flight_free_command_dispatch_explanation(void * arg0);
 void flight_free_connectivity(void * arg0);
+void flight_free_connectivity_status(void * arg0);
 void flight_free_create_global_shortcut_outcome(void * arg0);
 void flight_free_cube_texture(void * arg0);
 void flight_free_cursor(void * arg0);
 void flight_free_custom_shader_material(void * arg0);
 void flight_free_debug_state(void * arg0);
+void flight_free_decoded_image(void * arg0);
 void flight_free_depth_material(void * arg0);
 void flight_free_device_capabilities(void * arg0);
 void flight_free_device_display_metrics(void * arg0);
@@ -22335,6 +24226,7 @@ void flight_free_flight_document_scene2_d(void * arg0);
 void flight_free_flight_document_scene2_dmaterialization(void * arg0);
 void flight_free_flight_document_scene3_d(void * arg0);
 void flight_free_flight_document_scene3_dmaterialization(void * arg0);
+void flight_free_flight_document_schema_registry(void * arg0);
 void flight_free_flight_document_text(void * arg0);
 void flight_free_flight_document_token_resolution(void * arg0);
 void flight_free_flight_document_token_resolver_registry(void * arg0);
@@ -22377,6 +24269,7 @@ void flight_free_image_resource_reference(void * arg0);
 void flight_free_image_resource_reference_resolution_explanation(void * arg0);
 void flight_free_index_buffer(void * arg0);
 void flight_free_input_disposer(void * arg0);
+void flight_free_input_keyboard_data(void * arg0);
 void flight_free_input_pointer_lock_exit_future(void * arg0);
 void flight_free_input_pointer_lock_request_future(void * arg0);
 void flight_free_interaction_hit_eligibility(void * arg0);
@@ -22450,6 +24343,7 @@ void flight_free_motion_reading(void * arg0);
 void flight_free_movie_clip_guard_state(void * arg0);
 void flight_free_movie_clip_signals(void * arg0);
 void flight_free_net_response_explanation(void * arg0);
+void flight_free_net_state(void * arg0);
 void flight_free_node_guard_state(void * arg0);
 void flight_free_node_interaction_state(void * arg0);
 void flight_free_node_interactive_state_binding(void * arg0);
@@ -22471,6 +24365,7 @@ void flight_free_notification_schedule(void * arg0);
 void flight_free_notification_schedule_outcome(void * arg0);
 void flight_free_obb(void * arg0);
 void flight_free_obj_material_library(void * arg0);
+void flight_free_open_file_dialog_options(void * arg0);
 void flight_free_open_type_font_explanation(void * arg0);
 void flight_free_orbit_camera_controller(void * arg0);
 void flight_free_orientation_reading(void * arg0);
@@ -22542,10 +24437,12 @@ void flight_free_platform_info(void * arg0);
 void flight_free_point_light(void * arg0);
 void flight_free_power(void * arg0);
 void flight_free_power_battery_health(void * arg0);
+void flight_free_power_context(void * arg0);
 void flight_free_power_keep_awake_acquire_future(void * arg0);
 void flight_free_power_keep_awake_release_future(void * arg0);
 void flight_free_power_status(void * arg0);
 void flight_free_progress_bar_controller(void * arg0);
+void flight_free_projection(void * arg0);
 void flight_free_protocol_handler(void * arg0);
 void flight_free_protocol_url_parts(void * arg0);
 void flight_free_quaternion(void * arg0);
@@ -22648,6 +24545,7 @@ void flight_free_modifier_definition_ref(void * arg0);
 void flight_free_morph_shape_animation_target_ref(void * arg0);
 void flight_free_motion_blur_effect_ref(void * arg0);
 void flight_free_native_text_style_ref(void * arg0);
+void flight_free_net_request_ref(void * arg0);
 void flight_free_net_response_ref(void * arg0);
 void flight_free_node_signals_ref(void * arg0);
 void flight_free_orthographic_projection_ref(void * arg0);
@@ -22737,6 +24635,7 @@ void flight_free_toggle_controller_signals_ref(void * arg0);
 void flight_free_tone_map_effect_ref(void * arg0);
 void flight_free_tree_view_controller_item_ref(void * arg0);
 void flight_free_tree_view_controller_signals_ref(void * arg0);
+void flight_free_vertex_attribute_layout_ref(void * arg0);
 void flight_free_video_channel_ref(void * arg0);
 void flight_free_vignette_effect_ref(void * arg0);
 void flight_free_volumetric_light_effect_ref(void * arg0);
@@ -22764,12 +24663,16 @@ void flight_free_rive_path_record(void * arg0);
 void flight_free_rive_scene2_ddocument_result(void * arg0);
 void flight_free_safe_area_insets(void * arg0);
 void flight_free_sampler(void * arg0);
+void flight_free_save_file_dialog_options(void * arg0);
 void flight_free_scalar_remap(void * arg0);
 void flight_free_scale9_shape_data(void * arg0);
+void flight_free_scene2_daudio_resources(void * arg0);
 void flight_free_scene2_ddocument_importer_registry(void * arg0);
+void flight_free_scene2_dimage_resources(void * arg0);
 void flight_free_scene2_dkind_usage(void * arg0);
 void flight_free_scene3_d(void * arg0);
 void flight_free_scene3_ddocument_skin(void * arg0);
+void flight_free_scene3_dforward_light_selection(void * arg0);
 void flight_free_scene3_dforward_light_selection_explanation(void * arg0);
 void flight_free_scene3_dhit(void * arg0);
 void flight_free_scene3_dkind_usage(void * arg0);
@@ -22779,6 +24682,7 @@ void flight_free_scene_document_yaml_subset_result(void * arg0);
 void flight_free_screen_info(void * arg0);
 void flight_free_screen_mode(void * arg0);
 void flight_free_screen_permission_change(void * arg0);
+void flight_free_screen_query_scratch(void * arg0);
 void flight_free_screen_signals(void * arg0);
 void flight_free_scroll_bar_controller(void * arg0);
 void flight_free_scroll_view_controller(void * arg0);
@@ -22827,6 +24731,7 @@ void flight_free_socket_send_failure_explanation(void * arg0);
 void flight_free_soft_keyboard(void * arg0);
 void flight_free_soft_keyboard_info(void * arg0);
 void flight_free_spatial_aabb2_d(void * arg0);
+void flight_free_spatial_aabb3_d(void * arg0);
 void flight_free_spatial_index2_d(void * arg0);
 void flight_free_spatial_index3_d(void * arg0);
 void flight_free_spatial_index_backend2_d(void * arg0);
@@ -22899,7 +24804,9 @@ void flight_free_text_measure_function(void * arg0);
 void flight_free_text_metrics(void * arg0);
 void flight_free_text_segment_range(void * arg0);
 void flight_free_text_segmenter_explanation(void * arg0);
+void flight_free_text_selection_rectangle(void * arg0);
 void flight_free_text_shaper_cache(void * arg0);
+void flight_free_text_shaper_signals_state(void * arg0);
 void flight_free_texture_atlas_format_kind(void * arg0);
 void flight_free_texture_atlas_format_registry(void * arg0);
 void flight_free_texture_atlas_region_texture_explanation(void * arg0);
@@ -22969,6 +24876,7 @@ void flight_free_video_capture_dialog_result(void * arg0);
 void flight_free_video_channel_runtime_state_ref(void * arg0);
 void flight_free_video_resource(void * arg0);
 void flight_free_viewport(void * arg0);
+void flight_free_voxel_grid(void * arg0);
 void flight_free_wgpu_custom_material_shader_source(void * arg0);
 void flight_free_wgpu_device_lost_info(void * arg0);
 void flight_free_wgpu_device_signals(void * arg0);

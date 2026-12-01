@@ -23,6 +23,8 @@ extern class Shading {
 	public static function createRimModifier():flight._cpp.RimModifier;
 	@:native("flight_create_shaded_material")
 	public static function createShadedMaterial():flight._cpp.ShadedMaterial;
+	@:native("flight_shaded_material_kind")
+	public static function shadedMaterialKind():cpp.ConstCharStar;
 	@:native("flight_create_toon_modifier")
 	public static function createToonModifier():flight._cpp.ToonModifier;
 	@:native("flight_create_vertex_displace_modifier")

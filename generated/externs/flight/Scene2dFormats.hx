@@ -240,6 +240,17 @@ extern inline function isReadableLottie(json:String):Bool {
 #end
 }
 #end
+#if (hl || cpp)
+extern inline function lottieRequirementKeyNamespace():String {
+#if hl
+	return cast flight._hl._fn.Scene2dFormats.lottieRequirementKeyNamespace();
+#elseif cpp
+	return cast flight._cpp._fn.Scene2dFormats.lottieRequirementKeyNamespace();
+#else
+	#error "flight.Scene2dFormats: no backend for this target."
+#end
+}
+#end
 #if (js && flight_esm)
 extern inline function parseLottieRequirements(json:String):RequirementSet {
 	return flight._js._fn.Scene2dFormats.parseLottieRequirements(json);
@@ -585,6 +596,17 @@ extern inline function applyRiveImportOptions(options:RiveImportOptions, pathBoo
 #end
 }
 #end
+#if (hl || cpp)
+extern inline function riveRequirementKeyNamespace():String {
+#if hl
+	return cast flight._hl._fn.Scene2dFormats.riveRequirementKeyNamespace();
+#elseif cpp
+	return cast flight._cpp._fn.Scene2dFormats.riveRequirementKeyNamespace();
+#else
+	#error "flight.Scene2dFormats: no backend for this target."
+#end
+}
+#end
 #if (js && flight_esm)
 extern inline function registerRiveShapeHandlers(registry:RiveImportRegistry):Void {
 	flight._js._fn.Scene2dFormats.registerRiveShapeHandlers(registry);
@@ -880,6 +902,17 @@ extern inline function parseSvgRequirements(source:String):RequirementSet {
 	return flight._hl._fn.Scene2dFormats.parseSvgRequirements(cast source);
 #elseif cpp
 	return flight._cpp._fn.Scene2dFormats.parseSvgRequirements(cast source);
+#else
+	#error "flight.Scene2dFormats: no backend for this target."
+#end
+}
+#end
+#if (hl || cpp)
+extern inline function svgRequirementKeyNamespace():String {
+#if hl
+	return cast flight._hl._fn.Scene2dFormats.svgRequirementKeyNamespace();
+#elseif cpp
+	return cast flight._cpp._fn.Scene2dFormats.svgRequirementKeyNamespace();
 #else
 	#error "flight.Scene2dFormats: no backend for this target."
 #end

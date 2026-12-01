@@ -5,6 +5,12 @@ extern class Adjustments {
 	public static function createBrightnessContrastAdjustment(options:flight._hl.BrightnessContrastAdjustmentOptions):flight._hl.BrightnessContrastAdjustment;
 	@:hlNative("flight", "flight_create_channel_mixer_adjustment")
 	public static function createChannelMixerAdjustment(options:flight._hl.ChannelMixerAdjustmentOptions):flight._hl.ChannelMixerAdjustment;
+	@:hlNative("flight", "flight_color_adjustment_affine")
+	public static function colorAdjustmentAffine():Int;
+	@:hlNative("flight", "flight_color_adjustment_channel_mixing")
+	public static function colorAdjustmentChannelMixing():Int;
+	@:hlNative("flight", "flight_color_adjustment_none")
+	public static function colorAdjustmentNone():Int;
 	@:hlNative("flight", "flight_is_affine_color_matrix")
 	public static function isAffineColorMatrix(matrix:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_create_color_blind_simulation_adjustment")
@@ -13,6 +19,8 @@ extern class Adjustments {
 	public static function createColorGradeAdjustment(options:flight._hl.ColorGradeAdjustmentOptions):flight._hl.ColorGradeAdjustment;
 	@:hlNative("flight", "flight_bake_color_lut")
 	public static function bakeColorLut(transforms:hl.Bytes, transformsLen:Int, size:haxe.Int64):flight._hl.ColorLut;
+	@:hlNative("flight", "flight_color_lut_default_size")
+	public static function colorLutDefaultSize():Int;
 	@:hlNative("flight", "flight_sample_color_lut")
 	public static function sampleColorLut(lut:flight._hl.ColorLut, out:hl.Bytes, r:Single, g:Single, b:Single):Void;
 	@:hlNative("flight", "flight_get_adjustment_color_transform__brightness_contrast_adjustment")
@@ -141,6 +149,8 @@ extern class Adjustments {
 	public static function createWhiteBalanceColorMatrix(temperature:Single, tint:Single):hl.Bytes;
 	@:hlNative("flight", "flight_apply_color_matrix_to_color")
 	public static function applyColorMatrixToColor(matrix:hl.Bytes, packedRgba:Int):Int;
+	@:hlNative("flight", "flight_color_matrix_length")
+	public static function colorMatrixLength():Int;
 	@:hlNative("flight", "flight_concat_color_matrix")
 	public static function concatColorMatrix(target:hl.Bytes, source:hl.Bytes):Void;
 	@:hlNative("flight", "flight_fuse_color_matrices")

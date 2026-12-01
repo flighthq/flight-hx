@@ -2,12 +2,12 @@ package flight._cpp;
 
 private extern class FontFaceSourceUrl_Ffi {
 	@:native("flight_free_string") static function freeString(value:cpp.RawPointer<cpp.Char>):Void;
-	@:native("flight_field_get_font_face_source_url_value") static function get_value(ptr:cpp.Star<cpp.Void>):cpp.RawPointer<cpp.Char>;
-	@:native("flight_field_set_font_face_source_url_value") static function set_value(ptr:cpp.Star<cpp.Void>, value:cpp.ConstCharStar):Void;
+	@:native("flight_get_font_face_source_url_value") static function get_value(ptr:cpp.Star<cpp.Void>):cpp.RawPointer<cpp.Char>;
+	@:native("flight_set_font_face_source_url_value") static function set_value(ptr:cpp.Star<cpp.Void>, value:cpp.ConstCharStar):Bool;
 }
 
 abstract FontFaceSourceUrl(cpp.Star<cpp.Void>) {
 	public var value(get, set):String;
 	inline function get_value():String { var raw = FontFaceSourceUrl_Ffi.get_value(this); if (raw == null) return null; var value:String = (cast raw : cpp.ConstCharStar); FontFaceSourceUrl_Ffi.freeString(raw); return value; }
-	inline function set_value(value:String):String { var raw:cpp.ConstCharStar = cast value; FontFaceSourceUrl_Ffi.set_value(this, raw); return value; }
+	inline function set_value(value:String):String { var raw:cpp.ConstCharStar = cast (value == null ? "" : value); FontFaceSourceUrl_Ffi.set_value(this, raw); return value; }
 }

@@ -23,6 +23,8 @@ extern class Textinput {
 	public static function getTextInputState(node:flight._cpp.FlightNode):cpp.Star<cpp.Void>;
 	@:native("flight_has_text_input")
 	public static function hasTextInput(node:flight._cpp.FlightNode):Bool;
+	@:native("flight_create_text_input_caret_rectangle")
+	public static function createTextInputCaretRectangle():flight._cpp.TextSelectionRectangle;
 	@:native("flight_append_text_input")
 	public static function appendTextInput(source:flight._cpp.FlightNode, text:cpp.ConstCharStar):Void;
 	@:native("flight_apply_text_input_restriction")
@@ -91,6 +93,8 @@ extern class Textinput {
 	public static function setTextInputSelection(source:flight._cpp.FlightNode, beginIndex:Int, endIndex:Int):Void;
 	@:native("flight_undo_text_input")
 	public static function undoTextInput(source:flight._cpp.FlightNode):Void;
+	@:native("flight_create_text_input_keyboard_data")
+	public static function createTextInputKeyboardData():flight._cpp.InputKeyboardData;
 	@:native("flight_create_text_input_manager")
 	public static function createTextInputManager():cpp.Star<cpp.Void>;
 	@:native("flight_blur_text_input")

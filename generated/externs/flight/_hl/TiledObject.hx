@@ -3,14 +3,14 @@ package flight._hl;
 private extern class TiledObject_Ffi {
 	@:hlNative("flight", "flight_free_string")
 	static function freeString(value:hl.Bytes):Void;
-	@:hlNative("flight", "flight_field_get_tiled_object_name")
+	@:hlNative("flight", "flight_get_tiled_object_name")
 	static function get_name(ptr:hl.Bytes):hl.Bytes;
-	@:hlNative("flight", "flight_field_set_tiled_object_name")
-	static function set_name(ptr:hl.Bytes, value:hl.Bytes):Void;
-	@:hlNative("flight", "flight_field_get_tiled_object_object_type")
+	@:hlNative("flight", "flight_set_tiled_object_name")
+	static function set_name(ptr:hl.Bytes, value:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_get_tiled_object_object_type")
 	static function get_objectType(ptr:hl.Bytes):hl.Bytes;
-	@:hlNative("flight", "flight_field_set_tiled_object_object_type")
-	static function set_objectType(ptr:hl.Bytes, value:hl.Bytes):Void;
+	@:hlNative("flight", "flight_set_tiled_object_object_type")
+	static function set_objectType(ptr:hl.Bytes, value:hl.Bytes):Bool;
 }
 
 abstract TiledObject(hl.Bytes) {
@@ -31,7 +31,7 @@ abstract TiledObject(hl.Bytes) {
 	inline function set_id(value:Int):Int { this.setI32(168, value); return value; }
 	public var name(get, set):String;
 	inline function get_name():String { var raw = TiledObject_Ffi.get_name(this); if (raw == null) return null; var value:String = @:privateAccess String.fromUTF8(raw); TiledObject_Ffi.freeString(raw); return value; }
-	inline function set_name(value:String):String { var raw:hl.Bytes = null; if (value != null) { var bytes = haxe.io.Bytes.ofString(value); raw = new hl.Bytes(bytes.length + 1); raw.blit(0, bytes.getData(), 0, bytes.length); raw.setUI8(bytes.length, 0); } TiledObject_Ffi.set_name(this, raw); return value; }
+	inline function set_name(value:String):String { var bytes = haxe.io.Bytes.ofString(value == null ? "" : value); var raw = new hl.Bytes(bytes.length + 1); raw.blit(0, bytes.getData(), 0, bytes.length); raw.setUI8(bytes.length, 0); TiledObject_Ffi.set_name(this, raw); return value; }
 	public var point(get, set):Bool;
 
 	inline function get_point():Bool return this.getUI8(173) != 0;
@@ -44,7 +44,7 @@ abstract TiledObject(hl.Bytes) {
 	inline function set_rotation(value:Float):Float { this.setF64(136, value); return value; }
 	public var objectType(get, set):String;
 	inline function get_objectType():String { var raw = TiledObject_Ffi.get_objectType(this); if (raw == null) return null; var value:String = @:privateAccess String.fromUTF8(raw); TiledObject_Ffi.freeString(raw); return value; }
-	inline function set_objectType(value:String):String { var raw:hl.Bytes = null; if (value != null) { var bytes = haxe.io.Bytes.ofString(value); raw = new hl.Bytes(bytes.length + 1); raw.blit(0, bytes.getData(), 0, bytes.length); raw.setUI8(bytes.length, 0); } TiledObject_Ffi.set_objectType(this, raw); return value; }
+	inline function set_objectType(value:String):String { var bytes = haxe.io.Bytes.ofString(value == null ? "" : value); var raw = new hl.Bytes(bytes.length + 1); raw.blit(0, bytes.getData(), 0, bytes.length); raw.setUI8(bytes.length, 0); TiledObject_Ffi.set_objectType(this, raw); return value; }
 	public var visible(get, set):Bool;
 
 	inline function get_visible():Bool return this.getUI8(174) != 0;

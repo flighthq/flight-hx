@@ -45,6 +45,17 @@ extern inline function createScreenPermissionChange():ScreenPermissionChange {
 #end
 }
 #end
+#if (hl || cpp)
+extern inline function createScreenQueryScratch():ScreenQueryScratch {
+#if hl
+	return flight._hl._fn.Screen.createScreenQueryScratch();
+#elseif cpp
+	return flight._cpp._fn.Screen.createScreenQueryScratch();
+#else
+	#error "flight.Screen: no backend for this target."
+#end
+}
+#end
 #if (js && flight_esm)
 extern inline function createScreenSignals():ScreenSignals {
 	return flight._js._fn.Screen.createScreenSignals();
@@ -415,6 +426,21 @@ extern inline function freeScreenPermissionChange(ptr:ScreenPermissionChange):Vo
 	flight._hl._fn.Screen.freeScreenPermissionChange(ptr);
 #elseif cpp
 	flight._cpp._fn.Screen.freeScreenPermissionChange(ptr);
+#else
+	#error "flight.Screen: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
+extern inline function freeScreenQueryScratch(ptr:ScreenQueryScratch):Void {
+	flight._js._fn.Screen.freeScreenQueryScratch(ptr);
+}
+#else
+extern inline function freeScreenQueryScratch(ptr:ScreenQueryScratch):Void {
+#if hl
+	flight._hl._fn.Screen.freeScreenQueryScratch(ptr);
+#elseif cpp
+	flight._cpp._fn.Screen.freeScreenQueryScratch(ptr);
 #else
 	#error "flight.Screen: no backend for this target."
 #end

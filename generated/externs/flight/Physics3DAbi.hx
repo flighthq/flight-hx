@@ -615,6 +615,17 @@ extern inline function physics3dAbiBodyType(label:String):haxe.Int64 {
 }
 #end
 #if (hl || cpp)
+extern inline function physics3dAbiBodyValue(label:String):haxe.Int64 {
+#if hl
+	return flight._hl._fn.Physics3DAbi.physics3dAbiBodyValue(cast label);
+#elseif cpp
+	return flight._cpp._fn.Physics3DAbi.physics3dAbiBodyValue(cast label);
+#else
+	#error "flight.Physics3DAbi: no backend for this target."
+#end
+}
+#end
+#if (hl || cpp)
 extern inline function physics3dAbiBodyValueStride():Int {
 #if hl
 	return flight._hl._fn.Physics3DAbi.physics3dAbiBodyValueStride();
@@ -637,6 +648,17 @@ extern inline function physics3dAbiCapability(label:String):haxe.Int64 {
 }
 #end
 #if (hl || cpp)
+extern inline function physics3dAbiCommandByteLength(label:String):haxe.Int64 {
+#if hl
+	return flight._hl._fn.Physics3DAbi.physics3dAbiCommandByteLength(cast label);
+#elseif cpp
+	return flight._cpp._fn.Physics3DAbi.physics3dAbiCommandByteLength(cast label);
+#else
+	#error "flight.Physics3DAbi: no backend for this target."
+#end
+}
+#end
+#if (hl || cpp)
 extern inline function physics3dAbiCommandHeaderByteLength():Int {
 #if hl
 	return flight._hl._fn.Physics3DAbi.physics3dAbiCommandHeaderByteLength();
@@ -653,6 +675,17 @@ extern inline function physics3dAbiCommandHeaderOffset(label:String):haxe.Int64 
 	return flight._hl._fn.Physics3DAbi.physics3dAbiCommandHeaderOffset(cast label);
 #elseif cpp
 	return flight._cpp._fn.Physics3DAbi.physics3dAbiCommandHeaderOffset(cast label);
+#else
+	#error "flight.Physics3DAbi: no backend for this target."
+#end
+}
+#end
+#if (hl || cpp)
+extern inline function physics3dAbiCommandKind(label:String):haxe.Int64 {
+#if hl
+	return flight._hl._fn.Physics3DAbi.physics3dAbiCommandKind(cast label);
+#elseif cpp
+	return flight._cpp._fn.Physics3DAbi.physics3dAbiCommandKind(cast label);
 #else
 	#error "flight.Physics3DAbi: no backend for this target."
 #end
@@ -725,6 +758,17 @@ extern inline function physics3dAbiContactIdStride():Int {
 }
 #end
 #if (hl || cpp)
+extern inline function physics3dAbiContactPointValue(label:String):haxe.Int64 {
+#if hl
+	return flight._hl._fn.Physics3DAbi.physics3dAbiContactPointValue(cast label);
+#elseif cpp
+	return flight._cpp._fn.Physics3DAbi.physics3dAbiContactPointValue(cast label);
+#else
+	#error "flight.Physics3DAbi: no backend for this target."
+#end
+}
+#end
+#if (hl || cpp)
 extern inline function physics3dAbiContactPointValueStride():Int {
 #if hl
 	return flight._hl._fn.Physics3DAbi.physics3dAbiContactPointValueStride();
@@ -769,6 +813,17 @@ extern inline function physics3dAbiJointFlag(label:String):haxe.Int64 {
 }
 #end
 #if (hl || cpp)
+extern inline function physics3dAbiJointKind(label:String):haxe.Int64 {
+#if hl
+	return flight._hl._fn.Physics3DAbi.physics3dAbiJointKind(cast label);
+#elseif cpp
+	return flight._cpp._fn.Physics3DAbi.physics3dAbiJointKind(cast label);
+#else
+	#error "flight.Physics3DAbi: no backend for this target."
+#end
+}
+#end
+#if (hl || cpp)
 extern inline function physics3dAbiJointValue(label:String):haxe.Int64 {
 #if hl
 	return flight._hl._fn.Physics3DAbi.physics3dAbiJointValue(cast label);
@@ -802,6 +857,17 @@ extern inline function physics3dAbiMaxContactPoints():Int {
 }
 #end
 #if (hl || cpp)
+extern inline function physics3dAbiQueryValue(label:String):haxe.Int64 {
+#if hl
+	return flight._hl._fn.Physics3DAbi.physics3dAbiQueryValue(cast label);
+#elseif cpp
+	return flight._cpp._fn.Physics3DAbi.physics3dAbiQueryValue(cast label);
+#else
+	#error "flight.Physics3DAbi: no backend for this target."
+#end
+}
+#end
+#if (hl || cpp)
 extern inline function physics3dAbiQueryValueStride():Int {
 #if hl
 	return flight._hl._fn.Physics3DAbi.physics3dAbiQueryValueStride();
@@ -824,6 +890,39 @@ extern inline function physics3dAbiSetBodyPayloadOffset(label:String):haxe.Int64
 }
 #end
 #if (hl || cpp)
+extern inline function physics3dAbiSetColliderPayloadOffset(label:String):haxe.Int64 {
+#if hl
+	return flight._hl._fn.Physics3DAbi.physics3dAbiSetColliderPayloadOffset(cast label);
+#elseif cpp
+	return flight._cpp._fn.Physics3DAbi.physics3dAbiSetColliderPayloadOffset(cast label);
+#else
+	#error "flight.Physics3DAbi: no backend for this target."
+#end
+}
+#end
+#if (hl || cpp)
+extern inline function physics3dAbiSetJointPayloadOffset(label:String):haxe.Int64 {
+#if hl
+	return flight._hl._fn.Physics3DAbi.physics3dAbiSetJointPayloadOffset(cast label);
+#elseif cpp
+	return flight._cpp._fn.Physics3DAbi.physics3dAbiSetJointPayloadOffset(cast label);
+#else
+	#error "flight.Physics3DAbi: no backend for this target."
+#end
+}
+#end
+#if (hl || cpp)
+extern inline function physics3dAbiSetSolverConfigPayloadOffset(label:String):haxe.Int64 {
+#if hl
+	return flight._hl._fn.Physics3DAbi.physics3dAbiSetSolverConfigPayloadOffset(cast label);
+#elseif cpp
+	return flight._cpp._fn.Physics3DAbi.physics3dAbiSetSolverConfigPayloadOffset(cast label);
+#else
+	#error "flight.Physics3DAbi: no backend for this target."
+#end
+}
+#end
+#if (hl || cpp)
 extern inline function physics3dAbiShapeHeaderByteLength():Int {
 #if hl
 	return flight._hl._fn.Physics3DAbi.physics3dAbiShapeHeaderByteLength();
@@ -840,6 +939,17 @@ extern inline function physics3dAbiShapeHeaderOffset(label:String):haxe.Int64 {
 	return flight._hl._fn.Physics3DAbi.physics3dAbiShapeHeaderOffset(cast label);
 #elseif cpp
 	return flight._cpp._fn.Physics3DAbi.physics3dAbiShapeHeaderOffset(cast label);
+#else
+	#error "flight.Physics3DAbi: no backend for this target."
+#end
+}
+#end
+#if (hl || cpp)
+extern inline function physics3dAbiShapeKind(label:String):haxe.Int64 {
+#if hl
+	return flight._hl._fn.Physics3DAbi.physics3dAbiShapeKind(cast label);
+#elseif cpp
+	return flight._cpp._fn.Physics3DAbi.physics3dAbiShapeKind(cast label);
 #else
 	#error "flight.Physics3DAbi: no backend for this target."
 #end

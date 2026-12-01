@@ -1,0 +1,266 @@
+diff --git a/crates/flight-bindgen/src/ffi_surface.rs b/crates/flight-bindgen/src/ffi_surface.rs
+index 8d341672..7b0df1f9 100644
+--- a/crates/flight-bindgen/src/ffi_surface.rs
++++ b/crates/flight-bindgen/src/ffi_surface.rs
+@@ -233,8 +233,8 @@ pub fn get_string_field_access(surface: &FfiSurface, getter: &str, setter: &str)
+     FieldAccess {
+         get: surface.c.get(getter).is_some_and(|s| s.ret == "char *" && s.params == ["void *"])
+             && surface.hl.get(getter).is_some_and(|s| s.ret == "_BYTES" && s.params == ["_BYTES"]),
+-        set: surface.c.get(setter).is_some_and(|s| s.ret == "void" && s.params == ["void *", "const char *"])
+-            && surface.hl.get(setter).is_some_and(|s| s.ret == "_VOID" && s.params == ["_BYTES", "_BYTES"]),
++        set: surface.c.get(setter).is_some_and(|s| s.ret == "bool" && s.params == ["void *", "const char *"])
++            && surface.hl.get(setter).is_some_and(|s| s.ret == "_BOOL" && s.params == ["_BYTES", "_BYTES"]),
+     }
+ }
+ 
+diff --git a/crates/flight-bindgen/src/haxe_common.rs b/crates/flight-bindgen/src/haxe_common.rs
+index 86d45602..2fef5725 100644
+--- a/crates/flight-bindgen/src/haxe_common.rs
++++ b/crates/flight-bindgen/src/haxe_common.rs
+@@ -1526,8 +1526,8 @@ pub fn resolve_ffi_field_access(
+     if field.ty == "String" {
+         return crate::ffi_surface::get_string_field_access(
+             surface,
+-            &format!("flight_field_get_{snake}_{}", field.name),
+-            &format!("flight_field_set_{snake}_{}", field.name),
++            &format!("flight_get_{snake}_{}", field.name),
++            &format!("flight_set_{snake}_{}", field.name),
+         );
+     }
+     return get_ffi_field_access(
+@@ -1552,9 +1552,9 @@ pub fn emit_string_field(
+     }
+     if access.set {
+         let write = if hl {
+-            "var raw:hl.Bytes = null; if (value != null) { var bytes = haxe.io.Bytes.ofString(value); raw = new hl.Bytes(bytes.length + 1); raw.blit(0, bytes.getData(), 0, bytes.length); raw.setUI8(bytes.length, 0); } "
++            "var bytes = haxe.io.Bytes.ofString(value == null ? \"\" : value); var raw = new hl.Bytes(bytes.length + 1); raw.blit(0, bytes.getData(), 0, bytes.length); raw.setUI8(bytes.length, 0); "
+         } else {
+-            "var raw:cpp.ConstCharStar = cast value; "
++            "var raw:cpp.ConstCharStar = cast (value == null ? \"\" : value); "
+         };
+         writeln!(output, "\tinline function set_{name}(value:String):String {{ {write}{ffi}.set_{name}(this, raw); return value; }}").unwrap();
+     }
+diff --git a/crates/flight-bindgen/src/haxe_cpp.rs b/crates/flight-bindgen/src/haxe_cpp.rs
+index 3cdde5bc..4dde2c26 100644
+--- a/crates/flight-bindgen/src/haxe_cpp.rs
++++ b/crates/flight-bindgen/src/haxe_cpp.rs
+@@ -209,10 +209,10 @@ fn emit_ffi_class(output: &mut String, ty: &str, fields: &[(&StructField, FieldA
+             let name = &field.name;
+             let property = to_camel_case(name);
+             if access.get {
+-                writeln!(output, "\t@:native(\"flight_field_get_{snake}_{name}\") static function get_{property}(ptr:cpp.Star<cpp.Void>):cpp.RawPointer<cpp.Char>;").unwrap();
++                writeln!(output, "\t@:native(\"flight_get_{snake}_{name}\") static function get_{property}(ptr:cpp.Star<cpp.Void>):cpp.RawPointer<cpp.Char>;").unwrap();
+             }
+             if access.set {
+-                writeln!(output, "\t@:native(\"flight_field_set_{snake}_{name}\") static function set_{property}(ptr:cpp.Star<cpp.Void>, value:cpp.ConstCharStar):Void;").unwrap();
++                writeln!(output, "\t@:native(\"flight_set_{snake}_{name}\") static function set_{property}(ptr:cpp.Star<cpp.Void>, value:cpp.ConstCharStar):Bool;").unwrap();
+             }
+             continue;
+         }
+diff --git a/crates/flight-bindgen/src/haxe_hl.rs b/crates/flight-bindgen/src/haxe_hl.rs
+index 5e6e72fb..ea14b79f 100644
+--- a/crates/flight-bindgen/src/haxe_hl.rs
++++ b/crates/flight-bindgen/src/haxe_hl.rs
+@@ -344,10 +344,10 @@ fn emit_type_file(
+                 let name = &field.name;
+                 let property = to_camel_case(name);
+                 if access.get {
+-                    writeln!(output, "\t@:hlNative(\"{LIB_NAME}\", \"flight_field_get_{snake}_{name}\")\n\tstatic function get_{property}(ptr:hl.Bytes):hl.Bytes;").unwrap();
++                    writeln!(output, "\t@:hlNative(\"{LIB_NAME}\", \"flight_get_{snake}_{name}\")\n\tstatic function get_{property}(ptr:hl.Bytes):hl.Bytes;").unwrap();
+                 }
+                 if access.set {
+-                    writeln!(output, "\t@:hlNative(\"{LIB_NAME}\", \"flight_field_set_{snake}_{name}\")\n\tstatic function set_{property}(ptr:hl.Bytes, value:hl.Bytes):Void;").unwrap();
++                    writeln!(output, "\t@:hlNative(\"{LIB_NAME}\", \"flight_set_{snake}_{name}\")\n\tstatic function set_{property}(ptr:hl.Bytes, value:hl.Bytes):Bool;").unwrap();
+                 }
+                 continue;
+             }
+diff --git a/crates/flight-bindgen/src/parse.rs b/crates/flight-bindgen/src/parse.rs
+index a5a93b7e..1e2c945d 100644
+--- a/crates/flight-bindgen/src/parse.rs
++++ b/crates/flight-bindgen/src/parse.rs
+@@ -2407,10 +2407,10 @@ mod native_abi_tests {
+                 }
+             }
+         }
+-        assert_eq!(synthesized_count, 435);
+-        assert_eq!(unique_owner_count, 192);
+-        assert_eq!(zero_owner_count, 243);
+-        assert_eq!(multiple_owner_count, 0);
++        assert_eq!(
++            (synthesized_count, unique_owner_count, zero_owner_count, multiple_owner_count),
++            (599, 270, 329, 0)
++        );
+         assert_eq!(mismatches, Vec::new());
+ 
+         for (function_name, type_name, owner) in [
+diff --git a/crates/flight-ffi/build.rs b/crates/flight-ffi/build.rs
+index a7bd8ce2..89b61c4d 100644
+--- a/crates/flight-ffi/build.rs
++++ b/crates/flight-ffi/build.rs
+@@ -5848,7 +5848,7 @@ fn generate_field_accessors(
+                 &snake,
+                 &qualified,
+                 ref_only,
+-                &field.name,
++                &format!("r#{}", field.name),
+                 element,
+                 boxed,
+             ) {
+@@ -5861,7 +5861,7 @@ fn generate_field_accessors(
+         }
+         if is_text_field_type(&field.ty) {
+             for (name, code) in
+-                generate_string_field_accessors(&snake, &qualified, ref_only, &field.name)
++                generate_string_field_accessors(&snake, &qualified, ref_only, &format!("r#{}", field.name))
+             {
+                 if seen_names.insert(name) {
+                     output.push_str(&code);
+@@ -5953,13 +5953,13 @@ fn generate_node_data_optional_ref_accessors(
+         (
+             getter.clone(),
+             format!(
+-                "#[doc = \"flight-ffi contract|Returns an owned clone of {node_name}.data.{field}, or NULL when absent, the node handle is NULL, or the node has another kind. Release a non-NULL result with flight_free_{carrier_snake}_ref.\"]\n#[doc = \"flight-ffi ownership|owned-return|flight_free_{carrier_snake}_ref|flight_sdk::Ref<{carrier_ty}>\"]\n#[unsafe(no_mangle)]\npub unsafe extern \"C\" fn {getter}(node: *const FlightNode) -> *mut std::ffi::c_void {{\n    let Some(node) = (unsafe {{ ffi_node_handle(node) }}) else {{ return std::ptr::null_mut(); }};\n    let Some(view) = ffi_node_concrete::<{node_ty}>(node) else {{ return std::ptr::null_mut(); }};\n    let value = view.read().unwrap_or_else(std::sync::PoisonError::into_inner).data.{field}.clone();\n    match value {{\n        Some(value) => Box::into_raw(Box::new(value)) as *mut std::ffi::c_void,\n        None => std::ptr::null_mut(),\n    }}\n}}"
++                "#[doc = \"flight-ffi contract|Returns an owned clone of {node_name}.data.{field}, or NULL when absent, the node handle is NULL, or the node has another kind. Release a non-NULL result with flight_free_{carrier_snake}_ref.\"]\n#[doc = \"flight-ffi ownership|owned-return|flight_free_{carrier_snake}_ref|flight_sdk::Ref<{carrier_ty}>\"]\n#[unsafe(no_mangle)]\npub unsafe extern \"C\" fn {getter}(node: *const FlightNode) -> *mut std::ffi::c_void {{\n    let Some(node) = (unsafe {{ ffi_node_handle(node) }}) else {{ return std::ptr::null_mut(); }};\n    let Some(view) = ffi_node_concrete::<{node_ty}>(node) else {{ return std::ptr::null_mut(); }};\n    let value = view.read().unwrap_or_else(std::sync::PoisonError::into_inner).data.r#{field}.clone();\n    match value {{\n        Some(value) => Box::into_raw(Box::new(value)) as *mut std::ffi::c_void,\n        None => std::ptr::null_mut(),\n    }}\n}}"
+             ),
+         ),
+         (
+             setter.clone(),
+             format!(
+-                "#[doc = \"flight-ffi contract|Assigns {node_name}.data.{field} without implicit invalidation. NULL clears it; a non-NULL {carrier} handle remains caller-owned and is cloned. A NULL or wrong-kind node handle returns false and changes nothing; true means assigned or cleared.\"]\n#[unsafe(no_mangle)]\npub unsafe extern \"C\" fn {setter}(node: *mut FlightNode, value: *const std::ffi::c_void) -> bool {{\n    let Some(node) = (unsafe {{ ffi_node_handle(node) }}) else {{ return false; }};\n    let Some(view) = ffi_node_concrete::<{node_ty}>(node) else {{ return false; }};\n    let value = if value.is_null() {{ None }} else {{ Some(unsafe {{ &*(value as *const flight_sdk::Ref<{carrier_ty}>) }}.clone()) }};\n    view.write().unwrap_or_else(std::sync::PoisonError::into_inner).data.{field} = value;\n    true\n}}"
++                "#[doc = \"flight-ffi contract|Assigns {node_name}.data.{field} without implicit invalidation. NULL clears it; a non-NULL {carrier} handle remains caller-owned and is cloned. A NULL or wrong-kind node handle returns false and changes nothing; true means assigned or cleared.\"]\n#[unsafe(no_mangle)]\npub unsafe extern \"C\" fn {setter}(node: *mut FlightNode, value: *const std::ffi::c_void) -> bool {{\n    let Some(node) = (unsafe {{ ffi_node_handle(node) }}) else {{ return false; }};\n    let Some(view) = ffi_node_concrete::<{node_ty}>(node) else {{ return false; }};\n    let value = if value.is_null() {{ None }} else {{ Some(unsafe {{ &*(value as *const flight_sdk::Ref<{carrier_ty}>) }}.clone()) }};\n    view.write().unwrap_or_else(std::sync::PoisonError::into_inner).data.r#{field} = value;\n    true\n}}"
+             ),
+         ),
+     ];
+@@ -6168,7 +6168,7 @@ fn generate_optional_field_accessors(
+             "",
+             "bool",
+             "false",
+-            &format!("    value.{field}.is_some()"),
++            &format!("    value.r#{field}.is_some()"),
+         ),
+         wrapper(
+             &clear,
+@@ -6176,12 +6176,12 @@ fn generate_optional_field_accessors(
+             "",
+             "bool",
+             "false",
+-            &format!("    value.{field} = None;\n    true"),
++            &format!("    value.r#{field} = None;\n    true"),
+         ),
+     ];
+     if is_scalar(inner) {
+         out.push(wrapper(&get, false, &format!("out: *mut {inner}"), "bool", "false", &format!(
+-            "    match value.{field} {{\n        Some(present) => {{ if !out.is_null() {{ unsafe {{ *out = present; }} }} true }}\n        None => false,\n    }}"
++            "    match value.r#{field} {{\n        Some(present) => {{ if !out.is_null() {{ unsafe {{ *out = present; }} }} true }}\n        None => false,\n    }}"
+         )));
+         out.push(wrapper(
+             &set,
+@@ -6189,29 +6189,29 @@ fn generate_optional_field_accessors(
+             &format!("present: {inner}"),
+             "bool",
+             "false",
+-            &format!("    value.{field} = Some(present);\n    true"),
++            &format!("    value.r#{field} = Some(present);\n    true"),
+         ));
+         return out;
+     }
+     if is_known_enum(inner) {
+         let conversion = get_enum_conversion(inner, "present");
+         out.push(wrapper(&get, false, "out: *mut u32", "bool", "false", &format!(
+-            "    match &value.{field} {{\n        // A known enum is a fieldless `#[repr(u32)]` enum: its value is its u32 discriminant.\n        Some(present) => {{ if !out.is_null() {{ unsafe {{ *out = *(present as *const _ as *const u32); }} }} true }}\n        None => false,\n    }}"
++            "    match &value.r#{field} {{\n        // A known enum is a fieldless `#[repr(u32)]` enum: its value is its u32 discriminant.\n        Some(present) => {{ if !out.is_null() {{ unsafe {{ *out = *(present as *const _ as *const u32); }} }} true }}\n        None => false,\n    }}"
+         )));
+         out.push(wrapper(&set, true, "present: u32", "bool", "false", &format!(
+-            "    let Some(present) = {conversion} else {{ return false; }};\n    value.{field} = Some(present);\n    true"
++            "    let Some(present) = {conversion} else {{ return false; }};\n    value.r#{field} = Some(present);\n    true"
+         )));
+         return out;
+     }
+     if inner == "String" {
+         out.push(wrapper(&get, false, "", "*mut std::ffi::c_char", "std::ptr::null_mut()", &format!(
+-            "    match &value.{field} {{\n        Some(present) => std::ffi::CString::new(present.as_str()).unwrap_or_default().into_raw(),\n        None => std::ptr::null_mut(),\n    }}"
++            "    match &value.r#{field} {{\n        Some(present) => std::ffi::CString::new(present.as_str()).unwrap_or_default().into_raw(),\n        None => std::ptr::null_mut(),\n    }}"
+         )));
+         // The text is read before the handle is locked: NULL or invalid UTF-8 changes nothing.
+         let (handle_param, access) = handle(true);
+         let access = access.replace("FAIL", "false");
+         out.push((set.clone(), format!(
+-            "#[unsafe(no_mangle)]\npub unsafe extern \"C\" fn {set}({handle_param}, present: *const std::ffi::c_char) -> bool {{\n    let Some(present) = (unsafe {{ ffi_c_str(present) }}) else {{ return false; }};\n{access}    value.{field} = Some(present.to_string());\n    true\n}}"
++            "#[unsafe(no_mangle)]\npub unsafe extern \"C\" fn {set}({handle_param}, present: *const std::ffi::c_char) -> bool {{\n    let Some(present) = (unsafe {{ ffi_c_str(present) }}) else {{ return false; }};\n{access}    value.r#{field} = Some(present.to_string());\n    true\n}}"
+         )));
+         return out;
+     }
+@@ -6222,7 +6222,7 @@ fn generate_optional_field_accessors(
+         out.retain(|(name, _)| *name != clear);
+         let enum_ty = qualify_type(inner);
+         out.push(wrapper(&format!("{get}_kind"), false, "", "i64", "-1", &format!(
+-            "    match &value.{field} {{\n        Some(present) => match present {{\n{}\n        }},\n        None => -1,\n    }}",
++            "    match &value.r#{field} {{\n        Some(present) => match present {{\n{}\n        }},\n        None => -1,\n    }}",
+             variants
+                 .iter()
+                 .enumerate()
+@@ -6237,10 +6237,10 @@ fn generate_optional_field_accessors(
+             let reader = format!("{get}_{}", to_snake_case(variant));
+             match payload.as_deref() {
+                 Some("String") => out.push(wrapper(&reader, false, "", "*mut std::ffi::c_char", "std::ptr::null_mut()", &format!(
+-                    "    match &value.{field} {{\n        Some({enum_ty}::{variant}(text)) => std::ffi::CString::new(text.as_str()).unwrap_or_default().into_raw(),\n        _ => std::ptr::null_mut(),\n    }}"
++                    "    match &value.r#{field} {{\n        Some({enum_ty}::{variant}(text)) => std::ffi::CString::new(text.as_str()).unwrap_or_default().into_raw(),\n        _ => std::ptr::null_mut(),\n    }}"
+                 ))),
+                 Some("ArrayBuffer") => out.push(wrapper(&reader, false, "out: *mut u8, capacity: usize, len: *mut usize", "bool", "false", &format!(
+-                    "    let Some({enum_ty}::{variant}(buffer)) = &value.{field} else {{ return false; }};\n    let storage = flight_sdk::get_array_buffer_storage(buffer);\n    let bytes = storage.read().unwrap_or_else(std::sync::PoisonError::into_inner);\n    if !len.is_null() {{ unsafe {{ *len = bytes.len(); }} }}\n    if !out.is_null() {{\n        for (index, byte) in bytes.iter().take(capacity).enumerate() {{ unsafe {{ *out.add(index) = *byte; }} }}\n    }}\n    true"
++                    "    let Some({enum_ty}::{variant}(buffer)) = &value.r#{field} else {{ return false; }};\n    let storage = flight_sdk::get_array_buffer_storage(buffer);\n    let bytes = storage.read().unwrap_or_else(std::sync::PoisonError::into_inner);\n    if !len.is_null() {{ unsafe {{ *len = bytes.len(); }} }}\n    if !out.is_null() {{\n        for (index, byte) in bytes.iter().take(capacity).enumerate() {{ unsafe {{ *out.add(index) = *byte; }} }}\n    }}\n    true"
+                 ))),
+                 _ => {}
+             }
+@@ -6270,13 +6270,13 @@ fn generate_optional_field_accessors(
+     };
+     if is_scalar(element) {
+         out.push(wrapper(&get, false, &format!("out: *mut {element}, capacity: usize, len: *mut usize"), "bool", "false", &format!(
+-            "    let Some(present) = &value.{field} else {{ return false; }};\n    if !len.is_null() {{ unsafe {{ *len = present.len(); }} }}\n    if !out.is_null() {{\n        for (index, item) in present.iter().take(capacity).enumerate() {{ unsafe {{ *out.add(index) = *item; }} }}\n    }}\n    true"
++            "    let Some(present) = &value.r#{field} else {{ return false; }};\n    if !len.is_null() {{ unsafe {{ *len = present.len(); }} }}\n    if !out.is_null() {{\n        for (index, item) in present.iter().take(capacity).enumerate() {{ unsafe {{ *out.add(index) = *item; }} }}\n    }}\n    true"
+         )));
+         let values = wrap("unsafe { ffi_slice_from_raw_parts(values, len) }.to_vec()".to_string());
+         let (handle_param, access) = handle(true);
+         let access = access.replace("FAIL", "false");
+         out.push((set.clone(), format!(
+-            "#[unsafe(no_mangle)]\npub unsafe extern \"C\" fn {set}({handle_param}, values: *const {element}, len: usize) -> bool {{\n    if values.is_null() && len != 0 {{ return false; }}\n{access}    value.{field} = Some({values});\n    true\n}}"
++            "#[unsafe(no_mangle)]\npub unsafe extern \"C\" fn {set}({handle_param}, values: *const {element}, len: usize) -> bool {{\n    if values.is_null() && len != 0 {{ return false; }}\n{access}    value.r#{field} = Some({values});\n    true\n}}"
+         )));
+         return out;
+     }
+@@ -6285,7 +6285,7 @@ fn generate_optional_field_accessors(
+     };
+     let record_ty = qualify_type(element);
+     out.push(wrapper(&format!("{get}_len"), false, "len: *mut usize", "bool", "false", &format!(
+-        "    let Some(present) = &value.{field} else {{ return false; }};\n    if !len.is_null() {{ unsafe {{ *len = present.len(); }} }}\n    true"
++        "    let Some(present) = &value.r#{field} else {{ return false; }};\n    if !len.is_null() {{ unsafe {{ *len = present.len(); }} }}\n    true"
+     )));
+     let mut set_params = Vec::new();
+     let mut set_reads = Vec::new();
+@@ -6293,7 +6293,7 @@ fn generate_optional_field_accessors(
+     for (sub, sub_ty) in record {
+         if sub_ty == "String" {
+             out.push(wrapper(&format!("{get}_{sub}"), false, "index: usize", "*mut std::ffi::c_char", "std::ptr::null_mut()", &format!(
+-                "    match value.{field}.as_ref().and_then(|present| present.get(index)) {{\n        Some(item) => std::ffi::CString::new(item.{sub}.as_str()).unwrap_or_default().into_raw(),\n        None => std::ptr::null_mut(),\n    }}"
++                "    match value.r#{field}.as_ref().and_then(|present| present.get(index)) {{\n        Some(item) => std::ffi::CString::new(item.{sub}.as_str()).unwrap_or_default().into_raw(),\n        None => std::ptr::null_mut(),\n    }}"
+             )));
+             set_params.push(format!("{sub}: *const *const std::ffi::c_char"));
+             set_reads.push(format!(
+@@ -6301,7 +6301,7 @@ fn generate_optional_field_accessors(
+             ));
+         } else {
+             out.push(wrapper(&format!("{get}_{sub}"), false, &format!("index: usize, out: *mut {sub_ty}"), "bool", "false", &format!(
+-                "    match value.{field}.as_ref().and_then(|present| present.get(index)) {{\n        Some(item) => {{ if !out.is_null() {{ unsafe {{ *out = item.{sub}; }} }} true }}\n        None => false,\n    }}"
++                "    match value.r#{field}.as_ref().and_then(|present| present.get(index)) {{\n        Some(item) => {{ if !out.is_null() {{ unsafe {{ *out = item.{sub}; }} }} true }}\n        None => false,\n    }}"
+             )));
+             set_params.push(format!("{sub}: *const {sub_ty}"));
+             set_reads.push(format!(
+@@ -6325,7 +6325,7 @@ fn generate_optional_field_accessors(
+     let (handle_param, access) = handle(true);
+     let access = access.replace("FAIL", "false");
+     out.push((set.clone(), format!(
+-        "#[doc = \"flight-ffi contract|Sets the list from parallel arrays of len items, one per record field in declaration order; a NULL array with len 0 sets an empty list, and NULL or invalid UTF-8 text refuses the call without change.\"]\n#[unsafe(no_mangle)]\npub unsafe extern \"C\" fn {set}({handle_param}, {}, len: usize) -> bool {{\n    if len != 0 && ({}) {{ return false; }}\n{}\n{access}    value.{field} = Some({items});\n    true\n}}",
++        "#[doc = \"flight-ffi contract|Sets the list from parallel arrays of len items, one per record field in declaration order; a NULL array with len 0 sets an empty list, and NULL or invalid UTF-8 text refuses the call without change.\"]\n#[unsafe(no_mangle)]\npub unsafe extern \"C\" fn {set}({handle_param}, {}, len: usize) -> bool {{\n    if len != 0 && ({}) {{ return false; }}\n{}\n{access}    value.r#{field} = Some({items});\n    true\n}}",
+         set_params.join(", "),
+         null_checks.join(" || "),
+         set_reads.join("\n")

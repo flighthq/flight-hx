@@ -31,6 +31,16 @@ extern class SpritesheetFormats {
 	public static function serializeStarlingSpritesheet(data:flight._hl.SpritesheetData, existing:flight._hl.StarlingDocument):hl.Bytes;
 	@:hlNative("flight", "flight_serialize_texture_packer_spritesheet")
 	public static function serializeTexturePackerSpritesheet(data:flight._hl.SpritesheetData, existing:flight._hl.TexturePackerDocument, options:flight._hl.TexturePackerSerializeOptions):hl.Bytes;
+	@:hlNative("flight", "flight_spritesheet_format_kind_aseprite")
+	public static function spritesheetFormatKindAseprite():hl.Bytes;
+	@:hlNative("flight", "flight_spritesheet_format_kind_cocos_plist")
+	public static function spritesheetFormatKindCocosPlist():hl.Bytes;
+	@:hlNative("flight", "flight_spritesheet_format_kind_libgdx_atlas")
+	public static function spritesheetFormatKindLibgdxAtlas():hl.Bytes;
+	@:hlNative("flight", "flight_spritesheet_format_kind_starling")
+	public static function spritesheetFormatKindStarling():hl.Bytes;
+	@:hlNative("flight", "flight_spritesheet_format_kind_texture_packer")
+	public static function spritesheetFormatKindTexturePacker():hl.Bytes;
 	@:hlNative("flight", "flight_free_spritesheet_format_kind")
 	public static function freeSpritesheetFormatKind(ptr:flight._hl.SpritesheetFormatKind):Void;
 }

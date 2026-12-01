@@ -15,6 +15,8 @@ extern class Text {
 	public static function getNativeTextString(source:flight._cpp.FlightNode):cpp.ConstCharStar;
 	@:native("flight_get_native_text_style")
 	public static function getNativeTextStyle(source:flight._cpp.FlightNode):cpp.Star<cpp.Void>;
+	@:native("flight_native_text_kind")
+	public static function nativeTextKind():cpp.ConstCharStar;
 	@:native("flight_patch_native_text_style")
 	public static function patchNativeTextStyle(source:flight._cpp.FlightNode, patch:flight._cpp.NativeTextStyle):Void;
 	@:native("flight_set_native_text_auto_size")
@@ -83,6 +85,8 @@ extern class Text {
 	public static function removeRichTextFormatRangesIn(source:flight._cpp.FlightNode, begin:Int, end:Int):Void;
 	@:native("flight_replace_rich_text_string")
 	public static function replaceRichTextString(source:flight._cpp.FlightNode, beginIndex:Int, endIndex:Int, value:cpp.ConstCharStar):Void;
+	@:native("flight_rich_text_kind")
+	public static function richTextKind():cpp.ConstCharStar;
 	@:native("flight_set_rich_text_background")
 	public static function setRichTextBackground(source:flight._cpp.FlightNode, value:Bool):Void;
 	@:native("flight_set_rich_text_background_color")
@@ -145,6 +149,8 @@ extern class Text {
 	public static function setTextLabelVerticalAlign(source:flight._cpp.FlightNode, value:Int):Void;
 	@:native("flight_set_text_label_width")
 	public static function setTextLabelWidth(source:flight._cpp.FlightNode, value:Float):Void;
+	@:native("flight_text_label_kind")
+	public static function textLabelKind():cpp.ConstCharStar;
 	@:native("flight_get_text_layout")
 	public static function getTextLayout(source:flight._cpp.FlightNode):cpp.Star<cpp.Void>;
 	@:native("flight_get_text_layout_metrics")

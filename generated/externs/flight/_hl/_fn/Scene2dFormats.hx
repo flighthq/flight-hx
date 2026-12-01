@@ -33,6 +33,8 @@ extern class Scene2dFormats {
 	public static function unregisterLottieShapeItemHandler(registry:flight._hl.LottieRegistry, kind:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_is_readable_lottie")
 	public static function isReadableLottie(json:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_lottie_requirement_key_namespace")
+	public static function lottieRequirementKeyNamespace():hl.Bytes;
 	@:hlNative("flight", "flight_parse_lottie_requirements")
 	public static function parseLottieRequirements(json:hl.Bytes):flight._hl.RequirementSet;
 	@:hlNative("flight", "flight_register_lottie_shape_item_handlers")
@@ -79,6 +81,8 @@ extern class Scene2dFormats {
 	public static function createRiveImportRegistryFromOptions(options:flight._hl.RiveImportOptions, pathBooleanKernel:flight._hl.PathBooleanKernel):flight._hl.RiveImportRegistry;
 	@:hlNative("flight", "flight_apply_rive_import_options")
 	public static function applyRiveImportOptions(options:flight._hl.RiveImportOptions, pathBooleanKernel:flight._hl.PathBooleanKernel, registry:flight._hl.RiveImportRegistry):Void;
+	@:hlNative("flight", "flight_rive_requirement_key_namespace")
+	public static function riveRequirementKeyNamespace():hl.Bytes;
 	@:hlNative("flight", "flight_register_rive_shape_handlers")
 	public static function registerRiveShapeHandlers(registry:flight._hl.RiveImportRegistry):Void;
 	@:hlNative("flight", "flight_append_rive_shape_geometry")
@@ -119,6 +123,8 @@ extern class Scene2dFormats {
 	public static function isReadableSvg(source:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_parse_svg_requirements")
 	public static function parseSvgRequirements(source:hl.Bytes):flight._hl.RequirementSet;
+	@:hlNative("flight", "flight_svg_requirement_key_namespace")
+	public static function svgRequirementKeyNamespace():hl.Bytes;
 	@:hlNative("flight", "flight_free_lottie_registry")
 	public static function freeLottieRegistry(ptr:flight._hl.LottieRegistry):Void;
 	@:hlNative("flight", "flight_free_lottie_layer_handler")

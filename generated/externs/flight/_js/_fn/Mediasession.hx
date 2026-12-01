@@ -36,4 +36,6 @@ extern class Mediasession {
 	public static inline function freeMediaSessionSetPlaybackStateOutcome(ptr:flight._js.MediaSessionSetPlaybackStateOutcome):Void {}
 	/** Native allocation release is unnecessary on JavaScript. */
 	public static inline function freeMediaSessionSetPositionStateOutcome(ptr:flight._js.MediaSessionSetPositionStateOutcome):Void {}
+	/** Native allocation release is unnecessary on JavaScript. */
+	public static inline function freeMediaSessionPositionState(ptr:flight._js.MediaSessionPositionState):Void {}
 }

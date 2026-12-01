@@ -255,6 +255,17 @@ extern inline function computeTextBoundsWidth(spec:TextBoundsSpec, layout:TextLa
 #end
 }
 #end
+#if (hl || cpp)
+extern inline function textBoundsGutter():Float {
+#if hl
+	return flight._hl._fn.Textlayout.textBoundsGutter();
+#elseif cpp
+	return flight._cpp._fn.Textlayout.textBoundsGutter();
+#else
+	#error "flight.Textlayout: no backend for this target."
+#end
+}
+#end
 #if (js && flight_esm)
 extern inline function createTextLayoutResult():TextLayoutResult {
 	return flight._js._fn.Textlayout.createTextLayoutResult();
@@ -295,6 +306,17 @@ extern inline function isTextLayoutTruncated(layout:TextLayoutResult, params:Tex
 	return flight._hl._fn.Textlayout.isTextLayoutTruncated(layout, params);
 #elseif cpp
 	return flight._cpp._fn.Textlayout.isTextLayoutTruncated(layout, params);
+#else
+	#error "flight.Textlayout: no backend for this target."
+#end
+}
+#end
+#if (hl || cpp)
+extern inline function textLayoutGutter():Float {
+#if hl
+	return flight._hl._fn.Textlayout.textLayoutGutter();
+#elseif cpp
+	return flight._cpp._fn.Textlayout.textLayoutGutter();
 #else
 	#error "flight.Textlayout: no backend for this target."
 #end
@@ -490,6 +512,21 @@ extern inline function freeTextLineMetrics(ptr:TextLineMetrics):Void {
 	flight._hl._fn.Textlayout.freeTextLineMetrics(ptr);
 #elseif cpp
 	flight._cpp._fn.Textlayout.freeTextLineMetrics(ptr);
+#else
+	#error "flight.Textlayout: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
+extern inline function freeTextSelectionRectangle(ptr:TextSelectionRectangle):Void {
+	flight._js._fn.Textlayout.freeTextSelectionRectangle(ptr);
+}
+#else
+extern inline function freeTextSelectionRectangle(ptr:TextSelectionRectangle):Void {
+#if hl
+	flight._hl._fn.Textlayout.freeTextSelectionRectangle(ptr);
+#elseif cpp
+	flight._cpp._fn.Textlayout.freeTextSelectionRectangle(ptr);
 #else
 	#error "flight.Textlayout: no backend for this target."
 #end

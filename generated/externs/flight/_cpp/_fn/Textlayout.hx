@@ -35,12 +35,16 @@ extern class Textlayout {
 	public static function computeTextBoundsRectangle(out:flight._cpp.Rectangle, spec:flight._cpp.TextBoundsSpec, layout:flight._cpp.TextLayoutResult):Void;
 	@:native("flight_compute_text_bounds_width")
 	public static function computeTextBoundsWidth(spec:flight._cpp.TextBoundsSpec, layout:flight._cpp.TextLayoutResult):Single;
+	@:native("flight_text_bounds_gutter")
+	public static function textBoundsGutter():Single;
 	@:native("flight_create_text_layout_result")
 	public static function createTextLayoutResult():flight._cpp.TextLayoutResult;
 	@:native("flight_compute_text_layout")
 	public static function computeTextLayout(out:flight._cpp.TextLayoutResult, params:flight._cpp.TextLayoutParams):Void;
 	@:native("flight_is_text_layout_truncated")
 	public static function isTextLayoutTruncated(layout:flight._cpp.TextLayoutResult, params:flight._cpp.TextLayoutParams):Bool;
+	@:native("flight_text_layout_gutter")
+	public static function textLayoutGutter():Single;
 	@:native("flight_create_text_layout_group")
 	public static function createTextLayoutGroup(format:cpp.Star<cpp.Void>):flight._cpp.TextLayoutGroup;
 	@:native("flight_get_text_layout_measure_provider")
@@ -67,4 +71,6 @@ extern class Textlayout {
 	public static function freeTextLayoutResultRef(ptr:flight._cpp.TextLayoutResult):Void;
 	@:native("flight_free_text_line_metrics")
 	public static function freeTextLineMetrics(ptr:flight._cpp.TextLineMetrics):Void;
+	@:native("flight_free_text_selection_rectangle")
+	public static function freeTextSelectionRectangle(ptr:flight._cpp.TextSelectionRectangle):Void;
 }

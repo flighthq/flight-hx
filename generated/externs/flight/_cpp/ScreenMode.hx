@@ -10,8 +10,8 @@ private extern class ScreenMode_Ffi {
 	@:native("flight_set_screen_mode_refresh_rate") static function set_refreshRate(ptr:cpp.Star<cpp.Void>, value:Float):Float;
 	@:native("flight_get_screen_mode_color_depth") static function get_colorDepth(ptr:cpp.Star<cpp.Void>):Float;
 	@:native("flight_set_screen_mode_color_depth") static function set_colorDepth(ptr:cpp.Star<cpp.Void>, value:Float):Float;
-	@:native("flight_field_get_screen_mode_pixel_format") static function get_pixelFormat(ptr:cpp.Star<cpp.Void>):cpp.RawPointer<cpp.Char>;
-	@:native("flight_field_set_screen_mode_pixel_format") static function set_pixelFormat(ptr:cpp.Star<cpp.Void>, value:cpp.ConstCharStar):Void;
+	@:native("flight_get_screen_mode_pixel_format") static function get_pixelFormat(ptr:cpp.Star<cpp.Void>):cpp.RawPointer<cpp.Char>;
+	@:native("flight_set_screen_mode_pixel_format") static function set_pixelFormat(ptr:cpp.Star<cpp.Void>, value:cpp.ConstCharStar):Bool;
 }
 
 abstract ScreenMode(cpp.Star<cpp.Void>) {
@@ -37,5 +37,5 @@ abstract ScreenMode(cpp.Star<cpp.Void>) {
 	inline function set_colorDepth(value:Float):Float { ScreenMode_Ffi.set_colorDepth(this, value); return value; }
 	public var pixelFormat(get, set):String;
 	inline function get_pixelFormat():String { var raw = ScreenMode_Ffi.get_pixelFormat(this); if (raw == null) return null; var value:String = (cast raw : cpp.ConstCharStar); ScreenMode_Ffi.freeString(raw); return value; }
-	inline function set_pixelFormat(value:String):String { var raw:cpp.ConstCharStar = cast value; ScreenMode_Ffi.set_pixelFormat(this, raw); return value; }
+	inline function set_pixelFormat(value:String):String { var raw:cpp.ConstCharStar = cast (value == null ? "" : value); ScreenMode_Ffi.set_pixelFormat(this, raw); return value; }
 }

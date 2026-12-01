@@ -210,6 +210,28 @@ extern inline function isParticleEmitter3d(node:flight.FlightNode):Bool {
 #end
 }
 #end
+#if (hl || cpp)
+extern inline function particleEmitter2dKind():String {
+#if hl
+	return cast flight._hl._fn.Particleemitter.particleEmitter2dKind();
+#elseif cpp
+	return cast flight._cpp._fn.Particleemitter.particleEmitter2dKind();
+#else
+	#error "flight.Particleemitter: no backend for this target."
+#end
+}
+#end
+#if (hl || cpp)
+extern inline function particleEmitter3dKind():String {
+#if hl
+	return cast flight._hl._fn.Particleemitter.particleEmitter3dKind();
+#elseif cpp
+	return cast flight._cpp._fn.Particleemitter.particleEmitter3dKind();
+#else
+	#error "flight.Particleemitter: no backend for this target."
+#end
+}
+#end
 #if (js && flight_esm)
 extern inline function removeParticleEmitter2dParticle(target:Dynamic, index:Int):Void {
 	flight._js._fn.Particleemitter.removeParticleEmitter2dParticle(target, index);

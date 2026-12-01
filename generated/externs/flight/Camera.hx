@@ -455,6 +455,17 @@ extern inline function getCamera3dWorldToScreen(out:Vector3, camera:Camera3D, wo
 #end
 }
 #end
+#if (hl || cpp)
+extern inline function createIdentityProjection():Projection {
+#if hl
+	return flight._hl._fn.Camera.createIdentityProjection();
+#elseif cpp
+	return flight._cpp._fn.Camera.createIdentityProjection();
+#else
+	#error "flight.Camera: no backend for this target."
+#end
+}
+#end
 #if (js && flight_esm)
 extern inline function createOrthographicProjection():Dynamic {
 	return flight._js._fn.Camera.createOrthographicProjection();
@@ -720,6 +731,21 @@ extern inline function freeCamera3D(ptr:Camera3D):Void {
 	flight._hl._fn.Camera.freeCamera3D(ptr);
 #elseif cpp
 	flight._cpp._fn.Camera.freeCamera3D(ptr);
+#else
+	#error "flight.Camera: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
+extern inline function freeProjection(ptr:Projection):Void {
+	flight._js._fn.Camera.freeProjection(ptr);
+}
+#else
+extern inline function freeProjection(ptr:Projection):Void {
+#if hl
+	flight._hl._fn.Camera.freeProjection(ptr);
+#elseif cpp
+	flight._cpp._fn.Camera.freeProjection(ptr);
 #else
 	#error "flight.Camera: no backend for this target."
 #end

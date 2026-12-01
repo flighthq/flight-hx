@@ -875,6 +875,17 @@ extern inline function inverseMatrixTransformVectorXy(out:Vector2, source:Matrix
 #end
 }
 #end
+#if (hl || cpp)
+extern inline function matrixIdentity():Matrix {
+#if hl
+	return flight._hl._fn.Geometry.matrixIdentity();
+#elseif cpp
+	return flight._cpp._fn.Geometry.matrixIdentity();
+#else
+	#error "flight.Geometry: no backend for this target."
+#end
+}
+#end
 #if (js && flight_esm)
 extern inline function matrixTransformBounds(out:Rectangle, source:Matrix, ax:Float, ay:Float, bx:Float, by:Float):Void {
 	flight._js._fn.Geometry.matrixTransformBounds(out, source, ax, ay, bx, by);
@@ -4580,6 +4591,28 @@ extern inline function subtractVector2(out:Vector2, source:Vector2, other:Vector
 #end
 }
 #end
+#if (hl || cpp)
+extern inline function vector2XAxis():Vector2 {
+#if hl
+	return flight._hl._fn.Geometry.vector2XAxis();
+#elseif cpp
+	return flight._cpp._fn.Geometry.vector2XAxis();
+#else
+	#error "flight.Geometry: no backend for this target."
+#end
+}
+#end
+#if (hl || cpp)
+extern inline function vector2YAxis():Vector2 {
+#if hl
+	return flight._hl._fn.Geometry.vector2YAxis();
+#elseif cpp
+	return flight._cpp._fn.Geometry.vector2YAxis();
+#else
+	#error "flight.Geometry: no backend for this target."
+#end
+}
+#end
 #if (js && flight_esm)
 extern inline function writeVector2ToFloat32Array(out:Dynamic, offset:Int, source:Vector2):Void {
 	flight._js._fn.Geometry.writeVector2ToFloat32Array(out, offset, source);
@@ -5150,6 +5183,39 @@ extern inline function transformVector3ByMatrix3(out:Vector3, source:Vector3, ma
 #end
 }
 #end
+#if (hl || cpp)
+extern inline function vector3XAxis():Vector3 {
+#if hl
+	return flight._hl._fn.Geometry.vector3XAxis();
+#elseif cpp
+	return flight._cpp._fn.Geometry.vector3XAxis();
+#else
+	#error "flight.Geometry: no backend for this target."
+#end
+}
+#end
+#if (hl || cpp)
+extern inline function vector3YAxis():Vector3 {
+#if hl
+	return flight._hl._fn.Geometry.vector3YAxis();
+#elseif cpp
+	return flight._cpp._fn.Geometry.vector3YAxis();
+#else
+	#error "flight.Geometry: no backend for this target."
+#end
+}
+#end
+#if (hl || cpp)
+extern inline function vector3ZAxis():Vector3 {
+#if hl
+	return flight._hl._fn.Geometry.vector3ZAxis();
+#elseif cpp
+	return flight._cpp._fn.Geometry.vector3ZAxis();
+#else
+	#error "flight.Geometry: no backend for this target."
+#end
+}
+#end
 #if (js && flight_esm)
 extern inline function writeVector3ToFloat32Array(out:Dynamic, offset:Int, source:Vector3):Void {
 	flight._js._fn.Geometry.writeVector3ToFloat32Array(out, offset, source);
@@ -5640,6 +5706,50 @@ extern inline function subtractVector4(out:Vector4, source:Vector4, other:Vector
 	flight._hl._fn.Geometry.subtractVector4(out, source, other);
 #elseif cpp
 	flight._cpp._fn.Geometry.subtractVector4(out, source, other);
+#else
+	#error "flight.Geometry: no backend for this target."
+#end
+}
+#end
+#if (hl || cpp)
+extern inline function vector4WUnit():Vector4 {
+#if hl
+	return flight._hl._fn.Geometry.vector4WUnit();
+#elseif cpp
+	return flight._cpp._fn.Geometry.vector4WUnit();
+#else
+	#error "flight.Geometry: no backend for this target."
+#end
+}
+#end
+#if (hl || cpp)
+extern inline function vector4XAxis():Vector4 {
+#if hl
+	return flight._hl._fn.Geometry.vector4XAxis();
+#elseif cpp
+	return flight._cpp._fn.Geometry.vector4XAxis();
+#else
+	#error "flight.Geometry: no backend for this target."
+#end
+}
+#end
+#if (hl || cpp)
+extern inline function vector4YAxis():Vector4 {
+#if hl
+	return flight._hl._fn.Geometry.vector4YAxis();
+#elseif cpp
+	return flight._cpp._fn.Geometry.vector4YAxis();
+#else
+	#error "flight.Geometry: no backend for this target."
+#end
+}
+#end
+#if (hl || cpp)
+extern inline function vector4ZAxis():Vector4 {
+#if hl
+	return flight._hl._fn.Geometry.vector4ZAxis();
+#elseif cpp
+	return flight._cpp._fn.Geometry.vector4ZAxis();
 #else
 	#error "flight.Geometry: no backend for this target."
 #end

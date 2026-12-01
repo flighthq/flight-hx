@@ -4,8 +4,8 @@ private extern class SpritesheetFrameData_Ffi {
 	@:native("flight_free_string") static function freeString(value:cpp.RawPointer<cpp.Char>):Void;
 	@:native("flight_get_spritesheet_frame_data_height") static function get_height(ptr:cpp.Star<cpp.Void>):Single;
 	@:native("flight_set_spritesheet_frame_data_height") static function set_height(ptr:cpp.Star<cpp.Void>, value:Single):Single;
-	@:native("flight_field_get_spritesheet_frame_data_name") static function get_name(ptr:cpp.Star<cpp.Void>):cpp.RawPointer<cpp.Char>;
-	@:native("flight_field_set_spritesheet_frame_data_name") static function set_name(ptr:cpp.Star<cpp.Void>, value:cpp.ConstCharStar):Void;
+	@:native("flight_get_spritesheet_frame_data_name") static function get_name(ptr:cpp.Star<cpp.Void>):cpp.RawPointer<cpp.Char>;
+	@:native("flight_set_spritesheet_frame_data_name") static function set_name(ptr:cpp.Star<cpp.Void>, value:cpp.ConstCharStar):Bool;
 	@:native("flight_get_spritesheet_frame_data_offset_x") static function get_offsetX(ptr:cpp.Star<cpp.Void>):Single;
 	@:native("flight_set_spritesheet_frame_data_offset_x") static function set_offsetX(ptr:cpp.Star<cpp.Void>, value:Single):Single;
 	@:native("flight_get_spritesheet_frame_data_offset_y") static function get_offsetY(ptr:cpp.Star<cpp.Void>):Single;
@@ -32,7 +32,7 @@ abstract SpritesheetFrameData(cpp.Star<cpp.Void>) {
 	inline function set_height(value:Single):Single { SpritesheetFrameData_Ffi.set_height(this, value); return value; }
 	public var name(get, set):String;
 	inline function get_name():String { var raw = SpritesheetFrameData_Ffi.get_name(this); if (raw == null) return null; var value:String = (cast raw : cpp.ConstCharStar); SpritesheetFrameData_Ffi.freeString(raw); return value; }
-	inline function set_name(value:String):String { var raw:cpp.ConstCharStar = cast value; SpritesheetFrameData_Ffi.set_name(this, raw); return value; }
+	inline function set_name(value:String):String { var raw:cpp.ConstCharStar = cast (value == null ? "" : value); SpritesheetFrameData_Ffi.set_name(this, raw); return value; }
 	public var offsetX(get, set):Single;
 
 	inline function get_offsetX():Single return SpritesheetFrameData_Ffi.get_offsetX(this);

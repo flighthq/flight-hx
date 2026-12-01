@@ -266,3 +266,18 @@ extern inline function freeMediaSessionSetPositionStateOutcome(ptr:MediaSessionS
 #end
 }
 #end
+#if (js && flight_esm)
+extern inline function freeMediaSessionPositionState(ptr:MediaSessionPositionState):Void {
+	flight._js._fn.Mediasession.freeMediaSessionPositionState(ptr);
+}
+#else
+extern inline function freeMediaSessionPositionState(ptr:MediaSessionPositionState):Void {
+#if hl
+	flight._hl._fn.Mediasession.freeMediaSessionPositionState(ptr);
+#elseif cpp
+	flight._cpp._fn.Mediasession.freeMediaSessionPositionState(ptr);
+#else
+	#error "flight.Mediasession: no backend for this target."
+#end
+}
+#end

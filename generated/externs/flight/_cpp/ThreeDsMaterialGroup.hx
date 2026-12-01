@@ -2,12 +2,12 @@ package flight._cpp;
 
 private extern class ThreeDsMaterialGroup_Ffi {
 	@:native("flight_free_string") static function freeString(value:cpp.RawPointer<cpp.Char>):Void;
-	@:native("flight_field_get_three_ds_material_group_name") static function get_name(ptr:cpp.Star<cpp.Void>):cpp.RawPointer<cpp.Char>;
-	@:native("flight_field_set_three_ds_material_group_name") static function set_name(ptr:cpp.Star<cpp.Void>, value:cpp.ConstCharStar):Void;
+	@:native("flight_get_three_ds_material_group_name") static function get_name(ptr:cpp.Star<cpp.Void>):cpp.RawPointer<cpp.Char>;
+	@:native("flight_set_three_ds_material_group_name") static function set_name(ptr:cpp.Star<cpp.Void>, value:cpp.ConstCharStar):Bool;
 }
 
 abstract ThreeDsMaterialGroup(cpp.Star<cpp.Void>) {
 	public var name(get, set):String;
 	inline function get_name():String { var raw = ThreeDsMaterialGroup_Ffi.get_name(this); if (raw == null) return null; var value:String = (cast raw : cpp.ConstCharStar); ThreeDsMaterialGroup_Ffi.freeString(raw); return value; }
-	inline function set_name(value:String):String { var raw:cpp.ConstCharStar = cast value; ThreeDsMaterialGroup_Ffi.set_name(this, raw); return value; }
+	inline function set_name(value:String):String { var raw:cpp.ConstCharStar = cast (value == null ? "" : value); ThreeDsMaterialGroup_Ffi.set_name(this, raw); return value; }
 }

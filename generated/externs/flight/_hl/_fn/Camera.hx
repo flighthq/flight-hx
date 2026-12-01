@@ -61,6 +61,8 @@ extern class Camera {
 	public static function getCamera3dScreenToWorldRay(out:flight._hl.Ray3D, camera:flight._hl.Camera3D, ndcX:Float, ndcY:Float, aspect:Float):Bool;
 	@:hlNative("flight", "flight_get_camera_3d_world_to_screen")
 	public static function getCamera3dWorldToScreen(out:flight._hl.Vector3, camera:flight._hl.Camera3D, worldPoint:flight._hl.Vector3, aspect:Float):Bool;
+	@:hlNative("flight", "flight_create_identity_projection")
+	public static function createIdentityProjection():flight._hl.Projection;
 	@:hlNative("flight", "flight_create_orthographic_projection")
 	public static function createOrthographicProjection():hl.Bytes;
 	@:hlNative("flight", "flight_create_perspective_projection")
@@ -97,6 +99,8 @@ extern class Camera {
 	public static function zoomCamera2dAtScreenPoint(camera:flight._hl.Camera2D, viewportWidth:Float, viewportHeight:Float, screenX:Float, screenY:Float, zoom:Float):Void;
 	@:hlNative("flight", "flight_free_camera3_d")
 	public static function freeCamera3D(ptr:flight._hl.Camera3D):Void;
+	@:hlNative("flight", "flight_free_projection")
+	public static function freeProjection(ptr:flight._hl.Projection):Void;
 	@:hlNative("flight", "flight_free_camera2_d")
 	public static function freeCamera2D(ptr:flight._hl.Camera2D):Void;
 	@:hlNative("flight", "flight_free_camera3_dview_explanation")

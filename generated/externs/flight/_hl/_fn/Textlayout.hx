@@ -35,12 +35,16 @@ extern class Textlayout {
 	public static function computeTextBoundsRectangle(out:flight._hl.Rectangle, spec:flight._hl.TextBoundsSpec, layout:flight._hl.TextLayoutResult):Void;
 	@:hlNative("flight", "flight_compute_text_bounds_width")
 	public static function computeTextBoundsWidth(spec:flight._hl.TextBoundsSpec, layout:flight._hl.TextLayoutResult):Single;
+	@:hlNative("flight", "flight_text_bounds_gutter")
+	public static function textBoundsGutter():Single;
 	@:hlNative("flight", "flight_create_text_layout_result")
 	public static function createTextLayoutResult():flight._hl.TextLayoutResult;
 	@:hlNative("flight", "flight_compute_text_layout")
 	public static function computeTextLayout(out:flight._hl.TextLayoutResult, params:flight._hl.TextLayoutParams):Void;
 	@:hlNative("flight", "flight_is_text_layout_truncated")
 	public static function isTextLayoutTruncated(layout:flight._hl.TextLayoutResult, params:flight._hl.TextLayoutParams):Bool;
+	@:hlNative("flight", "flight_text_layout_gutter")
+	public static function textLayoutGutter():Single;
 	@:hlNative("flight", "flight_create_text_layout_group")
 	public static function createTextLayoutGroup(format:hl.Bytes):flight._hl.TextLayoutGroup;
 	@:hlNative("flight", "flight_get_text_layout_measure_provider")
@@ -67,4 +71,6 @@ extern class Textlayout {
 	public static function freeTextLayoutResultRef(ptr:flight._hl.TextLayoutResult):Void;
 	@:hlNative("flight", "flight_free_text_line_metrics")
 	public static function freeTextLineMetrics(ptr:flight._hl.TextLineMetrics):Void;
+	@:hlNative("flight", "flight_free_text_selection_rectangle")
+	public static function freeTextSelectionRectangle(ptr:flight._hl.TextSelectionRectangle):Void;
 }

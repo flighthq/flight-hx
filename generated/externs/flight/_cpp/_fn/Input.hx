@@ -65,6 +65,16 @@ extern class Input {
 	public static function advanceInputKeyRepeatTimer(timer:cpp.Star<cpp.Void>, nowMs:Float):Void;
 	@:native("flight_stop_input_key_repeat_timer")
 	public static function stopInputKeyRepeatTimer(timer:cpp.Star<cpp.Void>):Void;
+	@:native("flight_key_code")
+	public static function keyCode(label:cpp.ConstCharStar):haxe.Int64;
+	@:native("flight_key_modifier")
+	public static function keyModifier(label:cpp.ConstCharStar):haxe.Int64;
+	@:native("flight_gamepad_axis_kind")
+	public static function gamepadAxisKind(label:cpp.ConstCharStar):haxe.Int64;
+	@:native("flight_gamepad_button_kind")
+	public static function gamepadButtonKind(label:cpp.ConstCharStar):haxe.Int64;
+	@:native("flight_gamepad_mapping")
+	public static function gamepadMapping(label:cpp.ConstCharStar):haxe.Int64;
 	@:native("flight_free_input_manager_ref")
 	public static function freeInputManagerRef(ptr:flight._cpp.InputManager):Void;
 	@:native("flight_free_input_state_ref")
@@ -75,4 +85,6 @@ extern class Input {
 	public static function freeInputTargetHandleRef(ptr:flight._cpp.InputTargetHandle):Void;
 	@:native("flight_free_input_key_repeat_timer_ref")
 	public static function freeInputKeyRepeatTimerRef(ptr:flight._cpp.InputKeyRepeatTimer):Void;
+	@:native("flight_free_input_keyboard_data")
+	public static function freeInputKeyboardData(ptr:flight._cpp.InputKeyboardData):Void;
 }

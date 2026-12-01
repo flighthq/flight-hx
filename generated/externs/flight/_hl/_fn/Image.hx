@@ -21,6 +21,10 @@ extern class Image {
 	public static function resetFailedImageResourceReference(reference:flight._hl.ImageResourceReference):Bool;
 	@:hlNative("flight", "flight_create_image_resolver_state")
 	public static function createImageResolverState():flight._hl.ImageResolverState;
+	@:hlNative("flight", "flight_image_resource_failure_kind")
+	public static function imageResourceFailureKind(label:hl.Bytes):haxe.Int64;
+	@:hlNative("flight", "flight_image_resource_reference_kind")
+	public static function imageResourceReferenceKind(label:hl.Bytes):haxe.Int64;
 	@:hlNative("flight", "flight_free_image_resource_ref")
 	public static function freeImageResourceRef(ptr:flight._hl.ImageResource):Void;
 	@:hlNative("flight", "flight_free_external_image_resource_reference_ref")

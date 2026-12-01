@@ -7,6 +7,8 @@ extern class Screen {
 	public static function createScreenMode():flight._hl.ScreenMode;
 	@:hlNative("flight", "flight_create_screen_permission_change")
 	public static function createScreenPermissionChange():flight._hl.ScreenPermissionChange;
+	@:hlNative("flight", "flight_create_screen_query_scratch")
+	public static function createScreenQueryScratch():flight._hl.ScreenQueryScratch;
 	@:hlNative("flight", "flight_create_screen_signals")
 	public static function createScreenSignals():flight._hl.ScreenSignals;
 	@:hlNative("flight", "flight_attach_screen_permission_change")
@@ -57,6 +59,8 @@ extern class Screen {
 	public static function freeScreenMode(ptr:flight._hl.ScreenMode):Void;
 	@:hlNative("flight", "flight_free_screen_permission_change")
 	public static function freeScreenPermissionChange(ptr:flight._hl.ScreenPermissionChange):Void;
+	@:hlNative("flight", "flight_free_screen_query_scratch")
+	public static function freeScreenQueryScratch(ptr:flight._hl.ScreenQueryScratch):Void;
 	@:hlNative("flight", "flight_free_screen_signals")
 	public static function freeScreenSignals(ptr:flight._hl.ScreenSignals):Void;
 }

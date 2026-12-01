@@ -105,6 +105,17 @@ extern inline function getNativeTextStyle(source:flight.FlightNode):Dynamic {
 #end
 }
 #end
+#if (hl || cpp)
+extern inline function nativeTextKind():String {
+#if hl
+	return cast flight._hl._fn.Text.nativeTextKind();
+#elseif cpp
+	return cast flight._cpp._fn.Text.nativeTextKind();
+#else
+	#error "flight.Text: no backend for this target."
+#end
+}
+#end
 #if (js && flight_esm)
 extern inline function patchNativeTextStyle(source:Dynamic, patch:NativeTextStyle):Void {
 	flight._js._fn.Text.patchNativeTextStyle(source, patch);
@@ -615,6 +626,17 @@ extern inline function replaceRichTextString(source:flight.FlightNode, beginInde
 #end
 }
 #end
+#if (hl || cpp)
+extern inline function richTextKind():String {
+#if hl
+	return cast flight._hl._fn.Text.richTextKind();
+#elseif cpp
+	return cast flight._cpp._fn.Text.richTextKind();
+#else
+	#error "flight.Text: no backend for this target."
+#end
+}
+#end
 #if (js && flight_esm)
 extern inline function setRichTextBackground(source:Dynamic, value:Bool):Void {
 	flight._js._fn.Text.setRichTextBackground(source, value);
@@ -1075,6 +1097,17 @@ extern inline function setTextLabelWidth(source:flight.FlightNode, value:Float):
 	flight._hl._fn.Text.setTextLabelWidth(source, value);
 #elseif cpp
 	flight._cpp._fn.Text.setTextLabelWidth(source, value);
+#else
+	#error "flight.Text: no backend for this target."
+#end
+}
+#end
+#if (hl || cpp)
+extern inline function textLabelKind():String {
+#if hl
+	return cast flight._hl._fn.Text.textLabelKind();
+#elseif cpp
+	return cast flight._cpp._fn.Text.textLabelKind();
 #else
 	#error "flight.Text: no backend for this target."
 #end

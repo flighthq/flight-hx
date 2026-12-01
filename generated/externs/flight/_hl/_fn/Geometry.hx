@@ -139,6 +139,8 @@ extern class Geometry {
 	public static function inverseMatrixTransformVector(out:flight._hl.Vector2, matrix:flight._hl.Matrix, vector:flight._hl.Vector2):Void;
 	@:hlNative("flight", "flight_inverse_matrix_transform_vector_xy")
 	public static function inverseMatrixTransformVectorXy(out:flight._hl.Vector2, source:flight._hl.Matrix, x:Float, y:Float):Void;
+	@:hlNative("flight", "flight_matrix_identity")
+	public static function matrixIdentity():flight._hl.Matrix;
 	@:hlNative("flight", "flight_matrix_transform_bounds")
 	public static function matrixTransformBounds(out:flight._hl.Rectangle, source:flight._hl.Matrix, ax:Float, ay:Float, bx:Float, by:Float):Void;
 	@:hlNative("flight", "flight_matrix_transform_bounds_vector2")
@@ -740,6 +742,10 @@ extern class Geometry {
 	public static function setVector2FromVector3(out:flight._hl.Vector2, source:flight._hl.Vector3):Void;
 	@:hlNative("flight", "flight_subtract_vector2")
 	public static function subtractVector2(out:flight._hl.Vector2, source:flight._hl.Vector2, other:flight._hl.Vector2):Void;
+	@:hlNative("flight", "flight_vector2_x_axis")
+	public static function vector2XAxis():flight._hl.Vector2;
+	@:hlNative("flight", "flight_vector2_y_axis")
+	public static function vector2YAxis():flight._hl.Vector2;
 	@:hlNative("flight", "flight_write_vector2_to_float32_array")
 	public static function writeVector2ToFloat32Array(out:hl.Bytes, outLen:Int, offset:Int, source:flight._hl.Vector2):Void;
 	@:hlNative("flight", "flight_acquire_empty_vector2")
@@ -816,6 +822,12 @@ extern class Geometry {
 	public static function subtractVector3(out:flight._hl.Vector3, source:flight._hl.Vector3, other:flight._hl.Vector3):Void;
 	@:hlNative("flight", "flight_transform_vector3_by_matrix3")
 	public static function transformVector3ByMatrix3(out:flight._hl.Vector3, source:flight._hl.Vector3, matrix:flight._hl.Matrix3):Void;
+	@:hlNative("flight", "flight_vector3_x_axis")
+	public static function vector3XAxis():flight._hl.Vector3;
+	@:hlNative("flight", "flight_vector3_y_axis")
+	public static function vector3YAxis():flight._hl.Vector3;
+	@:hlNative("flight", "flight_vector3_z_axis")
+	public static function vector3ZAxis():flight._hl.Vector3;
 	@:hlNative("flight", "flight_write_vector3_to_float32_array")
 	public static function writeVector3ToFloat32Array(out:hl.Bytes, outLen:Int, offset:Int, source:flight._hl.Vector3):Void;
 	@:hlNative("flight", "flight_acquire_empty_vector3")
@@ -882,6 +894,14 @@ extern class Geometry {
 	public static function setVector4FromVector3(out:flight._hl.Vector4, source:flight._hl.Vector3, w:Float):Void;
 	@:hlNative("flight", "flight_subtract_vector4")
 	public static function subtractVector4(out:flight._hl.Vector4, source:flight._hl.Vector4, other:flight._hl.Vector4):Void;
+	@:hlNative("flight", "flight_vector4_w_unit")
+	public static function vector4WUnit():flight._hl.Vector4;
+	@:hlNative("flight", "flight_vector4_x_axis")
+	public static function vector4XAxis():flight._hl.Vector4;
+	@:hlNative("flight", "flight_vector4_y_axis")
+	public static function vector4YAxis():flight._hl.Vector4;
+	@:hlNative("flight", "flight_vector4_z_axis")
+	public static function vector4ZAxis():flight._hl.Vector4;
 	@:hlNative("flight", "flight_write_vector4_to_float32_array")
 	public static function writeVector4ToFloat32Array(out:hl.Bytes, outLen:Int, offset:Int, source:flight._hl.Vector4):Void;
 	@:hlNative("flight", "flight_acquire_empty_vector4")

@@ -77,6 +77,8 @@ extern class Collision {
 	public static function supportCollisionSphere3d(shape:flight._cpp.CollisionSphere3D, dirX:Float, dirY:Float, dirZ:Float, out:cpp.Star<cpp.Void>):Void;
 	@:native("flight_write_vertex_list_support3d")
 	public static function writeVertexListSupport3d(vertices:cpp.Star<cpp.Void>, verticesLen:Int, count:Int, dirX:Float, dirY:Float, dirZ:Float, out:cpp.Star<cpp.Void>):Void;
+	@:native("flight_feature_index_limit")
+	public static function featureIndexLimit():haxe.Int64;
 	@:native("flight_pack_contact_feature_id")
 	public static function packContactFeatureId(referenceIsA:Bool, referenceEdge:haxe.Int64, incidentEdge:haxe.Int64, secondPoint:Bool):haxe.Int64;
 	@:native("flight_create_collision_contact_manifold2d")
@@ -233,6 +235,8 @@ extern class Collision {
 	public static function writeCollisionHeightfieldBounds3d(heightfield:flight._cpp.CollisionHeightfield3D, out:flight._cpp.CollisionAabb3D):Void;
 	@:native("flight_write_collision_triangle_mesh_bounds3d")
 	public static function writeCollisionTriangleMeshBounds3d(mesh:flight._cpp.CollisionTriangleMesh3D, out:flight._cpp.CollisionAabb3D):Void;
+	@:native("flight_max_collision_contact_points_3d")
+	public static function maxCollisionContactPoints3d():Int;
 	@:native("flight_free_collision_contact_manifold2_d")
 	public static function freeCollisionContactManifold2D(ptr:flight._cpp.CollisionContactManifold2D):Void;
 	@:native("flight_free_collision_contact_manifold3_d")

@@ -6,8 +6,8 @@ private extern class KeyboardEventData_Ffi {
 	@:native("flight_set_keyboard_event_data_alt_key") static function set_altKey(ptr:cpp.Star<cpp.Void>, value:Bool):Bool;
 	@:native("flight_get_keyboard_event_data_ctrl_key") static function get_ctrlKey(ptr:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_set_keyboard_event_data_ctrl_key") static function set_ctrlKey(ptr:cpp.Star<cpp.Void>, value:Bool):Bool;
-	@:native("flight_field_get_keyboard_event_data_key") static function get_key(ptr:cpp.Star<cpp.Void>):cpp.RawPointer<cpp.Char>;
-	@:native("flight_field_set_keyboard_event_data_key") static function set_key(ptr:cpp.Star<cpp.Void>, value:cpp.ConstCharStar):Void;
+	@:native("flight_get_keyboard_event_data_key") static function get_key(ptr:cpp.Star<cpp.Void>):cpp.RawPointer<cpp.Char>;
+	@:native("flight_set_keyboard_event_data_key") static function set_key(ptr:cpp.Star<cpp.Void>, value:cpp.ConstCharStar):Bool;
 	@:native("flight_get_keyboard_event_data_key_code") static function get_keyCode(ptr:cpp.Star<cpp.Void>):Int;
 	@:native("flight_set_keyboard_event_data_key_code") static function set_keyCode(ptr:cpp.Star<cpp.Void>, value:Int):Int;
 	@:native("flight_get_keyboard_event_data_meta_key") static function get_metaKey(ptr:cpp.Star<cpp.Void>):Bool;
@@ -29,7 +29,7 @@ abstract KeyboardEventData(cpp.Star<cpp.Void>) {
 	inline function set_ctrlKey(value:Bool):Bool { KeyboardEventData_Ffi.set_ctrlKey(this, value); return value; }
 	public var key(get, set):String;
 	inline function get_key():String { var raw = KeyboardEventData_Ffi.get_key(this); if (raw == null) return null; var value:String = (cast raw : cpp.ConstCharStar); KeyboardEventData_Ffi.freeString(raw); return value; }
-	inline function set_key(value:String):String { var raw:cpp.ConstCharStar = cast value; KeyboardEventData_Ffi.set_key(this, raw); return value; }
+	inline function set_key(value:String):String { var raw:cpp.ConstCharStar = cast (value == null ? "" : value); KeyboardEventData_Ffi.set_key(this, raw); return value; }
 	public var keyCode(get, set):Int;
 
 	inline function get_keyCode():Int return KeyboardEventData_Ffi.get_keyCode(this);

@@ -3335,6 +3335,18 @@ extern class Sdk {
   public static function getParticleEmitterConfigAlphaStart(config:flight.esm.types.particles.Types.ParticleEmitterConfig):Float;
   public static function getParticleEmitterConfigBurstCount(config:flight.esm.types.particles.Types.ParticleEmitterConfig):Float;
   public static function getParticleEmitterConfigBurstInterval(config:flight.esm.types.particles.Types.ParticleEmitterConfig):Float;
+  public static function getParticleEmitterConfigColorEndB(config:flight.esm.types.particles.Types.ParticleEmitterConfig):Float;
+  public static function getParticleEmitterConfigColorEndG(config:flight.esm.types.particles.Types.ParticleEmitterConfig):Float;
+  public static function getParticleEmitterConfigColorEndR(config:flight.esm.types.particles.Types.ParticleEmitterConfig):Float;
+  public static function getParticleEmitterConfigColorEndVarianceB(config:flight.esm.types.particles.Types.ParticleEmitterConfig):Float;
+  public static function getParticleEmitterConfigColorEndVarianceG(config:flight.esm.types.particles.Types.ParticleEmitterConfig):Float;
+  public static function getParticleEmitterConfigColorEndVarianceR(config:flight.esm.types.particles.Types.ParticleEmitterConfig):Float;
+  public static function getParticleEmitterConfigColorStartB(config:flight.esm.types.particles.Types.ParticleEmitterConfig):Float;
+  public static function getParticleEmitterConfigColorStartG(config:flight.esm.types.particles.Types.ParticleEmitterConfig):Float;
+  public static function getParticleEmitterConfigColorStartR(config:flight.esm.types.particles.Types.ParticleEmitterConfig):Float;
+  public static function getParticleEmitterConfigColorStartVarianceB(config:flight.esm.types.particles.Types.ParticleEmitterConfig):Float;
+  public static function getParticleEmitterConfigColorStartVarianceG(config:flight.esm.types.particles.Types.ParticleEmitterConfig):Float;
+  public static function getParticleEmitterConfigColorStartVarianceR(config:flight.esm.types.particles.Types.ParticleEmitterConfig):Float;
   public static function getParticleEmitterConfigDirectionX(config:flight.esm.types.particles.Types.ParticleEmitterConfig):Float;
   public static function getParticleEmitterConfigDirectionY(config:flight.esm.types.particles.Types.ParticleEmitterConfig):Float;
   public static function getParticleEmitterConfigDirectionZ(config:flight.esm.types.particles.Types.ParticleEmitterConfig):Float;

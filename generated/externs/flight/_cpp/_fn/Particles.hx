@@ -37,6 +37,30 @@ extern class Particles {
 	public static function getParticleEmitterConfigBurstCount(config:flight._cpp.ParticleEmitterConfig):Single;
 	@:native("flight_get_particle_emitter_config_burst_interval")
 	public static function getParticleEmitterConfigBurstInterval(config:flight._cpp.ParticleEmitterConfig):Single;
+	@:native("flight_get_particle_emitter_config_color_end_b")
+	public static function getParticleEmitterConfigColorEndB(config:flight._cpp.ParticleEmitterConfig):Single;
+	@:native("flight_get_particle_emitter_config_color_end_g")
+	public static function getParticleEmitterConfigColorEndG(config:flight._cpp.ParticleEmitterConfig):Single;
+	@:native("flight_get_particle_emitter_config_color_end_r")
+	public static function getParticleEmitterConfigColorEndR(config:flight._cpp.ParticleEmitterConfig):Single;
+	@:native("flight_get_particle_emitter_config_color_end_variance_b")
+	public static function getParticleEmitterConfigColorEndVarianceB(config:flight._cpp.ParticleEmitterConfig):Single;
+	@:native("flight_get_particle_emitter_config_color_end_variance_g")
+	public static function getParticleEmitterConfigColorEndVarianceG(config:flight._cpp.ParticleEmitterConfig):Single;
+	@:native("flight_get_particle_emitter_config_color_end_variance_r")
+	public static function getParticleEmitterConfigColorEndVarianceR(config:flight._cpp.ParticleEmitterConfig):Single;
+	@:native("flight_get_particle_emitter_config_color_start_b")
+	public static function getParticleEmitterConfigColorStartB(config:flight._cpp.ParticleEmitterConfig):Single;
+	@:native("flight_get_particle_emitter_config_color_start_g")
+	public static function getParticleEmitterConfigColorStartG(config:flight._cpp.ParticleEmitterConfig):Single;
+	@:native("flight_get_particle_emitter_config_color_start_r")
+	public static function getParticleEmitterConfigColorStartR(config:flight._cpp.ParticleEmitterConfig):Single;
+	@:native("flight_get_particle_emitter_config_color_start_variance_b")
+	public static function getParticleEmitterConfigColorStartVarianceB(config:flight._cpp.ParticleEmitterConfig):Single;
+	@:native("flight_get_particle_emitter_config_color_start_variance_g")
+	public static function getParticleEmitterConfigColorStartVarianceG(config:flight._cpp.ParticleEmitterConfig):Single;
+	@:native("flight_get_particle_emitter_config_color_start_variance_r")
+	public static function getParticleEmitterConfigColorStartVarianceR(config:flight._cpp.ParticleEmitterConfig):Single;
 	@:native("flight_get_particle_emitter_config_direction_x")
 	public static function getParticleEmitterConfigDirectionX(config:flight._cpp.ParticleEmitterConfig):Single;
 	@:native("flight_get_particle_emitter_config_direction_y")
