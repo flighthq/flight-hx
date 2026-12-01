@@ -1,5 +1,13 @@
 import path from 'node:path';
 
+const platforms = {
+  linux: { x64: 'Linux64', arm64: 'LinuxArm64' },
+  darwin: { x64: 'Mac64', arm64: 'MacArm64' },
+  win32: { x64: 'Windows64' },
+};
+
+export const nativeHostPlatform = platforms[process.platform]?.[process.arch];
+
 const profiles = {
   default: { features: [], defines: [] },
   desktop: {

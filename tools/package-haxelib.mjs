@@ -1,5 +1,6 @@
 import {
   closeSync,
+  existsSync,
   mkdirSync,
   openSync,
   readFileSync,
@@ -36,7 +37,9 @@ for (let index = 0; index < options.length; index++) {
   else if (options[index] !== '--externs-only') throw new Error('Usage: node tools/package-haxelib.mjs [--out <archive.zip>] [--externs-only] [--host-profile default|desktop]');
 }
 const host = hostProfile(root, profileName);
-const provenance = JSON.parse(readFileSync(path.join(host.artifactRoot, 'generated/externs/provenance.json'), 'utf8'));
+const provenancePath = path.join(host.artifactRoot, 'generated/externs/provenance.json');
+if (!existsSync(provenancePath)) throw new Error('Run npm run generate -- --host-profile ' + host.name + ' before packaging');
+const provenance = JSON.parse(readFileSync(provenancePath, 'utf8'));
 if (JSON.stringify(provenance.nativeHost) !== JSON.stringify(host.provenance))
   throw new Error('The selected host profile differs from the generated externs');
 const output = path.resolve(

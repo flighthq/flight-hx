@@ -48,11 +48,11 @@ class Native {
         '<compilerflag value="-D' + define + '" />';
       }];
       Context.onAfterInitMacros(function() {
-        final link = Context.getType('flight_hx.NativeLink');
-        if (flags.length > 0) switch link {
+        switch Context.getType('flight_hx.NativeLink') {
           case TInst(reference, _):
             final declaration = reference.get();
-            final xml = '<files id="haxe">' + flags.join('') + '</files>';
+            var xml = '<include name="$${flight_native_root}/project/Build.xml" />';
+            if (flags.length > 0) xml += '<files id="haxe">' + flags.join('') + '</files>';
             declaration.meta.add(':buildXml', [macro $v{xml}], declaration.pos);
           case _:
             Context.fatalError('Flight native link module is unavailable', Context.currentPos());

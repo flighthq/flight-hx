@@ -39,6 +39,10 @@
       {
         "path": "patches/flight/0024-use-upstream-string-field-accessors.patch",
         "sha256": "c4b667e7f7f9af0a005ad53a8fdc055132c9f45bc83f41c9ed58039f9ae25fd6"
+      },
+      {
+        "path": "patches/flight/0025-fix-desktop-host-carriers.patch",
+        "sha256": "6f61c7ecc29109f2882382d7802bc481727662360047dab928bbeaf9a713d64c"
       }
     ]
   },

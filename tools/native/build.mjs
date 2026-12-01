@@ -4,13 +4,13 @@ import { spawnSync } from 'node:child_process';
 import { resolveDependency } from '../../scripts/dependencyLock.mjs';
 import { prepareFlight, patchIdentity, digest } from '../flight-source.mjs';
 import { run, toolEnvironment } from '../externs/generate.mjs';
-import { hostProfile, validateHostHeader } from './host-profile.mjs';
+import { hostProfile, nativeHostPlatform, validateHostHeader } from './host-profile.mjs';
 
 const root = path.resolve(import.meta.dirname, '../..');
 const platforms = JSON.parse(readFileSync(path.join(import.meta.dirname, 'platforms.json'), 'utf8'));
 const args = process.argv.slice(2);
 const value = (flag, fallback) => args.includes(flag) ? args[args.indexOf(flag) + 1] : fallback;
-const hostPlatform = ({ linux: { x64: 'Linux64', arm64: 'LinuxArm64' }, darwin: { x64: 'Mac64', arm64: 'MacArm64' }, win32: { x64: 'Windows64' } })[process.platform]?.[process.arch];
+const hostPlatform = nativeHostPlatform;
 const platform = value('--platform', hostPlatform);
 const profile = value('--profile', 'release');
 if (args.filter((argument) => argument === '--host-profile').length > 1)
@@ -28,10 +28,8 @@ if (!platforms[platform] || !['dev', 'release'].includes(profile)) throw new Err
 const target = platforms[platform];
 if (host.cargoTarget && target.static) throw new Error('The desktop host profile requires a desktop platform');
 if (hlInclude && platform !== hostPlatform) throw new Error('HL adapter cross-compilation requires a platform-specific C toolchain; build on the target host');
-const flight = resolveDependency(root, 'flight');
-const source = prepareFlight(root, flight.directory, run);
 const provenancePath = path.join(outputRoot, 'generated/externs/provenance.json');
-if (!existsSync(provenancePath)) throw new Error('Generate the ' + host.name + ' host profile externs before staging binaries');
+if (!existsSync(provenancePath)) throw new Error('Run npm run generate -- --host-profile ' + host.name + ' before staging binaries');
 const provenance = readFileSync(provenancePath);
 const externs = JSON.parse(provenance);
 const producer = patchIdentity(root);
@@ -39,6 +37,8 @@ if (externs.source.commit !== producer.commit || JSON.stringify(externs.source.p
   throw new Error('Regenerate externs from the current producer patch before staging binaries');
 if (JSON.stringify(externs.nativeHost) !== JSON.stringify(host.provenance))
   throw new Error('The selected host profile differs from the generated externs');
+const flight = resolveDependency(root, 'flight');
+const source = prepareFlight(root, flight.directory, run);
 const buildDirectory = host.cargoTarget ?? path.join(source, 'target');
 const crossTarget = platform === hostPlatform ? [] : ['--target', target.triple];
 const environment = { ...toolEnvironment(), CARGO_TARGET_DIR: buildDirectory };
@@ -112,7 +112,10 @@ const manifest = {
   externProvenanceSha256: digest(provenance),
   hashLink: Boolean(hlInclude),
   ...(hlInclude ? { hashLinkSdkHeaderSha256: digest(readFileSync(path.join(hlInclude, 'hl.h'))) } : {}),
-  files: files.map((filename) => ({ path: filename, size: statSync(path.join(root, filename)).size, sha256: digest(readFileSync(path.join(root, filename))) })),
+  files: files.map((filename) => {
+    const staged = path.join(outputRoot, filename);
+    return { path: filename, size: statSync(staged).size, sha256: digest(readFileSync(staged)) };
+  }),
 };
 mkdirSync(path.join(outputRoot, 'native/artifacts'), { recursive: true });
 writeFileSync(path.join(outputRoot, `native/artifacts/${platform}.json`), `${JSON.stringify(manifest, null, 2)}\n`);

@@ -103,9 +103,10 @@ It checks teardown and invalidation of both hosts. Start with
 `npm run setup:native-tests` if you need the local Haxe and hxcpp test toolchain.
 
 The window gate establishes host startup, carrier availability and event-pump
-coexistence. An OpenFL port still needs an end-to-end frame and input test on
-its renderer, and a service call that completes through the Haxe callback
-boundary.
+coexistence. Start a downstream port with core types and the Winit host and
+SDL service lifecycles. The native Haxe bindings still need WGPU frame and
+render-pass operations, input subscriptions, and asynchronous filesystem and
+HTTP completions to exercise those paths from Haxe.
 
 ## Native layout
 

@@ -9,6 +9,7 @@
     "patches/flight/0021-validate-public-esm-exports.patch",
     "patches/flight/0022-preserve-path-release.patch",
     "patches/flight/0023-guard-hashlink-field-offsets.patch",
-    "patches/flight/0024-use-upstream-string-field-accessors.patch"
+    "patches/flight/0024-use-upstream-string-field-accessors.patch",
+    "patches/flight/0025-fix-desktop-host-carriers.patch"
   ]
 }

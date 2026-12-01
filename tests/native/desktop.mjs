@@ -4,9 +4,11 @@ import { copyFileSync, mkdirSync, mkdtempSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { unpack } from '../support/archive.mjs';
 import { testEnvironment } from '../../tools/native/test-environment.mjs';
+import { nativeHostPlatform } from '../../tools/native/host-profile.mjs';
 
 const root = path.resolve(import.meta.dirname, '../..');
 const environment = testEnvironment(root);
+assert.ok(nativeHostPlatform, 'The Flight desktop gate requires a supported desktop platform');
 const targets = process.argv.slice(2);
 if (!targets.length) targets.push('hl', 'cpp');
 if (targets.some((target) => !['hl', 'cpp'].includes(target)) || new Set(targets).size !== targets.length) {
@@ -28,9 +30,14 @@ for (const target of targets) {
   const output = path.join(work, target);
   mkdirSync(output);
   const entry = target === 'hl' ? path.join(output, 'desktop.hl') : output;
-  const arch = target === 'cpp' && process.arch === 'x64' ? ['-D', 'HXCPP_M64'] : [];
-  run('haxe', ['-cp', path.join(installed, 'lib'), '--macro', 'flight_hx.Package.configure()',
-    '-cp', work, '-main', 'DesktopHostSmoke', '-dce', 'full', ...arch, '--' + target, entry], work);
+  const arch = target === 'cpp' ? ['-D', process.arch === 'arm64' ? 'HXCPP_ARM64' : 'HXCPP_M64'] : [];
+  const other = target === 'hl' ? 'cpp' : 'hl';
+  const compile = ['-cp', path.join(installed, 'lib'), '--macro', 'flight_hx.Package.configure()',
+    '-cp', work, '-main', 'DesktopHostSmoke', '-dce', 'full', '-D', `flight_native_platform=${nativeHostPlatform}`,
+    ...arch, '--' + target, entry];
+  run('haxe', [...compile, '--no-output', '--macro', 'include("flight", true, ["flight._' + other +
+    '", "flight._js", "flight.esm"])'], work);
+  run('haxe', compile, work);
   const result = target === 'hl'
     ? run(process.env.FLIGHT_HL_RUNTIME ?? 'hl', [entry, storage], output)
     : run(path.join(output, process.platform === 'win32' ? 'DesktopHostSmoke.exe' : 'DesktopHostSmoke'), [storage], output);

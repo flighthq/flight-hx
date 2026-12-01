@@ -26,5 +26,9 @@ artifact manifests record their hashes.
   and node handles through native accessors.
 - `0024-use-upstream-string-field-accessors.patch` binds string properties
   to Flight's canonical UTF-8 field accessors.
+- `0025-fix-desktop-host-carriers.patch` passes nullable desktop host strings
+  as UTF-8 C strings on HashLink and emits opaque native carriers for host
+  parameters whose SDK types only have JavaScript bindings. The desktop
+  `HostNetCapability` facade selects a carrier on each target.
 
 Flight provides desktop and headless C APIs through optional Cargo features.
