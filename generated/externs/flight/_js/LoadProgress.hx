@@ -1,6 +1,9 @@
 package flight._js;
 
 abstract LoadProgress(Dynamic) {
+	public var url(get, set):String;
+	inline function get_url():String return untyped this.url;
+	inline function set_url(value:String):String return untyped this.url = value;
 	public var loaded(get, set):Int;
 	inline function get_loaded():Int return untyped this.loaded;
 	inline function set_loaded(value:Int):Int return untyped this.loaded = value;

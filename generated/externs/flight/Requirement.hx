@@ -1,5 +1,27 @@
 package flight;
 
+#if hl
+
+typedef Requirement = flight._hl.Requirement;
+
+#elseif cpp
+
+typedef Requirement = flight._cpp.Requirement;
+
+#elseif (js && flight_esm)
+
+typedef Requirement = flight._js.Requirement;
+
+#elseif js
+
+#error "flight.Requirement on js requires flight_esm."
+
+#else
+
+#error "flight.Requirement: no backend for this target."
+
+#end
+
 #if (js && flight_esm)
 extern inline function collectScene2dRequirements(run:Dynamic):RequirementSet {
 	return flight._js._fn.Requirement.collectScene2dRequirements(run);

@@ -10,4 +10,7 @@ abstract ResourceLoadReport(Dynamic) {
 	public var elapsedMs(get, set):Float;
 	inline function get_elapsedMs():Float return untyped this.elapsedMs;
 	inline function set_elapsedMs(value:Float):Float return untyped this.elapsedMs = value;
+	public var key(get, set):String;
+	inline function get_key():String return untyped this.key;
+	inline function set_key(value:String):String return untyped this.key = value;
 }

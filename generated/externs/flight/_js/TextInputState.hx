@@ -28,6 +28,12 @@ abstract TextInputState(Dynamic) {
 	public var historyLimit(get, set):Int;
 	inline function get_historyLimit():Int return untyped this.historyLimit;
 	inline function set_historyLimit(value:Int):Int return untyped this.historyLimit = value;
+	public var passwordCharacter(get, set):String;
+	inline function get_passwordCharacter():String return untyped this.passwordCharacter;
+	inline function set_passwordCharacter(value:String):String return untyped this.passwordCharacter = value;
+	public var restrict(get, set):String;
+	inline function get_restrict():String return untyped this.restrict;
+	inline function set_restrict(value:String):String return untyped this.restrict = value;
 	public var selectionAlpha(get, set):Float;
 	inline function get_selectionAlpha():Float return untyped this.selectionAlpha;
 	inline function set_selectionAlpha(value:Float):Float return untyped this.selectionAlpha = value;

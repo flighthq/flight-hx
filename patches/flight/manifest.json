@@ -10,6 +10,7 @@
     "patches/flight/0022-preserve-path-release.patch",
     "patches/flight/0023-guard-hashlink-field-offsets.patch",
     "patches/flight/0025-fix-desktop-host-carriers.patch",
-    "patches/flight/0026-adapt-generated-externs-to-current-flight.patch"
+    "patches/flight/0026-adapt-generated-externs-to-current-flight.patch",
+    "patches/flight/0027-retain-js-string-properties.patch"
   ]
 }

@@ -13,4 +13,7 @@ abstract ThreeDsLight(Dynamic) {
 	public var multiplier(get, set):Float;
 	inline function get_multiplier():Float return untyped this.multiplier;
 	inline function set_multiplier(value:Float):Float return untyped this.multiplier = value;
+	public var name(get, set):String;
+	inline function get_name():String return untyped this.name;
+	inline function set_name(value:String):String return untyped this.name = value;
 }

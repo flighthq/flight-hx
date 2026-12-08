@@ -1,6 +1,14 @@
 package flight;
 
-#if (js && flight_esm)
+#if hl
+
+typedef FileDialogHandle = flight._hl.FileDialogHandle;
+
+#elseif cpp
+
+typedef FileDialogHandle = flight._cpp.FileDialogHandle;
+
+#elseif (js && flight_esm)
 
 typedef FileDialogHandle = flight._js.FileDialogHandle;
 
@@ -10,6 +18,6 @@ typedef FileDialogHandle = flight._js.FileDialogHandle;
 
 #else
 
-// flight.FileDialogHandle is JavaScript-only: @flighthq/dialog has no native backend.
+#error "flight.FileDialogHandle: no backend for this target."
 
 #end

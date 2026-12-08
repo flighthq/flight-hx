@@ -10,6 +10,9 @@ abstract SpineParticleDocument(Dynamic) {
 	public var maxParticles(get, set):Float;
 	inline function get_maxParticles():Float return untyped this.maxParticles;
 	inline function set_maxParticles(value:Float):Float return untyped this.maxParticles = value;
+	public var name(get, set):String;
+	inline function get_name():String return untyped this.name;
+	inline function set_name(value:String):String return untyped this.name = value;
 	public var premultiplied(get, set):Bool;
 	inline function get_premultiplied():Bool return untyped this.premultiplied;
 	inline function set_premultiplied(value:Bool):Bool return untyped this.premultiplied = value;

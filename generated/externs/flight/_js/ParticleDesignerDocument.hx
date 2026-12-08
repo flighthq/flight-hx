@@ -133,4 +133,7 @@ abstract ParticleDesignerDocument(Dynamic) {
 	public var startParticleSizeVariance(get, set):Float;
 	inline function get_startParticleSizeVariance():Float return untyped this.startParticleSizeVariance;
 	inline function set_startParticleSizeVariance(value:Float):Float return untyped this.startParticleSizeVariance = value;
+	public var textureFileName(get, set):String;
+	inline function get_textureFileName():String return untyped this.textureFileName;
+	inline function set_textureFileName(value:String):String return untyped this.textureFileName = value;
 }

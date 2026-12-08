@@ -173,7 +173,6 @@ flight.ElectronTrayConstructor
 flight.ElectronWindowsAppCapabilities
 flight.FallbackRemediableSceneCoverageEntry
 flight.FallbackUnavailableSceneCoverageEntry
-flight.FileDialogHandle
 flight.FileOpenDialogResult
 flight.FileSaveDialogResult
 flight.FullscreenTargetHandle

@@ -7,6 +7,9 @@ abstract KeyboardEventData(Dynamic) {
 	public var ctrlKey(get, set):Bool;
 	inline function get_ctrlKey():Bool return untyped this.ctrlKey;
 	inline function set_ctrlKey(value:Bool):Bool return untyped this.ctrlKey = value;
+	public var key(get, set):String;
+	inline function get_key():String return untyped this.key;
+	inline function set_key(value:String):String return untyped this.key = value;
 	public var keyCode(get, set):Int;
 	inline function get_keyCode():Int return untyped this.keyCode;
 	inline function set_keyCode(value:Int):Int return untyped this.keyCode = value;

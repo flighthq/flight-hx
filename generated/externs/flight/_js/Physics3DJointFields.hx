@@ -1,6 +1,9 @@
 package flight._js;
 
 abstract Physics3DJointFields(Dynamic) {
+	public var kind(get, set):String;
+	inline function get_kind():String return untyped this.kind;
+	inline function set_kind(value:String):String return untyped this.kind = value;
 	public var bodyA(get, set):Int;
 	inline function get_bodyA():Int return untyped this.bodyA;
 	inline function set_bodyA(value:Int):Int return untyped this.bodyA = value;

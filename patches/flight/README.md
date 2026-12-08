@@ -28,5 +28,7 @@ artifact manifests record their hashes.
   SDL callback signatures outside the typed frame hook on the raw ABI.
 - `0026-adapt-generated-externs-to-current-flight.patch` applies SDK export
   validation to the JavaScript-only generation entry point and its producer tests.
+- `0027-retain-js-string-properties.patch` keeps public string properties in
+  JavaScript output. Native string properties use Flight’s dedicated emitter.
 
 Flight provides desktop and headless C APIs through optional Cargo features.

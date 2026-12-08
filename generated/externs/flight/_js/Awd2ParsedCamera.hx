@@ -10,6 +10,9 @@ abstract Awd2ParsedCamera(Dynamic) {
 	public var left(get, set):Float;
 	inline function get_left():Float return untyped this.left;
 	inline function set_left(value:Float):Float return untyped this.left = value;
+	public var name(get, set):String;
+	inline function get_name():String return untyped this.name;
+	inline function set_name(value:String):String return untyped this.name = value;
 	public var parentId(get, set):Int;
 	inline function get_parentId():Int return untyped this.parentId;
 	inline function set_parentId(value:Int):Int return untyped this.parentId = value;
