@@ -47,7 +47,7 @@ extern class RenderGl {
   public static function registerGlBitmapTextureResolver(state:flight.esm.types.render_gl.Types.GlRenderState):Void;
   public static function registerGlCompressedImageTextureResolver(state:flight.esm.types.render_gl.Types.GlRenderState):Void;
   public static function registerGlCompressedTextureDecoder(state:flight.esm.types.render_gl.Types.GlRenderState, decode:Null<flight.esm.types.render_gl.Types.GlCompressedTextureDecoder>):Void;
-  public static function registerGlCompressedTextureUpload(state:flight.esm.types.render_gl.Types.GlRenderState, ?uploader:Dynamic):Void;
+  public static function registerGlCompressedTextureUpload(state:flight.esm.types.render_gl.Types.GlRenderState, enabled:Bool):Void;
   public static function registerGlImageTextureResolver(state:flight.esm.types.render_gl.Types.GlRenderState):Void;
   public static function registerGlQuadMaterialRenderer(state:flight.esm.types.render_gl.Types.GlRenderState, kind:String, renderer:flight.esm.types.render_gl.Types.GlQuadMaterialRenderer):Void;
   public static function registerGlRenderTextureResolver(state:flight.esm.types.render_gl.Types.GlRenderState):Void;

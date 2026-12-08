@@ -1,6 +1,23 @@
 package flight._hl;
 
+private extern class Physics2DDebugCircle_DirectEnumFieldFfi {
+	@:hlNative("flight", "flight_get_physics2_ddebug_circle_feature")
+	static function get_feature(ptr:hl.Bytes):Int;
+	@:hlNative("flight", "flight_set_physics2_ddebug_circle_feature")
+	static function set_feature(ptr:hl.Bytes, value:Int):Bool;
+}
+
 abstract Physics2DDebugCircle(hl.Bytes) {
+	public var feature(get, set):flight.Physics2DDebugFeature;
+
+	inline function get_feature():flight.Physics2DDebugFeature return cast Physics2DDebugCircle_DirectEnumFieldFfi.get_feature(this);
+
+	inline function set_feature(value:flight.Physics2DDebugFeature):flight.Physics2DDebugFeature {
+		Physics2DDebugCircle_DirectEnumFieldFfi.set_feature(this, cast value);
+		return value;
+	}
+
+
 	public var bodyA(get, set):Int;
 
 	inline function get_bodyA():Int return this.getI32(0);

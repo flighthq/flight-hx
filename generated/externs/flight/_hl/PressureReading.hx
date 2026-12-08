@@ -1,6 +1,23 @@
 package flight._hl;
 
+private extern class PressureReading_DirectEnumFieldFfi {
+	@:hlNative("flight", "flight_get_pressure_reading_accuracy")
+	static function get_accuracy(ptr:hl.Bytes):Int;
+	@:hlNative("flight", "flight_set_pressure_reading_accuracy")
+	static function set_accuracy(ptr:hl.Bytes, value:Int):Bool;
+}
+
 abstract PressureReading(hl.Bytes) {
+	public var accuracy(get, set):flight.SensorAccuracy;
+
+	inline function get_accuracy():flight.SensorAccuracy return cast PressureReading_DirectEnumFieldFfi.get_accuracy(this);
+
+	inline function set_accuracy(value:flight.SensorAccuracy):flight.SensorAccuracy {
+		PressureReading_DirectEnumFieldFfi.set_accuracy(this, cast value);
+		return value;
+	}
+
+
 	public var altitude(get, set):Float;
 
 	inline function get_altitude():Float return this.getF64(16);

@@ -3,6 +3,8 @@ package flight._hl._fn;
 extern class BitmapFont {
 	@:hlNative("flight", "flight_create_bitmap_font")
 	public static function createBitmapFont(guardState:flight._hl.BitmapFontGuardStateRef, data:flight._hl.BitmapFontData):hl.Bytes;
+	@:hlNative("flight", "flight_create_bitmap_font_guard_state")
+	public static function createBitmapFontGuardState():flight._hl.BitmapFontGuardStateRef;
 	@:hlNative("flight", "flight_get_bitmap_font_encoding")
 	public static function getBitmapFontEncoding(font:hl.Bytes):Int;
 	@:hlNative("flight", "flight_get_bitmap_font_glyph")
@@ -23,14 +25,14 @@ extern class BitmapFont {
 	public static function createGlyphSourceFromBitmapFont(font:hl.Bytes):hl.Bytes;
 	@:hlNative("flight", "flight_disable_bitmap_font_guards")
 	public static function disableBitmapFontGuards(guardState:flight._hl.BitmapFontGuardStateRef):Void;
-	@:hlNative("flight", "flight_enable_bitmap_font_guards")
-	public static function enableBitmapFontGuards(guardState:flight._hl.BitmapFontGuardStateRef, logState:hl.Bytes, clock:flight._hl.BitmapFontClock):Void;
 	@:hlNative("flight", "flight_explain_bitmap_font_glyph")
 	public static function explainBitmapFontGlyph(font:hl.Bytes, codepoint:Int):flight._hl.BitmapFontGlyphExplanation;
 	@:hlNative("flight", "flight_summarize_bitmap_font")
 	public static function summarizeBitmapFont(font:hl.Bytes):flight._hl.BitmapFontSummary;
 	@:hlNative("flight", "flight_free_bitmap_font_ref")
 	public static function freeBitmapFontRef(ptr:flight._hl.BitmapFont):Void;
+	@:hlNative("flight", "flight_free_bitmap_font_guard_state_ref")
+	public static function freeBitmapFontGuardStateRef(ptr:flight._hl.BitmapFontGuardState):Void;
 	@:hlNative("flight", "flight_free_glyph_source_ref")
 	public static function freeGlyphSourceRef(ptr:flight._hl.GlyphSource):Void;
 	@:hlNative("flight", "flight_free_bitmap_font_glyph_explanation")

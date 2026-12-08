@@ -11,7 +11,10 @@ export const nativeHostPlatform = platforms[process.platform]?.[process.arch];
 const profiles = {
   default: { features: [], defines: [] },
   desktop: {
-    features: ['native', 'host-winit'],
+    features: [
+      'host-audio-codecs', 'host-image-codecs', 'host-net', 'host-sdl',
+      'host-sdl-services', 'host-text', 'host-winit',
+    ],
     defines: [
       'FLIGHT_HOST_AUDIO_CODECS', 'FLIGHT_HOST_IMAGE_CODECS', 'FLIGHT_HOST_NET',
       'FLIGHT_HOST_SDL', 'FLIGHT_HOST_SDL_SERVICES', 'FLIGHT_HOST_TEXT', 'FLIGHT_HOST_WINIT',

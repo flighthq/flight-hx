@@ -201,8 +201,6 @@ extern class Path {
 	public static function freePathMorphCreationExplanation(ptr:flight._hl.PathMorphCreationExplanation):Void;
 	@:hlNative("flight", "flight_free_stroke_path_tessellation_explanation")
 	public static function freeStrokePathTessellationExplanation(ptr:flight._hl.StrokePathTessellationExplanation):Void;
-	@:hlNative("flight", "flight_free_path_morph")
-	public static function freePathMorph(ptr:flight._hl.PathMorph):Void;
 	@:hlNative("flight", "flight_free_path_mesh")
 	public static function freePathMesh(ptr:flight._hl.PathMesh):Void;
 	@:hlNative("flight", "flight_free_path_mesh_typed")

@@ -1,6 +1,23 @@
 package flight._hl;
 
+private extern class GlyphAtlasEntryExplanation_DirectEnumFieldFfi {
+	@:hlNative("flight", "flight_get_glyph_atlas_entry_explanation_reason")
+	static function get_reason(ptr:hl.Bytes):Int;
+	@:hlNative("flight", "flight_set_glyph_atlas_entry_explanation_reason")
+	static function set_reason(ptr:hl.Bytes, value:Int):Bool;
+}
+
 abstract GlyphAtlasEntryExplanation(hl.Bytes) {
+	public var reason(get, set):flight.GlyphAtlasEntryBlockReason;
+
+	inline function get_reason():flight.GlyphAtlasEntryBlockReason return cast GlyphAtlasEntryExplanation_DirectEnumFieldFfi.get_reason(this);
+
+	inline function set_reason(value:flight.GlyphAtlasEntryBlockReason):flight.GlyphAtlasEntryBlockReason {
+		GlyphAtlasEntryExplanation_DirectEnumFieldFfi.set_reason(this, cast value);
+		return value;
+	}
+
+
 	public var renderable(get, set):Bool;
 
 	inline function get_renderable():Bool return this.getUI8(20) != 0;

@@ -91,6 +91,36 @@ extern inline function parseBackendOperationExplanationLayer(value:String):Int {
 }
 #end
 #if (js && flight_esm)
+extern inline function explainHostCapabilitySlot(capability:String, group:String, slot:String, isPresent:Bool, consequence:String, fix:String, backends:Dynamic):HostCapabilityExplanation {
+	return flight._js._fn.Host.explainHostCapabilitySlot(capability, group, slot, isPresent, consequence, fix, backends);
+}
+#else
+extern inline function explainHostCapabilitySlot(capability:String, group:String, slot:String, isPresent:Bool, consequence:String, fix:String, backends:Dynamic):HostCapabilityExplanation {
+#if hl
+	return flight._hl._fn.Host.explainHostCapabilitySlot(cast capability, cast group, cast slot, isPresent, cast consequence, cast fix, backends);
+#elseif cpp
+	return flight._cpp._fn.Host.explainHostCapabilitySlot(cast capability, cast group, cast slot, isPresent, cast consequence, cast fix, backends);
+#else
+	#error "flight.Host: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
+extern inline function freeHostCapabilityExplanation(ptr:HostCapabilityExplanation):Void {
+	flight._js._fn.Host.freeHostCapabilityExplanation(ptr);
+}
+#else
+extern inline function freeHostCapabilityExplanation(ptr:HostCapabilityExplanation):Void {
+#if hl
+	flight._hl._fn.Host.freeHostCapabilityExplanation(ptr);
+#elseif cpp
+	flight._cpp._fn.Host.freeHostCapabilityExplanation(ptr);
+#else
+	#error "flight.Host: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
 extern inline function freeBackendOperationExplanation(ptr:BackendOperationExplanation):Void {
 	flight._js._fn.Host.freeBackendOperationExplanation(ptr);
 }

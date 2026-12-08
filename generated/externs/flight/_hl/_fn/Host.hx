@@ -13,6 +13,10 @@ extern class Host {
 	public static function getBackendOperationExplanationLayerString(value:Int):hl.Bytes;
 	@:hlNative("flight", "flight_parse_backend_operation_explanation_layer")
 	public static function parseBackendOperationExplanationLayer(value:hl.Bytes):Int;
+	@:hlNative("flight", "flight_explain_host_capability_slot")
+	public static function explainHostCapabilitySlot(capability:hl.Bytes, group:hl.Bytes, slot:hl.Bytes, isPresent:Bool, consequence:hl.Bytes, fix:hl.Bytes, backends:hl.Bytes):flight._hl.HostCapabilityExplanation;
+	@:hlNative("flight", "flight_free_host_capability_explanation")
+	public static function freeHostCapabilityExplanation(ptr:flight._hl.HostCapabilityExplanation):Void;
 	@:hlNative("flight", "flight_free_backend_operation_explanation")
 	public static function freeBackendOperationExplanation(ptr:flight._hl.BackendOperationExplanation):Void;
 }

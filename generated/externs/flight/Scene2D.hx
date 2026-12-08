@@ -367,6 +367,21 @@ extern inline function freeScene2DkindUsage(ptr:Scene2DKindUsage):Void {
 }
 #end
 #if (js && flight_esm)
+extern inline function freeSpriteIdentityRendererData(ptr:SpriteIdentityRendererData):Void {
+	flight._js._fn.Scene2D.freeSpriteIdentityRendererData(ptr);
+}
+#else
+extern inline function freeSpriteIdentityRendererData(ptr:SpriteIdentityRendererData):Void {
+#if hl
+	flight._hl._fn.Scene2D.freeSpriteIdentityRendererData(ptr);
+#elseif cpp
+	flight._cpp._fn.Scene2D.freeSpriteIdentityRendererData(ptr);
+#else
+	#error "flight.Scene2D: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
 extern inline function freeScene2DslotReferenceRef(ptr:Scene2DSlotReference):Void {
 	flight._js._fn.Scene2D.freeScene2DslotReferenceRef(ptr);
 }

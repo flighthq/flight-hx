@@ -76,6 +76,36 @@ extern inline function createFogModifier():FogModifier {
 }
 #end
 #if (js && flight_esm)
+extern inline function getModifierDefineKey(stack:Dynamic, registry:Null<ModifierRegistry>):String {
+	return flight._js._fn.Shading.getModifierDefineKey(stack, registry);
+}
+#else
+extern inline function getModifierDefineKey(stack:Dynamic, stackLen:Int, registry:ModifierRegistry):String {
+#if hl
+	return cast flight._hl._fn.Shading.getModifierDefineKey(stack, stackLen, registry);
+#elseif cpp
+	return cast flight._cpp._fn.Shading.getModifierDefineKey(stack, stackLen, registry);
+#else
+	#error "flight.Shading: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
+extern inline function getUnregisteredModifierKinds(out:Dynamic, registry:ModifierRegistry, stack:Dynamic):Void {
+	flight._js._fn.Shading.getUnregisteredModifierKinds(out, registry, stack);
+}
+#else
+extern inline function getUnregisteredModifierKinds(out:Dynamic, registry:ModifierRegistry, stack:Dynamic, stackLen:Int):Void {
+#if hl
+	flight._hl._fn.Shading.getUnregisteredModifierKinds(out, registry, stack, stackLen);
+#elseif cpp
+	flight._cpp._fn.Shading.getUnregisteredModifierKinds(out, registry, stack, stackLen);
+#else
+	#error "flight.Shading: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
 extern inline function isBuiltInModifierSlot(value:String):Bool {
 	return flight._js._fn.Shading.isBuiltInModifierSlot(value);
 }
@@ -85,6 +115,21 @@ extern inline function isBuiltInModifierSlot(value:String):Bool {
 	return flight._hl._fn.Shading.isBuiltInModifierSlot(cast value);
 #elseif cpp
 	return flight._cpp._fn.Shading.isBuiltInModifierSlot(cast value);
+#else
+	#error "flight.Shading: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
+extern inline function isModifierStackValid(registry:ModifierRegistry, stack:Dynamic):Bool {
+	return flight._js._fn.Shading.isModifierStackValid(registry, stack);
+}
+#else
+extern inline function isModifierStackValid(registry:ModifierRegistry, stack:Dynamic, stackLen:Int):Bool {
+#if hl
+	return flight._hl._fn.Shading.isModifierStackValid(registry, stack, stackLen);
+#elseif cpp
+	return flight._cpp._fn.Shading.isModifierStackValid(registry, stack, stackLen);
 #else
 	#error "flight.Shading: no backend for this target."
 #end

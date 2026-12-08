@@ -13,9 +13,6 @@ abstract TiledMap(Dynamic) {
 	public var tileWidth(get, set):Int;
 	inline function get_tileWidth():Int return untyped this.tileWidth;
 	inline function set_tileWidth(value:Int):Int return untyped this.tileWidth = value;
-	public var version(get, set):String;
-	inline function get_version():String return untyped this.version;
-	inline function set_version(value:String):String return untyped this.version = value;
 	public var width(get, set):Int;
 	inline function get_width():Int return untyped this.width;
 	inline function set_width(value:Int):Int return untyped this.width = value;

@@ -29,7 +29,24 @@ private extern class AreaLight_Ffi {
 	@:native("flight_set_area_light_shadow_strength") static function set_shadowStrength(ptr:cpp.Star<cpp.Void>, value:Float):Float;
 }
 
+private extern class AreaLight_DirectEnumFieldFfi {
+	@:native("flight_get_area_light_intensity_unit")
+	static function get_intensityUnit(ptr:cpp.Star<cpp.Void>):Int;
+	@:native("flight_set_area_light_intensity_unit")
+	static function set_intensityUnit(ptr:cpp.Star<cpp.Void>, value:Int):Bool;
+}
+
 abstract AreaLight(cpp.Star<cpp.Void>) {
+	public var intensityUnit(get, set):flight.LightUnit;
+
+	inline function get_intensityUnit():flight.LightUnit return cast AreaLight_DirectEnumFieldFfi.get_intensityUnit(this);
+
+	inline function set_intensityUnit(value:flight.LightUnit):flight.LightUnit {
+		AreaLight_DirectEnumFieldFfi.set_intensityUnit(this, cast value);
+		return value;
+	}
+
+
 	public var castsShadow(get, set):Bool;
 
 	inline function get_castsShadow():Bool return AreaLight_Ffi.get_castsShadow(this);

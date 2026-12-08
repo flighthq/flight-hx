@@ -14,6 +14,7 @@ extern class Contract {
   public static function applyWgpuBlendMode(state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState, blendMode:Null<String>):Void;
   public static function applyWgpuScissorRect(state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState, pass:flight.esm.types.render_wgpu_contract.Types.WgpuRenderPassEncoder):Void;
   public static function areWgpuTextureResolverGuardsEnabled(state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState):Bool;
+  public static function beginWgpuCustomDraw(state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState):Null<flight.esm.types.render_wgpu_contract.Types.WgpuCustomDraw>;
   public static function beginWgpuFrame(state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState):Void;
   public static function beginWgpuRenderPass(state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState, target:flight.esm.types.render_wgpu_contract.Types.WgpuRenderTarget, ?clear:Null<flight.esm.types.render_contract.Types.RenderTargetClear>):flight.esm.types.render_wgpu_contract.Types.WgpuRenderPass;
   public static function beginWgpuScreenRenderPassForTest(state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState, ?clear:flight.esm.types.render_contract.Types.RenderTargetClear, ?options:Dynamic):flight.esm.types.render_wgpu_contract.Types.WgpuRenderPass;
@@ -67,6 +68,7 @@ extern class Contract {
   public static function enableWgpuScreenRenderTargetCapture(target:flight.esm.types.render_wgpu_contract.Types.WgpuScreenRenderTarget):Void;
   public static function enableWgpuTextureResolverGuards(state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState, logState:Null<flight.esm.types.log.Types.LogState>):Void;
   public static function encodeWgpuScreenRenderTargetCapture(target:flight.esm.types.render_wgpu_contract.Types.WgpuScreenRenderTarget, encoder:flight.esm.types.render_wgpu_contract.Types.WgpuCommandEncoder):Void;
+  public static function endWgpuCustomDraw(draw:flight.esm.types.render_wgpu_contract.Types.WgpuCustomDraw):Void;
   public static function endWgpuRenderPass(pass:flight.esm.types.render_wgpu_contract.Types.WgpuRenderPass):Void;
   public static function endWgpuScreenRenderTargetFrame(target:flight.esm.types.render_wgpu_contract.Types.WgpuScreenRenderTarget):Void;
   public static function explainWgpuRenderTexture(state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState, renderTexture:flight.esm.types.render_contract.Types.RenderTexture):flight.esm.types.render_wgpu_contract.Types.WgpuRenderTextureExplanation;
@@ -80,6 +82,7 @@ extern class Contract {
   public static function getWgpuColorAdjustmentMaterialFeature(state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState):Null<flight.esm.types.render_wgpu_contract.Types.WgpuColorAdjustmentMaterialFeature>;
   public static function getWgpuColorAdjustmentMaterialFeatureGuard(state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState):Null<flight.esm.types.render_wgpu_contract.Types.WgpuColorAdjustmentMaterialFeatureGuard>;
   public static function getWgpuCompressedTextureFormat(device:flight.esm.types.render_wgpu_contract.Types.WgpuDevice, format:flight.esm.types.texture_formats.Types.TextureContainerFormat):Null<String>;
+  public static function getWgpuCustomDrawPass(draw:flight.esm.types.render_wgpu_contract.Types.WgpuCustomDraw):Dynamic;
   public static function getWgpuDeviceLoss(state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState):Null<flight.esm.types.render_wgpu_contract.Types.WgpuDeviceLostInfo>;
   public static function getWgpuDeviceRuntime(deviceState:flight.esm.types.render_wgpu_contract.Types.WgpuDeviceState):flight.esm.types.render_wgpu_contract.Types.WgpuDeviceRuntime;
   public static function getWgpuMipLevelCount(width:Float, height:Float):Float;
@@ -123,6 +126,7 @@ extern class Contract {
   public static function registerWgpuCompressedImageTextureResolver(state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState):Void;
   public static function registerWgpuCompressedTextureDecoder(state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState, decode:Null<flight.esm.types.render_wgpu_compressed_texture_decoder_contract.Types.WgpuCompressedTextureDecoder>):Void;
   public static function registerWgpuCompressedTextureUpload(state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState, enabled:Bool):Void;
+  public static function registerWgpuCustomNodeRenderer(state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState, kind:String, renderer:flight.esm.types.render_wgpu_contract.Types.WgpuCustomNodeRenderer):Void;
   public static function registerWgpuDeviceTeardown(state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState, teardown:((device:flight.esm.types.render_wgpu_contract.Types.WgpuDevice) -> Void)):Void;
   public static function registerWgpuImageTextureResolver(state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState):Void;
   public static function registerWgpuMipmapGeneration(state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState):Void;

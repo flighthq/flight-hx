@@ -33,6 +33,8 @@ extern class Spritesheet {
 	public static function createSpritesheetFromGrid(options:flight._cpp.GridSliceOptions):flight._cpp.Spritesheet;
 	@:native("flight_create_spritesheet_player")
 	public static function createSpritesheetPlayer():cpp.Star<cpp.Void>;
+	@:native("flight_create_spritesheet_player_pool")
+	public static function createSpritesheetPlayerPool():flight._cpp.SpritesheetPlayerPool;
 	@:native("flight_acquire_spritesheet_player")
 	public static function acquireSpritesheetPlayer(pool:flight._cpp.SpritesheetPlayerPool):cpp.Star<cpp.Void>;
 	@:native("flight_clone_spritesheet_player")
@@ -79,4 +81,6 @@ extern class Spritesheet {
 	public static function freeSpritesheetFrameRef(ptr:flight._cpp.SpritesheetFrame):Void;
 	@:native("flight_free_spritesheet_player_ref")
 	public static function freeSpritesheetPlayerRef(ptr:flight._cpp.SpritesheetPlayer):Void;
+	@:native("flight_free_spritesheet_player_pool")
+	public static function freeSpritesheetPlayerPool(ptr:flight._cpp.SpritesheetPlayerPool):Void;
 }

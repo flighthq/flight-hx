@@ -1,6 +1,23 @@
 package flight._hl;
 
+private extern class PowerStatus_DirectEnumFieldFfi {
+	@:hlNative("flight", "flight_get_power_status_thermal_state")
+	static function get_thermalState(ptr:hl.Bytes):Int;
+	@:hlNative("flight", "flight_set_power_status_thermal_state")
+	static function set_thermalState(ptr:hl.Bytes, value:Int):Bool;
+}
+
 abstract PowerStatus(hl.Bytes) {
+	public var thermalState(get, set):flight.PowerThermalState;
+
+	inline function get_thermalState():flight.PowerThermalState return cast PowerStatus_DirectEnumFieldFfi.get_thermalState(this);
+
+	inline function set_thermalState(value:flight.PowerThermalState):flight.PowerThermalState {
+		PowerStatus_DirectEnumFieldFfi.set_thermalState(this, cast value);
+		return value;
+	}
+
+
 	public var batteryLevel(get, set):Single;
 
 	inline function get_batteryLevel():Single return this.getF32(4);

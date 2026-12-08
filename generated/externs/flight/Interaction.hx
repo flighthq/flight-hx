@@ -561,11 +561,11 @@ extern inline function getNodeCursor(source:flight.FlightNode):Cursor {
 }
 #end
 #if (js && flight_esm)
-extern inline function getNodeHitArea(source:Dynamic):Null<NodeInteractionStateRef> {
+extern inline function getNodeHitArea(source:Dynamic):Null<HitArea> {
 	return flight._js._fn.Interaction.getNodeHitArea(source);
 }
 #else
-extern inline function getNodeHitArea(source:flight.FlightNode):NodeInteractionStateRef {
+extern inline function getNodeHitArea(source:flight.FlightNode):HitArea {
 #if hl
 	return flight._hl._fn.Interaction.getNodeHitArea(source);
 #elseif cpp
@@ -891,21 +891,6 @@ extern inline function freeNodeInteractionState(ptr:NodeInteractionState):Void {
 }
 #end
 #if (js && flight_esm)
-extern inline function freeNodeInteractionStateRef(ptr:NodeInteractionState):Void {
-	flight._js._fn.Interaction.freeNodeInteractionStateRef(ptr);
-}
-#else
-extern inline function freeNodeInteractionStateRef(ptr:NodeInteractionState):Void {
-#if hl
-	flight._hl._fn.Interaction.freeNodeInteractionStateRef(ptr);
-#elseif cpp
-	flight._cpp._fn.Interaction.freeNodeInteractionStateRef(ptr);
-#else
-	#error "flight.Interaction: no backend for this target."
-#end
-}
-#end
-#if (js && flight_esm)
 extern inline function freeCursor(ptr:Cursor):Void {
 	flight._js._fn.Interaction.freeCursor(ptr);
 }
@@ -915,6 +900,21 @@ extern inline function freeCursor(ptr:Cursor):Void {
 	flight._hl._fn.Interaction.freeCursor(ptr);
 #elseif cpp
 	flight._cpp._fn.Interaction.freeCursor(ptr);
+#else
+	#error "flight.Interaction: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
+extern inline function freeHitArea(ptr:HitArea):Void {
+	flight._js._fn.Interaction.freeHitArea(ptr);
+}
+#else
+extern inline function freeHitArea(ptr:HitArea):Void {
+#if hl
+	flight._hl._fn.Interaction.freeHitArea(ptr);
+#elseif cpp
+	flight._cpp._fn.Interaction.freeHitArea(ptr);
 #else
 	#error "flight.Interaction: no backend for this target."
 #end

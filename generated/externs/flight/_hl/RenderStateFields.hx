@@ -1,6 +1,23 @@
 package flight._hl;
 
+private extern class RenderStateFields_DirectEnumFieldFfi {
+	@:hlNative("flight", "flight_get_render_state_fields_scene_graph_sync_policy")
+	static function get_sceneGraphSyncPolicy(ptr:hl.Bytes):Int;
+	@:hlNative("flight", "flight_set_render_state_fields_scene_graph_sync_policy")
+	static function set_sceneGraphSyncPolicy(ptr:hl.Bytes, value:Int):Bool;
+}
+
 abstract RenderStateFields(hl.Bytes) {
+	public var sceneGraphSyncPolicy(get, set):flight.Scene3DGraphSyncPolicy;
+
+	inline function get_sceneGraphSyncPolicy():flight.Scene3DGraphSyncPolicy return cast RenderStateFields_DirectEnumFieldFfi.get_sceneGraphSyncPolicy(this);
+
+	inline function set_sceneGraphSyncPolicy(value:flight.Scene3DGraphSyncPolicy):flight.Scene3DGraphSyncPolicy {
+		RenderStateFields_DirectEnumFieldFfi.set_sceneGraphSyncPolicy(this, cast value);
+		return value;
+	}
+
+
 	public var allowSmoothing(get, set):Bool;
 
 	inline function get_allowSmoothing():Bool return this.getUI8(60) != 0;

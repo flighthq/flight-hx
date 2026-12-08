@@ -11,7 +11,41 @@ private extern class ColladaPerspectiveCameraDefinition_Ffi {
 	@:native("flight_set_collada_perspective_camera_definition_near") static function set_near(ptr:cpp.Star<cpp.Void>, value:Float):Float;
 }
 
+private extern class ColladaPerspectiveCameraDefinition_OptionStringFieldFfi {
+	@:native("flight_has_collada_perspective_camera_definition_name")
+	static function has_name(ptr:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_clear_collada_perspective_camera_definition_name")
+	static function clear_name(ptr:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_get_collada_perspective_camera_definition_name")
+	static function get_name(ptr:cpp.Star<cpp.Void>):cpp.RawPointer<cpp.Char>;
+	@:native("flight_set_collada_perspective_camera_definition_name")
+	static function set_name(ptr:cpp.Star<cpp.Void>, value:cpp.ConstCharStar):Bool;
+}
+
 abstract ColladaPerspectiveCameraDefinition(cpp.Star<cpp.Void>) {
+	public var name(get, set):Null<String>;
+
+	inline function get_name():Null<String> {
+		var raw = ColladaPerspectiveCameraDefinition_OptionStringFieldFfi.get_name(this);
+		if (raw == null) return null;
+		var value:String = (cast raw : cpp.ConstCharStar);
+		flight._cpp.NativeStringFfi.freeString(raw);
+		return value;
+	}
+
+	inline function set_name(value:Null<String>):Null<String> {
+		if (value == null) {
+			ColladaPerspectiveCameraDefinition_OptionStringFieldFfi.clear_name(this);
+			return null;
+		}
+		ColladaPerspectiveCameraDefinition_OptionStringFieldFfi.set_name(this, cast value);
+		return value;
+	}
+
+	public inline function hasName():Bool return ColladaPerspectiveCameraDefinition_OptionStringFieldFfi.has_name(this);
+	public inline function clearName():Bool return ColladaPerspectiveCameraDefinition_OptionStringFieldFfi.clear_name(this);
+
+
 	public var aspect(get, set):Float;
 
 	inline function get_aspect():Float return ColladaPerspectiveCameraDefinition_Ffi.get_aspect(this);

@@ -13,7 +13,38 @@ private extern class Physics2DPulleyJointOptions_Ffi {
 	@:native("flight_set_physics2_dpulley_joint_options_ground_anchor_by") static function set_groundAnchorBy(ptr:cpp.Star<cpp.Void>, value:Float):Float;
 }
 
+private extern class Physics2DPulleyJointOptions_OptionFieldFfi {
+	@:native("flight_has_physics2_dpulley_joint_options_ratio")
+	static function has_ratio(ptr:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_clear_physics2_dpulley_joint_options_ratio")
+	static function clear_ratio(ptr:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_get_physics2_dpulley_joint_options_ratio")
+	static function get_ratio(ptr:cpp.Star<cpp.Void>, out:cpp.RawPointer<cpp.Float64>):Bool;
+	@:native("flight_set_physics2_dpulley_joint_options_ratio")
+	static function set_ratio(ptr:cpp.Star<cpp.Void>, value:Float):Bool;
+}
+
 abstract Physics2DPulleyJointOptions(cpp.Star<cpp.Void>) {
+	public var ratio(get, set):Null<Float>;
+
+	inline function get_ratio():Null<Float> {
+		var out:cpp.Float64 = 0;
+		return Physics2DPulleyJointOptions_OptionFieldFfi.get_ratio(this, cpp.RawPointer.addressOf(out)) ? cast out : null;
+	}
+
+	inline function set_ratio(value:Null<Float>):Null<Float> {
+		if (value == null) {
+			Physics2DPulleyJointOptions_OptionFieldFfi.clear_ratio(this);
+			return null;
+		}
+		Physics2DPulleyJointOptions_OptionFieldFfi.set_ratio(this, cast value);
+		return value;
+	}
+
+	public inline function hasRatio():Bool return Physics2DPulleyJointOptions_OptionFieldFfi.has_ratio(this);
+	public inline function clearRatio():Bool return Physics2DPulleyJointOptions_OptionFieldFfi.clear_ratio(this);
+
+
 	public var constant(get, set):Float;
 
 	inline function get_constant():Float return Physics2DPulleyJointOptions_Ffi.get_constant(this);

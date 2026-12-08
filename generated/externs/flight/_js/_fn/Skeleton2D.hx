@@ -70,6 +70,8 @@ extern class Skeleton2D {
 	public static function registerSkeleton2dDrawOrderAnimationBinder(registry:flight._js.Skeleton2DAnimationTargetBinderRegistry):Void;
 	@:native("unregisterSkeleton2DDrawOrderAnimationBinder")
 	public static function unregisterSkeleton2dDrawOrderAnimationBinder(registry:flight._js.Skeleton2DAnimationTargetBinderRegistry):Void;
+	@:native("createSkin2D")
+	public static function createSkin2d(influenceCounts:Dynamic, influences:Dynamic):flight._js.Skin2D;
 	@:native("registerSkeleton2DTransformConstraintSolver")
 	public static function registerSkeleton2dTransformConstraintSolver(registry:flight._js.Skeleton2DConstraintRegistry):Void;
 	@:native("solveSkeleton2DTransformConstraint")

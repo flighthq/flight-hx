@@ -4,9 +4,6 @@ abstract SpritesheetFrameData(Dynamic) {
 	public var height(get, set):Float;
 	inline function get_height():Float return untyped this.height;
 	inline function set_height(value:Float):Float return untyped this.height = value;
-	public var name(get, set):String;
-	inline function get_name():String return untyped this.name;
-	inline function set_name(value:String):String return untyped this.name = value;
 	public var offsetX(get, set):Float;
 	inline function get_offsetX():Float return untyped this.offsetX;
 	inline function set_offsetX(value:Float):Float return untyped this.offsetX = value;

@@ -1,8 +1,13 @@
 package flight._hl;
 
-private extern class StarlingPexDocument_Ffi {
-	@:hlNative("flight", "flight_free_string")
-	static function freeString(value:hl.Bytes):Void;
+private extern class StarlingPexDocument_DirectEnumFieldFfi {
+	@:hlNative("flight", "flight_get_starling_pex_document_emitter_type")
+	static function get_emitterType(ptr:hl.Bytes):Int;
+	@:hlNative("flight", "flight_set_starling_pex_document_emitter_type")
+	static function set_emitterType(ptr:hl.Bytes, value:Int):Bool;
+}
+
+private extern class StarlingPexDocument_DirectStringFieldFfi {
 	@:hlNative("flight", "flight_get_starling_pex_document_texture_file_name")
 	static function get_textureFileName(ptr:hl.Bytes):hl.Bytes;
 	@:hlNative("flight", "flight_set_starling_pex_document_texture_file_name")
@@ -10,6 +15,36 @@ private extern class StarlingPexDocument_Ffi {
 }
 
 abstract StarlingPexDocument(hl.Bytes) {
+	public var textureFileName(get, set):String;
+
+	inline function get_textureFileName():String {
+		var raw = StarlingPexDocument_DirectStringFieldFfi.get_textureFileName(this);
+		if (raw == null) return null;
+		var value = @:privateAccess String.fromUTF8(raw);
+		flight._hl.NativeStringFfi.freeString(raw);
+		return value;
+	}
+
+	inline function set_textureFileName(value:String):String {
+		var encoded = haxe.io.Bytes.ofString(value);
+		var raw = new hl.Bytes(encoded.length + 1);
+		raw.blit(0, encoded.getData(), 0, encoded.length);
+		raw.setUI8(encoded.length, 0);
+		StarlingPexDocument_DirectStringFieldFfi.set_textureFileName(this, raw);
+		return value;
+	}
+
+
+	public var emitterType(get, set):flight.StarlingPexEmitterType;
+
+	inline function get_emitterType():flight.StarlingPexEmitterType return cast StarlingPexDocument_DirectEnumFieldFfi.get_emitterType(this);
+
+	inline function set_emitterType(value:flight.StarlingPexEmitterType):flight.StarlingPexEmitterType {
+		StarlingPexDocument_DirectEnumFieldFfi.set_emitterType(this, cast value);
+		return value;
+	}
+
+
 	public var angle(get, set):Single;
 
 	inline function get_angle():Single return this.getF32(0);
@@ -170,7 +205,4 @@ abstract StarlingPexDocument(hl.Bytes) {
 	inline function get_tangentialAcceleration():Single return this.getF32(192);
 
 	inline function set_tangentialAcceleration(value:Single):Single { this.setF32(192, value); return value; }
-	public var textureFileName(get, set):String;
-	inline function get_textureFileName():String { var raw = StarlingPexDocument_Ffi.get_textureFileName(this); if (raw == null) return null; var value:String = @:privateAccess String.fromUTF8(raw); StarlingPexDocument_Ffi.freeString(raw); return value; }
-	inline function set_textureFileName(value:String):String { var bytes = haxe.io.Bytes.ofString(value == null ? "" : value); var raw = new hl.Bytes(bytes.length + 1); raw.blit(0, bytes.getData(), 0, bytes.length); raw.setUI8(bytes.length, 0); StarlingPexDocument_Ffi.set_textureFileName(this, raw); return value; }
 }

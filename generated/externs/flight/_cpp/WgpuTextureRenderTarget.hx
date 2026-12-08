@@ -13,7 +13,24 @@ private extern class WgpuTextureRenderTarget_Ffi {
 	@:native("flight_set_wgpu_texture_render_target_width") static function set_width(ptr:cpp.Star<cpp.Void>, value:Int):Int;
 }
 
+private extern class WgpuTextureRenderTarget_DirectEnumFieldFfi {
+	@:native("flight_get_wgpu_texture_render_target_color_space")
+	static function get_colorSpace(ptr:cpp.Star<cpp.Void>):Int;
+	@:native("flight_set_wgpu_texture_render_target_color_space")
+	static function set_colorSpace(ptr:cpp.Star<cpp.Void>, value:Int):Bool;
+}
+
 abstract WgpuTextureRenderTarget(cpp.Star<cpp.Void>) {
+	public var colorSpace(get, set):flight.RenderTargetColorSpace;
+
+	inline function get_colorSpace():flight.RenderTargetColorSpace return cast WgpuTextureRenderTarget_DirectEnumFieldFfi.get_colorSpace(this);
+
+	inline function set_colorSpace(value:flight.RenderTargetColorSpace):flight.RenderTargetColorSpace {
+		WgpuTextureRenderTarget_DirectEnumFieldFfi.set_colorSpace(this, cast value);
+		return value;
+	}
+
+
 	public var colorAttachments(get, set):Int;
 
 	inline function get_colorAttachments():Int return WgpuTextureRenderTarget_Ffi.get_colorAttachments(this);

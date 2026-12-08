@@ -1,9 +1,6 @@
 package flight._cpp;
 
 private extern class AppWindow_Ffi {
-	@:native("flight_free_string") static function freeString(value:cpp.RawPointer<cpp.Char>):Void;
-	@:native("flight_get_app_window_title") static function get_title(ptr:cpp.Star<cpp.Void>):cpp.RawPointer<cpp.Char>;
-	@:native("flight_set_app_window_title") static function set_title(ptr:cpp.Star<cpp.Void>, value:cpp.ConstCharStar):Bool;
 	@:native("flight_get_app_window_x") static function get_x(ptr:cpp.Star<cpp.Void>):Single;
 	@:native("flight_set_app_window_x") static function set_x(ptr:cpp.Star<cpp.Void>, value:Single):Single;
 	@:native("flight_get_app_window_y") static function get_y(ptr:cpp.Star<cpp.Void>):Single;
@@ -32,8 +29,6 @@ private extern class AppWindow_Ffi {
 	@:native("flight_set_app_window_skip_taskbar") static function set_skipTaskbar(ptr:cpp.Star<cpp.Void>, value:Bool):Bool;
 	@:native("flight_get_app_window_opacity") static function get_opacity(ptr:cpp.Star<cpp.Void>):Single;
 	@:native("flight_set_app_window_opacity") static function set_opacity(ptr:cpp.Star<cpp.Void>, value:Single):Single;
-	@:native("flight_get_app_window_icon") static function get_icon(ptr:cpp.Star<cpp.Void>):cpp.RawPointer<cpp.Char>;
-	@:native("flight_set_app_window_icon") static function set_icon(ptr:cpp.Star<cpp.Void>, value:cpp.ConstCharStar):Bool;
 	@:native("flight_get_app_window_min_width") static function get_minWidth(ptr:cpp.Star<cpp.Void>):Single;
 	@:native("flight_set_app_window_min_width") static function set_minWidth(ptr:cpp.Star<cpp.Void>, value:Single):Single;
 	@:native("flight_get_app_window_min_height") static function get_minHeight(ptr:cpp.Star<cpp.Void>):Single;
@@ -44,10 +39,49 @@ private extern class AppWindow_Ffi {
 	@:native("flight_set_app_window_max_height") static function set_maxHeight(ptr:cpp.Star<cpp.Void>, value:Single):Single;
 }
 
+private extern class AppWindow_DirectStringFieldFfi {
+	@:native("flight_get_app_window_icon")
+	static function get_icon(ptr:cpp.Star<cpp.Void>):cpp.RawPointer<cpp.Char>;
+	@:native("flight_set_app_window_icon")
+	static function set_icon(ptr:cpp.Star<cpp.Void>, value:cpp.ConstCharStar):Bool;
+	@:native("flight_get_app_window_title")
+	static function get_title(ptr:cpp.Star<cpp.Void>):cpp.RawPointer<cpp.Char>;
+	@:native("flight_set_app_window_title")
+	static function set_title(ptr:cpp.Star<cpp.Void>, value:cpp.ConstCharStar):Bool;
+}
+
 abstract AppWindow(cpp.Star<cpp.Void>) {
+	public var icon(get, set):String;
+
+	inline function get_icon():String {
+		var raw = AppWindow_DirectStringFieldFfi.get_icon(this);
+		if (raw == null) return null;
+		var value:String = (cast raw : cpp.ConstCharStar);
+		flight._cpp.NativeStringFfi.freeString(raw);
+		return value;
+	}
+
+	inline function set_icon(value:String):String {
+		AppWindow_DirectStringFieldFfi.set_icon(this, cast value);
+		return value;
+	}
+
 	public var title(get, set):String;
-	inline function get_title():String { var raw = AppWindow_Ffi.get_title(this); if (raw == null) return null; var value:String = (cast raw : cpp.ConstCharStar); AppWindow_Ffi.freeString(raw); return value; }
-	inline function set_title(value:String):String { var raw:cpp.ConstCharStar = cast (value == null ? "" : value); AppWindow_Ffi.set_title(this, raw); return value; }
+
+	inline function get_title():String {
+		var raw = AppWindow_DirectStringFieldFfi.get_title(this);
+		if (raw == null) return null;
+		var value:String = (cast raw : cpp.ConstCharStar);
+		flight._cpp.NativeStringFfi.freeString(raw);
+		return value;
+	}
+
+	inline function set_title(value:String):String {
+		AppWindow_DirectStringFieldFfi.set_title(this, cast value);
+		return value;
+	}
+
+
 	public var x(get, set):Single;
 
 	inline function get_x():Single return AppWindow_Ffi.get_x(this);
@@ -118,9 +152,6 @@ abstract AppWindow(cpp.Star<cpp.Void>) {
 	inline function get_opacity():Single return AppWindow_Ffi.get_opacity(this);
 
 	inline function set_opacity(value:Single):Single { AppWindow_Ffi.set_opacity(this, value); return value; }
-	public var icon(get, set):String;
-	inline function get_icon():String { var raw = AppWindow_Ffi.get_icon(this); if (raw == null) return null; var value:String = (cast raw : cpp.ConstCharStar); AppWindow_Ffi.freeString(raw); return value; }
-	inline function set_icon(value:String):String { var raw:cpp.ConstCharStar = cast (value == null ? "" : value); AppWindow_Ffi.set_icon(this, raw); return value; }
 	public var minWidth(get, set):Single;
 
 	inline function get_minWidth():Single return AppWindow_Ffi.get_minWidth(this);

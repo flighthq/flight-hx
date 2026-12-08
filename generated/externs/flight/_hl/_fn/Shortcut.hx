@@ -29,6 +29,8 @@ extern class Shortcut {
 	public static function resolveCommandOrControlModifier(platform:Int):Int;
 	@:hlNative("flight", "flight_create_global_shortcut")
 	public static function createGlobalShortcut(accelerator:hl.Bytes):flight._hl.CreateGlobalShortcutOutcome;
+	@:hlNative("flight", "flight_create_shortcut_state")
+	public static function createShortcutState():flight._hl.ShortcutState;
 	@:hlNative("flight", "flight_free_parsed_accelerator")
 	public static function freeParsedAccelerator(ptr:flight._hl.ParsedAccelerator):Void;
 	@:hlNative("flight", "flight_free_accelerator")
@@ -37,4 +39,6 @@ extern class Shortcut {
 	public static function freeAcceleratorParseError(ptr:flight._hl.AcceleratorParseError):Void;
 	@:hlNative("flight", "flight_free_create_global_shortcut_outcome")
 	public static function freeCreateGlobalShortcutOutcome(ptr:flight._hl.CreateGlobalShortcutOutcome):Void;
+	@:hlNative("flight", "flight_free_shortcut_state")
+	public static function freeShortcutState(ptr:flight._hl.ShortcutState):Void;
 }

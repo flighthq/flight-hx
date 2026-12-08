@@ -17,11 +17,11 @@ extern class StatusBar {
 	@:native("getStatusBarInfo")
 	public static function getStatusBarInfo(out:flight._js.StatusBarInfo, hostStatusBarInfo:flight._js.HostStatusBarInfoCapability):Void;
 	@:native("hasStatusBarStyleEntry")
-	public static function hasStatusBarStyleEntry(stacks:flight._js.StatusBarStyleStacks, hostStatusBarInfo:flight._js.HostStatusBarInfoCapability, handle:flight._js.StatusBarStyleEntryHandle):Bool;
+	public static function hasStatusBarStyleEntry(stacks:flight._js.StatusBarStyleStacks, hostStatusBarInfo:flight._js.HostStatusBarInfoCapability, handle:Int):Bool;
 	@:native("popStatusBarStyleEntry")
-	public static function popStatusBarStyleEntry(stacks:flight._js.StatusBarStyleStacks, hostStatusBarInfo:flight._js.HostStatusBarInfoCapability, handle:flight._js.StatusBarStyleEntryHandle):Void;
+	public static function popStatusBarStyleEntry(stacks:flight._js.StatusBarStyleStacks, hostStatusBarInfo:flight._js.HostStatusBarInfoCapability, handle:Int):Void;
 	@:native("pushStatusBarStyleEntry")
-	public static function pushStatusBarStyleEntry(stacks:flight._js.StatusBarStyleStacks, hostStatusBarColor:flight._js.HostStatusBarColorCapability, hostStatusBarInfo:flight._js.HostStatusBarInfoCapability, hostStatusBarOverlays:flight._js.HostStatusBarOverlaysCapability, hostStatusBarStyle:flight._js.HostStatusBarStyleCapability, hostStatusBarVisibility:flight._js.HostStatusBarVisibilityCapability, entry:flight._js.StatusBarStyleEntry):flight._js.StatusBarStyleEntryHandle;
+	public static function pushStatusBarStyleEntry(stacks:flight._js.StatusBarStyleStacks, hostStatusBarColor:flight._js.HostStatusBarColorCapability, hostStatusBarInfo:flight._js.HostStatusBarInfoCapability, hostStatusBarOverlays:flight._js.HostStatusBarOverlaysCapability, hostStatusBarStyle:flight._js.HostStatusBarStyleCapability, hostStatusBarVisibility:flight._js.HostStatusBarVisibilityCapability, entry:flight._js.StatusBarStyleEntry):Int;
 	@:native("setStatusBarColor")
 	public static function setStatusBarColor(hostStatusBarColor:flight._js.HostStatusBarColorCapability, color:Int, animated:Null<Bool>):Void;
 	@:native("setStatusBarOverlaysContent")
@@ -33,5 +33,7 @@ extern class StatusBar {
 	/** Native allocation release is unnecessary on JavaScript. */
 	public static inline function freeStatusBar(ptr:flight._js.StatusBar):Void {}
 	/** Native allocation release is unnecessary on JavaScript. */
-	public static inline function freeStatusBarStyleEntryHandle(ptr:flight._js.StatusBarStyleEntryHandle):Void {}
+	public static inline function freeStatusBarStyleEntry(ptr:flight._js.StatusBarStyleEntry):Void {}
+	/** Native allocation release is unnecessary on JavaScript. */
+	public static inline function freeStatusBarStyleStacks(ptr:flight._js.StatusBarStyleStacks):Void {}
 }

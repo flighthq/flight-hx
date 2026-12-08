@@ -361,6 +361,21 @@ extern inline function getStorageNumberOr(hostPreferences:HostPreferencesCapabil
 }
 #end
 #if (js && flight_esm)
+extern inline function migrateStorage(hostPreferences:HostPreferencesCapability, namespace:Null<StorageNamespace>, migrations:Dynamic, signals:Null<StorageSignals>):StorageMigrationOutcome {
+	return flight._js._fn.Preferences.migrateStorage(hostPreferences, namespace, migrations, signals);
+}
+#else
+extern inline function migrateStorage(hostPreferences:HostPreferencesCapability, namespace:StorageNamespace, migrations:Dynamic, migrationsLen:Int, signals:StorageSignals):StorageMigrationOutcome {
+#if hl
+	return flight._hl._fn.Preferences.migrateStorage(hostPreferences, namespace, migrations, migrationsLen, signals);
+#elseif cpp
+	return flight._cpp._fn.Preferences.migrateStorage(hostPreferences, namespace, migrations, migrationsLen, signals);
+#else
+	#error "flight.Preferences: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
 extern inline function removeNamespacedStorageItem(hostPreferences:HostPreferencesCapability, namespace:StorageNamespace, key:String, signals:Null<StorageSignals>):StorageRemoveItemResult {
 	return flight._js._fn.Preferences.removeNamespacedStorageItem(hostPreferences, namespace, key, signals);
 }
@@ -690,6 +705,21 @@ extern inline function freeStorageNumberOrResult(ptr:StorageNumberOrResult):Void
 	flight._hl._fn.Preferences.freeStorageNumberOrResult(ptr);
 #elseif cpp
 	flight._cpp._fn.Preferences.freeStorageNumberOrResult(ptr);
+#else
+	#error "flight.Preferences: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
+extern inline function freeStorageMigrationOutcome(ptr:StorageMigrationOutcome):Void {
+	flight._js._fn.Preferences.freeStorageMigrationOutcome(ptr);
+}
+#else
+extern inline function freeStorageMigrationOutcome(ptr:StorageMigrationOutcome):Void {
+#if hl
+	flight._hl._fn.Preferences.freeStorageMigrationOutcome(ptr);
+#elseif cpp
+	flight._cpp._fn.Preferences.freeStorageMigrationOutcome(ptr);
 #else
 	#error "flight.Preferences: no backend for this target."
 #end

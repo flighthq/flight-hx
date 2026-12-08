@@ -55,6 +55,8 @@ extern class Media {
 	public static function resumeAllAudioMixerChannels(mixer:cpp.Star<cpp.Void>):Void;
 	@:native("flight_route_audio_channel_to_mixer_bus")
 	public static function routeAudioChannelToMixerBus(hostAudioMixer:flight._cpp.HostAudioMixerCapability, mixer:cpp.Star<cpp.Void>, channel:cpp.Star<cpp.Void>, bus:cpp.Star<cpp.Void>):Void;
+	@:native("flight_route_audio_stream_to_mixer_bus")
+	public static function routeAudioStreamToMixerBus(hostAudioMixer:flight._cpp.HostAudioMixerCapability, mixer:cpp.Star<cpp.Void>, stream:cpp.Star<cpp.Void>, bus:cpp.Star<cpp.Void>):Void;
 	@:native("flight_set_audio_bus_gain")
 	public static function setAudioBusGain(hostAudioMixer:flight._cpp.HostAudioMixerCapability, guardState:flight._cpp.AudioMixerGuardStateRef, bus:cpp.Star<cpp.Void>, value:Single):Single;
 	@:native("flight_set_audio_bus_muted")
@@ -69,6 +71,34 @@ extern class Media {
 	public static function stopAllAudioMixerChannels(mixer:cpp.Star<cpp.Void>):Void;
 	@:native("flight_unroute_audio_channel_from_mixer_bus")
 	public static function unrouteAudioChannelFromMixerBus(hostAudioMixer:flight._cpp.HostAudioMixerCapability, mixer:cpp.Star<cpp.Void>, channel:cpp.Star<cpp.Void>):Void;
+	@:native("flight_unroute_audio_stream_from_mixer_bus")
+	public static function unrouteAudioStreamFromMixerBus(hostAudioMixer:flight._cpp.HostAudioMixerCapability, mixer:cpp.Star<cpp.Void>, stream:cpp.Star<cpp.Void>):Void;
+	@:native("flight_create_audio_stream")
+	public static function createAudioStream(channels:Int, sampleRate:Single):cpp.Star<cpp.Void>;
+	@:native("flight_destroy_audio_stream")
+	public static function destroyAudioStream(stream:cpp.Star<cpp.Void>):Void;
+	@:native("flight_get_audio_stream_pending_length")
+	public static function getAudioStreamPendingLength(stream:cpp.Star<cpp.Void>):Int;
+	@:native("flight_get_audio_stream_position")
+	public static function getAudioStreamPosition(stream:cpp.Star<cpp.Void>):Int;
+	@:native("flight_get_audio_stream_source_handle")
+	public static function getAudioStreamSourceHandle(stream:cpp.Star<cpp.Void>):flight._cpp.AudioSourceHandle;
+	@:native("flight_is_audio_stream_playing")
+	public static function isAudioStreamPlaying(stream:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_pause_audio_stream")
+	public static function pauseAudioStream(stream:cpp.Star<cpp.Void>):Void;
+	@:native("flight_play_audio_stream")
+	public static function playAudioStream(hostAudioDevice:flight._cpp.HostAudioDeviceCapability, hostAudioStream:flight._cpp.HostAudioStreamCapability, device:flight._cpp.AudioDeviceHandle, stream:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_queue_audio_stream_samples")
+	public static function queueAudioStreamSamples(stream:cpp.Star<cpp.Void>, samples:cpp.Star<cpp.Void>, samplesLen:Int):Bool;
+	@:native("flight_resume_audio_stream")
+	public static function resumeAudioStream(stream:cpp.Star<cpp.Void>):Void;
+	@:native("flight_set_audio_stream_gain")
+	public static function setAudioStreamGain(stream:cpp.Star<cpp.Void>, value:Single):Single;
+	@:native("flight_set_audio_stream_muted")
+	public static function setAudioStreamMuted(stream:cpp.Star<cpp.Void>, value:Bool):Bool;
+	@:native("flight_set_audio_stream_pan")
+	public static function setAudioStreamPan(stream:cpp.Star<cpp.Void>, value:Single):Single;
 	@:native("flight_disable_audio_mixer_guards")
 	public static function disableAudioMixerGuards(guardState:flight._cpp.AudioMixerGuardStateRef):Void;
 	@:native("flight_enable_audio_channel_signals")
@@ -117,6 +147,8 @@ extern class Media {
 	public static function freeAudioBusRef(ptr:flight._cpp.AudioBus):Void;
 	@:native("flight_free_audio_mixer_ref")
 	public static function freeAudioMixerRef(ptr:flight._cpp.AudioMixer):Void;
+	@:native("flight_free_audio_stream_ref")
+	public static function freeAudioStreamRef(ptr:flight._cpp.AudioStream):Void;
 	@:native("flight_free_media_channel_signals_ref")
 	public static function freeMediaChannelSignalsRef(ptr:flight._cpp.MediaChannelSignals):Void;
 	@:native("flight_free_video_channel_ref")

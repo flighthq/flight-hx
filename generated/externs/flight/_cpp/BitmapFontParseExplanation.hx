@@ -11,7 +11,37 @@ private extern class BitmapFontParseExplanation_Ffi {
 	@:native("flight_set_bitmap_font_parse_explanation_success") static function set_success(ptr:cpp.Star<cpp.Void>, value:Bool):Bool;
 }
 
+private extern class BitmapFontParseExplanation_DirectEnumFieldFfi {
+	@:native("flight_get_bitmap_font_parse_explanation_detected_format")
+	static function get_detectedFormat(ptr:cpp.Star<cpp.Void>):Int;
+	@:native("flight_set_bitmap_font_parse_explanation_detected_format")
+	static function set_detectedFormat(ptr:cpp.Star<cpp.Void>, value:Int):Bool;
+	@:native("flight_get_bitmap_font_parse_explanation_reason")
+	static function get_reason(ptr:cpp.Star<cpp.Void>):Int;
+	@:native("flight_set_bitmap_font_parse_explanation_reason")
+	static function set_reason(ptr:cpp.Star<cpp.Void>, value:Int):Bool;
+}
+
 abstract BitmapFontParseExplanation(cpp.Star<cpp.Void>) {
+	public var detectedFormat(get, set):flight.BitmapFontParseExplanationFormat;
+
+	inline function get_detectedFormat():flight.BitmapFontParseExplanationFormat return cast BitmapFontParseExplanation_DirectEnumFieldFfi.get_detectedFormat(this);
+
+	inline function set_detectedFormat(value:flight.BitmapFontParseExplanationFormat):flight.BitmapFontParseExplanationFormat {
+		BitmapFontParseExplanation_DirectEnumFieldFfi.set_detectedFormat(this, cast value);
+		return value;
+	}
+
+	public var reason(get, set):flight.BitmapFontParseExplanationReason;
+
+	inline function get_reason():flight.BitmapFontParseExplanationReason return cast BitmapFontParseExplanation_DirectEnumFieldFfi.get_reason(this);
+
+	inline function set_reason(value:flight.BitmapFontParseExplanationReason):flight.BitmapFontParseExplanationReason {
+		BitmapFontParseExplanation_DirectEnumFieldFfi.set_reason(this, cast value);
+		return value;
+	}
+
+
 	public var charCount(get, set):Int;
 
 	inline function get_charCount():Int return BitmapFontParseExplanation_Ffi.get_charCount(this);

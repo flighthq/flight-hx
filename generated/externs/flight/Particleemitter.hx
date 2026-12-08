@@ -612,11 +612,11 @@ extern inline function stepParticleEmitter2d(emitter:Dynamic, state:ParticleEmit
 	flight._js._fn.Particleemitter.stepParticleEmitter2d(emitter, state, config, deltaTime, forces, colliders, callbacks);
 }
 #else
-extern inline function stepParticleEmitter2d(emitter:flight.FlightNode, state:ParticleEmitterState, config:ParticleEmitterConfig, deltaTime:Float, forces:Dynamic, forcesLen:Int, colliders:Dynamic, collidersLen:Int, callbacks:ParticleEmitterCallbacks):Void {
+extern inline function stepParticleEmitter2d(emitter:flight.FlightNode, state:ParticleEmitterState, config:ParticleEmitterConfig, deltaTime:Float, forces:Dynamic, colliders:Dynamic, callbacks:ParticleEmitterCallbacks):Void {
 #if hl
-	flight._hl._fn.Particleemitter.stepParticleEmitter2d(emitter, state, config, deltaTime, forces, forcesLen, colliders, collidersLen, callbacks);
+	flight._hl._fn.Particleemitter.stepParticleEmitter2d(emitter, state, config, deltaTime, forces, colliders, callbacks);
 #elseif cpp
-	flight._cpp._fn.Particleemitter.stepParticleEmitter2d(emitter, state, config, deltaTime, forces, forcesLen, colliders, collidersLen, callbacks);
+	flight._cpp._fn.Particleemitter.stepParticleEmitter2d(emitter, state, config, deltaTime, forces, colliders, callbacks);
 #else
 	#error "flight.Particleemitter: no backend for this target."
 #end
@@ -627,11 +627,11 @@ extern inline function stepParticleEmitter3d(emitter:Dynamic, state:ParticleEmit
 	flight._js._fn.Particleemitter.stepParticleEmitter3d(emitter, state, config, deltaTime, forces, colliders, callbacks);
 }
 #else
-extern inline function stepParticleEmitter3d(emitter:flight.FlightNode, state:ParticleEmitterState, config:ParticleEmitterConfig, deltaTime:Float, forces:Dynamic, forcesLen:Int, colliders:Dynamic, collidersLen:Int, callbacks:ParticleEmitterCallbacks):Void {
+extern inline function stepParticleEmitter3d(emitter:flight.FlightNode, state:ParticleEmitterState, config:ParticleEmitterConfig, deltaTime:Float, forces:Dynamic, colliders:Dynamic, callbacks:ParticleEmitterCallbacks):Void {
 #if hl
-	flight._hl._fn.Particleemitter.stepParticleEmitter3d(emitter, state, config, deltaTime, forces, forcesLen, colliders, collidersLen, callbacks);
+	flight._hl._fn.Particleemitter.stepParticleEmitter3d(emitter, state, config, deltaTime, forces, colliders, callbacks);
 #elseif cpp
-	flight._cpp._fn.Particleemitter.stepParticleEmitter3d(emitter, state, config, deltaTime, forces, forcesLen, colliders, collidersLen, callbacks);
+	flight._cpp._fn.Particleemitter.stepParticleEmitter3d(emitter, state, config, deltaTime, forces, colliders, callbacks);
 #else
 	#error "flight.Particleemitter: no backend for this target."
 #end

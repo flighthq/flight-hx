@@ -1,8 +1,6 @@
 package flight._hl;
 
-private extern class Woff2TableEntry_Ffi {
-	@:hlNative("flight", "flight_free_string")
-	static function freeString(value:hl.Bytes):Void;
+private extern class Woff2TableEntry_DirectStringFieldFfi {
 	@:hlNative("flight", "flight_get_woff2_table_entry_tag")
 	static function get_tag(ptr:hl.Bytes):hl.Bytes;
 	@:hlNative("flight", "flight_set_woff2_table_entry_tag")
@@ -10,14 +8,31 @@ private extern class Woff2TableEntry_Ffi {
 }
 
 abstract Woff2TableEntry(hl.Bytes) {
+	public var tag(get, set):String;
+
+	inline function get_tag():String {
+		var raw = Woff2TableEntry_DirectStringFieldFfi.get_tag(this);
+		if (raw == null) return null;
+		var value = @:privateAccess String.fromUTF8(raw);
+		flight._hl.NativeStringFfi.freeString(raw);
+		return value;
+	}
+
+	inline function set_tag(value:String):String {
+		var encoded = haxe.io.Bytes.ofString(value);
+		var raw = new hl.Bytes(encoded.length + 1);
+		raw.blit(0, encoded.getData(), 0, encoded.length);
+		raw.setUI8(encoded.length, 0);
+		Woff2TableEntry_DirectStringFieldFfi.set_tag(this, raw);
+		return value;
+	}
+
+
 	public var originalLength(get, set):Int;
 
 	inline function get_originalLength():Int return this.getI32(24);
 
 	inline function set_originalLength(value:Int):Int { this.setI32(24, value); return value; }
-	public var tag(get, set):String;
-	inline function get_tag():String { var raw = Woff2TableEntry_Ffi.get_tag(this); if (raw == null) return null; var value:String = @:privateAccess String.fromUTF8(raw); Woff2TableEntry_Ffi.freeString(raw); return value; }
-	inline function set_tag(value:String):String { var bytes = haxe.io.Bytes.ofString(value == null ? "" : value); var raw = new hl.Bytes(bytes.length + 1); raw.blit(0, bytes.getData(), 0, bytes.length); raw.setUI8(bytes.length, 0); Woff2TableEntry_Ffi.set_tag(this, raw); return value; }
 	public var transformLength(get, set):Int;
 
 	inline function get_transformLength():Int return this.getI32(32);

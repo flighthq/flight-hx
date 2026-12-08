@@ -19,7 +19,24 @@ private extern class SpritesheetAnimation_Ffi {
 	static function set_originY(ptr:hl.Bytes, value:Single):Single;
 }
 
+private extern class SpritesheetAnimation_DirectEnumFieldFfi {
+	@:hlNative("flight", "flight_get_spritesheet_animation_direction")
+	static function get_direction(ptr:hl.Bytes):Int;
+	@:hlNative("flight", "flight_set_spritesheet_animation_direction")
+	static function set_direction(ptr:hl.Bytes, value:Int):Bool;
+}
+
 abstract SpritesheetAnimation(hl.Bytes) {
+	public var direction(get, set):flight.SpritesheetAnimationDirection;
+
+	inline function get_direction():flight.SpritesheetAnimationDirection return cast SpritesheetAnimation_DirectEnumFieldFfi.get_direction(this);
+
+	inline function set_direction(value:flight.SpritesheetAnimationDirection):flight.SpritesheetAnimationDirection {
+		SpritesheetAnimation_DirectEnumFieldFfi.set_direction(this, cast value);
+		return value;
+	}
+
+
 	public var frameDuration(get, set):Float;
 
 	inline function get_frameDuration():Float return SpritesheetAnimation_Ffi.get_frameDuration(this);

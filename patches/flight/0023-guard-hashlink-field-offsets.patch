@@ -1,8 +1,8 @@
 diff --git a/crates/flight-ffi/build.rs b/crates/flight-ffi/build.rs
-index b03c2527..a7bd8ce2 100644
+index 3596de43..1fe5ff02 100644
 --- a/crates/flight-ffi/build.rs
 +++ b/crates/flight-ffi/build.rs
-@@ -2908,8 +2908,11 @@ fn main() {
+@@ -6983,8 +6983,11 @@ pub fn generate(config: GenerateConfig) {
          }
          let structs = collect_pub_structs(&src_dir);
          for s in &structs {

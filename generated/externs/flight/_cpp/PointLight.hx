@@ -33,7 +33,24 @@ private extern class PointLight_Ffi {
 	@:native("flight_set_point_light_shadow_strength") static function set_shadowStrength(ptr:cpp.Star<cpp.Void>, value:Float):Float;
 }
 
+private extern class PointLight_DirectEnumFieldFfi {
+	@:native("flight_get_point_light_intensity_unit")
+	static function get_intensityUnit(ptr:cpp.Star<cpp.Void>):Int;
+	@:native("flight_set_point_light_intensity_unit")
+	static function set_intensityUnit(ptr:cpp.Star<cpp.Void>, value:Int):Bool;
+}
+
 abstract PointLight(cpp.Star<cpp.Void>) {
+	public var intensityUnit(get, set):flight.LightUnit;
+
+	inline function get_intensityUnit():flight.LightUnit return cast PointLight_DirectEnumFieldFfi.get_intensityUnit(this);
+
+	inline function set_intensityUnit(value:flight.LightUnit):flight.LightUnit {
+		PointLight_DirectEnumFieldFfi.set_intensityUnit(this, cast value);
+		return value;
+	}
+
+
 	public var castsShadow(get, set):Bool;
 
 	inline function get_castsShadow():Bool return PointLight_Ffi.get_castsShadow(this);

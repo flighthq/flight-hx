@@ -13,7 +13,24 @@ private extern class BitmapFontGlyphExplanation_Ffi {
 	@:native("flight_set_bitmap_font_glyph_explanation_renderable") static function set_renderable(ptr:cpp.Star<cpp.Void>, value:Bool):Bool;
 }
 
+private extern class BitmapFontGlyphExplanation_DirectEnumFieldFfi {
+	@:native("flight_get_bitmap_font_glyph_explanation_reason")
+	static function get_reason(ptr:cpp.Star<cpp.Void>):Int;
+	@:native("flight_set_bitmap_font_glyph_explanation_reason")
+	static function set_reason(ptr:cpp.Star<cpp.Void>, value:Int):Bool;
+}
+
 abstract BitmapFontGlyphExplanation(cpp.Star<cpp.Void>) {
+	public var reason(get, set):flight.BitmapFontGlyphExplanationReason;
+
+	inline function get_reason():flight.BitmapFontGlyphExplanationReason return cast BitmapFontGlyphExplanation_DirectEnumFieldFfi.get_reason(this);
+
+	inline function set_reason(value:flight.BitmapFontGlyphExplanationReason):flight.BitmapFontGlyphExplanationReason {
+		BitmapFontGlyphExplanation_DirectEnumFieldFfi.set_reason(this, cast value);
+		return value;
+	}
+
+
 	public var glyphHeight(get, set):Int;
 
 	inline function get_glyphHeight():Int return BitmapFontGlyphExplanation_Ffi.get_glyphHeight(this);

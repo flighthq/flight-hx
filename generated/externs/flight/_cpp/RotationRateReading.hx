@@ -13,7 +13,24 @@ private extern class RotationRateReading_Ffi {
 	@:native("flight_set_rotation_rate_reading_timestamp") static function set_timestamp(ptr:cpp.Star<cpp.Void>, value:Float):Float;
 }
 
+private extern class RotationRateReading_DirectEnumFieldFfi {
+	@:native("flight_get_rotation_rate_reading_accuracy")
+	static function get_accuracy(ptr:cpp.Star<cpp.Void>):Int;
+	@:native("flight_set_rotation_rate_reading_accuracy")
+	static function set_accuracy(ptr:cpp.Star<cpp.Void>, value:Int):Bool;
+}
+
 abstract RotationRateReading(cpp.Star<cpp.Void>) {
+	public var accuracy(get, set):flight.SensorAccuracy;
+
+	inline function get_accuracy():flight.SensorAccuracy return cast RotationRateReading_DirectEnumFieldFfi.get_accuracy(this);
+
+	inline function set_accuracy(value:flight.SensorAccuracy):flight.SensorAccuracy {
+		RotationRateReading_DirectEnumFieldFfi.set_accuracy(this, cast value);
+		return value;
+	}
+
+
 	public var alpha(get, set):Float;
 
 	inline function get_alpha():Float return RotationRateReading_Ffi.get_alpha(this);

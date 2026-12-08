@@ -235,6 +235,22 @@ extern class Collision {
 	public static function writeCollisionHeightfieldBounds3d(heightfield:flight._cpp.CollisionHeightfield3D, out:flight._cpp.CollisionAabb3D):Void;
 	@:native("flight_write_collision_triangle_mesh_bounds3d")
 	public static function writeCollisionTriangleMeshBounds3d(mesh:flight._cpp.CollisionTriangleMesh3D, out:flight._cpp.CollisionAabb3D):Void;
+	@:native("flight_create_collision_convex3d")
+	public static function createCollisionConvex3d():flight._cpp.CollisionConvex3D;
+	@:native("flight_create_collision_shape3d_from_aabb")
+	public static function createCollisionShape3dFromAabb(shape:flight._cpp.CollisionAabb3D):flight._cpp.CollisionShape3D;
+	@:native("flight_create_collision_shape3d_from_box")
+	public static function createCollisionShape3dFromBox(shape:flight._cpp.CollisionBox3D):flight._cpp.CollisionShape3D;
+	@:native("flight_create_collision_shape3d_from_capsule")
+	public static function createCollisionShape3dFromCapsule(shape:flight._cpp.CollisionCapsule3D):flight._cpp.CollisionShape3D;
+	@:native("flight_create_collision_shape3d_from_cone")
+	public static function createCollisionShape3dFromCone(shape:flight._cpp.CollisionCone3D):flight._cpp.CollisionShape3D;
+	@:native("flight_create_collision_shape3d_from_convex")
+	public static function createCollisionShape3dFromConvex(shape:flight._cpp.CollisionConvex3D):flight._cpp.CollisionShape3D;
+	@:native("flight_create_collision_shape3d_from_cylinder")
+	public static function createCollisionShape3dFromCylinder(shape:flight._cpp.CollisionCylinder3D):flight._cpp.CollisionShape3D;
+	@:native("flight_create_collision_shape3d_from_sphere")
+	public static function createCollisionShape3dFromSphere(shape:flight._cpp.CollisionSphere3D):flight._cpp.CollisionShape3D;
 	@:native("flight_max_collision_contact_points_3d")
 	public static function maxCollisionContactPoints3d():Int;
 	@:native("flight_free_collision_contact_manifold2_d")
@@ -261,4 +277,8 @@ extern class Collision {
 	public static function freeCollisionTriangleMesh3D(ptr:flight._cpp.CollisionTriangleMesh3D):Void;
 	@:native("flight_free_collision_collider_shape3_d")
 	public static function freeCollisionColliderShape3D(ptr:flight._cpp.CollisionColliderShape3D):Void;
+	@:native("flight_free_collision_convex3_d")
+	public static function freeCollisionConvex3D(ptr:flight._cpp.CollisionConvex3D):Void;
+	@:native("flight_free_collision_shape3_d")
+	public static function freeCollisionShape3D(ptr:flight._cpp.CollisionShape3D):Void;
 }

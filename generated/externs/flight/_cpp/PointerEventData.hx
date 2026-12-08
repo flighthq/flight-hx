@@ -33,7 +33,24 @@ private extern class PointerEventData_Ffi {
 	@:native("flight_set_pointer_event_data_y") static function set_y(ptr:cpp.Star<cpp.Void>, value:Float):Float;
 }
 
+private extern class PointerEventData_DirectEnumFieldFfi {
+	@:native("flight_get_pointer_event_data_pointer_type")
+	static function get_pointerType(ptr:cpp.Star<cpp.Void>):Int;
+	@:native("flight_set_pointer_event_data_pointer_type")
+	static function set_pointerType(ptr:cpp.Star<cpp.Void>, value:Int):Bool;
+}
+
 abstract PointerEventData(cpp.Star<cpp.Void>) {
+	public var pointerType(get, set):flight.PointerType;
+
+	inline function get_pointerType():flight.PointerType return cast PointerEventData_DirectEnumFieldFfi.get_pointerType(this);
+
+	inline function set_pointerType(value:flight.PointerType):flight.PointerType {
+		PointerEventData_DirectEnumFieldFfi.set_pointerType(this, cast value);
+		return value;
+	}
+
+
 	public var altKey(get, set):Bool;
 
 	inline function get_altKey():Bool return PointerEventData_Ffi.get_altKey(this);

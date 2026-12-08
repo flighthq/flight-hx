@@ -1,3 +1,3 @@
 package flight._hl;
 
-abstract WgpuEffectRunner(hl.Bytes) {}
+abstract WgpuEffectRunner(hl.Abstract<"FlightWgpuEffectRunner">) {}

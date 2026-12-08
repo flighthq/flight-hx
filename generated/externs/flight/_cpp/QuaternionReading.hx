@@ -15,7 +15,24 @@ private extern class QuaternionReading_Ffi {
 	@:native("flight_set_quaternion_reading_z") static function set_z(ptr:cpp.Star<cpp.Void>, value:Single):Single;
 }
 
+private extern class QuaternionReading_DirectEnumFieldFfi {
+	@:native("flight_get_quaternion_reading_accuracy")
+	static function get_accuracy(ptr:cpp.Star<cpp.Void>):Int;
+	@:native("flight_set_quaternion_reading_accuracy")
+	static function set_accuracy(ptr:cpp.Star<cpp.Void>, value:Int):Bool;
+}
+
 abstract QuaternionReading(cpp.Star<cpp.Void>) {
+	public var accuracy(get, set):flight.SensorAccuracy;
+
+	inline function get_accuracy():flight.SensorAccuracy return cast QuaternionReading_DirectEnumFieldFfi.get_accuracy(this);
+
+	inline function set_accuracy(value:flight.SensorAccuracy):flight.SensorAccuracy {
+		QuaternionReading_DirectEnumFieldFfi.set_accuracy(this, cast value);
+		return value;
+	}
+
+
 	public var interval(get, set):Float;
 
 	inline function get_interval():Float return QuaternionReading_Ffi.get_interval(this);

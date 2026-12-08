@@ -1,6 +1,23 @@
 package flight._hl;
 
+private extern class Physics2DJointResolution_DirectEnumFieldFfi {
+	@:hlNative("flight", "flight_get_physics2_djoint_resolution_status")
+	static function get_status(ptr:hl.Bytes):Int;
+	@:hlNative("flight", "flight_set_physics2_djoint_resolution_status")
+	static function set_status(ptr:hl.Bytes, value:Int):Bool;
+}
+
 abstract Physics2DJointResolution(hl.Bytes) {
+	public var status(get, set):flight.Physics2DJointResolutionStatus;
+
+	inline function get_status():flight.Physics2DJointResolutionStatus return cast Physics2DJointResolution_DirectEnumFieldFfi.get_status(this);
+
+	inline function set_status(value:flight.Physics2DJointResolutionStatus):flight.Physics2DJointResolutionStatus {
+		Physics2DJointResolution_DirectEnumFieldFfi.set_status(this, cast value);
+		return value;
+	}
+
+
 	public var bodyA(get, set):Int;
 
 	inline function get_bodyA():Int return this.getI32(0);

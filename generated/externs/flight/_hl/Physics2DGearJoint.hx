@@ -27,7 +27,37 @@ private extern class Physics2DGearJoint_Ffi {
 	static function set_ratio(ptr:hl.Bytes, value:Float):Float;
 }
 
+private extern class Physics2DGearJoint_DirectEnumFieldFfi {
+	@:hlNative("flight", "flight_get_physics2_dgear_joint_coordinate_a")
+	static function get_coordinateA(ptr:hl.Bytes):Int;
+	@:hlNative("flight", "flight_set_physics2_dgear_joint_coordinate_a")
+	static function set_coordinateA(ptr:hl.Bytes, value:Int):Bool;
+	@:hlNative("flight", "flight_get_physics2_dgear_joint_coordinate_b")
+	static function get_coordinateB(ptr:hl.Bytes):Int;
+	@:hlNative("flight", "flight_set_physics2_dgear_joint_coordinate_b")
+	static function set_coordinateB(ptr:hl.Bytes, value:Int):Bool;
+}
+
 abstract Physics2DGearJoint(hl.Bytes) {
+	public var coordinateA(get, set):flight.Physics2DGearCoordinateKind;
+
+	inline function get_coordinateA():flight.Physics2DGearCoordinateKind return cast Physics2DGearJoint_DirectEnumFieldFfi.get_coordinateA(this);
+
+	inline function set_coordinateA(value:flight.Physics2DGearCoordinateKind):flight.Physics2DGearCoordinateKind {
+		Physics2DGearJoint_DirectEnumFieldFfi.set_coordinateA(this, cast value);
+		return value;
+	}
+
+	public var coordinateB(get, set):flight.Physics2DGearCoordinateKind;
+
+	inline function get_coordinateB():flight.Physics2DGearCoordinateKind return cast Physics2DGearJoint_DirectEnumFieldFfi.get_coordinateB(this);
+
+	inline function set_coordinateB(value:flight.Physics2DGearCoordinateKind):flight.Physics2DGearCoordinateKind {
+		Physics2DGearJoint_DirectEnumFieldFfi.set_coordinateB(this, cast value);
+		return value;
+	}
+
+
 	public var axisAx(get, set):Float;
 
 	inline function get_axisAx():Float return Physics2DGearJoint_Ffi.get_axisAx(this);

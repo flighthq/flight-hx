@@ -13,7 +13,24 @@ private extern class Physics2DDebugCircle_Ffi {
 	@:native("flight_set_physics2_ddebug_circle_y") static function set_y(ptr:cpp.Star<cpp.Void>, value:Float):Float;
 }
 
+private extern class Physics2DDebugCircle_DirectEnumFieldFfi {
+	@:native("flight_get_physics2_ddebug_circle_feature")
+	static function get_feature(ptr:cpp.Star<cpp.Void>):Int;
+	@:native("flight_set_physics2_ddebug_circle_feature")
+	static function set_feature(ptr:cpp.Star<cpp.Void>, value:Int):Bool;
+}
+
 abstract Physics2DDebugCircle(cpp.Star<cpp.Void>) {
+	public var feature(get, set):flight.Physics2DDebugFeature;
+
+	inline function get_feature():flight.Physics2DDebugFeature return cast Physics2DDebugCircle_DirectEnumFieldFfi.get_feature(this);
+
+	inline function set_feature(value:flight.Physics2DDebugFeature):flight.Physics2DDebugFeature {
+		Physics2DDebugCircle_DirectEnumFieldFfi.set_feature(this, cast value);
+		return value;
+	}
+
+
 	public var bodyA(get, set):Int;
 
 	inline function get_bodyA():Int return Physics2DDebugCircle_Ffi.get_bodyA(this);

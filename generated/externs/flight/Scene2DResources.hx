@@ -22,6 +22,17 @@ typedef Scene2DResources = flight._js.Scene2DResources;
 
 #end
 
+#if (hl || cpp)
+extern inline function createScene2dResourceFailureGuardState():Dynamic {
+#if hl
+	return flight._hl._fn.Scene2DResources.createScene2dResourceFailureGuardState();
+#elseif cpp
+	return flight._cpp._fn.Scene2DResources.createScene2dResourceFailureGuardState();
+#else
+	#error "flight.Scene2DResources: no backend for this target."
+#end
+}
+#end
 #if (js && flight_esm)
 extern inline function areScene2dResourceFailureGuardsEnabled(guardState:Dynamic):Bool {
 	return flight._js._fn.Scene2DResources.areScene2dResourceFailureGuardsEnabled(guardState);
@@ -136,16 +147,6 @@ extern inline function createScene2dDocumentImporterRegistry():Scene2DDocumentIm
 extern inline function registerScene2dDocumentImporter(registry:Scene2DDocumentImporterRegistry, kind:String, matches:Scene2DDocumentImporterMatcher, importDocument:Scene2DDocumentImporter):Void {
 	flight._js._fn.Scene2DResources.registerScene2dDocumentImporter(registry, kind, matches, importDocument);
 }
-#else
-extern inline function registerScene2dDocumentImporter(registry:Scene2DDocumentImporterRegistry, kind:String, matches:Scene2DDocumentImporterMatcher, importDocument:Scene2DDocumentImporter):Void {
-#if hl
-	flight._hl._fn.Scene2DResources.registerScene2dDocumentImporter(registry, cast kind, matches, importDocument);
-#elseif cpp
-	flight._cpp._fn.Scene2DResources.registerScene2dDocumentImporter(registry, cast kind, matches, importDocument);
-#else
-	#error "flight.Scene2DResources: no backend for this target."
-#end
-}
 #end
 #if (js && flight_esm)
 extern inline function unregisterScene2dDocumentImporter(registry:Scene2DDocumentImporterRegistry, kind:String):Bool {
@@ -187,6 +188,21 @@ extern inline function setScene2dSlotReferenceContent(reference:Scene2DSlotRefer
 	flight._hl._fn.Scene2DResources.setScene2dSlotReferenceContent(reference, content);
 #elseif cpp
 	flight._cpp._fn.Scene2DResources.setScene2dSlotReferenceContent(reference, content);
+#else
+	#error "flight.Scene2DResources: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
+extern inline function freeScene2DresourceFailureGuardStateRef(ptr:Scene2DResourceFailureGuardState):Void {
+	flight._js._fn.Scene2DResources.freeScene2DresourceFailureGuardStateRef(ptr);
+}
+#else
+extern inline function freeScene2DresourceFailureGuardStateRef(ptr:Scene2DResourceFailureGuardState):Void {
+#if hl
+	flight._hl._fn.Scene2DResources.freeScene2DresourceFailureGuardStateRef(ptr);
+#elseif cpp
+	flight._cpp._fn.Scene2DResources.freeScene2DresourceFailureGuardStateRef(ptr);
 #else
 	#error "flight.Scene2DResources: no backend for this target."
 #end

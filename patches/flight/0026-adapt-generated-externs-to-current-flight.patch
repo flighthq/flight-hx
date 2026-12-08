@@ -1,0 +1,46 @@
+diff --git a/crates/flight-bindgen/src/main.rs b/crates/flight-bindgen/src/main.rs
+index a425ed73..62a78518 100644
+--- a/crates/flight-bindgen/src/main.rs
++++ b/crates/flight-bindgen/src/main.rs
+@@ -499,7 +499,16 @@ fn main() {
+             dispatch::generate(&exports, &out_dir, ffi_surface.as_ref(), None);
+         }
+         "haxe-js" => {
+-            let facades = dispatch::generate(&exports, &out_dir, ffi_surface.as_ref(), Some(&rust_js.functions));
++            let rust_js = haxe_js::generate(
++                &exports,
++                &out_dir,
++                ffi_surface.as_ref(),
++                &node_types::collect_node_types(&crates_dir, parse::SCAN_CRATES),
++                Some(&sdk_exports),
++            );
++            let facades = dispatch::generate(
++                &exports, &out_dir, ffi_surface.as_ref(), Some(&rust_js.functions),
++            );
+             generate_typed_js(&crates_dir, &out_dir, &rust_js, &facades, &sdk_exports);
+         }
+         "haxe" => {
+@@ -603,7 +612,9 @@ fn main() {
+                 Some(&sdk_exports),
+             );
+             let host_facades = haxe_host::generate(&out_dir, ffi_surface.as_ref(), true, true);
+-            let mut facades = dispatch::generate(&exports, &out_dir, ffi_surface.as_ref(), Some(&rust_js.functions));
++            let mut facades = dispatch::generate(
++                &exports, &out_dir, ffi_surface.as_ref(), Some(&rust_js.functions),
++            );
+             facades.extend(host_facades);
+             facades.extend(native_option_owners.iter().cloned());
+             facades.extend(record_list_facades.iter().cloned());
+diff --git a/crates/flight-bindgen/tests/typed_js_test.rs b/crates/flight-bindgen/tests/typed_js_test.rs
+index 3326926d..0b2e9455 100644
+--- a/crates/flight-bindgen/tests/typed_js_test.rs
++++ b/crates/flight-bindgen/tests/typed_js_test.rs
+@@ -260,7 +260,7 @@ mod package_inventory {
+             let values: Vec<_> = package["values"].as_array().unwrap().iter()
+                 .filter(|value| names.contains(value["name"].as_str().unwrap())).collect();
+             assert!(!values.is_empty(), "{name}");
+-            for value in values {
++            for value in &values {
+                 let native = value["name"].as_str().unwrap();
+                 assert!(
+                     text.contains(&format!("\t@:native(\"{native}\")\n\tpublic static ")),

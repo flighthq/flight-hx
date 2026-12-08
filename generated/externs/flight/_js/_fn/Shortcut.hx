@@ -38,4 +38,6 @@ extern class Shortcut {
 	public static inline function freeAcceleratorParseError(ptr:flight._js.AcceleratorParseError):Void {}
 	/** Native allocation release is unnecessary on JavaScript. */
 	public static inline function freeCreateGlobalShortcutOutcome(ptr:flight._js.CreateGlobalShortcutOutcome):Void {}
+	/** Native allocation release is unnecessary on JavaScript. */
+	public static inline function freeShortcutState(ptr:flight._js.ShortcutState):Void {}
 }

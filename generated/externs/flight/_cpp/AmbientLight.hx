@@ -9,7 +9,24 @@ private extern class AmbientLight_Ffi {
 	@:native("flight_set_ambient_light_intensity") static function set_intensity(ptr:cpp.Star<cpp.Void>, value:Float):Float;
 }
 
+private extern class AmbientLight_DirectEnumFieldFfi {
+	@:native("flight_get_ambient_light_intensity_unit")
+	static function get_intensityUnit(ptr:cpp.Star<cpp.Void>):Int;
+	@:native("flight_set_ambient_light_intensity_unit")
+	static function set_intensityUnit(ptr:cpp.Star<cpp.Void>, value:Int):Bool;
+}
+
 abstract AmbientLight(cpp.Star<cpp.Void>) {
+	public var intensityUnit(get, set):flight.LightUnit;
+
+	inline function get_intensityUnit():flight.LightUnit return cast AmbientLight_DirectEnumFieldFfi.get_intensityUnit(this);
+
+	inline function set_intensityUnit(value:flight.LightUnit):flight.LightUnit {
+		AmbientLight_DirectEnumFieldFfi.set_intensityUnit(this, cast value);
+		return value;
+	}
+
+
 	public var color(get, set):Int;
 
 	inline function get_color():Int return AmbientLight_Ffi.get_color(this);

@@ -152,6 +152,7 @@ typedef GlContext = {
 	var pixelStorei:(pname:Float, param:haxe.extern.EitherType<Float, Bool>) -> Void;
 	final POINTS:Float;
 	final READ_FRAMEBUFFER:Float;
+	final READ_FRAMEBUFFER_BINDING:Float;
 	var readBuffer:(src:Float) -> Void;
 	var readPixels:Dynamic;
 	final RENDERBUFFER:Float;

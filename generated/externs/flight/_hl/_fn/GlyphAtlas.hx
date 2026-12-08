@@ -3,10 +3,10 @@ package flight._hl._fn;
 extern class GlyphAtlas {
 	@:hlNative("flight", "flight_disable_glyph_atlas_guards")
 	public static function disableGlyphAtlasGuards(atlas:hl.Bytes):Void;
-	@:hlNative("flight", "flight_enable_glyph_atlas_guards")
-	public static function enableGlyphAtlasGuards(atlas:hl.Bytes, logState:hl.Bytes, clock:flight._hl.GlyphAtlasClock):Void;
 	@:hlNative("flight", "flight_explain_glyph_atlas_entry")
 	public static function explainGlyphAtlasEntry(atlas:hl.Bytes, codepoint:Int):flight._hl.GlyphAtlasEntryExplanation;
+	@:hlNative("flight", "flight_create_glyph_atlas_options")
+	public static function createGlyphAtlasOptions(rasterizerBackend:flight._hl.HostGlyphRasterizerCapability):flight._hl.GlyphAtlasOptions;
 	@:hlNative("flight", "flight_create_glyph_atlas")
 	public static function createGlyphAtlas(options:flight._hl.GlyphAtlasOptions):hl.Bytes;
 	@:hlNative("flight", "flight_derive_glyph_metrics_from_font_size")
@@ -31,6 +31,8 @@ extern class GlyphAtlas {
 	public static function createGlyphSourceFromGlyphAtlas(atlas:hl.Bytes):hl.Bytes;
 	@:hlNative("flight", "flight_free_glyph_atlas_entry_explanation")
 	public static function freeGlyphAtlasEntryExplanation(ptr:flight._hl.GlyphAtlasEntryExplanation):Void;
+	@:hlNative("flight", "flight_free_glyph_atlas_options")
+	public static function freeGlyphAtlasOptions(ptr:flight._hl.GlyphAtlasOptions):Void;
 	@:hlNative("flight", "flight_free_glyph_atlas_ref")
 	public static function freeGlyphAtlasRef(ptr:flight._hl.GlyphAtlas):Void;
 	@:hlNative("flight", "flight_free_host_glyph_rasterizer_capability")

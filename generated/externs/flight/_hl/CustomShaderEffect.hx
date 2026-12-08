@@ -1,8 +1,6 @@
 package flight._hl;
 
-private extern class CustomShaderEffect_Ffi {
-	@:hlNative("flight", "flight_free_string")
-	static function freeString(value:hl.Bytes):Void;
+private extern class CustomShaderEffect_DirectStringFieldFfi {
 	@:hlNative("flight", "flight_get_custom_shader_effect_shader_key")
 	static function get_shaderKey(ptr:hl.Bytes):hl.Bytes;
 	@:hlNative("flight", "flight_set_custom_shader_effect_shader_key")
@@ -11,6 +9,22 @@ private extern class CustomShaderEffect_Ffi {
 
 abstract CustomShaderEffect(hl.Bytes) {
 	public var shaderKey(get, set):String;
-	inline function get_shaderKey():String { var raw = CustomShaderEffect_Ffi.get_shaderKey(this); if (raw == null) return null; var value:String = @:privateAccess String.fromUTF8(raw); CustomShaderEffect_Ffi.freeString(raw); return value; }
-	inline function set_shaderKey(value:String):String { var bytes = haxe.io.Bytes.ofString(value == null ? "" : value); var raw = new hl.Bytes(bytes.length + 1); raw.blit(0, bytes.getData(), 0, bytes.length); raw.setUI8(bytes.length, 0); CustomShaderEffect_Ffi.set_shaderKey(this, raw); return value; }
+
+	inline function get_shaderKey():String {
+		var raw = CustomShaderEffect_DirectStringFieldFfi.get_shaderKey(this);
+		if (raw == null) return null;
+		var value = @:privateAccess String.fromUTF8(raw);
+		flight._hl.NativeStringFfi.freeString(raw);
+		return value;
+	}
+
+	inline function set_shaderKey(value:String):String {
+		var encoded = haxe.io.Bytes.ofString(value);
+		var raw = new hl.Bytes(encoded.length + 1);
+		raw.blit(0, encoded.getData(), 0, encoded.length);
+		raw.setUI8(encoded.length, 0);
+		CustomShaderEffect_DirectStringFieldFfi.set_shaderKey(this, raw);
+		return value;
+	}
+
 }

@@ -15,23 +15,23 @@ extern class SpritesheetFormats {
 	@:native("cocosPlistSpritesheetFormat")
 	public static function cocosPlistSpritesheetFormat(registry:flight._js.SpritesheetFormatRegistry):flight._js.SpritesheetFormatDescriptor;
 	@:native("detectSpritesheetFormat")
-	public static function detectSpritesheetFormat(registry:flight._js.SpritesheetFormatRegistry, text:String):Null<flight._js.SpritesheetFormatKind>;
+	public static function detectSpritesheetFormat(registry:flight._js.SpritesheetFormatRegistry, text:String):Null<String>;
 	@:native("getSpritesheetFormatKinds")
 	public static function getSpritesheetFormatKinds(out:Dynamic, registry:flight._js.SpritesheetFormatRegistry):Void;
 	@:native("libgdxAtlasSpritesheetFormat")
 	public static function libgdxAtlasSpritesheetFormat(registry:flight._js.SpritesheetFormatRegistry):flight._js.SpritesheetFormatDescriptor;
 	@:native("parseSpritesheet")
-	public static function parseSpritesheet(registry:flight._js.SpritesheetFormatRegistry, text:String, formatKind:Null<flight._js.SpritesheetFormatKind>, options:Null<flight._js.SpritesheetParseOptions>):Null<flight._js.SpritesheetData>;
+	public static function parseSpritesheet(registry:flight._js.SpritesheetFormatRegistry, text:String, formatKind:Null<String>, options:Null<flight._js.SpritesheetParseOptions>):Null<flight._js.SpritesheetData>;
 	@:native("starlingSpritesheetFormat")
 	public static function starlingSpritesheetFormat(registry:flight._js.SpritesheetFormatRegistry):flight._js.SpritesheetFormatDescriptor;
 	@:native("texturePackerSpritesheetFormat")
 	public static function texturePackerSpritesheetFormat(registry:flight._js.SpritesheetFormatRegistry):flight._js.SpritesheetFormatDescriptor;
 	@:native("unregisterSpritesheetFormat")
-	public static function unregisterSpritesheetFormat(registry:flight._js.SpritesheetFormatRegistry, kind:flight._js.SpritesheetFormatKind):Void;
+	public static function unregisterSpritesheetFormat(registry:flight._js.SpritesheetFormatRegistry, kind:String):Void;
 	@:native("serializeStarlingSpritesheet")
 	public static function serializeStarlingSpritesheet(data:flight._js.SpritesheetData, existing:Null<flight._js.StarlingDocument>):String;
 	@:native("serializeTexturePackerSpritesheet")
 	public static function serializeTexturePackerSpritesheet(data:flight._js.SpritesheetData, existing:Null<flight._js.TexturePackerDocument>, options:Null<flight._js.TexturePackerSerializeOptions>):String;
 	/** Native allocation release is unnecessary on JavaScript. */
-	public static inline function freeSpritesheetFormatKind(ptr:flight._js.SpritesheetFormatKind):Void {}
+	public static inline function freeSpritesheetFormatRegistry(ptr:flight._js.SpritesheetFormatRegistry):Void {}
 }

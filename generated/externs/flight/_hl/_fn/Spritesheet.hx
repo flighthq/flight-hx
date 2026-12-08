@@ -33,6 +33,8 @@ extern class Spritesheet {
 	public static function createSpritesheetFromGrid(options:flight._hl.GridSliceOptions):flight._hl.Spritesheet;
 	@:hlNative("flight", "flight_create_spritesheet_player")
 	public static function createSpritesheetPlayer():hl.Bytes;
+	@:hlNative("flight", "flight_create_spritesheet_player_pool")
+	public static function createSpritesheetPlayerPool():flight._hl.SpritesheetPlayerPool;
 	@:hlNative("flight", "flight_acquire_spritesheet_player")
 	public static function acquireSpritesheetPlayer(pool:flight._hl.SpritesheetPlayerPool):hl.Bytes;
 	@:hlNative("flight", "flight_clone_spritesheet_player")
@@ -79,4 +81,6 @@ extern class Spritesheet {
 	public static function freeSpritesheetFrameRef(ptr:flight._hl.SpritesheetFrame):Void;
 	@:hlNative("flight", "flight_free_spritesheet_player_ref")
 	public static function freeSpritesheetPlayerRef(ptr:flight._hl.SpritesheetPlayer):Void;
+	@:hlNative("flight", "flight_free_spritesheet_player_pool")
+	public static function freeSpritesheetPlayerPool(ptr:flight._hl.SpritesheetPlayerPool):Void;
 }

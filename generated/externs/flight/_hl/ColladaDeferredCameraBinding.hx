@@ -1,8 +1,6 @@
 package flight._hl;
 
-private extern class ColladaDeferredCameraBinding_Ffi {
-	@:hlNative("flight", "flight_free_string")
-	static function freeString(value:hl.Bytes):Void;
+private extern class ColladaDeferredCameraBinding_DirectStringFieldFfi {
 	@:hlNative("flight", "flight_get_collada_deferred_camera_binding_camera_id")
 	static function get_cameraId(ptr:hl.Bytes):hl.Bytes;
 	@:hlNative("flight", "flight_set_collada_deferred_camera_binding_camera_id")
@@ -11,8 +9,25 @@ private extern class ColladaDeferredCameraBinding_Ffi {
 
 abstract ColladaDeferredCameraBinding(hl.Bytes) {
 	public var cameraId(get, set):String;
-	inline function get_cameraId():String { var raw = ColladaDeferredCameraBinding_Ffi.get_cameraId(this); if (raw == null) return null; var value:String = @:privateAccess String.fromUTF8(raw); ColladaDeferredCameraBinding_Ffi.freeString(raw); return value; }
-	inline function set_cameraId(value:String):String { var bytes = haxe.io.Bytes.ofString(value == null ? "" : value); var raw = new hl.Bytes(bytes.length + 1); raw.blit(0, bytes.getData(), 0, bytes.length); raw.setUI8(bytes.length, 0); ColladaDeferredCameraBinding_Ffi.set_cameraId(this, raw); return value; }
+
+	inline function get_cameraId():String {
+		var raw = ColladaDeferredCameraBinding_DirectStringFieldFfi.get_cameraId(this);
+		if (raw == null) return null;
+		var value = @:privateAccess String.fromUTF8(raw);
+		flight._hl.NativeStringFfi.freeString(raw);
+		return value;
+	}
+
+	inline function set_cameraId(value:String):String {
+		var encoded = haxe.io.Bytes.ofString(value);
+		var raw = new hl.Bytes(encoded.length + 1);
+		raw.blit(0, encoded.getData(), 0, encoded.length);
+		raw.setUI8(encoded.length, 0);
+		ColladaDeferredCameraBinding_DirectStringFieldFfi.set_cameraId(this, raw);
+		return value;
+	}
+
+
 	public var nodeIndex(get, set):Int;
 
 	inline function get_nodeIndex():Int return this.getI32(24);

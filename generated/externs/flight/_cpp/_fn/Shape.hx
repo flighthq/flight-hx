@@ -7,8 +7,6 @@ extern class Shape {
 	public static function enableShapeBoundsGuards(state:cpp.Star<cpp.Void>, logState:cpp.Star<cpp.Void>, nowMs:Float):Void;
 	@:native("flight_explain_morph_shape_gradient_endpoints")
 	public static function explainMorphShapeGradientEndpoints(start:flight._cpp.MorphShapeGradientEndpoint, end:flight._cpp.MorphShapeGradientEndpoint):flight._cpp.MorphShapeGradientEndpointExplanation;
-	@:native("flight_explain_shape_tessellation")
-	public static function explainShapeTessellation(commands:cpp.Star<cpp.Void>, commandsLen:Int, strokePathTessellationEnabled:Int):flight._cpp.ShapeTessellationExplanation;
 	@:native("flight_create_morph_shape")
 	public static function createMorphShape(morph:cpp.Star<cpp.Void>):flight._cpp.FlightNode;
 	@:native("flight_create_morph_shape_data")
@@ -41,8 +39,6 @@ extern class Shape {
 	public static function createScale9Shape(scale9Grid:flight._cpp.ShapeScale9Grid):flight._cpp.FlightNode;
 	@:native("flight_create_scale9_shape_data")
 	public static function createScale9ShapeData(scale9Grid:flight._cpp.ShapeScale9Grid):flight._cpp.Scale9ShapeData;
-	@:native("flight_map_scale9_shape_commands")
-	public static function mapScale9ShapeCommands(out:cpp.Star<cpp.Void>, source:cpp.Star<cpp.Void>, sourceLen:Int, mapper:flight._cpp.ShapeScale9Mapper):Void;
 	@:native("flight_create_shape")
 	public static function createShape():flight._cpp.FlightNode;
 	@:native("flight_create_shape_data")
@@ -63,20 +59,6 @@ extern class Shape {
 	public static function normalizeShapeStrokeMiterLimit(miterLimit:Float):Float;
 	@:native("flight_normalize_shape_stroke_width")
 	public static function normalizeShapeStrokeWidth(width:Float):Float;
-	@:native("flight_write_shape_geometry_command_end")
-	public static function writeShapeGeometryCommandEnd(out:flight._cpp.ShapeGeometryEnd, currentX:Float, currentY:Float, name:cpp.ConstCharStar, commands:cpp.Star<cpp.Void>, commandsLen:Int, argumentIndex:Int):Bool;
-	@:native("flight_get_shape_fill_regions")
-	public static function getShapeFillRegions(commands:cpp.Star<cpp.Void>, commandsLen:Int):cpp.Star<cpp.Void>;
-	@:native("flight_has_non_solid_shape_fill")
-	public static function hasNonSolidShapeFill(commands:cpp.Star<cpp.Void>, commandsLen:Int):Bool;
-	@:native("flight_has_shape_fill")
-	public static function hasShapeFill(commands:cpp.Star<cpp.Void>, commandsLen:Int):Bool;
-	@:native("flight_get_shape_stroke_regions")
-	public static function getShapeStrokeRegions(commands:cpp.Star<cpp.Void>, commandsLen:Int):cpp.Star<cpp.Void>;
-	@:native("flight_has_non_solid_shape_stroke")
-	public static function hasNonSolidShapeStroke(commands:cpp.Star<cpp.Void>, commandsLen:Int):Bool;
-	@:native("flight_get_shape_stroke_outline_regions")
-	public static function getShapeStrokeOutlineRegions(commands:cpp.Star<cpp.Void>, commandsLen:Int):cpp.Star<cpp.Void>;
 	@:native("flight_free_morph_shape_gradient_endpoint_explanation")
 	public static function freeMorphShapeGradientEndpointExplanation(ptr:flight._cpp.MorphShapeGradientEndpointExplanation):Void;
 	@:native("flight_free_shape_tessellation_explanation")

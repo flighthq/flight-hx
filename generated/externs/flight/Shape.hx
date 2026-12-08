@@ -71,16 +71,6 @@ extern inline function explainMorphShapeGradientEndpoints(start:MorphShapeGradie
 extern inline function explainShapeTessellation(commands:Dynamic, strokePathTessellationEnabled:Null<Bool>):ShapeTessellationExplanation {
 	return flight._js._fn.Shape.explainShapeTessellation(commands, strokePathTessellationEnabled);
 }
-#else
-extern inline function explainShapeTessellation(commands:Dynamic, commandsLen:Int, strokePathTessellationEnabled:Int):ShapeTessellationExplanation {
-#if hl
-	return flight._hl._fn.Shape.explainShapeTessellation(commands, commandsLen, strokePathTessellationEnabled);
-#elseif cpp
-	return flight._cpp._fn.Shape.explainShapeTessellation(commands, commandsLen, strokePathTessellationEnabled);
-#else
-	#error "flight.Shape: no backend for this target."
-#end
-}
 #end
 #if (js && flight_esm)
 extern inline function createMorphShape(morph:Dynamic):Dynamic {
@@ -326,16 +316,6 @@ extern inline function createScale9ShapeData(scale9Grid:ShapeScale9Grid):Scale9S
 extern inline function mapScale9ShapeCommands(out:Dynamic, source:Dynamic, mapper:ShapeScale9Mapper):Void {
 	flight._js._fn.Shape.mapScale9ShapeCommands(out, source, mapper);
 }
-#else
-extern inline function mapScale9ShapeCommands(out:Dynamic, source:Dynamic, sourceLen:Int, mapper:ShapeScale9Mapper):Void {
-#if hl
-	flight._hl._fn.Shape.mapScale9ShapeCommands(out, source, sourceLen, mapper);
-#elseif cpp
-	flight._cpp._fn.Shape.mapScale9ShapeCommands(out, source, sourceLen, mapper);
-#else
-	#error "flight.Shape: no backend for this target."
-#end
-}
 #end
 #if (js && flight_esm)
 extern inline function createShape():Dynamic {
@@ -491,105 +471,35 @@ extern inline function normalizeShapeStrokeWidth(width:Float):Float {
 extern inline function writeShapeGeometryCommandEnd(out:ShapeGeometryEnd, currentX:Float, currentY:Float, name:String, commands:Dynamic, argumentIndex:Int):Bool {
 	return flight._js._fn.Shape.writeShapeGeometryCommandEnd(out, currentX, currentY, name, commands, argumentIndex);
 }
-#else
-extern inline function writeShapeGeometryCommandEnd(out:ShapeGeometryEnd, currentX:Float, currentY:Float, name:String, commands:Dynamic, commandsLen:Int, argumentIndex:Int):Bool {
-#if hl
-	return flight._hl._fn.Shape.writeShapeGeometryCommandEnd(out, currentX, currentY, cast name, commands, commandsLen, argumentIndex);
-#elseif cpp
-	return flight._cpp._fn.Shape.writeShapeGeometryCommandEnd(out, currentX, currentY, cast name, commands, commandsLen, argumentIndex);
-#else
-	#error "flight.Shape: no backend for this target."
-#end
-}
 #end
 #if (js && flight_esm)
 extern inline function getShapeFillRegions(commands:Dynamic):Null<Dynamic> {
 	return flight._js._fn.Shape.getShapeFillRegions(commands);
-}
-#else
-extern inline function getShapeFillRegions(commands:Dynamic, commandsLen:Int):Dynamic {
-#if hl
-	return flight._hl._fn.Shape.getShapeFillRegions(commands, commandsLen);
-#elseif cpp
-	return flight._cpp._fn.Shape.getShapeFillRegions(commands, commandsLen);
-#else
-	#error "flight.Shape: no backend for this target."
-#end
 }
 #end
 #if (js && flight_esm)
 extern inline function hasNonSolidShapeFill(commands:Dynamic):Bool {
 	return flight._js._fn.Shape.hasNonSolidShapeFill(commands);
 }
-#else
-extern inline function hasNonSolidShapeFill(commands:Dynamic, commandsLen:Int):Bool {
-#if hl
-	return flight._hl._fn.Shape.hasNonSolidShapeFill(commands, commandsLen);
-#elseif cpp
-	return flight._cpp._fn.Shape.hasNonSolidShapeFill(commands, commandsLen);
-#else
-	#error "flight.Shape: no backend for this target."
-#end
-}
 #end
 #if (js && flight_esm)
 extern inline function hasShapeFill(commands:Dynamic):Bool {
 	return flight._js._fn.Shape.hasShapeFill(commands);
-}
-#else
-extern inline function hasShapeFill(commands:Dynamic, commandsLen:Int):Bool {
-#if hl
-	return flight._hl._fn.Shape.hasShapeFill(commands, commandsLen);
-#elseif cpp
-	return flight._cpp._fn.Shape.hasShapeFill(commands, commandsLen);
-#else
-	#error "flight.Shape: no backend for this target."
-#end
 }
 #end
 #if (js && flight_esm)
 extern inline function getShapeStrokeRegions(commands:Dynamic):Null<Dynamic> {
 	return flight._js._fn.Shape.getShapeStrokeRegions(commands);
 }
-#else
-extern inline function getShapeStrokeRegions(commands:Dynamic, commandsLen:Int):Dynamic {
-#if hl
-	return flight._hl._fn.Shape.getShapeStrokeRegions(commands, commandsLen);
-#elseif cpp
-	return flight._cpp._fn.Shape.getShapeStrokeRegions(commands, commandsLen);
-#else
-	#error "flight.Shape: no backend for this target."
-#end
-}
 #end
 #if (js && flight_esm)
 extern inline function hasNonSolidShapeStroke(commands:Dynamic):Bool {
 	return flight._js._fn.Shape.hasNonSolidShapeStroke(commands);
 }
-#else
-extern inline function hasNonSolidShapeStroke(commands:Dynamic, commandsLen:Int):Bool {
-#if hl
-	return flight._hl._fn.Shape.hasNonSolidShapeStroke(commands, commandsLen);
-#elseif cpp
-	return flight._cpp._fn.Shape.hasNonSolidShapeStroke(commands, commandsLen);
-#else
-	#error "flight.Shape: no backend for this target."
-#end
-}
 #end
 #if (js && flight_esm)
 extern inline function getShapeStrokeOutlineRegions(commands:Dynamic):Null<Dynamic> {
 	return flight._js._fn.Shape.getShapeStrokeOutlineRegions(commands);
-}
-#else
-extern inline function getShapeStrokeOutlineRegions(commands:Dynamic, commandsLen:Int):Dynamic {
-#if hl
-	return flight._hl._fn.Shape.getShapeStrokeOutlineRegions(commands, commandsLen);
-#elseif cpp
-	return flight._cpp._fn.Shape.getShapeStrokeOutlineRegions(commands, commandsLen);
-#else
-	#error "flight.Shape: no backend for this target."
-#end
 }
 #end
 #if (js && flight_esm)

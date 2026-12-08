@@ -1,3 +1,68 @@
 package flight._cpp;
 
-abstract ShapeRunOptions(cpp.Star<cpp.Void>) {}
+private extern class ShapeRunOptions_OptionalU32FieldFfi {
+	@:native("flight_has_shape_run_options_direction")
+	static function has_direction(ptr:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_clear_shape_run_options_direction")
+	static function clear_direction(ptr:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_get_shape_run_options_direction")
+	static function get_direction(ptr:cpp.Star<cpp.Void>, out:cpp.RawPointer<cpp.UInt32>):Bool;
+	@:native("flight_set_shape_run_options_direction")
+	static function set_direction(ptr:cpp.Star<cpp.Void>, value:Int):Bool;
+}
+
+private extern class ShapeRunOptions_OptionStringFieldFfi {
+	@:native("flight_has_shape_run_options_script")
+	static function has_script(ptr:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_clear_shape_run_options_script")
+	static function clear_script(ptr:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_get_shape_run_options_script")
+	static function get_script(ptr:cpp.Star<cpp.Void>):cpp.RawPointer<cpp.Char>;
+	@:native("flight_set_shape_run_options_script")
+	static function set_script(ptr:cpp.Star<cpp.Void>, value:cpp.ConstCharStar):Bool;
+}
+
+abstract ShapeRunOptions(cpp.Star<cpp.Void>) {
+	public var script(get, set):Null<String>;
+
+	inline function get_script():Null<String> {
+		var raw = ShapeRunOptions_OptionStringFieldFfi.get_script(this);
+		if (raw == null) return null;
+		var value:String = (cast raw : cpp.ConstCharStar);
+		flight._cpp.NativeStringFfi.freeString(raw);
+		return value;
+	}
+
+	inline function set_script(value:Null<String>):Null<String> {
+		if (value == null) {
+			ShapeRunOptions_OptionStringFieldFfi.clear_script(this);
+			return null;
+		}
+		ShapeRunOptions_OptionStringFieldFfi.set_script(this, cast value);
+		return value;
+	}
+
+	public inline function hasScript():Bool return ShapeRunOptions_OptionStringFieldFfi.has_script(this);
+	public inline function clearScript():Bool return ShapeRunOptions_OptionStringFieldFfi.clear_script(this);
+
+
+	public var direction(get, set):Null<flight.TextDirection>;
+
+	inline function get_direction():Null<flight.TextDirection> {
+		var out:cpp.UInt32 = 0;
+		return ShapeRunOptions_OptionalU32FieldFfi.get_direction(this, cpp.RawPointer.addressOf(out)) ? cast out : null;
+	}
+
+	inline function set_direction(value:Null<flight.TextDirection>):Null<flight.TextDirection> {
+		if (value == null) {
+			ShapeRunOptions_OptionalU32FieldFfi.clear_direction(this);
+			return null;
+		}
+		ShapeRunOptions_OptionalU32FieldFfi.set_direction(this, cast value);
+		return value;
+	}
+
+	public inline function hasDirection():Bool return ShapeRunOptions_OptionalU32FieldFfi.has_direction(this);
+	public inline function clearDirection():Bool return ShapeRunOptions_OptionalU32FieldFfi.clear_direction(this);
+
+}

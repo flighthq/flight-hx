@@ -47,7 +47,7 @@ extern inline function segmentGraphemes(out:Dynamic, hostTextSegmenter:HostTextS
 	flight._js._fn.TextSegment.segmentGraphemes(out, hostTextSegmenter, text, locale);
 }
 #else
-extern inline function segmentGraphemes(out:Dynamic, hostTextSegmenter:HostTextSegmenterCapability, text:String, locale:String):Void {
+extern inline function segmentGraphemes(out:flight.TextSegmentList, hostTextSegmenter:HostTextSegmenterCapability, text:String, locale:String):Void {
 #if hl
 	flight._hl._fn.TextSegment.segmentGraphemes(out, hostTextSegmenter, cast text, cast locale);
 #elseif cpp
@@ -62,7 +62,7 @@ extern inline function segmentSentences(out:Dynamic, hostTextSegmenter:HostTextS
 	flight._js._fn.TextSegment.segmentSentences(out, hostTextSegmenter, text, locale);
 }
 #else
-extern inline function segmentSentences(out:Dynamic, hostTextSegmenter:HostTextSegmenterCapability, text:String, locale:String):Void {
+extern inline function segmentSentences(out:flight.TextSegmentList, hostTextSegmenter:HostTextSegmenterCapability, text:String, locale:String):Void {
 #if hl
 	flight._hl._fn.TextSegment.segmentSentences(out, hostTextSegmenter, cast text, cast locale);
 #elseif cpp
@@ -77,7 +77,7 @@ extern inline function segmentWords(out:Dynamic, hostTextSegmenter:HostTextSegme
 	flight._js._fn.TextSegment.segmentWords(out, hostTextSegmenter, text, locale);
 }
 #else
-extern inline function segmentWords(out:Dynamic, hostTextSegmenter:HostTextSegmenterCapability, text:String, locale:String):Void {
+extern inline function segmentWords(out:flight.TextSegmentList, hostTextSegmenter:HostTextSegmenterCapability, text:String, locale:String):Void {
 #if hl
 	flight._hl._fn.TextSegment.segmentWords(out, hostTextSegmenter, cast text, cast locale);
 #elseif cpp

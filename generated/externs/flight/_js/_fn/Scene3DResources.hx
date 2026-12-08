@@ -37,6 +37,8 @@ extern class Scene3DResources {
 	/** Native allocation release is unnecessary on JavaScript. */
 	public static inline function freeScene3Dresources(ptr:flight._js.Scene3DResources):Void {}
 	/** Native allocation release is unnecessary on JavaScript. */
+	public static inline function freeScene3DresourceResolverContext(ptr:flight._js.Scene3DResourceResolverContext):Void {}
+	/** Native allocation release is unnecessary on JavaScript. */
 	public static inline function freeScene3DresourceResolverRef(ptr:flight._js.Scene3DResourceResolver):Void {}
 	/** Native allocation release is unnecessary on JavaScript. */
 	public static inline function freeScene3DresourceSignalsRef(ptr:flight._js.Scene3DResourceSignals):Void {}

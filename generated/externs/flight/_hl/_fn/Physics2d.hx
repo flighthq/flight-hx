@@ -15,6 +15,8 @@ extern class Physics2d {
 	public static function createPhysics2dDebugGeometry():flight._hl.Physics2DDebugGeometry;
 	@:hlNative("flight", "flight_write_physics2d_debug_geometry")
 	public static function writePhysics2dDebugGeometry(out:flight._hl.Physics2DDebugGeometry, world:flight._hl.Physics2DWorld, options:flight._hl.Physics2DDebugGeometryOptions):Void;
+	@:hlNative("flight", "flight_create_physics2d_guard_state")
+	public static function createPhysics2dGuardState():flight._hl.Physics2DGuardState;
 	@:hlNative("flight", "flight_are_physics2d_guards_enabled")
 	public static function arePhysics2dGuardsEnabled(guards:flight._hl.Physics2DGuardState):Bool;
 	@:hlNative("flight", "flight_disable_physics2d_guards")
@@ -239,6 +241,8 @@ extern class Physics2d {
 	public static function freeCollisionShape2D(ptr:flight._hl.CollisionShape2D):Void;
 	@:hlNative("flight", "flight_free_physics2_ddebug_geometry")
 	public static function freePhysics2DdebugGeometry(ptr:flight._hl.Physics2DDebugGeometry):Void;
+	@:hlNative("flight", "flight_free_physics2_dguard_state")
+	public static function freePhysics2DguardState(ptr:flight._hl.Physics2DGuardState):Void;
 	@:hlNative("flight", "flight_free_physics2_dcollision_explanation")
 	public static function freePhysics2DcollisionExplanation(ptr:flight._hl.Physics2DCollisionExplanation):Void;
 	@:hlNative("flight", "flight_free_physics2_djoint_resolution_explanation")

@@ -105,6 +105,17 @@ extern inline function writePhysics2dDebugGeometry(out:Physics2DDebugGeometry, w
 #end
 }
 #end
+#if (hl || cpp)
+extern inline function createPhysics2dGuardState():Physics2DGuardState {
+#if hl
+	return flight._hl._fn.Physics2d.createPhysics2dGuardState();
+#elseif cpp
+	return flight._cpp._fn.Physics2d.createPhysics2dGuardState();
+#else
+	#error "flight.Physics2d: no backend for this target."
+#end
+}
+#end
 #if (js && flight_esm)
 extern inline function arePhysics2dGuardsEnabled(guards:Physics2DGuardState):Bool {
 	return flight._js._fn.Physics2d.arePhysics2dGuardsEnabled(guards);
@@ -1745,6 +1756,21 @@ extern inline function freePhysics2DdebugGeometry(ptr:Physics2DDebugGeometry):Vo
 	flight._hl._fn.Physics2d.freePhysics2DdebugGeometry(ptr);
 #elseif cpp
 	flight._cpp._fn.Physics2d.freePhysics2DdebugGeometry(ptr);
+#else
+	#error "flight.Physics2d: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
+extern inline function freePhysics2DguardState(ptr:Physics2DGuardState):Void {
+	flight._js._fn.Physics2d.freePhysics2DguardState(ptr);
+}
+#else
+extern inline function freePhysics2DguardState(ptr:Physics2DGuardState):Void {
+#if hl
+	flight._hl._fn.Physics2d.freePhysics2DguardState(ptr);
+#elseif cpp
+	flight._cpp._fn.Physics2d.freePhysics2DguardState(ptr);
 #else
 	#error "flight.Physics2d: no backend for this target."
 #end

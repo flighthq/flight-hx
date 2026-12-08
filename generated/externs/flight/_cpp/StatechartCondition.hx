@@ -7,7 +7,24 @@ private extern class StatechartCondition_Ffi {
 	@:native("flight_set_statechart_condition_value") static function set_value(ptr:cpp.Star<cpp.Void>, value:Float):Float;
 }
 
+private extern class StatechartCondition_DirectEnumFieldFfi {
+	@:native("flight_get_statechart_condition_comparison")
+	static function get_comparison(ptr:cpp.Star<cpp.Void>):Int;
+	@:native("flight_set_statechart_condition_comparison")
+	static function set_comparison(ptr:cpp.Star<cpp.Void>, value:Int):Bool;
+}
+
 abstract StatechartCondition(cpp.Star<cpp.Void>) {
+	public var comparison(get, set):flight.StatechartComparison;
+
+	inline function get_comparison():flight.StatechartComparison return cast StatechartCondition_DirectEnumFieldFfi.get_comparison(this);
+
+	inline function set_comparison(value:flight.StatechartComparison):flight.StatechartComparison {
+		StatechartCondition_DirectEnumFieldFfi.set_comparison(this, cast value);
+		return value;
+	}
+
+
 	public var inputIndex(get, set):Int;
 
 	inline function get_inputIndex():Int return StatechartCondition_Ffi.get_inputIndex(this);

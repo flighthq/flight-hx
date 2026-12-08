@@ -1,8 +1,6 @@
 package flight._hl;
 
-private extern class RegExp_Ffi {
-	@:hlNative("flight", "flight_free_string")
-	static function freeString(value:hl.Bytes):Void;
+private extern class RegExp_DirectStringFieldFfi {
 	@:hlNative("flight", "flight_get_reg_exp_flags")
 	static function get_flags(ptr:hl.Bytes):hl.Bytes;
 	@:hlNative("flight", "flight_set_reg_exp_flags")
@@ -15,14 +13,47 @@ private extern class RegExp_Ffi {
 
 abstract RegExp(hl.Bytes) {
 	public var flags(get, set):String;
-	inline function get_flags():String { var raw = RegExp_Ffi.get_flags(this); if (raw == null) return null; var value:String = @:privateAccess String.fromUTF8(raw); RegExp_Ffi.freeString(raw); return value; }
-	inline function set_flags(value:String):String { var bytes = haxe.io.Bytes.ofString(value == null ? "" : value); var raw = new hl.Bytes(bytes.length + 1); raw.blit(0, bytes.getData(), 0, bytes.length); raw.setUI8(bytes.length, 0); RegExp_Ffi.set_flags(this, raw); return value; }
+
+	inline function get_flags():String {
+		var raw = RegExp_DirectStringFieldFfi.get_flags(this);
+		if (raw == null) return null;
+		var value = @:privateAccess String.fromUTF8(raw);
+		flight._hl.NativeStringFfi.freeString(raw);
+		return value;
+	}
+
+	inline function set_flags(value:String):String {
+		var encoded = haxe.io.Bytes.ofString(value);
+		var raw = new hl.Bytes(encoded.length + 1);
+		raw.blit(0, encoded.getData(), 0, encoded.length);
+		raw.setUI8(encoded.length, 0);
+		RegExp_DirectStringFieldFfi.set_flags(this, raw);
+		return value;
+	}
+
+	public var source(get, set):String;
+
+	inline function get_source():String {
+		var raw = RegExp_DirectStringFieldFfi.get_source(this);
+		if (raw == null) return null;
+		var value = @:privateAccess String.fromUTF8(raw);
+		flight._hl.NativeStringFfi.freeString(raw);
+		return value;
+	}
+
+	inline function set_source(value:String):String {
+		var encoded = haxe.io.Bytes.ofString(value);
+		var raw = new hl.Bytes(encoded.length + 1);
+		raw.blit(0, encoded.getData(), 0, encoded.length);
+		raw.setUI8(encoded.length, 0);
+		RegExp_DirectStringFieldFfi.set_source(this, raw);
+		return value;
+	}
+
+
 	public var lastIndex(get, set):Int;
 
 	inline function get_lastIndex():Int return this.getI32(168);
 
 	inline function set_lastIndex(value:Int):Int { this.setI32(168, value); return value; }
-	public var source(get, set):String;
-	inline function get_source():String { var raw = RegExp_Ffi.get_source(this); if (raw == null) return null; var value:String = @:privateAccess String.fromUTF8(raw); RegExp_Ffi.freeString(raw); return value; }
-	inline function set_source(value:String):String { var bytes = haxe.io.Bytes.ofString(value == null ? "" : value); var raw = new hl.Bytes(bytes.length + 1); raw.blit(0, bytes.getData(), 0, bytes.length); raw.setUI8(bytes.length, 0); RegExp_Ffi.set_source(this, raw); return value; }
 }

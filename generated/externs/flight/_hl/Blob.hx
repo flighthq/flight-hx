@@ -1,8 +1,6 @@
 package flight._hl;
 
-private extern class Blob_Ffi {
-	@:hlNative("flight", "flight_free_string")
-	static function freeString(value:hl.Bytes):Void;
+private extern class Blob_DirectStringFieldFfi {
 	@:hlNative("flight", "flight_get_blob_mime_type")
 	static function get_mimeType(ptr:hl.Bytes):hl.Bytes;
 	@:hlNative("flight", "flight_set_blob_mime_type")
@@ -11,8 +9,25 @@ private extern class Blob_Ffi {
 
 abstract Blob(hl.Bytes) {
 	public var mimeType(get, set):String;
-	inline function get_mimeType():String { var raw = Blob_Ffi.get_mimeType(this); if (raw == null) return null; var value:String = @:privateAccess String.fromUTF8(raw); Blob_Ffi.freeString(raw); return value; }
-	inline function set_mimeType(value:String):String { var bytes = haxe.io.Bytes.ofString(value == null ? "" : value); var raw = new hl.Bytes(bytes.length + 1); raw.blit(0, bytes.getData(), 0, bytes.length); raw.setUI8(bytes.length, 0); Blob_Ffi.set_mimeType(this, raw); return value; }
+
+	inline function get_mimeType():String {
+		var raw = Blob_DirectStringFieldFfi.get_mimeType(this);
+		if (raw == null) return null;
+		var value = @:privateAccess String.fromUTF8(raw);
+		flight._hl.NativeStringFfi.freeString(raw);
+		return value;
+	}
+
+	inline function set_mimeType(value:String):String {
+		var encoded = haxe.io.Bytes.ofString(value);
+		var raw = new hl.Bytes(encoded.length + 1);
+		raw.blit(0, encoded.getData(), 0, encoded.length);
+		raw.setUI8(encoded.length, 0);
+		Blob_DirectStringFieldFfi.set_mimeType(this, raw);
+		return value;
+	}
+
+
 	public var size(get, set):Int;
 
 	inline function get_size():Int return this.getI32(24);

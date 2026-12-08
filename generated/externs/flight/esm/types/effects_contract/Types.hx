@@ -37,7 +37,7 @@ typedef ConvolutionEffect = { kind:String, matrix:Array<Float>, matrixX:Float, m
 
 typedef CrtEffect = { kind:String, ?curvature:Null<Float>, ?scanlineIntensity:Null<Float>, ?vignette:Null<Float>, ?aberration:Null<Float> };
 
-typedef CustomShaderEffect = { kind:String, shaderKey:String, ?uniforms:Dynamic };
+typedef CustomShaderEffect = { ?bitmapInputs:Dynamic, kind:String, shaderKey:String, ?uniforms:Dynamic };
 
 typedef DirectionalBlurEffect = { kind:String, ?angle:Null<Float>, ?length:Null<Float>, ?samples:Null<Float> };
 

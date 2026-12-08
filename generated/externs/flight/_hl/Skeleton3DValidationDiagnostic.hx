@@ -1,8 +1,6 @@
 package flight._hl;
 
-private extern class Skeleton3DValidationDiagnostic_Ffi {
-	@:hlNative("flight", "flight_free_string")
-	static function freeString(value:hl.Bytes):Void;
+private extern class Skeleton3DValidationDiagnostic_DirectStringFieldFfi {
 	@:hlNative("flight", "flight_get_skeleton3_dvalidation_diagnostic_message")
 	static function get_message(ptr:hl.Bytes):hl.Bytes;
 	@:hlNative("flight", "flight_set_skeleton3_dvalidation_diagnostic_message")
@@ -10,6 +8,26 @@ private extern class Skeleton3DValidationDiagnostic_Ffi {
 }
 
 abstract Skeleton3DValidationDiagnostic(hl.Bytes) {
+	public var message(get, set):String;
+
+	inline function get_message():String {
+		var raw = Skeleton3DValidationDiagnostic_DirectStringFieldFfi.get_message(this);
+		if (raw == null) return null;
+		var value = @:privateAccess String.fromUTF8(raw);
+		flight._hl.NativeStringFfi.freeString(raw);
+		return value;
+	}
+
+	inline function set_message(value:String):String {
+		var encoded = haxe.io.Bytes.ofString(value);
+		var raw = new hl.Bytes(encoded.length + 1);
+		raw.blit(0, encoded.getData(), 0, encoded.length);
+		raw.setUI8(encoded.length, 0);
+		Skeleton3DValidationDiagnostic_DirectStringFieldFfi.set_message(this, raw);
+		return value;
+	}
+
+
 	public var jointCount(get, set):Int;
 
 	inline function get_jointCount():Int return this.getI32(24);
@@ -25,7 +43,4 @@ abstract Skeleton3DValidationDiagnostic(hl.Bytes) {
 	inline function get_expectedInverseBindMatricesLength():Int return this.getI32(40);
 
 	inline function set_expectedInverseBindMatricesLength(value:Int):Int { this.setI32(40, value); return value; }
-	public var message(get, set):String;
-	inline function get_message():String { var raw = Skeleton3DValidationDiagnostic_Ffi.get_message(this); if (raw == null) return null; var value:String = @:privateAccess String.fromUTF8(raw); Skeleton3DValidationDiagnostic_Ffi.freeString(raw); return value; }
-	inline function set_message(value:String):String { var bytes = haxe.io.Bytes.ofString(value == null ? "" : value); var raw = new hl.Bytes(bytes.length + 1); raw.blit(0, bytes.getData(), 0, bytes.length); raw.setUI8(bytes.length, 0); Skeleton3DValidationDiagnostic_Ffi.set_message(this, raw); return value; }
 }

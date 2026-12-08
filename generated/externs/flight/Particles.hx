@@ -4,60 +4,20 @@ package flight;
 extern inline function applyParticleCollisions(transforms:Dynamic, positionsZ:Dynamic, particleCount:Int, state:ParticleEmitterState, colliders:Dynamic):Void {
 	flight._js._fn.Particles.applyParticleCollisions(transforms, positionsZ, particleCount, state, colliders);
 }
-#else
-extern inline function applyParticleCollisions(transforms:Dynamic, transformsLen:Int, positionsZ:Dynamic, positionsZLen:Int, particleCount:Int, state:ParticleEmitterState, colliders:Dynamic, collidersLen:Int):Void {
-#if hl
-	flight._hl._fn.Particles.applyParticleCollisions(transforms, transformsLen, positionsZ, positionsZLen, particleCount, state, colliders, collidersLen);
-#elseif cpp
-	flight._cpp._fn.Particles.applyParticleCollisions(transforms, transformsLen, positionsZ, positionsZLen, particleCount, state, colliders, collidersLen);
-#else
-	#error "flight.Particles: no backend for this target."
-#end
-}
 #end
 #if (js && flight_esm)
 extern inline function applyParticleObjectCollisions(objects:Dynamic, state:ParticleObjectsState, colliders:Dynamic):Void {
 	flight._js._fn.Particles.applyParticleObjectCollisions(objects, state, colliders);
-}
-#else
-extern inline function applyParticleObjectCollisions(objects:Dynamic, objectsLen:Int, state:ParticleObjectsState, colliders:Dynamic, collidersLen:Int):Void {
-#if hl
-	flight._hl._fn.Particles.applyParticleObjectCollisions(objects, objectsLen, state, colliders, collidersLen);
-#elseif cpp
-	flight._cpp._fn.Particles.applyParticleObjectCollisions(objects, objectsLen, state, colliders, collidersLen);
-#else
-	#error "flight.Particles: no backend for this target."
-#end
 }
 #end
 #if (js && flight_esm)
 extern inline function applyParticleForces(transforms:Dynamic, positionsZ:Dynamic, particleCount:Int, state:ParticleEmitterState, forces:Dynamic, deltaTime:Float):Void {
 	flight._js._fn.Particles.applyParticleForces(transforms, positionsZ, particleCount, state, forces, deltaTime);
 }
-#else
-extern inline function applyParticleForces(transforms:Dynamic, transformsLen:Int, positionsZ:Dynamic, positionsZLen:Int, particleCount:Int, state:ParticleEmitterState, forces:Dynamic, forcesLen:Int, deltaTime:Float):Void {
-#if hl
-	flight._hl._fn.Particles.applyParticleForces(transforms, transformsLen, positionsZ, positionsZLen, particleCount, state, forces, forcesLen, deltaTime);
-#elseif cpp
-	flight._cpp._fn.Particles.applyParticleForces(transforms, transformsLen, positionsZ, positionsZLen, particleCount, state, forces, forcesLen, deltaTime);
-#else
-	#error "flight.Particles: no backend for this target."
-#end
-}
 #end
 #if (js && flight_esm)
 extern inline function applyParticleObjectForces(objects:Dynamic, state:ParticleObjectsState, forces:Dynamic, deltaTime:Float):Void {
 	flight._js._fn.Particles.applyParticleObjectForces(objects, state, forces, deltaTime);
-}
-#else
-extern inline function applyParticleObjectForces(objects:Dynamic, objectsLen:Int, state:ParticleObjectsState, forces:Dynamic, forcesLen:Int, deltaTime:Float):Void {
-#if hl
-	flight._hl._fn.Particles.applyParticleObjectForces(objects, objectsLen, state, forces, forcesLen, deltaTime);
-#elseif cpp
-	flight._cpp._fn.Particles.applyParticleObjectForces(objects, objectsLen, state, forces, forcesLen, deltaTime);
-#else
-	#error "flight.Particles: no backend for this target."
-#end
 }
 #end
 #if (js && flight_esm)
@@ -114,23 +74,13 @@ extern inline function lerpHsvInPlace(colorsOut:Dynamic, colorsOutLen:Int, offse
 extern inline function particleColorCurveFromKeyframes(out:Dynamic, keys:Dynamic, samples:Int):Void {
 	flight._js._fn.Particles.particleColorCurveFromKeyframes(out, keys, samples);
 }
-#else
-extern inline function particleColorCurveFromKeyframes(out:Dynamic, keys:Dynamic, keysLen:Int, samples:Int):Void {
-#if hl
-	flight._hl._fn.Particles.particleColorCurveFromKeyframes(out, keys, keysLen, samples);
-#elseif cpp
-	flight._cpp._fn.Particles.particleColorCurveFromKeyframes(out, keys, keysLen, samples);
-#else
-	#error "flight.Particles: no backend for this target."
-#end
-}
 #end
 #if (js && flight_esm)
 extern inline function particleColorCurveToKeyframes(out:Dynamic, lut:Dynamic):Void {
 	flight._js._fn.Particles.particleColorCurveToKeyframes(out, lut);
 }
 #else
-extern inline function particleColorCurveToKeyframes(out:Dynamic, lut:Dynamic, lutLen:Int):Void {
+extern inline function particleColorCurveToKeyframes(out:flight.ColorKeyframeList, lut:Dynamic, lutLen:Int):Void {
 #if hl
 	flight._hl._fn.Particles.particleColorCurveToKeyframes(out, lut, lutLen);
 #elseif cpp
@@ -144,23 +94,13 @@ extern inline function particleColorCurveToKeyframes(out:Dynamic, lut:Dynamic, l
 extern inline function particleCurveFromKeyframes(out:Dynamic, keys:Dynamic, samples:Int):Void {
 	flight._js._fn.Particles.particleCurveFromKeyframes(out, keys, samples);
 }
-#else
-extern inline function particleCurveFromKeyframes(out:Dynamic, keys:Dynamic, keysLen:Int, samples:Int):Void {
-#if hl
-	flight._hl._fn.Particles.particleCurveFromKeyframes(out, keys, keysLen, samples);
-#elseif cpp
-	flight._cpp._fn.Particles.particleCurveFromKeyframes(out, keys, keysLen, samples);
-#else
-	#error "flight.Particles: no backend for this target."
-#end
-}
 #end
 #if (js && flight_esm)
 extern inline function particleCurveToKeyframes(out:Dynamic, lut:Dynamic):Void {
 	flight._js._fn.Particles.particleCurveToKeyframes(out, lut);
 }
 #else
-extern inline function particleCurveToKeyframes(out:Dynamic, lut:Dynamic, lutLen:Int):Void {
+extern inline function particleCurveToKeyframes(out:flight.CurveKeyframeList, lut:Dynamic, lutLen:Int):Void {
 #if hl
 	flight._hl._fn.Particles.particleCurveToKeyframes(out, lut, lutLen);
 #elseif cpp
@@ -210,6 +150,17 @@ extern inline function createParticleEmitterConfig(config:ParticleEmitterConfigO
 	return flight._hl._fn.Particles.createParticleEmitterConfig(config);
 #elseif cpp
 	return flight._cpp._fn.Particles.createParticleEmitterConfig(config);
+#else
+	#error "flight.Particles: no backend for this target."
+#end
+}
+#end
+#if (hl || cpp)
+extern inline function createParticleEmitterConfigOptions():ParticleEmitterConfigOptions {
+#if hl
+	return flight._hl._fn.Particles.createParticleEmitterConfigOptions();
+#elseif cpp
+	return flight._cpp._fn.Particles.createParticleEmitterConfigOptions();
 #else
 	#error "flight.Particles: no backend for this target."
 #end
@@ -1000,11 +951,11 @@ extern inline function stepParticleObjects(objects:Dynamic, state:ParticleObject
 	flight._js._fn.Particles.stepParticleObjects(objects, state, config, deltaTime, forces, colliders, updateOptions);
 }
 #else
-extern inline function stepParticleObjects(objects:Dynamic, objectsLen:Int, state:ParticleObjectsState, config:ParticleEmitterConfig, deltaTime:Float, forces:Dynamic, forcesLen:Int, colliders:Dynamic, collidersLen:Int, updateOptions:ParticleObjectsUpdateOptions):Void {
+extern inline function stepParticleObjects(objects:flight.ParticleObjectList, state:ParticleObjectsState, config:ParticleEmitterConfig, deltaTime:Float, forces:Dynamic, colliders:Dynamic, updateOptions:ParticleObjectsUpdateOptions):Void {
 #if hl
-	flight._hl._fn.Particles.stepParticleObjects(objects, objectsLen, state, config, deltaTime, forces, forcesLen, colliders, collidersLen, updateOptions);
+	flight._hl._fn.Particles.stepParticleObjects(objects, state, config, deltaTime, forces, colliders, updateOptions);
 #elseif cpp
-	flight._cpp._fn.Particles.stepParticleObjects(objects, objectsLen, state, config, deltaTime, forces, forcesLen, colliders, collidersLen, updateOptions);
+	flight._cpp._fn.Particles.stepParticleObjects(objects, state, config, deltaTime, forces, colliders, updateOptions);
 #else
 	#error "flight.Particles: no backend for this target."
 #end
@@ -1015,11 +966,11 @@ extern inline function isParticleObjectsComplete(objects:Dynamic, state:Particle
 	return flight._js._fn.Particles.isParticleObjectsComplete(objects, state, config);
 }
 #else
-extern inline function isParticleObjectsComplete(objects:Dynamic, objectsLen:Int, state:ParticleObjectsState, config:ParticleEmitterConfig):Bool {
+extern inline function isParticleObjectsComplete(objects:flight.ParticleObjectList, state:ParticleObjectsState, config:ParticleEmitterConfig):Bool {
 #if hl
-	return flight._hl._fn.Particles.isParticleObjectsComplete(objects, objectsLen, state, config);
+	return flight._hl._fn.Particles.isParticleObjectsComplete(objects, state, config);
 #elseif cpp
-	return flight._cpp._fn.Particles.isParticleObjectsComplete(objects, objectsLen, state, config);
+	return flight._cpp._fn.Particles.isParticleObjectsComplete(objects, state, config);
 #else
 	#error "flight.Particles: no backend for this target."
 #end
@@ -1030,11 +981,11 @@ extern inline function updateParticleObjects(objects:Dynamic, state:ParticleObje
 	flight._js._fn.Particles.updateParticleObjects(objects, state, config, deltaTime, options);
 }
 #else
-extern inline function updateParticleObjects(objects:Dynamic, objectsLen:Int, state:ParticleObjectsState, config:ParticleEmitterConfig, deltaTime:Float, options:ParticleObjectsUpdateOptions):Void {
+extern inline function updateParticleObjects(objects:flight.ParticleObjectList, state:ParticleObjectsState, config:ParticleEmitterConfig, deltaTime:Float, options:ParticleObjectsUpdateOptions):Void {
 #if hl
-	flight._hl._fn.Particles.updateParticleObjects(objects, objectsLen, state, config, deltaTime, options);
+	flight._hl._fn.Particles.updateParticleObjects(objects, state, config, deltaTime, options);
 #elseif cpp
-	flight._cpp._fn.Particles.updateParticleObjects(objects, objectsLen, state, config, deltaTime, options);
+	flight._cpp._fn.Particles.updateParticleObjects(objects, state, config, deltaTime, options);
 #else
 	#error "flight.Particles: no backend for this target."
 #end
@@ -1080,6 +1031,21 @@ extern inline function freeParticleEmitterConfig(ptr:ParticleEmitterConfig):Void
 	flight._hl._fn.Particles.freeParticleEmitterConfig(ptr);
 #elseif cpp
 	flight._cpp._fn.Particles.freeParticleEmitterConfig(ptr);
+#else
+	#error "flight.Particles: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
+extern inline function freeParticleEmitterConfigOptions(ptr:ParticleEmitterConfigOptions):Void {
+	flight._js._fn.Particles.freeParticleEmitterConfigOptions(ptr);
+}
+#else
+extern inline function freeParticleEmitterConfigOptions(ptr:ParticleEmitterConfigOptions):Void {
+#if hl
+	flight._hl._fn.Particles.freeParticleEmitterConfigOptions(ptr);
+#elseif cpp
+	flight._cpp._fn.Particles.freeParticleEmitterConfigOptions(ptr);
 #else
 	#error "flight.Particles: no backend for this target."
 #end

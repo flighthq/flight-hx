@@ -1,8 +1,6 @@
 package flight._hl;
 
-private extern class FontVariationAxis_Ffi {
-	@:hlNative("flight", "flight_free_string")
-	static function freeString(value:hl.Bytes):Void;
+private extern class FontVariationAxis_DirectStringFieldFfi {
 	@:hlNative("flight", "flight_get_font_variation_axis_name")
 	static function get_name(ptr:hl.Bytes):hl.Bytes;
 	@:hlNative("flight", "flight_set_font_variation_axis_name")
@@ -14,6 +12,45 @@ private extern class FontVariationAxis_Ffi {
 }
 
 abstract FontVariationAxis(hl.Bytes) {
+	public var name(get, set):String;
+
+	inline function get_name():String {
+		var raw = FontVariationAxis_DirectStringFieldFfi.get_name(this);
+		if (raw == null) return null;
+		var value = @:privateAccess String.fromUTF8(raw);
+		flight._hl.NativeStringFfi.freeString(raw);
+		return value;
+	}
+
+	inline function set_name(value:String):String {
+		var encoded = haxe.io.Bytes.ofString(value);
+		var raw = new hl.Bytes(encoded.length + 1);
+		raw.blit(0, encoded.getData(), 0, encoded.length);
+		raw.setUI8(encoded.length, 0);
+		FontVariationAxis_DirectStringFieldFfi.set_name(this, raw);
+		return value;
+	}
+
+	public var tag(get, set):String;
+
+	inline function get_tag():String {
+		var raw = FontVariationAxis_DirectStringFieldFfi.get_tag(this);
+		if (raw == null) return null;
+		var value = @:privateAccess String.fromUTF8(raw);
+		flight._hl.NativeStringFfi.freeString(raw);
+		return value;
+	}
+
+	inline function set_tag(value:String):String {
+		var encoded = haxe.io.Bytes.ofString(value);
+		var raw = new hl.Bytes(encoded.length + 1);
+		raw.blit(0, encoded.getData(), 0, encoded.length);
+		raw.setUI8(encoded.length, 0);
+		FontVariationAxis_DirectStringFieldFfi.set_tag(this, raw);
+		return value;
+	}
+
+
 	public var defaultValue(get, set):Single;
 
 	inline function get_defaultValue():Single return this.getF32(0);
@@ -29,10 +66,4 @@ abstract FontVariationAxis(hl.Bytes) {
 	inline function get_min():Single return this.getF32(8);
 
 	inline function set_min(value:Single):Single { this.setF32(8, value); return value; }
-	public var name(get, set):String;
-	inline function get_name():String { var raw = FontVariationAxis_Ffi.get_name(this); if (raw == null) return null; var value:String = @:privateAccess String.fromUTF8(raw); FontVariationAxis_Ffi.freeString(raw); return value; }
-	inline function set_name(value:String):String { var bytes = haxe.io.Bytes.ofString(value == null ? "" : value); var raw = new hl.Bytes(bytes.length + 1); raw.blit(0, bytes.getData(), 0, bytes.length); raw.setUI8(bytes.length, 0); FontVariationAxis_Ffi.set_name(this, raw); return value; }
-	public var tag(get, set):String;
-	inline function get_tag():String { var raw = FontVariationAxis_Ffi.get_tag(this); if (raw == null) return null; var value:String = @:privateAccess String.fromUTF8(raw); FontVariationAxis_Ffi.freeString(raw); return value; }
-	inline function set_tag(value:String):String { var bytes = haxe.io.Bytes.ofString(value == null ? "" : value); var raw = new hl.Bytes(bytes.length + 1); raw.blit(0, bytes.getData(), 0, bytes.length); raw.setUI8(bytes.length, 0); FontVariationAxis_Ffi.set_tag(this, raw); return value; }
 }

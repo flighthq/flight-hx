@@ -13,7 +13,4 @@ abstract ScreenMode(Dynamic) {
 	public var colorDepth(get, set):Float;
 	inline function get_colorDepth():Float return untyped this.colorDepth;
 	inline function set_colorDepth(value:Float):Float return untyped this.colorDepth = value;
-	public var pixelFormat(get, set):String;
-	inline function get_pixelFormat():String return untyped this.pixelFormat;
-	inline function set_pixelFormat(value:String):String return untyped this.pixelFormat = value;
 }

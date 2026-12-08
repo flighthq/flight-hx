@@ -57,6 +57,8 @@ extern class Skeleton2D {
 	public static function skeleton2dMatrixStride():Int;
 	@:native("flight_validate_skeleton_2d")
 	public static function validateSkeleton2d(skeleton:flight._cpp.Skeleton2D):cpp.ConstCharStar;
+	@:native("flight_create_skeleton_2d_animation_target_registry")
+	public static function createSkeleton2dAnimationTargetRegistry():flight._cpp.Skeleton2DAnimationTargetBinderRegistry;
 	@:native("flight_create_skeleton_2d_bone_animation_target")
 	public static function createSkeleton2dBoneAnimationTarget(boneIndex:Int, path:cpp.ConstCharStar):flight._cpp.Skeleton2DAnimationTarget;
 	@:native("flight_create_skeleton_2d_slot_animation_target")

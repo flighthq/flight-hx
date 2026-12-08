@@ -1,9 +1,6 @@
 package flight._js;
 
 abstract Md5Joint(Dynamic) {
-	public var name(get, set):String;
-	inline function get_name():String return untyped this.name;
-	inline function set_name(value:String):String return untyped this.name = value;
 	public var orientationW(get, set):Float;
 	inline function get_orientationW():Float return untyped this.orientationW;
 	inline function set_orientationW(value:Float):Float return untyped this.orientationW = value;

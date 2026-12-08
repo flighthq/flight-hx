@@ -1,15 +1,9 @@
 package flight._js;
 
 abstract TiledLayerBase(Dynamic) {
-	public var class_(get, set):String;
-	inline function get_class_():String return untyped this.class_;
-	inline function set_class_(value:String):String return untyped this.class_ = value;
 	public var id(get, set):Int;
 	inline function get_id():Int return untyped this.id;
 	inline function set_id(value:Int):Int return untyped this.id = value;
-	public var name(get, set):String;
-	inline function get_name():String return untyped this.name;
-	inline function set_name(value:String):String return untyped this.name = value;
 	public var offsetX(get, set):Float;
 	inline function get_offsetX():Float return untyped this.offsetX;
 	inline function set_offsetX(value:Float):Float return untyped this.offsetX = value;

@@ -91,6 +91,8 @@ extern class ParticlesFormats {
 	/** Native allocation release is unnecessary on JavaScript. */
 	public static inline function freePixiParseResult(ptr:flight._js.PixiParseResult):Void {}
 	/** Native allocation release is unnecessary on JavaScript. */
+	public static inline function freeParticleFormatDescriptor(ptr:flight._js.ParticleFormatDescriptor):Void {}
+	/** Native allocation release is unnecessary on JavaScript. */
 	public static inline function freeSpineParseResult(ptr:flight._js.SpineParseResult):Void {}
 	/** Native allocation release is unnecessary on JavaScript. */
 	public static inline function freeStarlingPexParseResult(ptr:flight._js.StarlingPexParseResult):Void {}

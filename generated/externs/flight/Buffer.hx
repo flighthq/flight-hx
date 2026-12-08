@@ -166,6 +166,21 @@ extern inline function freeOwnedByteReader(ptr:ByteReader):Void {
 }
 #end
 #if (js && flight_esm)
+extern inline function freeArrayBuffer(ptr:ArrayBuffer):Void {
+	flight._js._fn.Buffer.freeArrayBuffer(ptr);
+}
+#else
+extern inline function freeArrayBuffer(ptr:ArrayBuffer):Void {
+#if hl
+	flight._hl._fn.Buffer.freeArrayBuffer(ptr);
+#elseif cpp
+	flight._cpp._fn.Buffer.freeArrayBuffer(ptr);
+#else
+	#error "flight.Buffer: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
 extern inline function freeArrayBufferView(ptr:ArrayBufferView):Void {
 	flight._js._fn.Buffer.freeArrayBufferView(ptr);
 }

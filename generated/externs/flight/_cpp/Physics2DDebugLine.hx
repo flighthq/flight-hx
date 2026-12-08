@@ -15,7 +15,24 @@ private extern class Physics2DDebugLine_Ffi {
 	@:native("flight_set_physics2_ddebug_line_y1") static function set_y1(ptr:cpp.Star<cpp.Void>, value:Float):Float;
 }
 
+private extern class Physics2DDebugLine_DirectEnumFieldFfi {
+	@:native("flight_get_physics2_ddebug_line_feature")
+	static function get_feature(ptr:cpp.Star<cpp.Void>):Int;
+	@:native("flight_set_physics2_ddebug_line_feature")
+	static function set_feature(ptr:cpp.Star<cpp.Void>, value:Int):Bool;
+}
+
 abstract Physics2DDebugLine(cpp.Star<cpp.Void>) {
+	public var feature(get, set):flight.Physics2DDebugFeature;
+
+	inline function get_feature():flight.Physics2DDebugFeature return cast Physics2DDebugLine_DirectEnumFieldFfi.get_feature(this);
+
+	inline function set_feature(value:flight.Physics2DDebugFeature):flight.Physics2DDebugFeature {
+		Physics2DDebugLine_DirectEnumFieldFfi.set_feature(this, cast value);
+		return value;
+	}
+
+
 	public var bodyA(get, set):Int;
 
 	inline function get_bodyA():Int return Physics2DDebugLine_Ffi.get_bodyA(this);

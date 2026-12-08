@@ -439,11 +439,11 @@ index 00000000..66fd499c
 +  }
 +}
 diff --git a/crates/flight-bindgen/src/main.rs b/crates/flight-bindgen/src/main.rs
-index 52154062..aa6704f1 100644
+index 59a6018a..0a891bef 100644
 --- a/crates/flight-bindgen/src/main.rs
 +++ b/crates/flight-bindgen/src/main.rs
-@@ -133,6 +133,20 @@ fn main() {
-         other => unreachable!("cli accepted unknown target {other}"),
+@@ -628,6 +628,20 @@ fn main() {
+         }
      }
  
 +    if matches!(target, "haxe" | "haxe-js") {
@@ -464,23 +464,23 @@ index 52154062..aa6704f1 100644
          "{total_fns} functions from {total_crates} crates → {}",
          out_dir.display()
 diff --git a/scripts/check-haxe-bindings.sh b/scripts/check-haxe-bindings.sh
-index 81e680b0..a4629754 100755
+index 4feb571d..157823bf 100755
 --- a/scripts/check-haxe-bindings.sh
 +++ b/scripts/check-haxe-bindings.sh
-@@ -15,14 +15,14 @@ echo "==> Type-checking HL target..."
+@@ -28,14 +28,14 @@ echo "==> Type-checking HL target..."
  haxe --no-output \
      -cp "$WORK_DIR/haxe" \
      --hl /dev/null \
--    --macro 'include("flight", true, ["flight._cpp", "flight._js"])' \
-+    --macro 'include("flight", true, ["flight._cpp", "flight._js", "flight.esm"])' \
+-    --macro "include(\"flight\", true, [\"flight._cpp\", \"flight._js\"${NATIVE_IGNORE:+, $NATIVE_IGNORE}])" \
++    --macro "include(\"flight\", true, [\"flight._cpp\", \"flight._js\"\"flight.esm\"${NATIVE_IGNORE:+, $NATIVE_IGNORE}])" \
      2>&1
  
  echo "==> Type-checking cpp target..."
  haxe --no-output \
      -cp "$WORK_DIR/haxe" \
      --cpp /dev/null \
--    --macro 'include("flight", true, ["flight._hl", "flight._js"])' \
-+    --macro 'include("flight", true, ["flight._hl", "flight._js", "flight.esm"])' \
+-    --macro "include(\"flight\", true, [\"flight._hl\", \"flight._js\"${NATIVE_IGNORE:+, $NATIVE_IGNORE}])" \
++    --macro "include(\"flight\", true, [\"flight._hl\", \"flight._js\"\"flight.esm\"${NATIVE_IGNORE:+, $NATIVE_IGNORE}])" \
      2>&1
  
  echo "==> Type-checking JS/ESM target..."

@@ -7,7 +7,24 @@ private extern class WgpuEffectApplicationExplanation_Ffi {
 	@:native("flight_set_wgpu_effect_application_explanation_requested_count") static function set_requestedCount(ptr:cpp.Star<cpp.Void>, value:Int):Int;
 }
 
+private extern class WgpuEffectApplicationExplanation_DirectEnumFieldFfi {
+	@:native("flight_get_wgpu_effect_application_explanation_status")
+	static function get_status(ptr:cpp.Star<cpp.Void>):Int;
+	@:native("flight_set_wgpu_effect_application_explanation_status")
+	static function set_status(ptr:cpp.Star<cpp.Void>, value:Int):Bool;
+}
+
 abstract WgpuEffectApplicationExplanation(cpp.Star<cpp.Void>) {
+	public var status(get, set):flight.WgpuEffectApplicationStatus;
+
+	inline function get_status():flight.WgpuEffectApplicationStatus return cast WgpuEffectApplicationExplanation_DirectEnumFieldFfi.get_status(this);
+
+	inline function set_status(value:flight.WgpuEffectApplicationStatus):flight.WgpuEffectApplicationStatus {
+		WgpuEffectApplicationExplanation_DirectEnumFieldFfi.set_status(this, cast value);
+		return value;
+	}
+
+
 	public var registeredCount(get, set):Int;
 
 	inline function get_registeredCount():Int return WgpuEffectApplicationExplanation_Ffi.get_registeredCount(this);

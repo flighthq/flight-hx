@@ -13,7 +13,24 @@ private extern class AnimationPlayer_Ffi {
 	@:native("flight_set_animation_player_time") static function set_time(ptr:cpp.Star<cpp.Void>, value:Float):Float;
 }
 
+private extern class AnimationPlayer_DirectEnumFieldFfi {
+	@:native("flight_get_animation_player_loop_mode")
+	static function get_loopMode(ptr:cpp.Star<cpp.Void>):Int;
+	@:native("flight_set_animation_player_loop_mode")
+	static function set_loopMode(ptr:cpp.Star<cpp.Void>, value:Int):Bool;
+}
+
 abstract AnimationPlayer(cpp.Star<cpp.Void>) {
+	public var loopMode(get, set):flight.AnimationLoopMode;
+
+	inline function get_loopMode():flight.AnimationLoopMode return cast AnimationPlayer_DirectEnumFieldFfi.get_loopMode(this);
+
+	inline function set_loopMode(value:flight.AnimationLoopMode):flight.AnimationLoopMode {
+		AnimationPlayer_DirectEnumFieldFfi.set_loopMode(this, cast value);
+		return value;
+	}
+
+
 	public var loopEnabled(get, set):Bool;
 
 	inline function get_loopEnabled():Bool return AnimationPlayer_Ffi.get_loopEnabled(this);

@@ -1,6 +1,49 @@
 package flight._hl;
 
+private extern class SvgGradient_DirectEnumFieldFfi {
+	@:hlNative("flight", "flight_get_svg_gradient_kind")
+	static function get_kind(ptr:hl.Bytes):Int;
+	@:hlNative("flight", "flight_set_svg_gradient_kind")
+	static function set_kind(ptr:hl.Bytes, value:Int):Bool;
+	@:hlNative("flight", "flight_get_svg_gradient_spread_method")
+	static function get_spreadMethod(ptr:hl.Bytes):Int;
+	@:hlNative("flight", "flight_set_svg_gradient_spread_method")
+	static function set_spreadMethod(ptr:hl.Bytes, value:Int):Bool;
+	@:hlNative("flight", "flight_get_svg_gradient_units")
+	static function get_units(ptr:hl.Bytes):Int;
+	@:hlNative("flight", "flight_set_svg_gradient_units")
+	static function set_units(ptr:hl.Bytes, value:Int):Bool;
+}
+
 abstract SvgGradient(hl.Bytes) {
+	public var kind(get, set):flight.SvgGradientKind;
+
+	inline function get_kind():flight.SvgGradientKind return cast SvgGradient_DirectEnumFieldFfi.get_kind(this);
+
+	inline function set_kind(value:flight.SvgGradientKind):flight.SvgGradientKind {
+		SvgGradient_DirectEnumFieldFfi.set_kind(this, cast value);
+		return value;
+	}
+
+	public var spreadMethod(get, set):flight.SpreadMethod;
+
+	inline function get_spreadMethod():flight.SpreadMethod return cast SvgGradient_DirectEnumFieldFfi.get_spreadMethod(this);
+
+	inline function set_spreadMethod(value:flight.SpreadMethod):flight.SpreadMethod {
+		SvgGradient_DirectEnumFieldFfi.set_spreadMethod(this, cast value);
+		return value;
+	}
+
+	public var units(get, set):flight.SvgGradientUnits;
+
+	inline function get_units():flight.SvgGradientUnits return cast SvgGradient_DirectEnumFieldFfi.get_units(this);
+
+	inline function set_units(value:flight.SvgGradientUnits):flight.SvgGradientUnits {
+		SvgGradient_DirectEnumFieldFfi.set_units(this, cast value);
+		return value;
+	}
+
+
 	public var cx(get, set):Float;
 
 	inline function get_cx():Float return this.getF64(0);

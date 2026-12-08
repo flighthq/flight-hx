@@ -25,5 +25,7 @@ extern class Buffer {
 	/** Native allocation release is unnecessary on JavaScript. */
 	public static inline function freeOwnedByteReader(ptr:flight._js.ByteReader):Void {}
 	/** Native allocation release is unnecessary on JavaScript. */
+	public static inline function freeArrayBuffer(ptr:flight._js.ArrayBuffer):Void {}
+	/** Native allocation release is unnecessary on JavaScript. */
 	public static inline function freeArrayBufferView(ptr:flight._js.ArrayBufferView):Void {}
 }

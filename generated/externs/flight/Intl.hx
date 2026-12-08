@@ -45,3 +45,29 @@ extern inline function formatList(cache:FormatterCache, host:HostIntlCapability,
 #end
 }
 #end
+#if (hl || cpp)
+extern inline function createLocaleInput(locale:String):LocaleInput {
+#if hl
+	return flight._hl._fn.Intl.createLocaleInput(cast locale);
+#elseif cpp
+	return flight._cpp._fn.Intl.createLocaleInput(cast locale);
+#else
+	#error "flight.Intl: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
+extern inline function freeLocaleInput(ptr:LocaleInput):Void {
+	flight._js._fn.Intl.freeLocaleInput(ptr);
+}
+#else
+extern inline function freeLocaleInput(ptr:LocaleInput):Void {
+#if hl
+	flight._hl._fn.Intl.freeLocaleInput(ptr);
+#elseif cpp
+	flight._cpp._fn.Intl.freeLocaleInput(ptr);
+#else
+	#error "flight.Intl: no backend for this target."
+#end
+}
+#end

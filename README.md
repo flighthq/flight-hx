@@ -6,7 +6,7 @@ The transpiled Haxe implementation, separate TypeScript compiler dependency,
 and flight-cpp adapters have been removed.
 
 The source is Flight `develop` revision
-`6a8cec10890408e9b494b6c53bd2471a6b0433a0` plus the [producer patches](patches/flight/README.md).
+`db412ead93855ca480d4a5ee507643d300872d75` plus the [producer patches](patches/flight/README.md).
 Generated Haxe is copied unchanged from Flight. Provenance records the revision
 and patch hashes.
 
@@ -77,7 +77,8 @@ desktop and headless C APIs through optional Cargo features.
 
 ## Desktop Flight hosts
 
-The opt-in desktop profile builds Flight with `native,host-winit`. Its
+The opt-in desktop profile enables Winit, SDL and its services, HTTP, audio and
+image codecs, and text. Its
 externs, header and native payload are staged under `.artifacts/host-profiles/desktop`.
 Use the same profile for all three steps:
 

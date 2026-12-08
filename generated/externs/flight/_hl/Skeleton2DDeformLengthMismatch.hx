@@ -1,8 +1,6 @@
 package flight._hl;
 
-private extern class Skeleton2DDeformLengthMismatch_Ffi {
-	@:hlNative("flight", "flight_free_string")
-	static function freeString(value:hl.Bytes):Void;
+private extern class Skeleton2DDeformLengthMismatch_DirectStringFieldFfi {
 	@:hlNative("flight", "flight_get_skeleton2_ddeform_length_mismatch_subject")
 	static function get_subject(ptr:hl.Bytes):hl.Bytes;
 	@:hlNative("flight", "flight_set_skeleton2_ddeform_length_mismatch_subject")
@@ -10,6 +8,26 @@ private extern class Skeleton2DDeformLengthMismatch_Ffi {
 }
 
 abstract Skeleton2DDeformLengthMismatch(hl.Bytes) {
+	public var subject(get, set):String;
+
+	inline function get_subject():String {
+		var raw = Skeleton2DDeformLengthMismatch_DirectStringFieldFfi.get_subject(this);
+		if (raw == null) return null;
+		var value = @:privateAccess String.fromUTF8(raw);
+		flight._hl.NativeStringFfi.freeString(raw);
+		return value;
+	}
+
+	inline function set_subject(value:String):String {
+		var encoded = haxe.io.Bytes.ofString(value);
+		var raw = new hl.Bytes(encoded.length + 1);
+		raw.blit(0, encoded.getData(), 0, encoded.length);
+		raw.setUI8(encoded.length, 0);
+		Skeleton2DDeformLengthMismatch_DirectStringFieldFfi.set_subject(this, raw);
+		return value;
+	}
+
+
 	public var addressed(get, set):Int;
 
 	inline function get_addressed():Int return this.getI32(0);
@@ -20,7 +38,4 @@ abstract Skeleton2DDeformLengthMismatch(hl.Bytes) {
 	inline function get_offsets():Int return this.getI32(8);
 
 	inline function set_offsets(value:Int):Int { this.setI32(8, value); return value; }
-	public var subject(get, set):String;
-	inline function get_subject():String { var raw = Skeleton2DDeformLengthMismatch_Ffi.get_subject(this); if (raw == null) return null; var value:String = @:privateAccess String.fromUTF8(raw); Skeleton2DDeformLengthMismatch_Ffi.freeString(raw); return value; }
-	inline function set_subject(value:String):String { var bytes = haxe.io.Bytes.ofString(value == null ? "" : value); var raw = new hl.Bytes(bytes.length + 1); raw.blit(0, bytes.getData(), 0, bytes.length); raw.setUI8(bytes.length, 0); Skeleton2DDeformLengthMismatch_Ffi.set_subject(this, raw); return value; }
 }

@@ -1,9 +1,6 @@
 package flight._cpp;
 
 private extern class Md5Joint_Ffi {
-	@:native("flight_free_string") static function freeString(value:cpp.RawPointer<cpp.Char>):Void;
-	@:native("flight_get_md5_joint_name") static function get_name(ptr:cpp.Star<cpp.Void>):cpp.RawPointer<cpp.Char>;
-	@:native("flight_set_md5_joint_name") static function set_name(ptr:cpp.Star<cpp.Void>, value:cpp.ConstCharStar):Bool;
 	@:native("flight_get_md5_joint_orientation_w") static function get_orientationW(ptr:cpp.Star<cpp.Void>):Float;
 	@:native("flight_set_md5_joint_orientation_w") static function set_orientationW(ptr:cpp.Star<cpp.Void>, value:Float):Float;
 	@:native("flight_get_md5_joint_orientation_x") static function get_orientationX(ptr:cpp.Star<cpp.Void>):Float;
@@ -22,10 +19,30 @@ private extern class Md5Joint_Ffi {
 	@:native("flight_set_md5_joint_position_z") static function set_positionZ(ptr:cpp.Star<cpp.Void>, value:Float):Float;
 }
 
+private extern class Md5Joint_DirectStringFieldFfi {
+	@:native("flight_get_md5_joint_name")
+	static function get_name(ptr:cpp.Star<cpp.Void>):cpp.RawPointer<cpp.Char>;
+	@:native("flight_set_md5_joint_name")
+	static function set_name(ptr:cpp.Star<cpp.Void>, value:cpp.ConstCharStar):Bool;
+}
+
 abstract Md5Joint(cpp.Star<cpp.Void>) {
 	public var name(get, set):String;
-	inline function get_name():String { var raw = Md5Joint_Ffi.get_name(this); if (raw == null) return null; var value:String = (cast raw : cpp.ConstCharStar); Md5Joint_Ffi.freeString(raw); return value; }
-	inline function set_name(value:String):String { var raw:cpp.ConstCharStar = cast (value == null ? "" : value); Md5Joint_Ffi.set_name(this, raw); return value; }
+
+	inline function get_name():String {
+		var raw = Md5Joint_DirectStringFieldFfi.get_name(this);
+		if (raw == null) return null;
+		var value:String = (cast raw : cpp.ConstCharStar);
+		flight._cpp.NativeStringFfi.freeString(raw);
+		return value;
+	}
+
+	inline function set_name(value:String):String {
+		Md5Joint_DirectStringFieldFfi.set_name(this, cast value);
+		return value;
+	}
+
+
 	public var orientationW(get, set):Float;
 
 	inline function get_orientationW():Float return Md5Joint_Ffi.get_orientationW(this);

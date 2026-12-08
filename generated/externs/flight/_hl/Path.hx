@@ -1,6 +1,23 @@
 package flight._hl;
 
+private extern class Path_DirectEnumFieldFfi {
+	@:hlNative("flight", "flight_get_path_winding")
+	static function get_winding(ptr:hl.Bytes):Int;
+	@:hlNative("flight", "flight_set_path_winding")
+	static function set_winding(ptr:hl.Bytes, value:Int):Bool;
+}
+
 abstract Path(hl.Bytes) {
+	public var winding(get, set):flight.PathWinding;
+
+	inline function get_winding():flight.PathWinding return cast Path_DirectEnumFieldFfi.get_winding(this);
+
+	inline function set_winding(value:flight.PathWinding):flight.PathWinding {
+		Path_DirectEnumFieldFfi.set_winding(this, cast value);
+		return value;
+	}
+
+
 	inline public function createClipRegionFrom(tolerance:Float):hl.Bytes {
 		return flight._hl._fn.Clip.createClipRegionFromPath(cast this, tolerance);
 	}

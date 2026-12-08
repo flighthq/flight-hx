@@ -51,7 +51,24 @@ private extern class RigidBody2D_Ffi {
 	@:native("flight_set_rigid_body2_d_y") static function set_y(ptr:cpp.Star<cpp.Void>, value:Float):Float;
 }
 
+private extern class RigidBody2D_DirectEnumFieldFfi {
+	@:native("flight_get_rigid_body2_d_body_type")
+	static function get_bodyType(ptr:cpp.Star<cpp.Void>):Int;
+	@:native("flight_set_rigid_body2_d_body_type")
+	static function set_bodyType(ptr:cpp.Star<cpp.Void>, value:Int):Bool;
+}
+
 abstract RigidBody2D(cpp.Star<cpp.Void>) {
+	public var bodyType(get, set):flight.Physics2DBodyType;
+
+	inline function get_bodyType():flight.Physics2DBodyType return cast RigidBody2D_DirectEnumFieldFfi.get_bodyType(this);
+
+	inline function set_bodyType(value:flight.Physics2DBodyType):flight.Physics2DBodyType {
+		RigidBody2D_DirectEnumFieldFfi.set_bodyType(this, cast value);
+		return value;
+	}
+
+
 	public var angle(get, set):Float;
 
 	inline function get_angle():Float return RigidBody2D_Ffi.get_angle(this);

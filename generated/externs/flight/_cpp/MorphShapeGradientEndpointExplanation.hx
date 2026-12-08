@@ -9,7 +9,24 @@ private extern class MorphShapeGradientEndpointExplanation_Ffi {
 	@:native("flight_set_morph_shape_gradient_endpoint_explanation_supported") static function set_supported(ptr:cpp.Star<cpp.Void>, value:Bool):Bool;
 }
 
+private extern class MorphShapeGradientEndpointExplanation_DirectEnumFieldFfi {
+	@:native("flight_get_morph_shape_gradient_endpoint_explanation_reason")
+	static function get_reason(ptr:cpp.Star<cpp.Void>):Int;
+	@:native("flight_set_morph_shape_gradient_endpoint_explanation_reason")
+	static function set_reason(ptr:cpp.Star<cpp.Void>, value:Int):Bool;
+}
+
 abstract MorphShapeGradientEndpointExplanation(cpp.Star<cpp.Void>) {
+	public var reason(get, set):flight.MorphShapeGradientEndpointReason;
+
+	inline function get_reason():flight.MorphShapeGradientEndpointReason return cast MorphShapeGradientEndpointExplanation_DirectEnumFieldFfi.get_reason(this);
+
+	inline function set_reason(value:flight.MorphShapeGradientEndpointReason):flight.MorphShapeGradientEndpointReason {
+		MorphShapeGradientEndpointExplanation_DirectEnumFieldFfi.set_reason(this, cast value);
+		return value;
+	}
+
+
 	public var endStopCount(get, set):Int;
 
 	inline function get_endStopCount():Int return MorphShapeGradientEndpointExplanation_Ffi.get_endStopCount(this);

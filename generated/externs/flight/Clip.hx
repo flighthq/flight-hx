@@ -391,6 +391,11 @@ extern inline function disableClipGuards():Void {
 }
 #end
 #if (js && flight_esm)
+extern inline function enableClipGuards(logState:Dynamic, clock:Dynamic):Void {
+	flight._js._fn.Clip.enableClipGuards(logState, clock);
+}
+#end
+#if (js && flight_esm)
 extern inline function freeClipRegionRef(ptr:ClipRegion):Void {
 	flight._js._fn.Clip.freeClipRegionRef(ptr);
 }

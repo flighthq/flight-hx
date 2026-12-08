@@ -1,5 +1,5 @@
 {
-  "sourceCommit": "6a8cec10890408e9b494b6c53bd2471a6b0433a0",
+  "sourceCommit": "db412ead93855ca480d4a5ee507643d300872d75",
   "patches": [
     "patches/flight/0016-esm-host-seams.patch",
     "patches/flight/0017-binding-carriers-and-fields.patch",
@@ -9,7 +9,7 @@
     "patches/flight/0021-validate-public-esm-exports.patch",
     "patches/flight/0022-preserve-path-release.patch",
     "patches/flight/0023-guard-hashlink-field-offsets.patch",
-    "patches/flight/0024-use-upstream-string-field-accessors.patch",
-    "patches/flight/0025-fix-desktop-host-carriers.patch"
+    "patches/flight/0025-fix-desktop-host-carriers.patch",
+    "patches/flight/0026-adapt-generated-externs-to-current-flight.patch"
   ]
 }

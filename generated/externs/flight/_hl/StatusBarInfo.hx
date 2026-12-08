@@ -1,6 +1,23 @@
 package flight._hl;
 
+private extern class StatusBarInfo_DirectEnumFieldFfi {
+	@:hlNative("flight", "flight_get_status_bar_info_style")
+	static function get_style(ptr:hl.Bytes):Int;
+	@:hlNative("flight", "flight_set_status_bar_info_style")
+	static function set_style(ptr:hl.Bytes, value:Int):Bool;
+}
+
 abstract StatusBarInfo(hl.Bytes) {
+	public var style(get, set):flight.StatusBarStyle;
+
+	inline function get_style():flight.StatusBarStyle return cast StatusBarInfo_DirectEnumFieldFfi.get_style(this);
+
+	inline function set_style(value:flight.StatusBarStyle):flight.StatusBarStyle {
+		StatusBarInfo_DirectEnumFieldFfi.set_style(this, cast value);
+		return value;
+	}
+
+
 	public var color(get, set):Int;
 
 	inline function get_color():Int return this.getI32(16);

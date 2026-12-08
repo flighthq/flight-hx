@@ -1,8 +1,8 @@
 diff --git a/crates/flight-bindgen/src/dispatch.rs b/crates/flight-bindgen/src/dispatch.rs
-index 3db346f7..3b7542f9 100644
+index bb1651ff..dd412f58 100644
 --- a/crates/flight-bindgen/src/dispatch.rs
 +++ b/crates/flight-bindgen/src/dispatch.rs
-@@ -107,9 +107,13 @@ pub fn generate(
+@@ -127,9 +127,13 @@ pub fn generate(
          }
      }
  
@@ -17,7 +17,7 @@ index 3db346f7..3b7542f9 100644
              module_name,
              fns,
              has_matching_type,
-@@ -117,6 +121,18 @@ pub fn generate(
+@@ -137,6 +141,18 @@ pub fn generate(
              &emitted_enums,
              js_functions,
          );

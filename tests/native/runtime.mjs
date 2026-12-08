@@ -4,6 +4,7 @@ import { chmodSync, constants, copyFileSync, cpSync, existsSync, mkdirSync, mkdt
 import path from 'node:path';
 import { testEnvironment } from '../../tools/native/test-environment.mjs';
 import { nativePayload } from '../../tools/native/artifacts.mjs';
+import { targetExclusions } from '../../tools/externs/target-exclusions.mjs';
 
 const root = path.resolve(import.meta.dirname, '../..');
 const host = {
@@ -54,7 +55,9 @@ assert.ok(existsSync(path.join(cpp, host.core)), 'Plain hxcpp did not deploy its
 process.stdout.write('Installed hxcpp shared-library consumer passed.\n');
 const hl = path.join(work, 'hl');
 mkdirSync(hl);
-run('haxe', ['-lib', 'flight', '-cp', src, '-main', 'Smoke', '-dce', 'no', '--macro', 'include("flight", true, ["flight._cpp", "flight._js", "flight.esm"])', '-hl', path.join(hl, 'smoke.hl')], work, consumerEnvironment);
+const excluded = targetExclusions(path.join(installedFlight, 'generated/externs'), 'hl');
+run('haxe', ['-lib', 'flight', '-cp', src, '-main', 'Smoke', '-dce', 'no', '--macro',
+  `include("flight", true, ${JSON.stringify(excluded)})`, '-hl', path.join(hl, 'smoke.hl')], work, consumerEnvironment);
 for (const filename of readdirSync(hlRuntime).filter((name) => name === host.hl || /\.(dll|dylib|so|hdll)$/u.test(name)))
   copyFileSync(path.join(hlRuntime, filename), path.join(hl, filename));
 if (process.platform !== 'win32') chmodSync(path.join(hl, host.hl), 0o755);

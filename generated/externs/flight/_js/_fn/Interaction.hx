@@ -79,7 +79,7 @@ extern class Interaction {
 	@:native("getNodeCursor")
 	public static function getNodeCursor(source:Dynamic):Null<flight._js.Cursor>;
 	@:native("getNodeHitArea")
-	public static function getNodeHitArea(source:Dynamic):Null<flight._js.NodeInteractionStateRef>;
+	public static function getNodeHitArea(source:Dynamic):Null<flight._js.HitArea>;
 	@:native("getNodeInteractionState")
 	public static function getNodeInteractionState(source:Dynamic):Null<flight._js.NodeInteractionStateRef>;
 	@:native("getNodeTabIndex")
@@ -123,9 +123,9 @@ extern class Interaction {
 	/** Native allocation release is unnecessary on JavaScript. */
 	public static inline function freeNodeInteractionState(ptr:flight._js.NodeInteractionState):Void {}
 	/** Native allocation release is unnecessary on JavaScript. */
-	public static inline function freeNodeInteractionStateRef(ptr:flight._js.NodeInteractionState):Void {}
-	/** Native allocation release is unnecessary on JavaScript. */
 	public static inline function freeCursor(ptr:flight._js.Cursor):Void {}
+	/** Native allocation release is unnecessary on JavaScript. */
+	public static inline function freeHitArea(ptr:flight._js.HitArea):Void {}
 	/** Native allocation release is unnecessary on JavaScript. */
 	public static inline function freeNodeInteractiveStateBinding(ptr:flight._js.NodeInteractiveStateBinding):Void {}
 	/** Native allocation release is unnecessary on JavaScript. */

@@ -21,7 +21,24 @@ private extern class Physics2DStepExplanation_Ffi {
 	@:native("flight_set_physics2_dstep_explanation_velocity_iterations_valid") static function set_velocityIterationsValid(ptr:cpp.Star<cpp.Void>, value:Bool):Bool;
 }
 
+private extern class Physics2DStepExplanation_DirectEnumFieldFfi {
+	@:native("flight_get_physics2_dstep_explanation_status")
+	static function get_status(ptr:cpp.Star<cpp.Void>):Int;
+	@:native("flight_set_physics2_dstep_explanation_status")
+	static function set_status(ptr:cpp.Star<cpp.Void>, value:Int):Bool;
+}
+
 abstract Physics2DStepExplanation(cpp.Star<cpp.Void>) {
+	public var status(get, set):flight.Physics2DStepStatus;
+
+	inline function get_status():flight.Physics2DStepStatus return cast Physics2DStepExplanation_DirectEnumFieldFfi.get_status(this);
+
+	inline function set_status(value:flight.Physics2DStepStatus):flight.Physics2DStepStatus {
+		Physics2DStepExplanation_DirectEnumFieldFfi.set_status(this, cast value);
+		return value;
+	}
+
+
 	public var bodyStateValid(get, set):Bool;
 
 	inline function get_bodyStateValid():Bool return Physics2DStepExplanation_Ffi.get_bodyStateValid(this);

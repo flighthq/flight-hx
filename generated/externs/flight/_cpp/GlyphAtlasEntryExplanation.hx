@@ -13,7 +13,24 @@ private extern class GlyphAtlasEntryExplanation_Ffi {
 	@:native("flight_set_glyph_atlas_entry_explanation_usable_height") static function set_usableHeight(ptr:cpp.Star<cpp.Void>, value:Int):Int;
 }
 
+private extern class GlyphAtlasEntryExplanation_DirectEnumFieldFfi {
+	@:native("flight_get_glyph_atlas_entry_explanation_reason")
+	static function get_reason(ptr:cpp.Star<cpp.Void>):Int;
+	@:native("flight_set_glyph_atlas_entry_explanation_reason")
+	static function set_reason(ptr:cpp.Star<cpp.Void>, value:Int):Bool;
+}
+
 abstract GlyphAtlasEntryExplanation(cpp.Star<cpp.Void>) {
+	public var reason(get, set):flight.GlyphAtlasEntryBlockReason;
+
+	inline function get_reason():flight.GlyphAtlasEntryBlockReason return cast GlyphAtlasEntryExplanation_DirectEnumFieldFfi.get_reason(this);
+
+	inline function set_reason(value:flight.GlyphAtlasEntryBlockReason):flight.GlyphAtlasEntryBlockReason {
+		GlyphAtlasEntryExplanation_DirectEnumFieldFfi.set_reason(this, cast value);
+		return value;
+	}
+
+
 	public var renderable(get, set):Bool;
 
 	inline function get_renderable():Bool return GlyphAtlasEntryExplanation_Ffi.get_renderable(this);

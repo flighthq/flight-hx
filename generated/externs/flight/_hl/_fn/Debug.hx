@@ -2,7 +2,7 @@ package flight._hl._fn;
 
 extern class Debug {
 	@:hlNative("flight", "flight_create_debug_state")
-	public static function createDebugState():flight._hl.DebugState;
+	public static function createDebugState():hl.Bytes;
 	@:hlNative("flight", "flight_disable_debug")
 	public static function disableDebug(state:hl.Bytes, logState:hl.Bytes):Void;
 	@:hlNative("flight", "flight_enable_debug")
@@ -19,6 +19,6 @@ extern class Debug {
 	public static function endDebugSpan(logState:hl.Bytes, nowMs:Float, timer:flight._hl.LogTimer):Float;
 	@:hlNative("flight", "flight_mark_debug_frame")
 	public static function markDebugFrame(state:hl.Bytes, logState:hl.Bytes, nowMs:Float, label:hl.Bytes, channel:hl.Bytes):Void;
-	@:hlNative("flight", "flight_free_debug_state")
-	public static function freeDebugState(ptr:flight._hl.DebugState):Void;
+	@:hlNative("flight", "flight_free_debug_state_ref")
+	public static function freeDebugStateRef(ptr:flight._hl.DebugState):Void;
 }

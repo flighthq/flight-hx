@@ -12,6 +12,8 @@ extern class Connectivity {
 	public static function detachConnectivity(connectivity:flight._js.Connectivity):Void;
 	@:native("disposeConnectivity")
 	public static function disposeConnectivity(connectivity:flight._js.Connectivity):Void;
+	@:native("getConnectivityOnline")
+	public static function getConnectivityOnline(hostConnectivityStatus:flight._js.HostConnectivityStatusCapability):Null<Bool>;
 	@:native("getConnectivityStatus")
 	public static function getConnectivityStatus(out:flight._js.ConnectivityStatus, hostConnectivityStatus:flight._js.HostConnectivityStatusCapability):Void;
 	@:native("hasConnectivityStatusChanged")
@@ -22,6 +24,10 @@ extern class Connectivity {
 	public static function isConnectivitySaveDataEnabled(hostConnectivityStatus:flight._js.HostConnectivityStatusCapability):Bool;
 	/** Native allocation release is unnecessary on JavaScript. */
 	public static inline function freeConnectivity(ptr:flight._js.Connectivity):Void {}
+	/** Native allocation release is unnecessary on JavaScript. */
+	public static inline function freeConnectivityReachability(ptr:flight._js.ConnectivityReachability):Void {}
+	/** Native allocation release is unnecessary on JavaScript. */
+	public static inline function freeConnectivityReachabilityOptions(ptr:flight._js.ConnectivityReachabilityOptions):Void {}
 	/** Native allocation release is unnecessary on JavaScript. */
 	public static inline function freeConnectivityStatus(ptr:flight._js.ConnectivityStatus):Void {}
 }

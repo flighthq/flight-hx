@@ -80,4 +80,6 @@ extern class Spritesheet {
 	public static inline function freeSpritesheetFrameRef(ptr:flight._js.SpritesheetFrame):Void {}
 	/** Native allocation release is unnecessary on JavaScript. */
 	public static inline function freeSpritesheetPlayerRef(ptr:flight._js.SpritesheetPlayer):Void {}
+	/** Native allocation release is unnecessary on JavaScript. */
+	public static inline function freeSpritesheetPlayerPool(ptr:flight._js.SpritesheetPlayerPool):Void {}
 }

@@ -14,19 +14,19 @@ extern class Scene2dFormats {
 	@:native("flight_create_lottie_registry")
 	public static function createLottieRegistry():flight._cpp.LottieRegistry;
 	@:native("flight_get_lottie_layer_handler")
-	public static function getLottieLayerHandler(registry:flight._cpp.LottieRegistry, kind:flight._cpp.LottieLayerKind):flight._cpp.LottieLayerHandler;
+	public static function getLottieLayerHandler(registry:flight._cpp.LottieRegistry, kind:Int):flight._cpp.LottieLayerHandler;
 	@:native("flight_get_lottie_mask_handler")
 	public static function getLottieMaskHandler(registry:flight._cpp.LottieRegistry, kind:cpp.ConstCharStar):flight._cpp.LottieMaskHandler;
 	@:native("flight_get_lottie_shape_item_handler")
 	public static function getLottieShapeItemHandler(registry:flight._cpp.LottieRegistry, kind:cpp.ConstCharStar):flight._cpp.LottieShapeItemHandler;
 	@:native("flight_register_lottie_layer_handler")
-	public static function registerLottieLayerHandler(registry:flight._cpp.LottieRegistry, kind:flight._cpp.LottieLayerKind, handle:flight._cpp.LottieLayerHandler):Void;
+	public static function registerLottieLayerHandler(registry:flight._cpp.LottieRegistry, kind:Int, handle:flight._cpp.LottieLayerHandler):Void;
 	@:native("flight_register_lottie_mask_handler")
 	public static function registerLottieMaskHandler(registry:flight._cpp.LottieRegistry, kind:cpp.ConstCharStar, handle:flight._cpp.LottieMaskHandler):Void;
 	@:native("flight_register_lottie_shape_item_handler")
 	public static function registerLottieShapeItemHandler(registry:flight._cpp.LottieRegistry, kind:cpp.ConstCharStar, handle:flight._cpp.LottieShapeItemHandler):Void;
 	@:native("flight_unregister_lottie_layer_handler")
-	public static function unregisterLottieLayerHandler(registry:flight._cpp.LottieRegistry, kind:flight._cpp.LottieLayerKind):Bool;
+	public static function unregisterLottieLayerHandler(registry:flight._cpp.LottieRegistry, kind:Int):Bool;
 	@:native("flight_unregister_lottie_mask_handler")
 	public static function unregisterLottieMaskHandler(registry:flight._cpp.LottieRegistry, kind:cpp.ConstCharStar):Bool;
 	@:native("flight_unregister_lottie_shape_item_handler")
@@ -85,8 +85,6 @@ extern class Scene2dFormats {
 	public static function riveRequirementKeyNamespace():cpp.ConstCharStar;
 	@:native("flight_register_rive_shape_handlers")
 	public static function registerRiveShapeHandlers(registry:flight._cpp.RiveImportRegistry):Void;
-	@:native("flight_append_rive_shape_geometry")
-	public static function appendRiveShapeGeometry(shape:flight._cpp.FlightNode, paths:cpp.Star<cpp.Void>, pathsLen:Int):Void;
 	@:native("flight_register_rive_paint_handlers")
 	public static function registerRivePaintHandlers(registry:flight._cpp.RiveImportRegistry):Void;
 	@:native("flight_register_rive_path_handlers")
@@ -125,6 +123,10 @@ extern class Scene2dFormats {
 	public static function parseSvgRequirements(source:cpp.ConstCharStar):flight._cpp.RequirementSet;
 	@:native("flight_svg_requirement_key_namespace")
 	public static function svgRequirementKeyNamespace():cpp.ConstCharStar;
+	@:native("flight_free_lottie_shape_path")
+	public static function freeLottieShapePath(ptr:flight._cpp.LottieShapePath):Void;
+	@:native("flight_free_lottie_gradient_paint")
+	public static function freeLottieGradientPaint(ptr:flight._cpp.LottieGradientPaint):Void;
 	@:native("flight_free_lottie_registry")
 	public static function freeLottieRegistry(ptr:flight._cpp.LottieRegistry):Void;
 	@:native("flight_free_lottie_layer_handler")

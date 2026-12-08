@@ -1,6 +1,23 @@
 package flight._hl;
 
+private extern class Physics3DStepExplanation_DirectEnumFieldFfi {
+	@:hlNative("flight", "flight_get_physics3_dstep_explanation_status")
+	static function get_status(ptr:hl.Bytes):Int;
+	@:hlNative("flight", "flight_set_physics3_dstep_explanation_status")
+	static function set_status(ptr:hl.Bytes, value:Int):Bool;
+}
+
 abstract Physics3DStepExplanation(hl.Bytes) {
+	public var status(get, set):flight.Physics3DStepStatus;
+
+	inline function get_status():flight.Physics3DStepStatus return cast Physics3DStepExplanation_DirectEnumFieldFfi.get_status(this);
+
+	inline function set_status(value:flight.Physics3DStepStatus):flight.Physics3DStepStatus {
+		Physics3DStepExplanation_DirectEnumFieldFfi.set_status(this, cast value);
+		return value;
+	}
+
+
 	public var bodyStateValid(get, set):Bool;
 
 	inline function get_bodyStateValid():Bool return this.getUI8(4) != 0;

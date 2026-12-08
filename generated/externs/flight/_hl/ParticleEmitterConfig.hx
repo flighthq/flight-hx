@@ -1,6 +1,37 @@
 package flight._hl;
 
+private extern class ParticleEmitterConfig_OptionalU32FieldFfi {
+	@:hlNative("flight", "flight_has_particle_emitter_config_blend_mode")
+	static function has_blendMode(ptr:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_clear_particle_emitter_config_blend_mode")
+	static function clear_blendMode(ptr:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_get_particle_emitter_config_blend_mode")
+	static function get_blendMode(ptr:hl.Bytes, out:hl.Ref<Int>):Bool;
+	@:hlNative("flight", "flight_set_particle_emitter_config_blend_mode")
+	static function set_blendMode(ptr:hl.Bytes, value:Int):Bool;
+}
+
 abstract ParticleEmitterConfig(hl.Bytes) {
+	public var blendMode(get, set):Null<flight.ParticleBlendMode>;
+
+	inline function get_blendMode():Null<flight.ParticleBlendMode> {
+		var out:Int = 0;
+		return ParticleEmitterConfig_OptionalU32FieldFfi.get_blendMode(this, hl.Ref.make(out)) ? cast out : null;
+	}
+
+	inline function set_blendMode(value:Null<flight.ParticleBlendMode>):Null<flight.ParticleBlendMode> {
+		if (value == null) {
+			ParticleEmitterConfig_OptionalU32FieldFfi.clear_blendMode(this);
+			return null;
+		}
+		ParticleEmitterConfig_OptionalU32FieldFfi.set_blendMode(this, cast value);
+		return value;
+	}
+
+	public inline function hasBlendMode():Bool return ParticleEmitterConfig_OptionalU32FieldFfi.has_blendMode(this);
+	public inline function clearBlendMode():Bool return ParticleEmitterConfig_OptionalU32FieldFfi.clear_blendMode(this);
+
+
 	public var alphaEnd(get, set):Single;
 
 	inline function get_alphaEnd():Single return this.getF32(24);

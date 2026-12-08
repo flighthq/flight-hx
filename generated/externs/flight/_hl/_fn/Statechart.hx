@@ -5,6 +5,10 @@ extern class Statechart {
 	public static function areStatechartGuardsEnabled(instance:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_disable_statechart_guards")
 	public static function disableStatechartGuards(instance:hl.Bytes):Void;
+	@:hlNative("flight", "flight_create_statechart_condition")
+	public static function createStatechartCondition(inputIndex:Int, comparison:Int, value:Float):flight._hl.StatechartCondition;
+	@:hlNative("flight", "flight_create_statechart_input")
+	public static function createStatechartInput(kind:Int, initialValue:Float):flight._hl.StatechartInput;
 	@:hlNative("flight", "flight_create_statechart_instance")
 	public static function createStatechartInstance(chart:hl.Bytes):hl.Bytes;
 	@:hlNative("flight", "flight_advance_statechart_instance")
@@ -39,8 +43,20 @@ extern class Statechart {
 	public static function statechartNestedStateKind():hl.Bytes;
 	@:hlNative("flight", "flight_statechart_transition_status")
 	public static function statechartTransitionStatus(label:hl.Bytes):haxe.Int64;
+	@:hlNative("flight", "flight_free_statechart_raw_ref")
+	public static function freeStatechartRawRef(ptr:flight._hl.StatechartRaw):Void;
+	@:hlNative("flight", "flight_free_statechart_condition")
+	public static function freeStatechartCondition(ptr:flight._hl.StatechartCondition):Void;
+	@:hlNative("flight", "flight_free_statechart_input")
+	public static function freeStatechartInput(ptr:flight._hl.StatechartInput):Void;
 	@:hlNative("flight", "flight_free_statechart_instance_raw_ref")
 	public static function freeStatechartInstanceRawRef(ptr:flight._hl.StatechartInstanceRaw):Void;
+	@:hlNative("flight", "flight_free_statechart_region")
+	public static function freeStatechartRegion(ptr:flight._hl.StatechartRegion):Void;
+	@:hlNative("flight", "flight_free_statechart_state")
+	public static function freeStatechartState(ptr:flight._hl.StatechartState):Void;
+	@:hlNative("flight", "flight_free_statechart_transition")
+	public static function freeStatechartTransition(ptr:flight._hl.StatechartTransition):Void;
 	@:hlNative("flight", "flight_free_statechart_transition_explanation")
 	public static function freeStatechartTransitionExplanation(ptr:flight._hl.StatechartTransitionExplanation):Void;
 	@:hlNative("flight", "flight_free_statechart_signals")

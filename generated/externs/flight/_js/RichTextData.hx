@@ -37,9 +37,6 @@ abstract RichTextData(Dynamic) {
 	public var selectable(get, set):Bool;
 	inline function get_selectable():Bool return untyped this.selectable;
 	inline function set_selectable(value:Bool):Bool return untyped this.selectable = value;
-	public var text(get, set):String;
-	inline function get_text():String return untyped this.text;
-	inline function set_text(value:String):String return untyped this.text = value;
 	public var textColor(get, set):Int;
 	inline function get_textColor():Int return untyped this.textColor;
 	inline function set_textColor(value:Int):Int return untyped this.textColor = value;

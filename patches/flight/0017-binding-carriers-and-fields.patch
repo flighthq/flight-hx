@@ -1,8 +1,8 @@
 diff --git a/Cargo.lock b/Cargo.lock
-index a3bf9808..fceda049 100644
+index fe6dde6d..b5090223 100644
 --- a/Cargo.lock
 +++ b/Cargo.lock
-@@ -566,6 +566,7 @@ version = "0.6.0"
+@@ -675,6 +675,7 @@ version = "0.6.0"
  dependencies = [
   "flight-compiler",
   "serde_json",
@@ -23,10 +23,10 @@ index 15ec8a74..3e91f0be 100644
  [lints]
  workspace = true
 diff --git a/crates/flight-bindgen/src/dispatch.rs b/crates/flight-bindgen/src/dispatch.rs
-index c3a16c0a..db8c485b 100644
+index 34fefc49..692fe71c 100644
 --- a/crates/flight-bindgen/src/dispatch.rs
 +++ b/crates/flight-bindgen/src/dispatch.rs
-@@ -354,8 +354,7 @@ fn emit_dispatch_function(
+@@ -387,8 +387,7 @@ fn emit_dispatch_function(
      // Logical JavaScript SDK signatures differ from native ABI carriers (arrays, callbacks,
      // options). Keep that difference in the producer instead of requiring a fake C ABI JS module.
      let (js_params, mut js_ret) = crate::haxe_js::signature(func, "")?;
@@ -36,7 +36,7 @@ index c3a16c0a..db8c485b 100644
          .iter()
          .map(|p| to_camel_case(&p.name))
          .collect::<Vec<_>>()
-@@ -832,7 +831,7 @@ extern inline function getLastPoint(randomFn:Dynamic, randomCtx:Dynamic, mean:Fl
+@@ -865,7 +864,7 @@ extern inline function getLastPoint(randomFn:Dynamic, randomCtx:Dynamic, mean:Fl
          assert_eq!(policy, Ok(()));
          crate::haxe_hl::generate(&exports, &directory, &BTreeMap::new(), Some(&surface));
          crate::haxe_cpp::generate(&exports, &directory, Some(&surface));
@@ -45,7 +45,7 @@ index c3a16c0a..db8c485b 100644
          generate(&exports, &directory, Some(&surface));
          let read = |path: &str| fs::read_to_string(directory.join(path)).unwrap();
          let hl = read("flight/_hl/_fn/Audio.hx");
-@@ -1004,7 +1003,7 @@ extern inline function getLastPoint(randomFn:Dynamic, randomCtx:Dynamic, mean:Fl
+@@ -1037,7 +1036,7 @@ extern inline function getLastPoint(randomFn:Dynamic, randomCtx:Dynamic, mean:Fl
          assert!(triples.errors.is_empty(), "{triples:?}");
          crate::haxe_hl::generate(&exports, &directory, &BTreeMap::new(), Some(&surface));
          crate::haxe_cpp::generate(&exports, &directory, Some(&surface));
@@ -54,185 +54,6 @@ index c3a16c0a..db8c485b 100644
          generate(&exports, &directory, Some(&surface));
          return (directory, triples.bound);
      }
-diff --git a/crates/flight-bindgen/src/ffi_surface.rs b/crates/flight-bindgen/src/ffi_surface.rs
-index 97048a09..8d341672 100644
---- a/crates/flight-bindgen/src/ffi_surface.rs
-+++ b/crates/flight-bindgen/src/ffi_surface.rs
-@@ -229,6 +229,15 @@ pub fn get_ffi_field_access(
-     };
- }
- 
-+pub fn get_string_field_access(surface: &FfiSurface, getter: &str, setter: &str) -> FieldAccess {
-+    FieldAccess {
-+        get: surface.c.get(getter).is_some_and(|s| s.ret == "char *" && s.params == ["void *"])
-+            && surface.hl.get(getter).is_some_and(|s| s.ret == "_BYTES" && s.params == ["_BYTES"]),
-+        set: surface.c.get(setter).is_some_and(|s| s.ret == "void" && s.params == ["void *", "const char *"])
-+            && surface.hl.get(setter).is_some_and(|s| s.ret == "_VOID" && s.params == ["_BYTES", "_BYTES"]),
-+    }
-+}
-+
- // True when a native (HashLink/hxcpp) backend may bind `symbol`: it is on the C surface and not a
- // reviewed native skip.
- pub fn has_native_ffi_symbol(surface: &FfiSurface, symbol: &str) -> bool {
-diff --git a/crates/flight-bindgen/src/haxe_common.rs b/crates/flight-bindgen/src/haxe_common.rs
-index 0a80a205..86d45602 100644
---- a/crates/flight-bindgen/src/haxe_common.rs
-+++ b/crates/flight-bindgen/src/haxe_common.rs
-@@ -955,7 +955,7 @@ pub fn enforce_native_binding_policy(
-     for crate_export in exports {
-         for parsed in &crate_export.structs {
-             let snake = to_snake_case(&parsed.name);
--            for field in &parsed.fields {
-+            for field in parsed.fields.iter().filter(|field| field.ty != "String") {
-                 let getter = format!("flight_get_{snake}_{}", field.name);
-                 let setter = format!("flight_set_{snake}_{}", field.name);
-                 if symbol_has_native_node(surface, &getter)
-@@ -1523,6 +1523,13 @@ pub fn resolve_ffi_field_access(
-         };
-     };
-     let snake = to_snake_case(type_name);
-+    if field.ty == "String" {
-+        return crate::ffi_surface::get_string_field_access(
-+            surface,
-+            &format!("flight_field_get_{snake}_{}", field.name),
-+            &format!("flight_field_set_{snake}_{}", field.name),
-+        );
-+    }
-     return get_ffi_field_access(
-         surface,
-         &format!("flight_get_{snake}_{}", field.name),
-@@ -1531,6 +1538,28 @@ pub fn resolve_ffi_field_access(
-     );
- }
- 
-+pub fn emit_string_field(
-+    output: &mut String, ffi: &str, name: &str, access: FieldAccess, hl: bool,
-+) {
-+    writeln!(output, "\t{}", field_property_declaration(name, "String", access)).unwrap();
-+    if access.get {
-+        let read = if hl {
-+            "@:privateAccess String.fromUTF8(raw)"
-+        } else {
-+            "(cast raw : cpp.ConstCharStar)"
-+        };
-+        writeln!(output, "\tinline function get_{name}():String {{ var raw = {ffi}.get_{name}(this); if (raw == null) return null; var value:String = {read}; {ffi}.freeString(raw); return value; }}").unwrap();
-+    }
-+    if access.set {
-+        let write = if hl {
-+            "var raw:hl.Bytes = null; if (value != null) { var bytes = haxe.io.Bytes.ofString(value); raw = new hl.Bytes(bytes.length + 1); raw.blit(0, bytes.getData(), 0, bytes.length); raw.setUI8(bytes.length, 0); } "
-+        } else {
-+            "var raw:cpp.ConstCharStar = cast value; "
-+        };
-+        writeln!(output, "\tinline function set_{name}(value:String):String {{ {write}{ffi}.set_{name}(this, raw); return value; }}").unwrap();
-+    }
-+}
-+
- pub fn scalar_to_haxe(ty: &str) -> &str {
-     match ty {
-         "f32" => "Single",
-diff --git a/crates/flight-bindgen/src/haxe_cpp.rs b/crates/flight-bindgen/src/haxe_cpp.rs
-index 63a350bf..3cdde5bc 100644
---- a/crates/flight-bindgen/src/haxe_cpp.rs
-+++ b/crates/flight-bindgen/src/haxe_cpp.rs
-@@ -154,6 +154,10 @@ fn emit_type_file(
-     writeln!(output, "abstract {ty}(cpp.Star<cpp.Void>) {{").unwrap();
- 
-     for (field, access) in &fields {
-+        if field.ty == "String" {
-+            crate::haxe_common::emit_string_field(&mut output, &format!("{ty}_Ffi"), &to_camel_case(&field.name), *access, false);
-+            continue;
-+        }
-         let haxe_ty = scalar_to_haxe(&field.ty);
-         let haxe_name = to_camel_case(&field.name);
-         let ffi_class = format!("{ty}_Ffi");
-@@ -197,7 +201,21 @@ fn emit_type_file(
- fn emit_ffi_class(output: &mut String, ty: &str, fields: &[(&StructField, FieldAccess)]) {
-     let snake = to_snake_case(ty);
-     writeln!(output, "private extern class {ty}_Ffi {{").unwrap();
-+    if fields.iter().any(|(f, access)| f.ty == "String" && access.get) {
-+        writeln!(output, "\t@:native(\"flight_free_string\") static function freeString(value:cpp.RawPointer<cpp.Char>):Void;").unwrap();
-+    }
-     for (field, access) in fields {
-+        if field.ty == "String" {
-+            let name = &field.name;
-+            let property = to_camel_case(name);
-+            if access.get {
-+                writeln!(output, "\t@:native(\"flight_field_get_{snake}_{name}\") static function get_{property}(ptr:cpp.Star<cpp.Void>):cpp.RawPointer<cpp.Char>;").unwrap();
-+            }
-+            if access.set {
-+                writeln!(output, "\t@:native(\"flight_field_set_{snake}_{name}\") static function set_{property}(ptr:cpp.Star<cpp.Void>, value:cpp.ConstCharStar):Void;").unwrap();
-+            }
-+            continue;
-+        }
-         let haxe_ty = scalar_to_haxe(&field.ty);
-         let haxe_name = to_camel_case(&field.name);
-         let getter_ffi = format!("flight_get_{snake}_{}", field.name);
-diff --git a/crates/flight-bindgen/src/haxe_hl.rs b/crates/flight-bindgen/src/haxe_hl.rs
-index 7690a37d..5e6e72fb 100644
---- a/crates/flight-bindgen/src/haxe_hl.rs
-+++ b/crates/flight-bindgen/src/haxe_hl.rs
-@@ -297,10 +297,17 @@ fn emit_type_file(
-     writeln!(output).unwrap();
- 
-     let all_fields = parsed_struct.map(|s| &s.fields[..]).unwrap_or(&[]);
-+    // Rust String storage cannot be read by HashLink's direct scalar offset path.
-+    let scalar_offset = |field: &crate::parse::StructField| {
-+        if field.ty == "String" {
-+            return None;
-+        }
-+        struct_offsets.and_then(|offsets| offsets.get(&field.name).copied())
-+    };
-     let fields: Vec<_> = all_fields
-         .iter()
-         .filter_map(|f| {
--            let access = if struct_offsets.and_then(|m| m.get(&f.name)).is_some() {
-+            let access = if scalar_offset(f).is_some() {
-                 FieldAccess {
-                     get: true,
-                     set: true,
-@@ -324,12 +331,26 @@ fn emit_type_file(
-     // private extern class that takes the handle explicitly, mirroring the hxcpp `_Ffi` class.
-     let native_fields: Vec<_> = fields
-         .iter()
--        .filter(|(f, _)| struct_offsets.and_then(|m| m.get(&f.name)).is_none())
-+        .filter(|(f, _)| scalar_offset(f).is_none())
-         .collect();
-     if !native_fields.is_empty() {
-         let snake = to_snake_case(ty);
-         writeln!(output, "private extern class {ty}_Ffi {{").unwrap();
-+        if native_fields.iter().any(|(f, access)| f.ty == "String" && access.get) {
-+            writeln!(output, "\t@:hlNative(\"{LIB_NAME}\", \"flight_free_string\")\n\tstatic function freeString(value:hl.Bytes):Void;").unwrap();
-+        }
-         for (field, access) in &native_fields {
-+            if field.ty == "String" {
-+                let name = &field.name;
-+                let property = to_camel_case(name);
-+                if access.get {
-+                    writeln!(output, "\t@:hlNative(\"{LIB_NAME}\", \"flight_field_get_{snake}_{name}\")\n\tstatic function get_{property}(ptr:hl.Bytes):hl.Bytes;").unwrap();
-+                }
-+                if access.set {
-+                    writeln!(output, "\t@:hlNative(\"{LIB_NAME}\", \"flight_field_set_{snake}_{name}\")\n\tstatic function set_{property}(ptr:hl.Bytes, value:hl.Bytes):Void;").unwrap();
-+                }
-+                continue;
-+            }
-             let haxe_ty = scalar_to_haxe(&field.ty);
-             let haxe_name = to_camel_case(&field.name);
-             if access.get {
-@@ -366,9 +387,13 @@ fn emit_type_file(
-     writeln!(output, "abstract {ty}(hl.Bytes) {{").unwrap();
- 
-     for (field, access) in &fields {
-+        if field.ty == "String" {
-+            crate::haxe_common::emit_string_field(&mut output, &format!("{ty}_Ffi"), &to_camel_case(&field.name), *access, true);
-+            continue;
-+        }
-         let haxe_ty = scalar_to_haxe(&field.ty);
-         let haxe_name = to_camel_case(&field.name);
--        let offset = struct_offsets.and_then(|m| m.get(&field.name).copied());
-+        let offset = scalar_offset(field);
- 
-         writeln!(
-             output,
 diff --git a/crates/flight-bindgen/src/haxe_js.rs b/crates/flight-bindgen/src/haxe_js.rs
 index 05384385..642f1d49 100644
 --- a/crates/flight-bindgen/src/haxe_js.rs
@@ -394,19 +215,19 @@ index 05384385..642f1d49 100644
 +    writeln!(out, "\tinline function set_{name}(value:{ty}):{ty} {{ untyped this.{name} = value;{invalidate} return value; }}").unwrap();
 +}
 diff --git a/crates/flight-bindgen/src/main.rs b/crates/flight-bindgen/src/main.rs
-index c194131c..52154062 100644
+index 94394662..59a6018a 100644
 --- a/crates/flight-bindgen/src/main.rs
 +++ b/crates/flight-bindgen/src/main.rs
-@@ -8,6 +8,8 @@ mod haxe_hl;
- mod haxe_host;
- mod haxe_js;
+@@ -12,6 +12,8 @@ mod haxe_js;
  mod haxe_js_typed;
+ mod list_handle;
+ mod native_string;
 +#[path = "../../flight-ffi/node_types.rs"]
 +mod node_types;
  mod offsets;
- mod parse;
- 
-@@ -106,14 +108,24 @@ fn main() {
+ mod option_field;
+ mod option_pointer_field;
+@@ -480,7 +482,12 @@ fn main() {
              dispatch::generate(&exports, &out_dir, ffi_surface.as_ref());
          }
          "haxe-js" => {
@@ -420,9 +241,10 @@ index c194131c..52154062 100644
              let facades = dispatch::generate(&exports, &out_dir, ffi_surface.as_ref());
              generate_typed_js(&crates_dir, &out_dir, &rust_js, &facades);
          }
-         "haxe" => {
-             haxe_hl::generate(&exports, &out_dir, &field_offsets, ffi_surface.as_ref());
-             haxe_cpp::generate(&exports, &out_dir, ffi_surface.as_ref());
+@@ -577,7 +584,12 @@ fn main() {
+                 &record_list_fields,
+                 option_field::NativeOptionTarget::Cpp,
+             );
 -            let rust_js = haxe_js::generate(&exports, &out_dir, ffi_surface.as_ref());
 +            let rust_js = haxe_js::generate(
 +                &exports,
@@ -430,381 +252,9 @@ index c194131c..52154062 100644
 +                ffi_surface.as_ref(),
 +                &node_types::collect_node_types(&crates_dir, parse::SCAN_CRATES),
 +            );
-             haxe_host::generate(&out_dir, ffi_surface.as_ref(), true, true);
-             let facades = dispatch::generate(&exports, &out_dir, ffi_surface.as_ref());
-             generate_typed_js(&crates_dir, &out_dir, &rust_js, &facades);
-diff --git a/crates/flight-bindgen/src/parse.rs b/crates/flight-bindgen/src/parse.rs
-index bd4cbf3b..a5a93b7e 100644
---- a/crates/flight-bindgen/src/parse.rs
-+++ b/crates/flight-bindgen/src/parse.rs
-@@ -536,6 +536,12 @@ pub fn scan_all_crates(crates_dir: &Path) -> Vec<CrateExports> {
-                         needs_free_string = true;
-                         None
-                     }
-+                    Some(ReturnKind::ArcRefReturn | ReturnKind::OptionArcRefReturn) => {
-+                        let ty = resolve_type_alias(ret);
-+                        ty.strip_prefix("Ref<").and_then(|s| s.strip_suffix('>'))
-+                            .or_else(|| ty.strip_prefix("Option<Ref<").and_then(|s| s.strip_suffix(">>")))
-+                            .map(|ty| format!("{ty}Ref"))
-+                    }
-                     _ => None,
-                 };
-                 if let Some(ty) = free_type {
-@@ -547,7 +553,11 @@ pub fn scan_all_crates(crates_dir: &Path) -> Vec<CrateExports> {
-                     {
-                         continue;
-                     }
--                    let snake = to_snake_case(&ty);
-+                    let snake = if ty == "ByteReader" {
-+                        "owned_byte_reader".into()
-+                    } else {
-+                        to_snake_case(&ty)
-+                    };
-                     let free_name = format!("free_{snake}");
-                     let ffi_name = format!("flight_{free_name}");
-                     if !seen_names.contains(&ffi_name) && free_seen.insert(free_name.clone()) {
-@@ -557,7 +567,11 @@ pub fn scan_all_crates(crates_dir: &Path) -> Vec<CrateExports> {
-                             source_name: None,
-                             params: vec![Param {
-                                 name: "ptr".to_string(),
--                                ty: format!("&mut {ty}"),
-+                                ty: if let Some(inner) = ty.strip_suffix("Ref") {
-+                                    format!("&mut {inner}")
-+                                } else {
-+                                    format!("&mut {ty}")
-+                                },
-                             }],
-                             ret: None,
-                         });
-@@ -757,7 +771,7 @@ fn strip_lifetimes(ty: &str) -> String {
-             .unwrap_or(result.len());
-         result = format!("{}{}", &result[..start], result[end..].trim_start());
-     }
--    result
-+    result.replace("ByteReader<>", "ByteReader")
- }
- 
- fn strip_crate_path(ty: &str) -> String {
-@@ -943,7 +957,7 @@ fn resolve_type_alias(ty: &str) -> String {
- 
- pub fn classify_param(ty: &str) -> Option<ParamKind> {
-     let raw_ty = strip_lifetimes(ty.trim());
--    let ty = strip_lifetimes(&resolve_type_alias(ty.trim()));
-+    let ty = resolve_type_alias(&strip_lifetimes(ty.trim()));
-     let ty = ty.as_str();
- 
-     if ty == "&str" {
-@@ -1315,9 +1329,16 @@ pub fn classify_param(ty: &str) -> Option<ParamKind> {
- }
- 
- pub fn classify_return(ty: &str) -> Option<ReturnKind> {
--    let ty = strip_lifetimes(&resolve_type_alias(ty.trim()));
-+    let ty = resolve_type_alias(&strip_lifetimes(ty.trim()));
-     let ty = ty.as_str();
- 
-+    match ty {
-+        "NonEntityCreateResult<ByteReader>" => return Some(ReturnKind::Struct("ByteReader".into())),
-+        "Signal<()>" => return Some(ReturnKind::Struct("UnitSignal".into())),
-+        "Option<Signal<()>>" => return Some(ReturnKind::OptionStruct("UnitSignal".into())),
-+        _ => {}
-+    }
-+
-     // Mirrors flight-ffi's tuple policy: only scalar tuples (plain or optional) are bridged, and no
-     // tuple may fall through to the struct arms.
-     if ty.starts_with('(') && ty.ends_with(')') {
-@@ -1662,6 +1683,17 @@ fn collect_glob_type_names(file: &Path, src_dir: &Path, names: &mut BTreeSet<Str
-         Ok(c) => c,
-         Err(_) => return,
-     };
-+    for line in content.lines() {
-+        if let Some(declaration) = line.strip_prefix("pub struct ") {
-+            let name = declaration
-+                .split(|c: char| !c.is_alphanumeric() && c != '_')
-+                .next()
-+                .unwrap_or_default();
-+            if !name.is_empty() {
-+                names.insert(name.to_string());
-+            }
-+        }
-+    }
-     for line in content.lines() {
-         let line = line.trim();
-         let glob_mod = if line.ends_with("::*;") {
-@@ -1819,6 +1851,10 @@ pub fn parse_pub_structs(content: &str, out: &mut Vec<ParsedStruct>) {
-             continue;
-         }
- 
-+        if line.split_once('{').is_some_and(|(_, body)| body.trim() == "}") {
-+            i += 1;
-+            continue;
-+        }
-         let name_part = line.strip_prefix("pub struct ").unwrap();
-         let name_end = name_part.find(|c: char| c == '{' || c == '<' || c == ' ');
-         let name = match name_end {
-@@ -2068,7 +2104,7 @@ fn parse_struct_field(line: &str) -> Option<StructField> {
-     if is_ffi_incompatible(&ty) {
-         return None;
-     }
--    if !is_scalar(&ty) {
-+    if !is_scalar(&ty) && ty != "String" {
-         return None;
-     }
-     Some(StructField { name, ty })
-@@ -2081,11 +2117,17 @@ fn parse_fn_signature(sig: &str) -> Option<ParsedFn> {
-     let name_end = after_pub_fn.find(|c: char| c == '(' || c == '<')?;
-     let name = after_pub_fn[..name_end].trim().to_string();
- 
--    if after_pub_fn.as_bytes().get(name_end) == Some(&b'<') {
--        return None;
--    }
--
-     let params_start = after_pub_fn.find('(')?;
-+    if let Some(generics) = after_pub_fn[name_end..params_start].trim().strip_prefix('<') {
-+        let lifetimes = generics.strip_suffix('>')?;
-+        if lifetimes.split(',').any(|item| {
-+            item.trim().strip_prefix('\'').is_none_or(|lifetime| {
-+                lifetime.is_empty() || !lifetime.chars().all(|c| c.is_ascii_alphanumeric() || c == '_')
-+            })
-+        }) {
-+            return None;
-+        }
-+    }
-     let params_end = find_matching_paren(after_pub_fn, params_start)?;
-     let params_str = &after_pub_fn[params_start + 1..params_end];
- 
-@@ -2373,6 +2415,9 @@ mod native_abi_tests {
- 
-         for (function_name, type_name, owner) in [
-             ("free_rectangle", "Rectangle", "flight-geometry"),
-+            ("free_bitmap_ref", "Bitmap", "flight-bitmap"),
-+            ("free_command_history_ref", "CommandHistory", "flight-command"),
-+            ("free_owned_byte_reader", "ByteReader", "flight-buffer"),
-             ("free_log_timer", "LogTimer", "flight-log"),
-             ("free_glyph_metrics", "GlyphMetrics", "flight-font"),
-             ("free_slot_id", "SlotId", "flight-signals"),
-diff --git a/crates/flight-ffi/build.rs b/crates/flight-ffi/build.rs
-index 1558d555..b03c2527 100644
---- a/crates/flight-ffi/build.rs
-+++ b/crates/flight-ffi/build.rs
-@@ -299,12 +299,8 @@ static NODE_TYPES: OnceLock<BTreeMap<String, NodeKind>> = OnceLock::new();
- // reported with the exact generated functions that borrow them.
- static BORROW_PRODUCTION: OnceLock<BorrowProduction> = OnceLock::new();
- 
--#[derive(Clone, Copy, Debug, PartialEq, Eq)]
--enum NodeKind {
--    Node,
--    Node2D,
--    Node3D,
--}
-+mod node_types;
-+use node_types::{NodeKind, collect_node_types};
- 
- #[derive(Default)]
- struct BorrowProduction {
-@@ -1789,101 +1785,6 @@ const DECLARED_CARRIERS: &[DeclaredCarrier] = &[DeclaredCarrier {
-     free_name: "flight_free_wgpu_scene_2d_render_proxies",
- }];
- 
--fn collect_node_types(crates_dir: &Path) -> BTreeMap<String, NodeKind> {
--    fn insert(out: &mut BTreeMap<String, NodeKind>, name: String, kind: NodeKind) {
--        match out.insert(name.clone(), kind) {
--            Some(previous) if previous != kind => {
--                panic!("node type {name} was classified as both {previous:?} and {kind:?}")
--            }
--            _ => {}
--        }
--    }
--
--    fn simple_type_name(ty: &syn::Type) -> Option<String> {
--        let syn::Type::Path(path) = ty else {
--            return None;
--        };
--        return path
--            .path
--            .segments
--            .last()
--            .map(|segment| segment.ident.to_string());
--    }
--
--    fn first_macro_type(mac: &syn::Macro) -> Option<String> {
--        let tokens = mac.tokens.to_string();
--        let name: String = tokens
--            .chars()
--            .skip_while(|character| character.is_whitespace())
--            .take_while(|character| character.is_alphanumeric() || *character == '_')
--            .collect();
--        return (!name.is_empty()).then_some(name);
--    }
--
--    fn visit_items(items: &[syn::Item], out: &mut BTreeMap<String, NodeKind>) {
--        for item in items {
--            match item {
--                syn::Item::Macro(item) => {
--                    let Some(name) = item
--                        .mac
--                        .path
--                        .segments
--                        .last()
--                        .map(|part| part.ident.to_string())
--                    else {
--                        continue;
--                    };
--                    let kind = match name.as_str() {
--                        "impl_node2d" | "impl_shape_node2d" => Some(NodeKind::Node2D),
--                        "impl_node3d" => Some(NodeKind::Node3D),
--                        _ => None,
--                    };
--                    if let Some(kind) = kind
--                        && let Some(ty) = first_macro_type(&item.mac)
--                    {
--                        insert(out, ty, kind);
--                    }
--                }
--                syn::Item::Impl(item) => {
--                    let is_node = item
--                        .trait_
--                        .as_ref()
--                        .and_then(|(_, path, _)| path.segments.last())
--                        .is_some_and(|segment| segment.ident == "Node");
--                    if is_node && let Some(ty) = simple_type_name(&item.self_ty) {
--                        out.entry(ty).or_insert(NodeKind::Node);
--                    }
--                }
--                syn::Item::Mod(item) => {
--                    if let Some((_, items)) = &item.content {
--                        visit_items(items, out);
--                    }
--                }
--                _ => {}
--            }
--        }
--    }
--
--    let mut out = BTreeMap::new();
--    for dir_name in get_scan_crates() {
--        let src_dir = crates_dir.join(dir_name).join("src");
--        let Ok(entries) = fs::read_dir(src_dir) else {
--            continue;
--        };
--        let mut entries: Vec<_> = entries
--            .filter_map(Result::ok)
--            .filter(|entry| entry.path().extension().is_some_and(|ext| ext == "rs"))
--            .collect();
--        entries.sort_by_key(|entry| entry.file_name());
--        for entry in entries {
--            let content = fs::read_to_string(entry.path()).unwrap();
--            if let Ok(file) = syn::parse_file(&content) {
--                visit_items(&file.items, &mut out);
--            }
--        }
--    }
--    return out;
--}
- 
- fn simple_ref_inner(ty: &str) -> Option<String> {
-     let resolved = strip_crate_paths(&strip_lifetimes(&resolve_type_alias(ty.trim())));
-@@ -2252,7 +2153,7 @@ fn main() {
-     let (root_type_names, contract_only_type_modules) = collect_type_lanes(crates_dir);
-     let _ = ROOT_TYPE_NAMES.set(root_type_names);
-     let _ = CONTRACT_ONLY_TYPE_MODULES.set(contract_only_type_modules);
--    let _ = NODE_TYPES.set(collect_node_types(crates_dir));
-+    let _ = NODE_TYPES.set(collect_node_types(crates_dir, SCAN_CRATES));
-     let borrow_production = collect_borrow_production(crates_dir);
-     let dual_report = generate_dual_produced_report(&borrow_production);
-     fs::write(out_dir.join("ffi_dual_produced_types.tsv"), &dual_report).unwrap();
-@@ -3031,7 +2932,7 @@ fn main() {
-             for field in s.fields.iter().filter(|field| is_scalar(&field.ty)) {
-                 writeln!(
-                     offsets_src,
--                    "    out.push_str(&format!(\", \\\"{field_name}\\\": {{}}\", std::mem::offset_of!({qualified}, {field_name})));",
-+                    "    out.push_str(&format!(\", \\\"{field_name}\\\": {{}}\", std::mem::offset_of!({qualified}, r#{field_name})));",
-                     field_name = field.name
-                 )
-                 .unwrap();
-@@ -4126,6 +4027,17 @@ fn collect_glob_type_names(file: &Path, src_dir: &Path, names: &mut BTreeSet<Str
-         Ok(c) => c,
-         Err(_) => return,
-     };
-+    for line in content.lines() {
-+        if let Some(declaration) = line.strip_prefix("pub struct ") {
-+            let name = declaration
-+                .split(|c: char| !c.is_alphanumeric() && c != '_')
-+                .next()
-+                .unwrap_or_default();
-+            if !name.is_empty() {
-+                names.insert(name.to_string());
-+            }
-+        }
-+    }
-     for line in content.lines() {
-         let line = line.trim();
-         if line.starts_with("pub use super::") && line.ends_with("::*;") {
-@@ -4173,7 +4085,8 @@ fn parse_pub_structs(content: &str, out: &mut Vec<ParsedStruct>) {
-             .iter()
-             .filter(|field| matches!(field.vis, syn::Visibility::Public(_)))
-             .filter_map(|field| {
--                let name = field.ident.as_ref()?.to_string();
-+                let ident = field.ident.as_ref()?.to_string();
-+                let name = ident.strip_prefix("r#").unwrap_or(&ident).to_string();
-                 let ty = normalize_token_type(&field.ty.to_token_stream().to_string());
-                 (is_scalar(&ty)
-                     || is_text_field_type(&ty)
-@@ -4210,9 +4123,10 @@ fn parse_struct_field(line: &str) -> Option<StructField> {
-     }
-     let after_pub = &line[4..];
-     let colon = after_pub.find(':')?;
--    let name = after_pub[..colon].trim().to_string();
-+    let field_name = after_pub[..colon].trim();
-+    let name = field_name.strip_prefix("r#").unwrap_or(field_name).to_string();
-     let ty = after_pub[colon + 1..].trim().to_string();
--    if is_scalar(&ty) || ty.starts_with("Option<") {
-+    if is_scalar(&ty) || ty.starts_with("Option<") || ty == "String" {
-         Some(StructField { name, ty })
-     } else {
-         None
-@@ -5962,14 +5876,14 @@ fn generate_field_accessors(
-             if ref_only {
-                 writeln!(
-                     output,
--                    "#[unsafe(no_mangle)]\npub unsafe extern \"C\" fn {getter_name}(ptr: *const std::ffi::c_void) -> {ffi_ty} {{\n    if ptr.is_null() {{ return Default::default(); }}\n    let value = unsafe {{ &*(ptr as *const flight_sdk::Ref<{qualified}>) }}.read().unwrap_or_else(std::sync::PoisonError::into_inner);\n    value.{}\n}}",
-+                    "#[unsafe(no_mangle)]\npub unsafe extern \"C\" fn {getter_name}(ptr: *const std::ffi::c_void) -> {ffi_ty} {{\n    if ptr.is_null() {{ return Default::default(); }}\n    let value = unsafe {{ &*(ptr as *const flight_sdk::Ref<{qualified}>) }}.read().unwrap_or_else(std::sync::PoisonError::into_inner);\n    value.r#{}\n}}",
-                     field.name
-                 )
-                 .unwrap();
-             } else {
-                 writeln!(
-                     output,
--                    "#[unsafe(no_mangle)]\npub unsafe extern \"C\" fn {getter_name}(ptr: *const {qualified}) -> {ffi_ty} {{\n    return unsafe {{ &*ptr }}.{};\n}}",
-+                    "#[unsafe(no_mangle)]\npub unsafe extern \"C\" fn {getter_name}(ptr: *const {qualified}) -> {ffi_ty} {{\n    return unsafe {{ &*ptr }}.r#{};\n}}",
-                     field.name
-                 )
-                 .unwrap();
-@@ -5979,14 +5893,14 @@ fn generate_field_accessors(
-             if ref_only {
-                 writeln!(
-                     output,
--                    "#[unsafe(no_mangle)]\npub unsafe extern \"C\" fn {setter_name}(ptr: *mut std::ffi::c_void, value: {ffi_ty}) -> {ffi_ty} {{\n    if ptr.is_null() {{ return Default::default(); }}\n    unsafe {{ &*(ptr as *const flight_sdk::Ref<{qualified}>) }}.write().unwrap_or_else(std::sync::PoisonError::into_inner).{} = value;\n    value\n}}",
-+                    "#[unsafe(no_mangle)]\npub unsafe extern \"C\" fn {setter_name}(ptr: *mut std::ffi::c_void, value: {ffi_ty}) -> {ffi_ty} {{\n    if ptr.is_null() {{ return Default::default(); }}\n    unsafe {{ &*(ptr as *const flight_sdk::Ref<{qualified}>) }}.write().unwrap_or_else(std::sync::PoisonError::into_inner).r#{} = value;\n    value\n}}",
-                     field.name
-                 )
-                 .unwrap();
-             } else {
-                 writeln!(
-                     output,
--                    "#[unsafe(no_mangle)]\npub unsafe extern \"C\" fn {setter_name}(ptr: *mut {qualified}, value: {ffi_ty}) -> {ffi_ty} {{\n    unsafe {{ &mut *ptr }}.{} = value;\n    return value;\n}}",
-+                    "#[unsafe(no_mangle)]\npub unsafe extern \"C\" fn {setter_name}(ptr: *mut {qualified}, value: {ffi_ty}) -> {ffi_ty} {{\n    unsafe {{ &mut *ptr }}.r#{} = value;\n    return value;\n}}",
-                     field.name
-                 )
-                 .unwrap();
-@@ -6444,7 +6358,7 @@ fn generate_node_field_accessors(
-         _ => unreachable!(),
-     };
- 
--    for field in fields {
-+    for field in fields.iter().filter(|field| field.ty != "String") {
-         let getter_name = format!("flight_get_{stem}_{}", field.name);
-         // A raw field write cannot shadow an SDK setter whose canonical verb also invalidates.
-         // These are the two current collisions; non-colliding fields keep their concise names.
+             let host_facades = haxe_host::generate(&out_dir, ffi_surface.as_ref(), true, true);
+             let mut facades = dispatch::generate(&exports, &out_dir, ffi_surface.as_ref());
+             facades.extend(host_facades);
 diff --git a/crates/flight-ffi/node_types.rs b/crates/flight-ffi/node_types.rs
 new file mode 100644
 index 00000000..b9646561
@@ -915,3 +365,137 @@ index 00000000..b9646561
 +    }
 +    return out;
 +}
+diff --git a/crates/flight-bindgen/src/parse.rs b/crates/flight-bindgen/src/parse.rs
+index 457df1c4..04ad9835 100644
+--- a/crates/flight-bindgen/src/parse.rs
++++ b/crates/flight-bindgen/src/parse.rs
+@@ -576,6 +576,12 @@ pub fn scan_all_crates(crates_dir: &Path) -> Vec<CrateExports> {
+                         needs_free_string = true;
+                         None
+                     }
++                    Some(ReturnKind::ArcRefReturn | ReturnKind::OptionArcRefReturn) => {
++                        let ty = resolve_type_alias(ret);
++                        ty.strip_prefix("Ref<").and_then(|s| s.strip_suffix('>'))
++                            .or_else(|| ty.strip_prefix("Option<Ref<").and_then(|s| s.strip_suffix(">>")))
++                            .map(|ty| format!("{ty}Ref"))
++                    }
+                     _ => None,
+                 };
+                 if let Some(ty) = free_type {
+@@ -587,8 +593,16 @@ pub fn scan_all_crates(crates_dir: &Path) -> Vec<CrateExports> {
+                     {
+                         continue;
+                     }
+-                    let snake = to_snake_case(&ty);
++                    let snake = if ty == "ByteReader" {
++                        "owned_byte_reader".into()
++                    } else {
++                        to_snake_case(&ty)
++                    };
+                     let free_name = format!("free_{snake}");
++                    // The raw binding preserves the distinct FlightNodeInteractionStateRef handle.
++                    if free_name == "free_node_interaction_state_ref" {
++                        continue;
++                    }
+                     let ffi_name = format!("flight_{free_name}");
+                     if !seen_names.contains(&ffi_name) && free_seen.insert(free_name.clone()) {
+                         seen_names.insert(ffi_name);
+@@ -597,7 +611,11 @@ pub fn scan_all_crates(crates_dir: &Path) -> Vec<CrateExports> {
+                             source_name: None,
+                             params: vec![Param {
+                                 name: "ptr".to_string(),
+-                                ty: format!("&mut {ty}"),
++                                ty: if let Some(inner) = ty.strip_suffix("Ref") {
++                                    format!("&mut {inner}")
++                                } else {
++                                    format!("&mut {ty}")
++                                },
+                             }],
+                             ret: None,
+                         });
+@@ -797,7 +815,7 @@ fn strip_lifetimes(ty: &str) -> String {
+             .unwrap_or(result.len());
+         result = format!("{}{}", &result[..start], result[end..].trim_start());
+     }
+-    result
++    result.replace("ByteReader<>", "ByteReader")
+ }
+ 
+ fn strip_crate_path(ty: &str) -> String {
+@@ -1062,7 +1080,7 @@ fn substitute_scalar_aliases(ty: &str) -> String {
+ 
+ pub fn classify_param(ty: &str) -> Option<ParamKind> {
+     let raw_ty = strip_lifetimes(ty.trim());
+-    let ty = strip_lifetimes(&resolve_type_alias(ty.trim()));
++    let ty = resolve_type_alias(&strip_lifetimes(ty.trim()));
+     let ty = ty.as_str();
+ 
+     // A borrowed `String` (a `Kind` or kind alias resolves to one) crosses as C text, as flight-ffi
+@@ -1436,9 +1454,16 @@ pub fn classify_param(ty: &str) -> Option<ParamKind> {
+ }
+ 
+ pub fn classify_return(ty: &str) -> Option<ReturnKind> {
+-    let ty = strip_lifetimes(&resolve_type_alias(ty.trim()));
++    let ty = resolve_type_alias(&strip_lifetimes(ty.trim()));
+     let ty = ty.as_str();
+ 
++    match ty {
++        "NonEntityCreateResult<ByteReader>" => return Some(ReturnKind::Struct("ByteReader".into())),
++        "Signal<()>" => return Some(ReturnKind::Struct("UnitSignal".into())),
++        "Option<Signal<()>>" => return Some(ReturnKind::OptionStruct("UnitSignal".into())),
++        _ => {}
++    }
++
+     // Mirrors flight-ffi's tuple policy: only scalar tuples (plain or optional) are bridged, and no
+     // tuple may fall through to the struct arms.
+     if ty.starts_with('(') && ty.ends_with(')') {
+@@ -1902,6 +1927,17 @@ fn collect_glob_type_names(file: &Path, src_dir: &Path, names: &mut BTreeSet<Str
+         Ok(c) => c,
+         Err(_) => return,
+     };
++    for line in content.lines() {
++        if let Some(declaration) = line.strip_prefix("pub struct ") {
++            let name = declaration
++                .split(|c: char| !c.is_alphanumeric() && c != '_')
++                .next()
++                .unwrap_or_default();
++            if !name.is_empty() {
++                names.insert(name.to_string());
++            }
++        }
++    }
+     for line in content.lines() {
+         let line = line.trim();
+         let glob_mod = if line.ends_with("::*;") {
+@@ -2442,11 +2478,17 @@ fn parse_fn_signature(sig: &str) -> Option<ParsedFn> {
+     let name_end = after_pub_fn.find(|c: char| c == '(' || c == '<')?;
+     let name = after_pub_fn[..name_end].trim().to_string();
+ 
+-    if after_pub_fn.as_bytes().get(name_end) == Some(&b'<') {
+-        return None;
+-    }
+-
+     let params_start = after_pub_fn.find('(')?;
++    if let Some(generics) = after_pub_fn[name_end..params_start].trim().strip_prefix('<') {
++        let lifetimes = generics.strip_suffix('>')?;
++        if lifetimes.split(',').any(|item| {
++            item.trim().strip_prefix('\'').is_none_or(|lifetime| {
++                lifetime.is_empty() || !lifetime.chars().all(|c| c.is_ascii_alphanumeric() || c == '_')
++            })
++        }) {
++            return None;
++        }
++    }
+     let params_end = find_matching_paren(after_pub_fn, params_start)?;
+     let params_str = &after_pub_fn[params_start + 1..params_end];
+ 
+@@ -2741,6 +2783,9 @@ mod native_abi_tests {
+ 
+         for (function_name, type_name, owner) in [
+             ("free_rectangle", "Rectangle", "flight-geometry"),
++            ("free_bitmap_ref", "Bitmap", "flight-bitmap"),
++            ("free_command_history_ref", "CommandHistory", "flight-command"),
++            ("free_owned_byte_reader", "ByteReader", "flight-buffer"),
+             ("free_log_timer", "LogTimer", "flight-log"),
+             ("free_glyph_metrics", "GlyphMetrics", "flight-font"),
+             ("free_slot_id", "SlotId", "flight-signals"),

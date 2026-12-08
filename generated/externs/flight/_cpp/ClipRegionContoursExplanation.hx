@@ -7,7 +7,24 @@ private extern class ClipRegionContoursExplanation_Ffi {
 	@:native("flight_set_clip_region_contours_explanation_coordinate_count") static function set_coordinateCount(ptr:cpp.Star<cpp.Void>, value:Int):Int;
 }
 
+private extern class ClipRegionContoursExplanation_DirectEnumFieldFfi {
+	@:native("flight_get_clip_region_contours_explanation_reason")
+	static function get_reason(ptr:cpp.Star<cpp.Void>):Int;
+	@:native("flight_set_clip_region_contours_explanation_reason")
+	static function set_reason(ptr:cpp.Star<cpp.Void>, value:Int):Bool;
+}
+
 abstract ClipRegionContoursExplanation(cpp.Star<cpp.Void>) {
+	public var reason(get, set):flight.ClipRegionContoursReason;
+
+	inline function get_reason():flight.ClipRegionContoursReason return cast ClipRegionContoursExplanation_DirectEnumFieldFfi.get_reason(this);
+
+	inline function set_reason(value:flight.ClipRegionContoursReason):flight.ClipRegionContoursReason {
+		ClipRegionContoursExplanation_DirectEnumFieldFfi.set_reason(this, cast value);
+		return value;
+	}
+
+
 	public var contourIndex(get, set):Int;
 
 	inline function get_contourIndex():Int return ClipRegionContoursExplanation_Ffi.get_contourIndex(this);

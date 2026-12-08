@@ -14,19 +14,19 @@ extern class Scene2dFormats {
 	@:hlNative("flight", "flight_create_lottie_registry")
 	public static function createLottieRegistry():flight._hl.LottieRegistry;
 	@:hlNative("flight", "flight_get_lottie_layer_handler")
-	public static function getLottieLayerHandler(registry:flight._hl.LottieRegistry, kind:flight._hl.LottieLayerKind):flight._hl.LottieLayerHandler;
+	public static function getLottieLayerHandler(registry:flight._hl.LottieRegistry, kind:Int):flight._hl.LottieLayerHandler;
 	@:hlNative("flight", "flight_get_lottie_mask_handler")
 	public static function getLottieMaskHandler(registry:flight._hl.LottieRegistry, kind:hl.Bytes):flight._hl.LottieMaskHandler;
 	@:hlNative("flight", "flight_get_lottie_shape_item_handler")
 	public static function getLottieShapeItemHandler(registry:flight._hl.LottieRegistry, kind:hl.Bytes):flight._hl.LottieShapeItemHandler;
 	@:hlNative("flight", "flight_register_lottie_layer_handler")
-	public static function registerLottieLayerHandler(registry:flight._hl.LottieRegistry, kind:flight._hl.LottieLayerKind, handle:flight._hl.LottieLayerHandler):Void;
+	public static function registerLottieLayerHandler(registry:flight._hl.LottieRegistry, kind:Int, handle:flight._hl.LottieLayerHandler):Void;
 	@:hlNative("flight", "flight_register_lottie_mask_handler")
 	public static function registerLottieMaskHandler(registry:flight._hl.LottieRegistry, kind:hl.Bytes, handle:flight._hl.LottieMaskHandler):Void;
 	@:hlNative("flight", "flight_register_lottie_shape_item_handler")
 	public static function registerLottieShapeItemHandler(registry:flight._hl.LottieRegistry, kind:hl.Bytes, handle:flight._hl.LottieShapeItemHandler):Void;
 	@:hlNative("flight", "flight_unregister_lottie_layer_handler")
-	public static function unregisterLottieLayerHandler(registry:flight._hl.LottieRegistry, kind:flight._hl.LottieLayerKind):Bool;
+	public static function unregisterLottieLayerHandler(registry:flight._hl.LottieRegistry, kind:Int):Bool;
 	@:hlNative("flight", "flight_unregister_lottie_mask_handler")
 	public static function unregisterLottieMaskHandler(registry:flight._hl.LottieRegistry, kind:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_unregister_lottie_shape_item_handler")
@@ -85,8 +85,6 @@ extern class Scene2dFormats {
 	public static function riveRequirementKeyNamespace():hl.Bytes;
 	@:hlNative("flight", "flight_register_rive_shape_handlers")
 	public static function registerRiveShapeHandlers(registry:flight._hl.RiveImportRegistry):Void;
-	@:hlNative("flight", "flight_append_rive_shape_geometry")
-	public static function appendRiveShapeGeometry(shape:flight._hl.FlightNode, paths:hl.Bytes, pathsLen:Int):Void;
 	@:hlNative("flight", "flight_register_rive_paint_handlers")
 	public static function registerRivePaintHandlers(registry:flight._hl.RiveImportRegistry):Void;
 	@:hlNative("flight", "flight_register_rive_path_handlers")
@@ -125,6 +123,10 @@ extern class Scene2dFormats {
 	public static function parseSvgRequirements(source:hl.Bytes):flight._hl.RequirementSet;
 	@:hlNative("flight", "flight_svg_requirement_key_namespace")
 	public static function svgRequirementKeyNamespace():hl.Bytes;
+	@:hlNative("flight", "flight_free_lottie_shape_path")
+	public static function freeLottieShapePath(ptr:flight._hl.LottieShapePath):Void;
+	@:hlNative("flight", "flight_free_lottie_gradient_paint")
+	public static function freeLottieGradientPaint(ptr:flight._hl.LottieGradientPaint):Void;
 	@:hlNative("flight", "flight_free_lottie_registry")
 	public static function freeLottieRegistry(ptr:flight._hl.LottieRegistry):Void;
 	@:hlNative("flight", "flight_free_lottie_layer_handler")

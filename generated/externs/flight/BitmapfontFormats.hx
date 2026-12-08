@@ -1,15 +1,15 @@
 package flight;
 
 #if (js && flight_esm)
-extern inline function readBitmapFontFormatKind(bytes:Dynamic):Null<BitmapFontFormatKind> {
+extern inline function readBitmapFontFormatKind(bytes:Dynamic):Null<String> {
 	return flight._js._fn.BitmapfontFormats.readBitmapFontFormatKind(bytes);
 }
 #else
-extern inline function readBitmapFontFormatKind(bytes:Dynamic, bytesLen:Int):BitmapFontFormatKind {
+extern inline function readBitmapFontFormatKind(bytes:Dynamic, bytesLen:Int):String {
 #if hl
-	return flight._hl._fn.BitmapfontFormats.readBitmapFontFormatKind(bytes, bytesLen);
+	return cast flight._hl._fn.BitmapfontFormats.readBitmapFontFormatKind(bytes, bytesLen);
 #elseif cpp
-	return flight._cpp._fn.BitmapfontFormats.readBitmapFontFormatKind(bytes, bytesLen);
+	return cast flight._cpp._fn.BitmapfontFormats.readBitmapFontFormatKind(bytes, bytesLen);
 #else
 	#error "flight.BitmapfontFormats: no backend for this target."
 #end
@@ -25,21 +25,6 @@ extern inline function explainBitmapFontParse(text:String, options:BitmapFontPar
 	return flight._hl._fn.BitmapfontFormats.explainBitmapFontParse(cast text, options);
 #elseif cpp
 	return flight._cpp._fn.BitmapfontFormats.explainBitmapFontParse(cast text, options);
-#else
-	#error "flight.BitmapfontFormats: no backend for this target."
-#end
-}
-#end
-#if (js && flight_esm)
-extern inline function freeBitmapFontFormatKind(ptr:BitmapFontFormatKind):Void {
-	flight._js._fn.BitmapfontFormats.freeBitmapFontFormatKind(ptr);
-}
-#else
-extern inline function freeBitmapFontFormatKind(ptr:BitmapFontFormatKind):Void {
-#if hl
-	flight._hl._fn.BitmapfontFormats.freeBitmapFontFormatKind(ptr);
-#elseif cpp
-	flight._cpp._fn.BitmapfontFormats.freeBitmapFontFormatKind(ptr);
 #else
 	#error "flight.BitmapfontFormats: no backend for this target."
 #end

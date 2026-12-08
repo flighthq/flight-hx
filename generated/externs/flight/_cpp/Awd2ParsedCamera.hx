@@ -1,15 +1,12 @@
 package flight._cpp;
 
 private extern class Awd2ParsedCamera_Ffi {
-	@:native("flight_free_string") static function freeString(value:cpp.RawPointer<cpp.Char>):Void;
 	@:native("flight_get_awd2_parsed_camera_bottom") static function get_bottom(ptr:cpp.Star<cpp.Void>):Float;
 	@:native("flight_set_awd2_parsed_camera_bottom") static function set_bottom(ptr:cpp.Star<cpp.Void>, value:Float):Float;
 	@:native("flight_get_awd2_parsed_camera_fov") static function get_fov(ptr:cpp.Star<cpp.Void>):Float;
 	@:native("flight_set_awd2_parsed_camera_fov") static function set_fov(ptr:cpp.Star<cpp.Void>, value:Float):Float;
 	@:native("flight_get_awd2_parsed_camera_left") static function get_left(ptr:cpp.Star<cpp.Void>):Float;
 	@:native("flight_set_awd2_parsed_camera_left") static function set_left(ptr:cpp.Star<cpp.Void>, value:Float):Float;
-	@:native("flight_get_awd2_parsed_camera_name") static function get_name(ptr:cpp.Star<cpp.Void>):cpp.RawPointer<cpp.Char>;
-	@:native("flight_set_awd2_parsed_camera_name") static function set_name(ptr:cpp.Star<cpp.Void>, value:cpp.ConstCharStar):Bool;
 	@:native("flight_get_awd2_parsed_camera_parent_id") static function get_parentId(ptr:cpp.Star<cpp.Void>):Int;
 	@:native("flight_set_awd2_parsed_camera_parent_id") static function set_parentId(ptr:cpp.Star<cpp.Void>, value:Int):Int;
 	@:native("flight_get_awd2_parsed_camera_projection_type") static function get_projectionType(ptr:cpp.Star<cpp.Void>):Int;
@@ -20,7 +17,30 @@ private extern class Awd2ParsedCamera_Ffi {
 	@:native("flight_set_awd2_parsed_camera_top") static function set_top(ptr:cpp.Star<cpp.Void>, value:Float):Float;
 }
 
+private extern class Awd2ParsedCamera_DirectStringFieldFfi {
+	@:native("flight_get_awd2_parsed_camera_name")
+	static function get_name(ptr:cpp.Star<cpp.Void>):cpp.RawPointer<cpp.Char>;
+	@:native("flight_set_awd2_parsed_camera_name")
+	static function set_name(ptr:cpp.Star<cpp.Void>, value:cpp.ConstCharStar):Bool;
+}
+
 abstract Awd2ParsedCamera(cpp.Star<cpp.Void>) {
+	public var name(get, set):String;
+
+	inline function get_name():String {
+		var raw = Awd2ParsedCamera_DirectStringFieldFfi.get_name(this);
+		if (raw == null) return null;
+		var value:String = (cast raw : cpp.ConstCharStar);
+		flight._cpp.NativeStringFfi.freeString(raw);
+		return value;
+	}
+
+	inline function set_name(value:String):String {
+		Awd2ParsedCamera_DirectStringFieldFfi.set_name(this, cast value);
+		return value;
+	}
+
+
 	public var bottom(get, set):Float;
 
 	inline function get_bottom():Float return Awd2ParsedCamera_Ffi.get_bottom(this);
@@ -36,9 +56,6 @@ abstract Awd2ParsedCamera(cpp.Star<cpp.Void>) {
 	inline function get_left():Float return Awd2ParsedCamera_Ffi.get_left(this);
 
 	inline function set_left(value:Float):Float { Awd2ParsedCamera_Ffi.set_left(this, value); return value; }
-	public var name(get, set):String;
-	inline function get_name():String { var raw = Awd2ParsedCamera_Ffi.get_name(this); if (raw == null) return null; var value:String = (cast raw : cpp.ConstCharStar); Awd2ParsedCamera_Ffi.freeString(raw); return value; }
-	inline function set_name(value:String):String { var raw:cpp.ConstCharStar = cast (value == null ? "" : value); Awd2ParsedCamera_Ffi.set_name(this, raw); return value; }
 	public var parentId(get, set):Int;
 
 	inline function get_parentId():Int return Awd2ParsedCamera_Ffi.get_parentId(this);

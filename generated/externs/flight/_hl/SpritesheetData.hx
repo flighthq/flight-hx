@@ -1,8 +1,6 @@
 package flight._hl;
 
-private extern class SpritesheetData_Ffi {
-	@:hlNative("flight", "flight_free_string")
-	static function freeString(value:hl.Bytes):Void;
+private extern class SpritesheetData_DirectStringFieldFfi {
 	@:hlNative("flight", "flight_get_spritesheet_data_image_file")
 	static function get_imageFile(ptr:hl.Bytes):hl.Bytes;
 	@:hlNative("flight", "flight_set_spritesheet_data_image_file")
@@ -11,8 +9,25 @@ private extern class SpritesheetData_Ffi {
 
 abstract SpritesheetData(hl.Bytes) {
 	public var imageFile(get, set):String;
-	inline function get_imageFile():String { var raw = SpritesheetData_Ffi.get_imageFile(this); if (raw == null) return null; var value:String = @:privateAccess String.fromUTF8(raw); SpritesheetData_Ffi.freeString(raw); return value; }
-	inline function set_imageFile(value:String):String { var bytes = haxe.io.Bytes.ofString(value == null ? "" : value); var raw = new hl.Bytes(bytes.length + 1); raw.blit(0, bytes.getData(), 0, bytes.length); raw.setUI8(bytes.length, 0); SpritesheetData_Ffi.set_imageFile(this, raw); return value; }
+
+	inline function get_imageFile():String {
+		var raw = SpritesheetData_DirectStringFieldFfi.get_imageFile(this);
+		if (raw == null) return null;
+		var value = @:privateAccess String.fromUTF8(raw);
+		flight._hl.NativeStringFfi.freeString(raw);
+		return value;
+	}
+
+	inline function set_imageFile(value:String):String {
+		var encoded = haxe.io.Bytes.ofString(value);
+		var raw = new hl.Bytes(encoded.length + 1);
+		raw.blit(0, encoded.getData(), 0, encoded.length);
+		raw.setUI8(encoded.length, 0);
+		SpritesheetData_DirectStringFieldFfi.set_imageFile(this, raw);
+		return value;
+	}
+
+
 	public var imageHeight(get, set):Single;
 
 	inline function get_imageHeight():Single return this.getF32(88);

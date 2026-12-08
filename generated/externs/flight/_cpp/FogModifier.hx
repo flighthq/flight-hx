@@ -11,7 +11,24 @@ private extern class FogModifier_Ffi {
 	@:native("flight_set_fog_modifier_density") static function set_density(ptr:cpp.Star<cpp.Void>, value:Single):Single;
 }
 
+private extern class FogModifier_DirectEnumFieldFfi {
+	@:native("flight_get_fog_modifier_mode")
+	static function get_mode(ptr:cpp.Star<cpp.Void>):Int;
+	@:native("flight_set_fog_modifier_mode")
+	static function set_mode(ptr:cpp.Star<cpp.Void>, value:Int):Bool;
+}
+
 abstract FogModifier(cpp.Star<cpp.Void>) {
+	public var mode(get, set):flight.FogModifierMode;
+
+	inline function get_mode():flight.FogModifierMode return cast FogModifier_DirectEnumFieldFfi.get_mode(this);
+
+	inline function set_mode(value:flight.FogModifierMode):flight.FogModifierMode {
+		FogModifier_DirectEnumFieldFfi.set_mode(this, cast value);
+		return value;
+	}
+
+
 	public var color(get, set):Int;
 
 	inline function get_color():Int return FogModifier_Ffi.get_color(this);

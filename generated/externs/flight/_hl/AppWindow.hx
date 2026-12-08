@@ -1,12 +1,6 @@
 package flight._hl;
 
 private extern class AppWindow_Ffi {
-	@:hlNative("flight", "flight_free_string")
-	static function freeString(value:hl.Bytes):Void;
-	@:hlNative("flight", "flight_get_app_window_title")
-	static function get_title(ptr:hl.Bytes):hl.Bytes;
-	@:hlNative("flight", "flight_set_app_window_title")
-	static function set_title(ptr:hl.Bytes, value:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_get_app_window_x")
 	static function get_x(ptr:hl.Bytes):Single;
 	@:hlNative("flight", "flight_set_app_window_x")
@@ -63,10 +57,6 @@ private extern class AppWindow_Ffi {
 	static function get_opacity(ptr:hl.Bytes):Single;
 	@:hlNative("flight", "flight_set_app_window_opacity")
 	static function set_opacity(ptr:hl.Bytes, value:Single):Single;
-	@:hlNative("flight", "flight_get_app_window_icon")
-	static function get_icon(ptr:hl.Bytes):hl.Bytes;
-	@:hlNative("flight", "flight_set_app_window_icon")
-	static function set_icon(ptr:hl.Bytes, value:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_get_app_window_min_width")
 	static function get_minWidth(ptr:hl.Bytes):Single;
 	@:hlNative("flight", "flight_set_app_window_min_width")
@@ -85,10 +75,57 @@ private extern class AppWindow_Ffi {
 	static function set_maxHeight(ptr:hl.Bytes, value:Single):Single;
 }
 
+private extern class AppWindow_DirectStringFieldFfi {
+	@:hlNative("flight", "flight_get_app_window_icon")
+	static function get_icon(ptr:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_set_app_window_icon")
+	static function set_icon(ptr:hl.Bytes, value:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_get_app_window_title")
+	static function get_title(ptr:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_set_app_window_title")
+	static function set_title(ptr:hl.Bytes, value:hl.Bytes):Bool;
+}
+
 abstract AppWindow(hl.Bytes) {
+	public var icon(get, set):String;
+
+	inline function get_icon():String {
+		var raw = AppWindow_DirectStringFieldFfi.get_icon(this);
+		if (raw == null) return null;
+		var value = @:privateAccess String.fromUTF8(raw);
+		flight._hl.NativeStringFfi.freeString(raw);
+		return value;
+	}
+
+	inline function set_icon(value:String):String {
+		var encoded = haxe.io.Bytes.ofString(value);
+		var raw = new hl.Bytes(encoded.length + 1);
+		raw.blit(0, encoded.getData(), 0, encoded.length);
+		raw.setUI8(encoded.length, 0);
+		AppWindow_DirectStringFieldFfi.set_icon(this, raw);
+		return value;
+	}
+
 	public var title(get, set):String;
-	inline function get_title():String { var raw = AppWindow_Ffi.get_title(this); if (raw == null) return null; var value:String = @:privateAccess String.fromUTF8(raw); AppWindow_Ffi.freeString(raw); return value; }
-	inline function set_title(value:String):String { var bytes = haxe.io.Bytes.ofString(value == null ? "" : value); var raw = new hl.Bytes(bytes.length + 1); raw.blit(0, bytes.getData(), 0, bytes.length); raw.setUI8(bytes.length, 0); AppWindow_Ffi.set_title(this, raw); return value; }
+
+	inline function get_title():String {
+		var raw = AppWindow_DirectStringFieldFfi.get_title(this);
+		if (raw == null) return null;
+		var value = @:privateAccess String.fromUTF8(raw);
+		flight._hl.NativeStringFfi.freeString(raw);
+		return value;
+	}
+
+	inline function set_title(value:String):String {
+		var encoded = haxe.io.Bytes.ofString(value);
+		var raw = new hl.Bytes(encoded.length + 1);
+		raw.blit(0, encoded.getData(), 0, encoded.length);
+		raw.setUI8(encoded.length, 0);
+		AppWindow_DirectStringFieldFfi.set_title(this, raw);
+		return value;
+	}
+
+
 	public var x(get, set):Single;
 
 	inline function get_x():Single return AppWindow_Ffi.get_x(this);
@@ -159,9 +196,6 @@ abstract AppWindow(hl.Bytes) {
 	inline function get_opacity():Single return AppWindow_Ffi.get_opacity(this);
 
 	inline function set_opacity(value:Single):Single { AppWindow_Ffi.set_opacity(this, value); return value; }
-	public var icon(get, set):String;
-	inline function get_icon():String { var raw = AppWindow_Ffi.get_icon(this); if (raw == null) return null; var value:String = @:privateAccess String.fromUTF8(raw); AppWindow_Ffi.freeString(raw); return value; }
-	inline function set_icon(value:String):String { var bytes = haxe.io.Bytes.ofString(value == null ? "" : value); var raw = new hl.Bytes(bytes.length + 1); raw.blit(0, bytes.getData(), 0, bytes.length); raw.setUI8(bytes.length, 0); AppWindow_Ffi.set_icon(this, raw); return value; }
 	public var minWidth(get, set):Single;
 
 	inline function get_minWidth():Single return AppWindow_Ffi.get_minWidth(this);

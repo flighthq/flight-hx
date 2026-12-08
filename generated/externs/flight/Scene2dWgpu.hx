@@ -121,6 +121,21 @@ extern inline function registerWgpuColorAdjustmentMaterialFeature(state:WgpuRend
 }
 #end
 #if (js && flight_esm)
+extern inline function getWgpuShapeRasterizer(state:WgpuRenderState):Null<WgpuShapeRasterizer> {
+	return flight._js._fn.Scene2dWgpu.getWgpuShapeRasterizer(state);
+}
+#else
+extern inline function getWgpuShapeRasterizer(state:WgpuRenderState):WgpuShapeRasterizer {
+#if hl
+	return flight._hl._fn.Scene2dWgpu.getWgpuShapeRasterizer(state);
+#elseif cpp
+	return flight._cpp._fn.Scene2dWgpu.getWgpuShapeRasterizer(state);
+#else
+	#error "flight.Scene2dWgpu: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
 extern inline function registerWgpuStandardMaterial(state:WgpuRenderState):Void {
 	flight._js._fn.Scene2dWgpu.registerWgpuStandardMaterial(state);
 }
@@ -190,6 +205,21 @@ extern inline function renderWgpuVelocity(state:WgpuRenderState, root:flight.Fli
 	flight._hl._fn.Scene2dWgpu.renderWgpuVelocity(state, root, field, target);
 #elseif cpp
 	flight._cpp._fn.Scene2dWgpu.renderWgpuVelocity(state, root, field, target);
+#else
+	#error "flight.Scene2dWgpu: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
+extern inline function freeWgpuShapeRasterizer(ptr:WgpuShapeRasterizer):Void {
+	flight._js._fn.Scene2dWgpu.freeWgpuShapeRasterizer(ptr);
+}
+#else
+extern inline function freeWgpuShapeRasterizer(ptr:WgpuShapeRasterizer):Void {
+#if hl
+	flight._hl._fn.Scene2dWgpu.freeWgpuShapeRasterizer(ptr);
+#elseif cpp
+	flight._cpp._fn.Scene2dWgpu.freeWgpuShapeRasterizer(ptr);
 #else
 	#error "flight.Scene2dWgpu: no backend for this target."
 #end

@@ -21,6 +21,10 @@ extern class Scene3DResources {
 	public static function setScene3dDocumentResourceBasePathFromUrl(document:flight._hl.Scene3DDocument, url:hl.Bytes):Void;
 	@:hlNative("flight", "flight_retry_failed_scene3d_resources")
 	public static function retryFailedScene3dResources(scene:hl.Bytes, resolver:hl.Bytes, options:flight._hl.UpdateScene3DResourceStreamingOptions):Int;
+	@:hlNative("flight", "flight_create_scene3d_resource_streaming_scene")
+	public static function createScene3dResourceStreamingScene(document:hl.Bytes, sceneIndex:Int):hl.Bytes;
+	@:hlNative("flight", "flight_create_scene3d_resource_resolver_context")
+	public static function createScene3dResourceResolverContext(imageResolver:flight._hl.ImageResolverState, loader:flight._hl.ResourceLoaderContext):flight._hl.Scene3DResourceResolverContext;
 	@:hlNative("flight", "flight_create_built_in_scene3d_resource_resolver")
 	public static function createBuiltInScene3dResourceResolver(hostImage:flight._hl.HostImageCapability, options:flight._hl.Scene3DResourceResolverOptions, context:flight._hl.Scene3DResourceResolverContext):hl.Bytes;
 	@:hlNative("flight", "flight_create_scene3d_resource_resolver")
@@ -35,6 +39,8 @@ extern class Scene3DResources {
 	public static function freeImageResourceFetch(ptr:flight._hl.ImageResourceFetch):Void;
 	@:hlNative("flight", "flight_free_scene3_dresources")
 	public static function freeScene3Dresources(ptr:flight._hl.Scene3DResources):Void;
+	@:hlNative("flight", "flight_free_scene3_dresource_resolver_context")
+	public static function freeScene3DresourceResolverContext(ptr:flight._hl.Scene3DResourceResolverContext):Void;
 	@:hlNative("flight", "flight_free_scene3_dresource_resolver_ref")
 	public static function freeScene3DresourceResolverRef(ptr:flight._hl.Scene3DResourceResolver):Void;
 	@:hlNative("flight", "flight_free_scene3_dresource_signals_ref")

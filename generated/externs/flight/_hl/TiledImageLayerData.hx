@@ -1,8 +1,6 @@
 package flight._hl;
 
-private extern class TiledImageLayerData_Ffi {
-	@:hlNative("flight", "flight_free_string")
-	static function freeString(value:hl.Bytes):Void;
+private extern class TiledImageLayerData_DirectStringFieldFfi {
 	@:hlNative("flight", "flight_get_tiled_image_layer_data_image")
 	static function get_image(ptr:hl.Bytes):hl.Bytes;
 	@:hlNative("flight", "flight_set_tiled_image_layer_data_image")
@@ -11,8 +9,25 @@ private extern class TiledImageLayerData_Ffi {
 
 abstract TiledImageLayerData(hl.Bytes) {
 	public var image(get, set):String;
-	inline function get_image():String { var raw = TiledImageLayerData_Ffi.get_image(this); if (raw == null) return null; var value:String = @:privateAccess String.fromUTF8(raw); TiledImageLayerData_Ffi.freeString(raw); return value; }
-	inline function set_image(value:String):String { var bytes = haxe.io.Bytes.ofString(value == null ? "" : value); var raw = new hl.Bytes(bytes.length + 1); raw.blit(0, bytes.getData(), 0, bytes.length); raw.setUI8(bytes.length, 0); TiledImageLayerData_Ffi.set_image(this, raw); return value; }
+
+	inline function get_image():String {
+		var raw = TiledImageLayerData_DirectStringFieldFfi.get_image(this);
+		if (raw == null) return null;
+		var value = @:privateAccess String.fromUTF8(raw);
+		flight._hl.NativeStringFfi.freeString(raw);
+		return value;
+	}
+
+	inline function set_image(value:String):String {
+		var encoded = haxe.io.Bytes.ofString(value);
+		var raw = new hl.Bytes(encoded.length + 1);
+		raw.blit(0, encoded.getData(), 0, encoded.length);
+		raw.setUI8(encoded.length, 0);
+		TiledImageLayerData_DirectStringFieldFfi.set_image(this, raw);
+		return value;
+	}
+
+
 	public var repeatX(get, set):Bool;
 
 	inline function get_repeatX():Bool return this.getUI8(152) != 0;

@@ -1,6 +1,23 @@
 package flight._hl;
 
+private extern class VelocityExplanation_DirectEnumFieldFfi {
+	@:hlNative("flight", "flight_get_velocity_explanation_reason")
+	static function get_reason(ptr:hl.Bytes):Int;
+	@:hlNative("flight", "flight_set_velocity_explanation_reason")
+	static function set_reason(ptr:hl.Bytes, value:Int):Bool;
+}
+
 abstract VelocityExplanation(hl.Bytes) {
+	public var reason(get, set):flight.VelocityReason;
+
+	inline function get_reason():flight.VelocityReason return cast VelocityExplanation_DirectEnumFieldFfi.get_reason(this);
+
+	inline function set_reason(value:flight.VelocityReason):flight.VelocityReason {
+		VelocityExplanation_DirectEnumFieldFfi.set_reason(this, cast value);
+		return value;
+	}
+
+
 	public var currentFrameId(get, set):Int;
 
 	inline function get_currentFrameId():Int return this.getI32(0);

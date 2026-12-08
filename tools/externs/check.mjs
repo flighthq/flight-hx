@@ -6,6 +6,7 @@ import path from 'node:path';
 import { patchIdentity } from '../flight-source.mjs';
 import { resolveDependency } from '../../scripts/dependencyLock.mjs';
 import { assertPortablePaths } from './portable-paths.mjs';
+import { targetExclusions } from './target-exclusions.mjs';
 
 const root = path.resolve(import.meta.dirname, '../..');
 const generated = path.join(root, 'generated/externs');
@@ -24,15 +25,15 @@ for (const filename of actual) {
 }
 
 // Match the upstream target exclusions while loading this repository's checked-in copy.
-for (const [target, exclude, defines] of [
-  ['hl', ['flight._cpp', 'flight._js', 'flight.esm'], []],
-  ['cpp', ['flight._hl', 'flight._js', 'flight.esm'], []],
-  ['js', ['flight._hl', 'flight._cpp'], ['-D', 'flight_esm']],
+for (const [target, defines] of [
+  ['hl', []],
+  ['cpp', []],
+  ['js', ['-D', 'flight_esm']],
 ]) {
   const result = haxe([
     '--no-output', '-cp', generated,
     `--${target}`, path.join(root, '.artifacts', `surface.${target}`), ...defines,
-    '--macro', `include("flight", true, ${JSON.stringify(exclude)})`,
+    '--macro', `include("flight", true, ${JSON.stringify(targetExclusions(generated, target))})`,
   ]);
   assert.equal(result.status, 0, `${target} generated surface failed:\n${result.stdout}${result.stderr}`);
   process.stdout.write(`Copied extern surface: ${target} passed.\n`);

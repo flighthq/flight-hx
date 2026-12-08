@@ -105,7 +105,24 @@ private extern class RigidBody3D_Ffi {
 	@:native("flight_set_rigid_body3_d_sleep_timer") static function set_sleepTimer(ptr:cpp.Star<cpp.Void>, value:Float):Float;
 }
 
+private extern class RigidBody3D_DirectEnumFieldFfi {
+	@:native("flight_get_rigid_body3_d_body_type")
+	static function get_bodyType(ptr:cpp.Star<cpp.Void>):Int;
+	@:native("flight_set_rigid_body3_d_body_type")
+	static function set_bodyType(ptr:cpp.Star<cpp.Void>, value:Int):Bool;
+}
+
 abstract RigidBody3D(cpp.Star<cpp.Void>) {
+	public var bodyType(get, set):flight.Physics3DBodyType;
+
+	inline function get_bodyType():flight.Physics3DBodyType return cast RigidBody3D_DirectEnumFieldFfi.get_bodyType(this);
+
+	inline function set_bodyType(value:flight.Physics3DBodyType):flight.Physics3DBodyType {
+		RigidBody3D_DirectEnumFieldFfi.set_bodyType(this, cast value);
+		return value;
+	}
+
+
 	public var index(get, set):Int;
 
 	inline function get_index():Int return RigidBody3D_Ffi.get_index(this);

@@ -15,19 +15,19 @@ extern class Scene2dFormats {
 	@:native("createLottieRegistry")
 	public static function createLottieRegistry():flight._js.LottieRegistry;
 	@:native("getLottieLayerHandler")
-	public static function getLottieLayerHandler(registry:flight._js.LottieRegistry, kind:flight._js.LottieLayerKind):Null<flight._js.LottieLayerHandler>;
+	public static function getLottieLayerHandler(registry:flight._js.LottieRegistry, kind:Int):Null<flight._js.LottieLayerHandler>;
 	@:native("getLottieMaskHandler")
 	public static function getLottieMaskHandler(registry:flight._js.LottieRegistry, kind:String):Null<flight._js.LottieMaskHandler>;
 	@:native("getLottieShapeItemHandler")
 	public static function getLottieShapeItemHandler(registry:flight._js.LottieRegistry, kind:String):Null<flight._js.LottieShapeItemHandler>;
 	@:native("registerLottieLayerHandler")
-	public static function registerLottieLayerHandler(registry:flight._js.LottieRegistry, kind:flight._js.LottieLayerKind, handle:flight._js.LottieLayerHandler):Void;
+	public static function registerLottieLayerHandler(registry:flight._js.LottieRegistry, kind:Int, handle:flight._js.LottieLayerHandler):Void;
 	@:native("registerLottieMaskHandler")
 	public static function registerLottieMaskHandler(registry:flight._js.LottieRegistry, kind:String, handle:flight._js.LottieMaskHandler):Void;
 	@:native("registerLottieShapeItemHandler")
 	public static function registerLottieShapeItemHandler(registry:flight._js.LottieRegistry, kind:String, handle:flight._js.LottieShapeItemHandler):Void;
 	@:native("unregisterLottieLayerHandler")
-	public static function unregisterLottieLayerHandler(registry:flight._js.LottieRegistry, kind:flight._js.LottieLayerKind):Bool;
+	public static function unregisterLottieLayerHandler(registry:flight._js.LottieRegistry, kind:Int):Bool;
 	@:native("unregisterLottieMaskHandler")
 	public static function unregisterLottieMaskHandler(registry:flight._js.LottieRegistry, kind:String):Bool;
 	@:native("unregisterLottieShapeItemHandler")
@@ -120,6 +120,10 @@ extern class Scene2dFormats {
 	public static function isReadableSvg(source:String):Bool;
 	@:native("parseSvgRequirements")
 	public static function parseSvgRequirements(source:String):flight._js.RequirementSet;
+	/** Native allocation release is unnecessary on JavaScript. */
+	public static inline function freeLottieShapePath(ptr:flight._js.LottieShapePath):Void {}
+	/** Native allocation release is unnecessary on JavaScript. */
+	public static inline function freeLottieGradientPaint(ptr:flight._js.LottieGradientPaint):Void {}
 	/** Native allocation release is unnecessary on JavaScript. */
 	public static inline function freeLottieRegistry(ptr:flight._js.LottieRegistry):Void {}
 	/** Native allocation release is unnecessary on JavaScript. */

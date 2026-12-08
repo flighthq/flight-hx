@@ -31,6 +31,8 @@ extern class BitmapText {
 	public static function setBitmapTextText(target:flight._cpp.FlightNode, text:cpp.ConstCharStar):Void;
 	@:native("flight_set_bitmap_text_wrap_width")
 	public static function setBitmapTextWrapWidth(target:flight._cpp.FlightNode, wrapWidth:Single):Void;
+	@:native("flight_create_bitmap_text_guard_state")
+	public static function createBitmapTextGuardState():flight._cpp.BitmapTextGuardState;
 	@:native("flight_disable_bitmap_text_guards")
 	public static function disableBitmapTextGuards(guardState:flight._cpp.BitmapTextGuardState):Void;
 	@:native("flight_explain_bitmap_text_missing_glyphs")
@@ -39,6 +41,8 @@ extern class BitmapText {
 	public static function refreshBitmapTextGlyphLayout(bitmapText:flight._cpp.FlightNode, guardState:flight._cpp.BitmapTextGuardState):Bool;
 	@:native("flight_update_bitmap_text")
 	public static function updateBitmapText(bitmapText:flight._cpp.FlightNode, guardState:flight._cpp.BitmapTextGuardState):Void;
+	@:native("flight_free_bitmap_text_guard_state")
+	public static function freeBitmapTextGuardState(ptr:flight._cpp.BitmapTextGuardState):Void;
 	@:native("flight_free_bitmap_text_missing_glyphs")
 	public static function freeBitmapTextMissingGlyphs(ptr:flight._cpp.BitmapTextMissingGlyphs):Void;
 }

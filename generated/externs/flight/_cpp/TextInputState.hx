@@ -1,7 +1,6 @@
 package flight._cpp;
 
 private extern class TextInputState_Ffi {
-	@:native("flight_free_string") static function freeString(value:cpp.RawPointer<cpp.Char>):Void;
 	@:native("flight_get_text_input_state_always_show_selection") static function get_alwaysShowSelection(ptr:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_set_text_input_state_always_show_selection") static function set_alwaysShowSelection(ptr:cpp.Star<cpp.Void>, value:Bool):Bool;
 	@:native("flight_get_text_input_state_caret_color") static function get_caretColor(ptr:cpp.Star<cpp.Void>):Int;
@@ -20,10 +19,6 @@ private extern class TextInputState_Ffi {
 	@:native("flight_set_text_input_state_history_index") static function set_historyIndex(ptr:cpp.Star<cpp.Void>, value:Int):Int;
 	@:native("flight_get_text_input_state_history_limit") static function get_historyLimit(ptr:cpp.Star<cpp.Void>):Int;
 	@:native("flight_set_text_input_state_history_limit") static function set_historyLimit(ptr:cpp.Star<cpp.Void>, value:Int):Int;
-	@:native("flight_get_text_input_state_password_character") static function get_passwordCharacter(ptr:cpp.Star<cpp.Void>):cpp.RawPointer<cpp.Char>;
-	@:native("flight_set_text_input_state_password_character") static function set_passwordCharacter(ptr:cpp.Star<cpp.Void>, value:cpp.ConstCharStar):Bool;
-	@:native("flight_get_text_input_state_restrict") static function get_restrict(ptr:cpp.Star<cpp.Void>):cpp.RawPointer<cpp.Char>;
-	@:native("flight_set_text_input_state_restrict") static function set_restrict(ptr:cpp.Star<cpp.Void>, value:cpp.ConstCharStar):Bool;
 	@:native("flight_get_text_input_state_selection_alpha") static function get_selectionAlpha(ptr:cpp.Star<cpp.Void>):Single;
 	@:native("flight_set_text_input_state_selection_alpha") static function set_selectionAlpha(ptr:cpp.Star<cpp.Void>, value:Single):Single;
 	@:native("flight_get_text_input_state_selection_color") static function get_selectionColor(ptr:cpp.Star<cpp.Void>):Int;
@@ -32,7 +27,49 @@ private extern class TextInputState_Ffi {
 	@:native("flight_set_text_input_state_selection_index") static function set_selectionIndex(ptr:cpp.Star<cpp.Void>, value:Int):Int;
 }
 
+private extern class TextInputState_DirectStringFieldFfi {
+	@:native("flight_get_text_input_state_password_character")
+	static function get_passwordCharacter(ptr:cpp.Star<cpp.Void>):cpp.RawPointer<cpp.Char>;
+	@:native("flight_set_text_input_state_password_character")
+	static function set_passwordCharacter(ptr:cpp.Star<cpp.Void>, value:cpp.ConstCharStar):Bool;
+	@:native("flight_get_text_input_state_restrict")
+	static function get_restrict(ptr:cpp.Star<cpp.Void>):cpp.RawPointer<cpp.Char>;
+	@:native("flight_set_text_input_state_restrict")
+	static function set_restrict(ptr:cpp.Star<cpp.Void>, value:cpp.ConstCharStar):Bool;
+}
+
 abstract TextInputState(cpp.Star<cpp.Void>) {
+	public var passwordCharacter(get, set):String;
+
+	inline function get_passwordCharacter():String {
+		var raw = TextInputState_DirectStringFieldFfi.get_passwordCharacter(this);
+		if (raw == null) return null;
+		var value:String = (cast raw : cpp.ConstCharStar);
+		flight._cpp.NativeStringFfi.freeString(raw);
+		return value;
+	}
+
+	inline function set_passwordCharacter(value:String):String {
+		TextInputState_DirectStringFieldFfi.set_passwordCharacter(this, cast value);
+		return value;
+	}
+
+	public var restrict(get, set):String;
+
+	inline function get_restrict():String {
+		var raw = TextInputState_DirectStringFieldFfi.get_restrict(this);
+		if (raw == null) return null;
+		var value:String = (cast raw : cpp.ConstCharStar);
+		flight._cpp.NativeStringFfi.freeString(raw);
+		return value;
+	}
+
+	inline function set_restrict(value:String):String {
+		TextInputState_DirectStringFieldFfi.set_restrict(this, cast value);
+		return value;
+	}
+
+
 	public var alwaysShowSelection(get, set):Bool;
 
 	inline function get_alwaysShowSelection():Bool return TextInputState_Ffi.get_alwaysShowSelection(this);
@@ -78,12 +115,6 @@ abstract TextInputState(cpp.Star<cpp.Void>) {
 	inline function get_historyLimit():Int return TextInputState_Ffi.get_historyLimit(this);
 
 	inline function set_historyLimit(value:Int):Int { TextInputState_Ffi.set_historyLimit(this, value); return value; }
-	public var passwordCharacter(get, set):String;
-	inline function get_passwordCharacter():String { var raw = TextInputState_Ffi.get_passwordCharacter(this); if (raw == null) return null; var value:String = (cast raw : cpp.ConstCharStar); TextInputState_Ffi.freeString(raw); return value; }
-	inline function set_passwordCharacter(value:String):String { var raw:cpp.ConstCharStar = cast (value == null ? "" : value); TextInputState_Ffi.set_passwordCharacter(this, raw); return value; }
-	public var restrict(get, set):String;
-	inline function get_restrict():String { var raw = TextInputState_Ffi.get_restrict(this); if (raw == null) return null; var value:String = (cast raw : cpp.ConstCharStar); TextInputState_Ffi.freeString(raw); return value; }
-	inline function set_restrict(value:String):String { var raw:cpp.ConstCharStar = cast (value == null ? "" : value); TextInputState_Ffi.set_restrict(this, raw); return value; }
 	public var selectionAlpha(get, set):Single;
 
 	inline function get_selectionAlpha():Single return TextInputState_Ffi.get_selectionAlpha(this);

@@ -88,6 +88,8 @@ extern class EffectsWgpu {
 	public static function registerWgpuPosterizeEffect(state:flight._js.WgpuRenderState):Void;
 	@:native("registerWgpuRadialBlurEffect")
 	public static function registerWgpuRadialBlurEffect(state:flight._js.WgpuRenderState):Void;
+	@:native("applyWgpuEffectsToRenderTexture")
+	public static function applyWgpuEffectsToRenderTexture(state:flight._js.WgpuRenderState, pool:flight._js.WgpuRenderTexturePool, source:flight._js.RenderTexture, dest:flight._js.RenderTexture, scratch:flight._js.RenderTexture, effects:Dynamic):Bool;
 	@:native("explainWgpuEffectApplication")
 	public static function explainWgpuEffectApplication(state:flight._js.WgpuRenderState, source:flight._js.RenderTexture, dest:flight._js.RenderTexture, effects:Dynamic):flight._js.WgpuEffectApplicationExplanation;
 	@:native("registerWgpuScanlinesEffect")

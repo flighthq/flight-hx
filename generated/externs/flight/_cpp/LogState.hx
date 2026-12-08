@@ -7,7 +7,37 @@ private extern class LogState_Ffi {
 	@:native("flight_set_log_state_next_span_id") static function set_nextSpanId(ptr:cpp.Star<cpp.Void>, value:haxe.Int64):haxe.Int64;
 }
 
+private extern class LogState_DirectEnumFieldFfi {
+	@:native("flight_get_log_state_console_level")
+	static function get_consoleLevel(ptr:cpp.Star<cpp.Void>):Int;
+	@:native("flight_set_log_state_console_level")
+	static function set_consoleLevel(ptr:cpp.Star<cpp.Void>, value:Int):Bool;
+	@:native("flight_get_log_state_level")
+	static function get_level(ptr:cpp.Star<cpp.Void>):Int;
+	@:native("flight_set_log_state_level")
+	static function set_level(ptr:cpp.Star<cpp.Void>, value:Int):Bool;
+}
+
 abstract LogState(cpp.Star<cpp.Void>) {
+	public var consoleLevel(get, set):flight.LogLevel;
+
+	inline function get_consoleLevel():flight.LogLevel return cast LogState_DirectEnumFieldFfi.get_consoleLevel(this);
+
+	inline function set_consoleLevel(value:flight.LogLevel):flight.LogLevel {
+		LogState_DirectEnumFieldFfi.set_consoleLevel(this, cast value);
+		return value;
+	}
+
+	public var level(get, set):flight.LogLevel;
+
+	inline function get_level():flight.LogLevel return cast LogState_DirectEnumFieldFfi.get_level(this);
+
+	inline function set_level(value:flight.LogLevel):flight.LogLevel {
+		LogState_DirectEnumFieldFfi.set_level(this, cast value);
+		return value;
+	}
+
+
 	public var groupDepth(get, set):Int;
 
 	inline function get_groupDepth():Int return LogState_Ffi.get_groupDepth(this);

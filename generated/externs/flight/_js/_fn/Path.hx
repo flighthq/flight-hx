@@ -121,8 +121,6 @@ extern class Path {
 	/** Native allocation release is unnecessary on JavaScript. */
 	public static inline function freeStrokePathTessellationExplanation(ptr:flight._js.StrokePathTessellationExplanation):Void {}
 	/** Native allocation release is unnecessary on JavaScript. */
-	public static inline function freePathMorph(ptr:flight._js.PathMorph):Void {}
-	/** Native allocation release is unnecessary on JavaScript. */
 	public static inline function freePathMesh(ptr:flight._js.PathMesh):Void {}
 	/** Native allocation release is unnecessary on JavaScript. */
 	public static inline function freePathMeshTyped(ptr:flight._js.PathMeshTyped):Void {}

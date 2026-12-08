@@ -84,9 +84,9 @@ extern class Particleemitter {
 	@:hlNative("flight", "flight_prewarm_particle_emitter_3d")
 	public static function prewarmParticleEmitter3d(emitter:flight._hl.FlightNode, state:flight._hl.ParticleEmitterState, config:flight._hl.ParticleEmitterConfig, duration:Single, stepDeltaTime:Single, callbacks:flight._hl.ParticleEmitterCallbacks):Void;
 	@:hlNative("flight", "flight_step_particle_emitter_2d")
-	public static function stepParticleEmitter2d(emitter:flight._hl.FlightNode, state:flight._hl.ParticleEmitterState, config:flight._hl.ParticleEmitterConfig, deltaTime:Single, forces:hl.Bytes, forcesLen:Int, colliders:hl.Bytes, collidersLen:Int, callbacks:flight._hl.ParticleEmitterCallbacks):Void;
+	public static function stepParticleEmitter2d(emitter:flight._hl.FlightNode, state:flight._hl.ParticleEmitterState, config:flight._hl.ParticleEmitterConfig, deltaTime:Single, forces:hl.Bytes, colliders:hl.Bytes, callbacks:flight._hl.ParticleEmitterCallbacks):Void;
 	@:hlNative("flight", "flight_step_particle_emitter_3d")
-	public static function stepParticleEmitter3d(emitter:flight._hl.FlightNode, state:flight._hl.ParticleEmitterState, config:flight._hl.ParticleEmitterConfig, deltaTime:Single, forces:hl.Bytes, forcesLen:Int, colliders:hl.Bytes, collidersLen:Int, callbacks:flight._hl.ParticleEmitterCallbacks):Void;
+	public static function stepParticleEmitter3d(emitter:flight._hl.FlightNode, state:flight._hl.ParticleEmitterState, config:flight._hl.ParticleEmitterConfig, deltaTime:Single, forces:hl.Bytes, colliders:hl.Bytes, callbacks:flight._hl.ParticleEmitterCallbacks):Void;
 	@:hlNative("flight", "flight_is_particle_emitter_2d_complete")
 	public static function isParticleEmitter2dComplete(emitter:flight._hl.FlightNode, state:flight._hl.ParticleEmitterState, config:flight._hl.ParticleEmitterConfig):Bool;
 	@:hlNative("flight", "flight_update_particle_emitter_2d")

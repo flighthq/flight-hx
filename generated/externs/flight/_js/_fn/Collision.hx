@@ -260,4 +260,8 @@ extern class Collision {
 	public static inline function freeCollisionTriangleMesh3D(ptr:flight._js.CollisionTriangleMesh3D):Void {}
 	/** Native allocation release is unnecessary on JavaScript. */
 	public static inline function freeCollisionColliderShape3D(ptr:flight._js.CollisionColliderShape3D):Void {}
+	/** Native allocation release is unnecessary on JavaScript. */
+	public static inline function freeCollisionConvex3D(ptr:flight._js.CollisionConvex3D):Void {}
+	/** Native allocation release is unnecessary on JavaScript. */
+	public static inline function freeCollisionShape3D(ptr:flight._js.CollisionShape3D):Void {}
 }

@@ -17,6 +17,7 @@ extern class Contract {
   public static function areGlTextureResolverGuardsEnabled(state:flight.esm.types.render_gl.Types.GlRenderState):Bool;
   public static function attachWindowRenderContext(hostGl:flight.esm.types.render_gl.Types.HostGlCapability, win:flight.esm.types.app.Types.AppWindow, surface:flight.esm.types.surface.Types.Surface):Void;
   public static function beginGlCubeRenderFace(state:flight.esm.types.render_gl.Types.GlRenderState, target:flight.esm.types.render_gl.Types.GlCubeRenderTarget, face:Float):flight.esm.types.render_gl.Types.GlRenderPass;
+  public static function beginGlCustomDraw(state:flight.esm.types.render_gl.Types.GlRenderState):Null<flight.esm.types.render_gl_contract.Types.GlCustomDraw>;
   public static function beginGlRenderPass(state:flight.esm.types.render_gl.Types.GlRenderState, target:flight.esm.types.render_gl.Types.GlRenderTarget, ?clear:Null<flight.esm.types.render_contract.Types.RenderTargetClear>, ?viewport:Null<flight.esm.types.node.Types.Viewport>):flight.esm.types.render_gl.Types.GlRenderPass;
   public static function bindGlBitmapTexture(state:flight.esm.types.render_gl.Types.GlRenderState, bitmap:flight.esm.types.bitmap.Types.Bitmap, ?sampler:Null<flight.esm.types.texture_contract.Types.SamplerLike>, ?smoothingOverride:Null<Bool>, ?premultiply:Bool, ?colorSpace:flight.esm.types.texture_contract.Types.TextureColorSpace):Dynamic;
   public static function bindGlCompressedImageTexture(state:flight.esm.types.render_gl.Types.GlRenderState, image:flight.esm.types.image_contract.Types.CompressedImageResource, ?sampler:Null<flight.esm.types.texture_contract.Types.SamplerLike>, ?smoothingOverride:Null<Bool>, ?colorSpace:flight.esm.types.texture_contract.Types.TextureColorSpace):Dynamic;
@@ -72,6 +73,7 @@ extern class Contract {
   public static function enableGlRenderTextureGuards(state:flight.esm.types.render_gl.Types.GlRenderState, logState:Null<flight.esm.types.log.Types.LogState>):Void;
   public static function enableGlTextureResolverGuards(state:flight.esm.types.render_gl.Types.GlRenderState, logState:Null<flight.esm.types.log.Types.LogState>):Void;
   public static function endGlCubeRenderFace(pass:flight.esm.types.render_gl.Types.GlRenderPass):Void;
+  public static function endGlCustomDraw(draw:flight.esm.types.render_gl_contract.Types.GlCustomDraw):Void;
   public static function endGlRenderPass(pass:flight.esm.types.render_gl.Types.GlRenderPass):Void;
   public static function ensureDefaultGlBitmapShader(state:flight.esm.types.render_gl.Types.GlRenderState):flight.esm.types.render_gl.Types.GlBitmapShader;
   public static function explainGlRenderTexture(state:flight.esm.types.render_gl.Types.GlRenderState, renderTexture:flight.esm.types.render_contract.Types.RenderTexture):flight.esm.types.render_gl.Types.GlRenderTextureExplanation;
@@ -83,6 +85,7 @@ extern class Contract {
   public static function getGlCompressedTextureFormat(gl:flight.esm.types.render_gl.Types.GlContext, format:flight.esm.types.texture_formats.Types.TextureContainerFormat):Float;
   public static function getGlContextRuntime(contextState:flight.esm.types.render_gl.Types.GlContextState):flight.esm.types.render_gl.Types.GlContextRuntime;
   public static function getGlCurrentRenderPass(state:flight.esm.types.render_gl.Types.GlRenderState):Null<flight.esm.types.render_gl.Types.GlRenderPass>;
+  public static function getGlCustomDrawContext(draw:flight.esm.types.render_gl_contract.Types.GlCustomDraw):Null<flight.esm.types.render_gl.Types.GlContext>;
   public static function getGlMaterialShader(state:flight.esm.types.render_gl.Types.GlRenderState, kind:String):Null<flight.esm.types.render_gl.Types.GlBitmapShader>;
   public static function getGlQuadMaterialRenderer(state:flight.esm.types.render_gl.Types.GlRenderState, kind:String):Null<flight.esm.types.render_gl.Types.GlQuadMaterialRenderer>;
   public static function getGlRenderStateRuntime(state:flight.esm.types.render_gl.Types.GlRenderState):flight.esm.types.render_gl.Types.GlRenderStateRuntime;
@@ -115,8 +118,9 @@ extern class Contract {
   public static function registerGlBlendMode(state:flight.esm.types.render_gl.Types.GlRenderState, blendMode:String, realization:flight.esm.types.render_gl.Types.GlBlendRealization):Void;
   public static function registerGlCompressedImageTextureResolver(state:flight.esm.types.render_gl.Types.GlRenderState):Void;
   public static function registerGlCompressedTextureDecoder(state:flight.esm.types.render_gl.Types.GlRenderState, decode:Null<flight.esm.types.render_gl.Types.GlCompressedTextureDecoder>):Void;
-  public static function registerGlCompressedTextureUpload(state:flight.esm.types.render_gl.Types.GlRenderState, ?uploader:Dynamic):Void;
+  public static function registerGlCompressedTextureUpload(state:flight.esm.types.render_gl.Types.GlRenderState, enabled:Bool):Void;
   public static function registerGlContextTeardown(contextState:flight.esm.types.render_gl.Types.GlContextState, teardown:((gl:flight.esm.types.render_gl.Types.GlContext) -> Void)):Void;
+  public static function registerGlCustomNodeRenderer(state:flight.esm.types.render_gl.Types.GlRenderState, kind:String, renderer:flight.esm.types.render_gl_contract.Types.GlCustomNodeRenderer):Void;
   public static function registerGlImageTextureResolver(state:flight.esm.types.render_gl.Types.GlRenderState):Void;
   public static function registerGlMaterialShader(state:flight.esm.types.render_gl.Types.GlRenderState, kind:String, shader:flight.esm.types.render_gl.Types.GlBitmapShader):Void;
   public static function registerGlQuadMaterialRenderer(state:flight.esm.types.render_gl.Types.GlRenderState, kind:String, renderer:flight.esm.types.render_gl.Types.GlQuadMaterialRenderer):Void;

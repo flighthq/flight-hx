@@ -13,7 +13,24 @@ private extern class VelocityExplanation_Ffi {
 	@:native("flight_set_velocity_explanation_y") static function set_y(ptr:cpp.Star<cpp.Void>, value:Float):Float;
 }
 
+private extern class VelocityExplanation_DirectEnumFieldFfi {
+	@:native("flight_get_velocity_explanation_reason")
+	static function get_reason(ptr:cpp.Star<cpp.Void>):Int;
+	@:native("flight_set_velocity_explanation_reason")
+	static function set_reason(ptr:cpp.Star<cpp.Void>, value:Int):Bool;
+}
+
 abstract VelocityExplanation(cpp.Star<cpp.Void>) {
+	public var reason(get, set):flight.VelocityReason;
+
+	inline function get_reason():flight.VelocityReason return cast VelocityExplanation_DirectEnumFieldFfi.get_reason(this);
+
+	inline function set_reason(value:flight.VelocityReason):flight.VelocityReason {
+		VelocityExplanation_DirectEnumFieldFfi.set_reason(this, cast value);
+		return value;
+	}
+
+
 	public var currentFrameId(get, set):Int;
 
 	inline function get_currentFrameId():Int return VelocityExplanation_Ffi.get_currentFrameId(this);

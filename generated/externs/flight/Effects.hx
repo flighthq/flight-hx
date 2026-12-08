@@ -556,6 +556,21 @@ extern inline function createCustomShaderEffect():Dynamic {
 }
 #end
 #if (js && flight_esm)
+extern inline function setCustomShaderEffectBitmapInput(out:Dynamic, name:String, bitmap:Dynamic):Void {
+	flight._js._fn.Effects.setCustomShaderEffectBitmapInput(out, name, bitmap);
+}
+#else
+extern inline function setCustomShaderEffectBitmapInput(out:Dynamic, name:String, bitmap:Dynamic):Void {
+#if hl
+	flight._hl._fn.Effects.setCustomShaderEffectBitmapInput(out, cast name, bitmap);
+#elseif cpp
+	flight._cpp._fn.Effects.setCustomShaderEffectBitmapInput(out, cast name, bitmap);
+#else
+	#error "flight.Effects: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
 extern inline function computeDepthOfFieldCoc(depth:Float, focusDistance:Float, aperture:Float, focalLength:Float):Float {
 	return flight._js._fn.Effects.computeDepthOfFieldCoc(depth, focusDistance, aperture, focalLength);
 }

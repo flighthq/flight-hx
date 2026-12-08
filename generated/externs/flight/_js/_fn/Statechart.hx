@@ -6,6 +6,8 @@ extern class Statechart {
 	public static function areStatechartGuardsEnabled(instance:Dynamic):Bool;
 	@:native("disableStatechartGuards")
 	public static function disableStatechartGuards(instance:Dynamic):Void;
+	@:native("enableStatechartGuards")
+	public static function enableStatechartGuards(instance:Dynamic, guardState:Dynamic, logState:Dynamic, clock:Dynamic):Void;
 	@:native("createStatechartInstance")
 	public static function createStatechartInstance(chart:Dynamic):Dynamic;
 	@:native("advanceStatechartInstance")
@@ -31,7 +33,19 @@ extern class Statechart {
 	@:native("getStatechartSignals")
 	public static function getStatechartSignals(instance:Dynamic):Null<flight._js.StatechartSignals>;
 	/** Native allocation release is unnecessary on JavaScript. */
+	public static inline function freeStatechartRawRef(ptr:flight._js.StatechartRaw):Void {}
+	/** Native allocation release is unnecessary on JavaScript. */
+	public static inline function freeStatechartCondition(ptr:flight._js.StatechartCondition):Void {}
+	/** Native allocation release is unnecessary on JavaScript. */
+	public static inline function freeStatechartInput(ptr:flight._js.StatechartInput):Void {}
+	/** Native allocation release is unnecessary on JavaScript. */
 	public static inline function freeStatechartInstanceRawRef(ptr:flight._js.StatechartInstanceRaw):Void {}
+	/** Native allocation release is unnecessary on JavaScript. */
+	public static inline function freeStatechartRegion(ptr:flight._js.StatechartRegion):Void {}
+	/** Native allocation release is unnecessary on JavaScript. */
+	public static inline function freeStatechartState(ptr:flight._js.StatechartState):Void {}
+	/** Native allocation release is unnecessary on JavaScript. */
+	public static inline function freeStatechartTransition(ptr:flight._js.StatechartTransition):Void {}
 	/** Native allocation release is unnecessary on JavaScript. */
 	public static inline function freeStatechartTransitionExplanation(ptr:flight._js.StatechartTransitionExplanation):Void {}
 	/** Native allocation release is unnecessary on JavaScript. */

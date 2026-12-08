@@ -906,21 +906,6 @@ extern inline function freeStrokePathTessellationExplanation(ptr:StrokePathTesse
 }
 #end
 #if (js && flight_esm)
-extern inline function freePathMorph(ptr:PathMorph):Void {
-	flight._js._fn.Path.freePathMorph(ptr);
-}
-#else
-extern inline function freePathMorph(ptr:PathMorph):Void {
-#if hl
-	flight._hl._fn.Path.freePathMorph(ptr);
-#elseif cpp
-	flight._cpp._fn.Path.freePathMorph(ptr);
-#else
-	#error "flight.Path: no backend for this target."
-#end
-}
-#end
-#if (js && flight_esm)
 extern inline function freePathMesh(ptr:PathMesh):Void {
 	flight._js._fn.Path.freePathMesh(ptr);
 }

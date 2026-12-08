@@ -7,8 +7,6 @@ extern class Shape {
 	public static function enableShapeBoundsGuards(state:hl.Bytes, logState:hl.Bytes, nowMs:Float):Void;
 	@:hlNative("flight", "flight_explain_morph_shape_gradient_endpoints")
 	public static function explainMorphShapeGradientEndpoints(start:flight._hl.MorphShapeGradientEndpoint, end:flight._hl.MorphShapeGradientEndpoint):flight._hl.MorphShapeGradientEndpointExplanation;
-	@:hlNative("flight", "flight_explain_shape_tessellation")
-	public static function explainShapeTessellation(commands:hl.Bytes, commandsLen:Int, strokePathTessellationEnabled:Int):flight._hl.ShapeTessellationExplanation;
 	@:hlNative("flight", "flight_create_morph_shape")
 	public static function createMorphShape(morph:hl.Bytes):flight._hl.FlightNode;
 	@:hlNative("flight", "flight_create_morph_shape_data")
@@ -41,8 +39,6 @@ extern class Shape {
 	public static function createScale9Shape(scale9Grid:flight._hl.ShapeScale9Grid):flight._hl.FlightNode;
 	@:hlNative("flight", "flight_create_scale9_shape_data")
 	public static function createScale9ShapeData(scale9Grid:flight._hl.ShapeScale9Grid):flight._hl.Scale9ShapeData;
-	@:hlNative("flight", "flight_map_scale9_shape_commands")
-	public static function mapScale9ShapeCommands(out:hl.Bytes, source:hl.Bytes, sourceLen:Int, mapper:flight._hl.ShapeScale9Mapper):Void;
 	@:hlNative("flight", "flight_create_shape")
 	public static function createShape():flight._hl.FlightNode;
 	@:hlNative("flight", "flight_create_shape_data")
@@ -63,20 +59,6 @@ extern class Shape {
 	public static function normalizeShapeStrokeMiterLimit(miterLimit:Float):Float;
 	@:hlNative("flight", "flight_normalize_shape_stroke_width")
 	public static function normalizeShapeStrokeWidth(width:Float):Float;
-	@:hlNative("flight", "flight_write_shape_geometry_command_end")
-	public static function writeShapeGeometryCommandEnd(out:flight._hl.ShapeGeometryEnd, currentX:Float, currentY:Float, name:hl.Bytes, commands:hl.Bytes, commandsLen:Int, argumentIndex:Int):Bool;
-	@:hlNative("flight", "flight_get_shape_fill_regions")
-	public static function getShapeFillRegions(commands:hl.Bytes, commandsLen:Int):hl.Bytes;
-	@:hlNative("flight", "flight_has_non_solid_shape_fill")
-	public static function hasNonSolidShapeFill(commands:hl.Bytes, commandsLen:Int):Bool;
-	@:hlNative("flight", "flight_has_shape_fill")
-	public static function hasShapeFill(commands:hl.Bytes, commandsLen:Int):Bool;
-	@:hlNative("flight", "flight_get_shape_stroke_regions")
-	public static function getShapeStrokeRegions(commands:hl.Bytes, commandsLen:Int):hl.Bytes;
-	@:hlNative("flight", "flight_has_non_solid_shape_stroke")
-	public static function hasNonSolidShapeStroke(commands:hl.Bytes, commandsLen:Int):Bool;
-	@:hlNative("flight", "flight_get_shape_stroke_outline_regions")
-	public static function getShapeStrokeOutlineRegions(commands:hl.Bytes, commandsLen:Int):hl.Bytes;
 	@:hlNative("flight", "flight_free_morph_shape_gradient_endpoint_explanation")
 	public static function freeMorphShapeGradientEndpointExplanation(ptr:flight._hl.MorphShapeGradientEndpointExplanation):Void;
 	@:hlNative("flight", "flight_free_shape_tessellation_explanation")

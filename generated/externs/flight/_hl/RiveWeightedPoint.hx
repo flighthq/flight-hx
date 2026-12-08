@@ -1,6 +1,23 @@
 package flight._hl;
 
+private extern class RiveWeightedPoint_DirectEnumFieldFfi {
+	@:hlNative("flight", "flight_get_rive_weighted_point_kind")
+	static function get_kind(ptr:hl.Bytes):Int;
+	@:hlNative("flight", "flight_set_rive_weighted_point_kind")
+	static function set_kind(ptr:hl.Bytes, value:Int):Bool;
+}
+
 abstract RiveWeightedPoint(hl.Bytes) {
+	public var kind(get, set):flight.RiveWeightedPointKind;
+
+	inline function get_kind():flight.RiveWeightedPointKind return cast RiveWeightedPoint_DirectEnumFieldFfi.get_kind(this);
+
+	inline function set_kind(value:flight.RiveWeightedPointKind):flight.RiveWeightedPointKind {
+		RiveWeightedPoint_DirectEnumFieldFfi.set_kind(this, cast value);
+		return value;
+	}
+
+
 	public var vertex(get, set):Int;
 
 	inline function get_vertex():Int return this.getI32(8);

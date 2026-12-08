@@ -315,6 +315,17 @@ extern inline function getCamera3dViewSpaceZ(camera:Camera3D, ndcZ:Float):Float 
 #end
 }
 #end
+#if (hl || cpp)
+extern inline function createCameraGuardState():Dynamic {
+#if hl
+	return flight._hl._fn.Camera.createCameraGuardState();
+#elseif cpp
+	return flight._cpp._fn.Camera.createCameraGuardState();
+#else
+	#error "flight.Camera: no backend for this target."
+#end
+}
+#end
 #if (js && flight_esm)
 extern inline function areCameraGuardsEnabled(guardState:Dynamic):Bool {
 	return flight._js._fn.Camera.areCameraGuardsEnabled(guardState);
@@ -761,6 +772,21 @@ extern inline function freeCamera2D(ptr:Camera2D):Void {
 	flight._hl._fn.Camera.freeCamera2D(ptr);
 #elseif cpp
 	flight._cpp._fn.Camera.freeCamera2D(ptr);
+#else
+	#error "flight.Camera: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
+extern inline function freeCameraGuardStateRef(ptr:CameraGuardState):Void {
+	flight._js._fn.Camera.freeCameraGuardStateRef(ptr);
+}
+#else
+extern inline function freeCameraGuardStateRef(ptr:CameraGuardState):Void {
+#if hl
+	flight._hl._fn.Camera.freeCameraGuardStateRef(ptr);
+#elseif cpp
+	flight._cpp._fn.Camera.freeCameraGuardStateRef(ptr);
 #else
 	#error "flight.Camera: no backend for this target."
 #end

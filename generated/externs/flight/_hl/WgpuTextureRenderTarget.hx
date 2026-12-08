@@ -1,6 +1,23 @@
 package flight._hl;
 
+private extern class WgpuTextureRenderTarget_DirectEnumFieldFfi {
+	@:hlNative("flight", "flight_get_wgpu_texture_render_target_color_space")
+	static function get_colorSpace(ptr:hl.Bytes):Int;
+	@:hlNative("flight", "flight_set_wgpu_texture_render_target_color_space")
+	static function set_colorSpace(ptr:hl.Bytes, value:Int):Bool;
+}
+
 abstract WgpuTextureRenderTarget(hl.Bytes) {
+	public var colorSpace(get, set):flight.RenderTargetColorSpace;
+
+	inline function get_colorSpace():flight.RenderTargetColorSpace return cast WgpuTextureRenderTarget_DirectEnumFieldFfi.get_colorSpace(this);
+
+	inline function set_colorSpace(value:flight.RenderTargetColorSpace):flight.RenderTargetColorSpace {
+		WgpuTextureRenderTarget_DirectEnumFieldFfi.set_colorSpace(this, cast value);
+		return value;
+	}
+
+
 	public var colorAttachments(get, set):Int;
 
 	inline function get_colorAttachments():Int return this.getI32(400);

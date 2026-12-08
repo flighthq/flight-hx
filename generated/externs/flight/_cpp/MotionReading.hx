@@ -13,7 +13,24 @@ private extern class MotionReading_Ffi {
 	@:native("flight_set_motion_reading_z") static function set_z(ptr:cpp.Star<cpp.Void>, value:Float):Float;
 }
 
+private extern class MotionReading_DirectEnumFieldFfi {
+	@:native("flight_get_motion_reading_accuracy")
+	static function get_accuracy(ptr:cpp.Star<cpp.Void>):Int;
+	@:native("flight_set_motion_reading_accuracy")
+	static function set_accuracy(ptr:cpp.Star<cpp.Void>, value:Int):Bool;
+}
+
 abstract MotionReading(cpp.Star<cpp.Void>) {
+	public var accuracy(get, set):flight.SensorAccuracy;
+
+	inline function get_accuracy():flight.SensorAccuracy return cast MotionReading_DirectEnumFieldFfi.get_accuracy(this);
+
+	inline function set_accuracy(value:flight.SensorAccuracy):flight.SensorAccuracy {
+		MotionReading_DirectEnumFieldFfi.set_accuracy(this, cast value);
+		return value;
+	}
+
+
 	public var interval(get, set):Float;
 
 	inline function get_interval():Float return MotionReading_Ffi.get_interval(this);

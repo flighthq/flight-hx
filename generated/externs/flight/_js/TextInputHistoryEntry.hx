@@ -13,10 +13,4 @@ abstract TextInputHistoryEntry(Dynamic) {
 	public var selectionIndexBefore(get, set):Int;
 	inline function get_selectionIndexBefore():Int return untyped this.selectionIndexBefore;
 	inline function set_selectionIndexBefore(value:Int):Int return untyped this.selectionIndexBefore = value;
-	public var textAfter(get, set):String;
-	inline function get_textAfter():String return untyped this.textAfter;
-	inline function set_textAfter(value:String):String return untyped this.textAfter = value;
-	public var textBefore(get, set):String;
-	inline function get_textBefore():String return untyped this.textBefore;
-	inline function set_textBefore(value:String):String return untyped this.textBefore = value;
 }

@@ -181,6 +181,8 @@ typedef AudioResourceReferenceResolutionExplanation = flight.esm.types.audio.Typ
 
 typedef AudioResourceUrl = flight.esm.types.audio.Types.AudioResourceUrl;
 
+typedef AudioStream = flight.esm.types.media.Types.AudioStream;
+
 typedef AutoExposureEffect = flight.esm.types.effects_contract.Types.AutoExposureEffect;
 
 typedef BarrelDistortionEffect = flight.esm.types.effects_contract.Types.BarrelDistortionEffect;
@@ -632,6 +634,10 @@ typedef ContactShadowsEffect = flight.esm.types.effects_contract.Types.ContactSh
 typedef ContourOrientation = flight.esm.types.path.Types.ContourOrientation;
 
 typedef ConvolutionEffect = flight.esm.types.effects_contract.Types.ConvolutionEffect;
+
+typedef CookieJar = flight.esm.types.net_cookies.Types.CookieJar;
+
+typedef CookiePair = flight.esm.types.net_cookies.Types.CookiePair;
 
 typedef CreateGlobalShortcutOutcome = flight.esm.types.shortcut.Types.CreateGlobalShortcutOutcome;
 
@@ -1367,6 +1373,8 @@ typedef HostElementFullscreenCapability = flight.esm.types.app.Types.HostElement
 
 typedef HostFontLoadingCapability = flight.esm.types.font.Types.HostFontLoadingCapability;
 
+typedef HostFontUrlFetchCapability = flight.esm.types.font.Types.HostFontUrlFetchCapability;
+
 typedef HostFullscreenCapabilities = flight.esm.types.app.Types.HostFullscreenCapabilities;
 
 typedef HostGlCapabilities = flight.esm.types.render_gl.Types.HostGlCapabilities;
@@ -1447,6 +1455,8 @@ typedef HostPowerSuspensionCapability = flight.esm.types.power.Types.HostPowerSu
 
 typedef HostPowerThermalCapability = flight.esm.types.power.Types.HostPowerThermalCapability;
 
+typedef HostPrintCapability = flight.esm.types.print.Types.HostPrintCapability;
+
 typedef HostScreenCapabilities = flight.esm.types.screen.Types.HostScreenCapabilities;
 
 typedef HostScreenChangeCapability = flight.esm.types.screen.Types.HostScreenChangeCapability;
@@ -1486,6 +1496,16 @@ typedef HostShortcutTriggerCapability = flight.esm.types.shortcut.Types.HostShor
 typedef HostSocketCapabilities = flight.esm.types.socket.Types.HostSocketCapabilities;
 
 typedef HostSocketCapability = flight.esm.types.socket.Types.HostSocketCapability;
+
+typedef HostSocketDatagramCapability = flight.esm.types.socket.Types.HostSocketDatagramCapability;
+
+typedef HostSocketListenerCapability = flight.esm.types.socket.Types.HostSocketListenerCapability;
+
+typedef HostSocketResolutionCapability = flight.esm.types.socket.Types.HostSocketResolutionCapability;
+
+typedef HostSocketTcpCapability = flight.esm.types.socket.Types.HostSocketTcpCapability;
+
+typedef HostSocketTlsCapability = flight.esm.types.socket.Types.HostSocketTlsCapability;
 
 typedef HostStatusBarCapabilities = flight.esm.types.statusbar.Types.HostStatusBarCapabilities;
 
@@ -2295,6 +2315,12 @@ typedef PressureReading = flight.esm.types.sensors.Types.PressureReading;
 
 typedef PrimitiveTopology = flight.esm.types.meshgeometry.Types.PrimitiveTopology;
 
+typedef PrintJob = flight.esm.types.print.Types.PrintJob;
+
+typedef PrintJobStatus = flight.esm.types.print.Types.PrintJobStatus;
+
+typedef PrintPage = flight.esm.types.print.Types.PrintPage;
+
 typedef ProgressBarController = flight.esm.types.gui.Types.ProgressBarController;
 
 typedef ProgressBarControllerOptions = flight.esm.types.gui.Types.ProgressBarControllerOptions;
@@ -2648,6 +2674,8 @@ typedef SensorSubscribeOptions = flight.esm.types.sensors.Types.SensorSubscribeO
 typedef Sensors = flight.esm.types.sensors.Types.Sensors;
 
 typedef SensorsPermissionState = flight.esm.types.sensors.Types.SensorsPermissionState;
+
+typedef SetCookie = flight.esm.types.net_cookies.Types.SetCookie;
 
 typedef SetNodePropertyCommand = flight.esm.types.command.Types.SetNodePropertyCommand;
 
@@ -3113,7 +3141,11 @@ typedef TabBarControllerSignals = flight.esm.types.gui.Types.TabBarControllerSig
 
 typedef TauriMenuCapabilities = flight.esm.types.menu.Types.TauriMenuCapabilities;
 
+typedef TcpSocketAccepted = flight.esm.types.socket.Types.TcpSocketAccepted;
+
 typedef TcpSocketConnection = flight.esm.types.socket.Types.TcpSocketConnection;
+
+typedef TcpSocketListener = flight.esm.types.socket.Types.TcpSocketListener;
 
 typedef TcpSocketOptions = flight.esm.types.socket.Types.TcpSocketOptions;
 
@@ -3407,6 +3439,8 @@ typedef TimelineStreamAudioCue = flight.esm.types.timeline.Types.TimelineStreamA
 
 typedef TimerId = flight.esm.types.signals.Types.TimerId;
 
+typedef TlsSocketOptions = flight.esm.types.socket.Types.TlsSocketOptions;
+
 typedef ToggleController = flight.esm.types.gui.Types.ToggleController;
 
 typedef ToggleControllerOptions = flight.esm.types.gui.Types.ToggleControllerOptions;
@@ -3512,6 +3546,12 @@ typedef TreeViewControllerSignals = flight.esm.types.gui.Types.TreeViewControlle
 typedef TriangleCulling = flight.esm.types.shape.Types.TriangleCulling;
 
 typedef TurbulenceForce = flight.esm.types.particles.Types.TurbulenceForce;
+
+typedef UdpDatagram = flight.esm.types.socket.Types.UdpDatagram;
+
+typedef UdpSocket = flight.esm.types.socket.Types.UdpSocket;
+
+typedef UdpSocketOptions = flight.esm.types.socket.Types.UdpSocketOptions;
 
 typedef UnityAnimationCurve = flight.esm.types.particles_formats.Types.UnityAnimationCurve;
 

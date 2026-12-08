@@ -406,6 +406,21 @@ extern inline function routeAudioChannelToMixerBus(hostAudioMixer:HostAudioMixer
 }
 #end
 #if (js && flight_esm)
+extern inline function routeAudioStreamToMixerBus(hostAudioMixer:HostAudioMixerCapability, mixer:Dynamic, stream:Dynamic, bus:Dynamic):Void {
+	flight._js._fn.Media.routeAudioStreamToMixerBus(hostAudioMixer, mixer, stream, bus);
+}
+#else
+extern inline function routeAudioStreamToMixerBus(hostAudioMixer:HostAudioMixerCapability, mixer:Dynamic, stream:Dynamic, bus:Dynamic):Void {
+#if hl
+	flight._hl._fn.Media.routeAudioStreamToMixerBus(hostAudioMixer, mixer, stream, bus);
+#elseif cpp
+	flight._cpp._fn.Media.routeAudioStreamToMixerBus(hostAudioMixer, mixer, stream, bus);
+#else
+	#error "flight.Media: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
 extern inline function setAudioBusGain(hostAudioMixer:HostAudioMixerCapability, guardState:AudioMixerGuardStateRef, bus:Dynamic, value:Float):Float {
 	return flight._js._fn.Media.setAudioBusGain(hostAudioMixer, guardState, bus, value);
 }
@@ -505,6 +520,216 @@ extern inline function unrouteAudioChannelFromMixerBus(hostAudioMixer:HostAudioM
 	flight._hl._fn.Media.unrouteAudioChannelFromMixerBus(hostAudioMixer, mixer, channel);
 #elseif cpp
 	flight._cpp._fn.Media.unrouteAudioChannelFromMixerBus(hostAudioMixer, mixer, channel);
+#else
+	#error "flight.Media: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
+extern inline function unrouteAudioStreamFromMixerBus(hostAudioMixer:HostAudioMixerCapability, mixer:Dynamic, stream:Dynamic):Void {
+	flight._js._fn.Media.unrouteAudioStreamFromMixerBus(hostAudioMixer, mixer, stream);
+}
+#else
+extern inline function unrouteAudioStreamFromMixerBus(hostAudioMixer:HostAudioMixerCapability, mixer:Dynamic, stream:Dynamic):Void {
+#if hl
+	flight._hl._fn.Media.unrouteAudioStreamFromMixerBus(hostAudioMixer, mixer, stream);
+#elseif cpp
+	flight._cpp._fn.Media.unrouteAudioStreamFromMixerBus(hostAudioMixer, mixer, stream);
+#else
+	#error "flight.Media: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
+extern inline function createAudioStream(channels:Int, sampleRate:Float):Dynamic {
+	return flight._js._fn.Media.createAudioStream(channels, sampleRate);
+}
+#else
+extern inline function createAudioStream(channels:Int, sampleRate:Float):Dynamic {
+#if hl
+	return flight._hl._fn.Media.createAudioStream(channels, sampleRate);
+#elseif cpp
+	return flight._cpp._fn.Media.createAudioStream(channels, sampleRate);
+#else
+	#error "flight.Media: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
+extern inline function destroyAudioStream(stream:Dynamic):Void {
+	flight._js._fn.Media.destroyAudioStream(stream);
+}
+#else
+extern inline function destroyAudioStream(stream:Dynamic):Void {
+#if hl
+	flight._hl._fn.Media.destroyAudioStream(stream);
+#elseif cpp
+	flight._cpp._fn.Media.destroyAudioStream(stream);
+#else
+	#error "flight.Media: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
+extern inline function getAudioStreamPendingLength(stream:Dynamic):Int {
+	return flight._js._fn.Media.getAudioStreamPendingLength(stream);
+}
+#else
+extern inline function getAudioStreamPendingLength(stream:Dynamic):Int {
+#if hl
+	return flight._hl._fn.Media.getAudioStreamPendingLength(stream);
+#elseif cpp
+	return flight._cpp._fn.Media.getAudioStreamPendingLength(stream);
+#else
+	#error "flight.Media: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
+extern inline function getAudioStreamPosition(stream:Dynamic):Int {
+	return flight._js._fn.Media.getAudioStreamPosition(stream);
+}
+#else
+extern inline function getAudioStreamPosition(stream:Dynamic):Int {
+#if hl
+	return flight._hl._fn.Media.getAudioStreamPosition(stream);
+#elseif cpp
+	return flight._cpp._fn.Media.getAudioStreamPosition(stream);
+#else
+	#error "flight.Media: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
+extern inline function getAudioStreamSourceHandle(stream:Dynamic):AudioSourceHandle {
+	return flight._js._fn.Media.getAudioStreamSourceHandle(stream);
+}
+#else
+extern inline function getAudioStreamSourceHandle(stream:Dynamic):AudioSourceHandle {
+#if hl
+	return flight._hl._fn.Media.getAudioStreamSourceHandle(stream);
+#elseif cpp
+	return flight._cpp._fn.Media.getAudioStreamSourceHandle(stream);
+#else
+	#error "flight.Media: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
+extern inline function isAudioStreamPlaying(stream:Dynamic):Bool {
+	return flight._js._fn.Media.isAudioStreamPlaying(stream);
+}
+#else
+extern inline function isAudioStreamPlaying(stream:Dynamic):Bool {
+#if hl
+	return flight._hl._fn.Media.isAudioStreamPlaying(stream);
+#elseif cpp
+	return flight._cpp._fn.Media.isAudioStreamPlaying(stream);
+#else
+	#error "flight.Media: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
+extern inline function pauseAudioStream(stream:Dynamic):Void {
+	flight._js._fn.Media.pauseAudioStream(stream);
+}
+#else
+extern inline function pauseAudioStream(stream:Dynamic):Void {
+#if hl
+	flight._hl._fn.Media.pauseAudioStream(stream);
+#elseif cpp
+	flight._cpp._fn.Media.pauseAudioStream(stream);
+#else
+	#error "flight.Media: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
+extern inline function playAudioStream(hostAudioDevice:HostAudioDeviceCapability, hostAudioStream:HostAudioStreamCapability, device:AudioDeviceHandle, stream:Dynamic):Bool {
+	return flight._js._fn.Media.playAudioStream(hostAudioDevice, hostAudioStream, device, stream);
+}
+#else
+extern inline function playAudioStream(hostAudioDevice:HostAudioDeviceCapability, hostAudioStream:HostAudioStreamCapability, device:AudioDeviceHandle, stream:Dynamic):Bool {
+#if hl
+	return flight._hl._fn.Media.playAudioStream(hostAudioDevice, hostAudioStream, device, stream);
+#elseif cpp
+	return flight._cpp._fn.Media.playAudioStream(hostAudioDevice, hostAudioStream, device, stream);
+#else
+	#error "flight.Media: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
+extern inline function queueAudioStreamSamples(stream:Dynamic, samples:Dynamic):Bool {
+	return flight._js._fn.Media.queueAudioStreamSamples(stream, samples);
+}
+#else
+extern inline function queueAudioStreamSamples(stream:Dynamic, samples:Dynamic, samplesLen:Int):Bool {
+#if hl
+	return flight._hl._fn.Media.queueAudioStreamSamples(stream, samples, samplesLen);
+#elseif cpp
+	return flight._cpp._fn.Media.queueAudioStreamSamples(stream, samples, samplesLen);
+#else
+	#error "flight.Media: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
+extern inline function resumeAudioStream(stream:Dynamic):Void {
+	flight._js._fn.Media.resumeAudioStream(stream);
+}
+#else
+extern inline function resumeAudioStream(stream:Dynamic):Void {
+#if hl
+	flight._hl._fn.Media.resumeAudioStream(stream);
+#elseif cpp
+	flight._cpp._fn.Media.resumeAudioStream(stream);
+#else
+	#error "flight.Media: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
+extern inline function setAudioStreamGain(stream:Dynamic, value:Float):Float {
+	return flight._js._fn.Media.setAudioStreamGain(stream, value);
+}
+#else
+extern inline function setAudioStreamGain(stream:Dynamic, value:Float):Float {
+#if hl
+	return flight._hl._fn.Media.setAudioStreamGain(stream, value);
+#elseif cpp
+	return flight._cpp._fn.Media.setAudioStreamGain(stream, value);
+#else
+	#error "flight.Media: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
+extern inline function setAudioStreamMuted(stream:Dynamic, value:Bool):Bool {
+	return flight._js._fn.Media.setAudioStreamMuted(stream, value);
+}
+#else
+extern inline function setAudioStreamMuted(stream:Dynamic, value:Bool):Bool {
+#if hl
+	return flight._hl._fn.Media.setAudioStreamMuted(stream, value);
+#elseif cpp
+	return flight._cpp._fn.Media.setAudioStreamMuted(stream, value);
+#else
+	#error "flight.Media: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
+extern inline function setAudioStreamPan(stream:Dynamic, value:Float):Float {
+	return flight._js._fn.Media.setAudioStreamPan(stream, value);
+}
+#else
+extern inline function setAudioStreamPan(stream:Dynamic, value:Float):Float {
+#if hl
+	return flight._hl._fn.Media.setAudioStreamPan(stream, value);
+#elseif cpp
+	return flight._cpp._fn.Media.setAudioStreamPan(stream, value);
 #else
 	#error "flight.Media: no backend for this target."
 #end
@@ -870,6 +1095,21 @@ extern inline function freeAudioMixerRef(ptr:AudioMixer):Void {
 	flight._hl._fn.Media.freeAudioMixerRef(ptr);
 #elseif cpp
 	flight._cpp._fn.Media.freeAudioMixerRef(ptr);
+#else
+	#error "flight.Media: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
+extern inline function freeAudioStreamRef(ptr:AudioStream):Void {
+	flight._js._fn.Media.freeAudioStreamRef(ptr);
+}
+#else
+extern inline function freeAudioStreamRef(ptr:AudioStream):Void {
+#if hl
+	flight._hl._fn.Media.freeAudioStreamRef(ptr);
+#elseif cpp
+	flight._cpp._fn.Media.freeAudioStreamRef(ptr);
 #else
 	#error "flight.Media: no backend for this target."
 #end

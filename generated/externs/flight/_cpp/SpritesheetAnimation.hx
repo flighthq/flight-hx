@@ -11,7 +11,24 @@ private extern class SpritesheetAnimation_Ffi {
 	@:native("flight_set_spritesheet_animation_origin_y") static function set_originY(ptr:cpp.Star<cpp.Void>, value:Single):Single;
 }
 
+private extern class SpritesheetAnimation_DirectEnumFieldFfi {
+	@:native("flight_get_spritesheet_animation_direction")
+	static function get_direction(ptr:cpp.Star<cpp.Void>):Int;
+	@:native("flight_set_spritesheet_animation_direction")
+	static function set_direction(ptr:cpp.Star<cpp.Void>, value:Int):Bool;
+}
+
 abstract SpritesheetAnimation(cpp.Star<cpp.Void>) {
+	public var direction(get, set):flight.SpritesheetAnimationDirection;
+
+	inline function get_direction():flight.SpritesheetAnimationDirection return cast SpritesheetAnimation_DirectEnumFieldFfi.get_direction(this);
+
+	inline function set_direction(value:flight.SpritesheetAnimationDirection):flight.SpritesheetAnimationDirection {
+		SpritesheetAnimation_DirectEnumFieldFfi.set_direction(this, cast value);
+		return value;
+	}
+
+
 	public var frameDuration(get, set):Float;
 
 	inline function get_frameDuration():Float return SpritesheetAnimation_Ffi.get_frameDuration(this);

@@ -37,6 +37,28 @@ extern inline function createStatusBar():StatusBar {
 #end
 }
 #end
+#if (hl || cpp)
+extern inline function createStatusBarStyleEntry():StatusBarStyleEntry {
+#if hl
+	return flight._hl._fn.StatusBar.createStatusBarStyleEntry();
+#elseif cpp
+	return flight._cpp._fn.StatusBar.createStatusBarStyleEntry();
+#else
+	#error "flight.StatusBar: no backend for this target."
+#end
+}
+#end
+#if (hl || cpp)
+extern inline function createStatusBarStyleStacks():StatusBarStyleStacks {
+#if hl
+	return flight._hl._fn.StatusBar.createStatusBarStyleStacks();
+#elseif cpp
+	return flight._cpp._fn.StatusBar.createStatusBarStyleStacks();
+#else
+	#error "flight.StatusBar: no backend for this target."
+#end
+}
+#end
 #if (js && flight_esm)
 extern inline function attachStatusBar(hostStatusBarChange:HostStatusBarChangeCapability, hostStatusBarInfo:HostStatusBarInfoCapability, bar:StatusBar):Void {
 	flight._js._fn.StatusBar.attachStatusBar(hostStatusBarChange, hostStatusBarInfo, bar);
@@ -128,11 +150,11 @@ extern inline function getStatusBarInfo(out:StatusBarInfo, hostStatusBarInfo:Hos
 }
 #end
 #if (js && flight_esm)
-extern inline function hasStatusBarStyleEntry(stacks:StatusBarStyleStacks, hostStatusBarInfo:HostStatusBarInfoCapability, handle:StatusBarStyleEntryHandle):Bool {
+extern inline function hasStatusBarStyleEntry(stacks:StatusBarStyleStacks, hostStatusBarInfo:HostStatusBarInfoCapability, handle:Int):Bool {
 	return flight._js._fn.StatusBar.hasStatusBarStyleEntry(stacks, hostStatusBarInfo, handle);
 }
 #else
-extern inline function hasStatusBarStyleEntry(stacks:StatusBarStyleStacks, hostStatusBarInfo:HostStatusBarInfoCapability, handle:StatusBarStyleEntryHandle):Bool {
+extern inline function hasStatusBarStyleEntry(stacks:StatusBarStyleStacks, hostStatusBarInfo:HostStatusBarInfoCapability, handle:Int):Bool {
 #if hl
 	return flight._hl._fn.StatusBar.hasStatusBarStyleEntry(stacks, hostStatusBarInfo, handle);
 #elseif cpp
@@ -143,11 +165,11 @@ extern inline function hasStatusBarStyleEntry(stacks:StatusBarStyleStacks, hostS
 }
 #end
 #if (js && flight_esm)
-extern inline function popStatusBarStyleEntry(stacks:StatusBarStyleStacks, hostStatusBarInfo:HostStatusBarInfoCapability, handle:StatusBarStyleEntryHandle):Void {
+extern inline function popStatusBarStyleEntry(stacks:StatusBarStyleStacks, hostStatusBarInfo:HostStatusBarInfoCapability, handle:Int):Void {
 	flight._js._fn.StatusBar.popStatusBarStyleEntry(stacks, hostStatusBarInfo, handle);
 }
 #else
-extern inline function popStatusBarStyleEntry(stacks:StatusBarStyleStacks, hostStatusBarInfo:HostStatusBarInfoCapability, handle:StatusBarStyleEntryHandle):Void {
+extern inline function popStatusBarStyleEntry(stacks:StatusBarStyleStacks, hostStatusBarInfo:HostStatusBarInfoCapability, handle:Int):Void {
 #if hl
 	flight._hl._fn.StatusBar.popStatusBarStyleEntry(stacks, hostStatusBarInfo, handle);
 #elseif cpp
@@ -158,11 +180,11 @@ extern inline function popStatusBarStyleEntry(stacks:StatusBarStyleStacks, hostS
 }
 #end
 #if (js && flight_esm)
-extern inline function pushStatusBarStyleEntry(stacks:StatusBarStyleStacks, hostStatusBarColor:HostStatusBarColorCapability, hostStatusBarInfo:HostStatusBarInfoCapability, hostStatusBarOverlays:HostStatusBarOverlaysCapability, hostStatusBarStyle:HostStatusBarStyleCapability, hostStatusBarVisibility:HostStatusBarVisibilityCapability, entry:StatusBarStyleEntry):StatusBarStyleEntryHandle {
+extern inline function pushStatusBarStyleEntry(stacks:StatusBarStyleStacks, hostStatusBarColor:HostStatusBarColorCapability, hostStatusBarInfo:HostStatusBarInfoCapability, hostStatusBarOverlays:HostStatusBarOverlaysCapability, hostStatusBarStyle:HostStatusBarStyleCapability, hostStatusBarVisibility:HostStatusBarVisibilityCapability, entry:StatusBarStyleEntry):Int {
 	return flight._js._fn.StatusBar.pushStatusBarStyleEntry(stacks, hostStatusBarColor, hostStatusBarInfo, hostStatusBarOverlays, hostStatusBarStyle, hostStatusBarVisibility, entry);
 }
 #else
-extern inline function pushStatusBarStyleEntry(stacks:StatusBarStyleStacks, hostStatusBarColor:HostStatusBarColorCapability, hostStatusBarInfo:HostStatusBarInfoCapability, hostStatusBarOverlays:HostStatusBarOverlaysCapability, hostStatusBarStyle:HostStatusBarStyleCapability, hostStatusBarVisibility:HostStatusBarVisibilityCapability, entry:StatusBarStyleEntry):StatusBarStyleEntryHandle {
+extern inline function pushStatusBarStyleEntry(stacks:StatusBarStyleStacks, hostStatusBarColor:HostStatusBarColorCapability, hostStatusBarInfo:HostStatusBarInfoCapability, hostStatusBarOverlays:HostStatusBarOverlaysCapability, hostStatusBarStyle:HostStatusBarStyleCapability, hostStatusBarVisibility:HostStatusBarVisibilityCapability, entry:StatusBarStyleEntry):Int {
 #if hl
 	return flight._hl._fn.StatusBar.pushStatusBarStyleEntry(stacks, hostStatusBarColor, hostStatusBarInfo, hostStatusBarOverlays, hostStatusBarStyle, hostStatusBarVisibility, entry);
 #elseif cpp
@@ -248,15 +270,30 @@ extern inline function freeStatusBar(ptr:StatusBar):Void {
 }
 #end
 #if (js && flight_esm)
-extern inline function freeStatusBarStyleEntryHandle(ptr:StatusBarStyleEntryHandle):Void {
-	flight._js._fn.StatusBar.freeStatusBarStyleEntryHandle(ptr);
+extern inline function freeStatusBarStyleEntry(ptr:StatusBarStyleEntry):Void {
+	flight._js._fn.StatusBar.freeStatusBarStyleEntry(ptr);
 }
 #else
-extern inline function freeStatusBarStyleEntryHandle(ptr:StatusBarStyleEntryHandle):Void {
+extern inline function freeStatusBarStyleEntry(ptr:StatusBarStyleEntry):Void {
 #if hl
-	flight._hl._fn.StatusBar.freeStatusBarStyleEntryHandle(ptr);
+	flight._hl._fn.StatusBar.freeStatusBarStyleEntry(ptr);
 #elseif cpp
-	flight._cpp._fn.StatusBar.freeStatusBarStyleEntryHandle(ptr);
+	flight._cpp._fn.StatusBar.freeStatusBarStyleEntry(ptr);
+#else
+	#error "flight.StatusBar: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
+extern inline function freeStatusBarStyleStacks(ptr:StatusBarStyleStacks):Void {
+	flight._js._fn.StatusBar.freeStatusBarStyleStacks(ptr);
+}
+#else
+extern inline function freeStatusBarStyleStacks(ptr:StatusBarStyleStacks):Void {
+#if hl
+	flight._hl._fn.StatusBar.freeStatusBarStyleStacks(ptr);
+#elseif cpp
+	flight._cpp._fn.StatusBar.freeStatusBarStyleStacks(ptr);
 #else
 	#error "flight.StatusBar: no backend for this target."
 #end

@@ -23,11 +23,11 @@ typedef Notification = flight._js.Notification;
 #end
 
 #if (js && flight_esm)
-extern inline function createNotificationActionSubscription():NotificationActionSubscription {
+extern inline function createNotificationActionSubscription():Dynamic {
 	return flight._js._fn.Notification.createNotificationActionSubscription();
 }
 #else
-extern inline function createNotificationActionSubscription():NotificationActionSubscription {
+extern inline function createNotificationActionSubscription():Dynamic {
 #if hl
 	return flight._hl._fn.Notification.createNotificationActionSubscription();
 #elseif cpp
@@ -38,11 +38,11 @@ extern inline function createNotificationActionSubscription():NotificationAction
 }
 #end
 #if (js && flight_esm)
-extern inline function createNotificationClickSubscription():NotificationClickSubscription {
+extern inline function createNotificationClickSubscription():Dynamic {
 	return flight._js._fn.Notification.createNotificationClickSubscription();
 }
 #else
-extern inline function createNotificationClickSubscription():NotificationClickSubscription {
+extern inline function createNotificationClickSubscription():Dynamic {
 #if hl
 	return flight._hl._fn.Notification.createNotificationClickSubscription();
 #elseif cpp
@@ -53,11 +53,11 @@ extern inline function createNotificationClickSubscription():NotificationClickSu
 }
 #end
 #if (js && flight_esm)
-extern inline function createNotificationDismissSubscription():NotificationDismissSubscription {
+extern inline function createNotificationDismissSubscription():Dynamic {
 	return flight._js._fn.Notification.createNotificationDismissSubscription();
 }
 #else
-extern inline function createNotificationDismissSubscription():NotificationDismissSubscription {
+extern inline function createNotificationDismissSubscription():Dynamic {
 #if hl
 	return flight._hl._fn.Notification.createNotificationDismissSubscription();
 #elseif cpp
@@ -68,11 +68,11 @@ extern inline function createNotificationDismissSubscription():NotificationDismi
 }
 #end
 #if (js && flight_esm)
-extern inline function createNotificationReceivedSubscription():NotificationReceivedSubscription {
+extern inline function createNotificationReceivedSubscription():Dynamic {
 	return flight._js._fn.Notification.createNotificationReceivedSubscription();
 }
 #else
-extern inline function createNotificationReceivedSubscription():NotificationReceivedSubscription {
+extern inline function createNotificationReceivedSubscription():Dynamic {
 #if hl
 	return flight._hl._fn.Notification.createNotificationReceivedSubscription();
 #elseif cpp
@@ -83,11 +83,11 @@ extern inline function createNotificationReceivedSubscription():NotificationRece
 }
 #end
 #if (js && flight_esm)
-extern inline function createNotificationReplySubscription():NotificationReplySubscription {
+extern inline function createNotificationReplySubscription():Dynamic {
 	return flight._js._fn.Notification.createNotificationReplySubscription();
 }
 #else
-extern inline function createNotificationReplySubscription():NotificationReplySubscription {
+extern inline function createNotificationReplySubscription():Dynamic {
 #if hl
 	return flight._hl._fn.Notification.createNotificationReplySubscription();
 #elseif cpp
@@ -98,75 +98,105 @@ extern inline function createNotificationReplySubscription():NotificationReplySu
 }
 #end
 #if (js && flight_esm)
-extern inline function freeNotificationActionSubscription(ptr:NotificationActionSubscription):Void {
-	flight._js._fn.Notification.freeNotificationActionSubscription(ptr);
+extern inline function freeNotificationActionSubscriptionRef(ptr:NotificationActionSubscription):Void {
+	flight._js._fn.Notification.freeNotificationActionSubscriptionRef(ptr);
 }
 #else
-extern inline function freeNotificationActionSubscription(ptr:NotificationActionSubscription):Void {
+extern inline function freeNotificationActionSubscriptionRef(ptr:NotificationActionSubscription):Void {
 #if hl
-	flight._hl._fn.Notification.freeNotificationActionSubscription(ptr);
+	flight._hl._fn.Notification.freeNotificationActionSubscriptionRef(ptr);
 #elseif cpp
-	flight._cpp._fn.Notification.freeNotificationActionSubscription(ptr);
+	flight._cpp._fn.Notification.freeNotificationActionSubscriptionRef(ptr);
 #else
 	#error "flight.Notification: no backend for this target."
 #end
 }
 #end
 #if (js && flight_esm)
-extern inline function freeNotificationClickSubscription(ptr:NotificationClickSubscription):Void {
-	flight._js._fn.Notification.freeNotificationClickSubscription(ptr);
+extern inline function freeNotificationClickSubscriptionRef(ptr:NotificationClickSubscription):Void {
+	flight._js._fn.Notification.freeNotificationClickSubscriptionRef(ptr);
 }
 #else
-extern inline function freeNotificationClickSubscription(ptr:NotificationClickSubscription):Void {
+extern inline function freeNotificationClickSubscriptionRef(ptr:NotificationClickSubscription):Void {
 #if hl
-	flight._hl._fn.Notification.freeNotificationClickSubscription(ptr);
+	flight._hl._fn.Notification.freeNotificationClickSubscriptionRef(ptr);
 #elseif cpp
-	flight._cpp._fn.Notification.freeNotificationClickSubscription(ptr);
+	flight._cpp._fn.Notification.freeNotificationClickSubscriptionRef(ptr);
 #else
 	#error "flight.Notification: no backend for this target."
 #end
 }
 #end
 #if (js && flight_esm)
-extern inline function freeNotificationDismissSubscription(ptr:NotificationDismissSubscription):Void {
-	flight._js._fn.Notification.freeNotificationDismissSubscription(ptr);
+extern inline function freeNotificationDismissSubscriptionRef(ptr:NotificationDismissSubscription):Void {
+	flight._js._fn.Notification.freeNotificationDismissSubscriptionRef(ptr);
 }
 #else
-extern inline function freeNotificationDismissSubscription(ptr:NotificationDismissSubscription):Void {
+extern inline function freeNotificationDismissSubscriptionRef(ptr:NotificationDismissSubscription):Void {
 #if hl
-	flight._hl._fn.Notification.freeNotificationDismissSubscription(ptr);
+	flight._hl._fn.Notification.freeNotificationDismissSubscriptionRef(ptr);
 #elseif cpp
-	flight._cpp._fn.Notification.freeNotificationDismissSubscription(ptr);
+	flight._cpp._fn.Notification.freeNotificationDismissSubscriptionRef(ptr);
 #else
 	#error "flight.Notification: no backend for this target."
 #end
 }
 #end
 #if (js && flight_esm)
-extern inline function freeNotificationReceivedSubscription(ptr:NotificationReceivedSubscription):Void {
-	flight._js._fn.Notification.freeNotificationReceivedSubscription(ptr);
+extern inline function freeNotificationReceivedSubscriptionRef(ptr:NotificationReceivedSubscription):Void {
+	flight._js._fn.Notification.freeNotificationReceivedSubscriptionRef(ptr);
 }
 #else
-extern inline function freeNotificationReceivedSubscription(ptr:NotificationReceivedSubscription):Void {
+extern inline function freeNotificationReceivedSubscriptionRef(ptr:NotificationReceivedSubscription):Void {
 #if hl
-	flight._hl._fn.Notification.freeNotificationReceivedSubscription(ptr);
+	flight._hl._fn.Notification.freeNotificationReceivedSubscriptionRef(ptr);
 #elseif cpp
-	flight._cpp._fn.Notification.freeNotificationReceivedSubscription(ptr);
+	flight._cpp._fn.Notification.freeNotificationReceivedSubscriptionRef(ptr);
 #else
 	#error "flight.Notification: no backend for this target."
 #end
 }
 #end
 #if (js && flight_esm)
-extern inline function freeNotificationReplySubscription(ptr:NotificationReplySubscription):Void {
-	flight._js._fn.Notification.freeNotificationReplySubscription(ptr);
+extern inline function freeNotificationReplySubscriptionRef(ptr:NotificationReplySubscription):Void {
+	flight._js._fn.Notification.freeNotificationReplySubscriptionRef(ptr);
 }
 #else
-extern inline function freeNotificationReplySubscription(ptr:NotificationReplySubscription):Void {
+extern inline function freeNotificationReplySubscriptionRef(ptr:NotificationReplySubscription):Void {
 #if hl
-	flight._hl._fn.Notification.freeNotificationReplySubscription(ptr);
+	flight._hl._fn.Notification.freeNotificationReplySubscriptionRef(ptr);
 #elseif cpp
-	flight._cpp._fn.Notification.freeNotificationReplySubscription(ptr);
+	flight._cpp._fn.Notification.freeNotificationReplySubscriptionRef(ptr);
+#else
+	#error "flight.Notification: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
+extern inline function freeNotificationRef(ptr:Notification):Void {
+	flight._js._fn.Notification.freeNotificationRef(ptr);
+}
+#else
+extern inline function freeNotificationRef(ptr:Notification):Void {
+#if hl
+	flight._hl._fn.Notification.freeNotificationRef(ptr);
+#elseif cpp
+	flight._cpp._fn.Notification.freeNotificationRef(ptr);
+#else
+	#error "flight.Notification: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
+extern inline function freeScheduledNotificationRef(ptr:ScheduledNotification):Void {
+	flight._js._fn.Notification.freeScheduledNotificationRef(ptr);
+}
+#else
+extern inline function freeScheduledNotificationRef(ptr:ScheduledNotification):Void {
+#if hl
+	flight._hl._fn.Notification.freeScheduledNotificationRef(ptr);
+#elseif cpp
+	flight._cpp._fn.Notification.freeScheduledNotificationRef(ptr);
 #else
 	#error "flight.Notification: no backend for this target."
 #end

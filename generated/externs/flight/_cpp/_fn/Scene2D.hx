@@ -49,6 +49,8 @@ extern class Scene2D {
 	public static function freeScene2DsignalsRef(ptr:flight._cpp.Scene2DSignals):Void;
 	@:native("flight_free_scene2_dkind_usage")
 	public static function freeScene2DkindUsage(ptr:flight._cpp.Scene2DKindUsage):Void;
+	@:native("flight_free_sprite_identity_renderer_data")
+	public static function freeSpriteIdentityRendererData(ptr:flight._cpp.SpriteIdentityRendererData):Void;
 	@:native("flight_free_scene2_dslot_reference_ref")
 	public static function freeScene2DslotReferenceRef(ptr:flight._cpp.Scene2DSlotReference):Void;
 }

@@ -115,6 +115,8 @@ extern class App {
 	public static function stopAppLoop(app:hl.Bytes):Void;
 	@:hlNative("flight", "flight_unregister_app_loop_window")
 	public static function unregisterAppLoopWindow(app:hl.Bytes, win:hl.Bytes):Void;
+	@:hlNative("flight", "flight_create_app_pointer_lock_state")
+	public static function createAppPointerLockState():hl.Bytes;
 	@:hlNative("flight", "flight_create_app_window")
 	public static function createAppWindow():hl.Bytes;
 	@:hlNative("flight", "flight_attach_window")
@@ -159,8 +161,6 @@ extern class App {
 	public static function detachWindowVisibility(win:hl.Bytes):Void;
 	@:hlNative("flight", "flight_dispose_app_window")
 	public static function disposeAppWindow(win:hl.Bytes):Void;
-	@:hlNative("flight", "flight_exit_app_input_pointer_lock")
-	public static function exitAppInputPointerLock(state:hl.Bytes, hostInputPointerLock:flight._hl.HostInputPointerLockCapability):flight._hl.InputPointerLockExitFuture;
 	@:hlNative("flight", "flight_flash_window_frame")
 	public static function flashWindowFrame(hostWindowAttention:flight._hl.HostWindowAttentionCapability, win:hl.Bytes):Void;
 	@:hlNative("flight", "flight_focus_window")
@@ -169,8 +169,6 @@ extern class App {
 	public static function getWindowBounds(out:flight._hl.WindowBounds, hostWindowGeometry:flight._hl.HostWindowGeometryCapability, win:hl.Bytes):Void;
 	@:hlNative("flight", "flight_hide_window")
 	public static function hideWindow(hostWindowVisibility:flight._hl.HostWindowVisibilityCapability, win:hl.Bytes):Void;
-	@:hlNative("flight", "flight_lock_app_input_pointer")
-	public static function lockAppInputPointer(state:hl.Bytes, hostInputPointerLock:flight._hl.HostInputPointerLockCapability, target:flight._hl.InputTargetHandle):flight._hl.InputPointerLockRequestFuture;
 	@:hlNative("flight", "flight_maximize_window")
 	public static function maximizeWindow(hostWindowState:flight._hl.HostWindowStateCapability, win:hl.Bytes):Void;
 	@:hlNative("flight", "flight_minimize_window")
@@ -227,10 +225,8 @@ extern class App {
 	public static function freeAppLoopRef(ptr:flight._hl.AppLoop):Void;
 	@:hlNative("flight", "flight_free_app_window_ref")
 	public static function freeAppWindowRef(ptr:flight._hl.AppWindow):Void;
-	@:hlNative("flight", "flight_free_input_pointer_lock_exit_future")
-	public static function freeInputPointerLockExitFuture(ptr:flight._hl.InputPointerLockExitFuture):Void;
-	@:hlNative("flight", "flight_free_input_pointer_lock_request_future")
-	public static function freeInputPointerLockRequestFuture(ptr:flight._hl.InputPointerLockRequestFuture):Void;
+	@:hlNative("flight", "flight_free_app_pointer_lock_state_ref")
+	public static function freeAppPointerLockStateRef(ptr:flight._hl.AppPointerLockState):Void;
 	@:hlNative("flight", "flight_free_string")
 	public static function freeString(ptr:hl.Bytes):Void;
 }

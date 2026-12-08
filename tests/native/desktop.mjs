@@ -5,6 +5,7 @@ import path from 'node:path';
 import { unpack } from '../support/archive.mjs';
 import { testEnvironment } from '../../tools/native/test-environment.mjs';
 import { nativeHostPlatform } from '../../tools/native/host-profile.mjs';
+import { targetExclusions } from '../../tools/externs/target-exclusions.mjs';
 
 const root = path.resolve(import.meta.dirname, '../..');
 const environment = testEnvironment(root);
@@ -31,12 +32,11 @@ for (const target of targets) {
   mkdirSync(output);
   const entry = target === 'hl' ? path.join(output, 'desktop.hl') : output;
   const arch = target === 'cpp' ? ['-D', process.arch === 'arm64' ? 'HXCPP_ARM64' : 'HXCPP_M64'] : [];
-  const other = target === 'hl' ? 'cpp' : 'hl';
   const compile = ['-cp', path.join(installed, 'lib'), '--macro', 'flight_hx.Package.configure()',
     '-cp', work, '-main', 'DesktopHostSmoke', '-dce', 'full', '-D', `flight_native_platform=${nativeHostPlatform}`,
     ...arch, '--' + target, entry];
-  run('haxe', [...compile, '--no-output', '--macro', 'include("flight", true, ["flight._' + other +
-    '", "flight._js", "flight.esm"])'], work);
+  const excluded = targetExclusions(path.join(installed, 'generated/externs'), target);
+  run('haxe', [...compile, '--no-output', '--macro', `include("flight", true, ${JSON.stringify(excluded)})`], work);
   run('haxe', compile, work);
   const result = target === 'hl'
     ? run(process.env.FLIGHT_HL_RUNTIME ?? 'hl', [entry, storage], output)

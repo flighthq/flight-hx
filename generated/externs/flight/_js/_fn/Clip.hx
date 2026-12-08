@@ -54,6 +54,8 @@ extern class Clip {
 	public static function createClipRegionFromRoundedRectangle(rectangle:flight._js.Rectangle, radius:Float, tolerance:Null<Float>):Dynamic;
 	@:native("disableClipGuards")
 	public static function disableClipGuards():Void;
+	@:native("enableClipGuards")
+	public static function enableClipGuards(logState:Dynamic, clock:Dynamic):Void;
 	/** Native allocation release is unnecessary on JavaScript. */
 	public static inline function freeClipRegionRef(ptr:flight._js.ClipRegion):Void {}
 	/** Native allocation release is unnecessary on JavaScript. */

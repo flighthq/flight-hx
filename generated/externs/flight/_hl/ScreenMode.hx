@@ -1,8 +1,6 @@
 package flight._hl;
 
-private extern class ScreenMode_Ffi {
-	@:hlNative("flight", "flight_free_string")
-	static function freeString(value:hl.Bytes):Void;
+private extern class ScreenMode_DirectStringFieldFfi {
 	@:hlNative("flight", "flight_get_screen_mode_pixel_format")
 	static function get_pixelFormat(ptr:hl.Bytes):hl.Bytes;
 	@:hlNative("flight", "flight_set_screen_mode_pixel_format")
@@ -10,6 +8,26 @@ private extern class ScreenMode_Ffi {
 }
 
 abstract ScreenMode(hl.Bytes) {
+	public var pixelFormat(get, set):String;
+
+	inline function get_pixelFormat():String {
+		var raw = ScreenMode_DirectStringFieldFfi.get_pixelFormat(this);
+		if (raw == null) return null;
+		var value = @:privateAccess String.fromUTF8(raw);
+		flight._hl.NativeStringFfi.freeString(raw);
+		return value;
+	}
+
+	inline function set_pixelFormat(value:String):String {
+		var encoded = haxe.io.Bytes.ofString(value);
+		var raw = new hl.Bytes(encoded.length + 1);
+		raw.blit(0, encoded.getData(), 0, encoded.length);
+		raw.setUI8(encoded.length, 0);
+		ScreenMode_DirectStringFieldFfi.set_pixelFormat(this, raw);
+		return value;
+	}
+
+
 	public var width(get, set):Float;
 
 	inline function get_width():Float return this.getF64(40);
@@ -30,7 +48,4 @@ abstract ScreenMode(hl.Bytes) {
 	inline function get_colorDepth():Float return this.getF64(64);
 
 	inline function set_colorDepth(value:Float):Float { this.setF64(64, value); return value; }
-	public var pixelFormat(get, set):String;
-	inline function get_pixelFormat():String { var raw = ScreenMode_Ffi.get_pixelFormat(this); if (raw == null) return null; var value:String = @:privateAccess String.fromUTF8(raw); ScreenMode_Ffi.freeString(raw); return value; }
-	inline function set_pixelFormat(value:String):String { var bytes = haxe.io.Bytes.ofString(value == null ? "" : value); var raw = new hl.Bytes(bytes.length + 1); raw.blit(0, bytes.getData(), 0, bytes.length); raw.setUI8(bytes.length, 0); ScreenMode_Ffi.set_pixelFormat(this, raw); return value; }
 }

@@ -45,6 +45,8 @@ extern class Command {
 	public static function enableCommandHistorySignals(history:cpp.Star<cpp.Void>):flight._cpp.UnitSignal;
 	@:native("flight_get_command_history_signals")
 	public static function getCommandHistorySignals(history:cpp.Star<cpp.Void>):flight._cpp.UnitSignal;
+	@:native("flight_create_command_property_access")
+	public static function createCommandPropertyAccess():flight._cpp.CommandPropertyAccessRef;
 	@:native("flight_abort_command_transaction")
 	public static function abortCommandTransaction(history:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_begin_command_transaction")
@@ -71,6 +73,10 @@ extern class Command {
 	public static function freeCommandHistoryRef(ptr:flight._cpp.CommandHistory):Void;
 	@:native("flight_free_unit_signal")
 	public static function freeUnitSignal(ptr:flight._cpp.UnitSignal):Void;
+	@:native("flight_free_command_property_access_ref")
+	public static function freeCommandPropertyAccessRef(ptr:flight._cpp.CommandPropertyAccess):Void;
+	@:native("flight_free_unknown")
+	public static function freeUnknown(ptr:flight._cpp.Unknown):Void;
 	@:native("flight_free_command_dispatch_explanation")
 	public static function freeCommandDispatchExplanation(ptr:flight._cpp.CommandDispatchExplanation):Void;
 }

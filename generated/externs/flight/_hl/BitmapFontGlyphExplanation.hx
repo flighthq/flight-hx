@@ -1,6 +1,23 @@
 package flight._hl;
 
+private extern class BitmapFontGlyphExplanation_DirectEnumFieldFfi {
+	@:hlNative("flight", "flight_get_bitmap_font_glyph_explanation_reason")
+	static function get_reason(ptr:hl.Bytes):Int;
+	@:hlNative("flight", "flight_set_bitmap_font_glyph_explanation_reason")
+	static function set_reason(ptr:hl.Bytes, value:Int):Bool;
+}
+
 abstract BitmapFontGlyphExplanation(hl.Bytes) {
+	public var reason(get, set):flight.BitmapFontGlyphExplanationReason;
+
+	inline function get_reason():flight.BitmapFontGlyphExplanationReason return cast BitmapFontGlyphExplanation_DirectEnumFieldFfi.get_reason(this);
+
+	inline function set_reason(value:flight.BitmapFontGlyphExplanationReason):flight.BitmapFontGlyphExplanationReason {
+		BitmapFontGlyphExplanation_DirectEnumFieldFfi.set_reason(this, cast value);
+		return value;
+	}
+
+
 	public var glyphHeight(get, set):Int;
 
 	inline function get_glyphHeight():Int return this.getI32(0);

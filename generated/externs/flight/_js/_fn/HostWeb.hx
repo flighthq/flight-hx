@@ -38,6 +38,8 @@ extern class HostWeb {
 	public static function createWebInputTargetHandle(element:js.html.Element):flight._js.InputTargetHandleRaw;
 	@:native("createWebPageNotificationCapabilities")
 	public static function createWebPageNotificationCapabilities(api:flight._js.WebPageNotificationApi, hostNotificationPermission:flight._js.HostNotificationPermissionCapability):{ var click:flight._js.HostNotificationClickCapability; var close:flight._js.HostNotificationCloseCapability; var delivery:flight._js.HostNotificationDeliveryCapability; var dismiss:flight._js.HostNotificationDismissCapability; var lifecycle:flight._js.HostNotificationLifecycleCapability; var permission:flight._js.HostNotificationPermissionCapability; var received:flight._js.HostNotificationReceivedCapability; };
+	@:native("createWebPrintCapability")
+	public static function createWebPrintCapability(document:Dynamic):Null<flight._js.HostPrintCapability>;
 	@:native("createWebProtocolCapabilities")
 	public static function createWebProtocolCapabilities():{ final launch:flight._js.HostProtocolLaunchCapability; final registration:flight._js.HostProtocolRegistrationCapability; };
 	@:native("createWebScreenCapabilities")
@@ -66,6 +68,8 @@ extern class HostWeb {
 	public static function enableWebImageBitmapComposition():Void;
 	@:native("enableWebSafeAreaInsets")
 	public static function enableWebSafeAreaInsets():() -> Void;
+	@:native("explainWebHostSocketCapabilities")
+	public static function explainWebHostSocketCapabilities():flight._js.HostExplanation;
 	@:native("getAudioDeviceContext")
 	public static function getAudioDeviceContext(backend:flight._js.HostAudioDeviceCapability, device:flight._js.AudioDeviceHandle):Null<js.html.audio.AudioContext>;
 	@:native("getWebCoalescedPointerEvents")
@@ -139,9 +143,11 @@ extern class HostWeb {
 	@:native("webHostAudioDevice")
 	public static final webHostAudioDevice:flight._js.HostAudioDeviceCapability;
 	@:native("webHostAudioGroup")
-	public static final webHostAudioGroup:{ var codec:flight._js.HostAudioCodecCapability; var device:flight._js.HostAudioDeviceCapability; var mixer:flight._js.HostAudioMixerCapability; };
+	public static final webHostAudioGroup:{ var codec:flight._js.HostAudioCodecCapability; var device:flight._js.HostAudioDeviceCapability; var mixer:flight._js.HostAudioMixerCapability; var stream:flight._js.HostAudioStreamCapability; };
 	@:native("webHostAudioMixer")
 	public static final webHostAudioMixer:flight._js.HostAudioMixerCapability;
+	@:native("webHostAudioStream")
+	public static final webHostAudioStream:flight._js.HostAudioStreamCapability;
 	@:native("webHostBitmap")
 	public static final webHostBitmap:{ var encode:flight._js.HostBitmapEncodeCapability; var readback:flight._js.HostBitmapReadbackCapability; };
 	@:native("webHostBitmapEncode")

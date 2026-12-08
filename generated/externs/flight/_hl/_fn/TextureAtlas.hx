@@ -1,6 +1,8 @@
 package flight._hl._fn;
 
 extern class TextureAtlas {
+	@:hlNative("flight", "flight_create_texture_atlas_guard_state")
+	public static function createTextureAtlasGuardState():flight._hl.TextureAtlasGuardState;
 	@:hlNative("flight", "flight_are_texture_atlas_guards_enabled")
 	public static function areTextureAtlasGuardsEnabled(state:flight._hl.TextureAtlasGuardState):Bool;
 	@:hlNative("flight", "flight_disable_texture_atlas_guards")
@@ -13,8 +15,12 @@ extern class TextureAtlas {
 	public static function getTextureAtlasByteSize(atlas:flight._hl.TextureAtlas):Int;
 	@:hlNative("flight", "flight_create_texture_atlas_from_image_resource")
 	public static function createTextureAtlasFromImageResource(resource:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_create_grid_slice_options")
+	public static function createGridSliceOptions():flight._hl.GridSliceOptions;
 	@:hlNative("flight", "flight_create_texture_atlas_from_grid")
 	public static function createTextureAtlasFromGrid(options:flight._hl.GridSliceOptions, texture:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_create_texture_atlas_region_options")
+	public static function createTextureAtlasRegionOptions():flight._hl.TextureAtlasRegionOptions;
 	@:hlNative("flight", "flight_create_texture_atlas_region")
 	public static function createTextureAtlasRegion():hl.Bytes;
 	@:hlNative("flight", "flight_add_texture_atlas_region")
@@ -55,6 +61,12 @@ extern class TextureAtlas {
 	public static function setTextureAtlasRegion(out:flight._hl.TextureAtlasRegion, source:flight._hl.TextureAtlasRegionOptions):Void;
 	@:hlNative("flight", "flight_texture_atlas_rotation")
 	public static function textureAtlasRotation(label:hl.Bytes):haxe.Int64;
+	@:hlNative("flight", "flight_free_texture_atlas_guard_state")
+	public static function freeTextureAtlasGuardState(ptr:flight._hl.TextureAtlasGuardState):Void;
+	@:hlNative("flight", "flight_free_grid_slice_options")
+	public static function freeGridSliceOptions(ptr:flight._hl.GridSliceOptions):Void;
+	@:hlNative("flight", "flight_free_texture_atlas_region_options")
+	public static function freeTextureAtlasRegionOptions(ptr:flight._hl.TextureAtlasRegionOptions):Void;
 	@:hlNative("flight", "flight_free_texture_atlas_region_ref")
 	public static function freeTextureAtlasRegionRef(ptr:flight._hl.TextureAtlasRegion):Void;
 	@:hlNative("flight", "flight_free_texture_atlas_region_texture_explanation")

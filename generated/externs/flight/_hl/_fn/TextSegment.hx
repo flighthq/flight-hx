@@ -4,11 +4,11 @@ extern class TextSegment {
 	@:hlNative("flight", "flight_disable_text_segment_guards")
 	public static function disableTextSegmentGuards():Void;
 	@:hlNative("flight", "flight_segment_graphemes")
-	public static function segmentGraphemes(out:hl.Bytes, hostTextSegmenter:flight._hl.HostTextSegmenterCapability, text:hl.Bytes, locale:hl.Bytes):Void;
+	public static function segmentGraphemes(out:flight._hl.TextSegmentList, hostTextSegmenter:flight._hl.HostTextSegmenterCapability, text:hl.Bytes, locale:hl.Bytes):Void;
 	@:hlNative("flight", "flight_segment_sentences")
-	public static function segmentSentences(out:hl.Bytes, hostTextSegmenter:flight._hl.HostTextSegmenterCapability, text:hl.Bytes, locale:hl.Bytes):Void;
+	public static function segmentSentences(out:flight._hl.TextSegmentList, hostTextSegmenter:flight._hl.HostTextSegmenterCapability, text:hl.Bytes, locale:hl.Bytes):Void;
 	@:hlNative("flight", "flight_segment_words")
-	public static function segmentWords(out:hl.Bytes, hostTextSegmenter:flight._hl.HostTextSegmenterCapability, text:hl.Bytes, locale:hl.Bytes):Void;
+	public static function segmentWords(out:flight._hl.TextSegmentList, hostTextSegmenter:flight._hl.HostTextSegmenterCapability, text:hl.Bytes, locale:hl.Bytes):Void;
 	@:hlNative("flight", "flight_get_next_grapheme_boundary")
 	public static function getNextGraphemeBoundary(textSegmenter:flight._hl.HostTextSegmenterCapability, text:hl.Bytes, index:Int, locale:hl.Bytes):Int;
 	@:hlNative("flight", "flight_get_next_sentence_boundary")

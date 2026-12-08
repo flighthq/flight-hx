@@ -21,6 +21,7 @@ extern class HostWeb {
   public static function createWebInputIngressSource(target:js.html.EventTarget):flight.esm.types.host.Types.InputIngressSource;
   public static function createWebInputTargetHandle(element:js.html.Element):flight.esm.types.input.Types.InputTargetHandleRaw;
   public static function createWebPageNotificationCapabilities(api:flight.esm.types.notification_contract.Types.WebPageNotificationApi, hostNotificationPermission:flight.esm.types.notification_contract.Types.HostNotificationPermissionCapability):Dynamic;
+  public static function createWebPrintCapability(document:js.html.Document):Null<flight.esm.types.print.Types.HostPrintCapability>;
   public static function createWebProtocolCapabilities():{ registration:flight.esm.types.protocol_contract.Types.HostProtocolRegistrationCapability, launch:flight.esm.types.protocol_contract.Types.HostProtocolLaunchCapability };
   public static function createWebScreenCapabilities():{ change:flight.esm.types.screen.Types.HostScreenChangeCapability, details:flight.esm.types.screen.Types.HostScreenDetailsCapability, permissionChange:flight.esm.types.screen.Types.HostScreenPermissionChangeCapability, query:flight.esm.types.screen.Types.HostScreenQueryCapability };
   public static function createWebServiceWorkerNotificationCapabilities(api:flight.esm.types.notification_contract.Types.WebServiceWorkerNotificationApi):Dynamic;
@@ -35,6 +36,7 @@ extern class HostWeb {
   public static function drawWebBitmap(dest:js.html.CanvasElement, source:flight.esm.types.bitmap.Types.BitmapRegion, x:Float, y:Float):Void;
   public static function enableWebImageBitmapComposition():Void;
   public static function enableWebSafeAreaInsets():(() -> Void);
+  public static function explainWebHostSocketCapabilities():flight.esm.types.host.Types.HostExplanation;
   public static function getAudioDeviceContext(backend:flight.esm.types.media_contract.Types.HostAudioDeviceCapability, device:flight.esm.types.host_contract.Types.AudioDeviceHandle):Dynamic;
   public static function getWebCoalescedPointerEvents(event:Dynamic, callback_:((data:flight.esm.types.input.Types.InputPointerData) -> Void)):Void;
   public static function getWebGlContext(canvas:js.html.CanvasElement, ?options:flight.esm.types.render_gl.Types.GlContextOptions):Null<flight.esm.types.render_gl.Types.GlContext>;
@@ -71,8 +73,9 @@ extern class HostWeb {
   public static final webHostAudio:flight.esm.types.audio.Types.HostAudioCodecCapability;
   public static final webHostAudioDecode:{ aac:flight.esm.types.audio.Types.HostAudioDecodeFormatCapability, flac:flight.esm.types.audio.Types.HostAudioDecodeFormatCapability, mp3:flight.esm.types.audio.Types.HostAudioDecodeFormatCapability, mp4:flight.esm.types.audio.Types.HostAudioDecodeFormatCapability, ogg:flight.esm.types.audio.Types.HostAudioDecodeFormatCapability, wav:flight.esm.types.audio.Types.HostAudioDecodeFormatCapability, webm:flight.esm.types.audio.Types.HostAudioDecodeFormatCapability };
   public static final webHostAudioDevice:flight.esm.types.media_contract.Types.HostAudioDeviceCapability;
-  public static final webHostAudioGroup:{ codec:flight.esm.types.audio.Types.HostAudioCodecCapability, device:flight.esm.types.media_contract.Types.HostAudioDeviceCapability, mixer:flight.esm.types.media_contract.Types.HostAudioMixerCapability };
+  public static final webHostAudioGroup:{ codec:flight.esm.types.audio.Types.HostAudioCodecCapability, device:flight.esm.types.media_contract.Types.HostAudioDeviceCapability, mixer:flight.esm.types.media_contract.Types.HostAudioMixerCapability, stream:flight.esm.types.media_contract.Types.HostAudioStreamCapability };
   public static final webHostAudioMixer:flight.esm.types.media_contract.Types.HostAudioMixerCapability;
+  public static final webHostAudioStream:flight.esm.types.media_contract.Types.HostAudioStreamCapability;
   public static final webHostBitmap:{ encode:flight.esm.types.bitmap.Types.HostBitmapEncodeCapability, readback:flight.esm.types.bitmap.Types.HostBitmapReadbackCapability };
   public static final webHostBitmapEncode:flight.esm.types.bitmap.Types.HostBitmapEncodeCapability;
   public static final webHostBitmapReadback:flight.esm.types.bitmap.Types.HostBitmapReadbackCapability;

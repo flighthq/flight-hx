@@ -17,6 +17,8 @@ extern class Flow {
 	public static function replaceFlowState(stack:hl.Bytes, state:hl.Bytes, guards:hl.Bytes):Void;
 	@:hlNative("flight", "flight_update_flow_stack")
 	public static function updateFlowStack(stack:hl.Bytes, deltaTime:Single):Void;
+	@:hlNative("flight", "flight_create_flow_guard_state")
+	public static function createFlowGuardState():hl.Bytes;
 	@:hlNative("flight", "flight_disable_flow_guards")
 	public static function disableFlowGuards(state:hl.Bytes):Void;
 	@:hlNative("flight", "flight_get_flow_guard_kind_string")
@@ -27,4 +29,6 @@ extern class Flow {
 	public static function freeFlowStackRef(ptr:flight._hl.FlowStack):Void;
 	@:hlNative("flight", "flight_free_flow_state_ref")
 	public static function freeFlowStateRef(ptr:flight._hl.FlowState):Void;
+	@:hlNative("flight", "flight_free_flow_guard_state_ref")
+	public static function freeFlowGuardStateRef(ptr:flight._hl.FlowGuardState):Void;
 }

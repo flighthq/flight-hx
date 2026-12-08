@@ -9,7 +9,24 @@ private extern class Scene3DForwardLightSelectionExplanation_Ffi {
 	@:native("flight_set_scene3_dforward_light_selection_explanation_spot_light_count") static function set_spotLightCount(ptr:cpp.Star<cpp.Void>, value:Int):Int;
 }
 
+private extern class Scene3DForwardLightSelectionExplanation_DirectEnumFieldFfi {
+	@:native("flight_get_scene3_dforward_light_selection_explanation_reason")
+	static function get_reason(ptr:cpp.Star<cpp.Void>):Int;
+	@:native("flight_set_scene3_dforward_light_selection_explanation_reason")
+	static function set_reason(ptr:cpp.Star<cpp.Void>, value:Int):Bool;
+}
+
 abstract Scene3DForwardLightSelectionExplanation(cpp.Star<cpp.Void>) {
+	public var reason(get, set):flight.Scene3DForwardLightSelectionReason;
+
+	inline function get_reason():flight.Scene3DForwardLightSelectionReason return cast Scene3DForwardLightSelectionExplanation_DirectEnumFieldFfi.get_reason(this);
+
+	inline function set_reason(value:flight.Scene3DForwardLightSelectionReason):flight.Scene3DForwardLightSelectionReason {
+		Scene3DForwardLightSelectionExplanation_DirectEnumFieldFfi.set_reason(this, cast value);
+		return value;
+	}
+
+
 	public var pointLightCount(get, set):Int;
 
 	inline function get_pointLightCount():Int return Scene3DForwardLightSelectionExplanation_Ffi.get_pointLightCount(this);

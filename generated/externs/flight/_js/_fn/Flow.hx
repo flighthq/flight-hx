@@ -30,4 +30,6 @@ extern class Flow {
 	public static inline function freeFlowStackRef(ptr:flight._js.FlowStack):Void {}
 	/** Native allocation release is unnecessary on JavaScript. */
 	public static inline function freeFlowStateRef(ptr:flight._js.FlowState):Void {}
+	/** Native allocation release is unnecessary on JavaScript. */
+	public static inline function freeFlowGuardStateRef(ptr:flight._js.FlowGuardState):Void {}
 }

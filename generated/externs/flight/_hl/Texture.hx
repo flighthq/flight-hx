@@ -22,7 +22,7 @@ abstract Texture(hl.Bytes) {
 	inline public function getTextureSource():flight._hl.TextureSourceRef {
 		return flight._hl._fn.Texture.getTextureSourceTexture(cast this);
 	}
-	inline public function getTextureSourceKind():flight._hl.TextureSourceKind {
+	inline public function getTextureSourceKind():hl.Bytes {
 		return flight._hl._fn.Texture.getTextureSourceKindTexture(cast this);
 	}
 	inline public function getTextureUvMatrix(out:flight._hl.Matrix3):Void {
@@ -63,5 +63,32 @@ abstract Texture(hl.Bytes) {
 	}
 	inline public function transformTextureUv(out:flight._hl.Vector2, u:Single, v:Single):Void {
 		flight._hl._fn.Texture.transformTextureUvTexture(out, cast this, u, v);
+	}
+	inline public function advanceVideoTexture(hostVideo:flight._hl.HostVideoCapability):Int {
+		return flight._hl._fn.Video.advanceVideoTextureTexture(hostVideo, cast this);
+	}
+	inline public function cloneVideoTexture():flight._hl.Texture {
+		return flight._hl._fn.Video.cloneVideoTextureTexture(cast this);
+	}
+	inline public function copyVideoTextureTexture(source:flight._hl.Texture):Void {
+		flight._hl._fn.Video.copyVideoTextureTextureTexture(cast this, source);
+	}
+	inline public function getVideoTextureHeight(hostVideo:flight._hl.HostVideoCapability):Single {
+		return flight._hl._fn.Video.getVideoTextureHeightTexture(hostVideo, cast this);
+	}
+	inline public function getVideoTextureInverseUvMatrix(out:flight._hl.Matrix3):Void {
+		flight._hl._fn.Video.getVideoTextureInverseUvMatrixTexture(out, cast this);
+	}
+	inline public function getVideoTextureUvMatrix(out:flight._hl.Matrix3):Void {
+		flight._hl._fn.Video.getVideoTextureUvMatrixTexture(out, cast this);
+	}
+	inline public function getVideoTextureWidth(hostVideo:flight._hl.HostVideoCapability):Single {
+		return flight._hl._fn.Video.getVideoTextureWidthTexture(hostVideo, cast this);
+	}
+	inline public function isVideoTextureFrameReady(hostVideo:flight._hl.HostVideoCapability):Bool {
+		return flight._hl._fn.Video.isVideoTextureFrameReadyTexture(hostVideo, cast this);
+	}
+	inline public function resetVideoTextureFrame():Void {
+		flight._hl._fn.Video.resetVideoTextureFrameTexture(cast this);
 	}
 }

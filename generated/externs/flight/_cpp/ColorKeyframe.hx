@@ -1,6 +1,10 @@
 package flight._cpp;
 
 private extern class ColorKeyframe_Ffi {
+	@:native("flight_create_color_keyframe")
+	static function create():cpp.Star<cpp.Void>;
+	@:native("flight_free_color_keyframe")
+	static function free(ptr:cpp.Star<cpp.Void>):Void;
 	@:native("flight_get_color_keyframe_time") static function get_time(ptr:cpp.Star<cpp.Void>):Single;
 	@:native("flight_set_color_keyframe_time") static function set_time(ptr:cpp.Star<cpp.Void>, value:Single):Single;
 	@:native("flight_get_color_keyframe_r") static function get_r(ptr:cpp.Star<cpp.Void>):Single;
@@ -32,4 +36,9 @@ abstract ColorKeyframe(cpp.Star<cpp.Void>) {
 	inline function get_b():Single return ColorKeyframe_Ffi.get_b(this);
 
 	inline function set_b(value:Single):Single { ColorKeyframe_Ffi.set_b(this, value); return value; }
+
+	/** Creates an owned ColorKeyframe at its SDK default; release it with `free` exactly once. */
+	public static inline function create():ColorKeyframe return cast ColorKeyframe_Ffi.create();
+
+	public inline function free():Void ColorKeyframe_Ffi.free(cast this);
 }

@@ -1,8 +1,6 @@
 package flight._hl;
 
 private extern class TextInputState_Ffi {
-	@:hlNative("flight", "flight_free_string")
-	static function freeString(value:hl.Bytes):Void;
 	@:hlNative("flight", "flight_get_text_input_state_always_show_selection")
 	static function get_alwaysShowSelection(ptr:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_set_text_input_state_always_show_selection")
@@ -39,14 +37,6 @@ private extern class TextInputState_Ffi {
 	static function get_historyLimit(ptr:hl.Bytes):Int;
 	@:hlNative("flight", "flight_set_text_input_state_history_limit")
 	static function set_historyLimit(ptr:hl.Bytes, value:Int):Int;
-	@:hlNative("flight", "flight_get_text_input_state_password_character")
-	static function get_passwordCharacter(ptr:hl.Bytes):hl.Bytes;
-	@:hlNative("flight", "flight_set_text_input_state_password_character")
-	static function set_passwordCharacter(ptr:hl.Bytes, value:hl.Bytes):Bool;
-	@:hlNative("flight", "flight_get_text_input_state_restrict")
-	static function get_restrict(ptr:hl.Bytes):hl.Bytes;
-	@:hlNative("flight", "flight_set_text_input_state_restrict")
-	static function set_restrict(ptr:hl.Bytes, value:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_get_text_input_state_selection_alpha")
 	static function get_selectionAlpha(ptr:hl.Bytes):Single;
 	@:hlNative("flight", "flight_set_text_input_state_selection_alpha")
@@ -61,7 +51,57 @@ private extern class TextInputState_Ffi {
 	static function set_selectionIndex(ptr:hl.Bytes, value:Int):Int;
 }
 
+private extern class TextInputState_DirectStringFieldFfi {
+	@:hlNative("flight", "flight_get_text_input_state_password_character")
+	static function get_passwordCharacter(ptr:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_set_text_input_state_password_character")
+	static function set_passwordCharacter(ptr:hl.Bytes, value:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_get_text_input_state_restrict")
+	static function get_restrict(ptr:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_set_text_input_state_restrict")
+	static function set_restrict(ptr:hl.Bytes, value:hl.Bytes):Bool;
+}
+
 abstract TextInputState(hl.Bytes) {
+	public var passwordCharacter(get, set):String;
+
+	inline function get_passwordCharacter():String {
+		var raw = TextInputState_DirectStringFieldFfi.get_passwordCharacter(this);
+		if (raw == null) return null;
+		var value = @:privateAccess String.fromUTF8(raw);
+		flight._hl.NativeStringFfi.freeString(raw);
+		return value;
+	}
+
+	inline function set_passwordCharacter(value:String):String {
+		var encoded = haxe.io.Bytes.ofString(value);
+		var raw = new hl.Bytes(encoded.length + 1);
+		raw.blit(0, encoded.getData(), 0, encoded.length);
+		raw.setUI8(encoded.length, 0);
+		TextInputState_DirectStringFieldFfi.set_passwordCharacter(this, raw);
+		return value;
+	}
+
+	public var restrict(get, set):String;
+
+	inline function get_restrict():String {
+		var raw = TextInputState_DirectStringFieldFfi.get_restrict(this);
+		if (raw == null) return null;
+		var value = @:privateAccess String.fromUTF8(raw);
+		flight._hl.NativeStringFfi.freeString(raw);
+		return value;
+	}
+
+	inline function set_restrict(value:String):String {
+		var encoded = haxe.io.Bytes.ofString(value);
+		var raw = new hl.Bytes(encoded.length + 1);
+		raw.blit(0, encoded.getData(), 0, encoded.length);
+		raw.setUI8(encoded.length, 0);
+		TextInputState_DirectStringFieldFfi.set_restrict(this, raw);
+		return value;
+	}
+
+
 	public var alwaysShowSelection(get, set):Bool;
 
 	inline function get_alwaysShowSelection():Bool return TextInputState_Ffi.get_alwaysShowSelection(this);
@@ -107,12 +147,6 @@ abstract TextInputState(hl.Bytes) {
 	inline function get_historyLimit():Int return TextInputState_Ffi.get_historyLimit(this);
 
 	inline function set_historyLimit(value:Int):Int { TextInputState_Ffi.set_historyLimit(this, value); return value; }
-	public var passwordCharacter(get, set):String;
-	inline function get_passwordCharacter():String { var raw = TextInputState_Ffi.get_passwordCharacter(this); if (raw == null) return null; var value:String = @:privateAccess String.fromUTF8(raw); TextInputState_Ffi.freeString(raw); return value; }
-	inline function set_passwordCharacter(value:String):String { var bytes = haxe.io.Bytes.ofString(value == null ? "" : value); var raw = new hl.Bytes(bytes.length + 1); raw.blit(0, bytes.getData(), 0, bytes.length); raw.setUI8(bytes.length, 0); TextInputState_Ffi.set_passwordCharacter(this, raw); return value; }
-	public var restrict(get, set):String;
-	inline function get_restrict():String { var raw = TextInputState_Ffi.get_restrict(this); if (raw == null) return null; var value:String = @:privateAccess String.fromUTF8(raw); TextInputState_Ffi.freeString(raw); return value; }
-	inline function set_restrict(value:String):String { var bytes = haxe.io.Bytes.ofString(value == null ? "" : value); var raw = new hl.Bytes(bytes.length + 1); raw.blit(0, bytes.getData(), 0, bytes.length); raw.setUI8(bytes.length, 0); TextInputState_Ffi.set_restrict(this, raw); return value; }
 	public var selectionAlpha(get, set):Single;
 
 	inline function get_selectionAlpha():Single return TextInputState_Ffi.get_selectionAlpha(this);

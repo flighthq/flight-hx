@@ -13,7 +13,24 @@ private extern class RenderStateFields_Ffi {
 	@:native("flight_set_render_state_fields_round_pixels") static function set_roundPixels(ptr:cpp.Star<cpp.Void>, value:Bool):Bool;
 }
 
+private extern class RenderStateFields_DirectEnumFieldFfi {
+	@:native("flight_get_render_state_fields_scene_graph_sync_policy")
+	static function get_sceneGraphSyncPolicy(ptr:cpp.Star<cpp.Void>):Int;
+	@:native("flight_set_render_state_fields_scene_graph_sync_policy")
+	static function set_sceneGraphSyncPolicy(ptr:cpp.Star<cpp.Void>, value:Int):Bool;
+}
+
 abstract RenderStateFields(cpp.Star<cpp.Void>) {
+	public var sceneGraphSyncPolicy(get, set):flight.Scene3DGraphSyncPolicy;
+
+	inline function get_sceneGraphSyncPolicy():flight.Scene3DGraphSyncPolicy return cast RenderStateFields_DirectEnumFieldFfi.get_sceneGraphSyncPolicy(this);
+
+	inline function set_sceneGraphSyncPolicy(value:flight.Scene3DGraphSyncPolicy):flight.Scene3DGraphSyncPolicy {
+		RenderStateFields_DirectEnumFieldFfi.set_sceneGraphSyncPolicy(this, cast value);
+		return value;
+	}
+
+
 	public var allowSmoothing(get, set):Bool;
 
 	inline function get_allowSmoothing():Bool return RenderStateFields_Ffi.get_allowSmoothing(this);

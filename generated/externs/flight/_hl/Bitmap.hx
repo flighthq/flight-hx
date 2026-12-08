@@ -1,6 +1,23 @@
 package flight._hl;
 
+private extern class Bitmap_DirectEnumFieldFfi {
+	@:hlNative("flight", "flight_get_bitmap_format")
+	static function get_format(ptr:hl.Bytes):Int;
+	@:hlNative("flight", "flight_set_bitmap_format")
+	static function set_format(ptr:hl.Bytes, value:Int):Bool;
+}
+
 abstract Bitmap(hl.Bytes) {
+	public var format(get, set):flight.PixelFormat;
+
+	inline function get_format():flight.PixelFormat return cast Bitmap_DirectEnumFieldFfi.get_format(this);
+
+	inline function set_format(value:flight.PixelFormat):flight.PixelFormat {
+		Bitmap_DirectEnumFieldFfi.set_format(this, cast value);
+		return value;
+	}
+
+
 	static inline public function create(width:Int, height:Int, color:haxe.Int64):flight._hl.Bitmap {
 		return flight._hl._fn.Bitmap.createBitmap(width, height, color);
 	}
@@ -46,7 +63,7 @@ abstract Bitmap(hl.Bytes) {
 	inline public function getPixel(x:Int, y:Int):Int {
 		return flight._hl._fn.Bitmap.getBitmapPixel(cast this, x, y);
 	}
-	inline public function getPixelChannel(x:Int, y:Int, channel:flight._hl.ImageChannel):Int {
+	inline public function getPixelChannel(x:Int, y:Int, channel:Int):Int {
 		return flight._hl._fn.Bitmap.getBitmapPixelChannel(cast this, x, y, channel);
 	}
 	inline public function getPixelLuminance(x:Int, y:Int):Int {

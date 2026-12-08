@@ -414,6 +414,17 @@ extern inline function validateSkeleton2d(skeleton:Skeleton2D):String {
 #end
 }
 #end
+#if (hl || cpp)
+extern inline function createSkeleton2dAnimationTargetRegistry():Skeleton2DAnimationTargetBinderRegistry {
+#if hl
+	return flight._hl._fn.Skeleton2D.createSkeleton2dAnimationTargetRegistry();
+#elseif cpp
+	return flight._cpp._fn.Skeleton2D.createSkeleton2dAnimationTargetRegistry();
+#else
+	#error "flight.Skeleton2D: no backend for this target."
+#end
+}
+#end
 #if (js && flight_esm)
 extern inline function createSkeleton2dBoneAnimationTarget(boneIndex:Int, path:String):Skeleton2DAnimationTarget {
 	return flight._js._fn.Skeleton2D.createSkeleton2dBoneAnimationTarget(boneIndex, path);
@@ -607,6 +618,11 @@ extern inline function unregisterSkeleton2dDrawOrderAnimationBinder(registry:Ske
 #else
 	#error "flight.Skeleton2D: no backend for this target."
 #end
+}
+#end
+#if (js && flight_esm)
+extern inline function createSkin2d(influenceCounts:Dynamic, influences:Dynamic):Skin2D {
+	return flight._js._fn.Skeleton2D.createSkin2d(influenceCounts, influences);
 }
 #end
 #if (js && flight_esm)

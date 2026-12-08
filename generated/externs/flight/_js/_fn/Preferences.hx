@@ -50,6 +50,8 @@ extern class Preferences {
 	public static function getStorageNumber(hostPreferences:flight._js.HostPreferencesCapability, key:String):flight._js.StorageNumberResult;
 	@:native("getStorageNumberOr")
 	public static function getStorageNumberOr(hostPreferences:flight._js.HostPreferencesCapability, key:String, fallback:Float):flight._js.StorageNumberOrResult;
+	@:native("migrateStorage")
+	public static function migrateStorage(hostPreferences:flight._js.HostPreferencesCapability, namespace:Null<flight._js.StorageNamespace>, migrations:Dynamic, signals:Null<flight._js.StorageSignals>):flight._js.StorageMigrationOutcome;
 	@:native("removeNamespacedStorageItem")
 	public static function removeNamespacedStorageItem(hostPreferences:flight._js.HostPreferencesCapability, namespace:flight._js.StorageNamespace, key:String, signals:Null<flight._js.StorageSignals>):flight._js.StorageRemoveItemResult;
 	@:native("removeStorageItem")
@@ -96,6 +98,8 @@ extern class Preferences {
 	public static inline function freeStorageNumberResult(ptr:flight._js.StorageNumberResult):Void {}
 	/** Native allocation release is unnecessary on JavaScript. */
 	public static inline function freeStorageNumberOrResult(ptr:flight._js.StorageNumberOrResult):Void {}
+	/** Native allocation release is unnecessary on JavaScript. */
+	public static inline function freeStorageMigrationOutcome(ptr:flight._js.StorageMigrationOutcome):Void {}
 	/** Native allocation release is unnecessary on JavaScript. */
 	public static inline function freeStorageRemoveItemResult(ptr:flight._js.StorageRemoveItemResult):Void {}
 	/** Native allocation release is unnecessary on JavaScript. */

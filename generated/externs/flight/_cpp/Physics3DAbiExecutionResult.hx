@@ -9,7 +9,24 @@ private extern class Physics3DAbiExecutionResult_Ffi {
 	@:native("flight_set_physics3_dabi_execution_result_command_kind") static function set_commandKind(ptr:cpp.Star<cpp.Void>, value:Int):Int;
 }
 
+private extern class Physics3DAbiExecutionResult_DirectEnumFieldFfi {
+	@:native("flight_get_physics3_dabi_execution_result_status")
+	static function get_status(ptr:cpp.Star<cpp.Void>):Int;
+	@:native("flight_set_physics3_dabi_execution_result_status")
+	static function set_status(ptr:cpp.Star<cpp.Void>, value:Int):Bool;
+}
+
 abstract Physics3DAbiExecutionResult(cpp.Star<cpp.Void>) {
+	public var status(get, set):flight.Physics3DAbiExecutionStatus;
+
+	inline function get_status():flight.Physics3DAbiExecutionStatus return cast Physics3DAbiExecutionResult_DirectEnumFieldFfi.get_status(this);
+
+	inline function set_status(value:flight.Physics3DAbiExecutionStatus):flight.Physics3DAbiExecutionStatus {
+		Physics3DAbiExecutionResult_DirectEnumFieldFfi.set_status(this, cast value);
+		return value;
+	}
+
+
 	public var byteOffset(get, set):Int;
 
 	inline function get_byteOffset():Int return Physics3DAbiExecutionResult_Ffi.get_byteOffset(this);

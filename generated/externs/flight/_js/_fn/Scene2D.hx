@@ -43,5 +43,7 @@ extern class Scene2D {
 	/** Native allocation release is unnecessary on JavaScript. */
 	public static inline function freeScene2DkindUsage(ptr:flight._js.Scene2DKindUsage):Void {}
 	/** Native allocation release is unnecessary on JavaScript. */
+	public static inline function freeSpriteIdentityRendererData(ptr:flight._js.SpriteIdentityRendererData):Void {}
+	/** Native allocation release is unnecessary on JavaScript. */
 	public static inline function freeScene2DslotReferenceRef(ptr:flight._js.Scene2DSlotReference):Void {}
 }

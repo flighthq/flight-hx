@@ -9,7 +9,24 @@ private extern class RiveWeightedPoint_Ffi {
 	@:native("flight_set_rive_weighted_point_y") static function set_y(ptr:cpp.Star<cpp.Void>, value:Float):Float;
 }
 
+private extern class RiveWeightedPoint_DirectEnumFieldFfi {
+	@:native("flight_get_rive_weighted_point_kind")
+	static function get_kind(ptr:cpp.Star<cpp.Void>):Int;
+	@:native("flight_set_rive_weighted_point_kind")
+	static function set_kind(ptr:cpp.Star<cpp.Void>, value:Int):Bool;
+}
+
 abstract RiveWeightedPoint(cpp.Star<cpp.Void>) {
+	public var kind(get, set):flight.RiveWeightedPointKind;
+
+	inline function get_kind():flight.RiveWeightedPointKind return cast RiveWeightedPoint_DirectEnumFieldFfi.get_kind(this);
+
+	inline function set_kind(value:flight.RiveWeightedPointKind):flight.RiveWeightedPointKind {
+		RiveWeightedPoint_DirectEnumFieldFfi.set_kind(this, cast value);
+		return value;
+	}
+
+
 	public var vertex(get, set):Int;
 
 	inline function get_vertex():Int return RiveWeightedPoint_Ffi.get_vertex(this);

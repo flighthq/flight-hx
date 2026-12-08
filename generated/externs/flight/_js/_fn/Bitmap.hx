@@ -63,9 +63,9 @@ extern class Bitmap {
 	@:native("getBitmapMismatch")
 	public static function getBitmapMismatch(source:flight._js.Bitmap, other:flight._js.Bitmap, channelTolerance:Int):flight._js.BitmapMismatch;
 	@:native("compositeBitmapPixels")
-	public static function compositeBitmapPixels(dest:flight._js.BitmapRegion, pixels:Dynamic, mode:flight._js.BitmapCompositeMode):Void;
+	public static function compositeBitmapPixels(dest:flight._js.BitmapRegion, pixels:Dynamic, mode:Dynamic):Void;
 	@:native("compositeBitmapRegion")
-	public static function compositeBitmapRegion(dest:flight._js.BitmapRegion, source:flight._js.BitmapRegion, mode:flight._js.BitmapCompositeMode):Void;
+	public static function compositeBitmapRegion(dest:flight._js.BitmapRegion, source:flight._js.BitmapRegion, mode:Dynamic):Void;
 	@:native("extractBitmapPixels")
 	public static function extractBitmapPixels(out:Dynamic, source:flight._js.BitmapRegion):Void;
 	@:native("extractBitmapPixels32")
@@ -77,7 +77,7 @@ extern class Bitmap {
 	@:native("convolveBitmap")
 	public static function convolveBitmap(out:Dynamic, source:flight._js.BitmapRegion, options:flight._js.BitmapConvolutionOptions):Void;
 	@:native("copyBitmapChannel")
-	public static function copyBitmapChannel(dest:flight._js.BitmapRegion, destChannel:flight._js.ImageChannel, source:flight._js.BitmapRegion, sourceChannel:flight._js.ImageChannel):Void;
+	public static function copyBitmapChannel(dest:flight._js.BitmapRegion, destChannel:Dynamic, source:flight._js.BitmapRegion, sourceChannel:Dynamic):Void;
 	@:native("copyBitmapPixels")
 	public static function copyBitmapPixels(dest:flight._js.BitmapRegion, source:flight._js.BitmapRegion, composite:Bool):Void;
 	@:native("getBitmapCoverage")
@@ -149,7 +149,7 @@ extern class Bitmap {
 	@:native("getBitmapPixel")
 	public static function getBitmapPixel(source:flight._js.Bitmap, x:Int, y:Int):Int;
 	@:native("getBitmapPixelChannel")
-	public static function getBitmapPixelChannel(source:flight._js.Bitmap, x:Int, y:Int, channel:flight._js.ImageChannel):Int;
+	public static function getBitmapPixelChannel(source:flight._js.Bitmap, x:Int, y:Int, channel:Dynamic):Int;
 	@:native("getBitmapPixelLuminance")
 	public static function getBitmapPixelLuminance(source:flight._js.Bitmap, x:Int, y:Int):Int;
 	@:native("getBitmapPixelRgb")
@@ -205,11 +205,21 @@ extern class Bitmap {
 	/** Native allocation release is unnecessary on JavaScript. */
 	public static inline function freeBitmapRef(ptr:flight._js.Bitmap):Void {}
 	/** Native allocation release is unnecessary on JavaScript. */
+	public static inline function freeBitmapBevelOptions(ptr:flight._js.BitmapBevelOptions):Void {}
+	/** Native allocation release is unnecessary on JavaScript. */
+	public static inline function freeBitmapBoxBlurOptions(ptr:flight._js.BitmapBoxBlurOptions):Void {}
+	/** Native allocation release is unnecessary on JavaScript. */
 	public static inline function freeBitmapMismatch(ptr:flight._js.BitmapMismatch):Void {}
+	/** Native allocation release is unnecessary on JavaScript. */
+	public static inline function freeBitmapConvolutionOptions(ptr:flight._js.BitmapConvolutionOptions):Void {}
+	/** Native allocation release is unnecessary on JavaScript. */
+	public static inline function freeBitmapDisplacementMapOptions(ptr:flight._js.BitmapDisplacementMapOptions):Void {}
 	/** Native allocation release is unnecessary on JavaScript. */
 	public static inline function freeBitmapEncodeFailureExplanation(ptr:flight._js.BitmapEncodeFailureExplanation):Void {}
 	/** Native allocation release is unnecessary on JavaScript. */
 	public static inline function freeBitmapFingerprint(ptr:flight._js.BitmapFingerprint):Void {}
+	/** Native allocation release is unnecessary on JavaScript. */
+	public static inline function freeBitmapGradientBevelOptions(ptr:flight._js.BitmapGradientBevelOptions):Void {}
 	/** Native allocation release is unnecessary on JavaScript. */
 	public static inline function freeBitmapHistogram(ptr:flight._js.BitmapHistogram):Void {}
 	/** Native allocation release is unnecessary on JavaScript. */

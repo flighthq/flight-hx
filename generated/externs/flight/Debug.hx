@@ -1,11 +1,11 @@
 package flight;
 
 #if (js && flight_esm)
-extern inline function createDebugState():DebugState {
+extern inline function createDebugState():Dynamic {
 	return flight._js._fn.Debug.createDebugState();
 }
 #else
-extern inline function createDebugState():DebugState {
+extern inline function createDebugState():Dynamic {
 #if hl
 	return flight._hl._fn.Debug.createDebugState();
 #elseif cpp
@@ -136,15 +136,15 @@ extern inline function markDebugFrame(state:Dynamic, logState:Dynamic, nowMs:Flo
 }
 #end
 #if (js && flight_esm)
-extern inline function freeDebugState(ptr:DebugState):Void {
-	flight._js._fn.Debug.freeDebugState(ptr);
+extern inline function freeDebugStateRef(ptr:DebugState):Void {
+	flight._js._fn.Debug.freeDebugStateRef(ptr);
 }
 #else
-extern inline function freeDebugState(ptr:DebugState):Void {
+extern inline function freeDebugStateRef(ptr:DebugState):Void {
 #if hl
-	flight._hl._fn.Debug.freeDebugState(ptr);
+	flight._hl._fn.Debug.freeDebugStateRef(ptr);
 #elseif cpp
-	flight._cpp._fn.Debug.freeDebugState(ptr);
+	flight._cpp._fn.Debug.freeDebugStateRef(ptr);
 #else
 	#error "flight.Debug: no backend for this target."
 #end

@@ -12,7 +12,9 @@ extern class Font {
   public static function loadFontResourceFromBytes(hostFontLoading:flight.esm.types.font.Types.HostFontLoadingCapability, out:flight.esm.types.font.Types.FontResource, bytes:js.lib.Uint8Array):js.lib.Promise<flight.esm.types.font.Types.FontResource>;
   public static function loadFontResourceFromName(hostFontLoading:flight.esm.types.font.Types.HostFontLoadingCapability, out:flight.esm.types.font.Types.FontResource):js.lib.Promise<flight.esm.types.font.Types.FontResource>;
   public static function loadFontResourceFromUrl(hostFontLoading:flight.esm.types.font.Types.HostFontLoadingCapability, out:flight.esm.types.font.Types.FontResource, url:String):js.lib.Promise<flight.esm.types.font.Types.FontResource>;
+  public static function loadFontResourceFromUrlWithFetch(hostFontLoading:flight.esm.types.font.Types.HostFontLoadingCapability, hostFontUrlFetch:Null<flight.esm.types.font.Types.HostFontUrlFetchCapability>, out:flight.esm.types.font.Types.FontResource, url:String):js.lib.Promise<flight.esm.types.font.Types.FontResource>;
   public static function loadFontResourceFromUrls(hostFontLoading:flight.esm.types.font.Types.HostFontLoadingCapability, out:flight.esm.types.font.Types.FontResource, sources:Array<flight.esm.types.font.Types.FontUrl>):js.lib.Promise<flight.esm.types.font.Types.FontResource>;
+  public static function loadFontResourceFromUrlsWithFetch(hostFontLoading:flight.esm.types.font.Types.HostFontLoadingCapability, hostFontUrlFetch:Null<flight.esm.types.font.Types.HostFontUrlFetchCapability>, out:flight.esm.types.font.Types.FontResource, sources:Array<flight.esm.types.font.Types.FontUrl>):js.lib.Promise<flight.esm.types.font.Types.FontResource>;
   public static function whenFontsReady(backend:flight.esm.types.font.Types.HostFontLoadingCapability):js.lib.Promise<Void>;
 }
 #else

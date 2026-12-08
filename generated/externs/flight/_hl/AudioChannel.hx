@@ -39,7 +39,24 @@ private extern class AudioChannel_Ffi {
 	static function set_playbackRate(ptr:hl.Bytes, value:Single):Single;
 }
 
+private extern class AudioChannel_DirectEnumFieldFfi {
+	@:hlNative("flight", "flight_get_audio_channel_state")
+	static function get_state(ptr:hl.Bytes):Int;
+	@:hlNative("flight", "flight_set_audio_channel_state")
+	static function set_state(ptr:hl.Bytes, value:Int):Bool;
+}
+
 abstract AudioChannel(hl.Bytes) {
+	public var state(get, set):flight.AudioChannelState;
+
+	inline function get_state():flight.AudioChannelState return cast AudioChannel_DirectEnumFieldFfi.get_state(this);
+
+	inline function set_state(value:flight.AudioChannelState):flight.AudioChannelState {
+		AudioChannel_DirectEnumFieldFfi.set_state(this, cast value);
+		return value;
+	}
+
+
 	public var currentTime(get, set):Single;
 
 	inline function get_currentTime():Single return AudioChannel_Ffi.get_currentTime(this);

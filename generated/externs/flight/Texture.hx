@@ -338,15 +338,15 @@ extern inline function getTextureSourceTexture(texture:Texture):TextureSourceRef
 }
 #end
 #if (js && flight_esm)
-extern inline function getTextureSourceKindTexture(texture:Texture):Null<TextureSourceKind> {
+extern inline function getTextureSourceKindTexture(texture:Texture):Null<String> {
 	return flight._js._fn.Texture.getTextureSourceKindTexture(texture);
 }
 #else
-extern inline function getTextureSourceKindTexture(texture:Texture):TextureSourceKind {
+extern inline function getTextureSourceKindTexture(texture:Texture):String {
 #if hl
-	return flight._hl._fn.Texture.getTextureSourceKindTexture(texture);
+	return cast flight._hl._fn.Texture.getTextureSourceKindTexture(texture);
 #elseif cpp
-	return flight._cpp._fn.Texture.getTextureSourceKindTexture(texture);
+	return cast flight._cpp._fn.Texture.getTextureSourceKindTexture(texture);
 #else
 	#error "flight.Texture: no backend for this target."
 #end
@@ -647,21 +647,6 @@ extern inline function freeTextureSourceRef(ptr:TextureSource):Void {
 	flight._hl._fn.Texture.freeTextureSourceRef(ptr);
 #elseif cpp
 	flight._cpp._fn.Texture.freeTextureSourceRef(ptr);
-#else
-	#error "flight.Texture: no backend for this target."
-#end
-}
-#end
-#if (js && flight_esm)
-extern inline function freeTextureSourceKind(ptr:TextureSourceKind):Void {
-	flight._js._fn.Texture.freeTextureSourceKind(ptr);
-}
-#else
-extern inline function freeTextureSourceKind(ptr:TextureSourceKind):Void {
-#if hl
-	flight._hl._fn.Texture.freeTextureSourceKind(ptr);
-#elseif cpp
-	flight._cpp._fn.Texture.freeTextureSourceKind(ptr);
 #else
 	#error "flight.Texture: no backend for this target."
 #end

@@ -21,6 +21,8 @@ typedef GlyphRasterizerOperation = flight.esm.types.font.Types.GlyphRasterizerOp
 
 typedef HostFontLoadingCapability = flight.esm.types.font.Types.HostFontLoadingCapability;
 
+typedef HostFontUrlFetchCapability = flight.esm.types.font.Types.HostFontUrlFetchCapability;
+
 typedef HostGlyphRasterizerCapability = flight.esm.types.font.Types.HostGlyphRasterizerCapability;
 
 #else

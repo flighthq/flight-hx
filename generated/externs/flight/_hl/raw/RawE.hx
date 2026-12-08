@@ -1,0 +1,687 @@
+package flight._hl.raw;
+
+// Raw externs generated from the native surface for C functions no typed extern binds.
+extern class RawE {
+	@:hlNative("flight", "flight_emissive_wgpu_modifier_snippet")
+	public static function emissiveWgpuModifierSnippet():hl.Bytes;
+	@:hlNative("flight", "flight_emit_ambient_light_reading_signal")
+	public static function emitAmbientLightReadingSignal(arg0:hl.Bytes, arg1:hl.Bytes):Void;
+	@:hlNative("flight", "flight_emit_ambient_light_reading_signal_safe")
+	public static function emitAmbientLightReadingSignalSafe(arg0:hl.Bytes, arg1:hl.Bytes):Void;
+	@:hlNative("flight", "flight_emit_animation_clip_event_signal")
+	public static function emitAnimationClipEventSignal(arg0:hl.Bytes, arg1:hl.Bytes):Void;
+	@:hlNative("flight", "flight_emit_animation_clip_event_signal_safe")
+	public static function emitAnimationClipEventSignalSafe(arg0:hl.Bytes, arg1:hl.Bytes):Void;
+	@:hlNative("flight", "flight_emit_app_lifecycle_state_bag_signal")
+	public static function emitAppLifecycleStateBagSignal(arg0:hl.Bytes, arg1:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_emit_app_lifecycle_state_bag_signal_safe")
+	public static function emitAppLifecycleStateBagSignalSafe(arg0:hl.Bytes, arg1:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_emit_app_lifecycle_state_signal")
+	public static function emitAppLifecycleStateSignal(arg0:hl.Bytes, arg1:Int):Void;
+	@:hlNative("flight", "flight_emit_app_lifecycle_state_signal_safe")
+	public static function emitAppLifecycleStateSignalSafe(arg0:hl.Bytes, arg1:Int):Bool;
+	@:hlNative("flight", "flight_emit_app_memory_pressure_signal")
+	public static function emitAppMemoryPressureSignal(arg0:hl.Bytes, arg1:Int):Void;
+	@:hlNative("flight", "flight_emit_app_memory_pressure_signal_safe")
+	public static function emitAppMemoryPressureSignalSafe(arg0:hl.Bytes, arg1:Int):Bool;
+	@:hlNative("flight", "flight_emit_asset_load_progress_signal")
+	public static function emitAssetLoadProgressSignal(arg0:hl.Bytes, arg1:hl.Bytes):Void;
+	@:hlNative("flight", "flight_emit_asset_load_progress_signal_safe")
+	public static function emitAssetLoadProgressSignalSafe(arg0:hl.Bytes, arg1:hl.Bytes):Void;
+	@:hlNative("flight", "flight_emit_bool_signal")
+	public static function emitBoolSignal(arg0:hl.Bytes, arg1:Bool):Void;
+	@:hlNative("flight", "flight_emit_bool_signal_safe")
+	public static function emitBoolSignalSafe(arg0:hl.Bytes, arg1:Bool):Void;
+	@:hlNative("flight", "flight_emit_connectivity_connection_type_signal")
+	public static function emitConnectivityConnectionTypeSignal(arg0:hl.Bytes, arg1:Int):Void;
+	@:hlNative("flight", "flight_emit_connectivity_connection_type_signal_safe")
+	public static function emitConnectivityConnectionTypeSignalSafe(arg0:hl.Bytes, arg1:Int):Bool;
+	@:hlNative("flight", "flight_emit_connectivity_status_signal")
+	public static function emitConnectivityStatusSignal(arg0:hl.Bytes, arg1:hl.Bytes):Void;
+	@:hlNative("flight", "flight_emit_connectivity_status_signal_safe")
+	public static function emitConnectivityStatusSignalSafe(arg0:hl.Bytes, arg1:hl.Bytes):Void;
+	@:hlNative("flight", "flight_emit_f32_signal")
+	public static function emitF32Signal(arg0:hl.Bytes, arg1:Single):Void;
+	@:hlNative("flight", "flight_emit_f32_signal_safe")
+	public static function emitF32SignalSafe(arg0:hl.Bytes, arg1:Single):Void;
+	@:hlNative("flight", "flight_emit_f64_f64_signal")
+	public static function emitF64F64Signal(arg0:hl.Bytes, arg1:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_emit_f64_f64_signal_safe")
+	public static function emitF64F64SignalSafe(arg0:hl.Bytes, arg1:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_emit_f64_signal")
+	public static function emitF64Signal(arg0:hl.Bytes, arg1:Float):Void;
+	@:hlNative("flight", "flight_emit_f64_signal_safe")
+	public static function emitF64SignalSafe(arg0:hl.Bytes, arg1:Float):Void;
+	@:hlNative("flight", "flight_emit_focus_event_data_signal")
+	public static function emitFocusEventDataSignal(arg0:hl.Bytes, arg1:hl.Bytes):Void;
+	@:hlNative("flight", "flight_emit_focus_event_data_signal_safe")
+	public static function emitFocusEventDataSignalSafe(arg0:hl.Bytes, arg1:hl.Bytes):Void;
+	@:hlNative("flight", "flight_emit_frame_tick_signal")
+	public static function emitFrameTickSignal(arg0:hl.Bytes, arg1:hl.Bytes):Void;
+	@:hlNative("flight", "flight_emit_frame_tick_signal_safe")
+	public static function emitFrameTickSignalSafe(arg0:hl.Bytes, arg1:hl.Bytes):Void;
+	@:hlNative("flight", "flight_emit_gui_dialog_close_result_signal")
+	public static function emitGuiDialogCloseResultSignal(arg0:hl.Bytes, arg1:hl.Bytes):Void;
+	@:hlNative("flight", "flight_emit_gui_dialog_close_result_signal_safe")
+	public static function emitGuiDialogCloseResultSignalSafe(arg0:hl.Bytes, arg1:hl.Bytes):Void;
+	@:hlNative("flight", "flight_emit_gui_keyboard")
+	public static function emitGuiKeyboard(arg0:flight._hl.FlightNode, arg1:Int, arg2:hl.Bytes):Void;
+	@:hlNative("flight", "flight_emit_gui_pointer")
+	public static function emitGuiPointer(arg0:flight._hl.FlightNode, arg1:Int, arg2:hl.Bytes):Void;
+	@:hlNative("flight", "flight_emit_i32_i32_i16_signal")
+	public static function emitI32I32I16Signal(arg0:hl.Bytes, arg1:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_emit_i32_i32_i16_signal_safe")
+	public static function emitI32I32I16SignalSafe(arg0:hl.Bytes, arg1:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_emit_i32_i32_i32_i32_signal")
+	public static function emitI32I32I32I32Signal(arg0:hl.Bytes, arg1:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_emit_i32_i32_i32_i32_signal_safe")
+	public static function emitI32I32I32I32SignalSafe(arg0:hl.Bytes, arg1:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_emit_i32_i32_i32_signal")
+	public static function emitI32I32I32Signal(arg0:hl.Bytes, arg1:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_emit_i32_i32_i32_signal_safe")
+	public static function emitI32I32I32SignalSafe(arg0:hl.Bytes, arg1:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_emit_i32_signal")
+	public static function emitI32Signal(arg0:hl.Bytes, arg1:Int):Void;
+	@:hlNative("flight", "flight_emit_i32_signal_safe")
+	public static function emitI32SignalSafe(arg0:hl.Bytes, arg1:Int):Void;
+	@:hlNative("flight", "flight_emit_input_gamepad_axis_data_signal")
+	public static function emitInputGamepadAxisDataSignal(arg0:hl.Bytes, arg1:hl.Bytes):Void;
+	@:hlNative("flight", "flight_emit_input_gamepad_axis_data_signal_safe")
+	public static function emitInputGamepadAxisDataSignalSafe(arg0:hl.Bytes, arg1:hl.Bytes):Void;
+	@:hlNative("flight", "flight_emit_input_gamepad_button_data_signal")
+	public static function emitInputGamepadButtonDataSignal(arg0:hl.Bytes, arg1:hl.Bytes):Void;
+	@:hlNative("flight", "flight_emit_input_gamepad_button_data_signal_safe")
+	public static function emitInputGamepadButtonDataSignalSafe(arg0:hl.Bytes, arg1:hl.Bytes):Void;
+	@:hlNative("flight", "flight_emit_input_gamepad_connect_data_signal")
+	public static function emitInputGamepadConnectDataSignal(arg0:hl.Bytes, arg1:hl.Bytes):Void;
+	@:hlNative("flight", "flight_emit_input_gamepad_connect_data_signal_safe")
+	public static function emitInputGamepadConnectDataSignalSafe(arg0:hl.Bytes, arg1:hl.Bytes):Void;
+	@:hlNative("flight", "flight_emit_input_keyboard_data_signal")
+	public static function emitInputKeyboardDataSignal(arg0:hl.Bytes, arg1:hl.Bytes):Void;
+	@:hlNative("flight", "flight_emit_input_keyboard_data_signal_safe")
+	public static function emitInputKeyboardDataSignalSafe(arg0:hl.Bytes, arg1:hl.Bytes):Void;
+	@:hlNative("flight", "flight_emit_input_pointer_data_signal")
+	public static function emitInputPointerDataSignal(arg0:hl.Bytes, arg1:hl.Bytes):Void;
+	@:hlNative("flight", "flight_emit_input_pointer_data_signal_safe")
+	public static function emitInputPointerDataSignalSafe(arg0:hl.Bytes, arg1:hl.Bytes):Void;
+	@:hlNative("flight", "flight_emit_input_text_data_signal")
+	public static function emitInputTextDataSignal(arg0:hl.Bytes, arg1:hl.Bytes):Void;
+	@:hlNative("flight", "flight_emit_input_text_data_signal_safe")
+	public static function emitInputTextDataSignalSafe(arg0:hl.Bytes, arg1:hl.Bytes):Void;
+	@:hlNative("flight", "flight_emit_instanced_mesh_instance_removed_signal")
+	public static function emitInstancedMeshInstanceRemovedSignal(arg0:hl.Bytes, arg1:hl.Bytes):Void;
+	@:hlNative("flight", "flight_emit_instanced_mesh_instance_removed_signal_safe")
+	public static function emitInstancedMeshInstanceRemovedSignalSafe(arg0:hl.Bytes, arg1:hl.Bytes):Void;
+	@:hlNative("flight", "flight_emit_keyboard_event_data_signal")
+	public static function emitKeyboardEventDataSignal(arg0:hl.Bytes, arg1:hl.Bytes):Void;
+	@:hlNative("flight", "flight_emit_keyboard_event_data_signal_safe")
+	public static function emitKeyboardEventDataSignalSafe(arg0:hl.Bytes, arg1:hl.Bytes):Void;
+	@:hlNative("flight", "flight_emit_load_progress_signal")
+	public static function emitLoadProgressSignal(arg0:hl.Bytes, arg1:hl.Bytes):Void;
+	@:hlNative("flight", "flight_emit_load_progress_signal_safe")
+	public static function emitLoadProgressSignalSafe(arg0:hl.Bytes, arg1:hl.Bytes):Void;
+	@:hlNative("flight", "flight_emit_log_entry_signal")
+	public static function emitLogEntrySignal(arg0:hl.Bytes, arg1:hl.Bytes):Void;
+	@:hlNative("flight", "flight_emit_log_entry_signal_safe")
+	public static function emitLogEntrySignalSafe(arg0:hl.Bytes, arg1:hl.Bytes):Void;
+	@:hlNative("flight", "flight_emit_media_session_action_details_signal")
+	public static function emitMediaSessionActionDetailsSignal(arg0:hl.Bytes, arg1:hl.Bytes):Void;
+	@:hlNative("flight", "flight_emit_media_session_action_details_signal_safe")
+	public static function emitMediaSessionActionDetailsSignalSafe(arg0:hl.Bytes, arg1:hl.Bytes):Void;
+	@:hlNative("flight", "flight_emit_midi_input_message_signal")
+	public static function emitMidiInputMessageSignal(arg0:hl.Bytes, arg1:hl.Bytes):Void;
+	@:hlNative("flight", "flight_emit_midi_input_message_signal_safe")
+	public static function emitMidiInputMessageSignalSafe(arg0:hl.Bytes, arg1:hl.Bytes):Void;
+	@:hlNative("flight", "flight_emit_midi_port_signal")
+	public static function emitMidiPortSignal(arg0:hl.Bytes, arg1:hl.Bytes):Void;
+	@:hlNative("flight", "flight_emit_midi_port_signal_safe")
+	public static function emitMidiPortSignalSafe(arg0:hl.Bytes, arg1:hl.Bytes):Void;
+	@:hlNative("flight", "flight_emit_motion_reading_signal")
+	public static function emitMotionReadingSignal(arg0:hl.Bytes, arg1:hl.Bytes):Void;
+	@:hlNative("flight", "flight_emit_motion_reading_signal_safe")
+	public static function emitMotionReadingSignalSafe(arg0:hl.Bytes, arg1:hl.Bytes):Void;
+	@:hlNative("flight", "flight_emit_net_progress_signal")
+	public static function emitNetProgressSignal(arg0:hl.Bytes, arg1:hl.Bytes):Void;
+	@:hlNative("flight", "flight_emit_net_progress_signal_safe")
+	public static function emitNetProgressSignalSafe(arg0:hl.Bytes, arg1:hl.Bytes):Void;
+	@:hlNative("flight", "flight_emit_node_handle_signal")
+	public static function emitNodeHandleSignal(arg0:hl.Bytes, arg1:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_emit_node_handle_signal_safe")
+	public static function emitNodeHandleSignalSafe(arg0:hl.Bytes, arg1:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_emit_notification_signal")
+	public static function emitNotificationSignal(arg0:hl.Bytes, arg1:hl.Bytes):Void;
+	@:hlNative("flight", "flight_emit_notification_signal_safe")
+	public static function emitNotificationSignalSafe(arg0:hl.Bytes, arg1:hl.Bytes):Void;
+	@:hlNative("flight", "flight_emit_option_host_text_shaper_capability_signal")
+	public static function emitOptionHostTextShaperCapabilitySignal(arg0:hl.Bytes, arg1:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_emit_option_host_text_shaper_capability_signal_safe")
+	public static function emitOptionHostTextShaperCapabilitySignalSafe(arg0:hl.Bytes, arg1:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_emit_option_node_ref_signal")
+	public static function emitOptionNodeRefSignal(arg0:hl.Bytes, arg1:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_emit_option_node_ref_signal_safe")
+	public static function emitOptionNodeRefSignalSafe(arg0:hl.Bytes, arg1:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_emit_option_ref_gui_dialog_entry_signal")
+	public static function emitOptionRefGuiDialogEntrySignal(arg0:hl.Bytes, arg1:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_emit_option_ref_gui_dialog_entry_signal_safe")
+	public static function emitOptionRefGuiDialogEntrySignalSafe(arg0:hl.Bytes, arg1:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_emit_option_ref_tree_view_controller_item_signal")
+	public static function emitOptionRefTreeViewControllerItemSignal(arg0:hl.Bytes, arg1:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_emit_option_ref_tree_view_controller_item_signal_safe")
+	public static function emitOptionRefTreeViewControllerItemSignalSafe(arg0:hl.Bytes, arg1:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_emit_orientation_reading_signal")
+	public static function emitOrientationReadingSignal(arg0:hl.Bytes, arg1:hl.Bytes):Void;
+	@:hlNative("flight", "flight_emit_orientation_reading_signal_safe")
+	public static function emitOrientationReadingSignalSafe(arg0:hl.Bytes, arg1:hl.Bytes):Void;
+	@:hlNative("flight", "flight_emit_particle_death_event_signal")
+	public static function emitParticleDeathEventSignal(arg0:hl.Bytes, arg1:hl.Bytes):Void;
+	@:hlNative("flight", "flight_emit_particle_death_event_signal_safe")
+	public static function emitParticleDeathEventSignalSafe(arg0:hl.Bytes, arg1:hl.Bytes):Void;
+	@:hlNative("flight", "flight_emit_particle_spawn_event_signal")
+	public static function emitParticleSpawnEventSignal(arg0:hl.Bytes, arg1:hl.Bytes):Void;
+	@:hlNative("flight", "flight_emit_particle_spawn_event_signal_safe")
+	public static function emitParticleSpawnEventSignalSafe(arg0:hl.Bytes, arg1:hl.Bytes):Void;
+	@:hlNative("flight", "flight_emit_pointer_event_data_signal")
+	public static function emitPointerEventDataSignal(arg0:hl.Bytes, arg1:hl.Bytes):Void;
+	@:hlNative("flight", "flight_emit_pointer_event_data_signal_safe")
+	public static function emitPointerEventDataSignalSafe(arg0:hl.Bytes, arg1:hl.Bytes):Void;
+	@:hlNative("flight", "flight_emit_power_status_signal")
+	public static function emitPowerStatusSignal(arg0:hl.Bytes, arg1:hl.Bytes):Void;
+	@:hlNative("flight", "flight_emit_power_status_signal_safe")
+	public static function emitPowerStatusSignalSafe(arg0:hl.Bytes, arg1:hl.Bytes):Void;
+	@:hlNative("flight", "flight_emit_power_thermal_state_signal")
+	public static function emitPowerThermalStateSignal(arg0:hl.Bytes, arg1:Int):Void;
+	@:hlNative("flight", "flight_emit_power_thermal_state_signal_safe")
+	public static function emitPowerThermalStateSignalSafe(arg0:hl.Bytes, arg1:Int):Bool;
+	@:hlNative("flight", "flight_emit_pressure_reading_signal")
+	public static function emitPressureReadingSignal(arg0:hl.Bytes, arg1:hl.Bytes):Void;
+	@:hlNative("flight", "flight_emit_pressure_reading_signal_safe")
+	public static function emitPressureReadingSignalSafe(arg0:hl.Bytes, arg1:hl.Bytes):Void;
+	@:hlNative("flight", "flight_emit_proximity_reading_signal")
+	public static function emitProximityReadingSignal(arg0:hl.Bytes, arg1:hl.Bytes):Void;
+	@:hlNative("flight", "flight_emit_proximity_reading_signal_safe")
+	public static function emitProximityReadingSignalSafe(arg0:hl.Bytes, arg1:hl.Bytes):Void;
+	@:hlNative("flight", "flight_emit_quaternion_reading_signal")
+	public static function emitQuaternionReadingSignal(arg0:hl.Bytes, arg1:hl.Bytes):Void;
+	@:hlNative("flight", "flight_emit_quaternion_reading_signal_safe")
+	public static function emitQuaternionReadingSignalSafe(arg0:hl.Bytes, arg1:hl.Bytes):Void;
+	@:hlNative("flight", "flight_emit_ref_notification_string_signal")
+	public static function emitRefNotificationStringSignal(arg0:hl.Bytes, arg1:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_emit_ref_notification_string_signal_safe")
+	public static function emitRefNotificationStringSignalSafe(arg0:hl.Bytes, arg1:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_emit_ref_notification_string_string_signal")
+	public static function emitRefNotificationStringStringSignal(arg0:hl.Bytes, arg1:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_emit_ref_notification_string_string_signal_safe")
+	public static function emitRefNotificationStringStringSignalSafe(arg0:hl.Bytes, arg1:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_emit_ref_tree_view_controller_item_bool_signal")
+	public static function emitRefTreeViewControllerItemBoolSignal(arg0:hl.Bytes, arg1:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_emit_ref_tree_view_controller_item_bool_signal_safe")
+	public static function emitRefTreeViewControllerItemBoolSignalSafe(arg0:hl.Bytes, arg1:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_emit_render_registry_table_kind_signal")
+	public static function emitRenderRegistryTableKindSignal(arg0:hl.Bytes, arg1:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_emit_render_registry_table_kind_signal_safe")
+	public static function emitRenderRegistryTableKindSignalSafe(arg0:hl.Bytes, arg1:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_emit_resource_load_reports_signal")
+	public static function emitResourceLoadReportsSignal(arg0:hl.Bytes, arg1:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_emit_resource_load_reports_signal_safe")
+	public static function emitResourceLoadReportsSignalSafe(arg0:hl.Bytes, arg1:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_emit_rotation_rate_reading_signal")
+	public static function emitRotationRateReadingSignal(arg0:hl.Bytes, arg1:hl.Bytes):Void;
+	@:hlNative("flight", "flight_emit_rotation_rate_reading_signal_safe")
+	public static function emitRotationRateReadingSignalSafe(arg0:hl.Bytes, arg1:hl.Bytes):Void;
+	@:hlNative("flight", "flight_emit_scene2d_audio_resource_load_progress_signal")
+	public static function emitScene2dAudioResourceLoadProgressSignal(arg0:hl.Bytes, arg1:hl.Bytes):Void;
+	@:hlNative("flight", "flight_emit_scene2d_audio_resource_load_progress_signal_safe")
+	public static function emitScene2dAudioResourceLoadProgressSignalSafe(arg0:hl.Bytes, arg1:hl.Bytes):Void;
+	@:hlNative("flight", "flight_emit_scene2d_document_fetch_progress_signal")
+	public static function emitScene2dDocumentFetchProgressSignal(arg0:hl.Bytes, arg1:hl.Bytes):Void;
+	@:hlNative("flight", "flight_emit_scene2d_document_fetch_progress_signal_safe")
+	public static function emitScene2dDocumentFetchProgressSignalSafe(arg0:hl.Bytes, arg1:hl.Bytes):Void;
+	@:hlNative("flight", "flight_emit_scene2d_image_resource_load_progress_signal")
+	public static function emitScene2dImageResourceLoadProgressSignal(arg0:hl.Bytes, arg1:hl.Bytes):Void;
+	@:hlNative("flight", "flight_emit_scene2d_image_resource_load_progress_signal_safe")
+	public static function emitScene2dImageResourceLoadProgressSignalSafe(arg0:hl.Bytes, arg1:hl.Bytes):Void;
+	@:hlNative("flight", "flight_emit_scene3d_document_load_progress_signal")
+	public static function emitScene3dDocumentLoadProgressSignal(arg0:hl.Bytes, arg1:hl.Bytes):Void;
+	@:hlNative("flight", "flight_emit_scene3d_document_load_progress_signal_safe")
+	public static function emitScene3dDocumentLoadProgressSignalSafe(arg0:hl.Bytes, arg1:hl.Bytes):Void;
+	@:hlNative("flight", "flight_emit_scene3d_resource_event_signal")
+	public static function emitScene3dResourceEventSignal(arg0:hl.Bytes, arg1:hl.Bytes):Void;
+	@:hlNative("flight", "flight_emit_scene3d_resource_event_signal_safe")
+	public static function emitScene3dResourceEventSignalSafe(arg0:hl.Bytes, arg1:hl.Bytes):Void;
+	@:hlNative("flight", "flight_emit_scene3d_resource_load_progress_signal")
+	public static function emitScene3dResourceLoadProgressSignal(arg0:hl.Bytes, arg1:hl.Bytes):Void;
+	@:hlNative("flight", "flight_emit_scene3d_resource_load_progress_signal_safe")
+	public static function emitScene3dResourceLoadProgressSignalSafe(arg0:hl.Bytes, arg1:hl.Bytes):Void;
+	@:hlNative("flight", "flight_emit_screen_change_event_signal")
+	public static function emitScreenChangeEventSignal(arg0:hl.Bytes, arg1:hl.Bytes):Void;
+	@:hlNative("flight", "flight_emit_screen_change_event_signal_safe")
+	public static function emitScreenChangeEventSignalSafe(arg0:hl.Bytes, arg1:hl.Bytes):Void;
+	@:hlNative("flight", "flight_emit_screen_info_signal")
+	public static function emitScreenInfoSignal(arg0:hl.Bytes, arg1:hl.Bytes):Void;
+	@:hlNative("flight", "flight_emit_screen_info_signal_safe")
+	public static function emitScreenInfoSignalSafe(arg0:hl.Bytes, arg1:hl.Bytes):Void;
+	@:hlNative("flight", "flight_emit_screen_permission_state_signal")
+	public static function emitScreenPermissionStateSignal(arg0:hl.Bytes, arg1:Int):Void;
+	@:hlNative("flight", "flight_emit_screen_permission_state_signal_safe")
+	public static function emitScreenPermissionStateSignalSafe(arg0:hl.Bytes, arg1:Int):Bool;
+	@:hlNative("flight", "flight_emit_share_result_signal")
+	public static function emitShareResultSignal(arg0:hl.Bytes, arg1:hl.Bytes):Void;
+	@:hlNative("flight", "flight_emit_share_result_signal_safe")
+	public static function emitShareResultSignalSafe(arg0:hl.Bytes, arg1:hl.Bytes):Void;
+	@:hlNative("flight", "flight_emit_socket_close_info_signal")
+	public static function emitSocketCloseInfoSignal(arg0:hl.Bytes, arg1:hl.Bytes):Void;
+	@:hlNative("flight", "flight_emit_socket_close_info_signal_safe")
+	public static function emitSocketCloseInfoSignalSafe(arg0:hl.Bytes, arg1:hl.Bytes):Void;
+	@:hlNative("flight", "flight_emit_socket_message_signal")
+	public static function emitSocketMessageSignal(arg0:hl.Bytes, arg1:hl.Bytes):Void;
+	@:hlNative("flight", "flight_emit_socket_message_signal_safe")
+	public static function emitSocketMessageSignalSafe(arg0:hl.Bytes, arg1:hl.Bytes):Void;
+	@:hlNative("flight", "flight_emit_status_bar_info_signal")
+	public static function emitStatusBarInfoSignal(arg0:hl.Bytes, arg1:hl.Bytes):Void;
+	@:hlNative("flight", "flight_emit_status_bar_info_signal_safe")
+	public static function emitStatusBarInfoSignalSafe(arg0:hl.Bytes, arg1:hl.Bytes):Void;
+	@:hlNative("flight", "flight_emit_storage_change_signal")
+	public static function emitStorageChangeSignal(arg0:hl.Bytes, arg1:hl.Bytes):Void;
+	@:hlNative("flight", "flight_emit_storage_change_signal_safe")
+	public static function emitStorageChangeSignalSafe(arg0:hl.Bytes, arg1:hl.Bytes):Void;
+	@:hlNative("flight", "flight_emit_string_signal")
+	public static function emitStringSignal(arg0:hl.Bytes, arg1:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_emit_string_signal_safe")
+	public static function emitStringSignalSafe(arg0:hl.Bytes, arg1:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_emit_string_unknown_signal")
+	public static function emitStringUnknownSignal(arg0:hl.Bytes, arg1:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_emit_string_unknown_signal_safe")
+	public static function emitStringUnknownSignalSafe(arg0:hl.Bytes, arg1:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_emit_string_unknown_usize_signal")
+	public static function emitStringUnknownUsizeSignal(arg0:hl.Bytes, arg1:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_emit_string_unknown_usize_signal_safe")
+	public static function emitStringUnknownUsizeSignalSafe(arg0:hl.Bytes, arg1:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_emit_string_usize_f64_signal")
+	public static function emitStringUsizeF64Signal(arg0:hl.Bytes, arg1:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_emit_string_usize_f64_signal_safe")
+	public static function emitStringUsizeF64SignalSafe(arg0:hl.Bytes, arg1:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_emit_tcp_socket_accepted_signal")
+	public static function emitTcpSocketAcceptedSignal(arg0:hl.Bytes, arg1:hl.Bytes):Void;
+	@:hlNative("flight", "flight_emit_tcp_socket_accepted_signal_safe")
+	public static function emitTcpSocketAcceptedSignalSafe(arg0:hl.Bytes, arg1:hl.Bytes):Void;
+	@:hlNative("flight", "flight_emit_text_field_change_event_signal")
+	public static function emitTextFieldChangeEventSignal(arg0:hl.Bytes, arg1:hl.Bytes):Void;
+	@:hlNative("flight", "flight_emit_text_field_change_event_signal_safe")
+	public static function emitTextFieldChangeEventSignalSafe(arg0:hl.Bytes, arg1:hl.Bytes):Void;
+	@:hlNative("flight", "flight_emit_text_field_link_event_signal")
+	public static function emitTextFieldLinkEventSignal(arg0:hl.Bytes, arg1:hl.Bytes):Void;
+	@:hlNative("flight", "flight_emit_text_field_link_event_signal_safe")
+	public static function emitTextFieldLinkEventSignalSafe(arg0:hl.Bytes, arg1:hl.Bytes):Void;
+	@:hlNative("flight", "flight_emit_text_field_scroll_event_signal")
+	public static function emitTextFieldScrollEventSignal(arg0:hl.Bytes, arg1:hl.Bytes):Void;
+	@:hlNative("flight", "flight_emit_text_field_scroll_event_signal_safe")
+	public static function emitTextFieldScrollEventSignalSafe(arg0:hl.Bytes, arg1:hl.Bytes):Void;
+	@:hlNative("flight", "flight_emit_timeline_frame_event_signal")
+	public static function emitTimelineFrameEventSignal(arg0:hl.Bytes, arg1:hl.Bytes):Void;
+	@:hlNative("flight", "flight_emit_timeline_frame_event_signal_safe")
+	public static function emitTimelineFrameEventSignalSafe(arg0:hl.Bytes, arg1:hl.Bytes):Void;
+	@:hlNative("flight", "flight_emit_tray_balloon_event_signal")
+	public static function emitTrayBalloonEventSignal(arg0:hl.Bytes, arg1:hl.Bytes):Void;
+	@:hlNative("flight", "flight_emit_tray_balloon_event_signal_safe")
+	public static function emitTrayBalloonEventSignalSafe(arg0:hl.Bytes, arg1:hl.Bytes):Void;
+	@:hlNative("flight", "flight_emit_tray_drop_event_signal")
+	public static function emitTrayDropEventSignal(arg0:hl.Bytes, arg1:hl.Bytes):Void;
+	@:hlNative("flight", "flight_emit_tray_drop_event_signal_safe")
+	public static function emitTrayDropEventSignalSafe(arg0:hl.Bytes, arg1:hl.Bytes):Void;
+	@:hlNative("flight", "flight_emit_tray_interaction_event_signal")
+	public static function emitTrayInteractionEventSignal(arg0:hl.Bytes, arg1:hl.Bytes):Void;
+	@:hlNative("flight", "flight_emit_tray_interaction_event_signal_safe")
+	public static function emitTrayInteractionEventSignalSafe(arg0:hl.Bytes, arg1:hl.Bytes):Void;
+	@:hlNative("flight", "flight_emit_tray_menu_selection_event_signal")
+	public static function emitTrayMenuSelectionEventSignal(arg0:hl.Bytes, arg1:hl.Bytes):Void;
+	@:hlNative("flight", "flight_emit_tray_menu_selection_event_signal_safe")
+	public static function emitTrayMenuSelectionEventSignalSafe(arg0:hl.Bytes, arg1:hl.Bytes):Void;
+	@:hlNative("flight", "flight_emit_tree_view_controller_item_signal")
+	public static function emitTreeViewControllerItemSignal(arg0:hl.Bytes, arg1:hl.Bytes):Void;
+	@:hlNative("flight", "flight_emit_tree_view_controller_item_signal_safe")
+	public static function emitTreeViewControllerItemSignalSafe(arg0:hl.Bytes, arg1:hl.Bytes):Void;
+	@:hlNative("flight", "flight_emit_udp_datagram_signal")
+	public static function emitUdpDatagramSignal(arg0:hl.Bytes, arg1:hl.Bytes):Void;
+	@:hlNative("flight", "flight_emit_udp_datagram_signal_safe")
+	public static function emitUdpDatagramSignalSafe(arg0:hl.Bytes, arg1:hl.Bytes):Void;
+	@:hlNative("flight", "flight_emit_unit_signal")
+	public static function emitUnitSignal(arg0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_emit_unit_signal_safe")
+	public static function emitUnitSignalSafe(arg0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_emit_unknown_signal")
+	public static function emitUnknownSignal(arg0:hl.Bytes, arg1:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_emit_unknown_signal_safe")
+	public static function emitUnknownSignalSafe(arg0:hl.Bytes, arg1:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_emit_unknown_string_signal")
+	public static function emitUnknownStringSignal(arg0:hl.Bytes, arg1:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_emit_unknown_string_signal_safe")
+	public static function emitUnknownStringSignalSafe(arg0:hl.Bytes, arg1:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_emit_usize_i32_signal")
+	public static function emitUsizeI32Signal(arg0:hl.Bytes, arg1:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_emit_usize_i32_signal_safe")
+	public static function emitUsizeI32SignalSafe(arg0:hl.Bytes, arg1:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_emit_usize_signal")
+	public static function emitUsizeSignal(arg0:hl.Bytes, arg1:Int):Void;
+	@:hlNative("flight", "flight_emit_usize_signal_safe")
+	public static function emitUsizeSignalSafe(arg0:hl.Bytes, arg1:Int):Void;
+	@:hlNative("flight", "flight_emit_vec_node_ref_signal")
+	public static function emitVecNodeRefSignal(arg0:hl.Bytes, arg1:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_emit_vec_node_ref_signal_safe")
+	public static function emitVecNodeRefSignalSafe(arg0:hl.Bytes, arg1:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_emit_vec_string_signal")
+	public static function emitVecStringSignal(arg0:hl.Bytes, arg1:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_emit_vec_string_signal_safe")
+	public static function emitVecStringSignalSafe(arg0:hl.Bytes, arg1:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_emit_wgpu_device_lost_info_signal")
+	public static function emitWgpuDeviceLostInfoSignal(arg0:hl.Bytes, arg1:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_emit_wgpu_device_lost_info_signal_safe")
+	public static function emitWgpuDeviceLostInfoSignalSafe(arg0:hl.Bytes, arg1:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_empty_synthetic_glyph")
+	public static function emptySyntheticGlyph():hl.Bytes;
+	@:hlNative("flight", "flight_enable_asset_group_load_options_progress")
+	public static function enableAssetGroupLoadOptionsProgress(arg0:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_enable_asset_guards")
+	public static function enableAssetGuards(arg0:hl.Bytes, arg1:hl.Bytes):Void;
+	@:hlNative("flight", "flight_enable_audio_mixer_guards")
+	public static function enableAudioMixerGuards(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes, arg3:hl.Bytes, arg4:hl.Bytes):Void;
+	@:hlNative("flight", "flight_enable_billboard_signals")
+	public static function enableBillboardSignals(arg0:flight._hl.FlightNode):hl.Bytes;
+	@:hlNative("flight", "flight_enable_bitmap_font_guards")
+	public static function enableBitmapFontGuards(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes, arg3:hl.Bytes, arg4:hl.Bytes):Void;
+	@:hlNative("flight", "flight_enable_bitmap_text_guards")
+	public static function enableBitmapTextGuards(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes, arg3:hl.Bytes, arg4:hl.Bytes):Void;
+	@:hlNative("flight", "flight_enable_camera_guards")
+	public static function enableCameraGuards(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes, arg3:hl.Bytes, arg4:hl.Bytes):Void;
+	@:hlNative("flight", "flight_enable_clip_guards")
+	public static function enableClipGuards(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes, arg3:hl.Bytes):Void;
+	@:hlNative("flight", "flight_enable_clock_signals")
+	public static function enableClockSignals(arg0:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_enable_collision_guards")
+	public static function enableCollisionGuards(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes, arg3:hl.Bytes, arg4:hl.Bytes, arg5:hl.Bytes):Void;
+	@:hlNative("flight", "flight_enable_easing_guards")
+	public static function enableEasingGuards(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes, arg3:hl.Bytes):Void;
+	@:hlNative("flight", "flight_enable_entity_runtime_guards_with")
+	public static function enableEntityRuntimeGuardsWith(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes):Void;
+	@:hlNative("flight", "flight_enable_flow_guards")
+	public static function enableFlowGuards(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes, arg3:hl.Bytes, arg4:hl.Bytes):Void;
+	@:hlNative("flight", "flight_enable_geometry_pool_guards")
+	public static function enableGeometryPoolGuards(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes, arg3:hl.Bytes):Void;
+	@:hlNative("flight", "flight_enable_gltf_scene3_ddocument_load_options_progress")
+	public static function enableGltfScene3DdocumentLoadOptionsProgress(arg0:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_enable_glyph_atlas_guards")
+	public static function enableGlyphAtlasGuards(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes, arg3:hl.Bytes, arg4:hl.Bytes):Void;
+	@:hlNative("flight", "flight_enable_instanced_mesh_signals")
+	public static function enableInstancedMeshSignals(arg0:flight._hl.FlightNode):hl.Bytes;
+	@:hlNative("flight", "flight_enable_layout_guards_with")
+	public static function enableLayoutGuardsWith(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes, arg3:hl.Bytes):Void;
+	@:hlNative("flight", "flight_enable_load_options_progress")
+	public static function enableLoadOptionsProgress(arg0:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_enable_load_scene2_daudio_resources_options_progress")
+	public static function enableLoadScene2DaudioResourcesOptionsProgress(arg0:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_enable_load_scene2_dimage_resources_options_progress")
+	public static function enableLoadScene2DimageResourcesOptionsProgress(arg0:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_enable_load_scene3_dresources_options_progress")
+	public static function enableLoadScene3DresourcesOptionsProgress(arg0:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_enable_log_signals")
+	public static function enableLogSignals(arg0:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_enable_material_conversion_guards")
+	public static function enableMaterialConversionGuards(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes, arg3:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_enable_mesh_signals")
+	public static function enableMeshSignals(arg0:flight._hl.FlightNode):hl.Bytes;
+	@:hlNative("flight", "flight_enable_movie_clip_guards")
+	public static function enableMovieClipGuards(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes, arg3:hl.Bytes, arg4:hl.Bytes):Void;
+	@:hlNative("flight", "flight_enable_net_guards")
+	public static function enableNetGuards(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes, arg3:hl.Bytes, arg4:hl.Bytes):Void;
+	@:hlNative("flight", "flight_enable_net_request_options_progress")
+	public static function enableNetRequestOptionsProgress(arg0:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_enable_node3d_signals")
+	public static function enableNode3dSignals(arg0:flight._hl.FlightNode):hl.Bytes;
+	@:hlNative("flight", "flight_enable_node_guards")
+	public static function enableNodeGuards(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes, arg3:hl.Bytes, arg4:hl.Bytes):Void;
+	@:hlNative("flight", "flight_enable_physics2d_guards")
+	public static function enablePhysics2dGuards(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes, arg3:hl.Bytes, arg4:hl.Bytes):Void;
+	@:hlNative("flight", "flight_enable_physics_3d_guards")
+	public static function enablePhysics3dGuards(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes, arg3:hl.Bytes, arg4:hl.Bytes):Void;
+	@:hlNative("flight", "flight_enable_resource_loader_item_signals")
+	public static function enableResourceLoaderItemSignals(arg0:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_enable_scene2_ddocument_load_options_progress")
+	public static function enableScene2DdocumentLoadOptionsProgress(arg0:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_enable_scene2d_resource_failure_guards")
+	public static function enableScene2dResourceFailureGuards(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes, arg3:hl.Bytes, arg4:hl.Bytes):Void;
+	@:hlNative("flight", "flight_enable_scene3_ddocument_load_options_progress")
+	public static function enableScene3DdocumentLoadOptionsProgress(arg0:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_enable_scene3d_guards")
+	public static function enableScene3dGuards(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes, arg3:hl.Bytes, arg4:hl.Bytes):Void;
+	@:hlNative("flight", "flight_enable_scene3d_resource_failure_guards")
+	public static function enableScene3dResourceFailureGuards(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes, arg3:hl.Bytes, arg4:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_enable_share_signals")
+	public static function enableShareSignals():hl.Bytes;
+	@:hlNative("flight", "flight_enable_skeleton_2d_guards")
+	public static function enableSkeleton2dGuards(arg0:hl.Bytes, arg1:hl.Bytes, arg2:Float):Void;
+	@:hlNative("flight", "flight_enable_skeleton3d_guards")
+	public static function enableSkeleton3dGuards(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes, arg3:hl.Bytes, arg4:hl.Bytes):Void;
+	@:hlNative("flight", "flight_enable_snapshot_guards")
+	public static function enableSnapshotGuards(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes, arg3:hl.Bytes, arg4:hl.Bytes):Void;
+	@:hlNative("flight", "flight_enable_socket_guards")
+	public static function enableSocketGuards(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes, arg3:hl.Bytes, arg4:hl.Bytes):Void;
+	@:hlNative("flight", "flight_enable_statechart_guards")
+	public static function enableStatechartGuards(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes, arg3:hl.Bytes, arg4:hl.Bytes, arg5:hl.Bytes):Void;
+	@:hlNative("flight", "flight_enable_swf_guards")
+	public static function enableSwfGuards(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes, arg3:hl.Bytes, arg4:hl.Bytes):Void;
+	@:hlNative("flight", "flight_enable_text_bidi_guards")
+	public static function enableTextBidiGuards(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes, arg3:hl.Bytes):Void;
+	@:hlNative("flight", "flight_enable_text_label_guards")
+	public static function enableTextLabelGuards(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes, arg3:hl.Bytes, arg4:hl.Bytes):Void;
+	@:hlNative("flight", "flight_enable_text_markup_guards")
+	public static function enableTextMarkupGuards(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes, arg3:hl.Bytes, arg4:hl.Bytes):Void;
+	@:hlNative("flight", "flight_enable_text_segment_guards")
+	public static function enableTextSegmentGuards(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes, arg3:hl.Bytes):Void;
+	@:hlNative("flight", "flight_enable_text_shaper_guards")
+	public static function enableTextShaperGuards(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes, arg3:hl.Bytes, arg4:hl.Bytes):Void;
+	@:hlNative("flight", "flight_enable_text_shaper_signals")
+	public static function enableTextShaperSignals(arg0:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_enable_texture_atlas_guards")
+	public static function enableTextureAtlasGuards(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes, arg3:hl.Bytes, arg4:hl.Bytes):Void;
+	@:hlNative("flight", "flight_enable_tilemap_formats_guards")
+	public static function enableTilemapFormatsGuards(arg0:hl.Bytes, arg1:hl.Bytes, arg2:Float):Void;
+	@:hlNative("flight", "flight_enable_tray_guards")
+	public static function enableTrayGuards(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes, arg3:hl.Bytes, arg4:hl.Bytes):Void;
+	@:hlNative("flight", "flight_enable_wgpu_blend_mode_support")
+	public static function enableWgpuBlendModeSupport(arg0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_enable_wgpu_color_adjustments")
+	public static function enableWgpuColorAdjustments(arg0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_enable_wgpu_device_signals")
+	public static function enableWgpuDeviceSignals(arg0:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_enable_wgpu_flight_diagnostics")
+	public static function enableWgpuFlightDiagnostics(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes):Void;
+	@:hlNative("flight", "flight_enable_wgpu_render_registries_guards")
+	public static function enableWgpuRenderRegistriesGuards(arg0:hl.Bytes, arg1:hl.Bytes):Void;
+	@:hlNative("flight", "flight_enable_wgpu_render_registry_signals")
+	public static function enableWgpuRenderRegistrySignals(arg0:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_enable_wgpu_scene_render_guards")
+	public static function enableWgpuSceneRenderGuards(arg0:hl.Bytes, arg1:hl.Bytes):Void;
+	@:hlNative("flight", "flight_enable_wgpu_screen_render_target_antialias")
+	public static function enableWgpuScreenRenderTargetAntialias(arg0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_enable_wgpu_screen_render_target_capture")
+	public static function enableWgpuScreenRenderTargetCapture(arg0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_enable_wgpu_texture_resolver_guards")
+	public static function enableWgpuTextureResolverGuards(arg0:hl.Bytes, arg1:hl.Bytes):Void;
+	@:hlNative("flight", "flight_encode_amf0_value")
+	public static function encodeAmf0Value(arg0:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_encode_amf0_value_result_free")
+	public static function encodeAmf0ValueResultFree(arg0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_encode_amf0_value_result_get")
+	public static function encodeAmf0ValueResultGet(arg0:hl.Bytes, arg1:Int):hl.Bytes;
+	@:hlNative("flight", "flight_encode_amf0_value_result_len")
+	public static function encodeAmf0ValueResultLen(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_encode_amf3_value")
+	public static function encodeAmf3Value(arg0:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_encode_amf3_value_result_free")
+	public static function encodeAmf3ValueResultFree(arg0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_encode_amf3_value_result_get")
+	public static function encodeAmf3ValueResultGet(arg0:hl.Bytes, arg1:Int):hl.Bytes;
+	@:hlNative("flight", "flight_encode_amf3_value_result_len")
+	public static function encodeAmf3ValueResultLen(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_encode_image")
+	public static function encodeImage(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes, arg3:hl.Bytes, arg4:hl.Bytes, arg5:hl.Bytes):Void;
+	@:hlNative("flight", "flight_encode_image_result_free")
+	public static function encodeImageResultFree(arg0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_encode_image_result_get")
+	public static function encodeImageResultGet(arg0:hl.Bytes, arg1:Int):hl.Bytes;
+	@:hlNative("flight", "flight_encode_image_result_len")
+	public static function encodeImageResultLen(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_encode_sfnt_composite_glyph")
+	public static function encodeSfntCompositeGlyph(arg0:hl.Bytes, arg1:Int, arg2:hl.Bytes, arg3:Int, arg4:hl.Bytes, arg5:Bool):hl.Bytes;
+	@:hlNative("flight", "flight_encode_sfnt_composite_glyph_result_free")
+	public static function encodeSfntCompositeGlyphResultFree(arg0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_encode_sfnt_composite_glyph_result_get")
+	public static function encodeSfntCompositeGlyphResultGet(arg0:hl.Bytes, arg1:Int):hl.Bytes;
+	@:hlNative("flight", "flight_encode_sfnt_composite_glyph_result_len")
+	public static function encodeSfntCompositeGlyphResultLen(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_encode_sfnt_loca")
+	public static function encodeSfntLoca(arg0:hl.Bytes, arg1:Int):hl.Bytes;
+	@:hlNative("flight", "flight_encode_sfnt_loca_result_free")
+	public static function encodeSfntLocaResultFree(arg0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_encode_sfnt_loca_result_get")
+	public static function encodeSfntLocaResultGet(arg0:hl.Bytes, arg1:Int):hl.Bytes;
+	@:hlNative("flight", "flight_encode_sfnt_loca_result_len")
+	public static function encodeSfntLocaResultLen(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_encode_sfnt_simple_glyph")
+	public static function encodeSfntSimpleGlyph(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes, arg3:hl.Bytes, arg4:Int, arg5:hl.Bytes, arg6:Int, arg7:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_encode_sfnt_simple_glyph_result_free")
+	public static function encodeSfntSimpleGlyphResultFree(arg0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_encode_sfnt_simple_glyph_result_get")
+	public static function encodeSfntSimpleGlyphResultGet(arg0:hl.Bytes, arg1:Int):hl.Bytes;
+	@:hlNative("flight", "flight_encode_sfnt_simple_glyph_result_len")
+	public static function encodeSfntSimpleGlyphResultLen(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_encode_synthetic_cff")
+	public static function encodeSyntheticCff(arg0:hl.Bytes, arg1:Int, arg2:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_encode_synthetic_cff_result_free")
+	public static function encodeSyntheticCffResultFree(arg0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_encode_synthetic_cff_result_get")
+	public static function encodeSyntheticCffResultGet(arg0:hl.Bytes, arg1:Int):hl.Bytes;
+	@:hlNative("flight", "flight_encode_synthetic_cff_result_len")
+	public static function encodeSyntheticCffResultLen(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_encode_synthetic_woff")
+	public static function encodeSyntheticWoff(arg0:hl.Bytes, arg1:Int, arg2:Int):hl.Bytes;
+	@:hlNative("flight", "flight_encode_synthetic_woff2")
+	public static function encodeSyntheticWoff2(arg0:hl.Bytes, arg1:Int, arg2:hl.Bytes, arg3:Int):hl.Bytes;
+	@:hlNative("flight", "flight_encode_synthetic_woff2_result_free")
+	public static function encodeSyntheticWoff2ResultFree(arg0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_encode_synthetic_woff2_result_get")
+	public static function encodeSyntheticWoff2ResultGet(arg0:hl.Bytes, arg1:Int):hl.Bytes;
+	@:hlNative("flight", "flight_encode_synthetic_woff2_result_len")
+	public static function encodeSyntheticWoff2ResultLen(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_encode_synthetic_woff_result_free")
+	public static function encodeSyntheticWoffResultFree(arg0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_encode_synthetic_woff_result_get")
+	public static function encodeSyntheticWoffResultGet(arg0:hl.Bytes, arg1:Int):hl.Bytes;
+	@:hlNative("flight", "flight_encode_synthetic_woff_result_len")
+	public static function encodeSyntheticWoffResultLen(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_end_log_group")
+	public static function endLogGroup(arg0:hl.Bytes, arg1:Float, arg2:hl.Bytes):Void;
+	@:hlNative("flight", "flight_end_log_timer")
+	public static function endLogTimer(arg0:hl.Bytes, arg1:Float, arg2:hl.Bytes):Float;
+	@:hlNative("flight", "flight_end_wgpu_effect_pass")
+	public static function endWgpuEffectPass(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes, arg3:hl.Bytes, arg4:Int):Bool;
+	@:hlNative("flight", "flight_end_wgpu_render_pass")
+	public static function endWgpuRenderPass(arg0:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_end_wgpu_screen_render_target_frame")
+	public static function endWgpuScreenRenderTargetFrame(arg0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_enqueue_gui_dialog")
+	public static function enqueueGuiDialog(arg0:hl.Bytes, arg1:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_ensure_node_local_matrix")
+	public static function ensureNodeLocalMatrix(arg0:flight._hl.FlightNode):Void;
+	@:hlNative("flight", "flight_ensure_node_local_matrix4")
+	public static function ensureNodeLocalMatrix4(arg0:flight._hl.FlightNode):Void;
+	@:hlNative("flight", "flight_ensure_node_world_matrix")
+	public static function ensureNodeWorldMatrix(arg0:flight._hl.FlightNode):Void;
+	@:hlNative("flight", "flight_ensure_node_world_matrix4")
+	public static function ensureNodeWorldMatrix4(arg0:flight._hl.FlightNode):Void;
+	@:hlNative("flight", "flight_enter_log_span")
+	public static function enterLogSpan(arg0:hl.Bytes, arg1:hl.Bytes):Void;
+	@:hlNative("flight", "flight_env_reflect_wgpu_modifier_snippet")
+	public static function envReflectWgpuModifierSnippet():hl.Bytes;
+	@:hlNative("flight", "flight_equals_attachment_2d_ref")
+	public static function equalsAttachment2dRef(arg0:hl.Bytes, arg1:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_equals_skeleton3d")
+	public static function equalsSkeleton3d(arg0:hl.Bytes, arg1:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_equals_texture__texture__texture")
+	public static function equalsTexture_texture_texture(arg0:hl.Bytes, arg1:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_evaluate_easing_function")
+	public static function evaluateEasingFunction(arg0:hl.Bytes, arg1:Single):Single;
+	@:hlNative("flight", "flight_evaluate_physics_3d_joint_breakage")
+	public static function evaluatePhysics3dJointBreakage(arg0:hl.Bytes, arg1:Float):Void;
+	@:hlNative("flight", "flight_exit_app_input_pointer_lock")
+	public static function exitAppInputPointerLock(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes, arg3:hl.Bytes):Void;
+	@:hlNative("flight", "flight_exit_app_window_fullscreen")
+	public static function exitAppWindowFullscreen(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes):Void;
+	@:hlNative("flight", "flight_exit_log_span")
+	public static function exitLogSpan(arg0:hl.Bytes, arg1:hl.Bytes):Void;
+	@:hlNative("flight", "flight_expand_mesh_geometry_indices")
+	public static function expandMeshGeometryIndices(arg0:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_explain_amf0_value_encode")
+	public static function explainAmf0ValueEncode(arg0:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_explain_amf3_value_encode")
+	public static function explainAmf3ValueEncode(arg0:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_explain_bidi_class_kernel")
+	public static function explainBidiClassKernel(arg0:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_explain_bitmap_readback")
+	public static function explainBitmapReadback(arg0:hl.Bytes, arg1:hl.Bytes, arg2:Int, arg3:Int):hl.Bytes;
+	@:hlNative("flight", "flight_explain_clip_region_contours")
+	public static function explainClipRegionContours(arg0:hl.Bytes, arg1:hl.Bytes, arg2:Int):hl.Bytes;
+	@:hlNative("flight", "flight_explain_collision_test2d")
+	public static function explainCollisionTest2d(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_explain_collision_test3d")
+	public static function explainCollisionTest3d(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_explain_flight_document_refusal")
+	public static function explainFlightDocumentRefusal(arg0:hl.Bytes, arg1:Int, arg2:hl.Bytes, arg3:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_explain_flight_document_refusal_from_text")
+	public static function explainFlightDocumentRefusalFromText(arg0:hl.Bytes, arg1:Int, arg2:hl.Bytes, arg3:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_explain_flight_document_scene3d_refusal")
+	public static function explainFlightDocumentScene3dRefusal(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_explain_flight_document_scene3d_refusal_from_text")
+	public static function explainFlightDocumentScene3dRefusalFromText(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_explain_flight_document_text")
+	public static function explainFlightDocumentText(arg0:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_explain_host_print_capability")
+	public static function explainHostPrintCapability(arg0:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_explain_net_response")
+	public static function explainNetResponse(arg0:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_explain_open_type_font")
+	public static function explainOpenTypeFont(arg0:hl.Bytes, arg1:Int, arg2:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_explain_physics_3d_collision")
+	public static function explainPhysics3dCollision(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes):Void;
+	@:hlNative("flight", "flight_explain_physics_3d_joints")
+	public static function explainPhysics3dJoints(arg0:hl.Bytes, arg1:hl.Bytes):Void;
+	@:hlNative("flight", "flight_explain_physics_3d_step")
+	public static function explainPhysics3dStep(arg0:hl.Bytes, arg1:hl.Bytes, arg2:Float):Void;
+	@:hlNative("flight", "flight_explain_shape_tessellation")
+	public static function explainShapeTessellation(arg0:hl.Bytes, arg1:Int):hl.Bytes;
+	@:hlNative("flight", "flight_explain_spine_binary_version_failure")
+	public static function explainSpineBinaryVersionFailure(arg0:hl.Bytes, arg1:Int):hl.Bytes;
+	@:hlNative("flight", "flight_explain_text_markup")
+	public static function explainTextMarkup(arg0:hl.Bytes, arg1:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_explain_tiled_layer_data")
+	public static function explainTiledLayerData(arg0:hl.Bytes, arg1:Int, arg2:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_explain_unpacked_rectangles")
+	public static function explainUnpackedRectangles(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes):Void;
+	@:hlNative("flight", "flight_explain_wgpu_effect_padding")
+	public static function explainWgpuEffectPadding(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes, arg3:Int):Void;
+	@:hlNative("flight", "flight_explain_wgpu_render_registries_misses")
+	public static function explainWgpuRenderRegistriesMisses(arg0:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_explain_wgpu_render_texture")
+	public static function explainWgpuRenderTexture(arg0:hl.Bytes, arg1:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_explain_wgpu_scene_2d_pipeline_coverage")
+	public static function explainWgpuScene2dPipelineCoverage(arg0:hl.Bytes, arg1:flight._hl.FlightNode):hl.Bytes;
+	@:hlNative("flight", "flight_explain_wgpu_scene_3d_pipeline_coverage")
+	public static function explainWgpuScene3dPipelineCoverage(arg0:hl.Bytes, arg1:flight._hl.FlightNode, arg2:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_explain_wgpu_texture_resolution__texture")
+	public static function explainWgpuTextureResolution_texture(arg0:hl.Bytes, arg1:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_explain_wgpu_uniform_endianness")
+	public static function explainWgpuUniformEndianness():hl.Bytes;
+	@:hlNative("flight", "flight_external_obj_texture")
+	public static function externalObjTexture(arg0:hl.Bytes, arg1:hl.Bytes, arg2:Int):hl.Bytes;
+	@:hlNative("flight", "flight_extract_glb_json_chunk")
+	public static function extractGlbJsonChunk(arg0:hl.Bytes, arg1:Int):hl.Bytes;
+}

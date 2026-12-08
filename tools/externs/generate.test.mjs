@@ -148,7 +148,8 @@ test('isolates desktop profile output and rejects an incomplete host header', (t
   const guardSections = host.defines.map((guard) => '#ifdef ' + guard + '\n#endif\n').join('');
   writeFileSync(header, stockHeader + guardSections);
   generate(desktop);
-  assert.ok(state.calls.some(({ args }) => args.includes('native,host-winit')));
+  const features = 'host-audio-codecs,host-image-codecs,host-net,host-sdl,host-sdl-services,host-text,host-winit';
+  assert.ok(state.calls.some(({ args }) => args.includes(features)));
   assert.equal(readFileSync(path.join(state.output, 'provenance.json'), 'utf8'), stockProvenance);
   const provenance = JSON.parse(readFileSync(path.join(host.artifactRoot, 'generated/externs/provenance.json'), 'utf8'));
   assert.deepEqual(provenance.nativeHost, { name: 'desktop', defines: host.defines });

@@ -855,6 +855,17 @@ extern inline function unregisterAppLoopWindow(app:Dynamic, win:Dynamic):Void {
 #end
 }
 #end
+#if (hl || cpp)
+extern inline function createAppPointerLockState():Dynamic {
+#if hl
+	return flight._hl._fn.App.createAppPointerLockState();
+#elseif cpp
+	return flight._cpp._fn.App.createAppPointerLockState();
+#else
+	#error "flight.App: no backend for this target."
+#end
+}
+#end
 #if (js && flight_esm)
 extern inline function createAppWindow():Dynamic {
 	return flight._js._fn.App.createAppWindow();
@@ -1189,16 +1200,6 @@ extern inline function disposeAppWindow(win:Dynamic):Void {
 extern inline function exitAppInputPointerLock(state:Dynamic, hostInputPointerLock:HostInputPointerLockCapability):InputPointerLockExitFuture {
 	return flight._js._fn.App.exitAppInputPointerLock(state, hostInputPointerLock);
 }
-#else
-extern inline function exitAppInputPointerLock(state:Dynamic, hostInputPointerLock:HostInputPointerLockCapability):InputPointerLockExitFuture {
-#if hl
-	return flight._hl._fn.App.exitAppInputPointerLock(state, hostInputPointerLock);
-#elseif cpp
-	return flight._cpp._fn.App.exitAppInputPointerLock(state, hostInputPointerLock);
-#else
-	#error "flight.App: no backend for this target."
-#end
-}
 #end
 #if (js && flight_esm)
 extern inline function flashWindowFrame(hostWindowAttention:HostWindowAttentionCapability, win:Dynamic):Void {
@@ -1263,16 +1264,6 @@ extern inline function hideWindow(hostWindowVisibility:HostWindowVisibilityCapab
 #if (js && flight_esm)
 extern inline function lockAppInputPointer(state:Dynamic, hostInputPointerLock:HostInputPointerLockCapability, target:InputTargetHandle):InputPointerLockRequestFuture {
 	return flight._js._fn.App.lockAppInputPointer(state, hostInputPointerLock, target);
-}
-#else
-extern inline function lockAppInputPointer(state:Dynamic, hostInputPointerLock:HostInputPointerLockCapability, target:InputTargetHandle):InputPointerLockRequestFuture {
-#if hl
-	return flight._hl._fn.App.lockAppInputPointer(state, hostInputPointerLock, target);
-#elseif cpp
-	return flight._cpp._fn.App.lockAppInputPointer(state, hostInputPointerLock, target);
-#else
-	#error "flight.App: no backend for this target."
-#end
 }
 #end
 #if (js && flight_esm)
@@ -1696,30 +1687,15 @@ extern inline function freeAppWindowRef(ptr:AppWindow):Void {
 }
 #end
 #if (js && flight_esm)
-extern inline function freeInputPointerLockExitFuture(ptr:InputPointerLockExitFuture):Void {
-	flight._js._fn.App.freeInputPointerLockExitFuture(ptr);
+extern inline function freeAppPointerLockStateRef(ptr:AppPointerLockState):Void {
+	flight._js._fn.App.freeAppPointerLockStateRef(ptr);
 }
 #else
-extern inline function freeInputPointerLockExitFuture(ptr:InputPointerLockExitFuture):Void {
+extern inline function freeAppPointerLockStateRef(ptr:AppPointerLockState):Void {
 #if hl
-	flight._hl._fn.App.freeInputPointerLockExitFuture(ptr);
+	flight._hl._fn.App.freeAppPointerLockStateRef(ptr);
 #elseif cpp
-	flight._cpp._fn.App.freeInputPointerLockExitFuture(ptr);
-#else
-	#error "flight.App: no backend for this target."
-#end
-}
-#end
-#if (js && flight_esm)
-extern inline function freeInputPointerLockRequestFuture(ptr:InputPointerLockRequestFuture):Void {
-	flight._js._fn.App.freeInputPointerLockRequestFuture(ptr);
-}
-#else
-extern inline function freeInputPointerLockRequestFuture(ptr:InputPointerLockRequestFuture):Void {
-#if hl
-	flight._hl._fn.App.freeInputPointerLockRequestFuture(ptr);
-#elseif cpp
-	flight._cpp._fn.App.freeInputPointerLockRequestFuture(ptr);
+	flight._cpp._fn.App.freeAppPointerLockStateRef(ptr);
 #else
 	#error "flight.App: no backend for this target."
 #end

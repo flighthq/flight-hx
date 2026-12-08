@@ -262,6 +262,17 @@ extern inline function createSpritesheetPlayer():Dynamic {
 #end
 }
 #end
+#if (hl || cpp)
+extern inline function createSpritesheetPlayerPool():SpritesheetPlayerPool {
+#if hl
+	return flight._hl._fn.Spritesheet.createSpritesheetPlayerPool();
+#elseif cpp
+	return flight._cpp._fn.Spritesheet.createSpritesheetPlayerPool();
+#else
+	#error "flight.Spritesheet: no backend for this target."
+#end
+}
+#end
 #if (js && flight_esm)
 extern inline function acquireSpritesheetPlayer(pool:SpritesheetPlayerPool):Dynamic {
 	return flight._js._fn.Spritesheet.acquireSpritesheetPlayer(pool);
@@ -602,6 +613,21 @@ extern inline function freeSpritesheetPlayerRef(ptr:SpritesheetPlayer):Void {
 	flight._hl._fn.Spritesheet.freeSpritesheetPlayerRef(ptr);
 #elseif cpp
 	flight._cpp._fn.Spritesheet.freeSpritesheetPlayerRef(ptr);
+#else
+	#error "flight.Spritesheet: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
+extern inline function freeSpritesheetPlayerPool(ptr:SpritesheetPlayerPool):Void {
+	flight._js._fn.Spritesheet.freeSpritesheetPlayerPool(ptr);
+}
+#else
+extern inline function freeSpritesheetPlayerPool(ptr:SpritesheetPlayerPool):Void {
+#if hl
+	flight._hl._fn.Spritesheet.freeSpritesheetPlayerPool(ptr);
+#elseif cpp
+	flight._cpp._fn.Spritesheet.freeSpritesheetPlayerPool(ptr);
 #else
 	#error "flight.Spritesheet: no backend for this target."
 #end

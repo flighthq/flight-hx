@@ -17,7 +17,24 @@ private extern class Physics2DJointResolution_Ffi {
 	@:native("flight_set_physics2_djoint_resolution_solver_registered") static function set_solverRegistered(ptr:cpp.Star<cpp.Void>, value:Bool):Bool;
 }
 
+private extern class Physics2DJointResolution_DirectEnumFieldFfi {
+	@:native("flight_get_physics2_djoint_resolution_status")
+	static function get_status(ptr:cpp.Star<cpp.Void>):Int;
+	@:native("flight_set_physics2_djoint_resolution_status")
+	static function set_status(ptr:cpp.Star<cpp.Void>, value:Int):Bool;
+}
+
 abstract Physics2DJointResolution(cpp.Star<cpp.Void>) {
+	public var status(get, set):flight.Physics2DJointResolutionStatus;
+
+	inline function get_status():flight.Physics2DJointResolutionStatus return cast Physics2DJointResolution_DirectEnumFieldFfi.get_status(this);
+
+	inline function set_status(value:flight.Physics2DJointResolutionStatus):flight.Physics2DJointResolutionStatus {
+		Physics2DJointResolution_DirectEnumFieldFfi.set_status(this, cast value);
+		return value;
+	}
+
+
 	public var bodyA(get, set):Int;
 
 	inline function get_bodyA():Int return Physics2DJointResolution_Ffi.get_bodyA(this);

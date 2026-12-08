@@ -97,7 +97,4 @@ abstract StarlingPexDocument(Dynamic) {
 	public var tangentialAcceleration(get, set):Float;
 	inline function get_tangentialAcceleration():Float return untyped this.tangentialAcceleration;
 	inline function set_tangentialAcceleration(value:Float):Float return untyped this.tangentialAcceleration = value;
-	public var textureFileName(get, set):String;
-	inline function get_textureFileName():String return untyped this.textureFileName;
-	inline function set_textureFileName(value:String):String return untyped this.textureFileName = value;
 }

@@ -27,6 +27,8 @@ extern class Scene2DResources {
 	@:native("setScene2DSlotReferenceContent")
 	public static function setScene2dSlotReferenceContent(reference:flight._js.Scene2DSlotReference, content:Null<Dynamic>):Void;
 	/** Native allocation release is unnecessary on JavaScript. */
+	public static inline function freeScene2DresourceFailureGuardStateRef(ptr:flight._js.Scene2DResourceFailureGuardState):Void {}
+	/** Native allocation release is unnecessary on JavaScript. */
 	public static inline function freeScene2DdocumentRef(ptr:flight._js.Scene2DDocument):Void {}
 	/** Native allocation release is unnecessary on JavaScript. */
 	public static inline function freeScene2DdocumentImporterRegistry(ptr:flight._js.Scene2DDocumentImporterRegistry):Void {}

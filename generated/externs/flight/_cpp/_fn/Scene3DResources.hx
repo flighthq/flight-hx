@@ -21,6 +21,10 @@ extern class Scene3DResources {
 	public static function setScene3dDocumentResourceBasePathFromUrl(document:flight._cpp.Scene3DDocument, url:cpp.ConstCharStar):Void;
 	@:native("flight_retry_failed_scene3d_resources")
 	public static function retryFailedScene3dResources(scene:cpp.Star<cpp.Void>, resolver:cpp.Star<cpp.Void>, options:flight._cpp.UpdateScene3DResourceStreamingOptions):Int;
+	@:native("flight_create_scene3d_resource_streaming_scene")
+	public static function createScene3dResourceStreamingScene(document:cpp.Star<cpp.Void>, sceneIndex:Int):cpp.Star<cpp.Void>;
+	@:native("flight_create_scene3d_resource_resolver_context")
+	public static function createScene3dResourceResolverContext(imageResolver:flight._cpp.ImageResolverState, loader:flight._cpp.ResourceLoaderContext):flight._cpp.Scene3DResourceResolverContext;
 	@:native("flight_create_built_in_scene3d_resource_resolver")
 	public static function createBuiltInScene3dResourceResolver(hostImage:flight._cpp.HostImageCapability, options:flight._cpp.Scene3DResourceResolverOptions, context:flight._cpp.Scene3DResourceResolverContext):cpp.Star<cpp.Void>;
 	@:native("flight_create_scene3d_resource_resolver")
@@ -35,6 +39,8 @@ extern class Scene3DResources {
 	public static function freeImageResourceFetch(ptr:flight._cpp.ImageResourceFetch):Void;
 	@:native("flight_free_scene3_dresources")
 	public static function freeScene3Dresources(ptr:flight._cpp.Scene3DResources):Void;
+	@:native("flight_free_scene3_dresource_resolver_context")
+	public static function freeScene3DresourceResolverContext(ptr:flight._cpp.Scene3DResourceResolverContext):Void;
 	@:native("flight_free_scene3_dresource_resolver_ref")
 	public static function freeScene3DresourceResolverRef(ptr:flight._cpp.Scene3DResourceResolver):Void;
 	@:native("flight_free_scene3_dresource_signals_ref")

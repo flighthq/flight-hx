@@ -43,5 +43,7 @@ extern class BitmapText {
 	@:native("updateBitmapText")
 	public static function updateBitmapText(bitmapText:flight._js.BitmapText, guardState:flight._js.BitmapTextGuardState):Void;
 	/** Native allocation release is unnecessary on JavaScript. */
+	public static inline function freeBitmapTextGuardState(ptr:flight._js.BitmapTextGuardState):Void {}
+	/** Native allocation release is unnecessary on JavaScript. */
 	public static inline function freeBitmapTextMissingGlyphs(ptr:flight._js.BitmapTextMissingGlyphs):Void {}
 }

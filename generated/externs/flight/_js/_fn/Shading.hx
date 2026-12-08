@@ -12,8 +12,14 @@ extern class Shading {
 	public static function createEnvReflectModifier():flight._js.EnvReflectModifier;
 	@:native("createFogModifier")
 	public static function createFogModifier():flight._js.FogModifier;
+	@:native("getModifierDefineKey")
+	public static function getModifierDefineKey(stack:Dynamic, registry:Null<flight._js.ModifierRegistry>):String;
+	@:native("getUnregisteredModifierKinds")
+	public static function getUnregisteredModifierKinds(out:Dynamic, registry:flight._js.ModifierRegistry, stack:Dynamic):Void;
 	@:native("isBuiltInModifierSlot")
 	public static function isBuiltInModifierSlot(value:String):Bool;
+	@:native("isModifierStackValid")
+	public static function isModifierStackValid(registry:flight._js.ModifierRegistry, stack:Dynamic):Bool;
 	@:native("registerModifier")
 	public static function registerModifier(registry:flight._js.ModifierRegistry, definition:Dynamic):Void;
 	@:native("resolveModifier")

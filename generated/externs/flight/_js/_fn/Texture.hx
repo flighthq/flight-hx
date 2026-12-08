@@ -45,7 +45,7 @@ extern class Texture {
 	@:native("getTextureSource")
 	public static function getTextureSourceTexture(texture:flight._js.Texture):Null<flight._js.TextureSourceRef>;
 	@:native("getTextureSourceKind")
-	public static function getTextureSourceKindTexture(texture:flight._js.Texture):Null<flight._js.TextureSourceKind>;
+	public static function getTextureSourceKindTexture(texture:flight._js.Texture):Null<String>;
 	@:native("getTextureUvMatrix")
 	public static function getTextureUvMatrixTexture(out:flight._js.Matrix3, texture:flight._js.Texture):Void;
 	@:native("getTextureViewSize")
@@ -86,6 +86,4 @@ extern class Texture {
 	public static inline function freeSampler(ptr:flight._js.Sampler):Void {}
 	/** Native allocation release is unnecessary on JavaScript. */
 	public static inline function freeTextureSourceRef(ptr:flight._js.TextureSource):Void {}
-	/** Native allocation release is unnecessary on JavaScript. */
-	public static inline function freeTextureSourceKind(ptr:flight._js.TextureSourceKind):Void {}
 }

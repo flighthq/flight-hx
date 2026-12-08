@@ -120,6 +120,17 @@ extern inline function updateFlowStack(stack:Dynamic, deltaTime:Float):Void {
 #end
 }
 #end
+#if (hl || cpp)
+extern inline function createFlowGuardState():Dynamic {
+#if hl
+	return flight._hl._fn.Flow.createFlowGuardState();
+#elseif cpp
+	return flight._cpp._fn.Flow.createFlowGuardState();
+#else
+	#error "flight.Flow: no backend for this target."
+#end
+}
+#end
 #if (js && flight_esm)
 extern inline function disableFlowGuards(state:Dynamic):Void {
 	flight._js._fn.Flow.disableFlowGuards(state);
@@ -195,6 +206,21 @@ extern inline function freeFlowStateRef(ptr:FlowState):Void {
 	flight._hl._fn.Flow.freeFlowStateRef(ptr);
 #elseif cpp
 	flight._cpp._fn.Flow.freeFlowStateRef(ptr);
+#else
+	#error "flight.Flow: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
+extern inline function freeFlowGuardStateRef(ptr:FlowGuardState):Void {
+	flight._js._fn.Flow.freeFlowGuardStateRef(ptr);
+}
+#else
+extern inline function freeFlowGuardStateRef(ptr:FlowGuardState):Void {
+#if hl
+	flight._hl._fn.Flow.freeFlowGuardStateRef(ptr);
+#elseif cpp
+	flight._cpp._fn.Flow.freeFlowGuardStateRef(ptr);
 #else
 	#error "flight.Flow: no backend for this target."
 #end

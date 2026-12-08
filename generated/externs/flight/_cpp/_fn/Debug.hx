@@ -2,7 +2,7 @@ package flight._cpp._fn;
 
 extern class Debug {
 	@:native("flight_create_debug_state")
-	public static function createDebugState():flight._cpp.DebugState;
+	public static function createDebugState():cpp.Star<cpp.Void>;
 	@:native("flight_disable_debug")
 	public static function disableDebug(state:cpp.Star<cpp.Void>, logState:cpp.Star<cpp.Void>):Void;
 	@:native("flight_enable_debug")
@@ -19,6 +19,6 @@ extern class Debug {
 	public static function endDebugSpan(logState:cpp.Star<cpp.Void>, nowMs:Float, timer:flight._cpp.LogTimer):Float;
 	@:native("flight_mark_debug_frame")
 	public static function markDebugFrame(state:cpp.Star<cpp.Void>, logState:cpp.Star<cpp.Void>, nowMs:Float, label:cpp.ConstCharStar, channel:cpp.ConstCharStar):Void;
-	@:native("flight_free_debug_state")
-	public static function freeDebugState(ptr:flight._cpp.DebugState):Void;
+	@:native("flight_free_debug_state_ref")
+	public static function freeDebugStateRef(ptr:flight._cpp.DebugState):Void;
 }

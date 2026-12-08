@@ -76,7 +76,7 @@ extern class Interaction {
 	@:hlNative("flight", "flight_get_node_cursor")
 	public static function getNodeCursor(source:flight._hl.FlightNode):flight._hl.Cursor;
 	@:hlNative("flight", "flight_get_node_hit_area")
-	public static function getNodeHitArea(source:flight._hl.FlightNode):flight._hl.NodeInteractionStateRef;
+	public static function getNodeHitArea(source:flight._hl.FlightNode):flight._hl.HitArea;
 	@:hlNative("flight", "flight_get_node_interaction_state")
 	public static function getNodeInteractionState(source:flight._hl.FlightNode):flight._hl.NodeInteractionStateRef;
 	@:hlNative("flight", "flight_get_node_tab_index")
@@ -119,10 +119,10 @@ extern class Interaction {
 	public static function freeInteractionSignalsRef(ptr:flight._hl.InteractionSignals):Void;
 	@:hlNative("flight", "flight_free_node_interaction_state")
 	public static function freeNodeInteractionState(ptr:flight._hl.NodeInteractionState):Void;
-	@:hlNative("flight", "flight_free_node_interaction_state_ref")
-	public static function freeNodeInteractionStateRef(ptr:flight._hl.NodeInteractionState):Void;
 	@:hlNative("flight", "flight_free_cursor")
 	public static function freeCursor(ptr:flight._hl.Cursor):Void;
+	@:hlNative("flight", "flight_free_hit_area")
+	public static function freeHitArea(ptr:flight._hl.HitArea):Void;
 	@:hlNative("flight", "flight_free_node_interactive_state_binding")
 	public static function freeNodeInteractiveStateBinding(ptr:flight._hl.NodeInteractiveStateBinding):Void;
 	@:hlNative("flight", "flight_free_node_interactive_state_explanation")

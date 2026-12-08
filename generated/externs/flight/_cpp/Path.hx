@@ -1,6 +1,23 @@
 package flight._cpp;
 
+private extern class Path_DirectEnumFieldFfi {
+	@:native("flight_get_path_winding")
+	static function get_winding(ptr:cpp.Star<cpp.Void>):Int;
+	@:native("flight_set_path_winding")
+	static function set_winding(ptr:cpp.Star<cpp.Void>, value:Int):Bool;
+}
+
 abstract Path(cpp.Star<cpp.Void>) {
+	public var winding(get, set):flight.PathWinding;
+
+	inline function get_winding():flight.PathWinding return cast Path_DirectEnumFieldFfi.get_winding(this);
+
+	inline function set_winding(value:flight.PathWinding):flight.PathWinding {
+		Path_DirectEnumFieldFfi.set_winding(this, cast value);
+		return value;
+	}
+
+
 	extern inline public function createClipRegionFrom(tolerance:Float):cpp.Star<cpp.Void> {
 		return flight._cpp._fn.Clip.createClipRegionFromPath(cast this, tolerance);
 	}

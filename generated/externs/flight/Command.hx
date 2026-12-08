@@ -330,6 +330,17 @@ extern inline function getCommandHistorySignals(history:Dynamic):UnitSignal {
 #end
 }
 #end
+#if (hl || cpp)
+extern inline function createCommandPropertyAccess():CommandPropertyAccessRef {
+#if hl
+	return flight._hl._fn.Command.createCommandPropertyAccess();
+#elseif cpp
+	return flight._cpp._fn.Command.createCommandPropertyAccess();
+#else
+	#error "flight.Command: no backend for this target."
+#end
+}
+#end
 #if (js && flight_esm)
 extern inline function abortCommandTransaction(history:Dynamic):Bool {
 	return flight._js._fn.Command.abortCommandTransaction(history);
@@ -520,6 +531,36 @@ extern inline function freeUnitSignal(ptr:UnitSignal):Void {
 	flight._hl._fn.Command.freeUnitSignal(ptr);
 #elseif cpp
 	flight._cpp._fn.Command.freeUnitSignal(ptr);
+#else
+	#error "flight.Command: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
+extern inline function freeCommandPropertyAccessRef(ptr:CommandPropertyAccess):Void {
+	flight._js._fn.Command.freeCommandPropertyAccessRef(ptr);
+}
+#else
+extern inline function freeCommandPropertyAccessRef(ptr:CommandPropertyAccess):Void {
+#if hl
+	flight._hl._fn.Command.freeCommandPropertyAccessRef(ptr);
+#elseif cpp
+	flight._cpp._fn.Command.freeCommandPropertyAccessRef(ptr);
+#else
+	#error "flight.Command: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
+extern inline function freeUnknown(ptr:Unknown):Void {
+	flight._js._fn.Command.freeUnknown(ptr);
+}
+#else
+extern inline function freeUnknown(ptr:Unknown):Void {
+#if hl
+	flight._hl._fn.Command.freeUnknown(ptr);
+#elseif cpp
+	flight._cpp._fn.Command.freeUnknown(ptr);
 #else
 	#error "flight.Command: no backend for this target."
 #end

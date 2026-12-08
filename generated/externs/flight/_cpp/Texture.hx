@@ -22,7 +22,7 @@ abstract Texture(cpp.Star<cpp.Void>) {
 	extern inline public function getTextureSource():flight._cpp.TextureSourceRef {
 		return flight._cpp._fn.Texture.getTextureSourceTexture(cast this);
 	}
-	extern inline public function getTextureSourceKind():flight._cpp.TextureSourceKind {
+	extern inline public function getTextureSourceKind():cpp.ConstCharStar {
 		return flight._cpp._fn.Texture.getTextureSourceKindTexture(cast this);
 	}
 	extern inline public function getTextureUvMatrix(out:flight._cpp.Matrix3):Void {
@@ -63,5 +63,32 @@ abstract Texture(cpp.Star<cpp.Void>) {
 	}
 	extern inline public function transformTextureUv(out:flight._cpp.Vector2, u:Single, v:Single):Void {
 		flight._cpp._fn.Texture.transformTextureUvTexture(out, cast this, u, v);
+	}
+	extern inline public function advanceVideoTexture(hostVideo:flight._cpp.HostVideoCapability):Int {
+		return flight._cpp._fn.Video.advanceVideoTextureTexture(hostVideo, cast this);
+	}
+	extern inline public function cloneVideoTexture():flight._cpp.Texture {
+		return flight._cpp._fn.Video.cloneVideoTextureTexture(cast this);
+	}
+	extern inline public function copyVideoTextureTexture(source:flight._cpp.Texture):Void {
+		flight._cpp._fn.Video.copyVideoTextureTextureTexture(cast this, source);
+	}
+	extern inline public function getVideoTextureHeight(hostVideo:flight._cpp.HostVideoCapability):Single {
+		return flight._cpp._fn.Video.getVideoTextureHeightTexture(hostVideo, cast this);
+	}
+	extern inline public function getVideoTextureInverseUvMatrix(out:flight._cpp.Matrix3):Void {
+		flight._cpp._fn.Video.getVideoTextureInverseUvMatrixTexture(out, cast this);
+	}
+	extern inline public function getVideoTextureUvMatrix(out:flight._cpp.Matrix3):Void {
+		flight._cpp._fn.Video.getVideoTextureUvMatrixTexture(out, cast this);
+	}
+	extern inline public function getVideoTextureWidth(hostVideo:flight._cpp.HostVideoCapability):Single {
+		return flight._cpp._fn.Video.getVideoTextureWidthTexture(hostVideo, cast this);
+	}
+	extern inline public function isVideoTextureFrameReady(hostVideo:flight._cpp.HostVideoCapability):Bool {
+		return flight._cpp._fn.Video.isVideoTextureFrameReadyTexture(hostVideo, cast this);
+	}
+	extern inline public function resetVideoTextureFrame():Void {
+		flight._cpp._fn.Video.resetVideoTextureFrameTexture(cast this);
 	}
 }

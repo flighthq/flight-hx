@@ -1,8 +1,6 @@
 package flight._hl;
 
-private extern class InputTextData_Ffi {
-	@:hlNative("flight", "flight_free_string")
-	static function freeString(value:hl.Bytes):Void;
+private extern class InputTextData_DirectStringFieldFfi {
 	@:hlNative("flight", "flight_get_input_text_data_text")
 	static function get_text(ptr:hl.Bytes):hl.Bytes;
 	@:hlNative("flight", "flight_set_input_text_data_text")
@@ -10,12 +8,29 @@ private extern class InputTextData_Ffi {
 }
 
 abstract InputTextData(hl.Bytes) {
+	public var text(get, set):String;
+
+	inline function get_text():String {
+		var raw = InputTextData_DirectStringFieldFfi.get_text(this);
+		if (raw == null) return null;
+		var value = @:privateAccess String.fromUTF8(raw);
+		flight._hl.NativeStringFfi.freeString(raw);
+		return value;
+	}
+
+	inline function set_text(value:String):String {
+		var encoded = haxe.io.Bytes.ofString(value);
+		var raw = new hl.Bytes(encoded.length + 1);
+		raw.blit(0, encoded.getData(), 0, encoded.length);
+		raw.setUI8(encoded.length, 0);
+		InputTextData_DirectStringFieldFfi.set_text(this, raw);
+		return value;
+	}
+
+
 	public var isComposing(get, set):Bool;
 
 	inline function get_isComposing():Bool return this.getUI8(0) != 0;
 
 	inline function set_isComposing(value:Bool):Bool { this.setUI8(0, value ? 1 : 0); return value; }
-	public var text(get, set):String;
-	inline function get_text():String { var raw = InputTextData_Ffi.get_text(this); if (raw == null) return null; var value:String = @:privateAccess String.fromUTF8(raw); InputTextData_Ffi.freeString(raw); return value; }
-	inline function set_text(value:String):String { var bytes = haxe.io.Bytes.ofString(value == null ? "" : value); var raw = new hl.Bytes(bytes.length + 1); raw.blit(0, bytes.getData(), 0, bytes.length); raw.setUI8(bytes.length, 0); InputTextData_Ffi.set_text(this, raw); return value; }
 }

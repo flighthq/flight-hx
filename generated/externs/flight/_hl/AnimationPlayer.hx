@@ -1,6 +1,23 @@
 package flight._hl;
 
+private extern class AnimationPlayer_DirectEnumFieldFfi {
+	@:hlNative("flight", "flight_get_animation_player_loop_mode")
+	static function get_loopMode(ptr:hl.Bytes):Int;
+	@:hlNative("flight", "flight_set_animation_player_loop_mode")
+	static function set_loopMode(ptr:hl.Bytes, value:Int):Bool;
+}
+
 abstract AnimationPlayer(hl.Bytes) {
+	public var loopMode(get, set):flight.AnimationLoopMode;
+
+	inline function get_loopMode():flight.AnimationLoopMode return cast AnimationPlayer_DirectEnumFieldFfi.get_loopMode(this);
+
+	inline function set_loopMode(value:flight.AnimationLoopMode):flight.AnimationLoopMode {
+		AnimationPlayer_DirectEnumFieldFfi.set_loopMode(this, cast value);
+		return value;
+	}
+
+
 	public var loopEnabled(get, set):Bool;
 
 	inline function get_loopEnabled():Bool return this.getUI8(8) != 0;

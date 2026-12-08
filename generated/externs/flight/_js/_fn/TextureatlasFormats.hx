@@ -11,19 +11,19 @@ extern class TextureatlasFormats {
 	@:native("asepriteTextureAtlasFormat")
 	public static function asepriteTextureAtlasFormat(registry:flight._js.TextureAtlasFormatRegistry):flight._js.TextureAtlasFormatDescriptor;
 	@:native("detectTextureAtlasFormat")
-	public static function detectTextureAtlasFormat(registry:flight._js.TextureAtlasFormatRegistry, content:String):Null<flight._js.TextureAtlasFormatKind>;
+	public static function detectTextureAtlasFormat(registry:flight._js.TextureAtlasFormatRegistry, content:String):Null<String>;
 	@:native("getTextureAtlasFormatKinds")
 	public static function getTextureAtlasFormatKinds(out:Dynamic, registry:flight._js.TextureAtlasFormatRegistry):Void;
 	@:native("libgdxAtlasTextureAtlasFormat")
 	public static function libgdxAtlasTextureAtlasFormat(registry:flight._js.TextureAtlasFormatRegistry):flight._js.TextureAtlasFormatDescriptor;
 	@:native("parseTextureAtlas")
-	public static function parseTextureAtlas(atlas:flight._js.TextureAtlas, registry:flight._js.TextureAtlasFormatRegistry, content:String, formatKind:Null<flight._js.TextureAtlasFormatKind>, options:Null<flight._js.TextureAtlasParseOptions>):Bool;
+	public static function parseTextureAtlas(atlas:flight._js.TextureAtlas, registry:flight._js.TextureAtlasFormatRegistry, content:String, formatKind:Null<String>, options:Null<flight._js.TextureAtlasParseOptions>):Bool;
 	@:native("starlingTextureAtlasFormat")
 	public static function starlingTextureAtlasFormat(registry:flight._js.TextureAtlasFormatRegistry):flight._js.TextureAtlasFormatDescriptor;
 	@:native("texturePackerTextureAtlasFormat")
 	public static function texturePackerTextureAtlasFormat(registry:flight._js.TextureAtlasFormatRegistry):flight._js.TextureAtlasFormatDescriptor;
 	@:native("unregisterTextureAtlasFormat")
-	public static function unregisterTextureAtlasFormat(registry:flight._js.TextureAtlasFormatRegistry, kind:flight._js.TextureAtlasFormatKind):Void;
+	public static function unregisterTextureAtlasFormat(registry:flight._js.TextureAtlasFormatRegistry, kind:String):Void;
 	@:native("parseTextureAtlasLibgdxAtlas")
 	public static function parseTextureAtlasLibgdxAtlas(atlas:flight._js.TextureAtlas, text:String):Void;
 	@:native("readTextureAtlasScale")
@@ -38,6 +38,4 @@ extern class TextureatlasFormats {
 	public static function parseTexturePackerAtlasJson(atlas:flight._js.TextureAtlas, json:String, options:Null<flight._js.TexturePackerAtlasParseOptions>):Void;
 	/** Native allocation release is unnecessary on JavaScript. */
 	public static inline function freeTextureAtlasFormatRegistry(ptr:flight._js.TextureAtlasFormatRegistry):Void {}
-	/** Native allocation release is unnecessary on JavaScript. */
-	public static inline function freeTextureAtlasFormatKind(ptr:flight._js.TextureAtlasFormatKind):Void {}
 }

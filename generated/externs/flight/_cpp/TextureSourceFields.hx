@@ -9,7 +9,37 @@ private extern class TextureSourceFields_Ffi {
 	@:native("flight_set_texture_source_fields_width") static function set_width(ptr:cpp.Star<cpp.Void>, value:Int):Int;
 }
 
+private extern class TextureSourceFields_DirectEnumFieldFfi {
+	@:native("flight_get_texture_source_fields_alpha_type")
+	static function get_alphaType(ptr:cpp.Star<cpp.Void>):Int;
+	@:native("flight_set_texture_source_fields_alpha_type")
+	static function set_alphaType(ptr:cpp.Star<cpp.Void>, value:Int):Bool;
+	@:native("flight_get_texture_source_fields_gamut")
+	static function get_gamut(ptr:cpp.Star<cpp.Void>):Int;
+	@:native("flight_set_texture_source_fields_gamut")
+	static function set_gamut(ptr:cpp.Star<cpp.Void>, value:Int):Bool;
+}
+
 abstract TextureSourceFields(cpp.Star<cpp.Void>) {
+	public var alphaType(get, set):flight.AlphaType;
+
+	inline function get_alphaType():flight.AlphaType return cast TextureSourceFields_DirectEnumFieldFfi.get_alphaType(this);
+
+	inline function set_alphaType(value:flight.AlphaType):flight.AlphaType {
+		TextureSourceFields_DirectEnumFieldFfi.set_alphaType(this, cast value);
+		return value;
+	}
+
+	public var gamut(get, set):flight.TextureGamut;
+
+	inline function get_gamut():flight.TextureGamut return cast TextureSourceFields_DirectEnumFieldFfi.get_gamut(this);
+
+	inline function set_gamut(value:flight.TextureGamut):flight.TextureGamut {
+		TextureSourceFields_DirectEnumFieldFfi.set_gamut(this, cast value);
+		return value;
+	}
+
+
 	public var height(get, set):Int;
 
 	inline function get_height():Int return TextureSourceFields_Ffi.get_height(this);

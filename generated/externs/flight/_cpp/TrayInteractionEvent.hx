@@ -11,7 +11,24 @@ private extern class TrayInteractionEvent_Ffi {
 	@:native("flight_set_tray_interaction_event_shift_key") static function set_shiftKey(ptr:cpp.Star<cpp.Void>, value:Bool):Bool;
 }
 
+private extern class TrayInteractionEvent_DirectEnumFieldFfi {
+	@:native("flight_get_tray_interaction_event_type_")
+	static function get_type(ptr:cpp.Star<cpp.Void>):Int;
+	@:native("flight_set_tray_interaction_event_type_")
+	static function set_type(ptr:cpp.Star<cpp.Void>, value:Int):Bool;
+}
+
 abstract TrayInteractionEvent(cpp.Star<cpp.Void>) {
+	public var type(get, set):flight.TrayInteractionType;
+
+	inline function get_type():flight.TrayInteractionType return cast TrayInteractionEvent_DirectEnumFieldFfi.get_type(this);
+
+	inline function set_type(value:flight.TrayInteractionType):flight.TrayInteractionType {
+		TrayInteractionEvent_DirectEnumFieldFfi.set_type(this, cast value);
+		return value;
+	}
+
+
 	public var altKey(get, set):Bool;
 
 	inline function get_altKey():Bool return TrayInteractionEvent_Ffi.get_altKey(this);

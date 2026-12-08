@@ -1,23 +1,8 @@
 package flight;
 
-#if hl
-
-typedef ImageChannel = flight._hl.ImageChannel;
-
-#elseif cpp
-
-typedef ImageChannel = flight._cpp.ImageChannel;
-
-#elseif (js && flight_esm)
-
-typedef ImageChannel = flight._js.ImageChannel;
-
-#elseif js
-
-#error "flight.ImageChannel on js requires flight_esm."
-
-#else
-
-#error "flight.ImageChannel: no backend for this target."
-
-#end
+abstract ImageChannel(Int) from Int to Int {
+	public static inline var Red:ImageChannel = 0;
+	public static inline var Green:ImageChannel = 1;
+	public static inline var Blue:ImageChannel = 2;
+	public static inline var Alpha:ImageChannel = 3;
+}

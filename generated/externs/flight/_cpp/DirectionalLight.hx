@@ -27,7 +27,24 @@ private extern class DirectionalLight_Ffi {
 	@:native("flight_set_directional_light_shadow_strength") static function set_shadowStrength(ptr:cpp.Star<cpp.Void>, value:Float):Float;
 }
 
+private extern class DirectionalLight_DirectEnumFieldFfi {
+	@:native("flight_get_directional_light_intensity_unit")
+	static function get_intensityUnit(ptr:cpp.Star<cpp.Void>):Int;
+	@:native("flight_set_directional_light_intensity_unit")
+	static function set_intensityUnit(ptr:cpp.Star<cpp.Void>, value:Int):Bool;
+}
+
 abstract DirectionalLight(cpp.Star<cpp.Void>) {
+	public var intensityUnit(get, set):flight.LightUnit;
+
+	inline function get_intensityUnit():flight.LightUnit return cast DirectionalLight_DirectEnumFieldFfi.get_intensityUnit(this);
+
+	inline function set_intensityUnit(value:flight.LightUnit):flight.LightUnit {
+		DirectionalLight_DirectEnumFieldFfi.set_intensityUnit(this, cast value);
+		return value;
+	}
+
+
 	public var cascadeCount(get, set):Int;
 
 	inline function get_cascadeCount():Int return DirectionalLight_Ffi.get_cascadeCount(this);

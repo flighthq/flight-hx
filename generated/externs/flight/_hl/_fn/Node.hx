@@ -29,8 +29,6 @@ extern class Node {
 	public static function areNodeGuardsEnabled(guards:flight._hl.NodeGuardState):Bool;
 	@:hlNative("flight", "flight_disable_node_guards")
 	public static function disableNodeGuards(guards:flight._hl.NodeGuardState):Void;
-	@:hlNative("flight", "flight_init_appearance_runtime_trait")
-	public static function initAppearanceRuntimeTrait(target:flight._hl.HasAppearanceRuntime):Void;
 	@:hlNative("flight", "flight_init_appearance_trait")
 	public static function initAppearanceTrait(target:flight._hl.HasAppearance, obj:flight._hl.HasAppearanceOptions):Void;
 	@:hlNative("flight", "flight_init_blend_mode_trait")
@@ -45,8 +43,6 @@ extern class Node {
 	public static function initMaterialTrait(target:flight._hl.HasMaterial, obj:flight._hl.HasMaterialOptions):Void;
 	@:hlNative("flight", "flight_init_transform2d_trait")
 	public static function initTransform2dTrait(target:flight._hl.HasTransform2D, obj:flight._hl.HasTransform2DOptions):Void;
-	@:hlNative("flight", "flight_init_transform3d_runtime_trait")
-	public static function initTransform3dRuntimeTrait(target:flight._hl.HasTransform3DRuntime):Void;
 	@:hlNative("flight", "flight_init_transform3d_trait")
 	public static function initTransform3dTrait(target:flight._hl.HasTransform3D, obj:flight._hl.HasTransform3DOptions):Void;
 	@:hlNative("flight", "flight_add_node_child")
@@ -182,9 +178,9 @@ extern class Node {
 	@:hlNative("flight", "flight_invalidate_node_world_bounds")
 	public static function invalidateNodeWorldBounds(target:flight._hl.FlightNode):Void;
 	@:hlNative("flight", "flight_compute_scene2d_fit_align_x")
-	public static function computeScene2dFitAlignX(scaledContentWidth:Float, viewWidth:Float, align:flight._hl.ViewportAlign):Float;
+	public static function computeScene2dFitAlignX(scaledContentWidth:Float, viewWidth:Float, align:Int):Float;
 	@:hlNative("flight", "flight_compute_scene2d_fit_align_y")
-	public static function computeScene2dFitAlignY(scaledContentHeight:Float, viewHeight:Float, align:flight._hl.ViewportAlign):Float;
+	public static function computeScene2dFitAlignY(scaledContentHeight:Float, viewHeight:Float, align:Int):Float;
 	@:hlNative("flight", "flight_compute_scene2d_fit_fill_scale")
 	public static function computeScene2dFitFillScale(contentWidth:Float, contentHeight:Float, viewWidth:Float, viewHeight:Float):Float;
 	@:hlNative("flight", "flight_compute_scene2d_fit_scale")

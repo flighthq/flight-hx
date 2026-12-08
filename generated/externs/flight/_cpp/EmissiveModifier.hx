@@ -9,7 +9,24 @@ private extern class EmissiveModifier_Ffi {
 	@:native("flight_set_emissive_modifier_facing_softness") static function set_facingSoftness(ptr:cpp.Star<cpp.Void>, value:Single):Single;
 }
 
+private extern class EmissiveModifier_DirectEnumFieldFfi {
+	@:native("flight_get_emissive_modifier_facing")
+	static function get_facing(ptr:cpp.Star<cpp.Void>):Int;
+	@:native("flight_set_emissive_modifier_facing")
+	static function set_facing(ptr:cpp.Star<cpp.Void>, value:Int):Bool;
+}
+
 abstract EmissiveModifier(cpp.Star<cpp.Void>) {
+	public var facing(get, set):flight.EmissiveModifierFacing;
+
+	inline function get_facing():flight.EmissiveModifierFacing return cast EmissiveModifier_DirectEnumFieldFfi.get_facing(this);
+
+	inline function set_facing(value:flight.EmissiveModifierFacing):flight.EmissiveModifierFacing {
+		EmissiveModifier_DirectEnumFieldFfi.set_facing(this, cast value);
+		return value;
+	}
+
+
 	public var color(get, set):Int;
 
 	inline function get_color():Int return EmissiveModifier_Ffi.get_color(this);

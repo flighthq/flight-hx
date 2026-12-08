@@ -33,6 +33,7 @@ extern class Meshgeometry {
   public static function createIcosphereMeshGeometry(?radius:Float, ?subdivisions:Float):flight.esm.types.meshgeometry.Types.MeshGeometry;
   public static function createMeshGeometry(options:flight.esm.types.meshgeometry.Types.MeshGeometryOptions):flight.esm.types.meshgeometry.Types.MeshGeometry;
   public static function createMeshGeometryFromAttributes(options:flight.esm.types.meshgeometry.Types.MeshGeometryFromAttributesOptions):flight.esm.types.meshgeometry.Types.MeshGeometry;
+  public static function createMeshTriangleVertexIndices(i0:Float, i1:Float, i2:Float):flight.esm.types.meshgeometry.Types.MeshTriangleVertexIndices;
   public static function createOctahedronMeshGeometry(?radius:Float, ?detail:Float):flight.esm.types.meshgeometry.Types.MeshGeometry;
   public static function createPlaneMeshGeometry(?width:Float, ?depth:Float, ?widthSegments:Float, ?depthSegments:Float):flight.esm.types.meshgeometry.Types.MeshGeometry;
   public static function createPolyhedronMeshGeometry(vertexPositions:Array<Array<Float>>, faceIndices:Array<Array<Float>>, ?radius:Float, ?detail:Float):flight.esm.types.meshgeometry.Types.MeshGeometry;

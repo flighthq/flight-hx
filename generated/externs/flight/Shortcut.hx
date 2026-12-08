@@ -210,6 +210,17 @@ extern inline function createGlobalShortcut(accelerator:String):CreateGlobalShor
 #end
 }
 #end
+#if (hl || cpp)
+extern inline function createShortcutState():ShortcutState {
+#if hl
+	return flight._hl._fn.Shortcut.createShortcutState();
+#elseif cpp
+	return flight._cpp._fn.Shortcut.createShortcutState();
+#else
+	#error "flight.Shortcut: no backend for this target."
+#end
+}
+#end
 #if (js && flight_esm)
 extern inline function freeParsedAccelerator(ptr:ParsedAccelerator):Void {
 	flight._js._fn.Shortcut.freeParsedAccelerator(ptr);
@@ -265,6 +276,21 @@ extern inline function freeCreateGlobalShortcutOutcome(ptr:CreateGlobalShortcutO
 	flight._hl._fn.Shortcut.freeCreateGlobalShortcutOutcome(ptr);
 #elseif cpp
 	flight._cpp._fn.Shortcut.freeCreateGlobalShortcutOutcome(ptr);
+#else
+	#error "flight.Shortcut: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
+extern inline function freeShortcutState(ptr:ShortcutState):Void {
+	flight._js._fn.Shortcut.freeShortcutState(ptr);
+}
+#else
+extern inline function freeShortcutState(ptr:ShortcutState):Void {
+#if hl
+	flight._hl._fn.Shortcut.freeShortcutState(ptr);
+#elseif cpp
+	flight._cpp._fn.Shortcut.freeShortcutState(ptr);
 #else
 	#error "flight.Shortcut: no backend for this target."
 #end

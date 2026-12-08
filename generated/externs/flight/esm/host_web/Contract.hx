@@ -3,6 +3,7 @@ package flight.esm.host_web;
 #if (js && flight_esm)
 @:jsRequire("@flighthq/host-web/contract")
 extern class Contract {
+  public static final PCM_STREAM_PROCESSOR_NAME:String;
   public static function allocateWebCursorBackend(element:js.html.Element):flight.esm.types.interaction.Types.CursorBackend;
   public static function allocateWebSurfaceCanvas(win:flight.esm.types.app.Types.AppWindow, width:Float, height:Float):Dynamic;
   public static function appendWebSurface(surface:flight.esm.types.surface.Types.Surface, parent:js.html.Element):Bool;
@@ -10,6 +11,7 @@ extern class Contract {
   public static function clearWebImageBitmapComposers():Void;
   public static function createAudioBufferFromWebAudioBuffer(webBuffer:Dynamic):flight.esm.types.audio.Types.AudioBuffer;
   public static function createCanvasTextShaperBackend():flight.esm.types.textshaper.Types.CanvasTextShaperBackend;
+  public static function createPcmStreamProcessorSource():String;
   public static function createWebAppCapabilities():{ name:flight.esm.types.app.Types.HostAppNameCapability, focus:flight.esm.types.app.Types.HostAppFocusCapability, quit:flight.esm.types.app.Types.HostAppQuitCapability, locale:flight.esm.types.app.Types.HostAppLocaleCapability, ready:flight.esm.types.app.Types.HostAppReadyCapability, relaunch:flight.esm.types.app.Types.HostAppRelaunchCapability, badge:flight.esm.types.app.Types.HostAppBadgeCapability };
   public static function createWebAudioBufferFromAudioBuffer(buffer:flight.esm.types.audio.Types.AudioBuffer):Dynamic;
   public static function createWebBitmapFromCanvas(canvas:js.html.CanvasElement, ?x:Float, ?y:Float, ?width:Null<Float>, ?height:Null<Float>):flight.esm.types.bitmap.Types.Bitmap;
@@ -22,6 +24,7 @@ extern class Contract {
   public static function createWebInputTargetHandle(element:js.html.Element):flight.esm.types.input.Types.InputTargetHandleRaw;
   public static function createWebPageNotificationCapabilities(api:flight.esm.types.notification_contract.Types.WebPageNotificationApi, hostNotificationPermission:flight.esm.types.notification_contract.Types.HostNotificationPermissionCapability):Dynamic;
   public static function createWebPowerReadings():{ change:flight.esm.types.power.Types.HostPowerChangeCapability, status:flight.esm.types.power.Types.HostPowerStatusCapability };
+  public static function createWebPrintCapability(document:js.html.Document):Null<flight.esm.types.print.Types.HostPrintCapability>;
   public static function createWebProtocolCapabilities():{ registration:flight.esm.types.protocol_contract.Types.HostProtocolRegistrationCapability, launch:flight.esm.types.protocol_contract.Types.HostProtocolLaunchCapability };
   public static function createWebScreenCapabilities():{ change:flight.esm.types.screen.Types.HostScreenChangeCapability, details:flight.esm.types.screen.Types.HostScreenDetailsCapability, permissionChange:flight.esm.types.screen.Types.HostScreenPermissionChangeCapability, query:flight.esm.types.screen.Types.HostScreenQueryCapability };
   public static function createWebServiceWorkerNotificationCapabilities(api:flight.esm.types.notification_contract.Types.WebServiceWorkerNotificationApi):Dynamic;
@@ -37,6 +40,7 @@ extern class Contract {
   public static function drawWebBitmap(dest:js.html.CanvasElement, source:flight.esm.types.bitmap.Types.BitmapRegion, x:Float, y:Float):Void;
   public static function enableWebImageBitmapComposition():Void;
   public static function enableWebSafeAreaInsets():(() -> Void);
+  public static function explainWebHostSocketCapabilities():flight.esm.types.host.Types.HostExplanation;
   public static function getAudioDeviceContext(backend:flight.esm.types.media_contract.Types.HostAudioDeviceCapability, device:flight.esm.types.host_contract.Types.AudioDeviceHandle):Dynamic;
   public static function getAudioSourceBufferSourceNode(backend:flight.esm.types.media_contract.Types.HostAudioDeviceCapability, source:flight.esm.types.host_contract.Types.AudioSourceHandle):Dynamic;
   public static function getAudioSourceGainNode(backend:flight.esm.types.media_contract.Types.HostAudioDeviceCapability, source:flight.esm.types.host_contract.Types.AudioSourceHandle):Dynamic;
@@ -94,6 +98,7 @@ extern class Contract {
   public static function registerWebImageBitmapComposer(kind:String, composer:flight.esm.types.image_contract.Types.ImageBitmapComposer):Void;
   public static function registerWebImageDimensionResolver():Void;
   public static function releaseWebInputPointerCapture(element:js.html.Element, pointerId:Float):Void;
+  public static function renderPcmStreamBlock(queue:flight.esm.types.host_web_contract.Types.PcmStreamQueue, left:js.lib.Float32Array, right:js.lib.Float32Array, step:Float):Float;
   public static function resetWebInputTargetBackendForTest():Void;
   public static function resetWebWindowBackendForTest():Void;
   public static function setWebInputPointerCapture(element:js.html.Element, pointerId:Float):Void;
@@ -113,8 +118,9 @@ extern class Contract {
   public static final webHostAudio:flight.esm.types.audio.Types.HostAudioCodecCapability;
   public static final webHostAudioDecode:{ aac:flight.esm.types.audio.Types.HostAudioDecodeFormatCapability, flac:flight.esm.types.audio.Types.HostAudioDecodeFormatCapability, mp3:flight.esm.types.audio.Types.HostAudioDecodeFormatCapability, mp4:flight.esm.types.audio.Types.HostAudioDecodeFormatCapability, ogg:flight.esm.types.audio.Types.HostAudioDecodeFormatCapability, wav:flight.esm.types.audio.Types.HostAudioDecodeFormatCapability, webm:flight.esm.types.audio.Types.HostAudioDecodeFormatCapability };
   public static final webHostAudioDevice:flight.esm.types.media_contract.Types.HostAudioDeviceCapability;
-  public static final webHostAudioGroup:{ codec:flight.esm.types.audio.Types.HostAudioCodecCapability, device:flight.esm.types.media_contract.Types.HostAudioDeviceCapability, mixer:flight.esm.types.media_contract.Types.HostAudioMixerCapability };
+  public static final webHostAudioGroup:{ codec:flight.esm.types.audio.Types.HostAudioCodecCapability, device:flight.esm.types.media_contract.Types.HostAudioDeviceCapability, mixer:flight.esm.types.media_contract.Types.HostAudioMixerCapability, stream:flight.esm.types.media_contract.Types.HostAudioStreamCapability };
   public static final webHostAudioMixer:flight.esm.types.media_contract.Types.HostAudioMixerCapability;
+  public static final webHostAudioStream:flight.esm.types.media_contract.Types.HostAudioStreamCapability;
   public static final webHostBitmap:{ encode:flight.esm.types.bitmap.Types.HostBitmapEncodeCapability, readback:flight.esm.types.bitmap.Types.HostBitmapReadbackCapability };
   public static final webHostBitmapEncode:flight.esm.types.bitmap.Types.HostBitmapEncodeCapability;
   public static final webHostBitmapReadback:flight.esm.types.bitmap.Types.HostBitmapReadbackCapability;

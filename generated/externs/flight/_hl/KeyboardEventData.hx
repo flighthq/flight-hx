@@ -1,8 +1,6 @@
 package flight._hl;
 
-private extern class KeyboardEventData_Ffi {
-	@:hlNative("flight", "flight_free_string")
-	static function freeString(value:hl.Bytes):Void;
+private extern class KeyboardEventData_DirectStringFieldFfi {
 	@:hlNative("flight", "flight_get_keyboard_event_data_key")
 	static function get_key(ptr:hl.Bytes):hl.Bytes;
 	@:hlNative("flight", "flight_set_keyboard_event_data_key")
@@ -10,6 +8,26 @@ private extern class KeyboardEventData_Ffi {
 }
 
 abstract KeyboardEventData(hl.Bytes) {
+	public var key(get, set):String;
+
+	inline function get_key():String {
+		var raw = KeyboardEventData_DirectStringFieldFfi.get_key(this);
+		if (raw == null) return null;
+		var value = @:privateAccess String.fromUTF8(raw);
+		flight._hl.NativeStringFfi.freeString(raw);
+		return value;
+	}
+
+	inline function set_key(value:String):String {
+		var encoded = haxe.io.Bytes.ofString(value);
+		var raw = new hl.Bytes(encoded.length + 1);
+		raw.blit(0, encoded.getData(), 0, encoded.length);
+		raw.setUI8(encoded.length, 0);
+		KeyboardEventData_DirectStringFieldFfi.set_key(this, raw);
+		return value;
+	}
+
+
 	public var altKey(get, set):Bool;
 
 	inline function get_altKey():Bool return this.getUI8(28) != 0;
@@ -20,9 +38,6 @@ abstract KeyboardEventData(hl.Bytes) {
 	inline function get_ctrlKey():Bool return this.getUI8(29) != 0;
 
 	inline function set_ctrlKey(value:Bool):Bool { this.setUI8(29, value ? 1 : 0); return value; }
-	public var key(get, set):String;
-	inline function get_key():String { var raw = KeyboardEventData_Ffi.get_key(this); if (raw == null) return null; var value:String = @:privateAccess String.fromUTF8(raw); KeyboardEventData_Ffi.freeString(raw); return value; }
-	inline function set_key(value:String):String { var bytes = haxe.io.Bytes.ofString(value == null ? "" : value); var raw = new hl.Bytes(bytes.length + 1); raw.blit(0, bytes.getData(), 0, bytes.length); raw.setUI8(bytes.length, 0); KeyboardEventData_Ffi.set_key(this, raw); return value; }
 	public var keyCode(get, set):Int;
 
 	inline function get_keyCode():Int return this.getI32(24);

@@ -1,8 +1,17 @@
 package flight._hl;
 
-private extern class TiledObject_Ffi {
-	@:hlNative("flight", "flight_free_string")
-	static function freeString(value:hl.Bytes):Void;
+private extern class TiledObject_OptionFieldFfi {
+	@:hlNative("flight", "flight_has_tiled_object_gid")
+	static function has_gid(ptr:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_clear_tiled_object_gid")
+	static function clear_gid(ptr:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_get_tiled_object_gid")
+	static function get_gid(ptr:hl.Bytes, out:hl.Ref<Int>):Bool;
+	@:hlNative("flight", "flight_set_tiled_object_gid")
+	static function set_gid(ptr:hl.Bytes, value:Int):Bool;
+}
+
+private extern class TiledObject_DirectStringFieldFfi {
 	@:hlNative("flight", "flight_get_tiled_object_name")
 	static function get_name(ptr:hl.Bytes):hl.Bytes;
 	@:hlNative("flight", "flight_set_tiled_object_name")
@@ -14,6 +23,65 @@ private extern class TiledObject_Ffi {
 }
 
 abstract TiledObject(hl.Bytes) {
+	public var name(get, set):String;
+
+	inline function get_name():String {
+		var raw = TiledObject_DirectStringFieldFfi.get_name(this);
+		if (raw == null) return null;
+		var value = @:privateAccess String.fromUTF8(raw);
+		flight._hl.NativeStringFfi.freeString(raw);
+		return value;
+	}
+
+	inline function set_name(value:String):String {
+		var encoded = haxe.io.Bytes.ofString(value);
+		var raw = new hl.Bytes(encoded.length + 1);
+		raw.blit(0, encoded.getData(), 0, encoded.length);
+		raw.setUI8(encoded.length, 0);
+		TiledObject_DirectStringFieldFfi.set_name(this, raw);
+		return value;
+	}
+
+	public var objectType(get, set):String;
+
+	inline function get_objectType():String {
+		var raw = TiledObject_DirectStringFieldFfi.get_objectType(this);
+		if (raw == null) return null;
+		var value = @:privateAccess String.fromUTF8(raw);
+		flight._hl.NativeStringFfi.freeString(raw);
+		return value;
+	}
+
+	inline function set_objectType(value:String):String {
+		var encoded = haxe.io.Bytes.ofString(value);
+		var raw = new hl.Bytes(encoded.length + 1);
+		raw.blit(0, encoded.getData(), 0, encoded.length);
+		raw.setUI8(encoded.length, 0);
+		TiledObject_DirectStringFieldFfi.set_objectType(this, raw);
+		return value;
+	}
+
+
+	public var gid(get, set):Null<Int>;
+
+	inline function get_gid():Null<Int> {
+		var out:Int = 0;
+		return TiledObject_OptionFieldFfi.get_gid(this, hl.Ref.make(out)) ? cast out : null;
+	}
+
+	inline function set_gid(value:Null<Int>):Null<Int> {
+		if (value == null) {
+			TiledObject_OptionFieldFfi.clear_gid(this);
+			return null;
+		}
+		TiledObject_OptionFieldFfi.set_gid(this, cast value);
+		return value;
+	}
+
+	public inline function hasGid():Bool return TiledObject_OptionFieldFfi.has_gid(this);
+	public inline function clearGid():Bool return TiledObject_OptionFieldFfi.clear_gid(this);
+
+
 	public var ellipse(get, set):Bool;
 
 	inline function get_ellipse():Bool return this.getUI8(172) != 0;
@@ -29,9 +97,6 @@ abstract TiledObject(hl.Bytes) {
 	inline function get_id():Int return this.getI32(168);
 
 	inline function set_id(value:Int):Int { this.setI32(168, value); return value; }
-	public var name(get, set):String;
-	inline function get_name():String { var raw = TiledObject_Ffi.get_name(this); if (raw == null) return null; var value:String = @:privateAccess String.fromUTF8(raw); TiledObject_Ffi.freeString(raw); return value; }
-	inline function set_name(value:String):String { var bytes = haxe.io.Bytes.ofString(value == null ? "" : value); var raw = new hl.Bytes(bytes.length + 1); raw.blit(0, bytes.getData(), 0, bytes.length); raw.setUI8(bytes.length, 0); TiledObject_Ffi.set_name(this, raw); return value; }
 	public var point(get, set):Bool;
 
 	inline function get_point():Bool return this.getUI8(173) != 0;
@@ -42,9 +107,6 @@ abstract TiledObject(hl.Bytes) {
 	inline function get_rotation():Float return this.getF64(136);
 
 	inline function set_rotation(value:Float):Float { this.setF64(136, value); return value; }
-	public var objectType(get, set):String;
-	inline function get_objectType():String { var raw = TiledObject_Ffi.get_objectType(this); if (raw == null) return null; var value:String = @:privateAccess String.fromUTF8(raw); TiledObject_Ffi.freeString(raw); return value; }
-	inline function set_objectType(value:String):String { var bytes = haxe.io.Bytes.ofString(value == null ? "" : value); var raw = new hl.Bytes(bytes.length + 1); raw.blit(0, bytes.getData(), 0, bytes.length); raw.setUI8(bytes.length, 0); TiledObject_Ffi.set_objectType(this, raw); return value; }
 	public var visible(get, set):Bool;
 
 	inline function get_visible():Bool return this.getUI8(174) != 0;

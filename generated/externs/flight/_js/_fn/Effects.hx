@@ -76,6 +76,8 @@ extern class Effects {
 	public static function createCrtEffect():Dynamic;
 	@:native("createCustomShaderEffect")
 	public static function createCustomShaderEffect():Dynamic;
+	@:native("setCustomShaderEffectBitmapInput")
+	public static function setCustomShaderEffectBitmapInput(out:Dynamic, name:String, bitmap:Dynamic):Void;
 	@:native("computeDepthOfFieldCoc")
 	public static function computeDepthOfFieldCoc(depth:Float, focusDistance:Float, aperture:Float, focalLength:Float):Float;
 	@:native("computeLinearDepthFromNonlinear")

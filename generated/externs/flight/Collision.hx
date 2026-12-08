@@ -1757,6 +1757,94 @@ extern inline function writeCollisionTriangleMeshBounds3d(mesh:CollisionTriangle
 }
 #end
 #if (hl || cpp)
+extern inline function createCollisionConvex3d():CollisionConvex3D {
+#if hl
+	return flight._hl._fn.Collision.createCollisionConvex3d();
+#elseif cpp
+	return flight._cpp._fn.Collision.createCollisionConvex3d();
+#else
+	#error "flight.Collision: no backend for this target."
+#end
+}
+#end
+#if (hl || cpp)
+extern inline function createCollisionShape3dFromAabb(shape:CollisionAabb3D):CollisionShape3D {
+#if hl
+	return flight._hl._fn.Collision.createCollisionShape3dFromAabb(shape);
+#elseif cpp
+	return flight._cpp._fn.Collision.createCollisionShape3dFromAabb(shape);
+#else
+	#error "flight.Collision: no backend for this target."
+#end
+}
+#end
+#if (hl || cpp)
+extern inline function createCollisionShape3dFromBox(shape:CollisionBox3D):CollisionShape3D {
+#if hl
+	return flight._hl._fn.Collision.createCollisionShape3dFromBox(shape);
+#elseif cpp
+	return flight._cpp._fn.Collision.createCollisionShape3dFromBox(shape);
+#else
+	#error "flight.Collision: no backend for this target."
+#end
+}
+#end
+#if (hl || cpp)
+extern inline function createCollisionShape3dFromCapsule(shape:CollisionCapsule3D):CollisionShape3D {
+#if hl
+	return flight._hl._fn.Collision.createCollisionShape3dFromCapsule(shape);
+#elseif cpp
+	return flight._cpp._fn.Collision.createCollisionShape3dFromCapsule(shape);
+#else
+	#error "flight.Collision: no backend for this target."
+#end
+}
+#end
+#if (hl || cpp)
+extern inline function createCollisionShape3dFromCone(shape:CollisionCone3D):CollisionShape3D {
+#if hl
+	return flight._hl._fn.Collision.createCollisionShape3dFromCone(shape);
+#elseif cpp
+	return flight._cpp._fn.Collision.createCollisionShape3dFromCone(shape);
+#else
+	#error "flight.Collision: no backend for this target."
+#end
+}
+#end
+#if (hl || cpp)
+extern inline function createCollisionShape3dFromConvex(shape:CollisionConvex3D):CollisionShape3D {
+#if hl
+	return flight._hl._fn.Collision.createCollisionShape3dFromConvex(shape);
+#elseif cpp
+	return flight._cpp._fn.Collision.createCollisionShape3dFromConvex(shape);
+#else
+	#error "flight.Collision: no backend for this target."
+#end
+}
+#end
+#if (hl || cpp)
+extern inline function createCollisionShape3dFromCylinder(shape:CollisionCylinder3D):CollisionShape3D {
+#if hl
+	return flight._hl._fn.Collision.createCollisionShape3dFromCylinder(shape);
+#elseif cpp
+	return flight._cpp._fn.Collision.createCollisionShape3dFromCylinder(shape);
+#else
+	#error "flight.Collision: no backend for this target."
+#end
+}
+#end
+#if (hl || cpp)
+extern inline function createCollisionShape3dFromSphere(shape:CollisionSphere3D):CollisionShape3D {
+#if hl
+	return flight._hl._fn.Collision.createCollisionShape3dFromSphere(shape);
+#elseif cpp
+	return flight._cpp._fn.Collision.createCollisionShape3dFromSphere(shape);
+#else
+	#error "flight.Collision: no backend for this target."
+#end
+}
+#end
+#if (hl || cpp)
 extern inline function maxCollisionContactPoints3d():Int {
 #if hl
 	return flight._hl._fn.Collision.maxCollisionContactPoints3d();
@@ -1942,6 +2030,36 @@ extern inline function freeCollisionColliderShape3D(ptr:CollisionColliderShape3D
 	flight._hl._fn.Collision.freeCollisionColliderShape3D(ptr);
 #elseif cpp
 	flight._cpp._fn.Collision.freeCollisionColliderShape3D(ptr);
+#else
+	#error "flight.Collision: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
+extern inline function freeCollisionConvex3D(ptr:CollisionConvex3D):Void {
+	flight._js._fn.Collision.freeCollisionConvex3D(ptr);
+}
+#else
+extern inline function freeCollisionConvex3D(ptr:CollisionConvex3D):Void {
+#if hl
+	flight._hl._fn.Collision.freeCollisionConvex3D(ptr);
+#elseif cpp
+	flight._cpp._fn.Collision.freeCollisionConvex3D(ptr);
+#else
+	#error "flight.Collision: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
+extern inline function freeCollisionShape3D(ptr:CollisionShape3D):Void {
+	flight._js._fn.Collision.freeCollisionShape3D(ptr);
+}
+#else
+extern inline function freeCollisionShape3D(ptr:CollisionShape3D):Void {
+#if hl
+	flight._hl._fn.Collision.freeCollisionShape3D(ptr);
+#elseif cpp
+	flight._cpp._fn.Collision.freeCollisionShape3D(ptr);
 #else
 	#error "flight.Collision: no backend for this target."
 #end

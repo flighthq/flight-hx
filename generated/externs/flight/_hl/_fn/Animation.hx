@@ -109,6 +109,10 @@ extern class Animation {
 	public static function animationLoopModePingPong():Int;
 	@:hlNative("flight", "flight_animation_loop_mode_repeat")
 	public static function animationLoopModeRepeat():Int;
+	@:hlNative("flight", "flight_create_state_ref_from_index")
+	public static function createStateRefFromIndex(index:Int):flight._hl.StateRef;
+	@:hlNative("flight", "flight_create_state_ref_from_name")
+	public static function createStateRefFromName(name:hl.Bytes):flight._hl.StateRef;
 	@:hlNative("flight", "flight_free_animation_sample_accumulator")
 	public static function freeAnimationSampleAccumulator(ptr:flight._hl.AnimationSampleAccumulator):Void;
 	@:hlNative("flight", "flight_free_animation_blend_tree")
@@ -133,4 +137,6 @@ extern class Animation {
 	public static function freeAnimationStateMachineState(ptr:flight._hl.AnimationStateMachineState):Void;
 	@:hlNative("flight", "flight_free_animation_track")
 	public static function freeAnimationTrack(ptr:flight._hl.AnimationTrack):Void;
+	@:hlNative("flight", "flight_free_state_ref")
+	public static function freeStateRef(ptr:flight._hl.State):Void;
 }

@@ -21,7 +21,50 @@ private extern class SvgGradient_Ffi {
 	@:native("flight_set_svg_gradient_y2") static function set_y2(ptr:cpp.Star<cpp.Void>, value:Float):Float;
 }
 
+private extern class SvgGradient_DirectEnumFieldFfi {
+	@:native("flight_get_svg_gradient_kind")
+	static function get_kind(ptr:cpp.Star<cpp.Void>):Int;
+	@:native("flight_set_svg_gradient_kind")
+	static function set_kind(ptr:cpp.Star<cpp.Void>, value:Int):Bool;
+	@:native("flight_get_svg_gradient_spread_method")
+	static function get_spreadMethod(ptr:cpp.Star<cpp.Void>):Int;
+	@:native("flight_set_svg_gradient_spread_method")
+	static function set_spreadMethod(ptr:cpp.Star<cpp.Void>, value:Int):Bool;
+	@:native("flight_get_svg_gradient_units")
+	static function get_units(ptr:cpp.Star<cpp.Void>):Int;
+	@:native("flight_set_svg_gradient_units")
+	static function set_units(ptr:cpp.Star<cpp.Void>, value:Int):Bool;
+}
+
 abstract SvgGradient(cpp.Star<cpp.Void>) {
+	public var kind(get, set):flight.SvgGradientKind;
+
+	inline function get_kind():flight.SvgGradientKind return cast SvgGradient_DirectEnumFieldFfi.get_kind(this);
+
+	inline function set_kind(value:flight.SvgGradientKind):flight.SvgGradientKind {
+		SvgGradient_DirectEnumFieldFfi.set_kind(this, cast value);
+		return value;
+	}
+
+	public var spreadMethod(get, set):flight.SpreadMethod;
+
+	inline function get_spreadMethod():flight.SpreadMethod return cast SvgGradient_DirectEnumFieldFfi.get_spreadMethod(this);
+
+	inline function set_spreadMethod(value:flight.SpreadMethod):flight.SpreadMethod {
+		SvgGradient_DirectEnumFieldFfi.set_spreadMethod(this, cast value);
+		return value;
+	}
+
+	public var units(get, set):flight.SvgGradientUnits;
+
+	inline function get_units():flight.SvgGradientUnits return cast SvgGradient_DirectEnumFieldFfi.get_units(this);
+
+	inline function set_units(value:flight.SvgGradientUnits):flight.SvgGradientUnits {
+		SvgGradient_DirectEnumFieldFfi.set_units(this, cast value);
+		return value;
+	}
+
+
 	public var cx(get, set):Float;
 
 	inline function get_cx():Float return SvgGradient_Ffi.get_cx(this);

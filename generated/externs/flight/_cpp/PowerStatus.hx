@@ -17,7 +17,24 @@ private extern class PowerStatus_Ffi {
 	@:native("flight_set_power_status_is_on_battery") static function set_isOnBattery(ptr:cpp.Star<cpp.Void>, value:Bool):Bool;
 }
 
+private extern class PowerStatus_DirectEnumFieldFfi {
+	@:native("flight_get_power_status_thermal_state")
+	static function get_thermalState(ptr:cpp.Star<cpp.Void>):Int;
+	@:native("flight_set_power_status_thermal_state")
+	static function set_thermalState(ptr:cpp.Star<cpp.Void>, value:Int):Bool;
+}
+
 abstract PowerStatus(cpp.Star<cpp.Void>) {
+	public var thermalState(get, set):flight.PowerThermalState;
+
+	inline function get_thermalState():flight.PowerThermalState return cast PowerStatus_DirectEnumFieldFfi.get_thermalState(this);
+
+	inline function set_thermalState(value:flight.PowerThermalState):flight.PowerThermalState {
+		PowerStatus_DirectEnumFieldFfi.set_thermalState(this, cast value);
+		return value;
+	}
+
+
 	public var batteryLevel(get, set):Single;
 
 	inline function get_batteryLevel():Single return PowerStatus_Ffi.get_batteryLevel(this);

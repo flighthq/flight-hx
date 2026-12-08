@@ -31,6 +31,33 @@ extern inline function disableStatechartGuards(instance:Dynamic):Void {
 }
 #end
 #if (js && flight_esm)
+extern inline function enableStatechartGuards(instance:Dynamic, guardState:Dynamic, logState:Dynamic, clock:Dynamic):Void {
+	flight._js._fn.Statechart.enableStatechartGuards(instance, guardState, logState, clock);
+}
+#end
+#if (hl || cpp)
+extern inline function createStatechartCondition(inputIndex:Int, comparison:flight.StatechartComparison, value:Float):StatechartCondition {
+#if hl
+	return flight._hl._fn.Statechart.createStatechartCondition(inputIndex, comparison, value);
+#elseif cpp
+	return flight._cpp._fn.Statechart.createStatechartCondition(inputIndex, comparison, value);
+#else
+	#error "flight.Statechart: no backend for this target."
+#end
+}
+#end
+#if (hl || cpp)
+extern inline function createStatechartInput(kind:flight.StatechartInputKind, initialValue:Float):StatechartInput {
+#if hl
+	return flight._hl._fn.Statechart.createStatechartInput(kind, initialValue);
+#elseif cpp
+	return flight._cpp._fn.Statechart.createStatechartInput(kind, initialValue);
+#else
+	#error "flight.Statechart: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
 extern inline function createStatechartInstance(chart:Dynamic):Dynamic {
 	return flight._js._fn.Statechart.createStatechartInstance(chart);
 }
@@ -266,6 +293,51 @@ extern inline function statechartTransitionStatus(label:String):haxe.Int64 {
 }
 #end
 #if (js && flight_esm)
+extern inline function freeStatechartRawRef(ptr:StatechartRaw):Void {
+	flight._js._fn.Statechart.freeStatechartRawRef(ptr);
+}
+#else
+extern inline function freeStatechartRawRef(ptr:StatechartRaw):Void {
+#if hl
+	flight._hl._fn.Statechart.freeStatechartRawRef(ptr);
+#elseif cpp
+	flight._cpp._fn.Statechart.freeStatechartRawRef(ptr);
+#else
+	#error "flight.Statechart: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
+extern inline function freeStatechartCondition(ptr:StatechartCondition):Void {
+	flight._js._fn.Statechart.freeStatechartCondition(ptr);
+}
+#else
+extern inline function freeStatechartCondition(ptr:StatechartCondition):Void {
+#if hl
+	flight._hl._fn.Statechart.freeStatechartCondition(ptr);
+#elseif cpp
+	flight._cpp._fn.Statechart.freeStatechartCondition(ptr);
+#else
+	#error "flight.Statechart: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
+extern inline function freeStatechartInput(ptr:StatechartInput):Void {
+	flight._js._fn.Statechart.freeStatechartInput(ptr);
+}
+#else
+extern inline function freeStatechartInput(ptr:StatechartInput):Void {
+#if hl
+	flight._hl._fn.Statechart.freeStatechartInput(ptr);
+#elseif cpp
+	flight._cpp._fn.Statechart.freeStatechartInput(ptr);
+#else
+	#error "flight.Statechart: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
 extern inline function freeStatechartInstanceRawRef(ptr:StatechartInstanceRaw):Void {
 	flight._js._fn.Statechart.freeStatechartInstanceRawRef(ptr);
 }
@@ -275,6 +347,51 @@ extern inline function freeStatechartInstanceRawRef(ptr:StatechartInstanceRaw):V
 	flight._hl._fn.Statechart.freeStatechartInstanceRawRef(ptr);
 #elseif cpp
 	flight._cpp._fn.Statechart.freeStatechartInstanceRawRef(ptr);
+#else
+	#error "flight.Statechart: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
+extern inline function freeStatechartRegion(ptr:StatechartRegion):Void {
+	flight._js._fn.Statechart.freeStatechartRegion(ptr);
+}
+#else
+extern inline function freeStatechartRegion(ptr:StatechartRegion):Void {
+#if hl
+	flight._hl._fn.Statechart.freeStatechartRegion(ptr);
+#elseif cpp
+	flight._cpp._fn.Statechart.freeStatechartRegion(ptr);
+#else
+	#error "flight.Statechart: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
+extern inline function freeStatechartState(ptr:StatechartState):Void {
+	flight._js._fn.Statechart.freeStatechartState(ptr);
+}
+#else
+extern inline function freeStatechartState(ptr:StatechartState):Void {
+#if hl
+	flight._hl._fn.Statechart.freeStatechartState(ptr);
+#elseif cpp
+	flight._cpp._fn.Statechart.freeStatechartState(ptr);
+#else
+	#error "flight.Statechart: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
+extern inline function freeStatechartTransition(ptr:StatechartTransition):Void {
+	flight._js._fn.Statechart.freeStatechartTransition(ptr);
+}
+#else
+extern inline function freeStatechartTransition(ptr:StatechartTransition):Void {
+#if hl
+	flight._hl._fn.Statechart.freeStatechartTransition(ptr);
+#elseif cpp
+	flight._cpp._fn.Statechart.freeStatechartTransition(ptr);
 #else
 	#error "flight.Statechart: no backend for this target."
 #end

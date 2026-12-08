@@ -9,7 +9,24 @@ private extern class AmbientLightReading_Ffi {
 	@:native("flight_set_ambient_light_reading_timestamp") static function set_timestamp(ptr:cpp.Star<cpp.Void>, value:Float):Float;
 }
 
+private extern class AmbientLightReading_DirectEnumFieldFfi {
+	@:native("flight_get_ambient_light_reading_accuracy")
+	static function get_accuracy(ptr:cpp.Star<cpp.Void>):Int;
+	@:native("flight_set_ambient_light_reading_accuracy")
+	static function set_accuracy(ptr:cpp.Star<cpp.Void>, value:Int):Bool;
+}
+
 abstract AmbientLightReading(cpp.Star<cpp.Void>) {
+	public var accuracy(get, set):flight.SensorAccuracy;
+
+	inline function get_accuracy():flight.SensorAccuracy return cast AmbientLightReading_DirectEnumFieldFfi.get_accuracy(this);
+
+	inline function set_accuracy(value:flight.SensorAccuracy):flight.SensorAccuracy {
+		AmbientLightReading_DirectEnumFieldFfi.set_accuracy(this, cast value);
+		return value;
+	}
+
+
 	public var illuminance(get, set):Float;
 
 	inline function get_illuminance():Float return AmbientLightReading_Ffi.get_illuminance(this);

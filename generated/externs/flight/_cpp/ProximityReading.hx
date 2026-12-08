@@ -13,7 +13,24 @@ private extern class ProximityReading_Ffi {
 	@:native("flight_set_proximity_reading_timestamp") static function set_timestamp(ptr:cpp.Star<cpp.Void>, value:Float):Float;
 }
 
+private extern class ProximityReading_DirectEnumFieldFfi {
+	@:native("flight_get_proximity_reading_accuracy")
+	static function get_accuracy(ptr:cpp.Star<cpp.Void>):Int;
+	@:native("flight_set_proximity_reading_accuracy")
+	static function set_accuracy(ptr:cpp.Star<cpp.Void>, value:Int):Bool;
+}
+
 abstract ProximityReading(cpp.Star<cpp.Void>) {
+	public var accuracy(get, set):flight.SensorAccuracy;
+
+	inline function get_accuracy():flight.SensorAccuracy return cast ProximityReading_DirectEnumFieldFfi.get_accuracy(this);
+
+	inline function set_accuracy(value:flight.SensorAccuracy):flight.SensorAccuracy {
+		ProximityReading_DirectEnumFieldFfi.set_accuracy(this, cast value);
+		return value;
+	}
+
+
 	public var distance(get, set):Float;
 
 	inline function get_distance():Float return ProximityReading_Ffi.get_distance(this);

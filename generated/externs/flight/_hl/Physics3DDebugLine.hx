@@ -1,6 +1,23 @@
 package flight._hl;
 
+private extern class Physics3DDebugLine_DirectEnumFieldFfi {
+	@:hlNative("flight", "flight_get_physics3_ddebug_line_feature")
+	static function get_feature(ptr:hl.Bytes):Int;
+	@:hlNative("flight", "flight_set_physics3_ddebug_line_feature")
+	static function set_feature(ptr:hl.Bytes, value:Int):Bool;
+}
+
 abstract Physics3DDebugLine(hl.Bytes) {
+	public var feature(get, set):flight.Physics3DDebugFeature;
+
+	inline function get_feature():flight.Physics3DDebugFeature return cast Physics3DDebugLine_DirectEnumFieldFfi.get_feature(this);
+
+	inline function set_feature(value:flight.Physics3DDebugFeature):flight.Physics3DDebugFeature {
+		Physics3DDebugLine_DirectEnumFieldFfi.set_feature(this, cast value);
+		return value;
+	}
+
+
 	public var bodyA(get, set):Int;
 
 	inline function get_bodyA():Int return this.getI32(48);

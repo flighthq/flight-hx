@@ -1,6 +1,37 @@
 package flight._hl;
 
+private extern class Physics2DPulleyJointOptions_OptionFieldFfi {
+	@:hlNative("flight", "flight_has_physics2_dpulley_joint_options_ratio")
+	static function has_ratio(ptr:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_clear_physics2_dpulley_joint_options_ratio")
+	static function clear_ratio(ptr:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_get_physics2_dpulley_joint_options_ratio")
+	static function get_ratio(ptr:hl.Bytes, out:hl.Ref<Float>):Bool;
+	@:hlNative("flight", "flight_set_physics2_dpulley_joint_options_ratio")
+	static function set_ratio(ptr:hl.Bytes, value:Float):Bool;
+}
+
 abstract Physics2DPulleyJointOptions(hl.Bytes) {
+	public var ratio(get, set):Null<Float>;
+
+	inline function get_ratio():Null<Float> {
+		var out:Float = 0;
+		return Physics2DPulleyJointOptions_OptionFieldFfi.get_ratio(this, hl.Ref.make(out)) ? cast out : null;
+	}
+
+	inline function set_ratio(value:Null<Float>):Null<Float> {
+		if (value == null) {
+			Physics2DPulleyJointOptions_OptionFieldFfi.clear_ratio(this);
+			return null;
+		}
+		Physics2DPulleyJointOptions_OptionFieldFfi.set_ratio(this, cast value);
+		return value;
+	}
+
+	public inline function hasRatio():Bool return Physics2DPulleyJointOptions_OptionFieldFfi.has_ratio(this);
+	public inline function clearRatio():Bool return Physics2DPulleyJointOptions_OptionFieldFfi.clear_ratio(this);
+
+
 	public var constant(get, set):Float;
 
 	inline function get_constant():Float return this.getF64(112);

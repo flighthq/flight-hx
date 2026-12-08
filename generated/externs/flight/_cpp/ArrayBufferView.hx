@@ -7,7 +7,24 @@ private extern class ArrayBufferView_Ffi {
 	@:native("flight_set_array_buffer_view_byte_length") static function set_byteLength(ptr:cpp.Star<cpp.Void>, value:Int):Int;
 }
 
+private extern class ArrayBufferView_DirectEnumFieldFfi {
+	@:native("flight_get_array_buffer_view_kind")
+	static function get_kind(ptr:cpp.Star<cpp.Void>):Int;
+	@:native("flight_set_array_buffer_view_kind")
+	static function set_kind(ptr:cpp.Star<cpp.Void>, value:Int):Bool;
+}
+
 abstract ArrayBufferView(cpp.Star<cpp.Void>) {
+	public var kind(get, set):flight.ArrayBufferViewKind;
+
+	inline function get_kind():flight.ArrayBufferViewKind return cast ArrayBufferView_DirectEnumFieldFfi.get_kind(this);
+
+	inline function set_kind(value:flight.ArrayBufferViewKind):flight.ArrayBufferViewKind {
+		ArrayBufferView_DirectEnumFieldFfi.set_kind(this, cast value);
+		return value;
+	}
+
+
 	public var byteOffset(get, set):Int;
 
 	inline function get_byteOffset():Int return ArrayBufferView_Ffi.get_byteOffset(this);

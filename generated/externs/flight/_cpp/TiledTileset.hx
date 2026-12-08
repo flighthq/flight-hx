@@ -1,7 +1,6 @@
 package flight._cpp;
 
 private extern class TiledTileset_Ffi {
-	@:native("flight_free_string") static function freeString(value:cpp.RawPointer<cpp.Char>):Void;
 	@:native("flight_get_tiled_tileset_columns") static function get_columns(ptr:cpp.Star<cpp.Void>):Int;
 	@:native("flight_set_tiled_tileset_columns") static function set_columns(ptr:cpp.Star<cpp.Void>, value:Int):Int;
 	@:native("flight_get_tiled_tileset_image_height") static function get_imageHeight(ptr:cpp.Star<cpp.Void>):Int;
@@ -10,8 +9,6 @@ private extern class TiledTileset_Ffi {
 	@:native("flight_set_tiled_tileset_image_width") static function set_imageWidth(ptr:cpp.Star<cpp.Void>, value:Int):Int;
 	@:native("flight_get_tiled_tileset_margin") static function get_margin(ptr:cpp.Star<cpp.Void>):Int;
 	@:native("flight_set_tiled_tileset_margin") static function set_margin(ptr:cpp.Star<cpp.Void>, value:Int):Int;
-	@:native("flight_get_tiled_tileset_name") static function get_name(ptr:cpp.Star<cpp.Void>):cpp.RawPointer<cpp.Char>;
-	@:native("flight_set_tiled_tileset_name") static function set_name(ptr:cpp.Star<cpp.Void>, value:cpp.ConstCharStar):Bool;
 	@:native("flight_get_tiled_tileset_spacing") static function get_spacing(ptr:cpp.Star<cpp.Void>):Int;
 	@:native("flight_set_tiled_tileset_spacing") static function set_spacing(ptr:cpp.Star<cpp.Void>, value:Int):Int;
 	@:native("flight_get_tiled_tileset_tile_offset_x") static function get_tileOffsetX(ptr:cpp.Star<cpp.Void>):Int;
@@ -26,7 +23,64 @@ private extern class TiledTileset_Ffi {
 	@:native("flight_set_tiled_tileset_tile_width") static function set_tileWidth(ptr:cpp.Star<cpp.Void>, value:Int):Int;
 }
 
+private extern class TiledTileset_DirectStringFieldFfi {
+	@:native("flight_get_tiled_tileset_name")
+	static function get_name(ptr:cpp.Star<cpp.Void>):cpp.RawPointer<cpp.Char>;
+	@:native("flight_set_tiled_tileset_name")
+	static function set_name(ptr:cpp.Star<cpp.Void>, value:cpp.ConstCharStar):Bool;
+}
+
+private extern class TiledTileset_OptionStringFieldFfi {
+	@:native("flight_has_tiled_tileset_image")
+	static function has_image(ptr:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_clear_tiled_tileset_image")
+	static function clear_image(ptr:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_get_tiled_tileset_image")
+	static function get_image(ptr:cpp.Star<cpp.Void>):cpp.RawPointer<cpp.Char>;
+	@:native("flight_set_tiled_tileset_image")
+	static function set_image(ptr:cpp.Star<cpp.Void>, value:cpp.ConstCharStar):Bool;
+}
+
 abstract TiledTileset(cpp.Star<cpp.Void>) {
+	public var image(get, set):Null<String>;
+
+	inline function get_image():Null<String> {
+		var raw = TiledTileset_OptionStringFieldFfi.get_image(this);
+		if (raw == null) return null;
+		var value:String = (cast raw : cpp.ConstCharStar);
+		flight._cpp.NativeStringFfi.freeString(raw);
+		return value;
+	}
+
+	inline function set_image(value:Null<String>):Null<String> {
+		if (value == null) {
+			TiledTileset_OptionStringFieldFfi.clear_image(this);
+			return null;
+		}
+		TiledTileset_OptionStringFieldFfi.set_image(this, cast value);
+		return value;
+	}
+
+	public inline function hasImage():Bool return TiledTileset_OptionStringFieldFfi.has_image(this);
+	public inline function clearImage():Bool return TiledTileset_OptionStringFieldFfi.clear_image(this);
+
+
+	public var name(get, set):String;
+
+	inline function get_name():String {
+		var raw = TiledTileset_DirectStringFieldFfi.get_name(this);
+		if (raw == null) return null;
+		var value:String = (cast raw : cpp.ConstCharStar);
+		flight._cpp.NativeStringFfi.freeString(raw);
+		return value;
+	}
+
+	inline function set_name(value:String):String {
+		TiledTileset_DirectStringFieldFfi.set_name(this, cast value);
+		return value;
+	}
+
+
 	public var columns(get, set):Int;
 
 	inline function get_columns():Int return TiledTileset_Ffi.get_columns(this);
@@ -47,9 +101,6 @@ abstract TiledTileset(cpp.Star<cpp.Void>) {
 	inline function get_margin():Int return TiledTileset_Ffi.get_margin(this);
 
 	inline function set_margin(value:Int):Int { TiledTileset_Ffi.set_margin(this, value); return value; }
-	public var name(get, set):String;
-	inline function get_name():String { var raw = TiledTileset_Ffi.get_name(this); if (raw == null) return null; var value:String = (cast raw : cpp.ConstCharStar); TiledTileset_Ffi.freeString(raw); return value; }
-	inline function set_name(value:String):String { var raw:cpp.ConstCharStar = cast (value == null ? "" : value); TiledTileset_Ffi.set_name(this, raw); return value; }
 	public var spacing(get, set):Int;
 
 	inline function get_spacing():Int return TiledTileset_Ffi.get_spacing(this);

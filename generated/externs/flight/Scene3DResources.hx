@@ -172,6 +172,28 @@ extern inline function retryFailedScene3dResources(scene:Dynamic, resolver:Dynam
 #end
 }
 #end
+#if (hl || cpp)
+extern inline function createScene3dResourceStreamingScene(document:Dynamic, sceneIndex:Int):Dynamic {
+#if hl
+	return flight._hl._fn.Scene3DResources.createScene3dResourceStreamingScene(document, sceneIndex);
+#elseif cpp
+	return flight._cpp._fn.Scene3DResources.createScene3dResourceStreamingScene(document, sceneIndex);
+#else
+	#error "flight.Scene3DResources: no backend for this target."
+#end
+}
+#end
+#if (hl || cpp)
+extern inline function createScene3dResourceResolverContext(imageResolver:ImageResolverState, loader:ResourceLoaderContext):Scene3DResourceResolverContext {
+#if hl
+	return flight._hl._fn.Scene3DResources.createScene3dResourceResolverContext(imageResolver, loader);
+#elseif cpp
+	return flight._cpp._fn.Scene3DResources.createScene3dResourceResolverContext(imageResolver, loader);
+#else
+	#error "flight.Scene3DResources: no backend for this target."
+#end
+}
+#end
 #if (js && flight_esm)
 extern inline function createBuiltInScene3dResourceResolver(hostImage:HostImageCapability, options:Null<Scene3DResourceResolverOptions>, context:Scene3DResourceResolverContext):Dynamic {
 	return flight._js._fn.Scene3DResources.createBuiltInScene3dResourceResolver(hostImage, options, context);
@@ -272,6 +294,21 @@ extern inline function freeScene3Dresources(ptr:Scene3DResources):Void {
 	flight._hl._fn.Scene3DResources.freeScene3Dresources(ptr);
 #elseif cpp
 	flight._cpp._fn.Scene3DResources.freeScene3Dresources(ptr);
+#else
+	#error "flight.Scene3DResources: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
+extern inline function freeScene3DresourceResolverContext(ptr:Scene3DResourceResolverContext):Void {
+	flight._js._fn.Scene3DResources.freeScene3DresourceResolverContext(ptr);
+}
+#else
+extern inline function freeScene3DresourceResolverContext(ptr:Scene3DResourceResolverContext):Void {
+#if hl
+	flight._hl._fn.Scene3DResources.freeScene3DresourceResolverContext(ptr);
+#elseif cpp
+	flight._cpp._fn.Scene3DResources.freeScene3DresourceResolverContext(ptr);
 #else
 	#error "flight.Scene3DResources: no backend for this target."
 #end

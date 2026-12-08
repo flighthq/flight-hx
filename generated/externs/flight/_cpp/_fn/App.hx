@@ -115,6 +115,8 @@ extern class App {
 	public static function stopAppLoop(app:cpp.Star<cpp.Void>):Void;
 	@:native("flight_unregister_app_loop_window")
 	public static function unregisterAppLoopWindow(app:cpp.Star<cpp.Void>, win:cpp.Star<cpp.Void>):Void;
+	@:native("flight_create_app_pointer_lock_state")
+	public static function createAppPointerLockState():cpp.Star<cpp.Void>;
 	@:native("flight_create_app_window")
 	public static function createAppWindow():cpp.Star<cpp.Void>;
 	@:native("flight_attach_window")
@@ -159,8 +161,6 @@ extern class App {
 	public static function detachWindowVisibility(win:cpp.Star<cpp.Void>):Void;
 	@:native("flight_dispose_app_window")
 	public static function disposeAppWindow(win:cpp.Star<cpp.Void>):Void;
-	@:native("flight_exit_app_input_pointer_lock")
-	public static function exitAppInputPointerLock(state:cpp.Star<cpp.Void>, hostInputPointerLock:flight._cpp.HostInputPointerLockCapability):flight._cpp.InputPointerLockExitFuture;
 	@:native("flight_flash_window_frame")
 	public static function flashWindowFrame(hostWindowAttention:flight._cpp.HostWindowAttentionCapability, win:cpp.Star<cpp.Void>):Void;
 	@:native("flight_focus_window")
@@ -169,8 +169,6 @@ extern class App {
 	public static function getWindowBounds(out:flight._cpp.WindowBounds, hostWindowGeometry:flight._cpp.HostWindowGeometryCapability, win:cpp.Star<cpp.Void>):Void;
 	@:native("flight_hide_window")
 	public static function hideWindow(hostWindowVisibility:flight._cpp.HostWindowVisibilityCapability, win:cpp.Star<cpp.Void>):Void;
-	@:native("flight_lock_app_input_pointer")
-	public static function lockAppInputPointer(state:cpp.Star<cpp.Void>, hostInputPointerLock:flight._cpp.HostInputPointerLockCapability, target:flight._cpp.InputTargetHandle):flight._cpp.InputPointerLockRequestFuture;
 	@:native("flight_maximize_window")
 	public static function maximizeWindow(hostWindowState:flight._cpp.HostWindowStateCapability, win:cpp.Star<cpp.Void>):Void;
 	@:native("flight_minimize_window")
@@ -227,10 +225,8 @@ extern class App {
 	public static function freeAppLoopRef(ptr:flight._cpp.AppLoop):Void;
 	@:native("flight_free_app_window_ref")
 	public static function freeAppWindowRef(ptr:flight._cpp.AppWindow):Void;
-	@:native("flight_free_input_pointer_lock_exit_future")
-	public static function freeInputPointerLockExitFuture(ptr:flight._cpp.InputPointerLockExitFuture):Void;
-	@:native("flight_free_input_pointer_lock_request_future")
-	public static function freeInputPointerLockRequestFuture(ptr:flight._cpp.InputPointerLockRequestFuture):Void;
+	@:native("flight_free_app_pointer_lock_state_ref")
+	public static function freeAppPointerLockStateRef(ptr:flight._cpp.AppPointerLockState):Void;
 	@:native("flight_free_string")
 	public static function freeString(ptr:cpp.ConstCharStar):Void;
 }

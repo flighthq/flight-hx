@@ -1,6 +1,23 @@
 package flight._hl;
 
+private extern class AreaLight_DirectEnumFieldFfi {
+	@:hlNative("flight", "flight_get_area_light_intensity_unit")
+	static function get_intensityUnit(ptr:hl.Bytes):Int;
+	@:hlNative("flight", "flight_set_area_light_intensity_unit")
+	static function set_intensityUnit(ptr:hl.Bytes, value:Int):Bool;
+}
+
 abstract AreaLight(hl.Bytes) {
+	public var intensityUnit(get, set):flight.LightUnit;
+
+	inline function get_intensityUnit():flight.LightUnit return cast AreaLight_DirectEnumFieldFfi.get_intensityUnit(this);
+
+	inline function set_intensityUnit(value:flight.LightUnit):flight.LightUnit {
+		AreaLight_DirectEnumFieldFfi.set_intensityUnit(this, cast value);
+		return value;
+	}
+
+
 	public var castsShadow(get, set):Bool;
 
 	inline function get_castsShadow():Bool return this.getUI8(16) != 0;

@@ -326,6 +326,17 @@ extern inline function parsePixiParticleDocument(json:String):PixiParseResult {
 #end
 }
 #end
+#if (hl || cpp)
+extern inline function createParticleAllFormats():Dynamic {
+#if hl
+	return flight._hl._fn.ParticlesFormats.createParticleAllFormats();
+#elseif cpp
+	return flight._cpp._fn.ParticlesFormats.createParticleAllFormats();
+#else
+	#error "flight.ParticlesFormats: no backend for this target."
+#end
+}
+#end
 #if (js && flight_esm)
 extern inline function applyParticleImportOptions(registry:ParticleFormatRegistry, options:ParticleImportOptions):Void {
 	flight._js._fn.ParticlesFormats.applyParticleImportOptions(registry, options);
@@ -336,6 +347,72 @@ extern inline function applyParticleImportOptions(registry:ParticleFormatRegistr
 	flight._hl._fn.ParticlesFormats.applyParticleImportOptions(registry, options);
 #elseif cpp
 	flight._cpp._fn.ParticlesFormats.applyParticleImportOptions(registry, options);
+#else
+	#error "flight.ParticlesFormats: no backend for this target."
+#end
+}
+#end
+#if (hl || cpp)
+extern inline function getLibgdxParticleFormat():ParticleFormatDescriptor {
+#if hl
+	return flight._hl._fn.ParticlesFormats.getLibgdxParticleFormat();
+#elseif cpp
+	return flight._cpp._fn.ParticlesFormats.getLibgdxParticleFormat();
+#else
+	#error "flight.ParticlesFormats: no backend for this target."
+#end
+}
+#end
+#if (hl || cpp)
+extern inline function getParticleDesignerParticleFormat():ParticleFormatDescriptor {
+#if hl
+	return flight._hl._fn.ParticlesFormats.getParticleDesignerParticleFormat();
+#elseif cpp
+	return flight._cpp._fn.ParticlesFormats.getParticleDesignerParticleFormat();
+#else
+	#error "flight.ParticlesFormats: no backend for this target."
+#end
+}
+#end
+#if (hl || cpp)
+extern inline function getPixiParticleFormat():ParticleFormatDescriptor {
+#if hl
+	return flight._hl._fn.ParticlesFormats.getPixiParticleFormat();
+#elseif cpp
+	return flight._cpp._fn.ParticlesFormats.getPixiParticleFormat();
+#else
+	#error "flight.ParticlesFormats: no backend for this target."
+#end
+}
+#end
+#if (hl || cpp)
+extern inline function getSpineParticleFormat():ParticleFormatDescriptor {
+#if hl
+	return flight._hl._fn.ParticlesFormats.getSpineParticleFormat();
+#elseif cpp
+	return flight._cpp._fn.ParticlesFormats.getSpineParticleFormat();
+#else
+	#error "flight.ParticlesFormats: no backend for this target."
+#end
+}
+#end
+#if (hl || cpp)
+extern inline function getStarlingPexParticleFormat():ParticleFormatDescriptor {
+#if hl
+	return flight._hl._fn.ParticlesFormats.getStarlingPexParticleFormat();
+#elseif cpp
+	return flight._cpp._fn.ParticlesFormats.getStarlingPexParticleFormat();
+#else
+	#error "flight.ParticlesFormats: no backend for this target."
+#end
+}
+#end
+#if (hl || cpp)
+extern inline function getUnityParticleFormat():ParticleFormatDescriptor {
+#if hl
+	return flight._hl._fn.ParticlesFormats.getUnityParticleFormat();
+#elseif cpp
+	return flight._cpp._fn.ParticlesFormats.getUnityParticleFormat();
 #else
 	#error "flight.ParticlesFormats: no backend for this target."
 #end
@@ -743,6 +820,21 @@ extern inline function freePixiParseResult(ptr:PixiParseResult):Void {
 	flight._hl._fn.ParticlesFormats.freePixiParseResult(ptr);
 #elseif cpp
 	flight._cpp._fn.ParticlesFormats.freePixiParseResult(ptr);
+#else
+	#error "flight.ParticlesFormats: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
+extern inline function freeParticleFormatDescriptor(ptr:ParticleFormatDescriptor):Void {
+	flight._js._fn.ParticlesFormats.freeParticleFormatDescriptor(ptr);
+}
+#else
+extern inline function freeParticleFormatDescriptor(ptr:ParticleFormatDescriptor):Void {
+#if hl
+	flight._hl._fn.ParticlesFormats.freeParticleFormatDescriptor(ptr);
+#elseif cpp
+	flight._cpp._fn.ParticlesFormats.freeParticleFormatDescriptor(ptr);
 #else
 	#error "flight.ParticlesFormats: no backend for this target."
 #end

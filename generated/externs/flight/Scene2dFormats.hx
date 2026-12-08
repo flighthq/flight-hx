@@ -91,11 +91,11 @@ extern inline function createLottieRegistry():LottieRegistry {
 }
 #end
 #if (js && flight_esm)
-extern inline function getLottieLayerHandler(registry:LottieRegistry, kind:LottieLayerKind):Null<LottieLayerHandler> {
+extern inline function getLottieLayerHandler(registry:LottieRegistry, kind:Int):Null<LottieLayerHandler> {
 	return flight._js._fn.Scene2dFormats.getLottieLayerHandler(registry, kind);
 }
 #else
-extern inline function getLottieLayerHandler(registry:LottieRegistry, kind:LottieLayerKind):LottieLayerHandler {
+extern inline function getLottieLayerHandler(registry:LottieRegistry, kind:Int):LottieLayerHandler {
 #if hl
 	return flight._hl._fn.Scene2dFormats.getLottieLayerHandler(registry, kind);
 #elseif cpp
@@ -136,11 +136,11 @@ extern inline function getLottieShapeItemHandler(registry:LottieRegistry, kind:S
 }
 #end
 #if (js && flight_esm)
-extern inline function registerLottieLayerHandler(registry:LottieRegistry, kind:LottieLayerKind, handle:LottieLayerHandler):Void {
+extern inline function registerLottieLayerHandler(registry:LottieRegistry, kind:Int, handle:LottieLayerHandler):Void {
 	flight._js._fn.Scene2dFormats.registerLottieLayerHandler(registry, kind, handle);
 }
 #else
-extern inline function registerLottieLayerHandler(registry:LottieRegistry, kind:LottieLayerKind, handle:LottieLayerHandler):Void {
+extern inline function registerLottieLayerHandler(registry:LottieRegistry, kind:Int, handle:LottieLayerHandler):Void {
 #if hl
 	flight._hl._fn.Scene2dFormats.registerLottieLayerHandler(registry, kind, handle);
 #elseif cpp
@@ -181,11 +181,11 @@ extern inline function registerLottieShapeItemHandler(registry:LottieRegistry, k
 }
 #end
 #if (js && flight_esm)
-extern inline function unregisterLottieLayerHandler(registry:LottieRegistry, kind:LottieLayerKind):Bool {
+extern inline function unregisterLottieLayerHandler(registry:LottieRegistry, kind:Int):Bool {
 	return flight._js._fn.Scene2dFormats.unregisterLottieLayerHandler(registry, kind);
 }
 #else
-extern inline function unregisterLottieLayerHandler(registry:LottieRegistry, kind:LottieLayerKind):Bool {
+extern inline function unregisterLottieLayerHandler(registry:LottieRegistry, kind:Int):Bool {
 #if hl
 	return flight._hl._fn.Scene2dFormats.unregisterLottieLayerHandler(registry, kind);
 #elseif cpp
@@ -626,16 +626,6 @@ extern inline function registerRiveShapeHandlers(registry:RiveImportRegistry):Vo
 extern inline function appendRiveShapeGeometry(shape:Dynamic, paths:Dynamic):Void {
 	flight._js._fn.Scene2dFormats.appendRiveShapeGeometry(shape, paths);
 }
-#else
-extern inline function appendRiveShapeGeometry(shape:flight.FlightNode, paths:Dynamic, pathsLen:Int):Void {
-#if hl
-	flight._hl._fn.Scene2dFormats.appendRiveShapeGeometry(shape, paths, pathsLen);
-#elseif cpp
-	flight._cpp._fn.Scene2dFormats.appendRiveShapeGeometry(shape, paths, pathsLen);
-#else
-	#error "flight.Scene2dFormats: no backend for this target."
-#end
-}
 #end
 #if (js && flight_esm)
 extern inline function registerRivePaintHandlers(registry:RiveImportRegistry):Void {
@@ -913,6 +903,36 @@ extern inline function svgRequirementKeyNamespace():String {
 	return cast flight._hl._fn.Scene2dFormats.svgRequirementKeyNamespace();
 #elseif cpp
 	return cast flight._cpp._fn.Scene2dFormats.svgRequirementKeyNamespace();
+#else
+	#error "flight.Scene2dFormats: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
+extern inline function freeLottieShapePath(ptr:LottieShapePath):Void {
+	flight._js._fn.Scene2dFormats.freeLottieShapePath(ptr);
+}
+#else
+extern inline function freeLottieShapePath(ptr:LottieShapePath):Void {
+#if hl
+	flight._hl._fn.Scene2dFormats.freeLottieShapePath(ptr);
+#elseif cpp
+	flight._cpp._fn.Scene2dFormats.freeLottieShapePath(ptr);
+#else
+	#error "flight.Scene2dFormats: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
+extern inline function freeLottieGradientPaint(ptr:LottieGradientPaint):Void {
+	flight._js._fn.Scene2dFormats.freeLottieGradientPaint(ptr);
+}
+#else
+extern inline function freeLottieGradientPaint(ptr:LottieGradientPaint):Void {
+#if hl
+	flight._hl._fn.Scene2dFormats.freeLottieGradientPaint(ptr);
+#elseif cpp
+	flight._cpp._fn.Scene2dFormats.freeLottieGradientPaint(ptr);
 #else
 	#error "flight.Scene2dFormats: no backend for this target."
 #end

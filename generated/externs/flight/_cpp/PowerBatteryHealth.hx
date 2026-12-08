@@ -11,7 +11,24 @@ private extern class PowerBatteryHealth_Ffi {
 	@:native("flight_set_power_battery_health_voltage") static function set_voltage(ptr:cpp.Star<cpp.Void>, value:Single):Single;
 }
 
+private extern class PowerBatteryHealth_DirectEnumFieldFfi {
+	@:native("flight_get_power_battery_health_health_state")
+	static function get_healthState(ptr:cpp.Star<cpp.Void>):Int;
+	@:native("flight_set_power_battery_health_health_state")
+	static function set_healthState(ptr:cpp.Star<cpp.Void>, value:Int):Bool;
+}
+
 abstract PowerBatteryHealth(cpp.Star<cpp.Void>) {
+	public var healthState(get, set):flight.PowerBatteryHealthState;
+
+	inline function get_healthState():flight.PowerBatteryHealthState return cast PowerBatteryHealth_DirectEnumFieldFfi.get_healthState(this);
+
+	inline function set_healthState(value:flight.PowerBatteryHealthState):flight.PowerBatteryHealthState {
+		PowerBatteryHealth_DirectEnumFieldFfi.set_healthState(this, cast value);
+		return value;
+	}
+
+
 	public var capacityWearLevel(get, set):Single;
 
 	inline function get_capacityWearLevel():Single return PowerBatteryHealth_Ffi.get_capacityWearLevel(this);

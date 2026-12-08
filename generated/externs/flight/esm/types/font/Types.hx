@@ -21,6 +21,8 @@ typedef GlyphRasterizerOperation = String;
 
 typedef HostFontLoadingCapability = { addFontFace:((face:Dynamic) -> Void), checkFontFace:((shorthand:String) -> Bool), loadFontFaces:((shorthand:String) -> js.lib.Promise<Array<Dynamic>>), whenReady:(() -> js.lib.Promise<Void>) };
 
+typedef HostFontUrlFetchCapability = { fetchFontUrl:((url:String) -> js.lib.Promise<js.lib.Uint8Array>) };
+
 typedef HostGlyphRasterizerCapability = { rasterize:((codepoint:Float, options:flight.esm.types.font.Types.GlyphRasterizeOptions) -> Null<flight.esm.types.font.Types.GlyphRasterizedBitmap>), ?measureMetrics:Null<((options:flight.esm.types.font.Types.GlyphRasterizeOptions) -> Null<flight.esm.types.font.Types.GlyphMetrics>)> };
 
 #else

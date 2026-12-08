@@ -73,5 +73,9 @@ extern class Command {
 	/** Native allocation release is unnecessary on JavaScript. */
 	public static inline function freeUnitSignal(ptr:flight._js.UnitSignal):Void {}
 	/** Native allocation release is unnecessary on JavaScript. */
+	public static inline function freeCommandPropertyAccessRef(ptr:flight._js.CommandPropertyAccess):Void {}
+	/** Native allocation release is unnecessary on JavaScript. */
+	public static inline function freeUnknown(ptr:flight._js.Unknown):Void {}
+	/** Native allocation release is unnecessary on JavaScript. */
 	public static inline function freeCommandDispatchExplanation(ptr:flight._js.CommandDispatchExplanation):Void {}
 }

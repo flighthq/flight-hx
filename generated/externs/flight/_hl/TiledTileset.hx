@@ -1,15 +1,71 @@
 package flight._hl;
 
-private extern class TiledTileset_Ffi {
-	@:hlNative("flight", "flight_free_string")
-	static function freeString(value:hl.Bytes):Void;
+private extern class TiledTileset_DirectStringFieldFfi {
 	@:hlNative("flight", "flight_get_tiled_tileset_name")
 	static function get_name(ptr:hl.Bytes):hl.Bytes;
 	@:hlNative("flight", "flight_set_tiled_tileset_name")
 	static function set_name(ptr:hl.Bytes, value:hl.Bytes):Bool;
 }
 
+private extern class TiledTileset_OptionStringFieldFfi {
+	@:hlNative("flight", "flight_has_tiled_tileset_image")
+	static function has_image(ptr:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_clear_tiled_tileset_image")
+	static function clear_image(ptr:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_get_tiled_tileset_image")
+	static function get_image(ptr:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_set_tiled_tileset_image")
+	static function set_image(ptr:hl.Bytes, value:hl.Bytes):Bool;
+}
+
 abstract TiledTileset(hl.Bytes) {
+	public var image(get, set):Null<String>;
+
+	inline function get_image():Null<String> {
+		var raw = TiledTileset_OptionStringFieldFfi.get_image(this);
+		if (raw == null) return null;
+		var value = @:privateAccess String.fromUTF8(raw);
+		flight._hl.NativeStringFfi.freeString(raw);
+		return value;
+	}
+
+	inline function set_image(value:Null<String>):Null<String> {
+		if (value == null) {
+			TiledTileset_OptionStringFieldFfi.clear_image(this);
+			return null;
+		}
+		var encoded = haxe.io.Bytes.ofString(value);
+		var raw = new hl.Bytes(encoded.length + 1);
+		raw.blit(0, encoded.getData(), 0, encoded.length);
+		raw.setUI8(encoded.length, 0);
+		TiledTileset_OptionStringFieldFfi.set_image(this, raw);
+		return value;
+	}
+
+	public inline function hasImage():Bool return TiledTileset_OptionStringFieldFfi.has_image(this);
+	public inline function clearImage():Bool return TiledTileset_OptionStringFieldFfi.clear_image(this);
+
+
+	public var name(get, set):String;
+
+	inline function get_name():String {
+		var raw = TiledTileset_DirectStringFieldFfi.get_name(this);
+		if (raw == null) return null;
+		var value = @:privateAccess String.fromUTF8(raw);
+		flight._hl.NativeStringFfi.freeString(raw);
+		return value;
+	}
+
+	inline function set_name(value:String):String {
+		var encoded = haxe.io.Bytes.ofString(value);
+		var raw = new hl.Bytes(encoded.length + 1);
+		raw.blit(0, encoded.getData(), 0, encoded.length);
+		raw.setUI8(encoded.length, 0);
+		TiledTileset_DirectStringFieldFfi.set_name(this, raw);
+		return value;
+	}
+
+
 	public var columns(get, set):Int;
 
 	inline function get_columns():Int return this.getI32(100);
@@ -30,9 +86,6 @@ abstract TiledTileset(hl.Bytes) {
 	inline function get_margin():Int return this.getI32(112);
 
 	inline function set_margin(value:Int):Int { this.setI32(112, value); return value; }
-	public var name(get, set):String;
-	inline function get_name():String { var raw = TiledTileset_Ffi.get_name(this); if (raw == null) return null; var value:String = @:privateAccess String.fromUTF8(raw); TiledTileset_Ffi.freeString(raw); return value; }
-	inline function set_name(value:String):String { var bytes = haxe.io.Bytes.ofString(value == null ? "" : value); var raw = new hl.Bytes(bytes.length + 1); raw.blit(0, bytes.getData(), 0, bytes.length); raw.setUI8(bytes.length, 0); TiledTileset_Ffi.set_name(this, raw); return value; }
 	public var spacing(get, set):Int;
 
 	inline function get_spacing():Int return this.getI32(116);

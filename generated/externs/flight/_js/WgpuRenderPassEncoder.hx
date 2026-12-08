@@ -5,6 +5,7 @@ typedef WgpuRenderPassEncoder = {
 	var drawIndexed:(indexCount:Float, ?instanceCount:Float, ?firstIndex:Float, ?baseVertex:Float, ?firstInstance:Float) -> Void;
 	var end:() -> Void;
 	var setBindGroup:(index:Float, bindGroup:Dynamic, ?dynamicOffsets:haxe.extern.EitherType<haxe.ds.ReadOnlyArray<Float>, js.lib.Uint32Array>) -> Void;
+	@:optional var setBlendConstant:(color:flight._js.WgpuColor) -> Void;
 	var setIndexBuffer:(buffer:flight._js.WgpuBuffer, indexFormat:flight._js.WgpuIndexFormat, ?offset:Float, ?size:Float) -> Void;
 	var setPipeline:(pipeline:Dynamic) -> Void;
 	var setScissorRect:(x:Float, y:Float, width:Float, height:Float) -> Void;

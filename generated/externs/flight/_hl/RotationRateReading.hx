@@ -1,6 +1,23 @@
 package flight._hl;
 
+private extern class RotationRateReading_DirectEnumFieldFfi {
+	@:hlNative("flight", "flight_get_rotation_rate_reading_accuracy")
+	static function get_accuracy(ptr:hl.Bytes):Int;
+	@:hlNative("flight", "flight_set_rotation_rate_reading_accuracy")
+	static function set_accuracy(ptr:hl.Bytes, value:Int):Bool;
+}
+
 abstract RotationRateReading(hl.Bytes) {
+	public var accuracy(get, set):flight.SensorAccuracy;
+
+	inline function get_accuracy():flight.SensorAccuracy return cast RotationRateReading_DirectEnumFieldFfi.get_accuracy(this);
+
+	inline function set_accuracy(value:flight.SensorAccuracy):flight.SensorAccuracy {
+		RotationRateReading_DirectEnumFieldFfi.set_accuracy(this, cast value);
+		return value;
+	}
+
+
 	public var alpha(get, set):Float;
 
 	inline function get_alpha():Float return this.getF64(16);

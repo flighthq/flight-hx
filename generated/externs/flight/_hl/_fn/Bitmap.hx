@@ -21,6 +21,10 @@ extern class Bitmap {
 	public static function setBitmapAlpha(out:flight._hl.BitmapRegion, alpha:Single):Void;
 	@:hlNative("flight", "flight_bevel_bitmap")
 	public static function bevelBitmap(out:hl.Bytes, outLen:Int, scratch:hl.Bytes, scratchLen:Int, source:flight._hl.BitmapRegion, options:flight._hl.BitmapBevelOptions):Void;
+	@:hlNative("flight", "flight_create_bitmap_bevel_options")
+	public static function createBitmapBevelOptions():flight._hl.BitmapBevelOptions;
+	@:hlNative("flight", "flight_create_bitmap_box_blur_options")
+	public static function createBitmapBoxBlurOptions():flight._hl.BitmapBoxBlurOptions;
 	@:hlNative("flight", "flight_blur_bitmap_pixels_horizontal")
 	public static function blurBitmapPixelsHorizontal(out:hl.Bytes, outLen:Int, source:hl.Bytes, sourceLen:Int, width:Int, height:Int, radius:Int):Void;
 	@:hlNative("flight", "flight_blur_bitmap_pixels_horizontal_weighted")
@@ -62,9 +66,9 @@ extern class Bitmap {
 	@:hlNative("flight", "flight_get_bitmap_mismatch")
 	public static function getBitmapMismatch(source:flight._hl.Bitmap, other:flight._hl.Bitmap, channelTolerance:Int):flight._hl.BitmapMismatch;
 	@:hlNative("flight", "flight_composite_bitmap_pixels")
-	public static function compositeBitmapPixels(dest:flight._hl.BitmapRegion, pixels:hl.Bytes, pixelsLen:Int, mode:flight._hl.BitmapCompositeMode):Void;
+	public static function compositeBitmapPixels(dest:flight._hl.BitmapRegion, pixels:hl.Bytes, pixelsLen:Int, mode:Int):Void;
 	@:hlNative("flight", "flight_composite_bitmap_region")
-	public static function compositeBitmapRegion(dest:flight._hl.BitmapRegion, source:flight._hl.BitmapRegion, mode:flight._hl.BitmapCompositeMode):Void;
+	public static function compositeBitmapRegion(dest:flight._hl.BitmapRegion, source:flight._hl.BitmapRegion, mode:Int):Void;
 	@:hlNative("flight", "flight_extract_bitmap_pixels")
 	public static function extractBitmapPixels(out:hl.Bytes, outLen:Int, source:flight._hl.BitmapRegion):Void;
 	@:hlNative("flight", "flight_extract_bitmap_pixels32")
@@ -75,8 +79,10 @@ extern class Bitmap {
 	public static function writeBitmapPixels32(dest:flight._hl.BitmapRegion, pixels:hl.Bytes, pixelsLen:Int):Void;
 	@:hlNative("flight", "flight_convolve_bitmap")
 	public static function convolveBitmap(out:hl.Bytes, outLen:Int, source:flight._hl.BitmapRegion, options:flight._hl.BitmapConvolutionOptions):Void;
+	@:hlNative("flight", "flight_create_bitmap_convolution_options")
+	public static function createBitmapConvolutionOptions():flight._hl.BitmapConvolutionOptions;
 	@:hlNative("flight", "flight_copy_bitmap_channel")
-	public static function copyBitmapChannel(dest:flight._hl.BitmapRegion, destChannel:flight._hl.ImageChannel, source:flight._hl.BitmapRegion, sourceChannel:flight._hl.ImageChannel):Void;
+	public static function copyBitmapChannel(dest:flight._hl.BitmapRegion, destChannel:Int, source:flight._hl.BitmapRegion, sourceChannel:Int):Void;
 	@:hlNative("flight", "flight_copy_bitmap_pixels")
 	public static function copyBitmapPixels(dest:flight._hl.BitmapRegion, source:flight._hl.BitmapRegion, composite:Bool):Void;
 	@:hlNative("flight", "flight_get_bitmap_coverage")
@@ -87,6 +93,8 @@ extern class Bitmap {
 	public static function extendBitmap(source:flight._hl.Bitmap, left:Int, top:Int, right:Int, bottom:Int, edgeMode:Int, fillColor:Int):flight._hl.Bitmap;
 	@:hlNative("flight", "flight_trim_bitmap")
 	public static function trimBitmap(source:flight._hl.Bitmap):flight._hl.Bitmap;
+	@:hlNative("flight", "flight_create_bitmap_displacement_map_options")
+	public static function createBitmapDisplacementMapOptions(map:flight._hl.BitmapRegion):flight._hl.BitmapDisplacementMapOptions;
 	@:hlNative("flight", "flight_displace_bitmap")
 	public static function displaceBitmap(out:hl.Bytes, outLen:Int, source:flight._hl.BitmapRegion, options:flight._hl.BitmapDisplacementMapOptions):Void;
 	@:hlNative("flight", "flight_dissolve_bitmap_pixels")
@@ -125,6 +133,8 @@ extern class Bitmap {
 	public static function premultiplyBitmapPixels(out:hl.Bytes, outLen:Int, source:hl.Bytes, sourceLen:Int, length:Int):Void;
 	@:hlNative("flight", "flight_unpremultiply_bitmap_pixels")
 	public static function unpremultiplyBitmapPixels(out:hl.Bytes, outLen:Int, source:hl.Bytes, sourceLen:Int, length:Int):Void;
+	@:hlNative("flight", "flight_create_bitmap_gradient_bevel_options")
+	public static function createBitmapGradientBevelOptions():flight._hl.BitmapGradientBevelOptions;
 	@:hlNative("flight", "flight_build_bitmap_gradient_ramp")
 	public static function buildBitmapGradientRamp(out:hl.Bytes, outLen:Int, colors:hl.Bytes, colorsLen:Int, alphas:hl.Bytes, alphasLen:Int, ratios:hl.Bytes, ratiosLen:Int):Void;
 	@:hlNative("flight", "flight_gradient_bevel_bitmap")
@@ -166,7 +176,7 @@ extern class Bitmap {
 	@:hlNative("flight", "flight_get_bitmap_pixel")
 	public static function getBitmapPixel(source:flight._hl.Bitmap, x:Int, y:Int):Int;
 	@:hlNative("flight", "flight_get_bitmap_pixel_channel")
-	public static function getBitmapPixelChannel(source:flight._hl.Bitmap, x:Int, y:Int, channel:flight._hl.ImageChannel):Int;
+	public static function getBitmapPixelChannel(source:flight._hl.Bitmap, x:Int, y:Int, channel:Int):Int;
 	@:hlNative("flight", "flight_get_bitmap_pixel_luminance")
 	public static function getBitmapPixelLuminance(source:flight._hl.Bitmap, x:Int, y:Int):Int;
 	@:hlNative("flight", "flight_get_bitmap_pixel_rgb")
@@ -221,12 +231,22 @@ extern class Bitmap {
 	public static function warpBitmapQuad(dest:flight._hl.BitmapRegion, source:flight._hl.BitmapRegion, dstQuad:hl.Bytes, edgeMode:Int, sampleMode:Int):Void;
 	@:hlNative("flight", "flight_free_bitmap_ref")
 	public static function freeBitmapRef(ptr:flight._hl.Bitmap):Void;
+	@:hlNative("flight", "flight_free_bitmap_bevel_options")
+	public static function freeBitmapBevelOptions(ptr:flight._hl.BitmapBevelOptions):Void;
+	@:hlNative("flight", "flight_free_bitmap_box_blur_options")
+	public static function freeBitmapBoxBlurOptions(ptr:flight._hl.BitmapBoxBlurOptions):Void;
 	@:hlNative("flight", "flight_free_bitmap_mismatch")
 	public static function freeBitmapMismatch(ptr:flight._hl.BitmapMismatch):Void;
+	@:hlNative("flight", "flight_free_bitmap_convolution_options")
+	public static function freeBitmapConvolutionOptions(ptr:flight._hl.BitmapConvolutionOptions):Void;
+	@:hlNative("flight", "flight_free_bitmap_displacement_map_options")
+	public static function freeBitmapDisplacementMapOptions(ptr:flight._hl.BitmapDisplacementMapOptions):Void;
 	@:hlNative("flight", "flight_free_bitmap_encode_failure_explanation")
 	public static function freeBitmapEncodeFailureExplanation(ptr:flight._hl.BitmapEncodeFailureExplanation):Void;
 	@:hlNative("flight", "flight_free_bitmap_fingerprint")
 	public static function freeBitmapFingerprint(ptr:flight._hl.BitmapFingerprint):Void;
+	@:hlNative("flight", "flight_free_bitmap_gradient_bevel_options")
+	public static function freeBitmapGradientBevelOptions(ptr:flight._hl.BitmapGradientBevelOptions):Void;
 	@:hlNative("flight", "flight_free_bitmap_histogram")
 	public static function freeBitmapHistogram(ptr:flight._hl.BitmapHistogram):Void;
 	@:hlNative("flight", "flight_free_bitmap_region")

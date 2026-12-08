@@ -13,9 +13,6 @@ abstract UnityParticleDocument(Dynamic) {
 	public var maxParticles(get, set):Float;
 	inline function get_maxParticles():Float return untyped this.maxParticles;
 	inline function set_maxParticles(value:Float):Float return untyped this.maxParticles = value;
-	public var name(get, set):String;
-	inline function get_name():String return untyped this.name;
-	inline function set_name(value:String):String return untyped this.name = value;
 	public var physicsGravity(get, set):Float;
 	inline function get_physicsGravity():Float return untyped this.physicsGravity;
 	inline function set_physicsGravity(value:Float):Float return untyped this.physicsGravity = value;

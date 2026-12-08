@@ -1,8 +1,6 @@
 package flight._hl;
 
-private extern class RiveFileAsset_Ffi {
-	@:hlNative("flight", "flight_free_string")
-	static function freeString(value:hl.Bytes):Void;
+private extern class RiveFileAsset_DirectStringFieldFfi {
 	@:hlNative("flight", "flight_get_rive_file_asset_cdn_base_url")
 	static function get_cdnBaseUrl(ptr:hl.Bytes):hl.Bytes;
 	@:hlNative("flight", "flight_set_rive_file_asset_cdn_base_url")
@@ -19,19 +17,68 @@ private extern class RiveFileAsset_Ffi {
 
 abstract RiveFileAsset(hl.Bytes) {
 	public var cdnBaseUrl(get, set):String;
-	inline function get_cdnBaseUrl():String { var raw = RiveFileAsset_Ffi.get_cdnBaseUrl(this); if (raw == null) return null; var value:String = @:privateAccess String.fromUTF8(raw); RiveFileAsset_Ffi.freeString(raw); return value; }
-	inline function set_cdnBaseUrl(value:String):String { var bytes = haxe.io.Bytes.ofString(value == null ? "" : value); var raw = new hl.Bytes(bytes.length + 1); raw.blit(0, bytes.getData(), 0, bytes.length); raw.setUI8(bytes.length, 0); RiveFileAsset_Ffi.set_cdnBaseUrl(this, raw); return value; }
+
+	inline function get_cdnBaseUrl():String {
+		var raw = RiveFileAsset_DirectStringFieldFfi.get_cdnBaseUrl(this);
+		if (raw == null) return null;
+		var value = @:privateAccess String.fromUTF8(raw);
+		flight._hl.NativeStringFfi.freeString(raw);
+		return value;
+	}
+
+	inline function set_cdnBaseUrl(value:String):String {
+		var encoded = haxe.io.Bytes.ofString(value);
+		var raw = new hl.Bytes(encoded.length + 1);
+		raw.blit(0, encoded.getData(), 0, encoded.length);
+		raw.setUI8(encoded.length, 0);
+		RiveFileAsset_DirectStringFieldFfi.set_cdnBaseUrl(this, raw);
+		return value;
+	}
+
+	public var kind(get, set):String;
+
+	inline function get_kind():String {
+		var raw = RiveFileAsset_DirectStringFieldFfi.get_kind(this);
+		if (raw == null) return null;
+		var value = @:privateAccess String.fromUTF8(raw);
+		flight._hl.NativeStringFfi.freeString(raw);
+		return value;
+	}
+
+	inline function set_kind(value:String):String {
+		var encoded = haxe.io.Bytes.ofString(value);
+		var raw = new hl.Bytes(encoded.length + 1);
+		raw.blit(0, encoded.getData(), 0, encoded.length);
+		raw.setUI8(encoded.length, 0);
+		RiveFileAsset_DirectStringFieldFfi.set_kind(this, raw);
+		return value;
+	}
+
+	public var name(get, set):String;
+
+	inline function get_name():String {
+		var raw = RiveFileAsset_DirectStringFieldFfi.get_name(this);
+		if (raw == null) return null;
+		var value = @:privateAccess String.fromUTF8(raw);
+		flight._hl.NativeStringFfi.freeString(raw);
+		return value;
+	}
+
+	inline function set_name(value:String):String {
+		var encoded = haxe.io.Bytes.ofString(value);
+		var raw = new hl.Bytes(encoded.length + 1);
+		raw.blit(0, encoded.getData(), 0, encoded.length);
+		raw.setUI8(encoded.length, 0);
+		RiveFileAsset_DirectStringFieldFfi.set_name(this, raw);
+		return value;
+	}
+
+
 	public var height(get, set):Float;
 
 	inline function get_height():Float return this.getF64(40);
 
 	inline function set_height(value:Float):Float { this.setF64(40, value); return value; }
-	public var kind(get, set):String;
-	inline function get_kind():String { var raw = RiveFileAsset_Ffi.get_kind(this); if (raw == null) return null; var value:String = @:privateAccess String.fromUTF8(raw); RiveFileAsset_Ffi.freeString(raw); return value; }
-	inline function set_kind(value:String):String { var bytes = haxe.io.Bytes.ofString(value == null ? "" : value); var raw = new hl.Bytes(bytes.length + 1); raw.blit(0, bytes.getData(), 0, bytes.length); raw.setUI8(bytes.length, 0); RiveFileAsset_Ffi.set_kind(this, raw); return value; }
-	public var name(get, set):String;
-	inline function get_name():String { var raw = RiveFileAsset_Ffi.get_name(this); if (raw == null) return null; var value:String = @:privateAccess String.fromUTF8(raw); RiveFileAsset_Ffi.freeString(raw); return value; }
-	inline function set_name(value:String):String { var bytes = haxe.io.Bytes.ofString(value == null ? "" : value); var raw = new hl.Bytes(bytes.length + 1); raw.blit(0, bytes.getData(), 0, bytes.length); raw.setUI8(bytes.length, 0); RiveFileAsset_Ffi.set_name(this, raw); return value; }
 	public var width(get, set):Float;
 
 	inline function get_width():Float return this.getF64(96);

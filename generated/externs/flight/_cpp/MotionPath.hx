@@ -8,7 +8,24 @@ private extern class MotionPath_Ffi {
 	@:native("flight_set_motion_path_speed") static function set_speed(ptr:cpp.Star<cpp.Void>, value:Float):Float;
 }
 
+private extern class MotionPath_DirectEnumFieldFfi {
+	@:native("flight_get_motion_path_loop_mode")
+	static function get_loopMode(ptr:cpp.Star<cpp.Void>):Int;
+	@:native("flight_set_motion_path_loop_mode")
+	static function set_loopMode(ptr:cpp.Star<cpp.Void>, value:Int):Bool;
+}
+
 abstract MotionPath(cpp.Star<cpp.Void>) {
+	public var loopMode(get, set):flight.MotionPathLoopMode;
+
+	inline function get_loopMode():flight.MotionPathLoopMode return cast MotionPath_DirectEnumFieldFfi.get_loopMode(this);
+
+	inline function set_loopMode(value:flight.MotionPathLoopMode):flight.MotionPathLoopMode {
+		MotionPath_DirectEnumFieldFfi.set_loopMode(this, cast value);
+		return value;
+	}
+
+
 	public var distance(get, never):Float;
 
 	inline function get_distance():Float return MotionPath_Ffi.get_distance(this);

@@ -223,6 +223,8 @@ extern class Physics2d {
 	/** Native allocation release is unnecessary on JavaScript. */
 	public static inline function freePhysics2DdebugGeometry(ptr:flight._js.Physics2DDebugGeometry):Void {}
 	/** Native allocation release is unnecessary on JavaScript. */
+	public static inline function freePhysics2DguardState(ptr:flight._js.Physics2DGuardState):Void {}
+	/** Native allocation release is unnecessary on JavaScript. */
 	public static inline function freePhysics2DcollisionExplanation(ptr:flight._js.Physics2DCollisionExplanation):Void {}
 	/** Native allocation release is unnecessary on JavaScript. */
 	public static inline function freePhysics2DjointResolutionExplanation(ptr:flight._js.Physics2DJointResolutionExplanation):Void {}

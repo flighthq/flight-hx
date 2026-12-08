@@ -229,9 +229,7 @@ extern class App {
 	/** Native allocation release is unnecessary on JavaScript. */
 	public static inline function freeAppWindowRef(ptr:flight._js.AppWindow):Void {}
 	/** Native allocation release is unnecessary on JavaScript. */
-	public static inline function freeInputPointerLockExitFuture(ptr:flight._js.InputPointerLockExitFuture):Void {}
-	/** Native allocation release is unnecessary on JavaScript. */
-	public static inline function freeInputPointerLockRequestFuture(ptr:flight._js.InputPointerLockRequestFuture):Void {}
+	public static inline function freeAppPointerLockStateRef(ptr:flight._js.AppPointerLockState):Void {}
 	/** Native allocation release is unnecessary on JavaScript. */
 	public static inline function freeString(ptr:Dynamic):Void {}
 }

@@ -1,8 +1,8 @@
 diff --git a/crates/flight-bindgen/src/haxe_js_typed.rs b/crates/flight-bindgen/src/haxe_js_typed.rs
-index fa81fe55..65fdbe5a 100644
+index c7714387..6635dd0a 100644
 --- a/crates/flight-bindgen/src/haxe_js_typed.rs
 +++ b/crates/flight-bindgen/src/haxe_js_typed.rs
-@@ -664,10 +664,11 @@ fn emit_type_facade(name: &str, type_parameters: &[String], package: &str) -> St
+@@ -685,10 +685,11 @@ fn emit_type_facade(name: &str, type_parameters: &[String], package: &str) -> St
  }
  
  // The `flight.<Name>` facade of a JavaScript-only declaration. Rust-derived facades select hl, cpp or

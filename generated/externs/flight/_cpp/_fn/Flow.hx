@@ -17,6 +17,8 @@ extern class Flow {
 	public static function replaceFlowState(stack:cpp.Star<cpp.Void>, state:cpp.Star<cpp.Void>, guards:cpp.Star<cpp.Void>):Void;
 	@:native("flight_update_flow_stack")
 	public static function updateFlowStack(stack:cpp.Star<cpp.Void>, deltaTime:Single):Void;
+	@:native("flight_create_flow_guard_state")
+	public static function createFlowGuardState():cpp.Star<cpp.Void>;
 	@:native("flight_disable_flow_guards")
 	public static function disableFlowGuards(state:cpp.Star<cpp.Void>):Void;
 	@:native("flight_get_flow_guard_kind_string")
@@ -27,4 +29,6 @@ extern class Flow {
 	public static function freeFlowStackRef(ptr:flight._cpp.FlowStack):Void;
 	@:native("flight_free_flow_state_ref")
 	public static function freeFlowStateRef(ptr:flight._cpp.FlowState):Void;
+	@:native("flight_free_flow_guard_state_ref")
+	public static function freeFlowGuardStateRef(ptr:flight._cpp.FlowGuardState):Void;
 }

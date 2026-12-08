@@ -31,6 +31,8 @@ extern class BitmapText {
 	public static function setBitmapTextText(target:flight._hl.FlightNode, text:hl.Bytes):Void;
 	@:hlNative("flight", "flight_set_bitmap_text_wrap_width")
 	public static function setBitmapTextWrapWidth(target:flight._hl.FlightNode, wrapWidth:Single):Void;
+	@:hlNative("flight", "flight_create_bitmap_text_guard_state")
+	public static function createBitmapTextGuardState():flight._hl.BitmapTextGuardState;
 	@:hlNative("flight", "flight_disable_bitmap_text_guards")
 	public static function disableBitmapTextGuards(guardState:flight._hl.BitmapTextGuardState):Void;
 	@:hlNative("flight", "flight_explain_bitmap_text_missing_glyphs")
@@ -39,6 +41,8 @@ extern class BitmapText {
 	public static function refreshBitmapTextGlyphLayout(bitmapText:flight._hl.FlightNode, guardState:flight._hl.BitmapTextGuardState):Bool;
 	@:hlNative("flight", "flight_update_bitmap_text")
 	public static function updateBitmapText(bitmapText:flight._hl.FlightNode, guardState:flight._hl.BitmapTextGuardState):Void;
+	@:hlNative("flight", "flight_free_bitmap_text_guard_state")
+	public static function freeBitmapTextGuardState(ptr:flight._hl.BitmapTextGuardState):Void;
 	@:hlNative("flight", "flight_free_bitmap_text_missing_glyphs")
 	public static function freeBitmapTextMissingGlyphs(ptr:flight._hl.BitmapTextMissingGlyphs):Void;
 }

@@ -1,6 +1,23 @@
 package flight._hl;
 
+private extern class Scene2DRenderExplanation_DirectEnumFieldFfi {
+	@:hlNative("flight", "flight_get_scene2_drender_explanation_reason")
+	static function get_reason(ptr:hl.Bytes):Int;
+	@:hlNative("flight", "flight_set_scene2_drender_explanation_reason")
+	static function set_reason(ptr:hl.Bytes, value:Int):Bool;
+}
+
 abstract Scene2DRenderExplanation(hl.Bytes) {
+	public var reason(get, set):flight.Scene2DRenderBlankReason;
+
+	inline function get_reason():flight.Scene2DRenderBlankReason return cast Scene2DRenderExplanation_DirectEnumFieldFfi.get_reason(this);
+
+	inline function set_reason(value:flight.Scene2DRenderBlankReason):flight.Scene2DRenderBlankReason {
+		Scene2DRenderExplanation_DirectEnumFieldFfi.set_reason(this, cast value);
+		return value;
+	}
+
+
 	public var hasRenderer(get, set):Bool;
 
 	inline function get_hasRenderer():Bool return this.getUI8(32) != 0;

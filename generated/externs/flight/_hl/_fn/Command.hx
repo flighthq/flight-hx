@@ -45,6 +45,8 @@ extern class Command {
 	public static function enableCommandHistorySignals(history:hl.Bytes):flight._hl.UnitSignal;
 	@:hlNative("flight", "flight_get_command_history_signals")
 	public static function getCommandHistorySignals(history:hl.Bytes):flight._hl.UnitSignal;
+	@:hlNative("flight", "flight_create_command_property_access")
+	public static function createCommandPropertyAccess():flight._hl.CommandPropertyAccessRef;
 	@:hlNative("flight", "flight_abort_command_transaction")
 	public static function abortCommandTransaction(history:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_begin_command_transaction")
@@ -71,6 +73,10 @@ extern class Command {
 	public static function freeCommandHistoryRef(ptr:flight._hl.CommandHistory):Void;
 	@:hlNative("flight", "flight_free_unit_signal")
 	public static function freeUnitSignal(ptr:flight._hl.UnitSignal):Void;
+	@:hlNative("flight", "flight_free_command_property_access_ref")
+	public static function freeCommandPropertyAccessRef(ptr:flight._hl.CommandPropertyAccess):Void;
+	@:hlNative("flight", "flight_free_unknown")
+	public static function freeUnknown(ptr:flight._hl.Unknown):Void;
 	@:hlNative("flight", "flight_free_command_dispatch_explanation")
 	public static function freeCommandDispatchExplanation(ptr:flight._hl.CommandDispatchExplanation):Void;
 }

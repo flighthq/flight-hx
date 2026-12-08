@@ -11,7 +11,41 @@ private extern class CommandHistory_Ffi {
 	@:native("flight_set_command_history_transaction_index") static function set_transactionIndex(ptr:cpp.Star<cpp.Void>, value:Int):Int;
 }
 
+private extern class CommandHistory_OptionStringFieldFfi {
+	@:native("flight_has_command_history_transaction_label")
+	static function has_transactionLabel(ptr:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_clear_command_history_transaction_label")
+	static function clear_transactionLabel(ptr:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_get_command_history_transaction_label")
+	static function get_transactionLabel(ptr:cpp.Star<cpp.Void>):cpp.RawPointer<cpp.Char>;
+	@:native("flight_set_command_history_transaction_label")
+	static function set_transactionLabel(ptr:cpp.Star<cpp.Void>, value:cpp.ConstCharStar):Bool;
+}
+
 abstract CommandHistory(cpp.Star<cpp.Void>) {
+	public var transactionLabel(get, set):Null<String>;
+
+	inline function get_transactionLabel():Null<String> {
+		var raw = CommandHistory_OptionStringFieldFfi.get_transactionLabel(this);
+		if (raw == null) return null;
+		var value:String = (cast raw : cpp.ConstCharStar);
+		flight._cpp.NativeStringFfi.freeString(raw);
+		return value;
+	}
+
+	inline function set_transactionLabel(value:Null<String>):Null<String> {
+		if (value == null) {
+			CommandHistory_OptionStringFieldFfi.clear_transactionLabel(this);
+			return null;
+		}
+		CommandHistory_OptionStringFieldFfi.set_transactionLabel(this, cast value);
+		return value;
+	}
+
+	public inline function hasTransactionLabel():Bool return CommandHistory_OptionStringFieldFfi.has_transactionLabel(this);
+	public inline function clearTransactionLabel():Bool return CommandHistory_OptionStringFieldFfi.clear_transactionLabel(this);
+
+
 	public var index(get, set):Int;
 
 	inline function get_index():Int return CommandHistory_Ffi.get_index(this);

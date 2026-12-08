@@ -87,6 +87,8 @@ extern class EffectsWgpu {
 	public static function registerWgpuPosterizeEffect(state:flight._hl.WgpuRenderState):Void;
 	@:hlNative("flight", "flight_register_wgpu_radial_blur_effect")
 	public static function registerWgpuRadialBlurEffect(state:flight._hl.WgpuRenderState):Void;
+	@:hlNative("flight", "flight_apply_wgpu_effects_to_render_texture")
+	public static function applyWgpuEffectsToRenderTexture(state:flight._hl.WgpuRenderState, pool:flight._hl.WgpuRenderTexturePool, source:flight._hl.RenderTexture, dest:flight._hl.RenderTexture, scratch:flight._hl.RenderTexture, effects:hl.Bytes, effectsLen:Int):Bool;
 	@:hlNative("flight", "flight_explain_wgpu_effect_application")
 	public static function explainWgpuEffectApplication(state:flight._hl.WgpuRenderState, source:flight._hl.RenderTexture, dest:flight._hl.RenderTexture, effects:hl.Bytes, effectsLen:Int):flight._hl.WgpuEffectApplicationExplanation;
 	@:hlNative("flight", "flight_register_wgpu_scanlines_effect")

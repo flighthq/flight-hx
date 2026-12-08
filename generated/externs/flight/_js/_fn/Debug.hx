@@ -3,7 +3,7 @@ package flight._js._fn;
 @:jsRequire("@flighthq/debug")
 extern class Debug {
 	@:native("createDebugState")
-	public static function createDebugState():flight._js.DebugState;
+	public static function createDebugState():Dynamic;
 	@:native("disableDebug")
 	public static function disableDebug(state:Dynamic, logState:Dynamic):Void;
 	@:native("enableDebug")
@@ -21,5 +21,5 @@ extern class Debug {
 	@:native("markDebugFrame")
 	public static function markDebugFrame(state:Dynamic, logState:Dynamic, nowMs:Float, label:Null<String>, channel:Null<String>):Void;
 	/** Native allocation release is unnecessary on JavaScript. */
-	public static inline function freeDebugState(ptr:flight._js.DebugState):Void {}
+	public static inline function freeDebugStateRef(ptr:flight._js.DebugState):Void {}
 }

@@ -1,6 +1,36 @@
 package flight._hl;
 
+private extern class InputPointerData_DirectEnumFieldFfi {
+	@:hlNative("flight", "flight_get_input_pointer_data_pointer_type")
+	static function get_pointerType(ptr:hl.Bytes):Int;
+	@:hlNative("flight", "flight_set_input_pointer_data_pointer_type")
+	static function set_pointerType(ptr:hl.Bytes, value:Int):Bool;
+	@:hlNative("flight", "flight_get_input_pointer_data_wheel_mode")
+	static function get_wheelMode(ptr:hl.Bytes):Int;
+	@:hlNative("flight", "flight_set_input_pointer_data_wheel_mode")
+	static function set_wheelMode(ptr:hl.Bytes, value:Int):Bool;
+}
+
 abstract InputPointerData(hl.Bytes) {
+	public var pointerType(get, set):flight.PointerType;
+
+	inline function get_pointerType():flight.PointerType return cast InputPointerData_DirectEnumFieldFfi.get_pointerType(this);
+
+	inline function set_pointerType(value:flight.PointerType):flight.PointerType {
+		InputPointerData_DirectEnumFieldFfi.set_pointerType(this, cast value);
+		return value;
+	}
+
+	public var wheelMode(get, set):flight.MouseWheelMode;
+
+	inline function get_wheelMode():flight.MouseWheelMode return cast InputPointerData_DirectEnumFieldFfi.get_wheelMode(this);
+
+	inline function set_wheelMode(value:flight.MouseWheelMode):flight.MouseWheelMode {
+		InputPointerData_DirectEnumFieldFfi.set_wheelMode(this, cast value);
+		return value;
+	}
+
+
 	public var altKey(get, set):Bool;
 
 	inline function get_altKey():Bool return this.getUI8(0) != 0;

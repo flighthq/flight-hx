@@ -37,6 +37,17 @@ extern inline function createBitmapFont(guardState:BitmapFontGuardStateRef, data
 #end
 }
 #end
+#if (hl || cpp)
+extern inline function createBitmapFontGuardState():BitmapFontGuardStateRef {
+#if hl
+	return flight._hl._fn.BitmapFont.createBitmapFontGuardState();
+#elseif cpp
+	return flight._cpp._fn.BitmapFont.createBitmapFontGuardState();
+#else
+	#error "flight.BitmapFont: no backend for this target."
+#end
+}
+#end
 #if (js && flight_esm)
 extern inline function getBitmapFontEncoding(font:Dynamic):Dynamic {
 	return flight._js._fn.BitmapFont.getBitmapFontEncoding(font);
@@ -191,16 +202,6 @@ extern inline function disableBitmapFontGuards(guardState:BitmapFontGuardStateRe
 extern inline function enableBitmapFontGuards(guardState:BitmapFontGuardStateRef, logState:Dynamic, clock:BitmapFontClock):Void {
 	flight._js._fn.BitmapFont.enableBitmapFontGuards(guardState, logState, clock);
 }
-#else
-extern inline function enableBitmapFontGuards(guardState:BitmapFontGuardStateRef, logState:Dynamic, clock:BitmapFontClock):Void {
-#if hl
-	flight._hl._fn.BitmapFont.enableBitmapFontGuards(guardState, logState, clock);
-#elseif cpp
-	flight._cpp._fn.BitmapFont.enableBitmapFontGuards(guardState, logState, clock);
-#else
-	#error "flight.BitmapFont: no backend for this target."
-#end
-}
 #end
 #if (js && flight_esm)
 extern inline function explainBitmapFontGlyph(font:Dynamic, codepoint:Int):BitmapFontGlyphExplanation {
@@ -242,6 +243,21 @@ extern inline function freeBitmapFontRef(ptr:BitmapFont):Void {
 	flight._hl._fn.BitmapFont.freeBitmapFontRef(ptr);
 #elseif cpp
 	flight._cpp._fn.BitmapFont.freeBitmapFontRef(ptr);
+#else
+	#error "flight.BitmapFont: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
+extern inline function freeBitmapFontGuardStateRef(ptr:BitmapFontGuardState):Void {
+	flight._js._fn.BitmapFont.freeBitmapFontGuardStateRef(ptr);
+}
+#else
+extern inline function freeBitmapFontGuardStateRef(ptr:BitmapFontGuardState):Void {
+#if hl
+	flight._hl._fn.BitmapFont.freeBitmapFontGuardStateRef(ptr);
+#elseif cpp
+	flight._cpp._fn.BitmapFont.freeBitmapFontGuardStateRef(ptr);
 #else
 	#error "flight.BitmapFont: no backend for this target."
 #end

@@ -39,7 +39,24 @@ private extern class SpotLight_Ffi {
 	@:native("flight_set_spot_light_spot_blend") static function set_spotBlend(ptr:cpp.Star<cpp.Void>, value:Float):Float;
 }
 
+private extern class SpotLight_DirectEnumFieldFfi {
+	@:native("flight_get_spot_light_intensity_unit")
+	static function get_intensityUnit(ptr:cpp.Star<cpp.Void>):Int;
+	@:native("flight_set_spot_light_intensity_unit")
+	static function set_intensityUnit(ptr:cpp.Star<cpp.Void>, value:Int):Bool;
+}
+
 abstract SpotLight(cpp.Star<cpp.Void>) {
+	public var intensityUnit(get, set):flight.LightUnit;
+
+	inline function get_intensityUnit():flight.LightUnit return cast SpotLight_DirectEnumFieldFfi.get_intensityUnit(this);
+
+	inline function set_intensityUnit(value:flight.LightUnit):flight.LightUnit {
+		SpotLight_DirectEnumFieldFfi.set_intensityUnit(this, cast value);
+		return value;
+	}
+
+
 	public var castsShadow(get, set):Bool;
 
 	inline function get_castsShadow():Bool return SpotLight_Ffi.get_castsShadow(this);

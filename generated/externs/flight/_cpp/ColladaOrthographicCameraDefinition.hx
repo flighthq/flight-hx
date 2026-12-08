@@ -11,7 +11,41 @@ private extern class ColladaOrthographicCameraDefinition_Ffi {
 	@:native("flight_set_collada_orthographic_camera_definition_near") static function set_near(ptr:cpp.Star<cpp.Void>, value:Float):Float;
 }
 
+private extern class ColladaOrthographicCameraDefinition_OptionStringFieldFfi {
+	@:native("flight_has_collada_orthographic_camera_definition_name")
+	static function has_name(ptr:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_clear_collada_orthographic_camera_definition_name")
+	static function clear_name(ptr:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_get_collada_orthographic_camera_definition_name")
+	static function get_name(ptr:cpp.Star<cpp.Void>):cpp.RawPointer<cpp.Char>;
+	@:native("flight_set_collada_orthographic_camera_definition_name")
+	static function set_name(ptr:cpp.Star<cpp.Void>, value:cpp.ConstCharStar):Bool;
+}
+
 abstract ColladaOrthographicCameraDefinition(cpp.Star<cpp.Void>) {
+	public var name(get, set):Null<String>;
+
+	inline function get_name():Null<String> {
+		var raw = ColladaOrthographicCameraDefinition_OptionStringFieldFfi.get_name(this);
+		if (raw == null) return null;
+		var value:String = (cast raw : cpp.ConstCharStar);
+		flight._cpp.NativeStringFfi.freeString(raw);
+		return value;
+	}
+
+	inline function set_name(value:Null<String>):Null<String> {
+		if (value == null) {
+			ColladaOrthographicCameraDefinition_OptionStringFieldFfi.clear_name(this);
+			return null;
+		}
+		ColladaOrthographicCameraDefinition_OptionStringFieldFfi.set_name(this, cast value);
+		return value;
+	}
+
+	public inline function hasName():Bool return ColladaOrthographicCameraDefinition_OptionStringFieldFfi.has_name(this);
+	public inline function clearName():Bool return ColladaOrthographicCameraDefinition_OptionStringFieldFfi.clear_name(this);
+
+
 	public var far(get, set):Float;
 
 	inline function get_far():Float return ColladaOrthographicCameraDefinition_Ffi.get_far(this);

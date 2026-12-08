@@ -1,6 +1,23 @@
 package flight._hl;
 
+private extern class DirectionalLight_DirectEnumFieldFfi {
+	@:hlNative("flight", "flight_get_directional_light_intensity_unit")
+	static function get_intensityUnit(ptr:hl.Bytes):Int;
+	@:hlNative("flight", "flight_set_directional_light_intensity_unit")
+	static function set_intensityUnit(ptr:hl.Bytes, value:Int):Bool;
+}
+
 abstract DirectionalLight(hl.Bytes) {
+	public var intensityUnit(get, set):flight.LightUnit;
+
+	inline function get_intensityUnit():flight.LightUnit return cast DirectionalLight_DirectEnumFieldFfi.get_intensityUnit(this);
+
+	inline function set_intensityUnit(value:flight.LightUnit):flight.LightUnit {
+		DirectionalLight_DirectEnumFieldFfi.set_intensityUnit(this, cast value);
+		return value;
+	}
+
+
 	public var cascadeCount(get, set):Int;
 
 	inline function get_cascadeCount():Int return this.getI32(16);

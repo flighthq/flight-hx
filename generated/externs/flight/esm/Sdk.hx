@@ -100,6 +100,8 @@ extern class Sdk {
   public static final AddNodeChildCommandKind:String;
   public static final AdvancedBlendMode:{ Color:String, ColorBurn:String, ColorDodge:String, Darken:String, Difference:String, Exclusion:String, HardLight:String, Hue:String, Lighten:String, Luminosity:String, Overlay:String, Saturation:String, SoftLight:String };
   public static final AmbientLightKind:String;
+  public static final AmfDecodeFailureReason:{ None:Float, Externalizable:Float, InvalidUtf8:Float, NestingTooDeep:Float, OffsetOutOfRange:Float, ReferenceOutOfRange:Float, Truncated:Float, UnknownMarker:Float, UnsupportedMarker:Float };
+  public static final AmfEncodeFailureReason:{ None:Float, Amf3OnlyValue:Float, DynamicMembersOnSealedObject:Float, EmptyMemberName:Float, LengthOverflow:Float, NestingTooDeep:Float, ReferenceOutOfRange:Float, SwitchOutsideAmf0:Float };
   public static final AnchorLayoutKind:String;
   public static final AnimatedNormalModifierKind:String;
   public static final AnimationInterpolationCubic:String;
@@ -428,6 +430,7 @@ extern class Sdk {
   public static final PointAttachment2DKind:String;
   public static final PointGravityWellForceKind:String;
   public static final PointLightKind:String;
+  public static final PrintJobStatus:{ InvalidJob:Float, Submitted:Float, CapabilityUnavailable:Float, Failed:Float };
   public static final QuadBatchKind:String;
   public static final RAD_TO_DEG:Float;
   public static final RIVE_REQUIREMENT_KEY_NAMESPACE:String;
@@ -681,6 +684,7 @@ extern class Sdk {
   public static function addPhysics3DBody(world:flight.esm.types.physics3d.Types.Physics3DWorld, body:flight.esm.types.physics3d.Types.RigidBody3D):Float;
   public static function addPhysics3DCollider(world:flight.esm.types.physics3d.Types.Physics3DWorld, body:flight.esm.types.physics3d.Types.RigidBody3D, collider:flight.esm.types.physics3d.Types.Physics3DCollider):Void;
   public static function addPhysics3DJoint<T>(world:flight.esm.types.physics3d.Types.Physics3DWorld, joint:T):Void;
+  public static function addPrintJobPage(job:flight.esm.types.print.Types.PrintJob, page:flight.esm.types.print.Types.PrintPage):Void;
   public static function addSpringImpulse(spring:flight.esm.types.spring.Types.Spring, velocity:Float):Void;
   public static function addSpringImpulse2D(spring2D:flight.esm.types.spring.Types.Spring2D, velocityX:Float, velocityY:Float):Void;
   public static function addSpringImpulse3D(spring3D:flight.esm.types.spring.Types.Spring3D, velocityX:Float, velocityY:Float, velocityZ:Float):Void;
@@ -712,6 +716,7 @@ extern class Sdk {
   public static function allocateLinearColor():flight.esm.types.color_contract.Types.LinearColorRaw;
   public static function allocateStubGlyphRasterizerBackend():flight.esm.types.font.Types.HostGlyphRasterizerCapability;
   public static function analyzeSkeleton2DJson(json:String):Null<flight.esm.types.skeleton2d_formats.Types.Skeleton2DJsonAnalysis>;
+  public static function anchorLayoutResolver(out:js.lib.Float32Array, tree:flight.esm.types.layout.Types.LayoutTree, intrinsicSizes:Dynamic, parentIndex:Float, childIndex:Float):Null<String>;
   public static final animatedNormalGlModifierSnippet:flight.esm.types.render_gl.Types.GlModifierSnippet;
   public static final animatedNormalModifierDefinition:flight.esm.types.shading.Types.ModifierDefinition;
   public static final animatedNormalWgpuModifierSnippet:flight.esm.types.render_wgpu_contract.Types.WgpuModifierSnippet;
@@ -976,6 +981,7 @@ extern class Sdk {
   public static function beginWgpuFrame(state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState):Void;
   public static function beginWgpuRenderPass(state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState, target:flight.esm.types.render_wgpu_contract.Types.WgpuRenderTarget, ?clear:Null<flight.esm.types.render_contract.Types.RenderTargetClear>):flight.esm.types.render_wgpu_contract.Types.WgpuRenderPass;
   public static function bevelBitmap(out:js.lib.Uint8Array, scratch:js.lib.Uint8Array, source:flight.esm.types.bitmap.Types.BitmapRegion, ?options:flight.esm.types.bitmap.Types.BitmapBevelOptions):Void;
+  public static function bindUdpSocket(hostSocketDatagram:Null<flight.esm.types.socket.Types.HostSocketDatagramCapability>, options:flight.esm.types.socket.Types.UdpSocketOptions):Null<flight.esm.types.socket.Types.UdpSocket>;
   public static final bitmapFontAllFormats:Array<flight.esm.types.bitmapfont_formats.Types.BitmapFontFormatDescriptor>;
   public static function blendAnimationSamples(out:js.lib.Float32Array, a:Dynamic, b:Dynamic, alpha:Float, ?quaternion:Bool):Void;
   public static function blendMeshGeometryMorph(geometry:flight.esm.types.meshgeometry.Types.MeshGeometry, morph:flight.esm.types.meshgeometry.Types.MeshMorph, bindPose:flight.esm.types.meshgeometry.Types.MeshMorphBindPose):Void;
@@ -1245,6 +1251,9 @@ extern class Sdk {
   public static function closeMidiPort(port:flight.esm.types.midi_contract.Types.MidiPort):js.lib.Promise<flight.esm.types.midi_contract.Types.MidiPortCloseOutcome>;
   public static function closeNotification(notification:flight.esm.types.notification_contract.Types.Notification):js.lib.Promise<flight.esm.types.notification_contract.Types.NotificationCloseOutcome>;
   public static function closeSocket(socket:flight.esm.types.socket.Types.Socket, ?code:Null<Float>, ?reason:Null<String>):Void;
+  public static function closeTcpSocketConnection(connection:flight.esm.types.socket.Types.TcpSocketConnection):Void;
+  public static function closeTcpSocketListener(listener:flight.esm.types.socket.Types.TcpSocketListener):Void;
+  public static function closeUdpSocket(socket:flight.esm.types.socket.Types.UdpSocket):Void;
   public static function closeWindow(hostWindowLifecycle:flight.esm.types.app.Types.HostWindowLifecycleCapability, win:flight.esm.types.app.Types.AppWindow):Bool;
   public static final cocosPlistSpritesheetFormat:flight.esm.types.spritesheet_formats.Types.SpritesheetFormatDescriptor;
   public static final colladaAllElementDecoders:Array<flight.esm.types.scene3d_formats_contract.Types.ColladaElementDecoder>;
@@ -1446,6 +1455,8 @@ extern class Sdk {
   public static function connectSignalDebounced<T>(source:flight.esm.types.signals_contract.Types.SignalRaw<T>, delayMs:Float, slot:flight.esm.types.signals_contract.Types.SignalSlot<T>, options:Null<flight.esm.types.signals.Types.SignalThrottleOptions>, state:flight.esm.types.signals_contract.Types.SignalTimerStateRaw):(() -> Void);
   public static function connectSignalThrottled<T>(source:flight.esm.types.signals_contract.Types.SignalRaw<T>, intervalMs:Float, slot:flight.esm.types.signals_contract.Types.SignalSlot<T>, options:Null<flight.esm.types.signals.Types.SignalThrottleOptions>, state:flight.esm.types.signals_contract.Types.SignalTimerStateRaw):(() -> Void);
   public static function connectSignalTracked<T>(signal:flight.esm.types.signals_contract.Types.SignalRaw<T>, slot:flight.esm.types.signals_contract.Types.SignalSlot<T>, ?options:Null<flight.esm.types.signals.Types.SignalTrackedConnectOptions>):flight.esm.types.signals.Types.SignalConnection;
+  public static function connectTcpSocket(hostSocketTcp:Null<flight.esm.types.socket.Types.HostSocketTcpCapability>, options:flight.esm.types.socket.Types.TcpSocketOptions):js.lib.Promise<flight.esm.types.socket.Types.TcpSocketConnection>;
+  public static function connectTlsSocket(hostSocketTls:Null<flight.esm.types.socket.Types.HostSocketTlsCapability>, options:flight.esm.types.socket.Types.TlsSocketOptions):js.lib.Promise<flight.esm.types.socket.Types.TcpSocketConnection>;
   public static function containsAabbPoint(aabb:flight.esm.types.geometry.Types.AabbLike, point:flight.esm.types.geometry.Types.Vector3Like):Bool;
   public static function containsBoundingSpherePoint(sphere:flight.esm.types.geometry.Types.BoundingSphereLike, point:flight.esm.types.geometry.Types.Vector3Like):Bool;
   public static function containsNode2D(outer:flight.esm.types.scene2d_contract.Types.Node2D, inner:flight.esm.types.scene2d_contract.Types.Node2D):Bool;
@@ -1545,6 +1556,7 @@ extern class Sdk {
   public static function createAudioResource(?buffer:Null<flight.esm.types.audio.Types.AudioBuffer>):flight.esm.types.audio.Types.AudioResource;
   public static function createAudioResourceFailure(cause:Dynamic):flight.esm.types.audio.Types.AudioResourceFailure;
   public static function createAudioResourceFromSamples(channels:Array<js.lib.Float32Array>, sampleRate:Float):flight.esm.types.audio.Types.AudioResource;
+  public static function createAudioStream(channels:Float, sampleRate:Float):flight.esm.types.media.Types.AudioStream;
   public static function createAutoExposureEffect(?options:Dynamic):flight.esm.types.effects_contract.Types.AutoExposureEffect;
   public static function createAwd2ParseState(document:flight.esm.types.scene3d_contract.Types.Scene3DDocument, source:js.lib.Uint8Array, view:js.lib.DataView, diagnostics:Null<Array<flight.esm.types.importdiagnostics_contract.Types.ImportDiagnostic>>):flight.esm.types.scene3d_formats_contract.Types.Awd2ParseState;
   public static function createBarrelDistortionEffect(?options:Dynamic):flight.esm.types.effects_contract.Types.BarrelDistortionEffect;
@@ -1645,6 +1657,8 @@ extern class Sdk {
   public static function createContactShadowsEffect(?options:Dynamic):flight.esm.types.effects_contract.Types.ContactShadowsEffect;
   public static function createContrastColorMatrix(amount:Float):js.lib.Float32Array;
   public static function createConvolutionEffect(options:Dynamic):flight.esm.types.effects_contract.Types.ConvolutionEffect;
+  public static function createCookieJar(publicSuffixList:String):flight.esm.types.net_cookies.Types.CookieJar;
+  public static function createCookiePair(name:String, value:String):Null<flight.esm.types.net_cookies.Types.CookiePair>;
   public static function createCrtEffect(?options:Dynamic):flight.esm.types.effects_contract.Types.CrtEffect;
   public static function createCubeTexture(?opts:Null<flight.esm.types.texture_contract.Types.CreateCubeTextureOptions>):{ colorSpace:flight.esm.types.texture_contract.Types.TextureColorSpace, sampler:flight.esm.types.texture_contract.Types.Sampler, version:Float, flipX:Bool, flipY:Bool, uvOffset:flight.esm.types.geometry.Types.Vector2, uvRotation:Float, uvScale:flight.esm.types.geometry.Types.Vector2, dimension:String, sources:flight.esm.types.texture_contract.Types.TextureSourceCubeFaces };
   public static function createCustomShaderEffect(options:Dynamic):flight.esm.types.effects_contract.Types.CustomShaderEffect;
@@ -1812,6 +1826,7 @@ extern class Sdk {
   public static function createMesh(geometry:flight.esm.types.meshgeometry.Types.MeshGeometry, materials:Array<Null<flight.esm.types.materials_contract.Types.Material3D>>):flight.esm.types.meshgeometry.Types.Mesh;
   public static function createMeshGeometry(options:flight.esm.types.meshgeometry.Types.MeshGeometryOptions):flight.esm.types.meshgeometry.Types.MeshGeometry;
   public static function createMeshGeometryFromAttributes(options:flight.esm.types.meshgeometry.Types.MeshGeometryFromAttributesOptions):flight.esm.types.meshgeometry.Types.MeshGeometry;
+  public static function createMeshTriangleVertexIndices(i0:Float, i1:Float, i2:Float):flight.esm.types.meshgeometry.Types.MeshTriangleVertexIndices;
   public static function createMidiAccessStateSubscription():flight.esm.types.midi_contract.Types.MidiAccessStateSubscription;
   public static function createMidiInputMessageSubscription():flight.esm.types.midi_contract.Types.MidiInputMessageSubscription;
   public static function createMidiPortStateSubscription():flight.esm.types.midi_contract.Types.MidiPortStateSubscription;
@@ -1905,6 +1920,7 @@ extern class Sdk {
   public static function createPhysics3DFixedJoint(options:flight.esm.types.physics3d.Types.Physics3DJointFrameOptions):flight.esm.types.physics3d.Types.Physics3DFixedJoint;
   public static function createPhysics3DGeneric6DofJoint(options:flight.esm.types.physics3d.Types.Physics3DGeneric6DofJointOptions):flight.esm.types.physics3d.Types.Physics3DGeneric6DofJoint;
   public static function createPhysics3DHingeJoint(options:flight.esm.types.physics3d.Types.Physics3DHingeJointOptions):flight.esm.types.physics3d.Types.Physics3DHingeJoint;
+  public static function createPhysics3DJointFrames():flight.esm.types.physics3d.Types.Physics3DJointFrames;
   public static function createPhysics3DJointReaction():flight.esm.types.physics3d.Types.Physics3DJointReaction;
   public static function createPhysics3DMassData():flight.esm.types.physics3d.Types.Physics3DMassData;
   public static function createPhysics3DQueryFilter():flight.esm.types.physics3d.Types.Physics3DQueryFilter;
@@ -1926,6 +1942,8 @@ extern class Sdk {
   public static function createPolyhedronMeshGeometry(vertexPositions:Array<Array<Float>>, faceIndices:Array<Array<Float>>, ?radius:Float, ?detail:Float):flight.esm.types.meshgeometry.Types.MeshGeometry;
   public static function createPosterizeEffect(?options:Dynamic):flight.esm.types.effects_contract.Types.PosterizeEffect;
   public static function createPower():flight.esm.types.power.Types.Power;
+  public static function createPrintJob(title:String, paperWidthMm:Float, paperHeightMm:Float):Null<flight.esm.types.print.Types.PrintJob>;
+  public static function createPrintPage(pixels:Dynamic, width:Float, height:Float):Null<flight.esm.types.print.Types.PrintPage>;
   public static function createProgressBarController(options:flight.esm.types.gui.Types.ProgressBarControllerOptions):flight.esm.types.gui.Types.ProgressBarController;
   public static function createProtocolHandler():flight.esm.types.protocol_contract.Types.ProtocolHandler;
   public static function createProtocolUrl(parts:Dynamic):String;
@@ -2093,6 +2111,7 @@ extern class Sdk {
   public static function createSyntheticFont(?options:flight.esm.types.font_formats.Types.SyntheticFontOptions):js.lib.Uint8Array;
   public static function createTaaEffect(?options:Dynamic):flight.esm.types.effects_contract.Types.TaaEffect;
   public static function createTabBarController(options:flight.esm.types.gui.Types.TabBarControllerOptions):flight.esm.types.gui.Types.TabBarController;
+  public static function createTcpSocketOptions(host:String, port:Float):flight.esm.types.socket.Types.TcpSocketOptions;
   public static function createTechnicolorColorMatrix():js.lib.Float32Array;
   public static function createTetrahedronMeshGeometry(?radius:Float, ?detail:Float):flight.esm.types.meshgeometry.Types.MeshGeometry;
   public static function createTextFormatRange(format:Dynamic, start:Float, end:Float):flight.esm.types.textformat.Types.TextFormatRangeRaw;
@@ -2119,6 +2138,7 @@ extern class Sdk {
   public static function createTimeline(?obj:Dynamic):flight.esm.types.timeline.Types.Timeline;
   public static function createTimelineSource(obj:Dynamic):flight.esm.types.timeline.Types.TimelineSource;
   public static function createTintAdjustment(rgba:Float):flight.esm.types.adjustments_contract.Types.TintAdjustment;
+  public static function createTlsSocketOptions(host:String, port:Float, serverName:String, ?rootCertificate:Null<js.lib.Uint8Array>):flight.esm.types.socket.Types.TlsSocketOptions;
   public static function createToggleController(options:flight.esm.types.gui.Types.ToggleControllerOptions):flight.esm.types.gui.Types.ToggleController;
   public static function createToneMapEffect(?options:Dynamic):flight.esm.types.effects_contract.Types.ToneMapEffect;
   public static function createTooltipController(options:flight.esm.types.gui.Types.TooltipControllerOptions):flight.esm.types.gui.Types.TooltipController;
@@ -2137,6 +2157,7 @@ extern class Sdk {
   public static function createTweenManager(?options:Null<flight.esm.types.tween_contract.Types.TweenManagerOptions>):flight.esm.types.tween_contract.Types.TweenManager;
   public static function createTweenStagger<T>(manager:flight.esm.types.tween_contract.Types.TweenManager, targets:Array<T>, duration:Float, propertyMap:flight.esm.types.tween_contract.Types.NumericProps<T>, ?stagger:Null<flight.esm.types.tween_contract.Types.TweenStaggerOptions>, ?options:Null<flight.esm.types.tween_contract.Types.TweenOptions>):Array<flight.esm.types.tween_contract.Types.Tween<T>>;
   public static function createTweenTimer(manager:flight.esm.types.tween_contract.Types.TweenManager, duration:Float, ?options:Null<flight.esm.types.tween_contract.Types.TweenOptions>):flight.esm.types.tween_contract.Types.Tween<Dynamic>;
+  public static function createUdpSocketOptions(host:String, port:Float):flight.esm.types.socket.Types.UdpSocketOptions;
   public static function createUniformGridSpatialBackend2D(cellSize:Float):{ insertSpatialObject:((id:Float, bounds:flight.esm.types.spatial.Types.SpatialAabb2D) -> Bool), updateSpatialObject:((id:Float, bounds:flight.esm.types.spatial.Types.SpatialAabb2D) -> Bool), removeSpatialObject:((id:Float) -> Void), clearSpatialIndex:(() -> Void), explainSpatialIndexing:((id:Float) -> flight.esm.types.spatial.Types.SpatialIndexingExplanation), querySpatialPairs:((out:Array<flight.esm.types.spatial.Types.SpatialPair>) -> Void), querySpatialRegion:((region:flight.esm.types.spatial.Types.SpatialAabb2D, out:Array<Float>) -> Void), querySpatialPoint:((x:Float, y:Float, out:Array<Float>) -> Void), querySpatialRay:((x:Float, y:Float, dx:Float, dy:Float, out:Array<Float>) -> Void), raw:Dynamic };
   public static function createUniformGridSpatialBackend3D(cellSize:Float):{ insertSpatialObject:((id:Float, bounds:flight.esm.types.spatial.Types.SpatialAabb3D) -> Bool), updateSpatialObject:((id:Float, bounds:flight.esm.types.spatial.Types.SpatialAabb3D) -> Bool), removeSpatialObject:((id:Float) -> Void), clearSpatialIndex:(() -> Void), explainSpatialIndexing:((id:Float) -> flight.esm.types.spatial.Types.SpatialIndexingExplanation), querySpatialPairs:((out:Array<flight.esm.types.spatial.Types.SpatialPair>) -> Void), querySpatialRegion:((region:flight.esm.types.spatial.Types.SpatialAabb3D, out:Array<Float>) -> Void), querySpatialPoint:((x:Float, y:Float, z:Float, out:Array<Float>) -> Void), querySpatialRay:((x:Float, y:Float, z:Float, dx:Float, dy:Float, dz:Float, out:Array<Float>) -> Void), raw:Dynamic };
   public static function createUnlitMaterial(?opts:Dynamic):flight.esm.types.materials_contract.Types.UnlitMaterial;
@@ -2183,6 +2204,8 @@ extern class Sdk {
   public static function dampVelocity(out:flight.esm.types.velocity.Types.Velocity2D, current:flight.esm.types.velocity.Types.Velocity2D, previous:flight.esm.types.velocity.Types.Velocity2D, factor:Float):Void;
   public static function dashPath(source:flight.esm.types.path_contract.Types.PathRaw, dash:Dynamic, dashOffset:Float, out:flight.esm.types.path_contract.Types.PathRaw, ?tolerance:Null<Float>):Void;
   public static function decimatePath(source:flight.esm.types.path_contract.Types.PathRaw, tolerance:Float, out:flight.esm.types.path_contract.Types.PathRaw, ?flattenTolerance:Null<Float>):Void;
+  public static function decodeAmf0Value(data:js.lib.Uint8Array, offset:Float):Null<flight.esm.types.amf.Types.AmfDecodeResult>;
+  public static function decodeAmf3Value(data:js.lib.Uint8Array, offset:Float):Null<flight.esm.types.amf.Types.AmfDecodeResult>;
   public static function decodeColladaAnimations(xml:String, ?diagnostics:Array<flight.esm.types.importdiagnostics_contract.Types.ImportDiagnostic>):Array<flight.esm.types.scene3d_formats_contract.Types.ColladaDecodedAnimationChannel>;
   public static function decodeColladaControllers(xml:String, ?diagnostics:Array<flight.esm.types.importdiagnostics_contract.Types.ImportDiagnostic>):Array<flight.esm.types.scene3d_formats_contract.Types.ColladaDecodedSkin>;
   public static function decodeColladaMorphs(xml:String, ?diagnostics:Array<flight.esm.types.importdiagnostics_contract.Types.ImportDiagnostic>):Array<flight.esm.types.scene3d_formats_contract.Types.ColladaDecodedMorph>;
@@ -2237,6 +2260,7 @@ extern class Sdk {
   public static function destroyAppMenu(...hostAppMenu:flight.esm.types.menu.Types.HostAppMenuCapability):Void;
   public static function destroyAudioChannel(channel:flight.esm.types.media.Types.AudioChannel):Void;
   public static function destroyAudioMixer(hostAudioMixer:flight.esm.types.media_contract.Types.HostAudioMixerCapability, mixer:flight.esm.types.media.Types.AudioMixer):Void;
+  public static function destroyAudioStream(stream:flight.esm.types.media.Types.AudioStream):Void;
   public static function destroyCanvasEffectState(_state:flight.esm.types.scene2d_canvas.Types.CanvasRenderState, pipeline:flight.esm.types.effects_canvas.Types.CanvasEffectState):Void;
   public static function destroyCanvasHostSurface(surface:flight.esm.types.surface.Types.CanvasSurface):Void;
   public static function destroyCanvasRenderState(state:flight.esm.types.scene2d_canvas.Types.CanvasRenderState):Void;
@@ -2504,9 +2528,19 @@ extern class Sdk {
   public static final domShapeRenderer:flight.esm.types.render_contract.Types.Scene2DRenderer;
   public static final domSpriteRenderer:flight.esm.types.render_contract.Types.Scene2DRenderer;
   public static final domTextLabelRenderer:flight.esm.types.render_contract.Types.Scene2DRenderer;
+  public static function dragonBonesAnimationsSectionReader(context:flight.esm.types.skeleton2d_formats.Types.DragonBonesSectionContext):Void;
+  public static function dragonBonesBoneTimelineReader(context:flight.esm.types.skeleton2d_formats.Types.DragonBonesTimelineContext, animName:String, animEntry:Dynamic):Void;
+  public static function dragonBonesBonesSectionReader(context:flight.esm.types.skeleton2d_formats.Types.DragonBonesSectionContext):Void;
+  public static function dragonBonesDeformTimelineReader(context:flight.esm.types.skeleton2d_formats.Types.DragonBonesTimelineContext, animName:String, animEntry:Dynamic):Void;
   public static function dragonBonesFrameTimes(frames:Array<Dynamic>, frameRate:Float):Array<Float>;
   public static function dragonBonesFrames(raw:Dynamic, ?diagnostics:Null<Array<flight.esm.types.importdiagnostics_contract.Types.ImportDiagnostic>>):Array<Dynamic>;
+  public static function dragonBonesIkConstraintsSectionReader(context:flight.esm.types.skeleton2d_formats.Types.DragonBonesSectionContext):Void;
+  public static function dragonBonesIkTimelineReader(context:flight.esm.types.skeleton2d_formats.Types.DragonBonesTimelineContext, animName:String, animEntry:Dynamic):Void;
   public static function dragonBonesInterpolation(frames:Array<Dynamic>, ?diagnostics:Null<Array<flight.esm.types.importdiagnostics_contract.Types.ImportDiagnostic>>):flight.esm.types.animation.Types.AnimationInterpolation;
+  public static function dragonBonesSkinsSectionReader(context:flight.esm.types.skeleton2d_formats.Types.DragonBonesSectionContext):Void;
+  public static function dragonBonesSlotTimelineReader(context:flight.esm.types.skeleton2d_formats.Types.DragonBonesTimelineContext, animName:String, animEntry:Dynamic):Void;
+  public static function dragonBonesSlotsSectionReader(context:flight.esm.types.skeleton2d_formats.Types.DragonBonesSectionContext):Void;
+  public static function dragonBonesZOrderTimelineReader(context:flight.esm.types.skeleton2d_formats.Types.DragonBonesTimelineContext, animName:String, animEntry:Dynamic):Void;
   public static function dropShadowBitmap(out:js.lib.Uint8Array, scratch:js.lib.Uint8Array, source:flight.esm.types.bitmap.Types.BitmapRegion, ?options:flight.esm.types.bitmap.Types.BitmapDropShadowOptions):Void;
   public static function easeClamp(ease:flight.esm.types.easing.Types.EasingFunction):flight.esm.types.easing.Types.EasingFunction;
   public static function easeClampOutput(ease:flight.esm.types.easing.Types.EasingFunction, min:Float, max:Float):flight.esm.types.easing.Types.EasingFunction;
@@ -2682,6 +2716,8 @@ extern class Sdk {
   public static function enableWgpuTextInput():Void;
   public static function enableWgpuTextureResolverGuards(state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState, logState:Null<flight.esm.types.log.Types.LogState>):Void;
   public static function enclosesRectangle(source:flight.esm.types.geometry.Types.RectangleLike, other:flight.esm.types.geometry.Types.RectangleLike):Bool;
+  public static function encodeAmf0Value(value:flight.esm.types.amf.Types.AmfValue):Null<js.lib.Uint8Array>;
+  public static function encodeAmf3Value(value:flight.esm.types.amf.Types.AmfValue):Null<js.lib.Uint8Array>;
   public static function encodeBitmap(hostBitmapEncode:flight.esm.types.bitmap.Types.HostBitmapEncodeCapability, source:flight.esm.types.bitmap.Types.Bitmap, ?format:flight.esm.types.bitmap.Types.ImageFormat, ?quality:Float):Null<js.lib.Uint8Array>;
   public static function encodeImage(imageEncode:flight.esm.types.image_codec_contract.Types.HostImageEncodeCapabilities, image:flight.esm.types.image_codec_contract.Types.DecodedImage, mimeType:String, ?options:Null<flight.esm.types.image_codec_contract.Types.ImageEncodeOptions>):js.lib.Promise<Null<js.lib.Uint8Array>>;
   public static function encodeSfntCompositeGlyph(components:js.lib.Uint8Array, instructions:js.lib.Uint8Array, bounds:Dynamic, hasInstructions:Bool):js.lib.Uint8Array;
@@ -2755,6 +2791,10 @@ extern class Sdk {
   public static function expandAabbBySphere(out:flight.esm.types.geometry.Types.AabbLike, aabb:flight.esm.types.geometry.Types.AabbLike, sphere:flight.esm.types.geometry.Types.BoundingSphereLike):Void;
   public static function expandMeshGeometryIndices(geometry:flight.esm.types.meshgeometry.Types.MeshGeometry):flight.esm.types.meshgeometry.Types.MeshGeometry;
   public static function expandRectangleToPoint(out:flight.esm.types.geometry.Types.RectangleLike, sourceRect:flight.esm.types.geometry.Types.RectangleLike, sourceVec2:flight.esm.types.geometry.Types.Vector2Like):Void;
+  public static function explainAmf0ValueDecode(data:js.lib.Uint8Array, offset:Float):flight.esm.types.amf.Types.AmfDecodeExplanation;
+  public static function explainAmf0ValueEncode(value:flight.esm.types.amf.Types.AmfValue):flight.esm.types.amf.Types.AmfEncodeExplanation;
+  public static function explainAmf3ValueDecode(data:js.lib.Uint8Array, offset:Float):flight.esm.types.amf.Types.AmfDecodeExplanation;
+  public static function explainAmf3ValueEncode(value:flight.esm.types.amf.Types.AmfValue):flight.esm.types.amf.Types.AmfEncodeExplanation;
   public static function explainAssetLoad(library:flight.esm.types.assets_contract.Types.AssetLibrary, id:String):flight.esm.types.assets_contract.Types.AssetLoadExplanation;
   public static function explainAudioResourceReferenceResolution(ref:flight.esm.types.audio.Types.AudioResourceReference):flight.esm.types.audio.Types.AudioResourceReferenceResolutionExplanation;
   public static function explainBidiClassKernel(bidiClassKernel:flight.esm.types.textbidi.Types.BidiClassKernel):flight.esm.types.textbidi.Types.BidiClassKernelExplanation;
@@ -2795,6 +2835,7 @@ extern class Sdk {
   public static function explainGlTextureResolution(state:flight.esm.types.render_gl.Types.GlRenderState, texture:flight.esm.types.texture_contract.Types.TextureLike):flight.esm.types.texture_contract.Types.TextureResolutionExplanation;
   public static function explainGlyphAtlasEntry(atlas:flight.esm.types.glyphatlas_contract.Types.GlyphAtlas, codepoint:Float):flight.esm.types.glyphatlas_contract.Types.GlyphAtlasEntryExplanation;
   public static function explainHostCapabilitySlot(capability:String, group:String, slot:String, isPresent:Bool, consequence:String, fix:String, backends:Array<flight.esm.types.host.Types.HostCapabilityBackend>):flight.esm.types.host.Types.HostCapabilityExplanation;
+  public static function explainHostPrintCapability(host:Null<flight.esm.types.print.Types.HostPrintCapability>):flight.esm.types.host.Types.HostCapabilityExplanation;
   public static function explainImageResourceReferenceResolution(ref:flight.esm.types.image.Types.ImageResourceReference):flight.esm.types.image.Types.ImageResourceReferenceResolutionExplanation;
   public static function explainInteractionHitEligibility(node:flight.esm.types.node.Types.NodeAny):flight.esm.types.interaction.Types.InteractionHitEligibility;
   public static function explainLayoutResolution(state:flight.esm.types.layout.Types.LayoutState, tree:flight.esm.types.layout.Types.LayoutTree, nodeIndex:Float):Null<flight.esm.types.layout.Types.LayoutResolutionExplanation>;
@@ -2891,6 +2932,7 @@ extern class Sdk {
   public static function fitPathCurves(source:flight.esm.types.path_contract.Types.PathRaw, tolerance:Float, out:flight.esm.types.path_contract.Types.PathRaw, ?flattenTolerance:Null<Float>):Void;
   public static function flashWindowFrame(hostWindowAttention:Dynamic, win:flight.esm.types.app.Types.AppWindow):Void;
   public static function flattenPath(path:flight.esm.types.path_contract.Types.PathRaw, ?tolerance:Null<Float>):Array<Array<Float>>;
+  public static function flexLayoutResolver(out:js.lib.Float32Array, tree:flight.esm.types.layout.Types.LayoutTree, intrinsicSizes:Dynamic, parentIndex:Float, childIndex:Float):Null<String>;
   public static function flipBitmapHorizontal(dest:flight.esm.types.bitmap.Types.BitmapRegion, source:flight.esm.types.bitmap.Types.BitmapRegion):Void;
   public static function flipBitmapVertical(dest:flight.esm.types.bitmap.Types.BitmapRegion, source:flight.esm.types.bitmap.Types.BitmapRegion):Void;
   public static function floodFillBitmap(out:flight.esm.types.bitmap.Types.Bitmap, x:Float, y:Float, color:Float):Void;
@@ -2919,6 +2961,8 @@ extern class Sdk {
   public static function formatBitmapFontFnt(font:flight.esm.types.bitmapfont_contract.Types.BitmapFont):String;
   public static function formatCaptureBaseline(baseline:flight.esm.types.capture.Types.CaptureBaseline):String;
   public static function formatCompactNumber(value:Float, locale:flight.esm.types.intl.Types.LocaleInput, ?options:Dynamic):String;
+  public static function formatCookieHeader(pairs:Array<flight.esm.types.net_cookies.Types.CookiePair>):Null<String>;
+  public static function formatCookieJarHeader(jar:flight.esm.types.net_cookies.Types.CookieJar, url:String, nowSeconds:Float):String;
   public static function formatCurrency(value:Float, currency:String, locale:flight.esm.types.intl.Types.LocaleInput, ?options:Dynamic):String;
   public static function formatDate(date:Dynamic, locale:flight.esm.types.intl.Types.LocaleInput, ?options:Dynamic):String;
   public static function formatDateTime(date:Dynamic, locale:flight.esm.types.intl.Types.LocaleInput, ?options:Dynamic):String;
@@ -2930,6 +2974,7 @@ extern class Sdk {
   public static function formatNumber(value:Float, locale:flight.esm.types.intl.Types.LocaleInput, ?options:Dynamic):String;
   public static function formatPercent(value:Float, locale:flight.esm.types.intl.Types.LocaleInput, ?options:Dynamic):String;
   public static function formatRelativeTime(value:Float, unit:String, locale:flight.esm.types.intl.Types.LocaleInput, ?options:Dynamic):String;
+  public static function formatSetCookieHeader(cookie:flight.esm.types.net_cookies.Types.SetCookie):Null<String>;
   public static function formatShapeJson(shape:flight.esm.types.shape.Types.Shape, ?options:Null<flight.esm.types.shape_formats_contract.Types.ShapeJsonFormatOptions>):String;
   public static function formatSpatialIndexingNotice(notice:flight.esm.types.spatial.Types.SpatialIndexingNotice):String;
   public static function formatSvgPathData(path:flight.esm.types.path_contract.Types.PathRaw, ?options:Null<flight.esm.types.path_formats.Types.SvgPathDataFormatOptions>):String;
@@ -2967,6 +3012,8 @@ extern class Sdk {
   public static function getAdjustmentColorMatrix(operation:Dynamic):Null<js.lib.Float32Array>;
   public static function getAdjustmentColorTransform(operation:Dynamic):Null<flight.esm.types.adjustments_contract.Types.ColorTransformFunction>;
   public static function getAdvancedBlendRgb(mode:String, cbR:Float, cbG:Float, cbB:Float, csR:Float, csG:Float, csB:Float, out:Dynamic):Void;
+  public static function getAmf0ReferenceTarget(root:flight.esm.types.amf.Types.AmfValue, index:Float):Dynamic;
+  public static function getAmf3ReferenceTarget(root:flight.esm.types.amf.Types.AmfValue, index:Float):Dynamic;
   public static function getAnimationClipDuration(clip:flight.esm.types.animation.Types.AnimationClip):Float;
   public static function getAnimationPlayerNormalizedTime(player:flight.esm.types.animation.Types.AnimationPlayer):Float;
   public static function getAnimationStateMachineCurrentState(machine:flight.esm.types.animation.Types.AnimationStateMachine):flight.esm.types.animation.Types.AnimationStateMachineState;
@@ -3002,6 +3049,9 @@ extern class Sdk {
   public static function getAudioResourceChannelData(resource:flight.esm.types.audio.Types.AudioResource, channel:Float):Null<js.lib.Float32Array>;
   public static function getAudioResourceDuration(resource:flight.esm.types.audio.Types.AudioResource):Float;
   public static function getAudioResourceSampleRate(resource:flight.esm.types.audio.Types.AudioResource):Float;
+  public static function getAudioStreamPendingLength(stream:flight.esm.types.media.Types.AudioStream):Float;
+  public static function getAudioStreamPosition(stream:flight.esm.types.media.Types.AudioStream):Float;
+  public static function getAudioStreamSourceHandle(stream:flight.esm.types.media.Types.AudioStream):flight.esm.types.host_contract.Types.AudioSourceHandle;
   public static function getBackendExplanationLayerString(value:flight.esm.types.host.Types.BackendExplanationLayer):String;
   public static function getBackendExplanationViabilityString(value:flight.esm.types.host.Types.BackendExplanationViability):String;
   public static function getBackendOperationExplanationLayerString(value:flight.esm.types.host.Types.BackendOperationExplanationLayer):String;
@@ -3440,6 +3490,11 @@ extern class Sdk {
   public static function getPreviousSentenceBoundary(textSegmenter:flight.esm.types.textsegment.Types.HostTextSegmenterCapability, text:String, index:Float, ?locale:Null<String>):Float;
   public static function getPreviousWordBoundary(textSegmenter:flight.esm.types.textsegment.Types.HostTextSegmenterCapability, text:String, index:Float, ?locale:Null<String>):Float;
   public static function getPrimaryScreen(hostScreenQuery:flight.esm.types.screen.Types.HostScreenQueryCapability, out:flight.esm.types.screen.Types.ScreenInfo):Void;
+  public static function getPrintJobPage(job:flight.esm.types.print.Types.PrintJob, index:Float):Null<flight.esm.types.print.Types.PrintPage>;
+  public static function getPrintJobPageCount(job:flight.esm.types.print.Types.PrintJob):Float;
+  public static function getPrintPageHeight(page:flight.esm.types.print.Types.PrintPage):Float;
+  public static function getPrintPagePixels(page:flight.esm.types.print.Types.PrintPage):Dynamic;
+  public static function getPrintPageWidth(page:flight.esm.types.print.Types.PrintPage):Float;
   public static function getProgressBarControllerValue(controller:flight.esm.types.gui.Types.ProgressBarController):Float;
   public static function getProtocolLaunchUrl(hostProtocolLaunch:flight.esm.types.protocol_contract.Types.HostProtocolLaunchCapability):Null<String>;
   public static function getQuadBatchCapacity(source:flight.esm.types.quadbatch.Types.QuadBatch):Float;
@@ -3614,6 +3669,10 @@ extern class Sdk {
   public static function getSvgElementHandler(registry:flight.esm.types.scene2d_formats_contract.Types.SvgRegistry, kind:String):Null<flight.esm.types.scene2d_formats_contract.Types.SvgElementHandler>;
   public static function getTabBarControllerSelectedIndex(controller:flight.esm.types.gui.Types.TabBarController):Float;
   public static function getTabBarControllerSignals(controller:flight.esm.types.gui.Types.TabBarController):flight.esm.types.gui.Types.TabBarControllerSignals;
+  public static function getTcpSocketAcceptedHost(accepted:flight.esm.types.socket.Types.TcpSocketAccepted):String;
+  public static function getTcpSocketAcceptedPort(accepted:flight.esm.types.socket.Types.TcpSocketAccepted):Float;
+  public static function getTcpSocketListenerLocalHost(listener:flight.esm.types.socket.Types.TcpSocketListener):String;
+  public static function getTcpSocketListenerLocalPort(listener:flight.esm.types.socket.Types.TcpSocketListener):Float;
   public static function getTestTextureResource(resources:Array<flight.esm.types.image.Types.ImageResourceReference>, texture:flight.esm.types.texture_contract.Types.Texture):flight.esm.types.image.Types.ImageResourceReference;
   public static function getTextFieldSignals(source:flight.esm.types.text.Types.RichText):Null<flight.esm.types.text.Types.TextFieldSignals>;
   public static function getTextFormatAscent(format:flight.esm.types.textformat.Types.TextFormat):Float;
@@ -3735,6 +3794,11 @@ extern class Sdk {
   public static function getTreeViewControllerSignals(controller:flight.esm.types.gui.Types.TreeViewController):flight.esm.types.gui.Types.TreeViewControllerSignals;
   public static function getTweenProgress(tween:flight.esm.types.tween_contract.Types.Tween<Dynamic>):Float;
   public static function getTweensOf(manager:flight.esm.types.tween_contract.Types.TweenManager, target:Dynamic):Array<flight.esm.types.tween_contract.Types.Tween<Dynamic>>;
+  public static function getUdpDatagramData(datagram:flight.esm.types.socket.Types.UdpDatagram):js.lib.Uint8Array;
+  public static function getUdpDatagramHost(datagram:flight.esm.types.socket.Types.UdpDatagram):String;
+  public static function getUdpDatagramPort(datagram:flight.esm.types.socket.Types.UdpDatagram):Float;
+  public static function getUdpSocketLocalHost(socket:flight.esm.types.socket.Types.UdpSocket):String;
+  public static function getUdpSocketLocalPort(socket:flight.esm.types.socket.Types.UdpSocket):Float;
   public static function getUnregisteredModifierKinds(registry:flight.esm.types.shading.Types.ModifierRegistry, stack:Array<flight.esm.types.shading.Types.Modifier>):Array<String>;
   public static function getVector2Angle(source:flight.esm.types.geometry.Types.Vector2Like):Float;
   public static function getVector2AngleBetween(a:flight.esm.types.geometry.Types.Vector2Like, b:flight.esm.types.geometry.Types.Vector2Like):Float;
@@ -3878,6 +3942,7 @@ extern class Sdk {
   public static function gotoAndStopTimeline(timeline:flight.esm.types.timeline.Types.Timeline, frame:Dynamic):Void;
   public static function gradientBevelBitmap(out:js.lib.Uint8Array, scratch:js.lib.Uint8Array, source:flight.esm.types.bitmap.Types.BitmapRegion, ramp:js.lib.Uint8Array, ?options:flight.esm.types.bitmap.Types.BitmapGradientBevelOptions):Void;
   public static function gradientGlowBitmap(out:js.lib.Uint8Array, scratch:js.lib.Uint8Array, source:flight.esm.types.bitmap.Types.BitmapRegion, ramp:js.lib.Uint8Array, ?options:flight.esm.types.bitmap.Types.BitmapGradientGlowOptions):Void;
+  public static function gridLayoutResolver(out:js.lib.Float32Array, tree:flight.esm.types.layout.Types.LayoutTree, intrinsicSizes:Dynamic, parentIndex:Float, childIndex:Float):Null<String>;
   public static function handleTextInputKeyboard(source:flight.esm.types.text.Types.RichText, data:flight.esm.types.input.Types.InputKeyboardData, ?options:Null<flight.esm.types.textinput_contract.Types.HandleTextInputKeyboardOptions>):Bool;
   public static function hasAccelerometer(hostSensors:flight.esm.types.sensors.Types.HostSensorsCapability):Bool;
   public static function hasActivePhysics3DBullet(world:flight.esm.types.physics3d.Types.Physics3DWorld):Bool;
@@ -4062,6 +4127,7 @@ extern class Sdk {
   public static function isAudioChannelMuted(channel:flight.esm.types.media.Types.AudioChannel):Bool;
   public static function isAudioChannelPlaying(channel:flight.esm.types.media.Types.AudioChannel):Bool;
   public static function isAudioResourceEmpty(resource:flight.esm.types.audio.Types.AudioResource):Bool;
+  public static function isAudioStreamPlaying(stream:flight.esm.types.media.Types.AudioStream):Bool;
   public static function isBillboard(source:flight.esm.types.scene3d.Types.Node3D):Bool;
   public static function isBitmapTextGlyphLayoutStale(source:flight.esm.types.bitmaptext.Types.BitmapText):Bool;
   public static function isBitmapTextTruncated(source:flight.esm.types.bitmaptext.Types.BitmapText):Bool;
@@ -4246,6 +4312,7 @@ extern class Sdk {
   public static final libgdxParticleFormat:flight.esm.types.particles_formats.Types.ParticleFormatDescriptor;
   public static function linearChannelToSrgb(value:Float):Float;
   public static function linearRgbToOklab(out:js.lib.Float32Array, r:Float, g:Float, b:Float):Void;
+  public static function listenTcpSocket(hostSocketListener:Null<flight.esm.types.socket.Types.HostSocketListenerCapability>, options:flight.esm.types.socket.Types.TcpSocketOptions):Null<flight.esm.types.socket.Types.TcpSocketListener>;
   public static function loadAssetGroup(library:flight.esm.types.assets_contract.Types.AssetLibrary, name:String, ?options:Null<flight.esm.types.assets_contract.Types.AssetGroupLoadOptions>):js.lib.Promise<Void>;
   public static function loadAudioResourceFromBase64(audioDecode:flight.esm.types.audio.Types.HostAudioDecodeCapabilities, base64:String, mimeType:String, ?signal:Null<js.html.AbortSignal>, ?decoders:Null<flight.esm.types.audio.Types.AudioDecoderRegistry>):js.lib.Promise<flight.esm.types.audio.Types.AudioResource>;
   public static function loadAudioResourceFromBlob(audioDecode:flight.esm.types.audio.Types.HostAudioDecodeCapabilities, blob:js.html.Blob, ?signal:Null<js.html.AbortSignal>, ?decoders:Null<flight.esm.types.audio.Types.AudioDecoderRegistry>):js.lib.Promise<flight.esm.types.audio.Types.AudioResource>;
@@ -4256,7 +4323,9 @@ extern class Sdk {
   public static function loadFontResourceFromBytes(hostFontLoading:flight.esm.types.font.Types.HostFontLoadingCapability, out:flight.esm.types.font.Types.FontResource, bytes:js.lib.Uint8Array):js.lib.Promise<flight.esm.types.font.Types.FontResource>;
   public static function loadFontResourceFromName(hostFontLoading:flight.esm.types.font.Types.HostFontLoadingCapability, out:flight.esm.types.font.Types.FontResource):js.lib.Promise<flight.esm.types.font.Types.FontResource>;
   public static function loadFontResourceFromUrl(hostFontLoading:flight.esm.types.font.Types.HostFontLoadingCapability, out:flight.esm.types.font.Types.FontResource, url:String):js.lib.Promise<flight.esm.types.font.Types.FontResource>;
+  public static function loadFontResourceFromUrlWithFetch(hostFontLoading:flight.esm.types.font.Types.HostFontLoadingCapability, hostFontUrlFetch:Null<flight.esm.types.font.Types.HostFontUrlFetchCapability>, out:flight.esm.types.font.Types.FontResource, url:String):js.lib.Promise<flight.esm.types.font.Types.FontResource>;
   public static function loadFontResourceFromUrls(hostFontLoading:flight.esm.types.font.Types.HostFontLoadingCapability, out:flight.esm.types.font.Types.FontResource, sources:Array<flight.esm.types.font.Types.FontUrl>):js.lib.Promise<flight.esm.types.font.Types.FontResource>;
+  public static function loadFontResourceFromUrlsWithFetch(hostFontLoading:flight.esm.types.font.Types.HostFontLoadingCapability, hostFontUrlFetch:Null<flight.esm.types.font.Types.HostFontUrlFetchCapability>, out:flight.esm.types.font.Types.FontResource, sources:Array<flight.esm.types.font.Types.FontUrl>):js.lib.Promise<flight.esm.types.font.Types.FontResource>;
   public static function loadImageResourceFromBase64(hostImage:flight.esm.types.image_contract.Types.HostImageCapability, base64:String, mimeType:String, ?signal:Null<js.html.AbortSignal>):js.lib.Promise<flight.esm.types.image_contract.Types.ImageResource>;
   public static function loadImageResourceFromBlob(hostImage:flight.esm.types.image_contract.Types.HostImageCapability, blob:js.html.Blob, ?signal:Null<js.html.AbortSignal>):js.lib.Promise<flight.esm.types.image_contract.Types.ImageResource>;
   public static function loadImageResourceFromBytes(hostImage:flight.esm.types.image_contract.Types.HostImageCapability, bytes:js.lib.Uint8Array, ?mimeType:Null<String>, ?signal:Null<js.html.AbortSignal>):js.lib.Promise<flight.esm.types.image_contract.Types.ImageResource>;
@@ -4494,6 +4563,7 @@ extern class Sdk {
   public static function parseColladaRequirements(xml:String):flight.esm.types.requirement.Types.RequirementSetRaw;
   public static function parseColladaWithDecoders(xml:String, decoders:Array<flight.esm.types.scene3d_formats_contract.Types.ColladaElementDecoder>, ?options:Null<flight.esm.types.scene3d_formats_contract.Types.ColladaImportOptions>):flight.esm.types.scene3d_formats_contract.Types.ColladaParseResult;
   public static function parseColorChunk(view:js.lib.DataView, offset:Float, end:Float):Null<Array<Float>>;
+  public static function parseCookieHeader(header:String):Null<Array<flight.esm.types.net_cookies.Types.CookiePair>>;
   public static function parseDds(bytes:js.lib.Uint8Array):Null<flight.esm.types.texture_formats.Types.TextureContainer>;
   public static function parseDragonBonesBoneTransform(raw:Dynamic):Dynamic;
   public static function parseDragonBonesRequirements(json:String):flight.esm.types.requirement.Types.RequirementSetRaw;
@@ -4542,6 +4612,7 @@ extern class Sdk {
   public static function parseRiveDocument(source:js.lib.Uint8Array, ?diagnostics:Null<Array<flight.esm.types.importdiagnostics_contract.Types.ImportDiagnostic>>):Null<flight.esm.types.scene2d_formats_contract.Types.RiveDocument>;
   public static function parseRiveRequirements(source:js.lib.Uint8Array, ?diagnostics:Null<Array<flight.esm.types.importdiagnostics_contract.Types.ImportDiagnostic>>):flight.esm.types.requirement.Types.RequirementSetRaw;
   public static function parseSceneDocumentYamlSubset(source:String):Dynamic;
+  public static function parseSetCookieHeader(header:String):Null<flight.esm.types.net_cookies.Types.SetCookie>;
   public static function parseShapeJson(text:String, ?options:Null<flight.esm.types.shape_formats_contract.Types.ShapeJsonParseOptions>):Null<flight.esm.types.shape.Types.Shape>;
   public static function parseSkeleton2D(text:String, ?diagnostics:Null<Array<flight.esm.types.importdiagnostics_contract.Types.ImportDiagnostic>>):Null<flight.esm.types.skeleton2d_formats.Types.Skeleton2DImport>;
   public static function parseSpineBinaryRequirements(source:js.lib.Uint8Array):flight.esm.types.requirement.Types.RequirementSetRaw;
@@ -4614,6 +4685,7 @@ extern class Sdk {
   public static function pauseAllTweens(manager:flight.esm.types.tween_contract.Types.TweenManager):Void;
   public static function pauseAppLoop(app:flight.esm.types.app.Types.AppLoop):Void;
   public static function pauseAudioChannel(channel:flight.esm.types.media.Types.AudioChannel):Void;
+  public static function pauseAudioStream(stream:flight.esm.types.media.Types.AudioStream):Void;
   public static function pauseClock(clock:flight.esm.types.clock.Types.Clock):Void;
   public static function pauseResourceLoad(loader:flight.esm.types.loader.Types.ResourceLoader):Void;
   public static function pauseSignalConnection(connection:flight.esm.types.signals.Types.SignalConnection):Void;
@@ -4653,6 +4725,7 @@ extern class Sdk {
   public static final pixiParticleFormat:flight.esm.types.particles_formats.Types.ParticleFormatDescriptor;
   public static function playAnimationPlayer(player:flight.esm.types.animation.Types.AnimationPlayer):Void;
   public static function playAudioResource(backend:flight.esm.types.media_contract.Types.HostAudioDeviceCapability, device:flight.esm.types.host_contract.Types.AudioDeviceHandle, source:flight.esm.types.audio.Types.AudioResource, ?options:Null<flight.esm.types.audio.Types.AudioPlayOptions>):Null<flight.esm.types.media.Types.AudioChannel>;
+  public static function playAudioStream(hostAudioDevice:flight.esm.types.media_contract.Types.HostAudioDeviceCapability, hostAudioStream:flight.esm.types.media_contract.Types.HostAudioStreamCapability, device:flight.esm.types.host_contract.Types.AudioDeviceHandle, stream:flight.esm.types.media.Types.AudioStream):Bool;
   public static function playMovieClip(clip:flight.esm.types.movieclip.Types.MovieClip):Void;
   public static function playSpritesheetAnimation(player:flight.esm.types.spritesheet.Types.SpritesheetPlayer, animation:Null<flight.esm.types.spritesheet.Types.SpritesheetAnimation>, ?restart:Bool):Void;
   public static function playTimeline(timeline:flight.esm.types.timeline.Types.Timeline):Void;
@@ -4732,6 +4805,7 @@ extern class Sdk {
   public static function querySpatialRegion2D(index:flight.esm.types.spatial.Types.SpatialIndex2D, region:flight.esm.types.spatial.Types.SpatialAabb2D, out:Array<Float>):Void;
   public static function querySpatialRegion3D(index:flight.esm.types.spatial.Types.SpatialIndex3D, region:flight.esm.types.spatial.Types.SpatialAabb3D, out:Array<Float>):Void;
   public static function querySpatialSphere3D(index:flight.esm.types.spatial.Types.SpatialIndex3D, x:Float, y:Float, z:Float, radius:Float, out:Array<Float>):Void;
+  public static function queueAudioStreamSamples(stream:flight.esm.types.media.Types.AudioStream, samples:Dynamic):Bool;
   public static function queueResourceLoad<T>(loader:flight.esm.types.loader.Types.ResourceLoader, item:Dynamic):flight.esm.types.loader.Types.ResourceLoadHandle<T>;
   public static function queueSpritesheetAnimation(player:flight.esm.types.spritesheet.Types.SpritesheetPlayer, animation:flight.esm.types.spritesheet.Types.SpritesheetAnimation):Void;
   public static function quitApp(hostAppQuit:flight.esm.types.app.Types.HostAppQuitCapability):Void;
@@ -4955,7 +5029,7 @@ extern class Sdk {
   public static function registerGlCompositeEffect(state:flight.esm.types.render_gl.Types.GlRenderState):Void;
   public static function registerGlCompressedImageTextureResolver(state:flight.esm.types.render_gl.Types.GlRenderState):Void;
   public static function registerGlCompressedTextureDecoder(state:flight.esm.types.render_gl.Types.GlRenderState, decode:Null<flight.esm.types.render_gl.Types.GlCompressedTextureDecoder>):Void;
-  public static function registerGlCompressedTextureUpload(state:flight.esm.types.render_gl.Types.GlRenderState, ?uploader:Dynamic):Void;
+  public static function registerGlCompressedTextureUpload(state:flight.esm.types.render_gl.Types.GlRenderState, enabled:Bool):Void;
   public static function registerGlContactShadowsEffect(state:flight.esm.types.render_gl.Types.GlRenderState):Void;
   public static function registerGlConvolutionEffect(state:flight.esm.types.render_gl.Types.GlRenderState):Void;
   public static function registerGlCrtEffect(state:flight.esm.types.render_gl.Types.GlRenderState):Void;
@@ -5335,6 +5409,7 @@ extern class Sdk {
   public static function resizeRenderView<State, Target>(view:flight.esm.types.render.Types.RenderView<State, Target>, logicalWidth:Float, logicalHeight:Float, devicePixelRatio:Float, resize:flight.esm.types.render.Types.RenderViewResize<State, Target>):Void;
   public static function resizeSurface(capability:flight.esm.types.surface.Types.HostSurfaceResizeCapability, surface:flight.esm.types.surface.Types.Surface, width:Float, height:Float):Void;
   public static function resizeTilemap(tilemap:flight.esm.types.tilemap.Types.Tilemap, columns:Float, rows:Float):Void;
+  public static function resizeWgpuTextureRenderTarget(state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState, target:flight.esm.types.render_wgpu_contract.Types.WgpuTextureRenderTarget, width:Float, height:Float, ?sampleCount:Float):Void;
   public static function resolveAudioResourceReference(ref:flight.esm.types.audio.Types.AudioResourceReference, audioDecode:flight.esm.types.audio.Types.HostAudioDecodeCapabilities, fetch:flight.esm.types.audio.Types.AudioResourceFetch, signal:js.html.AbortSignal, ?decoders:Null<flight.esm.types.audio.Types.AudioDecoderRegistry>):js.lib.Promise<Null<flight.esm.types.audio.Types.AudioResource>>;
   public static function resolveBidiLevels(bidiClassKernel:flight.esm.types.textbidi.Types.BidiClassKernel, text:String, baseDirection:flight.esm.types.textbidi.Types.BidiDirection):js.lib.Uint8Array;
   public static function resolveCanvasQuadMaterialRenderer(state:flight.esm.types.scene2d_canvas.Types.CanvasRenderState, material:Null<flight.esm.types.materials_contract.Types.Material>):Null<flight.esm.types.scene2d_canvas.Types.CanvasQuadMaterialRenderer>;
@@ -5355,6 +5430,7 @@ extern class Sdk {
   public static function resolvePathRegions(out:flight.esm.types.path_contract.Types.PathRaw, pathBooleanKernel:flight.esm.types.path_boolean_contract.Types.PathBooleanKernelRaw, rings:Array<Array<Float>>, fillRule:flight.esm.types.path_boolean.Types.PathBooleanFillRule):Void;
   public static function resolveScene2DResources(document:flight.esm.types.scene2d_resources_contract.Types.Scene2DDocument, ?options:Null<flight.esm.types.scene2d_resources_contract.Types.ResolveScene2DResourcesOptions>):flight.esm.types.scene2d_resources_contract.Types.Scene2DResources;
   public static function resolveScene3DResources(scene:flight.esm.types.scene3d_contract.Types.Scene3D, resolver:flight.esm.types.scene3d_resources_contract.Types.Scene3DResourceResolverWithRuntime, ?options:Null<flight.esm.types.scene3d_resources_contract.Types.ResolveScene3DResourcesOptions>):flight.esm.types.scene3d_resources_contract.Types.Scene3DResources;
+  public static function resolveSocketHostname(hostSocketResolution:Null<flight.esm.types.socket.Types.HostSocketResolutionCapability>, hostname:String):js.lib.Promise<Array<String>>;
   public static function resolveSpineDrawOrdering(moves:Array<Dynamic>, slotCount:Float):Null<Array<Float>>;
   public static function resolveSwfFontUnitsPerEm(version:Float):Float;
   public static function resolveWgpuMeshMaterialRenderer(state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState, material:Null<flight.esm.types.materials_contract.Types.Material>):Null<flight.esm.types.render_wgpu_contract.Types.WgpuMeshMaterialRenderer>;
@@ -5368,6 +5444,7 @@ extern class Sdk {
   public static function resumeAllTweens(manager:flight.esm.types.tween_contract.Types.TweenManager):Void;
   public static function resumeAppLoop(app:flight.esm.types.app.Types.AppLoop):Void;
   public static function resumeAudioChannel(channel:flight.esm.types.media.Types.AudioChannel):Void;
+  public static function resumeAudioStream(stream:flight.esm.types.media.Types.AudioStream):Void;
   public static function resumeClock(clock:flight.esm.types.clock.Types.Clock):Void;
   public static function resumeResourceLoad(loader:flight.esm.types.loader.Types.ResourceLoader):Void;
   public static function resumeSignalConnection(connection:flight.esm.types.signals.Types.SignalConnection):Void;
@@ -5404,6 +5481,7 @@ extern class Sdk {
   public static function rotateVector3ByQuaternion(out:flight.esm.types.geometry.Types.Vector3Like, vector:flight.esm.types.geometry.Types.Vector3Like, q:flight.esm.types.geometry.Types.QuaternionLike):Void;
   public static function roundTo(value:Float, step:Float):Float;
   public static function routeAudioChannelToMixerBus(hostAudioMixer:flight.esm.types.media_contract.Types.HostAudioMixerCapability, mixer:flight.esm.types.media.Types.AudioMixer, channel:flight.esm.types.media.Types.AudioChannel, bus:flight.esm.types.media.Types.AudioBus):Void;
+  public static function routeAudioStreamToMixerBus(hostAudioMixer:flight.esm.types.media_contract.Types.HostAudioMixerCapability, mixer:flight.esm.types.media.Types.AudioMixer, stream:flight.esm.types.media.Types.AudioStream, bus:flight.esm.types.media.Types.AudioBus):Void;
   public static function runCffCharstring(out:flight.esm.types.path_contract.Types.PathRaw, bytes:js.lib.Uint8Array, charstring:Dynamic, localSubrs:Array<Dynamic>, globalSubrs:Array<Dynamic>):Bool;
   public static function sampleAnimationBlendTree(out:js.lib.Float32Array, tree:flight.esm.types.animation.Types.AnimationBlendTree, visit:((sampled:js.lib.Float32Array, channel:flight.esm.types.animation.Types.AnimationChannel, index:Float) -> Void)):Void;
   public static function sampleAnimationBlendTreeChannel(out:js.lib.Float32Array, tree:flight.esm.types.animation.Types.AnimationBlendTree, channelIndex:Float):Bool;
@@ -5467,6 +5545,7 @@ extern class Sdk {
   public static function sendMidiMessage(port:flight.esm.types.midi_contract.Types.MidiOutputPort, data:js.lib.Uint8Array, ?timestamp:Null<Float>):flight.esm.types.midi_contract.Types.MidiMessageSendOutcome;
   public static function sendNetRequest(hostNet:flight.esm.types.net.Types.HostNetCapability, request:flight.esm.types.net.Types.NetRequest, ?options:Null<flight.esm.types.net.Types.NetRequestOptions>):js.lib.Promise<flight.esm.types.net.Types.NetResponse>;
   public static function sendSocketMessage(socket:flight.esm.types.socket.Types.Socket, data:Dynamic):Bool;
+  public static function sendUdpDatagram(socket:flight.esm.types.socket.Types.UdpSocket, host:String, port:Float, data:js.lib.Uint8Array):Bool;
   public static function serializeAsepriteSpritesheet(data:flight.esm.types.spritesheet.Types.SpritesheetData, ?existing:Dynamic, ?options:Null<flight.esm.types.spritesheet_formats.Types.AsepriteSerializeOptions>):String;
   public static function serializeCocosPlistSpritesheet(data:flight.esm.types.spritesheet.Types.SpritesheetData, ?existing:Dynamic):String;
   public static function serializeLibgdxParticle(config:flight.esm.types.particles.Types.ParticleEmitterConfig, ?existing:Dynamic, ?options:Null<flight.esm.types.particles_formats.Types.LibgdxSerializeOptions>):String;
@@ -5509,6 +5588,9 @@ extern class Sdk {
   public static function setAudioChannelPlaybackRate(channel:flight.esm.types.media.Types.AudioChannel, value:Float):Float;
   public static function setAudioMixerMasterGain(hostAudioMixer:flight.esm.types.media_contract.Types.HostAudioMixerCapability, mixer:flight.esm.types.media.Types.AudioMixer, value:Float):Float;
   public static function setAudioMixerMasterMuted(hostAudioMixer:flight.esm.types.media_contract.Types.HostAudioMixerCapability, mixer:flight.esm.types.media.Types.AudioMixer, muted:Bool):Bool;
+  public static function setAudioStreamGain(stream:flight.esm.types.media.Types.AudioStream, value:Float):Float;
+  public static function setAudioStreamMuted(stream:flight.esm.types.media.Types.AudioStream, value:Bool):Bool;
+  public static function setAudioStreamPan(stream:flight.esm.types.media.Types.AudioStream, value:Float):Float;
   public static function setBitmapAlpha(out:flight.esm.types.bitmap.Types.BitmapRegion, alpha:Float):Void;
   public static function setBitmapColorMatrixIdentity(out:Array<Float>):Void;
   public static function setBitmapPixel(out:flight.esm.types.bitmap.Types.Bitmap, x:Float, y:Float, color:Float):Void;
@@ -5546,6 +5628,7 @@ extern class Sdk {
   public static function setColorScaleBiasIdentity(out:flight.esm.types.adjustments_contract.Types.ColorScaleBias):Void;
   public static function setComboBoxControllerOpen(controller:flight.esm.types.gui.Types.ComboBoxController, open:Bool):Void;
   public static function setCubeTextureFace(cube:{ colorSpace:flight.esm.types.texture_contract.Types.TextureColorSpace, sampler:flight.esm.types.texture_contract.Types.Sampler, version:Float, flipX:Bool, flipY:Bool, uvOffset:flight.esm.types.geometry.Types.Vector2, uvRotation:Float, uvScale:flight.esm.types.geometry.Types.Vector2, dimension:String, sources:flight.esm.types.texture_contract.Types.TextureSourceCubeFaces }, faceIndex:Float, source:Null<flight.esm.types.texture_contract.Types.TextureSource>):Void;
+  public static function setCustomShaderEffectBitmapInput(out:flight.esm.types.effects_contract.Types.CustomShaderEffect, name:String, bitmap:flight.esm.types.bitmap.Types.Bitmap):Void;
   public static function setDirectionalLightDirection(out:flight.esm.types.lighting_contract.Types.DirectionalLight, x:Float, y:Float, z:Float):Void;
   public static function setDirectionalLightTarget(out:flight.esm.types.lighting_contract.Types.DirectionalLight, fromX:Float, fromY:Float, fromZ:Float, toX:Float, toY:Float, toZ:Float):Void;
   public static function setDomCssFilter(state:flight.esm.types.scene2d_dom.Types.DomRenderState, node:flight.esm.types.scene2d_contract.Types.Node2D, filter:Null<String>):Void;
@@ -6010,8 +6093,10 @@ extern class Sdk {
   public static function stopTween(tween:flight.esm.types.tween_contract.Types.Tween<Dynamic>, ?options:Null<flight.esm.types.tween_contract.Types.StopTweenOptions>):Void;
   public static function stopTweens(manager:flight.esm.types.tween_contract.Types.TweenManager, target:Dynamic, ?propertyMap:Null<flight.esm.types.tween_contract.Types.NumericProps<Dynamic>>, ?options:Null<flight.esm.types.tween_contract.Types.StopTweenOptions>):Void;
   public static function stopVideoChannel(hostVideo:flight.esm.types.video.Types.HostVideoCapability, channel:flight.esm.types.video.Types.VideoChannel):Void;
+  public static function storeCookieJarSetCookie(jar:flight.esm.types.net_cookies.Types.CookieJar, url:String, setCookie:String, nowSeconds:Float):Bool;
   public static function stripEntityRuntime<Type>(source:Type):flight.esm.types.entity_contract.Types.EntityWithoutRuntime<Type>;
   public static function strokePath(path:flight.esm.types.path_contract.Types.PathRaw, style:flight.esm.types.path.Types.StrokeStyle, ?tolerance:Null<Float>):flight.esm.types.path_contract.Types.PathRaw;
+  public static function submitPrintJob(host:Null<flight.esm.types.print.Types.HostPrintCapability>, job:flight.esm.types.print.Types.PrintJob):flight.esm.types.print.Types.PrintJobStatus;
   public static function submitWgpuFrame(state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState):Void;
   public static function substituteFlightDocumentSceneTokens<T>(scene:T, resolution:flight.esm.types.tokens.Types.FlightDocumentTokenResolution):Null<T>;
   public static function subtractVector2(out:flight.esm.types.geometry.Types.Vector2Like, source:flight.esm.types.geometry.Types.Vector2Like, other:flight.esm.types.geometry.Types.Vector2Like):Void;
@@ -6081,6 +6166,7 @@ extern class Sdk {
   public static function synchronizePhysics2DSweptBroadphase(world:flight.esm.types.physics2d.Types.Physics2DWorld, dt:Float):Void;
   public static function synchronizePhysics3DBroadphase(world:flight.esm.types.physics3d.Types.Physics3DWorld):Void;
   public static function synchronizePhysics3DSweptBroadphase(world:flight.esm.types.physics3d.Types.Physics3DWorld, dt:Float):Void;
+  public static function takeTcpSocketConnection(accepted:flight.esm.types.socket.Types.TcpSocketAccepted):Null<flight.esm.types.socket.Types.TcpSocketConnection>;
   public static function tally(counts:js.lib.Map<String, Float>, kind:String):Void;
   public static function tallyMd5Drop(tallies:Null<js.lib.Map<String, flight.esm.types.scene3d_formats_contract.Types.Md5DropTally>>, severity:flight.esm.types.importdiagnostics_contract.Types.ImportDiagnosticSeverity, kind:String, discriminator:String, firstDetail:Dynamic):Void;
   public static function tallyThreeDsDrop(tallies:Null<js.lib.Map<String, flight.esm.types.scene3d_formats_contract.Types.ThreeDsDropTally>>, severity:flight.esm.types.importdiagnostics_contract.Types.ImportDiagnosticSeverity, kind:String, discriminator:String, firstDetail:Dynamic):Void;
@@ -6211,6 +6297,7 @@ extern class Sdk {
   public static function unregisterTilemapFormat(kind:String):Void;
   public static function unregisterTilesetFormat(kind:String):Void;
   public static function unrouteAudioChannelFromMixerBus(hostAudioMixer:flight.esm.types.media_contract.Types.HostAudioMixerCapability, mixer:flight.esm.types.media.Types.AudioMixer, channel:flight.esm.types.media.Types.AudioChannel):Void;
+  public static function unrouteAudioStreamFromMixerBus(hostAudioMixer:flight.esm.types.media_contract.Types.HostAudioMixerCapability, mixer:flight.esm.types.media.Types.AudioMixer, stream:flight.esm.types.media.Types.AudioStream):Void;
   public static function updateBitmapText(bitmapText:flight.esm.types.bitmaptext.Types.BitmapText):Void;
   public static function updateCamera2DFollow(camera:flight.esm.types.camera.Types.Camera2D, viewportWidth:Float, viewportHeight:Float, targetX:Float, targetY:Float, deltaTime:Float, ?options:Null<flight.esm.types.camera.Types.Camera2DFollowOptions>):Void;
   public static function updateCamera3DInverseViewProjection(camera:flight.esm.types.camera.Types.Camera3D, aspect:Float):Bool;

@@ -279,6 +279,22 @@ extern class Collision {
 	public static function writeCollisionHeightfieldBounds3d(heightfield:flight._hl.CollisionHeightfield3D, out:flight._hl.CollisionAabb3D):Void;
 	@:hlNative("flight", "flight_write_collision_triangle_mesh_bounds3d")
 	public static function writeCollisionTriangleMeshBounds3d(mesh:flight._hl.CollisionTriangleMesh3D, out:flight._hl.CollisionAabb3D):Void;
+	@:hlNative("flight", "flight_create_collision_convex3d")
+	public static function createCollisionConvex3d():flight._hl.CollisionConvex3D;
+	@:hlNative("flight", "flight_create_collision_shape3d_from_aabb")
+	public static function createCollisionShape3dFromAabb(shape:flight._hl.CollisionAabb3D):flight._hl.CollisionShape3D;
+	@:hlNative("flight", "flight_create_collision_shape3d_from_box")
+	public static function createCollisionShape3dFromBox(shape:flight._hl.CollisionBox3D):flight._hl.CollisionShape3D;
+	@:hlNative("flight", "flight_create_collision_shape3d_from_capsule")
+	public static function createCollisionShape3dFromCapsule(shape:flight._hl.CollisionCapsule3D):flight._hl.CollisionShape3D;
+	@:hlNative("flight", "flight_create_collision_shape3d_from_cone")
+	public static function createCollisionShape3dFromCone(shape:flight._hl.CollisionCone3D):flight._hl.CollisionShape3D;
+	@:hlNative("flight", "flight_create_collision_shape3d_from_convex")
+	public static function createCollisionShape3dFromConvex(shape:flight._hl.CollisionConvex3D):flight._hl.CollisionShape3D;
+	@:hlNative("flight", "flight_create_collision_shape3d_from_cylinder")
+	public static function createCollisionShape3dFromCylinder(shape:flight._hl.CollisionCylinder3D):flight._hl.CollisionShape3D;
+	@:hlNative("flight", "flight_create_collision_shape3d_from_sphere")
+	public static function createCollisionShape3dFromSphere(shape:flight._hl.CollisionSphere3D):flight._hl.CollisionShape3D;
 	@:hlNative("flight", "flight_max_collision_contact_points_3d")
 	public static function maxCollisionContactPoints3d():Int;
 	@:hlNative("flight", "flight_free_collision_contact_manifold2_d")
@@ -305,4 +321,8 @@ extern class Collision {
 	public static function freeCollisionTriangleMesh3D(ptr:flight._hl.CollisionTriangleMesh3D):Void;
 	@:hlNative("flight", "flight_free_collision_collider_shape3_d")
 	public static function freeCollisionColliderShape3D(ptr:flight._hl.CollisionColliderShape3D):Void;
+	@:hlNative("flight", "flight_free_collision_convex3_d")
+	public static function freeCollisionConvex3D(ptr:flight._hl.CollisionConvex3D):Void;
+	@:hlNative("flight", "flight_free_collision_shape3_d")
+	public static function freeCollisionShape3D(ptr:flight._hl.CollisionShape3D):Void;
 }

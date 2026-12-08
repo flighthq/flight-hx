@@ -49,7 +49,11 @@ typedef GlCubeRenderTargetOptions = flight.esm.types.render_gl.Types.GlCubeRende
 
 typedef GlCullFaceKind = flight.esm.types.render_gl.Types.GlCullFaceKind;
 
+typedef GlCustomDraw = { gl:flight.esm.types.render_gl.Types.GlContext };
+
 typedef GlCustomMaterialShaderSource = flight.esm.types.render_gl.Types.GlCustomMaterialShaderSource;
+
+typedef GlCustomNodeRenderer = ((gl:flight.esm.types.render_gl.Types.GlContext, proxy:flight.esm.types.render_contract.Types.RenderProxy) -> Void);
 
 typedef GlDepthFuncKind = flight.esm.types.render_gl.Types.GlDepthFuncKind;
 

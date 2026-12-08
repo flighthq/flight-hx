@@ -15,7 +15,24 @@ private extern class StatechartTransitionExplanation_Ffi {
 	@:native("flight_set_statechart_transition_explanation_transition_index") static function set_transitionIndex(ptr:cpp.Star<cpp.Void>, value:Int):Int;
 }
 
+private extern class StatechartTransitionExplanation_DirectEnumFieldFfi {
+	@:native("flight_get_statechart_transition_explanation_status")
+	static function get_status(ptr:cpp.Star<cpp.Void>):Int;
+	@:native("flight_set_statechart_transition_explanation_status")
+	static function set_status(ptr:cpp.Star<cpp.Void>, value:Int):Bool;
+}
+
 abstract StatechartTransitionExplanation(cpp.Star<cpp.Void>) {
+	public var status(get, set):flight.StatechartTransitionStatus;
+
+	inline function get_status():flight.StatechartTransitionStatus return cast StatechartTransitionExplanation_DirectEnumFieldFfi.get_status(this);
+
+	inline function set_status(value:flight.StatechartTransitionStatus):flight.StatechartTransitionStatus {
+		StatechartTransitionExplanation_DirectEnumFieldFfi.set_status(this, cast value);
+		return value;
+	}
+
+
 	public var blend(get, set):Single;
 
 	inline function get_blend():Single return StatechartTransitionExplanation_Ffi.get_blend(this);

@@ -10,18 +10,12 @@ abstract TiledObject(Dynamic) {
 	public var id(get, set):Int;
 	inline function get_id():Int return untyped this.id;
 	inline function set_id(value:Int):Int return untyped this.id = value;
-	public var name(get, set):String;
-	inline function get_name():String return untyped this.name;
-	inline function set_name(value:String):String return untyped this.name = value;
 	public var point(get, set):Bool;
 	inline function get_point():Bool return untyped this.point;
 	inline function set_point(value:Bool):Bool return untyped this.point = value;
 	public var rotation(get, set):Float;
 	inline function get_rotation():Float return untyped this.rotation;
 	inline function set_rotation(value:Float):Float return untyped this.rotation = value;
-	public var objectType(get, set):String;
-	inline function get_objectType():String return untyped this.objectType;
-	inline function set_objectType(value:String):String return untyped this.objectType = value;
 	public var visible(get, set):Bool;
 	inline function get_visible():Bool return untyped this.visible;
 	inline function set_visible(value:Bool):Bool return untyped this.visible = value;

@@ -1,6 +1,23 @@
 package flight._hl;
 
+private extern class PointerEventData_DirectEnumFieldFfi {
+	@:hlNative("flight", "flight_get_pointer_event_data_pointer_type")
+	static function get_pointerType(ptr:hl.Bytes):Int;
+	@:hlNative("flight", "flight_set_pointer_event_data_pointer_type")
+	static function set_pointerType(ptr:hl.Bytes, value:Int):Bool;
+}
+
 abstract PointerEventData(hl.Bytes) {
+	public var pointerType(get, set):flight.PointerType;
+
+	inline function get_pointerType():flight.PointerType return cast PointerEventData_DirectEnumFieldFfi.get_pointerType(this);
+
+	inline function set_pointerType(value:flight.PointerType):flight.PointerType {
+		PointerEventData_DirectEnumFieldFfi.set_pointerType(this, cast value);
+		return value;
+	}
+
+
 	public var altKey(get, set):Bool;
 
 	inline function get_altKey():Bool return this.getUI8(112) != 0;

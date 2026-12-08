@@ -1,6 +1,8 @@
 package flight._cpp._fn;
 
 extern class TextureAtlas {
+	@:native("flight_create_texture_atlas_guard_state")
+	public static function createTextureAtlasGuardState():flight._cpp.TextureAtlasGuardState;
 	@:native("flight_are_texture_atlas_guards_enabled")
 	public static function areTextureAtlasGuardsEnabled(state:flight._cpp.TextureAtlasGuardState):Bool;
 	@:native("flight_disable_texture_atlas_guards")
@@ -13,8 +15,12 @@ extern class TextureAtlas {
 	public static function getTextureAtlasByteSize(atlas:flight._cpp.TextureAtlas):Int;
 	@:native("flight_create_texture_atlas_from_image_resource")
 	public static function createTextureAtlasFromImageResource(resource:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	@:native("flight_create_grid_slice_options")
+	public static function createGridSliceOptions():flight._cpp.GridSliceOptions;
 	@:native("flight_create_texture_atlas_from_grid")
 	public static function createTextureAtlasFromGrid(options:flight._cpp.GridSliceOptions, texture:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	@:native("flight_create_texture_atlas_region_options")
+	public static function createTextureAtlasRegionOptions():flight._cpp.TextureAtlasRegionOptions;
 	@:native("flight_create_texture_atlas_region")
 	public static function createTextureAtlasRegion():cpp.Star<cpp.Void>;
 	@:native("flight_add_texture_atlas_region")
@@ -55,6 +61,12 @@ extern class TextureAtlas {
 	public static function setTextureAtlasRegion(out:flight._cpp.TextureAtlasRegion, source:flight._cpp.TextureAtlasRegionOptions):Void;
 	@:native("flight_texture_atlas_rotation")
 	public static function textureAtlasRotation(label:cpp.ConstCharStar):haxe.Int64;
+	@:native("flight_free_texture_atlas_guard_state")
+	public static function freeTextureAtlasGuardState(ptr:flight._cpp.TextureAtlasGuardState):Void;
+	@:native("flight_free_grid_slice_options")
+	public static function freeGridSliceOptions(ptr:flight._cpp.GridSliceOptions):Void;
+	@:native("flight_free_texture_atlas_region_options")
+	public static function freeTextureAtlasRegionOptions(ptr:flight._cpp.TextureAtlasRegionOptions):Void;
 	@:native("flight_free_texture_atlas_region_ref")
 	public static function freeTextureAtlasRegionRef(ptr:flight._cpp.TextureAtlasRegion):Void;
 	@:native("flight_free_texture_atlas_region_texture_explanation")

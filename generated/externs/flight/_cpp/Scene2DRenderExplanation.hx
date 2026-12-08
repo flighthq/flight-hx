@@ -11,7 +11,24 @@ private extern class Scene2DRenderExplanation_Ffi {
 	@:native("flight_set_scene2_drender_explanation_effective_alpha") static function set_effectiveAlpha(ptr:cpp.Star<cpp.Void>, value:Single):Single;
 }
 
+private extern class Scene2DRenderExplanation_DirectEnumFieldFfi {
+	@:native("flight_get_scene2_drender_explanation_reason")
+	static function get_reason(ptr:cpp.Star<cpp.Void>):Int;
+	@:native("flight_set_scene2_drender_explanation_reason")
+	static function set_reason(ptr:cpp.Star<cpp.Void>, value:Int):Bool;
+}
+
 abstract Scene2DRenderExplanation(cpp.Star<cpp.Void>) {
+	public var reason(get, set):flight.Scene2DRenderBlankReason;
+
+	inline function get_reason():flight.Scene2DRenderBlankReason return cast Scene2DRenderExplanation_DirectEnumFieldFfi.get_reason(this);
+
+	inline function set_reason(value:flight.Scene2DRenderBlankReason):flight.Scene2DRenderBlankReason {
+		Scene2DRenderExplanation_DirectEnumFieldFfi.set_reason(this, cast value);
+		return value;
+	}
+
+
 	public var hasRenderer(get, set):Bool;
 
 	inline function get_hasRenderer():Bool return Scene2DRenderExplanation_Ffi.get_hasRenderer(this);

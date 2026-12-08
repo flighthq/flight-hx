@@ -172,6 +172,28 @@ extern inline function bevelBitmap(out:Dynamic, outLen:Int, scratch:Dynamic, scr
 #end
 }
 #end
+#if (hl || cpp)
+extern inline function createBitmapBevelOptions():BitmapBevelOptions {
+#if hl
+	return flight._hl._fn.Bitmap.createBitmapBevelOptions();
+#elseif cpp
+	return flight._cpp._fn.Bitmap.createBitmapBevelOptions();
+#else
+	#error "flight.Bitmap: no backend for this target."
+#end
+}
+#end
+#if (hl || cpp)
+extern inline function createBitmapBoxBlurOptions():BitmapBoxBlurOptions {
+#if hl
+	return flight._hl._fn.Bitmap.createBitmapBoxBlurOptions();
+#elseif cpp
+	return flight._cpp._fn.Bitmap.createBitmapBoxBlurOptions();
+#else
+	#error "flight.Bitmap: no backend for this target."
+#end
+}
+#end
 #if (js && flight_esm)
 extern inline function blurBitmapPixelsHorizontal(out:Dynamic, source:Dynamic, width:Int, height:Int, radius:Int):Void {
 	flight._js._fn.Bitmap.blurBitmapPixelsHorizontal(out, source, width, height, radius);
@@ -473,11 +495,11 @@ extern inline function getBitmapMismatch(source:Bitmap, other:Bitmap, channelTol
 }
 #end
 #if (js && flight_esm)
-extern inline function compositeBitmapPixels(dest:BitmapRegion, pixels:Dynamic, mode:BitmapCompositeMode):Void {
+extern inline function compositeBitmapPixels(dest:BitmapRegion, pixels:Dynamic, mode:Dynamic):Void {
 	flight._js._fn.Bitmap.compositeBitmapPixels(dest, pixels, mode);
 }
 #else
-extern inline function compositeBitmapPixels(dest:BitmapRegion, pixels:Dynamic, pixelsLen:Int, mode:BitmapCompositeMode):Void {
+extern inline function compositeBitmapPixels(dest:BitmapRegion, pixels:Dynamic, pixelsLen:Int, mode:flight.BitmapCompositeMode):Void {
 #if hl
 	flight._hl._fn.Bitmap.compositeBitmapPixels(dest, pixels, pixelsLen, mode);
 #elseif cpp
@@ -488,11 +510,11 @@ extern inline function compositeBitmapPixels(dest:BitmapRegion, pixels:Dynamic, 
 }
 #end
 #if (js && flight_esm)
-extern inline function compositeBitmapRegion(dest:BitmapRegion, source:BitmapRegion, mode:BitmapCompositeMode):Void {
+extern inline function compositeBitmapRegion(dest:BitmapRegion, source:BitmapRegion, mode:Dynamic):Void {
 	flight._js._fn.Bitmap.compositeBitmapRegion(dest, source, mode);
 }
 #else
-extern inline function compositeBitmapRegion(dest:BitmapRegion, source:BitmapRegion, mode:BitmapCompositeMode):Void {
+extern inline function compositeBitmapRegion(dest:BitmapRegion, source:BitmapRegion, mode:flight.BitmapCompositeMode):Void {
 #if hl
 	flight._hl._fn.Bitmap.compositeBitmapRegion(dest, source, mode);
 #elseif cpp
@@ -577,12 +599,23 @@ extern inline function convolveBitmap(out:Dynamic, outLen:Int, source:BitmapRegi
 #end
 }
 #end
+#if (hl || cpp)
+extern inline function createBitmapConvolutionOptions():BitmapConvolutionOptions {
+#if hl
+	return flight._hl._fn.Bitmap.createBitmapConvolutionOptions();
+#elseif cpp
+	return flight._cpp._fn.Bitmap.createBitmapConvolutionOptions();
+#else
+	#error "flight.Bitmap: no backend for this target."
+#end
+}
+#end
 #if (js && flight_esm)
-extern inline function copyBitmapChannel(dest:BitmapRegion, destChannel:ImageChannel, source:BitmapRegion, sourceChannel:ImageChannel):Void {
+extern inline function copyBitmapChannel(dest:BitmapRegion, destChannel:Dynamic, source:BitmapRegion, sourceChannel:Dynamic):Void {
 	flight._js._fn.Bitmap.copyBitmapChannel(dest, destChannel, source, sourceChannel);
 }
 #else
-extern inline function copyBitmapChannel(dest:BitmapRegion, destChannel:ImageChannel, source:BitmapRegion, sourceChannel:ImageChannel):Void {
+extern inline function copyBitmapChannel(dest:BitmapRegion, destChannel:flight.ImageChannel, source:BitmapRegion, sourceChannel:flight.ImageChannel):Void {
 #if hl
 	flight._hl._fn.Bitmap.copyBitmapChannel(dest, destChannel, source, sourceChannel);
 #elseif cpp
@@ -662,6 +695,17 @@ extern inline function trimBitmap(source:Bitmap):Bitmap {
 	return flight._hl._fn.Bitmap.trimBitmap(source);
 #elseif cpp
 	return flight._cpp._fn.Bitmap.trimBitmap(source);
+#else
+	#error "flight.Bitmap: no backend for this target."
+#end
+}
+#end
+#if (hl || cpp)
+extern inline function createBitmapDisplacementMapOptions(map:BitmapRegion):BitmapDisplacementMapOptions {
+#if hl
+	return flight._hl._fn.Bitmap.createBitmapDisplacementMapOptions(map);
+#elseif cpp
+	return flight._cpp._fn.Bitmap.createBitmapDisplacementMapOptions(map);
 #else
 	#error "flight.Bitmap: no backend for this target."
 #end
@@ -898,6 +942,17 @@ extern inline function unpremultiplyBitmapPixels(out:Dynamic, outLen:Int, source
 	flight._hl._fn.Bitmap.unpremultiplyBitmapPixels(out, outLen, source, sourceLen, length);
 #elseif cpp
 	flight._cpp._fn.Bitmap.unpremultiplyBitmapPixels(out, outLen, source, sourceLen, length);
+#else
+	#error "flight.Bitmap: no backend for this target."
+#end
+}
+#end
+#if (hl || cpp)
+extern inline function createBitmapGradientBevelOptions():BitmapGradientBevelOptions {
+#if hl
+	return flight._hl._fn.Bitmap.createBitmapGradientBevelOptions();
+#elseif cpp
+	return flight._cpp._fn.Bitmap.createBitmapGradientBevelOptions();
 #else
 	#error "flight.Bitmap: no backend for this target."
 #end
@@ -1184,11 +1239,11 @@ extern inline function getBitmapPixel(source:Bitmap, x:Int, y:Int):Int {
 }
 #end
 #if (js && flight_esm)
-extern inline function getBitmapPixelChannel(source:Bitmap, x:Int, y:Int, channel:ImageChannel):Int {
+extern inline function getBitmapPixelChannel(source:Bitmap, x:Int, y:Int, channel:Dynamic):Int {
 	return flight._js._fn.Bitmap.getBitmapPixelChannel(source, x, y, channel);
 }
 #else
-extern inline function getBitmapPixelChannel(source:Bitmap, x:Int, y:Int, channel:ImageChannel):Int {
+extern inline function getBitmapPixelChannel(source:Bitmap, x:Int, y:Int, channel:flight.ImageChannel):Int {
 #if hl
 	return flight._hl._fn.Bitmap.getBitmapPixelChannel(source, x, y, channel);
 #elseif cpp
@@ -1604,6 +1659,36 @@ extern inline function freeBitmapRef(ptr:Bitmap):Void {
 }
 #end
 #if (js && flight_esm)
+extern inline function freeBitmapBevelOptions(ptr:BitmapBevelOptions):Void {
+	flight._js._fn.Bitmap.freeBitmapBevelOptions(ptr);
+}
+#else
+extern inline function freeBitmapBevelOptions(ptr:BitmapBevelOptions):Void {
+#if hl
+	flight._hl._fn.Bitmap.freeBitmapBevelOptions(ptr);
+#elseif cpp
+	flight._cpp._fn.Bitmap.freeBitmapBevelOptions(ptr);
+#else
+	#error "flight.Bitmap: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
+extern inline function freeBitmapBoxBlurOptions(ptr:BitmapBoxBlurOptions):Void {
+	flight._js._fn.Bitmap.freeBitmapBoxBlurOptions(ptr);
+}
+#else
+extern inline function freeBitmapBoxBlurOptions(ptr:BitmapBoxBlurOptions):Void {
+#if hl
+	flight._hl._fn.Bitmap.freeBitmapBoxBlurOptions(ptr);
+#elseif cpp
+	flight._cpp._fn.Bitmap.freeBitmapBoxBlurOptions(ptr);
+#else
+	#error "flight.Bitmap: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
 extern inline function freeBitmapMismatch(ptr:BitmapMismatch):Void {
 	flight._js._fn.Bitmap.freeBitmapMismatch(ptr);
 }
@@ -1613,6 +1698,36 @@ extern inline function freeBitmapMismatch(ptr:BitmapMismatch):Void {
 	flight._hl._fn.Bitmap.freeBitmapMismatch(ptr);
 #elseif cpp
 	flight._cpp._fn.Bitmap.freeBitmapMismatch(ptr);
+#else
+	#error "flight.Bitmap: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
+extern inline function freeBitmapConvolutionOptions(ptr:BitmapConvolutionOptions):Void {
+	flight._js._fn.Bitmap.freeBitmapConvolutionOptions(ptr);
+}
+#else
+extern inline function freeBitmapConvolutionOptions(ptr:BitmapConvolutionOptions):Void {
+#if hl
+	flight._hl._fn.Bitmap.freeBitmapConvolutionOptions(ptr);
+#elseif cpp
+	flight._cpp._fn.Bitmap.freeBitmapConvolutionOptions(ptr);
+#else
+	#error "flight.Bitmap: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
+extern inline function freeBitmapDisplacementMapOptions(ptr:BitmapDisplacementMapOptions):Void {
+	flight._js._fn.Bitmap.freeBitmapDisplacementMapOptions(ptr);
+}
+#else
+extern inline function freeBitmapDisplacementMapOptions(ptr:BitmapDisplacementMapOptions):Void {
+#if hl
+	flight._hl._fn.Bitmap.freeBitmapDisplacementMapOptions(ptr);
+#elseif cpp
+	flight._cpp._fn.Bitmap.freeBitmapDisplacementMapOptions(ptr);
 #else
 	#error "flight.Bitmap: no backend for this target."
 #end
@@ -1643,6 +1758,21 @@ extern inline function freeBitmapFingerprint(ptr:BitmapFingerprint):Void {
 	flight._hl._fn.Bitmap.freeBitmapFingerprint(ptr);
 #elseif cpp
 	flight._cpp._fn.Bitmap.freeBitmapFingerprint(ptr);
+#else
+	#error "flight.Bitmap: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
+extern inline function freeBitmapGradientBevelOptions(ptr:BitmapGradientBevelOptions):Void {
+	flight._js._fn.Bitmap.freeBitmapGradientBevelOptions(ptr);
+}
+#else
+extern inline function freeBitmapGradientBevelOptions(ptr:BitmapGradientBevelOptions):Void {
+#if hl
+	flight._hl._fn.Bitmap.freeBitmapGradientBevelOptions(ptr);
+#elseif cpp
+	flight._cpp._fn.Bitmap.freeBitmapGradientBevelOptions(ptr);
 #else
 	#error "flight.Bitmap: no backend for this target."
 #end

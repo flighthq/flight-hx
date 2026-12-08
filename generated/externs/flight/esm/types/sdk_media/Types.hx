@@ -15,6 +15,8 @@ typedef AudioMixer = flight.esm.types.media.Types.AudioMixer;
 
 typedef AudioMixerOptions = flight.esm.types.media.Types.AudioMixerOptions;
 
+typedef AudioStream = flight.esm.types.media.Types.AudioStream;
+
 typedef MediaChannelSignals = flight.esm.types.media.Types.MediaChannelSignals;
 
 typedef MediaReadyState = flight.esm.types.media.Types.MediaReadyState;

@@ -1,8 +1,8 @@
 diff --git a/crates/flight-bindgen/src/dispatch.rs b/crates/flight-bindgen/src/dispatch.rs
-index db8c485b..3db346f7 100644
+index 692fe71c..bb1651ff 100644
 --- a/crates/flight-bindgen/src/dispatch.rs
 +++ b/crates/flight-bindgen/src/dispatch.rs
-@@ -24,6 +24,7 @@ pub fn generate(
+@@ -27,6 +27,7 @@ pub fn generate(
      crate_exports: &[CrateExports],
      out_dir: &Path,
      ffi_surface: Option<&FfiSurface>,
@@ -10,7 +10,7 @@ index db8c485b..3db346f7 100644
  ) -> BTreeSet<String> {
      let flight_dir = out_dir.join("flight");
      fs::create_dir_all(&flight_dir).unwrap();
-@@ -114,6 +115,7 @@ pub fn generate(
+@@ -134,6 +135,7 @@ pub fn generate(
              has_matching_type,
              ffi_surface,
              &emitted_enums,
@@ -18,7 +18,7 @@ index db8c485b..3db346f7 100644
          );
          if !output.is_empty() {
              let path = flight_dir.join(format!("{module_name}.hx"));
-@@ -175,6 +177,7 @@ fn emit_module_dispatch(
+@@ -195,6 +197,7 @@ fn emit_module_dispatch(
      include_typedef: bool,
      ffi_surface: Option<&FfiSurface>,
      emitted_enums: &BTreeSet<String>,
@@ -26,7 +26,7 @@ index db8c485b..3db346f7 100644
  ) -> String {
      let mut emitted: Vec<(String, String)> = Vec::new();
      for func in fns {
-@@ -182,8 +185,9 @@ fn emit_module_dispatch(
+@@ -202,8 +205,9 @@ fn emit_module_dispatch(
              continue;
          }
          let native = has_native_ffi_function(&func.name, ffi_surface);
@@ -37,7 +37,7 @@ index db8c485b..3db346f7 100644
          {
              emitted.push((sig, name));
          }
-@@ -243,8 +247,12 @@ fn emit_dispatch_function(
+@@ -263,8 +267,12 @@ fn emit_dispatch_function(
      func: &ParsedFn,
      emitted_enums: &BTreeSet<String>,
      native: bool,
@@ -50,7 +50,7 @@ index db8c485b..3db346f7 100644
      let haxe_name = to_camel_case(&func.name);
  
      let mut haxe_params = Vec::new();
-@@ -351,44 +359,48 @@ fn emit_dispatch_function(
+@@ -384,44 +392,48 @@ fn emit_dispatch_function(
      };
  
      let mut sig = String::new();
@@ -131,7 +131,7 @@ index db8c485b..3db346f7 100644
      writeln!(
          sig,
          "extern inline function {haxe_name}({params_str}):{haxe_ret} {{"
-@@ -396,7 +408,6 @@ fn emit_dispatch_function(
+@@ -429,7 +441,6 @@ fn emit_dispatch_function(
      .unwrap();
      let hl_call = format!("flight._hl._fn.{module_name}.{haxe_name}({native_args_str}");
      let cpp_call = format!("flight._cpp._fn.{module_name}.{haxe_name}({native_args_str}");
@@ -139,7 +139,7 @@ index db8c485b..3db346f7 100644
      writeln!(sig, "#if hl").unwrap();
      if let Some(optional) = byte_result {
          let hl_byte_call = format!("{hl_call})");
-@@ -429,17 +440,6 @@ fn emit_dispatch_function(
+@@ -462,17 +473,6 @@ fn emit_dispatch_function(
      } else {
          writeln!(sig, "\t{ret_prefix}{cpp_call});").unwrap();
      }
@@ -157,7 +157,7 @@ index db8c485b..3db346f7 100644
      writeln!(sig, "#else").unwrap();
      writeln!(
          sig,
-@@ -688,7 +688,7 @@ mod portable_dispatch_tests {
+@@ -721,7 +721,7 @@ mod portable_dispatch_tests {
              native_skips: BTreeSet::new(),
              host_sections: BTreeMap::new(),
          };
@@ -166,7 +166,7 @@ index db8c485b..3db346f7 100644
          let content = fs::read_to_string(directory.join("flight/Math.hx")).unwrap();
          fs::remove_dir_all(&directory).unwrap();
          let expected = "\
-@@ -709,9 +709,6 @@ extern inline function randomGaussianPair(randomFn:Dynamic, randomCtx:Dynamic, m
+@@ -742,9 +742,6 @@ extern inline function randomGaussianPair(randomFn:Dynamic, randomCtx:Dynamic, m
  	var out1:cpp.Float32 = 0;
  	flight._cpp._fn.Math.randomGaussianPair(randomFn, randomCtx, mean, standardDeviation, cpp.RawPointer.addressOf(out0), cpp.RawPointer.addressOf(out1));
  	return { _0: out0, _1: out1 };
@@ -176,7 +176,7 @@ index db8c485b..3db346f7 100644
  #else
  	#error \"flight.Math: no backend for this target.\"
  #end
-@@ -738,10 +735,6 @@ extern inline function getLastPoint(randomFn:Dynamic, randomCtx:Dynamic, mean:Fl
+@@ -771,10 +768,6 @@ extern inline function getLastPoint(randomFn:Dynamic, randomCtx:Dynamic, mean:Fl
  	var out1:cpp.Float64 = 0;
  	if (!flight._cpp._fn.Math.getLastPoint(randomFn, randomCtx, mean, standardDeviation, cpp.RawPointer.addressOf(out0), cpp.RawPointer.addressOf(out1))) return null;
  	return { _0: out0, _1: out1 };
@@ -187,7 +187,7 @@ index db8c485b..3db346f7 100644
  #else
  	#error \"flight.Math: no backend for this target.\"
  #end
-@@ -773,7 +766,7 @@ extern inline function getLastPoint(randomFn:Dynamic, randomCtx:Dynamic, mean:Fl
+@@ -806,7 +799,7 @@ extern inline function getLastPoint(randomFn:Dynamic, randomCtx:Dynamic, mean:Fl
              }],
              enums: vec![],
          }];
@@ -196,7 +196,7 @@ index db8c485b..3db346f7 100644
          let files: Vec<_> = fs::read_dir(directory.join("flight"))
              .unwrap()
              .map(|e| e.unwrap().file_name().to_string_lossy().to_string())
-@@ -831,8 +824,8 @@ extern inline function getLastPoint(randomFn:Dynamic, randomCtx:Dynamic, mean:Fl
+@@ -864,8 +857,8 @@ extern inline function getLastPoint(randomFn:Dynamic, randomCtx:Dynamic, mean:Fl
          assert_eq!(policy, Ok(()));
          crate::haxe_hl::generate(&exports, &directory, &BTreeMap::new(), Some(&surface));
          crate::haxe_cpp::generate(&exports, &directory, Some(&surface));
@@ -207,7 +207,7 @@ index db8c485b..3db346f7 100644
          let read = |path: &str| fs::read_to_string(directory.join(path)).unwrap();
          let hl = read("flight/_hl/_fn/Audio.hx");
          let cpp = read("flight/_cpp/_fn/Audio.hx");
-@@ -873,10 +866,10 @@ extern inline function getLastPoint(randomFn:Dynamic, randomCtx:Dynamic, mean:Fl
+@@ -906,10 +899,10 @@ extern inline function getLastPoint(randomFn:Dynamic, randomCtx:Dynamic, mean:Fl
      fn native_skip_keeps_only_the_js_esm_branch() {
          let function = crate::parse::random_gaussian_pair_fixture();
          let (native, _) =
@@ -220,7 +220,7 @@ index db8c485b..3db346f7 100644
          assert!(js_only.starts_with("#if (js && flight_esm)\n"), "{js_only}");
          assert!(js_only.contains("flight._js._fn.Math.randomGaussianPair("));
          assert!(!js_only.contains("flight._hl"), "{js_only}");
-@@ -884,6 +877,17 @@ extern inline function getLastPoint(randomFn:Dynamic, randomCtx:Dynamic, mean:Fl
+@@ -917,6 +910,17 @@ extern inline function getLastPoint(randomFn:Dynamic, randomCtx:Dynamic, mean:Fl
          assert!(js_only.ends_with("}\n#end"), "{js_only}");
      }
      #[test]
@@ -238,7 +238,7 @@ index db8c485b..3db346f7 100644
      fn byte_results_generate_typed_and_verified_on_every_backend() {
          let (directory, bound) = generate_byte_result_fixture("typed");
          assert_eq!(
-@@ -1003,8 +1007,8 @@ extern inline function getLastPoint(randomFn:Dynamic, randomCtx:Dynamic, mean:Fl
+@@ -1036,8 +1040,8 @@ extern inline function getLastPoint(randomFn:Dynamic, randomCtx:Dynamic, mean:Fl
          assert!(triples.errors.is_empty(), "{triples:?}");
          crate::haxe_hl::generate(&exports, &directory, &BTreeMap::new(), Some(&surface));
          crate::haxe_cpp::generate(&exports, &directory, Some(&surface));
@@ -441,13 +441,14 @@ index 642f1d49..ba0c77cb 100644
          }
          let Some(name) = derive_method_name(&tm.func.name, ty) else {
 diff --git a/crates/flight-bindgen/src/haxe_js_typed.rs b/crates/flight-bindgen/src/haxe_js_typed.rs
-index 65fdbe5a..158a6ca9 100644
+index 6635dd0a..4a22561f 100644
 --- a/crates/flight-bindgen/src/haxe_js_typed.rs
 +++ b/crates/flight-bindgen/src/haxe_js_typed.rs
-@@ -329,10 +329,14 @@ pub fn generate(
+@@ -343,11 +343,15 @@ pub fn generate(
              js_dir.join("_fn").join(format!("{module}.hx")),
              emit_module(package, module, &plan),
          );
+-        js_only_facades.insert(format!("flight.{module}"));
 -        write(
 -            out_dir.join("flight").join(format!("{module}.hx")),
 -            emit_module_facade(package, module),
@@ -455,78 +456,92 @@ index 65fdbe5a..158a6ca9 100644
 +        // The compatibility host classes expose the downstream host seams. The typed module
 +        // still has its own SDK declarations under flight._js._fn.
 +        if !crate::haxe_js::HOST_FACADES.iter().any(|(name, _)| name == module) {
++            js_only_facades.insert(format!("flight.{module}"));
 +            write(
 +                out_dir.join("flight").join(format!("{module}.hx")),
 +                emit_module_facade(package, module),
 +            );
 +        }
      }
-     return Ok(TypedOutput {
-         generic_kept: plan.generic_kept.iter().cloned().collect(),
+     let manifest: String = js_only_facades
+         .iter()
 diff --git a/crates/flight-bindgen/src/main.rs b/crates/flight-bindgen/src/main.rs
-index aa6704f1..389e6a12 100644
+index 0a891bef..a425ed73 100644
 --- a/crates/flight-bindgen/src/main.rs
 +++ b/crates/flight-bindgen/src/main.rs
-@@ -100,53 +100,47 @@ fn main() {
+@@ -380,6 +380,23 @@ fn main() {
+     let total_fns: usize = exports.iter().map(|e| e.fns.len()).sum();
+     let total_crates = exports.len();
+ 
++    let sdk_exports = if matches!(target, "haxe" | "haxe-js") {
++        let root = crates_dir.parent().expect("Flight workspace root");
++        let generator = crates_dir.join("flight-bindgen/esm/generate.mjs");
++        let status = std::process::Command::new("node")
++            .arg(generator)
++            .arg(root)
++            .arg(&out_dir)
++            .status()
++            .expect("could not run the Flight TypeScript ESM generator");
++        if !status.success() {
++            std::process::exit(status.code().unwrap_or(1));
++        }
++        haxe_js::read_sdk_exports(&out_dir)
++    } else {
++        haxe_js::SdkExports::new()
++    };
++
+     match target {
          "haxe-hl" => {
              haxe_hl::generate(&exports, &out_dir, &field_offsets, ffi_surface.as_ref());
+@@ -429,7 +446,7 @@ fn main() {
+                 option_field::NativeOptionTarget::Hl,
+             );
              haxe_host::generate(&out_dir, ffi_surface.as_ref(), true, false);
 -            dispatch::generate(&exports, &out_dir, ffi_surface.as_ref());
 +            dispatch::generate(&exports, &out_dir, ffi_surface.as_ref(), None);
          }
          "haxe-cpp" => {
              haxe_cpp::generate(&exports, &out_dir, ffi_surface.as_ref());
+@@ -479,17 +496,11 @@ fn main() {
+                 option_field::NativeOptionTarget::Cpp,
+             );
              haxe_host::generate(&out_dir, ffi_surface.as_ref(), false, true);
 -            dispatch::generate(&exports, &out_dir, ffi_surface.as_ref());
 +            dispatch::generate(&exports, &out_dir, ffi_surface.as_ref(), None);
          }
--        "haxe-js" => {
-+        "haxe" | "haxe-js" => {
-+            if target == "haxe" {
-+                haxe_hl::generate(&exports, &out_dir, &field_offsets, ffi_surface.as_ref());
-+                haxe_cpp::generate(&exports, &out_dir, ffi_surface.as_ref());
-+                haxe_host::generate(&out_dir, ffi_surface.as_ref(), true, true);
-+            }
-+            let root = crates_dir.parent().expect("Flight workspace root");
-+            let generator = crates_dir.join("flight-bindgen/esm/generate.mjs");
-+            let status = std::process::Command::new("node")
-+                .arg(generator)
-+                .arg(root)
-+                .arg(&out_dir)
-+                .status()
-+                .expect("could not run the Flight TypeScript ESM generator");
-+            if !status.success() {
-+                std::process::exit(status.code().unwrap_or(1));
-+            }
-+
-+            let sdk_exports = haxe_js::read_sdk_exports(&out_dir);
-             let rust_js = haxe_js::generate(
-                 &exports,
-                 &out_dir,
-                 ffi_surface.as_ref(),
-                 &node_types::collect_node_types(&crates_dir, parse::SCAN_CRATES),
-+                Some(&sdk_exports),
-             );
--            let facades = dispatch::generate(&exports, &out_dir, ffi_surface.as_ref());
--            generate_typed_js(&crates_dir, &out_dir, &rust_js, &facades);
--        }
--        "haxe" => {
--            haxe_hl::generate(&exports, &out_dir, &field_offsets, ffi_surface.as_ref());
--            haxe_cpp::generate(&exports, &out_dir, ffi_surface.as_ref());
+         "haxe-js" => {
 -            let rust_js = haxe_js::generate(
 -                &exports,
 -                &out_dir,
 -                ffi_surface.as_ref(),
 -                &node_types::collect_node_types(&crates_dir, parse::SCAN_CRATES),
-+            let facades = dispatch::generate(
-+                &exports, &out_dir, ffi_surface.as_ref(), Some(&rust_js.functions),
-             );
--            haxe_host::generate(&out_dir, ffi_surface.as_ref(), true, true);
+-            );
 -            let facades = dispatch::generate(&exports, &out_dir, ffi_surface.as_ref());
+-            generate_typed_js(&crates_dir, &out_dir, &rust_js, &facades);
++            let facades = dispatch::generate(&exports, &out_dir, ffi_surface.as_ref(), Some(&rust_js.functions));
++            generate_typed_js(&crates_dir, &out_dir, &rust_js, &facades, &sdk_exports);
+         }
+         "haxe" => {
+             haxe_hl::generate(&exports, &out_dir, &field_offsets, ffi_surface.as_ref());
+@@ -589,13 +600,14 @@ fn main() {
+                 &out_dir,
+                 ffi_surface.as_ref(),
+                 &node_types::collect_node_types(&crates_dir, parse::SCAN_CRATES),
++                Some(&sdk_exports),
+             );
+             let host_facades = haxe_host::generate(&out_dir, ffi_surface.as_ref(), true, true);
+-            let mut facades = dispatch::generate(&exports, &out_dir, ffi_surface.as_ref());
++            let mut facades = dispatch::generate(&exports, &out_dir, ffi_surface.as_ref(), Some(&rust_js.functions));
+             facades.extend(host_facades);
+             facades.extend(native_option_owners.iter().cloned());
+             facades.extend(record_list_facades.iter().cloned());
 -            generate_typed_js(&crates_dir, &out_dir, &rust_js, &facades);
 +            generate_typed_js(&crates_dir, &out_dir, &rust_js, &facades, &sdk_exports);
          }
          other => unreachable!("cli accepted unknown target {other}"),
+     }
+@@ -628,20 +640,6 @@ fn main() {
+         }
      }
  
 -    if matches!(target, "haxe" | "haxe-js") {
@@ -546,7 +561,7 @@ index aa6704f1..389e6a12 100644
      eprintln!(
          "{total_fns} functions from {total_crates} crates → {}",
          out_dir.display()
-@@ -207,14 +201,25 @@ fn generate_typed_js(
+@@ -952,14 +950,25 @@ fn generate_typed_js(
      out_dir: &Path,
      rust_js: &haxe_js::RustJsNames,
      rust_facades: &BTreeSet<String>,
@@ -574,10 +589,10 @@ index aa6704f1..389e6a12 100644
          facades: rust_facades,
          modules: &rust_js.modules,
 diff --git a/crates/flight-bindgen/tests/typed_js_test.rs b/crates/flight-bindgen/tests/typed_js_test.rs
-index 1db3a903..38f64448 100644
+index 5f3726a4..3326926d 100644
 --- a/crates/flight-bindgen/tests/typed_js_test.rs
 +++ b/crates/flight-bindgen/tests/typed_js_test.rs
-@@ -110,6 +110,8 @@ fn package_names(api: &serde_json::Value, key: &str) -> BTreeSet<String> {
+@@ -115,6 +115,8 @@ fn package_names(api: &serde_json::Value, key: &str) -> BTreeSet<String> {
  
  // Typed declarations named like a Rust enum, whose `flight.<Name>` facade the Rust-derived output writes
  // for every target. The Rust enums are integers; the TypeScript types are strings.
@@ -586,7 +601,7 @@ index 1db3a903..38f64448 100644
  const WITHHELD_FACADES: &[&str] = &["RenderTargetColorSpace"];
  
  // Every file the typed externs own: each module and type, beside its `flight.<Name>` facade.
-@@ -117,7 +119,9 @@ fn typed_files(api: &serde_json::Value) -> BTreeSet<String> {
+@@ -122,7 +124,9 @@ fn typed_files(api: &serde_json::Value) -> BTreeSet<String> {
      let mut out = BTreeSet::new();
      for (_, module) in MODULES {
          out.insert(format!("flight/_js/_fn/{module}.hx"));
@@ -597,7 +612,7 @@ index 1db3a903..38f64448 100644
      }
      let rust_types = rust_derived_types();
      // A typed type keeps a JavaScript-only facade unless the Rust-derived output already writes one,
-@@ -222,8 +226,9 @@ mod package_inventory {
+@@ -230,8 +234,9 @@ mod package_inventory {
          );
          let requiring: Vec<String> = files(js_output())
              .into_iter()
@@ -609,7 +624,7 @@ index 1db3a903..38f64448 100644
              })
              .map(|(path, _)| path)
              .collect();
-@@ -234,12 +239,18 @@ mod package_inventory {
+@@ -242,12 +247,18 @@ mod package_inventory {
      #[test]
      fn binds_every_public_value_of_every_package() {
          let api = typed_api();
@@ -629,7 +644,7 @@ index 1db3a903..38f64448 100644
              assert!(!values.is_empty(), "{name}");
              for value in values {
                  let native = value["name"].as_str().unwrap();
-@@ -278,6 +289,9 @@ mod output {
+@@ -286,6 +297,9 @@ mod output {
          }
          let mut typed_marked = BTreeSet::new();
          for (path, bytes) in &all {
@@ -639,3 +654,24 @@ index 1db3a903..38f64448 100644
              let text = String::from_utf8_lossy(bytes);
              let jsonly = text.contains("is JavaScript-only:");
              let requires_typed = GENERATED
+diff --git a/scripts/check-haxe-bindings.sh b/scripts/check-haxe-bindings.sh
+index 157823bf..8f2e7a03 100755
+--- a/scripts/check-haxe-bindings.sh
++++ b/scripts/check-haxe-bindings.sh
+@@ -28,14 +28,14 @@ echo "==> Type-checking HL target..."
+ haxe --no-output \
+     -cp "$WORK_DIR/haxe" \
+     --hl /dev/null \
+-    --macro "include(\"flight\", true, [\"flight._cpp\", \"flight._js\"\"flight.esm\"${NATIVE_IGNORE:+, $NATIVE_IGNORE}])" \
++    --macro "include(\"flight\", true, [\"flight._cpp\", \"flight._js\", \"flight.esm\"${NATIVE_IGNORE:+, $NATIVE_IGNORE}])" \
+     2>&1
+ 
+ echo "==> Type-checking cpp target..."
+ haxe --no-output \
+     -cp "$WORK_DIR/haxe" \
+     --cpp /dev/null \
+-    --macro "include(\"flight\", true, [\"flight._hl\", \"flight._js\"\"flight.esm\"${NATIVE_IGNORE:+, $NATIVE_IGNORE}])" \
++    --macro "include(\"flight\", true, [\"flight._hl\", \"flight._js\", \"flight.esm\"${NATIVE_IGNORE:+, $NATIVE_IGNORE}])" \
+     2>&1
+ 
+ echo "==> Type-checking JS/ESM target..."

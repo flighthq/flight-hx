@@ -44,7 +44,7 @@ extern class Texture {
 	@:native("flight_get_texture_source__texture")
 	public static function getTextureSourceTexture(texture:flight._cpp.Texture):flight._cpp.TextureSourceRef;
 	@:native("flight_get_texture_source_kind__texture")
-	public static function getTextureSourceKindTexture(texture:flight._cpp.Texture):flight._cpp.TextureSourceKind;
+	public static function getTextureSourceKindTexture(texture:flight._cpp.Texture):cpp.ConstCharStar;
 	@:native("flight_get_texture_uv_matrix__texture")
 	public static function getTextureUvMatrixTexture(out:flight._cpp.Matrix3, texture:flight._cpp.Texture):Void;
 	@:native("flight_get_texture_view_size__texture")
@@ -85,6 +85,4 @@ extern class Texture {
 	public static function freeSampler(ptr:flight._cpp.Sampler):Void;
 	@:native("flight_free_texture_source_ref")
 	public static function freeTextureSourceRef(ptr:flight._cpp.TextureSource):Void;
-	@:native("flight_free_texture_source_kind")
-	public static function freeTextureSourceKind(ptr:flight._cpp.TextureSourceKind):Void;
 }

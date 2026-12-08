@@ -49,6 +49,8 @@ extern class Preferences {
 	public static function getStorageNumber(hostPreferences:flight._cpp.HostPreferencesCapability, key:cpp.ConstCharStar):flight._cpp.StorageNumberResult;
 	@:native("flight_get_storage_number_or")
 	public static function getStorageNumberOr(hostPreferences:flight._cpp.HostPreferencesCapability, key:cpp.ConstCharStar, fallback:Float):flight._cpp.StorageNumberOrResult;
+	@:native("flight_migrate_storage")
+	public static function migrateStorage(hostPreferences:flight._cpp.HostPreferencesCapability, namespace:flight._cpp.StorageNamespace, migrations:cpp.Star<cpp.Void>, migrationsLen:Int, signals:flight._cpp.StorageSignals):flight._cpp.StorageMigrationOutcome;
 	@:native("flight_remove_namespaced_storage_item")
 	public static function removeNamespacedStorageItem(hostPreferences:flight._cpp.HostPreferencesCapability, namespace:flight._cpp.StorageNamespace, key:cpp.ConstCharStar, signals:flight._cpp.StorageSignals):flight._cpp.StorageRemoveItemResult;
 	@:native("flight_remove_storage_item")
@@ -93,6 +95,8 @@ extern class Preferences {
 	public static function freeStorageNumberResult(ptr:flight._cpp.StorageNumberResult):Void;
 	@:native("flight_free_storage_number_or_result")
 	public static function freeStorageNumberOrResult(ptr:flight._cpp.StorageNumberOrResult):Void;
+	@:native("flight_free_storage_migration_outcome")
+	public static function freeStorageMigrationOutcome(ptr:flight._cpp.StorageMigrationOutcome):Void;
 	@:native("flight_free_storage_remove_item_result")
 	public static function freeStorageRemoveItemResult(ptr:flight._cpp.StorageRemoveItemResult):Void;
 	@:native("flight_free_storage_remove_items_result")

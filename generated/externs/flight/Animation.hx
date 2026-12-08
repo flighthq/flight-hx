@@ -196,6 +196,11 @@ extern inline function createAnimationChannel(track:Dynamic, targetRef:TargetRef
 }
 #end
 #if (js && flight_esm)
+extern inline function createAnimationClip(channels:Dynamic, duration:Null<Float>, events:Dynamic):AnimationClip {
+	return flight._js._fn.Animation.createAnimationClip(channels, duration, events);
+}
+#end
+#if (js && flight_esm)
 extern inline function createAnimationClipEvent():AnimationClipEvent {
 	return flight._js._fn.Animation.createAnimationClipEvent();
 }
@@ -661,6 +666,11 @@ extern inline function sampleAnimationStateMachineChannel(out:Dynamic, outLen:In
 }
 #end
 #if (js && flight_esm)
+extern inline function transitionAnimationStateMachine(machine:AnimationStateMachine, toState:StateRef, duration:Float, curve:Null<Dynamic>):Bool {
+	return flight._js._fn.Animation.transitionAnimationStateMachine(machine, toState, duration, curve);
+}
+#end
+#if (js && flight_esm)
 extern inline function createAnimationTrack():AnimationTrack {
 	return flight._js._fn.Animation.createAnimationTrack();
 }
@@ -785,6 +795,28 @@ extern inline function animationLoopModeRepeat():Int {
 	return flight._hl._fn.Animation.animationLoopModeRepeat();
 #elseif cpp
 	return flight._cpp._fn.Animation.animationLoopModeRepeat();
+#else
+	#error "flight.Animation: no backend for this target."
+#end
+}
+#end
+#if (hl || cpp)
+extern inline function createStateRefFromIndex(index:Int):StateRef {
+#if hl
+	return flight._hl._fn.Animation.createStateRefFromIndex(index);
+#elseif cpp
+	return flight._cpp._fn.Animation.createStateRefFromIndex(index);
+#else
+	#error "flight.Animation: no backend for this target."
+#end
+}
+#end
+#if (hl || cpp)
+extern inline function createStateRefFromName(name:String):StateRef {
+#if hl
+	return flight._hl._fn.Animation.createStateRefFromName(cast name);
+#elseif cpp
+	return flight._cpp._fn.Animation.createStateRefFromName(cast name);
 #else
 	#error "flight.Animation: no backend for this target."
 #end
@@ -965,6 +997,21 @@ extern inline function freeAnimationTrack(ptr:AnimationTrack):Void {
 	flight._hl._fn.Animation.freeAnimationTrack(ptr);
 #elseif cpp
 	flight._cpp._fn.Animation.freeAnimationTrack(ptr);
+#else
+	#error "flight.Animation: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
+extern inline function freeStateRef(ptr:State):Void {
+	flight._js._fn.Animation.freeStateRef(ptr);
+}
+#else
+extern inline function freeStateRef(ptr:State):Void {
+#if hl
+	flight._hl._fn.Animation.freeStateRef(ptr);
+#elseif cpp
+	flight._cpp._fn.Animation.freeStateRef(ptr);
 #else
 	#error "flight.Animation: no backend for this target."
 #end

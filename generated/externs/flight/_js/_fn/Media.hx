@@ -56,6 +56,8 @@ extern class Media {
 	public static function resumeAllAudioMixerChannels(mixer:Dynamic):Void;
 	@:native("routeAudioChannelToMixerBus")
 	public static function routeAudioChannelToMixerBus(hostAudioMixer:flight._js.HostAudioMixerCapability, mixer:Dynamic, channel:Dynamic, bus:Dynamic):Void;
+	@:native("routeAudioStreamToMixerBus")
+	public static function routeAudioStreamToMixerBus(hostAudioMixer:flight._js.HostAudioMixerCapability, mixer:Dynamic, stream:Dynamic, bus:Dynamic):Void;
 	@:native("setAudioBusGain")
 	public static function setAudioBusGain(hostAudioMixer:flight._js.HostAudioMixerCapability, guardState:flight._js.AudioMixerGuardStateRef, bus:Dynamic, value:Float):Float;
 	@:native("setAudioBusMuted")
@@ -70,6 +72,34 @@ extern class Media {
 	public static function stopAllAudioMixerChannels(mixer:Dynamic):Void;
 	@:native("unrouteAudioChannelFromMixerBus")
 	public static function unrouteAudioChannelFromMixerBus(hostAudioMixer:flight._js.HostAudioMixerCapability, mixer:Dynamic, channel:Dynamic):Void;
+	@:native("unrouteAudioStreamFromMixerBus")
+	public static function unrouteAudioStreamFromMixerBus(hostAudioMixer:flight._js.HostAudioMixerCapability, mixer:Dynamic, stream:Dynamic):Void;
+	@:native("createAudioStream")
+	public static function createAudioStream(channels:Int, sampleRate:Float):Dynamic;
+	@:native("destroyAudioStream")
+	public static function destroyAudioStream(stream:Dynamic):Void;
+	@:native("getAudioStreamPendingLength")
+	public static function getAudioStreamPendingLength(stream:Dynamic):Int;
+	@:native("getAudioStreamPosition")
+	public static function getAudioStreamPosition(stream:Dynamic):Int;
+	@:native("getAudioStreamSourceHandle")
+	public static function getAudioStreamSourceHandle(stream:Dynamic):flight._js.AudioSourceHandle;
+	@:native("isAudioStreamPlaying")
+	public static function isAudioStreamPlaying(stream:Dynamic):Bool;
+	@:native("pauseAudioStream")
+	public static function pauseAudioStream(stream:Dynamic):Void;
+	@:native("playAudioStream")
+	public static function playAudioStream(hostAudioDevice:flight._js.HostAudioDeviceCapability, hostAudioStream:flight._js.HostAudioStreamCapability, device:flight._js.AudioDeviceHandle, stream:Dynamic):Bool;
+	@:native("queueAudioStreamSamples")
+	public static function queueAudioStreamSamples(stream:Dynamic, samples:Dynamic):Bool;
+	@:native("resumeAudioStream")
+	public static function resumeAudioStream(stream:Dynamic):Void;
+	@:native("setAudioStreamGain")
+	public static function setAudioStreamGain(stream:Dynamic, value:Float):Float;
+	@:native("setAudioStreamMuted")
+	public static function setAudioStreamMuted(stream:Dynamic, value:Bool):Bool;
+	@:native("setAudioStreamPan")
+	public static function setAudioStreamPan(stream:Dynamic, value:Float):Float;
 	@:native("disableAudioMixerGuards")
 	public static function disableAudioMixerGuards(guardState:flight._js.AudioMixerGuardStateRef):Void;
 	@:native("enableAudioMixerGuards")
@@ -120,6 +150,8 @@ extern class Media {
 	public static inline function freeAudioBusRef(ptr:flight._js.AudioBus):Void {}
 	/** Native allocation release is unnecessary on JavaScript. */
 	public static inline function freeAudioMixerRef(ptr:flight._js.AudioMixer):Void {}
+	/** Native allocation release is unnecessary on JavaScript. */
+	public static inline function freeAudioStreamRef(ptr:flight._js.AudioStream):Void {}
 	/** Native allocation release is unnecessary on JavaScript. */
 	public static inline function freeMediaChannelSignalsRef(ptr:flight._js.MediaChannelSignals):Void {}
 	/** Native allocation release is unnecessary on JavaScript. */

@@ -646,6 +646,21 @@ extern inline function registerWgpuRadialBlurEffect(state:WgpuRenderState):Void 
 }
 #end
 #if (js && flight_esm)
+extern inline function applyWgpuEffectsToRenderTexture(state:WgpuRenderState, pool:WgpuRenderTexturePool, source:RenderTexture, dest:RenderTexture, scratch:RenderTexture, effects:Dynamic):Bool {
+	return flight._js._fn.EffectsWgpu.applyWgpuEffectsToRenderTexture(state, pool, source, dest, scratch, effects);
+}
+#else
+extern inline function applyWgpuEffectsToRenderTexture(state:WgpuRenderState, pool:WgpuRenderTexturePool, source:RenderTexture, dest:RenderTexture, scratch:RenderTexture, effects:Dynamic, effectsLen:Int):Bool {
+#if hl
+	return flight._hl._fn.EffectsWgpu.applyWgpuEffectsToRenderTexture(state, pool, source, dest, scratch, effects, effectsLen);
+#elseif cpp
+	return flight._cpp._fn.EffectsWgpu.applyWgpuEffectsToRenderTexture(state, pool, source, dest, scratch, effects, effectsLen);
+#else
+	#error "flight.EffectsWgpu: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
 extern inline function explainWgpuEffectApplication(state:WgpuRenderState, source:RenderTexture, dest:RenderTexture, effects:Dynamic):WgpuEffectApplicationExplanation {
 	return flight._js._fn.EffectsWgpu.explainWgpuEffectApplication(state, source, dest, effects);
 }

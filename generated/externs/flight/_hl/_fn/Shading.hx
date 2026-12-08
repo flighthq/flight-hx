@@ -11,8 +11,14 @@ extern class Shading {
 	public static function createEnvReflectModifier():flight._hl.EnvReflectModifier;
 	@:hlNative("flight", "flight_create_fog_modifier")
 	public static function createFogModifier():flight._hl.FogModifier;
+	@:hlNative("flight", "flight_get_modifier_define_key")
+	public static function getModifierDefineKey(stack:hl.Bytes, stackLen:Int, registry:flight._hl.ModifierRegistry):hl.Bytes;
+	@:hlNative("flight", "flight_get_unregistered_modifier_kinds")
+	public static function getUnregisteredModifierKinds(out:hl.Bytes, registry:flight._hl.ModifierRegistry, stack:hl.Bytes, stackLen:Int):Void;
 	@:hlNative("flight", "flight_is_built_in_modifier_slot")
 	public static function isBuiltInModifierSlot(value:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_is_modifier_stack_valid")
+	public static function isModifierStackValid(registry:flight._hl.ModifierRegistry, stack:hl.Bytes, stackLen:Int):Bool;
 	@:hlNative("flight", "flight_register_modifier")
 	public static function registerModifier(registry:flight._hl.ModifierRegistry, definition:hl.Bytes):Void;
 	@:hlNative("flight", "flight_resolve_modifier")

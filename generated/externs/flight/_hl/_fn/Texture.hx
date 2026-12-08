@@ -44,7 +44,7 @@ extern class Texture {
 	@:hlNative("flight", "flight_get_texture_source__texture")
 	public static function getTextureSourceTexture(texture:flight._hl.Texture):flight._hl.TextureSourceRef;
 	@:hlNative("flight", "flight_get_texture_source_kind__texture")
-	public static function getTextureSourceKindTexture(texture:flight._hl.Texture):flight._hl.TextureSourceKind;
+	public static function getTextureSourceKindTexture(texture:flight._hl.Texture):hl.Bytes;
 	@:hlNative("flight", "flight_get_texture_uv_matrix__texture")
 	public static function getTextureUvMatrixTexture(out:flight._hl.Matrix3, texture:flight._hl.Texture):Void;
 	@:hlNative("flight", "flight_get_texture_view_size__texture")
@@ -85,6 +85,4 @@ extern class Texture {
 	public static function freeSampler(ptr:flight._hl.Sampler):Void;
 	@:hlNative("flight", "flight_free_texture_source_ref")
 	public static function freeTextureSourceRef(ptr:flight._hl.TextureSource):Void;
-	@:hlNative("flight", "flight_free_texture_source_kind")
-	public static function freeTextureSourceKind(ptr:flight._hl.TextureSourceKind):Void;
 }

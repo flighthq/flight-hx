@@ -1,3 +1,3 @@
 package flight._hl;
 
-abstract NodeInteractionStateRef(hl.Bytes) {}
+abstract NodeInteractionStateRef(hl.Abstract<"FlightNodeInteractionStateRef">) {}

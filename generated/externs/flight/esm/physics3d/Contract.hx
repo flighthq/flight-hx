@@ -68,6 +68,7 @@ extern class Contract {
   public static function createPhysics3DFixedJoint(options:flight.esm.types.physics3d.Types.Physics3DJointFrameOptions):flight.esm.types.physics3d.Types.Physics3DFixedJoint;
   public static function createPhysics3DGeneric6DofJoint(options:flight.esm.types.physics3d.Types.Physics3DGeneric6DofJointOptions):flight.esm.types.physics3d.Types.Physics3DGeneric6DofJoint;
   public static function createPhysics3DHingeJoint(options:flight.esm.types.physics3d.Types.Physics3DHingeJointOptions):flight.esm.types.physics3d.Types.Physics3DHingeJoint;
+  public static function createPhysics3DJointFrames():flight.esm.types.physics3d.Types.Physics3DJointFrames;
   public static function createPhysics3DJointReaction():flight.esm.types.physics3d.Types.Physics3DJointReaction;
   public static function createPhysics3DMassData():flight.esm.types.physics3d.Types.Physics3DMassData;
   public static function createPhysics3DQueryFilter():flight.esm.types.physics3d.Types.Physics3DQueryFilter;

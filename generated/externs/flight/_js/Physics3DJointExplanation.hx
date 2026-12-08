@@ -1,9 +1,6 @@
 package flight._js;
 
 abstract Physics3DJointExplanation(Dynamic) {
-	public var kind(get, set):String;
-	inline function get_kind():String return untyped this.kind;
-	inline function set_kind(value:String):String return untyped this.kind = value;
 	public var index(get, set):Int;
 	inline function get_index():Int return untyped this.index;
 	inline function set_index(value:Int):Int return untyped this.index = value;

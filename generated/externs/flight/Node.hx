@@ -216,21 +216,6 @@ extern inline function enableNodeGuards(guards:NodeGuardState, logState:Dynamic,
 }
 #end
 #if (js && flight_esm)
-extern inline function initAppearanceRuntimeTrait(target:HasAppearanceRuntime):Void {
-	flight._js._fn.Node.initAppearanceRuntimeTrait(target);
-}
-#else
-extern inline function initAppearanceRuntimeTrait(target:HasAppearanceRuntime):Void {
-#if hl
-	flight._hl._fn.Node.initAppearanceRuntimeTrait(target);
-#elseif cpp
-	flight._cpp._fn.Node.initAppearanceRuntimeTrait(target);
-#else
-	#error "flight.Node: no backend for this target."
-#end
-}
-#end
-#if (js && flight_esm)
 extern inline function initAppearanceTrait(target:HasAppearance, obj:Null<HasAppearanceOptions>):Void {
 	flight._js._fn.Node.initAppearanceTrait(target, obj);
 }
@@ -330,21 +315,6 @@ extern inline function initTransform2dTrait(target:HasTransform2D, obj:HasTransf
 	flight._hl._fn.Node.initTransform2dTrait(target, obj);
 #elseif cpp
 	flight._cpp._fn.Node.initTransform2dTrait(target, obj);
-#else
-	#error "flight.Node: no backend for this target."
-#end
-}
-#end
-#if (js && flight_esm)
-extern inline function initTransform3dRuntimeTrait(target:HasTransform3DRuntime):Void {
-	flight._js._fn.Node.initTransform3dRuntimeTrait(target);
-}
-#else
-extern inline function initTransform3dRuntimeTrait(target:HasTransform3DRuntime):Void {
-#if hl
-	flight._hl._fn.Node.initTransform3dRuntimeTrait(target);
-#elseif cpp
-	flight._cpp._fn.Node.initTransform3dRuntimeTrait(target);
 #else
 	#error "flight.Node: no backend for this target."
 #end
@@ -1356,11 +1326,11 @@ extern inline function invalidateNodeWorldBounds(target:flight.FlightNode):Void 
 }
 #end
 #if (js && flight_esm)
-extern inline function computeScene2dFitAlignX(scaledContentWidth:Float, viewWidth:Float, align:ViewportAlign):Float {
+extern inline function computeScene2dFitAlignX(scaledContentWidth:Float, viewWidth:Float, align:Dynamic):Float {
 	return flight._js._fn.Node.computeScene2dFitAlignX(scaledContentWidth, viewWidth, align);
 }
 #else
-extern inline function computeScene2dFitAlignX(scaledContentWidth:Float, viewWidth:Float, align:ViewportAlign):Float {
+extern inline function computeScene2dFitAlignX(scaledContentWidth:Float, viewWidth:Float, align:flight.ViewportAlign):Float {
 #if hl
 	return flight._hl._fn.Node.computeScene2dFitAlignX(scaledContentWidth, viewWidth, align);
 #elseif cpp
@@ -1371,11 +1341,11 @@ extern inline function computeScene2dFitAlignX(scaledContentWidth:Float, viewWid
 }
 #end
 #if (js && flight_esm)
-extern inline function computeScene2dFitAlignY(scaledContentHeight:Float, viewHeight:Float, align:ViewportAlign):Float {
+extern inline function computeScene2dFitAlignY(scaledContentHeight:Float, viewHeight:Float, align:Dynamic):Float {
 	return flight._js._fn.Node.computeScene2dFitAlignY(scaledContentHeight, viewHeight, align);
 }
 #else
-extern inline function computeScene2dFitAlignY(scaledContentHeight:Float, viewHeight:Float, align:ViewportAlign):Float {
+extern inline function computeScene2dFitAlignY(scaledContentHeight:Float, viewHeight:Float, align:flight.ViewportAlign):Float {
 #if hl
 	return flight._hl._fn.Node.computeScene2dFitAlignY(scaledContentHeight, viewHeight, align);
 #elseif cpp

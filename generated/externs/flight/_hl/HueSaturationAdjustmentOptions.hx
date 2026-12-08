@@ -1,3 +1,88 @@
 package flight._hl;
 
-abstract HueSaturationAdjustmentOptions(hl.Bytes) {}
+private extern class HueSaturationAdjustmentOptions_OptionFieldFfi {
+	@:hlNative("flight", "flight_has_hue_saturation_adjustment_options_hue")
+	static function has_hue(ptr:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_clear_hue_saturation_adjustment_options_hue")
+	static function clear_hue(ptr:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_get_hue_saturation_adjustment_options_hue")
+	static function get_hue(ptr:hl.Bytes, out:hl.Ref<Single>):Bool;
+	@:hlNative("flight", "flight_set_hue_saturation_adjustment_options_hue")
+	static function set_hue(ptr:hl.Bytes, value:Single):Bool;
+	@:hlNative("flight", "flight_has_hue_saturation_adjustment_options_lightness")
+	static function has_lightness(ptr:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_clear_hue_saturation_adjustment_options_lightness")
+	static function clear_lightness(ptr:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_get_hue_saturation_adjustment_options_lightness")
+	static function get_lightness(ptr:hl.Bytes, out:hl.Ref<Single>):Bool;
+	@:hlNative("flight", "flight_set_hue_saturation_adjustment_options_lightness")
+	static function set_lightness(ptr:hl.Bytes, value:Single):Bool;
+	@:hlNative("flight", "flight_has_hue_saturation_adjustment_options_saturation")
+	static function has_saturation(ptr:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_clear_hue_saturation_adjustment_options_saturation")
+	static function clear_saturation(ptr:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_get_hue_saturation_adjustment_options_saturation")
+	static function get_saturation(ptr:hl.Bytes, out:hl.Ref<Single>):Bool;
+	@:hlNative("flight", "flight_set_hue_saturation_adjustment_options_saturation")
+	static function set_saturation(ptr:hl.Bytes, value:Single):Bool;
+}
+
+abstract HueSaturationAdjustmentOptions(hl.Bytes) {
+	public var hue(get, set):Null<Single>;
+
+	inline function get_hue():Null<Single> {
+		var out:Single = 0;
+		return HueSaturationAdjustmentOptions_OptionFieldFfi.get_hue(this, hl.Ref.make(out)) ? cast out : null;
+	}
+
+	inline function set_hue(value:Null<Single>):Null<Single> {
+		if (value == null) {
+			HueSaturationAdjustmentOptions_OptionFieldFfi.clear_hue(this);
+			return null;
+		}
+		HueSaturationAdjustmentOptions_OptionFieldFfi.set_hue(this, cast value);
+		return value;
+	}
+
+	public inline function hasHue():Bool return HueSaturationAdjustmentOptions_OptionFieldFfi.has_hue(this);
+	public inline function clearHue():Bool return HueSaturationAdjustmentOptions_OptionFieldFfi.clear_hue(this);
+
+	public var lightness(get, set):Null<Single>;
+
+	inline function get_lightness():Null<Single> {
+		var out:Single = 0;
+		return HueSaturationAdjustmentOptions_OptionFieldFfi.get_lightness(this, hl.Ref.make(out)) ? cast out : null;
+	}
+
+	inline function set_lightness(value:Null<Single>):Null<Single> {
+		if (value == null) {
+			HueSaturationAdjustmentOptions_OptionFieldFfi.clear_lightness(this);
+			return null;
+		}
+		HueSaturationAdjustmentOptions_OptionFieldFfi.set_lightness(this, cast value);
+		return value;
+	}
+
+	public inline function hasLightness():Bool return HueSaturationAdjustmentOptions_OptionFieldFfi.has_lightness(this);
+	public inline function clearLightness():Bool return HueSaturationAdjustmentOptions_OptionFieldFfi.clear_lightness(this);
+
+	public var saturation(get, set):Null<Single>;
+
+	inline function get_saturation():Null<Single> {
+		var out:Single = 0;
+		return HueSaturationAdjustmentOptions_OptionFieldFfi.get_saturation(this, hl.Ref.make(out)) ? cast out : null;
+	}
+
+	inline function set_saturation(value:Null<Single>):Null<Single> {
+		if (value == null) {
+			HueSaturationAdjustmentOptions_OptionFieldFfi.clear_saturation(this);
+			return null;
+		}
+		HueSaturationAdjustmentOptions_OptionFieldFfi.set_saturation(this, cast value);
+		return value;
+	}
+
+	public inline function hasSaturation():Bool return HueSaturationAdjustmentOptions_OptionFieldFfi.has_saturation(this);
+	public inline function clearSaturation():Bool return HueSaturationAdjustmentOptions_OptionFieldFfi.clear_saturation(this);
+
+}

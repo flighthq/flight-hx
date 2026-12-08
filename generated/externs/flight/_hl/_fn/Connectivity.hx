@@ -3,6 +3,10 @@ package flight._hl._fn;
 extern class Connectivity {
 	@:hlNative("flight", "flight_create_connectivity")
 	public static function createConnectivity():flight._hl.Connectivity;
+	@:hlNative("flight", "flight_create_connectivity_reachability")
+	public static function createConnectivityReachability():flight._hl.ConnectivityReachability;
+	@:hlNative("flight", "flight_create_connectivity_reachability_options")
+	public static function createConnectivityReachabilityOptions(url:hl.Bytes, timeout:Single):flight._hl.ConnectivityReachabilityOptions;
 	@:hlNative("flight", "flight_create_connectivity_status")
 	public static function createConnectivityStatus():flight._hl.ConnectivityStatus;
 	@:hlNative("flight", "flight_attach_connectivity")
@@ -13,6 +17,8 @@ extern class Connectivity {
 	public static function detachConnectivity(connectivity:flight._hl.Connectivity):Void;
 	@:hlNative("flight", "flight_dispose_connectivity")
 	public static function disposeConnectivity(connectivity:flight._hl.Connectivity):Void;
+	@:hlNative("flight", "flight_get_connectivity_online")
+	public static function getConnectivityOnline(hostConnectivityStatus:flight._hl.HostConnectivityStatusCapability):Int;
 	@:hlNative("flight", "flight_get_connectivity_status")
 	public static function getConnectivityStatus(out:flight._hl.ConnectivityStatus, hostConnectivityStatus:flight._hl.HostConnectivityStatusCapability):Void;
 	@:hlNative("flight", "flight_has_connectivity_status_changed")
@@ -23,6 +29,10 @@ extern class Connectivity {
 	public static function isConnectivitySaveDataEnabled(hostConnectivityStatus:flight._hl.HostConnectivityStatusCapability):Bool;
 	@:hlNative("flight", "flight_free_connectivity")
 	public static function freeConnectivity(ptr:flight._hl.Connectivity):Void;
+	@:hlNative("flight", "flight_free_connectivity_reachability")
+	public static function freeConnectivityReachability(ptr:flight._hl.ConnectivityReachability):Void;
+	@:hlNative("flight", "flight_free_connectivity_reachability_options")
+	public static function freeConnectivityReachabilityOptions(ptr:flight._hl.ConnectivityReachabilityOptions):Void;
 	@:hlNative("flight", "flight_free_connectivity_status")
 	public static function freeConnectivityStatus(ptr:flight._hl.ConnectivityStatus):Void;
 }

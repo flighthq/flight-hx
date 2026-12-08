@@ -1,6 +1,23 @@
 package flight._cpp;
 
+private extern class Bitmap_DirectEnumFieldFfi {
+	@:native("flight_get_bitmap_format")
+	static function get_format(ptr:cpp.Star<cpp.Void>):Int;
+	@:native("flight_set_bitmap_format")
+	static function set_format(ptr:cpp.Star<cpp.Void>, value:Int):Bool;
+}
+
 abstract Bitmap(cpp.Star<cpp.Void>) {
+	public var format(get, set):flight.PixelFormat;
+
+	inline function get_format():flight.PixelFormat return cast Bitmap_DirectEnumFieldFfi.get_format(this);
+
+	inline function set_format(value:flight.PixelFormat):flight.PixelFormat {
+		Bitmap_DirectEnumFieldFfi.set_format(this, cast value);
+		return value;
+	}
+
+
 	static extern inline public function create(width:Int, height:Int, color:haxe.Int64):flight._cpp.Bitmap {
 		return flight._cpp._fn.Bitmap.createBitmap(width, height, color);
 	}
@@ -46,7 +63,7 @@ abstract Bitmap(cpp.Star<cpp.Void>) {
 	extern inline public function getPixel(x:Int, y:Int):Int {
 		return flight._cpp._fn.Bitmap.getBitmapPixel(cast this, x, y);
 	}
-	extern inline public function getPixelChannel(x:Int, y:Int, channel:flight._cpp.ImageChannel):Int {
+	extern inline public function getPixelChannel(x:Int, y:Int, channel:Int):Int {
 		return flight._cpp._fn.Bitmap.getBitmapPixelChannel(cast this, x, y, channel);
 	}
 	extern inline public function getPixelLuminance(x:Int, y:Int):Int {

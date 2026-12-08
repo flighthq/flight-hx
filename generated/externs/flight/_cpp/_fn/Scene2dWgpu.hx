@@ -17,6 +17,8 @@ extern class Scene2dWgpu {
 	public static function enableWgpuClipSupport(state:flight._cpp.WgpuRenderState):Void;
 	@:native("flight_register_wgpu_color_adjustment_material_feature")
 	public static function registerWgpuColorAdjustmentMaterialFeature(state:flight._cpp.WgpuRenderState):Void;
+	@:native("flight_get_wgpu_shape_rasterizer")
+	public static function getWgpuShapeRasterizer(state:flight._cpp.WgpuRenderState):flight._cpp.WgpuShapeRasterizer;
 	@:native("flight_register_wgpu_standard_material")
 	public static function registerWgpuStandardMaterial(state:flight._cpp.WgpuRenderState):Void;
 	@:native("flight_enable_wgpu_text_input")
@@ -27,4 +29,6 @@ extern class Scene2dWgpu {
 	public static function registerWgpuVelocityWriter(state:flight._cpp.WgpuRenderState, kind:cpp.ConstCharStar, writer:flight._cpp.WgpuVelocityWriter):Void;
 	@:native("flight_render_wgpu_velocity")
 	public static function renderWgpuVelocity(state:flight._cpp.WgpuRenderState, root:flight._cpp.FlightNode, field:flight._cpp.VelocityField, target:flight._cpp.WgpuTextureRenderTarget):Void;
+	@:native("flight_free_wgpu_shape_rasterizer")
+	public static function freeWgpuShapeRasterizer(ptr:flight._cpp.WgpuShapeRasterizer):Void;
 }

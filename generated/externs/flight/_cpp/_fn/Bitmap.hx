@@ -21,6 +21,10 @@ extern class Bitmap {
 	public static function setBitmapAlpha(out:flight._cpp.BitmapRegion, alpha:Single):Void;
 	@:native("flight_bevel_bitmap")
 	public static function bevelBitmap(out:cpp.Star<cpp.Void>, outLen:Int, scratch:cpp.Star<cpp.Void>, scratchLen:Int, source:flight._cpp.BitmapRegion, options:flight._cpp.BitmapBevelOptions):Void;
+	@:native("flight_create_bitmap_bevel_options")
+	public static function createBitmapBevelOptions():flight._cpp.BitmapBevelOptions;
+	@:native("flight_create_bitmap_box_blur_options")
+	public static function createBitmapBoxBlurOptions():flight._cpp.BitmapBoxBlurOptions;
 	@:native("flight_blur_bitmap_pixels_horizontal")
 	public static function blurBitmapPixelsHorizontal(out:cpp.Star<cpp.Void>, outLen:Int, source:cpp.Star<cpp.Void>, sourceLen:Int, width:Int, height:Int, radius:Int):Void;
 	@:native("flight_blur_bitmap_pixels_horizontal_weighted")
@@ -62,9 +66,9 @@ extern class Bitmap {
 	@:native("flight_get_bitmap_mismatch")
 	public static function getBitmapMismatch(source:flight._cpp.Bitmap, other:flight._cpp.Bitmap, channelTolerance:Int):flight._cpp.BitmapMismatch;
 	@:native("flight_composite_bitmap_pixels")
-	public static function compositeBitmapPixels(dest:flight._cpp.BitmapRegion, pixels:cpp.Star<cpp.Void>, pixelsLen:Int, mode:flight._cpp.BitmapCompositeMode):Void;
+	public static function compositeBitmapPixels(dest:flight._cpp.BitmapRegion, pixels:cpp.Star<cpp.Void>, pixelsLen:Int, mode:Int):Void;
 	@:native("flight_composite_bitmap_region")
-	public static function compositeBitmapRegion(dest:flight._cpp.BitmapRegion, source:flight._cpp.BitmapRegion, mode:flight._cpp.BitmapCompositeMode):Void;
+	public static function compositeBitmapRegion(dest:flight._cpp.BitmapRegion, source:flight._cpp.BitmapRegion, mode:Int):Void;
 	@:native("flight_extract_bitmap_pixels")
 	public static function extractBitmapPixels(out:cpp.Star<cpp.Void>, outLen:Int, source:flight._cpp.BitmapRegion):Void;
 	@:native("flight_extract_bitmap_pixels32")
@@ -75,8 +79,10 @@ extern class Bitmap {
 	public static function writeBitmapPixels32(dest:flight._cpp.BitmapRegion, pixels:cpp.Star<cpp.Void>, pixelsLen:Int):Void;
 	@:native("flight_convolve_bitmap")
 	public static function convolveBitmap(out:cpp.Star<cpp.Void>, outLen:Int, source:flight._cpp.BitmapRegion, options:flight._cpp.BitmapConvolutionOptions):Void;
+	@:native("flight_create_bitmap_convolution_options")
+	public static function createBitmapConvolutionOptions():flight._cpp.BitmapConvolutionOptions;
 	@:native("flight_copy_bitmap_channel")
-	public static function copyBitmapChannel(dest:flight._cpp.BitmapRegion, destChannel:flight._cpp.ImageChannel, source:flight._cpp.BitmapRegion, sourceChannel:flight._cpp.ImageChannel):Void;
+	public static function copyBitmapChannel(dest:flight._cpp.BitmapRegion, destChannel:Int, source:flight._cpp.BitmapRegion, sourceChannel:Int):Void;
 	@:native("flight_copy_bitmap_pixels")
 	public static function copyBitmapPixels(dest:flight._cpp.BitmapRegion, source:flight._cpp.BitmapRegion, composite:Bool):Void;
 	@:native("flight_get_bitmap_coverage")
@@ -87,6 +93,8 @@ extern class Bitmap {
 	public static function extendBitmap(source:flight._cpp.Bitmap, left:Int, top:Int, right:Int, bottom:Int, edgeMode:Int, fillColor:Int):flight._cpp.Bitmap;
 	@:native("flight_trim_bitmap")
 	public static function trimBitmap(source:flight._cpp.Bitmap):flight._cpp.Bitmap;
+	@:native("flight_create_bitmap_displacement_map_options")
+	public static function createBitmapDisplacementMapOptions(map:flight._cpp.BitmapRegion):flight._cpp.BitmapDisplacementMapOptions;
 	@:native("flight_displace_bitmap")
 	public static function displaceBitmap(out:cpp.Star<cpp.Void>, outLen:Int, source:flight._cpp.BitmapRegion, options:flight._cpp.BitmapDisplacementMapOptions):Void;
 	@:native("flight_dissolve_bitmap_pixels")
@@ -125,6 +133,8 @@ extern class Bitmap {
 	public static function premultiplyBitmapPixels(out:cpp.Star<cpp.Void>, outLen:Int, source:cpp.Star<cpp.Void>, sourceLen:Int, length:Int):Void;
 	@:native("flight_unpremultiply_bitmap_pixels")
 	public static function unpremultiplyBitmapPixels(out:cpp.Star<cpp.Void>, outLen:Int, source:cpp.Star<cpp.Void>, sourceLen:Int, length:Int):Void;
+	@:native("flight_create_bitmap_gradient_bevel_options")
+	public static function createBitmapGradientBevelOptions():flight._cpp.BitmapGradientBevelOptions;
 	@:native("flight_build_bitmap_gradient_ramp")
 	public static function buildBitmapGradientRamp(out:cpp.Star<cpp.Void>, outLen:Int, colors:cpp.Star<cpp.Void>, colorsLen:Int, alphas:cpp.Star<cpp.Void>, alphasLen:Int, ratios:cpp.Star<cpp.Void>, ratiosLen:Int):Void;
 	@:native("flight_gradient_bevel_bitmap")
@@ -166,7 +176,7 @@ extern class Bitmap {
 	@:native("flight_get_bitmap_pixel")
 	public static function getBitmapPixel(source:flight._cpp.Bitmap, x:Int, y:Int):Int;
 	@:native("flight_get_bitmap_pixel_channel")
-	public static function getBitmapPixelChannel(source:flight._cpp.Bitmap, x:Int, y:Int, channel:flight._cpp.ImageChannel):Int;
+	public static function getBitmapPixelChannel(source:flight._cpp.Bitmap, x:Int, y:Int, channel:Int):Int;
 	@:native("flight_get_bitmap_pixel_luminance")
 	public static function getBitmapPixelLuminance(source:flight._cpp.Bitmap, x:Int, y:Int):Int;
 	@:native("flight_get_bitmap_pixel_rgb")
@@ -221,12 +231,22 @@ extern class Bitmap {
 	public static function warpBitmapQuad(dest:flight._cpp.BitmapRegion, source:flight._cpp.BitmapRegion, dstQuad:cpp.Star<cpp.Void>, edgeMode:Int, sampleMode:Int):Void;
 	@:native("flight_free_bitmap_ref")
 	public static function freeBitmapRef(ptr:flight._cpp.Bitmap):Void;
+	@:native("flight_free_bitmap_bevel_options")
+	public static function freeBitmapBevelOptions(ptr:flight._cpp.BitmapBevelOptions):Void;
+	@:native("flight_free_bitmap_box_blur_options")
+	public static function freeBitmapBoxBlurOptions(ptr:flight._cpp.BitmapBoxBlurOptions):Void;
 	@:native("flight_free_bitmap_mismatch")
 	public static function freeBitmapMismatch(ptr:flight._cpp.BitmapMismatch):Void;
+	@:native("flight_free_bitmap_convolution_options")
+	public static function freeBitmapConvolutionOptions(ptr:flight._cpp.BitmapConvolutionOptions):Void;
+	@:native("flight_free_bitmap_displacement_map_options")
+	public static function freeBitmapDisplacementMapOptions(ptr:flight._cpp.BitmapDisplacementMapOptions):Void;
 	@:native("flight_free_bitmap_encode_failure_explanation")
 	public static function freeBitmapEncodeFailureExplanation(ptr:flight._cpp.BitmapEncodeFailureExplanation):Void;
 	@:native("flight_free_bitmap_fingerprint")
 	public static function freeBitmapFingerprint(ptr:flight._cpp.BitmapFingerprint):Void;
+	@:native("flight_free_bitmap_gradient_bevel_options")
+	public static function freeBitmapGradientBevelOptions(ptr:flight._cpp.BitmapGradientBevelOptions):Void;
 	@:native("flight_free_bitmap_histogram")
 	public static function freeBitmapHistogram(ptr:flight._cpp.BitmapHistogram):Void;
 	@:native("flight_free_bitmap_region")

@@ -5,6 +5,10 @@ extern class Statechart {
 	public static function areStatechartGuardsEnabled(instance:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_disable_statechart_guards")
 	public static function disableStatechartGuards(instance:cpp.Star<cpp.Void>):Void;
+	@:native("flight_create_statechart_condition")
+	public static function createStatechartCondition(inputIndex:Int, comparison:Int, value:Float):flight._cpp.StatechartCondition;
+	@:native("flight_create_statechart_input")
+	public static function createStatechartInput(kind:Int, initialValue:Float):flight._cpp.StatechartInput;
 	@:native("flight_create_statechart_instance")
 	public static function createStatechartInstance(chart:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_advance_statechart_instance")
@@ -39,8 +43,20 @@ extern class Statechart {
 	public static function statechartNestedStateKind():cpp.ConstCharStar;
 	@:native("flight_statechart_transition_status")
 	public static function statechartTransitionStatus(label:cpp.ConstCharStar):haxe.Int64;
+	@:native("flight_free_statechart_raw_ref")
+	public static function freeStatechartRawRef(ptr:flight._cpp.StatechartRaw):Void;
+	@:native("flight_free_statechart_condition")
+	public static function freeStatechartCondition(ptr:flight._cpp.StatechartCondition):Void;
+	@:native("flight_free_statechart_input")
+	public static function freeStatechartInput(ptr:flight._cpp.StatechartInput):Void;
 	@:native("flight_free_statechart_instance_raw_ref")
 	public static function freeStatechartInstanceRawRef(ptr:flight._cpp.StatechartInstanceRaw):Void;
+	@:native("flight_free_statechart_region")
+	public static function freeStatechartRegion(ptr:flight._cpp.StatechartRegion):Void;
+	@:native("flight_free_statechart_state")
+	public static function freeStatechartState(ptr:flight._cpp.StatechartState):Void;
+	@:native("flight_free_statechart_transition")
+	public static function freeStatechartTransition(ptr:flight._cpp.StatechartTransition):Void;
 	@:native("flight_free_statechart_transition_explanation")
 	public static function freeStatechartTransitionExplanation(ptr:flight._cpp.StatechartTransitionExplanation):Void;
 	@:native("flight_free_statechart_signals")

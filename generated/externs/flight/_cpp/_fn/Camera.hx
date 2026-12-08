@@ -43,6 +43,8 @@ extern class Camera {
 	public static function getCamera3dLinearDepth(camera:flight._cpp.Camera3D, ndcZ:Float):Float;
 	@:native("flight_get_camera_3d_view_space_z")
 	public static function getCamera3dViewSpaceZ(camera:flight._cpp.Camera3D, ndcZ:Float):Float;
+	@:native("flight_create_camera_guard_state")
+	public static function createCameraGuardState():cpp.Star<cpp.Void>;
 	@:native("flight_are_camera_guards_enabled")
 	public static function areCameraGuardsEnabled(guardState:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_disable_camera_guards")
@@ -103,6 +105,8 @@ extern class Camera {
 	public static function freeProjection(ptr:flight._cpp.Projection):Void;
 	@:native("flight_free_camera2_d")
 	public static function freeCamera2D(ptr:flight._cpp.Camera2D):Void;
+	@:native("flight_free_camera_guard_state_ref")
+	public static function freeCameraGuardStateRef(ptr:flight._cpp.CameraGuardState):Void;
 	@:native("flight_free_camera3_dview_explanation")
 	public static function freeCamera3DviewExplanation(ptr:flight._cpp.Camera3DViewExplanation):Void;
 	@:native("flight_free_orthographic_projection_ref")

@@ -19,7 +19,24 @@ private extern class Timeline_Ffi {
 	static function set_lastFrameUpdate(ptr:hl.Bytes, value:Int):Int;
 }
 
+private extern class Timeline_DirectEnumFieldFfi {
+	@:hlNative("flight", "flight_get_timeline_play_mode")
+	static function get_playMode(ptr:hl.Bytes):Int;
+	@:hlNative("flight", "flight_set_timeline_play_mode")
+	static function set_playMode(ptr:hl.Bytes, value:Int):Bool;
+}
+
 abstract Timeline(hl.Bytes) {
+	public var playMode(get, set):flight.TimelinePlayMode;
+
+	inline function get_playMode():flight.TimelinePlayMode return cast Timeline_DirectEnumFieldFfi.get_playMode(this);
+
+	inline function set_playMode(value:flight.TimelinePlayMode):flight.TimelinePlayMode {
+		Timeline_DirectEnumFieldFfi.set_playMode(this, cast value);
+		return value;
+	}
+
+
 	public var currentFrame(get, set):Int;
 
 	inline function get_currentFrame():Int return Timeline_Ffi.get_currentFrame(this);

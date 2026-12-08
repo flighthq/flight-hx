@@ -15,7 +15,58 @@ private extern class ColladaLightDefinition_Ffi {
 	@:native("flight_set_collada_light_definition_spot_blend") static function set_spotBlend(ptr:cpp.Star<cpp.Void>, value:Float):Float;
 }
 
+private extern class ColladaLightDefinition_DirectEnumFieldFfi {
+	@:native("flight_get_collada_light_definition_kind")
+	static function get_kind(ptr:cpp.Star<cpp.Void>):Int;
+	@:native("flight_set_collada_light_definition_kind")
+	static function set_kind(ptr:cpp.Star<cpp.Void>, value:Int):Bool;
+}
+
+private extern class ColladaLightDefinition_OptionStringFieldFfi {
+	@:native("flight_has_collada_light_definition_name")
+	static function has_name(ptr:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_clear_collada_light_definition_name")
+	static function clear_name(ptr:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_get_collada_light_definition_name")
+	static function get_name(ptr:cpp.Star<cpp.Void>):cpp.RawPointer<cpp.Char>;
+	@:native("flight_set_collada_light_definition_name")
+	static function set_name(ptr:cpp.Star<cpp.Void>, value:cpp.ConstCharStar):Bool;
+}
+
 abstract ColladaLightDefinition(cpp.Star<cpp.Void>) {
+	public var name(get, set):Null<String>;
+
+	inline function get_name():Null<String> {
+		var raw = ColladaLightDefinition_OptionStringFieldFfi.get_name(this);
+		if (raw == null) return null;
+		var value:String = (cast raw : cpp.ConstCharStar);
+		flight._cpp.NativeStringFfi.freeString(raw);
+		return value;
+	}
+
+	inline function set_name(value:Null<String>):Null<String> {
+		if (value == null) {
+			ColladaLightDefinition_OptionStringFieldFfi.clear_name(this);
+			return null;
+		}
+		ColladaLightDefinition_OptionStringFieldFfi.set_name(this, cast value);
+		return value;
+	}
+
+	public inline function hasName():Bool return ColladaLightDefinition_OptionStringFieldFfi.has_name(this);
+	public inline function clearName():Bool return ColladaLightDefinition_OptionStringFieldFfi.clear_name(this);
+
+
+	public var kind(get, set):flight.ColladaLightKind;
+
+	inline function get_kind():flight.ColladaLightKind return cast ColladaLightDefinition_DirectEnumFieldFfi.get_kind(this);
+
+	inline function set_kind(value:flight.ColladaLightKind):flight.ColladaLightKind {
+		ColladaLightDefinition_DirectEnumFieldFfi.set_kind(this, cast value);
+		return value;
+	}
+
+
 	public var color(get, set):Int;
 
 	inline function get_color():Int return ColladaLightDefinition_Ffi.get_color(this);

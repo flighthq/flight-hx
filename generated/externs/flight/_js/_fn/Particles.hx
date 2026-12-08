@@ -149,6 +149,8 @@ extern class Particles {
 	/** Native allocation release is unnecessary on JavaScript. */
 	public static inline function freeParticleEmitterConfig(ptr:flight._js.ParticleEmitterConfig):Void {}
 	/** Native allocation release is unnecessary on JavaScript. */
+	public static inline function freeParticleEmitterConfigOptions(ptr:flight._js.ParticleEmitterConfigOptions):Void {}
+	/** Native allocation release is unnecessary on JavaScript. */
 	public static inline function freeParticleEmitterSignals(ptr:flight._js.ParticleEmitterSignals):Void {}
 	/** Native allocation release is unnecessary on JavaScript. */
 	public static inline function freeParticleEmitterState(ptr:flight._js.ParticleEmitterState):Void {}

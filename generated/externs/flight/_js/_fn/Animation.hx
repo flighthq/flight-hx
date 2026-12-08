@@ -28,6 +28,8 @@ extern class Animation {
 	public static function setAnimationBlendTreeInputWeight(tree:flight._js.AnimationBlendTree, inputIndex:Int, weight:Float):Bool;
 	@:native("createAnimationChannel")
 	public static function createAnimationChannel(track:Dynamic, targetRef:flight._js.TargetRef):flight._js.AnimationChannel;
+	@:native("createAnimationClip")
+	public static function createAnimationClip(channels:Dynamic, duration:Null<Float>, events:Dynamic):flight._js.AnimationClip;
 	@:native("createAnimationClipEvent")
 	public static function createAnimationClipEvent():flight._js.AnimationClipEvent;
 	@:native("cloneAnimationClip")
@@ -90,6 +92,8 @@ extern class Animation {
 	public static function sampleAnimationStateMachine(out:Dynamic, machine:flight._js.AnimationStateMachine, visit:Dynamic):Void;
 	@:native("sampleAnimationStateMachineChannel")
 	public static function sampleAnimationStateMachineChannel(out:Dynamic, machine:flight._js.AnimationStateMachine, channelIndex:Int):Bool;
+	@:native("transitionAnimationStateMachine")
+	public static function transitionAnimationStateMachine(machine:flight._js.AnimationStateMachine, toState:flight._js.StateRef, duration:Float, curve:Null<Dynamic>):Bool;
 	@:native("createAnimationTrack")
 	public static function createAnimationTrack():flight._js.AnimationTrack;
 	@:native("cloneAnimationTrack")
@@ -124,4 +128,6 @@ extern class Animation {
 	public static inline function freeAnimationStateMachineState(ptr:flight._js.AnimationStateMachineState):Void {}
 	/** Native allocation release is unnecessary on JavaScript. */
 	public static inline function freeAnimationTrack(ptr:flight._js.AnimationTrack):Void {}
+	/** Native allocation release is unnecessary on JavaScript. */
+	public static inline function freeStateRef(ptr:flight._js.State):Void {}
 }

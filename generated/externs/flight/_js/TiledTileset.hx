@@ -13,9 +13,6 @@ abstract TiledTileset(Dynamic) {
 	public var margin(get, set):Int;
 	inline function get_margin():Int return untyped this.margin;
 	inline function set_margin(value:Int):Int return untyped this.margin = value;
-	public var name(get, set):String;
-	inline function get_name():String return untyped this.name;
-	inline function set_name(value:String):String return untyped this.name = value;
 	public var spacing(get, set):Int;
 	inline function get_spacing():Int return untyped this.spacing;
 	inline function set_spacing(value:Int):Int return untyped this.spacing = value;

@@ -32,8 +32,6 @@ extern class Node {
 	public static function disableNodeGuards(guards:flight._js.NodeGuardState):Void;
 	@:native("enableNodeGuards")
 	public static function enableNodeGuards(guards:flight._js.NodeGuardState, logState:Dynamic, clock:Dynamic):Void;
-	@:native("initAppearanceRuntimeTrait")
-	public static function initAppearanceRuntimeTrait(target:flight._js.HasAppearanceRuntime):Void;
 	@:native("initAppearanceTrait")
 	public static function initAppearanceTrait(target:flight._js.HasAppearance, obj:Null<flight._js.HasAppearanceOptions>):Void;
 	@:native("initBlendModeTrait")
@@ -48,8 +46,6 @@ extern class Node {
 	public static function initMaterialTrait(target:flight._js.HasMaterial, obj:Null<flight._js.HasMaterialOptions>):Void;
 	@:native("initTransform2DTrait")
 	public static function initTransform2dTrait(target:flight._js.HasTransform2D, obj:Null<flight._js.HasTransform2DOptions>):Void;
-	@:native("initTransform3DRuntimeTrait")
-	public static function initTransform3dRuntimeTrait(target:flight._js.HasTransform3DRuntime):Void;
 	@:native("initTransform3DTrait")
 	public static function initTransform3dTrait(target:flight._js.HasTransform3D, obj:Null<flight._js.HasTransform3DOptions>):Void;
 	@:native("addNodeChild")
@@ -185,9 +181,9 @@ extern class Node {
 	@:native("invalidateNodeWorldBounds")
 	public static function invalidateNodeWorldBounds(target:Dynamic):Void;
 	@:native("computeScene2DFitAlignX")
-	public static function computeScene2dFitAlignX(scaledContentWidth:Float, viewWidth:Float, align:flight._js.ViewportAlign):Float;
+	public static function computeScene2dFitAlignX(scaledContentWidth:Float, viewWidth:Float, align:Dynamic):Float;
 	@:native("computeScene2DFitAlignY")
-	public static function computeScene2dFitAlignY(scaledContentHeight:Float, viewHeight:Float, align:flight._js.ViewportAlign):Float;
+	public static function computeScene2dFitAlignY(scaledContentHeight:Float, viewHeight:Float, align:Dynamic):Float;
 	@:native("computeScene2DFitFillScale")
 	public static function computeScene2dFitFillScale(contentWidth:Float, contentHeight:Float, viewWidth:Float, viewHeight:Float):Float;
 	@:native("computeScene2DFitScale")

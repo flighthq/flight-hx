@@ -247,6 +247,17 @@ extern inline function setBitmapTextWrapWidth(target:flight.FlightNode, wrapWidt
 #end
 }
 #end
+#if (hl || cpp)
+extern inline function createBitmapTextGuardState():BitmapTextGuardState {
+#if hl
+	return flight._hl._fn.BitmapText.createBitmapTextGuardState();
+#elseif cpp
+	return flight._cpp._fn.BitmapText.createBitmapTextGuardState();
+#else
+	#error "flight.BitmapText: no backend for this target."
+#end
+}
+#end
 #if (js && flight_esm)
 extern inline function disableBitmapTextGuards(guardState:BitmapTextGuardState):Void {
 	flight._js._fn.BitmapText.disableBitmapTextGuards(guardState);
@@ -307,6 +318,21 @@ extern inline function updateBitmapText(bitmapText:flight.FlightNode, guardState
 	flight._hl._fn.BitmapText.updateBitmapText(bitmapText, guardState);
 #elseif cpp
 	flight._cpp._fn.BitmapText.updateBitmapText(bitmapText, guardState);
+#else
+	#error "flight.BitmapText: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
+extern inline function freeBitmapTextGuardState(ptr:BitmapTextGuardState):Void {
+	flight._js._fn.BitmapText.freeBitmapTextGuardState(ptr);
+}
+#else
+extern inline function freeBitmapTextGuardState(ptr:BitmapTextGuardState):Void {
+#if hl
+	flight._hl._fn.BitmapText.freeBitmapTextGuardState(ptr);
+#elseif cpp
+	flight._cpp._fn.BitmapText.freeBitmapTextGuardState(ptr);
 #else
 	#error "flight.BitmapText: no backend for this target."
 #end

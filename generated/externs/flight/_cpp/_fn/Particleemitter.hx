@@ -84,9 +84,9 @@ extern class Particleemitter {
 	@:native("flight_prewarm_particle_emitter_3d")
 	public static function prewarmParticleEmitter3d(emitter:flight._cpp.FlightNode, state:flight._cpp.ParticleEmitterState, config:flight._cpp.ParticleEmitterConfig, duration:Single, stepDeltaTime:Single, callbacks:flight._cpp.ParticleEmitterCallbacks):Void;
 	@:native("flight_step_particle_emitter_2d")
-	public static function stepParticleEmitter2d(emitter:flight._cpp.FlightNode, state:flight._cpp.ParticleEmitterState, config:flight._cpp.ParticleEmitterConfig, deltaTime:Single, forces:cpp.Star<cpp.Void>, forcesLen:Int, colliders:cpp.Star<cpp.Void>, collidersLen:Int, callbacks:flight._cpp.ParticleEmitterCallbacks):Void;
+	public static function stepParticleEmitter2d(emitter:flight._cpp.FlightNode, state:flight._cpp.ParticleEmitterState, config:flight._cpp.ParticleEmitterConfig, deltaTime:Single, forces:cpp.Star<cpp.Void>, colliders:cpp.Star<cpp.Void>, callbacks:flight._cpp.ParticleEmitterCallbacks):Void;
 	@:native("flight_step_particle_emitter_3d")
-	public static function stepParticleEmitter3d(emitter:flight._cpp.FlightNode, state:flight._cpp.ParticleEmitterState, config:flight._cpp.ParticleEmitterConfig, deltaTime:Single, forces:cpp.Star<cpp.Void>, forcesLen:Int, colliders:cpp.Star<cpp.Void>, collidersLen:Int, callbacks:flight._cpp.ParticleEmitterCallbacks):Void;
+	public static function stepParticleEmitter3d(emitter:flight._cpp.FlightNode, state:flight._cpp.ParticleEmitterState, config:flight._cpp.ParticleEmitterConfig, deltaTime:Single, forces:cpp.Star<cpp.Void>, colliders:cpp.Star<cpp.Void>, callbacks:flight._cpp.ParticleEmitterCallbacks):Void;
 	@:native("flight_is_particle_emitter_2d_complete")
 	public static function isParticleEmitter2dComplete(emitter:flight._cpp.FlightNode, state:flight._cpp.ParticleEmitterState, config:flight._cpp.ParticleEmitterConfig):Bool;
 	@:native("flight_update_particle_emitter_2d")

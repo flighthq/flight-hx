@@ -11,7 +11,24 @@ private extern class StatusBarInfo_Ffi {
 	@:native("flight_set_status_bar_info_visible") static function set_visible(ptr:cpp.Star<cpp.Void>, value:Bool):Bool;
 }
 
+private extern class StatusBarInfo_DirectEnumFieldFfi {
+	@:native("flight_get_status_bar_info_style")
+	static function get_style(ptr:cpp.Star<cpp.Void>):Int;
+	@:native("flight_set_status_bar_info_style")
+	static function set_style(ptr:cpp.Star<cpp.Void>, value:Int):Bool;
+}
+
 abstract StatusBarInfo(cpp.Star<cpp.Void>) {
+	public var style(get, set):flight.StatusBarStyle;
+
+	inline function get_style():flight.StatusBarStyle return cast StatusBarInfo_DirectEnumFieldFfi.get_style(this);
+
+	inline function set_style(value:flight.StatusBarStyle):flight.StatusBarStyle {
+		StatusBarInfo_DirectEnumFieldFfi.set_style(this, cast value);
+		return value;
+	}
+
+
 	public var color(get, set):Int;
 
 	inline function get_color():Int return StatusBarInfo_Ffi.get_color(this);

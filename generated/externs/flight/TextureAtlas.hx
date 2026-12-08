@@ -22,6 +22,17 @@ typedef TextureAtlas = flight._js.TextureAtlas;
 
 #end
 
+#if (hl || cpp)
+extern inline function createTextureAtlasGuardState():TextureAtlasGuardState {
+#if hl
+	return flight._hl._fn.TextureAtlas.createTextureAtlasGuardState();
+#elseif cpp
+	return flight._cpp._fn.TextureAtlas.createTextureAtlasGuardState();
+#else
+	#error "flight.TextureAtlas: no backend for this target."
+#end
+}
+#end
 #if (js && flight_esm)
 extern inline function areTextureAtlasGuardsEnabled(state:TextureAtlasGuardState):Bool {
 	return flight._js._fn.TextureAtlas.areTextureAtlasGuardsEnabled(state);
@@ -117,6 +128,17 @@ extern inline function createTextureAtlasFromImageResource(resource:Dynamic):Dyn
 #end
 }
 #end
+#if (hl || cpp)
+extern inline function createGridSliceOptions():GridSliceOptions {
+#if hl
+	return flight._hl._fn.TextureAtlas.createGridSliceOptions();
+#elseif cpp
+	return flight._cpp._fn.TextureAtlas.createGridSliceOptions();
+#else
+	#error "flight.TextureAtlas: no backend for this target."
+#end
+}
+#end
 #if (js && flight_esm)
 extern inline function createTextureAtlasFromGrid(options:GridSliceOptions, texture:Null<Dynamic>):Dynamic {
 	return flight._js._fn.TextureAtlas.createTextureAtlasFromGrid(options, texture);
@@ -127,6 +149,17 @@ extern inline function createTextureAtlasFromGrid(options:GridSliceOptions, text
 	return flight._hl._fn.TextureAtlas.createTextureAtlasFromGrid(options, texture);
 #elseif cpp
 	return flight._cpp._fn.TextureAtlas.createTextureAtlasFromGrid(options, texture);
+#else
+	#error "flight.TextureAtlas: no backend for this target."
+#end
+}
+#end
+#if (hl || cpp)
+extern inline function createTextureAtlasRegionOptions():TextureAtlasRegionOptions {
+#if hl
+	return flight._hl._fn.TextureAtlas.createTextureAtlasRegionOptions();
+#elseif cpp
+	return flight._cpp._fn.TextureAtlas.createTextureAtlasRegionOptions();
 #else
 	#error "flight.TextureAtlas: no backend for this target."
 #end
@@ -423,6 +456,51 @@ extern inline function textureAtlasRotation(label:String):haxe.Int64 {
 	return flight._hl._fn.TextureAtlas.textureAtlasRotation(cast label);
 #elseif cpp
 	return flight._cpp._fn.TextureAtlas.textureAtlasRotation(cast label);
+#else
+	#error "flight.TextureAtlas: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
+extern inline function freeTextureAtlasGuardState(ptr:TextureAtlasGuardState):Void {
+	flight._js._fn.TextureAtlas.freeTextureAtlasGuardState(ptr);
+}
+#else
+extern inline function freeTextureAtlasGuardState(ptr:TextureAtlasGuardState):Void {
+#if hl
+	flight._hl._fn.TextureAtlas.freeTextureAtlasGuardState(ptr);
+#elseif cpp
+	flight._cpp._fn.TextureAtlas.freeTextureAtlasGuardState(ptr);
+#else
+	#error "flight.TextureAtlas: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
+extern inline function freeGridSliceOptions(ptr:GridSliceOptions):Void {
+	flight._js._fn.TextureAtlas.freeGridSliceOptions(ptr);
+}
+#else
+extern inline function freeGridSliceOptions(ptr:GridSliceOptions):Void {
+#if hl
+	flight._hl._fn.TextureAtlas.freeGridSliceOptions(ptr);
+#elseif cpp
+	flight._cpp._fn.TextureAtlas.freeGridSliceOptions(ptr);
+#else
+	#error "flight.TextureAtlas: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
+extern inline function freeTextureAtlasRegionOptions(ptr:TextureAtlasRegionOptions):Void {
+	flight._js._fn.TextureAtlas.freeTextureAtlasRegionOptions(ptr);
+}
+#else
+extern inline function freeTextureAtlasRegionOptions(ptr:TextureAtlasRegionOptions):Void {
+#if hl
+	flight._hl._fn.TextureAtlas.freeTextureAtlasRegionOptions(ptr);
+#elseif cpp
+	flight._cpp._fn.TextureAtlas.freeTextureAtlasRegionOptions(ptr);
 #else
 	#error "flight.TextureAtlas: no backend for this target."
 #end

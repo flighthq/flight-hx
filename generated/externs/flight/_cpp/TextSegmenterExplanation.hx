@@ -7,7 +7,24 @@ private extern class TextSegmenterExplanation_Ffi {
 	@:native("flight_set_text_segmenter_explanation_intl_segmenter_available") static function set_intlSegmenterAvailable(ptr:cpp.Star<cpp.Void>, value:Bool):Bool;
 }
 
+private extern class TextSegmenterExplanation_DirectEnumFieldFfi {
+	@:native("flight_get_text_segmenter_explanation_backend")
+	static function get_backend(ptr:cpp.Star<cpp.Void>):Int;
+	@:native("flight_set_text_segmenter_explanation_backend")
+	static function set_backend(ptr:cpp.Star<cpp.Void>, value:Int):Bool;
+}
+
 abstract TextSegmenterExplanation(cpp.Star<cpp.Void>) {
+	public var backend(get, set):flight.TextSegmenterKind;
+
+	inline function get_backend():flight.TextSegmenterKind return cast TextSegmenterExplanation_DirectEnumFieldFfi.get_backend(this);
+
+	inline function set_backend(value:flight.TextSegmenterKind):flight.TextSegmenterKind {
+		TextSegmenterExplanation_DirectEnumFieldFfi.set_backend(this, cast value);
+		return value;
+	}
+
+
 	public var available(get, set):Bool;
 
 	inline function get_available():Bool return TextSegmenterExplanation_Ffi.get_available(this);

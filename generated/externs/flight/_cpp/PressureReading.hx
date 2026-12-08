@@ -11,7 +11,24 @@ private extern class PressureReading_Ffi {
 	@:native("flight_set_pressure_reading_timestamp") static function set_timestamp(ptr:cpp.Star<cpp.Void>, value:Float):Float;
 }
 
+private extern class PressureReading_DirectEnumFieldFfi {
+	@:native("flight_get_pressure_reading_accuracy")
+	static function get_accuracy(ptr:cpp.Star<cpp.Void>):Int;
+	@:native("flight_set_pressure_reading_accuracy")
+	static function set_accuracy(ptr:cpp.Star<cpp.Void>, value:Int):Bool;
+}
+
 abstract PressureReading(cpp.Star<cpp.Void>) {
+	public var accuracy(get, set):flight.SensorAccuracy;
+
+	inline function get_accuracy():flight.SensorAccuracy return cast PressureReading_DirectEnumFieldFfi.get_accuracy(this);
+
+	inline function set_accuracy(value:flight.SensorAccuracy):flight.SensorAccuracy {
+		PressureReading_DirectEnumFieldFfi.set_accuracy(this, cast value);
+		return value;
+	}
+
+
 	public var altitude(get, set):Float;
 
 	inline function get_altitude():Float return PressureReading_Ffi.get_altitude(this);
