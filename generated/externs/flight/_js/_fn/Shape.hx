@@ -43,7 +43,7 @@ extern class Shape {
 	@:native("createScale9ShapeData")
 	public static function createScale9ShapeData(scale9Grid:flight._js.ShapeScale9Grid):flight._js.Scale9ShapeData;
 	@:native("mapScale9ShapeCommands")
-	public static function mapScale9ShapeCommands(out:Dynamic, source:Dynamic, mapper:flight._js.ShapeScale9Mapper):Void;
+	public static function mapScale9ShapeCommands(out:Dynamic, source:Dynamic, mapper:flight._js.ShapeScale9Mapper, state:Null<Dynamic>):Void;
 	@:native("createShape")
 	public static function createShape():Dynamic;
 	@:native("createShapeData")
@@ -66,6 +66,16 @@ extern class Shape {
 	public static function normalizeShapeStrokeWidth(width:Float):Float;
 	@:native("writeShapeGeometryCommandEnd")
 	public static function writeShapeGeometryCommandEnd(out:flight._js.ShapeGeometryEnd, currentX:Float, currentY:Float, name:String, commands:Dynamic, argumentIndex:Int):Bool;
+	@:native("expandShapeDrawTriangles")
+	public static function expandShapeDrawTriangles(out:Dynamic, commands:Dynamic, argumentIndex:Int):Void;
+	@:native("expandShapeDrawTrianglesCommands")
+	public static function expandShapeDrawTrianglesCommands(out:Dynamic, source:Dynamic):Void;
+	@:native("mapScale9ShapeDrawTriangles")
+	public static function mapScale9ShapeDrawTriangles(out:Dynamic, argumentIndex:Int, mapper:flight._js.ShapeScale9Mapper):Void;
+	@:native("registerShapeDrawTriangles")
+	public static function registerShapeDrawTriangles(state:Dynamic):Void;
+	@:native("shapeDrawTrianglesBoundsCommand")
+	public static function shapeDrawTrianglesBoundsCommand():flight._js.ShapeBoundsCommand;
 	@:native("getShapeFillRegions")
 	public static function getShapeFillRegions(commands:Dynamic):Null<Dynamic>;
 	@:native("hasNonSolidShapeFill")
@@ -92,4 +102,6 @@ extern class Shape {
 	public static inline function freeShapeData(ptr:flight._js.ShapeData):Void {}
 	/** Native allocation release is unnecessary on JavaScript. */
 	public static inline function freeShapeBoundsExplanation(ptr:flight._js.ShapeBoundsExplanation):Void {}
+	/** Native allocation release is unnecessary on JavaScript. */
+	public static inline function freeShapeBoundsCommand(ptr:flight._js.ShapeBoundsCommand):Void {}
 }

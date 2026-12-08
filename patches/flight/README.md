@@ -1,6 +1,6 @@
 # Flight producer patches
 
-`manifest.json` lists the active patch stack for Flight `db412ead93855ca480d4a5ee507643d300872d75`. The prepare step
+`manifest.json` lists the active patch stack for Flight `221f54cc877c6407cbef63c939305165f151a7e1`. The prepare step
 applies the patches in order to an isolated checkout. The extern and native
 artifact manifests record their hashes.
 
@@ -30,5 +30,9 @@ artifact manifests record their hashes.
   validation to the JavaScript-only generation entry point and its producer tests.
 - `0027-retain-js-string-properties.patch` keeps public string properties in
   JavaScript output. Native string properties use Flight’s dedicated emitter.
+- `0028-preserve-shape-triangle-abi.patch` emits raw native declarations for
+  three Shape triangle helpers that take opaque command-list handles.
+- `0029-account-for-winit-key-filter.patch` classifies Winit’s synthetic
+  key event filter as host-pump translation in the C export scan.
 
 Flight provides desktop and headless C APIs through optional Cargo features.

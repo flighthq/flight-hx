@@ -47,6 +47,8 @@ typedef Scale9Mapper = flight.esm.types.shape.Types.Scale9Mapper;
 
 typedef Scale9Shape = flight.esm.types.shape.Types.Scale9Shape;
 
+typedef Scale9ShapeCommandRemap = flight.esm.types.shape.Types.Scale9ShapeCommandRemap;
+
 typedef Scale9ShapeData = flight.esm.types.shape.Types.Scale9ShapeData;
 
 typedef Scale9ShapeRuntime = flight.esm.types.shape.Types.Scale9ShapeRuntime;

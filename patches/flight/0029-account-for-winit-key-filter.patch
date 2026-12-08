@@ -1,0 +1,12 @@
+diff --git a/crates/flight-ffi/winit_host_section.rs b/crates/flight-ffi/winit_host_section.rs
+index e8cd38f2..d66f3671 100644
+--- a/crates/flight-ffi/winit_host_section.rs
++++ b/crates/flight-ffi/winit_host_section.rs
+@@ -146,6 +146,7 @@ const TRANSLATION: &[&str] = &[
+     "get_winit_key_event_modifiers",
+     "is_winit_committed_key_text",
+     "is_winit_press",
++    "should_dispatch_winit_key_event",
+     "translate_winit_key",
+     "translate_winit_key_code",
+     "translate_winit_key_location",

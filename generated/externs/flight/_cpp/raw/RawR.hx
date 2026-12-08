@@ -354,6 +354,8 @@ extern class RawR {
 	public static function registerScene2dDocumentImporter(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:cpp.Star<cpp.Void>, arg5:cpp.Star<cpp.Void>, arg6:cpp.Star<cpp.Void>, arg7:cpp.Star<cpp.Void>):Void;
 	@:native("flight_register_shape_bounds_command")
 	public static function registerShapeBoundsCommand(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Void;
+	@:native("flight_register_shape_draw_triangles_hit_test")
+	public static function registerShapeDrawTrianglesHitTest(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_register_shape_hit_test")
 	public static function registerShapeHitTest(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_register_skeleton_2d_format")
@@ -566,6 +568,8 @@ extern class RawR {
 	public static function reserveInt16ArrayResultGet(arg0:cpp.Star<cpp.Void>, arg1:Int):cpp.Star<cpp.Void>;
 	@:native("flight_reserve_int16_array_result_len")
 	public static function reserveInt16ArrayResultLen(arg0:cpp.Star<cpp.Void>):Int;
+	@:native("flight_reserve_triangle_batch")
+	public static function reserveTriangleBatch(arg0:flight._cpp.FlightNode, arg1:Int, arg2:Int):Void;
 	@:native("flight_reserve_uint16_array_result_free")
 	public static function reserveUint16ArrayResultFree(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_reserve_uint16_array_result_get")
@@ -576,6 +580,8 @@ extern class RawR {
 	public static function resetResourceLoader(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_reset_skeleton_2d_to_setup")
 	public static function resetSkeleton2dToSetup(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Void;
+	@:native("flight_resize_triangle_batch")
+	public static function resizeTriangleBatch(arg0:flight._cpp.FlightNode, arg1:Int, arg2:Int):Void;
 	@:native("flight_resize_wgpu_texture_render_target")
 	public static function resizeWgpuTextureRenderTarget(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Float, arg3:Float, arg4:haxe.Int64):Void;
 	@:native("flight_resize_wgpu_texture_render_view")
@@ -1296,6 +1302,12 @@ extern class RawR {
 	public static function retainTreeViewControllerSignalsOnExpandChange(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_retain_tree_view_controller_signals_on_select")
 	public static function retainTreeViewControllerSignalsOnSelect(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	@:native("flight_retain_triangle_batch_signals_on_cleared")
+	public static function retainTriangleBatchSignalsOnCleared(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	@:native("flight_retain_triangle_batch_signals_on_invalidated")
+	public static function retainTriangleBatchSignalsOnInvalidated(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	@:native("flight_retain_u32_signal")
+	public static function retainU32Signal(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_retain_udp_datagram_signal")
 	public static function retainUdpDatagramSignal(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_retain_udp_socket_on_udp_datagram")

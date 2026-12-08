@@ -2908,6 +2908,32 @@ extern class RawG1 {
 	public static function getTreeViewControllerSelectedItem(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_get_tree_view_controller_signals")
 	public static function getTreeViewControllerSignals(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	@:native("flight_get_triangle_batch_colors")
+	public static function getTriangleBatchColors(arg0:flight._cpp.FlightNode, arg1:cpp.Star<cpp.Void>, arg2:Int, arg3:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_get_triangle_batch_culling")
+	public static function getTriangleBatchCulling(arg0:flight._cpp.FlightNode):Int;
+	@:native("flight_get_triangle_batch_index_capacity")
+	public static function getTriangleBatchIndexCapacity(arg0:flight._cpp.FlightNode):Int;
+	@:native("flight_get_triangle_batch_index_count")
+	public static function getTriangleBatchIndexCount(arg0:flight._cpp.FlightNode):Int;
+	@:native("flight_get_triangle_batch_indices")
+	public static function getTriangleBatchIndices(arg0:flight._cpp.FlightNode, arg1:cpp.Star<cpp.Void>, arg2:Int, arg3:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_get_triangle_batch_kind")
+	public static function getTriangleBatchKind():cpp.RawPointer<cpp.Char>;
+	@:native("flight_get_triangle_batch_positions")
+	public static function getTriangleBatchPositions(arg0:flight._cpp.FlightNode, arg1:cpp.Star<cpp.Void>, arg2:Int, arg3:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_get_triangle_batch_signals")
+	public static function getTriangleBatchSignals(arg0:flight._cpp.FlightNode):cpp.Star<cpp.Void>;
+	@:native("flight_get_triangle_batch_texture")
+	public static function getTriangleBatchTexture(arg0:flight._cpp.FlightNode):cpp.Star<cpp.Void>;
+	@:native("flight_get_triangle_batch_uvs")
+	public static function getTriangleBatchUvs(arg0:flight._cpp.FlightNode, arg1:cpp.Star<cpp.Void>, arg2:Int, arg3:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_get_triangle_batch_version")
+	public static function getTriangleBatchVersion(arg0:flight._cpp.FlightNode):Int;
+	@:native("flight_get_triangle_batch_vertex_capacity")
+	public static function getTriangleBatchVertexCapacity(arg0:flight._cpp.FlightNode):Int;
+	@:native("flight_get_triangle_batch_vertex_count")
+	public static function getTriangleBatchVertexCount(arg0:flight._cpp.FlightNode):Int;
 	@:native("flight_get_turbulence_force_kind")
 	public static function getTurbulenceForceKind():cpp.RawPointer<cpp.Char>;
 	@:native("flight_get_tween_color")
@@ -2916,6 +2942,8 @@ extern class RawG1 {
 	public static function getTweenStaggerOptionsFromKind(arg0:cpp.Star<cpp.Void>):haxe.Int64;
 	@:native("flight_get_tween_stagger_options_from_origin")
 	public static function getTweenStaggerOptionsFromOrigin(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_get_u32_signal_slot_count")
+	public static function getU32SignalSlotCount(arg0:cpp.Star<cpp.Void>):Int;
 	@:native("flight_get_u64_count_map_key")
 	public static function getU64CountMapKey(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_get_u64_count_map_length")
@@ -2974,32 +3002,4 @@ extern class RawG1 {
 	public static function getVecStringSignalSlotCount(arg0:cpp.Star<cpp.Void>):Int;
 	@:native("flight_get_vector2_x_axis")
 	public static function getVector2XAxis():cpp.Star<cpp.Void>;
-	@:native("flight_get_vector2_y_axis")
-	public static function getVector2YAxis():cpp.Star<cpp.Void>;
-	@:native("flight_get_vector3_list_data")
-	public static function getVector3ListData(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
-	@:native("flight_get_vector3_list_length")
-	public static function getVector3ListLength(arg0:cpp.Star<cpp.Void>):Int;
-	@:native("flight_get_vector3_x_axis")
-	public static function getVector3XAxis():cpp.Star<cpp.Void>;
-	@:native("flight_get_vector3_y_axis")
-	public static function getVector3YAxis():cpp.Star<cpp.Void>;
-	@:native("flight_get_vector3_z_axis")
-	public static function getVector3ZAxis():cpp.Star<cpp.Void>;
-	@:native("flight_get_vector4_w_unit")
-	public static function getVector4WUnit():cpp.Star<cpp.Void>;
-	@:native("flight_get_vector4_x_axis")
-	public static function getVector4XAxis():cpp.Star<cpp.Void>;
-	@:native("flight_get_vector4_y_axis")
-	public static function getVector4YAxis():cpp.Star<cpp.Void>;
-	@:native("flight_get_vector4_z_axis")
-	public static function getVector4ZAxis():cpp.Star<cpp.Void>;
-	@:native("flight_get_vertex_attribute")
-	public static function getVertexAttribute(arg0:cpp.Star<cpp.Void>, arg1:Int):cpp.Star<cpp.Void>;
-	@:native("flight_get_vertex_attribute_byte_offset")
-	public static function getVertexAttributeByteOffset(arg0:cpp.Star<cpp.Void>):Int;
-	@:native("flight_get_vertex_attribute_float_offset")
-	public static function getVertexAttributeFloatOffset(arg0:cpp.Star<cpp.Void>, arg1:Int):Int;
-	@:native("flight_get_vertex_attribute_layout_stride")
-	public static function getVertexAttributeLayoutStride(arg0:cpp.Star<cpp.Void>):Int;
 }

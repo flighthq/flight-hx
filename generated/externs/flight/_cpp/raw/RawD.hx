@@ -206,6 +206,8 @@ extern class RawD {
 	public static function disableTextMarkupGuards(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_disable_tilemap_formats_guards")
 	public static function disableTilemapFormatsGuards(arg0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_disable_triangle_batch_guards")
+	public static function disableTriangleBatchGuards():Void;
 	@:native("flight_disable_wgpu_scene_render_guards")
 	public static function disableWgpuSceneRenderGuards(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_dispatch_selectable_rich_text_key_down")

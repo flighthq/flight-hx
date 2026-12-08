@@ -600,6 +600,7 @@ extern class Sdk {
   public static final ToonModifierKind:String;
   public static final TransformMode2D:{ Normal:{ reflection:Bool, rotation:Bool, scale:Bool, translation:Bool }, OnlyTranslation:{ reflection:Bool, rotation:Bool, scale:Bool, translation:Bool }, NoRotationOrReflection:{ reflection:Bool, rotation:Bool, scale:Bool, translation:Bool }, NoScale:{ reflection:Bool, rotation:Bool, scale:Bool, translation:Bool }, NoScaleOrReflection:{ reflection:Bool, rotation:Bool, scale:Bool, translation:Bool } };
   public static final TransmissionVolumePbrExtensionKind:String;
+  public static final TriangleBatchKind:String;
   public static final TurbulenceForceKind:String;
   public static final UnitlessLightUnit:String;
   public static final UnityParticleFormatKind:String;
@@ -874,6 +875,7 @@ extern class Sdk {
   public static function areStatechartGuardsEnabled(instance:flight.esm.types.statechart.Types.StatechartInstanceRaw):Bool;
   public static function areSwfGuardsEnabled():Bool;
   public static function areTextureAtlasGuardsEnabled():Bool;
+  public static function areTriangleBatchGuardsEnabled():Bool;
   public static function areWgpuColorAdjustmentGuardsEnabled(state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState):Bool;
   public static function areWgpuEffectGuardsEnabled(state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState):Bool;
   public static function areWgpuScene3DCustomShaderGuardsEnabled(state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState):Bool;
@@ -1058,6 +1060,7 @@ extern class Sdk {
   public static final canvasDrawPath:flight.esm.types.scene2d_canvas_contract.Types.CanvasShapeCommand<String>;
   public static final canvasDrawRectangle:flight.esm.types.scene2d_canvas_contract.Types.CanvasShapeCommand<String>;
   public static final canvasDrawRoundedRectangle:flight.esm.types.scene2d_canvas_contract.Types.CanvasShapeCommand<String>;
+  public static final canvasDrawTriangles:flight.esm.types.scene2d_canvas_contract.Types.CanvasShapeCommand<String>;
   public static function canvasDropShadowEffectRunner(ctx:flight.esm.types.scene2d_canvas.Types.CanvasEffectContext, effect:flight.esm.types.effects.Types.Effect):Void;
   public static final canvasEndFill:flight.esm.types.scene2d_canvas_contract.Types.CanvasShapeCommand<String>;
   public static function canvasFilmGrainEffectRunner(ctx:flight.esm.types.scene2d_canvas.Types.CanvasEffectContext, effect:flight.esm.types.effects.Types.Effect):Void;
@@ -1184,6 +1187,8 @@ extern class Sdk {
   public static function clearTextureAtlasRegions(target:flight.esm.types.textureatlas_contract.Types.TextureAtlas):Void;
   public static function clearTilemap(tilemap:flight.esm.types.tilemap.Types.Tilemap):Void;
   public static function clearTimelineFrameScripts(timeline:flight.esm.types.timeline.Types.Timeline):Void;
+  public static function clearTriangleBatch(target:flight.esm.types.trianglebatch.Types.TriangleBatch):Void;
+  public static function clearTriangleBatchColors(target:flight.esm.types.trianglebatch.Types.TriangleBatch):Void;
   public static function clearVector2Pool():Void;
   public static function clearVector3Pool():Void;
   public static function clearVector4Pool():Void;
@@ -1242,6 +1247,7 @@ extern class Sdk {
   public static function cloneSpritesheetPlayer(player:flight.esm.types.spritesheet.Types.SpritesheetPlayer):flight.esm.types.spritesheet.Types.SpritesheetPlayer;
   public static function cloneTexture(source:flight.esm.types.texture_contract.Types.TextureLike):flight.esm.types.texture_contract.Types.Texture;
   public static function cloneTilemap(source:flight.esm.types.tilemap.Types.Tilemap):flight.esm.types.tilemap.Types.Tilemap;
+  public static function cloneTriangleBatch(source:flight.esm.types.trianglebatch.Types.TriangleBatch):flight.esm.types.trianglebatch.Types.TriangleBatch;
   public static function cloneVector2(source:flight.esm.types.geometry.Types.Vector2Like):flight.esm.types.geometry.Types.Vector2;
   public static function cloneVector3(source:flight.esm.types.geometry.Types.Vector3Like):flight.esm.types.geometry.Types.Vector3;
   public static function cloneVector4(source:flight.esm.types.geometry.Types.Vector4Like):flight.esm.types.geometry.Types.Vector4;
@@ -1429,6 +1435,7 @@ extern class Sdk {
   public static function computeTextLayout(out:flight.esm.types.textlayout.Types.TextLayoutResult, params:flight.esm.types.textlayout.Types.TextLayoutParams):Void;
   public static function computeTextureContainerLevels(format:flight.esm.types.texture_formats.Types.TextureContainerFormat, baseWidth:Float, baseHeight:Float, mipLevels:Float, layers:Float, faces:Float, startOffset:Float):Dynamic;
   public static function computeTilemapLocalBoundsRectangle(out:flight.esm.types.geometry.Types.Rectangle, source:flight.esm.types.node.Types.BoundsNode<flight.esm.types.scene2d_contract.Types.Node2DFields>):Void;
+  public static function computeTriangleBatchLocalBoundsRectangle(out:flight.esm.types.geometry.Types.Rectangle, source:flight.esm.types.trianglebatch.Types.TriangleBatch):Void;
   public static function computeUncharted2ToneMap(x:Float):Float;
   public static function computeWhiteBalanceMultipliers(temperature:Float, tint:Float, out:Array<Float>):Void;
   public static function computeWindowDeviceTransform(win:flight.esm.types.app.Types.AppWindow, out:flight.esm.types.geometry.Types.Matrix):Void;
@@ -2152,6 +2159,7 @@ extern class Sdk {
   public static function createTransmissionVolumePbrExtension(?opts:Dynamic):flight.esm.types.materials_contract.Types.TransmissionVolumePbrExtension;
   public static function createTrayIcon(hostTrayLifecycle:flight.esm.types.tray.Types.HostTrayLifecycleCapability, ?options:flight.esm.types.tray.Types.TrayIconOptions):js.lib.Promise<flight.esm.types.tray.Types.TrayCreateResult<Dynamic>>;
   public static function createTreeViewController(options:flight.esm.types.gui.Types.TreeViewControllerOptions):flight.esm.types.gui.Types.TreeViewController;
+  public static function createTriangleBatch():flight.esm.types.trianglebatch.Types.TriangleBatch;
   @:overload(function<T>(target:T, duration:Float, propertyMap:flight.esm.types.tween_contract.Types.NumericProps<T>, ?options:Null<flight.esm.types.tween_contract.Types.TweenOptions>):flight.esm.types.tween_contract.Types.Tween<T> {})
   public static function createTween<T>(manager:flight.esm.types.tween_contract.Types.TweenManager, target:T, duration:Float, propertyMap:flight.esm.types.tween_contract.Types.NumericProps<T>, ?options:Null<flight.esm.types.tween_contract.Types.TweenOptions>):flight.esm.types.tween_contract.Types.Tween<T>;
   public static function createTweenManager(?options:Null<flight.esm.types.tween_contract.Types.TweenManagerOptions>):flight.esm.types.tween_contract.Types.TweenManager;
@@ -2406,6 +2414,7 @@ extern class Sdk {
   public static function disableTextureAtlasGuards():Void;
   public static function disableTilemapFormatsGuards():Void;
   public static function disableTrayGuards():Void;
+  public static function disableTriangleBatchGuards():Void;
   public static function disableWgpuEffectGuards(state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState):Void;
   public static function disconnectInteractionSignal<N, Name>(manager:flight.esm.types.interaction.Types.InteractionManager<N>, target:N, name:Name, slot:((value:Dynamic) -> Void)):Void;
   public static function disconnectSignal<T>(signal:flight.esm.types.signals_contract.Types.SignalRaw<T>, id:flight.esm.types.signals_contract.Types.SlotId):Void;
@@ -2701,6 +2710,8 @@ extern class Sdk {
   public static function enableTilemapSignals(target:flight.esm.types.tilemap.Types.Tilemap):flight.esm.types.tilemap.Types.TilemapSignals;
   public static function enableTimelineSignals(timeline:flight.esm.types.timeline.Types.Timeline):flight.esm.types.timeline.Types.TimelineSignals;
   public static function enableTrayGuards(logState:flight.esm.types.log.Types.LogState, clock:(() -> Float)):Void;
+  public static function enableTriangleBatchGuards(logState:flight.esm.types.log.Types.LogState, nowMs:Float):Void;
+  public static function enableTriangleBatchSignals(target:flight.esm.types.trianglebatch.Types.TriangleBatch):flight.esm.types.trianglebatch.Types.TriangleBatchSignals;
   public static function enableVideoChannelSignals(channel:flight.esm.types.video.Types.VideoChannel):flight.esm.types.media.Types.MediaChannelSignals;
   public static function enableWgpuBlendModeSupport(state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState):Void;
   public static function enableWgpuClipSupport(state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState):Void;
@@ -2791,6 +2802,8 @@ extern class Sdk {
   public static function expandAabbBySphere(out:flight.esm.types.geometry.Types.AabbLike, aabb:flight.esm.types.geometry.Types.AabbLike, sphere:flight.esm.types.geometry.Types.BoundingSphereLike):Void;
   public static function expandMeshGeometryIndices(geometry:flight.esm.types.meshgeometry.Types.MeshGeometry):flight.esm.types.meshgeometry.Types.MeshGeometry;
   public static function expandRectangleToPoint(out:flight.esm.types.geometry.Types.RectangleLike, sourceRect:flight.esm.types.geometry.Types.RectangleLike, sourceVec2:flight.esm.types.geometry.Types.Vector2Like):Void;
+  public static function expandShapeDrawTriangles(out:Array<flight.esm.types.shape.Types.ShapeCommandToken>, commands:Array<flight.esm.types.shape.Types.ShapeCommandToken>, argumentIndex:Float):Void;
+  public static function expandShapeDrawTrianglesCommands(out:Array<flight.esm.types.shape.Types.ShapeCommandToken>, source:Array<flight.esm.types.shape.Types.ShapeCommandToken>):Void;
   public static function explainAmf0ValueDecode(data:js.lib.Uint8Array, offset:Float):flight.esm.types.amf.Types.AmfDecodeExplanation;
   public static function explainAmf0ValueEncode(value:flight.esm.types.amf.Types.AmfValue):flight.esm.types.amf.Types.AmfEncodeExplanation;
   public static function explainAmf3ValueDecode(data:js.lib.Uint8Array, offset:Float):flight.esm.types.amf.Types.AmfDecodeExplanation;
@@ -2879,6 +2892,7 @@ extern class Sdk {
   public static function explainTextureAtlasRegionTexture(atlas:flight.esm.types.textureatlas_contract.Types.TextureAtlas, regionId:Float):flight.esm.types.textureatlas_contract.Types.TextureAtlasRegionTextureExplanation;
   public static function explainTextureContainerParse(bytes:js.lib.Uint8Array):Null<flight.esm.types.texture_formats.Types.TextureContainerParseExplanation>;
   public static function explainTiledLayerData(text:String, compression:Null<String>, ?inflate:Null<flight.esm.types.tilemap_formats.Types.TiledInflate>):flight.esm.types.tilemap_formats.Types.TiledLayerDataExplanation;
+  public static function explainTriangleBatch(source:flight.esm.types.trianglebatch.Types.TriangleBatch):flight.esm.types.trianglebatch.Types.TriangleBatchExplanation;
   public static function explainUnpackedRectangles(out:Array<flight.esm.types.binpack.Types.UnpackedRectangleExplanation>, rectangles:Array<flight.esm.types.binpack.Types.PackableRectangle>, ?options:Null<flight.esm.types.binpack.Types.BinPackOptions>):Void;
   public static function explainVelocity(field:flight.esm.types.velocity.Types.VelocityField, source:Dynamic):flight.esm.types.velocity.Types.VelocityExplanation;
   public static function explainWgpuEffectApplication(state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState, source:flight.esm.types.render_contract.Types.RenderTexture, dest:flight.esm.types.render_contract.Types.RenderTexture, effects:Array<flight.esm.types.effects.Types.Effect>):flight.esm.types.effects_wgpu.Types.WgpuEffectApplicationExplanation;
@@ -3792,6 +3806,9 @@ extern class Sdk {
   public static function getTrayIcons(hostTrayLifecycle:flight.esm.types.tray.Types.HostTrayLifecycleCapability):Array<flight.esm.types.tray.Types.TrayIcon>;
   public static function getTreeViewControllerSelectedItem(controller:flight.esm.types.gui.Types.TreeViewController):Null<flight.esm.types.gui.Types.TreeViewControllerItem>;
   public static function getTreeViewControllerSignals(controller:flight.esm.types.gui.Types.TreeViewController):flight.esm.types.gui.Types.TreeViewControllerSignals;
+  public static function getTriangleBatchIndexCapacity(source:flight.esm.types.trianglebatch.Types.TriangleBatch):Float;
+  public static function getTriangleBatchSignals(source:flight.esm.types.trianglebatch.Types.TriangleBatch):Null<flight.esm.types.trianglebatch.Types.TriangleBatchSignals>;
+  public static function getTriangleBatchVertexCapacity(source:flight.esm.types.trianglebatch.Types.TriangleBatch):Float;
   public static function getTweenProgress(tween:flight.esm.types.tween_contract.Types.Tween<Dynamic>):Float;
   public static function getTweensOf(manager:flight.esm.types.tween_contract.Types.TweenManager, target:Dynamic):Array<flight.esm.types.tween_contract.Types.Tween<Dynamic>>;
   public static function getUdpDatagramData(datagram:flight.esm.types.socket.Types.UdpDatagram):js.lib.Uint8Array;
@@ -4022,6 +4039,8 @@ extern class Sdk {
   public static function hitTestQuadBatchPointExact(source:flight.esm.types.quadbatch.Types.QuadBatch, point:flight.esm.types.geometry.Types.Vector2Like):Float;
   public static function hitTestQuadBatchPointExactXY(source:flight.esm.types.quadbatch.Types.QuadBatch, x:Float, y:Float):Float;
   public static function hitTestQuadBatchPointXY(source:flight.esm.types.quadbatch.Types.QuadBatch, x:Float, y:Float):Float;
+  public static function hitTestTriangleBatchPoint(source:flight.esm.types.trianglebatch.Types.TriangleBatch, point:flight.esm.types.geometry.Types.Vector2Like):Float;
+  public static function hitTestTriangleBatchPointXY(source:flight.esm.types.trianglebatch.Types.TriangleBatch, x:Float, y:Float):Float;
   public static function hslToRgb(out:js.lib.Float32Array, h:Float, s:Float, l:Float):Void;
   public static function hsvToRgb(out:js.lib.Float32Array, h:Float, s:Float, v:Float):Void;
   public static function hydratePhysics2DWorld(world:flight.esm.types.physics2d.Types.Physics2DWorld):Bool;
@@ -4096,6 +4115,7 @@ extern class Sdk {
   public static function invalidatePhysics2DJoint(world:flight.esm.types.physics2d.Types.Physics2DWorld, joint:flight.esm.types.physics2d.Types.Physics2DJoint):Bool;
   public static function invalidatePhysics3DCollider(world:flight.esm.types.physics3d.Types.Physics3DWorld, body:flight.esm.types.physics3d.Types.RigidBody3D, collider:flight.esm.types.physics3d.Types.Physics3DCollider):Bool;
   public static function invalidatePhysics3DJoint(world:flight.esm.types.physics3d.Types.Physics3DWorld, joint:flight.esm.types.physics3d.Types.Physics3DJoint):Bool;
+  public static function invalidateTriangleBatch(target:flight.esm.types.trianglebatch.Types.TriangleBatch):Void;
   public static function invalidateVoxelGrid(voxelGrid:flight.esm.types.texture_contract.Types.VoxelGrid):Void;
   public static function inverseLerp(a:Float, b:Float, value:Float):Float;
   public static function inverseMatrix(out:flight.esm.types.geometry.Types.MatrixLike, source:flight.esm.types.geometry.Types.MatrixLike):Bool;
@@ -4393,6 +4413,7 @@ extern class Sdk {
   public static function makePowerBatteryHealth():flight.esm.types.power.Types.PowerBatteryHealth;
   public static function makePowerStatus():flight.esm.types.power.Types.PowerStatus;
   public static function mapScale9ShapeCommands(out:Array<flight.esm.types.shape.Types.ShapeCommandToken>, source:Array<flight.esm.types.shape.Types.ShapeCommandToken>, mapper:flight.esm.types.shape.Types.Scale9Mapper):Void;
+  public static function mapScale9ShapeDrawTriangles(out:Array<flight.esm.types.shape.Types.ShapeCommandToken>, argumentIndex:Float, mapper:flight.esm.types.shape.Types.Scale9Mapper):Void;
   public static function markDebugFrame(state:flight.esm.types.debug.Types.DebugState, logState:flight.esm.types.log.Types.LogState, nowMs:Float, ?label:Null<String>, ?channel:Null<String>):Void;
   public static function markRiveNestedArtboard(node:flight.esm.types.scene2d_contract.Types.Node2D, artboardIndex:Float):Void;
   public static final martinezPathBooleanKernel:flight.esm.types.path_boolean_contract.Types.PathBooleanKernelRaw;
@@ -5161,6 +5182,8 @@ extern class Sdk {
   public static function registerRiveTextHandlers(registry:flight.esm.types.scene2d_formats_contract.Types.RiveImportRegistry):Void;
   public static function registerScene2DDocumentImporter(registry:flight.esm.types.scene2d_resources_contract.Types.Scene2DDocumentImporterRegistry, kind:String, matches:flight.esm.types.scene2d_resources_contract.Types.Scene2DDocumentImporterMatcher, importDocument:flight.esm.types.scene2d_resources_contract.Types.Scene2DDocumentImporter):Void;
   public static function registerShapeBoundsCommand<K>(command:flight.esm.types.shape.Types.ShapeBoundsCommand<K>):Void;
+  public static function registerShapeDrawTriangles():Void;
+  public static function registerShapeDrawTrianglesHitTest():Void;
   public static function registerShapeHitTest():Void;
   public static function registerSkeleton2DAnimationTargetBinder(kind:String, bind:flight.esm.types.skeleton2d.Types.Skeleton2DAnimationTargetBinder):Void;
   public static function registerSkeleton2DConstraintSolver(kind:String, solve:flight.esm.types.skeleton2d.Types.Skeleton2DConstraintSolver):Void;
@@ -5385,6 +5408,7 @@ extern class Sdk {
   public static function reserveParticleEmitter2D(target:flight.esm.types.particleemitter.Types.ParticleEmitter2D, capacity:Float):Void;
   public static function reserveParticleEmitter3D(target:flight.esm.types.particleemitter.Types.ParticleEmitter3D, capacity:Float):Void;
   public static function reserveQuadBatch(target:flight.esm.types.quadbatch.Types.QuadBatch, capacity:Float):Void;
+  public static function reserveTriangleBatch(target:flight.esm.types.trianglebatch.Types.TriangleBatch, vertexCapacity:Float, indexCapacity:Float):Void;
   public static function reserveUint16Array(array:js.lib.Uint16Array, capacity:Float):js.lib.Uint16Array;
   public static function resetAllTweens(manager:flight.esm.types.tween_contract.Types.TweenManager):Void;
   public static function resetAnimationSampleAccumulator(accumulator:flight.esm.types.animation.Types.AnimationSampleAccumulator):Void;
@@ -5409,6 +5433,7 @@ extern class Sdk {
   public static function resizeRenderView<State, Target>(view:flight.esm.types.render.Types.RenderView<State, Target>, logicalWidth:Float, logicalHeight:Float, devicePixelRatio:Float, resize:flight.esm.types.render.Types.RenderViewResize<State, Target>):Void;
   public static function resizeSurface(capability:flight.esm.types.surface.Types.HostSurfaceResizeCapability, surface:flight.esm.types.surface.Types.Surface, width:Float, height:Float):Void;
   public static function resizeTilemap(tilemap:flight.esm.types.tilemap.Types.Tilemap, columns:Float, rows:Float):Void;
+  public static function resizeTriangleBatch(target:flight.esm.types.trianglebatch.Types.TriangleBatch, vertexCount:Float, indexCount:Float):Void;
   public static function resizeWgpuTextureRenderTarget(state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState, target:flight.esm.types.render_wgpu_contract.Types.WgpuTextureRenderTarget, width:Float, height:Float, ?sampleCount:Float):Void;
   public static function resolveAudioResourceReference(ref:flight.esm.types.audio.Types.AudioResourceReference, audioDecode:flight.esm.types.audio.Types.HostAudioDecodeCapabilities, fetch:flight.esm.types.audio.Types.AudioResourceFetch, signal:js.html.AbortSignal, ?decoders:Null<flight.esm.types.audio.Types.AudioDecoderRegistry>):js.lib.Promise<Null<flight.esm.types.audio.Types.AudioResource>>;
   public static function resolveBidiLevels(bidiClassKernel:flight.esm.types.textbidi.Types.BidiClassKernel, text:String, baseDirection:flight.esm.types.textbidi.Types.BidiDirection):js.lib.Uint8Array;
@@ -5885,6 +5910,10 @@ extern class Sdk {
   public static function setTrayPressedIcon(hostTrayPressedImage:flight.esm.types.tray.Types.HostTrayPressedImageCapability, tray:flight.esm.types.tray.Types.TrayIcon, icon:String):js.lib.Promise<flight.esm.types.tray.Types.TrayPressedImageUpdateResult>;
   public static function setTreeViewControllerItemExpanded(controller:flight.esm.types.gui.Types.TreeViewController, item:flight.esm.types.gui.Types.TreeViewControllerItem, expanded:Bool):Void;
   public static function setTreeViewControllerSelectedItem(controller:flight.esm.types.gui.Types.TreeViewController, item:Null<flight.esm.types.gui.Types.TreeViewControllerItem>):Void;
+  public static function setTriangleBatchColorRange(target:flight.esm.types.trianglebatch.Types.TriangleBatch, start:Float, colors:Dynamic):Void;
+  public static function setTriangleBatchIndexRange(target:flight.esm.types.trianglebatch.Types.TriangleBatch, start:Float, indices:Dynamic):Void;
+  public static function setTriangleBatchPositionRange(target:flight.esm.types.trianglebatch.Types.TriangleBatch, start:Float, positions:Dynamic):Void;
+  public static function setTriangleBatchUvRange(target:flight.esm.types.trianglebatch.Types.TriangleBatch, start:Float, uvs:Dynamic):Void;
   public static function setTweenProgress(tween:flight.esm.types.tween_contract.Types.Tween<Dynamic>, progress:Float):Void;
   public static function setVector2(out:flight.esm.types.geometry.Types.Vector2Like, x:Float, y:Float):Void;
   public static function setVector2FromFloat32Array(out:flight.esm.types.geometry.Types.Vector2Like, offset:Float, source:js.lib.Float32Array):Void;
@@ -5925,6 +5954,7 @@ extern class Sdk {
   public static function setWindowSize(hostWindowGeometry:flight.esm.types.app.Types.HostWindowGeometryCapability, win:flight.esm.types.app.Types.AppWindow, width:Float, height:Float):Void;
   public static function setWindowSkipTaskbar(hostWindowShell:Dynamic, win:flight.esm.types.app.Types.AppWindow, skip:Bool):Void;
   public static function setWindowTitle(hostWindowAppearance:flight.esm.types.app.Types.HostWindowAppearanceCapability, win:flight.esm.types.app.Types.AppWindow, title:String):Void;
+  public static final shapeDrawTrianglesBoundsCommand:flight.esm.types.shape.Types.ShapeBoundsCommand<String>;
   public static function shapeTextRun(hostTextShaper:flight.esm.types.textshaper.Types.HostTextShaperCapability, text:String, format:flight.esm.types.textformat.Types.TextFormat, ?options:Null<flight.esm.types.textshaper.Types.ShapeRunOptions>):Null<flight.esm.types.textshaper.Types.ShapedRun>;
   public static function shapeTextRunCached(hostTextShaper:flight.esm.types.textshaper.Types.HostTextShaperCapability, cache:flight.esm.types.textshaper.Types.TextShaperCache, text:String, format:flight.esm.types.textformat.Types.TextFormat, ?options:Null<flight.esm.types.textshaper.Types.ShapeRunOptions>):Null<flight.esm.types.textshaper.Types.ShapedRun>;
   public static function shapeTextRunInto(hostTextShaper:flight.esm.types.textshaper.Types.HostTextShaperCapability, text:String, format:flight.esm.types.textformat.Types.TextFormat, out:flight.esm.types.textshaper.Types.ShapedRun, ?options:Null<flight.esm.types.textshaper.Types.ShapeRunOptions>):Bool;

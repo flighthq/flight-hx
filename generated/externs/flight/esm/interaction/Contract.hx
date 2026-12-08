@@ -82,6 +82,7 @@ extern class Contract {
   public static function registerHitTest(kind:String, fn:flight.esm.types.interaction.Types.HitTestFunction):Void;
   public static function registerHitTestPrecise(kind:String, fn:flight.esm.types.interaction.Types.HitTestPreciseFunction):Void;
   public static function registerQuadBatchHitTest():Void;
+  public static function registerShapeDrawTrianglesHitTest():Void;
   public static function registerShapeHitTest():Void;
   public static function registerSpriteHitTest(hostBitmapReadback:flight.esm.types.bitmap.Types.HostBitmapReadbackCapability, ?alphaThreshold:Float):Void;
   public static function registerTextHitTest():Void;

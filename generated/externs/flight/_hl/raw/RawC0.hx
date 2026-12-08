@@ -184,6 +184,8 @@ extern class RawC0 {
 	public static function cancelTrayMenuSelectionEventSignal(arg0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_cancel_tree_view_controller_item_signal")
 	public static function cancelTreeViewControllerItemSignal(arg0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_cancel_u32_signal")
+	public static function cancelU32Signal(arg0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_cancel_udp_datagram_signal")
 	public static function cancelUdpDatagramSignal(arg0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_cancel_unit_signal")
@@ -660,6 +662,12 @@ extern class RawC0 {
 	public static function clearTreeViewControllerItemExpanded(arg0:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_clear_tree_view_controller_item_signal")
 	public static function clearTreeViewControllerItemSignal(arg0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_clear_triangle_batch")
+	public static function clearTriangleBatch(arg0:flight._hl.FlightNode):Void;
+	@:hlNative("flight", "flight_clear_triangle_batch_colors")
+	public static function clearTriangleBatchColors(arg0:flight._hl.FlightNode):Void;
+	@:hlNative("flight", "flight_clear_u32_signal")
+	public static function clearU32Signal(arg0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_clear_u64_count_map")
 	public static function clearU64CountMap(arg0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_clear_udp_datagram_signal")
@@ -752,6 +760,8 @@ extern class RawC0 {
 	public static function cloneTilemapFormatEntry(arg0:hl.Bytes):hl.Bytes;
 	@:hlNative("flight", "flight_clone_tileset_format_entry")
 	public static function cloneTilesetFormatEntry(arg0:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_clone_triangle_batch")
+	public static function cloneTriangleBatch(arg0:flight._hl.FlightNode):flight._hl.FlightNode;
 	@:hlNative("flight", "flight_close_all_notifications")
 	public static function closeAllNotifications(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes):Void;
 	@:hlNative("flight", "flight_close_gui_dialog")
@@ -904,6 +914,8 @@ extern class RawC0 {
 	public static function computeSkeleton2dRegionAttachmentVertices(arg0:hl.Bytes, arg1:Int, arg2:hl.Bytes, arg3:hl.Bytes, arg4:Int):Void;
 	@:hlNative("flight", "flight_compute_skeleton3d_joint_matrices")
 	public static function computeSkeleton3dJointMatrices(arg0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_compute_triangle_batch_local_bounds_rectangle")
+	public static function computeTriangleBatchLocalBoundsRectangle(arg0:hl.Bytes, arg1:flight._hl.FlightNode):Void;
 	@:hlNative("flight", "flight_compute_wgpu_effect_capture_geometry")
 	public static function computeWgpuEffectCaptureGeometry(arg0:hl.Bytes, arg1:hl.Bytes, arg2:flight._hl.FlightNode, arg3:hl.Bytes, arg4:Int):Bool;
 	@:hlNative("flight", "flight_compute_wgpu_effect_padding")
@@ -1382,6 +1394,16 @@ extern class RawC0 {
 	public static function connectTreeViewControllerItemSignal(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes, arg3:hl.Bytes, arg4:Int, arg5:Bool, arg6:hl.Bytes):hl.Bytes;
 	@:hlNative("flight", "flight_connect_tree_view_controller_signals_on_activate")
 	public static function connectTreeViewControllerSignalsOnActivate(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes, arg3:hl.Bytes, arg4:Int, arg5:Bool, arg6:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_connect_triangle_batch_signals_on_cleared")
+	public static function connectTriangleBatchSignalsOnCleared(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes, arg3:hl.Bytes, arg4:Int, arg5:Bool, arg6:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_connect_triangle_batch_signals_on_invalidated")
+	public static function connectTriangleBatchSignalsOnInvalidated(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes, arg3:hl.Bytes, arg4:Int, arg5:Bool, arg6:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_connect_u32_signal")
+	public static function connectU32Signal(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes, arg3:hl.Bytes, arg4:Int, arg5:Bool, arg6:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_connect_u32_signal_debounced")
+	public static function connectU32SignalDebounced(arg0:hl.Bytes, arg1:Float, arg2:hl.Bytes, arg3:hl.Bytes, arg4:hl.Bytes, arg5:hl.Bytes, arg6:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_connect_u32_signal_throttled")
+	public static function connectU32SignalThrottled(arg0:hl.Bytes, arg1:Float, arg2:hl.Bytes, arg3:hl.Bytes, arg4:hl.Bytes, arg5:hl.Bytes, arg6:hl.Bytes):hl.Bytes;
 	@:hlNative("flight", "flight_connect_udp_datagram_signal")
 	public static function connectUdpDatagramSignal(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes, arg3:hl.Bytes, arg4:Int, arg5:Bool, arg6:hl.Bytes):hl.Bytes;
 	@:hlNative("flight", "flight_connect_unit_signal")
@@ -2980,26 +3002,4 @@ extern class RawC0 {
 	public static function createScene3dForwardLightSelectionExplanation():hl.Bytes;
 	@:hlNative("flight", "flight_create_scene3d_from_3ds")
 	public static function createScene3dFrom3ds(arg0:hl.Bytes, arg1:Int, arg2:hl.Bytes, arg3:hl.Bytes):hl.Bytes;
-	@:hlNative("flight", "flight_create_scene3d_from_awd2")
-	public static function createScene3dFromAwd2(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes):hl.Bytes;
-	@:hlNative("flight", "flight_create_scene3d_from_document")
-	public static function createScene3dFromDocument(arg0:hl.Bytes, arg1:Int):hl.Bytes;
-	@:hlNative("flight", "flight_create_scene3d_from_glb")
-	public static function createScene3dFromGlb(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes):hl.Bytes;
-	@:hlNative("flight", "flight_create_scene3d_from_glb_with_core_feature_handlers")
-	public static function createScene3dFromGlbWithCoreFeatureHandlers(arg0:hl.Bytes, arg1:hl.Bytes, arg2:Int, arg3:hl.Bytes, arg4:hl.Bytes):hl.Bytes;
-	@:hlNative("flight", "flight_create_scene3d_from_gltf")
-	public static function createScene3dFromGltf(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes):hl.Bytes;
-	@:hlNative("flight", "flight_create_scene3d_from_gltf_with_core_feature_handlers")
-	public static function createScene3dFromGltfWithCoreFeatureHandlers(arg0:hl.Bytes, arg1:hl.Bytes, arg2:Int, arg3:hl.Bytes, arg4:hl.Bytes):hl.Bytes;
-	@:hlNative("flight", "flight_create_scene3d_from_md2")
-	public static function createScene3dFromMd2(arg0:hl.Bytes, arg1:Int, arg2:hl.Bytes, arg3:hl.Bytes):hl.Bytes;
-	@:hlNative("flight", "flight_create_scene3d_from_md5_mesh")
-	public static function createScene3dFromMd5Mesh(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes):hl.Bytes;
-	@:hlNative("flight", "flight_create_scene3d_from_obj")
-	public static function createScene3dFromObj(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes, arg3:hl.Bytes):hl.Bytes;
-	@:hlNative("flight", "flight_create_scene3d_kind_usage")
-	public static function createScene3dKindUsage():hl.Bytes;
-	@:hlNative("flight", "flight_create_scene_3d_light_block")
-	public static function createScene3dLightBlock():hl.Bytes;
 }

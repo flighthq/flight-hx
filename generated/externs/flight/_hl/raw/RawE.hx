@@ -340,6 +340,10 @@ extern class RawE {
 	public static function emitTreeViewControllerItemSignal(arg0:hl.Bytes, arg1:hl.Bytes):Void;
 	@:hlNative("flight", "flight_emit_tree_view_controller_item_signal_safe")
 	public static function emitTreeViewControllerItemSignalSafe(arg0:hl.Bytes, arg1:hl.Bytes):Void;
+	@:hlNative("flight", "flight_emit_u32_signal")
+	public static function emitU32Signal(arg0:hl.Bytes, arg1:Int):Void;
+	@:hlNative("flight", "flight_emit_u32_signal_safe")
+	public static function emitU32SignalSafe(arg0:hl.Bytes, arg1:Int):Void;
 	@:hlNative("flight", "flight_emit_udp_datagram_signal")
 	public static function emitUdpDatagramSignal(arg0:hl.Bytes, arg1:hl.Bytes):Void;
 	@:hlNative("flight", "flight_emit_udp_datagram_signal_safe")
@@ -486,6 +490,10 @@ extern class RawE {
 	public static function enableTilemapFormatsGuards(arg0:hl.Bytes, arg1:hl.Bytes, arg2:Float):Void;
 	@:hlNative("flight", "flight_enable_tray_guards")
 	public static function enableTrayGuards(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes, arg3:hl.Bytes, arg4:hl.Bytes):Void;
+	@:hlNative("flight", "flight_enable_triangle_batch_guards")
+	public static function enableTriangleBatchGuards(arg0:hl.Bytes, arg1:Float):Void;
+	@:hlNative("flight", "flight_enable_triangle_batch_signals")
+	public static function enableTriangleBatchSignals(arg0:flight._hl.FlightNode):hl.Bytes;
 	@:hlNative("flight", "flight_enable_wgpu_blend_mode_support")
 	public static function enableWgpuBlendModeSupport(arg0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_enable_wgpu_color_adjustments")
@@ -620,6 +628,10 @@ extern class RawE {
 	public static function exitLogSpan(arg0:hl.Bytes, arg1:hl.Bytes):Void;
 	@:hlNative("flight", "flight_expand_mesh_geometry_indices")
 	public static function expandMeshGeometryIndices(arg0:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_expand_shape_draw_triangles")
+	public static function expandShapeDrawTriangles(arg0:hl.Bytes, arg1:hl.Bytes, arg2:Int):Void;
+	@:hlNative("flight", "flight_expand_shape_draw_triangles_commands")
+	public static function expandShapeDrawTrianglesCommands(arg0:hl.Bytes, arg1:hl.Bytes):Void;
 	@:hlNative("flight", "flight_explain_amf0_value_encode")
 	public static function explainAmf0ValueEncode(arg0:hl.Bytes):hl.Bytes;
 	@:hlNative("flight", "flight_explain_amf3_value_encode")
@@ -664,6 +676,8 @@ extern class RawE {
 	public static function explainTextMarkup(arg0:hl.Bytes, arg1:hl.Bytes):hl.Bytes;
 	@:hlNative("flight", "flight_explain_tiled_layer_data")
 	public static function explainTiledLayerData(arg0:hl.Bytes, arg1:Int, arg2:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_explain_triangle_batch")
+	public static function explainTriangleBatch(arg0:flight._hl.FlightNode):hl.Bytes;
 	@:hlNative("flight", "flight_explain_unpacked_rectangles")
 	public static function explainUnpackedRectangles(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes):Void;
 	@:hlNative("flight", "flight_explain_wgpu_effect_padding")

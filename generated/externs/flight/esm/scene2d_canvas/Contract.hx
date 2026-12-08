@@ -24,6 +24,7 @@ extern class Contract {
   public static final canvasDrawPath:flight.esm.types.scene2d_canvas_contract.Types.CanvasShapeCommand<String>;
   public static final canvasDrawRectangle:flight.esm.types.scene2d_canvas_contract.Types.CanvasShapeCommand<String>;
   public static final canvasDrawRoundedRectangle:flight.esm.types.scene2d_canvas_contract.Types.CanvasShapeCommand<String>;
+  public static final canvasDrawTriangles:flight.esm.types.scene2d_canvas_contract.Types.CanvasShapeCommand<String>;
   public static final canvasEndFill:flight.esm.types.scene2d_canvas_contract.Types.CanvasShapeCommand<String>;
   public static final canvasLineGradientStyle:flight.esm.types.scene2d_canvas_contract.Types.CanvasShapeCommand<String>;
   public static final canvasLineStyle:flight.esm.types.scene2d_canvas_contract.Types.CanvasShapeCommand<String>;

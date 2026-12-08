@@ -2535,6 +2535,8 @@ typedef Scale9Mapper = flight.esm.types.shape.Types.Scale9Mapper;
 
 typedef Scale9Shape = flight.esm.types.shape.Types.Scale9Shape;
 
+typedef Scale9ShapeCommandRemap = flight.esm.types.shape.Types.Scale9ShapeCommandRemap;
+
 typedef Scale9ShapeData = flight.esm.types.shape.Types.Scale9ShapeData;
 
 typedef Scale9ShapeRuntime = flight.esm.types.shape.Types.Scale9ShapeRuntime;
@@ -3542,6 +3544,20 @@ typedef TreeViewControllerItem = flight.esm.types.gui.Types.TreeViewControllerIt
 typedef TreeViewControllerOptions = flight.esm.types.gui.Types.TreeViewControllerOptions;
 
 typedef TreeViewControllerSignals = flight.esm.types.gui.Types.TreeViewControllerSignals;
+
+typedef TriangleBatch = flight.esm.types.trianglebatch.Types.TriangleBatch;
+
+typedef TriangleBatchCulling = flight.esm.types.trianglebatch.Types.TriangleBatchCulling;
+
+typedef TriangleBatchData = flight.esm.types.trianglebatch.Types.TriangleBatchData;
+
+typedef TriangleBatchExplanation = flight.esm.types.trianglebatch.Types.TriangleBatchExplanation;
+
+typedef TriangleBatchRuntime = flight.esm.types.trianglebatch.Types.TriangleBatchRuntime;
+
+typedef TriangleBatchSignals = flight.esm.types.trianglebatch.Types.TriangleBatchSignals;
+
+typedef TriangleBatchStatus = flight.esm.types.trianglebatch.Types.TriangleBatchStatus;
 
 typedef TriangleCulling = flight.esm.types.shape.Types.TriangleCulling;
 

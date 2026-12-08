@@ -6,6 +6,8 @@ extern class RawM {
 	public static function makeDirectory(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>):Void;
 	@:native("flight_map_scale9_shape_commands")
 	public static function mapScale9ShapeCommands(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>):Void;
+	@:native("flight_map_scale9_shape_draw_triangles")
+	public static function mapScale9ShapeDrawTriangles(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:cpp.Star<cpp.Void>):Void;
 	@:native("flight_max_indexed_cells_per_object")
 	public static function maxIndexedCellsPerObject():Int;
 	@:native("flight_measure_debug_span")

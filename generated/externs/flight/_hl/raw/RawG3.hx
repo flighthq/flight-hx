@@ -788,6 +788,38 @@ extern class RawG3 {
 	public static function getTreeViewControllerSelectedItem(arg0:hl.Bytes):hl.Bytes;
 	@:hlNative("flight", "flight_get_tree_view_controller_signals")
 	public static function getTreeViewControllerSignals(arg0:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_get_triangle_batch_colors")
+	public static function getTriangleBatchColors(arg0:flight._hl.FlightNode, arg1:hl.Bytes, arg2:Int, arg3:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_get_triangle_batch_culling")
+	public static function getTriangleBatchCulling(arg0:flight._hl.FlightNode):Int;
+	@:hlNative("flight", "flight_get_triangle_batch_explanation_out_of_range_index_count")
+	public static function getTriangleBatchExplanationOutOfRangeIndexCount(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_triangle_batch_explanation_partial_triangle_index_count")
+	public static function getTriangleBatchExplanationPartialTriangleIndexCount(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_triangle_batch_explanation_triangle_count")
+	public static function getTriangleBatchExplanationTriangleCount(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_triangle_batch_index_capacity")
+	public static function getTriangleBatchIndexCapacity(arg0:flight._hl.FlightNode):Int;
+	@:hlNative("flight", "flight_get_triangle_batch_index_count")
+	public static function getTriangleBatchIndexCount(arg0:flight._hl.FlightNode):Int;
+	@:hlNative("flight", "flight_get_triangle_batch_indices")
+	public static function getTriangleBatchIndices(arg0:flight._hl.FlightNode, arg1:hl.Bytes, arg2:Int, arg3:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_get_triangle_batch_kind")
+	public static function getTriangleBatchKind():hl.Bytes;
+	@:hlNative("flight", "flight_get_triangle_batch_positions")
+	public static function getTriangleBatchPositions(arg0:flight._hl.FlightNode, arg1:hl.Bytes, arg2:Int, arg3:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_get_triangle_batch_signals")
+	public static function getTriangleBatchSignals(arg0:flight._hl.FlightNode):hl.Bytes;
+	@:hlNative("flight", "flight_get_triangle_batch_texture")
+	public static function getTriangleBatchTexture(arg0:flight._hl.FlightNode):hl.Bytes;
+	@:hlNative("flight", "flight_get_triangle_batch_uvs")
+	public static function getTriangleBatchUvs(arg0:flight._hl.FlightNode, arg1:hl.Bytes, arg2:Int, arg3:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_get_triangle_batch_version")
+	public static function getTriangleBatchVersion(arg0:flight._hl.FlightNode):Int;
+	@:hlNative("flight", "flight_get_triangle_batch_vertex_capacity")
+	public static function getTriangleBatchVertexCapacity(arg0:flight._hl.FlightNode):Int;
+	@:hlNative("flight", "flight_get_triangle_batch_vertex_count")
+	public static function getTriangleBatchVertexCount(arg0:flight._hl.FlightNode):Int;
 	@:hlNative("flight", "flight_get_turbulence_force_kind")
 	public static function getTurbulenceForceKind():hl.Bytes;
 	@:hlNative("flight", "flight_get_tween_color")
@@ -800,6 +832,8 @@ extern class RawG3 {
 	public static function getTweenStaggerOptionsFromKind(arg0:hl.Bytes):haxe.Int64;
 	@:hlNative("flight", "flight_get_tween_stagger_options_from_origin")
 	public static function getTweenStaggerOptionsFromOrigin(arg0:hl.Bytes, arg1:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_get_u32_signal_slot_count")
+	public static function getU32SignalSlotCount(arg0:hl.Bytes):Int;
 	@:hlNative("flight", "flight_get_u64_count_map_key")
 	public static function getU64CountMapKey(arg0:hl.Bytes, arg1:Int, arg2:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_get_u64_count_map_length")

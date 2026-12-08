@@ -354,6 +354,8 @@ extern class RawR {
 	public static function registerScene2dDocumentImporter(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes, arg3:hl.Bytes, arg4:hl.Bytes, arg5:hl.Bytes, arg6:hl.Bytes, arg7:hl.Bytes):Void;
 	@:hlNative("flight", "flight_register_shape_bounds_command")
 	public static function registerShapeBoundsCommand(arg0:hl.Bytes, arg1:hl.Bytes):Void;
+	@:hlNative("flight", "flight_register_shape_draw_triangles_hit_test")
+	public static function registerShapeDrawTrianglesHitTest(arg0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_register_shape_hit_test")
 	public static function registerShapeHitTest(arg0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_register_skeleton_2d_format")
@@ -566,6 +568,8 @@ extern class RawR {
 	public static function reserveInt16ArrayResultGet(arg0:hl.Bytes, arg1:Int):hl.Bytes;
 	@:hlNative("flight", "flight_reserve_int16_array_result_len")
 	public static function reserveInt16ArrayResultLen(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_reserve_triangle_batch")
+	public static function reserveTriangleBatch(arg0:flight._hl.FlightNode, arg1:Int, arg2:Int):Void;
 	@:hlNative("flight", "flight_reserve_uint16_array_result_free")
 	public static function reserveUint16ArrayResultFree(arg0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_reserve_uint16_array_result_get")
@@ -576,6 +580,8 @@ extern class RawR {
 	public static function resetResourceLoader(arg0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_reset_skeleton_2d_to_setup")
 	public static function resetSkeleton2dToSetup(arg0:hl.Bytes, arg1:hl.Bytes):Void;
+	@:hlNative("flight", "flight_resize_triangle_batch")
+	public static function resizeTriangleBatch(arg0:flight._hl.FlightNode, arg1:Int, arg2:Int):Void;
 	@:hlNative("flight", "flight_resize_wgpu_texture_render_target")
 	public static function resizeWgpuTextureRenderTarget(arg0:hl.Bytes, arg1:hl.Bytes, arg2:Float, arg3:Float, arg4:haxe.Int64):Void;
 	@:hlNative("flight", "flight_resize_wgpu_texture_render_view")
@@ -1296,6 +1302,12 @@ extern class RawR {
 	public static function retainTreeViewControllerSignalsOnExpandChange(arg0:hl.Bytes):hl.Bytes;
 	@:hlNative("flight", "flight_retain_tree_view_controller_signals_on_select")
 	public static function retainTreeViewControllerSignalsOnSelect(arg0:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_retain_triangle_batch_signals_on_cleared")
+	public static function retainTriangleBatchSignalsOnCleared(arg0:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_retain_triangle_batch_signals_on_invalidated")
+	public static function retainTriangleBatchSignalsOnInvalidated(arg0:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_retain_u32_signal")
+	public static function retainU32Signal(arg0:hl.Bytes):hl.Bytes;
 	@:hlNative("flight", "flight_retain_udp_datagram_signal")
 	public static function retainUdpDatagramSignal(arg0:hl.Bytes):hl.Bytes;
 	@:hlNative("flight", "flight_retain_udp_socket_on_udp_datagram")

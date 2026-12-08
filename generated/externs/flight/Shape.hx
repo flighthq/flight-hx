@@ -313,8 +313,8 @@ extern inline function createScale9ShapeData(scale9Grid:ShapeScale9Grid):Scale9S
 }
 #end
 #if (js && flight_esm)
-extern inline function mapScale9ShapeCommands(out:Dynamic, source:Dynamic, mapper:ShapeScale9Mapper):Void {
-	flight._js._fn.Shape.mapScale9ShapeCommands(out, source, mapper);
+extern inline function mapScale9ShapeCommands(out:Dynamic, source:Dynamic, mapper:ShapeScale9Mapper, state:Null<Dynamic>):Void {
+	flight._js._fn.Shape.mapScale9ShapeCommands(out, source, mapper, state);
 }
 #end
 #if (js && flight_esm)
@@ -473,6 +473,51 @@ extern inline function writeShapeGeometryCommandEnd(out:ShapeGeometryEnd, curren
 }
 #end
 #if (js && flight_esm)
+extern inline function expandShapeDrawTriangles(out:Dynamic, commands:Dynamic, argumentIndex:Int):Void {
+	flight._js._fn.Shape.expandShapeDrawTriangles(out, commands, argumentIndex);
+}
+#end
+#if (js && flight_esm)
+extern inline function expandShapeDrawTrianglesCommands(out:Dynamic, source:Dynamic):Void {
+	flight._js._fn.Shape.expandShapeDrawTrianglesCommands(out, source);
+}
+#end
+#if (js && flight_esm)
+extern inline function mapScale9ShapeDrawTriangles(out:Dynamic, argumentIndex:Int, mapper:ShapeScale9Mapper):Void {
+	flight._js._fn.Shape.mapScale9ShapeDrawTriangles(out, argumentIndex, mapper);
+}
+#end
+#if (js && flight_esm)
+extern inline function registerShapeDrawTriangles(state:Dynamic):Void {
+	flight._js._fn.Shape.registerShapeDrawTriangles(state);
+}
+#else
+extern inline function registerShapeDrawTriangles(state:Dynamic):Void {
+#if hl
+	flight._hl._fn.Shape.registerShapeDrawTriangles(state);
+#elseif cpp
+	flight._cpp._fn.Shape.registerShapeDrawTriangles(state);
+#else
+	#error "flight.Shape: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
+extern inline function shapeDrawTrianglesBoundsCommand():ShapeBoundsCommand {
+	return flight._js._fn.Shape.shapeDrawTrianglesBoundsCommand();
+}
+#else
+extern inline function shapeDrawTrianglesBoundsCommand():ShapeBoundsCommand {
+#if hl
+	return flight._hl._fn.Shape.shapeDrawTrianglesBoundsCommand();
+#elseif cpp
+	return flight._cpp._fn.Shape.shapeDrawTrianglesBoundsCommand();
+#else
+	#error "flight.Shape: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
 extern inline function getShapeFillRegions(commands:Dynamic):Null<Dynamic> {
 	return flight._js._fn.Shape.getShapeFillRegions(commands);
 }
@@ -602,6 +647,21 @@ extern inline function freeShapeBoundsExplanation(ptr:ShapeBoundsExplanation):Vo
 	flight._hl._fn.Shape.freeShapeBoundsExplanation(ptr);
 #elseif cpp
 	flight._cpp._fn.Shape.freeShapeBoundsExplanation(ptr);
+#else
+	#error "flight.Shape: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
+extern inline function freeShapeBoundsCommand(ptr:ShapeBoundsCommand):Void {
+	flight._js._fn.Shape.freeShapeBoundsCommand(ptr);
+}
+#else
+extern inline function freeShapeBoundsCommand(ptr:ShapeBoundsCommand):Void {
+#if hl
+	flight._hl._fn.Shape.freeShapeBoundsCommand(ptr);
+#elseif cpp
+	flight._cpp._fn.Shape.freeShapeBoundsCommand(ptr);
 #else
 	#error "flight.Shape: no backend for this target."
 #end

@@ -2,6 +2,28 @@ package flight._cpp.raw;
 
 // Raw externs generated from the native surface for C functions no typed extern binds.
 extern class RawC1 {
+	@:native("flight_create_scene3d_from_awd2")
+	public static function createScene3dFromAwd2(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	@:native("flight_create_scene3d_from_document")
+	public static function createScene3dFromDocument(arg0:cpp.Star<cpp.Void>, arg1:Int):cpp.Star<cpp.Void>;
+	@:native("flight_create_scene3d_from_glb")
+	public static function createScene3dFromGlb(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	@:native("flight_create_scene3d_from_glb_with_core_feature_handlers")
+	public static function createScene3dFromGlbWithCoreFeatureHandlers(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int, arg3:cpp.Star<cpp.Void>, arg4:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	@:native("flight_create_scene3d_from_gltf")
+	public static function createScene3dFromGltf(arg0:cpp.ConstCharStar, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	@:native("flight_create_scene3d_from_gltf_with_core_feature_handlers")
+	public static function createScene3dFromGltfWithCoreFeatureHandlers(arg0:cpp.ConstCharStar, arg1:cpp.Star<cpp.Void>, arg2:Int, arg3:cpp.Star<cpp.Void>, arg4:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	@:native("flight_create_scene3d_from_md2")
+	public static function createScene3dFromMd2(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	@:native("flight_create_scene3d_from_md5_mesh")
+	public static function createScene3dFromMd5Mesh(arg0:cpp.ConstCharStar, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	@:native("flight_create_scene3d_from_obj")
+	public static function createScene3dFromObj(arg0:cpp.ConstCharStar, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	@:native("flight_create_scene3d_kind_usage")
+	public static function createScene3dKindUsage():cpp.Star<cpp.Void>;
+	@:native("flight_create_scene_3d_light_block")
+	public static function createScene3dLightBlock():cpp.Star<cpp.Void>;
 	@:native("flight_create_scene3d_lights_from_document")
 	public static function createScene3dLightsFromDocument(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_create_scene_3d_pick_options")
@@ -692,6 +714,8 @@ extern class RawC1 {
 	public static function createTreeViewControllerItemSignal():cpp.Star<cpp.Void>;
 	@:native("flight_create_tree_view_controller_options")
 	public static function createTreeViewControllerOptions():cpp.Star<cpp.Void>;
+	@:native("flight_create_triangle_batch")
+	public static function createTriangleBatch():flight._cpp.FlightNode;
 	@:native("flight_create_tween_color")
 	public static function createTweenColor(arg0:Int):cpp.Star<cpp.Void>;
 	@:native("flight_create_tween_manager_options")
@@ -702,6 +726,8 @@ extern class RawC1 {
 	public static function createTweenStaggerOptions():cpp.Star<cpp.Void>;
 	@:native("flight_create_tween_timer")
 	public static function createTweenTimer(arg0:cpp.Star<cpp.Void>, arg1:Float, arg2:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	@:native("flight_create_u32_signal")
+	public static function createU32Signal():cpp.Star<cpp.Void>;
 	@:native("flight_create_u64_count_map")
 	public static function createU64CountMap():cpp.Star<cpp.Void>;
 	@:native("flight_create_udp_datagram_signal")

@@ -1,0 +1,47 @@
+diff --git a/crates/flight-bindgen/src/haxe_common.rs b/crates/flight-bindgen/src/haxe_common.rs
+index f120c3cf..2953e134 100644
+--- a/crates/flight-bindgen/src/haxe_common.rs
++++ b/crates/flight-bindgen/src/haxe_common.rs
+@@ -684,6 +684,8 @@ mod portable_module_tests {
+                 "enable_texture_atlas_guards",
+                 "enable_tray_guards",
+                 "exit_app_input_pointer_lock",
++                "expand_shape_draw_triangles",
++                "expand_shape_draw_triangles_commands",
+                 "explain_shape_tessellation",
+                 "explain_unpacked_rectangles",
+                 "find_requirement_catalog_entries",
+@@ -697,6 +699,7 @@ mod portable_module_tests {
+                 "has_shape_fill",
+                 "lock_app_input_pointer",
+                 "map_scale9_shape_commands",
++                "map_scale9_shape_draw_triangles",
+                 "pack_rectangles",
+                 "particle_color_curve_from_keyframes",
+                 "particle_curve_from_keyframes",
+@@ -962,6 +965,14 @@ pub const NATIVE_SKIPS: &[(&str, &str)] = &[
+         "exit_app_input_pointer_lock",
+         POINTER_LOCK_COMPLETION_SKIP_REASON,
+     ),
++    (
++        "expand_shape_draw_triangles",
++        "flight-ffi takes command-list handles for the mutable output and source, with no source length parameter",
++    ),
++    (
++        "expand_shape_draw_triangles_commands",
++        "flight-ffi takes command-list handles for the mutable output and source, with no source length parameter",
++    ),
+     (
+         "explain_shape_tessellation",
+         "flight-ffi lowers the ShapeCommandToken slice to one live `FfiVecHandle` carrier, so the generic extern would add a nonexistent command-count parameter",
+@@ -1014,6 +1025,10 @@ pub const NATIVE_SKIPS: &[(&str, &str)] = &[
+         "map_scale9_shape_commands",
+         "flight-ffi lowers both the mutable output Vec and ShapeCommandToken source slice to live `FfiVecHandle` carriers instead of generic pointers and lengths",
+     ),
++    (
++        "map_scale9_shape_draw_triangles",
++        "flight-ffi takes a mutable command-list handle with no slice length parameter",
++    ),
+     (
+         "pack_rectangles",
+         "flight-ffi lowers the rectangle slice to one live `FfiVecHandle` carrier, so the generic extern would add a nonexistent rectangle length parameter",

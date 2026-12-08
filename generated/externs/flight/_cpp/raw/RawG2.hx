@@ -2,6 +2,34 @@ package flight._cpp.raw;
 
 // Raw externs generated from the native surface for C functions no typed extern binds.
 extern class RawG2 {
+	@:native("flight_get_vector2_y_axis")
+	public static function getVector2YAxis():cpp.Star<cpp.Void>;
+	@:native("flight_get_vector3_list_data")
+	public static function getVector3ListData(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	@:native("flight_get_vector3_list_length")
+	public static function getVector3ListLength(arg0:cpp.Star<cpp.Void>):Int;
+	@:native("flight_get_vector3_x_axis")
+	public static function getVector3XAxis():cpp.Star<cpp.Void>;
+	@:native("flight_get_vector3_y_axis")
+	public static function getVector3YAxis():cpp.Star<cpp.Void>;
+	@:native("flight_get_vector3_z_axis")
+	public static function getVector3ZAxis():cpp.Star<cpp.Void>;
+	@:native("flight_get_vector4_w_unit")
+	public static function getVector4WUnit():cpp.Star<cpp.Void>;
+	@:native("flight_get_vector4_x_axis")
+	public static function getVector4XAxis():cpp.Star<cpp.Void>;
+	@:native("flight_get_vector4_y_axis")
+	public static function getVector4YAxis():cpp.Star<cpp.Void>;
+	@:native("flight_get_vector4_z_axis")
+	public static function getVector4ZAxis():cpp.Star<cpp.Void>;
+	@:native("flight_get_vertex_attribute")
+	public static function getVertexAttribute(arg0:cpp.Star<cpp.Void>, arg1:Int):cpp.Star<cpp.Void>;
+	@:native("flight_get_vertex_attribute_byte_offset")
+	public static function getVertexAttributeByteOffset(arg0:cpp.Star<cpp.Void>):Int;
+	@:native("flight_get_vertex_attribute_float_offset")
+	public static function getVertexAttributeFloatOffset(arg0:cpp.Star<cpp.Void>, arg1:Int):Int;
+	@:native("flight_get_vertex_attribute_layout_stride")
+	public static function getVertexAttributeLayoutStride(arg0:cpp.Star<cpp.Void>):Int;
 	@:native("flight_get_vertex_color_material_kind")
 	public static function getVertexColorMaterialKind():cpp.RawPointer<cpp.Char>;
 	@:native("flight_get_vertex_displace_modifier_definition")

@@ -1624,8 +1624,6 @@ extern class RawF {
 	public static function freeSfntTableDirectory(arg0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_free_shaded_material_options")
 	public static function freeShadedMaterialOptions(arg0:hl.Bytes):Void;
-	@:hlNative("flight", "flight_free_shape_bounds_command")
-	public static function freeShapeBoundsCommand(arg0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_free_shape_bounds_state_ref")
 	public static function freeShapeBoundsStateRef(arg0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_free_shape_command_numbers")
@@ -2176,6 +2174,10 @@ extern class RawF {
 	public static function freeTreeViewControllerOptions(arg0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_free_tree_view_controller_signals_ref")
 	public static function freeTreeViewControllerSignalsRef(arg0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_free_triangle_batch_explanation")
+	public static function freeTriangleBatchExplanation(arg0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_free_triangle_batch_signals_ref")
+	public static function freeTriangleBatchSignalsRef(arg0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_free_tween_color")
 	public static function freeTweenColor(arg0:hl.Abstract<"FlightTweenColor">):Void;
 	@:hlNative("flight", "flight_free_tween_manager_options")
@@ -2184,6 +2186,8 @@ extern class RawF {
 	public static function freeTweenOptions(arg0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_free_tween_stagger_options")
 	public static function freeTweenStaggerOptions(arg0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_free_u32_signal")
+	public static function freeU32Signal(arg0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_free_udp_datagram_signal")
 	public static function freeUdpDatagramSignal(arg0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_free_uint8_array_ref")

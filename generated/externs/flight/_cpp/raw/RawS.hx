@@ -1032,6 +1032,32 @@ extern class RawS {
 	public static function setTreeViewControllerItemExpanded(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Bool):Void;
 	@:native("flight_set_tree_view_controller_selected_item")
 	public static function setTreeViewControllerSelectedItem(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Void;
+	@:native("flight_set_triangle_batch_color_range")
+	public static function setTriangleBatchColorRange(arg0:flight._cpp.FlightNode, arg1:Int, arg2:cpp.Star<cpp.Void>, arg3:Int):Void;
+	@:native("flight_set_triangle_batch_colors")
+	public static function setTriangleBatchColors(arg0:flight._cpp.FlightNode, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	@:native("flight_set_triangle_batch_culling")
+	public static function setTriangleBatchCulling(arg0:flight._cpp.FlightNode, arg1:Int):Bool;
+	@:native("flight_set_triangle_batch_index_count")
+	public static function setTriangleBatchIndexCount(arg0:flight._cpp.FlightNode, arg1:Int):Bool;
+	@:native("flight_set_triangle_batch_index_range")
+	public static function setTriangleBatchIndexRange(arg0:flight._cpp.FlightNode, arg1:Int, arg2:cpp.Star<cpp.Void>, arg3:Int):Void;
+	@:native("flight_set_triangle_batch_indices")
+	public static function setTriangleBatchIndices(arg0:flight._cpp.FlightNode, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	@:native("flight_set_triangle_batch_position_range")
+	public static function setTriangleBatchPositionRange(arg0:flight._cpp.FlightNode, arg1:Int, arg2:cpp.Star<cpp.Void>, arg3:Int):Void;
+	@:native("flight_set_triangle_batch_positions")
+	public static function setTriangleBatchPositions(arg0:flight._cpp.FlightNode, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	@:native("flight_set_triangle_batch_texture")
+	public static function setTriangleBatchTexture(arg0:flight._cpp.FlightNode, arg1:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_set_triangle_batch_uv_range")
+	public static function setTriangleBatchUvRange(arg0:flight._cpp.FlightNode, arg1:Int, arg2:cpp.Star<cpp.Void>, arg3:Int):Void;
+	@:native("flight_set_triangle_batch_uvs")
+	public static function setTriangleBatchUvs(arg0:flight._cpp.FlightNode, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	@:native("flight_set_triangle_batch_version")
+	public static function setTriangleBatchVersion(arg0:flight._cpp.FlightNode, arg1:Int):Bool;
+	@:native("flight_set_triangle_batch_vertex_count")
+	public static function setTriangleBatchVertexCount(arg0:flight._cpp.FlightNode, arg1:Int):Bool;
 	@:native("flight_set_tween_stagger_options_from")
 	public static function setTweenStaggerOptionsFrom(arg0:cpp.Star<cpp.Void>, arg1:haxe.Int64, arg2:Float):Bool;
 	@:native("flight_set_update_info_download_size_bytes")

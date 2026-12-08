@@ -59,6 +59,10 @@ extern class Shape {
 	public static function normalizeShapeStrokeMiterLimit(miterLimit:Float):Float;
 	@:native("flight_normalize_shape_stroke_width")
 	public static function normalizeShapeStrokeWidth(width:Float):Float;
+	@:native("flight_register_shape_draw_triangles")
+	public static function registerShapeDrawTriangles(state:cpp.Star<cpp.Void>):Void;
+	@:native("flight_shape_draw_triangles_bounds_command")
+	public static function shapeDrawTrianglesBoundsCommand():flight._cpp.ShapeBoundsCommand;
 	@:native("flight_free_morph_shape_gradient_endpoint_explanation")
 	public static function freeMorphShapeGradientEndpointExplanation(ptr:flight._cpp.MorphShapeGradientEndpointExplanation):Void;
 	@:native("flight_free_shape_tessellation_explanation")
@@ -73,4 +77,6 @@ extern class Shape {
 	public static function freeShapeData(ptr:flight._cpp.ShapeData):Void;
 	@:native("flight_free_shape_bounds_explanation")
 	public static function freeShapeBoundsExplanation(ptr:flight._cpp.ShapeBoundsExplanation):Void;
+	@:native("flight_free_shape_bounds_command")
+	public static function freeShapeBoundsCommand(ptr:flight._cpp.ShapeBoundsCommand):Void;
 }

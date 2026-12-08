@@ -7730,6 +7730,8 @@ void flight_register_default_hit_tests(void * arg0);
 /* The handle is claimed for the duration of the call: a call made with it from inside one of its own callbacks, or concurrently on another thread, is refused and returns the failure value without effect. NULL is refused the same way. A panic inside the call returns the failure value. */
 void flight_register_quad_batch_hit_test(void * arg0);
 /* The handle is claimed for the duration of the call: a call made with it from inside one of its own callbacks, or concurrently on another thread, is refused and returns the failure value without effect. NULL is refused the same way. A panic inside the call returns the failure value. */
+void flight_register_shape_draw_triangles_hit_test(void * arg0);
+/* The handle is claimed for the duration of the call: a call made with it from inside one of its own callbacks, or concurrently on another thread, is refused and returns the failure value without effect. NULL is refused the same way. A panic inside the call returns the failure value. */
 void flight_register_shape_hit_test(void * arg0);
 /* The handle is claimed for the duration of the call: a call made with it from inside one of its own callbacks, or concurrently on another thread, is refused and returns the failure value without effect. NULL is refused the same way. A panic inside the call returns the failure value. */
 void flight_register_sprite_hit_test(void * arg0, void * arg1 /* cloned; caller retains its handle */, void * arg2);
@@ -20181,6 +20183,12 @@ uint32_t flight_get_shape_bounds_command_registry_revision(void * arg0);
 void flight_register_shape_bounds_command(void * arg0, void * arg1 /* ownership transferred; do not use or free after call */);
 void flight_unregister_shape_bounds_command(void * arg0, const char * arg1);
 bool flight_write_shape_geometry_command_end(void * arg0, double arg1, double arg2, const char * arg3, void * arg4, size_t arg5);
+void flight_expand_shape_draw_triangles(void * arg0, void * arg1, size_t arg2);
+void flight_expand_shape_draw_triangles_commands(void * arg0, void * arg1);
+void flight_map_scale9_shape_draw_triangles(void * arg0, size_t arg1, void * arg2);
+void flight_register_shape_draw_triangles(void * arg0);
+/* Caller owns the return value; call flight_free_shape_bounds_command when done. */
+void * flight_shape_draw_triangles_bounds_command(void);
 void flight_append_shape_geometry_command(void * arg0, const char * arg1, void * arg2, size_t arg3);
 size_t flight_get_path_command_operand_count(uint8_t arg0);
 /* Caller owns the return value; call flight_get_shape_fill_regions_result_free when done. */
@@ -24722,6 +24730,80 @@ bool flight_set_tray_menu_selection_event_id(void * arg0, const char * arg1);
 uint32_t flight_get_tray_balloon_event_type_(void * arg0);
 /* Stores a valid type_ discriminant and returns true; a NULL handle or a value that names no variant returns false and changes nothing. */
 bool flight_set_tray_balloon_event_type_(void * arg0, uint32_t arg1);
+bool flight_are_triangle_batch_guards_enabled(void);
+void flight_disable_triangle_batch_guards(void);
+void flight_enable_triangle_batch_guards(void * arg0, double arg1);
+/* Caller owns the return value; call flight_free_node when done. */
+FlightNode * flight_create_triangle_batch(void);
+void flight_clear_triangle_batch(FlightNode * arg0);
+void flight_clear_triangle_batch_colors(FlightNode * arg0);
+/* Caller owns the return value; call flight_free_node when done. */
+FlightNode * flight_clone_triangle_batch(const FlightNode * arg0);
+void flight_compute_triangle_batch_local_bounds_rectangle(void * arg0, const FlightNode * arg1);
+/* Caller owns the return value; call flight_free_triangle_batch_signals_ref when done. */
+void * flight_enable_triangle_batch_signals(FlightNode * arg0);
+/* Caller owns the return value; call flight_free_triangle_batch_explanation when done. */
+void * flight_explain_triangle_batch(const FlightNode * arg0);
+size_t flight_get_triangle_batch_index_capacity(const FlightNode * arg0);
+/* Caller owns the return value; call flight_free_triangle_batch_signals_ref when done. */
+void * flight_get_triangle_batch_signals(const FlightNode * arg0);
+size_t flight_get_triangle_batch_vertex_capacity(const FlightNode * arg0);
+int32_t flight_hit_test_triangle_batch_point(const FlightNode * arg0, void * arg1);
+int32_t flight_hit_test_triangle_batch_point_xy(const FlightNode * arg0, double arg1, double arg2);
+void flight_invalidate_triangle_batch(FlightNode * arg0);
+void flight_reserve_triangle_batch(FlightNode * arg0, size_t arg1, size_t arg2);
+void flight_resize_triangle_batch(FlightNode * arg0, size_t arg1, size_t arg2);
+void flight_set_triangle_batch_color_range(FlightNode * arg0, size_t arg1, void * arg2, size_t arg3);
+void flight_set_triangle_batch_index_range(FlightNode * arg0, size_t arg1, void * arg2, size_t arg3);
+void flight_set_triangle_batch_position_range(FlightNode * arg0, size_t arg1, void * arg2, size_t arg3);
+void flight_set_triangle_batch_uv_range(FlightNode * arg0, size_t arg1, void * arg2, size_t arg3);
+/* Reports the TriangleBatch.data.colors length through len (0 when the batch has no per-vertex colors) and copies at most capacity packed 0xRRGGBBAA colors into out; either may be NULL. Returns false for a NULL or wrong-kind node handle. */
+bool flight_get_triangle_batch_colors(const FlightNode * arg0, void * arg1, size_t arg2, void * arg3);
+/* Clears TriangleBatch.data.colors when values is NULL and len is 0, or replaces them with exactly one packed 0xRRGGBBAA color per reserved vertex, then invalidates the batch. Any other length, or a NULL or wrong-kind node handle, returns false and changes nothing. */
+bool flight_set_triangle_batch_colors(FlightNode * arg0, void * arg1, size_t arg2);
+/* Returns the TriangleBatch.data.culling discriminant, or 0 for a NULL or wrong-kind node handle. */
+uint32_t flight_get_triangle_batch_culling(const FlightNode * arg0);
+/* Assigns a valid TriangleBatch.data.culling discriminant and returns true; an unknown discriminant or NULL or wrong-kind node handle returns false and changes nothing. */
+bool flight_set_triangle_batch_culling(FlightNode * arg0, uint32_t arg1);
+/* Returns TriangleBatch.data.index_count, or its zero value for a NULL or wrong-kind node handle. */
+size_t flight_get_triangle_batch_index_count(const FlightNode * arg0);
+/* Resizes TriangleBatch.data.index_count through the SDK resize verb, keeping vertex_count, so the arrays retain sufficient capacity. A NULL or wrong-kind node handle returns false and changes nothing. */
+bool flight_set_triangle_batch_index_count(FlightNode * arg0, size_t arg1);
+/* Reports the TriangleBatch.data.indices length through len and copies at most capacity elements into out; either may be NULL. Returns false for a NULL or wrong-kind node handle. */
+bool flight_get_triangle_batch_indices(const FlightNode * arg0, void * arg1, size_t arg2, void * arg3);
+/* Copies exactly the existing length of TriangleBatch.data.indices and invalidates the batch (version and bounds). Invalid inputs return false without changing counts or capacity. */
+bool flight_set_triangle_batch_indices(FlightNode * arg0, void * arg1, size_t arg2);
+/* Reports the TriangleBatch.data.positions length through len and copies at most capacity elements into out; either may be NULL. Returns false for a NULL or wrong-kind node handle. */
+bool flight_get_triangle_batch_positions(const FlightNode * arg0, void * arg1, size_t arg2, void * arg3);
+/* Copies exactly the existing length of TriangleBatch.data.positions and invalidates the batch (version and bounds). Invalid inputs return false without changing counts or capacity. */
+bool flight_set_triangle_batch_positions(FlightNode * arg0, void * arg1, size_t arg2);
+/* Returns an owned clone of TriangleBatch.data.texture, or NULL when absent, the node handle is NULL, or the node has another kind. Release a non-NULL result with flight_free_texture_ref. */
+/* Caller owns the return value; call flight_free_texture_ref when done. */
+void * flight_get_triangle_batch_texture(const FlightNode * arg0);
+/* Assigns TriangleBatch.data.texture without implicit invalidation. NULL clears it; a non-NULL Texture handle remains caller-owned and is cloned. A NULL or wrong-kind node handle returns false and changes nothing; true means assigned or cleared. */
+bool flight_set_triangle_batch_texture(FlightNode * arg0, void * arg1);
+/* Reports the TriangleBatch.data.uvs length through len and copies at most capacity elements into out; either may be NULL. Returns false for a NULL or wrong-kind node handle. */
+bool flight_get_triangle_batch_uvs(const FlightNode * arg0, void * arg1, size_t arg2, void * arg3);
+/* Copies exactly the existing length of TriangleBatch.data.uvs and invalidates the batch (version and bounds). Invalid inputs return false without changing counts or capacity. */
+bool flight_set_triangle_batch_uvs(FlightNode * arg0, void * arg1, size_t arg2);
+/* Returns TriangleBatch.data.version, or its zero value for a NULL or wrong-kind node handle. */
+uint32_t flight_get_triangle_batch_version(const FlightNode * arg0);
+/* Assigns TriangleBatch.data.version and returns true; a NULL or wrong-kind node handle returns false and changes nothing. */
+bool flight_set_triangle_batch_version(FlightNode * arg0, uint32_t arg1);
+/* Returns TriangleBatch.data.vertex_count, or its zero value for a NULL or wrong-kind node handle. */
+size_t flight_get_triangle_batch_vertex_count(const FlightNode * arg0);
+/* Resizes TriangleBatch.data.vertex_count through the SDK resize verb, keeping index_count, so the arrays retain sufficient capacity. A NULL or wrong-kind node handle returns false and changes nothing. */
+bool flight_set_triangle_batch_vertex_count(FlightNode * arg0, size_t arg1);
+size_t flight_get_triangle_batch_explanation_out_of_range_index_count(void * arg0);
+size_t flight_set_triangle_batch_explanation_out_of_range_index_count(void * arg0, size_t arg1);
+size_t flight_get_triangle_batch_explanation_partial_triangle_index_count(void * arg0);
+size_t flight_set_triangle_batch_explanation_partial_triangle_index_count(void * arg0, size_t arg1);
+/* Returns the status discriminant; 0 for a NULL handle. */
+uint32_t flight_get_triangle_batch_explanation_status(void * arg0);
+/* Stores a valid status discriminant and returns true; a NULL handle or a value that names no variant returns false and changes nothing. */
+bool flight_set_triangle_batch_explanation_status(void * arg0, uint32_t arg1);
+size_t flight_get_triangle_batch_explanation_triangle_count(void * arg0);
+size_t flight_set_triangle_batch_explanation_triangle_count(void * arg0, size_t arg1);
 /* Caller owns the return value; call flight_free_timer_target_tween when done. */
 void * flight_create_tween_timer(void * arg0, double arg1, void * arg2);
 size_t flight_get_active_tween_count(void * arg0);
@@ -25231,6 +25313,14 @@ bool flight_set_entity_uid(const FlightNode * arg0, const char * arg1);
 /* Returns the node's base entity value without its runtime slot, which the base Entity type leaves with no fields; the node and its runtime are unchanged. A NULL node returns NULL. */
 /* Caller owns the return value; call flight_free_entity_without_runtime when done. */
 void * flight_strip_entity_runtime(const FlightNode * arg0);
+/* Resets the resolved appearance cache inside a 2D or 3D node. Returns false for NULL or a node without an appearance runtime. */
+bool flight_init_node_appearance_runtime_trait(const FlightNode * arg0);
+/* Resets the bounds caches inside a 2D node while preserving its configured local-bounds behavior. Returns false for NULL or a non-2D node. */
+bool flight_init_node_bounds_rectangle_runtime_trait(const FlightNode * arg0);
+/* Resets the transform caches inside a 2D node. Returns false for NULL or a non-2D node. */
+bool flight_init_node_transform2_d_runtime_trait(const FlightNode * arg0);
+/* Resets the transform caches inside a 3D node. Returns false for NULL or a non-3D node. */
+bool flight_init_node_transform3_d_runtime_trait(const FlightNode * arg0);
 /* Creates an owned generic node for the supplied custom kind. NULL selects the built-in Node kind; invalid UTF-8 returns NULL. */
 /* Caller owns the return value; call flight_free_node when done. */
 FlightNode * flight_create_node(const char * arg0);
@@ -32208,6 +32298,27 @@ size_t flight_get_tray_menu_selection_event_signal_slot_count(void * arg0);
 void flight_free_tray_menu_selection_event_signal(void * arg0);
 void flight_emit_tray_menu_selection_event_signal(void * arg0, void * arg1);
 void flight_emit_tray_menu_selection_event_signal_safe(void * arg0, void * arg1);
+/* Connects a callback to Signal<u32>. The returned connection retains callback_ctx until synchronous teardown. Borrowed and erased payload pointers are valid only during the callback. */
+/* Caller owns the return value; call flight_free_signal_connection when done. */
+void * flight_connect_u32_signal(void * arg0, void (*arg1)(void *, uint32_t), void * arg2, void (*arg3)(void *), int32_t arg4, bool arg5, void * arg6);
+/* Connects a callback to Signal<u32> with debounced delivery using explicit timer state. NULL signal, callback or state returns NULL without taking callback_ctx. The callback runs on whichever thread calls flight_advance_signal_timers, so callback_ctx must be valid and thread-safe until release_fn runs. Clearing the signal, dropping its last handle or calling the returned disposer disconnects and cancels delivery that is still pending; a callback already taken by flight_advance_signal_timers may finish after teardown returns, and release_fn runs after that invocation completes. Free the disposer after calling it. Borrowed and erased payload pointers are valid only during the callback. */
+/* Caller owns the return value; call flight_free_disposer when done. */
+void * flight_connect_u32_signal_debounced(void * arg0, double arg1, void (*arg2)(void *, uint32_t), void * arg3, void (*arg4)(void *), void * arg5, void * arg6);
+/* Connects a callback to Signal<u32> with throttled delivery using explicit timer state. NULL signal, callback or state returns NULL without taking callback_ctx. The callback runs on whichever thread calls flight_advance_signal_timers, so callback_ctx must be valid and thread-safe until release_fn runs. Clearing the signal, dropping its last handle or calling the returned disposer disconnects and cancels delivery that is still pending; a callback already taken by flight_advance_signal_timers may finish after teardown returns, and release_fn runs after that invocation completes. Free the disposer after calling it. Borrowed and erased payload pointers are valid only during the callback. */
+/* Caller owns the return value; call flight_free_disposer when done. */
+void * flight_connect_u32_signal_throttled(void * arg0, double arg1, void (*arg2)(void *, uint32_t), void * arg3, void (*arg4)(void *), void * arg5, void * arg6);
+/* Creates a standalone Signal<u32> with no slots. */
+/* Caller owns the return value; call flight_free_u32_signal when done. */
+void * flight_create_u32_signal(void);
+void flight_cancel_u32_signal(void * arg0);
+void flight_clear_u32_signal(void * arg0);
+/* Caller owns the return value; call flight_free_u32_signal when done. */
+void * flight_retain_u32_signal(void * arg0);
+bool flight_has_u32_signal_slots(void * arg0);
+size_t flight_get_u32_signal_slot_count(void * arg0);
+void flight_free_u32_signal(void * arg0);
+void flight_emit_u32_signal(void * arg0, uint32_t arg1);
+void flight_emit_u32_signal_safe(void * arg0, uint32_t arg1);
 /* Creates empty KeyboardEventData for a C caller to fill with the generated field setters and pass to flight_emit_keyboard_event_data_signal. */
 /* Caller owns the return value; call flight_free_keyboard_event_data when done. */
 void * flight_create_keyboard_event_data(void);
@@ -32997,6 +33108,12 @@ void * flight_retain_timeline_signals_on_frame_constructed(void * arg0);
 /* Retains the TimelineSignals.on_loop signal with the owner's exact emit and slot cells. NULL owner returns NULL. The returned handle is independent of the owner and must be released with flight_free_unit_signal. */
 /* Caller owns the return value; call flight_free_unit_signal when done. */
 void * flight_retain_timeline_signals_on_loop(void * arg0);
+/* Retains the TriangleBatchSignals.on_cleared signal with the owner's exact emit and slot cells. NULL owner returns NULL. The returned handle is independent of the owner and must be released with flight_free_unit_signal. */
+/* Caller owns the return value; call flight_free_unit_signal when done. */
+void * flight_retain_triangle_batch_signals_on_cleared(void * arg0);
+/* Retains the TriangleBatchSignals.on_invalidated signal with the owner's exact emit and slot cells. NULL owner returns NULL. The returned handle is independent of the owner and must be released with flight_free_u32_signal. */
+/* Caller owns the return value; call flight_free_u32_signal when done. */
+void * flight_retain_triangle_batch_signals_on_invalidated(void * arg0);
 /* Returns a borrowed pointer to the AnimationPlayer.on_event signal for the flight_connect_*_signal wrappers; it is valid while the owner is alive and the field is not reassigned, and the caller never frees it. NULL owner, or an absent signal, returns NULL. */
 /* Borrowed return; do not free; valid while the AnimationPlayer owner remains alive and its on_event field is not reassigned. */
 void * flight_get_animation_player_on_event(void * arg0);
@@ -33666,6 +33783,12 @@ void * flight_connect_timeline_signals_on_frame_constructed(void * arg0, void (*
 /* Connects callback_fn to the TimelineSignals.on_loop signal of a shared TimelineSignals handle, which is read-locked only while the connection is made. NULL owner returns NULL without calling release_fn. Callback, release and teardown follow flight_connect_unit_signal; dropping the last TimelineSignals handle drops the signal and releases the context once. */
 /* Caller owns the return value; call flight_free_signal_connection when done. */
 void * flight_connect_timeline_signals_on_loop(void * arg0, void (*arg1)(void *), void * arg2, void (*arg3)(void *), int32_t arg4, bool arg5, void * arg6);
+/* Connects callback_fn to the TriangleBatchSignals.on_cleared signal of a shared TriangleBatchSignals handle, which is read-locked only while the connection is made. NULL owner returns NULL without calling release_fn. Callback, release and teardown follow flight_connect_unit_signal; dropping the last TriangleBatchSignals handle drops the signal and releases the context once. */
+/* Caller owns the return value; call flight_free_signal_connection when done. */
+void * flight_connect_triangle_batch_signals_on_cleared(void * arg0, void (*arg1)(void *), void * arg2, void (*arg3)(void *), int32_t arg4, bool arg5, void * arg6);
+/* Connects callback_fn to the TriangleBatchSignals.on_invalidated signal of a shared TriangleBatchSignals handle, which is read-locked only while the connection is made. NULL owner returns NULL without calling release_fn. Callback, release and teardown follow flight_connect_u32_signal; dropping the last TriangleBatchSignals handle drops the signal and releases the context once. */
+/* Caller owns the return value; call flight_free_signal_connection when done. */
+void * flight_connect_triangle_batch_signals_on_invalidated(void * arg0, void (*arg1)(void *, uint32_t), void * arg2, void (*arg3)(void *), int32_t arg4, bool arg5, void * arg6);
 size_t flight_get_storage_set_items_result_completed(void * arg0);
 /* Caller owns the return value; call flight_free_string when done. */
 char * flight_get_storage_set_items_result_failed_key(void * arg0);
@@ -38047,6 +38170,9 @@ char * flight_get_timeline_stop_cue_kind(void);
 /* Returns an owned copy of the TIMELINE_STREAM_AUDIO_CUE_KIND constant text; call flight_free_string when done. */
 /* Caller owns the return value; call flight_free_string when done. */
 char * flight_get_timeline_stream_audio_cue_kind(void);
+/* Returns an owned copy of the TRIANGLE_BATCH_KIND constant text; call flight_free_string when done. */
+/* Caller owns the return value; call flight_free_string when done. */
+char * flight_get_triangle_batch_kind(void);
 /* Returns an owned copy of the DEVICE_FORM_FACTOR_CAR constant text; call flight_free_string when done. */
 /* Caller owns the return value; call flight_free_string when done. */
 char * flight_get_device_form_factor_car(void);
@@ -38991,6 +39117,7 @@ void flight_free_tone_map_effect_ref(void * arg0);
 void flight_free_toon_modifier_ref(void * arg0);
 void flight_free_tree_view_controller_item_ref(void * arg0);
 void flight_free_tree_view_controller_signals_ref(void * arg0);
+void flight_free_triangle_batch_signals_ref(void * arg0);
 void flight_free_vertex_attribute_layout_ref(void * arg0);
 void flight_free_vertex_displace_modifier_ref(void * arg0);
 void flight_free_video_channel_ref(void * arg0);
@@ -39384,6 +39511,7 @@ void flight_free_tray_tooltip_reading(void * arg0);
 void flight_free_tray_tooltip_update_result(void * arg0);
 void flight_free_tree_view_controller(void * arg0);
 void flight_free_tree_view_controller_options(void * arg0);
+void flight_free_triangle_batch_explanation(void * arg0);
 void flight_free_timer_target_tween(void * arg0);
 void flight_free_tween_manager(void * arg0);
 void flight_free_tween_manager_options(void * arg0);

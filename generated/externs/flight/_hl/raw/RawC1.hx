@@ -2,6 +2,28 @@ package flight._hl.raw;
 
 // Raw externs generated from the native surface for C functions no typed extern binds.
 extern class RawC1 {
+	@:hlNative("flight", "flight_create_scene3d_from_awd2")
+	public static function createScene3dFromAwd2(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_create_scene3d_from_document")
+	public static function createScene3dFromDocument(arg0:hl.Bytes, arg1:Int):hl.Bytes;
+	@:hlNative("flight", "flight_create_scene3d_from_glb")
+	public static function createScene3dFromGlb(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_create_scene3d_from_glb_with_core_feature_handlers")
+	public static function createScene3dFromGlbWithCoreFeatureHandlers(arg0:hl.Bytes, arg1:hl.Bytes, arg2:Int, arg3:hl.Bytes, arg4:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_create_scene3d_from_gltf")
+	public static function createScene3dFromGltf(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_create_scene3d_from_gltf_with_core_feature_handlers")
+	public static function createScene3dFromGltfWithCoreFeatureHandlers(arg0:hl.Bytes, arg1:hl.Bytes, arg2:Int, arg3:hl.Bytes, arg4:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_create_scene3d_from_md2")
+	public static function createScene3dFromMd2(arg0:hl.Bytes, arg1:Int, arg2:hl.Bytes, arg3:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_create_scene3d_from_md5_mesh")
+	public static function createScene3dFromMd5Mesh(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_create_scene3d_from_obj")
+	public static function createScene3dFromObj(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes, arg3:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_create_scene3d_kind_usage")
+	public static function createScene3dKindUsage():hl.Bytes;
+	@:hlNative("flight", "flight_create_scene_3d_light_block")
+	public static function createScene3dLightBlock():hl.Bytes;
 	@:hlNative("flight", "flight_create_scene3d_lights_from_document")
 	public static function createScene3dLightsFromDocument(arg0:hl.Bytes):hl.Bytes;
 	@:hlNative("flight", "flight_create_scene_3d_pick_options")
@@ -692,6 +714,8 @@ extern class RawC1 {
 	public static function createTreeViewControllerItemSignal():hl.Bytes;
 	@:hlNative("flight", "flight_create_tree_view_controller_options")
 	public static function createTreeViewControllerOptions():hl.Bytes;
+	@:hlNative("flight", "flight_create_triangle_batch")
+	public static function createTriangleBatch():flight._hl.FlightNode;
 	@:hlNative("flight", "flight_create_tween_color")
 	public static function createTweenColor(arg0:Int):hl.Abstract<"FlightTweenColor">;
 	@:hlNative("flight", "flight_create_tween_manager_options")
@@ -702,6 +726,8 @@ extern class RawC1 {
 	public static function createTweenStaggerOptions():hl.Bytes;
 	@:hlNative("flight", "flight_create_tween_timer")
 	public static function createTweenTimer(arg0:hl.Bytes, arg1:Float, arg2:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_create_u32_signal")
+	public static function createU32Signal():hl.Bytes;
 	@:hlNative("flight", "flight_create_u64_count_map")
 	public static function createU64CountMap():hl.Bytes;
 	@:hlNative("flight", "flight_create_udp_datagram_signal")

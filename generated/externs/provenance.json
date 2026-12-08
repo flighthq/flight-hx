@@ -2,7 +2,7 @@
   "schema": "flight-hx-rust-externs/1",
   "source": {
     "repository": "https://github.com/flighthq/flight",
-    "commit": "db412ead93855ca480d4a5ee507643d300872d75",
+    "commit": "221f54cc877c6407cbef63c939305165f151a7e1",
     "patches": [
       {
         "path": "patches/flight/0016-esm-host-seams.patch",
@@ -47,6 +47,14 @@
       {
         "path": "patches/flight/0027-retain-js-string-properties.patch",
         "sha256": "c6f8d77fba20b8180260ff4193bb6fe402c3899f0944837a68702beb4aba2653"
+      },
+      {
+        "path": "patches/flight/0028-preserve-shape-triangle-abi.patch",
+        "sha256": "4b2327cdd99b3a608f994a0f1777136fe91f7b051b124aee8cc20b1537cb34ea"
+      },
+      {
+        "path": "patches/flight/0029-account-for-winit-key-filter.patch",
+        "sha256": "1ab2cd6895be98fa35253cd55b01e53c35035d48273f3db01910de3abc0c5353"
       }
     ]
   },
@@ -57,10 +65,10 @@
     "platform": "linux",
     "architecture": "x64"
   },
-  "nativeHeaderSha256": "45fcd784040c53587d91b95b821a00faf9e5edf2132c91391096733c15f742d3",
-  "offsetsSha256": "fb1786755c6ee8f6c272593bcbf87857f4a513dac84fdea55f2640a42195e1f8",
-  "ffiNamesSha256": "fdec89106efb7cf3b9c8abf7229a796f1be9815d14d46ba80934282f9d3ec553",
-  "ffiFunctionCount": 26661,
+  "nativeHeaderSha256": "f529d07a53ead7cb7732c292f08e8b3fb63391a410f3f53364d14b911765d300",
+  "offsetsSha256": "6bdf2d6d3456fed15880ae51513164848fe332e52d1b64f856c0dcbe0408e9ad",
+  "ffiNamesSha256": "2ba69a64d1b44ddbeb8cb9aa4643d1ffedb8c187ea72509a6f6e9823ba5d40a2",
+  "ffiFunctionCount": 26738,
   "files": [
     {
       "path": "flight/Aabb.hx",
@@ -7859,6 +7867,10 @@
       "sha256": "deaad11c916c4478097bffe0cb0561b053948fbda3d7a0d5294c5f24313dff10"
     },
     {
+      "path": "flight/Scale9ShapeCommandRemap.hx",
+      "sha256": "835ee95ed8161c8654458bfeb350e0ada1188debcea4d004eba592f60b148d63"
+    },
+    {
       "path": "flight/Scale9ShapeData.hx",
       "sha256": "5e1574a7432a221a34499ae4f245fed936289931d0331fc77cd1df3cf0dc78b6"
     },
@@ -8344,7 +8356,7 @@
     },
     {
       "path": "flight/Shape.hx",
-      "sha256": "477e68ecfdc4335a6f6a41bc1471b1b47e1f6ea43fe326f0fb326337edd30057"
+      "sha256": "43322132ab7f26b822a351e31e64abe70897764aa98bcc6f45c12d3afff74abf"
     },
     {
       "path": "flight/ShapeBoundsCommand.hx",
@@ -10601,6 +10613,22 @@
     {
       "path": "flight/TrayTooltipUpdateResult.hx",
       "sha256": "09784c32fac93cc31b36d401c2b5f9ca04e3fdf5f2735bda0bdc594f39c4035c"
+    },
+    {
+      "path": "flight/TriangleBatchCulling.hx",
+      "sha256": "5482b070a7ea909de04702eed2eaa7167a2b8d7b9bd2174457c364ce9481e35f"
+    },
+    {
+      "path": "flight/TriangleBatchData.hx",
+      "sha256": "589f5132cead202e72da96cd6769699b9739cda0e8206c245ca77ddd84c5244d"
+    },
+    {
+      "path": "flight/TriangleBatchExplanation.hx",
+      "sha256": "f4a13a3658609adabc012faeb1a1680c5772991de077ad3cccc4c7b2423db8ba"
+    },
+    {
+      "path": "flight/TriangleBatchStatus.hx",
+      "sha256": "41fc3855da48a7b98d0b785a22311e3fe6102ca8ca20808cb236abc15656ec89"
     },
     {
       "path": "flight/TriangleCulling.hx",
@@ -16531,6 +16559,10 @@
       "sha256": "dde762bb694e8f1033b4bc244a8f9fa5e27c68b1b0209eab29fefc5cfb2ef59e"
     },
     {
+      "path": "flight/_cpp/Scale9ShapeCommandRemap.hx",
+      "sha256": "3bb94bb06973523d177fb5bf015faab1f9d17c798b8b423deb06677a02b624b8"
+    },
+    {
       "path": "flight/_cpp/Scale9ShapeData.hx",
       "sha256": "9de2b079594b5f86be3c04f4797793be69e70335493d62033e736d7bf1082591"
     },
@@ -18331,6 +18363,14 @@
       "sha256": "b35aee85e65820701c71590504338511e1264073a5d5492daf5f8ae286c22f13"
     },
     {
+      "path": "flight/_cpp/TriangleBatchData.hx",
+      "sha256": "2842f22d149d990fde9fe0d5da4dd9eaded435f94061cff2e0592805b3fd7d92"
+    },
+    {
+      "path": "flight/_cpp/TriangleBatchExplanation.hx",
+      "sha256": "52a8e3613d3540e7e907a8ec11d95c34f999e92587b495c1c10e97842bb6d8c3"
+    },
+    {
       "path": "flight/_cpp/TweenContext.hx",
       "sha256": "6cbc3575178e09075071d23012cfcc06d7c892260a6d24fd49ac2a6d1d0600f5"
     },
@@ -19240,7 +19280,7 @@
     },
     {
       "path": "flight/_cpp/_fn/Shape.hx",
-      "sha256": "d67914b3b063854d4f3716b8082338fee3738749c16bb6ac418c82682833813f"
+      "sha256": "3f26a221d8db43c94adaa7819eab38b8376bd52b525d0ee2cc338340a1096769"
     },
     {
       "path": "flight/_cpp/_fn/ShapeFormats.hx",
@@ -19384,7 +19424,7 @@
     },
     {
       "path": "flight/_cpp/raw/RawA.hx",
-      "sha256": "879fcabfd100fa3c01937ed5578f88b1828eedf3b16e86797d1b64f3c1a55bcd"
+      "sha256": "1ffef8129345aeece696ce2e76f471e364c239ce3cd945448a74781799836a8a"
     },
     {
       "path": "flight/_cpp/raw/RawB.hx",
@@ -19392,23 +19432,23 @@
     },
     {
       "path": "flight/_cpp/raw/RawC0.hx",
-      "sha256": "3f016193e260e6884c60742a8b8c7ca7bc8e32e1eeff86916508b91e956d8a16"
+      "sha256": "87be8c2a6922b48a8fb605137f88f2f7873966d107ba8c9afa359604a3ffbe3a"
     },
     {
       "path": "flight/_cpp/raw/RawC1.hx",
-      "sha256": "31f977cad494ee5b5679fc1fb864dbc07f704cf1f185a8ee9559bd9a845ac79d"
+      "sha256": "2489c2f538e272e16654707ff85ee325ae57b039e670500a5e5bb15aa5e4a729"
     },
     {
       "path": "flight/_cpp/raw/RawD.hx",
-      "sha256": "fedb7d4f0f97bf48f830c14f8dc1fcc9e17f2b29484c6619f18b4370b0ec9750"
+      "sha256": "93e3f96f5f921a84afa6fd24cc99cbc54985d9028370b50260efa82f79f5f642"
     },
     {
       "path": "flight/_cpp/raw/RawE.hx",
-      "sha256": "5f5691b425121ce4654105956d6851a1e10fa3452d56f8c50069a62809025b99"
+      "sha256": "72a8d2fff659b38bce21059874bfa4d2db72fdbdc05abf2f59dca5e08d0207f9"
     },
     {
       "path": "flight/_cpp/raw/RawF.hx",
-      "sha256": "ace580cd00183a10a995ed3d0c0e410b213d9ea7956ab5f7a51fbdfad2362a33"
+      "sha256": "c12fc99b231f0564026718f375083cfd182983e20eab20e709accf89f3dd5d37"
     },
     {
       "path": "flight/_cpp/raw/RawG0.hx",
@@ -19416,19 +19456,19 @@
     },
     {
       "path": "flight/_cpp/raw/RawG1.hx",
-      "sha256": "f7ea29e5aa90b7efb4b3446296ff5db658a7d5adb3ddd3a24a820f9c0c79d24b"
+      "sha256": "58e610389ba2fd99f0d11157b5b83ab5ccaecb19622d9df5b6091e7b08c04650"
     },
     {
       "path": "flight/_cpp/raw/RawG2.hx",
-      "sha256": "032402d9e78b8756b39b9045cee59fdce2af27c198ee5222f81301b6163e9c41"
+      "sha256": "4b9fced15c8d1630611953be2deb8875ee5d66ad9ed0654069fd8a1ed31ab55e"
     },
     {
       "path": "flight/_cpp/raw/RawH.hx",
-      "sha256": "beca058b5e18e7e8dfa028e097f6e7568e0287881f84ef7ec0ee5be7226ac35c"
+      "sha256": "6dcae5929c428d2662b428a1817ec334e15fc6c7de3cfc148fde8f0436fed265"
     },
     {
       "path": "flight/_cpp/raw/RawI.hx",
-      "sha256": "fc682cc77b1c3a974eaf85d5456e92cd3a0563a7fc7215824400d0ad7546243f"
+      "sha256": "8326a9f95954d7ae55b9386ea84e789eb31e4f8643cfded644d0a88fabc9bce5"
     },
     {
       "path": "flight/_cpp/raw/RawL.hx",
@@ -19436,7 +19476,7 @@
     },
     {
       "path": "flight/_cpp/raw/RawM.hx",
-      "sha256": "64609627f291186ed62e05e48da7732fa305b5ba1c11953200c352fbd2e5d953"
+      "sha256": "f6558b8e46f24b68a23abce15884c04d277d77dabaae561820fd96910f957f32"
     },
     {
       "path": "flight/_cpp/raw/RawN.hx",
@@ -19456,11 +19496,11 @@
     },
     {
       "path": "flight/_cpp/raw/RawR.hx",
-      "sha256": "ce481a820420ec66df7b01ac49ee62335d8ed1493c70163f2d3612566a0f4757"
+      "sha256": "3aa5b1b8b303285c02ef7d16b25257b3e7db83f109d4da4da56c7021e9d7f779"
     },
     {
       "path": "flight/_cpp/raw/RawS.hx",
-      "sha256": "8ee037dd669d4e7d1a369e82c651d1896e34e6fa002864ff9e895ddaf5f47c43"
+      "sha256": "56484eba86649f3392317619c904d8e5c2b1ff8544e89fa81b82ccabef33f7e6"
     },
     {
       "path": "flight/_cpp/raw/RawT.hx",
@@ -24411,6 +24451,10 @@
       "sha256": "85f3add3965ae5b62ed6a70cb6d1f7d9f2c384fc4e4fd8c6be2c4a43d4fc8293"
     },
     {
+      "path": "flight/_hl/Scale9ShapeCommandRemap.hx",
+      "sha256": "902bc2ad5ded3033020848272c9920e515433133096fd81fcf6c543ce64e1c31"
+    },
+    {
       "path": "flight/_hl/Scale9ShapeData.hx",
       "sha256": "c7874f09f21e4008d5e27b9d60f43151e1ddebf17d5e48e7380a646f390f22af"
     },
@@ -26211,6 +26255,14 @@
       "sha256": "db67741ebe2e9bb13d56bd3e2344e09142c0aa4545b31615efb8b31a1e00bf9b"
     },
     {
+      "path": "flight/_hl/TriangleBatchData.hx",
+      "sha256": "3c41893295dccdd1b3cbb91379cef2b485c710938347a6c2804e3c3081bf1a47"
+    },
+    {
+      "path": "flight/_hl/TriangleBatchExplanation.hx",
+      "sha256": "72e0333b3253f77f367c93679123429799507d76e2cf5295f5c9e6e0a293d190"
+    },
+    {
       "path": "flight/_hl/TweenContext.hx",
       "sha256": "3ef37fbd86bde6101f29c811b6d4f116c083306f9441c6ace3332f7d9541d4e4"
     },
@@ -27120,7 +27172,7 @@
     },
     {
       "path": "flight/_hl/_fn/Shape.hx",
-      "sha256": "4cee6eba57d019b6283ea557d057f0270355e3e8499fb23316b39ac839e9ce2c"
+      "sha256": "c45b5022e8ea95ac36a1b7008fe8e0cf20d11ff1d870d943cbf23cd1448609f8"
     },
     {
       "path": "flight/_hl/_fn/ShapeFormats.hx",
@@ -27264,7 +27316,7 @@
     },
     {
       "path": "flight/_hl/raw/RawA.hx",
-      "sha256": "3aa0404db0afd1d57c14fef7187ba9f7c8731db1fcce89e08876ddf2fc4e047e"
+      "sha256": "ecda69a3be08fea8d526ea2ce435696220e4c97378e9fed084cef8728ed653aa"
     },
     {
       "path": "flight/_hl/raw/RawB.hx",
@@ -27272,23 +27324,23 @@
     },
     {
       "path": "flight/_hl/raw/RawC0.hx",
-      "sha256": "9c11afe209082791320a6135eb7c54e26a4436aa48f42fd608cd0b7c766a3310"
+      "sha256": "15307836aa71e0060f6ee01ea25d6d289463d1720b05f78c9c660343933b8379"
     },
     {
       "path": "flight/_hl/raw/RawC1.hx",
-      "sha256": "68c17bc11c0897ae616e176fc548b37bd62db413ff30eb105def1a6f0061c66e"
+      "sha256": "9285a512a7569a095380312f9378efda13e590ab7011d9f309e3fc0d89f113a4"
     },
     {
       "path": "flight/_hl/raw/RawD.hx",
-      "sha256": "14d84f2bc2a2c142b16618fe84f0b2f3b24262fbe0c7e192a4ea5fb885157f57"
+      "sha256": "0d1551b3b99b5c479285e46aaed47b990e6d40ea572467956ed510cb9a27d6f1"
     },
     {
       "path": "flight/_hl/raw/RawE.hx",
-      "sha256": "ad2cea449f7dd908516aba73777bc606986f56e051cda698cabdb98baef0a290"
+      "sha256": "135e837ab21675cdf698b4ec9fd606fc89a47cd254011314623aafbb98350825"
     },
     {
       "path": "flight/_hl/raw/RawF.hx",
-      "sha256": "1e8694263b6aa77300295ddae8cdec5a27280a2ea2a7e1fe6deda18c039397df"
+      "sha256": "7e4dd9f804fa434467d26e00d911ce5d6aad12cf864b956204341b0249c2dd05"
     },
     {
       "path": "flight/_hl/raw/RawG0.hx",
@@ -27304,15 +27356,15 @@
     },
     {
       "path": "flight/_hl/raw/RawG3.hx",
-      "sha256": "5d86d4875f97563235e63f51913f97ff2ca15a643744d044749c43a7c8dec8a9"
+      "sha256": "321fdef44f004624169959f3178f31a14345ec99e74e525dc2736ee11cf918c2"
     },
     {
       "path": "flight/_hl/raw/RawH.hx",
-      "sha256": "8255fbc3aa11a933c73e7fc74db0ab002d23d69e3bf513f926cc971cc3a30d53"
+      "sha256": "6b376ee5bbfe2970c66ed3acf3f0206816c8fde874dc192c94818ba26cf25871"
     },
     {
       "path": "flight/_hl/raw/RawI.hx",
-      "sha256": "8370768cc71d9836b920d29587f8c3f71a47c26842c0a120ab012c991b52f35f"
+      "sha256": "0ad9310a1c689895fa9c67d750ba5d8297d059718f93ad8bd43585c8febe2ff4"
     },
     {
       "path": "flight/_hl/raw/RawL.hx",
@@ -27320,7 +27372,7 @@
     },
     {
       "path": "flight/_hl/raw/RawM.hx",
-      "sha256": "5e51b2c810b6e9c4a64c972494ced331c4eff35d21bae1b3efdf6aa8a948223d"
+      "sha256": "c9c0dcacb1cc8a0f4e313449cfe03805b2ed4eec11864b8b21e19bc090cc8573"
     },
     {
       "path": "flight/_hl/raw/RawN.hx",
@@ -27340,7 +27392,7 @@
     },
     {
       "path": "flight/_hl/raw/RawR.hx",
-      "sha256": "da5a84dad397b37facff6afd0174906b0ee8bd46899777e7c556ac7a42382a1d"
+      "sha256": "7ac6d1a3a81c5ac03f44bc424c1eaf3071910a18fa06f5465b6ab0df4b33616e"
     },
     {
       "path": "flight/_hl/raw/RawS0.hx",
@@ -27348,7 +27400,7 @@
     },
     {
       "path": "flight/_hl/raw/RawS1.hx",
-      "sha256": "d903a0a78af968e95108553a78f827ae03730be955b71144cdf1088a3ec35a37"
+      "sha256": "330b8658bda4abeadb77c0e29bd4d050fad03d93aa06990ffd6346574d1a8f40"
     },
     {
       "path": "flight/_hl/raw/RawT.hx",
@@ -33355,6 +33407,10 @@
       "sha256": "73e8dbb699607a6f655e4a37f5084df60d98ced607c870a4cacce5ae2ee3666a"
     },
     {
+      "path": "flight/_js/Scale9ShapeCommandRemap.hx",
+      "sha256": "8c8c3f8caa4e2ca3eb57df24b1e527a3c2ec7a9bf29af1825ae32a7ebec2835d"
+    },
+    {
       "path": "flight/_js/Scale9ShapeData.hx",
       "sha256": "59f351461ca65d036c294790a5bdfd68b056711e42c997ca7f39391be2e85ef8"
     },
@@ -35459,6 +35515,18 @@
       "sha256": "e8d41a95209a0bcb57ffae19965b2fa0b161dc02e7dec0383e46f01d50d2ae4c"
     },
     {
+      "path": "flight/_js/TriangleBatch.hx",
+      "sha256": "78060b9059bc1563a9abd6d3d4bcad2b1ec7fb885d439682658bdac50eafd028"
+    },
+    {
+      "path": "flight/_js/TriangleBatchData.hx",
+      "sha256": "737b6eec97338f502dba866eaa0c8809b28185b6b3a61c3ee43faace00e6d409"
+    },
+    {
+      "path": "flight/_js/TriangleBatchExplanation.hx",
+      "sha256": "3ac1d1d1e00380c272c2032ce8cf41ccfb2f65f3a35b2e2ad6a7173d7269a84e"
+    },
+    {
       "path": "flight/_js/TweenContext.hx",
       "sha256": "1803a12e265ec3a04ff4ac0f34cc7cd3e54d353db397d5965a6cc828e009b591"
     },
@@ -36708,7 +36776,7 @@
     },
     {
       "path": "flight/_js/_fn/Shape.hx",
-      "sha256": "a99ced9dcf98d72aba5c2873475c897a075ce56409ff149413883cb1b2374d46"
+      "sha256": "e737e910cdebbc4cf93cf043ba3dd22713e119a2e26f99ed7d6f0e01ddfec791"
     },
     {
       "path": "flight/_js/_fn/ShapeFormats.hx",
@@ -37076,7 +37144,7 @@
     },
     {
       "path": "flight/esm/Interaction.hx",
-      "sha256": "2decd334b8b37738f649fdb729db7be90cdde91e521d601583f853317baf920f"
+      "sha256": "222a228520674764959ed8c14be48e91915045a17781777d9f757bc756816794"
     },
     {
       "path": "flight/esm/Intl.hx",
@@ -37280,7 +37348,7 @@
     },
     {
       "path": "flight/esm/Scene2DCanvas.hx",
-      "sha256": "bfc09a021c69adb795688fb19e949910666f61c689a7e366a39142d709a6c1bc"
+      "sha256": "089717b45fbc651012da4bbbf349654ab52722a8135d486274ae64d84bc93991"
     },
     {
       "path": "flight/esm/Scene2DDom.hx",
@@ -37332,7 +37400,7 @@
     },
     {
       "path": "flight/esm/Sdk.hx",
-      "sha256": "c0fe69652aef40e6eccb7acfc1ead801cd7be11e7ad3bd37b95b34ce8e430928"
+      "sha256": "990bd30ee63d641e9622f066943a5105471c79c49956a85ffd59459869410d96"
     },
     {
       "path": "flight/esm/Selection.hx",
@@ -37348,7 +37416,7 @@
     },
     {
       "path": "flight/esm/Shape.hx",
-      "sha256": "275bff85f58b33968ab769f7ca7856f6ad1d3d3322c01cce3d889c0621bef8ce"
+      "sha256": "3bae1d0faeff27288662300b60fa9b7d5581251dc534ccb93d79f3e69ba0f8f0"
     },
     {
       "path": "flight/esm/ShapeFormats.hx",
@@ -37489,6 +37557,10 @@
     {
       "path": "flight/esm/Tray.hx",
       "sha256": "16f3e2f504d4f8cc5b7b92d0fe8f50c80a8695207360b28531f276fb315b2d55"
+    },
+    {
+      "path": "flight/esm/Trianglebatch.hx",
+      "sha256": "e25304e5440c4e48c4954a76c23e5706c8d778268a2142e5156a12a5eee29fc8"
     },
     {
       "path": "flight/esm/Tween.hx",
@@ -37660,7 +37732,7 @@
     },
     {
       "path": "flight/esm/exports.json",
-      "sha256": "a693ec1685f1a0045fe7c7e51e6cab27409e28e3c8b308519e1387d11cd4f7a7"
+      "sha256": "950456567467808f993cab071965aa17f5d70af1e0a8143020a8bb617dec7ced"
     },
     {
       "path": "flight/esm/filesystem/Contract.hx",
@@ -37740,7 +37812,7 @@
     },
     {
       "path": "flight/esm/interaction/Contract.hx",
-      "sha256": "de575da311e9b4942a89e73ef9b59b83f3e42ca26314bfc4a835d93382714198"
+      "sha256": "8a0d4d8e9ba7059cbbad53f94e5990a25c1fc33194ddda277ab19dc0b9173b2b"
     },
     {
       "path": "flight/esm/intl/Contract.hx",
@@ -37944,7 +38016,7 @@
     },
     {
       "path": "flight/esm/scene2d_canvas/Contract.hx",
-      "sha256": "829863f6b8d191ea94a14c37ce8be9df7f5f9d562e492f429b5a67eb480076a3"
+      "sha256": "777266339daee2f33bc2c6b670288e86e4e608c85da387bb5704eb87226774ef"
     },
     {
       "path": "flight/esm/scene2d_dom/Contract.hx",
@@ -38096,7 +38168,7 @@
     },
     {
       "path": "flight/esm/sdk/Contract.hx",
-      "sha256": "3e7141d88d0e7735fb8ab5c7f3da655adf4e7d50507ee6e0145190d31e0066f2"
+      "sha256": "19d907295bfa1026284d81b3d9bb97d780757190f77bd100d263f9751848506a"
     },
     {
       "path": "flight/esm/sdk/Debug.hx",
@@ -38200,7 +38272,7 @@
     },
     {
       "path": "flight/esm/sdk/Interaction.hx",
-      "sha256": "df4d735937e98e9d997bc2c93d16635af36adb9493de1888d7c5f3734097a9ac"
+      "sha256": "50b800f50ca36734d83e166ca8aac4992f0d7419e370fcc66ee279df462825e2"
     },
     {
       "path": "flight/esm/sdk/Intl.hx",
@@ -38396,7 +38468,7 @@
     },
     {
       "path": "flight/esm/sdk/Scene2DCanvas.hx",
-      "sha256": "2696b51f4228420e104fb05b0ef3d9effdb23fe25ca9ff0da7c8b6aba0e4f610"
+      "sha256": "368a720b8808ccf3b6af681a513d9b0ae07d1a28bca5f6c210c13d8d71c24ba5"
     },
     {
       "path": "flight/esm/sdk/Scene2DDom.hx",
@@ -38460,7 +38532,7 @@
     },
     {
       "path": "flight/esm/sdk/Shape.hx",
-      "sha256": "209beeeec3ded33daa34c7e94d32b689aa69bc693be3282322b8e2bad65b2cf5"
+      "sha256": "9d3956628b6bb1108874d09fa00d9726e5903a952f6ca919e1e8603043e82751"
     },
     {
       "path": "flight/esm/sdk/ShapeFormats.hx",
@@ -38603,6 +38675,10 @@
       "sha256": "ecea8dd7467b74efe3183e100e875c8dee1338c3fb15adc21db79e78f1ddef33"
     },
     {
+      "path": "flight/esm/sdk/Trianglebatch.hx",
+      "sha256": "17ad4e2a9ca29f1d215135ed919ef9e372dd115b2d55fdb2048cbc9152f0412f"
+    },
+    {
       "path": "flight/esm/sdk/Tween.hx",
       "sha256": "3189cc7618d2da8521d412d3539d17980a94e992c24cf13c7e7dbf5d8d77ba16"
     },
@@ -38644,7 +38720,7 @@
     },
     {
       "path": "flight/esm/shape/Contract.hx",
-      "sha256": "4e36d10b0804070cf9a9299d95d4b98c42d061d93690b9f3384f6df6797e4dd2"
+      "sha256": "b2399e911cb70cdddbd424ac4b73a0edb9e8f5ee1f854f8f08d2d22b9aedc5c8"
     },
     {
       "path": "flight/esm/shape_formats/Contract.hx",
@@ -38785,6 +38861,10 @@
     {
       "path": "flight/esm/tray/Contract.hx",
       "sha256": "7be41bacb8f012c558d9d3a4eb01d613a0984b549fb43b666f9683bdda2acf0e"
+    },
+    {
+      "path": "flight/esm/trianglebatch/Contract.hx",
+      "sha256": "08268e0ebf63e6490a728a7ed10cc8e39b1469dd055cc717c7aa3129fe82ecd7"
     },
     {
       "path": "flight/esm/tween/Contract.hx",
@@ -39480,7 +39560,7 @@
     },
     {
       "path": "flight/esm/types/render_contract/Types.hx",
-      "sha256": "d2af071b243f013c7f56cb7d83975e240bc84b90c63c89e0de3c008fd8cac544"
+      "sha256": "e84de8e0065fb947131e0d8af324bff670baea300c9a21a6033fd71f8e8d45db"
     },
     {
       "path": "flight/esm/types/render_gl/Types.hx",
@@ -39620,7 +39700,7 @@
     },
     {
       "path": "flight/esm/types/sdk/Types.hx",
-      "sha256": "2307113a270fcb30f9dac0ee4d9c0d0e0219e19c694426725798dc936908e106"
+      "sha256": "188640a8ea97376fcfdc73fafc29caa3daaca49450750f16988b356e82e19d79"
     },
     {
       "path": "flight/esm/types/sdk_abc/Types.hx",
@@ -39704,7 +39784,7 @@
     },
     {
       "path": "flight/esm/types/sdk_contract/Types.hx",
-      "sha256": "da0aab30b02105e075c05a503e5c06a935806ac31c6e3cb90e305d2d640aa96e"
+      "sha256": "f1e41eb1db0c15fe885c8f63c5f726eeeaba12774cf65722cfd7df67cbbee8e1"
     },
     {
       "path": "flight/esm/types/sdk_debug/Types.hx",
@@ -39976,7 +40056,7 @@
     },
     {
       "path": "flight/esm/types/sdk_shape/Types.hx",
-      "sha256": "2124932c3fa4536b6ef10e363d7631f726622131909281af57c19d42242ed0c0"
+      "sha256": "309d3216776f0e8e3b6fbc0af58fe0265f9ce30381a1d6dcba2a9f5ec34ffbcf"
     },
     {
       "path": "flight/esm/types/sdk_shell/Types.hx",
@@ -40099,6 +40179,10 @@
       "sha256": "b90741f252f0bc0e8bf98c890c18ca47ec24ae75faf49b318c24de01a024af30"
     },
     {
+      "path": "flight/esm/types/sdk_trianglebatch/Types.hx",
+      "sha256": "2fbe0dd53baedc5c02899eefe72338a820b786ad6acd47e16538207834a0443c"
+    },
+    {
       "path": "flight/esm/types/sdk_useragent/Types.hx",
       "sha256": "e3239f7f354c08f2130bedd5a52ed67d1652f2f5b79dad33ccd40db02d5cedcc"
     },
@@ -40140,11 +40224,11 @@
     },
     {
       "path": "flight/esm/types/shape/Types.hx",
-      "sha256": "6d5d96bc6aa9d0c0b6fc3c8fc97ae99f44022f6e1c3928aeea7b3abdb4085c49"
+      "sha256": "64f6b9d385ac1016a2e666cce81fbf142daa79db7bbc6ee9515a4dfff880232e"
     },
     {
       "path": "flight/esm/types/shape_contract/Types.hx",
-      "sha256": "feb29f4ea72bf955cc6ffc056d3246bb3e1fe89d413a1aa1164802852eda1474"
+      "sha256": "c963273f1a83fab8d4868edd7b58f1082f8e51f759f5a670788439e864fe82c2"
     },
     {
       "path": "flight/esm/types/shape_formats_contract/Types.hx",
@@ -40405,6 +40489,14 @@
     {
       "path": "flight/esm/types/tray_contract/Types.hx",
       "sha256": "231a8ad1cbba071dc6199b6e3d1c109f4861dfcfa2e8093033f576d31fbfa572"
+    },
+    {
+      "path": "flight/esm/types/trianglebatch/Types.hx",
+      "sha256": "b049f08f212cae0fd413f864f761434274b870a55d2c630b0c6d1b5247148ffc"
+    },
+    {
+      "path": "flight/esm/types/trianglebatch_contract/Types.hx",
+      "sha256": "fc8cd4421dbdf1072f229de354392570e8f307f03513d195a729afc494174e30"
     },
     {
       "path": "flight/esm/types/tween_contract/Types.hx",

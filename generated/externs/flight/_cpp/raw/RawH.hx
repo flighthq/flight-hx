@@ -416,6 +416,8 @@ extern class RawH {
 	public static function hasTreeViewControllerItemSignalSlots(arg0:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_has_tween_stagger_options_from")
 	public static function hasTweenStaggerOptionsFrom(arg0:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_has_u32_signal_slots")
+	public static function hasU32SignalSlots(arg0:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_has_udp_datagram_signal_slots")
 	public static function hasUdpDatagramSignalSlots(arg0:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_has_unit_signal_slots")
@@ -456,6 +458,10 @@ extern class RawH {
 	public static function hitTestNode2ds(arg0:flight._cpp.FlightNode, arg1:flight._cpp.FlightNode):Bool;
 	@:native("flight_hit_test_node_region")
 	public static function hitTestNodeRegion(arg0:cpp.Star<cpp.Void>, arg1:flight._cpp.FlightNode, arg2:Float, arg3:Float, arg4:Bool):Bool;
+	@:native("flight_hit_test_triangle_batch_point")
+	public static function hitTestTriangleBatchPoint(arg0:flight._cpp.FlightNode, arg1:cpp.Star<cpp.Void>):Int;
+	@:native("flight_hit_test_triangle_batch_point_xy")
+	public static function hitTestTriangleBatchPointXy(arg0:flight._cpp.FlightNode, arg1:Float, arg2:Float):Int;
 	@:native("flight_hydrate_physics_3d_world")
 	public static function hydratePhysics3dWorld(arg0:cpp.Star<cpp.Void>):Bool;
 }

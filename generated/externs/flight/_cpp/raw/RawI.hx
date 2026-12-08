@@ -10,6 +10,14 @@ extern class RawI {
 	public static function indexOfBone(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:cpp.ConstCharStar):Int;
 	@:native("flight_index_of_spine_slot")
 	public static function indexOfSpineSlot(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:cpp.ConstCharStar):Int;
+	@:native("flight_init_node_appearance_runtime_trait")
+	public static function initNodeAppearanceRuntimeTrait(arg0:flight._cpp.FlightNode):Bool;
+	@:native("flight_init_node_bounds_rectangle_runtime_trait")
+	public static function initNodeBoundsRectangleRuntimeTrait(arg0:flight._cpp.FlightNode):Bool;
+	@:native("flight_init_node_transform2_d_runtime_trait")
+	public static function initNodeTransform2DRuntimeTrait(arg0:flight._cpp.FlightNode):Bool;
+	@:native("flight_init_node_transform3_d_runtime_trait")
+	public static function initNodeTransform3DRuntimeTrait(arg0:flight._cpp.FlightNode):Bool;
 	@:native("flight_initialize_font_resource")
 	public static function initializeFontResource(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_initialize_glyph_rasterizer_backend_from_glyph_outline_source")
@@ -44,6 +52,8 @@ extern class RawI {
 	public static function invalidatePhysics3dCollider(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_invalidate_physics_3d_joint")
 	public static function invalidatePhysics3dJoint(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_invalidate_triangle_batch")
+	public static function invalidateTriangleBatch(arg0:flight._cpp.FlightNode):Void;
 	@:native("flight_inverse_symmetric_tensor")
 	public static function inverseSymmetricTensor(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_iridescence_pbr_extension_into_ref")

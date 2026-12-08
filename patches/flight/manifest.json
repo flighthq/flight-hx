@@ -1,5 +1,5 @@
 {
-  "sourceCommit": "db412ead93855ca480d4a5ee507643d300872d75",
+  "sourceCommit": "221f54cc877c6407cbef63c939305165f151a7e1",
   "patches": [
     "patches/flight/0016-esm-host-seams.patch",
     "patches/flight/0017-binding-carriers-and-fields.patch",
@@ -11,6 +11,8 @@
     "patches/flight/0023-guard-hashlink-field-offsets.patch",
     "patches/flight/0025-fix-desktop-host-carriers.patch",
     "patches/flight/0026-adapt-generated-externs-to-current-flight.patch",
-    "patches/flight/0027-retain-js-string-properties.patch"
+    "patches/flight/0027-retain-js-string-properties.patch",
+    "patches/flight/0028-preserve-shape-triangle-abi.patch",
+    "patches/flight/0029-account-for-winit-key-filter.patch"
   ]
 }

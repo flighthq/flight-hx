@@ -214,6 +214,8 @@ extern class RawA {
 	public static function areSkeleton3dGuardsEnabled(arg0:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_are_swf_guards_enabled")
 	public static function areSwfGuardsEnabled(arg0:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_are_triangle_batch_guards_enabled")
+	public static function areTriangleBatchGuardsEnabled():Bool;
 	@:native("flight_are_wgpu_color_adjustments_enabled")
 	public static function areWgpuColorAdjustmentsEnabled(arg0:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_assemble_sfnt_font")
