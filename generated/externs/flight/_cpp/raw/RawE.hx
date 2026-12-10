@@ -680,6 +680,8 @@ extern class RawE {
 	public static function explainTriangleBatch(arg0:flight._cpp.FlightNode):cpp.Star<cpp.Void>;
 	@:native("flight_explain_unpacked_rectangles")
 	public static function explainUnpackedRectangles(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>):Void;
+	@:native("flight_explain_wgpu_custom_shader_batch")
+	public static function explainWgpuCustomShaderBatch(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:flight._cpp.FlightNode):cpp.Star<cpp.Void>;
 	@:native("flight_explain_wgpu_effect_padding")
 	public static function explainWgpuEffectPadding(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:Int):Void;
 	@:native("flight_explain_wgpu_render_registries_misses")

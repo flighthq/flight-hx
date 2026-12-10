@@ -68,6 +68,7 @@ extern class Contract {
   public static function drawGlLinearToSrgbPass(state:flight.esm.types.render_gl.Types.GlRenderState, source:flight.esm.types.render_gl.Types.GlTextureRenderTarget, dest:Null<flight.esm.types.render_gl.Types.GlRenderTarget>):Void;
   public static function drawGlQuad(state:flight.esm.types.render_gl.Types.GlRenderState, x0:Float, y0:Float, x1:Float, y1:Float, u0:Float, v0:Float, u1:Float, v1:Float):Void;
   public static function drawGlTextureRenderTargetResult(pass:flight.esm.types.render_gl.Types.GlRenderPass, renderProxy:flight.esm.types.render_contract.Types.RenderProxy2D, target:flight.esm.types.render_gl.Types.GlTextureRenderTarget, transform:flight.esm.types.geometry.Types.Matrix):Void;
+  public static function drawGlTriangles(state:flight.esm.types.render_gl.Types.GlRenderState, triangles:flight.esm.types.render_contract.Types.RenderTrianglesLike, texture:Null<flight.esm.types.render_gl.Types.GlTextureRealization>, matrix:js.lib.Float32Array, alpha:Float, colorMatrix:Null<js.lib.Float32Array>):Void;
   public static function enableGlBlendModeSupport(state:flight.esm.types.render_gl.Types.GlRenderState):Void;
   public static function enableGlRenderStateGuards(state:flight.esm.types.render_gl.Types.GlRenderState, logState:Null<flight.esm.types.log.Types.LogState>):Void;
   public static function enableGlRenderTextureGuards(state:flight.esm.types.render_gl.Types.GlRenderState, logState:Null<flight.esm.types.log.Types.LogState>):Void;
@@ -76,6 +77,7 @@ extern class Contract {
   public static function endGlCustomDraw(draw:flight.esm.types.render_gl_contract.Types.GlCustomDraw):Void;
   public static function endGlRenderPass(pass:flight.esm.types.render_gl.Types.GlRenderPass):Void;
   public static function ensureDefaultGlBitmapShader(state:flight.esm.types.render_gl.Types.GlRenderState):flight.esm.types.render_gl.Types.GlBitmapShader;
+  public static function ensureGlTrianglesResources(state:flight.esm.types.render_gl.Types.GlRenderState):flight.esm.types.render_gl.Types.GlTrianglesResources;
   public static function explainGlRenderTexture(state:flight.esm.types.render_gl.Types.GlRenderState, renderTexture:flight.esm.types.render_contract.Types.RenderTexture):flight.esm.types.render_gl.Types.GlRenderTextureExplanation;
   public static function explainGlTextureRenderTarget(target:flight.esm.types.render_gl.Types.GlTextureRenderTarget):flight.esm.types.render_contract.Types.RenderTargetExplanation;
   public static function explainGlTextureResolution(state:flight.esm.types.render_gl.Types.GlRenderState, texture:flight.esm.types.texture_contract.Types.TextureLike):flight.esm.types.texture_contract.Types.TextureResolutionExplanation;

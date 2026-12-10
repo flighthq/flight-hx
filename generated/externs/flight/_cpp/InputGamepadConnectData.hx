@@ -5,6 +5,25 @@ private extern class InputGamepadConnectData_Ffi {
 	@:native("flight_set_input_gamepad_connect_data_gamepad") static function set_gamepad(ptr:cpp.Star<cpp.Void>, value:Int):Int;
 }
 
+private extern class InputGamepadConnectData_OptionFieldFfi {
+	@:native("flight_has_input_gamepad_connect_data_product_id")
+	static function has_productId(ptr:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_clear_input_gamepad_connect_data_product_id")
+	static function clear_productId(ptr:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_get_input_gamepad_connect_data_product_id")
+	static function get_productId(ptr:cpp.Star<cpp.Void>, out:cpp.RawPointer<cpp.UInt16>):Bool;
+	@:native("flight_set_input_gamepad_connect_data_product_id")
+	static function set_productId(ptr:cpp.Star<cpp.Void>, value:Int):Bool;
+	@:native("flight_has_input_gamepad_connect_data_vendor_id")
+	static function has_vendorId(ptr:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_clear_input_gamepad_connect_data_vendor_id")
+	static function clear_vendorId(ptr:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_get_input_gamepad_connect_data_vendor_id")
+	static function get_vendorId(ptr:cpp.Star<cpp.Void>, out:cpp.RawPointer<cpp.UInt16>):Bool;
+	@:native("flight_set_input_gamepad_connect_data_vendor_id")
+	static function set_vendorId(ptr:cpp.Star<cpp.Void>, value:Int):Bool;
+}
+
 private extern class InputGamepadConnectData_DirectEnumFieldFfi {
 	@:native("flight_get_input_gamepad_connect_data_mapping")
 	static function get_mapping(ptr:cpp.Star<cpp.Void>):Int;
@@ -44,6 +63,45 @@ abstract InputGamepadConnectData(cpp.Star<cpp.Void>) {
 		InputGamepadConnectData_DirectEnumFieldFfi.set_mapping(this, cast value);
 		return value;
 	}
+
+
+	public var productId(get, set):Null<Int>;
+
+	inline function get_productId():Null<Int> {
+		var out:cpp.UInt16 = 0;
+		return InputGamepadConnectData_OptionFieldFfi.get_productId(this, cpp.RawPointer.addressOf(out)) ? cast out : null;
+	}
+
+	inline function set_productId(value:Null<Int>):Null<Int> {
+		if (value == null) {
+			InputGamepadConnectData_OptionFieldFfi.clear_productId(this);
+			return null;
+		}
+		InputGamepadConnectData_OptionFieldFfi.set_productId(this, cast value);
+		return value;
+	}
+
+	public inline function hasProductId():Bool return InputGamepadConnectData_OptionFieldFfi.has_productId(this);
+	public inline function clearProductId():Bool return InputGamepadConnectData_OptionFieldFfi.clear_productId(this);
+
+	public var vendorId(get, set):Null<Int>;
+
+	inline function get_vendorId():Null<Int> {
+		var out:cpp.UInt16 = 0;
+		return InputGamepadConnectData_OptionFieldFfi.get_vendorId(this, cpp.RawPointer.addressOf(out)) ? cast out : null;
+	}
+
+	inline function set_vendorId(value:Null<Int>):Null<Int> {
+		if (value == null) {
+			InputGamepadConnectData_OptionFieldFfi.clear_vendorId(this);
+			return null;
+		}
+		InputGamepadConnectData_OptionFieldFfi.set_vendorId(this, cast value);
+		return value;
+	}
+
+	public inline function hasVendorId():Bool return InputGamepadConnectData_OptionFieldFfi.has_vendorId(this);
+	public inline function clearVendorId():Bool return InputGamepadConnectData_OptionFieldFfi.clear_vendorId(this);
 
 
 	public var gamepad(get, set):Int;

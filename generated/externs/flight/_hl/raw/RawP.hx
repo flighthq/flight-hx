@@ -300,6 +300,8 @@ extern class RawP {
 	public static function publishColorMatrixAdjustment(arg0:hl.Bytes):hl.Bytes;
 	@:hlNative("flight", "flight_publish_color_scale_bias_adjustment")
 	public static function publishColorScaleBiasAdjustment(arg0:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_publish_custom_shader_material")
+	public static function publishCustomShaderMaterial(arg0:hl.Bytes):hl.Bytes;
 	@:hlNative("flight", "flight_publish_exposure_adjustment")
 	public static function publishExposureAdjustment(arg0:hl.Bytes):hl.Bytes;
 	@:hlNative("flight", "flight_publish_grayscale_adjustment")

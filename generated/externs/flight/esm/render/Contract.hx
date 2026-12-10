@@ -14,6 +14,7 @@ extern class Contract {
   public static function areRenderRegistriesGuardsEnabled(state:flight.esm.types.render_contract.Types.RenderState):Bool;
   public static function buildRenderQueue(state:flight.esm.types.render_contract.Types.RenderState, source:flight.esm.types.node.Types.NodeAny, out:flight.esm.types.render_contract.Types.RenderQueue):Void;
   public static function clearRenderQueue(queue:flight.esm.types.render_contract.Types.RenderQueue):Void;
+  public static function compactRenderTriangleIndices(out:js.lib.Uint32Array, triangles:flight.esm.types.render_contract.Types.RenderTrianglesLike):Float;
   public static function compareRenderQueueEntries(a:flight.esm.types.render_contract.Types.RenderQueueEntry, b:flight.esm.types.render_contract.Types.RenderQueueEntry):Float;
   public static function computeRenderCacheTransform(outCacheTransform:flight.esm.types.geometry.Types.MatrixLike, bounds:flight.esm.types.geometry.Types.RectangleLike, ?contentX:Float, ?contentY:Float):Void;
   public static function computeRenderProxyWorldBounds(out:{ height:Float, width:Float, x:Float, y:Float }, source:flight.esm.types.scene2d_contract.Types.Node2D):Void;
@@ -55,6 +56,7 @@ extern class Contract {
   public static function getRenderProxyAdapter(state:flight.esm.types.render_contract.Types.RenderState, source:flight.esm.types.node.Types.NodeAny):Null<flight.esm.types.render_contract.Types.RenderProxyAdapter>;
   public static function getRenderProxyCache(state:flight.esm.types.render_contract.Types.RenderState, source:flight.esm.types.node.Types.NodeAny):Null<flight.esm.types.render_contract.Types.RenderCache>;
   public static function getRenderStateRuntime(state:flight.esm.types.render_contract.Types.RenderState):flight.esm.types.render_contract.Types.RenderStateRuntime;
+  public static function getRenderTrianglesDrawIndexCount(triangles:flight.esm.types.render_contract.Types.RenderTrianglesLike):Float;
   public static function hasScene2DCoverage(state:flight.esm.types.render_contract.Types.RenderState, usage:flight.esm.types.scene2d_contract.Types.Scene2DKindUsage):Bool;
   public static function initializeRenderCache(out:flight.esm.types.entity_contract.Types.EntityConstruction<flight.esm.types.render_contract.Types.RenderCache>):Void;
   public static function initializeRenderCacheAdapter(adapter:flight.esm.types.entity_contract.Types.EntityConstruction<flight.esm.types.render_contract.Types.RenderCacheAdapter>, ?cache:Null<flight.esm.types.render_contract.Types.RenderCache>):Void;
@@ -81,6 +83,7 @@ extern class Contract {
   public static function registerRenderCacheNodeRenderer(state:flight.esm.types.render_contract.Types.RenderState, renderer:flight.esm.types.render_contract.Types.NodeRenderer):Void;
   public static function resizeRenderView<State, Target>(view:flight.esm.types.render.Types.RenderView<State, Target>, logicalWidth:Float, logicalHeight:Float, devicePixelRatio:Float, resize:flight.esm.types.render.Types.RenderViewResize<State, Target>):Void;
   public static function resolveRenderTargetDescriptor(descriptor:flight.esm.types.render_contract.Types.RenderTargetDescriptor):flight.esm.types.render_contract.Types.ResolvedRenderTargetDescriptor;
+  public static function resolveRenderTriangleCullFace(culling:flight.esm.types.render_contract.Types.RenderTriangleCulling, determinant:Float):flight.esm.types.render_contract.Types.RenderTriangleCullFace;
   public static function setRenderProxyAdapter(state:flight.esm.types.render_contract.Types.RenderState, source:flight.esm.types.node.Types.NodeAny, adapter:Null<flight.esm.types.render_contract.Types.RenderProxyAdapter>):Void;
   public static function setSkinnedMeshBoundsGuard(guard:Null<((mesh:flight.esm.types.meshgeometry.Types.Mesh) -> Void)>):Void;
   public static function sortRenderQueue(queue:flight.esm.types.render_contract.Types.RenderQueue, ?compare:Null<((a:flight.esm.types.render_contract.Types.RenderQueueEntry, b:flight.esm.types.render_contract.Types.RenderQueueEntry) -> Float)>):Void;

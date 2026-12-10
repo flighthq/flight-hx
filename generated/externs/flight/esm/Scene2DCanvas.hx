@@ -42,6 +42,7 @@ extern class Scene2DCanvas {
   public static final canvasTextLabelRenderer:flight.esm.types.render_contract.Types.Scene2DRenderer;
   public static final canvasTextureShapeCommands:Array<flight.esm.types.scene2d_canvas_contract.Types.CanvasShapeCommand<Dynamic>>;
   public static final canvasTilemapRenderer:flight.esm.types.render.Types.SpriteRenderer;
+  public static final canvasTriangleBatchRenderer:flight.esm.types.render_contract.Types.Scene2DRenderer;
   public static function connectCanvasTextureResolverMisses(resolvers:flight.esm.types.scene2d_canvas.Types.CanvasTextureResolvers, state:flight.esm.types.render_contract.Types.RenderState):Void;
   public static function createCanvasCacheState(ownerState:flight.esm.types.scene2d_canvas.Types.CanvasRenderState, registry:flight.esm.types.scene2d_canvas.Types.CanvasRenderRegistries, canvasTextureResolvers:flight.esm.types.scene2d_canvas.Types.CanvasTextureResolvers, ?options:{ ?imageSmoothingEnabled:Null<Bool>, ?imageSmoothingQuality:Null<String>, ?pixelRatio:Null<Float>, ?roundPixels:Null<Bool>, ?sceneGraphSyncPolicy:Null<String> }):flight.esm.types.scene2d_canvas.Types.CanvasRenderState;
   public static function createCanvasElement(canvasHost:flight.esm.types.surface.Types.HostCanvasCapability, width:Float, height:Float, ?pixelRatio:Float):flight.esm.types.surface.Types.CanvasSurface;

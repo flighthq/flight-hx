@@ -183,6 +183,7 @@ flight.TweenStaggerOptions
 flight.UnityMinMaxValue
 flight.UnityParseResultDiagnosticsView
 flight.WebGlContextAttributes
+flight.WgpuCustomShaderBatchExplanation
 flight.WgpuDepthRenderPassBeginRecord
 flight.WgpuRenderPipelineDescriptorRecord
 flight.WgpuRenderTextureEntry

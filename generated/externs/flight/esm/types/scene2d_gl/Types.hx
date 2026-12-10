@@ -3,6 +3,10 @@ package flight.esm.types.scene2d_gl;
 #if (js && flight_esm)
 typedef GlColorAdjustmentResources = flight.esm.types.render_gl.Types.GlColorAdjustmentResources;
 
+typedef GlCustomShaderBatchExplanation = { status:flight.esm.types.scene2d_gl.Types.GlCustomShaderBatchStatus };
+
+typedef GlCustomShaderBatchStatus = String;
+
 typedef GlParticleResources = flight.esm.types.render_gl.Types.GlParticleResources;
 
 typedef GlQuadBatchResources = flight.esm.types.render_gl.Types.GlQuadBatchResources;

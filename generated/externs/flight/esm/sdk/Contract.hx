@@ -616,6 +616,7 @@ extern class Contract {
   public static function areEntityRuntimeGuardsEnabled():Bool;
   public static function areGeometryPoolGuardsEnabled():Bool;
   public static function areGlColorAdjustmentGuardsEnabled(state:flight.esm.types.render_gl.Types.GlRenderState):Bool;
+  public static function areGlCustomShaderBatchGuardsEnabled(state:flight.esm.types.render_gl.Types.GlRenderState):Bool;
   public static function areGlEffectGuardsEnabled(state:flight.esm.types.render_gl.Types.GlRenderState):Bool;
   public static function areGlPbrExtensionGuardsEnabled(state:flight.esm.types.render_gl.Types.GlRenderState):Bool;
   public static function areGlScene3DColorSpaceGuardsEnabled(state:flight.esm.types.render_gl.Types.GlRenderState):Bool;
@@ -636,6 +637,7 @@ extern class Contract {
   public static function areTextureAtlasGuardsEnabled():Bool;
   public static function areTriangleBatchGuardsEnabled():Bool;
   public static function areWgpuColorAdjustmentGuardsEnabled(state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState):Bool;
+  public static function areWgpuCustomShaderBatchGuardsEnabled(state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState):Bool;
   public static function areWgpuEffectGuardsEnabled(state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState):Bool;
   public static function areWgpuScene3DCustomShaderGuardsEnabled(state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState):Bool;
   public static function areWgpuScene3DForwardLightSelectionGuardsEnabled(state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState):Bool;
@@ -842,6 +844,7 @@ extern class Contract {
   public static final canvasTextureShapeCommands:Array<flight.esm.types.scene2d_canvas_contract.Types.CanvasShapeCommand<Dynamic>>;
   public static final canvasTilemapRenderer:flight.esm.types.render.Types.SpriteRenderer;
   public static function canvasTiltShiftEffectRunner(ctx:flight.esm.types.scene2d_canvas.Types.CanvasEffectContext, effect:flight.esm.types.effects.Types.Effect):Void;
+  public static final canvasTriangleBatchRenderer:flight.esm.types.render_contract.Types.Scene2DRenderer;
   public static function canvasVignetteEffectRunner(ctx:flight.esm.types.scene2d_canvas.Types.CanvasEffectContext, effect:flight.esm.types.effects.Types.Effect):Void;
   public static function captureBitmapFromImageResource(hostBitmapReadback:flight.esm.types.bitmap.Types.HostBitmapReadbackCapability, resource:flight.esm.types.image_contract.Types.ImageResource):Null<flight.esm.types.bitmap.Types.Bitmap>;
   public static function captureInteractionPointer<N>(manager:flight.esm.types.interaction.Types.InteractionManager<N>, pointerId:Float, target:N):Void;
@@ -2256,6 +2259,7 @@ extern class Contract {
   public static function enableGlBlendModeSupport(state:flight.esm.types.render_gl.Types.GlRenderState):Void;
   public static function enableGlClipSupport(state:flight.esm.types.render_gl.Types.GlRenderState):Void;
   public static function enableGlColorAdjustmentGuards(state:flight.esm.types.render_gl.Types.GlRenderState, logState:Null<flight.esm.types.log.Types.LogState>):Void;
+  public static function enableGlCustomShaderBatchGuards(state:flight.esm.types.render_gl.Types.GlRenderState, logState:Null<flight.esm.types.log.Types.LogState>):Void;
   public static function enableGlEffectGuards(state:flight.esm.types.render_gl.Types.GlRenderState, logState:Null<flight.esm.types.log.Types.LogState>):Void;
   public static function enableGlPbrExtensionGuards(state:flight.esm.types.render_gl.Types.GlRenderState, logState:Null<flight.esm.types.log.Types.LogState>):Void;
   public static function enableGlRenderCache(state:flight.esm.types.render_gl.Types.GlRenderState):Void;
@@ -2323,6 +2327,7 @@ extern class Contract {
   public static function enableWgpuBlendModeSupport(state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState):Void;
   public static function enableWgpuClipSupport(state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState):Void;
   public static function enableWgpuColorAdjustmentGuards(state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState, logState:Null<flight.esm.types.log.Types.LogState>):Void;
+  public static function enableWgpuCustomShaderBatchGuards(state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState, logState:Null<flight.esm.types.log.Types.LogState>):Void;
   public static function enableWgpuDeviceSignals(state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState):flight.esm.types.render_wgpu_contract.Types.WgpuDeviceSignals;
   public static function enableWgpuEffectGuards(state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState, logState:Null<flight.esm.types.log.Types.LogState>):Void;
   public static function enableWgpuRenderCache(state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState):Void;
@@ -2434,6 +2439,7 @@ extern class Contract {
   public static function explainFlightDocumentScene3DRefusal(document:flight.esm.types.scene_document.Types.FlightDocument, schemas:flight.esm.types.scene_document.Types.FlightDocumentSchemaRegistry, ?sceneIndex:Float):Null<flight.esm.types.scene_document.Types.FlightDocumentRefusalExplanation>;
   public static function explainFlightDocumentScene3DRefusalFromText(text:String, schemas:flight.esm.types.scene_document.Types.FlightDocumentSchemaRegistry, ?sceneIndex:Null<Float>):Null<flight.esm.types.scene_document.Types.FlightDocumentRefusalExplanation>;
   public static function explainFlightDocumentText(text:String):Null<flight.esm.types.scene_document.Types.FlightDocumentRefusalExplanation>;
+  public static function explainGlCustomShaderBatch(state:flight.esm.types.render_gl.Types.GlRenderState, material:flight.esm.types.materials_contract.Types.CustomShaderMaterial, attributes:Dynamic, elementCount:Float):flight.esm.types.scene2d_gl.Types.GlCustomShaderBatchExplanation;
   public static function explainGlEffectApplication(state:flight.esm.types.render_gl.Types.GlRenderState, effects:Array<flight.esm.types.effects.Types.Effect>, sourceAvailable:Bool, ?destinationAvailable:Bool):flight.esm.types.effects_gl.Types.GlEffectApplicationExplanation;
   public static function explainGlMeshGeometryUvSets(geometry:flight.esm.types.meshgeometry.Types.MeshGeometry, requestedUvSets:Array<flight.esm.types.materials_contract.Types.PbrUvSet>):flight.esm.types.meshgeometry.Types.MeshGeometryUvSetExplanation;
   public static function explainGlPbrExtensions(state:flight.esm.types.render_gl.Types.GlRenderState, extensions:Array<flight.esm.types.materials_contract.Types.PbrExtension>):Array<flight.esm.types.scene3d_gl.Types.GlPbrExtensionIssue>;
@@ -2483,6 +2489,7 @@ extern class Contract {
   public static function explainTriangleBatch(source:flight.esm.types.trianglebatch.Types.TriangleBatch):flight.esm.types.trianglebatch.Types.TriangleBatchExplanation;
   public static function explainUnpackedRectangles(out:Array<flight.esm.types.binpack.Types.UnpackedRectangleExplanation>, rectangles:Array<flight.esm.types.binpack.Types.PackableRectangle>, ?options:Null<flight.esm.types.binpack.Types.BinPackOptions>):Void;
   public static function explainVelocity(field:flight.esm.types.velocity.Types.VelocityField, source:Dynamic):flight.esm.types.velocity.Types.VelocityExplanation;
+  public static function explainWgpuCustomShaderBatch(state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState, material:flight.esm.types.materials_contract.Types.CustomShaderMaterial, attributes:Dynamic, elementCount:Float):flight.esm.types.scene2d_wgpu_contract.Types.WgpuCustomShaderBatchExplanation;
   public static function explainWgpuEffectApplication(state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState, source:flight.esm.types.render_contract.Types.RenderTexture, dest:flight.esm.types.render_contract.Types.RenderTexture, effects:Array<flight.esm.types.effects.Types.Effect>):flight.esm.types.effects_wgpu.Types.WgpuEffectApplicationExplanation;
   public static function explainWgpuRenderTexture(state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState, renderTexture:flight.esm.types.render_contract.Types.RenderTexture):flight.esm.types.render_wgpu_contract.Types.WgpuRenderTextureExplanation;
   public static function explainWgpuScene3DCoverage(out:Array<flight.esm.types.render_contract.Types.SceneCoverageEntry>, state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState, usage:Dynamic, catalog:flight.esm.types.render_contract.Types.SceneCoverageCatalog):Void;
@@ -3448,6 +3455,8 @@ extern class Contract {
   public static function glCrtEffectRunner(context:flight.esm.types.render_gl.Types.GlEffectContext, effect:flight.esm.types.effects.Types.Effect):Void;
   public static function glCustomShaderEffectRunner(context:flight.esm.types.render_gl.Types.GlEffectContext, effect:flight.esm.types.effects.Types.Effect):Void;
   public static final glCustomShaderMeshMaterialRenderer:flight.esm.types.render_gl.Types.GlMeshMaterialRenderer;
+  public static final glCustomShaderQuadBatchRenderer:flight.esm.types.render.Types.SpriteRenderer;
+  public static final glCustomShaderTriangleBatchRenderer:flight.esm.types.render_contract.Types.Scene2DRenderer;
   public static final glDepthMeshMaterialRenderer:flight.esm.types.render_gl.Types.GlMeshMaterialRenderer;
   public static function glDirectionalBlurEffectRunner(context:flight.esm.types.render_gl.Types.GlEffectContext, effect:flight.esm.types.effects.Types.Effect):Void;
   public static function glDisplacementEffectRunner(context:flight.esm.types.render_gl.Types.GlEffectContext, effect:flight.esm.types.effects.Types.Effect):Void;
@@ -3487,7 +3496,7 @@ extern class Contract {
   public static function glRadialBlurEffectRunner(context:flight.esm.types.render_gl.Types.GlEffectContext, effect:flight.esm.types.effects.Types.Effect):Void;
   public static final glRasterShapeRenderer:flight.esm.types.render_contract.Types.Scene2DRenderer;
   public static final glRenderCacheRenderer:flight.esm.types.render_contract.Types.Scene2DRenderer;
-  public static final glRenderInfrastructure:{ passes:Null<Array<flight.esm.types.render_gl.Types.GlScene3DPass>>, ?colorAdjustments:Dynamic, materialRenderers:js.lib.Map<String, Dynamic>, effects:js.lib.Map<String, flight.esm.types.render_gl.Types.GlEffectRegistration>, ?canvasShapeCommands:Null<js.lib.Map<String, Dynamic>>, ?colorAdjustmentUnsupportedGuard:Null<flight.esm.types.render_contract.Types.ColorAdjustmentUnsupportedGuard>, ?effectPaddingResolvers:Null<js.lib.Map<String, flight.esm.types.render.Types.EffectPaddingResolver>>, ?renderRootGuard:Null<flight.esm.types.render_contract.Types.RenderRootGuard>, strokeTessellator:Null<flight.esm.types.render_contract.Types.StrokeTessellator>, shapeRasterizer:Null<flight.esm.types.render_contract.Types.ShapeRasterizer>, textureResolvers:js.lib.Map<String, flight.esm.types.render_gl.Types.GlTextureResolver>, blendRealizations:js.lib.Map<String, flight.esm.types.render_gl.Types.GlBlendRealization>, ?colorAdjustmentFeature:Null<flight.esm.types.render_gl.Types.GlColorAdjustmentMaterialFeature>, ?colorAdjustmentFeatureGuard:Null<flight.esm.types.render_gl.Types.GlColorAdjustmentMaterialFeatureGuard>, compressedTextureDecoder:Null<flight.esm.types.render_gl.Types.GlCompressedTextureDecoder>, compressedTextureUpload:Null<flight.esm.types.render_gl.Types.GlCompressedTextureUploader>, customEffectShaders:js.lib.Map<String, String>, customMaterialShaders:js.lib.Map<String, flight.esm.types.render_gl.Types.GlCustomMaterialShaderSource>, modifierSnippets:js.lib.Map<String, flight.esm.types.render_gl.Types.GlModifierSnippet>, pbrExtensions:js.lib.Map<String, flight.esm.types.render_gl.Types.GlPbrExtensionRegistration>, velocityWriters:js.lib.Map<String, flight.esm.types.render_gl.Types.GlVelocityWriter> };
+  public static final glRenderInfrastructure:{ passes:Null<Array<flight.esm.types.render_gl.Types.GlScene3DPass>>, ?colorAdjustments:Dynamic, materialRenderers:js.lib.Map<String, Dynamic>, effects:js.lib.Map<String, flight.esm.types.render_gl.Types.GlEffectRegistration>, ?canvasShapeCommands:Null<js.lib.Map<String, Dynamic>>, ?colorAdjustmentUnsupportedGuard:Null<flight.esm.types.render_contract.Types.ColorAdjustmentUnsupportedGuard>, ?effectPaddingResolvers:Null<js.lib.Map<String, flight.esm.types.render.Types.EffectPaddingResolver>>, ?renderRootGuard:Null<flight.esm.types.render_contract.Types.RenderRootGuard>, strokeTessellator:Null<flight.esm.types.render_contract.Types.StrokeTessellator>, shapeRasterizer:Null<flight.esm.types.render_contract.Types.ShapeRasterizer>, textureResolvers:js.lib.Map<String, flight.esm.types.render_gl.Types.GlTextureResolver>, blendRealizations:js.lib.Map<String, flight.esm.types.render_gl.Types.GlBlendRealization>, ?colorAdjustmentFeature:Null<flight.esm.types.render_gl.Types.GlColorAdjustmentMaterialFeature>, ?colorAdjustmentFeatureGuard:Null<flight.esm.types.render_gl.Types.GlColorAdjustmentMaterialFeatureGuard>, compressedTextureDecoder:Null<flight.esm.types.render_gl.Types.GlCompressedTextureDecoder>, compressedTextureUpload:Null<flight.esm.types.render_gl.Types.GlCompressedTextureUploader>, ?customBatchShaders:Null<js.lib.Map<String, flight.esm.types.render_gl.Types.GlCustomBatchShaderSource>>, ?customBatchShaderGuard:Dynamic, customEffectShaders:js.lib.Map<String, String>, customMaterialShaders:js.lib.Map<String, flight.esm.types.render_gl.Types.GlCustomMaterialShaderSource>, modifierSnippets:js.lib.Map<String, flight.esm.types.render_gl.Types.GlModifierSnippet>, pbrExtensions:js.lib.Map<String, flight.esm.types.render_gl.Types.GlPbrExtensionRegistration>, velocityWriters:js.lib.Map<String, flight.esm.types.render_gl.Types.GlVelocityWriter> };
   public static final glRichTextRenderer:flight.esm.types.render_contract.Types.Scene2DRenderer;
   public static final glScale9ShapeRenderer:flight.esm.types.render_contract.Types.Scene2DRenderer;
   public static final glScale9SpriteRenderer:flight.esm.types.render_contract.Types.Scene2DRenderer;
@@ -3510,6 +3519,7 @@ extern class Contract {
   public static function glTiltShiftEffectRunner(context:flight.esm.types.render_gl.Types.GlEffectContext, effect:flight.esm.types.effects.Types.Effect):Void;
   public static function glToneMapEffectRunner(context:flight.esm.types.render_gl.Types.GlEffectContext, effect:flight.esm.types.effects.Types.Effect):Void;
   public static final glToonMeshMaterialRenderer:flight.esm.types.render_gl.Types.GlMeshMaterialRenderer;
+  public static final glTriangleBatchRenderer:flight.esm.types.render_contract.Types.Scene2DRenderer;
   public static final glUnlitMeshMaterialRenderer:flight.esm.types.render_gl.Types.GlMeshMaterialRenderer;
   public static final glVertexColorMeshMaterialRenderer:flight.esm.types.render_gl.Types.GlMeshMaterialRenderer;
   public static function glVignetteEffectRunner(context:flight.esm.types.render_gl.Types.GlEffectContext, effect:flight.esm.types.effects.Types.Effect):Void;
@@ -4463,6 +4473,7 @@ extern class Contract {
   public static function registerGlContactShadowsEffect(state:flight.esm.types.render_gl.Types.GlRenderState):Void;
   public static function registerGlConvolutionEffect(state:flight.esm.types.render_gl.Types.GlRenderState):Void;
   public static function registerGlCrtEffect(state:flight.esm.types.render_gl.Types.GlRenderState):Void;
+  public static function registerGlCustomBatchShader(state:flight.esm.types.render_gl.Types.GlRenderState, shaderKey:String, source:flight.esm.types.render_gl.Types.GlCustomBatchShaderSource):Void;
   public static function registerGlCustomMaterialShader(state:flight.esm.types.render_gl.Types.GlRenderState, shaderKey:String, source:flight.esm.types.render_gl.Types.GlCustomMaterialShaderSource):Void;
   public static function registerGlCustomShaderEffect(state:flight.esm.types.render_gl.Types.GlRenderState):Void;
   public static function registerGlCustomShaderMaterial(state:flight.esm.types.render_gl.Types.GlRenderState):Void;
@@ -4613,6 +4624,7 @@ extern class Contract {
   public static function registerTilemapHitTest():Void;
   public static function registerTilesetFormat(kind:String, entry:flight.esm.types.tilemap_formats.Types.TilesetFormatEntry):Void;
   public static function registerTiltShiftEffectPaddingResolver(state:flight.esm.types.render_contract.Types.RenderState):Void;
+  public static function registerTriangleBatchHitTest():Void;
   public static function registerWgpuBevelEffect(state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState):Void;
   public static function registerWgpuBitmapDisplacementEffect(state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState):Void;
   public static function registerWgpuBitmapTextureResolver(state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState):Void;
@@ -4631,6 +4643,7 @@ extern class Contract {
   public static function registerWgpuContactShadowsEffect(state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState):Void;
   public static function registerWgpuConvolutionEffect(state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState):Void;
   public static function registerWgpuCrtEffect(state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState):Void;
+  public static function registerWgpuCustomBatchShader(state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState, shaderKey:String, source:flight.esm.types.render_wgpu_contract.Types.WgpuCustomBatchShaderSource):Void;
   public static function registerWgpuCustomMaterialShader(state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState, shaderKey:String, wgslSource:String):Void;
   public static function registerWgpuCustomShaderMaterial(state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState):Void;
   public static function registerWgpuDepthMaterial(state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState):Void;
@@ -5655,6 +5668,8 @@ extern class Contract {
   public static function wgpuConvolutionEffectRunner(ctx:flight.esm.types.render_wgpu_contract.Types.WgpuEffectContext, effect:flight.esm.types.effects.Types.Effect):Void;
   public static function wgpuCrtEffectRunner(ctx:flight.esm.types.render_wgpu_contract.Types.WgpuEffectContext, effect:flight.esm.types.effects.Types.Effect):Void;
   public static final wgpuCustomShaderMeshMaterialRenderer:flight.esm.types.render_wgpu_contract.Types.WgpuMeshMaterialRenderer;
+  public static final wgpuCustomShaderQuadBatchRenderer:flight.esm.types.render.Types.SpriteRenderer;
+  public static final wgpuCustomShaderTriangleBatchRenderer:flight.esm.types.render_contract.Types.Scene2DRenderer;
   public static final wgpuDepthMeshMaterialRenderer:flight.esm.types.render_wgpu_contract.Types.WgpuMeshMaterialRenderer;
   public static function wgpuDirectionalBlurEffectRunner(ctx:flight.esm.types.render_wgpu_contract.Types.WgpuEffectContext, effect:flight.esm.types.effects.Types.Effect):Void;
   public static function wgpuDisplacementEffectRunner(ctx:flight.esm.types.render_wgpu_contract.Types.WgpuEffectContext, effect:flight.esm.types.effects.Types.Effect):Void;
@@ -5693,7 +5708,7 @@ extern class Contract {
   public static function wgpuRadialBlurEffectRunner(ctx:flight.esm.types.render_wgpu_contract.Types.WgpuEffectContext, effect:flight.esm.types.effects.Types.Effect):Void;
   public static final wgpuRasterShapeRenderer:flight.esm.types.render_contract.Types.Scene2DRenderer;
   public static final wgpuRenderCacheRenderer:flight.esm.types.render_contract.Types.Scene2DRenderer;
-  public static final wgpuRenderInfrastructure:{ passes:Null<Array<flight.esm.types.render_wgpu_contract.Types.WgpuScene3DPass>>, ?colorAdjustments:Dynamic, materialRenderers:js.lib.Map<String, Dynamic>, effects:js.lib.Map<String, flight.esm.types.render_wgpu_contract.Types.WgpuEffectRegistration>, ?canvasShapeCommands:Null<js.lib.Map<String, Dynamic>>, ?colorAdjustmentUnsupportedGuard:Null<flight.esm.types.render_contract.Types.ColorAdjustmentUnsupportedGuard>, ?effectPaddingResolvers:Null<js.lib.Map<String, flight.esm.types.render.Types.EffectPaddingResolver>>, ?renderRootGuard:Null<flight.esm.types.render_contract.Types.RenderRootGuard>, strokeTessellator:Null<flight.esm.types.render_contract.Types.StrokeTessellator>, shapeRasterizer:Null<flight.esm.types.render_contract.Types.ShapeRasterizer>, textureResolvers:js.lib.Map<String, flight.esm.types.render_wgpu_contract.Types.WgpuTextureResolver>, ?colorAdjustmentFeature:Null<flight.esm.types.render_wgpu_contract.Types.WgpuColorAdjustmentMaterialFeature>, ?colorAdjustmentFeatureGuard:Null<flight.esm.types.render_wgpu_contract.Types.WgpuColorAdjustmentMaterialFeatureGuard>, compressedTextureDecoder:Null<flight.esm.types.render_wgpu_compressed_texture_decoder_contract.Types.WgpuCompressedTextureDecoder>, compressedTextureUpload:Null<flight.esm.types.render_wgpu_contract.Types.WgpuCompressedTextureUploader>, customMaterialShaders:js.lib.Map<String, String>, modifierSnippets:js.lib.Map<String, flight.esm.types.render_wgpu_contract.Types.WgpuModifierSnippet>, velocityWriters:js.lib.Map<String, flight.esm.types.render_wgpu_contract.Types.WgpuVelocityWriter>, gpuSkinning:Null<flight.esm.types.render_wgpu_contract.Types.WgpuSkinningAdapter> };
+  public static final wgpuRenderInfrastructure:{ passes:Null<Array<flight.esm.types.render_wgpu_contract.Types.WgpuScene3DPass>>, ?colorAdjustments:Dynamic, materialRenderers:js.lib.Map<String, Dynamic>, effects:js.lib.Map<String, flight.esm.types.render_wgpu_contract.Types.WgpuEffectRegistration>, ?canvasShapeCommands:Null<js.lib.Map<String, Dynamic>>, ?colorAdjustmentUnsupportedGuard:Null<flight.esm.types.render_contract.Types.ColorAdjustmentUnsupportedGuard>, ?effectPaddingResolvers:Null<js.lib.Map<String, flight.esm.types.render.Types.EffectPaddingResolver>>, ?renderRootGuard:Null<flight.esm.types.render_contract.Types.RenderRootGuard>, strokeTessellator:Null<flight.esm.types.render_contract.Types.StrokeTessellator>, shapeRasterizer:Null<flight.esm.types.render_contract.Types.ShapeRasterizer>, textureResolvers:js.lib.Map<String, flight.esm.types.render_wgpu_contract.Types.WgpuTextureResolver>, ?colorAdjustmentFeature:Null<flight.esm.types.render_wgpu_contract.Types.WgpuColorAdjustmentMaterialFeature>, ?colorAdjustmentFeatureGuard:Null<flight.esm.types.render_wgpu_contract.Types.WgpuColorAdjustmentMaterialFeatureGuard>, compressedTextureDecoder:Null<flight.esm.types.render_wgpu_compressed_texture_decoder_contract.Types.WgpuCompressedTextureDecoder>, compressedTextureUpload:Null<flight.esm.types.render_wgpu_contract.Types.WgpuCompressedTextureUploader>, ?customBatchShaders:Null<js.lib.Map<String, flight.esm.types.render_wgpu_contract.Types.WgpuCustomBatchShaderSource>>, ?customBatchShaderGuard:Dynamic, customMaterialShaders:js.lib.Map<String, String>, modifierSnippets:js.lib.Map<String, flight.esm.types.render_wgpu_contract.Types.WgpuModifierSnippet>, velocityWriters:js.lib.Map<String, flight.esm.types.render_wgpu_contract.Types.WgpuVelocityWriter>, gpuSkinning:Null<flight.esm.types.render_wgpu_contract.Types.WgpuSkinningAdapter> };
   public static final wgpuRichTextRenderer:flight.esm.types.render_contract.Types.Scene2DRenderer;
   public static final wgpuScale9ShapeRenderer:flight.esm.types.render_contract.Types.Scene2DRenderer;
   public static final wgpuScale9SpriteRenderer:flight.esm.types.render_contract.Types.Scene2DRenderer;
@@ -5717,6 +5732,7 @@ extern class Contract {
   public static function wgpuTiltShiftEffectRunner(ctx:flight.esm.types.render_wgpu_contract.Types.WgpuEffectContext, effect:flight.esm.types.effects.Types.Effect):Void;
   public static function wgpuToneMapEffectRunner(ctx:flight.esm.types.render_wgpu_contract.Types.WgpuEffectContext, effect:flight.esm.types.effects.Types.Effect):Void;
   public static final wgpuToonMeshMaterialRenderer:flight.esm.types.render_wgpu_contract.Types.WgpuMeshMaterialRenderer;
+  public static final wgpuTriangleBatchRenderer:flight.esm.types.render_contract.Types.Scene2DRenderer;
   public static final wgpuUnlitMeshMaterialRenderer:flight.esm.types.render_wgpu_contract.Types.WgpuMeshMaterialRenderer;
   public static final wgpuVertexColorMeshMaterialRenderer:flight.esm.types.render_wgpu_contract.Types.WgpuMeshMaterialRenderer;
   public static function wgpuVignetteEffectRunner(ctx:flight.esm.types.render_wgpu_contract.Types.WgpuEffectContext, effect:flight.esm.types.effects.Types.Effect):Void;

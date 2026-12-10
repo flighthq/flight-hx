@@ -7,16 +7,29 @@ extern class Contract {
   public static function acquireWgpuScale9ShapeRasterSurface(canvasHost:flight.esm.types.surface.Types.HostCanvasCapability, imageHost:flight.esm.types.image_contract.Types.HostImageCapability, data:Dynamic):Null<flight.esm.types.surface.Types.CanvasSurface>;
   public static function acquireWgpuShapeRasterSurface(canvasHost:flight.esm.types.surface.Types.HostCanvasCapability, imageHost:flight.esm.types.image_contract.Types.HostImageCapability, data:flight.esm.types.scene2d_wgpu_contract.Types.WgpuShapeRendererData):Null<flight.esm.types.surface.Types.CanvasSurface>;
   public static function areWgpuColorAdjustmentGuardsEnabled(state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState):Bool;
+  public static function areWgpuCustomShaderBatchGuardsEnabled(state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState):Bool;
   public static function buildWgpuScale9Mapper(bounds:flight.esm.types.geometry.Types.RectangleLike, scale9Grid:flight.esm.types.geometry.Types.RectangleLike, scaleX:Float, scaleY:Float):Null<flight.esm.types.shape.Types.Scale9Mapper>;
+  public static function composeWgpuCustomBatchShaderSource(source:flight.esm.types.render_wgpu_contract.Types.WgpuCustomBatchShaderSource, attributes:Array<Array<Dynamic>>, uniforms:Array<String>, textures:Array<String>):String;
   public static function createWgpuCacheState(ownerState:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState, deviceState:flight.esm.types.render_wgpu_contract.Types.WgpuDeviceState, ?options:flight.esm.types.render_wgpu_contract.Types.WgpuRenderStateOptions):flight.esm.types.render_wgpu_contract.Types.WgpuRenderState;
+  public static function createWgpuCustomShaderBatchBuffers():flight.esm.types.scene2d_wgpu_contract.Types.WgpuCustomShaderBatchBuffers;
+  public static function createWgpuCustomShaderQuadBatchData(_state:flight.esm.types.render_contract.Types.RenderState, _source:flight.esm.types.node.Types.NodeAny):flight.esm.types.node.Types.RendererData;
+  public static function createWgpuCustomShaderTriangleBatchData(_state:flight.esm.types.render_contract.Types.RenderState, _source:flight.esm.types.node.Types.NodeAny):flight.esm.types.node.Types.RendererData;
   public static function createWgpuRendererData<T>(data:T):Dynamic;
   public static function createWgpuRichTextData(_state:flight.esm.types.render_contract.Types.RenderState, _source:flight.esm.types.node.Types.NodeAny):flight.esm.types.node.Types.RendererData;
   public static function createWgpuScale9ShapeData(_state:flight.esm.types.render_contract.Types.RenderState, _source:flight.esm.types.node.Types.NodeAny):flight.esm.types.node.Types.RendererData;
   public static function createWgpuShapeData(_state:flight.esm.types.render_contract.Types.RenderState, _source:flight.esm.types.node.Types.NodeAny):flight.esm.types.node.Types.RendererData;
+  public static function createWgpuTriangleBatchData(_state:flight.esm.types.render_contract.Types.RenderState, _source:flight.esm.types.node.Types.NodeAny):flight.esm.types.node.Types.RendererData;
   public static function createWgpuVelocityTarget(state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState, width:Float, height:Float):flight.esm.types.render_wgpu_contract.Types.WgpuTextureRenderTarget;
+  public static function destroyWgpuCustomShaderQuadBatchData(state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState, data:flight.esm.types.node.Types.RendererData):Void;
+  public static function destroyWgpuCustomShaderTriangleBatchData(state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState, data:flight.esm.types.node.Types.RendererData):Void;
   public static function destroyWgpuRichTextData(state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState, data:flight.esm.types.node.Types.RendererData):Void;
   public static function destroyWgpuScale9ShapeData(state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState, data:flight.esm.types.node.Types.RendererData):Void;
   public static function destroyWgpuShapeData(state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState, data:flight.esm.types.node.Types.RendererData):Void;
+  public static function destroyWgpuTriangleBatchData(state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState, data:flight.esm.types.node.Types.RendererData):Void;
+  public static function disposeWgpuCustomShaderBatchBuffers(state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState, buffers:flight.esm.types.scene2d_wgpu_contract.Types.WgpuCustomShaderBatchBuffers):Void;
+  public static function drawWgpuCustomShaderQuadBatch(state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState, renderProxy:flight.esm.types.render_contract.Types.RenderProxy2D):Void;
+  public static function drawWgpuCustomShaderTriangleBatch(state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState, renderProxy:flight.esm.types.render_contract.Types.RenderProxy2D):Void;
+  public static function drawWgpuCustomShaderTriangles(state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState, triangles:flight.esm.types.render_contract.Types.RenderTrianglesLike, attributes:Dynamic, material:flight.esm.types.materials_contract.Types.CustomShaderMaterial, buffers:flight.esm.types.scene2d_wgpu_contract.Types.WgpuCustomShaderBatchBuffers, textureBindGroup:Dynamic, straightAlpha:Bool, matrix:js.lib.Float32Array, alpha:Float, colorMatrix:Null<js.lib.Float32Array>, blendMode:Null<String>):Void;
   public static function drawWgpuMeshShape(state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState, renderProxy:flight.esm.types.render_contract.Types.RenderProxy2D):Bool;
   public static function drawWgpuParticleEmitter2D(state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState, renderProxy:flight.esm.types.render_contract.Types.RenderProxy2D):Void;
   public static function drawWgpuRasterShape(state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState, renderProxy:flight.esm.types.render_contract.Types.RenderProxy2D):Void;
@@ -32,18 +45,22 @@ extern class Contract {
   public static function drawWgpuSprite(state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState, renderProxy:flight.esm.types.render_contract.Types.RenderProxy2D):Void;
   public static function drawWgpuTextInputOverlay(context:js.html.CanvasRenderingContext2D, source:flight.esm.types.text.Types.RichText, result:flight.esm.types.textlayout.Types.TextLayoutResult, fieldW:Float, fieldH:Float, _text:String):Void;
   public static function drawWgpuTextLabel(state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState, renderProxy:flight.esm.types.render_contract.Types.RenderProxy2D):Void;
+  public static function drawWgpuTriangleBatch(state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState, renderProxy:flight.esm.types.render_contract.Types.RenderProxy2D):Void;
   public static function drawWgpuVelocityQuad(ctx:flight.esm.types.render_wgpu_contract.Types.WgpuVelocityContext, x:Float, y:Float, width:Float, height:Float, velocityX:Float, velocityY:Float):Void;
   public static function enableWgpuClipSupport(state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState):Void;
   public static function enableWgpuColorAdjustmentGuards(state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState, logState:Null<flight.esm.types.log.Types.LogState>):Void;
+  public static function enableWgpuCustomShaderBatchGuards(state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState, logState:Null<flight.esm.types.log.Types.LogState>):Void;
   public static function enableWgpuRenderCache(state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState):Void;
   public static function enableWgpuStrokePathTessellation(state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState):Void;
   public static function enableWgpuTextInput():Void;
   public static function ensureWgpuQuadBatchResources(state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState):flight.esm.types.render_wgpu_contract.Types.WgpuQuadBatchResources;
   public static function ensureWgpuRenderCacheTarget(state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState, cache:flight.esm.types.render_contract.Types.RenderCache, width:Float, height:Float):flight.esm.types.render_wgpu_contract.Types.WgpuTextureRenderTarget;
+  public static function explainWgpuCustomShaderBatch(state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState, material:flight.esm.types.materials_contract.Types.CustomShaderMaterial, attributes:Dynamic, elementCount:Float):flight.esm.types.scene2d_wgpu_contract.Types.WgpuCustomShaderBatchExplanation;
   public static function flushWgpuQuadBatchWriter(state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState):Void;
   public static function getWgpuQuadBatchPipeline(state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState, resources:flight.esm.types.render_wgpu_contract.Types.WgpuQuadBatchResources, module:Dynamic, hasMaterialData:Bool, blendMode:Null<String>):Dynamic;
   public static function getWgpuQuadBatchPreludeWGSL():String;
   public static function getWgpuRenderCacheTarget(state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState, cache:flight.esm.types.render_contract.Types.RenderCache):Null<flight.esm.types.render_wgpu_contract.Types.WgpuTextureRenderTarget>;
+  public static function getWgpuRenderProxy2DColorMatrix(renderProxy:flight.esm.types.render_contract.Types.RenderProxy2D):Null<js.lib.Float32Array>;
   public static function getWgpuRenderStats(state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState):flight.esm.types.scene2d_wgpu_contract.Types.WgpuRenderStats;
   public static function getWgpuRendererData<T>(data:Null<flight.esm.types.node.Types.RendererData>):Dynamic;
   public static function getWgpuScale9ShapeData(data:flight.esm.types.node.Types.RendererData):Dynamic;
@@ -62,6 +79,7 @@ extern class Contract {
   public static function recordWgpuTextureUpload(state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState):Void;
   public static function refreshWgpuRenderCache(ownerState:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState, cacheState:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState, cache:flight.esm.types.render_contract.Types.RenderCache, source:flight.esm.types.scene2d_contract.Types.Node2D, ?options:Null<flight.esm.types.render_contract.Types.RenderCacheRefreshOptions>):Bool;
   public static function registerWgpuColorAdjustmentMaterialFeature(state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState):Void;
+  public static function registerWgpuCustomBatchShader(state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState, shaderKey:String, source:flight.esm.types.render_wgpu_contract.Types.WgpuCustomBatchShaderSource):Void;
   public static function registerWgpuRenderPreset(state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState, preset:flight.esm.types.render_wgpu_contract.Types.WgpuRenderRegistries):Void;
   public static function registerWgpuScene2DRenderPreset(state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState):Void;
   public static function registerWgpuShapeRasterizer(state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState, rasterizer:Null<flight.esm.types.render_contract.Types.ShapeRasterizer>):Void;
@@ -75,6 +93,8 @@ extern class Contract {
   public static function resetWgpuRenderStats(state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState):Void;
   public static final standardWgpuQuadMaterialRenderer:flight.esm.types.render_wgpu_contract.Types.WgpuQuadMaterialRenderer;
   public static final wgpuBitmapTextRenderer:flight.esm.types.render.Types.SpriteRenderer;
+  public static final wgpuCustomShaderQuadBatchRenderer:flight.esm.types.render.Types.SpriteRenderer;
+  public static final wgpuCustomShaderTriangleBatchRenderer:flight.esm.types.render_contract.Types.Scene2DRenderer;
   public static final wgpuMeshShapeRenderer:flight.esm.types.render_contract.Types.Scene2DRenderer;
   public static final wgpuMorphShapeRenderer:flight.esm.types.render_contract.Types.Scene2DRenderer;
   public static function wgpuNode2DVelocityWriter(ctx:flight.esm.types.render_wgpu_contract.Types.WgpuVelocityContext, node:Dynamic):Void;
@@ -84,7 +104,7 @@ extern class Contract {
   public static function wgpuQuadBatchVelocityWriter(ctx:flight.esm.types.render_wgpu_contract.Types.WgpuVelocityContext, node:Dynamic):Void;
   public static final wgpuRasterShapeRenderer:flight.esm.types.render_contract.Types.Scene2DRenderer;
   public static final wgpuRenderCacheRenderer:flight.esm.types.render_contract.Types.Scene2DRenderer;
-  public static final wgpuRenderInfrastructure:{ passes:Null<Array<flight.esm.types.render_wgpu_contract.Types.WgpuScene3DPass>>, ?colorAdjustments:Dynamic, materialRenderers:js.lib.Map<String, Dynamic>, effects:js.lib.Map<String, flight.esm.types.render_wgpu_contract.Types.WgpuEffectRegistration>, ?canvasShapeCommands:Null<js.lib.Map<String, Dynamic>>, ?colorAdjustmentUnsupportedGuard:Null<flight.esm.types.render_contract.Types.ColorAdjustmentUnsupportedGuard>, ?effectPaddingResolvers:Null<js.lib.Map<String, flight.esm.types.render.Types.EffectPaddingResolver>>, ?renderRootGuard:Null<flight.esm.types.render_contract.Types.RenderRootGuard>, strokeTessellator:Null<flight.esm.types.render_contract.Types.StrokeTessellator>, shapeRasterizer:Null<flight.esm.types.render_contract.Types.ShapeRasterizer>, textureResolvers:js.lib.Map<String, flight.esm.types.render_wgpu_contract.Types.WgpuTextureResolver>, ?colorAdjustmentFeature:Null<flight.esm.types.render_wgpu_contract.Types.WgpuColorAdjustmentMaterialFeature>, ?colorAdjustmentFeatureGuard:Null<flight.esm.types.render_wgpu_contract.Types.WgpuColorAdjustmentMaterialFeatureGuard>, compressedTextureDecoder:Null<flight.esm.types.render_wgpu_compressed_texture_decoder_contract.Types.WgpuCompressedTextureDecoder>, compressedTextureUpload:Null<flight.esm.types.render_wgpu_contract.Types.WgpuCompressedTextureUploader>, customMaterialShaders:js.lib.Map<String, String>, modifierSnippets:js.lib.Map<String, flight.esm.types.render_wgpu_contract.Types.WgpuModifierSnippet>, velocityWriters:js.lib.Map<String, flight.esm.types.render_wgpu_contract.Types.WgpuVelocityWriter>, gpuSkinning:Null<flight.esm.types.render_wgpu_contract.Types.WgpuSkinningAdapter> };
+  public static final wgpuRenderInfrastructure:{ passes:Null<Array<flight.esm.types.render_wgpu_contract.Types.WgpuScene3DPass>>, ?colorAdjustments:Dynamic, materialRenderers:js.lib.Map<String, Dynamic>, effects:js.lib.Map<String, flight.esm.types.render_wgpu_contract.Types.WgpuEffectRegistration>, ?canvasShapeCommands:Null<js.lib.Map<String, Dynamic>>, ?colorAdjustmentUnsupportedGuard:Null<flight.esm.types.render_contract.Types.ColorAdjustmentUnsupportedGuard>, ?effectPaddingResolvers:Null<js.lib.Map<String, flight.esm.types.render.Types.EffectPaddingResolver>>, ?renderRootGuard:Null<flight.esm.types.render_contract.Types.RenderRootGuard>, strokeTessellator:Null<flight.esm.types.render_contract.Types.StrokeTessellator>, shapeRasterizer:Null<flight.esm.types.render_contract.Types.ShapeRasterizer>, textureResolvers:js.lib.Map<String, flight.esm.types.render_wgpu_contract.Types.WgpuTextureResolver>, ?colorAdjustmentFeature:Null<flight.esm.types.render_wgpu_contract.Types.WgpuColorAdjustmentMaterialFeature>, ?colorAdjustmentFeatureGuard:Null<flight.esm.types.render_wgpu_contract.Types.WgpuColorAdjustmentMaterialFeatureGuard>, compressedTextureDecoder:Null<flight.esm.types.render_wgpu_compressed_texture_decoder_contract.Types.WgpuCompressedTextureDecoder>, compressedTextureUpload:Null<flight.esm.types.render_wgpu_contract.Types.WgpuCompressedTextureUploader>, ?customBatchShaders:Null<js.lib.Map<String, flight.esm.types.render_wgpu_contract.Types.WgpuCustomBatchShaderSource>>, ?customBatchShaderGuard:Dynamic, customMaterialShaders:js.lib.Map<String, String>, modifierSnippets:js.lib.Map<String, flight.esm.types.render_wgpu_contract.Types.WgpuModifierSnippet>, velocityWriters:js.lib.Map<String, flight.esm.types.render_wgpu_contract.Types.WgpuVelocityWriter>, gpuSkinning:Null<flight.esm.types.render_wgpu_contract.Types.WgpuSkinningAdapter> };
   public static final wgpuRichTextRenderer:flight.esm.types.render_contract.Types.Scene2DRenderer;
   public static final wgpuScale9ShapeRenderer:flight.esm.types.render_contract.Types.Scene2DRenderer;
   public static final wgpuScale9SpriteRenderer:flight.esm.types.render_contract.Types.Scene2DRenderer;
@@ -94,8 +114,10 @@ extern class Contract {
   public static final wgpuSpriteRenderer:flight.esm.types.render_contract.Types.Scene2DRenderer;
   public static final wgpuTextLabelRenderer:flight.esm.types.render_contract.Types.Scene2DRenderer;
   public static final wgpuTilemapRenderer:flight.esm.types.render.Types.SpriteRenderer;
+  public static final wgpuTriangleBatchRenderer:flight.esm.types.render_contract.Types.Scene2DRenderer;
   public static function writeWgpuQuadBatchAffineInstance(data:js.lib.Float32Array, base:Float, transform:flight.esm.types.geometry.Types.MatrixLike, width:Float, height:Float, uvOriginX:Float, uvOriginY:Float, uvAxisUX:Float, uvAxisUY:Float, uvAxisVX:Float, uvAxisVY:Float, alpha:Float):Void;
   public static function writeWgpuQuadBatchInstance(data:js.lib.Float32Array, base:Float, transform:flight.esm.types.geometry.Types.MatrixLike, width:Float, height:Float, u0:Float, v0:Float, u1:Float, v1:Float, alpha:Float):Void;
+  public static function writeWgpuRenderProxy2DClipMatrix(state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState, renderProxy:flight.esm.types.render_contract.Types.RenderProxy2D):js.lib.Float32Array;
 }
 #else
 #error "Flight ESM bindings require the JavaScript target and flight_esm."

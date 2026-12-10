@@ -2,6 +2,28 @@ package flight._hl.raw;
 
 // Raw externs generated from the native surface for C functions no typed extern binds.
 extern class RawG3 {
+	@:hlNative("flight", "flight_get_text_layout_result_line_widths")
+	public static function getTextLayoutResultLineWidths(arg0:hl.Bytes, arg1:hl.Bytes, arg2:Int, arg3:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_get_text_line_metrics_ascent")
+	public static function getTextLineMetricsAscent(arg0:hl.Bytes):Single;
+	@:hlNative("flight", "flight_get_text_line_metrics_descent")
+	public static function getTextLineMetricsDescent(arg0:hl.Bytes):Single;
+	@:hlNative("flight", "flight_get_text_line_metrics_height")
+	public static function getTextLineMetricsHeight(arg0:hl.Bytes):Single;
+	@:hlNative("flight", "flight_get_text_line_metrics_leading")
+	public static function getTextLineMetricsLeading(arg0:hl.Bytes):Single;
+	@:hlNative("flight", "flight_get_text_line_metrics_width")
+	public static function getTextLineMetricsWidth(arg0:hl.Bytes):Single;
+	@:hlNative("flight", "flight_get_text_line_metrics_x")
+	public static function getTextLineMetricsX(arg0:hl.Bytes):Single;
+	@:hlNative("flight", "flight_get_text_metrics_height")
+	public static function getTextMetricsHeight(arg0:hl.Bytes):Single;
+	@:hlNative("flight", "flight_get_text_metrics_num_lines")
+	public static function getTextMetricsNumLines(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_text_metrics_width")
+	public static function getTextMetricsWidth(arg0:hl.Bytes):Single;
+	@:hlNative("flight", "flight_get_text_segment_end")
+	public static function getTextSegmentEnd(arg0:hl.Bytes):Int;
 	@:hlNative("flight", "flight_get_text_segment_granularity_grapheme")
 	public static function getTextSegmentGranularityGrapheme():Int;
 	@:hlNative("flight", "flight_get_text_segment_granularity_sentence")
@@ -788,6 +810,12 @@ extern class RawG3 {
 	public static function getTreeViewControllerSelectedItem(arg0:hl.Bytes):hl.Bytes;
 	@:hlNative("flight", "flight_get_tree_view_controller_signals")
 	public static function getTreeViewControllerSignals(arg0:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_get_triangle_batch_attribute_count")
+	public static function getTriangleBatchAttributeCount(arg0:flight._hl.FlightNode):Int;
+	@:hlNative("flight", "flight_get_triangle_batch_attribute_name")
+	public static function getTriangleBatchAttributeName(arg0:flight._hl.FlightNode, arg1:Int):hl.Bytes;
+	@:hlNative("flight", "flight_get_triangle_batch_attributes")
+	public static function getTriangleBatchAttributes(arg0:flight._hl.FlightNode, arg1:hl.Bytes, arg2:hl.Bytes, arg3:hl.Bytes, arg4:Int, arg5:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_get_triangle_batch_colors")
 	public static function getTriangleBatchColors(arg0:flight._hl.FlightNode, arg1:hl.Bytes, arg2:Int, arg3:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_get_triangle_batch_culling")
@@ -1148,6 +1176,10 @@ extern class RawG3 {
 	public static function getWgpuCompressedTextureSupportEtc2(arg0:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_get_wgpu_custom_shader_mesh_material_renderer")
 	public static function getWgpuCustomShaderMeshMaterialRenderer():hl.Abstract<"FlightBuiltinWgpuMeshMaterialRenderer">;
+	@:hlNative("flight", "flight_get_wgpu_custom_shader_quad_batch_renderer")
+	public static function getWgpuCustomShaderQuadBatchRenderer():hl.Abstract<"FlightBuiltinWgpuNodeRenderer">;
+	@:hlNative("flight", "flight_get_wgpu_custom_shader_triangle_batch_renderer")
+	public static function getWgpuCustomShaderTriangleBatchRenderer():hl.Abstract<"FlightBuiltinWgpuNodeRenderer">;
 	@:hlNative("flight", "flight_get_wgpu_depth_mesh_material_renderer")
 	public static function getWgpuDepthMeshMaterialRenderer():hl.Abstract<"FlightBuiltinWgpuMeshMaterialRenderer">;
 	@:hlNative("flight", "flight_get_wgpu_device_loss")
@@ -1392,6 +1424,16 @@ extern class RawG3 {
 	public static function getWgpuTilemapRenderer():hl.Abstract<"FlightBuiltinWgpuNodeRenderer">;
 	@:hlNative("flight", "flight_get_wgpu_toon_mesh_material_renderer")
 	public static function getWgpuToonMeshMaterialRenderer():hl.Abstract<"FlightBuiltinWgpuMeshMaterialRenderer">;
+	@:hlNative("flight", "flight_get_wgpu_triangle_batch_renderer")
+	public static function getWgpuTriangleBatchRenderer():hl.Abstract<"FlightBuiltinWgpuNodeRenderer">;
+	@:hlNative("flight", "flight_get_wgpu_triangles_buffers_color_capacity")
+	public static function getWgpuTrianglesBuffersColorCapacity(arg0:hl.Bytes):haxe.Int64;
+	@:hlNative("flight", "flight_get_wgpu_triangles_buffers_index_capacity")
+	public static function getWgpuTrianglesBuffersIndexCapacity(arg0:hl.Bytes):haxe.Int64;
+	@:hlNative("flight", "flight_get_wgpu_triangles_buffers_position_capacity")
+	public static function getWgpuTrianglesBuffersPositionCapacity(arg0:hl.Bytes):haxe.Int64;
+	@:hlNative("flight", "flight_get_wgpu_triangles_buffers_uv_capacity")
+	public static function getWgpuTrianglesBuffersUvCapacity(arg0:hl.Bytes):haxe.Int64;
 	@:hlNative("flight", "flight_get_wgpu_unlit_mesh_material_renderer")
 	public static function getWgpuUnlitMeshMaterialRenderer():hl.Abstract<"FlightBuiltinWgpuMeshMaterialRenderer">;
 	@:hlNative("flight", "flight_get_wgpu_vertex_buffer_layout_record_array_stride")

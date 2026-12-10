@@ -1273,6 +1273,8 @@ typedef GamepadButtonKind = flight.esm.types.input.Types.GamepadButtonKind;
 
 typedef GamepadMapping = flight.esm.types.input.Types.GamepadMapping;
 
+typedef GamepadRumbleOptions = flight.esm.types.input.Types.GamepadRumbleOptions;
+
 typedef GamepadStickOutput = flight.esm.types.input.Types.GamepadStickOutput;
 
 typedef GeolocationAccessOutcome = flight.esm.types.geolocation_contract.Types.GeolocationAccessOutcome;
@@ -1363,7 +1365,13 @@ typedef GlCubeRenderTargetOptions = flight.esm.types.render_gl.Types.GlCubeRende
 
 typedef GlCullFaceKind = flight.esm.types.render_gl.Types.GlCullFaceKind;
 
+typedef GlCustomBatchShaderSource = flight.esm.types.render_gl.Types.GlCustomBatchShaderSource;
+
 typedef GlCustomMaterialShaderSource = flight.esm.types.render_gl.Types.GlCustomMaterialShaderSource;
+
+typedef GlCustomShaderBatchExplanation = flight.esm.types.scene2d_gl.Types.GlCustomShaderBatchExplanation;
+
+typedef GlCustomShaderBatchStatus = flight.esm.types.scene2d_gl.Types.GlCustomShaderBatchStatus;
 
 typedef GlCustomShaderSourceGuard = flight.esm.types.effects_gl.Types.GlCustomShaderSourceGuard;
 
@@ -1530,6 +1538,8 @@ typedef GlTextureWrapKind = flight.esm.types.render_gl.Types.GlTextureWrapKind;
 typedef GlToonDefineKey = flight.esm.types.scene3d_gl.Types.GlToonDefineKey;
 
 typedef GlToonProgram = flight.esm.types.scene3d_gl.Types.GlToonProgram;
+
+typedef GlTrianglesResources = flight.esm.types.render_gl.Types.GlTrianglesResources;
 
 typedef GlUniformColorScaleBiasShader = flight.esm.types.render_gl.Types.GlUniformColorScaleBiasShader;
 
@@ -1880,6 +1890,8 @@ typedef HostInputCapabilities = flight.esm.types.input.Types.HostInputCapabiliti
 typedef HostInputDropFileCapability = flight.esm.types.input.Types.HostInputDropFileCapability;
 
 typedef HostInputFocusCapability = flight.esm.types.input.Types.HostInputFocusCapability;
+
+typedef HostInputGamepadRumbleCapability = flight.esm.types.input.Types.HostInputGamepadRumbleCapability;
 
 typedef HostInputIngressCapability = flight.esm.types.input.Types.HostInputIngressCapability;
 

@@ -14,7 +14,9 @@ extern class Contract {
   public static function createQuadBatchData():flight.esm.types.quadbatch.Types.QuadBatchData;
   public static function createQuadBatchRuntime():flight.esm.types.quadbatch.Types.QuadBatchRuntime;
   public static function createQuadBatchSignals():flight.esm.types.quadbatch.Types.QuadBatchSignals;
+  public static function createQuadBatchTriangles():flight.esm.types.quadbatch_contract.Types.QuadBatchTriangles;
   public static function enableQuadBatchSignals(target:flight.esm.types.quadbatch.Types.QuadBatch):flight.esm.types.quadbatch.Types.QuadBatchSignals;
+  public static function expandQuadBatchTriangles(out:flight.esm.types.quadbatch_contract.Types.QuadBatchTriangles, source:flight.esm.types.quadbatch.Types.QuadBatch):Void;
   public static function getQuadBatchCapacity(source:flight.esm.types.quadbatch.Types.QuadBatch):Float;
   public static function getQuadBatchInstanceId(source:flight.esm.types.quadbatch.Types.QuadBatch, index:Float):Float;
   public static function getQuadBatchInstanceTransform(out:flight.esm.types.geometry.Types.Vector2Like, source:flight.esm.types.quadbatch.Types.QuadBatch, index:Float):Bool;

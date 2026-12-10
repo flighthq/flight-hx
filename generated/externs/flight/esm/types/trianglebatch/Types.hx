@@ -5,7 +5,7 @@ typedef TriangleBatch = { data:flight.esm.types.trianglebatch.Types.TriangleBatc
 
 typedef TriangleBatchCulling = String;
 
-typedef TriangleBatchData = { colors:Null<js.lib.Uint32Array>, culling:flight.esm.types.trianglebatch.Types.TriangleBatchCulling, indexCount:Float, indices:js.lib.Uint32Array, positions:js.lib.Float32Array, texture:Dynamic, uvs:js.lib.Float32Array, version:Float, vertexCount:Float };
+typedef TriangleBatchData = { ?attributes:Dynamic, colors:Null<js.lib.Uint32Array>, culling:flight.esm.types.trianglebatch.Types.TriangleBatchCulling, indexCount:Float, indices:js.lib.Uint32Array, positions:js.lib.Float32Array, texture:Dynamic, uvs:js.lib.Float32Array, version:Float, vertexCount:Float };
 
 typedef TriangleBatchExplanation = { outOfRangeIndexCount:Float, partialTriangleIndexCount:Float, status:flight.esm.types.trianglebatch.Types.TriangleBatchStatus, triangleCount:Float };
 

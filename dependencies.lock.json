@@ -5,8 +5,8 @@
     {
       "name": "flight",
       "repository": "https://github.com/flighthq/flight",
-      "branch": "develop",
-      "commit": "221f54cc877c6407cbef63c939305165f151a7e1"
+      "branch": "main",
+      "commit": "156f4dca412277254e816eabd7a0ce93bd46c0a3"
     }
   ]
 }

@@ -8,8 +8,10 @@ extern class Contract {
   public static function acquireGlScale9ShapeRasterSurface(canvasHost:flight.esm.types.surface.Types.HostCanvasCapability, imageHost:flight.esm.types.image_contract.Types.HostImageCapability, data:Dynamic):Null<flight.esm.types.surface.Types.CanvasSurface>;
   public static function acquireGlShapeRasterSurface(canvasHost:flight.esm.types.surface.Types.HostCanvasCapability, imageHost:flight.esm.types.image_contract.Types.HostImageCapability, data:flight.esm.types.scene2d_gl.Types.GlShapeRendererData):Null<flight.esm.types.surface.Types.CanvasSurface>;
   public static function areGlColorAdjustmentGuardsEnabled(state:flight.esm.types.render_gl.Types.GlRenderState):Bool;
+  public static function areGlCustomShaderBatchGuardsEnabled(state:flight.esm.types.render_gl.Types.GlRenderState):Bool;
   public static function bindGlQuadBatchBaseAttributes(state:flight.esm.types.render_gl.Types.GlRenderState, locCorner:Float):Void;
   public static function buildGlScale9Mapper(bounds:flight.esm.types.geometry.Types.RectangleLike, scale9Grid:flight.esm.types.geometry.Types.RectangleLike, scaleX:Float, scaleY:Float):Null<flight.esm.types.shape.Types.Scale9Mapper>;
+  public static function composeGlCustomBatchShaderSource(source:flight.esm.types.render_gl.Types.GlCustomBatchShaderSource, attributes:Array<Array<Dynamic>>, textures:Array<String>):Dynamic;
   public static function createGlCacheState(ownerState:flight.esm.types.render_gl.Types.GlRenderState, ?options:flight.esm.types.render_gl.Types.GlRenderStateOptions):flight.esm.types.render_gl.Types.GlRenderState;
   public static function createGlRichTextData(_state:flight.esm.types.render_gl.Types.GlRenderState, _source:flight.esm.types.node.Types.NodeAny):flight.esm.types.node.Types.RendererData;
   public static function createGlScale9ShapeData(_state:flight.esm.types.render_gl.Types.GlRenderState, _source:flight.esm.types.node.Types.NodeAny):Null<flight.esm.types.node.Types.RendererData>;
@@ -18,6 +20,9 @@ extern class Contract {
   public static function destroyGlRichTextData(state:flight.esm.types.render_gl.Types.GlRenderState, data:flight.esm.types.node.Types.RendererData):Void;
   public static function destroyGlScale9ShapeData(state:flight.esm.types.render_gl.Types.GlRenderState, data:flight.esm.types.node.Types.RendererData):Void;
   public static function destroyGlShapeData(state:flight.esm.types.render_gl.Types.GlRenderState, data:flight.esm.types.node.Types.RendererData):Void;
+  public static function drawGlCustomShaderQuadBatch(state:flight.esm.types.render_gl.Types.GlRenderState, renderProxy:flight.esm.types.render_contract.Types.RenderProxy2D):Void;
+  public static function drawGlCustomShaderTriangleBatch(state:flight.esm.types.render_gl.Types.GlRenderState, renderProxy:flight.esm.types.render_contract.Types.RenderProxy2D):Void;
+  public static function drawGlCustomShaderTriangles(state:flight.esm.types.render_gl.Types.GlRenderState, triangles:flight.esm.types.render_contract.Types.RenderTrianglesLike, attributes:Dynamic, material:flight.esm.types.materials_contract.Types.CustomShaderMaterial, texture:Null<flight.esm.types.render_gl.Types.GlTextureRealization>, matrix:js.lib.Float32Array, alpha:Float, colorMatrix:Null<js.lib.Float32Array>):Void;
   public static function drawGlMeshShape(state:flight.esm.types.render_gl.Types.GlRenderState, renderProxy:flight.esm.types.render_contract.Types.RenderProxy2D):Bool;
   public static function drawGlParticleEmitter2D(state:flight.esm.types.render_gl.Types.GlRenderState, renderProxy:flight.esm.types.render_contract.Types.RenderProxy2D):Void;
   public static function drawGlRasterShape(state:flight.esm.types.render_gl.Types.GlRenderState, renderProxy:flight.esm.types.render_contract.Types.RenderProxy2D):Void;
@@ -33,23 +38,29 @@ extern class Contract {
   public static function drawGlSprite(state:flight.esm.types.render_gl.Types.GlRenderState, renderProxy:flight.esm.types.render_contract.Types.RenderProxy2D):Void;
   public static function drawGlTextInputOverlay(context:js.html.CanvasRenderingContext2D, source:flight.esm.types.text.Types.RichText, result:flight.esm.types.textlayout.Types.TextLayoutResult, fieldW:Float, fieldH:Float, _text:String):Void;
   public static function drawGlTextLabel(state:flight.esm.types.render_gl.Types.GlRenderState, renderProxy:flight.esm.types.render_contract.Types.RenderProxy2D):Void;
+  public static function drawGlTriangleBatch(state:flight.esm.types.render_gl.Types.GlRenderState, renderProxy:flight.esm.types.render_contract.Types.RenderProxy2D):Void;
   public static function drawGlVelocityQuad(ctx:flight.esm.types.render_gl.Types.GlVelocityContext, x:Float, y:Float, width:Float, height:Float, velocityX:Float, velocityY:Float):Void;
   public static function enableGlClipSupport(state:flight.esm.types.render_gl.Types.GlRenderState):Void;
   public static function enableGlColorAdjustmentGuards(state:flight.esm.types.render_gl.Types.GlRenderState, logState:Null<flight.esm.types.log.Types.LogState>):Void;
+  public static function enableGlCustomShaderBatchGuards(state:flight.esm.types.render_gl.Types.GlRenderState, logState:Null<flight.esm.types.log.Types.LogState>):Void;
   public static function enableGlRenderCache(state:flight.esm.types.render_gl.Types.GlRenderState):Void;
   public static function enableGlStrokePathTessellation(state:flight.esm.types.render_gl.Types.GlRenderState):Void;
   public static function enableGlTextInput():Void;
   public static function ensureGlQuadBatchShader(state:flight.esm.types.render_gl.Types.GlRenderState):flight.esm.types.render_gl.Types.GlQuadBatchShader;
   public static function ensureGlRenderCacheTarget(ownerState:flight.esm.types.render_gl.Types.GlRenderState, cache:flight.esm.types.render_contract.Types.RenderCache, width:Float, height:Float):flight.esm.types.render_gl.Types.GlTextureRenderTarget;
   public static function ensureGlShapeMeshProgram(state:flight.esm.types.render_gl.Types.GlRenderState):flight.esm.types.render_gl.Types.GlShapeMeshBinding;
+  public static function explainGlCustomShaderBatch(state:flight.esm.types.render_gl.Types.GlRenderState, material:flight.esm.types.materials_contract.Types.CustomShaderMaterial, attributes:Dynamic, elementCount:Float):flight.esm.types.scene2d_gl.Types.GlCustomShaderBatchExplanation;
   public static function explainGlScene2DCoverage(out:Array<flight.esm.types.render_contract.Types.SceneCoverageEntry>, state:flight.esm.types.render_gl.Types.GlRenderState, usage:flight.esm.types.scene2d_contract.Types.Scene2DKindUsage, catalog:flight.esm.types.render_contract.Types.SceneCoverageCatalog):Void;
   public static function flushGlQuadBatchWriter(state:flight.esm.types.render_gl.Types.GlRenderState):Void;
   public static function getGlRenderCacheTarget(ownerState:flight.esm.types.render_gl.Types.GlRenderState, cache:flight.esm.types.render_contract.Types.RenderCache):Null<flight.esm.types.render_gl.Types.GlTextureRenderTarget>;
+  public static function getGlRenderProxy2DColorMatrix(renderProxy:flight.esm.types.render_contract.Types.RenderProxy2D):Null<js.lib.Float32Array>;
   public static function getGlScale9ShapeData(data:flight.esm.types.node.Types.RendererData):Dynamic;
   public static function getGlShapeData(data:flight.esm.types.node.Types.RendererData):flight.esm.types.scene2d_gl.Types.GlShapeRendererData;
   public static function getGlShapeRasterizer(state:flight.esm.types.render_gl.Types.GlRenderState):Null<flight.esm.types.render_contract.Types.ShapeRasterizer>;
   public static function getGlVelocityWriter(state:flight.esm.types.render_gl.Types.GlRenderState, kind:String):Null<flight.esm.types.render_gl.Types.GlVelocityWriter>;
   public static final glBitmapTextRenderer:flight.esm.types.render.Types.SpriteRenderer;
+  public static final glCustomShaderQuadBatchRenderer:flight.esm.types.render.Types.SpriteRenderer;
+  public static final glCustomShaderTriangleBatchRenderer:flight.esm.types.render_contract.Types.Scene2DRenderer;
   public static final glMeshShapeRenderer:flight.esm.types.render_contract.Types.Scene2DRenderer;
   public static final glMorphShapeRenderer:flight.esm.types.render_contract.Types.Scene2DRenderer;
   public static function glNode2DVelocityWriter(context:flight.esm.types.render_gl.Types.GlVelocityContext, node:Dynamic):Void;
@@ -59,7 +70,7 @@ extern class Contract {
   public static function glQuadBatchVelocityWriter(context:flight.esm.types.render_gl.Types.GlVelocityContext, node:Dynamic):Void;
   public static final glRasterShapeRenderer:flight.esm.types.render_contract.Types.Scene2DRenderer;
   public static final glRenderCacheRenderer:flight.esm.types.render_contract.Types.Scene2DRenderer;
-  public static final glRenderInfrastructure:{ passes:Null<Array<flight.esm.types.render_gl.Types.GlScene3DPass>>, ?colorAdjustments:Dynamic, materialRenderers:js.lib.Map<String, Dynamic>, effects:js.lib.Map<String, flight.esm.types.render_gl.Types.GlEffectRegistration>, ?canvasShapeCommands:Null<js.lib.Map<String, Dynamic>>, ?colorAdjustmentUnsupportedGuard:Null<flight.esm.types.render_contract.Types.ColorAdjustmentUnsupportedGuard>, ?effectPaddingResolvers:Null<js.lib.Map<String, flight.esm.types.render.Types.EffectPaddingResolver>>, ?renderRootGuard:Null<flight.esm.types.render_contract.Types.RenderRootGuard>, strokeTessellator:Null<flight.esm.types.render_contract.Types.StrokeTessellator>, shapeRasterizer:Null<flight.esm.types.render_contract.Types.ShapeRasterizer>, textureResolvers:js.lib.Map<String, flight.esm.types.render_gl.Types.GlTextureResolver>, blendRealizations:js.lib.Map<String, flight.esm.types.render_gl.Types.GlBlendRealization>, ?colorAdjustmentFeature:Null<flight.esm.types.render_gl.Types.GlColorAdjustmentMaterialFeature>, ?colorAdjustmentFeatureGuard:Null<flight.esm.types.render_gl.Types.GlColorAdjustmentMaterialFeatureGuard>, compressedTextureDecoder:Null<flight.esm.types.render_gl.Types.GlCompressedTextureDecoder>, compressedTextureUpload:Null<flight.esm.types.render_gl.Types.GlCompressedTextureUploader>, customEffectShaders:js.lib.Map<String, String>, customMaterialShaders:js.lib.Map<String, flight.esm.types.render_gl.Types.GlCustomMaterialShaderSource>, modifierSnippets:js.lib.Map<String, flight.esm.types.render_gl.Types.GlModifierSnippet>, pbrExtensions:js.lib.Map<String, flight.esm.types.render_gl.Types.GlPbrExtensionRegistration>, velocityWriters:js.lib.Map<String, flight.esm.types.render_gl.Types.GlVelocityWriter> };
+  public static final glRenderInfrastructure:{ passes:Null<Array<flight.esm.types.render_gl.Types.GlScene3DPass>>, ?colorAdjustments:Dynamic, materialRenderers:js.lib.Map<String, Dynamic>, effects:js.lib.Map<String, flight.esm.types.render_gl.Types.GlEffectRegistration>, ?canvasShapeCommands:Null<js.lib.Map<String, Dynamic>>, ?colorAdjustmentUnsupportedGuard:Null<flight.esm.types.render_contract.Types.ColorAdjustmentUnsupportedGuard>, ?effectPaddingResolvers:Null<js.lib.Map<String, flight.esm.types.render.Types.EffectPaddingResolver>>, ?renderRootGuard:Null<flight.esm.types.render_contract.Types.RenderRootGuard>, strokeTessellator:Null<flight.esm.types.render_contract.Types.StrokeTessellator>, shapeRasterizer:Null<flight.esm.types.render_contract.Types.ShapeRasterizer>, textureResolvers:js.lib.Map<String, flight.esm.types.render_gl.Types.GlTextureResolver>, blendRealizations:js.lib.Map<String, flight.esm.types.render_gl.Types.GlBlendRealization>, ?colorAdjustmentFeature:Null<flight.esm.types.render_gl.Types.GlColorAdjustmentMaterialFeature>, ?colorAdjustmentFeatureGuard:Null<flight.esm.types.render_gl.Types.GlColorAdjustmentMaterialFeatureGuard>, compressedTextureDecoder:Null<flight.esm.types.render_gl.Types.GlCompressedTextureDecoder>, compressedTextureUpload:Null<flight.esm.types.render_gl.Types.GlCompressedTextureUploader>, ?customBatchShaders:Null<js.lib.Map<String, flight.esm.types.render_gl.Types.GlCustomBatchShaderSource>>, ?customBatchShaderGuard:Dynamic, customEffectShaders:js.lib.Map<String, String>, customMaterialShaders:js.lib.Map<String, flight.esm.types.render_gl.Types.GlCustomMaterialShaderSource>, modifierSnippets:js.lib.Map<String, flight.esm.types.render_gl.Types.GlModifierSnippet>, pbrExtensions:js.lib.Map<String, flight.esm.types.render_gl.Types.GlPbrExtensionRegistration>, velocityWriters:js.lib.Map<String, flight.esm.types.render_gl.Types.GlVelocityWriter> };
   public static final glRichTextRenderer:flight.esm.types.render_contract.Types.Scene2DRenderer;
   public static final glScale9ShapeRenderer:flight.esm.types.render_contract.Types.Scene2DRenderer;
   public static final glScale9SpriteRenderer:flight.esm.types.render_contract.Types.Scene2DRenderer;
@@ -69,6 +80,7 @@ extern class Contract {
   public static final glSpriteRenderer:flight.esm.types.render_contract.Types.Scene2DRenderer;
   public static final glTextLabelRenderer:flight.esm.types.render_contract.Types.Scene2DRenderer;
   public static final glTilemapRenderer:flight.esm.types.render.Types.SpriteRenderer;
+  public static final glTriangleBatchRenderer:flight.esm.types.render_contract.Types.Scene2DRenderer;
   public static function hasGlScene2DCoverage(state:flight.esm.types.render_gl.Types.GlRenderState, usage:flight.esm.types.scene2d_contract.Types.Scene2DKindUsage):Bool;
   public static function initializeGlRichTextData(out:flight.esm.types.entity_contract.Types.EntityConstruction<Dynamic>, _state:flight.esm.types.render_gl.Types.GlRenderState, _source:flight.esm.types.node.Types.NodeAny):Void;
   public static function initializeGlScale9ShapeData(out:flight.esm.types.entity_contract.Types.EntityConstruction<Dynamic>, _state:flight.esm.types.render_gl.Types.GlRenderState, _source:flight.esm.types.node.Types.NodeAny):Void;
@@ -83,6 +95,7 @@ extern class Contract {
   public static function recordGlQuadBatchColorScaleBias(state:flight.esm.types.render_gl.Types.GlRenderState, colorScaleBias:Dynamic, instanceIndex:Float):Void;
   public static function refreshGlRenderCache(ownerState:flight.esm.types.render_gl.Types.GlRenderState, cacheState:flight.esm.types.render_gl.Types.GlRenderState, cache:flight.esm.types.render_contract.Types.RenderCache, source:flight.esm.types.scene2d_contract.Types.Node2D, ?options:Null<flight.esm.types.render_contract.Types.RenderCacheRefreshOptions>):Bool;
   public static function registerGlColorAdjustmentMaterialFeature(state:flight.esm.types.render_gl.Types.GlRenderState):Void;
+  public static function registerGlCustomBatchShader(state:flight.esm.types.render_gl.Types.GlRenderState, shaderKey:String, source:flight.esm.types.render_gl.Types.GlCustomBatchShaderSource):Void;
   public static function registerGlShapeRasterizer(state:flight.esm.types.render_gl.Types.GlRenderState, rasterizer:Null<flight.esm.types.render_contract.Types.ShapeRasterizer>):Void;
   public static function registerGlStandardMaterial(state:flight.esm.types.render_gl.Types.GlRenderState):Void;
   public static function registerGlTextInputOverlay(overlay:flight.esm.types.scene2d_gl.Types.GlRichTextOverlay):Void;
@@ -96,6 +109,7 @@ extern class Contract {
   public static function useGlQuadBatchProgram(state:flight.esm.types.render_gl.Types.GlRenderState, program:Dynamic):Void;
   public static function writeGlQuadBatchAffineInstance(data:js.lib.Float32Array, base:Float, transform:flight.esm.types.geometry.Types.MatrixLike, width:Float, height:Float, uvOriginX:Float, uvOriginY:Float, uvAxisUX:Float, uvAxisUY:Float, uvAxisVX:Float, uvAxisVY:Float, alpha:Float):Void;
   public static function writeGlQuadBatchInstance(data:js.lib.Float32Array, base:Float, transform:flight.esm.types.geometry.Types.MatrixLike, width:Float, height:Float, u0:Float, v0:Float, u1:Float, v1:Float, alpha:Float):Void;
+  public static function writeGlRenderProxy2DClipMatrix(state:flight.esm.types.render_gl.Types.GlRenderState, renderProxy:flight.esm.types.render_contract.Types.RenderProxy2D):js.lib.Float32Array;
 }
 #else
 #error "Flight ESM bindings require the JavaScript target and flight_esm."

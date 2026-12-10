@@ -32,6 +32,8 @@ extern class Scene2dCanvas {
 	public static final canvasDrawRectangle:flight._js.CanvasShapeCommand<String>;
 	@:native("canvasDrawRoundedRectangle")
 	public static final canvasDrawRoundedRectangle:flight._js.CanvasShapeCommand<String>;
+	@:native("canvasDrawTriangles")
+	public static final canvasDrawTriangles:flight._js.CanvasShapeCommand<String>;
 	@:native("canvasEndFill")
 	public static final canvasEndFill:flight._js.CanvasShapeCommand<String>;
 	@:native("canvasLineGradientStyle")
@@ -78,6 +80,8 @@ extern class Scene2dCanvas {
 	public static final canvasTextureShapeCommands:Array<flight._js.CanvasShapeCommand<Dynamic>>;
 	@:native("canvasTilemapRenderer")
 	public static final canvasTilemapRenderer:flight._js.SpriteRenderer;
+	@:native("canvasTriangleBatchRenderer")
+	public static final canvasTriangleBatchRenderer:flight._js.Scene2DRenderer;
 	@:native("connectCanvasTextureResolverMisses")
 	public static function connectCanvasTextureResolverMisses(resolvers:flight._js.CanvasTextureResolvers, state:flight._js.RenderState):Void;
 	@:native("createCanvasCacheState")

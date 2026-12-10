@@ -2,6 +2,12 @@ package flight._cpp.raw;
 
 // Raw externs generated from the native surface for C functions no typed extern binds.
 extern class RawC1 {
+	@:native("flight_create_scene_3d_forward_light_selection")
+	public static function createScene3dForwardLightSelection():cpp.Star<cpp.Void>;
+	@:native("flight_create_scene_3d_forward_light_selection_explanation")
+	public static function createScene3dForwardLightSelectionExplanation():cpp.Star<cpp.Void>;
+	@:native("flight_create_scene3d_from_3ds")
+	public static function createScene3dFrom3ds(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_create_scene3d_from_awd2")
 	public static function createScene3dFromAwd2(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_create_scene3d_from_document")
@@ -112,6 +118,8 @@ extern class RawC1 {
 	public static function createSfntGlyphBounds(arg0:Single, arg1:Single, arg2:Single, arg3:Single):cpp.Star<cpp.Void>;
 	@:native("flight_create_shaded_material_options")
 	public static function createShadedMaterialOptions():cpp.Star<cpp.Void>;
+	@:native("flight_create_shader_attribute")
+	public static function createShaderAttribute():cpp.Star<cpp.Void>;
 	@:native("flight_create_shape_bounds_command")
 	public static function createShapeBoundsCommand(arg0:cpp.ConstCharStar):cpp.Star<cpp.Void>;
 	@:native("flight_create_shape_bounds_state")
@@ -860,6 +868,8 @@ extern class RawC1 {
 	public static function createWgpuTextureRenderTarget(arg0:cpp.Star<cpp.Void>, arg1:Float, arg2:Float, arg3:Int, arg4:Int, arg5:Int):cpp.Star<cpp.Void>;
 	@:native("flight_create_wgpu_texture_render_target_descriptor")
 	public static function createWgpuTextureRenderTargetDescriptor():cpp.Star<cpp.Void>;
+	@:native("flight_create_wgpu_triangles_buffers")
+	public static function createWgpuTrianglesBuffers():cpp.Star<cpp.Void>;
 	@:native("flight_create_window_bounds")
 	public static function createWindowBounds():cpp.Star<cpp.Void>;
 	@:native("flight_create_window_controller")

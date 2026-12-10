@@ -22,6 +22,7 @@ typedef RenderProxy2D = {
 	var rendererDataSource:Null<flight._js.NodeAny>;
 	var rendererMapId:Float;
 	var source:flight._js.Node2D;
+	var sourceKind:String;
 	var transform2D:flight._js.Matrix;
 	var transformFrameId:Float;
 	var traverseChildren:Bool;

@@ -9,13 +9,17 @@ typedef GamepadButtonKind = String;
 
 typedef GamepadMapping = String;
 
+typedef GamepadRumbleOptions = { durationMs:Float, strongMagnitude:Float, weakMagnitude:Float };
+
 typedef GamepadStickOutput = { x:Float, y:Float };
 
-typedef HostInputCapabilities = { ?dropFile:Null<flight.esm.types.input.Types.HostInputDropFileCapability>, ?focus:Null<flight.esm.types.input.Types.HostInputFocusCapability>, ?ingress:Null<flight.esm.types.input.Types.HostInputIngressCapability>, ?pointerLock:Null<flight.esm.types.input.Types.HostInputPointerLockCapability>, ?target:Null<flight.esm.types.input.Types.HostInputTargetCapability> };
+typedef HostInputCapabilities = { ?dropFile:Null<flight.esm.types.input.Types.HostInputDropFileCapability>, ?focus:Null<flight.esm.types.input.Types.HostInputFocusCapability>, ?gamepadRumble:Null<flight.esm.types.input.Types.HostInputGamepadRumbleCapability>, ?ingress:Null<flight.esm.types.input.Types.HostInputIngressCapability>, ?pointerLock:Null<flight.esm.types.input.Types.HostInputPointerLockCapability>, ?target:Null<flight.esm.types.input.Types.HostInputTargetCapability> };
 
 typedef HostInputDropFileCapability = { provider:Dynamic, subscribe:((arg0:flight.esm.types.input.Types.InputTargetHandleRaw, arg1:Dynamic) -> flight.esm.types.input.Types.InputIngressRelease) };
 
 typedef HostInputFocusCapability = { provider:Dynamic, subscribe:((arg0:flight.esm.types.input.Types.InputTargetHandleRaw, arg1:Dynamic, arg2:Dynamic) -> flight.esm.types.input.Types.InputIngressRelease) };
+
+typedef HostInputGamepadRumbleCapability = { provider:Dynamic, play:((gamepad:Float, options:flight.esm.types.input.Types.GamepadRumbleOptions) -> Bool), reset:((gamepad:Float) -> Bool) };
 
 typedef HostInputIngressCapability = { provider:Dynamic, attachGamepad:flight.esm.types.input.Types.InputIngressAttach, attachKeyboard:flight.esm.types.input.Types.InputIngressAttach, attachPointer:flight.esm.types.input.Types.InputIngressAttach, attachRelativePointer:flight.esm.types.input.Types.InputIngressAttach, attachText:flight.esm.types.input.Types.InputIngressAttach, attachWheel:flight.esm.types.input.Types.InputIngressAttach };
 
@@ -29,7 +33,7 @@ typedef InputGamepadAxisData = { axis:Float, gamepad:Float, timeStamp:Float, val
 
 typedef InputGamepadButtonData = { button:Float, gamepad:Float, timeStamp:Float, value:Float };
 
-typedef InputGamepadConnectData = { gamepad:Float, id:String, mapping:flight.esm.types.input.Types.GamepadMapping };
+typedef InputGamepadConnectData = { gamepad:Float, id:String, mapping:flight.esm.types.input.Types.GamepadMapping, ?productId:Null<Float>, ?vendorId:Null<Float> };
 
 typedef InputIngressAttach = ((arg0:flight.esm.types.host.Types.InputIngressSource, arg1:flight.esm.types.input.Types.InputIngressSink, ?arg2:Null<flight.esm.types.input.Types.AttachInputOptions>) -> flight.esm.types.input.Types.InputIngressRelease);
 

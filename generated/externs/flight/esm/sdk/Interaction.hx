@@ -81,6 +81,7 @@ extern class Interaction {
   public static function registerSpriteHitTest(hostBitmapReadback:flight.esm.types.bitmap.Types.HostBitmapReadbackCapability, ?alphaThreshold:Float):Void;
   public static function registerTextHitTest():Void;
   public static function registerTilemapHitTest():Void;
+  public static function registerTriangleBatchHitTest():Void;
   public static function releaseInteractionPointer<N>(manager:flight.esm.types.interaction.Types.InteractionManager<N>, pointerId:Float):Void;
   public static function setFocusedNode<N>(manager:flight.esm.types.interaction.Types.FocusManager<N>, node:Null<N>):Bool;
   public static function setInteractionConnectGuard(guard:Null<flight.esm.types.interaction.Types.InteractionConnectGuard>):Void;

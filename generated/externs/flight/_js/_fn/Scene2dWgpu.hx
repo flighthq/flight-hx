@@ -6,6 +6,10 @@ extern class Scene2dWgpu {
 	public static function areWgpuColorAdjustmentGuardsEnabled(state:flight._js.WgpuRenderState):Bool;
 	@:native("enableWgpuColorAdjustmentGuards")
 	public static function enableWgpuColorAdjustmentGuards(state:flight._js.WgpuRenderState, logState:Null<Dynamic>):Void;
+	@:native("areWgpuCustomShaderBatchGuardsEnabled")
+	public static function areWgpuCustomShaderBatchGuardsEnabled(state:flight._js.WgpuRenderState):Bool;
+	@:native("enableWgpuCustomShaderBatchGuards")
+	public static function enableWgpuCustomShaderBatchGuards(state:flight._js.WgpuRenderState, logState:Null<Dynamic>):Void;
 	@:native("enableWgpuStrokePathTessellation")
 	public static function enableWgpuStrokePathTessellation(state:flight._js.WgpuRenderState):Void;
 	@:native("registerWgpuScene2DRenderPreset")

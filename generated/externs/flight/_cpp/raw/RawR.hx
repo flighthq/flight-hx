@@ -402,6 +402,8 @@ extern class RawR {
 	public static function registerTilemapHitTest(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_register_tileset_format")
 	public static function registerTilesetFormat(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar, arg2:cpp.Star<cpp.Void>):Void;
+	@:native("flight_register_triangle_batch_hit_test")
+	public static function registerTriangleBatchHitTest(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_register_wgpu_bevel_effect_padding_resolver")
 	public static function registerWgpuBevelEffectPaddingResolver(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_register_wgpu_bitmap_displacement_effect_padding_resolver")
@@ -424,6 +426,8 @@ extern class RawR {
 	public static function registerWgpuContactShadowsEffectPaddingResolver(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_register_wgpu_convolution_effect_padding_resolver")
 	public static function registerWgpuConvolutionEffectPaddingResolver(arg0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_register_wgpu_custom_batch_shader")
+	public static function registerWgpuCustomBatchShader(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar, arg2:cpp.ConstCharStar, arg3:cpp.ConstCharStar):Void;
 	@:native("flight_register_wgpu_directional_blur_effect_padding_resolver")
 	public static function registerWgpuDirectionalBlurEffectPaddingResolver(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_register_wgpu_displacement_effect_padding_resolver")

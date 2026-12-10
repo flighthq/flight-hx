@@ -524,6 +524,8 @@ extern class RawC0 {
 	public static function clearPressureReadingSignal(arg0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_clear_proximity_reading_signal")
 	public static function clearProximityReadingSignal(arg0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_clear_quad_batch_attributes")
+	public static function clearQuadBatchAttributes(arg0:flight._hl.FlightNode):Bool;
 	@:hlNative("flight", "flight_clear_quaternion_reading_signal")
 	public static function clearQuaternionReadingSignal(arg0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_clear_ref_notification_string_signal")
@@ -664,6 +666,8 @@ extern class RawC0 {
 	public static function clearTreeViewControllerItemSignal(arg0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_clear_triangle_batch")
 	public static function clearTriangleBatch(arg0:flight._hl.FlightNode):Void;
+	@:hlNative("flight", "flight_clear_triangle_batch_attributes")
+	public static function clearTriangleBatchAttributes(arg0:flight._hl.FlightNode):Bool;
 	@:hlNative("flight", "flight_clear_triangle_batch_colors")
 	public static function clearTriangleBatchColors(arg0:flight._hl.FlightNode):Void;
 	@:hlNative("flight", "flight_clear_u32_signal")
@@ -2160,6 +2164,8 @@ extern class RawC0 {
 	public static function createFrameTick():hl.Bytes;
 	@:hlNative("flight", "flight_create_frame_tick_signal")
 	public static function createFrameTickSignal():hl.Bytes;
+	@:hlNative("flight", "flight_create_gamepad_rumble_options")
+	public static function createGamepadRumbleOptions():hl.Bytes;
 	@:hlNative("flight", "flight_create_gamepad_stick_output")
 	public static function createGamepadStickOutput():hl.Bytes;
 	@:hlNative("flight", "flight_create_geolocation_request_options")
@@ -2996,10 +3002,4 @@ extern class RawC0 {
 	public static function createScene3dDocumentLoadOptions():hl.Bytes;
 	@:hlNative("flight", "flight_create_scene3d_document_load_progress_signal")
 	public static function createScene3dDocumentLoadProgressSignal():hl.Bytes;
-	@:hlNative("flight", "flight_create_scene_3d_forward_light_selection")
-	public static function createScene3dForwardLightSelection():hl.Bytes;
-	@:hlNative("flight", "flight_create_scene_3d_forward_light_selection_explanation")
-	public static function createScene3dForwardLightSelectionExplanation():hl.Bytes;
-	@:hlNative("flight", "flight_create_scene3d_from_3ds")
-	public static function createScene3dFrom3ds(arg0:hl.Bytes, arg1:Int, arg2:hl.Bytes, arg3:hl.Bytes):hl.Bytes;
 }

@@ -1152,6 +1152,10 @@ extern class RawS0 {
 	public static function setCurveKeyframeTime(arg0:hl.Bytes, arg1:Single):Single;
 	@:hlNative("flight", "flight_set_curve_keyframe_value")
 	public static function setCurveKeyframeValue(arg0:hl.Bytes, arg1:Single):Single;
+	@:hlNative("flight", "flight_set_custom_shader_material_texture")
+	public static function setCustomShaderMaterialTexture(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_set_custom_shader_material_uniform")
+	public static function setCustomShaderMaterialUniform(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes, arg3:Int):Bool;
 	@:hlNative("flight", "flight_set_decoded_image_data")
 	public static function setDecodedImageData(arg0:hl.Bytes, arg1:hl.Bytes, arg2:Int):Bool;
 	@:hlNative("flight", "flight_set_decoded_image_height")
@@ -1362,6 +1366,12 @@ extern class RawS0 {
 	public static function setFontVariationValue(arg0:hl.Bytes, arg1:Single):Single;
 	@:hlNative("flight", "flight_set_frame_tick_delta_time")
 	public static function setFrameTickDeltaTime(arg0:hl.Bytes, arg1:Float):Float;
+	@:hlNative("flight", "flight_set_gamepad_rumble_options_duration_ms")
+	public static function setGamepadRumbleOptionsDurationMs(arg0:hl.Bytes, arg1:Single):Single;
+	@:hlNative("flight", "flight_set_gamepad_rumble_options_strong_magnitude")
+	public static function setGamepadRumbleOptionsStrongMagnitude(arg0:hl.Bytes, arg1:Single):Single;
+	@:hlNative("flight", "flight_set_gamepad_rumble_options_weak_magnitude")
+	public static function setGamepadRumbleOptionsWeakMagnitude(arg0:hl.Bytes, arg1:Single):Single;
 	@:hlNative("flight", "flight_set_gamepad_stick_output_x")
 	public static function setGamepadStickOutputX(arg0:hl.Bytes, arg1:Single):Single;
 	@:hlNative("flight", "flight_set_gamepad_stick_output_y")
@@ -2992,14 +3002,4 @@ extern class RawS0 {
 	public static function setPhysics2DworldSolveIslandContactIndices(arg0:hl.Bytes, arg1:hl.Bytes, arg2:Int):Bool;
 	@:hlNative("flight", "flight_set_physics2_dworld_solve_island_contact_starts")
 	public static function setPhysics2DworldSolveIslandContactStarts(arg0:hl.Bytes, arg1:hl.Bytes, arg2:Int):Bool;
-	@:hlNative("flight", "flight_set_physics2_dworld_solve_island_cursors")
-	public static function setPhysics2DworldSolveIslandCursors(arg0:hl.Bytes, arg1:hl.Bytes, arg2:Int):Bool;
-	@:hlNative("flight", "flight_set_physics2_dworld_solve_island_joint_counts")
-	public static function setPhysics2DworldSolveIslandJointCounts(arg0:hl.Bytes, arg1:hl.Bytes, arg2:Int):Bool;
-	@:hlNative("flight", "flight_set_physics2_dworld_solve_island_joint_indices")
-	public static function setPhysics2DworldSolveIslandJointIndices(arg0:hl.Bytes, arg1:hl.Bytes, arg2:Int):Bool;
-	@:hlNative("flight", "flight_set_physics2_dworld_solve_island_joint_starts")
-	public static function setPhysics2DworldSolveIslandJointStarts(arg0:hl.Bytes, arg1:hl.Bytes, arg2:Int):Bool;
-	@:hlNative("flight", "flight_set_physics2_dworld_solve_island_roots")
-	public static function setPhysics2DworldSolveIslandRoots(arg0:hl.Bytes, arg1:hl.Bytes, arg2:Int):Bool;
 }

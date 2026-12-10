@@ -241,6 +241,8 @@ typedef GlContext = {
 	final VERTEX_SHADER:Float;
 	var vertexAttrib4f:(index:Float, x:Float, y:Float, z:Float, w:Float) -> Void;
 	var vertexAttribDivisor:(index:Float, divisor:Float) -> Void;
+	var vertexAttribI4ui:(index:Float, x:Float, y:Float, z:Float, w:Float) -> Void;
+	var vertexAttribIPointer:(index:Float, size:Float, type:Float, stride:Float, offset:Float) -> Void;
 	var vertexAttribPointer:(index:Float, size:Float, type:Float, normalized:Bool, stride:Float, offset:Float) -> Void;
 	var viewport:(x:Float, y:Float, width:Float, height:Float) -> Void;
 	final VIEWPORT:Float;

@@ -268,6 +268,12 @@ extern class RawG1 {
 	public static function getGamepadMappingStandard():Int;
 	@:hlNative("flight", "flight_get_gamepad_mapping_unspecified")
 	public static function getGamepadMappingUnspecified():Int;
+	@:hlNative("flight", "flight_get_gamepad_rumble_options_duration_ms")
+	public static function getGamepadRumbleOptionsDurationMs(arg0:hl.Bytes):Single;
+	@:hlNative("flight", "flight_get_gamepad_rumble_options_strong_magnitude")
+	public static function getGamepadRumbleOptionsStrongMagnitude(arg0:hl.Bytes):Single;
+	@:hlNative("flight", "flight_get_gamepad_rumble_options_weak_magnitude")
+	public static function getGamepadRumbleOptionsWeakMagnitude(arg0:hl.Bytes):Single;
 	@:hlNative("flight", "flight_get_gamepad_stick_output_x")
 	public static function getGamepadStickOutputX(arg0:hl.Bytes):Single;
 	@:hlNative("flight", "flight_get_gamepad_stick_output_y")
@@ -310,6 +316,10 @@ extern class RawG1 {
 	public static function getGlBlinnPhongMeshMaterialRenderer():hl.Abstract<"FlightBuiltinGlMeshMaterialRenderer">;
 	@:hlNative("flight", "flight_get_gl_custom_shader_mesh_material_renderer")
 	public static function getGlCustomShaderMeshMaterialRenderer():hl.Abstract<"FlightBuiltinGlMeshMaterialRenderer">;
+	@:hlNative("flight", "flight_get_gl_custom_shader_quad_batch_renderer")
+	public static function getGlCustomShaderQuadBatchRenderer():hl.Abstract<"FlightBuiltinGlNodeRenderer">;
+	@:hlNative("flight", "flight_get_gl_custom_shader_triangle_batch_renderer")
+	public static function getGlCustomShaderTriangleBatchRenderer():hl.Abstract<"FlightBuiltinGlNodeRenderer">;
 	@:hlNative("flight", "flight_get_gl_depth_mesh_material_renderer")
 	public static function getGlDepthMeshMaterialRenderer():hl.Abstract<"FlightBuiltinGlMeshMaterialRenderer">;
 	@:hlNative("flight", "flight_get_gl_emissive_mesh_material_renderer")
@@ -362,6 +372,8 @@ extern class RawG1 {
 	public static function getGlTilemapRenderer():hl.Abstract<"FlightBuiltinGlNodeRenderer">;
 	@:hlNative("flight", "flight_get_gl_toon_mesh_material_renderer")
 	public static function getGlToonMeshMaterialRenderer():hl.Abstract<"FlightBuiltinGlMeshMaterialRenderer">;
+	@:hlNative("flight", "flight_get_gl_triangle_batch_renderer")
+	public static function getGlTriangleBatchRenderer():hl.Abstract<"FlightBuiltinGlNodeRenderer">;
 	@:hlNative("flight", "flight_get_gl_unlit_mesh_material_renderer")
 	public static function getGlUnlitMeshMaterialRenderer():hl.Abstract<"FlightBuiltinGlMeshMaterialRenderer">;
 	@:hlNative("flight", "flight_get_gl_vertex_color_mesh_material_renderer")
@@ -2990,16 +3002,4 @@ extern class RawG1 {
 	public static function getPhysics3DdebugGeometryOptionsCenterOfMassRadius(arg0:hl.Bytes):Float;
 	@:hlNative("flight", "flight_get_physics3_ddebug_geometry_options_contact_normal_length")
 	public static function getPhysics3DdebugGeometryOptionsContactNormalLength(arg0:hl.Bytes):Float;
-	@:hlNative("flight", "flight_get_physics3_ddebug_geometry_options_draw_centers_of_mass")
-	public static function getPhysics3DdebugGeometryOptionsDrawCentersOfMass(arg0:hl.Bytes):Bool;
-	@:hlNative("flight", "flight_get_physics3_ddebug_geometry_options_draw_colliders")
-	public static function getPhysics3DdebugGeometryOptionsDrawColliders(arg0:hl.Bytes):Bool;
-	@:hlNative("flight", "flight_get_physics3_ddebug_geometry_options_draw_contacts")
-	public static function getPhysics3DdebugGeometryOptionsDrawContacts(arg0:hl.Bytes):Bool;
-	@:hlNative("flight", "flight_get_physics3_ddebug_geometry_options_draw_joints")
-	public static function getPhysics3DdebugGeometryOptionsDrawJoints(arg0:hl.Bytes):Bool;
-	@:hlNative("flight", "flight_get_physics3_ddebug_geometry_sphere_count")
-	public static function getPhysics3DdebugGeometrySphereCount(arg0:hl.Bytes):Int;
-	@:hlNative("flight", "flight_get_physics3_ddebug_geometry_spheres_at")
-	public static function getPhysics3DdebugGeometrySpheresAt(arg0:hl.Bytes, arg1:Int):hl.Bytes;
 }

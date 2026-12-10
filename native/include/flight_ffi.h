@@ -7503,6 +7503,14 @@ bool flight_set_input_gamepad_connect_data_id(void * arg0, const char * arg1);
 uint32_t flight_get_input_gamepad_connect_data_mapping(void * arg0);
 /* Stores a valid mapping discriminant and returns true; a NULL handle or a value that names no variant returns false and changes nothing. */
 bool flight_set_input_gamepad_connect_data_mapping(void * arg0, uint32_t arg1);
+bool flight_has_input_gamepad_connect_data_product_id(void * arg0);
+bool flight_clear_input_gamepad_connect_data_product_id(void * arg0);
+bool flight_get_input_gamepad_connect_data_product_id(void * arg0, uint16_t * arg1);
+bool flight_set_input_gamepad_connect_data_product_id(void * arg0, uint16_t arg1);
+bool flight_has_input_gamepad_connect_data_vendor_id(void * arg0);
+bool flight_clear_input_gamepad_connect_data_vendor_id(void * arg0);
+bool flight_get_input_gamepad_connect_data_vendor_id(void * arg0, uint16_t * arg1);
+bool flight_set_input_gamepad_connect_data_vendor_id(void * arg0, uint16_t arg1);
 bool flight_get_input_keyboard_data_alt_key(void * arg0);
 bool flight_set_input_keyboard_data_alt_key(void * arg0, bool arg1);
 bool flight_get_input_keyboard_data_caps_lock(void * arg0);
@@ -7600,6 +7608,12 @@ float flight_get_gamepad_stick_output_x(void * arg0);
 float flight_set_gamepad_stick_output_x(void * arg0, float arg1);
 float flight_get_gamepad_stick_output_y(void * arg0);
 float flight_set_gamepad_stick_output_y(void * arg0, float arg1);
+float flight_get_gamepad_rumble_options_duration_ms(void * arg0);
+float flight_set_gamepad_rumble_options_duration_ms(void * arg0, float arg1);
+float flight_get_gamepad_rumble_options_strong_magnitude(void * arg0);
+float flight_set_gamepad_rumble_options_strong_magnitude(void * arg0, float arg1);
+float flight_get_gamepad_rumble_options_weak_magnitude(void * arg0);
+float flight_set_gamepad_rumble_options_weak_magnitude(void * arg0, float arg1);
 /* Returns the reason discriminant; 0 for a NULL handle. */
 uint32_t flight_get_input_pointer_lock_exit_outcome_reason(void * arg0);
 /* Stores a valid reason discriminant and returns true; a NULL handle or a value that names no variant returns false and changes nothing. */
@@ -7739,6 +7753,8 @@ void flight_register_sprite_hit_test(void * arg0, void * arg1 /* cloned; caller 
 void flight_register_text_hit_test(void * arg0);
 /* The handle is claimed for the duration of the call: a call made with it from inside one of its own callbacks, or concurrently on another thread, is refused and returns the failure value without effect. NULL is refused the same way. A panic inside the call returns the failure value. */
 void flight_register_tilemap_hit_test(void * arg0);
+/* The handle is claimed for the duration of the call: a call made with it from inside one of its own callbacks, or concurrently on another thread, is refused and returns the failure value without effect. NULL is refused the same way. A panic inside the call returns the failure value. */
+void flight_register_triangle_batch_hit_test(void * arg0);
 void flight_hit_test_area_query(const FlightNode * arg0, void * arg1, FlightNodeArray * arg2);
 void flight_hit_test_area_query_circle(const FlightNode * arg0, double arg1, double arg2, double arg3, FlightNodeArray * arg4);
 bool flight_default_quad_batch_hit_test_handler(const FlightNode * arg0, double arg1, double arg2);
@@ -9560,6 +9576,12 @@ uint32_t flight_set_specular_glossiness_pbr_material_specular(void * arg0, uint3
 char * flight_get_custom_shader_material_shader_key(void * arg0);
 /* Copies the borrowed UTF-8 text into shader_key and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
 bool flight_set_custom_shader_material_shader_key(void * arg0, const char * arg1);
+size_t flight_get_shader_attribute_components(void * arg0);
+size_t flight_set_shader_attribute_components(void * arg0, size_t arg1);
+/* Reports the values length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_shader_attribute_values(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces values with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_shader_attribute_values(void * arg0, void * arg1, size_t arg2);
 float flight_get_anisotropy_pbr_extension_anisotropy_rotation(void * arg0);
 float flight_set_anisotropy_pbr_extension_anisotropy_rotation(void * arg0, float arg1);
 float flight_get_anisotropy_pbr_extension_anisotropy_strength(void * arg0);
@@ -15710,6 +15732,17 @@ void flight_set_quad_batch_transform_type(FlightNode * arg0, uint32_t arg1);
 void * flight_get_quad_batch_atlas(const FlightNode * arg0);
 /* Assigns QuadBatch.data.atlas without implicit invalidation. NULL clears it; a non-NULL TextureAtlas handle remains caller-owned and is cloned. A NULL or wrong-kind node handle returns false and changes nothing; true means assigned or cleared. */
 bool flight_set_quad_batch_atlas(FlightNode * arg0, void * arg1);
+/* Drops every named shader attribute stream of QuadBatch.data.attributes. A NULL or wrong-kind node handle returns false and changes nothing. */
+bool flight_clear_quad_batch_attributes(FlightNode * arg0);
+/* Returns the number of named shader attribute streams in QuadBatch.data.attributes, or 0 for a NULL or wrong-kind node handle. */
+size_t flight_get_quad_batch_attribute_count(const FlightNode * arg0);
+/* Returns an owned copy of the name of the shader attribute stream at index in QuadBatch.data.attributes, in insertion order, freed with flight_free_string. An index past the end, or a NULL or wrong-kind node handle, returns NULL. */
+/* Caller owns the return value; call flight_free_string when done. */
+char * flight_get_quad_batch_attribute_name(const FlightNode * arg0, size_t arg1);
+/* Reads the shader attribute stream named name from QuadBatch.data.attributes: reports its component count through components and its value count through len, and copies at most capacity floats into out; components, len and out may each be NULL. Returns false, writing nothing, when no stream has that name, name is NULL or not UTF-8, or the node handle is NULL or of another kind. */
+bool flight_get_quad_batch_attributes(const FlightNode * arg0, const char * arg1, void * arg2, void * arg3, size_t arg4, void * arg5);
+/* Writes the shader attribute stream named name in QuadBatch.data.attributes: copies len floats of components (1 to 4) each, replacing a stream of that name in place or appending a new one, then invalidates the batch. NULL values with len 0 removes the stream. len must be a multiple of components. Any invalid input, or a NULL or wrong-kind node handle, returns false and changes nothing. */
+bool flight_set_quad_batch_attributes(FlightNode * arg0, const char * arg1, size_t arg2, void * arg3, size_t arg4);
 /* Reports the QuadBatch.data.ids length through len and copies at most capacity elements into out; either may be NULL. Returns false for a NULL or wrong-kind node handle. */
 bool flight_get_quad_batch_ids(const FlightNode * arg0, void * arg1, size_t arg2, void * arg3);
 /* Copies exactly the existing length of QuadBatch.data.ids and invalidates content and bounds. Invalid inputs return false without changing instance count, capacity, or transform layout. */
@@ -15781,9 +15814,9 @@ void * flight_create_shared_render_cache(void * arg0 /* ownership transferred; d
 void * flight_create_render_target_descriptor(void);
 /* Caller owns the return value; call flight_free_texture2_d_ref when done. */
 void * flight_create_render_texture(void * arg0);
-int64_t flight_batch_format(const char * arg0);
 /* Caller owns the return value; call flight_free_effect_padding when done. */
 void * flight_create_effect_padding(void);
+int64_t flight_batch_format(const char * arg0);
 int64_t flight_render_registry_table(const char * arg0);
 int64_t flight_scene_coverage(const char * arg0);
 bool flight_get_render_state_fields_allow_smoothing(void * arg0);
@@ -16226,6 +16259,14 @@ bool flight_get_wgpu_adapter_capabilities_supports_float32_filterable(void * arg
 bool flight_set_wgpu_adapter_capabilities_supports_float32_filterable(void * arg0, bool arg1);
 bool flight_get_wgpu_adapter_capabilities_supports_timestamp_query(void * arg0);
 bool flight_set_wgpu_adapter_capabilities_supports_timestamp_query(void * arg0, bool arg1);
+uint64_t flight_get_wgpu_triangles_buffers_color_capacity(void * arg0);
+uint64_t flight_set_wgpu_triangles_buffers_color_capacity(void * arg0, uint64_t arg1);
+uint64_t flight_get_wgpu_triangles_buffers_index_capacity(void * arg0);
+uint64_t flight_set_wgpu_triangles_buffers_index_capacity(void * arg0, uint64_t arg1);
+uint64_t flight_get_wgpu_triangles_buffers_position_capacity(void * arg0);
+uint64_t flight_set_wgpu_triangles_buffers_position_capacity(void * arg0, uint64_t arg1);
+uint64_t flight_get_wgpu_triangles_buffers_uv_capacity(void * arg0);
+uint64_t flight_set_wgpu_triangles_buffers_uv_capacity(void * arg0, uint64_t arg1);
 uint32_t flight_get_wgpu_clip_contour_entry_vertex_count(void * arg0);
 uint32_t flight_set_wgpu_clip_contour_entry_vertex_count(void * arg0, uint32_t arg1);
 uint32_t flight_get_wgpu_clip_contour_entry_depth(void * arg0);
@@ -17602,6 +17643,10 @@ bool flight_are_wgpu_color_adjustment_guards_enabled(void * arg0);
 /* Returns without touching state, with its failure value where it returns one, when state is NULL, another call on any thread holds state, or an open render pass handle borrows state. */
 void flight_enable_wgpu_color_adjustment_guards(void * arg0, void * arg1 /* cloned; caller retains its handle */);
 /* Returns without touching state, with its failure value where it returns one, when state is NULL, another call on any thread holds state, or an open render pass handle borrows state. */
+bool flight_are_wgpu_custom_shader_batch_guards_enabled(void * arg0);
+/* Returns without touching state, with its failure value where it returns one, when state is NULL, another call on any thread holds state, or an open render pass handle borrows state. */
+void flight_enable_wgpu_custom_shader_batch_guards(void * arg0, void * arg1 /* cloned; caller retains its handle */);
+/* Returns without touching state, with its failure value where it returns one, when state is NULL, another call on any thread holds state, or an open render pass handle borrows state. */
 void flight_enable_wgpu_stroke_path_tessellation(void * arg0);
 /* Caller owns the return value; call flight_free_wgpu_render_registries when done. */
 void * flight_wgpu_render_infrastructure(void);
@@ -17618,6 +17663,11 @@ bool flight_refresh_wgpu_render_cache(void * arg0, void * arg1, void * arg2, voi
 void flight_enable_wgpu_clip_support(void * arg0);
 /* Returns without touching state, with its failure value where it returns one, when state is NULL, another call on any thread holds state, or an open render pass handle borrows state. */
 void flight_register_wgpu_color_adjustment_material_feature(void * arg0);
+/* Returns without touching state, with its failure value where it returns one, when state is NULL, another call on any thread holds state, or an open render pass handle borrows state. */
+/* Caller owns the return value; call flight_free_wgpu_custom_shader_batch_explanation when done. */
+void * flight_explain_wgpu_custom_shader_batch(void * arg0, void * arg1, const FlightNode * arg2);
+/* Returns without touching state, with its failure value where it returns one, when state is NULL, another call on any thread holds state, or an open render pass handle borrows state. */
+void flight_register_wgpu_custom_batch_shader(void * arg0, const char * arg1, const char * arg2, const char * arg3);
 /* Returns without touching state, with its failure value where it returns one, when state is NULL, another call on any thread holds state, or an open render pass handle borrows state. */
 /* Caller owns the return value; call flight_free_wgpu_shape_rasterizer when done. */
 FlightWgpuShapeRasterizer * flight_get_wgpu_shape_rasterizer(void * arg0);
@@ -17658,6 +17708,10 @@ double flight_get_wgpu_shape_renderer_data_last_w(void * arg0);
 double flight_set_wgpu_shape_renderer_data_last_w(void * arg0, double arg1);
 int64_t flight_get_wgpu_shape_renderer_data_mesh_version(void * arg0);
 int64_t flight_set_wgpu_shape_renderer_data_mesh_version(void * arg0, int64_t arg1);
+/* Returns the status discriminant; 0 for a NULL handle. */
+uint32_t flight_get_wgpu_custom_shader_batch_explanation_status(void * arg0);
+/* Stores a valid status discriminant and returns true; a NULL handle or a value that names no variant returns false and changes nothing. */
+bool flight_set_wgpu_custom_shader_batch_explanation_status(void * arg0, uint32_t arg1);
 /* Caller owns the return value; call flight_free_node when done. */
 FlightNode * flight_create_billboard(void * arg0 /* cloned; caller retains its handle */, void * arg1 /* cloned; caller retains its handle */);
 /* Caller owns the return value; call flight_free_node_signals_ref when done. */
@@ -24757,6 +24811,17 @@ void flight_set_triangle_batch_color_range(FlightNode * arg0, size_t arg1, void 
 void flight_set_triangle_batch_index_range(FlightNode * arg0, size_t arg1, void * arg2, size_t arg3);
 void flight_set_triangle_batch_position_range(FlightNode * arg0, size_t arg1, void * arg2, size_t arg3);
 void flight_set_triangle_batch_uv_range(FlightNode * arg0, size_t arg1, void * arg2, size_t arg3);
+/* Drops every named shader attribute stream of TriangleBatch.data.attributes. A NULL or wrong-kind node handle returns false and changes nothing. */
+bool flight_clear_triangle_batch_attributes(FlightNode * arg0);
+/* Returns the number of named shader attribute streams in TriangleBatch.data.attributes, or 0 for a NULL or wrong-kind node handle. */
+size_t flight_get_triangle_batch_attribute_count(const FlightNode * arg0);
+/* Returns an owned copy of the name of the shader attribute stream at index in TriangleBatch.data.attributes, in insertion order, freed with flight_free_string. An index past the end, or a NULL or wrong-kind node handle, returns NULL. */
+/* Caller owns the return value; call flight_free_string when done. */
+char * flight_get_triangle_batch_attribute_name(const FlightNode * arg0, size_t arg1);
+/* Reads the shader attribute stream named name from TriangleBatch.data.attributes: reports its component count through components and its value count through len, and copies at most capacity floats into out; components, len and out may each be NULL. Returns false, writing nothing, when no stream has that name, name is NULL or not UTF-8, or the node handle is NULL or of another kind. */
+bool flight_get_triangle_batch_attributes(const FlightNode * arg0, const char * arg1, void * arg2, void * arg3, size_t arg4, void * arg5);
+/* Writes the shader attribute stream named name in TriangleBatch.data.attributes: copies len floats of components (1 to 4) each, replacing a stream of that name in place or appending a new one, then invalidates the batch. NULL values with len 0 removes the stream. len must be a multiple of components. Any invalid input, or a NULL or wrong-kind node handle, returns false and changes nothing. */
+bool flight_set_triangle_batch_attributes(FlightNode * arg0, const char * arg1, size_t arg2, void * arg3, size_t arg4);
 /* Reports the TriangleBatch.data.colors length through len (0 when the batch has no per-vertex colors) and copies at most capacity packed 0xRRGGBBAA colors into out; either may be NULL. Returns false for a NULL or wrong-kind node handle. */
 bool flight_get_triangle_batch_colors(const FlightNode * arg0, void * arg1, size_t arg2, void * arg3);
 /* Clears TriangleBatch.data.colors when values is NULL and len is 0, or replaces them with exactly one packed 0xRRGGBBAA color per reserved vertex, then invalidates the batch. Any other length, or a NULL or wrong-kind node handle, returns false and changes nothing. */
@@ -27743,6 +27808,12 @@ const FlightBuiltinGlMeshMaterialRenderer * flight_get_gl_blinn_phong_mesh_mater
 /* Borrows the built-in GL 3D mesh material renderer GL_CUSTOM_SHADER_MESH_MATERIAL_RENDERER, a static that lives as long as the process. C never constructs, copies or frees it; it is accepted only where a GL 3D mesh material renderer is, and anywhere else is refused without being read. */
 /* Borrowed return; do not free; valid while the process remains alive. */
 const FlightBuiltinGlMeshMaterialRenderer * flight_get_gl_custom_shader_mesh_material_renderer(void);
+/* Borrows the built-in GL 2D node renderer GL_CUSTOM_SHADER_QUAD_BATCH_RENDERER, a static that lives as long as the process. C never constructs, copies or frees it; it is accepted only where a GL 2D node renderer is, and anywhere else is refused without being read. */
+/* Borrowed return; do not free; valid while the process remains alive. */
+const FlightBuiltinGlNodeRenderer * flight_get_gl_custom_shader_quad_batch_renderer(void);
+/* Borrows the built-in GL 2D node renderer GL_CUSTOM_SHADER_TRIANGLE_BATCH_RENDERER, a static that lives as long as the process. C never constructs, copies or frees it; it is accepted only where a GL 2D node renderer is, and anywhere else is refused without being read. */
+/* Borrowed return; do not free; valid while the process remains alive. */
+const FlightBuiltinGlNodeRenderer * flight_get_gl_custom_shader_triangle_batch_renderer(void);
 /* Borrows the built-in GL 3D mesh material renderer GL_DEPTH_MESH_MATERIAL_RENDERER, a static that lives as long as the process. C never constructs, copies or frees it; it is accepted only where a GL 3D mesh material renderer is, and anywhere else is refused without being read. */
 /* Borrowed return; do not free; valid while the process remains alive. */
 const FlightBuiltinGlMeshMaterialRenderer * flight_get_gl_depth_mesh_material_renderer(void);
@@ -27818,6 +27889,9 @@ const FlightBuiltinGlNodeRenderer * flight_get_gl_tilemap_renderer(void);
 /* Borrows the built-in GL 3D mesh material renderer GL_TOON_MESH_MATERIAL_RENDERER, a static that lives as long as the process. C never constructs, copies or frees it; it is accepted only where a GL 3D mesh material renderer is, and anywhere else is refused without being read. */
 /* Borrowed return; do not free; valid while the process remains alive. */
 const FlightBuiltinGlMeshMaterialRenderer * flight_get_gl_toon_mesh_material_renderer(void);
+/* Borrows the built-in GL 2D node renderer GL_TRIANGLE_BATCH_RENDERER, a static that lives as long as the process. C never constructs, copies or frees it; it is accepted only where a GL 2D node renderer is, and anywhere else is refused without being read. */
+/* Borrowed return; do not free; valid while the process remains alive. */
+const FlightBuiltinGlNodeRenderer * flight_get_gl_triangle_batch_renderer(void);
 /* Borrows the built-in GL 3D mesh material renderer GL_UNLIT_MESH_MATERIAL_RENDERER, a static that lives as long as the process. C never constructs, copies or frees it; it is accepted only where a GL 3D mesh material renderer is, and anywhere else is refused without being read. */
 /* Borrowed return; do not free; valid while the process remains alive. */
 const FlightBuiltinGlMeshMaterialRenderer * flight_get_gl_unlit_mesh_material_renderer(void);
@@ -27842,6 +27916,12 @@ const FlightBuiltinWgpuMeshMaterialRenderer * flight_get_wgpu_blinn_phong_mesh_m
 /* Borrows the built-in wgpu 3D mesh material renderer WGPU_CUSTOM_SHADER_MESH_MATERIAL_RENDERER, a static that lives as long as the process. C never constructs, copies or frees it; it is accepted only where a wgpu 3D mesh material renderer is, and anywhere else is refused without being read. */
 /* Borrowed return; do not free; valid while the process remains alive. */
 const FlightBuiltinWgpuMeshMaterialRenderer * flight_get_wgpu_custom_shader_mesh_material_renderer(void);
+/* Borrows the built-in wgpu 2D node renderer WGPU_CUSTOM_SHADER_QUAD_BATCH_RENDERER, a static that lives as long as the process. C never constructs, copies or frees it; it is accepted only where a wgpu 2D node renderer is, and anywhere else is refused without being read. */
+/* Borrowed return; do not free; valid while the process remains alive. */
+const FlightBuiltinWgpuNodeRenderer * flight_get_wgpu_custom_shader_quad_batch_renderer(void);
+/* Borrows the built-in wgpu 2D node renderer WGPU_CUSTOM_SHADER_TRIANGLE_BATCH_RENDERER, a static that lives as long as the process. C never constructs, copies or frees it; it is accepted only where a wgpu 2D node renderer is, and anywhere else is refused without being read. */
+/* Borrowed return; do not free; valid while the process remains alive. */
+const FlightBuiltinWgpuNodeRenderer * flight_get_wgpu_custom_shader_triangle_batch_renderer(void);
 /* Borrows the built-in wgpu 3D mesh material renderer WGPU_DEPTH_MESH_MATERIAL_RENDERER, a static that lives as long as the process. C never constructs, copies or frees it; it is accepted only where a wgpu 3D mesh material renderer is, and anywhere else is refused without being read. */
 /* Borrowed return; do not free; valid while the process remains alive. */
 const FlightBuiltinWgpuMeshMaterialRenderer * flight_get_wgpu_depth_mesh_material_renderer(void);
@@ -27920,6 +28000,9 @@ const FlightBuiltinWgpuNodeRenderer * flight_get_wgpu_tilemap_renderer(void);
 /* Borrows the built-in wgpu 3D mesh material renderer WGPU_TOON_MESH_MATERIAL_RENDERER, a static that lives as long as the process. C never constructs, copies or frees it; it is accepted only where a wgpu 3D mesh material renderer is, and anywhere else is refused without being read. */
 /* Borrowed return; do not free; valid while the process remains alive. */
 const FlightBuiltinWgpuMeshMaterialRenderer * flight_get_wgpu_toon_mesh_material_renderer(void);
+/* Borrows the built-in wgpu 2D node renderer WGPU_TRIANGLE_BATCH_RENDERER, a static that lives as long as the process. C never constructs, copies or frees it; it is accepted only where a wgpu 2D node renderer is, and anywhere else is refused without being read. */
+/* Borrowed return; do not free; valid while the process remains alive. */
+const FlightBuiltinWgpuNodeRenderer * flight_get_wgpu_triangle_batch_renderer(void);
 /* Borrows the built-in wgpu 3D mesh material renderer WGPU_UNLIT_MESH_MATERIAL_RENDERER, a static that lives as long as the process. C never constructs, copies or frees it; it is accepted only where a wgpu 3D mesh material renderer is, and anywhere else is refused without being read. */
 /* Borrowed return; do not free; valid while the process remains alive. */
 const FlightBuiltinWgpuMeshMaterialRenderer * flight_get_wgpu_unlit_mesh_material_renderer(void);
@@ -29898,6 +29981,13 @@ void flight_free_share_url_content(void * arg0);
 /* Caller owns the return value; call flight_free_share_file when done. */
 void * flight_create_share_file(const char * arg0, const char * arg1, const char * arg2);
 void flight_free_share_file(void * arg0);
+/* Moves a CustomShaderMaterial from flight_create_custom_shader_material into a caller-owned shared 2D material handle for flight_set_node2d_material; record is consumed. NULL returns NULL. */
+/* Caller owns the return value; call flight_free_material2_d_ref when done. */
+void * flight_publish_custom_shader_material(void * arg0 /* ownership transferred; do not use or free after call */);
+/* Sets the uniform named name on a CustomShaderMaterial record: len 1 stores a scalar, a larger len an array of len floats, and NULL values with len 0 removes it. A NULL record or name, a name that is not UTF-8, or NULL values with a non-zero len returns false and changes nothing. */
+bool flight_set_custom_shader_material_uniform(void * arg0, const char * arg1, void * arg2, size_t arg3);
+/* Binds the texture handle to the name on a CustomShaderMaterial record, replacing a texture of that name in place or appending a new one; the handle is shared, so the caller keeps and still frees it. NULL texture removes the name. A NULL record or name, or a name that is not UTF-8, returns false and changes nothing. */
+bool flight_set_custom_shader_material_texture(void * arg0, const char * arg1, void * arg2);
 /* Moves a BrightnessContrastAdjustment from flight_create_brightness_contrast_adjustment into a caller-owned shared adjustment handle for a node's color adjustment stack; record is consumed. NULL returns NULL. */
 /* Caller owns the return value; call flight_free_adjustment_ref when done. */
 void * flight_publish_brightness_contrast_adjustment(void * arg0 /* ownership transferred; do not use or free after call */);
@@ -35175,6 +35265,9 @@ void * flight_create_font_url(void);
 /* Creates a FrameTick with every field at its default (every optional field absent), the value a TypeScript caller writes as an empty literal; fill it field by field. */
 /* Caller owns the return value; call flight_free_frame_tick when done. */
 void * flight_create_frame_tick(void);
+/* Creates a GamepadRumbleOptions with every field at its default (every optional field absent), the value a TypeScript caller writes as an empty literal; fill it field by field. */
+/* Caller owns the return value; call flight_free_gamepad_rumble_options when done. */
+void * flight_create_gamepad_rumble_options(void);
 /* Creates a GamepadStickOutput with every field at its default (every optional field absent), the value a TypeScript caller writes as an empty literal; fill it field by field. */
 /* Caller owns the return value; call flight_free_gamepad_stick_output when done. */
 void * flight_create_gamepad_stick_output(void);
@@ -35580,6 +35673,9 @@ void * flight_create_sepia_adjustment_options(void);
 /* Creates a ShadedMaterialOptions with every field at its default (every optional field absent), the value a TypeScript caller writes as an empty literal; fill it field by field. */
 /* Caller owns the return value; call flight_free_shaded_material_options when done. */
 void * flight_create_shaded_material_options(void);
+/* Creates a ShaderAttribute with every field at its default (every optional field absent), the value a TypeScript caller writes as an empty literal; fill it field by field. */
+/* Caller owns the return value; call flight_free_shader_attribute when done. */
+void * flight_create_shader_attribute(void);
 /* Creates a ShapeRunOptions with every field at its default (every optional field absent), the value a TypeScript caller writes as an empty literal; fill it field by field. */
 /* Caller owns the return value; call flight_free_shape_run_options when done. */
 void * flight_create_shape_run_options(void);
@@ -35922,6 +36018,9 @@ void * flight_create_wgpu_shape_renderer_data(void);
 /* Creates a WgpuTextureRenderTargetDescriptor with every field at its default (every optional field absent), the value a TypeScript caller writes as an empty literal; fill it field by field. */
 /* Caller owns the return value; call flight_free_wgpu_texture_render_target_descriptor when done. */
 void * flight_create_wgpu_texture_render_target_descriptor(void);
+/* Creates a WgpuTrianglesBuffers with every field at its default (every optional field absent), the value a TypeScript caller writes as an empty literal; fill it field by field. */
+/* Caller owns the return value; call flight_free_wgpu_triangles_buffers when done. */
+void * flight_create_wgpu_triangles_buffers(void);
 /* Creates a WindowOptions with every field at its default (every optional field absent), the value a TypeScript caller writes as an empty literal; fill it field by field. */
 /* Caller owns the return value; call flight_free_window_options when done. */
 void * flight_create_window_options(void);
@@ -38517,6 +38616,7 @@ void flight_free_formatter_cache(void * arg0);
 void flight_free_frame_script(void * arg0);
 void flight_free_frame_tick(void * arg0);
 void flight_free_frustum(void * arg0);
+void flight_free_gamepad_rumble_options(void * arg0);
 void flight_free_gamepad_stick_output(void * arg0);
 void flight_free_geolocation_access_outcome(void * arg0);
 void flight_free_geolocation_position(void * arg0);
@@ -39216,6 +39316,7 @@ void flight_free_set_cookie(void * arg0);
 void flight_free_sfnt_table_directory(void * arg0);
 void flight_free_shaded_material(void * arg0);
 void flight_free_shaded_material_options(void * arg0);
+void flight_free_shader_attribute(void * arg0);
 void flight_free_shape_bounds_command(void * arg0);
 void flight_free_shape_bounds_explanation(void * arg0);
 void flight_free_shape_command_token(void * arg0);
@@ -39554,6 +39655,7 @@ void flight_free_web_gl_context_attributes(void * arg0);
 void flight_free_wgpu_color_lut_texture_cache(void * arg0);
 void flight_free_wgpu_compressed_texture_support(void * arg0);
 void flight_free_wgpu_custom_material_shader_source(void * arg0);
+void flight_free_wgpu_custom_shader_batch_explanation(void * arg0);
 void flight_free_wgpu_device_lost_info(void * arg0);
 void flight_free_wgpu_device_signals(void * arg0);
 void flight_free_wgpu_device_state(void * arg0);
@@ -39587,6 +39689,7 @@ void flight_free_wgpu_shape_rasterizer(FlightWgpuShapeRasterizer * arg0);
 void flight_free_wgpu_shape_renderer_data(void * arg0);
 void flight_free_wgpu_texture_render_target(void * arg0);
 void flight_free_wgpu_texture_render_target_descriptor(void * arg0);
+void flight_free_wgpu_triangles_buffers(void * arg0);
 void flight_free_wgpu_uniform_endianness_explanation(void * arg0);
 void flight_free_wgpu_velocity_writer(FlightWgpuVelocityWriter * arg0);
 void flight_free_window_bounds(void * arg0);

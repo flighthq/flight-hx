@@ -223,6 +223,7 @@ flight.HostImageEncodeCapabilities
 flight.HostImageEncodeFormatCapability
 flight.HostImageOpenDialogCapability
 flight.HostInputCapabilities
+flight.HostInputGamepadRumbleCapability
 flight.HostIpcCapabilities
 flight.HostIpcInvokeCapability
 flight.HostIpcTargetedSendCapability

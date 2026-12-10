@@ -231,11 +231,13 @@ extern class HostWeb {
 	@:native("webHostImageOpenDialog")
 	public static final webHostImageOpenDialog:flight._js.HostImageOpenDialogCapability;
 	@:native("webHostInput")
-	public static final webHostInput:{ var dropFile:flight._js.HostInputDropFileCapability; var focus:flight._js.HostInputFocusCapability; var ingress:flight._js.HostInputIngressCapability; var pointerLock:flight._js.HostInputPointerLockCapability; var target:flight._js.HostInputTargetCapability; };
+	public static final webHostInput:{ var dropFile:flight._js.HostInputDropFileCapability; var focus:flight._js.HostInputFocusCapability; var gamepadRumble:flight._js.HostInputGamepadRumbleCapability; var ingress:flight._js.HostInputIngressCapability; var pointerLock:flight._js.HostInputPointerLockCapability; var target:flight._js.HostInputTargetCapability; };
 	@:native("webHostInputDropFile")
 	public static final webHostInputDropFile:flight._js.HostInputDropFileCapability;
 	@:native("webHostInputFocus")
 	public static final webHostInputFocus:flight._js.HostInputFocusCapability;
+	@:native("webHostInputGamepadRumble")
+	public static final webHostInputGamepadRumble:flight._js.HostInputGamepadRumbleCapability;
 	@:native("webHostInputIngress")
 	public static final webHostInputIngress:flight._js.HostInputIngressCapability;
 	@:native("webHostInputPointerLock")

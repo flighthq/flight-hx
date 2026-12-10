@@ -5,6 +5,10 @@ extern class Scene2dWgpu {
 	public static function areWgpuColorAdjustmentGuardsEnabled(state:flight._hl.WgpuRenderState):Bool;
 	@:hlNative("flight", "flight_enable_wgpu_color_adjustment_guards")
 	public static function enableWgpuColorAdjustmentGuards(state:flight._hl.WgpuRenderState, logState:hl.Bytes):Void;
+	@:hlNative("flight", "flight_are_wgpu_custom_shader_batch_guards_enabled")
+	public static function areWgpuCustomShaderBatchGuardsEnabled(state:flight._hl.WgpuRenderState):Bool;
+	@:hlNative("flight", "flight_enable_wgpu_custom_shader_batch_guards")
+	public static function enableWgpuCustomShaderBatchGuards(state:flight._hl.WgpuRenderState, logState:hl.Bytes):Void;
 	@:hlNative("flight", "flight_enable_wgpu_stroke_path_tessellation")
 	public static function enableWgpuStrokePathTessellation(state:flight._hl.WgpuRenderState):Void;
 	@:hlNative("flight", "flight_register_wgpu_scene2d_render_preset")

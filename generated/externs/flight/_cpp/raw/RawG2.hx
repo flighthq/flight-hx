@@ -2,6 +2,26 @@ package flight._cpp.raw;
 
 // Raw externs generated from the native surface for C functions no typed extern binds.
 extern class RawG2 {
+	@:native("flight_get_unity_particle_format_kind")
+	public static function getUnityParticleFormatKind():cpp.RawPointer<cpp.Char>;
+	@:native("flight_get_unknown_signal_slot_count")
+	public static function getUnknownSignalSlotCount(arg0:cpp.Star<cpp.Void>):Int;
+	@:native("flight_get_unknown_string_signal_slot_count")
+	public static function getUnknownStringSignalSlotCount(arg0:cpp.Star<cpp.Void>):Int;
+	@:native("flight_get_unlit_material_kind")
+	public static function getUnlitMaterialKind():cpp.RawPointer<cpp.Char>;
+	@:native("flight_get_update_info_download_size_bytes")
+	public static function getUpdateInfoDownloadSizeBytes(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_get_usize_i32_signal_slot_count")
+	public static function getUsizeI32SignalSlotCount(arg0:cpp.Star<cpp.Void>):Int;
+	@:native("flight_get_usize_signal_slot_count")
+	public static function getUsizeSignalSlotCount(arg0:cpp.Star<cpp.Void>):Int;
+	@:native("flight_get_vec_node_ref_signal_slot_count")
+	public static function getVecNodeRefSignalSlotCount(arg0:cpp.Star<cpp.Void>):Int;
+	@:native("flight_get_vec_string_signal_slot_count")
+	public static function getVecStringSignalSlotCount(arg0:cpp.Star<cpp.Void>):Int;
+	@:native("flight_get_vector2_x_axis")
+	public static function getVector2XAxis():cpp.Star<cpp.Void>;
 	@:native("flight_get_vector2_y_axis")
 	public static function getVector2YAxis():cpp.Star<cpp.Void>;
 	@:native("flight_get_vector3_list_data")
@@ -86,6 +106,10 @@ extern class RawG2 {
 	public static function getWgpuColorWriteValueAt(arg0:Int, arg1:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_get_wgpu_custom_shader_mesh_material_renderer")
 	public static function getWgpuCustomShaderMeshMaterialRenderer():cpp.Star<cpp.Void>;
+	@:native("flight_get_wgpu_custom_shader_quad_batch_renderer")
+	public static function getWgpuCustomShaderQuadBatchRenderer():cpp.Star<cpp.Void>;
+	@:native("flight_get_wgpu_custom_shader_triangle_batch_renderer")
+	public static function getWgpuCustomShaderTriangleBatchRenderer():cpp.Star<cpp.Void>;
 	@:native("flight_get_wgpu_depth_mesh_material_renderer")
 	public static function getWgpuDepthMeshMaterialRenderer():cpp.Star<cpp.Void>;
 	@:native("flight_get_wgpu_device_loss")
@@ -196,6 +220,8 @@ extern class RawG2 {
 	public static function getWgpuTilemapRenderer():cpp.Star<cpp.Void>;
 	@:native("flight_get_wgpu_toon_mesh_material_renderer")
 	public static function getWgpuToonMeshMaterialRenderer():cpp.Star<cpp.Void>;
+	@:native("flight_get_wgpu_triangle_batch_renderer")
+	public static function getWgpuTriangleBatchRenderer():cpp.Star<cpp.Void>;
 	@:native("flight_get_wgpu_unlit_mesh_material_renderer")
 	public static function getWgpuUnlitMeshMaterialRenderer():cpp.Star<cpp.Void>;
 	@:native("flight_get_wgpu_vertex_color_mesh_material_renderer")

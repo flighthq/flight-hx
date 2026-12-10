@@ -1,18 +1,8 @@
 {
-  "sourceCommit": "221f54cc877c6407cbef63c939305165f151a7e1",
+  "sourceCommit": "156f4dca412277254e816eabd7a0ce93bd46c0a3",
   "patches": [
-    "patches/flight/0016-esm-host-seams.patch",
-    "patches/flight/0017-binding-carriers-and-fields.patch",
-    "patches/flight/0018-typescript-esm-externs.patch",
-    "patches/flight/0019-typed-esm-records.patch",
-    "patches/flight/0020-refresh-native-carrier-policy.patch",
-    "patches/flight/0021-validate-public-esm-exports.patch",
     "patches/flight/0022-preserve-path-release.patch",
-    "patches/flight/0023-guard-hashlink-field-offsets.patch",
-    "patches/flight/0025-fix-desktop-host-carriers.patch",
-    "patches/flight/0026-adapt-generated-externs-to-current-flight.patch",
-    "patches/flight/0027-retain-js-string-properties.patch",
-    "patches/flight/0028-preserve-shape-triangle-abi.patch",
-    "patches/flight/0029-account-for-winit-key-filter.patch"
+    "patches/flight/0030-use-hashlink-narrow-reference-signatures.patch",
+    "patches/flight/0031-lock-upstream-haxe-generation.patch"
   ]
 }

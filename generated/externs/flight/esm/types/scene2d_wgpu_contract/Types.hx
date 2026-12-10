@@ -5,6 +5,12 @@ typedef WgpuColorAdjustmentMaterialFeature = flight.esm.types.render_wgpu_contra
 
 typedef WgpuColorAdjustmentMaterialFeatureGuard = flight.esm.types.render_wgpu_contract.Types.WgpuColorAdjustmentMaterialFeatureGuard;
 
+typedef WgpuCustomShaderBatchBuffers = { buffers:js.lib.Map<String, Dynamic>, customUniformBytes:Float, uniformBindGroup:Dynamic };
+
+typedef WgpuCustomShaderBatchExplanation = { status:flight.esm.types.scene2d_wgpu_contract.Types.WgpuCustomShaderBatchStatus };
+
+typedef WgpuCustomShaderBatchStatus = String;
+
 typedef WgpuRenderStats = { drawCallCount:Float, instanceCount:Float, batchFlushCount:Float, textureUploadCount:Float };
 
 typedef WgpuRichTextOverlay = ((context:js.html.CanvasRenderingContext2D, source:flight.esm.types.text.Types.RichText, result:flight.esm.types.textlayout.Types.TextLayoutResult, fieldW:Float, fieldH:Float, text:String) -> Void);

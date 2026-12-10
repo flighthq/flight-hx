@@ -524,6 +524,8 @@ extern class RawC0 {
 	public static function clearPressureReadingSignal(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_clear_proximity_reading_signal")
 	public static function clearProximityReadingSignal(arg0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_clear_quad_batch_attributes")
+	public static function clearQuadBatchAttributes(arg0:flight._cpp.FlightNode):Bool;
 	@:native("flight_clear_quaternion_reading_signal")
 	public static function clearQuaternionReadingSignal(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_clear_ref_notification_string_signal")
@@ -664,6 +666,8 @@ extern class RawC0 {
 	public static function clearTreeViewControllerItemSignal(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_clear_triangle_batch")
 	public static function clearTriangleBatch(arg0:flight._cpp.FlightNode):Void;
+	@:native("flight_clear_triangle_batch_attributes")
+	public static function clearTriangleBatchAttributes(arg0:flight._cpp.FlightNode):Bool;
 	@:native("flight_clear_triangle_batch_colors")
 	public static function clearTriangleBatchColors(arg0:flight._cpp.FlightNode):Void;
 	@:native("flight_clear_u32_signal")
@@ -2160,6 +2164,8 @@ extern class RawC0 {
 	public static function createFrameTick():cpp.Star<cpp.Void>;
 	@:native("flight_create_frame_tick_signal")
 	public static function createFrameTickSignal():cpp.Star<cpp.Void>;
+	@:native("flight_create_gamepad_rumble_options")
+	public static function createGamepadRumbleOptions():cpp.Star<cpp.Void>;
 	@:native("flight_create_gamepad_stick_output")
 	public static function createGamepadStickOutput():cpp.Star<cpp.Void>;
 	@:native("flight_create_geolocation_request_options")
@@ -2996,10 +3002,4 @@ extern class RawC0 {
 	public static function createScene3dDocumentLoadOptions():cpp.Star<cpp.Void>;
 	@:native("flight_create_scene3d_document_load_progress_signal")
 	public static function createScene3dDocumentLoadProgressSignal():cpp.Star<cpp.Void>;
-	@:native("flight_create_scene_3d_forward_light_selection")
-	public static function createScene3dForwardLightSelection():cpp.Star<cpp.Void>;
-	@:native("flight_create_scene_3d_forward_light_selection_explanation")
-	public static function createScene3dForwardLightSelectionExplanation():cpp.Star<cpp.Void>;
-	@:native("flight_create_scene3d_from_3ds")
-	public static function createScene3dFrom3ds(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 }

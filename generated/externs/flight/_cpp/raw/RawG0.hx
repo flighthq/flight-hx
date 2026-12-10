@@ -2166,6 +2166,10 @@ extern class RawG0 {
 	public static function getGlBlinnPhongMeshMaterialRenderer():cpp.Star<cpp.Void>;
 	@:native("flight_get_gl_custom_shader_mesh_material_renderer")
 	public static function getGlCustomShaderMeshMaterialRenderer():cpp.Star<cpp.Void>;
+	@:native("flight_get_gl_custom_shader_quad_batch_renderer")
+	public static function getGlCustomShaderQuadBatchRenderer():cpp.Star<cpp.Void>;
+	@:native("flight_get_gl_custom_shader_triangle_batch_renderer")
+	public static function getGlCustomShaderTriangleBatchRenderer():cpp.Star<cpp.Void>;
 	@:native("flight_get_gl_depth_mesh_material_renderer")
 	public static function getGlDepthMeshMaterialRenderer():cpp.Star<cpp.Void>;
 	@:native("flight_get_gl_emissive_mesh_material_renderer")
@@ -2218,6 +2222,8 @@ extern class RawG0 {
 	public static function getGlTilemapRenderer():cpp.Star<cpp.Void>;
 	@:native("flight_get_gl_toon_mesh_material_renderer")
 	public static function getGlToonMeshMaterialRenderer():cpp.Star<cpp.Void>;
+	@:native("flight_get_gl_triangle_batch_renderer")
+	public static function getGlTriangleBatchRenderer():cpp.Star<cpp.Void>;
 	@:native("flight_get_gl_unlit_mesh_material_renderer")
 	public static function getGlUnlitMeshMaterialRenderer():cpp.Star<cpp.Void>;
 	@:native("flight_get_gl_vertex_color_mesh_material_renderer")
@@ -2996,10 +3002,4 @@ extern class RawG0 {
 	public static function getMidiAccessDisposeOutcomeFailuresAt(arg0:cpp.Star<cpp.Void>, arg1:Int):cpp.Star<cpp.Void>;
 	@:native("flight_get_midi_access_dispose_outcome_failures_at_mut")
 	public static function getMidiAccessDisposeOutcomeFailuresAtMut(arg0:cpp.Star<cpp.Void>, arg1:Int):cpp.Star<cpp.Void>;
-	@:native("flight_get_midi_access_dispose_outcome_failures_len")
-	public static function getMidiAccessDisposeOutcomeFailuresLen(arg0:cpp.Star<cpp.Void>):Int;
-	@:native("flight_get_midi_access_input_ports")
-	public static function getMidiAccessInputPorts(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
-	@:native("flight_get_midi_access_input_ports_result_free")
-	public static function getMidiAccessInputPortsResultFree(arg0:cpp.Star<cpp.Void>):Void;
 }

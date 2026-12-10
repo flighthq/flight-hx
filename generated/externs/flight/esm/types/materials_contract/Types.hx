@@ -9,7 +9,7 @@ typedef BlinnPhongMaterial = { kind:String, alphaMap:Dynamic, diffuse:Float, dif
 
 typedef ClearcoatPbrExtension = { clearcoat:Float, clearcoatMap:Dynamic, clearcoatMapUvSet:flight.esm.types.materials_contract.Types.PbrUvSet, clearcoatNormalMap:Dynamic, clearcoatNormalMapUvSet:flight.esm.types.materials_contract.Types.PbrUvSet, clearcoatNormalScale:Float, clearcoatRoughness:Float, clearcoatRoughnessMap:Dynamic, clearcoatRoughnessMapUvSet:flight.esm.types.materials_contract.Types.PbrUvSet, kind:String };
 
-typedef CustomShaderMaterial = { kind:String, shaderKey:String, textures:Dynamic, uniforms:Dynamic, alphaCutoff:Float, alphaMode:flight.esm.types.materials_contract.Types.MaterialAlphaMode, blendMode:String, doubleSided:Bool, ?name:Null<String> };
+typedef CustomShaderMaterial = { kind:String, alphaCutoff:Float, alphaMode:flight.esm.types.materials_contract.Types.MaterialAlphaMode, blendMode:String, doubleSided:Bool, shaderKey:String, textures:Dynamic, uniforms:Dynamic, ?name:Null<String> };
 
 typedef DepthMaterial = { kind:String, far:Float, near:Float, alphaCutoff:Float, alphaMode:flight.esm.types.materials_contract.Types.MaterialAlphaMode, blendMode:String, doubleSided:Bool, ?name:Null<String> };
 
@@ -54,6 +54,8 @@ typedef PbrExtension = { kind:String };
 typedef PbrUvSet = Float;
 
 typedef PhongMaterial = { kind:String, diffuse:Float, diffuseMap:Dynamic, normalMap:Dynamic, normalScale:Float, shininess:Float, specular:Float, specularMap:Dynamic, alphaCutoff:Float, alphaMode:flight.esm.types.materials_contract.Types.MaterialAlphaMode, blendMode:String, doubleSided:Bool, ?name:Null<String> };
+
+typedef ShaderAttribute = { components:Float, values:js.lib.Float32Array };
 
 typedef SheenPbrExtension = { kind:String, sheenColor:Float, sheenColorMap:Dynamic, sheenColorMapUvSet:flight.esm.types.materials_contract.Types.PbrUvSet, sheenRoughness:Float, sheenRoughnessMap:Dynamic, sheenRoughnessMapUvSet:flight.esm.types.materials_contract.Types.PbrUvSet };
 

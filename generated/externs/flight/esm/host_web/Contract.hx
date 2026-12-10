@@ -162,9 +162,10 @@ extern class Contract {
   public static final webHostImageEncode:{ jpeg:flight.esm.types.image_codec_contract.Types.HostImageEncodeFormatCapability, png:flight.esm.types.image_codec_contract.Types.HostImageEncodeFormatCapability, webp:flight.esm.types.image_codec_contract.Types.HostImageEncodeFormatCapability };
   public static final webHostImageGroup:{ loader:flight.esm.types.image_contract.Types.HostImageCapability };
   public static final webHostImageOpenDialog:flight.esm.types.dialog_contract.Types.HostImageOpenDialogCapability;
-  public static final webHostInput:{ dropFile:flight.esm.types.input.Types.HostInputDropFileCapability, focus:flight.esm.types.input.Types.HostInputFocusCapability, ingress:flight.esm.types.input.Types.HostInputIngressCapability, pointerLock:flight.esm.types.input.Types.HostInputPointerLockCapability, target:flight.esm.types.input.Types.HostInputTargetCapability };
+  public static final webHostInput:{ dropFile:flight.esm.types.input.Types.HostInputDropFileCapability, focus:flight.esm.types.input.Types.HostInputFocusCapability, gamepadRumble:flight.esm.types.input.Types.HostInputGamepadRumbleCapability, ingress:flight.esm.types.input.Types.HostInputIngressCapability, pointerLock:flight.esm.types.input.Types.HostInputPointerLockCapability, target:flight.esm.types.input.Types.HostInputTargetCapability };
   public static final webHostInputDropFile:flight.esm.types.input.Types.HostInputDropFileCapability;
   public static final webHostInputFocus:flight.esm.types.input.Types.HostInputFocusCapability;
+  public static final webHostInputGamepadRumble:flight.esm.types.input.Types.HostInputGamepadRumbleCapability;
   public static final webHostInputIngress:flight.esm.types.input.Types.HostInputIngressCapability;
   public static final webHostInputPointerLock:flight.esm.types.input.Types.HostInputPointerLockCapability;
   public static final webHostInputTarget:flight.esm.types.input.Types.HostInputTargetCapability;

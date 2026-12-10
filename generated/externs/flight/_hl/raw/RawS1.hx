@@ -2,6 +2,16 @@ package flight._hl.raw;
 
 // Raw externs generated from the native surface for C functions no typed extern binds.
 extern class RawS1 {
+	@:hlNative("flight", "flight_set_physics2_dworld_solve_island_cursors")
+	public static function setPhysics2DworldSolveIslandCursors(arg0:hl.Bytes, arg1:hl.Bytes, arg2:Int):Bool;
+	@:hlNative("flight", "flight_set_physics2_dworld_solve_island_joint_counts")
+	public static function setPhysics2DworldSolveIslandJointCounts(arg0:hl.Bytes, arg1:hl.Bytes, arg2:Int):Bool;
+	@:hlNative("flight", "flight_set_physics2_dworld_solve_island_joint_indices")
+	public static function setPhysics2DworldSolveIslandJointIndices(arg0:hl.Bytes, arg1:hl.Bytes, arg2:Int):Bool;
+	@:hlNative("flight", "flight_set_physics2_dworld_solve_island_joint_starts")
+	public static function setPhysics2DworldSolveIslandJointStarts(arg0:hl.Bytes, arg1:hl.Bytes, arg2:Int):Bool;
+	@:hlNative("flight", "flight_set_physics2_dworld_solve_island_roots")
+	public static function setPhysics2DworldSolveIslandRoots(arg0:hl.Bytes, arg1:hl.Bytes, arg2:Int):Bool;
 	@:hlNative("flight", "flight_set_physics2_dworld_version")
 	public static function setPhysics2DworldVersion(arg0:hl.Bytes, arg1:Int):Int;
 	@:hlNative("flight", "flight_set_physics_2d_joint_collide_connected")
@@ -508,6 +518,8 @@ extern class RawS1 {
 	public static function setProximityReadingTimestamp(arg0:hl.Bytes, arg1:Float):Float;
 	@:hlNative("flight", "flight_set_quad_batch_atlas")
 	public static function setQuadBatchAtlas(arg0:flight._hl.FlightNode, arg1:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_set_quad_batch_attributes")
+	public static function setQuadBatchAttributes(arg0:flight._hl.FlightNode, arg1:hl.Bytes, arg2:Int, arg3:hl.Bytes, arg4:Int):Bool;
 	@:hlNative("flight", "flight_set_quad_batch_data_ids")
 	public static function setQuadBatchDataIds(arg0:hl.Bytes, arg1:hl.Bytes, arg2:Int):Bool;
 	@:hlNative("flight", "flight_set_quad_batch_data_instance_count")
@@ -948,6 +960,10 @@ extern class RawS1 {
 	public static function setShadedMaterialShininess(arg0:hl.Bytes, arg1:Single):Single;
 	@:hlNative("flight", "flight_set_shaded_material_specular")
 	public static function setShadedMaterialSpecular(arg0:hl.Bytes, arg1:Int):Int;
+	@:hlNative("flight", "flight_set_shader_attribute_components")
+	public static function setShaderAttributeComponents(arg0:hl.Bytes, arg1:Int):Int;
+	@:hlNative("flight", "flight_set_shader_attribute_values")
+	public static function setShaderAttributeValues(arg0:hl.Bytes, arg1:hl.Bytes, arg2:Int):Bool;
 	@:hlNative("flight", "flight_set_shape_bounds_explanation_complete")
 	public static function setShapeBoundsExplanationComplete(arg0:hl.Bytes, arg1:Bool):Bool;
 	@:hlNative("flight", "flight_set_shape_bounds_state")
@@ -2014,6 +2030,8 @@ extern class RawS1 {
 	public static function setTreeViewControllerItemExpanded(arg0:hl.Bytes, arg1:hl.Bytes, arg2:Bool):Void;
 	@:hlNative("flight", "flight_set_tree_view_controller_selected_item")
 	public static function setTreeViewControllerSelectedItem(arg0:hl.Bytes, arg1:hl.Bytes):Void;
+	@:hlNative("flight", "flight_set_triangle_batch_attributes")
+	public static function setTriangleBatchAttributes(arg0:flight._hl.FlightNode, arg1:hl.Bytes, arg2:Int, arg3:hl.Bytes, arg4:Int):Bool;
 	@:hlNative("flight", "flight_set_triangle_batch_color_range")
 	public static function setTriangleBatchColorRange(arg0:flight._hl.FlightNode, arg1:Int, arg2:hl.Bytes, arg3:Int):Void;
 	@:hlNative("flight", "flight_set_triangle_batch_colors")
@@ -2402,6 +2420,14 @@ extern class RawS1 {
 	public static function setWgpuTextureWriteRecordData(arg0:hl.Bytes, arg1:hl.Bytes, arg2:Int):Bool;
 	@:hlNative("flight", "flight_set_wgpu_texture_write_record_mip_level")
 	public static function setWgpuTextureWriteRecordMipLevel(arg0:hl.Bytes, arg1:Int):Int;
+	@:hlNative("flight", "flight_set_wgpu_triangles_buffers_color_capacity")
+	public static function setWgpuTrianglesBuffersColorCapacity(arg0:hl.Bytes, arg1:haxe.Int64):haxe.Int64;
+	@:hlNative("flight", "flight_set_wgpu_triangles_buffers_index_capacity")
+	public static function setWgpuTrianglesBuffersIndexCapacity(arg0:hl.Bytes, arg1:haxe.Int64):haxe.Int64;
+	@:hlNative("flight", "flight_set_wgpu_triangles_buffers_position_capacity")
+	public static function setWgpuTrianglesBuffersPositionCapacity(arg0:hl.Bytes, arg1:haxe.Int64):haxe.Int64;
+	@:hlNative("flight", "flight_set_wgpu_triangles_buffers_uv_capacity")
+	public static function setWgpuTrianglesBuffersUvCapacity(arg0:hl.Bytes, arg1:haxe.Int64):haxe.Int64;
 	@:hlNative("flight", "flight_set_wgpu_vertex_buffer_layout_record_array_stride")
 	public static function setWgpuVertexBufferLayoutRecordArrayStride(arg0:hl.Bytes, arg1:haxe.Int64):haxe.Int64;
 	@:hlNative("flight", "flight_set_wgpu_video_texture_state_height")

@@ -2,6 +2,12 @@ package flight._cpp.raw;
 
 // Raw externs generated from the native surface for C functions no typed extern binds.
 extern class RawG1 {
+	@:native("flight_get_midi_access_dispose_outcome_failures_len")
+	public static function getMidiAccessDisposeOutcomeFailuresLen(arg0:cpp.Star<cpp.Void>):Int;
+	@:native("flight_get_midi_access_input_ports")
+	public static function getMidiAccessInputPorts(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	@:native("flight_get_midi_access_input_ports_result_free")
+	public static function getMidiAccessInputPortsResultFree(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_get_midi_access_input_ports_result_get")
 	public static function getMidiAccessInputPortsResultGet(arg0:cpp.Star<cpp.Void>, arg1:Int):cpp.Star<cpp.Void>;
 	@:native("flight_get_midi_access_input_ports_result_has_ports")
@@ -868,6 +874,12 @@ extern class RawG1 {
 	public static function getProximityReadingSignalSlotCount(arg0:cpp.Star<cpp.Void>):Int;
 	@:native("flight_get_quad_batch_atlas")
 	public static function getQuadBatchAtlas(arg0:flight._cpp.FlightNode):cpp.Star<cpp.Void>;
+	@:native("flight_get_quad_batch_attribute_count")
+	public static function getQuadBatchAttributeCount(arg0:flight._cpp.FlightNode):Int;
+	@:native("flight_get_quad_batch_attribute_name")
+	public static function getQuadBatchAttributeName(arg0:flight._cpp.FlightNode, arg1:Int):cpp.RawPointer<cpp.Char>;
+	@:native("flight_get_quad_batch_attributes")
+	public static function getQuadBatchAttributes(arg0:flight._cpp.FlightNode, arg1:cpp.ConstCharStar, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_get_quad_batch_data_ids")
 	public static function getQuadBatchDataIds(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int, arg3:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_get_quad_batch_data_transforms")
@@ -1506,6 +1518,8 @@ extern class RawG1 {
 	public static function getSetNodePropertyCommandKind():cpp.RawPointer<cpp.Char>;
 	@:native("flight_get_shaded_material_kind")
 	public static function getShadedMaterialKind():cpp.RawPointer<cpp.Char>;
+	@:native("flight_get_shader_attribute_values")
+	public static function getShaderAttributeValues(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int, arg3:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_get_shape_bounds_command")
 	public static function getShapeBoundsCommand(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar):cpp.Star<cpp.Void>;
 	@:native("flight_get_shape_bounds_command_registry_revision")
@@ -2908,6 +2922,12 @@ extern class RawG1 {
 	public static function getTreeViewControllerSelectedItem(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_get_tree_view_controller_signals")
 	public static function getTreeViewControllerSignals(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	@:native("flight_get_triangle_batch_attribute_count")
+	public static function getTriangleBatchAttributeCount(arg0:flight._cpp.FlightNode):Int;
+	@:native("flight_get_triangle_batch_attribute_name")
+	public static function getTriangleBatchAttributeName(arg0:flight._cpp.FlightNode, arg1:Int):cpp.RawPointer<cpp.Char>;
+	@:native("flight_get_triangle_batch_attributes")
+	public static function getTriangleBatchAttributes(arg0:flight._cpp.FlightNode, arg1:cpp.ConstCharStar, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_get_triangle_batch_colors")
 	public static function getTriangleBatchColors(arg0:flight._cpp.FlightNode, arg1:cpp.Star<cpp.Void>, arg2:Int, arg3:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_get_triangle_batch_culling")
@@ -2982,24 +3002,4 @@ extern class RawG1 {
 	public static function getUnityGradientColorKeysLen(arg0:cpp.Star<cpp.Void>):Int;
 	@:native("flight_get_unity_parse_result_diagnostics_at_mut")
 	public static function getUnityParseResultDiagnosticsAtMut(arg0:cpp.Star<cpp.Void>, arg1:Int):cpp.Star<cpp.Void>;
-	@:native("flight_get_unity_particle_format_kind")
-	public static function getUnityParticleFormatKind():cpp.RawPointer<cpp.Char>;
-	@:native("flight_get_unknown_signal_slot_count")
-	public static function getUnknownSignalSlotCount(arg0:cpp.Star<cpp.Void>):Int;
-	@:native("flight_get_unknown_string_signal_slot_count")
-	public static function getUnknownStringSignalSlotCount(arg0:cpp.Star<cpp.Void>):Int;
-	@:native("flight_get_unlit_material_kind")
-	public static function getUnlitMaterialKind():cpp.RawPointer<cpp.Char>;
-	@:native("flight_get_update_info_download_size_bytes")
-	public static function getUpdateInfoDownloadSizeBytes(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Bool;
-	@:native("flight_get_usize_i32_signal_slot_count")
-	public static function getUsizeI32SignalSlotCount(arg0:cpp.Star<cpp.Void>):Int;
-	@:native("flight_get_usize_signal_slot_count")
-	public static function getUsizeSignalSlotCount(arg0:cpp.Star<cpp.Void>):Int;
-	@:native("flight_get_vec_node_ref_signal_slot_count")
-	public static function getVecNodeRefSignalSlotCount(arg0:cpp.Star<cpp.Void>):Int;
-	@:native("flight_get_vec_string_signal_slot_count")
-	public static function getVecStringSignalSlotCount(arg0:cpp.Star<cpp.Void>):Int;
-	@:native("flight_get_vector2_x_axis")
-	public static function getVector2XAxis():cpp.Star<cpp.Void>;
 }

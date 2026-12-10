@@ -31,6 +31,36 @@ extern inline function enableWgpuColorAdjustmentGuards(state:WgpuRenderState, lo
 }
 #end
 #if (js && flight_esm)
+extern inline function areWgpuCustomShaderBatchGuardsEnabled(state:WgpuRenderState):Bool {
+	return flight._js._fn.Scene2dWgpu.areWgpuCustomShaderBatchGuardsEnabled(state);
+}
+#else
+extern inline function areWgpuCustomShaderBatchGuardsEnabled(state:WgpuRenderState):Bool {
+#if hl
+	return flight._hl._fn.Scene2dWgpu.areWgpuCustomShaderBatchGuardsEnabled(state);
+#elseif cpp
+	return flight._cpp._fn.Scene2dWgpu.areWgpuCustomShaderBatchGuardsEnabled(state);
+#else
+	#error "flight.Scene2dWgpu: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
+extern inline function enableWgpuCustomShaderBatchGuards(state:WgpuRenderState, logState:Null<Dynamic>):Void {
+	flight._js._fn.Scene2dWgpu.enableWgpuCustomShaderBatchGuards(state, logState);
+}
+#else
+extern inline function enableWgpuCustomShaderBatchGuards(state:WgpuRenderState, logState:Dynamic):Void {
+#if hl
+	flight._hl._fn.Scene2dWgpu.enableWgpuCustomShaderBatchGuards(state, logState);
+#elseif cpp
+	flight._cpp._fn.Scene2dWgpu.enableWgpuCustomShaderBatchGuards(state, logState);
+#else
+	#error "flight.Scene2dWgpu: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
 extern inline function enableWgpuStrokePathTessellation(state:WgpuRenderState):Void {
 	flight._js._fn.Scene2dWgpu.enableWgpuStrokePathTessellation(state);
 }

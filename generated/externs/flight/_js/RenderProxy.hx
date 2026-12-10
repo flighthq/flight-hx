@@ -21,6 +21,7 @@ typedef RenderProxy = {
 	var rendererDataSource:Null<flight._js.NodeAny>;
 	var rendererMapId:Float;
 	var source:flight._js.NodeAny;
+	var sourceKind:String;
 	var transformFrameId:Float;
 	var visible:Bool;
 };

@@ -2,6 +2,18 @@ package flight._hl.raw;
 
 // Raw externs generated from the native surface for C functions no typed extern binds.
 extern class RawG2 {
+	@:hlNative("flight", "flight_get_physics3_ddebug_geometry_options_draw_centers_of_mass")
+	public static function getPhysics3DdebugGeometryOptionsDrawCentersOfMass(arg0:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_get_physics3_ddebug_geometry_options_draw_colliders")
+	public static function getPhysics3DdebugGeometryOptionsDrawColliders(arg0:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_get_physics3_ddebug_geometry_options_draw_contacts")
+	public static function getPhysics3DdebugGeometryOptionsDrawContacts(arg0:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_get_physics3_ddebug_geometry_options_draw_joints")
+	public static function getPhysics3DdebugGeometryOptionsDrawJoints(arg0:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_get_physics3_ddebug_geometry_sphere_count")
+	public static function getPhysics3DdebugGeometrySphereCount(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_physics3_ddebug_geometry_spheres_at")
+	public static function getPhysics3DdebugGeometrySpheresAt(arg0:hl.Bytes, arg1:Int):hl.Bytes;
 	@:hlNative("flight", "flight_get_physics3_ddebug_geometry_spheres_at_mut")
 	public static function getPhysics3DdebugGeometrySpheresAtMut(arg0:hl.Bytes, arg1:Int):hl.Bytes;
 	@:hlNative("flight", "flight_get_physics3_ddebug_geometry_spheres_len")
@@ -544,6 +556,12 @@ extern class RawG2 {
 	public static function getProximityReadingTimestamp(arg0:hl.Bytes):Float;
 	@:hlNative("flight", "flight_get_quad_batch_atlas")
 	public static function getQuadBatchAtlas(arg0:flight._hl.FlightNode):hl.Bytes;
+	@:hlNative("flight", "flight_get_quad_batch_attribute_count")
+	public static function getQuadBatchAttributeCount(arg0:flight._hl.FlightNode):Int;
+	@:hlNative("flight", "flight_get_quad_batch_attribute_name")
+	public static function getQuadBatchAttributeName(arg0:flight._hl.FlightNode, arg1:Int):hl.Bytes;
+	@:hlNative("flight", "flight_get_quad_batch_attributes")
+	public static function getQuadBatchAttributes(arg0:flight._hl.FlightNode, arg1:hl.Bytes, arg2:hl.Bytes, arg3:hl.Bytes, arg4:Int, arg5:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_get_quad_batch_data_ids")
 	public static function getQuadBatchDataIds(arg0:hl.Bytes, arg1:hl.Bytes, arg2:Int, arg3:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_get_quad_batch_data_instance_count")
@@ -1536,6 +1554,10 @@ extern class RawG2 {
 	public static function getShadedMaterialShininess(arg0:hl.Bytes):Single;
 	@:hlNative("flight", "flight_get_shaded_material_specular")
 	public static function getShadedMaterialSpecular(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_shader_attribute_components")
+	public static function getShaderAttributeComponents(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_shader_attribute_values")
+	public static function getShaderAttributeValues(arg0:hl.Bytes, arg1:hl.Bytes, arg2:Int, arg3:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_get_shape_bounds_command")
 	public static function getShapeBoundsCommand(arg0:hl.Bytes, arg1:hl.Bytes):hl.Bytes;
 	@:hlNative("flight", "flight_get_shape_bounds_command_registry_revision")
@@ -2980,26 +3002,4 @@ extern class RawG2 {
 	public static function getTextLayoutResultLineHeights(arg0:hl.Bytes, arg1:hl.Bytes, arg2:Int, arg3:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_get_text_layout_result_line_leadings")
 	public static function getTextLayoutResultLineLeadings(arg0:hl.Bytes, arg1:hl.Bytes, arg2:Int, arg3:hl.Bytes):Bool;
-	@:hlNative("flight", "flight_get_text_layout_result_line_widths")
-	public static function getTextLayoutResultLineWidths(arg0:hl.Bytes, arg1:hl.Bytes, arg2:Int, arg3:hl.Bytes):Bool;
-	@:hlNative("flight", "flight_get_text_line_metrics_ascent")
-	public static function getTextLineMetricsAscent(arg0:hl.Bytes):Single;
-	@:hlNative("flight", "flight_get_text_line_metrics_descent")
-	public static function getTextLineMetricsDescent(arg0:hl.Bytes):Single;
-	@:hlNative("flight", "flight_get_text_line_metrics_height")
-	public static function getTextLineMetricsHeight(arg0:hl.Bytes):Single;
-	@:hlNative("flight", "flight_get_text_line_metrics_leading")
-	public static function getTextLineMetricsLeading(arg0:hl.Bytes):Single;
-	@:hlNative("flight", "flight_get_text_line_metrics_width")
-	public static function getTextLineMetricsWidth(arg0:hl.Bytes):Single;
-	@:hlNative("flight", "flight_get_text_line_metrics_x")
-	public static function getTextLineMetricsX(arg0:hl.Bytes):Single;
-	@:hlNative("flight", "flight_get_text_metrics_height")
-	public static function getTextMetricsHeight(arg0:hl.Bytes):Single;
-	@:hlNative("flight", "flight_get_text_metrics_num_lines")
-	public static function getTextMetricsNumLines(arg0:hl.Bytes):Int;
-	@:hlNative("flight", "flight_get_text_metrics_width")
-	public static function getTextMetricsWidth(arg0:hl.Bytes):Single;
-	@:hlNative("flight", "flight_get_text_segment_end")
-	public static function getTextSegmentEnd(arg0:hl.Bytes):Int;
 }

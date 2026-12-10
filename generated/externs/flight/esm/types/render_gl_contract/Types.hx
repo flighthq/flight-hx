@@ -49,6 +49,8 @@ typedef GlCubeRenderTargetOptions = flight.esm.types.render_gl.Types.GlCubeRende
 
 typedef GlCullFaceKind = flight.esm.types.render_gl.Types.GlCullFaceKind;
 
+typedef GlCustomBatchShaderSource = flight.esm.types.render_gl.Types.GlCustomBatchShaderSource;
+
 typedef GlCustomDraw = { gl:flight.esm.types.render_gl.Types.GlContext };
 
 typedef GlCustomMaterialShaderSource = flight.esm.types.render_gl.Types.GlCustomMaterialShaderSource;
@@ -158,6 +160,8 @@ typedef GlTextureRenderTargetPool = flight.esm.types.render_gl.Types.GlTextureRe
 typedef GlTextureResolver = flight.esm.types.render_gl.Types.GlTextureResolver;
 
 typedef GlTextureWrapKind = flight.esm.types.render_gl.Types.GlTextureWrapKind;
+
+typedef GlTrianglesResources = flight.esm.types.render_gl.Types.GlTrianglesResources;
 
 typedef GlUniformColorScaleBiasShader = flight.esm.types.render_gl.Types.GlUniformColorScaleBiasShader;
 

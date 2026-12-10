@@ -9,6 +9,8 @@ typedef GamepadButtonKind = flight.esm.types.input.Types.GamepadButtonKind;
 
 typedef GamepadMapping = flight.esm.types.input.Types.GamepadMapping;
 
+typedef GamepadRumbleOptions = flight.esm.types.input.Types.GamepadRumbleOptions;
+
 typedef GamepadStickOutput = flight.esm.types.input.Types.GamepadStickOutput;
 
 typedef HostInputCapabilities = flight.esm.types.input.Types.HostInputCapabilities;
@@ -16,6 +18,8 @@ typedef HostInputCapabilities = flight.esm.types.input.Types.HostInputCapabiliti
 typedef HostInputDropFileCapability = flight.esm.types.input.Types.HostInputDropFileCapability;
 
 typedef HostInputFocusCapability = flight.esm.types.input.Types.HostInputFocusCapability;
+
+typedef HostInputGamepadRumbleCapability = flight.esm.types.input.Types.HostInputGamepadRumbleCapability;
 
 typedef HostInputIngressCapability = flight.esm.types.input.Types.HostInputIngressCapability;
 

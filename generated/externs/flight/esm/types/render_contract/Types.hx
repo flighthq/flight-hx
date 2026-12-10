@@ -101,6 +101,12 @@ typedef RenderTargetFormatPolicy = String;
 
 typedef RenderTexture = { source:flight.esm.types.render_contract.Types.RenderTarget, dimension:String, colorSpace:flight.esm.types.texture_contract.Types.TextureColorSpace, sampler:flight.esm.types.texture_contract.Types.Sampler, version:Float, flipX:Bool, flipY:Bool, uvOffset:flight.esm.types.geometry.Types.Vector2, uvRotation:Float, uvScale:flight.esm.types.geometry.Types.Vector2 };
 
+typedef RenderTriangleCullFace = String;
+
+typedef RenderTriangleCulling = String;
+
+typedef RenderTrianglesLike = { colors:Null<js.lib.Uint32Array>, culling:flight.esm.types.render_contract.Types.RenderTriangleCulling, indexCount:Float, indices:js.lib.Uint32Array, positions:js.lib.Float32Array, uvs:js.lib.Float32Array, vertexCount:Float };
+
 typedef RenderView<State, Target> = flight.esm.types.render.Types.RenderView<State, Target>;
 
 typedef RenderViewResize<State, Target> = flight.esm.types.render.Types.RenderViewResize<State, Target>;

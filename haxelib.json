@@ -11,9 +11,9 @@
     "javascript"
   ],
   "description": "Haxe externs from Flight Rust: native C ABI and JS/ESM bindings.",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "classPath": "lib",
-  "releasenote": "Replace transpiled Haxe and flight-cpp sources with verbatim Rust Flight-generated HL/cpp/JS externs.",
+  "releasenote": "Matches Flight 0.7.0 with updated JavaScript ESM, HashLink, and hxcpp bindings.",
   "contributors": [
     "singmajesty"
   ],

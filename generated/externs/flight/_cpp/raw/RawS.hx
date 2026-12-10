@@ -212,6 +212,10 @@ extern class RawS {
 	public static function setConvolutionEffectMatrix(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
 	@:native("flight_set_cube_texture_face")
 	public static function setCubeTextureFace(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:cpp.Star<cpp.Void>):Void;
+	@:native("flight_set_custom_shader_material_texture")
+	public static function setCustomShaderMaterialTexture(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar, arg2:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_set_custom_shader_material_uniform")
+	public static function setCustomShaderMaterialUniform(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar, arg2:cpp.Star<cpp.Void>, arg3:Int):Bool;
 	@:native("flight_set_decoded_image_data")
 	public static function setDecodedImageData(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
 	@:native("flight_set_directional_light_cascade_splits")
@@ -746,6 +750,8 @@ extern class RawS {
 	public static function setProgressBarControllerValue(arg0:cpp.Star<cpp.Void>, arg1:Float):Void;
 	@:native("flight_set_quad_batch_atlas")
 	public static function setQuadBatchAtlas(arg0:flight._cpp.FlightNode, arg1:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_set_quad_batch_attributes")
+	public static function setQuadBatchAttributes(arg0:flight._cpp.FlightNode, arg1:cpp.ConstCharStar, arg2:Int, arg3:cpp.Star<cpp.Void>, arg4:Int):Bool;
 	@:native("flight_set_quad_batch_data_ids")
 	public static function setQuadBatchDataIds(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
 	@:native("flight_set_quad_batch_data_transforms")
@@ -836,6 +842,8 @@ extern class RawS {
 	public static function setSetCookieMaxAge(arg0:cpp.Star<cpp.Void>, arg1:haxe.Int64):Bool;
 	@:native("flight_set_set_cookie_secure")
 	public static function setSetCookieSecure(arg0:cpp.Star<cpp.Void>, arg1:Bool):Bool;
+	@:native("flight_set_shader_attribute_values")
+	public static function setShaderAttributeValues(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
 	@:native("flight_set_shape_bounds_state")
 	public static function setShapeBoundsState(arg0:flight._cpp.FlightNode, arg1:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_set_shape_commands")
@@ -1032,6 +1040,8 @@ extern class RawS {
 	public static function setTreeViewControllerItemExpanded(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Bool):Void;
 	@:native("flight_set_tree_view_controller_selected_item")
 	public static function setTreeViewControllerSelectedItem(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Void;
+	@:native("flight_set_triangle_batch_attributes")
+	public static function setTriangleBatchAttributes(arg0:flight._cpp.FlightNode, arg1:cpp.ConstCharStar, arg2:Int, arg3:cpp.Star<cpp.Void>, arg4:Int):Bool;
 	@:native("flight_set_triangle_batch_color_range")
 	public static function setTriangleBatchColorRange(arg0:flight._cpp.FlightNode, arg1:Int, arg2:cpp.Star<cpp.Void>, arg3:Int):Void;
 	@:native("flight_set_triangle_batch_colors")
