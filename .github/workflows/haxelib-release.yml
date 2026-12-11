@@ -1,0 +1,188 @@
+name: Build haxelib release
+on:
+  workflow_dispatch:
+    inputs:
+      include_ios:
+        description: Include iOS device and simulator archives
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+jobs:
+  desktop:
+    name: Build ${{ matrix.platform }} release binaries
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include: &desktop-targets
+          - { os: ubuntu-latest, platform: Linux64 }
+          - { os: macos-15-intel, platform: Mac64 }
+          - { os: macos-15, platform: MacArm64 }
+          - { os: windows-2025, platform: Windows64 }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - uses: krdlab/setup-haxe@v2
+        with: { haxe-version: 4.3.7 }
+      - uses: dtolnay/rust-toolchain@master
+        with: { toolchain: 1.96.0 }
+      - uses: ilammy/msvc-dev-cmd@v1
+        if: runner.os == 'Windows'
+      - name: Preserve upstream source line endings on Windows
+        if: runner.os == 'Windows'
+        run: git config --global core.autocrlf false
+      - run: npm ci
+      - run: npm run setup:native-tests
+      - run: npm run rehydrate
+      - run: node tools/externs/generate.mjs --fetch-dependencies
+      - run: npm run generate
+      - if: matrix.platform != 'MacArm64'
+        run: npm run native:build -- --platform ${{ matrix.platform }}
+      - if: matrix.platform == 'MacArm64'
+        run: npm run native:build -- --platform MacArm64 --without-hl
+      - run: npm run package:haxelib -- --out dist/flight-part.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: flight-input-${{ matrix.platform }}
+          path: dist/flight-part.zip
+          if-no-files-found: error
+          compression-level: 0
+
+  ios:
+    if: inputs.include_ios
+    name: Build ${{ matrix.platform }} release archive
+    runs-on: macos-15-intel
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { platform: iPhoneOSArm64, triple: aarch64-apple-ios }
+          - { platform: iPhoneSimulator64, triple: x86_64-apple-ios }
+          - { platform: iPhoneSimulatorArm64, triple: aarch64-apple-ios-sim }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: 1.96.0
+          targets: ${{ matrix.triple }}
+      - run: npm ci
+      - run: npm run rehydrate
+      - run: node tools/externs/generate.mjs --fetch-dependencies
+      - run: npm run native:build -- --platform ${{ matrix.platform }}
+      - run: npm run package:haxelib -- --out dist/flight-part.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: flight-input-${{ matrix.platform }}
+          path: dist/flight-part.zip
+          if-no-files-found: error
+          compression-level: 0
+
+  assemble:
+    needs: [desktop, ios]
+    if: ${{ !cancelled() && needs.desktop.result == 'success' && (!inputs.include_ios || needs.ios.result == 'success') }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: flight-input-*
+          path: release-parts
+      - name: Assemble one haxelib ZIP
+        shell: bash
+        env:
+          INCLUDE_IOS: ${{ inputs.include_ios }}
+        run: |
+          for part in release-parts/flight-input-*; do
+            platform=${part##*/flight-input-}
+            unzip -q "$part/flight-part.zip" -d "release-inputs/$platform"
+          done
+          args=(--release-inputs release-inputs)
+          if [[ "$INCLUDE_IOS" == true ]]; then
+            args+=(--include-ios)
+          fi
+          npm run package:haxelib -- "${args[@]}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: flight-haxelib-candidate
+          path: dist/flight-*.zip
+          if-no-files-found: error
+          compression-level: 0
+
+  verify-desktop:
+    needs: assemble
+    name: Test the combined ZIP on ${{ matrix.platform }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include: *desktop-targets
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - uses: krdlab/setup-haxe@v2
+        with: { haxe-version: 4.3.7 }
+      - uses: ilammy/msvc-dev-cmd@v1
+        if: runner.os == 'Windows'
+      - run: npm ci
+      - run: npm run setup:native-tests
+      - uses: actions/download-artifact@v4
+        with:
+          name: flight-haxelib-candidate
+          path: release
+      - name: Run installed native consumers
+        shell: bash
+        run: npm run gate:native-runtime -- --archive release/flight-*.zip
+      - name: Run the JavaScript consumer
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          npm run rehydrate
+          npm run gate:web -- --archive release/flight-*.zip
+
+  verify-ios:
+    needs: assemble
+    if: inputs.include_ios
+    runs-on: macos-15-intel
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/download-artifact@v4
+        with:
+          name: flight-haxelib-candidate
+          path: release
+      - name: Link the packaged iOS archives
+        shell: bash
+        run: |
+          unzip -q release/flight-*.zip -d release/installed
+          for platform in iPhoneOSArm64 iPhoneSimulator64 iPhoneSimulatorArm64; do
+            node tests/native/ios-link.mjs --platform "$platform" --package-root release/installed
+          done
+
+  release:
+    needs: [assemble, verify-desktop, verify-ios]
+    if: ${{ !cancelled() && needs.verify-desktop.result == 'success' && (!inputs.include_ios || needs.verify-ios.result == 'success') }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: flight-haxelib-candidate
+          path: release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: flight-haxelib-release
+          path: release/flight-*.zip
+          if-no-files-found: error
+          compression-level: 0

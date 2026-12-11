@@ -123,18 +123,18 @@ function run(command, args, options = {}) {
 }
 
 function selectRelease() {
-  // Pinned official Haxe archives per host. Only x64 builds are published, so CI
-  // must run the non-Linux legs on x64 runners (macos-13, windows). Extend here
-  // for a new host rather than reaching for a global lix/Haxe install.
+  // The macOS archive contains a universal Haxe executable.
+  const mac = {
+    file: `haxe-${version}-osx.tar.gz`,
+    sha256: '1d355cb28bc25784b33acce023caeb28d50ccb14e953134a62b889697947efdc',
+  };
   const releases = {
     'linux/x64': {
       file: `haxe-${version}-linux64.tar.gz`,
       sha256: 'a156b3d039daa572f1f9329870ee753e3c39b7514fe8c818069323579659acca',
     },
-    'darwin/x64': {
-      file: `haxe-${version}-osx.tar.gz`,
-      sha256: '1d355cb28bc25784b33acce023caeb28d50ccb14e953134a62b889697947efdc',
-    },
+    'darwin/x64': mac,
+    'darwin/arm64': mac,
     'win32/x64': {
       file: `haxe-${version}-win64.zip`,
       sha256: '29f7acb0fb9fc66a2b9f6bd9453af3474ccb14ebd9fd0142f351d7311c4010c9',

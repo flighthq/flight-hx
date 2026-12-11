@@ -3,20 +3,25 @@ import path from 'node:path';
 import { digest } from '../flight-source.mjs';
 
 const targets = JSON.parse(readFileSync(new URL('./platforms.json', import.meta.url), 'utf8'));
+
+export function platformExterns(root, platform) {
+  return path.join(root, 'generated/platforms', platform);
+}
+
 export function nativePayload(root, { allowEmpty = false } = {}) {
   const directory = path.join(root, 'native/artifacts');
   const manifests = existsSync(directory) ? readdirSync(directory).filter((name) => name.endsWith('.json')).sort() : [];
   if (!manifests.length && !allowEmpty) throw new Error('No staged Flight binaries. Run npm run native:build, or use --externs-only for a bindings-only archive.');
-  const provenance = readFileSync(path.join(root, 'generated/externs/provenance.json'));
-  const parsed = JSON.parse(provenance);
-  const source = parsed.source;
   const files = new Set();
   for (const filename of manifests) {
     const manifestPath = `native/artifacts/${filename}`;
     const m = JSON.parse(readFileSync(path.join(root, manifestPath), 'utf8'));
-    const target = targets[m.platform];
+    const target = Object.hasOwn(targets, m.platform) ? targets[m.platform] : undefined;
     if (m.schema !== 'flight-native-artifacts/1' || !target || filename !== `${m.platform}.json` || target.triple !== m.triple) throw new Error(`Invalid native artifact identity: ${filename}`);
-    if (m.externProvenanceSha256 !== digest(provenance) || JSON.stringify(m.source) !== JSON.stringify(source)) throw new Error(`Stale Flight binaries: ${filename}`);
+    const overlay = path.join(platformExterns(root, m.platform), 'provenance.json');
+    const provenance = readFileSync(existsSync(overlay) ? overlay : path.join(root, 'generated/externs/provenance.json'));
+    const parsed = JSON.parse(provenance);
+    if (m.externProvenanceSha256 !== digest(provenance) || JSON.stringify(m.source) !== JSON.stringify(parsed.source)) throw new Error(`Stale Flight binaries: ${filename}`);
     const required = ['native/include/flight_ffi.h'];
     if (target.static) required.push(`native/lib/${m.platform}/${target.static}`);
     else required.push(`native/bin/${m.platform}/${target.shared}`);

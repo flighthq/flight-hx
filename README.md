@@ -240,6 +240,25 @@ target. Pass a host's attach and lifecycle capabilities into
   from the injected Capacitor App plugin. Read it with `HostApp.getAppName`
   after Flight receives the plugin's app info.
 
+## Build a release ZIP
+
+In GitHub Actions, open **Build haxelib release** and select **Run workflow**
+on the ref you want to release. Download the **flight-haxelib-release** artifact
+after the tests pass and extract `flight-<version>.zip` for submission. The
+version comes from `haxelib.json`.
+
+The release ZIP includes optimized hxcpp and HashLink binaries for Windows
+x64, Linux x64, and Intel macOS, plus optimized hxcpp binaries for Apple
+Silicon. The workflow includes the iOS arm64 device and x64 and arm64 simulator
+static libraries by default. Clear **Include iOS device and simulator
+archives** for a desktop release. The workflow installs the combined archive
+for desktop smoke tests, runs the JavaScript gate against it, and links a C
+consumer against each included iOS library with the Apple SDK.
+
+Release archives share one generated classpath and C header. The package
+macro adds the selected platform’s changed bindings when needed and validates
+the native binaries against that platform’s original binding manifest.
+
 ## Develop and package
 
 ```sh

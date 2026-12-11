@@ -6,7 +6,10 @@ import { nativePayload } from '../../tools/native/artifacts.mjs';
 
 const root = path.resolve(import.meta.dirname, '../..');
 assert.equal(process.platform, 'darwin', 'iOS static linking requires the Apple SDK');
-const platform = process.argv[process.argv.indexOf('--platform') + 1];
+const args = process.argv.slice(2);
+const platform = args[args.indexOf('--platform') + 1];
+const packageOption = args.indexOf('--package-root');
+const packageRoot = packageOption < 0 ? root : path.resolve(args[packageOption + 1]);
 const targets = {
   iPhoneOSArm64: { sdk: 'iphoneos', triple: 'arm64-apple-ios15.0' },
   iPhoneSimulator64: { sdk: 'iphonesimulator', triple: 'x86_64-apple-ios15.0-simulator' },
@@ -14,13 +17,13 @@ const targets = {
 };
 const target = targets[platform];
 assert.ok(target, 'Select an iOS --platform');
-assert.ok(nativePayload(root).includes(`native/lib/${platform}/libflight_ffi.a`));
+assert.ok(nativePayload(packageRoot).includes(`native/lib/${platform}/libflight_ffi.a`));
 const work = path.join(root, '.artifacts', `ios-link-${platform}`);
 mkdirSync(work, { recursive: true });
 const sdk = run('xcrun', ['--sdk', target.sdk, '--show-sdk-path']).trim();
 run('xcrun', ['--sdk', target.sdk, 'clang++', '-std=c++11', '-target', target.triple, '-isysroot', sdk,
-  '-I', path.join(root, 'native/include'), path.join(root, 'tests/migration/ffi-smoke.cpp'),
-  path.join(root, `native/lib/${platform}/libflight_ffi.a`), '-framework', 'Security', '-framework', 'CoreFoundation',
+  '-I', path.join(packageRoot, 'native/include'), path.join(root, 'tests/migration/ffi-smoke.cpp'),
+  path.join(packageRoot, `native/lib/${platform}/libflight_ffi.a`), '-framework', 'Security', '-framework', 'CoreFoundation',
   '-framework', 'SystemConfiguration', '-liconv', '-o', path.join(work, 'Smoke')]);
 process.stdout.write(`${platform}: real C ABI consumer linked with the Apple SDK (execution is not covered).\n`);
 

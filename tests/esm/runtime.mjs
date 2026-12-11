@@ -7,6 +7,8 @@ import { buildWebBundle } from '../../tools/esm/buildWeb.mjs';
 import { bundleFlightJs, inspectFlightExports } from '../../tools/esm/bundle.mjs';
 
 const root = path.resolve(import.meta.dirname, '../..');
+const args = process.argv.slice(2);
+assert.ok(!args.length || (args.length === 2 && args[0] === '--archive'), 'Use --archive <flight.zip>');
 mkdirSync(path.join(root, '.artifacts'), { recursive: true });
 const work = mkdtempSync(path.join(root, '.artifacts/esm-consumer-'));
 const generatorSmoke = path.join(work, 'generator.mjs');
@@ -20,8 +22,8 @@ for (const [target, flags] of [['default', []], ['es6', ['-D', 'js-es=6']]]) {
     '-main', 'GeneratorStaticSmoke', '-dce', 'full', '--macro', 'EsmGenerator.use()', '-js', statics]);
   assert.match(run(process.execPath, [statics]), /FLIGHT_ESM_STATICS_OK/u);
 }
-const archive = path.join(work, 'flight.zip');
-run(process.execPath, ['tools/package-haxelib.mjs', '--externs-only', '--out', archive]);
+const archive = args.length ? path.resolve(args[1]) : path.join(work, 'flight.zip');
+if (!args.length) run(process.execPath, ['tools/package-haxelib.mjs', '--externs-only', '--out', archive]);
 const installed = path.join(work, 'installed');
 unpack(readFileSync(archive), installed);
 // Named imports make an SDK spelling or public export regression fail even for APIs

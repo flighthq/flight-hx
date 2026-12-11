@@ -14,6 +14,7 @@ import process from 'node:process';
 import { deflateRawSync } from 'node:zlib';
 import { hostProfile } from './native/host-profile.mjs';
 import { nativePayload } from './native/artifacts.mjs';
+import { releasePayload } from './native/release.mjs';
 import { assertPortablePaths } from './externs/portable-paths.mjs';
 
 // Haxelib consumes ordinary ZIP archives, but Node has no built-in ZIP container writer. This
@@ -31,17 +32,25 @@ const crcTable = Array.from({ length: 256 }, (_, value) => {
 const options = process.argv.slice(2);
 let outputArgument;
 let profileName;
+let releaseInputs;
+const usage = 'Usage: node tools/package-haxelib.mjs [--out <archive.zip>] [--externs-only] [--host-profile default|desktop] [--release-inputs <directory> [--include-ios]]';
 for (let index = 0; index < options.length; index++) {
   if (options[index] === '--out' && options[index + 1] && !options[index + 1].startsWith('--') && outputArgument === undefined) outputArgument = options[++index];
   else if (options[index] === '--host-profile' && options[index + 1] && !options[index + 1].startsWith('--') && !profileName) profileName = options[++index];
-  else if (options[index] !== '--externs-only') throw new Error('Usage: node tools/package-haxelib.mjs [--out <archive.zip>] [--externs-only] [--host-profile default|desktop]');
+  else if (options[index] === '--release-inputs' && options[index + 1] && !options[index + 1].startsWith('--') && !releaseInputs) releaseInputs = path.resolve(options[++index]);
+  else if (!['--externs-only', '--include-ios'].includes(options[index])) throw new Error(usage);
 }
+const externsOnly = options.includes('--externs-only');
+const includeIos = options.includes('--include-ios');
+if ((releaseInputs && (profileName || externsOnly)) || (includeIos && !releaseInputs)) throw new Error(usage);
 const host = hostProfile(root, profileName);
-const provenancePath = path.join(host.artifactRoot, 'generated/externs/provenance.json');
-if (!existsSync(provenancePath)) throw new Error('Run npm run generate -- --host-profile ' + host.name + ' before packaging');
-const provenance = JSON.parse(readFileSync(provenancePath, 'utf8'));
-if (JSON.stringify(provenance.nativeHost) !== JSON.stringify(host.provenance))
-  throw new Error('The selected host profile differs from the generated externs');
+if (!releaseInputs) {
+  const provenancePath = path.join(host.artifactRoot, 'generated/externs/provenance.json');
+  if (!existsSync(provenancePath)) throw new Error('Run npm run generate -- --host-profile ' + host.name + ' before packaging');
+  const provenance = JSON.parse(readFileSync(provenancePath, 'utf8'));
+  if (JSON.stringify(provenance.nativeHost) !== JSON.stringify(host.provenance))
+    throw new Error('The selected host profile differs from the generated externs');
+}
 const output = path.resolve(
   outputArgument ?? path.join(root, 'dist', 'flight-' + manifest.version + (host.provenance ? '-' + host.name : '') + '.zip'),
 );
@@ -54,9 +63,9 @@ let offset = 0;
 mkdirSync(path.dirname(output), { recursive: true });
 try {
   archive = openSync(temporary, 'w');
-  for (const filename of files) {
+  for (const [filename, source] of files) {
     const name = Buffer.from(portable(filename), 'utf8');
-    const contents = readFileSync(sourcePath(filename));
+    const contents = readFileSync(source);
     const compressed = deflateRawSync(contents, { level: 9 });
     const checksum = crc32(contents);
     const localOffset = offset;
@@ -123,12 +132,18 @@ process.stdout.write(
 );
 
 function packageFiles() {
-  const roots = ['examples/ffi-smoke', 'examples/esm-smoke', 'generated/externs', 'lib', 'project'];
+  const roots = ['examples/ffi-smoke', 'examples/esm-smoke', 'lib', 'project'];
   const fixed = ['extraParams.hxml', 'haxelib.json', 'LICENSE.md', 'README.md', 'include.xml'];
   const esm = filesUnder('tools/esm').filter((filename) => filename.endsWith('.hx'));
-  const native = options.includes('--externs-only') ? [] : nativePayload(host.artifactRoot);
-  const result = [...fixed, ...roots.flatMap(filesUnder), ...esm, ...native].sort(compareText);
-  assertPortablePaths(result);
+  const result = [...fixed, ...roots.flatMap(filesUnder), ...esm].map(filename => [filename, sourcePath(filename)]);
+  if (releaseInputs) {
+    result.push(...releasePayload(root, releaseInputs, { includeIos }));
+  } else {
+    const native = externsOnly ? [] : nativePayload(host.artifactRoot);
+    result.push(...[...filesUnder('generated/externs'), ...native].map(filename => [filename, sourcePath(filename)]));
+  }
+  result.sort(([left], [right]) => compareText(left, right));
+  assertPortablePaths(result.map(([filename]) => filename));
   if (result.length > 0xffff) throw new Error('Haxelib archive exceeds the ZIP32 entry limit');
   return result;
 }
