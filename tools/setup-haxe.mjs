@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import os from 'node:os';
 import path from 'node:path';
@@ -8,9 +8,10 @@ import process from 'node:process';
 const version = '4.3.7';
 const workspace = process.cwd();
 const installDirectory = path.join(workspace, '.haxe', version);
-const executable = path.join(installDirectory, process.platform === 'win32' ? 'haxe.exe' : 'haxe');
+const executableName = process.platform === 'win32' ? 'haxe.exe' : 'haxe';
+const executable = path.join(installDirectory, executableName);
 
-if (!existsSync(executable)) {
+if (!hasCompiler(installDirectory)) {
   installCompiler();
 } else {
   process.stdout.write(`Haxe ${version} is already installed in ${path.relative(workspace, installDirectory)}.\n`);
@@ -26,6 +27,11 @@ if (!existsSync(lix)) throw new Error('Local npm dependencies are missing. Run n
 downloadLibraries(lix);
 ensureHxcppRunner();
 process.stdout.write('Repository-local Haxe libraries are ready.\n');
+
+function hasCompiler(directory) {
+  return existsSync(path.join(directory, executableName)) &&
+    existsSync(path.join(directory, 'std', 'StdTypes.hx'));
+}
 
 function downloadLibraries(lixExecutable) {
   const directory = path.join(workspace, 'haxe_libraries');
@@ -44,7 +50,6 @@ function installCompiler() {
   const release = selectRelease();
   const cacheDirectory = path.join(workspace, '.cache', 'haxe-download');
   const archive = path.join(cacheDirectory, release.file);
-  const temporaryDirectory = path.join(workspace, '.haxe', `.install-${version}`);
   mkdirSync(cacheDirectory, { recursive: true });
   mkdirSync(path.dirname(installDirectory), { recursive: true });
 
@@ -58,32 +63,30 @@ function installCompiler() {
     throw new Error(`Haxe archive checksum mismatch: expected ${release.sha256}, received ${actualChecksum}`);
   }
 
-  rmSync(temporaryDirectory, { force: true, recursive: true });
-  mkdirSync(temporaryDirectory, { recursive: true });
-  if (archive.endsWith('.zip')) {
-    // The Windows runner's `tar` is GNU tar: it cannot read a .zip and it treats
-    // the archive's drive-letter colon (D:\...) as a remote host. Extract with
-    // PowerShell instead, then promote the archive's single top-level directory
-    // so the layout matches the tar `--strip-components=1` platforms below.
-    run('powershell', [
-      '-NoProfile',
-      '-NonInteractive',
-      '-Command',
-      `Expand-Archive -LiteralPath '${archive}' -DestinationPath '${temporaryDirectory}' -Force`,
-    ]);
-    const entries = readdirSync(temporaryDirectory);
-    if (entries.length === 1) {
-      const root = path.join(temporaryDirectory, entries[0]);
-      for (const child of readdirSync(root)) {
-        renameSync(path.join(root, child), path.join(temporaryDirectory, child));
-      }
-      rmSync(root, { force: true, recursive: true });
+  const temporaryDirectory = mkdtempSync(path.join(path.dirname(installDirectory), `.install-${version}-`));
+  try {
+    let extracted = temporaryDirectory;
+    if (archive.endsWith('.zip')) {
+      // The two-argument .NET API also works with Windows PowerShell's .NET Framework.
+      const extract = [
+        "$ErrorActionPreference = 'Stop'",
+        'Add-Type -AssemblyName System.IO.Compression.FileSystem',
+        '[System.IO.Compression.ZipFile]::ExtractToDirectory($env:FLIGHT_HAXE_ZIP, $env:FLIGHT_HAXE_EXTRACT_DIR)',
+      ].join('; ');
+      run('powershell', ['-NoProfile', '-NonInteractive', '-Command', extract], {
+        env: { ...process.env, FLIGHT_HAXE_ZIP: archive, FLIGHT_HAXE_EXTRACT_DIR: temporaryDirectory },
+      });
+      const entries = readdirSync(temporaryDirectory, { withFileTypes: true });
+      if (entries.length === 1 && entries[0].isDirectory()) extracted = path.join(temporaryDirectory, entries[0].name);
+    } else {
+      run('tar', ['-xzf', archive, '--strip-components=1', '-C', temporaryDirectory]);
     }
-  } else {
-    run('tar', ['-xzf', archive, '--strip-components=1', '-C', temporaryDirectory]);
+    if (!hasCompiler(extracted)) throw new Error(`Haxe archive is missing ${executableName} or the standard library: ${archive}`);
+    rmSync(installDirectory, { force: true, recursive: true });
+    renameSync(extracted, installDirectory);
+  } finally {
+    rmSync(temporaryDirectory, { force: true, recursive: true });
   }
-  rmSync(installDirectory, { force: true, recursive: true });
-  renameSync(temporaryDirectory, installDirectory);
   process.stdout.write(`Installed Haxe ${version} in ${path.relative(workspace, installDirectory)}.\n`);
 }
 
