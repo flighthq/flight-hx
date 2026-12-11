@@ -31,7 +31,7 @@ function fixture(t, platform = 'Linux64', hashLink = true) {
 test('release payload contains only the selected verified files and manifest', (t) => {
   const f = fixture(t); assert.equal(nativePayload(f.root).length, 4);
 });
-test('Windows HashLink payload includes the adapter import library required by Lime', (t) => {
+test('Windows HashLink payload includes the adapter import library for Lime linking', (t) => {
   const f = fixture(t, 'Windows64');
   const complete = f.manifest.files;
   f.manifest.files = f.manifest.files.filter((file) => file.path !== 'ndll/Windows64/flight.lib'); f.save();
