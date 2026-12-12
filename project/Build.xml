@@ -6,9 +6,7 @@
   <files id="runtime" if="android">
     <compilerflag value="-Wno-register" />
   </files>
-  <stripper id="strip" exe="llvm-strip" if="android NDKV20+" unless="nostrip || HXCPP_STRIP">
-    <exe name="llvm-strip" />
-  </stripper>
+  <set name="HXCPP_STRIP" value="llvm-strip" if="android" unless="HXCPP_STRIP" />
   <target id="haxe">
     <lib name="${flight_native_root}/native/lib/${flight_native_platform}/libflight_ffi.a" if="iphoneos || iphonesim || ios || android" />
     <lib name="-llog" if="android" />
