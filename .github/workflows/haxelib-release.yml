@@ -111,10 +111,14 @@ jobs:
         with:
           toolchain: 1.96.0
           targets: ${{ matrix.triple }}
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17' }
       - name: Set up the pinned Android NDK
-        run: |
-          sdkmanager --install "ndk;$ANDROID_NDK_VERSION"
-          echo "ANDROID_NDK_ROOT=$ANDROID_HOME/ndk/$ANDROID_NDK_VERSION" >> "$GITHUB_ENV"
+        uses: android-actions/setup-android@be39fa834029ff78f1a44aa3bb0819b8fc2bd8fd # v4.0.4
+        with:
+          packages: ndk;${{ env.ANDROID_NDK_VERSION }}
+      - name: Select the pinned Android NDK
+        run: echo "ANDROID_NDK_ROOT=$ANDROID_HOME/ndk/$ANDROID_NDK_VERSION" >> "$GITHUB_ENV"
       - run: npm ci
       - run: npm run rehydrate
       - run: node tools/externs/generate.mjs --fetch-dependencies
@@ -237,9 +241,11 @@ jobs:
           name: flight-haxelib-candidate
           path: release
       - name: Set up the Android build tools
-        run: |
-          sdkmanager --install "ndk;$ANDROID_NDK_VERSION" 'platforms;android-35' 'build-tools;35.0.0' 'platform-tools'
-          echo "ANDROID_NDK_ROOT=$ANDROID_HOME/ndk/$ANDROID_NDK_VERSION" >> "$GITHUB_ENV"
+        uses: android-actions/setup-android@be39fa834029ff78f1a44aa3bb0819b8fc2bd8fd # v4.0.4
+        with:
+          packages: ndk;${{ env.ANDROID_NDK_VERSION }} platforms;android-35 build-tools;35.0.0 platform-tools
+      - name: Select the pinned Android NDK
+        run: echo "ANDROID_NDK_ROOT=$ANDROID_HOME/ndk/$ANDROID_NDK_VERSION" >> "$GITHUB_ENV"
       - name: Enable access to KVM
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
