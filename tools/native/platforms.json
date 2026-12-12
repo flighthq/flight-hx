@@ -6,5 +6,7 @@
   "Windows64": { "triple": "x86_64-pc-windows-msvc", "shared": "flight_ffi.dll", "importLibrary": "flight_ffi.dll.lib" },
   "iPhoneOSArm64": { "triple": "aarch64-apple-ios", "static": "libflight_ffi.a" },
   "iPhoneSimulatorArm64": { "triple": "aarch64-apple-ios-sim", "static": "libflight_ffi.a" },
-  "iPhoneSimulator64": { "triple": "x86_64-apple-ios", "static": "libflight_ffi.a" }
+  "iPhoneSimulator64": { "triple": "x86_64-apple-ios", "static": "libflight_ffi.a" },
+  "AndroidArm64": { "triple": "aarch64-linux-android", "static": "libflight_ffi.a" },
+  "Android64": { "triple": "x86_64-linux-android", "static": "libflight_ffi.a" }
 }

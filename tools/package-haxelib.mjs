@@ -33,16 +33,17 @@ const options = process.argv.slice(2);
 let outputArgument;
 let profileName;
 let releaseInputs;
-const usage = 'Usage: node tools/package-haxelib.mjs [--out <archive.zip>] [--externs-only] [--host-profile default|desktop] [--release-inputs <directory> [--include-ios]]';
+const usage = 'Usage: node tools/package-haxelib.mjs [--out <archive.zip>] [--externs-only] [--host-profile default|desktop] [--release-inputs <directory> [--include-ios] [--include-android]]';
 for (let index = 0; index < options.length; index++) {
   if (options[index] === '--out' && options[index + 1] && !options[index + 1].startsWith('--') && outputArgument === undefined) outputArgument = options[++index];
   else if (options[index] === '--host-profile' && options[index + 1] && !options[index + 1].startsWith('--') && !profileName) profileName = options[++index];
   else if (options[index] === '--release-inputs' && options[index + 1] && !options[index + 1].startsWith('--') && !releaseInputs) releaseInputs = path.resolve(options[++index]);
-  else if (!['--externs-only', '--include-ios'].includes(options[index])) throw new Error(usage);
+  else if (!['--externs-only', '--include-ios', '--include-android'].includes(options[index])) throw new Error(usage);
 }
 const externsOnly = options.includes('--externs-only');
 const includeIos = options.includes('--include-ios');
-if ((releaseInputs && (profileName || externsOnly)) || (includeIos && !releaseInputs)) throw new Error(usage);
+const includeAndroid = options.includes('--include-android');
+if ((releaseInputs && (profileName || externsOnly)) || ((includeIos || includeAndroid) && !releaseInputs)) throw new Error(usage);
 const host = hostProfile(root, profileName);
 if (!releaseInputs) {
   const provenancePath = path.join(host.artifactRoot, 'generated/externs/provenance.json');
@@ -137,7 +138,7 @@ function packageFiles() {
   const esm = filesUnder('tools/esm').filter((filename) => filename.endsWith('.hx'));
   const result = [...fixed, ...roots.flatMap(filesUnder), ...esm].map(filename => [filename, sourcePath(filename)]);
   if (releaseInputs) {
-    result.push(...releasePayload(root, releaseInputs, { includeIos }));
+    result.push(...releasePayload(root, releaseInputs, { includeIos, includeAndroid }));
   } else {
     const native = externsOnly ? [] : nativePayload(host.artifactRoot);
     result.push(...[...filesUnder('generated/externs'), ...native].map(filename => [filename, sourcePath(filename)]));

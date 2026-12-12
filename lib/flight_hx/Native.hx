@@ -12,7 +12,11 @@ class Native {
     var platform = Context.definedValue('flight_native_platform');
     if (platform == null) {
       final arm = Context.defined('HXCPP_ARM64') || Context.defined('arm64');
-      if (Context.defined('iphoneos') || Context.defined('iphonesim') || Context.defined('ios')) {
+      if (Context.defined('android')) {
+        if (Context.defined('HXCPP_ARM64')) platform = 'AndroidArm64';
+        else if (Context.defined('HXCPP_X86_64')) platform = 'Android64';
+        else Context.fatalError('Flight for Android requires HXCPP_ARM64 or HXCPP_X86_64.', Context.currentPos());
+      } else if (Context.defined('iphoneos') || Context.defined('iphonesim') || Context.defined('ios')) {
         platform = Context.defined('iphonesim') ? (arm ? 'iPhoneSimulatorArm64' : 'iPhoneSimulator64') : 'iPhoneOSArm64';
       } else {
         final host = Sys.systemName();
@@ -26,7 +30,8 @@ class Native {
         };
       }
     }
-    final supported = ['Linux64', 'LinuxArm64', 'Mac64', 'MacArm64', 'Windows64', 'iPhoneOSArm64', 'iPhoneSimulatorArm64', 'iPhoneSimulator64'];
+    final supported = ['Linux64', 'LinuxArm64', 'Mac64', 'MacArm64', 'Windows64', 'iPhoneOSArm64', 'iPhoneSimulatorArm64',
+      'iPhoneSimulator64', 'AndroidArm64', 'Android64'];
     if (supported.indexOf(platform) < 0) Context.fatalError('Unsupported Flight native platform: ' + platform, Context.currentPos());
     Compiler.define('flight_native_platform', platform);
     Compiler.define('flight_native_root', root);

@@ -7,6 +7,7 @@ import { nativePayload, platformExterns } from './artifacts.mjs';
 
 const desktop = ['Linux64', 'Mac64', 'MacArm64', 'Windows64'];
 const ios = ['iPhoneOSArm64', 'iPhoneSimulator64', 'iPhoneSimulatorArm64'];
+const android = ['AndroidArm64', 'Android64'];
 const header = 'native/include/flight_ffi.h';
 const externs = 'generated/externs';
 const provenanceFile = 'provenance.json';
@@ -15,7 +16,7 @@ const sha256 = /^[a-f0-9]{64}$/u;
 // Keep the Linux copy as the shared classpath for native and JS consumers. For
 // each other platform, package the files whose bytes differ and retain that
 // platform's original provenance so its native manifest still verifies.
-export function releasePayload(root, inputs, { includeIos = false } = {}) {
+export function releasePayload(root, inputs, { includeIos = false, includeAndroid = false } = {}) {
   const { name, version } = readJson(path.join(root, 'haxelib.json'));
   const dependency = resolveDependency(root, 'flight');
   const { commit, patches } = patchIdentity(root);
@@ -24,7 +25,7 @@ export function releasePayload(root, inputs, { includeIos = false } = {}) {
   const archive = new Map();
   let base;
 
-  for (const platform of [...desktop, ...(includeIos ? ios : [])]) {
+  for (const platform of [...desktop, ...(includeIos ? ios : []), ...(includeAndroid ? android : [])]) {
     const input = path.join(inputs, platform);
     const pack = readJson(path.join(input, 'haxelib.json'));
     if (pack.name !== name || pack.version !== version) throw new Error(`Unexpected haxelib version for ${platform}`);

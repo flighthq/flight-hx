@@ -6,6 +6,13 @@ on:
         description: Include iOS device and simulator archives
         type: boolean
         default: true
+      include_android:
+        description: Include Android ARM64 and x86-64 archives
+        type: boolean
+        default: true
+
+env:
+  ANDROID_NDK_VERSION: 28.2.13676358
 
 permissions:
   contents: read
@@ -85,9 +92,44 @@ jobs:
           if-no-files-found: error
           compression-level: 0
 
+  android:
+    if: inputs.include_android
+    name: Build ${{ matrix.platform }} release archive
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { platform: AndroidArm64, triple: aarch64-linux-android }
+          - { platform: Android64, triple: x86_64-linux-android }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: 1.96.0
+          targets: ${{ matrix.triple }}
+      - name: Set up the pinned Android NDK
+        run: |
+          sdkmanager --install "ndk;$ANDROID_NDK_VERSION"
+          echo "ANDROID_NDK_ROOT=$ANDROID_HOME/ndk/$ANDROID_NDK_VERSION" >> "$GITHUB_ENV"
+      - run: npm ci
+      - run: npm run rehydrate
+      - run: node tools/externs/generate.mjs --fetch-dependencies
+      - run: npm run native:build -- --platform ${{ matrix.platform }}
+      - run: npm run package:haxelib -- --out dist/flight-part.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: flight-input-${{ matrix.platform }}
+          path: dist/flight-part.zip
+          if-no-files-found: error
+          compression-level: 0
+
   assemble:
-    needs: [desktop, ios]
-    if: ${{ !cancelled() && needs.desktop.result == 'success' && (!inputs.include_ios || needs.ios.result == 'success') }}
+    needs: [desktop, ios, android]
+    if: ${{ !cancelled() && needs.desktop.result == 'success' && (!inputs.include_ios || needs.ios.result == 'success') && (!inputs.include_android || needs.android.result == 'success') }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -101,6 +143,7 @@ jobs:
         shell: bash
         env:
           INCLUDE_IOS: ${{ inputs.include_ios }}
+          INCLUDE_ANDROID: ${{ inputs.include_android }}
         run: |
           for part in release-parts/flight-input-*; do
             platform=${part##*/flight-input-}
@@ -109,6 +152,9 @@ jobs:
           args=(--release-inputs release-inputs)
           if [[ "$INCLUDE_IOS" == true ]]; then
             args+=(--include-ios)
+          fi
+          if [[ "$INCLUDE_ANDROID" == true ]]; then
+            args+=(--include-android)
           fi
           npm run package:haxelib -- "${args[@]}"
       - uses: actions/upload-artifact@v4
@@ -171,9 +217,44 @@ jobs:
             node tests/native/ios-link.mjs --platform "$platform" --package-root release/installed
           done
 
+  verify-android:
+    needs: assemble
+    if: inputs.include_android
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17' }
+      - run: npm ci
+      - run: npm run setup:native-tests
+      - uses: actions/download-artifact@v4
+        with:
+          name: flight-haxelib-candidate
+          path: release
+      - name: Set up the Android build tools
+        run: |
+          sdkmanager --install "ndk;$ANDROID_NDK_VERSION" 'platforms;android-35' 'build-tools;35.0.0' 'platform-tools'
+          echo "ANDROID_NDK_ROOT=$ANDROID_HOME/ndk/$ANDROID_NDK_VERSION" >> "$GITHUB_ENV"
+      - name: Enable access to KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Run the installed haxelib on Android
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          arch: x86_64
+          target: google_apis
+          disable-animations: true
+          script: npm run gate:android -- --archive release/flight-*.zip
+
   release:
-    needs: [assemble, verify-desktop, verify-ios]
-    if: ${{ !cancelled() && needs.verify-desktop.result == 'success' && (!inputs.include_ios || needs.verify-ios.result == 'success') }}
+    needs: [assemble, verify-desktop, verify-ios, verify-android]
+    if: ${{ !cancelled() && needs.verify-desktop.result == 'success' && (!inputs.include_ios || needs.verify-ios.result == 'success') && (!inputs.include_android || needs.verify-android.result == 'success') }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/download-artifact@v4

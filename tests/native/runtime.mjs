@@ -1,11 +1,11 @@
 import assert from 'node:assert/strict';
-import { spawnSync } from 'node:child_process';
-import { chmodSync, constants, copyFileSync, cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { chmodSync, copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { testEnvironment } from '../../tools/native/test-environment.mjs';
 import { nativePayload, platformExterns } from '../../tools/native/artifacts.mjs';
 import { nativeHostPlatform } from '../../tools/native/host-profile.mjs';
 import { targetExclusions } from '../../tools/externs/target-exclusions.mjs';
+import { installPackage, run } from './installed-package.mjs';
 
 const root = path.resolve(import.meta.dirname, '../..');
 const host = {
@@ -21,25 +21,9 @@ const arm = nativeHostPlatform === 'MacArm64';
 const artifacts = path.join(root, '.artifacts');
 mkdirSync(artifacts, { recursive: true });
 const work = mkdtempSync(path.join(artifacts, 'native-consumer-'));
-const environment = testEnvironment(root);
-const haxelib = path.join(root, '.haxe/4.3.7', process.platform === 'win32' ? 'haxelib.exe' : 'haxelib');
-const lime = process.env.FLIGHT_LIME_ROOT ?? path.join(root, '.haxelib/lime/8,3,2');
-assert.ok(existsSync(path.join(lime, 'run.n')), 'Install Lime 8.3.2 in the isolated .haxelib repository for this gate');
 const archive = args.length ? path.resolve(args[1]) : path.join(work, 'flight.zip');
-if (!args.length) run(process.execPath, ['tools/package-haxelib.mjs', '--out', archive], root, environment);
-const installedLibraries = path.join(work, '.haxelib');
-mkdirSync(installedLibraries);
-const consumerEnvironment = { ...environment, HAXELIB_PATH: installedLibraries };
-run(haxelib, ['install', archive, '--always', '--skip-dependencies'], work, consumerEnvironment);
-const hxcpp = readFileSync(path.join(root, '.haxelib/hxcpp/.dev'), 'utf8').trim();
-run(haxelib, ['dev', 'hxcpp', hxcpp], work, consumerEnvironment);
-// Lime runs library queries from its own directory. A dev link outside this consumer
-// would make the legacy haxelib client discover the parent's local repository.
-const isolatedLime = path.join(installedLibraries, 'lime/8,3,2');
-cpSync(lime, isolatedLime, { recursive: true, mode: constants.COPYFILE_FICLONE });
-writeFileSync(path.join(installedLibraries, 'lime/.current'), '8.3.2');
-const installedFlight = path.resolve(run(haxelib, ['libpath', 'flight'], work, consumerEnvironment).trim());
-assert.ok(installedFlight.startsWith(installedLibraries + path.sep), 'Flight resolved outside the isolated consumer');
+if (!args.length) run(process.execPath, ['tools/package-haxelib.mjs', '--out', archive], root, testEnvironment(root));
+const { environment: consumerEnvironment, haxelib, flight: installedFlight, lime } = installPackage(root, work, archive);
 assert.ok(nativePayload(installedFlight).includes(`native/artifacts/${nativeHostPlatform}.json`));
 const src = path.join(work, 'src');
 mkdirSync(src);
@@ -92,9 +76,3 @@ for (const target of limeTargets) {
   assert.ok(!hxml.includes(path.join(root, '.haxelib/flight').replaceAll('\\', '/')), 'Lime used a parent Flight installation');
 }
 process.stdout.write(`Installed ZIP runtime (${nativeHostPlatform}): hxcpp${host.hl ? ', full HL declaration load' : ''}, and Lime ${limeTargets.join(' and ')} passed. Artifacts: ${work}\n`);
-
-function run(command, args, cwd, env) {
-  const result = spawnSync(command, args, { cwd, env, encoding: 'utf8', maxBuffer: 32 * 1024 * 1024 });
-  if (result.status !== 0) throw new Error(`${command} ${args.join(' ')}\n${result.error ?? ''}${result.stdout}${result.stderr}`);
-  return `${result.stdout}${result.stderr}`;
-}

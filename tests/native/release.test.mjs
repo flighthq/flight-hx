@@ -10,6 +10,7 @@ import { releasePayload } from '../../tools/native/release.mjs';
 const targets = JSON.parse(readFileSync(new URL('../../tools/native/platforms.json', import.meta.url)));
 const desktop = ['Linux64', 'Mac64', 'MacArm64', 'Windows64'];
 const ios = ['iPhoneOSArm64', 'iPhoneSimulator64', 'iPhoneSimulatorArm64'];
+const android = ['AndroidArm64', 'Android64'];
 const header = 'native/include/flight_ffi.h';
 const source = { repository: 'https://github.com/flighthq/flight', commit: 'a'.repeat(40) };
 
@@ -75,8 +76,8 @@ function write(root, filename, value) {
 }
 
 test('a release shares identical bindings and retains the native provenance for every platform', t => {
-  const { root, inputs } = fixture(t, [...desktop, ...ios]);
-  const entries = releasePayload(root, inputs, { includeIos: true });
+  const { root, inputs } = fixture(t, [...desktop, ...ios, ...android]);
+  const entries = releasePayload(root, inputs, { includeIos: true, includeAndroid: true });
   const installed = path.join(root, 'installed');
   for (const [filename, from] of entries) {
     const to = path.join(installed, filename);
@@ -89,15 +90,19 @@ test('a release shares identical bindings and retains the native provenance for 
   assert.ok(!entries.has(platformPath('flight/Shared.hx')));
   assert.ok(!entries.has('ndll/MacArm64/flight.hdll'));
   const native = nativePayload(installed);
-  for (const platform of [...desktop, ...ios]) assert.ok(native.includes(`native/artifacts/${platform}.json`));
+  for (const platform of [...desktop, ...ios, ...android]) assert.ok(native.includes(`native/artifacts/${platform}.json`));
+  for (const platform of android) assert.ok(native.includes(`native/lib/${platform}/libflight_ffi.a`));
   rmSync(path.join(installed, platformPath('provenance.json')));
   assert.throws(() => nativePayload(installed), /Stale Flight binaries: Windows64/u);
 });
 
 test('desktop-only releases require all desktop payloads, and mobile is included as a set', t => {
-  const { root, inputs } = fixture(t);
-  assert.ok(releasePayload(root, inputs).has('native/artifacts/Windows64.json'));
+  const { root, inputs } = fixture(t, [...desktop, 'AndroidArm64']);
+  const entries = releasePayload(root, inputs);
+  assert.ok(entries.has('native/artifacts/Windows64.json'));
+  assert.ok(!entries.has('native/artifacts/AndroidArm64.json'));
   assert.throws(() => releasePayload(root, inputs, { includeIos: true }), /iPhoneOSArm64/u);
+  assert.throws(() => releasePayload(root, inputs, { includeAndroid: true }), /Android64/u);
   rmSync(path.join(inputs, 'Windows64'), { recursive: true });
   assert.throws(() => releasePayload(root, inputs), /Windows64/u);
 });

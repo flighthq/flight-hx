@@ -121,7 +121,7 @@ HTTP completions to exercise those paths from Haxe.
 ```text
 native/include/flight_ffi.h          generated C ABI declarations
 native/bin/<platform>/              shared Flight runtime (.so/.dylib/.dll)
-native/lib/<platform>/              iOS static archive or Windows import library
+native/lib/<platform>/              iOS/Android static archive or Windows import library
 native/artifacts/<platform>.json    source identity and artifact checksums
 ndll/<platform>/flight.hdll         HashLink adapter
 ndll/Windows64/flight.lib           HashLink adapter import library for Lime
@@ -134,14 +134,35 @@ after checking their provenance and checksums. An unstaged platform fails with
 a missing-binary error instead of falling back to another implementation.
 
 Platform folders are `Linux64`, `LinuxArm64`, `Mac64`, `MacArm64`, `Windows64`,
-`iPhoneOSArm64`, `iPhoneSimulator64`, and `iPhoneSimulatorArm64`. Desktop hxcpp
-links the shared library; iOS links `libflight_ffi.a`. For a cross build, set
-`flight_native_platform` before the Flight haxelib entry, for example:
+`iPhoneOSArm64`, `iPhoneSimulator64`, `iPhoneSimulatorArm64`, `AndroidArm64`, and
+`Android64`. Desktop hxcpp links the shared library. iOS and Android hxcpp link
+`libflight_ffi.a`. To override the selected platform for a cross build, set
+`flight_native_platform` before the Flight haxelib entry.
 
 ```xml
 <set name="flight_native_platform" value="iPhoneSimulatorArm64" />
 <haxelib name="flight" />
 ```
+
+### Android with Lime
+
+The Android libraries target API 21 and higher. Lime owns the activity and event
+loop. Add Flight as a normal haxelib and exclude ARMv7, which Lime enables by
+default for device builds. Add `x64` if you also want to build for x86-64 emulators.
+
+```xml
+<architecture exclude="armv7" if="android" />
+<architecture name="x64" if="android" />
+<haxelib name="flight" />
+```
+
+Lime invokes Haxe per ABI. Flight selects `AndroidArm64` from `HXCPP_ARM64`
+and `Android64` from `HXCPP_X86_64`. The app links Flight into its own native
+library and builds with the usual Lime Android SDK/NDK. Use NDK r28 or newer for
+16 KB page-size alignment. Android support covers the default Flight C ABI via
+hxcpp. HashLink and a standalone Flight activity require separate integration.
+
+### Native verification
 
 The native runtime checks run a consumer installed from the ZIP through hxcpp,
 HashLink, Lime Linux, and Lime HashLink. HashLink also loads the entire generated
@@ -250,14 +271,31 @@ version comes from `haxelib.json`.
 The release ZIP includes optimized hxcpp and HashLink binaries for Windows
 x64, Linux x64, and Intel macOS, plus optimized hxcpp binaries for Apple
 Silicon. The workflow includes the iOS arm64 device and x64 and arm64 simulator
-static libraries by default. Clear **Include iOS device and simulator
-archives** for a desktop release. The workflow installs the combined archive
-for desktop smoke tests, runs the JavaScript gate against it, and links a C
-consumer against each included iOS library with the Apple SDK.
+static libraries and the Android ARM64 and x86-64 hxcpp archives by default.
+The two workflow inputs let you omit either mobile platform. The workflow
+installs the combined archive for desktop smoke tests, runs the JavaScript gate,
+and links a C consumer against each included iOS library with the Apple SDK.
+When Android is selected, the workflow builds a Lime APK for both ABIs from the
+ZIP, checks 16 KB alignment, and runs the APK on an x86-64 emulator.
 
 Release archives share one generated classpath and C header. The package
 macro adds the selected platform’s changed bindings when needed and validates
 the native binaries against that platform’s original binding manifest.
+
+After the normal Haxe and Flight setup below, set `ANDROID_NDK_ROOT` to the NDK
+r28c directory and install the Rust Android targets. To run the APK check, also set
+`ANDROID_SDK_ROOT` to an SDK with API 35, Build Tools 35.0.0, and platform-tools.
+
+```sh
+rustup target add aarch64-linux-android x86_64-linux-android
+npm run native:build -- --platform AndroidArm64
+npm run native:build -- --platform Android64
+npm run package:haxelib
+npm run gate:android -- --archive dist/flight-0.7.0.zip
+```
+
+The gate uses a connected device or emulator. Append `--build-only` to check
+the APK and its alignment without running it.
 
 ## Develop and package
 
