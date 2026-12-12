@@ -46,7 +46,9 @@ writeFileSync(path.join(work, 'project.xml'), `<project>
   <config:android target-sdk-version="35" build-tools-version="35.0.0" />
 </project>
 `);
-Object.assign(environment, { ANDROID_SDK: sdk, ANDROID_NDK_ROOT: ndk, ANDROID_SETUP: 'true' });
+const limeConfig = path.join(work, 'lime-config.xml');
+writeFileSync(limeConfig, '<config />\n');
+Object.assign(environment, { ANDROID_SDK: sdk, ANDROID_NDK_ROOT: ndk, ANDROID_SETUP: 'true', LIME_CONFIG: limeConfig });
 const execute = (command, args) => run(command, args, work, environment);
 execute(haxelib, ['run', 'lime', 'build', 'android', '-release']);
 
