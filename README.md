@@ -159,7 +159,9 @@ default for device builds. Add `x64` if you also want to build for x86-64 emulat
 Lime invokes Haxe per ABI. Flight selects `AndroidArm64` from `HXCPP_ARM64`
 and `Android64` from `HXCPP_X86_64`. The app links Flight into its own native
 library and builds with the usual Lime Android SDK/NDK. Use NDK r28 or newer for
-16 KB page-size alignment. Android support covers the default Flight C ABI via
+16 KB page-size alignment. With older hxcpp versions that still look for the
+NDK's GCC directories, set `ANDROID_HOST` to the NDK's LLVM host directory name
+such as `linux-x86_64`. Android support covers the default Flight C ABI via
 hxcpp. HashLink and a standalone Flight activity require separate integration.
 
 ### Native verification
