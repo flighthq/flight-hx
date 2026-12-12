@@ -2,6 +2,10 @@
   <files id="haxe">
     <compilerflag value="-I${flight_native_root}/native/include" />
   </files>
+  <!-- Older hxcpp releases use register in AndroidCompat.cpp. -->
+  <files id="runtime" if="android">
+    <compilerflag value="-Wno-register" />
+  </files>
   <target id="haxe">
     <lib name="${flight_native_root}/native/lib/${flight_native_platform}/libflight_ffi.a" if="iphoneos || iphonesim || ios || android" />
     <lib name="-llog" if="android" />
