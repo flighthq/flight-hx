@@ -147,7 +147,9 @@ jobs:
         run: |
           for part in release-parts/flight-input-*; do
             platform=${part##*/flight-input-}
-            unzip -q "$part/flight-part.zip" -d "release-inputs/$platform"
+            destination="release-inputs/$platform"
+            mkdir -p "$destination"
+            unzip -q "$part/flight-part.zip" -d "$destination"
           done
           args=(--release-inputs release-inputs)
           if [[ "$INCLUDE_IOS" == true ]]; then
