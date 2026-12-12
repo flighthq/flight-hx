@@ -285,11 +285,12 @@ macro adds the selected platform’s changed bindings when needed and validates
 the native binaries against that platform’s original binding manifest.
 
 After the normal Haxe and Flight setup below, set `ANDROID_NDK_ROOT` to the NDK
-r28c directory and install the Rust Android targets. To run the APK check, also set
-`ANDROID_SDK_ROOT` to an SDK with API 35, Build Tools 35.0.0, and platform-tools.
+r28c directory and install the Rust Android targets. The APK check also uses
+Java 17 and an `ANDROID_SDK_ROOT` with API 35, Build Tools 35.0.0, and platform-tools.
 
 ```sh
 rustup target add aarch64-linux-android x86_64-linux-android
+node tools/externs/generate.mjs --fetch-dependencies
 npm run native:build -- --platform AndroidArm64
 npm run native:build -- --platform Android64
 npm run package:haxelib

@@ -53,6 +53,7 @@ Object.assign(environment, {
   ANDROID_HOST: 'linux-x86_64', LIME_CONFIG: limeConfig,
 });
 const execute = (command, args) => run(command, args, work, environment);
+process.stdout.write('Building the ARM64 and x86-64 Lime APK from the installed haxelib.\n');
 execute(haxelib, ['run', 'lime', 'build', 'android', '-release']);
 
 const apk = path.join(work, 'Export/android/bin/app/build/outputs/apk/debug/FlightSmoke-debug.apk');
