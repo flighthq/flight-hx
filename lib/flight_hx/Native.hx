@@ -88,14 +88,26 @@ class Native {
       if (hl && manifest.hashLink != true) Context.fatalError('Flight HashLink adapter is missing for ' + platform, Context.currentPos());
       final output = hl ? Path.directory(Compiler.getOutput()) : Compiler.getOutput();
       if (!FileSystem.exists(output)) FileSystem.createDirectory(output);
+      // Lime expands APP_FILE before building, and display-only invocations can run before that.
+      var bundleOutput:Null<String> = null;
+      if (Context.defined('flight_lime_mac_bundle')) {
+        final buildRoot = Path.normalize(Path.join([output, '..']));
+        final bundlePathFile = Path.join([buildRoot, 'haxe', 'flight-mac-bundle-path.txt']);
+        if (FileSystem.exists(bundlePathFile)) {
+          bundleOutput = Path.join([buildRoot, StringTools.trim(File.getContent(bundlePathFile))]);
+          if (!FileSystem.exists(bundleOutput)) FileSystem.createDirectory(bundleOutput);
+        }
+      }
       for (entry in (cast manifest.files:Array<Dynamic>)) {
         final source = Path.join([root, entry.path]);
         if (!FileSystem.exists(source) || FileSystem.stat(source).size != entry.size ||
             (StringTools.endsWith(source, '.h') && haxe.crypto.Sha256.make(File.getBytes(source)).toHex() != entry.sha256))
           Context.fatalError('Flight native artifact is missing or changed: ' + entry.path, Context.currentPos());
         if (StringTools.startsWith(entry.path, 'native/bin/') || (hl && StringTools.endsWith(entry.path, '.hdll'))) {
-          final destination = Path.join([output, Path.withoutDirectory(source)]);
+          final name = Path.withoutDirectory(source);
+          final destination = Path.join([output, name]);
           if (Path.normalize(source) != Path.normalize(destination)) File.copy(source, destination);
+          if (bundleOutput != null && StringTools.endsWith(name, '.dylib')) File.copy(source, Path.join([bundleOutput, name]));
         }
       }
     });

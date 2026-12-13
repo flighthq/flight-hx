@@ -67,6 +67,10 @@ for (const target of limeTargets) {
   const outputDirectory = path.join(work, `Export/${target === 'mac' ? 'macos' : target}`);
   const bin = path.join(outputDirectory, 'bin', ...(process.platform === 'darwin' ? ['FlightSmoke.app/Contents/MacOS'] : []));
   assert.ok(existsSync(path.join(bin, host.core)), 'Lime did not deploy the shared Flight runtime');
+  if (target === 'mac') {
+    const architectures = run('lipo', ['-archs', path.join(bin, host.core)], work, cleanRuntime);
+    assert.equal(architectures.trim(), arm ? 'arm64' : 'x86_64', 'Lime deployed the wrong Flight dylib architecture');
+  }
   if (target === 'hl') {
     // Lime removes Windows import libraries from the finished app output.
     // nativePayload above verifies that the installed package supplies them.
