@@ -1,5 +1,5 @@
 {
-  "sourceCommit": "156f4dca412277254e816eabd7a0ce93bd46c0a3",
+  "sourceCommit": "063a6e0675006e839c3ddf8bc9e1c89f53f2085d",
   "patches": [
     "patches/flight/0022-preserve-path-release.patch",
     "patches/flight/0030-use-hashlink-narrow-reference-signatures.patch",

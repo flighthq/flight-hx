@@ -19452,8 +19452,10 @@ void flight_load_scene3d_document_from_gltf_url(void * arg0, const char * arg1, 
 void * flight_create_web_image_resource_fetch(void * arg0);
 /* Caller owns the return value; call flight_free_string when done. */
 char * flight_resolve_image_resource_uri(const char * arg0, const char * arg1);
-void flight_load_scene3d_resources(void * arg0, void * arg1, void * arg2);
-void flight_wait_for_scene3d_resource_resolver(void * arg0);
+/* complete_fn runs exactly once: complete_fn(complete_ctx, true, NULL) when the operation fulfils, or complete_fn(complete_ctx, false, error) when it rejects, refuses an argument, panics or is dropped before it settles (a host that discards a pending operation), where error is a caller-owned string released with flight_free_string. A NULL complete_fn starts nothing. A dropped completion runs on whichever thread releases the operation, which may be inside host teardown, so complete_fn should not call back into that host; an operation its host keeps pending forever never completes. */
+void flight_load_scene3d_resources(void * arg0, void * arg1, void * arg2, void (*arg3)(void *, bool, char *), void * arg4);
+/* complete_fn runs exactly once: complete_fn(complete_ctx, true, NULL) when the operation fulfils, or complete_fn(complete_ctx, false, error) when it rejects, refuses an argument, panics or is dropped before it settles (a host that discards a pending operation), where error is a caller-owned string released with flight_free_string. A NULL complete_fn starts nothing. A dropped completion runs on whichever thread releases the operation, which may be inside host teardown, so complete_fn should not call back into that host; an operation its host keeps pending forever never completes. */
+void flight_wait_for_scene3d_resource_resolver(void * arg0, void (*arg1)(void *, bool, char *), void * arg2);
 /* On successful completion, caller owns the callback value; call flight_free_scene3_ddocument_ref when done. */
 void flight_load_scene3d_document_from_md2_url(void * arg0, const char * arg1, void * arg2, void * arg3, void (*arg4)(void *, void *, char *), void * arg5);
 /* On successful completion, caller owns the callback value; call flight_free_scene3_ddocument_ref when done. */

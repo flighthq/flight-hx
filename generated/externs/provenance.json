@@ -2,7 +2,7 @@
   "schema": "flight-hx-rust-externs/1",
   "source": {
     "repository": "https://github.com/flighthq/flight",
-    "commit": "156f4dca412277254e816eabd7a0ce93bd46c0a3",
+    "commit": "063a6e0675006e839c3ddf8bc9e1c89f53f2085d",
     "patches": [
       {
         "path": "patches/flight/0022-preserve-path-release.patch",
@@ -25,7 +25,7 @@
     "platform": "linux",
     "architecture": "x64"
   },
-  "nativeHeaderSha256": "42995a2e45ea4ac3ef8ea2a8b385d39c13c9beffede2ad929645833eb6ed376b",
+  "nativeHeaderSha256": "c745963933bcb1bab2b7c775b0f04304bf130ef5b2523eeeaab24a22571635cd",
   "offsetsSha256": "c08a105980b084083376ff696e9cee9b369a0970e64ccf87fa77f9936a02fe09",
   "ffiNamesSha256": "cba9bc3dfa65f2ec56dcff209d06b1c4ed5d965932004f8bd2b6550155b2e79c",
   "ffiFunctionCount": 26797,
@@ -19488,7 +19488,7 @@
     },
     {
       "path": "flight/_cpp/raw/RawL.hx",
-      "sha256": "bdb47898bc80458c0317a437d16aa406f6b1bd325a2a462b2db980a3d07bd2e6"
+      "sha256": "7ff801ce331a1236079fc2f725199fd3dd4629766cedeb5f568e4920b91bf9f9"
     },
     {
       "path": "flight/_cpp/raw/RawM.hx",
@@ -19532,7 +19532,7 @@
     },
     {
       "path": "flight/_cpp/raw/RawW.hx",
-      "sha256": "e5bc6bd417c0f58ed3b5710dd2214e3d26698de581db40cec496eb7a4971d4d8"
+      "sha256": "c9ed0e28c0fbe81bf9ca1ba5425061eaa7b7763141a930b9b729d2da928f6f8f"
     },
     {
       "path": "flight/_hl/Aabb.hx",
@@ -27408,7 +27408,7 @@
     },
     {
       "path": "flight/_hl/raw/RawL.hx",
-      "sha256": "be2774fbbe2b4bda496cb3b25968186c90d74a342462f3b63d457d226cbc669f"
+      "sha256": "e2ebfa091c3f64e0627781a7f833c207d9c20f6c0d67170205851812d8ff310e"
     },
     {
       "path": "flight/_hl/raw/RawM.hx",
@@ -27456,7 +27456,7 @@
     },
     {
       "path": "flight/_hl/raw/RawW.hx",
-      "sha256": "2c370dc0c8d8ee04e00ff3e21f13abd403a16aaa918462c89c8186c42ca2f734"
+      "sha256": "c7839dc7b74de1fa637c40ac040f462db01bc3cdfbd5a56f6ff5f97478a2ee69"
     },
     {
       "path": "flight/_js/Aabb.hx",

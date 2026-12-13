@@ -3,7 +3,7 @@ package flight._cpp.raw;
 // Raw externs generated from the native surface for C functions no typed extern binds.
 extern class RawW {
 	@:native("flight_wait_for_scene3d_resource_resolver")
-	public static function waitForScene3dResourceResolver(arg0:cpp.Star<cpp.Void>):Void;
+	public static function waitForScene3dResourceResolver(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>):Void;
 	@:native("flight_wake_physics_3d_body")
 	public static function wakePhysics3dBody(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_warm_start_angular_block__physics3_dball_and_socket_joint")

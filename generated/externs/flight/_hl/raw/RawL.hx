@@ -67,7 +67,7 @@ extern class RawL {
 	@:hlNative("flight", "flight_load_scene3d_document_text_from_url")
 	public static function loadScene3dDocumentTextFromUrl(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes, arg3:hl.Bytes, arg4:hl.Bytes, arg5:hl.Bytes):Void;
 	@:hlNative("flight", "flight_load_scene3d_resources")
-	public static function loadScene3dResources(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes):Void;
+	public static function loadScene3dResources(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes, arg3:hl.Bytes, arg4:hl.Bytes):Void;
 	@:hlNative("flight", "flight_load_text")
 	public static function loadText(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes, arg3:hl.Bytes, arg4:hl.Bytes, arg5:hl.Bytes):Void;
 	@:hlNative("flight", "flight_load_texture_atlas_from_base64")
