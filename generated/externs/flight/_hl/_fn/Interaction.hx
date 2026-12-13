@@ -49,6 +49,8 @@ extern class Interaction {
 	public static function dispatchInteractionPointerCancel(manager:hl.Bytes, x:Float, y:Float, options:flight._hl.InteractionPointerOptions):Void;
 	@:hlNative("flight", "flight_dispatch_interaction_pointer_down")
 	public static function dispatchInteractionPointerDown(manager:hl.Bytes, x:Float, y:Float, button:Int, options:flight._hl.InteractionPointerOptions):Void;
+	@:hlNative("flight", "flight_dispatch_interaction_pointer_leave")
+	public static function dispatchInteractionPointerLeave(manager:hl.Bytes, options:flight._hl.InteractionPointerOptions):Void;
 	@:hlNative("flight", "flight_dispatch_interaction_pointer_move")
 	public static function dispatchInteractionPointerMove(manager:hl.Bytes, x:Float, y:Float, button:Int, options:flight._hl.InteractionPointerOptions):Void;
 	@:hlNative("flight", "flight_dispatch_interaction_pointer_up")

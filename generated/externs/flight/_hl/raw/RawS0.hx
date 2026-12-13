@@ -1744,6 +1744,8 @@ extern class RawS0 {
 	public static function setInputPointerDataDeltaX(arg0:hl.Bytes, arg1:Float):Float;
 	@:hlNative("flight", "flight_set_input_pointer_data_delta_y")
 	public static function setInputPointerDataDeltaY(arg0:hl.Bytes, arg1:Float):Float;
+	@:hlNative("flight", "flight_set_input_pointer_data_device_id")
+	public static function setInputPointerDataDeviceId(arg0:hl.Bytes, arg1:Int):Int;
 	@:hlNative("flight", "flight_set_input_pointer_data_height")
 	public static function setInputPointerDataHeight(arg0:hl.Bytes, arg1:Float):Float;
 	@:hlNative("flight", "flight_set_input_pointer_data_is_primary")
@@ -1770,8 +1772,20 @@ extern class RawS0 {
 	public static function setInputPointerDataX(arg0:hl.Bytes, arg1:Float):Float;
 	@:hlNative("flight", "flight_set_input_pointer_data_y")
 	public static function setInputPointerDataY(arg0:hl.Bytes, arg1:Float):Float;
+	@:hlNative("flight", "flight_set_input_text_candidate_rectangle_height")
+	public static function setInputTextCandidateRectangleHeight(arg0:hl.Bytes, arg1:Single):Single;
+	@:hlNative("flight", "flight_set_input_text_candidate_rectangle_width")
+	public static function setInputTextCandidateRectangleWidth(arg0:hl.Bytes, arg1:Single):Single;
+	@:hlNative("flight", "flight_set_input_text_candidate_rectangle_x")
+	public static function setInputTextCandidateRectangleX(arg0:hl.Bytes, arg1:Single):Single;
+	@:hlNative("flight", "flight_set_input_text_candidate_rectangle_y")
+	public static function setInputTextCandidateRectangleY(arg0:hl.Bytes, arg1:Single):Single;
 	@:hlNative("flight", "flight_set_input_text_data_is_composing")
 	public static function setInputTextDataIsComposing(arg0:hl.Bytes, arg1:Bool):Bool;
+	@:hlNative("flight", "flight_set_input_text_data_selection_begin_index")
+	public static function setInputTextDataSelectionBeginIndex(arg0:hl.Bytes, arg1:Int):Int;
+	@:hlNative("flight", "flight_set_input_text_data_selection_end_index")
+	public static function setInputTextDataSelectionEndIndex(arg0:hl.Bytes, arg1:Int):Int;
 	@:hlNative("flight", "flight_set_instanced_mesh_instance_color")
 	public static function setInstancedMeshInstanceColor(arg0:flight._hl.FlightNode, arg1:Int, arg2:Int):Void;
 	@:hlNative("flight", "flight_set_instanced_mesh_instance_count")
@@ -2988,18 +3002,4 @@ extern class RawS0 {
 	public static function setPhysics2DworldGravityY(arg0:hl.Bytes, arg1:Float):Float;
 	@:hlNative("flight", "flight_set_physics2_dworld_next_body_index")
 	public static function setPhysics2DworldNextBodyIndex(arg0:hl.Bytes, arg1:Int):Int;
-	@:hlNative("flight", "flight_set_physics2_dworld_previous_timestep")
-	public static function setPhysics2DworldPreviousTimestep(arg0:hl.Bytes, arg1:Float):Float;
-	@:hlNative("flight", "flight_set_physics2_dworld_solve_island_body_counts")
-	public static function setPhysics2DworldSolveIslandBodyCounts(arg0:hl.Bytes, arg1:hl.Bytes, arg2:Int):Bool;
-	@:hlNative("flight", "flight_set_physics2_dworld_solve_island_body_indices")
-	public static function setPhysics2DworldSolveIslandBodyIndices(arg0:hl.Bytes, arg1:hl.Bytes, arg2:Int):Bool;
-	@:hlNative("flight", "flight_set_physics2_dworld_solve_island_body_starts")
-	public static function setPhysics2DworldSolveIslandBodyStarts(arg0:hl.Bytes, arg1:hl.Bytes, arg2:Int):Bool;
-	@:hlNative("flight", "flight_set_physics2_dworld_solve_island_contact_counts")
-	public static function setPhysics2DworldSolveIslandContactCounts(arg0:hl.Bytes, arg1:hl.Bytes, arg2:Int):Bool;
-	@:hlNative("flight", "flight_set_physics2_dworld_solve_island_contact_indices")
-	public static function setPhysics2DworldSolveIslandContactIndices(arg0:hl.Bytes, arg1:hl.Bytes, arg2:Int):Bool;
-	@:hlNative("flight", "flight_set_physics2_dworld_solve_island_contact_starts")
-	public static function setPhysics2DworldSolveIslandContactStarts(arg0:hl.Bytes, arg1:hl.Bytes, arg2:Int):Bool;
 }

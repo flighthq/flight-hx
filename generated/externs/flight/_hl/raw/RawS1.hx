@@ -2,6 +2,20 @@ package flight._hl.raw;
 
 // Raw externs generated from the native surface for C functions no typed extern binds.
 extern class RawS1 {
+	@:hlNative("flight", "flight_set_physics2_dworld_previous_timestep")
+	public static function setPhysics2DworldPreviousTimestep(arg0:hl.Bytes, arg1:Float):Float;
+	@:hlNative("flight", "flight_set_physics2_dworld_solve_island_body_counts")
+	public static function setPhysics2DworldSolveIslandBodyCounts(arg0:hl.Bytes, arg1:hl.Bytes, arg2:Int):Bool;
+	@:hlNative("flight", "flight_set_physics2_dworld_solve_island_body_indices")
+	public static function setPhysics2DworldSolveIslandBodyIndices(arg0:hl.Bytes, arg1:hl.Bytes, arg2:Int):Bool;
+	@:hlNative("flight", "flight_set_physics2_dworld_solve_island_body_starts")
+	public static function setPhysics2DworldSolveIslandBodyStarts(arg0:hl.Bytes, arg1:hl.Bytes, arg2:Int):Bool;
+	@:hlNative("flight", "flight_set_physics2_dworld_solve_island_contact_counts")
+	public static function setPhysics2DworldSolveIslandContactCounts(arg0:hl.Bytes, arg1:hl.Bytes, arg2:Int):Bool;
+	@:hlNative("flight", "flight_set_physics2_dworld_solve_island_contact_indices")
+	public static function setPhysics2DworldSolveIslandContactIndices(arg0:hl.Bytes, arg1:hl.Bytes, arg2:Int):Bool;
+	@:hlNative("flight", "flight_set_physics2_dworld_solve_island_contact_starts")
+	public static function setPhysics2DworldSolveIslandContactStarts(arg0:hl.Bytes, arg1:hl.Bytes, arg2:Int):Bool;
 	@:hlNative("flight", "flight_set_physics2_dworld_solve_island_cursors")
 	public static function setPhysics2DworldSolveIslandCursors(arg0:hl.Bytes, arg1:hl.Bytes, arg2:Int):Bool;
 	@:hlNative("flight", "flight_set_physics2_dworld_solve_island_joint_counts")
@@ -2670,6 +2684,8 @@ extern class RawS1 {
 	public static function spritesheetAllFormats(arg0:hl.Bytes, arg1:hl.Bytes):hl.Bytes;
 	@:hlNative("flight", "flight_square_synthetic_glyph")
 	public static function squareSyntheticGlyph(arg0:Single):hl.Bytes;
+	@:hlNative("flight", "flight_standard_wgpu_blend_realizations")
+	public static function standardWgpuBlendRealizations():hl.Bytes;
 	@:hlNative("flight", "flight_start_input_key_repeat_timer")
 	public static function startInputKeyRepeatTimer(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes, arg3:hl.Bytes, arg4:Float):Void;
 	@:hlNative("flight", "flight_start_log_timer")

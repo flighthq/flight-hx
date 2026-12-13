@@ -23,6 +23,7 @@ extern class Contract {
   public static function getScreenCursorPosition(hostScreenQuery:flight.esm.types.screen.Types.HostScreenQueryCapability, out:Dynamic):Void;
   public static function getScreenCursorScreen(hostScreenQuery:flight.esm.types.screen.Types.HostScreenQueryCapability, out:flight.esm.types.screen.Types.ScreenInfo):Void;
   public static function getScreenDetailPermission(hostScreenDetails:flight.esm.types.screen.Types.HostScreenDetailsCapability):js.lib.Promise<flight.esm.types.screen.Types.ScreenPermissionState>;
+  public static function getScreenDisplayModes(hostScreenDisplayMode:flight.esm.types.screen.Types.HostScreenDisplayModeCapability, screenId:Float, out:Array<flight.esm.types.screen.Types.ScreenMode>):Bool;
   public static function getScreenNearestPoint(hostScreenQuery:flight.esm.types.screen.Types.HostScreenQueryCapability, point:flight.esm.types.geometry.Types.Vector2Like, out:flight.esm.types.screen.Types.ScreenInfo):Void;
   public static function getScreenNearestRect(hostScreenQuery:flight.esm.types.screen.Types.HostScreenQueryCapability, rect:flight.esm.types.geometry.Types.RectangleLike, out:flight.esm.types.screen.Types.ScreenInfo):Void;
   public static function getScreenWorkArea(screen:flight.esm.types.screen.Types.ScreenInfo, out:Dynamic):Void;

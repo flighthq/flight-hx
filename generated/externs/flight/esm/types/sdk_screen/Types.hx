@@ -7,6 +7,8 @@ typedef HostScreenChangeCapability = flight.esm.types.screen.Types.HostScreenCha
 
 typedef HostScreenDetailsCapability = flight.esm.types.screen.Types.HostScreenDetailsCapability;
 
+typedef HostScreenDisplayModeCapability = flight.esm.types.screen.Types.HostScreenDisplayModeCapability;
+
 typedef HostScreenPermissionChangeCapability = flight.esm.types.screen.Types.HostScreenPermissionChangeCapability;
 
 typedef HostScreenQueryCapability = flight.esm.types.screen.Types.HostScreenQueryCapability;

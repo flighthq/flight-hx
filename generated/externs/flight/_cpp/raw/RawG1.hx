@@ -2,6 +2,8 @@ package flight._cpp.raw;
 
 // Raw externs generated from the native surface for C functions no typed extern binds.
 extern class RawG1 {
+	@:native("flight_get_midi_access_dispose_outcome_failures_at_mut")
+	public static function getMidiAccessDisposeOutcomeFailuresAtMut(arg0:cpp.Star<cpp.Void>, arg1:Int):cpp.Star<cpp.Void>;
 	@:native("flight_get_midi_access_dispose_outcome_failures_len")
 	public static function getMidiAccessDisposeOutcomeFailuresLen(arg0:cpp.Star<cpp.Void>):Int;
 	@:native("flight_get_midi_access_input_ports")
@@ -3000,6 +3002,4 @@ extern class RawG1 {
 	public static function getUnityGradientColorKeysAtMut(arg0:cpp.Star<cpp.Void>, arg1:Int):cpp.Star<cpp.Void>;
 	@:native("flight_get_unity_gradient_color_keys_len")
 	public static function getUnityGradientColorKeysLen(arg0:cpp.Star<cpp.Void>):Int;
-	@:native("flight_get_unity_parse_result_diagnostics_at_mut")
-	public static function getUnityParseResultDiagnosticsAtMut(arg0:cpp.Star<cpp.Void>, arg1:Int):cpp.Star<cpp.Void>;
 }

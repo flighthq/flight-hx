@@ -1002,6 +1002,21 @@ extern inline function attachWindowResize(hostWindowGeometry:HostWindowGeometryC
 }
 #end
 #if (js && flight_esm)
+extern inline function attachWindowState(hostWindowState:HostWindowStateCapability, win:Dynamic):Void {
+	flight._js._fn.App.attachWindowState(hostWindowState, win);
+}
+#else
+extern inline function attachWindowState(hostWindowState:HostWindowStateCapability, win:Dynamic):Void {
+#if hl
+	flight._hl._fn.App.attachWindowState(hostWindowState, win);
+#elseif cpp
+	flight._cpp._fn.App.attachWindowState(hostWindowState, win);
+#else
+	#error "flight.App: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
 extern inline function attachWindowVisibility(hostWindowVisibility:HostWindowVisibilityCapability, win:Dynamic):Void {
 	flight._js._fn.App.attachWindowVisibility(hostWindowVisibility, win);
 }
@@ -1161,6 +1176,21 @@ extern inline function detachWindowResize(win:Dynamic):Void {
 	flight._hl._fn.App.detachWindowResize(win);
 #elseif cpp
 	flight._cpp._fn.App.detachWindowResize(win);
+#else
+	#error "flight.App: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
+extern inline function detachWindowState(win:Dynamic):Void {
+	flight._js._fn.App.detachWindowState(win);
+}
+#else
+extern inline function detachWindowState(win:Dynamic):Void {
+#if hl
+	flight._hl._fn.App.detachWindowState(win);
+#elseif cpp
+	flight._cpp._fn.App.detachWindowState(win);
 #else
 	#error "flight.App: no backend for this target."
 #end
@@ -1402,6 +1432,21 @@ extern inline function setWindowContentProtection(hostWindowContentProtection:Ho
 }
 #end
 #if (js && flight_esm)
+extern inline function setWindowExclusiveFullscreen(hostWindowFullscreen:HostWindowFullscreenCapability, win:Dynamic, screenId:Float, mode:ScreenMode):Bool {
+	return flight._js._fn.App.setWindowExclusiveFullscreen(hostWindowFullscreen, win, screenId, mode);
+}
+#else
+extern inline function setWindowExclusiveFullscreen(hostWindowFullscreen:HostWindowFullscreenCapability, win:Dynamic, screenId:Float, mode:ScreenMode):Bool {
+#if hl
+	return flight._hl._fn.App.setWindowExclusiveFullscreen(hostWindowFullscreen, win, screenId, mode);
+#elseif cpp
+	return flight._cpp._fn.App.setWindowExclusiveFullscreen(hostWindowFullscreen, win, screenId, mode);
+#else
+	#error "flight.App: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
 extern inline function setWindowFullscreen(hostWindowFullscreen:HostWindowFullscreenCapability, win:Dynamic, fullscreen:Bool):Void {
 	flight._js._fn.App.setWindowFullscreen(hostWindowFullscreen, win, fullscreen);
 }
@@ -1441,6 +1486,21 @@ extern inline function setWindowIcon(hostWindowAppearance:HostWindowAppearanceCa
 	flight._hl._fn.App.setWindowIcon(hostWindowAppearance, win, cast icon);
 #elseif cpp
 	flight._cpp._fn.App.setWindowIcon(hostWindowAppearance, win, cast icon);
+#else
+	#error "flight.App: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
+extern inline function setWindowIconPixels(hostWindowAppearance:HostWindowAppearanceCapability, win:Dynamic, width:Int, height:Int, pixels:Dynamic):Bool {
+	return flight._js._fn.App.setWindowIconPixels(hostWindowAppearance, win, width, height, pixels);
+}
+#else
+extern inline function setWindowIconPixels(hostWindowAppearance:HostWindowAppearanceCapability, win:Dynamic, width:Int, height:Int, pixels:Dynamic, pixelsLen:Int):Bool {
+#if hl
+	return flight._hl._fn.App.setWindowIconPixels(hostWindowAppearance, win, width, height, pixels, pixelsLen);
+#elseif cpp
+	return flight._cpp._fn.App.setWindowIconPixels(hostWindowAppearance, win, width, height, pixels, pixelsLen);
 #else
 	#error "flight.App: no backend for this target."
 #end

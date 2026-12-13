@@ -1310,6 +1310,8 @@ extern class RawS {
 	public static function spritesheetAllFormats(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_square_synthetic_glyph")
 	public static function squareSyntheticGlyph(arg0:Single):cpp.Star<cpp.Void>;
+	@:native("flight_standard_wgpu_blend_realizations")
+	public static function standardWgpuBlendRealizations():cpp.Star<cpp.Void>;
 	@:native("flight_start_input_key_repeat_timer")
 	public static function startInputKeyRepeatTimer(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Float):Void;
 	@:native("flight_start_log_timer")

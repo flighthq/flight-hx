@@ -680,6 +680,8 @@ extern class RawE {
 	public static function explainTriangleBatch(arg0:flight._hl.FlightNode):hl.Bytes;
 	@:hlNative("flight", "flight_explain_unpacked_rectangles")
 	public static function explainUnpackedRectangles(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes):Void;
+	@:hlNative("flight", "flight_explain_wgpu_blend_mode")
+	public static function explainWgpuBlendMode(arg0:hl.Bytes, arg1:hl.Bytes):hl.Bytes;
 	@:hlNative("flight", "flight_explain_wgpu_custom_shader_batch")
 	public static function explainWgpuCustomShaderBatch(arg0:hl.Bytes, arg1:hl.Bytes, arg2:flight._hl.FlightNode):hl.Bytes;
 	@:hlNative("flight", "flight_explain_wgpu_effect_padding")

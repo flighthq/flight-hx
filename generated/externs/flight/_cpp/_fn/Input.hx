@@ -13,6 +13,8 @@ extern class Input {
 	public static function attachTextInput(hostInputIngress:flight._cpp.HostInputIngressCapability, manager:cpp.Star<cpp.Void>, source:flight._cpp.InputIngressSource, options:flight._cpp.AttachInputOptions):Void;
 	@:native("flight_attach_wheel_input")
 	public static function attachWheelInput(hostInputIngress:flight._cpp.HostInputIngressCapability, manager:cpp.Star<cpp.Void>, source:flight._cpp.InputIngressSource, options:flight._cpp.AttachInputOptions):Void;
+	@:native("flight_set_input_text_candidate_rectangle")
+	public static function setInputTextCandidateRectangle(hostInputTextInput:flight._cpp.HostInputTextInputCapability, source:flight._cpp.InputIngressSource, rectangle:flight._cpp.InputTextCandidateRectangle):Bool;
 	@:native("flight_detach_gamepad_input")
 	public static function detachGamepadInput(manager:cpp.Star<cpp.Void>, source:flight._cpp.InputIngressSource):Void;
 	@:native("flight_detach_keyboard_input")

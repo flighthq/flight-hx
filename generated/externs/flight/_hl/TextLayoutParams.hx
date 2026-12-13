@@ -292,12 +292,12 @@ abstract TextLayoutParams(hl.Bytes) {
 
 	public var height(get, set):Single;
 
-	inline function get_height():Single return this.getF32(112);
+	inline function get_height():Single return this.getF32(128);
 
-	inline function set_height(value:Single):Single { this.setF32(112, value); return value; }
+	inline function set_height(value:Single):Single { this.setF32(128, value); return value; }
 	public var width(get, set):Single;
 
-	inline function get_width():Single return this.getF32(116);
+	inline function get_width():Single return this.getF32(132);
 
-	inline function set_width(value:Single):Single { this.setF32(116, value); return value; }
+	inline function set_width(value:Single):Single { this.setF32(132, value); return value; }
 }

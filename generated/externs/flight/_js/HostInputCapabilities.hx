@@ -7,4 +7,5 @@ typedef HostInputCapabilities = {
 	@:optional var ingress:flight._js.HostInputIngressCapability;
 	@:optional var pointerLock:flight._js.HostInputPointerLockCapability;
 	@:optional var target:flight._js.HostInputTargetCapability;
+	@:optional var textInput:flight._js.HostInputTextInputCapability;
 };

@@ -1,16 +1,12 @@
 # Flight producer patches
 
-`manifest.json` lists the active patch stack for Flight `063a6e0675006e839c3ddf8bc9e1c89f53f2085d`. The prepare step
-applies the patches in order to an isolated checkout. The extern and native
-artifact manifests record their hashes.
+`manifest.json` lists the active patch for Flight `27d25647e94eeb696bbd14bf6965cd081b20d097`. The prepare step
+applies it to an isolated checkout. The extern and native artifact manifests
+record its hash.
 
 - `0022-preserve-path-release.patch` keeps `flight.Path.freePath` available
   through the shared path release function.
-- `0030-use-hashlink-narrow-reference-signatures.patch` uses the HashLink
-  SDK’s `_I8` and `_I16` signatures for references to unsigned 8-bit and
-  16-bit values, including optional gamepad vendor and product IDs.
-- `0031-lock-upstream-haxe-generation.patch` preserves the release lockfile
-  during Flight’s Haxe generation and verification scripts.
+Flight now supplies the HashLink narrow reference signatures and locked Haxe
+generation that were previously carried here as patches.
 
-The other patches from the preceding pin are superseded by Flight 0.7.0.
 Flight provides desktop and headless C APIs through optional Cargo features.

@@ -2480,6 +2480,8 @@ extern class RawG0 {
 	public static function getInputSignalsOnPointerCancel(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_get_input_signals_on_pointer_down")
 	public static function getInputSignalsOnPointerDown(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	@:native("flight_get_input_signals_on_pointer_leave")
+	public static function getInputSignalsOnPointerLeave(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_get_input_signals_on_pointer_move")
 	public static function getInputSignalsOnPointerMove(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_get_input_signals_on_pointer_move_relative")
@@ -3000,6 +3002,4 @@ extern class RawG0 {
 	public static function getMeshTriangleVertexIndicesI2(arg0:cpp.Star<cpp.Void>):Int;
 	@:native("flight_get_midi_access_dispose_outcome_failures_at")
 	public static function getMidiAccessDisposeOutcomeFailuresAt(arg0:cpp.Star<cpp.Void>, arg1:Int):cpp.Star<cpp.Void>;
-	@:native("flight_get_midi_access_dispose_outcome_failures_at_mut")
-	public static function getMidiAccessDisposeOutcomeFailuresAtMut(arg0:cpp.Star<cpp.Void>, arg1:Int):cpp.Star<cpp.Void>;
 }

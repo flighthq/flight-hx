@@ -40,6 +40,10 @@ extern class Media {
 	public static function setAudioChannelPlaybackRate(channel:Dynamic, value:Float):Float;
 	@:native("stopAudioChannel")
 	public static function stopAudioChannel(channel:Dynamic):Void;
+	@:native("resumeAudioDevice")
+	public static function resumeAudioDevice(hostAudioDevice:flight._js.HostAudioDeviceCapability, device:flight._js.AudioDeviceHandle):Void;
+	@:native("suspendAudioDevice")
+	public static function suspendAudioDevice(hostAudioDevice:flight._js.HostAudioDeviceCapability, device:flight._js.AudioDeviceHandle):Bool;
 	@:native("createAudioBus")
 	public static function createAudioBus():Dynamic;
 	@:native("createAudioMixer")
@@ -96,6 +100,8 @@ extern class Media {
 	public static function resumeAudioStream(stream:Dynamic):Void;
 	@:native("setAudioStreamGain")
 	public static function setAudioStreamGain(stream:Dynamic, value:Float):Float;
+	@:native("setAudioStreamLowWaterLength")
+	public static function setAudioStreamLowWaterLength(stream:Dynamic, value:Int):Int;
 	@:native("setAudioStreamMuted")
 	public static function setAudioStreamMuted(stream:Dynamic, value:Bool):Bool;
 	@:native("setAudioStreamPan")

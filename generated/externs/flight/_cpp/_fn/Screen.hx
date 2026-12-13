@@ -41,6 +41,8 @@ extern class Screen {
 	public static function getScreenCursorPosition(out:flight._cpp.Vector2, hostScreenQuery:flight._cpp.HostScreenQueryCapability):Void;
 	@:native("flight_get_screen_cursor_screen")
 	public static function getScreenCursorScreen(out:flight._cpp.ScreenInfo, scratch:flight._cpp.ScreenQueryScratch, hostScreenQuery:flight._cpp.HostScreenQueryCapability):Void;
+	@:native("flight_get_screen_display_modes")
+	public static function getScreenDisplayModes(out:cpp.Star<cpp.Void>, hostScreenDisplayMode:flight._cpp.HostScreenDisplayModeCapability, screenId:Float):Bool;
 	@:native("flight_get_screen_nearest_point")
 	public static function getScreenNearestPoint(out:flight._cpp.ScreenInfo, scratch:flight._cpp.ScreenQueryScratch, hostScreenQuery:flight._cpp.HostScreenQueryCapability, point:flight._cpp.Vector2):Void;
 	@:native("flight_get_screen_nearest_rect")

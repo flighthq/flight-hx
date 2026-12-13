@@ -135,6 +135,8 @@ extern class App {
 	public static function attachWindowOrientation(hostScreenChange:flight._hl.HostScreenChangeCapability, win:hl.Bytes):Void;
 	@:hlNative("flight", "flight_attach_window_resize")
 	public static function attachWindowResize(hostWindowGeometry:flight._hl.HostWindowGeometryCapability, win:hl.Bytes, target:hl.Bytes):Void;
+	@:hlNative("flight", "flight_attach_window_state")
+	public static function attachWindowState(hostWindowState:flight._hl.HostWindowStateCapability, win:hl.Bytes):Void;
 	@:hlNative("flight", "flight_attach_window_visibility")
 	public static function attachWindowVisibility(hostWindowVisibility:flight._hl.HostWindowVisibilityCapability, win:hl.Bytes):Void;
 	@:hlNative("flight", "flight_center_window")
@@ -157,6 +159,8 @@ extern class App {
 	public static function detachWindowOrientation(win:hl.Bytes):Void;
 	@:hlNative("flight", "flight_detach_window_resize")
 	public static function detachWindowResize(win:hl.Bytes):Void;
+	@:hlNative("flight", "flight_detach_window_state")
+	public static function detachWindowState(win:hl.Bytes):Void;
 	@:hlNative("flight", "flight_detach_window_visibility")
 	public static function detachWindowVisibility(win:hl.Bytes):Void;
 	@:hlNative("flight", "flight_dispose_app_window")
@@ -187,12 +191,16 @@ extern class App {
 	public static function setWindowAlwaysOnTop(hostWindowZOrder:flight._hl.HostWindowZOrderCapability, win:hl.Bytes, alwaysOnTop:Bool):Void;
 	@:hlNative("flight", "flight_set_window_content_protection")
 	public static function setWindowContentProtection(hostWindowContentProtection:flight._hl.HostWindowContentProtectionCapability, win:hl.Bytes, enabled:Bool):Void;
+	@:hlNative("flight", "flight_set_window_exclusive_fullscreen")
+	public static function setWindowExclusiveFullscreen(hostWindowFullscreen:flight._hl.HostWindowFullscreenCapability, win:hl.Bytes, screenId:Float, mode:flight._hl.ScreenMode):Bool;
 	@:hlNative("flight", "flight_set_window_fullscreen")
 	public static function setWindowFullscreen(hostWindowFullscreen:flight._hl.HostWindowFullscreenCapability, win:hl.Bytes, fullscreen:Bool):Void;
 	@:hlNative("flight", "flight_set_window_has_shadow")
 	public static function setWindowHasShadow(hostWindowShadow:flight._hl.HostWindowShadowCapability, win:hl.Bytes, hasShadow:Bool):Void;
 	@:hlNative("flight", "flight_set_window_icon")
 	public static function setWindowIcon(hostWindowAppearance:flight._hl.HostWindowAppearanceCapability, win:hl.Bytes, icon:hl.Bytes):Void;
+	@:hlNative("flight", "flight_set_window_icon_pixels")
+	public static function setWindowIconPixels(hostWindowAppearance:flight._hl.HostWindowAppearanceCapability, win:hl.Bytes, width:Int, height:Int, pixels:hl.Bytes, pixelsLen:Int):Bool;
 	@:hlNative("flight", "flight_set_window_maximum_size")
 	public static function setWindowMaximumSize(hostWindowSizeConstraints:flight._hl.HostWindowSizeConstraintsCapability, win:hl.Bytes, width:Single, height:Single):Void;
 	@:hlNative("flight", "flight_set_window_menu_bar_visible")

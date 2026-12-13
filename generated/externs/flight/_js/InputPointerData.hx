@@ -7,6 +7,7 @@ typedef InputPointerData = {
 	var ctrlKey:Bool;
 	var deltaX:Float;
 	var deltaY:Float;
+	var deviceId:Float;
 	var height:Float;
 	var isPrimary:Bool;
 	var metaKey:Bool;

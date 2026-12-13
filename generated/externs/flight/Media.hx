@@ -286,6 +286,36 @@ extern inline function stopAudioChannel(channel:Dynamic):Void {
 }
 #end
 #if (js && flight_esm)
+extern inline function resumeAudioDevice(hostAudioDevice:HostAudioDeviceCapability, device:AudioDeviceHandle):Void {
+	flight._js._fn.Media.resumeAudioDevice(hostAudioDevice, device);
+}
+#else
+extern inline function resumeAudioDevice(hostAudioDevice:HostAudioDeviceCapability, device:AudioDeviceHandle):Void {
+#if hl
+	flight._hl._fn.Media.resumeAudioDevice(hostAudioDevice, device);
+#elseif cpp
+	flight._cpp._fn.Media.resumeAudioDevice(hostAudioDevice, device);
+#else
+	#error "flight.Media: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
+extern inline function suspendAudioDevice(hostAudioDevice:HostAudioDeviceCapability, device:AudioDeviceHandle):Bool {
+	return flight._js._fn.Media.suspendAudioDevice(hostAudioDevice, device);
+}
+#else
+extern inline function suspendAudioDevice(hostAudioDevice:HostAudioDeviceCapability, device:AudioDeviceHandle):Bool {
+#if hl
+	return flight._hl._fn.Media.suspendAudioDevice(hostAudioDevice, device);
+#elseif cpp
+	return flight._cpp._fn.Media.suspendAudioDevice(hostAudioDevice, device);
+#else
+	#error "flight.Media: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
 extern inline function createAudioBus():Dynamic {
 	return flight._js._fn.Media.createAudioBus();
 }
@@ -700,6 +730,21 @@ extern inline function setAudioStreamGain(stream:Dynamic, value:Float):Float {
 	return flight._hl._fn.Media.setAudioStreamGain(stream, value);
 #elseif cpp
 	return flight._cpp._fn.Media.setAudioStreamGain(stream, value);
+#else
+	#error "flight.Media: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
+extern inline function setAudioStreamLowWaterLength(stream:Dynamic, value:Int):Int {
+	return flight._js._fn.Media.setAudioStreamLowWaterLength(stream, value);
+}
+#else
+extern inline function setAudioStreamLowWaterLength(stream:Dynamic, value:Int):Int {
+#if hl
+	return flight._hl._fn.Media.setAudioStreamLowWaterLength(stream, value);
+#elseif cpp
+	return flight._cpp._fn.Media.setAudioStreamLowWaterLength(stream, value);
 #else
 	#error "flight.Media: no backend for this target."
 #end

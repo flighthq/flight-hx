@@ -77,7 +77,7 @@ typedef HostElementFullscreenCapability = { exit:(() -> js.lib.Promise<Bool>), r
 
 typedef HostFullscreenCapabilities = { ?element:Null<flight.esm.types.app.Types.HostElementFullscreenCapability> };
 
-typedef HostWindowAppearanceCapability = { ?setIcon:Null<((win:flight.esm.types.app.Types.AppWindow, icon:String) -> Void)>, ?setOpacity:Null<((win:flight.esm.types.app.Types.AppWindow, opacity:Float) -> Void)>, setTitle:((win:flight.esm.types.app.Types.AppWindow, title:String) -> Void) };
+typedef HostWindowAppearanceCapability = { ?setIcon:Null<((win:flight.esm.types.app.Types.AppWindow, icon:String) -> Void)>, ?setIconPixels:Null<((win:flight.esm.types.app.Types.AppWindow, width:Float, height:Float, pixels:js.lib.Uint8Array) -> Void)>, ?setOpacity:Null<((win:flight.esm.types.app.Types.AppWindow, opacity:Float) -> Void)>, setTitle:((win:flight.esm.types.app.Types.AppWindow, title:String) -> Void) };
 
 typedef HostWindowAttachCapability = { attach:((win:flight.esm.types.app.Types.AppWindow, handle:Dynamic, ownership:flight.esm.types.app.Types.WindowAttachmentOwnership) -> Bool) };
 
@@ -89,7 +89,7 @@ typedef HostWindowContentProtectionCapability = { setContentProtection:((win:fli
 
 typedef HostWindowFocusCapability = { focus:((win:flight.esm.types.app.Types.AppWindow) -> Void) };
 
-typedef HostWindowFullscreenCapability = { setFullscreen:((win:flight.esm.types.app.Types.AppWindow, fullscreen:Bool) -> Void) };
+typedef HostWindowFullscreenCapability = { ?setExclusiveFullscreen:Null<((win:flight.esm.types.app.Types.AppWindow, screenId:Float, mode:flight.esm.types.screen.Types.ScreenMode) -> Bool)>, setFullscreen:((win:flight.esm.types.app.Types.AppWindow, fullscreen:Bool) -> Void) };
 
 typedef HostWindowGeometryCapability = { ?center:Null<((win:flight.esm.types.app.Types.AppWindow) -> Void)>, getBounds:((win:flight.esm.types.app.Types.AppWindow, out:flight.esm.types.app.Types.WindowBounds) -> Void), setPosition:((win:flight.esm.types.app.Types.AppWindow, x:Float, y:Float) -> Void), setSize:((win:flight.esm.types.app.Types.AppWindow, width:Float, height:Float) -> Void), ?subscribeMove:Null<((listener:Dynamic) -> Dynamic)>, ?subscribeResize:Null<((target:flight.esm.types.app.Types.WindowResizeTargetHandle, listener:Dynamic) -> Dynamic)> };
 
@@ -105,7 +105,7 @@ typedef HostWindowShellCapability = { ?setMenuBarVisible:Null<((win:flight.esm.t
 
 typedef HostWindowSizeConstraintsCapability = { setMaximumSize:((win:flight.esm.types.app.Types.AppWindow, width:Float, height:Float) -> Void), setMinimumSize:((win:flight.esm.types.app.Types.AppWindow, width:Float, height:Float) -> Void), ?setResizable:Null<((win:flight.esm.types.app.Types.AppWindow, resizable:Bool) -> Void)> };
 
-typedef HostWindowStateCapability = { maximize:((win:flight.esm.types.app.Types.AppWindow) -> Void), minimize:((win:flight.esm.types.app.Types.AppWindow) -> Void), restore:((win:flight.esm.types.app.Types.AppWindow) -> Void) };
+typedef HostWindowStateCapability = { maximize:((win:flight.esm.types.app.Types.AppWindow) -> Void), minimize:((win:flight.esm.types.app.Types.AppWindow) -> Void), restore:((win:flight.esm.types.app.Types.AppWindow) -> Void), ?subscribeState:Null<((listener:Dynamic) -> Dynamic)> };
 
 typedef HostWindowVisibilityCapability = { hide:((win:flight.esm.types.app.Types.AppWindow) -> Void), show:((win:flight.esm.types.app.Types.AppWindow) -> Void), ?subscribeVisibility:Null<((listener:Dynamic) -> Dynamic)> };
 

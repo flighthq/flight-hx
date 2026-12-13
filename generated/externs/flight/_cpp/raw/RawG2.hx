@@ -2,6 +2,8 @@ package flight._cpp.raw;
 
 // Raw externs generated from the native surface for C functions no typed extern binds.
 extern class RawG2 {
+	@:native("flight_get_unity_parse_result_diagnostics_at_mut")
+	public static function getUnityParseResultDiagnosticsAtMut(arg0:cpp.Star<cpp.Void>, arg1:Int):cpp.Star<cpp.Void>;
 	@:native("flight_get_unity_particle_format_kind")
 	public static function getUnityParticleFormatKind():cpp.RawPointer<cpp.Char>;
 	@:native("flight_get_unknown_signal_slot_count")

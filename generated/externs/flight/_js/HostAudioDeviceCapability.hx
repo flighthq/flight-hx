@@ -16,4 +16,5 @@ typedef HostAudioDeviceCapability = {
 	var setSourcePlaybackRate:(source:flight._js.AudioSourceHandle, rate:Float) -> Void;
 	var startSource:(source:flight._js.AudioSourceHandle, offset:Float, duration:Float) -> Void;
 	var stopSource:(source:flight._js.AudioSourceHandle) -> Void;
+	@:optional var suspendDevice:(device:flight._js.AudioDeviceHandle) -> Void;
 };

@@ -21,6 +21,8 @@ typedef TextDirection = flight.esm.types.textshaper.Types.TextDirection;
 
 typedef TextFeature = flight.esm.types.textshaper.Types.TextFeature;
 
+typedef TextFontMetricsFunction = flight.esm.types.textshaper.Types.TextFontMetricsFunction;
+
 typedef TextItem = flight.esm.types.textshaper.Types.TextItem;
 
 typedef TextMeasureFunction = flight.esm.types.textshaper.Types.TextMeasureFunction;

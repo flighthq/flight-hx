@@ -39,6 +39,10 @@ extern class Media {
 	public static function setAudioChannelPlaybackRate(channel:cpp.Star<cpp.Void>, value:Single):Single;
 	@:native("flight_stop_audio_channel")
 	public static function stopAudioChannel(channel:cpp.Star<cpp.Void>):Void;
+	@:native("flight_resume_audio_device")
+	public static function resumeAudioDevice(hostAudioDevice:flight._cpp.HostAudioDeviceCapability, device:flight._cpp.AudioDeviceHandle):Void;
+	@:native("flight_suspend_audio_device")
+	public static function suspendAudioDevice(hostAudioDevice:flight._cpp.HostAudioDeviceCapability, device:flight._cpp.AudioDeviceHandle):Bool;
 	@:native("flight_create_audio_bus")
 	public static function createAudioBus():cpp.Star<cpp.Void>;
 	@:native("flight_create_audio_mixer")
@@ -95,6 +99,8 @@ extern class Media {
 	public static function resumeAudioStream(stream:cpp.Star<cpp.Void>):Void;
 	@:native("flight_set_audio_stream_gain")
 	public static function setAudioStreamGain(stream:cpp.Star<cpp.Void>, value:Single):Single;
+	@:native("flight_set_audio_stream_low_water_length")
+	public static function setAudioStreamLowWaterLength(stream:cpp.Star<cpp.Void>, value:Int):Int;
 	@:native("flight_set_audio_stream_muted")
 	public static function setAudioStreamMuted(stream:cpp.Star<cpp.Void>, value:Bool):Bool;
 	@:native("flight_set_audio_stream_pan")

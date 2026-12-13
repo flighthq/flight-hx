@@ -15,6 +15,8 @@ extern class RenderWgpu {
   public static function createBitmapFromWgpuScreenRenderTarget(target:flight.esm.types.render_wgpu_contract.Types.WgpuScreenRenderTarget, ?timeoutMs:Float):js.lib.Promise<flight.esm.types.bitmap.Types.Bitmap>;
   public static function createExternalWgpuTexture(state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState, handle:flight.esm.types.render_wgpu_contract.Types.WgpuTexture, options:flight.esm.types.render_contract.Types.CreateExternalTextureOptions):flight.esm.types.texture_contract.Types.Texture;
   public static function createWgpuAcquisition(hostWgpu:flight.esm.types.render_wgpu_contract.Types.HostWgpuCapability, surface:flight.esm.types.surface.Types.Surface, ?options:flight.esm.types.render_wgpu_contract.Types.WgpuHostAcquisitionOptions):js.lib.Promise<Null<flight.esm.types.render_wgpu_contract.Types.WgpuHostAcquisition>>;
+  public static function createWgpuBlendComponentRealization(srcFactor:flight.esm.types.render_wgpu.Types.WgpuBlendFactor, dstFactor:flight.esm.types.render_wgpu.Types.WgpuBlendFactor, operation:flight.esm.types.render_wgpu.Types.WgpuBlendOperation):flight.esm.types.render_wgpu.Types.WgpuBlendComponentRealization;
+  public static function createWgpuBlendRealization(colorSrcFactor:flight.esm.types.render_wgpu.Types.WgpuBlendFactor, colorDstFactor:flight.esm.types.render_wgpu.Types.WgpuBlendFactor, colorOperation:flight.esm.types.render_wgpu.Types.WgpuBlendOperation, alphaSrcFactor:flight.esm.types.render_wgpu.Types.WgpuBlendFactor, alphaDstFactor:flight.esm.types.render_wgpu.Types.WgpuBlendFactor, alphaOperation:flight.esm.types.render_wgpu.Types.WgpuBlendOperation):flight.esm.types.render_wgpu.Types.WgpuBlendRealization;
   public static function createWgpuDeviceState(device:flight.esm.types.render_wgpu_contract.Types.WgpuDevice):flight.esm.types.render_wgpu_contract.Types.WgpuDeviceState;
   @:overload(function(deviceState:flight.esm.types.render_wgpu_contract.Types.WgpuDeviceState, ?options:Null<flight.esm.types.render_wgpu_contract.Types.WgpuRenderStateOptions>):flight.esm.types.render_wgpu_contract.Types.WgpuRenderState {})
   public static function createWgpuOffscreenRenderState(source:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState):flight.esm.types.render_wgpu_contract.Types.WgpuOffscreenRenderStateResult;
@@ -36,15 +38,19 @@ extern class RenderWgpu {
   public static function enableWgpuTextureResolverGuards(state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState, logState:Null<flight.esm.types.log.Types.LogState>):Void;
   public static function endWgpuRenderPass(pass:flight.esm.types.render_wgpu_contract.Types.WgpuRenderPass):Void;
   public static function endWgpuScreenRenderTargetFrame(target:flight.esm.types.render_wgpu_contract.Types.WgpuScreenRenderTarget):Void;
+  public static function explainWgpuBlendMode(state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState, mode:String):Null<String>;
   public static function explainWgpuRenderTexture(state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState, renderTexture:flight.esm.types.render_contract.Types.RenderTexture):flight.esm.types.render_wgpu_contract.Types.WgpuRenderTextureExplanation;
   public static function explainWgpuTextureResolution(state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState, texture:flight.esm.types.texture_contract.Types.TextureLike):flight.esm.types.texture_contract.Types.TextureResolutionExplanation;
   public static function explainWgpuUniformEndianness():flight.esm.types.render_wgpu_contract.Types.WgpuUniformEndiannessExplanation;
   public static function getWgpuDeviceLoss(state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState):Null<flight.esm.types.render_wgpu_contract.Types.WgpuDeviceLostInfo>;
   public static function getWgpuQuadMaterialRenderer(state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState, kind:String):Null<flight.esm.types.render_wgpu_contract.Types.WgpuQuadMaterialRenderer>;
+  public static function isWgpuBlendModeSupported(state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState, mode:String):Bool;
   public static function isWgpuDeviceLost(state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState):Bool;
   public static function isWgpuRenderTextureReady(state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState, renderTexture:flight.esm.types.render_contract.Types.RenderTexture):Bool;
+  public static function registerDefaultWgpuBlendModes(state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState):Void;
   public static function registerStandardWgpuTextureResolvers(state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState):Void;
   public static function registerWgpuBitmapTextureResolver(state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState):Void;
+  public static function registerWgpuBlendMode(state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState, mode:String, realization:flight.esm.types.render_wgpu.Types.WgpuBlendRealization):Void;
   public static function registerWgpuCompressedImageTextureResolver(state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState):Void;
   public static function registerWgpuCompressedTextureDecoder(state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState, decode:Null<flight.esm.types.render_wgpu_compressed_texture_decoder_contract.Types.WgpuCompressedTextureDecoder>):Void;
   public static function registerWgpuCompressedTextureUpload(state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState, enabled:Bool):Void;
@@ -59,6 +65,7 @@ extern class RenderWgpu {
   public static function resizeWgpuTextureRenderTarget(state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState, target:flight.esm.types.render_wgpu_contract.Types.WgpuTextureRenderTarget, width:Float, height:Float, ?sampleCount:Float):Void;
   public static function resolveWgpuQuadMaterialRenderer(state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState, material:Null<flight.esm.types.materials_contract.Types.Material>):Null<flight.esm.types.render_wgpu_contract.Types.WgpuQuadMaterialRenderer>;
   public static function resolveWgpuTexture(state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState, texture:flight.esm.types.texture_contract.Types.TextureLike, ?premultiply:Bool, ?workingColorSpace:flight.esm.types.render_contract.Types.RenderTargetColorSpace):Null<flight.esm.types.render_wgpu_contract.Types.WgpuTextureEntry>;
+  public static function standardWgpuBlendRealizations():js.lib.Map<String, flight.esm.types.render_wgpu.Types.WgpuBlendRealization>;
   public static final standardWgpuTextureResolvers:js.lib.Map<String, Dynamic>;
   public static function submitWgpuFrame(state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState):Void;
   public static function syncWgpuScreenRenderTargetExtent(target:flight.esm.types.render_wgpu_contract.Types.WgpuScreenRenderTarget):Void;

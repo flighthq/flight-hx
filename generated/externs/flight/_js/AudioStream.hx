@@ -7,6 +7,9 @@ abstract AudioStream(Dynamic) {
 	public var gain(get, set):Float;
 	inline function get_gain():Float return untyped this.gain;
 	inline function set_gain(value:Float):Float return untyped this.gain = value;
+	public var lowWaterLength(get, set):Int;
+	inline function get_lowWaterLength():Int return untyped this.lowWaterLength;
+	inline function set_lowWaterLength(value:Int):Int return untyped this.lowWaterLength = value;
 	public var muted(get, set):Bool;
 	inline function get_muted():Bool return untyped this.muted;
 	inline function set_muted(value:Bool):Bool return untyped this.muted = value;

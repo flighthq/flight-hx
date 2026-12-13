@@ -1411,6 +1411,8 @@ typedef HostInputPointerLockCapability = flight.esm.types.input.Types.HostInputP
 
 typedef HostInputTargetCapability = flight.esm.types.input.Types.HostInputTargetCapability;
 
+typedef HostInputTextInputCapability = flight.esm.types.input.Types.HostInputTextInputCapability;
+
 typedef HostIpcCapabilities = flight.esm.types.ipc.Types.HostIpcCapabilities;
 
 typedef HostIpcHandleCapability = flight.esm.types.ipc.Types.HostIpcHandleCapability;
@@ -1474,6 +1476,8 @@ typedef HostScreenCapabilities = flight.esm.types.screen.Types.HostScreenCapabil
 typedef HostScreenChangeCapability = flight.esm.types.screen.Types.HostScreenChangeCapability;
 
 typedef HostScreenDetailsCapability = flight.esm.types.screen.Types.HostScreenDetailsCapability;
+
+typedef HostScreenDisplayModeCapability = flight.esm.types.screen.Types.HostScreenDisplayModeCapability;
 
 typedef HostScreenPermissionChangeCapability = flight.esm.types.screen.Types.HostScreenPermissionChangeCapability;
 
@@ -1686,6 +1690,8 @@ typedef InputSignalsRaw = flight.esm.types.input.Types.InputSignalsRaw;
 typedef InputStateRaw = flight.esm.types.input.Types.InputStateRaw;
 
 typedef InputTargetHandleRaw = flight.esm.types.input.Types.InputTargetHandleRaw;
+
+typedef InputTextCandidateRectangle = flight.esm.types.input.Types.InputTextCandidateRectangle;
 
 typedef InputTextData = flight.esm.types.input.Types.InputTextData;
 
@@ -3181,6 +3187,8 @@ typedef TextFieldScrollEvent = flight.esm.types.text.Types.TextFieldScrollEvent;
 
 typedef TextFieldSignals = flight.esm.types.text.Types.TextFieldSignals;
 
+typedef TextFontMetricsFunction = flight.esm.types.textshaper.Types.TextFontMetricsFunction;
+
 typedef TextFormat = flight.esm.types.textformat.Types.TextFormat;
 
 typedef TextFormatAlign = flight.esm.types.textformat.Types.TextFormatAlign;
@@ -3688,6 +3696,14 @@ typedef WebPowerCapabilities = flight.esm.types.power.Types.WebPowerCapabilities
 typedef WebPowerReadingCapabilities = flight.esm.types.power.Types.WebPowerReadingCapabilities;
 
 typedef WellKnownMenuItemRoleValue = flight.esm.types.menu.Types.WellKnownMenuItemRoleValue;
+
+typedef WgpuBlendComponentRealization = flight.esm.types.render_wgpu.Types.WgpuBlendComponentRealization;
+
+typedef WgpuBlendFactor = flight.esm.types.render_wgpu.Types.WgpuBlendFactor;
+
+typedef WgpuBlendOperation = flight.esm.types.render_wgpu.Types.WgpuBlendOperation;
+
+typedef WgpuBlendRealization = flight.esm.types.render_wgpu.Types.WgpuBlendRealization;
 
 typedef WgpuColorLutTextureCache = flight.esm.types.effects_wgpu.Types.WgpuColorLutTextureCache;
 

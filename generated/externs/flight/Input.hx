@@ -91,6 +91,21 @@ extern inline function attachWheelInput(hostInputIngress:HostInputIngressCapabil
 }
 #end
 #if (js && flight_esm)
+extern inline function setInputTextCandidateRectangle(hostInputTextInput:HostInputTextInputCapability, source:InputIngressSource, rectangle:InputTextCandidateRectangle):Bool {
+	return flight._js._fn.Input.setInputTextCandidateRectangle(hostInputTextInput, source, rectangle);
+}
+#else
+extern inline function setInputTextCandidateRectangle(hostInputTextInput:HostInputTextInputCapability, source:InputIngressSource, rectangle:InputTextCandidateRectangle):Bool {
+#if hl
+	return flight._hl._fn.Input.setInputTextCandidateRectangle(hostInputTextInput, source, rectangle);
+#elseif cpp
+	return flight._cpp._fn.Input.setInputTextCandidateRectangle(hostInputTextInput, source, rectangle);
+#else
+	#error "flight.Input: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
 extern inline function detachGamepadInput(manager:Dynamic, source:InputIngressSource):Void {
 	flight._js._fn.Input.detachGamepadInput(manager, source);
 }

@@ -49,6 +49,8 @@ extern class Interaction {
 	public static function dispatchInteractionPointerCancel(manager:cpp.Star<cpp.Void>, x:Float, y:Float, options:flight._cpp.InteractionPointerOptions):Void;
 	@:native("flight_dispatch_interaction_pointer_down")
 	public static function dispatchInteractionPointerDown(manager:cpp.Star<cpp.Void>, x:Float, y:Float, button:Int, options:flight._cpp.InteractionPointerOptions):Void;
+	@:native("flight_dispatch_interaction_pointer_leave")
+	public static function dispatchInteractionPointerLeave(manager:cpp.Star<cpp.Void>, options:flight._cpp.InteractionPointerOptions):Void;
 	@:native("flight_dispatch_interaction_pointer_move")
 	public static function dispatchInteractionPointerMove(manager:cpp.Star<cpp.Void>, x:Float, y:Float, button:Int, options:flight._cpp.InteractionPointerOptions):Void;
 	@:native("flight_dispatch_interaction_pointer_up")

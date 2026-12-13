@@ -39,6 +39,10 @@ extern class Media {
 	public static function setAudioChannelPlaybackRate(channel:hl.Bytes, value:Single):Single;
 	@:hlNative("flight", "flight_stop_audio_channel")
 	public static function stopAudioChannel(channel:hl.Bytes):Void;
+	@:hlNative("flight", "flight_resume_audio_device")
+	public static function resumeAudioDevice(hostAudioDevice:flight._hl.HostAudioDeviceCapability, device:flight._hl.AudioDeviceHandle):Void;
+	@:hlNative("flight", "flight_suspend_audio_device")
+	public static function suspendAudioDevice(hostAudioDevice:flight._hl.HostAudioDeviceCapability, device:flight._hl.AudioDeviceHandle):Bool;
 	@:hlNative("flight", "flight_create_audio_bus")
 	public static function createAudioBus():hl.Bytes;
 	@:hlNative("flight", "flight_create_audio_mixer")
@@ -95,6 +99,8 @@ extern class Media {
 	public static function resumeAudioStream(stream:hl.Bytes):Void;
 	@:hlNative("flight", "flight_set_audio_stream_gain")
 	public static function setAudioStreamGain(stream:hl.Bytes, value:Single):Single;
+	@:hlNative("flight", "flight_set_audio_stream_low_water_length")
+	public static function setAudioStreamLowWaterLength(stream:hl.Bytes, value:Int):Int;
 	@:hlNative("flight", "flight_set_audio_stream_muted")
 	public static function setAudioStreamMuted(stream:hl.Bytes, value:Bool):Bool;
 	@:hlNative("flight", "flight_set_audio_stream_pan")

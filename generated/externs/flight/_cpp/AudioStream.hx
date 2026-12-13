@@ -5,6 +5,8 @@ private extern class AudioStream_Ffi {
 	@:native("flight_set_audio_stream_channels") static function set_channels(ptr:cpp.Star<cpp.Void>, value:Int):Int;
 	@:native("flight_get_audio_stream_gain") static function get_gain(ptr:cpp.Star<cpp.Void>):Single;
 	@:native("flight_set_audio_stream_gain") static function set_gain(ptr:cpp.Star<cpp.Void>, value:Single):Single;
+	@:native("flight_get_audio_stream_low_water_length") static function get_lowWaterLength(ptr:cpp.Star<cpp.Void>):Int;
+	@:native("flight_set_audio_stream_low_water_length") static function set_lowWaterLength(ptr:cpp.Star<cpp.Void>, value:Int):Int;
 	@:native("flight_get_audio_stream_muted") static function get_muted(ptr:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_set_audio_stream_muted") static function set_muted(ptr:cpp.Star<cpp.Void>, value:Bool):Bool;
 	@:native("flight_get_audio_stream_pan") static function get_pan(ptr:cpp.Star<cpp.Void>):Single;
@@ -41,6 +43,11 @@ abstract AudioStream(cpp.Star<cpp.Void>) {
 	inline function get_gain():Single return AudioStream_Ffi.get_gain(this);
 
 	inline function set_gain(value:Single):Single { AudioStream_Ffi.set_gain(this, value); return value; }
+	public var lowWaterLength(get, set):Int;
+
+	inline function get_lowWaterLength():Int return AudioStream_Ffi.get_lowWaterLength(this);
+
+	inline function set_lowWaterLength(value:Int):Int { AudioStream_Ffi.set_lowWaterLength(this, value); return value; }
 	public var muted(get, set):Bool;
 
 	inline function get_muted():Bool return AudioStream_Ffi.get_muted(this);

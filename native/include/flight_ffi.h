@@ -955,6 +955,7 @@ void flight_attach_window_fullscreen(void * arg0, void * arg1);
 void flight_attach_window_move(void * arg0, void * arg1);
 void flight_attach_window_orientation(void * arg0, void * arg1);
 void flight_attach_window_resize(void * arg0, void * arg1, void * arg2);
+void flight_attach_window_state(void * arg0, void * arg1);
 void flight_attach_window_visibility(void * arg0, void * arg1);
 void flight_center_window(void * arg0, void * arg1);
 bool flight_close_window(void * arg0, void * arg1);
@@ -966,6 +967,7 @@ void flight_detach_window_fullscreen(void * arg0);
 void flight_detach_window_move(void * arg0);
 void flight_detach_window_orientation(void * arg0);
 void flight_detach_window_resize(void * arg0);
+void flight_detach_window_state(void * arg0);
 void flight_detach_window_visibility(void * arg0);
 void flight_dispose_app_window(void * arg0);
 /* On successful completion, caller owns the callback value; call flight_free_input_pointer_lock_exit_outcome when done. */
@@ -987,9 +989,11 @@ bool flight_request_window_close(void * arg0);
 void flight_restore_window(void * arg0, void * arg1);
 void flight_set_window_always_on_top(void * arg0, void * arg1, bool arg2);
 void flight_set_window_content_protection(void * arg0, void * arg1, bool arg2);
+bool flight_set_window_exclusive_fullscreen(void * arg0, void * arg1, double arg2, void * arg3);
 void flight_set_window_fullscreen(void * arg0, void * arg1, bool arg2);
 void flight_set_window_has_shadow(void * arg0, void * arg1, bool arg2);
 void flight_set_window_icon(void * arg0, void * arg1, const char * arg2);
+bool flight_set_window_icon_pixels(void * arg0, void * arg1, uint32_t arg2, uint32_t arg3, void * arg4, size_t arg5);
 void flight_set_window_maximum_size(void * arg0, void * arg1, float arg2, float arg3);
 void flight_set_window_menu_bar_visible(void * arg0, void * arg1, bool arg2);
 void flight_set_window_minimum_size(void * arg0, void * arg1, float arg2, float arg3);
@@ -7439,6 +7443,7 @@ void flight_attach_pointer_input(void * arg0, void * arg1, void * arg2, void * a
 void flight_attach_relative_pointer_input(void * arg0, void * arg1, void * arg2, void * arg3);
 void flight_attach_text_input(void * arg0, void * arg1, void * arg2, void * arg3);
 void flight_attach_wheel_input(void * arg0, void * arg1, void * arg2, void * arg3);
+bool flight_set_input_text_candidate_rectangle(void * arg0, void * arg1, void * arg2);
 void flight_detach_gamepad_input(void * arg0, void * arg1);
 void flight_detach_keyboard_input(void * arg0, void * arg1);
 void flight_detach_pointer_input(void * arg0, void * arg1);
@@ -7555,6 +7560,8 @@ double flight_get_input_pointer_data_delta_x(void * arg0);
 double flight_set_input_pointer_data_delta_x(void * arg0, double arg1);
 double flight_get_input_pointer_data_delta_y(void * arg0);
 double flight_set_input_pointer_data_delta_y(void * arg0, double arg1);
+int32_t flight_get_input_pointer_data_device_id(void * arg0);
+int32_t flight_set_input_pointer_data_device_id(void * arg0, int32_t arg1);
 double flight_get_input_pointer_data_height(void * arg0);
 double flight_set_input_pointer_data_height(void * arg0, double arg1);
 bool flight_get_input_pointer_data_is_primary(void * arg0);
@@ -7589,8 +7596,20 @@ double flight_get_input_pointer_data_x(void * arg0);
 double flight_set_input_pointer_data_x(void * arg0, double arg1);
 double flight_get_input_pointer_data_y(void * arg0);
 double flight_set_input_pointer_data_y(void * arg0, double arg1);
+float flight_get_input_text_candidate_rectangle_height(void * arg0);
+float flight_set_input_text_candidate_rectangle_height(void * arg0, float arg1);
+float flight_get_input_text_candidate_rectangle_width(void * arg0);
+float flight_set_input_text_candidate_rectangle_width(void * arg0, float arg1);
+float flight_get_input_text_candidate_rectangle_x(void * arg0);
+float flight_set_input_text_candidate_rectangle_x(void * arg0, float arg1);
+float flight_get_input_text_candidate_rectangle_y(void * arg0);
+float flight_set_input_text_candidate_rectangle_y(void * arg0, float arg1);
 bool flight_get_input_text_data_is_composing(void * arg0);
 bool flight_set_input_text_data_is_composing(void * arg0, bool arg1);
+int32_t flight_get_input_text_data_selection_begin_index(void * arg0);
+int32_t flight_set_input_text_data_selection_begin_index(void * arg0, int32_t arg1);
+int32_t flight_get_input_text_data_selection_end_index(void * arg0);
+int32_t flight_set_input_text_data_selection_end_index(void * arg0, int32_t arg1);
 /* Returns an owned copy of the text text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
 char * flight_get_input_text_data_text(void * arg0);
@@ -7698,6 +7717,7 @@ void flight_dispatch_interaction_key_down(void * arg0, const char * arg1, int32_
 void flight_dispatch_interaction_key_up(void * arg0, const char * arg1, int32_t arg2, void * arg3);
 void flight_dispatch_interaction_pointer_cancel(void * arg0, double arg1, double arg2, void * arg3);
 void flight_dispatch_interaction_pointer_down(void * arg0, double arg1, double arg2, int32_t arg3, void * arg4);
+void flight_dispatch_interaction_pointer_leave(void * arg0, void * arg1);
 void flight_dispatch_interaction_pointer_move(void * arg0, double arg1, double arg2, int32_t arg3, void * arg4);
 void flight_dispatch_interaction_pointer_up(void * arg0, double arg1, double arg2, int32_t arg3, double arg4, void * arg5);
 void flight_dispatch_interaction_wheel(void * arg0, double arg1, double arg2, double arg3, double arg4, void * arg5);
@@ -9844,6 +9864,8 @@ bool flight_set_audio_channel_muted(void * arg0, bool arg1);
 float flight_set_audio_channel_pan(void * arg0, float arg1);
 float flight_set_audio_channel_playback_rate(void * arg0, float arg1);
 void flight_stop_audio_channel(void * arg0);
+void flight_resume_audio_device(void * arg0, void * arg1);
+bool flight_suspend_audio_device(void * arg0, void * arg1);
 /* Caller owns the return value; call flight_free_audio_bus_ref when done. */
 void * flight_create_audio_bus(void);
 /* Caller owns the return value; call flight_free_audio_mixer_ref when done. */
@@ -9877,6 +9899,7 @@ bool flight_play_audio_stream(void * arg0, void * arg1, void * arg2, void * arg3
 bool flight_queue_audio_stream_samples(void * arg0, void * arg1, size_t arg2);
 void flight_resume_audio_stream(void * arg0);
 float flight_set_audio_stream_gain(void * arg0, float arg1);
+size_t flight_set_audio_stream_low_water_length(void * arg0, size_t arg1);
 bool flight_set_audio_stream_muted(void * arg0, bool arg1);
 float flight_set_audio_stream_pan(void * arg0, float arg1);
 /* Caller owns the return value; call flight_free_audio_mixer_guard_state_ref when done. */
@@ -9928,6 +9951,7 @@ bool flight_set_audio_channel_state(void * arg0, uint32_t arg1);
 size_t flight_get_audio_stream_channels(void * arg0);
 size_t flight_set_audio_stream_channels(void * arg0, size_t arg1);
 float flight_get_audio_stream_gain(void * arg0);
+size_t flight_get_audio_stream_low_water_length(void * arg0);
 bool flight_get_audio_stream_muted(void * arg0);
 float flight_get_audio_stream_pan(void * arg0);
 float flight_get_audio_stream_sample_rate(void * arg0);
@@ -16085,6 +16109,21 @@ void flight_enable_wgpu_texture_resolver_guards(void * arg0, void * arg1 /* clon
 void * flight_explain_wgpu_texture_resolution__texture(void * arg0, void * arg1);
 /* Caller owns the return value; call flight_free_wgpu_uniform_endianness_explanation when done. */
 void * flight_explain_wgpu_uniform_endianness(void);
+/* Caller owns the return value; call flight_free_wgpu_blend_component_realization when done. */
+void * flight_create_wgpu_blend_component_realization(uint32_t arg0, uint32_t arg1, uint32_t arg2);
+/* Caller owns the return value; call flight_free_wgpu_blend_realization when done. */
+void * flight_create_wgpu_blend_realization(uint32_t arg0, uint32_t arg1, uint32_t arg2, uint32_t arg3, uint32_t arg4, uint32_t arg5);
+/* Caller owns the return value; call flight_free_wgpu_blend_realization_kind_map when done. */
+void * flight_standard_wgpu_blend_realizations(void);
+/* Returns without touching state, with its failure value where it returns one, when state is NULL, another call on any thread holds state, or an open render pass handle borrows state. */
+void flight_register_default_wgpu_blend_modes(void * arg0);
+/* Returns without touching state, with its failure value where it returns one, when state is NULL, another call on any thread holds state, or an open render pass handle borrows state. */
+void flight_register_wgpu_blend_mode(void * arg0, const char * arg1, void * arg2);
+/* Returns without touching state, with its failure value where it returns one, when state is NULL, another call on any thread holds state, or an open render pass handle borrows state. */
+bool flight_is_wgpu_blend_mode_supported(void * arg0, const char * arg1);
+/* Returns without touching state, with its failure value where it returns one, when state is NULL, another call on any thread holds state, or an open render pass handle borrows state. */
+/* Caller owns the return value; call flight_free_string when done. */
+char * flight_explain_wgpu_blend_mode(void * arg0, const char * arg1);
 /* Returns without touching state, with its failure value where it returns one, when state is NULL, another call on any thread holds state, or an open render pass handle borrows state. */
 void flight_register_wgpu_compressed_texture_decoder(void * arg0, void * arg1 /* cloned; caller retains its handle */);
 /* Returns without touching state, with its failure value where it returns one, when state is NULL, another call on any thread holds state, or an open render pass handle borrows state. */
@@ -16397,6 +16436,18 @@ bool flight_has_wgpu_render_state_options_round_pixels(void * arg0);
 bool flight_clear_wgpu_render_state_options_round_pixels(void * arg0);
 bool flight_get_wgpu_render_state_options_round_pixels(void * arg0, bool * arg1);
 bool flight_set_wgpu_render_state_options_round_pixels(void * arg0, bool arg1);
+/* Returns the dst_factor discriminant; 0 for a NULL handle. */
+uint32_t flight_get_wgpu_blend_component_realization_dst_factor(void * arg0);
+/* Stores a valid dst_factor discriminant and returns true; a NULL handle or a value that names no variant returns false and changes nothing. */
+bool flight_set_wgpu_blend_component_realization_dst_factor(void * arg0, uint32_t arg1);
+/* Returns the operation discriminant; 0 for a NULL handle. */
+uint32_t flight_get_wgpu_blend_component_realization_operation(void * arg0);
+/* Stores a valid operation discriminant and returns true; a NULL handle or a value that names no variant returns false and changes nothing. */
+bool flight_set_wgpu_blend_component_realization_operation(void * arg0, uint32_t arg1);
+/* Returns the src_factor discriminant; 0 for a NULL handle. */
+uint32_t flight_get_wgpu_blend_component_realization_src_factor(void * arg0);
+/* Stores a valid src_factor discriminant and returns true; a NULL handle or a value that names no variant returns false and changes nothing. */
+bool flight_set_wgpu_blend_component_realization_src_factor(void * arg0, uint32_t arg1);
 uint32_t flight_get_wgpu_canvas_configuration_height(void * arg0);
 uint32_t flight_set_wgpu_canvas_configuration_height(void * arg0, uint32_t arg1);
 uint32_t flight_get_wgpu_canvas_configuration_width(void * arg0);
@@ -19647,6 +19698,7 @@ void flight_get_screen_current_mode(void * arg0, void * arg1);
 void flight_get_screen_cursor_position(void * arg0, void * arg1);
 void flight_get_screen_cursor_screen(void * arg0, void * arg1, void * arg2);
 void flight_get_screen_detail_permission(void * arg0, void (*arg1)(void *, uint32_t, char *), void * arg2);
+bool flight_get_screen_display_modes(void * arg0, void * arg1, double arg2);
 void flight_get_screen_nearest_point(void * arg0, void * arg1, void * arg2, void * arg3);
 void flight_get_screen_nearest_rect(void * arg0, void * arg1, void * arg2, void * arg3);
 void flight_get_screen_work_area(void * arg0, void * arg1);
@@ -32681,6 +32733,9 @@ void * flight_retain_input_manager_on_pointer_cancel(void * arg0);
 /* Retains the InputManager.on_pointer_down signal with the owner's exact emit and slot cells. NULL owner returns NULL. The returned handle is independent of the owner and must be released with flight_free_input_pointer_data_signal. */
 /* Caller owns the return value; call flight_free_input_pointer_data_signal when done. */
 void * flight_retain_input_manager_on_pointer_down(void * arg0);
+/* Retains the InputManager.on_pointer_leave signal with the owner's exact emit and slot cells. NULL owner returns NULL. The returned handle is independent of the owner and must be released with flight_free_input_pointer_data_signal. */
+/* Caller owns the return value; call flight_free_input_pointer_data_signal when done. */
+void * flight_retain_input_manager_on_pointer_leave(void * arg0);
 /* Retains the InputManager.on_pointer_move signal with the owner's exact emit and slot cells. NULL owner returns NULL. The returned handle is independent of the owner and must be released with flight_free_input_pointer_data_signal. */
 /* Caller owns the return value; call flight_free_input_pointer_data_signal when done. */
 void * flight_retain_input_manager_on_pointer_move(void * arg0);
@@ -32726,6 +32781,9 @@ void * flight_retain_input_signals_on_pointer_cancel(void * arg0);
 /* Retains the InputSignals.on_pointer_down signal with the owner's exact emit and slot cells. NULL owner returns NULL. The returned handle is independent of the owner and must be released with flight_free_input_pointer_data_signal. */
 /* Caller owns the return value; call flight_free_input_pointer_data_signal when done. */
 void * flight_retain_input_signals_on_pointer_down(void * arg0);
+/* Retains the InputSignals.on_pointer_leave signal with the owner's exact emit and slot cells. NULL owner returns NULL. The returned handle is independent of the owner and must be released with flight_free_input_pointer_data_signal. */
+/* Caller owns the return value; call flight_free_input_pointer_data_signal when done. */
+void * flight_retain_input_signals_on_pointer_leave(void * arg0);
 /* Retains the InputSignals.on_pointer_move signal with the owner's exact emit and slot cells. NULL owner returns NULL. The returned handle is independent of the owner and must be released with flight_free_input_pointer_data_signal. */
 /* Caller owns the return value; call flight_free_input_pointer_data_signal when done. */
 void * flight_retain_input_signals_on_pointer_move(void * arg0);
@@ -32873,6 +32931,9 @@ void * flight_retain_log_signals_on_log_error(void * arg0);
 /* Retains the AudioChannel.on_complete signal with the owner's exact emit and slot cells. NULL owner returns NULL. The returned handle is independent of the owner and must be released with flight_free_unit_signal. */
 /* Caller owns the return value; call flight_free_unit_signal when done. */
 void * flight_retain_audio_channel_on_complete(void * arg0);
+/* Retains the AudioStream.on_needs_samples signal with the owner's exact emit and slot cells. NULL owner returns NULL. The returned handle is independent of the owner and must be released with flight_free_unit_signal. */
+/* Caller owns the return value; call flight_free_unit_signal when done. */
+void * flight_retain_audio_stream_on_needs_samples(void * arg0);
 /* Retains the MediaChannelSignals.on_buffering signal with the owner's exact emit and slot cells. NULL owner returns NULL. The returned handle is independent of the owner and must be released with flight_free_unit_signal. */
 /* Caller owns the return value; call flight_free_unit_signal when done. */
 void * flight_retain_media_channel_signals_on_buffering(void * arg0);
@@ -33407,6 +33468,9 @@ void * flight_connect_input_manager_on_pointer_cancel(void * arg0, void (*arg1)(
 /* Connects callback_fn to the InputManager.on_pointer_down signal of a shared InputManager handle, which is read-locked only while the connection is made. NULL owner returns NULL without calling release_fn. Callback, release and teardown follow flight_connect_input_pointer_data_signal; dropping the last InputManager handle drops the signal and releases the context once. */
 /* Caller owns the return value; call flight_free_signal_connection when done. */
 void * flight_connect_input_manager_on_pointer_down(void * arg0, void (*arg1)(void *, void *), void * arg2, void (*arg3)(void *), int32_t arg4, bool arg5, void * arg6);
+/* Connects callback_fn to the InputManager.on_pointer_leave signal of a shared InputManager handle, which is read-locked only while the connection is made. NULL owner returns NULL without calling release_fn. Callback, release and teardown follow flight_connect_input_pointer_data_signal; dropping the last InputManager handle drops the signal and releases the context once. */
+/* Caller owns the return value; call flight_free_signal_connection when done. */
+void * flight_connect_input_manager_on_pointer_leave(void * arg0, void (*arg1)(void *, void *), void * arg2, void (*arg3)(void *), int32_t arg4, bool arg5, void * arg6);
 /* Connects callback_fn to the InputManager.on_pointer_move signal of a shared InputManager handle, which is read-locked only while the connection is made. NULL owner returns NULL without calling release_fn. Callback, release and teardown follow flight_connect_input_pointer_data_signal; dropping the last InputManager handle drops the signal and releases the context once. */
 /* Caller owns the return value; call flight_free_signal_connection when done. */
 void * flight_connect_input_manager_on_pointer_move(void * arg0, void (*arg1)(void *, void *), void * arg2, void (*arg3)(void *), int32_t arg4, bool arg5, void * arg6);
@@ -33452,6 +33516,9 @@ void * flight_get_input_signals_on_pointer_cancel(void * arg0);
 /* Returns a borrowed pointer to the InputSignals.on_pointer_down signal for the flight_connect_*_signal wrappers; it is valid while the owner is alive and the field is not reassigned, and the caller never frees it. NULL owner returns NULL. */
 /* Borrowed return; do not free; valid while the InputSignals owner remains alive and its on_pointer_down field is not reassigned. */
 void * flight_get_input_signals_on_pointer_down(void * arg0);
+/* Returns a borrowed pointer to the InputSignals.on_pointer_leave signal for the flight_connect_*_signal wrappers; it is valid while the owner is alive and the field is not reassigned, and the caller never frees it. NULL owner returns NULL. */
+/* Borrowed return; do not free; valid while the InputSignals owner remains alive and its on_pointer_leave field is not reassigned. */
+void * flight_get_input_signals_on_pointer_leave(void * arg0);
 /* Returns a borrowed pointer to the InputSignals.on_pointer_move signal for the flight_connect_*_signal wrappers; it is valid while the owner is alive and the field is not reassigned, and the caller never frees it. NULL owner returns NULL. */
 /* Borrowed return; do not free; valid while the InputSignals owner remains alive and its on_pointer_move field is not reassigned. */
 void * flight_get_input_signals_on_pointer_move(void * arg0);
@@ -33578,6 +33645,9 @@ void * flight_get_log_signals_on_log_error(void * arg0);
 /* Connects callback_fn to the AudioChannel.on_complete signal of a shared AudioChannel handle, which is read-locked only while the connection is made. NULL owner returns NULL without calling release_fn. Callback, release and teardown follow flight_connect_unit_signal; dropping the last AudioChannel handle drops the signal and releases the context once. */
 /* Caller owns the return value; call flight_free_signal_connection when done. */
 void * flight_connect_audio_channel_on_complete(void * arg0, void (*arg1)(void *), void * arg2, void (*arg3)(void *), int32_t arg4, bool arg5, void * arg6);
+/* Connects callback_fn to the AudioStream.on_needs_samples signal of a shared AudioStream handle, which is read-locked only while the connection is made. NULL owner returns NULL without calling release_fn. Callback, release and teardown follow flight_connect_unit_signal; dropping the last AudioStream handle drops the signal and releases the context once. */
+/* Caller owns the return value; call flight_free_signal_connection when done. */
+void * flight_connect_audio_stream_on_needs_samples(void * arg0, void (*arg1)(void *), void * arg2, void (*arg3)(void *), int32_t arg4, bool arg5, void * arg6);
 /* Connects callback_fn to the MediaChannelSignals.on_buffering signal of a shared MediaChannelSignals handle, which is read-locked only while the connection is made. NULL owner returns NULL without calling release_fn. Callback, release and teardown follow flight_connect_unit_signal; dropping the last MediaChannelSignals handle drops the signal and releases the context once. */
 /* Caller owns the return value; call flight_free_signal_connection when done. */
 void * flight_connect_media_channel_signals_on_buffering(void * arg0, void (*arg1)(void *), void * arg2, void (*arg3)(void *), int32_t arg4, bool arg5, void * arg6);
@@ -35369,12 +35439,9 @@ void * flight_create_input_gamepad_connect_data(void);
 /* Creates a InputKeyRepeatOptions with every field at its default (every optional field absent), the value a TypeScript caller writes as an empty literal; fill it field by field. */
 /* Caller owns the return value; call flight_free_input_key_repeat_options when done. */
 void * flight_create_input_key_repeat_options(void);
-/* Creates a InputPointerData with every field at its default (every optional field absent), the value a TypeScript caller writes as an empty literal; fill it field by field. */
-/* Caller owns the return value; call flight_free_input_pointer_data when done. */
-void * flight_create_input_pointer_data(void);
-/* Creates a InputTextData with every field at its default (every optional field absent), the value a TypeScript caller writes as an empty literal; fill it field by field. */
-/* Caller owns the return value; call flight_free_input_text_data when done. */
-void * flight_create_input_text_data(void);
+/* Creates a InputTextCandidateRectangle with every field at its default (every optional field absent), the value a TypeScript caller writes as an empty literal; fill it field by field. */
+/* Caller owns the return value; call flight_free_input_text_candidate_rectangle when done. */
+void * flight_create_input_text_candidate_rectangle(void);
 /* Creates a InvertAdjustmentOptions with every field at its default (every optional field absent), the value a TypeScript caller writes as an empty literal; fill it field by field. */
 /* Caller owns the return value; call flight_free_invert_adjustment_options when done. */
 void * flight_create_invert_adjustment_options(void);
@@ -38696,10 +38763,9 @@ void flight_free_input_gamepad_button_data(void * arg0);
 void flight_free_input_gamepad_connect_data(void * arg0);
 void flight_free_input_key_repeat_options(void * arg0);
 void flight_free_input_keyboard_data(void * arg0);
-void flight_free_input_pointer_data(void * arg0);
 void flight_free_input_pointer_lock_exit_outcome(void * arg0);
 void flight_free_input_pointer_lock_request_outcome(void * arg0);
-void flight_free_input_text_data(void * arg0);
+void flight_free_input_text_candidate_rectangle(void * arg0);
 void flight_free_interaction_dispatch_layer_options(void * arg0);
 void flight_free_interaction_hit_eligibility(void * arg0);
 void flight_free_interaction_manager_options(void * arg0);
@@ -38712,6 +38778,7 @@ void flight_free_item_style(void * arg0);
 void flight_free_json_record(void * arg0);
 void flight_free_tilemap_format_entry_kind_map(FlightTilemapRegistry * arg0);
 void flight_free_tileset_format_entry_kind_map(FlightTilesetRegistry * arg0);
+void flight_free_wgpu_blend_realization_kind_map(void * arg0);
 void flight_free_lambert_material(void * arg0);
 void flight_free_lasso_selection(void * arg0);
 void flight_free_layout_node(void * arg0);
@@ -39654,6 +39721,8 @@ void flight_free_video_resource_url(void * arg0);
 void flight_free_viewport(void * arg0);
 void flight_free_voxel_grid(void * arg0);
 void flight_free_web_gl_context_attributes(void * arg0);
+void flight_free_wgpu_blend_component_realization(void * arg0);
+void flight_free_wgpu_blend_realization(void * arg0);
 void flight_free_wgpu_color_lut_texture_cache(void * arg0);
 void flight_free_wgpu_compressed_texture_support(void * arg0);
 void flight_free_wgpu_custom_material_shader_source(void * arg0);

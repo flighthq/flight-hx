@@ -135,6 +135,8 @@ extern class App {
 	public static function attachWindowOrientation(hostScreenChange:flight._cpp.HostScreenChangeCapability, win:cpp.Star<cpp.Void>):Void;
 	@:native("flight_attach_window_resize")
 	public static function attachWindowResize(hostWindowGeometry:flight._cpp.HostWindowGeometryCapability, win:cpp.Star<cpp.Void>, target:cpp.Star<cpp.Void>):Void;
+	@:native("flight_attach_window_state")
+	public static function attachWindowState(hostWindowState:flight._cpp.HostWindowStateCapability, win:cpp.Star<cpp.Void>):Void;
 	@:native("flight_attach_window_visibility")
 	public static function attachWindowVisibility(hostWindowVisibility:flight._cpp.HostWindowVisibilityCapability, win:cpp.Star<cpp.Void>):Void;
 	@:native("flight_center_window")
@@ -157,6 +159,8 @@ extern class App {
 	public static function detachWindowOrientation(win:cpp.Star<cpp.Void>):Void;
 	@:native("flight_detach_window_resize")
 	public static function detachWindowResize(win:cpp.Star<cpp.Void>):Void;
+	@:native("flight_detach_window_state")
+	public static function detachWindowState(win:cpp.Star<cpp.Void>):Void;
 	@:native("flight_detach_window_visibility")
 	public static function detachWindowVisibility(win:cpp.Star<cpp.Void>):Void;
 	@:native("flight_dispose_app_window")
@@ -187,12 +191,16 @@ extern class App {
 	public static function setWindowAlwaysOnTop(hostWindowZOrder:flight._cpp.HostWindowZOrderCapability, win:cpp.Star<cpp.Void>, alwaysOnTop:Bool):Void;
 	@:native("flight_set_window_content_protection")
 	public static function setWindowContentProtection(hostWindowContentProtection:flight._cpp.HostWindowContentProtectionCapability, win:cpp.Star<cpp.Void>, enabled:Bool):Void;
+	@:native("flight_set_window_exclusive_fullscreen")
+	public static function setWindowExclusiveFullscreen(hostWindowFullscreen:flight._cpp.HostWindowFullscreenCapability, win:cpp.Star<cpp.Void>, screenId:Float, mode:flight._cpp.ScreenMode):Bool;
 	@:native("flight_set_window_fullscreen")
 	public static function setWindowFullscreen(hostWindowFullscreen:flight._cpp.HostWindowFullscreenCapability, win:cpp.Star<cpp.Void>, fullscreen:Bool):Void;
 	@:native("flight_set_window_has_shadow")
 	public static function setWindowHasShadow(hostWindowShadow:flight._cpp.HostWindowShadowCapability, win:cpp.Star<cpp.Void>, hasShadow:Bool):Void;
 	@:native("flight_set_window_icon")
 	public static function setWindowIcon(hostWindowAppearance:flight._cpp.HostWindowAppearanceCapability, win:cpp.Star<cpp.Void>, icon:cpp.ConstCharStar):Void;
+	@:native("flight_set_window_icon_pixels")
+	public static function setWindowIconPixels(hostWindowAppearance:flight._cpp.HostWindowAppearanceCapability, win:cpp.Star<cpp.Void>, width:Int, height:Int, pixels:cpp.Star<cpp.Void>, pixelsLen:Int):Bool;
 	@:native("flight_set_window_maximum_size")
 	public static function setWindowMaximumSize(hostWindowSizeConstraints:flight._cpp.HostWindowSizeConstraintsCapability, win:cpp.Star<cpp.Void>, width:Single, height:Single):Void;
 	@:native("flight_set_window_menu_bar_visible")

@@ -441,6 +441,7 @@ flight.TauriTrayModule
 flight.TauriUnlisten
 flight.TauriWindow
 flight.TauriWindowModule
+flight.TextFontMetricsFunction
 flight.TextSegmentGranularity
 flight.TextureAtlasRotation
 flight.TextureCommon

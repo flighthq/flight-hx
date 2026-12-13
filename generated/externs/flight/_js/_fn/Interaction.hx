@@ -52,6 +52,8 @@ extern class Interaction {
 	public static function dispatchInteractionPointerCancel(manager:Dynamic, x:Float, y:Float, options:Null<flight._js.InteractionPointerOptions>):Void;
 	@:native("dispatchInteractionPointerDown")
 	public static function dispatchInteractionPointerDown(manager:Dynamic, x:Float, y:Float, button:Int, options:Null<flight._js.InteractionPointerOptions>):Void;
+	@:native("dispatchInteractionPointerLeave")
+	public static function dispatchInteractionPointerLeave(manager:Dynamic, options:Null<flight._js.InteractionPointerOptions>):Void;
 	@:native("dispatchInteractionPointerMove")
 	public static function dispatchInteractionPointerMove(manager:Dynamic, x:Float, y:Float, button:Int, options:Null<flight._js.InteractionPointerOptions>):Void;
 	@:native("dispatchInteractionPointerUp")

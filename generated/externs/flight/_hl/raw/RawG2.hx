@@ -2,6 +2,22 @@ package flight._hl.raw;
 
 // Raw externs generated from the native surface for C functions no typed extern binds.
 extern class RawG2 {
+	@:hlNative("flight", "flight_get_physics3_dcontact_point_y")
+	public static function getPhysics3DcontactPointY(arg0:hl.Bytes):Float;
+	@:hlNative("flight", "flight_get_physics3_dcontact_point_z")
+	public static function getPhysics3DcontactPointZ(arg0:hl.Bytes):Float;
+	@:hlNative("flight", "flight_get_physics3_ddebug_geometry_line_count")
+	public static function getPhysics3DdebugGeometryLineCount(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_physics3_ddebug_geometry_lines_at")
+	public static function getPhysics3DdebugGeometryLinesAt(arg0:hl.Bytes, arg1:Int):hl.Bytes;
+	@:hlNative("flight", "flight_get_physics3_ddebug_geometry_lines_at_mut")
+	public static function getPhysics3DdebugGeometryLinesAtMut(arg0:hl.Bytes, arg1:Int):hl.Bytes;
+	@:hlNative("flight", "flight_get_physics3_ddebug_geometry_lines_len")
+	public static function getPhysics3DdebugGeometryLinesLen(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_physics3_ddebug_geometry_options_center_of_mass_radius")
+	public static function getPhysics3DdebugGeometryOptionsCenterOfMassRadius(arg0:hl.Bytes):Float;
+	@:hlNative("flight", "flight_get_physics3_ddebug_geometry_options_contact_normal_length")
+	public static function getPhysics3DdebugGeometryOptionsContactNormalLength(arg0:hl.Bytes):Float;
 	@:hlNative("flight", "flight_get_physics3_ddebug_geometry_options_draw_centers_of_mass")
 	public static function getPhysics3DdebugGeometryOptionsDrawCentersOfMass(arg0:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_get_physics3_ddebug_geometry_options_draw_colliders")
@@ -2986,20 +3002,4 @@ extern class RawG2 {
 	public static function getTextLayoutParamsFormatRangesAt(arg0:hl.Bytes, arg1:Int):hl.Bytes;
 	@:hlNative("flight", "flight_get_text_layout_params_format_ranges_at_mut")
 	public static function getTextLayoutParamsFormatRangesAtMut(arg0:hl.Bytes, arg1:Int):hl.Bytes;
-	@:hlNative("flight", "flight_get_text_layout_params_format_ranges_len")
-	public static function getTextLayoutParamsFormatRangesLen(arg0:hl.Bytes):Int;
-	@:hlNative("flight", "flight_get_text_layout_params_height")
-	public static function getTextLayoutParamsHeight(arg0:hl.Bytes):Single;
-	@:hlNative("flight", "flight_get_text_layout_params_measure")
-	public static function getTextLayoutParamsMeasure(arg0:hl.Bytes):hl.Bytes;
-	@:hlNative("flight", "flight_get_text_layout_params_width")
-	public static function getTextLayoutParamsWidth(arg0:hl.Bytes):Single;
-	@:hlNative("flight", "flight_get_text_layout_result_line_ascents")
-	public static function getTextLayoutResultLineAscents(arg0:hl.Bytes, arg1:hl.Bytes, arg2:Int, arg3:hl.Bytes):Bool;
-	@:hlNative("flight", "flight_get_text_layout_result_line_descents")
-	public static function getTextLayoutResultLineDescents(arg0:hl.Bytes, arg1:hl.Bytes, arg2:Int, arg3:hl.Bytes):Bool;
-	@:hlNative("flight", "flight_get_text_layout_result_line_heights")
-	public static function getTextLayoutResultLineHeights(arg0:hl.Bytes, arg1:hl.Bytes, arg2:Int, arg3:hl.Bytes):Bool;
-	@:hlNative("flight", "flight_get_text_layout_result_line_leadings")
-	public static function getTextLayoutResultLineLeadings(arg0:hl.Bytes, arg1:hl.Bytes, arg2:Int, arg3:hl.Bytes):Bool;
 }

@@ -2,6 +2,8 @@ package flight._hl.raw;
 
 // Raw externs generated from the native surface for C functions no typed extern binds.
 extern class RawC1 {
+	@:hlNative("flight", "flight_create_scene3d_document_load_progress_signal")
+	public static function createScene3dDocumentLoadProgressSignal():hl.Bytes;
 	@:hlNative("flight", "flight_create_scene_3d_forward_light_selection")
 	public static function createScene3dForwardLightSelection():hl.Bytes;
 	@:hlNative("flight", "flight_create_scene_3d_forward_light_selection_explanation")
@@ -812,6 +814,10 @@ extern class RawC1 {
 	public static function createWebGlContextAttributes():hl.Bytes;
 	@:hlNative("flight", "flight_create_wgpu_acquisition")
 	public static function createWgpuAcquisition(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes, arg3:hl.Bytes, arg4:hl.Bytes):Void;
+	@:hlNative("flight", "flight_create_wgpu_blend_component_realization")
+	public static function createWgpuBlendComponentRealization(arg0:Int, arg1:Int, arg2:Int):hl.Bytes;
+	@:hlNative("flight", "flight_create_wgpu_blend_realization")
+	public static function createWgpuBlendRealization(arg0:Int, arg1:Int, arg2:Int, arg3:Int, arg4:Int, arg5:Int):hl.Bytes;
 	@:hlNative("flight", "flight_create_wgpu_color_lut_texture_cache")
 	public static function createWgpuColorLutTextureCache():hl.Bytes;
 	@:hlNative("flight", "flight_create_wgpu_compressed_texture_support")

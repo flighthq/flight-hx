@@ -11,6 +11,8 @@ typedef TextBoundsSpec = flight.esm.types.textlayout.Types.TextBoundsSpec;
 
 typedef TextDirection = flight.esm.types.textshaper.Types.TextDirection;
 
+typedef TextFontMetricsFunction = flight.esm.types.textshaper.Types.TextFontMetricsFunction;
+
 typedef TextFormat = flight.esm.types.textformat.Types.TextFormat;
 
 typedef TextFormatAlign = flight.esm.types.textformat.Types.TextFormatAlign;

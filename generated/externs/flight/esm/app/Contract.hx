@@ -23,6 +23,7 @@ extern class Contract {
   public static function attachWindowMove(hostWindowGeometry:Dynamic, win:flight.esm.types.app.Types.AppWindow):Void;
   public static function attachWindowOrientation(hostScreenChange:flight.esm.types.screen.Types.HostScreenChangeCapability, win:flight.esm.types.app.Types.AppWindow):Void;
   public static function attachWindowResize(hostWindowGeometry:Dynamic, win:flight.esm.types.app.Types.AppWindow, target:flight.esm.types.app.Types.WindowResizeTargetHandle):Void;
+  public static function attachWindowState(hostWindowState:Dynamic, win:flight.esm.types.app.Types.AppWindow):Void;
   public static function attachWindowVisibility(hostWindowVisibility:Dynamic, win:flight.esm.types.app.Types.AppWindow):Void;
   public static function bounceAppDock(hostAppDock:flight.esm.types.app.Types.HostAppDockCapability):Float;
   public static function cancelAppAttention(hostAppDock:flight.esm.types.app.Types.HostAppDockCapability, id:Float):Void;
@@ -45,6 +46,7 @@ extern class Contract {
   public static function detachWindowMove(win:flight.esm.types.app.Types.AppWindow):Void;
   public static function detachWindowOrientation(win:flight.esm.types.app.Types.AppWindow):Void;
   public static function detachWindowResize(win:flight.esm.types.app.Types.AppWindow):Void;
+  public static function detachWindowState(win:flight.esm.types.app.Types.AppWindow):Void;
   public static function detachWindowVisibility(win:flight.esm.types.app.Types.AppWindow):Void;
   public static function disposeAppEvents(app:flight.esm.types.app.Types.AppEvents):Void;
   public static function disposeAppLoop(app:flight.esm.types.app.Types.AppLoop):Void;
@@ -105,9 +107,11 @@ extern class Contract {
   public static function setAppUserModelId(hostAppUserModelId:flight.esm.types.app.Types.HostAppUserModelIdCapability, id:String):Void;
   public static function setWindowAlwaysOnTop(hostWindowZOrder:flight.esm.types.app.Types.HostWindowZOrderCapability, win:flight.esm.types.app.Types.AppWindow, alwaysOnTop:Bool):Void;
   public static function setWindowContentProtection(hostWindowContentProtection:flight.esm.types.app.Types.HostWindowContentProtectionCapability, win:flight.esm.types.app.Types.AppWindow, enabled:Bool):Void;
+  public static function setWindowExclusiveFullscreen(hostWindowFullscreen:flight.esm.types.app.Types.HostWindowFullscreenCapability, win:flight.esm.types.app.Types.AppWindow, screenId:Float, mode:flight.esm.types.screen.Types.ScreenMode):Bool;
   public static function setWindowFullscreen(hostWindowFullscreen:flight.esm.types.app.Types.HostWindowFullscreenCapability, win:flight.esm.types.app.Types.AppWindow, fullscreen:Bool):Void;
   public static function setWindowHasShadow(hostWindowShadow:flight.esm.types.app.Types.HostWindowShadowCapability, win:flight.esm.types.app.Types.AppWindow, hasShadow:Bool):Void;
   public static function setWindowIcon(hostWindowAppearance:Dynamic, win:flight.esm.types.app.Types.AppWindow, icon:String):Void;
+  public static function setWindowIconPixels(hostWindowAppearance:flight.esm.types.app.Types.HostWindowAppearanceCapability, win:flight.esm.types.app.Types.AppWindow, width:Float, height:Float, pixels:js.lib.Uint8Array):Bool;
   public static function setWindowMaximumSize(hostWindowSizeConstraints:flight.esm.types.app.Types.HostWindowSizeConstraintsCapability, win:flight.esm.types.app.Types.AppWindow, width:Float, height:Float):Void;
   public static function setWindowMenuBarVisible(hostWindowShell:Dynamic, win:flight.esm.types.app.Types.AppWindow, visible:Bool):Void;
   public static function setWindowMinimumSize(hostWindowSizeConstraints:flight.esm.types.app.Types.HostWindowSizeConstraintsCapability, win:flight.esm.types.app.Types.AppWindow, width:Float, height:Float):Void;

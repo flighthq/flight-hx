@@ -9,6 +9,10 @@ private extern class AudioStream_Ffi {
 	static function get_gain(ptr:hl.Bytes):Single;
 	@:hlNative("flight", "flight_set_audio_stream_gain")
 	static function set_gain(ptr:hl.Bytes, value:Single):Single;
+	@:hlNative("flight", "flight_get_audio_stream_low_water_length")
+	static function get_lowWaterLength(ptr:hl.Bytes):Int;
+	@:hlNative("flight", "flight_set_audio_stream_low_water_length")
+	static function set_lowWaterLength(ptr:hl.Bytes, value:Int):Int;
 	@:hlNative("flight", "flight_get_audio_stream_muted")
 	static function get_muted(ptr:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_set_audio_stream_muted")
@@ -51,6 +55,11 @@ abstract AudioStream(hl.Bytes) {
 	inline function get_gain():Single return AudioStream_Ffi.get_gain(this);
 
 	inline function set_gain(value:Single):Single { AudioStream_Ffi.set_gain(this, value); return value; }
+	public var lowWaterLength(get, set):Int;
+
+	inline function get_lowWaterLength():Int return AudioStream_Ffi.get_lowWaterLength(this);
+
+	inline function set_lowWaterLength(value:Int):Int { AudioStream_Ffi.set_lowWaterLength(this, value); return value; }
 	public var muted(get, set):Bool;
 
 	inline function get_muted():Bool return AudioStream_Ffi.get_muted(this);

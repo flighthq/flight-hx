@@ -11,6 +11,7 @@ typedef InputIngressSink = {
 	var keyUp:(arg0:flight._js.InputKeyboardData) -> Void;
 	var pointerCancel:(arg0:flight._js.InputPointerData) -> Void;
 	var pointerDown:(arg0:flight._js.InputPointerData) -> Void;
+	var pointerLeave:(arg0:flight._js.InputPointerData) -> Void;
 	var pointerMove:(arg0:flight._js.InputPointerData) -> Void;
 	var pointerMoveRelative:(arg0:flight._js.InputPointerData) -> Void;
 	var pointerUp:(arg0:flight._js.InputPointerData) -> Void;

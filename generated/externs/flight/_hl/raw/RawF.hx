@@ -880,8 +880,6 @@ extern class RawF {
 	public static function freeInputKeyRepeatOptions(arg0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_free_input_keyboard_data_signal")
 	public static function freeInputKeyboardDataSignal(arg0:hl.Bytes):Void;
-	@:hlNative("flight", "flight_free_input_pointer_data")
-	public static function freeInputPointerData(arg0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_free_input_pointer_data_signal")
 	public static function freeInputPointerDataSignal(arg0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_free_input_pointer_lock_exit_outcome")
@@ -890,8 +888,8 @@ extern class RawF {
 	public static function freeInputPointerLockRequestOutcome(arg0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_free_input_signals")
 	public static function freeInputSignals(arg0:hl.Bytes):Void;
-	@:hlNative("flight", "flight_free_input_text_data")
-	public static function freeInputTextData(arg0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_free_input_text_candidate_rectangle")
+	public static function freeInputTextCandidateRectangle(arg0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_free_input_text_data_signal")
 	public static function freeInputTextDataSignal(arg0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_free_instanced_mesh_instance_removed_signal")
@@ -2256,6 +2254,12 @@ extern class RawF {
 	public static function freeVoxelGrid(arg0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_free_web_gl_context_attributes")
 	public static function freeWebGlContextAttributes(arg0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_free_wgpu_blend_component_realization")
+	public static function freeWgpuBlendComponentRealization(arg0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_free_wgpu_blend_realization")
+	public static function freeWgpuBlendRealization(arg0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_free_wgpu_blend_realization_kind_map")
+	public static function freeWgpuBlendRealizationKindMap(arg0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_free_wgpu_color_lut_texture_cache")
 	public static function freeWgpuColorLutTextureCache(arg0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_free_wgpu_compressed_texture_support")

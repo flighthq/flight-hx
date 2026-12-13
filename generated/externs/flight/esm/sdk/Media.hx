@@ -47,6 +47,7 @@ extern class Media {
   public static function queueAudioStreamSamples(stream:flight.esm.types.media.Types.AudioStream, samples:Dynamic):Bool;
   public static function resumeAllAudioMixerChannels(mixer:flight.esm.types.media.Types.AudioMixer):Void;
   public static function resumeAudioChannel(channel:flight.esm.types.media.Types.AudioChannel):Void;
+  public static function resumeAudioDevice(hostAudioDevice:flight.esm.types.media_contract.Types.HostAudioDeviceCapability, device:flight.esm.types.host_contract.Types.AudioDeviceHandle):Void;
   public static function resumeAudioStream(stream:flight.esm.types.media.Types.AudioStream):Void;
   public static function resumeVideoChannel(hostVideo:flight.esm.types.video.Types.HostVideoCapability, channel:flight.esm.types.video.Types.VideoChannel):Void;
   public static function routeAudioChannelToMixerBus(hostAudioMixer:flight.esm.types.media_contract.Types.HostAudioMixerCapability, mixer:flight.esm.types.media.Types.AudioMixer, channel:flight.esm.types.media.Types.AudioChannel, bus:flight.esm.types.media.Types.AudioBus):Void;
@@ -63,6 +64,7 @@ extern class Media {
   public static function setAudioMixerMasterGain(hostAudioMixer:flight.esm.types.media_contract.Types.HostAudioMixerCapability, mixer:flight.esm.types.media.Types.AudioMixer, value:Float):Float;
   public static function setAudioMixerMasterMuted(hostAudioMixer:flight.esm.types.media_contract.Types.HostAudioMixerCapability, mixer:flight.esm.types.media.Types.AudioMixer, muted:Bool):Bool;
   public static function setAudioStreamGain(stream:flight.esm.types.media.Types.AudioStream, value:Float):Float;
+  public static function setAudioStreamLowWaterLength(stream:flight.esm.types.media.Types.AudioStream, value:Float):Float;
   public static function setAudioStreamMuted(stream:flight.esm.types.media.Types.AudioStream, value:Bool):Bool;
   public static function setAudioStreamPan(stream:flight.esm.types.media.Types.AudioStream, value:Float):Float;
   public static function setVideoChannelCurrentTime(hostVideo:flight.esm.types.video.Types.HostVideoCapability, channel:flight.esm.types.video.Types.VideoChannel, value:Float):Float;
@@ -72,6 +74,7 @@ extern class Media {
   public static function stopAllAudioMixerChannels(mixer:flight.esm.types.media.Types.AudioMixer):Void;
   public static function stopAudioChannel(channel:flight.esm.types.media.Types.AudioChannel):Void;
   public static function stopVideoChannel(hostVideo:flight.esm.types.video.Types.HostVideoCapability, channel:flight.esm.types.video.Types.VideoChannel):Void;
+  public static function suspendAudioDevice(hostAudioDevice:flight.esm.types.media_contract.Types.HostAudioDeviceCapability, device:flight.esm.types.host_contract.Types.AudioDeviceHandle):Bool;
   public static function unrouteAudioChannelFromMixerBus(hostAudioMixer:flight.esm.types.media_contract.Types.HostAudioMixerCapability, mixer:flight.esm.types.media.Types.AudioMixer, channel:flight.esm.types.media.Types.AudioChannel):Void;
   public static function unrouteAudioStreamFromMixerBus(hostAudioMixer:flight.esm.types.media_contract.Types.HostAudioMixerCapability, mixer:flight.esm.types.media.Types.AudioMixer, stream:flight.esm.types.media.Types.AudioStream):Void;
 }

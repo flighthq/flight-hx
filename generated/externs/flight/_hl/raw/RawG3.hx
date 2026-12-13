@@ -2,6 +2,22 @@ package flight._hl.raw;
 
 // Raw externs generated from the native surface for C functions no typed extern binds.
 extern class RawG3 {
+	@:hlNative("flight", "flight_get_text_layout_params_format_ranges_len")
+	public static function getTextLayoutParamsFormatRangesLen(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_text_layout_params_height")
+	public static function getTextLayoutParamsHeight(arg0:hl.Bytes):Single;
+	@:hlNative("flight", "flight_get_text_layout_params_measure")
+	public static function getTextLayoutParamsMeasure(arg0:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_get_text_layout_params_width")
+	public static function getTextLayoutParamsWidth(arg0:hl.Bytes):Single;
+	@:hlNative("flight", "flight_get_text_layout_result_line_ascents")
+	public static function getTextLayoutResultLineAscents(arg0:hl.Bytes, arg1:hl.Bytes, arg2:Int, arg3:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_get_text_layout_result_line_descents")
+	public static function getTextLayoutResultLineDescents(arg0:hl.Bytes, arg1:hl.Bytes, arg2:Int, arg3:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_get_text_layout_result_line_heights")
+	public static function getTextLayoutResultLineHeights(arg0:hl.Bytes, arg1:hl.Bytes, arg2:Int, arg3:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_get_text_layout_result_line_leadings")
+	public static function getTextLayoutResultLineLeadings(arg0:hl.Bytes, arg1:hl.Bytes, arg2:Int, arg3:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_get_text_layout_result_line_widths")
 	public static function getTextLayoutResultLineWidths(arg0:hl.Bytes, arg1:hl.Bytes, arg2:Int, arg3:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_get_text_line_metrics_ascent")

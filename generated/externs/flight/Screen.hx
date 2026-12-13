@@ -297,6 +297,21 @@ extern inline function getScreenCursorScreen(out:ScreenInfo, scratch:ScreenQuery
 }
 #end
 #if (js && flight_esm)
+extern inline function getScreenDisplayModes(out:Dynamic, hostScreenDisplayMode:HostScreenDisplayModeCapability, screenId:Float):Bool {
+	return flight._js._fn.Screen.getScreenDisplayModes(out, hostScreenDisplayMode, screenId);
+}
+#else
+extern inline function getScreenDisplayModes(out:Dynamic, hostScreenDisplayMode:HostScreenDisplayModeCapability, screenId:Float):Bool {
+#if hl
+	return flight._hl._fn.Screen.getScreenDisplayModes(out, hostScreenDisplayMode, screenId);
+#elseif cpp
+	return flight._cpp._fn.Screen.getScreenDisplayModes(out, hostScreenDisplayMode, screenId);
+#else
+	#error "flight.Screen: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
 extern inline function getScreenNearestPoint(out:ScreenInfo, scratch:ScreenQueryScratch, hostScreenQuery:HostScreenQueryCapability, point:Vector2):Void {
 	flight._js._fn.Screen.getScreenNearestPoint(out, scratch, hostScreenQuery, point);
 }

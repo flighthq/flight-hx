@@ -51,6 +51,7 @@ extern class Contract {
   public static function ensureGlShapeMeshProgram(state:flight.esm.types.render_gl.Types.GlRenderState):flight.esm.types.render_gl.Types.GlShapeMeshBinding;
   public static function explainGlCustomShaderBatch(state:flight.esm.types.render_gl.Types.GlRenderState, material:flight.esm.types.materials_contract.Types.CustomShaderMaterial, attributes:Dynamic, elementCount:Float):flight.esm.types.scene2d_gl.Types.GlCustomShaderBatchExplanation;
   public static function explainGlScene2DCoverage(out:Array<flight.esm.types.render_contract.Types.SceneCoverageEntry>, state:flight.esm.types.render_gl.Types.GlRenderState, usage:flight.esm.types.scene2d_contract.Types.Scene2DKindUsage, catalog:flight.esm.types.render_contract.Types.SceneCoverageCatalog):Void;
+  public static function explainGlVectorClip(state:flight.esm.types.render_gl.Types.GlRenderState):Null<String>;
   public static function flushGlQuadBatchWriter(state:flight.esm.types.render_gl.Types.GlRenderState):Void;
   public static function getGlRenderCacheTarget(ownerState:flight.esm.types.render_gl.Types.GlRenderState, cache:flight.esm.types.render_contract.Types.RenderCache):Null<flight.esm.types.render_gl.Types.GlTextureRenderTarget>;
   public static function getGlRenderProxy2DColorMatrix(renderProxy:flight.esm.types.render_contract.Types.RenderProxy2D):Null<js.lib.Float32Array>;

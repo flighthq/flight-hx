@@ -15,6 +15,7 @@ extern class Scene2DGl {
   public static function enableGlTextInput():Void;
   public static function explainGlCustomShaderBatch(state:flight.esm.types.render_gl.Types.GlRenderState, material:flight.esm.types.materials_contract.Types.CustomShaderMaterial, attributes:Dynamic, elementCount:Float):flight.esm.types.scene2d_gl.Types.GlCustomShaderBatchExplanation;
   public static function explainGlScene2DCoverage(out:Array<flight.esm.types.render_contract.Types.SceneCoverageEntry>, state:flight.esm.types.render_gl.Types.GlRenderState, usage:flight.esm.types.scene2d_contract.Types.Scene2DKindUsage, catalog:flight.esm.types.render_contract.Types.SceneCoverageCatalog):Void;
+  public static function explainGlVectorClip(state:flight.esm.types.render_gl.Types.GlRenderState):Null<String>;
   public static function getGlShapeRasterizer(state:flight.esm.types.render_gl.Types.GlRenderState):Null<flight.esm.types.render_contract.Types.ShapeRasterizer>;
   public static final glBitmapTextRenderer:flight.esm.types.render.Types.SpriteRenderer;
   public static final glCustomShaderQuadBatchRenderer:flight.esm.types.render.Types.SpriteRenderer;

@@ -16,4 +16,5 @@ abstract AudioDeviceOperation(Int) from Int to Int {
 	public static inline var SetSourcePlaybackRate:AudioDeviceOperation = 12;
 	public static inline var StartSource:AudioDeviceOperation = 13;
 	public static inline var StopSource:AudioDeviceOperation = 14;
+	public static inline var SuspendDevice:AudioDeviceOperation = 15;
 }

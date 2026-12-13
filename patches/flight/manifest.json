@@ -1,8 +1,6 @@
 {
-  "sourceCommit": "063a6e0675006e839c3ddf8bc9e1c89f53f2085d",
+  "sourceCommit": "27d25647e94eeb696bbd14bf6965cd081b20d097",
   "patches": [
-    "patches/flight/0022-preserve-path-release.patch",
-    "patches/flight/0030-use-hashlink-narrow-reference-signatures.patch",
-    "patches/flight/0031-lock-upstream-haxe-generation.patch"
+    "patches/flight/0022-preserve-path-release.patch"
   ]
 }

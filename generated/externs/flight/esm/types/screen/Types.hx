@@ -1,11 +1,13 @@
 package flight.esm.types.screen;
 
 #if (js && flight_esm)
-typedef HostScreenCapabilities = { ?change:Null<flight.esm.types.screen.Types.HostScreenChangeCapability>, ?details:Null<flight.esm.types.screen.Types.HostScreenDetailsCapability>, ?permissionChange:Null<flight.esm.types.screen.Types.HostScreenPermissionChangeCapability>, ?query:Null<flight.esm.types.screen.Types.HostScreenQueryCapability> };
+typedef HostScreenCapabilities = { ?change:Null<flight.esm.types.screen.Types.HostScreenChangeCapability>, ?details:Null<flight.esm.types.screen.Types.HostScreenDetailsCapability>, ?displayMode:Null<flight.esm.types.screen.Types.HostScreenDisplayModeCapability>, ?permissionChange:Null<flight.esm.types.screen.Types.HostScreenPermissionChangeCapability>, ?query:Null<flight.esm.types.screen.Types.HostScreenQueryCapability> };
 
 typedef HostScreenChangeCapability = { subscribe:((listener:Dynamic) -> Dynamic) };
 
 typedef HostScreenDetailsCapability = { queryPermission:(() -> js.lib.Promise<flight.esm.types.screen.Types.ScreenPermissionState>), request:(() -> js.lib.Promise<Bool>) };
+
+typedef HostScreenDisplayModeCapability = { getDisplayModes:((screenId:Float, out:Array<flight.esm.types.screen.Types.ScreenMode>) -> Void) };
 
 typedef HostScreenPermissionChangeCapability = { subscribe:((listener:Dynamic) -> Dynamic) };
 

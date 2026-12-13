@@ -27,6 +27,8 @@ typedef HostInputPointerLockCapability = flight.esm.types.input.Types.HostInputP
 
 typedef HostInputTargetCapability = flight.esm.types.input.Types.HostInputTargetCapability;
 
+typedef HostInputTextInputCapability = flight.esm.types.input.Types.HostInputTextInputCapability;
+
 typedef InputDisposer = flight.esm.types.input.Types.InputDisposer;
 
 typedef InputGamepadAxisData = flight.esm.types.input.Types.InputGamepadAxisData;
@@ -70,6 +72,8 @@ typedef InputSignalsRaw = flight.esm.types.input.Types.InputSignalsRaw;
 typedef InputStateRaw = flight.esm.types.input.Types.InputStateRaw;
 
 typedef InputTargetHandleRaw = flight.esm.types.input.Types.InputTargetHandleRaw;
+
+typedef InputTextCandidateRectangle = flight.esm.types.input.Types.InputTextCandidateRectangle;
 
 typedef InputTextData = flight.esm.types.input.Types.InputTextData;
 

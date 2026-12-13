@@ -860,6 +860,8 @@ extern class RawG1 {
 	public static function getInputPointerDataDeltaX(arg0:hl.Bytes):Float;
 	@:hlNative("flight", "flight_get_input_pointer_data_delta_y")
 	public static function getInputPointerDataDeltaY(arg0:hl.Bytes):Float;
+	@:hlNative("flight", "flight_get_input_pointer_data_device_id")
+	public static function getInputPointerDataDeviceId(arg0:hl.Bytes):Int;
 	@:hlNative("flight", "flight_get_input_pointer_data_height")
 	public static function getInputPointerDataHeight(arg0:hl.Bytes):Float;
 	@:hlNative("flight", "flight_get_input_pointer_data_is_primary")
@@ -906,6 +908,8 @@ extern class RawG1 {
 	public static function getInputSignalsOnPointerCancel(arg0:hl.Bytes):hl.Bytes;
 	@:hlNative("flight", "flight_get_input_signals_on_pointer_down")
 	public static function getInputSignalsOnPointerDown(arg0:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_get_input_signals_on_pointer_leave")
+	public static function getInputSignalsOnPointerLeave(arg0:hl.Bytes):hl.Bytes;
 	@:hlNative("flight", "flight_get_input_signals_on_pointer_move")
 	public static function getInputSignalsOnPointerMove(arg0:hl.Bytes):hl.Bytes;
 	@:hlNative("flight", "flight_get_input_signals_on_pointer_move_relative")
@@ -918,8 +922,20 @@ extern class RawG1 {
 	public static function getInputSignalsOnTextInput(arg0:hl.Bytes):hl.Bytes;
 	@:hlNative("flight", "flight_get_input_signals_on_wheel")
 	public static function getInputSignalsOnWheel(arg0:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_get_input_text_candidate_rectangle_height")
+	public static function getInputTextCandidateRectangleHeight(arg0:hl.Bytes):Single;
+	@:hlNative("flight", "flight_get_input_text_candidate_rectangle_width")
+	public static function getInputTextCandidateRectangleWidth(arg0:hl.Bytes):Single;
+	@:hlNative("flight", "flight_get_input_text_candidate_rectangle_x")
+	public static function getInputTextCandidateRectangleX(arg0:hl.Bytes):Single;
+	@:hlNative("flight", "flight_get_input_text_candidate_rectangle_y")
+	public static function getInputTextCandidateRectangleY(arg0:hl.Bytes):Single;
 	@:hlNative("flight", "flight_get_input_text_data_is_composing")
 	public static function getInputTextDataIsComposing(arg0:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_get_input_text_data_selection_begin_index")
+	public static function getInputTextDataSelectionBeginIndex(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_input_text_data_selection_end_index")
+	public static function getInputTextDataSelectionEndIndex(arg0:hl.Bytes):Int;
 	@:hlNative("flight", "flight_get_input_text_data_signal_slot_count")
 	public static function getInputTextDataSignalSlotCount(arg0:hl.Bytes):Int;
 	@:hlNative("flight", "flight_get_instanced_mesh_capacity")
@@ -2986,20 +3002,4 @@ extern class RawG1 {
 	public static function getPhysics3DcontactPointRBz(arg0:hl.Bytes):Float;
 	@:hlNative("flight", "flight_get_physics3_dcontact_point_x")
 	public static function getPhysics3DcontactPointX(arg0:hl.Bytes):Float;
-	@:hlNative("flight", "flight_get_physics3_dcontact_point_y")
-	public static function getPhysics3DcontactPointY(arg0:hl.Bytes):Float;
-	@:hlNative("flight", "flight_get_physics3_dcontact_point_z")
-	public static function getPhysics3DcontactPointZ(arg0:hl.Bytes):Float;
-	@:hlNative("flight", "flight_get_physics3_ddebug_geometry_line_count")
-	public static function getPhysics3DdebugGeometryLineCount(arg0:hl.Bytes):Int;
-	@:hlNative("flight", "flight_get_physics3_ddebug_geometry_lines_at")
-	public static function getPhysics3DdebugGeometryLinesAt(arg0:hl.Bytes, arg1:Int):hl.Bytes;
-	@:hlNative("flight", "flight_get_physics3_ddebug_geometry_lines_at_mut")
-	public static function getPhysics3DdebugGeometryLinesAtMut(arg0:hl.Bytes, arg1:Int):hl.Bytes;
-	@:hlNative("flight", "flight_get_physics3_ddebug_geometry_lines_len")
-	public static function getPhysics3DdebugGeometryLinesLen(arg0:hl.Bytes):Int;
-	@:hlNative("flight", "flight_get_physics3_ddebug_geometry_options_center_of_mass_radius")
-	public static function getPhysics3DdebugGeometryOptionsCenterOfMassRadius(arg0:hl.Bytes):Float;
-	@:hlNative("flight", "flight_get_physics3_ddebug_geometry_options_contact_normal_length")
-	public static function getPhysics3DdebugGeometryOptionsContactNormalLength(arg0:hl.Bytes):Float;
 }

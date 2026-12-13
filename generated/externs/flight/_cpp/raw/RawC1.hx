@@ -2,6 +2,8 @@ package flight._cpp.raw;
 
 // Raw externs generated from the native surface for C functions no typed extern binds.
 extern class RawC1 {
+	@:native("flight_create_scene3d_document_load_progress_signal")
+	public static function createScene3dDocumentLoadProgressSignal():cpp.Star<cpp.Void>;
 	@:native("flight_create_scene_3d_forward_light_selection")
 	public static function createScene3dForwardLightSelection():cpp.Star<cpp.Void>;
 	@:native("flight_create_scene_3d_forward_light_selection_explanation")
@@ -812,6 +814,10 @@ extern class RawC1 {
 	public static function createWebGlContextAttributes():cpp.Star<cpp.Void>;
 	@:native("flight_create_wgpu_acquisition")
 	public static function createWgpuAcquisition(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:cpp.Star<cpp.Void>):Void;
+	@:native("flight_create_wgpu_blend_component_realization")
+	public static function createWgpuBlendComponentRealization(arg0:Int, arg1:Int, arg2:Int):cpp.Star<cpp.Void>;
+	@:native("flight_create_wgpu_blend_realization")
+	public static function createWgpuBlendRealization(arg0:Int, arg1:Int, arg2:Int, arg3:Int, arg4:Int, arg5:Int):cpp.Star<cpp.Void>;
 	@:native("flight_create_wgpu_color_lut_texture_cache")
 	public static function createWgpuColorLutTextureCache():cpp.Star<cpp.Void>;
 	@:native("flight_create_wgpu_compressed_texture_support")

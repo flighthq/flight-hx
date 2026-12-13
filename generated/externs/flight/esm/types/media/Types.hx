@@ -15,7 +15,7 @@ typedef AudioMixer = { masterGain:Float, masterMuted:Bool };
 
 typedef AudioMixerOptions = { ?masterGain:Null<Float>, ?masterMuted:Null<Bool> };
 
-typedef AudioStream = { channels:Float, gain:Float, muted:Bool, pan:Float, sampleRate:Float, state:flight.esm.types.audio.Types.AudioChannelState };
+typedef AudioStream = { channels:Float, gain:Float, lowWaterLength:Float, muted:Bool, onNeedsSamples:flight.esm.types.signals.Types.Signal<Void>, pan:Float, sampleRate:Float, state:flight.esm.types.audio.Types.AudioChannelState };
 
 typedef MediaChannelSignals = { onBuffering:flight.esm.types.signals.Types.Signal<Void>, onComplete:flight.esm.types.signals.Types.Signal<Void>, onError:flight.esm.types.signals.Types.Signal<String>, onLoop:flight.esm.types.signals.Types.Signal<Void>, onPause:flight.esm.types.signals.Types.Signal<Void>, onPlay:flight.esm.types.signals.Types.Signal<Void>, onReady:flight.esm.types.signals.Types.Signal<Void>, onSeeked:flight.esm.types.signals.Types.Signal<Void>, onStop:flight.esm.types.signals.Types.Signal<Void> };
 

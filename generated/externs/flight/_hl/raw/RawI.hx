@@ -138,6 +138,8 @@ extern class RawI {
 	public static function isTreeViewControllerItemExpanded(arg0:hl.Bytes, arg1:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_is_wgpu_bitmap_displacement_effect_resolvable")
 	public static function isWgpuBitmapDisplacementEffectResolvable(arg0:hl.Bytes, arg1:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_is_wgpu_blend_mode_supported")
+	public static function isWgpuBlendModeSupported(arg0:hl.Bytes, arg1:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_is_wgpu_device_lost")
 	public static function isWgpuDeviceLost(arg0:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_is_wgpu_effect_resolvable")

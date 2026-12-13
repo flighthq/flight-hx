@@ -35,6 +35,7 @@ extern class Input {
   public static function isInputGamepadButtonDown(state:flight.esm.types.input.Types.InputStateRaw, gamepad:Float, button:Float):Bool;
   public static function isInputKeyDown(state:flight.esm.types.input.Types.InputStateRaw, keyCode:Float):Bool;
   public static function isInputPointerButtonDown(state:flight.esm.types.input.Types.InputStateRaw, pointerId:Float, button:Float):Bool;
+  public static function setInputTextCandidateRectangle(hostInputTextInput:flight.esm.types.input.Types.HostInputTextInputCapability, source:flight.esm.types.host.Types.InputIngressSource, rectangle:flight.esm.types.input.Types.InputTextCandidateRectangle):Bool;
   public static function startInputKeyRepeatTimer(timer:flight.esm.types.input.Types.InputKeyRepeatTimerRaw, callback_:flight.esm.types.input.Types.InputRepeatCallback, nowMs:Float):Void;
   public static function stopInputKeyRepeatTimer(timer:flight.esm.types.input.Types.InputKeyRepeatTimerRaw):Void;
   public static function wasInputGamepadButtonPressed(state:flight.esm.types.input.Types.InputStateRaw, gamepad:Float, button:Float):Bool;

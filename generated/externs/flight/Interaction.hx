@@ -366,6 +366,21 @@ extern inline function dispatchInteractionPointerDown(manager:Dynamic, x:Float, 
 }
 #end
 #if (js && flight_esm)
+extern inline function dispatchInteractionPointerLeave(manager:Dynamic, options:Null<InteractionPointerOptions>):Void {
+	flight._js._fn.Interaction.dispatchInteractionPointerLeave(manager, options);
+}
+#else
+extern inline function dispatchInteractionPointerLeave(manager:Dynamic, options:InteractionPointerOptions):Void {
+#if hl
+	flight._hl._fn.Interaction.dispatchInteractionPointerLeave(manager, options);
+#elseif cpp
+	flight._cpp._fn.Interaction.dispatchInteractionPointerLeave(manager, options);
+#else
+	#error "flight.Interaction: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
 extern inline function dispatchInteractionPointerMove(manager:Dynamic, x:Float, y:Float, button:Int, options:Null<InteractionPointerOptions>):Void {
 	flight._js._fn.Interaction.dispatchInteractionPointerMove(manager, x, y, button, options);
 }

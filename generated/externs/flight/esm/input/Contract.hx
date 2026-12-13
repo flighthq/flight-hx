@@ -55,6 +55,7 @@ extern class Contract {
   public static function parseInputPointerLockRequestReason(value:String):Null<String>;
   public static function parseMouseWheelMode(value:String):Null<String>;
   public static function parsePointerType(value:String):Null<String>;
+  public static function setInputTextCandidateRectangle(hostInputTextInput:flight.esm.types.input.Types.HostInputTextInputCapability, source:flight.esm.types.host.Types.InputIngressSource, rectangle:flight.esm.types.input.Types.InputTextCandidateRectangle):Bool;
   public static function startInputKeyRepeatTimer(timer:flight.esm.types.input.Types.InputKeyRepeatTimerRaw, callback_:flight.esm.types.input.Types.InputRepeatCallback, nowMs:Float):Void;
   public static function stopInputKeyRepeatTimer(timer:flight.esm.types.input.Types.InputKeyRepeatTimerRaw):Void;
   public static function wasInputGamepadButtonPressed(state:flight.esm.types.input.Types.InputStateRaw, gamepad:Float, button:Float):Bool;

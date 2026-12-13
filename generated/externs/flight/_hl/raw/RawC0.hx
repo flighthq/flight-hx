@@ -996,6 +996,8 @@ extern class RawC0 {
 	public static function connectAssetLoadProgressSignal(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes, arg3:hl.Bytes, arg4:Int, arg5:Bool, arg6:hl.Bytes):hl.Bytes;
 	@:hlNative("flight", "flight_connect_audio_channel_on_complete")
 	public static function connectAudioChannelOnComplete(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes, arg3:hl.Bytes, arg4:Int, arg5:Bool, arg6:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_connect_audio_stream_on_needs_samples")
+	public static function connectAudioStreamOnNeedsSamples(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes, arg3:hl.Bytes, arg4:Int, arg5:Bool, arg6:hl.Bytes):hl.Bytes;
 	@:hlNative("flight", "flight_connect_bool_signal")
 	public static function connectBoolSignal(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes, arg3:hl.Bytes, arg4:Int, arg5:Bool, arg6:hl.Bytes):hl.Bytes;
 	@:hlNative("flight", "flight_connect_bool_signal_debounced")
@@ -1098,6 +1100,8 @@ extern class RawC0 {
 	public static function connectInputManagerOnPointerCancel(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes, arg3:hl.Bytes, arg4:Int, arg5:Bool, arg6:hl.Bytes):hl.Bytes;
 	@:hlNative("flight", "flight_connect_input_manager_on_pointer_down")
 	public static function connectInputManagerOnPointerDown(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes, arg3:hl.Bytes, arg4:Int, arg5:Bool, arg6:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_connect_input_manager_on_pointer_leave")
+	public static function connectInputManagerOnPointerLeave(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes, arg3:hl.Bytes, arg4:Int, arg5:Bool, arg6:hl.Bytes):hl.Bytes;
 	@:hlNative("flight", "flight_connect_input_manager_on_pointer_move")
 	public static function connectInputManagerOnPointerMove(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes, arg3:hl.Bytes, arg4:Int, arg5:Bool, arg6:hl.Bytes):hl.Bytes;
 	@:hlNative("flight", "flight_connect_input_manager_on_pointer_move_relative")
@@ -2348,14 +2352,12 @@ extern class RawC0 {
 	public static function createInputKeyRepeatOptions():hl.Bytes;
 	@:hlNative("flight", "flight_create_input_keyboard_data_signal")
 	public static function createInputKeyboardDataSignal():hl.Bytes;
-	@:hlNative("flight", "flight_create_input_pointer_data")
-	public static function createInputPointerData():hl.Bytes;
 	@:hlNative("flight", "flight_create_input_pointer_data_signal")
 	public static function createInputPointerDataSignal():hl.Bytes;
 	@:hlNative("flight", "flight_create_input_signals")
 	public static function createInputSignals():hl.Bytes;
-	@:hlNative("flight", "flight_create_input_text_data")
-	public static function createInputTextData():hl.Bytes;
+	@:hlNative("flight", "flight_create_input_text_candidate_rectangle")
+	public static function createInputTextCandidateRectangle():hl.Bytes;
 	@:hlNative("flight", "flight_create_input_text_data_signal")
 	public static function createInputTextDataSignal():hl.Bytes;
 	@:hlNative("flight", "flight_create_instanced_mesh")
@@ -3000,6 +3002,4 @@ extern class RawC0 {
 	public static function createScene3dDocumentLight():hl.Bytes;
 	@:hlNative("flight", "flight_create_scene_3d_document_load_options")
 	public static function createScene3dDocumentLoadOptions():hl.Bytes;
-	@:hlNative("flight", "flight_create_scene3d_document_load_progress_signal")
-	public static function createScene3dDocumentLoadProgressSignal():hl.Bytes;
 }

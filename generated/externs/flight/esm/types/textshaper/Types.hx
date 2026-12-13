@@ -1,7 +1,7 @@
 package flight.esm.types.textshaper;
 
 #if (js && flight_esm)
-typedef CanvasTextShaperBackend = { clearCache:(() -> Void), ?getCodePointForGlyph:Null<((glyphId:Float) -> Float)>, ?getFontMetrics:Null<((format:flight.esm.types.textformat.Types.TextFormat) -> Null<flight.esm.types.textshaper.Types.FontMetrics>)>, ?getGlyphExtents:Null<((glyphId:Float) -> Null<flight.esm.types.textshaper.Types.GlyphExtents>)>, ?getGlyphIndexForCodePoint:Null<((codePoint:Float) -> Float)>, ?getGlyphName:Null<((glyphId:Float) -> String)>, measureText:flight.esm.types.textshaper.Types.TextMeasureFunction, ?shapeRun:Null<((text:String, format:flight.esm.types.textformat.Types.TextFormat, ?options:Dynamic) -> flight.esm.types.textshaper.Types.ShapedRun)> };
+typedef CanvasTextShaperBackend = { clearCache:(() -> Void), ?getCodePointForGlyph:Null<((glyphId:Float) -> Float)>, ?getFontMetrics:Null<flight.esm.types.textshaper.Types.TextFontMetricsFunction>, ?getGlyphExtents:Null<((glyphId:Float) -> Null<flight.esm.types.textshaper.Types.GlyphExtents>)>, ?getGlyphIndexForCodePoint:Null<((codePoint:Float) -> Float)>, ?getGlyphName:Null<((glyphId:Float) -> String)>, measureText:flight.esm.types.textshaper.Types.TextMeasureFunction, ?shapeRun:Null<((text:String, format:flight.esm.types.textformat.Types.TextFormat, ?options:Dynamic) -> flight.esm.types.textshaper.Types.ShapedRun)> };
 
 typedef FontMetrics = { ascent:Float, capHeight:Float, descent:Float, lineGap:Float, underlinePosition:Float, underlineThickness:Float, unitsPerEm:Float, xHeight:Float };
 
@@ -9,7 +9,7 @@ typedef GlyphExtents = { height:Float, width:Float, xBearing:Float, yBearing:Flo
 
 typedef HostTextShaperCapabilities = { ?shaper:Null<flight.esm.types.textshaper.Types.HostTextShaperCapability> };
 
-typedef HostTextShaperCapability = { ?getCodePointForGlyph:Null<((glyphId:Float) -> Float)>, ?getFontMetrics:Null<((format:flight.esm.types.textformat.Types.TextFormat) -> Null<flight.esm.types.textshaper.Types.FontMetrics>)>, ?getGlyphExtents:Null<((glyphId:Float) -> Null<flight.esm.types.textshaper.Types.GlyphExtents>)>, ?getGlyphIndexForCodePoint:Null<((codePoint:Float) -> Float)>, ?getGlyphName:Null<((glyphId:Float) -> String)>, measureText:flight.esm.types.textshaper.Types.TextMeasureFunction, ?shapeRun:Null<((text:String, format:flight.esm.types.textformat.Types.TextFormat, ?options:Dynamic) -> flight.esm.types.textshaper.Types.ShapedRun)> };
+typedef HostTextShaperCapability = { ?getCodePointForGlyph:Null<((glyphId:Float) -> Float)>, ?getFontMetrics:Null<flight.esm.types.textshaper.Types.TextFontMetricsFunction>, ?getGlyphExtents:Null<((glyphId:Float) -> Null<flight.esm.types.textshaper.Types.GlyphExtents>)>, ?getGlyphIndexForCodePoint:Null<((codePoint:Float) -> Float)>, ?getGlyphName:Null<((glyphId:Float) -> String)>, measureText:flight.esm.types.textshaper.Types.TextMeasureFunction, ?shapeRun:Null<((text:String, format:flight.esm.types.textformat.Types.TextFormat, ?options:Dynamic) -> flight.esm.types.textshaper.Types.ShapedRun)> };
 
 typedef ShapeRunOptions = { ?direction:Null<String>, ?script:Null<String> };
 
@@ -20,6 +20,8 @@ typedef ShapedRun = { advanceWidth:Float, direction:flight.esm.types.textshaper.
 typedef TextDirection = String;
 
 typedef TextFeature = { ?end:Null<Float>, ?start:Null<Float>, tag:String, value:Float };
+
+typedef TextFontMetricsFunction = ((format:flight.esm.types.textformat.Types.TextFormat) -> Null<flight.esm.types.textshaper.Types.FontMetrics>);
 
 typedef TextItem = { direction:flight.esm.types.textshaper.Types.TextDirection, end:Float, script:String, start:Float };
 

@@ -178,6 +178,7 @@ typedef GlContext = {
 	final STENCIL_BACK_REF:Float;
 	final STENCIL_BACK_VALUE_MASK:Float;
 	final STENCIL_BACK_WRITEMASK:Float;
+	final STENCIL_BITS:Float;
 	final STENCIL_BUFFER_BIT:Float;
 	final STENCIL_FAIL:Float;
 	final STENCIL_FUNC:Float;

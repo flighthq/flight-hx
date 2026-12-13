@@ -41,6 +41,8 @@ extern class Screen {
 	public static function getScreenCursorPosition(out:flight._hl.Vector2, hostScreenQuery:flight._hl.HostScreenQueryCapability):Void;
 	@:hlNative("flight", "flight_get_screen_cursor_screen")
 	public static function getScreenCursorScreen(out:flight._hl.ScreenInfo, scratch:flight._hl.ScreenQueryScratch, hostScreenQuery:flight._hl.HostScreenQueryCapability):Void;
+	@:hlNative("flight", "flight_get_screen_display_modes")
+	public static function getScreenDisplayModes(out:hl.Bytes, hostScreenDisplayMode:flight._hl.HostScreenDisplayModeCapability, screenId:Float):Bool;
 	@:hlNative("flight", "flight_get_screen_nearest_point")
 	public static function getScreenNearestPoint(out:flight._hl.ScreenInfo, scratch:flight._hl.ScreenQueryScratch, hostScreenQuery:flight._hl.HostScreenQueryCapability, point:flight._hl.Vector2):Void;
 	@:hlNative("flight", "flight_get_screen_nearest_rect")

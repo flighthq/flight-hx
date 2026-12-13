@@ -33,4 +33,14 @@ abstract InputTextData(hl.Bytes) {
 	inline function get_isComposing():Bool return this.getUI8(0) != 0;
 
 	inline function set_isComposing(value:Bool):Bool { this.setUI8(0, value ? 1 : 0); return value; }
+	public var selectionBeginIndex(get, set):Int;
+
+	inline function get_selectionBeginIndex():Int return this.getI32(4);
+
+	inline function set_selectionBeginIndex(value:Int):Int { this.setI32(4, value); return value; }
+	public var selectionEndIndex(get, set):Int;
+
+	inline function get_selectionEndIndex():Int return this.getI32(8);
+
+	inline function set_selectionEndIndex(value:Int):Int { this.setI32(8, value); return value; }
 }

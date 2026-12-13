@@ -300,6 +300,8 @@ extern class RawR {
 	public static function registerBuiltInWgpuModifierSnippets(arg0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_register_default_hit_tests")
 	public static function registerDefaultHitTests(arg0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_register_default_wgpu_blend_modes")
+	public static function registerDefaultWgpuBlendModes(arg0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_register_dragon_bones_section_handler")
 	public static function registerDragonBonesSectionHandler(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Abstract<"FlightDragonBonesSectionHandler">):Void;
 	@:hlNative("flight", "flight_register_dragon_bones_section_handlers")
@@ -410,6 +412,8 @@ extern class RawR {
 	public static function registerWgpuBitmapDisplacementEffectPaddingResolver(arg0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_register_wgpu_bitmap_texture_resolver")
 	public static function registerWgpuBitmapTextureResolver(arg0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_register_wgpu_blend_mode")
+	public static function registerWgpuBlendMode(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes):Void;
 	@:hlNative("flight", "flight_register_wgpu_bloom_effect_padding_resolver")
 	public static function registerWgpuBloomEffectPaddingResolver(arg0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_register_wgpu_blur_effect_padding_resolver")
@@ -742,6 +746,8 @@ extern class RawR {
 	public static function retainAssetLoadProgressSignal(arg0:hl.Bytes):hl.Bytes;
 	@:hlNative("flight", "flight_retain_audio_channel_on_complete")
 	public static function retainAudioChannelOnComplete(arg0:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_retain_audio_stream_on_needs_samples")
+	public static function retainAudioStreamOnNeedsSamples(arg0:hl.Bytes):hl.Bytes;
 	@:hlNative("flight", "flight_retain_bool_signal")
 	public static function retainBoolSignal(arg0:hl.Bytes):hl.Bytes;
 	@:hlNative("flight", "flight_retain_button_controller_signals_on_click")
@@ -842,6 +848,8 @@ extern class RawR {
 	public static function retainInputManagerOnPointerCancel(arg0:hl.Bytes):hl.Bytes;
 	@:hlNative("flight", "flight_retain_input_manager_on_pointer_down")
 	public static function retainInputManagerOnPointerDown(arg0:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_retain_input_manager_on_pointer_leave")
+	public static function retainInputManagerOnPointerLeave(arg0:hl.Bytes):hl.Bytes;
 	@:hlNative("flight", "flight_retain_input_manager_on_pointer_move")
 	public static function retainInputManagerOnPointerMove(arg0:hl.Bytes):hl.Bytes;
 	@:hlNative("flight", "flight_retain_input_manager_on_pointer_move_relative")
@@ -874,6 +882,8 @@ extern class RawR {
 	public static function retainInputSignalsOnPointerCancel(arg0:hl.Bytes):hl.Bytes;
 	@:hlNative("flight", "flight_retain_input_signals_on_pointer_down")
 	public static function retainInputSignalsOnPointerDown(arg0:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_retain_input_signals_on_pointer_leave")
+	public static function retainInputSignalsOnPointerLeave(arg0:hl.Bytes):hl.Bytes;
 	@:hlNative("flight", "flight_retain_input_signals_on_pointer_move")
 	public static function retainInputSignalsOnPointerMove(arg0:hl.Bytes):hl.Bytes;
 	@:hlNative("flight", "flight_retain_input_signals_on_pointer_move_relative")

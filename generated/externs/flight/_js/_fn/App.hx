@@ -134,6 +134,8 @@ extern class App {
 	public static function attachWindowOrientation(hostScreenChange:flight._js.HostScreenChangeCapability, win:Dynamic):Void;
 	@:native("attachWindowResize")
 	public static function attachWindowResize(hostWindowGeometry:flight._js.HostWindowGeometryCapability, win:Dynamic, target:Dynamic):Void;
+	@:native("attachWindowState")
+	public static function attachWindowState(hostWindowState:flight._js.HostWindowStateCapability, win:Dynamic):Void;
 	@:native("attachWindowVisibility")
 	public static function attachWindowVisibility(hostWindowVisibility:flight._js.HostWindowVisibilityCapability, win:Dynamic):Void;
 	@:native("centerWindow")
@@ -156,6 +158,8 @@ extern class App {
 	public static function detachWindowOrientation(win:Dynamic):Void;
 	@:native("detachWindowResize")
 	public static function detachWindowResize(win:Dynamic):Void;
+	@:native("detachWindowState")
+	public static function detachWindowState(win:Dynamic):Void;
 	@:native("detachWindowVisibility")
 	public static function detachWindowVisibility(win:Dynamic):Void;
 	@:native("disposeAppWindow")
@@ -190,12 +194,16 @@ extern class App {
 	public static function setWindowAlwaysOnTop(hostWindowZOrder:flight._js.HostWindowZOrderCapability, win:Dynamic, alwaysOnTop:Bool):Void;
 	@:native("setWindowContentProtection")
 	public static function setWindowContentProtection(hostWindowContentProtection:flight._js.HostWindowContentProtectionCapability, win:Dynamic, enabled:Bool):Void;
+	@:native("setWindowExclusiveFullscreen")
+	public static function setWindowExclusiveFullscreen(hostWindowFullscreen:flight._js.HostWindowFullscreenCapability, win:Dynamic, screenId:Float, mode:flight._js.ScreenMode):Bool;
 	@:native("setWindowFullscreen")
 	public static function setWindowFullscreen(hostWindowFullscreen:flight._js.HostWindowFullscreenCapability, win:Dynamic, fullscreen:Bool):Void;
 	@:native("setWindowHasShadow")
 	public static function setWindowHasShadow(hostWindowShadow:flight._js.HostWindowShadowCapability, win:Dynamic, hasShadow:Bool):Void;
 	@:native("setWindowIcon")
 	public static function setWindowIcon(hostWindowAppearance:flight._js.HostWindowAppearanceCapability, win:Dynamic, icon:String):Void;
+	@:native("setWindowIconPixels")
+	public static function setWindowIconPixels(hostWindowAppearance:flight._js.HostWindowAppearanceCapability, win:Dynamic, width:Int, height:Int, pixels:Dynamic):Bool;
 	@:native("setWindowMaximumSize")
 	public static function setWindowMaximumSize(hostWindowSizeConstraints:flight._js.HostWindowSizeConstraintsCapability, win:Dynamic, width:Float, height:Float):Void;
 	@:native("setWindowMenuBarVisible")

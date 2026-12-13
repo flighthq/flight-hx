@@ -14,6 +14,8 @@ extern class Input {
 	public static function attachTextInput(hostInputIngress:flight._js.HostInputIngressCapability, manager:Dynamic, source:flight._js.InputIngressSource, options:Null<flight._js.AttachInputOptions>):Void;
 	@:native("attachWheelInput")
 	public static function attachWheelInput(hostInputIngress:flight._js.HostInputIngressCapability, manager:Dynamic, source:flight._js.InputIngressSource, options:Null<flight._js.AttachInputOptions>):Void;
+	@:native("setInputTextCandidateRectangle")
+	public static function setInputTextCandidateRectangle(hostInputTextInput:flight._js.HostInputTextInputCapability, source:flight._js.InputIngressSource, rectangle:flight._js.InputTextCandidateRectangle):Bool;
 	@:native("detachGamepadInput")
 	public static function detachGamepadInput(manager:Dynamic, source:flight._js.InputIngressSource):Void;
 	@:native("detachKeyboardInput")

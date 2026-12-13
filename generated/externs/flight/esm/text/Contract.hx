@@ -22,6 +22,7 @@ extern class Contract {
   public static function computeRichTextTextHeight(layout:flight.esm.types.textlayout.Types.TextLayoutResult):Float;
   public static function computeRichTextTextWidth(layout:flight.esm.types.textlayout.Types.TextLayoutResult):Float;
   public static function computeTextFormatFontString(format:flight.esm.types.textformat.Types.TextFormat):String;
+  public static function computeTextFormatLetterSpacingString(format:flight.esm.types.textformat.Types.TextFormat):String;
   public static function computeTextLabelLocalBoundsRectangle(out:flight.esm.types.geometry.Types.Rectangle, source:flight.esm.types.node.Types.BoundsNode<flight.esm.types.scene2d_contract.Types.Node2DFields>):Void;
   public static function createNativeText():flight.esm.types.text.Types.NativeText;
   public static function createNativeTextData():flight.esm.types.text.Types.NativeTextData;

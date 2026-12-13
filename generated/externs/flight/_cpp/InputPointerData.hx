@@ -13,6 +13,8 @@ private extern class InputPointerData_Ffi {
 	@:native("flight_set_input_pointer_data_delta_x") static function set_deltaX(ptr:cpp.Star<cpp.Void>, value:Float):Float;
 	@:native("flight_get_input_pointer_data_delta_y") static function get_deltaY(ptr:cpp.Star<cpp.Void>):Float;
 	@:native("flight_set_input_pointer_data_delta_y") static function set_deltaY(ptr:cpp.Star<cpp.Void>, value:Float):Float;
+	@:native("flight_get_input_pointer_data_device_id") static function get_deviceId(ptr:cpp.Star<cpp.Void>):Int;
+	@:native("flight_set_input_pointer_data_device_id") static function set_deviceId(ptr:cpp.Star<cpp.Void>, value:Int):Int;
 	@:native("flight_get_input_pointer_data_height") static function get_height(ptr:cpp.Star<cpp.Void>):Float;
 	@:native("flight_set_input_pointer_data_height") static function set_height(ptr:cpp.Star<cpp.Void>, value:Float):Float;
 	@:native("flight_get_input_pointer_data_is_primary") static function get_isPrimary(ptr:cpp.Star<cpp.Void>):Bool;
@@ -102,6 +104,11 @@ abstract InputPointerData(cpp.Star<cpp.Void>) {
 	inline function get_deltaY():Float return InputPointerData_Ffi.get_deltaY(this);
 
 	inline function set_deltaY(value:Float):Float { InputPointerData_Ffi.set_deltaY(this, value); return value; }
+	public var deviceId(get, set):Int;
+
+	inline function get_deviceId():Int return InputPointerData_Ffi.get_deviceId(this);
+
+	inline function set_deviceId(value:Int):Int { InputPointerData_Ffi.set_deviceId(this, value); return value; }
 	public var height(get, set):Float;
 
 	inline function get_height():Float return InputPointerData_Ffi.get_height(this);

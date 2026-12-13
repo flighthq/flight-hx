@@ -40,6 +40,8 @@ extern class Screen {
 	public static function getScreenCursorPosition(out:flight._js.Vector2, hostScreenQuery:flight._js.HostScreenQueryCapability):Void;
 	@:native("getScreenCursorScreen")
 	public static function getScreenCursorScreen(out:flight._js.ScreenInfo, scratch:flight._js.ScreenQueryScratch, hostScreenQuery:flight._js.HostScreenQueryCapability):Void;
+	@:native("getScreenDisplayModes")
+	public static function getScreenDisplayModes(out:Dynamic, hostScreenDisplayMode:flight._js.HostScreenDisplayModeCapability, screenId:Float):Bool;
 	@:native("getScreenNearestPoint")
 	public static function getScreenNearestPoint(out:flight._js.ScreenInfo, scratch:flight._js.ScreenQueryScratch, hostScreenQuery:flight._js.HostScreenQueryCapability, point:flight._js.Vector2):Void;
 	@:native("getScreenNearestRect")
