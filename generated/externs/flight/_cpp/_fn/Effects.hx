@@ -77,6 +77,10 @@ extern class Effects {
 	public static function createCustomShaderEffect():cpp.Star<cpp.Void>;
 	@:native("flight_set_custom_shader_effect_bitmap_input")
 	public static function setCustomShaderEffectBitmapInput(out:cpp.Star<cpp.Void>, name:cpp.ConstCharStar, bitmap:cpp.Star<cpp.Void>):Void;
+	@:native("flight_set_custom_shader_effect_uniform_number")
+	public static function setCustomShaderEffectUniformNumber(out:cpp.Star<cpp.Void>, name:cpp.ConstCharStar, value:Single):Void;
+	@:native("flight_set_custom_shader_effect_uniform_numbers")
+	public static function setCustomShaderEffectUniformNumbers(out:cpp.Star<cpp.Void>, name:cpp.ConstCharStar, values:cpp.Star<cpp.Void>, valuesLen:Int):Void;
 	@:native("flight_compute_depth_of_field_coc")
 	public static function computeDepthOfFieldCoc(depth:Single, focusDistance:Single, aperture:Single, focalLength:Single):Single;
 	@:native("flight_compute_linear_depth_from_nonlinear")

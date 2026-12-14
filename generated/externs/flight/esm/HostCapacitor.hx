@@ -14,7 +14,7 @@ extern class HostCapacitor {
   public static function capacitorHostAppName(capacitor:flight.esm.types.host_capacitor.Types.CapacitorApi):flight.esm.types.app.Types.HostAppNameCapability;
   public static function capacitorHostAppQuit(capacitor:flight.esm.types.host_capacitor.Types.CapacitorApi):flight.esm.types.app.Types.HostAppQuitCapability;
   public static function capacitorHostAppVersion(capacitor:flight.esm.types.host_capacitor.Types.CapacitorApi):flight.esm.types.app.Types.HostAppVersionCapability;
-  public static function capacitorHostAudio():flight.esm.types.media_contract.Types.HostAudioCapabilities;
+  public static function capacitorHostAudio():flight.esm.types.media.Types.HostAudioCapabilities;
   public static function capacitorHostAudioDecode():flight.esm.types.audio.Types.HostAudioDecodeCapabilities;
   public static function capacitorHostBitmap():flight.esm.types.host_contract.Types.HostBitmapCapabilities;
   public static function capacitorHostCanvas():flight.esm.types.surface.Types.HostCanvasCapabilities;

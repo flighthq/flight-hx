@@ -150,7 +150,11 @@ extern inline function approxZero(value:Float, epsilon:Float):Bool {
 #end
 }
 #end
-#if (hl || cpp)
+#if (js && flight_esm)
+extern inline function circleKappa():Float {
+	return flight._js._fn.Math.circleKappa();
+}
+#else
 extern inline function circleKappa():Float {
 #if hl
 	return flight._hl._fn.Math.circleKappa();
@@ -161,7 +165,11 @@ extern inline function circleKappa():Float {
 #end
 }
 #end
-#if (hl || cpp)
+#if (js && flight_esm)
+extern inline function epsilon():Float {
+	return flight._js._fn.Math.epsilon();
+}
+#else
 extern inline function epsilon():Float {
 #if hl
 	return flight._hl._fn.Math.epsilon();
@@ -172,7 +180,11 @@ extern inline function epsilon():Float {
 #end
 }
 #end
-#if (hl || cpp)
+#if (js && flight_esm)
+extern inline function halfPi():Float {
+	return flight._js._fn.Math.halfPi();
+}
+#else
 extern inline function halfPi():Float {
 #if hl
 	return flight._hl._fn.Math.halfPi();
@@ -183,7 +195,11 @@ extern inline function halfPi():Float {
 #end
 }
 #end
-#if (hl || cpp)
+#if (js && flight_esm)
+extern inline function tau():Float {
+	return flight._js._fn.Math.tau();
+}
+#else
 extern inline function tau():Float {
 #if hl
 	return flight._hl._fn.Math.tau();

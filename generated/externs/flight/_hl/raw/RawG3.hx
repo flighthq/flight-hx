@@ -2,6 +2,106 @@ package flight._hl.raw;
 
 // Raw externs generated from the native surface for C functions no typed extern binds.
 extern class RawG3 {
+	@:hlNative("flight", "flight_get_text_format_variations_len")
+	public static function getTextFormatVariationsLen(arg0:hl.Bytes, arg1:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_get_text_format_variations_value")
+	public static function getTextFormatVariationsValue(arg0:hl.Bytes, arg1:Int, arg2:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_get_text_input_controller_signals")
+	public static function getTextInputControllerSignals(arg0:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_get_text_input_edit_record_caret_index_after")
+	public static function getTextInputEditRecordCaretIndexAfter(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_text_input_edit_record_caret_index_before")
+	public static function getTextInputEditRecordCaretIndexBefore(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_text_input_edit_record_selection_index_after")
+	public static function getTextInputEditRecordSelectionIndexAfter(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_text_input_edit_record_selection_index_before")
+	public static function getTextInputEditRecordSelectionIndexBefore(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_text_input_history_entry_caret_index_after")
+	public static function getTextInputHistoryEntryCaretIndexAfter(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_text_input_history_entry_caret_index_before")
+	public static function getTextInputHistoryEntryCaretIndexBefore(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_text_input_history_entry_selection_index_after")
+	public static function getTextInputHistoryEntrySelectionIndexAfter(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_text_input_history_entry_selection_index_before")
+	public static function getTextInputHistoryEntrySelectionIndexBefore(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_text_input_options_history_limit")
+	public static function getTextInputOptionsHistoryLimit(arg0:hl.Bytes, arg1:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_get_text_input_source_on_key_down")
+	public static function getTextInputSourceOnKeyDown(arg0:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_get_text_input_source_on_text_input")
+	public static function getTextInputSourceOnTextInput(arg0:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_get_text_item_end")
+	public static function getTextItemEnd(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_text_item_start")
+	public static function getTextItemStart(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_text_label_antialiasing")
+	public static function getTextLabelAntialiasing(arg0:flight._hl.FlightNode):Int;
+	@:hlNative("flight", "flight_get_text_label_auto_size")
+	public static function getTextLabelAutoSize(arg0:flight._hl.FlightNode):Int;
+	@:hlNative("flight", "flight_get_text_label_content_explanation_agreement")
+	public static function getTextLabelContentExplanationAgreement(arg0:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_get_text_label_content_explanation_revision")
+	public static function getTextLabelContentExplanationRevision(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_text_label_data_fractional_positioning")
+	public static function getTextLabelDataFractionalPositioning(arg0:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_get_text_label_data_height")
+	public static function getTextLabelDataHeight(arg0:hl.Bytes):Float;
+	@:hlNative("flight", "flight_get_text_label_data_raster_scale")
+	public static function getTextLabelDataRasterScale(arg0:hl.Bytes):Float;
+	@:hlNative("flight", "flight_get_text_label_data_smoothing")
+	public static function getTextLabelDataSmoothing(arg0:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_get_text_label_data_width")
+	public static function getTextLabelDataWidth(arg0:hl.Bytes):Float;
+	@:hlNative("flight", "flight_get_text_label_fractional_positioning")
+	public static function getTextLabelFractionalPositioning(arg0:flight._hl.FlightNode):Bool;
+	@:hlNative("flight", "flight_get_text_label_height")
+	public static function getTextLabelHeight(arg0:flight._hl.FlightNode):Float;
+	@:hlNative("flight", "flight_get_text_label_hinting")
+	public static function getTextLabelHinting(arg0:flight._hl.FlightNode):Int;
+	@:hlNative("flight", "flight_get_text_label_kind")
+	public static function getTextLabelKind():hl.Bytes;
+	@:hlNative("flight", "flight_get_text_label_raster_scale")
+	public static function getTextLabelRasterScale(arg0:flight._hl.FlightNode):Float;
+	@:hlNative("flight", "flight_get_text_label_raster_scale_mode")
+	public static function getTextLabelRasterScaleMode(arg0:flight._hl.FlightNode):Int;
+	@:hlNative("flight", "flight_get_text_label_smoothing")
+	public static function getTextLabelSmoothing(arg0:flight._hl.FlightNode):Bool;
+	@:hlNative("flight", "flight_get_text_label_text")
+	public static function getTextLabelText(arg0:flight._hl.FlightNode):hl.Bytes;
+	@:hlNative("flight", "flight_get_text_label_text_format")
+	public static function getTextLabelTextFormat(arg0:flight._hl.FlightNode):hl.Bytes;
+	@:hlNative("flight", "flight_get_text_label_vertical_align")
+	public static function getTextLabelVerticalAlign(arg0:flight._hl.FlightNode):Int;
+	@:hlNative("flight", "flight_get_text_label_width")
+	public static function getTextLabelWidth(arg0:flight._hl.FlightNode):Float;
+	@:hlNative("flight", "flight_get_text_layout_group_ascent")
+	public static function getTextLayoutGroupAscent(arg0:hl.Bytes):Single;
+	@:hlNative("flight", "flight_get_text_layout_group_descent")
+	public static function getTextLayoutGroupDescent(arg0:hl.Bytes):Single;
+	@:hlNative("flight", "flight_get_text_layout_group_end_index")
+	public static function getTextLayoutGroupEndIndex(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_text_layout_group_height")
+	public static function getTextLayoutGroupHeight(arg0:hl.Bytes):Single;
+	@:hlNative("flight", "flight_get_text_layout_group_leading")
+	public static function getTextLayoutGroupLeading(arg0:hl.Bytes):Single;
+	@:hlNative("flight", "flight_get_text_layout_group_line_index")
+	public static function getTextLayoutGroupLineIndex(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_text_layout_group_offset_x")
+	public static function getTextLayoutGroupOffsetX(arg0:hl.Bytes):Single;
+	@:hlNative("flight", "flight_get_text_layout_group_offset_y")
+	public static function getTextLayoutGroupOffsetY(arg0:hl.Bytes):Single;
+	@:hlNative("flight", "flight_get_text_layout_group_positions")
+	public static function getTextLayoutGroupPositions(arg0:hl.Bytes, arg1:hl.Bytes, arg2:Int, arg3:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_get_text_layout_group_start_index")
+	public static function getTextLayoutGroupStartIndex(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_text_layout_group_width")
+	public static function getTextLayoutGroupWidth(arg0:hl.Bytes):Single;
+	@:hlNative("flight", "flight_get_text_layout_gutter")
+	public static function getTextLayoutGutter():Single;
+	@:hlNative("flight", "flight_get_text_layout_params_format_ranges_at")
+	public static function getTextLayoutParamsFormatRangesAt(arg0:hl.Bytes, arg1:Int):hl.Bytes;
+	@:hlNative("flight", "flight_get_text_layout_params_format_ranges_at_mut")
+	public static function getTextLayoutParamsFormatRangesAtMut(arg0:hl.Bytes, arg1:Int):hl.Bytes;
 	@:hlNative("flight", "flight_get_text_layout_params_format_ranges_len")
 	public static function getTextLayoutParamsFormatRangesLen(arg0:hl.Bytes):Int;
 	@:hlNative("flight", "flight_get_text_layout_params_height")
@@ -1190,6 +1290,20 @@ extern class RawG3 {
 	public static function getWgpuCompressedTextureSupportBc(arg0:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_get_wgpu_compressed_texture_support_etc2")
 	public static function getWgpuCompressedTextureSupportEtc2(arg0:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_get_wgpu_custom_shader_effect_bindings_uniform_byte_size")
+	public static function getWgpuCustomShaderEffectBindingsUniformByteSize(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_wgpu_custom_shader_effect_bindings_uniforms_at")
+	public static function getWgpuCustomShaderEffectBindingsUniformsAt(arg0:hl.Bytes, arg1:Int):hl.Bytes;
+	@:hlNative("flight", "flight_get_wgpu_custom_shader_effect_bindings_uniforms_at_mut")
+	public static function getWgpuCustomShaderEffectBindingsUniformsAtMut(arg0:hl.Bytes, arg1:Int):hl.Bytes;
+	@:hlNative("flight", "flight_get_wgpu_custom_shader_effect_bindings_uniforms_len")
+	public static function getWgpuCustomShaderEffectBindingsUniformsLen(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_wgpu_custom_shader_effect_uniform_binding_byte_offset")
+	public static function getWgpuCustomShaderEffectUniformBindingByteOffset(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_wgpu_custom_shader_effect_uniform_binding_byte_stride")
+	public static function getWgpuCustomShaderEffectUniformBindingByteStride(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_wgpu_custom_shader_effect_uniform_binding_value_count")
+	public static function getWgpuCustomShaderEffectUniformBindingValueCount(arg0:hl.Bytes):Int;
 	@:hlNative("flight", "flight_get_wgpu_custom_shader_mesh_material_renderer")
 	public static function getWgpuCustomShaderMeshMaterialRenderer():hl.Abstract<"FlightBuiltinWgpuMeshMaterialRenderer">;
 	@:hlNative("flight", "flight_get_wgpu_custom_shader_quad_batch_renderer")
@@ -1476,6 +1590,14 @@ extern class RawG3 {
 	public static function getWindowBoundsY(arg0:hl.Bytes):Single;
 	@:hlNative("flight", "flight_get_window_controller_signals")
 	public static function getWindowControllerSignals(arg0:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_get_window_focus_data_focused")
+	public static function getWindowFocusDataFocused(arg0:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_get_window_resize_data_height")
+	public static function getWindowResizeDataHeight(arg0:hl.Bytes):Single;
+	@:hlNative("flight", "flight_get_window_resize_data_width")
+	public static function getWindowResizeDataWidth(arg0:hl.Bytes):Single;
+	@:hlNative("flight", "flight_get_window_scale_data_device_pixel_ratio")
+	public static function getWindowScaleDataDevicePixelRatio(arg0:hl.Bytes):Float;
 	@:hlNative("flight", "flight_get_wireframe_material_color")
 	public static function getWireframeMaterialColor(arg0:hl.Bytes):Int;
 	@:hlNative("flight", "flight_get_wireframe_material_kind")

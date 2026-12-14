@@ -134,6 +134,12 @@ extern class App {
 	public static function attachWindowOrientation(hostScreenChange:flight._js.HostScreenChangeCapability, win:Dynamic):Void;
 	@:native("attachWindowResize")
 	public static function attachWindowResize(hostWindowGeometry:flight._js.HostWindowGeometryCapability, win:Dynamic, target:Dynamic):Void;
+	@:native("dispatchWindowFocus")
+	public static function dispatchWindowFocus(win:Dynamic, data:flight._js.WindowFocusData):Void;
+	@:native("dispatchWindowResize")
+	public static function dispatchWindowResize(win:Dynamic, data:flight._js.WindowResizeData):Void;
+	@:native("dispatchWindowScale")
+	public static function dispatchWindowScale(win:Dynamic, data:flight._js.WindowScaleData):Void;
 	@:native("attachWindowState")
 	public static function attachWindowState(hostWindowState:flight._js.HostWindowStateCapability, win:Dynamic):Void;
 	@:native("attachWindowVisibility")

@@ -31,6 +31,14 @@ extern class EffectsWgpu {
 	public static function registerWgpuConvolutionEffect(state:flight._hl.WgpuRenderState):Void;
 	@:hlNative("flight", "flight_register_wgpu_crt_effect")
 	public static function registerWgpuCrtEffect(state:flight._hl.WgpuRenderState):Void;
+	@:hlNative("flight", "flight_create_wgpu_custom_shader_effect_bindings")
+	public static function createWgpuCustomShaderEffectBindings(uniformByteSize:Int):flight._hl.WgpuCustomShaderEffectBindings;
+	@:hlNative("flight", "flight_register_wgpu_custom_shader_effect")
+	public static function registerWgpuCustomShaderEffect(state:flight._hl.WgpuRenderState):Void;
+	@:hlNative("flight", "flight_set_wgpu_custom_shader_effect_bitmap_binding")
+	public static function setWgpuCustomShaderEffectBitmapBinding(out:flight._hl.WgpuCustomShaderEffectBindings, name:hl.Bytes):Void;
+	@:hlNative("flight", "flight_set_wgpu_custom_shader_effect_uniform_binding")
+	public static function setWgpuCustomShaderEffectUniformBinding(out:flight._hl.WgpuCustomShaderEffectBindings, name:hl.Bytes, byteOffset:Int, valueCount:Int, byteStride:Int):Void;
 	@:hlNative("flight", "flight_register_wgpu_directional_blur_effect")
 	public static function registerWgpuDirectionalBlurEffect(state:flight._hl.WgpuRenderState):Void;
 	@:hlNative("flight", "flight_register_wgpu_displacement_effect")

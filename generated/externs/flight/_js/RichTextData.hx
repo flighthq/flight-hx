@@ -16,6 +16,9 @@ abstract RichTextData(Dynamic) {
 	public var condenseWhite(get, set):Bool;
 	inline function get_condenseWhite():Bool return untyped this.condenseWhite;
 	inline function set_condenseWhite(value:Bool):Bool return untyped this.condenseWhite = value;
+	public var fractionalPositioning(get, set):Bool;
+	inline function get_fractionalPositioning():Bool return untyped this.fractionalPositioning;
+	inline function set_fractionalPositioning(value:Bool):Bool return untyped this.fractionalPositioning = value;
 	public var height(get, set):Float;
 	inline function get_height():Float return untyped this.height;
 	inline function set_height(value:Float):Float return untyped this.height = value;
@@ -28,6 +31,9 @@ abstract RichTextData(Dynamic) {
 	public var multiline(get, set):Bool;
 	inline function get_multiline():Bool return untyped this.multiline;
 	inline function set_multiline(value:Bool):Bool return untyped this.multiline = value;
+	public var rasterScale(get, set):Float;
+	inline function get_rasterScale():Float return untyped this.rasterScale;
+	inline function set_rasterScale(value:Float):Float return untyped this.rasterScale = value;
 	public var scrollH(get, set):Float;
 	inline function get_scrollH():Float return untyped this.scrollH;
 	inline function set_scrollH(value:Float):Float return untyped this.scrollH = value;
@@ -37,6 +43,9 @@ abstract RichTextData(Dynamic) {
 	public var selectable(get, set):Bool;
 	inline function get_selectable():Bool return untyped this.selectable;
 	inline function set_selectable(value:Bool):Bool return untyped this.selectable = value;
+	public var smoothing(get, set):Bool;
+	inline function get_smoothing():Bool return untyped this.smoothing;
+	inline function set_smoothing(value:Bool):Bool return untyped this.smoothing = value;
 	public var text(get, set):String;
 	inline function get_text():String return untyped this.text;
 	inline function set_text(value:String):String return untyped this.text = value;

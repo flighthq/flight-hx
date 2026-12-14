@@ -7,13 +7,17 @@ typedef FontUrl = { ?format:Null<String>, url:String };
 
 typedef FontVariationAxis = { defaultValue:Float, max:Float, min:Float, name:String, tag:String };
 
+typedef GlyphAntialiasing = String;
+
+typedef GlyphHinting = String;
+
 typedef GlyphMetrics = { ascent:Float, descent:Float, lineGap:Float };
 
 typedef GlyphOutlineMetrics = { ascent:Float, descent:Float, lineGap:Float, unitsPerEm:Float };
 
 typedef GlyphOutlineSource = { getGlyphOutline:((out:flight.esm.types.path_contract.Types.PathRaw, glyphIndex:Float) -> Bool), getGlyphOutlineAdvance:((glyphIndex:Float) -> Float), getGlyphOutlineIndexForCodePoint:((codePoint:Float) -> Float), getGlyphOutlineMetrics:(() -> flight.esm.types.font.Types.GlyphOutlineMetrics) };
 
-typedef GlyphRasterizeOptions = { fontFamily:String, fontSize:Float, ?fontStyle:Null<String>, ?fontWeight:Dynamic };
+typedef GlyphRasterizeOptions = { ?antialiasing:Null<String>, fontFamily:String, fontSize:Float, ?fontStyle:Null<String>, ?fontWeight:Dynamic, ?hinting:Null<String>, ?subpixelOffsetX:Null<Float> };
 
 typedef GlyphRasterizedBitmap = { advance:Float, bearingX:Float, bearingY:Float, height:Float, pixels:js.lib.Uint8Array, width:Float };
 

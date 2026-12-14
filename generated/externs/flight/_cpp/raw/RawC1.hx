@@ -2,6 +2,38 @@ package flight._cpp.raw;
 
 // Raw externs generated from the native surface for C functions no typed extern binds.
 extern class RawC1 {
+	@:native("flight_create_scene2d_from_svg_document_with_registry")
+	public static function createScene2dFromSvgDocumentWithRegistry(arg0:cpp.ConstCharStar, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>):flight._cpp.FlightNode;
+	@:native("flight_create_scene2d_from_swf")
+	public static function createScene2dFromSwf(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	@:native("flight_create_scene2d_image_resource_load_progress_signal")
+	public static function createScene2dImageResourceLoadProgressSignal():cpp.Star<cpp.Void>;
+	@:native("flight_create_scene2d_import_from_swf")
+	public static function createScene2dImportFromSwf(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	@:native("flight_create_scene_2d_pipeline_coverage_explanation")
+	public static function createScene2dPipelineCoverageExplanation():cpp.Star<cpp.Void>;
+	@:native("flight_create_scene_2d_resource_coverage_count")
+	public static function createScene2dResourceCoverageCount():cpp.Star<cpp.Void>;
+	@:native("flight_create_scene_2d_resource_coverage_explanation")
+	public static function createScene2dResourceCoverageExplanation():cpp.Star<cpp.Void>;
+	@:native("flight_create_scene_2d_resource_failure_guard_state")
+	public static function createScene2dResourceFailureGuardState():cpp.Star<cpp.Void>;
+	@:native("flight_create_scene2d_resources_output")
+	public static function createScene2dResourcesOutput():cpp.Star<cpp.Void>;
+	@:native("flight_create_scene2d_resources_resolver_options")
+	public static function createScene2dResourcesResolverOptions(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	@:native("flight_create_scene2d_symbol_from_swf")
+	public static function createScene2dSymbolFromSwf(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	@:native("flight_create_scene3d")
+	public static function createScene3d():cpp.Star<cpp.Void>;
+	@:native("flight_create_scene3d_appearance_state")
+	public static function createScene3dAppearanceState():cpp.Star<cpp.Void>;
+	@:native("flight_create_scene3d_document_camera")
+	public static function createScene3dDocumentCamera():cpp.Star<cpp.Void>;
+	@:native("flight_create_scene3d_document_light")
+	public static function createScene3dDocumentLight():cpp.Star<cpp.Void>;
+	@:native("flight_create_scene_3d_document_load_options")
+	public static function createScene3dDocumentLoadOptions():cpp.Star<cpp.Void>;
 	@:native("flight_create_scene3d_document_load_progress_signal")
 	public static function createScene3dDocumentLoadProgressSignal():cpp.Star<cpp.Void>;
 	@:native("flight_create_scene_3d_forward_light_selection")
@@ -92,6 +124,8 @@ extern class RawC1 {
 	public static function createScreenChangedMetrics():cpp.Star<cpp.Void>;
 	@:native("flight_create_screen_info_signal")
 	public static function createScreenInfoSignal():cpp.Star<cpp.Void>;
+	@:native("flight_create_screen_mode_list")
+	public static function createScreenModeList():cpp.Star<cpp.Void>;
 	@:native("flight_create_screen_permission_state_signal")
 	public static function createScreenPermissionStateSignal():cpp.Star<cpp.Void>;
 	@:native("flight_create_scroll_bar_controller")
@@ -344,6 +378,8 @@ extern class RawC1 {
 	public static function createStatechartState(arg0:cpp.ConstCharStar, arg1:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_create_statechart_transition")
 	public static function createStatechartTransition(arg0:Int, arg1:Float, arg2:Float, arg3:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	@:native("flight_create_statechart_transition_explanation")
+	public static function createStatechartTransitionExplanation():cpp.Star<cpp.Void>;
 	@:native("flight_create_status_bar_info")
 	public static function createStatusBarInfo():cpp.Star<cpp.Void>;
 	@:native("flight_create_status_bar_info_signal")
@@ -568,6 +604,8 @@ extern class RawC1 {
 	public static function createTimelineOptions():cpp.Star<cpp.Void>;
 	@:native("flight_create_timeline_source_options")
 	public static function createTimelineSourceOptions():cpp.Star<cpp.Void>;
+	@:native("flight_create_tint_material_data")
+	public static function createTintMaterialData():cpp.Star<cpp.Void>;
 	@:native("flight_create_toggle_controller")
 	public static function createToggleController(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_create_toggle_controller_options")
@@ -754,6 +792,8 @@ extern class RawC1 {
 	public static function createUnityAnimationCurve():cpp.Star<cpp.Void>;
 	@:native("flight_create_unity_burst")
 	public static function createUnityBurst():cpp.Star<cpp.Void>;
+	@:native("flight_create_unity_color")
+	public static function createUnityColor():cpp.Star<cpp.Void>;
 	@:native("flight_create_unity_curve_key")
 	public static function createUnityCurveKey():cpp.Star<cpp.Void>;
 	@:native("flight_create_unity_gradient")
@@ -768,6 +808,8 @@ extern class RawC1 {
 	public static function createUnityParseOptions():cpp.Star<cpp.Void>;
 	@:native("flight_create_unity_serialize_options")
 	public static function createUnitySerializeOptions():cpp.Star<cpp.Void>;
+	@:native("flight_create_unity_vector_3")
+	public static function createUnityVector3():cpp.Star<cpp.Void>;
 	@:native("flight_create_unknown_signal")
 	public static function createUnknownSignal():cpp.Star<cpp.Void>;
 	@:native("flight_create_unknown_string_signal")
@@ -882,8 +924,14 @@ extern class RawC1 {
 	public static function createWindowController(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_create_window_controller_options")
 	public static function createWindowControllerOptions(arg0:flight._cpp.FlightNode):cpp.Star<cpp.Void>;
+	@:native("flight_create_window_focus_data")
+	public static function createWindowFocusData():cpp.Star<cpp.Void>;
 	@:native("flight_create_window_options")
 	public static function createWindowOptions():cpp.Star<cpp.Void>;
+	@:native("flight_create_window_resize_data")
+	public static function createWindowResizeData():cpp.Star<cpp.Void>;
+	@:native("flight_create_window_scale_data")
+	public static function createWindowScaleData():cpp.Star<cpp.Void>;
 	@:native("flight_create_woff2_cursor")
 	public static function createWoff2Cursor():cpp.Star<cpp.Void>;
 	@:native("flight_create_woff2_transform_reverser")

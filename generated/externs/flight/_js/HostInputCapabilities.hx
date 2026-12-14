@@ -1,6 +1,7 @@
 package flight._js;
 
 typedef HostInputCapabilities = {
+	@:optional var cursorPosition:flight._js.HostInputCursorPositionCapability;
 	@:optional var dropFile:flight._js.HostInputDropFileCapability;
 	@:optional var focus:flight._js.HostInputFocusCapability;
 	@:optional var gamepadRumble:flight._js.HostInputGamepadRumbleCapability;

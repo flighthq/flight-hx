@@ -3,6 +3,12 @@ package flight.esm.types.sdk_surface;
 #if (js && flight_esm)
 typedef CanvasSurface = flight.esm.types.surface.Types.CanvasSurface;
 
+typedef CanvasTextRaster = flight.esm.types.surface.Types.CanvasTextRaster;
+
+typedef CanvasTextRasterExplanation = flight.esm.types.surface.Types.CanvasTextRasterExplanation;
+
+typedef CanvasTextRasterExplanationReason = flight.esm.types.surface.Types.CanvasTextRasterExplanationReason;
+
 typedef HostCanvasCapabilities = flight.esm.types.surface.Types.HostCanvasCapabilities;
 
 typedef HostCanvasCapability = flight.esm.types.surface.Types.HostCanvasCapability;

@@ -1,6 +1,8 @@
 package flight._cpp._fn;
 
 extern class Clip {
+	@:native("flight_release_guarded_clip_region")
+	public static function releaseGuardedClipRegion(guards:flight._cpp.ClipGuards, clip:cpp.Star<cpp.Void>):Void;
 	@:native("flight_create_clip_region_from_rectangle")
 	public static function createClipRegionFromRectangle(rectangle:flight._cpp.Rectangle):cpp.Star<cpp.Void>;
 	@:native("flight_acquire_clip_region")
@@ -51,8 +53,8 @@ extern class Clip {
 	public static function createClipRegionFromPath(path:flight._cpp.Path, tolerance:Float):cpp.Star<cpp.Void>;
 	@:native("flight_create_clip_region_from_rounded_rectangle")
 	public static function createClipRegionFromRoundedRectangle(rectangle:flight._cpp.Rectangle, radius:Float, tolerance:Float):cpp.Star<cpp.Void>;
-	@:native("flight_disable_clip_guards")
-	public static function disableClipGuards():Void;
+	@:native("flight_free_clip_guards")
+	public static function freeClipGuards(ptr:flight._cpp.ClipGuards):Void;
 	@:native("flight_free_clip_region_ref")
 	public static function freeClipRegionRef(ptr:flight._cpp.ClipRegion):Void;
 	@:native("flight_free_clip_region_explanation")

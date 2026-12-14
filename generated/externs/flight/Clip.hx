@@ -1,6 +1,26 @@
 package flight;
 
 #if (js && flight_esm)
+extern inline function createClipGuards(logState:Dynamic, clock:Dynamic):ClipGuards {
+	return flight._js._fn.Clip.createClipGuards(logState, clock);
+}
+#end
+#if (js && flight_esm)
+extern inline function releaseGuardedClipRegion(guards:ClipGuards, clip:Dynamic):Void {
+	flight._js._fn.Clip.releaseGuardedClipRegion(guards, clip);
+}
+#else
+extern inline function releaseGuardedClipRegion(guards:ClipGuards, clip:Dynamic):Void {
+#if hl
+	flight._hl._fn.Clip.releaseGuardedClipRegion(guards, clip);
+#elseif cpp
+	flight._cpp._fn.Clip.releaseGuardedClipRegion(guards, clip);
+#else
+	#error "flight.Clip: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
 extern inline function createClipRegionFromRectangle(rectangle:Rectangle):Dynamic {
 	return flight._js._fn.Clip.createClipRegionFromRectangle(rectangle);
 }
@@ -376,23 +396,18 @@ extern inline function createClipRegionFromRoundedRectangle(rectangle:Rectangle,
 }
 #end
 #if (js && flight_esm)
-extern inline function disableClipGuards():Void {
-	flight._js._fn.Clip.disableClipGuards();
+extern inline function freeClipGuards(ptr:ClipGuards):Void {
+	flight._js._fn.Clip.freeClipGuards(ptr);
 }
 #else
-extern inline function disableClipGuards():Void {
+extern inline function freeClipGuards(ptr:ClipGuards):Void {
 #if hl
-	flight._hl._fn.Clip.disableClipGuards();
+	flight._hl._fn.Clip.freeClipGuards(ptr);
 #elseif cpp
-	flight._cpp._fn.Clip.disableClipGuards();
+	flight._cpp._fn.Clip.freeClipGuards(ptr);
 #else
 	#error "flight.Clip: no backend for this target."
 #end
-}
-#end
-#if (js && flight_esm)
-extern inline function enableClipGuards(logState:Dynamic, clock:Dynamic):Void {
-	flight._js._fn.Clip.enableClipGuards(logState, clock);
 }
 #end
 #if (js && flight_esm)

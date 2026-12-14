@@ -22,6 +22,8 @@ extern class RawI {
 	public static function initializeFontResource(arg0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_initialize_glyph_rasterizer_backend_from_glyph_outline_source")
 	public static function initializeGlyphRasterizerBackendFromGlyphOutlineSource(arg0:hl.Bytes, arg1:hl.Bytes):Void;
+	@:hlNative("flight", "flight_initialize_hinted_glyph_rasterizer_backend_from_glyph_outline_source")
+	public static function initializeHintedGlyphRasterizerBackendFromGlyphOutlineSource(arg0:hl.Bytes, arg1:hl.Bytes):Void;
 	@:hlNative("flight", "flight_insert_import_diagnostic_detail_map_bool")
 	public static function insertImportDiagnosticDetailMapBool(arg0:hl.Bytes, arg1:hl.Bytes, arg2:Bool):Bool;
 	@:hlNative("flight", "flight_insert_import_diagnostic_detail_map_number")

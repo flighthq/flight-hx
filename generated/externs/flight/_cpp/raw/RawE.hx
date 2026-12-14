@@ -396,8 +396,6 @@ extern class RawE {
 	public static function enableBitmapTextGuards(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:cpp.Star<cpp.Void>):Void;
 	@:native("flight_enable_camera_guards")
 	public static function enableCameraGuards(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:cpp.Star<cpp.Void>):Void;
-	@:native("flight_enable_clip_guards")
-	public static function enableClipGuards(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>):Void;
 	@:native("flight_enable_clock_signals")
 	public static function enableClockSignals(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_enable_collision_guards")

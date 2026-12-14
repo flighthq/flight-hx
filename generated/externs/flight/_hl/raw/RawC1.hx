@@ -2,6 +2,38 @@ package flight._hl.raw;
 
 // Raw externs generated from the native surface for C functions no typed extern binds.
 extern class RawC1 {
+	@:hlNative("flight", "flight_create_scene2d_from_svg_document_with_registry")
+	public static function createScene2dFromSvgDocumentWithRegistry(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes, arg3:hl.Bytes):flight._hl.FlightNode;
+	@:hlNative("flight", "flight_create_scene2d_from_swf")
+	public static function createScene2dFromSwf(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_create_scene2d_image_resource_load_progress_signal")
+	public static function createScene2dImageResourceLoadProgressSignal():hl.Bytes;
+	@:hlNative("flight", "flight_create_scene2d_import_from_swf")
+	public static function createScene2dImportFromSwf(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_create_scene_2d_pipeline_coverage_explanation")
+	public static function createScene2dPipelineCoverageExplanation():hl.Bytes;
+	@:hlNative("flight", "flight_create_scene_2d_resource_coverage_count")
+	public static function createScene2dResourceCoverageCount():hl.Bytes;
+	@:hlNative("flight", "flight_create_scene_2d_resource_coverage_explanation")
+	public static function createScene2dResourceCoverageExplanation():hl.Bytes;
+	@:hlNative("flight", "flight_create_scene_2d_resource_failure_guard_state")
+	public static function createScene2dResourceFailureGuardState():hl.Bytes;
+	@:hlNative("flight", "flight_create_scene2d_resources_output")
+	public static function createScene2dResourcesOutput():hl.Bytes;
+	@:hlNative("flight", "flight_create_scene2d_resources_resolver_options")
+	public static function createScene2dResourcesResolverOptions(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_create_scene2d_symbol_from_swf")
+	public static function createScene2dSymbolFromSwf(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes, arg3:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_create_scene3d")
+	public static function createScene3d():hl.Bytes;
+	@:hlNative("flight", "flight_create_scene3d_appearance_state")
+	public static function createScene3dAppearanceState():hl.Bytes;
+	@:hlNative("flight", "flight_create_scene3d_document_camera")
+	public static function createScene3dDocumentCamera():hl.Bytes;
+	@:hlNative("flight", "flight_create_scene3d_document_light")
+	public static function createScene3dDocumentLight():hl.Bytes;
+	@:hlNative("flight", "flight_create_scene_3d_document_load_options")
+	public static function createScene3dDocumentLoadOptions():hl.Bytes;
 	@:hlNative("flight", "flight_create_scene3d_document_load_progress_signal")
 	public static function createScene3dDocumentLoadProgressSignal():hl.Bytes;
 	@:hlNative("flight", "flight_create_scene_3d_forward_light_selection")
@@ -92,6 +124,8 @@ extern class RawC1 {
 	public static function createScreenChangedMetrics():hl.Bytes;
 	@:hlNative("flight", "flight_create_screen_info_signal")
 	public static function createScreenInfoSignal():hl.Bytes;
+	@:hlNative("flight", "flight_create_screen_mode_list")
+	public static function createScreenModeList():hl.Bytes;
 	@:hlNative("flight", "flight_create_screen_permission_state_signal")
 	public static function createScreenPermissionStateSignal():hl.Bytes;
 	@:hlNative("flight", "flight_create_scroll_bar_controller")
@@ -344,6 +378,8 @@ extern class RawC1 {
 	public static function createStatechartState(arg0:hl.Bytes, arg1:hl.Bytes):hl.Bytes;
 	@:hlNative("flight", "flight_create_statechart_transition")
 	public static function createStatechartTransition(arg0:Int, arg1:Float, arg2:Float, arg3:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_create_statechart_transition_explanation")
+	public static function createStatechartTransitionExplanation():hl.Bytes;
 	@:hlNative("flight", "flight_create_status_bar_info")
 	public static function createStatusBarInfo():hl.Bytes;
 	@:hlNative("flight", "flight_create_status_bar_info_signal")
@@ -568,6 +604,8 @@ extern class RawC1 {
 	public static function createTimelineOptions():hl.Bytes;
 	@:hlNative("flight", "flight_create_timeline_source_options")
 	public static function createTimelineSourceOptions():hl.Bytes;
+	@:hlNative("flight", "flight_create_tint_material_data")
+	public static function createTintMaterialData():hl.Bytes;
 	@:hlNative("flight", "flight_create_toggle_controller")
 	public static function createToggleController(arg0:hl.Bytes):hl.Bytes;
 	@:hlNative("flight", "flight_create_toggle_controller_options")
@@ -754,6 +792,8 @@ extern class RawC1 {
 	public static function createUnityAnimationCurve():hl.Bytes;
 	@:hlNative("flight", "flight_create_unity_burst")
 	public static function createUnityBurst():hl.Bytes;
+	@:hlNative("flight", "flight_create_unity_color")
+	public static function createUnityColor():hl.Bytes;
 	@:hlNative("flight", "flight_create_unity_curve_key")
 	public static function createUnityCurveKey():hl.Bytes;
 	@:hlNative("flight", "flight_create_unity_gradient")
@@ -768,6 +808,8 @@ extern class RawC1 {
 	public static function createUnityParseOptions():hl.Bytes;
 	@:hlNative("flight", "flight_create_unity_serialize_options")
 	public static function createUnitySerializeOptions():hl.Bytes;
+	@:hlNative("flight", "flight_create_unity_vector_3")
+	public static function createUnityVector3():hl.Bytes;
 	@:hlNative("flight", "flight_create_unknown_signal")
 	public static function createUnknownSignal():hl.Bytes;
 	@:hlNative("flight", "flight_create_unknown_string_signal")
@@ -882,8 +924,14 @@ extern class RawC1 {
 	public static function createWindowController(arg0:hl.Bytes):hl.Bytes;
 	@:hlNative("flight", "flight_create_window_controller_options")
 	public static function createWindowControllerOptions(arg0:flight._hl.FlightNode):hl.Bytes;
+	@:hlNative("flight", "flight_create_window_focus_data")
+	public static function createWindowFocusData():hl.Bytes;
 	@:hlNative("flight", "flight_create_window_options")
 	public static function createWindowOptions():hl.Bytes;
+	@:hlNative("flight", "flight_create_window_resize_data")
+	public static function createWindowResizeData():hl.Bytes;
+	@:hlNative("flight", "flight_create_window_scale_data")
+	public static function createWindowScaleData():hl.Bytes;
 	@:hlNative("flight", "flight_create_woff2_cursor")
 	public static function createWoff2Cursor():hl.Bytes;
 	@:hlNative("flight", "flight_create_woff2_transform_reverser")

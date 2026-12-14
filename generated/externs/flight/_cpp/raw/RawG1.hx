@@ -2,6 +2,66 @@ package flight._cpp.raw;
 
 // Raw externs generated from the native surface for C functions no typed extern binds.
 extern class RawG1 {
+	@:native("flight_get_mesh_geometry_vertex_joints0")
+	public static function getMeshGeometryVertexJoints0(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	@:native("flight_get_mesh_geometry_vertex_normal")
+	public static function getMeshGeometryVertexNormal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	@:native("flight_get_mesh_geometry_vertex_position")
+	public static function getMeshGeometryVertexPosition(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	@:native("flight_get_mesh_geometry_vertex_tangent")
+	public static function getMeshGeometryVertexTangent(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	@:native("flight_get_mesh_geometry_vertex_uv0")
+	public static function getMeshGeometryVertexUv0(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	@:native("flight_get_mesh_geometry_vertex_uv1")
+	public static function getMeshGeometryVertexUv1(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	@:native("flight_get_mesh_geometry_vertex_weights0")
+	public static function getMeshGeometryVertexWeights0(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	@:native("flight_get_mesh_geometry_vertices")
+	public static function getMeshGeometryVertices(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int, arg3:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_get_mesh_kind")
+	public static function getMeshKind():cpp.RawPointer<cpp.Char>;
+	@:native("flight_get_mesh_morph_bind_pose_blended_positions")
+	public static function getMeshMorphBindPoseBlendedPositions(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int, arg3:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_get_mesh_morph_bind_pose_positions")
+	public static function getMeshMorphBindPosePositions(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int, arg3:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_get_mesh_morph_target_position_deltas")
+	public static function getMeshMorphTargetPositionDeltas(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int, arg3:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_get_mesh_morph_weights")
+	public static function getMeshMorphWeights(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int, arg3:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_get_mesh_signals")
+	public static function getMeshSignals(arg0:flight._cpp.FlightNode):cpp.Star<cpp.Void>;
+	@:native("flight_get_mesh_skin_bind_pose_joints")
+	public static function getMeshSkinBindPoseJoints(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int, arg3:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_get_mesh_skin_bind_pose_normals")
+	public static function getMeshSkinBindPoseNormals(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int, arg3:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_get_mesh_skin_bind_pose_positions")
+	public static function getMeshSkinBindPosePositions(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int, arg3:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_get_mesh_skin_bind_pose_skinned_normals")
+	public static function getMeshSkinBindPoseSkinnedNormals(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int, arg3:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_get_mesh_skin_bind_pose_skinned_positions")
+	public static function getMeshSkinBindPoseSkinnedPositions(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int, arg3:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_get_mesh_skin_bind_pose_skinned_tangents")
+	public static function getMeshSkinBindPoseSkinnedTangents(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int, arg3:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_get_mesh_skin_bind_pose_tangents")
+	public static function getMeshSkinBindPoseTangents(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int, arg3:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_get_mesh_skin_bind_pose_weights")
+	public static function getMeshSkinBindPoseWeights(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int, arg3:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_get_mesh_skin_conservative_bounds")
+	public static function getMeshSkinConservativeBounds(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>):Void;
+	@:native("flight_get_mesh_skin_exact_bounds")
+	public static function getMeshSkinExactBounds(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>):Void;
+	@:native("flight_get_mesh_subset_index_count")
+	public static function getMeshSubsetIndexCount(arg0:cpp.Star<cpp.Void>):Int;
+	@:native("flight_get_mesh_subset_index_offset")
+	public static function getMeshSubsetIndexOffset(arg0:cpp.Star<cpp.Void>):Int;
+	@:native("flight_get_mesh_triangle_vertex_indices_i0")
+	public static function getMeshTriangleVertexIndicesI0(arg0:cpp.Star<cpp.Void>):Int;
+	@:native("flight_get_mesh_triangle_vertex_indices_i1")
+	public static function getMeshTriangleVertexIndicesI1(arg0:cpp.Star<cpp.Void>):Int;
+	@:native("flight_get_mesh_triangle_vertex_indices_i2")
+	public static function getMeshTriangleVertexIndicesI2(arg0:cpp.Star<cpp.Void>):Int;
+	@:native("flight_get_midi_access_dispose_outcome_failures_at")
+	public static function getMidiAccessDisposeOutcomeFailuresAt(arg0:cpp.Star<cpp.Void>, arg1:Int):cpp.Star<cpp.Void>;
 	@:native("flight_get_midi_access_dispose_outcome_failures_at_mut")
 	public static function getMidiAccessDisposeOutcomeFailuresAtMut(arg0:cpp.Star<cpp.Void>, arg1:Int):cpp.Star<cpp.Void>;
 	@:native("flight_get_midi_access_dispose_outcome_failures_len")
@@ -152,6 +212,8 @@ extern class RawG1 {
 	public static function getNode2dAnimationPathX():Int;
 	@:native("flight_get_node2d_animation_path_y")
 	public static function getNode2dAnimationPathY():Int;
+	@:native("flight_get_node2d_blend_mode_key")
+	public static function getNode2dBlendModeKey(arg0:flight._cpp.FlightNode):cpp.RawPointer<cpp.Char>;
 	@:native("flight_get_node2d_fields_key")
 	public static function getNode2dFieldsKey():cpp.Star<cpp.Void>;
 	@:native("flight_get_node_2d_tween_list_at")
@@ -1046,6 +1108,8 @@ extern class RawG1 {
 	public static function getResourceResolutionStateResolved():Int;
 	@:native("flight_get_resource_resolution_state_unresolved")
 	public static function getResourceResolutionStateUnresolved():Int;
+	@:native("flight_get_rich_text_antialiasing")
+	public static function getRichTextAntialiasing(arg0:flight._cpp.FlightNode):Int;
 	@:native("flight_get_rich_text_auto_size")
 	public static function getRichTextAutoSize(arg0:flight._cpp.FlightNode):Int;
 	@:native("flight_get_rich_text_background")
@@ -1064,8 +1128,12 @@ extern class RawG1 {
 	public static function getRichTextContentFormatRangesAtMut(arg0:cpp.Star<cpp.Void>, arg1:Int):cpp.Star<cpp.Void>;
 	@:native("flight_get_rich_text_content_format_ranges_len")
 	public static function getRichTextContentFormatRangesLen(arg0:cpp.Star<cpp.Void>):Int;
+	@:native("flight_get_rich_text_fractional_positioning")
+	public static function getRichTextFractionalPositioning(arg0:flight._cpp.FlightNode):Bool;
 	@:native("flight_get_rich_text_height")
 	public static function getRichTextHeight(arg0:flight._cpp.FlightNode):Float;
+	@:native("flight_get_rich_text_hinting")
+	public static function getRichTextHinting(arg0:flight._cpp.FlightNode):Int;
 	@:native("flight_get_rich_text_kind")
 	public static function getRichTextKind():cpp.RawPointer<cpp.Char>;
 	@:native("flight_get_rich_text_max_chars")
@@ -1074,12 +1142,18 @@ extern class RawG1 {
 	public static function getRichTextMouseWheelEnabled(arg0:flight._cpp.FlightNode):Bool;
 	@:native("flight_get_rich_text_multiline")
 	public static function getRichTextMultiline(arg0:flight._cpp.FlightNode):Bool;
+	@:native("flight_get_rich_text_raster_scale")
+	public static function getRichTextRasterScale(arg0:flight._cpp.FlightNode):Float;
+	@:native("flight_get_rich_text_raster_scale_mode")
+	public static function getRichTextRasterScaleMode(arg0:flight._cpp.FlightNode):Int;
 	@:native("flight_get_rich_text_scroll_h")
 	public static function getRichTextScrollH(arg0:flight._cpp.FlightNode):Float;
 	@:native("flight_get_rich_text_scroll_v")
 	public static function getRichTextScrollV(arg0:flight._cpp.FlightNode):Float;
 	@:native("flight_get_rich_text_selectable")
 	public static function getRichTextSelectable(arg0:flight._cpp.FlightNode):Bool;
+	@:native("flight_get_rich_text_smoothing")
+	public static function getRichTextSmoothing(arg0:flight._cpp.FlightNode):Bool;
 	@:native("flight_get_rich_text_text")
 	public static function getRichTextText(arg0:flight._cpp.FlightNode):cpp.RawPointer<cpp.Char>;
 	@:native("flight_get_rich_text_text_color")
@@ -1456,6 +1530,10 @@ extern class RawG1 {
 	public static function getScreenDetailPermission(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>):Void;
 	@:native("flight_get_screen_info_signal_slot_count")
 	public static function getScreenInfoSignalSlotCount(arg0:cpp.Star<cpp.Void>):Int;
+	@:native("flight_get_screen_mode_list_item")
+	public static function getScreenModeListItem(arg0:cpp.Star<cpp.Void>, arg1:Int):cpp.Star<cpp.Void>;
+	@:native("flight_get_screen_mode_list_length")
+	public static function getScreenModeListLength(arg0:cpp.Star<cpp.Void>):Int;
 	@:native("flight_get_screen_permission_change_on_change")
 	public static function getScreenPermissionChangeOnChange(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_get_screen_permission_state_signal_slot_count")
@@ -1528,6 +1606,8 @@ extern class RawG1 {
 	public static function getShapeBoundsCommandRegistryRevision(arg0:cpp.Star<cpp.Void>):Int;
 	@:native("flight_get_shape_bounds_state")
 	public static function getShapeBoundsState(arg0:flight._cpp.FlightNode):cpp.Star<cpp.Void>;
+	@:native("flight_get_shape_command_numbers_values")
+	public static function getShapeCommandNumbersValues(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int, arg3:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_get_shape_command_token_boolean")
 	public static function getShapeCommandTokenBoolean(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_get_shape_command_token_matrix")
@@ -2390,12 +2470,24 @@ extern class RawG1 {
 	public static function getTextInputSourceOnKeyDown(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_get_text_input_source_on_text_input")
 	public static function getTextInputSourceOnTextInput(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	@:native("flight_get_text_label_antialiasing")
+	public static function getTextLabelAntialiasing(arg0:flight._cpp.FlightNode):Int;
 	@:native("flight_get_text_label_auto_size")
 	public static function getTextLabelAutoSize(arg0:flight._cpp.FlightNode):Int;
+	@:native("flight_get_text_label_fractional_positioning")
+	public static function getTextLabelFractionalPositioning(arg0:flight._cpp.FlightNode):Bool;
 	@:native("flight_get_text_label_height")
 	public static function getTextLabelHeight(arg0:flight._cpp.FlightNode):Float;
+	@:native("flight_get_text_label_hinting")
+	public static function getTextLabelHinting(arg0:flight._cpp.FlightNode):Int;
 	@:native("flight_get_text_label_kind")
 	public static function getTextLabelKind():cpp.RawPointer<cpp.Char>;
+	@:native("flight_get_text_label_raster_scale")
+	public static function getTextLabelRasterScale(arg0:flight._cpp.FlightNode):Float;
+	@:native("flight_get_text_label_raster_scale_mode")
+	public static function getTextLabelRasterScaleMode(arg0:flight._cpp.FlightNode):Int;
+	@:native("flight_get_text_label_smoothing")
+	public static function getTextLabelSmoothing(arg0:flight._cpp.FlightNode):Bool;
 	@:native("flight_get_text_label_text")
 	public static function getTextLabelText(arg0:flight._cpp.FlightNode):cpp.RawPointer<cpp.Char>;
 	@:native("flight_get_text_label_text_format")
@@ -2910,96 +3002,4 @@ extern class RawG1 {
 	public static function getTrayTooltipReadResultAvailable(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_get_tray_tooltip_read_result_tooltip_read_failed")
 	public static function getTrayTooltipReadResultTooltipReadFailed(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
-	@:native("flight_get_tray_tooltip_read_result_variant")
-	public static function getTrayTooltipReadResultVariant(arg0:cpp.Star<cpp.Void>):Int;
-	@:native("flight_get_tray_tooltip_update_result_tooltip_update_failed")
-	public static function getTrayTooltipUpdateResultTooltipUpdateFailed(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
-	@:native("flight_get_tray_tooltip_update_result_variant")
-	public static function getTrayTooltipUpdateResultVariant(arg0:cpp.Star<cpp.Void>):Int;
-	@:native("flight_get_tree_view_controller_item_expanded")
-	public static function getTreeViewControllerItemExpanded(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Bool;
-	@:native("flight_get_tree_view_controller_item_signal_slot_count")
-	public static function getTreeViewControllerItemSignalSlotCount(arg0:cpp.Star<cpp.Void>):Int;
-	@:native("flight_get_tree_view_controller_selected_item")
-	public static function getTreeViewControllerSelectedItem(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
-	@:native("flight_get_tree_view_controller_signals")
-	public static function getTreeViewControllerSignals(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
-	@:native("flight_get_triangle_batch_attribute_count")
-	public static function getTriangleBatchAttributeCount(arg0:flight._cpp.FlightNode):Int;
-	@:native("flight_get_triangle_batch_attribute_name")
-	public static function getTriangleBatchAttributeName(arg0:flight._cpp.FlightNode, arg1:Int):cpp.RawPointer<cpp.Char>;
-	@:native("flight_get_triangle_batch_attributes")
-	public static function getTriangleBatchAttributes(arg0:flight._cpp.FlightNode, arg1:cpp.ConstCharStar, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:cpp.Star<cpp.Void>):Bool;
-	@:native("flight_get_triangle_batch_colors")
-	public static function getTriangleBatchColors(arg0:flight._cpp.FlightNode, arg1:cpp.Star<cpp.Void>, arg2:Int, arg3:cpp.Star<cpp.Void>):Bool;
-	@:native("flight_get_triangle_batch_culling")
-	public static function getTriangleBatchCulling(arg0:flight._cpp.FlightNode):Int;
-	@:native("flight_get_triangle_batch_index_capacity")
-	public static function getTriangleBatchIndexCapacity(arg0:flight._cpp.FlightNode):Int;
-	@:native("flight_get_triangle_batch_index_count")
-	public static function getTriangleBatchIndexCount(arg0:flight._cpp.FlightNode):Int;
-	@:native("flight_get_triangle_batch_indices")
-	public static function getTriangleBatchIndices(arg0:flight._cpp.FlightNode, arg1:cpp.Star<cpp.Void>, arg2:Int, arg3:cpp.Star<cpp.Void>):Bool;
-	@:native("flight_get_triangle_batch_kind")
-	public static function getTriangleBatchKind():cpp.RawPointer<cpp.Char>;
-	@:native("flight_get_triangle_batch_positions")
-	public static function getTriangleBatchPositions(arg0:flight._cpp.FlightNode, arg1:cpp.Star<cpp.Void>, arg2:Int, arg3:cpp.Star<cpp.Void>):Bool;
-	@:native("flight_get_triangle_batch_signals")
-	public static function getTriangleBatchSignals(arg0:flight._cpp.FlightNode):cpp.Star<cpp.Void>;
-	@:native("flight_get_triangle_batch_texture")
-	public static function getTriangleBatchTexture(arg0:flight._cpp.FlightNode):cpp.Star<cpp.Void>;
-	@:native("flight_get_triangle_batch_uvs")
-	public static function getTriangleBatchUvs(arg0:flight._cpp.FlightNode, arg1:cpp.Star<cpp.Void>, arg2:Int, arg3:cpp.Star<cpp.Void>):Bool;
-	@:native("flight_get_triangle_batch_version")
-	public static function getTriangleBatchVersion(arg0:flight._cpp.FlightNode):Int;
-	@:native("flight_get_triangle_batch_vertex_capacity")
-	public static function getTriangleBatchVertexCapacity(arg0:flight._cpp.FlightNode):Int;
-	@:native("flight_get_triangle_batch_vertex_count")
-	public static function getTriangleBatchVertexCount(arg0:flight._cpp.FlightNode):Int;
-	@:native("flight_get_turbulence_force_kind")
-	public static function getTurbulenceForceKind():cpp.RawPointer<cpp.Char>;
-	@:native("flight_get_tween_color")
-	public static function getTweenColor(arg0:cpp.Star<cpp.Void>):Int;
-	@:native("flight_get_tween_stagger_options_from_kind")
-	public static function getTweenStaggerOptionsFromKind(arg0:cpp.Star<cpp.Void>):haxe.Int64;
-	@:native("flight_get_tween_stagger_options_from_origin")
-	public static function getTweenStaggerOptionsFromOrigin(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Bool;
-	@:native("flight_get_u32_signal_slot_count")
-	public static function getU32SignalSlotCount(arg0:cpp.Star<cpp.Void>):Int;
-	@:native("flight_get_u64_count_map_key")
-	public static function getU64CountMapKey(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:cpp.Star<cpp.Void>):Bool;
-	@:native("flight_get_u64_count_map_length")
-	public static function getU64CountMapLength(arg0:cpp.Star<cpp.Void>):Int;
-	@:native("flight_get_u64_count_map_value")
-	public static function getU64CountMapValue(arg0:cpp.Star<cpp.Void>, arg1:haxe.Int64):haxe.Int64;
-	@:native("flight_get_udp_datagram_signal_slot_count")
-	public static function getUdpDatagramSignalSlotCount(arg0:cpp.Star<cpp.Void>):Int;
-	@:native("flight_get_udp_socket_on_udp_datagram")
-	public static function getUdpSocketOnUdpDatagram(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
-	@:native("flight_get_udp_socket_on_udp_socket_close")
-	public static function getUdpSocketOnUdpSocketClose(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
-	@:native("flight_get_uint8_array_ref_length")
-	public static function getUint8ArrayRefLength(arg0:cpp.Star<cpp.Void>):Int;
-	@:native("flight_get_unit_signal_slot_count")
-	public static function getUnitSignalSlotCount(arg0:cpp.Star<cpp.Void>):Int;
-	@:native("flight_get_unitless_light_unit")
-	public static function getUnitlessLightUnit():Int;
-	@:native("flight_get_unity_animation_curve_keys_at")
-	public static function getUnityAnimationCurveKeysAt(arg0:cpp.Star<cpp.Void>, arg1:Int):cpp.Star<cpp.Void>;
-	@:native("flight_get_unity_animation_curve_keys_at_mut")
-	public static function getUnityAnimationCurveKeysAtMut(arg0:cpp.Star<cpp.Void>, arg1:Int):cpp.Star<cpp.Void>;
-	@:native("flight_get_unity_animation_curve_keys_len")
-	public static function getUnityAnimationCurveKeysLen(arg0:cpp.Star<cpp.Void>):Int;
-	@:native("flight_get_unity_gradient_alpha_keys_at")
-	public static function getUnityGradientAlphaKeysAt(arg0:cpp.Star<cpp.Void>, arg1:Int):cpp.Star<cpp.Void>;
-	@:native("flight_get_unity_gradient_alpha_keys_at_mut")
-	public static function getUnityGradientAlphaKeysAtMut(arg0:cpp.Star<cpp.Void>, arg1:Int):cpp.Star<cpp.Void>;
-	@:native("flight_get_unity_gradient_alpha_keys_len")
-	public static function getUnityGradientAlphaKeysLen(arg0:cpp.Star<cpp.Void>):Int;
-	@:native("flight_get_unity_gradient_color_keys_at")
-	public static function getUnityGradientColorKeysAt(arg0:cpp.Star<cpp.Void>, arg1:Int):cpp.Star<cpp.Void>;
-	@:native("flight_get_unity_gradient_color_keys_at_mut")
-	public static function getUnityGradientColorKeysAtMut(arg0:cpp.Star<cpp.Void>, arg1:Int):cpp.Star<cpp.Void>;
-	@:native("flight_get_unity_gradient_color_keys_len")
-	public static function getUnityGradientColorKeysLen(arg0:cpp.Star<cpp.Void>):Int;
 }

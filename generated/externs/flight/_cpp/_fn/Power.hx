@@ -5,8 +5,6 @@ extern class Power {
 	public static function createPower():flight._cpp.Power;
 	@:native("flight_create_power_context")
 	public static function createPowerContext():flight._cpp.PowerContext;
-	@:native("flight_acquire_power_keep_awake")
-	public static function acquirePowerKeepAwake(hostPowerKeepAwake:flight._cpp.HostPowerKeepAwakeCapability, mode:Int):flight._cpp.PowerKeepAwakeAcquireFuture;
 	@:native("flight_attach_power")
 	public static function attachPower(hostPowerStatus:flight._cpp.HostPowerStatusCapability, hostPowerChange:flight._cpp.HostPowerChangeCapability, hostPowerSessionLock:flight._cpp.HostPowerSessionLockCapability, hostPowerSuspension:flight._cpp.HostPowerSuspensionCapability, hostPowerThermal:flight._cpp.HostPowerThermalCapability, hostPowerIdle:flight._cpp.HostPowerIdleCapability, power:flight._cpp.Power, idleThresholdSeconds:Single):Void;
 	@:native("flight_destroy_power_keep_awake")
@@ -35,20 +33,14 @@ extern class Power {
 	public static function makePowerBatteryHealth():flight._cpp.PowerBatteryHealth;
 	@:native("flight_make_power_status")
 	public static function makePowerStatus():flight._cpp.PowerStatus;
-	@:native("flight_release_power_keep_awake")
-	public static function releasePowerKeepAwake(hostPowerKeepAwake:flight._cpp.HostPowerKeepAwakeCapability):flight._cpp.PowerKeepAwakeReleaseFuture;
 	@:native("flight_set_power_idle_polling_interval_ms")
 	public static function setPowerIdlePollingIntervalMs(context:flight._cpp.PowerContext, intervalMs:Single):Void;
 	@:native("flight_free_power")
 	public static function freePower(ptr:flight._cpp.Power):Void;
 	@:native("flight_free_power_context")
 	public static function freePowerContext(ptr:flight._cpp.PowerContext):Void;
-	@:native("flight_free_power_keep_awake_acquire_future")
-	public static function freePowerKeepAwakeAcquireFuture(ptr:flight._cpp.PowerKeepAwakeAcquireFuture):Void;
 	@:native("flight_free_power_battery_health")
 	public static function freePowerBatteryHealth(ptr:flight._cpp.PowerBatteryHealth):Void;
 	@:native("flight_free_power_status")
 	public static function freePowerStatus(ptr:flight._cpp.PowerStatus):Void;
-	@:native("flight_free_power_keep_awake_release_future")
-	public static function freePowerKeepAwakeReleaseFuture(ptr:flight._cpp.PowerKeepAwakeReleaseFuture):Void;
 }

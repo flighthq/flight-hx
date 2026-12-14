@@ -3,9 +3,15 @@ package flight.esm.types.surface;
 #if (js && flight_esm)
 typedef CanvasSurface = { __brand:String, context:js.html.CanvasRenderingContext2D };
 
+typedef CanvasTextRaster = { antialiasing:flight.esm.types.font.Types.GlyphAntialiasing, fractionalPositioning:Bool, hinting:flight.esm.types.font.Types.GlyphHinting };
+
+typedef CanvasTextRasterExplanation = { reason:flight.esm.types.surface.Types.CanvasTextRasterExplanationReason, unsupported:Array<String> };
+
+typedef CanvasTextRasterExplanationReason = String;
+
 typedef HostCanvasCapabilities = { ?context:Null<flight.esm.types.surface.Types.HostCanvasCapability> };
 
-typedef HostCanvasCapability = { acquire:((surface:flight.esm.types.surface.Types.Surface, ?options:Dynamic) -> Null<js.html.CanvasRenderingContext2D>), create:((window:flight.esm.types.app.Types.AppWindow, width:Float, height:Float, ?options:Dynamic) -> Dynamic), createSurface:((width:Float, height:Float) -> Null<flight.esm.types.surface.Types.CanvasSurface>), destroySurface:((surface:flight.esm.types.surface.Types.CanvasSurface) -> Void), release:((surface:flight.esm.types.surface.Types.Surface) -> Void) };
+typedef HostCanvasCapability = { acquire:((surface:flight.esm.types.surface.Types.Surface, ?options:Dynamic) -> Null<js.html.CanvasRenderingContext2D>), create:((window:flight.esm.types.app.Types.AppWindow, width:Float, height:Float, ?options:Dynamic) -> Dynamic), createSurface:((width:Float, height:Float) -> Null<flight.esm.types.surface.Types.CanvasSurface>), destroySurface:((surface:flight.esm.types.surface.Types.CanvasSurface) -> Void), release:((surface:flight.esm.types.surface.Types.Surface) -> Void), ?setTextRaster:Null<((surface:flight.esm.types.surface.Types.Surface, raster:flight.esm.types.surface.Types.CanvasTextRaster) -> Bool)> };
 
 typedef HostSurfaceCapabilities = { ?display:Null<flight.esm.types.surface.Types.HostSurfaceDisplayCapability>, ?resize:Null<flight.esm.types.surface.Types.HostSurfaceResizeCapability> };
 

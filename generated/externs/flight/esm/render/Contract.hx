@@ -5,7 +5,7 @@ package flight.esm.render;
 extern class Contract {
   public static final BatchFormat:flight.esm.types.render_contract.Types.BatchFormat;
   public static final RenderCacheKind:String;
-  public static final RenderRegistryTable:flight.esm.types.render_contract.Types.RenderRegistryTable;
+  public static final RenderRegistryTable:{ BlendRealization:Float, EffectPaddingResolver:Float, MaterialRenderer:Float, MaterialTextureLister:Float, ModifierSnippet:Float, NodeRenderer:Float, ShapeCommandHandler:Float, ShapeRasterizer:Float, TextureResolver:Float };
   public static final SCENE2D_WORKING_COLOR_SPACE:flight.esm.types.render_contract.Types.RenderTargetColorSpace;
   public static final SceneCoverage:{ FallbackRemediable:String, FallbackUnavailable:String, Satisfied:String, Unavailable:String, Unregistered:String };
   public static function applyRenderProxyAdapter(state:flight.esm.types.render_contract.Types.RenderState, source:flight.esm.types.node.Types.NodeAny, data:flight.esm.types.render_contract.Types.RenderProxy2D):Void;

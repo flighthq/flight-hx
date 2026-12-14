@@ -2,6 +2,66 @@ package flight._hl.raw;
 
 // Raw externs generated from the native surface for C functions no typed extern binds.
 extern class RawG1 {
+	@:hlNative("flight", "flight_get_flight_document_refusal_reason_document_code_units_limit_exceeded")
+	public static function getFlightDocumentRefusalReasonDocumentCodeUnitsLimitExceeded():Int;
+	@:hlNative("flight", "flight_get_flight_document_refusal_reason_document_separator_unsupported")
+	public static function getFlightDocumentRefusalReasonDocumentSeparatorUnsupported():Int;
+	@:hlNative("flight", "flight_get_flight_document_refusal_reason_duplicate_ambient_light")
+	public static function getFlightDocumentRefusalReasonDuplicateAmbientLight():Int;
+	@:hlNative("flight", "flight_get_flight_document_refusal_reason_duplicate_directional_light")
+	public static function getFlightDocumentRefusalReasonDuplicateDirectionalLight():Int;
+	@:hlNative("flight", "flight_get_flight_document_refusal_reason_duplicate_key")
+	public static function getFlightDocumentRefusalReasonDuplicateKey():Int;
+	@:hlNative("flight", "flight_get_flight_document_refusal_reason_expected_flow_delimiter")
+	public static function getFlightDocumentRefusalReasonExpectedFlowDelimiter():Int;
+	@:hlNative("flight", "flight_get_flight_document_refusal_reason_expected_mapping_entry")
+	public static function getFlightDocumentRefusalReasonExpectedMappingEntry():Int;
+	@:hlNative("flight", "flight_get_flight_document_refusal_reason_expected_mapping_key")
+	public static function getFlightDocumentRefusalReasonExpectedMappingKey():Int;
+	@:hlNative("flight", "flight_get_flight_document_refusal_reason_expected_scalar")
+	public static function getFlightDocumentRefusalReasonExpectedScalar():Int;
+	@:hlNative("flight", "flight_get_flight_document_refusal_reason_expected_value")
+	public static function getFlightDocumentRefusalReasonExpectedValue():Int;
+	@:hlNative("flight", "flight_get_flight_document_refusal_reason_field_invalid")
+	public static function getFlightDocumentRefusalReasonFieldInvalid():Int;
+	@:hlNative("flight", "flight_get_flight_document_refusal_reason_flow_sequence_unsupported")
+	public static function getFlightDocumentRefusalReasonFlowSequenceUnsupported():Int;
+	@:hlNative("flight", "flight_get_flight_document_refusal_reason_interactive_state_extension_kind_duplicate")
+	public static function getFlightDocumentRefusalReasonInteractiveStateExtensionKindDuplicate():Int;
+	@:hlNative("flight", "flight_get_flight_document_refusal_reason_interactive_state_extension_kind_unregistered")
+	public static function getFlightDocumentRefusalReasonInteractiveStateExtensionKindUnregistered():Int;
+	@:hlNative("flight", "flight_get_flight_document_refusal_reason_interactive_state_target_unsupported")
+	public static function getFlightDocumentRefusalReasonInteractiveStateTargetUnsupported():Int;
+	@:hlNative("flight", "flight_get_flight_document_refusal_reason_interactive_state_transition_kind_unregistered")
+	public static function getFlightDocumentRefusalReasonInteractiveStateTransitionKindUnregistered():Int;
+	@:hlNative("flight", "flight_get_flight_document_refusal_reason_invalid_document")
+	public static function getFlightDocumentRefusalReasonInvalidDocument():Int;
+	@:hlNative("flight", "flight_get_flight_document_refusal_reason_invalid_escape")
+	public static function getFlightDocumentRefusalReasonInvalidEscape():Int;
+	@:hlNative("flight", "flight_get_flight_document_refusal_reason_key_code_units_limit_exceeded")
+	public static function getFlightDocumentRefusalReasonKeyCodeUnitsLimitExceeded():Int;
+	@:hlNative("flight", "flight_get_flight_document_refusal_reason_layout_target_ambiguous")
+	public static function getFlightDocumentRefusalReasonLayoutTargetAmbiguous():Int;
+	@:hlNative("flight", "flight_get_flight_document_refusal_reason_layout_target_unresolved")
+	public static function getFlightDocumentRefusalReasonLayoutTargetUnresolved():Int;
+	@:hlNative("flight", "flight_get_flight_document_refusal_reason_mixed_collection")
+	public static function getFlightDocumentRefusalReasonMixedCollection():Int;
+	@:hlNative("flight", "flight_get_flight_document_refusal_reason_multiple_root_values")
+	public static function getFlightDocumentRefusalReasonMultipleRootValues():Int;
+	@:hlNative("flight", "flight_get_flight_document_refusal_reason_nesting_depth_limit_exceeded")
+	public static function getFlightDocumentRefusalReasonNestingDepthLimitExceeded():Int;
+	@:hlNative("flight", "flight_get_flight_document_refusal_reason_node_kind_unregistered")
+	public static function getFlightDocumentRefusalReasonNodeKindUnregistered():Int;
+	@:hlNative("flight", "flight_get_flight_document_refusal_reason_number_out_of_range")
+	public static function getFlightDocumentRefusalReasonNumberOutOfRange():Int;
+	@:hlNative("flight", "flight_get_flight_document_refusal_reason_resource_kind_unregistered")
+	public static function getFlightDocumentRefusalReasonResourceKindUnregistered():Int;
+	@:hlNative("flight", "flight_get_flight_document_refusal_reason_resource_resolver_unregistered")
+	public static function getFlightDocumentRefusalReasonResourceResolverUnregistered():Int;
+	@:hlNative("flight", "flight_get_flight_document_refusal_reason_resource_unresolved")
+	public static function getFlightDocumentRefusalReasonResourceUnresolved():Int;
+	@:hlNative("flight", "flight_get_flight_document_refusal_reason_root_indentation")
+	public static function getFlightDocumentRefusalReasonRootIndentation():Int;
 	@:hlNative("flight", "flight_get_flight_document_refusal_reason_root_kind_mismatch")
 	public static function getFlightDocumentRefusalReasonRootKindMismatch():Int;
 	@:hlNative("flight", "flight_get_flight_document_refusal_reason_scalar_code_units_limit_exceeded")
@@ -1212,6 +1272,8 @@ extern class RawG1 {
 	public static function getLogSignalsOnLogEntry(arg0:hl.Bytes):hl.Bytes;
 	@:hlNative("flight", "flight_get_log_signals_on_log_error")
 	public static function getLogSignalsOnLogError(arg0:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_get_log_signals_sink")
+	public static function getLogSignalsSink(arg0:hl.Bytes):hl.Bytes;
 	@:hlNative("flight", "flight_get_log_sink_list_length")
 	public static function getLogSinkListLength(arg0:hl.Bytes):Int;
 	@:hlNative("flight", "flight_get_log_span_id")
@@ -1868,6 +1930,8 @@ extern class RawG1 {
 	public static function getNode2dAnimationPathX():Int;
 	@:hlNative("flight", "flight_get_node2d_animation_path_y")
 	public static function getNode2dAnimationPathY():Int;
+	@:hlNative("flight", "flight_get_node2d_blend_mode_key")
+	public static function getNode2dBlendModeKey(arg0:flight._hl.FlightNode):hl.Bytes;
 	@:hlNative("flight", "flight_get_node2d_fields_key")
 	public static function getNode2dFieldsKey():hl.Bytes;
 	@:hlNative("flight", "flight_get_node_2d_tween_list_at")
@@ -2938,68 +3002,4 @@ extern class RawG1 {
 	public static function getPhysics3DcolliderFilterCategoryBits(arg0:hl.Bytes):Int;
 	@:hlNative("flight", "flight_get_physics3_dcollider_filter_group_index")
 	public static function getPhysics3DcolliderFilterGroupIndex(arg0:hl.Bytes):Int;
-	@:hlNative("flight", "flight_get_physics3_dcollider_filter_mask_bits")
-	public static function getPhysics3DcolliderFilterMaskBits(arg0:hl.Bytes):Int;
-	@:hlNative("flight", "flight_get_physics3_dcollision_filter_category_bits")
-	public static function getPhysics3DcollisionFilterCategoryBits(arg0:hl.Bytes):Int;
-	@:hlNative("flight", "flight_get_physics3_dcollision_filter_group_index")
-	public static function getPhysics3DcollisionFilterGroupIndex(arg0:hl.Bytes):Int;
-	@:hlNative("flight", "flight_get_physics3_dcollision_filter_mask_bits")
-	public static function getPhysics3DcollisionFilterMaskBits(arg0:hl.Bytes):Int;
-	@:hlNative("flight", "flight_get_physics3_dcontact_constraint_contact")
-	public static function getPhysics3DcontactConstraintContact(arg0:hl.Bytes):Int;
-	@:hlNative("flight", "flight_get_physics3_dcontact_constraint_point_bias")
-	public static function getPhysics3DcontactConstraintPointBias(arg0:hl.Bytes):Float;
-	@:hlNative("flight", "flight_get_physics3_dcontact_constraint_point_count")
-	public static function getPhysics3DcontactConstraintPointCount(arg0:hl.Bytes):Int;
-	@:hlNative("flight", "flight_get_physics3_dcontact_constraint_point_feature_id")
-	public static function getPhysics3DcontactConstraintPointFeatureId(arg0:hl.Bytes):haxe.Int64;
-	@:hlNative("flight", "flight_get_physics3_dcontact_constraint_point_normal_impulse")
-	public static function getPhysics3DcontactConstraintPointNormalImpulse(arg0:hl.Bytes):Float;
-	@:hlNative("flight", "flight_get_physics3_dcontact_constraint_point_normal_mass")
-	public static function getPhysics3DcontactConstraintPointNormalMass(arg0:hl.Bytes):Float;
-	@:hlNative("flight", "flight_get_physics3_dcontact_constraint_point_tangent_impulse0")
-	public static function getPhysics3DcontactConstraintPointTangentImpulse0(arg0:hl.Bytes):Float;
-	@:hlNative("flight", "flight_get_physics3_dcontact_constraint_point_tangent_impulse1")
-	public static function getPhysics3DcontactConstraintPointTangentImpulse1(arg0:hl.Bytes):Float;
-	@:hlNative("flight", "flight_get_physics3_dcontact_constraint_point_tangent_mass0")
-	public static function getPhysics3DcontactConstraintPointTangentMass0(arg0:hl.Bytes):Float;
-	@:hlNative("flight", "flight_get_physics3_dcontact_constraint_point_tangent_mass1")
-	public static function getPhysics3DcontactConstraintPointTangentMass1(arg0:hl.Bytes):Float;
-	@:hlNative("flight", "flight_get_physics3_dcontact_constraint_points_at")
-	public static function getPhysics3DcontactConstraintPointsAt(arg0:hl.Bytes, arg1:Int):hl.Bytes;
-	@:hlNative("flight", "flight_get_physics3_dcontact_constraint_points_at_mut")
-	public static function getPhysics3DcontactConstraintPointsAtMut(arg0:hl.Bytes, arg1:Int):hl.Bytes;
-	@:hlNative("flight", "flight_get_physics3_dcontact_constraint_points_len")
-	public static function getPhysics3DcontactConstraintPointsLen(arg0:hl.Bytes):Int;
-	@:hlNative("flight", "flight_get_physics3_dcontact_constraint_tangent0_x")
-	public static function getPhysics3DcontactConstraintTangent0X(arg0:hl.Bytes):Float;
-	@:hlNative("flight", "flight_get_physics3_dcontact_constraint_tangent0_y")
-	public static function getPhysics3DcontactConstraintTangent0Y(arg0:hl.Bytes):Float;
-	@:hlNative("flight", "flight_get_physics3_dcontact_constraint_tangent0_z")
-	public static function getPhysics3DcontactConstraintTangent0Z(arg0:hl.Bytes):Float;
-	@:hlNative("flight", "flight_get_physics3_dcontact_constraint_tangent1_x")
-	public static function getPhysics3DcontactConstraintTangent1X(arg0:hl.Bytes):Float;
-	@:hlNative("flight", "flight_get_physics3_dcontact_constraint_tangent1_y")
-	public static function getPhysics3DcontactConstraintTangent1Y(arg0:hl.Bytes):Float;
-	@:hlNative("flight", "flight_get_physics3_dcontact_constraint_tangent1_z")
-	public static function getPhysics3DcontactConstraintTangent1Z(arg0:hl.Bytes):Float;
-	@:hlNative("flight", "flight_get_physics3_dcontact_point_depth")
-	public static function getPhysics3DcontactPointDepth(arg0:hl.Bytes):Float;
-	@:hlNative("flight", "flight_get_physics3_dcontact_point_feature_id")
-	public static function getPhysics3DcontactPointFeatureId(arg0:hl.Bytes):haxe.Int64;
-	@:hlNative("flight", "flight_get_physics3_dcontact_point_r_ax")
-	public static function getPhysics3DcontactPointRAx(arg0:hl.Bytes):Float;
-	@:hlNative("flight", "flight_get_physics3_dcontact_point_r_ay")
-	public static function getPhysics3DcontactPointRAy(arg0:hl.Bytes):Float;
-	@:hlNative("flight", "flight_get_physics3_dcontact_point_r_az")
-	public static function getPhysics3DcontactPointRAz(arg0:hl.Bytes):Float;
-	@:hlNative("flight", "flight_get_physics3_dcontact_point_r_bx")
-	public static function getPhysics3DcontactPointRBx(arg0:hl.Bytes):Float;
-	@:hlNative("flight", "flight_get_physics3_dcontact_point_r_by")
-	public static function getPhysics3DcontactPointRBy(arg0:hl.Bytes):Float;
-	@:hlNative("flight", "flight_get_physics3_dcontact_point_r_bz")
-	public static function getPhysics3DcontactPointRBz(arg0:hl.Bytes):Float;
-	@:hlNative("flight", "flight_get_physics3_dcontact_point_x")
-	public static function getPhysics3DcontactPointX(arg0:hl.Bytes):Float;
 }

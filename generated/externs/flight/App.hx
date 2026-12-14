@@ -1002,6 +1002,51 @@ extern inline function attachWindowResize(hostWindowGeometry:HostWindowGeometryC
 }
 #end
 #if (js && flight_esm)
+extern inline function dispatchWindowFocus(win:Dynamic, data:WindowFocusData):Void {
+	flight._js._fn.App.dispatchWindowFocus(win, data);
+}
+#else
+extern inline function dispatchWindowFocus(win:Dynamic, data:WindowFocusData):Void {
+#if hl
+	flight._hl._fn.App.dispatchWindowFocus(win, data);
+#elseif cpp
+	flight._cpp._fn.App.dispatchWindowFocus(win, data);
+#else
+	#error "flight.App: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
+extern inline function dispatchWindowResize(win:Dynamic, data:WindowResizeData):Void {
+	flight._js._fn.App.dispatchWindowResize(win, data);
+}
+#else
+extern inline function dispatchWindowResize(win:Dynamic, data:WindowResizeData):Void {
+#if hl
+	flight._hl._fn.App.dispatchWindowResize(win, data);
+#elseif cpp
+	flight._cpp._fn.App.dispatchWindowResize(win, data);
+#else
+	#error "flight.App: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
+extern inline function dispatchWindowScale(win:Dynamic, data:WindowScaleData):Void {
+	flight._js._fn.App.dispatchWindowScale(win, data);
+}
+#else
+extern inline function dispatchWindowScale(win:Dynamic, data:WindowScaleData):Void {
+#if hl
+	flight._hl._fn.App.dispatchWindowScale(win, data);
+#elseif cpp
+	flight._cpp._fn.App.dispatchWindowScale(win, data);
+#else
+	#error "flight.App: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
 extern inline function attachWindowState(hostWindowState:HostWindowStateCapability, win:Dynamic):Void {
 	flight._js._fn.App.attachWindowState(hostWindowState, win);
 }

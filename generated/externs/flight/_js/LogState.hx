@@ -9,7 +9,6 @@ typedef LogState = {
 	var onceKeys:js.lib.Set<String>;
 	var redactionPaths:Array<String>;
 	var serializers:js.lib.Map<String, flight._js.LogSerializer>;
-	var signals:Null<flight._js.LogSignals>;
 	var sinks:Array<flight._js.LogSink>;
 	var spans:Array<flight._js.LogSpan>;
 };

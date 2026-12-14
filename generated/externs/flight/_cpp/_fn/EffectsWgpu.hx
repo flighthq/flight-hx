@@ -31,6 +31,14 @@ extern class EffectsWgpu {
 	public static function registerWgpuConvolutionEffect(state:flight._cpp.WgpuRenderState):Void;
 	@:native("flight_register_wgpu_crt_effect")
 	public static function registerWgpuCrtEffect(state:flight._cpp.WgpuRenderState):Void;
+	@:native("flight_create_wgpu_custom_shader_effect_bindings")
+	public static function createWgpuCustomShaderEffectBindings(uniformByteSize:Int):flight._cpp.WgpuCustomShaderEffectBindings;
+	@:native("flight_register_wgpu_custom_shader_effect")
+	public static function registerWgpuCustomShaderEffect(state:flight._cpp.WgpuRenderState):Void;
+	@:native("flight_set_wgpu_custom_shader_effect_bitmap_binding")
+	public static function setWgpuCustomShaderEffectBitmapBinding(out:flight._cpp.WgpuCustomShaderEffectBindings, name:cpp.ConstCharStar):Void;
+	@:native("flight_set_wgpu_custom_shader_effect_uniform_binding")
+	public static function setWgpuCustomShaderEffectUniformBinding(out:flight._cpp.WgpuCustomShaderEffectBindings, name:cpp.ConstCharStar, byteOffset:Int, valueCount:Int, byteStride:Int):Void;
 	@:native("flight_register_wgpu_directional_blur_effect")
 	public static function registerWgpuDirectionalBlurEffect(state:flight._cpp.WgpuRenderState):Void;
 	@:native("flight_register_wgpu_displacement_effect")

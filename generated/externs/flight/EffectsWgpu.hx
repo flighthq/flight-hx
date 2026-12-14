@@ -225,6 +225,50 @@ extern inline function registerWgpuCrtEffect(state:WgpuRenderState):Void {
 #end
 }
 #end
+#if (hl || cpp)
+extern inline function createWgpuCustomShaderEffectBindings(uniformByteSize:Int):WgpuCustomShaderEffectBindings {
+#if hl
+	return flight._hl._fn.EffectsWgpu.createWgpuCustomShaderEffectBindings(uniformByteSize);
+#elseif cpp
+	return flight._cpp._fn.EffectsWgpu.createWgpuCustomShaderEffectBindings(uniformByteSize);
+#else
+	#error "flight.EffectsWgpu: no backend for this target."
+#end
+}
+#end
+#if (hl || cpp)
+extern inline function registerWgpuCustomShaderEffect(state:WgpuRenderState):Void {
+#if hl
+	flight._hl._fn.EffectsWgpu.registerWgpuCustomShaderEffect(state);
+#elseif cpp
+	flight._cpp._fn.EffectsWgpu.registerWgpuCustomShaderEffect(state);
+#else
+	#error "flight.EffectsWgpu: no backend for this target."
+#end
+}
+#end
+#if (hl || cpp)
+extern inline function setWgpuCustomShaderEffectBitmapBinding(out:WgpuCustomShaderEffectBindings, name:String):Void {
+#if hl
+	flight._hl._fn.EffectsWgpu.setWgpuCustomShaderEffectBitmapBinding(out, cast name);
+#elseif cpp
+	flight._cpp._fn.EffectsWgpu.setWgpuCustomShaderEffectBitmapBinding(out, cast name);
+#else
+	#error "flight.EffectsWgpu: no backend for this target."
+#end
+}
+#end
+#if (hl || cpp)
+extern inline function setWgpuCustomShaderEffectUniformBinding(out:WgpuCustomShaderEffectBindings, name:String, byteOffset:Int, valueCount:Int, byteStride:Int):Void {
+#if hl
+	flight._hl._fn.EffectsWgpu.setWgpuCustomShaderEffectUniformBinding(out, cast name, byteOffset, valueCount, byteStride);
+#elseif cpp
+	flight._cpp._fn.EffectsWgpu.setWgpuCustomShaderEffectUniformBinding(out, cast name, byteOffset, valueCount, byteStride);
+#else
+	#error "flight.EffectsWgpu: no backend for this target."
+#end
+}
+#end
 #if (js && flight_esm)
 extern inline function registerWgpuDirectionalBlurEffect(state:WgpuRenderState):Void {
 	flight._js._fn.EffectsWgpu.registerWgpuDirectionalBlurEffect(state);

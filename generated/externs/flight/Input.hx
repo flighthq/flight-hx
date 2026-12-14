@@ -91,21 +91,6 @@ extern inline function attachWheelInput(hostInputIngress:HostInputIngressCapabil
 }
 #end
 #if (js && flight_esm)
-extern inline function setInputTextCandidateRectangle(hostInputTextInput:HostInputTextInputCapability, source:InputIngressSource, rectangle:InputTextCandidateRectangle):Bool {
-	return flight._js._fn.Input.setInputTextCandidateRectangle(hostInputTextInput, source, rectangle);
-}
-#else
-extern inline function setInputTextCandidateRectangle(hostInputTextInput:HostInputTextInputCapability, source:InputIngressSource, rectangle:InputTextCandidateRectangle):Bool {
-#if hl
-	return flight._hl._fn.Input.setInputTextCandidateRectangle(hostInputTextInput, source, rectangle);
-#elseif cpp
-	return flight._cpp._fn.Input.setInputTextCandidateRectangle(hostInputTextInput, source, rectangle);
-#else
-	#error "flight.Input: no backend for this target."
-#end
-}
-#end
-#if (js && flight_esm)
 extern inline function detachGamepadInput(manager:Dynamic, source:InputIngressSource):Void {
 	flight._js._fn.Input.detachGamepadInput(manager, source);
 }
@@ -190,6 +175,276 @@ extern inline function detachWheelInput(manager:Dynamic, source:InputIngressSour
 	flight._hl._fn.Input.detachWheelInput(manager, source);
 #elseif cpp
 	flight._cpp._fn.Input.detachWheelInput(manager, source);
+#else
+	#error "flight.Input: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
+extern inline function dispatchInputGamepadAxisMove(manager:Dynamic, data:InputGamepadAxisData):Void {
+	flight._js._fn.Input.dispatchInputGamepadAxisMove(manager, data);
+}
+#else
+extern inline function dispatchInputGamepadAxisMove(manager:Dynamic, data:InputGamepadAxisData):Void {
+#if hl
+	flight._hl._fn.Input.dispatchInputGamepadAxisMove(manager, data);
+#elseif cpp
+	flight._cpp._fn.Input.dispatchInputGamepadAxisMove(manager, data);
+#else
+	#error "flight.Input: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
+extern inline function dispatchInputGamepadButtonDown(manager:Dynamic, data:InputGamepadButtonData):Void {
+	flight._js._fn.Input.dispatchInputGamepadButtonDown(manager, data);
+}
+#else
+extern inline function dispatchInputGamepadButtonDown(manager:Dynamic, data:InputGamepadButtonData):Void {
+#if hl
+	flight._hl._fn.Input.dispatchInputGamepadButtonDown(manager, data);
+#elseif cpp
+	flight._cpp._fn.Input.dispatchInputGamepadButtonDown(manager, data);
+#else
+	#error "flight.Input: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
+extern inline function dispatchInputGamepadButtonUp(manager:Dynamic, data:InputGamepadButtonData):Void {
+	flight._js._fn.Input.dispatchInputGamepadButtonUp(manager, data);
+}
+#else
+extern inline function dispatchInputGamepadButtonUp(manager:Dynamic, data:InputGamepadButtonData):Void {
+#if hl
+	flight._hl._fn.Input.dispatchInputGamepadButtonUp(manager, data);
+#elseif cpp
+	flight._cpp._fn.Input.dispatchInputGamepadButtonUp(manager, data);
+#else
+	#error "flight.Input: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
+extern inline function dispatchInputGamepadConnect(manager:Dynamic, data:InputGamepadConnectData):Void {
+	flight._js._fn.Input.dispatchInputGamepadConnect(manager, data);
+}
+#else
+extern inline function dispatchInputGamepadConnect(manager:Dynamic, data:InputGamepadConnectData):Void {
+#if hl
+	flight._hl._fn.Input.dispatchInputGamepadConnect(manager, data);
+#elseif cpp
+	flight._cpp._fn.Input.dispatchInputGamepadConnect(manager, data);
+#else
+	#error "flight.Input: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
+extern inline function dispatchInputGamepadDisconnect(manager:Dynamic, data:InputGamepadConnectData):Void {
+	flight._js._fn.Input.dispatchInputGamepadDisconnect(manager, data);
+}
+#else
+extern inline function dispatchInputGamepadDisconnect(manager:Dynamic, data:InputGamepadConnectData):Void {
+#if hl
+	flight._hl._fn.Input.dispatchInputGamepadDisconnect(manager, data);
+#elseif cpp
+	flight._cpp._fn.Input.dispatchInputGamepadDisconnect(manager, data);
+#else
+	#error "flight.Input: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
+extern inline function dispatchInputKeyDown(manager:Dynamic, data:InputKeyboardData):Void {
+	flight._js._fn.Input.dispatchInputKeyDown(manager, data);
+}
+#else
+extern inline function dispatchInputKeyDown(manager:Dynamic, data:InputKeyboardData):Void {
+#if hl
+	flight._hl._fn.Input.dispatchInputKeyDown(manager, data);
+#elseif cpp
+	flight._cpp._fn.Input.dispatchInputKeyDown(manager, data);
+#else
+	#error "flight.Input: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
+extern inline function dispatchInputKeyUp(manager:Dynamic, data:InputKeyboardData):Void {
+	flight._js._fn.Input.dispatchInputKeyUp(manager, data);
+}
+#else
+extern inline function dispatchInputKeyUp(manager:Dynamic, data:InputKeyboardData):Void {
+#if hl
+	flight._hl._fn.Input.dispatchInputKeyUp(manager, data);
+#elseif cpp
+	flight._cpp._fn.Input.dispatchInputKeyUp(manager, data);
+#else
+	#error "flight.Input: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
+extern inline function dispatchInputPointerCancel(manager:Dynamic, data:InputPointerData):Void {
+	flight._js._fn.Input.dispatchInputPointerCancel(manager, data);
+}
+#else
+extern inline function dispatchInputPointerCancel(manager:Dynamic, data:InputPointerData):Void {
+#if hl
+	flight._hl._fn.Input.dispatchInputPointerCancel(manager, data);
+#elseif cpp
+	flight._cpp._fn.Input.dispatchInputPointerCancel(manager, data);
+#else
+	#error "flight.Input: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
+extern inline function dispatchInputPointerDown(manager:Dynamic, data:InputPointerData):Void {
+	flight._js._fn.Input.dispatchInputPointerDown(manager, data);
+}
+#else
+extern inline function dispatchInputPointerDown(manager:Dynamic, data:InputPointerData):Void {
+#if hl
+	flight._hl._fn.Input.dispatchInputPointerDown(manager, data);
+#elseif cpp
+	flight._cpp._fn.Input.dispatchInputPointerDown(manager, data);
+#else
+	#error "flight.Input: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
+extern inline function dispatchInputPointerLeave(manager:Dynamic, data:InputPointerData):Void {
+	flight._js._fn.Input.dispatchInputPointerLeave(manager, data);
+}
+#else
+extern inline function dispatchInputPointerLeave(manager:Dynamic, data:InputPointerData):Void {
+#if hl
+	flight._hl._fn.Input.dispatchInputPointerLeave(manager, data);
+#elseif cpp
+	flight._cpp._fn.Input.dispatchInputPointerLeave(manager, data);
+#else
+	#error "flight.Input: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
+extern inline function dispatchInputPointerMove(manager:Dynamic, data:InputPointerData):Void {
+	flight._js._fn.Input.dispatchInputPointerMove(manager, data);
+}
+#else
+extern inline function dispatchInputPointerMove(manager:Dynamic, data:InputPointerData):Void {
+#if hl
+	flight._hl._fn.Input.dispatchInputPointerMove(manager, data);
+#elseif cpp
+	flight._cpp._fn.Input.dispatchInputPointerMove(manager, data);
+#else
+	#error "flight.Input: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
+extern inline function dispatchInputPointerMoveRelative(manager:Dynamic, data:InputPointerData):Void {
+	flight._js._fn.Input.dispatchInputPointerMoveRelative(manager, data);
+}
+#else
+extern inline function dispatchInputPointerMoveRelative(manager:Dynamic, data:InputPointerData):Void {
+#if hl
+	flight._hl._fn.Input.dispatchInputPointerMoveRelative(manager, data);
+#elseif cpp
+	flight._cpp._fn.Input.dispatchInputPointerMoveRelative(manager, data);
+#else
+	#error "flight.Input: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
+extern inline function dispatchInputPointerUp(manager:Dynamic, data:InputPointerData):Void {
+	flight._js._fn.Input.dispatchInputPointerUp(manager, data);
+}
+#else
+extern inline function dispatchInputPointerUp(manager:Dynamic, data:InputPointerData):Void {
+#if hl
+	flight._hl._fn.Input.dispatchInputPointerUp(manager, data);
+#elseif cpp
+	flight._cpp._fn.Input.dispatchInputPointerUp(manager, data);
+#else
+	#error "flight.Input: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
+extern inline function dispatchInputTextEdit(manager:Dynamic, data:InputTextData):Void {
+	flight._js._fn.Input.dispatchInputTextEdit(manager, data);
+}
+#else
+extern inline function dispatchInputTextEdit(manager:Dynamic, data:InputTextData):Void {
+#if hl
+	flight._hl._fn.Input.dispatchInputTextEdit(manager, data);
+#elseif cpp
+	flight._cpp._fn.Input.dispatchInputTextEdit(manager, data);
+#else
+	#error "flight.Input: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
+extern inline function dispatchInputTextInput(manager:Dynamic, data:InputTextData):Void {
+	flight._js._fn.Input.dispatchInputTextInput(manager, data);
+}
+#else
+extern inline function dispatchInputTextInput(manager:Dynamic, data:InputTextData):Void {
+#if hl
+	flight._hl._fn.Input.dispatchInputTextInput(manager, data);
+#elseif cpp
+	flight._cpp._fn.Input.dispatchInputTextInput(manager, data);
+#else
+	#error "flight.Input: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
+extern inline function dispatchInputWheel(manager:Dynamic, data:InputPointerData):Void {
+	flight._js._fn.Input.dispatchInputWheel(manager, data);
+}
+#else
+extern inline function dispatchInputWheel(manager:Dynamic, data:InputPointerData):Void {
+#if hl
+	flight._hl._fn.Input.dispatchInputWheel(manager, data);
+#elseif cpp
+	flight._cpp._fn.Input.dispatchInputWheel(manager, data);
+#else
+	#error "flight.Input: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
+extern inline function setInputCursorPosition(hostInputCursorPosition:HostInputCursorPositionCapability, source:InputIngressSource, x:Float, y:Float):Bool {
+	return flight._js._fn.Input.setInputCursorPosition(hostInputCursorPosition, source, x, y);
+}
+#else
+extern inline function setInputCursorPosition(hostInputCursorPosition:HostInputCursorPositionCapability, source:InputIngressSource, x:Float, y:Float):Bool {
+#if hl
+	return flight._hl._fn.Input.setInputCursorPosition(hostInputCursorPosition, source, x, y);
+#elseif cpp
+	return flight._cpp._fn.Input.setInputCursorPosition(hostInputCursorPosition, source, x, y);
+#else
+	#error "flight.Input: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
+extern inline function setInputTextCandidateRectangle(hostInputTextInput:HostInputTextInputCapability, source:InputIngressSource, rectangle:InputTextCandidateRectangle):Bool {
+	return flight._js._fn.Input.setInputTextCandidateRectangle(hostInputTextInput, source, rectangle);
+}
+#else
+extern inline function setInputTextCandidateRectangle(hostInputTextInput:HostInputTextInputCapability, source:InputIngressSource, rectangle:InputTextCandidateRectangle):Bool {
+#if hl
+	return flight._hl._fn.Input.setInputTextCandidateRectangle(hostInputTextInput, source, rectangle);
+#elseif cpp
+	return flight._cpp._fn.Input.setInputTextCandidateRectangle(hostInputTextInput, source, rectangle);
 #else
 	#error "flight.Input: no backend for this target."
 #end

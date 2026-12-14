@@ -338,6 +338,16 @@ extern class RawV {
 	public static function vecScreenInfoLen(arg0:hl.Bytes):Int;
 	@:hlNative("flight", "flight_vec_screen_info_push")
 	public static function vecScreenInfoPush(arg0:hl.Bytes, arg1:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_vec_screen_mode_create")
+	public static function vecScreenModeCreate():hl.Bytes;
+	@:hlNative("flight", "flight_vec_screen_mode_free")
+	public static function vecScreenModeFree(arg0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_vec_screen_mode_get")
+	public static function vecScreenModeGet(arg0:hl.Bytes, arg1:Int):hl.Bytes;
+	@:hlNative("flight", "flight_vec_screen_mode_len")
+	public static function vecScreenModeLen(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_vec_screen_mode_push")
+	public static function vecScreenModePush(arg0:hl.Bytes, arg1:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_vec_sfnt_font_table_create")
 	public static function vecSfntFontTableCreate():hl.Bytes;
 	@:hlNative("flight", "flight_vec_sfnt_font_table_free")
@@ -356,6 +366,8 @@ extern class RawV {
 	public static function vecShapeCommandTokenGet(arg0:hl.Bytes, arg1:Int):hl.Bytes;
 	@:hlNative("flight", "flight_vec_shape_command_token_len")
 	public static function vecShapeCommandTokenLen(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_vec_shape_command_token_push")
+	public static function vecShapeCommandTokenPush(arg0:hl.Bytes, arg1:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_vec_shortcut_modifier_create")
 	public static function vecShortcutModifierCreate():hl.Bytes;
 	@:hlNative("flight", "flight_vec_shortcut_modifier_free")

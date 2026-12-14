@@ -338,6 +338,16 @@ extern class RawV {
 	public static function vecScreenInfoLen(arg0:cpp.Star<cpp.Void>):Int;
 	@:native("flight_vec_screen_info_push")
 	public static function vecScreenInfoPush(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_vec_screen_mode_create")
+	public static function vecScreenModeCreate():cpp.Star<cpp.Void>;
+	@:native("flight_vec_screen_mode_free")
+	public static function vecScreenModeFree(arg0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_vec_screen_mode_get")
+	public static function vecScreenModeGet(arg0:cpp.Star<cpp.Void>, arg1:Int):cpp.Star<cpp.Void>;
+	@:native("flight_vec_screen_mode_len")
+	public static function vecScreenModeLen(arg0:cpp.Star<cpp.Void>):Int;
+	@:native("flight_vec_screen_mode_push")
+	public static function vecScreenModePush(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_vec_sfnt_font_table_create")
 	public static function vecSfntFontTableCreate():cpp.Star<cpp.Void>;
 	@:native("flight_vec_sfnt_font_table_free")
@@ -356,6 +366,8 @@ extern class RawV {
 	public static function vecShapeCommandTokenGet(arg0:cpp.Star<cpp.Void>, arg1:Int):cpp.Star<cpp.Void>;
 	@:native("flight_vec_shape_command_token_len")
 	public static function vecShapeCommandTokenLen(arg0:cpp.Star<cpp.Void>):Int;
+	@:native("flight_vec_shape_command_token_push")
+	public static function vecShapeCommandTokenPush(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_vec_shortcut_modifier_create")
 	public static function vecShortcutModifierCreate():cpp.Star<cpp.Void>;
 	@:native("flight_vec_shortcut_modifier_free")

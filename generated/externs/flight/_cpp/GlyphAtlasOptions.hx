@@ -20,6 +20,25 @@ private extern class GlyphAtlasOptions_OptionFieldFfi {
 	static function set_padding(ptr:cpp.Star<cpp.Void>, value:Int):Bool;
 }
 
+private extern class GlyphAtlasOptions_OptionalU32FieldFfi {
+	@:native("flight_has_glyph_atlas_options_antialiasing")
+	static function has_antialiasing(ptr:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_clear_glyph_atlas_options_antialiasing")
+	static function clear_antialiasing(ptr:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_get_glyph_atlas_options_antialiasing")
+	static function get_antialiasing(ptr:cpp.Star<cpp.Void>, out:cpp.RawPointer<cpp.UInt32>):Bool;
+	@:native("flight_set_glyph_atlas_options_antialiasing")
+	static function set_antialiasing(ptr:cpp.Star<cpp.Void>, value:Int):Bool;
+	@:native("flight_has_glyph_atlas_options_hinting")
+	static function has_hinting(ptr:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_clear_glyph_atlas_options_hinting")
+	static function clear_hinting(ptr:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_get_glyph_atlas_options_hinting")
+	static function get_hinting(ptr:cpp.Star<cpp.Void>, out:cpp.RawPointer<cpp.UInt32>):Bool;
+	@:native("flight_set_glyph_atlas_options_hinting")
+	static function set_hinting(ptr:cpp.Star<cpp.Void>, value:Int):Bool;
+}
+
 private extern class GlyphAtlasOptions_DirectStringFieldFfi {
 	@:native("flight_get_glyph_atlas_options_font_family")
 	static function get_fontFamily(ptr:cpp.Star<cpp.Void>):cpp.RawPointer<cpp.Char>;
@@ -106,6 +125,45 @@ abstract GlyphAtlasOptions(cpp.Star<cpp.Void>) {
 		GlyphAtlasOptions_DirectStringFieldFfi.set_fontFamily(this, cast value);
 		return value;
 	}
+
+
+	public var antialiasing(get, set):Null<flight.GlyphAntialiasing>;
+
+	inline function get_antialiasing():Null<flight.GlyphAntialiasing> {
+		var out:cpp.UInt32 = 0;
+		return GlyphAtlasOptions_OptionalU32FieldFfi.get_antialiasing(this, cpp.RawPointer.addressOf(out)) ? cast out : null;
+	}
+
+	inline function set_antialiasing(value:Null<flight.GlyphAntialiasing>):Null<flight.GlyphAntialiasing> {
+		if (value == null) {
+			GlyphAtlasOptions_OptionalU32FieldFfi.clear_antialiasing(this);
+			return null;
+		}
+		GlyphAtlasOptions_OptionalU32FieldFfi.set_antialiasing(this, cast value);
+		return value;
+	}
+
+	public inline function hasAntialiasing():Bool return GlyphAtlasOptions_OptionalU32FieldFfi.has_antialiasing(this);
+	public inline function clearAntialiasing():Bool return GlyphAtlasOptions_OptionalU32FieldFfi.clear_antialiasing(this);
+
+	public var hinting(get, set):Null<flight.GlyphHinting>;
+
+	inline function get_hinting():Null<flight.GlyphHinting> {
+		var out:cpp.UInt32 = 0;
+		return GlyphAtlasOptions_OptionalU32FieldFfi.get_hinting(this, cpp.RawPointer.addressOf(out)) ? cast out : null;
+	}
+
+	inline function set_hinting(value:Null<flight.GlyphHinting>):Null<flight.GlyphHinting> {
+		if (value == null) {
+			GlyphAtlasOptions_OptionalU32FieldFfi.clear_hinting(this);
+			return null;
+		}
+		GlyphAtlasOptions_OptionalU32FieldFfi.set_hinting(this, cast value);
+		return value;
+	}
+
+	public inline function hasHinting():Bool return GlyphAtlasOptions_OptionalU32FieldFfi.has_hinting(this);
+	public inline function clearHinting():Bool return GlyphAtlasOptions_OptionalU32FieldFfi.clear_hinting(this);
 
 
 	public var padding(get, set):Null<Int>;

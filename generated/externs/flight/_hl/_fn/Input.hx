@@ -13,8 +13,6 @@ extern class Input {
 	public static function attachTextInput(hostInputIngress:flight._hl.HostInputIngressCapability, manager:hl.Bytes, source:flight._hl.InputIngressSource, options:flight._hl.AttachInputOptions):Void;
 	@:hlNative("flight", "flight_attach_wheel_input")
 	public static function attachWheelInput(hostInputIngress:flight._hl.HostInputIngressCapability, manager:hl.Bytes, source:flight._hl.InputIngressSource, options:flight._hl.AttachInputOptions):Void;
-	@:hlNative("flight", "flight_set_input_text_candidate_rectangle")
-	public static function setInputTextCandidateRectangle(hostInputTextInput:flight._hl.HostInputTextInputCapability, source:flight._hl.InputIngressSource, rectangle:flight._hl.InputTextCandidateRectangle):Bool;
 	@:hlNative("flight", "flight_detach_gamepad_input")
 	public static function detachGamepadInput(manager:hl.Bytes, source:flight._hl.InputIngressSource):Void;
 	@:hlNative("flight", "flight_detach_keyboard_input")
@@ -27,6 +25,42 @@ extern class Input {
 	public static function detachTextInput(manager:hl.Bytes, source:flight._hl.InputIngressSource):Void;
 	@:hlNative("flight", "flight_detach_wheel_input")
 	public static function detachWheelInput(manager:hl.Bytes, source:flight._hl.InputIngressSource):Void;
+	@:hlNative("flight", "flight_dispatch_input_gamepad_axis_move")
+	public static function dispatchInputGamepadAxisMove(manager:hl.Bytes, data:flight._hl.InputGamepadAxisData):Void;
+	@:hlNative("flight", "flight_dispatch_input_gamepad_button_down")
+	public static function dispatchInputGamepadButtonDown(manager:hl.Bytes, data:flight._hl.InputGamepadButtonData):Void;
+	@:hlNative("flight", "flight_dispatch_input_gamepad_button_up")
+	public static function dispatchInputGamepadButtonUp(manager:hl.Bytes, data:flight._hl.InputGamepadButtonData):Void;
+	@:hlNative("flight", "flight_dispatch_input_gamepad_connect")
+	public static function dispatchInputGamepadConnect(manager:hl.Bytes, data:flight._hl.InputGamepadConnectData):Void;
+	@:hlNative("flight", "flight_dispatch_input_gamepad_disconnect")
+	public static function dispatchInputGamepadDisconnect(manager:hl.Bytes, data:flight._hl.InputGamepadConnectData):Void;
+	@:hlNative("flight", "flight_dispatch_input_key_down")
+	public static function dispatchInputKeyDown(manager:hl.Bytes, data:flight._hl.InputKeyboardData):Void;
+	@:hlNative("flight", "flight_dispatch_input_key_up")
+	public static function dispatchInputKeyUp(manager:hl.Bytes, data:flight._hl.InputKeyboardData):Void;
+	@:hlNative("flight", "flight_dispatch_input_pointer_cancel")
+	public static function dispatchInputPointerCancel(manager:hl.Bytes, data:flight._hl.InputPointerData):Void;
+	@:hlNative("flight", "flight_dispatch_input_pointer_down")
+	public static function dispatchInputPointerDown(manager:hl.Bytes, data:flight._hl.InputPointerData):Void;
+	@:hlNative("flight", "flight_dispatch_input_pointer_leave")
+	public static function dispatchInputPointerLeave(manager:hl.Bytes, data:flight._hl.InputPointerData):Void;
+	@:hlNative("flight", "flight_dispatch_input_pointer_move")
+	public static function dispatchInputPointerMove(manager:hl.Bytes, data:flight._hl.InputPointerData):Void;
+	@:hlNative("flight", "flight_dispatch_input_pointer_move_relative")
+	public static function dispatchInputPointerMoveRelative(manager:hl.Bytes, data:flight._hl.InputPointerData):Void;
+	@:hlNative("flight", "flight_dispatch_input_pointer_up")
+	public static function dispatchInputPointerUp(manager:hl.Bytes, data:flight._hl.InputPointerData):Void;
+	@:hlNative("flight", "flight_dispatch_input_text_edit")
+	public static function dispatchInputTextEdit(manager:hl.Bytes, data:flight._hl.InputTextData):Void;
+	@:hlNative("flight", "flight_dispatch_input_text_input")
+	public static function dispatchInputTextInput(manager:hl.Bytes, data:flight._hl.InputTextData):Void;
+	@:hlNative("flight", "flight_dispatch_input_wheel")
+	public static function dispatchInputWheel(manager:hl.Bytes, data:flight._hl.InputPointerData):Void;
+	@:hlNative("flight", "flight_set_input_cursor_position")
+	public static function setInputCursorPosition(hostInputCursorPosition:flight._hl.HostInputCursorPositionCapability, source:flight._hl.InputIngressSource, x:Float, y:Float):Bool;
+	@:hlNative("flight", "flight_set_input_text_candidate_rectangle")
+	public static function setInputTextCandidateRectangle(hostInputTextInput:flight._hl.HostInputTextInputCapability, source:flight._hl.InputIngressSource, rectangle:flight._hl.InputTextCandidateRectangle):Bool;
 	@:hlNative("flight", "flight_apply_gamepad_axis_dead_zone")
 	public static function applyGamepadAxisDeadZone(value:Single, deadZone:Single):Single;
 	@:hlNative("flight", "flight_apply_gamepad_stick_dead_zone")

@@ -52,16 +52,6 @@ extern inline function createPowerContext():PowerContext {
 extern inline function acquirePowerKeepAwake(hostPowerKeepAwake:HostPowerKeepAwakeCapability, mode:Null<Dynamic>):PowerKeepAwakeAcquireFuture {
 	return flight._js._fn.Power.acquirePowerKeepAwake(hostPowerKeepAwake, mode);
 }
-#else
-extern inline function acquirePowerKeepAwake(hostPowerKeepAwake:HostPowerKeepAwakeCapability, mode:Int):PowerKeepAwakeAcquireFuture {
-#if hl
-	return flight._hl._fn.Power.acquirePowerKeepAwake(hostPowerKeepAwake, mode);
-#elseif cpp
-	return flight._cpp._fn.Power.acquirePowerKeepAwake(hostPowerKeepAwake, mode);
-#else
-	#error "flight.Power: no backend for this target."
-#end
-}
 #end
 #if (js && flight_esm)
 extern inline function attachPower(hostPowerStatus:Null<HostPowerStatusCapability>, hostPowerChange:Null<HostPowerChangeCapability>, hostPowerSessionLock:Null<HostPowerSessionLockCapability>, hostPowerSuspension:Null<HostPowerSuspensionCapability>, hostPowerThermal:Null<HostPowerThermalCapability>, hostPowerIdle:Null<HostPowerIdleCapability>, power:Power, idleThresholdSeconds:Null<Float>):Void {
@@ -277,16 +267,6 @@ extern inline function makePowerStatus():PowerStatus {
 extern inline function releasePowerKeepAwake(hostPowerKeepAwake:HostPowerKeepAwakeCapability):PowerKeepAwakeReleaseFuture {
 	return flight._js._fn.Power.releasePowerKeepAwake(hostPowerKeepAwake);
 }
-#else
-extern inline function releasePowerKeepAwake(hostPowerKeepAwake:HostPowerKeepAwakeCapability):PowerKeepAwakeReleaseFuture {
-#if hl
-	return flight._hl._fn.Power.releasePowerKeepAwake(hostPowerKeepAwake);
-#elseif cpp
-	return flight._cpp._fn.Power.releasePowerKeepAwake(hostPowerKeepAwake);
-#else
-	#error "flight.Power: no backend for this target."
-#end
-}
 #end
 #if (js && flight_esm)
 extern inline function setPowerIdlePollingIntervalMs(context:PowerContext, intervalMs:Float):Void {
@@ -334,21 +314,6 @@ extern inline function freePowerContext(ptr:PowerContext):Void {
 }
 #end
 #if (js && flight_esm)
-extern inline function freePowerKeepAwakeAcquireFuture(ptr:PowerKeepAwakeAcquireFuture):Void {
-	flight._js._fn.Power.freePowerKeepAwakeAcquireFuture(ptr);
-}
-#else
-extern inline function freePowerKeepAwakeAcquireFuture(ptr:PowerKeepAwakeAcquireFuture):Void {
-#if hl
-	flight._hl._fn.Power.freePowerKeepAwakeAcquireFuture(ptr);
-#elseif cpp
-	flight._cpp._fn.Power.freePowerKeepAwakeAcquireFuture(ptr);
-#else
-	#error "flight.Power: no backend for this target."
-#end
-}
-#end
-#if (js && flight_esm)
 extern inline function freePowerBatteryHealth(ptr:PowerBatteryHealth):Void {
 	flight._js._fn.Power.freePowerBatteryHealth(ptr);
 }
@@ -373,21 +338,6 @@ extern inline function freePowerStatus(ptr:PowerStatus):Void {
 	flight._hl._fn.Power.freePowerStatus(ptr);
 #elseif cpp
 	flight._cpp._fn.Power.freePowerStatus(ptr);
-#else
-	#error "flight.Power: no backend for this target."
-#end
-}
-#end
-#if (js && flight_esm)
-extern inline function freePowerKeepAwakeReleaseFuture(ptr:PowerKeepAwakeReleaseFuture):Void {
-	flight._js._fn.Power.freePowerKeepAwakeReleaseFuture(ptr);
-}
-#else
-extern inline function freePowerKeepAwakeReleaseFuture(ptr:PowerKeepAwakeReleaseFuture):Void {
-#if hl
-	flight._hl._fn.Power.freePowerKeepAwakeReleaseFuture(ptr);
-#elseif cpp
-	flight._cpp._fn.Power.freePowerKeepAwakeReleaseFuture(ptr);
 #else
 	#error "flight.Power: no backend for this target."
 #end

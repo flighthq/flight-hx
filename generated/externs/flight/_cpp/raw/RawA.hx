@@ -24,6 +24,8 @@ extern class RawA {
 	public static function acquirePathMesh(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Float):cpp.Star<cpp.Void>;
 	@:native("flight_acquire_path_mesh_typed")
 	public static function acquirePathMeshTyped(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Float):cpp.Star<cpp.Void>;
+	@:native("flight_acquire_power_keep_awake")
+	public static function acquirePowerKeepAwake(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>):Void;
 	@:native("flight_acquire_shaped_run")
 	public static function acquireShapedRun(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_acquire_wgpu_render_texture")
@@ -74,6 +76,8 @@ extern class RawA {
 	public static function advanceLogSink(arg0:cpp.Star<cpp.Void>, arg1:Float):Void;
 	@:native("flight_allocate_glyph_rasterizer_backend_from_glyph_outline_source")
 	public static function allocateGlyphRasterizerBackendFromGlyphOutlineSource(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	@:native("flight_allocate_hinted_glyph_rasterizer_backend_from_glyph_outline_source")
+	public static function allocateHintedGlyphRasterizerBackendFromGlyphOutlineSource(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_allocate_sampler_entity")
 	public static function allocateSamplerEntity():cpp.Star<cpp.Void>;
 	@:native("flight_analyze_skeleton_2d_json")

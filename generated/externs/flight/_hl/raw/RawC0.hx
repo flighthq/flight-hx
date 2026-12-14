@@ -1648,6 +1648,8 @@ extern class RawC0 {
 	public static function createBitmapGlowOptions():hl.Bytes;
 	@:hlNative("flight", "flight_create_bitmap_gradient_glow_options")
 	public static function createBitmapGradientGlowOptions():hl.Bytes;
+	@:hlNative("flight", "flight_create_bitmap_histogram")
+	public static function createBitmapHistogram():hl.Bytes;
 	@:hlNative("flight", "flight_create_bitmap_inner_glow_options")
 	public static function createBitmapInnerGlowOptions():hl.Bytes;
 	@:hlNative("flight", "flight_create_bitmap_inner_shadow_options")
@@ -1730,6 +1732,8 @@ extern class RawC0 {
 	public static function createChildLogContext(arg0:hl.Bytes, arg1:hl.Bytes, arg2:Bool, arg3:hl.Bytes):hl.Bytes;
 	@:hlNative("flight", "flight_create_circle_mesh_geometry")
 	public static function createCircleMeshGeometry(arg0:Float, arg1:Int):hl.Bytes;
+	@:hlNative("flight", "flight_create_clip_guards")
+	public static function createClipGuards(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes, arg3:hl.Bytes):hl.Bytes;
 	@:hlNative("flight", "flight_create_clip_region_from_contours")
 	public static function createClipRegionFromContours(arg0:hl.Bytes, arg1:hl.Bytes, arg2:Int, arg3:Int):hl.Bytes;
 	@:hlNative("flight", "flight_create_clipboard_write_item")
@@ -1814,12 +1818,18 @@ extern class RawC0 {
 	public static function createCollisionShape3dFromSphere(arg0:hl.Bytes):hl.Bytes;
 	@:hlNative("flight", "flight_create_collision_sphere_3d")
 	public static function createCollisionSphere3d():hl.Bytes;
+	@:hlNative("flight", "flight_create_collision_test_explanation_2d")
+	public static function createCollisionTestExplanation2d():hl.Bytes;
+	@:hlNative("flight", "flight_create_collision_test_explanation_3d")
+	public static function createCollisionTestExplanation3d():hl.Bytes;
 	@:hlNative("flight", "flight_create_collision_triangle_mesh3d_ref")
 	public static function createCollisionTriangleMesh3dRef(arg0:hl.Bytes):hl.Bytes;
 	@:hlNative("flight", "flight_create_color_blind_simulation_adjustment_options")
 	public static function createColorBlindSimulationAdjustmentOptions():hl.Bytes;
 	@:hlNative("flight", "flight_create_color_grade_adjustment_options")
 	public static function createColorGradeAdjustmentOptions():hl.Bytes;
+	@:hlNative("flight", "flight_create_color_lut")
+	public static function createColorLut():hl.Bytes;
 	@:hlNative("flight", "flight_create_color_transform_function")
 	public static function createColorTransformFunction(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes):hl.Bytes;
 	@:hlNative("flight", "flight_create_color_tween")
@@ -2230,6 +2240,8 @@ extern class RawC0 {
 	public static function createGridLayoutItemStyle():hl.Bytes;
 	@:hlNative("flight", "flight_create_grouped_asset_descriptor")
 	public static function createGroupedAssetDescriptor(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes, arg3:hl.Bytes, arg4:Int):hl.Bytes;
+	@:hlNative("flight", "flight_create_guarded_clip_region_from_contours")
+	public static function createGuardedClipRegionFromContours(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes, arg3:Int, arg4:Int):hl.Bytes;
 	@:hlNative("flight", "flight_create_guarded_sampler_entity")
 	public static function createGuardedSamplerEntity(arg0:hl.Bytes):hl.Bytes;
 	@:hlNative("flight", "flight_create_gui_controller")
@@ -2252,6 +2264,8 @@ extern class RawC0 {
 	public static function createGuiTestNode(arg0:Float, arg1:Float):flight._hl.FlightNode;
 	@:hlNative("flight", "flight_create_handle_text_input_keyboard_options")
 	public static function createHandleTextInputKeyboardOptions():hl.Bytes;
+	@:hlNative("flight", "flight_create_has_appearance")
+	public static function createHasAppearance():hl.Bytes;
 	@:hlNative("flight", "flight_create_has_appearance_options")
 	public static function createHasAppearanceOptions():hl.Bytes;
 	@:hlNative("flight", "flight_create_has_blend_mode")
@@ -2270,6 +2284,8 @@ extern class RawC0 {
 	public static function createHasMaterial():hl.Bytes;
 	@:hlNative("flight", "flight_create_has_material_options")
 	public static function createHasMaterialOptions():hl.Bytes;
+	@:hlNative("flight", "flight_create_has_transform_2d")
+	public static function createHasTransform2d():hl.Bytes;
 	@:hlNative("flight", "flight_create_has_transform_2d_options")
 	public static function createHasTransform2dOptions():hl.Bytes;
 	@:hlNative("flight", "flight_create_has_transform_3d")
@@ -2352,12 +2368,16 @@ extern class RawC0 {
 	public static function createInputKeyRepeatOptions():hl.Bytes;
 	@:hlNative("flight", "flight_create_input_keyboard_data_signal")
 	public static function createInputKeyboardDataSignal():hl.Bytes;
+	@:hlNative("flight", "flight_create_input_pointer_data")
+	public static function createInputPointerData():hl.Bytes;
 	@:hlNative("flight", "flight_create_input_pointer_data_signal")
 	public static function createInputPointerDataSignal():hl.Bytes;
 	@:hlNative("flight", "flight_create_input_signals")
 	public static function createInputSignals():hl.Bytes;
 	@:hlNative("flight", "flight_create_input_text_candidate_rectangle")
 	public static function createInputTextCandidateRectangle():hl.Bytes;
+	@:hlNative("flight", "flight_create_input_text_data")
+	public static function createInputTextData():hl.Bytes;
 	@:hlNative("flight", "flight_create_input_text_data_signal")
 	public static function createInputTextDataSignal():hl.Bytes;
 	@:hlNative("flight", "flight_create_instanced_mesh")
@@ -2460,6 +2480,8 @@ extern class RawC0 {
 	public static function createLogDataOrProviderFromData(arg0:hl.Bytes):hl.Bytes;
 	@:hlNative("flight", "flight_create_log_entry_signal")
 	public static function createLogEntrySignal():hl.Bytes;
+	@:hlNative("flight", "flight_create_log_level")
+	public static function createLogLevel():hl.Bytes;
 	@:hlNative("flight", "flight_create_log_sink_list")
 	public static function createLogSinkList():hl.Bytes;
 	@:hlNative("flight", "flight_create_log_span")
@@ -2490,6 +2512,8 @@ extern class RawC0 {
 	public static function createMarkupClassStyles():hl.Bytes;
 	@:hlNative("flight", "flight_create_markup_tag_registry")
 	public static function createMarkupTagRegistry():hl.Bytes;
+	@:hlNative("flight", "flight_create_material_2d_fields")
+	public static function createMaterial2dFields():hl.Bytes;
 	@:hlNative("flight", "flight_create_md_2_import_options")
 	public static function createMd2ImportOptions():hl.Bytes;
 	@:hlNative("flight", "flight_create_md_5_import_options")
@@ -2644,6 +2668,8 @@ extern class RawC0 {
 	public static function createParticleDesignerParseOptions():hl.Bytes;
 	@:hlNative("flight", "flight_create_particle_designer_serialize_options")
 	public static function createParticleDesignerSerializeOptions():hl.Bytes;
+	@:hlNative("flight", "flight_create_particle_emitter_callbacks")
+	public static function createParticleEmitterCallbacks():hl.Bytes;
 	@:hlNative("flight", "flight_create_particle_force_from_drag_force")
 	public static function createParticleForceFromDragForce(arg0:Single):hl.Bytes;
 	@:hlNative("flight", "flight_create_particle_force_from_turbulence_force")
@@ -2722,6 +2748,8 @@ extern class RawC0 {
 	public static function createPhysics3dColliderWorldShape(arg0:hl.Bytes):hl.Bytes;
 	@:hlNative("flight", "flight_create_physics_3d_collision_explanation")
 	public static function createPhysics3dCollisionExplanation():hl.Bytes;
+	@:hlNative("flight", "flight_create_physics_3d_collision_filter")
+	public static function createPhysics3dCollisionFilter():hl.Bytes;
 	@:hlNative("flight", "flight_create_physics_3d_cone_twist_joint")
 	public static function createPhysics3dConeTwistJoint():hl.Bytes;
 	@:hlNative("flight", "flight_create_physics_3d_cone_twist_joint_options")
@@ -2766,6 +2794,8 @@ extern class RawC0 {
 	public static function createPhysics3dJointReaction():hl.Bytes;
 	@:hlNative("flight", "flight_create_physics_3d_mass_data")
 	public static function createPhysics3dMassData():hl.Bytes;
+	@:hlNative("flight", "flight_create_physics_3d_material")
+	public static function createPhysics3dMaterial():hl.Bytes;
 	@:hlNative("flight", "flight_create_physics_3d_query_filter")
 	public static function createPhysics3dQueryFilter():hl.Bytes;
 	@:hlNative("flight", "flight_create_physics_3d_query_result")
@@ -2868,6 +2898,8 @@ extern class RawC0 {
 	public static function createRenderCacheRefreshOptions():hl.Bytes;
 	@:hlNative("flight", "flight_create_render_registry_table_kind_signal")
 	public static function createRenderRegistryTableKindSignal():hl.Bytes;
+	@:hlNative("flight", "flight_create_render_target")
+	public static function createRenderTarget():hl.Bytes;
 	@:hlNative("flight", "flight_create_render_target_clear_color")
 	public static function createRenderTargetClearColor(arg0:Single, arg1:Single, arg2:Single, arg3:Single):hl.Bytes;
 	@:hlNative("flight", "flight_create_render_target_descriptor")
@@ -2970,36 +3002,4 @@ extern class RawC0 {
 	public static function createScene2dFromRiveDocument(arg0:hl.Bytes, arg1:hl.Bytes, arg2:Int, arg3:hl.Bytes):hl.Bytes;
 	@:hlNative("flight", "flight_create_scene2d_from_svg_document")
 	public static function createScene2dFromSvgDocument(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes):flight._hl.FlightNode;
-	@:hlNative("flight", "flight_create_scene2d_from_svg_document_with_registry")
-	public static function createScene2dFromSvgDocumentWithRegistry(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes, arg3:hl.Bytes):flight._hl.FlightNode;
-	@:hlNative("flight", "flight_create_scene2d_from_swf")
-	public static function createScene2dFromSwf(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes):hl.Bytes;
-	@:hlNative("flight", "flight_create_scene2d_image_resource_load_progress_signal")
-	public static function createScene2dImageResourceLoadProgressSignal():hl.Bytes;
-	@:hlNative("flight", "flight_create_scene2d_import_from_swf")
-	public static function createScene2dImportFromSwf(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes):hl.Bytes;
-	@:hlNative("flight", "flight_create_scene_2d_pipeline_coverage_explanation")
-	public static function createScene2dPipelineCoverageExplanation():hl.Bytes;
-	@:hlNative("flight", "flight_create_scene_2d_resource_coverage_count")
-	public static function createScene2dResourceCoverageCount():hl.Bytes;
-	@:hlNative("flight", "flight_create_scene_2d_resource_coverage_explanation")
-	public static function createScene2dResourceCoverageExplanation():hl.Bytes;
-	@:hlNative("flight", "flight_create_scene_2d_resource_failure_guard_state")
-	public static function createScene2dResourceFailureGuardState():hl.Bytes;
-	@:hlNative("flight", "flight_create_scene2d_resources_output")
-	public static function createScene2dResourcesOutput():hl.Bytes;
-	@:hlNative("flight", "flight_create_scene2d_resources_resolver_options")
-	public static function createScene2dResourcesResolverOptions(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes):hl.Bytes;
-	@:hlNative("flight", "flight_create_scene2d_symbol_from_swf")
-	public static function createScene2dSymbolFromSwf(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes, arg3:hl.Bytes):hl.Bytes;
-	@:hlNative("flight", "flight_create_scene3d")
-	public static function createScene3d():hl.Bytes;
-	@:hlNative("flight", "flight_create_scene3d_appearance_state")
-	public static function createScene3dAppearanceState():hl.Bytes;
-	@:hlNative("flight", "flight_create_scene3d_document_camera")
-	public static function createScene3dDocumentCamera():hl.Bytes;
-	@:hlNative("flight", "flight_create_scene3d_document_light")
-	public static function createScene3dDocumentLight():hl.Bytes;
-	@:hlNative("flight", "flight_create_scene_3d_document_load_options")
-	public static function createScene3dDocumentLoadOptions():hl.Bytes;
 }

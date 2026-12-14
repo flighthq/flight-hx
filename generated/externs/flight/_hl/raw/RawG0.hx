@@ -900,10 +900,60 @@ extern class RawG0 {
 	public static function getAttachment2dRefName(arg0:hl.Bytes):hl.Bytes;
 	@:hlNative("flight", "flight_get_attractor_force_kind")
 	public static function getAttractorForceKind():hl.Bytes;
+	@:hlNative("flight", "flight_get_audio_bus_effects_result_free")
+	public static function getAudioBusEffectsResultFree(arg0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_get_audio_bus_effects_result_get")
+	public static function getAudioBusEffectsResultGet(arg0:hl.Bytes, arg1:Int):hl.Bytes;
+	@:hlNative("flight", "flight_get_audio_bus_effects_result_len")
+	public static function getAudioBusEffectsResultLen(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_audio_channel_effects_result_free")
+	public static function getAudioChannelEffectsResultFree(arg0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_get_audio_channel_effects_result_get")
+	public static function getAudioChannelEffectsResultGet(arg0:hl.Bytes, arg1:Int):hl.Bytes;
+	@:hlNative("flight", "flight_get_audio_channel_effects_result_len")
+	public static function getAudioChannelEffectsResultLen(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_audio_compressor_effect_kind")
+	public static function getAudioCompressorEffectKind():hl.Bytes;
 	@:hlNative("flight", "flight_get_audio_decode_slot")
 	public static function getAudioDecodeSlot(arg0:hl.Bytes, arg1:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_get_audio_delay_effect_kind")
+	public static function getAudioDelayEffectKind():hl.Bytes;
+	@:hlNative("flight", "flight_get_audio_distance_model_exponential")
+	public static function getAudioDistanceModelExponential():Int;
+	@:hlNative("flight", "flight_get_audio_distance_model_inverse")
+	public static function getAudioDistanceModelInverse():Int;
+	@:hlNative("flight", "flight_get_audio_distance_model_linear")
+	public static function getAudioDistanceModelLinear():Int;
+	@:hlNative("flight", "flight_get_audio_effect_explanation_reason_effects_unsupported")
+	public static function getAudioEffectExplanationReasonEffectsUnsupported():Int;
+	@:hlNative("flight", "flight_get_audio_effect_explanation_reason_kind_unsupported")
+	public static function getAudioEffectExplanationReasonKindUnsupported():Int;
+	@:hlNative("flight", "flight_get_audio_effect_explanation_reason_ready")
+	public static function getAudioEffectExplanationReasonReady():Int;
+	@:hlNative("flight", "flight_get_audio_effect_kind")
+	public static function getAudioEffectKind(arg0:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_get_audio_filter_effect_kind")
+	public static function getAudioFilterEffectKind():hl.Bytes;
+	@:hlNative("flight", "flight_get_audio_filter_type_band_pass")
+	public static function getAudioFilterTypeBandPass():Int;
+	@:hlNative("flight", "flight_get_audio_filter_type_high_pass")
+	public static function getAudioFilterTypeHighPass():Int;
+	@:hlNative("flight", "flight_get_audio_filter_type_high_shelf")
+	public static function getAudioFilterTypeHighShelf():Int;
+	@:hlNative("flight", "flight_get_audio_filter_type_low_pass")
+	public static function getAudioFilterTypeLowPass():Int;
+	@:hlNative("flight", "flight_get_audio_filter_type_low_shelf")
+	public static function getAudioFilterTypeLowShelf():Int;
+	@:hlNative("flight", "flight_get_audio_filter_type_notch")
+	public static function getAudioFilterTypeNotch():Int;
+	@:hlNative("flight", "flight_get_audio_filter_type_peak")
+	public static function getAudioFilterTypePeak():Int;
 	@:hlNative("flight", "flight_get_audio_mixer_active_channels")
 	public static function getAudioMixerActiveChannels(arg0:hl.Bytes, arg1:hl.Bytes):Void;
+	@:hlNative("flight", "flight_get_audio_mixer_spatial_explanation_reason_ready")
+	public static function getAudioMixerSpatialExplanationReasonReady():Int;
+	@:hlNative("flight", "flight_get_audio_mixer_spatial_explanation_reason_spatial_unsupported")
+	public static function getAudioMixerSpatialExplanationReasonSpatialUnsupported():Int;
 	@:hlNative("flight", "flight_get_audio_resource_channel_data")
 	public static function getAudioResourceChannelData(arg0:hl.Bytes, arg1:Int):hl.Bytes;
 	@:hlNative("flight", "flight_get_audio_resource_failure_kind_error")
@@ -922,6 +972,14 @@ extern class RawG0 {
 	public static function getAudioResourceReferenceResolutionExplanationRetryable(arg0:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_get_audio_resource_reference_variant")
 	public static function getAudioResourceReferenceVariant(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_audio_reverb_effect_kind")
+	public static function getAudioReverbEffectKind():hl.Bytes;
+	@:hlNative("flight", "flight_get_audio_stream_effects_result_free")
+	public static function getAudioStreamEffectsResultFree(arg0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_get_audio_stream_effects_result_get")
+	public static function getAudioStreamEffectsResultGet(arg0:hl.Bytes, arg1:Int):hl.Bytes;
+	@:hlNative("flight", "flight_get_audio_stream_effects_result_len")
+	public static function getAudioStreamEffectsResultLen(arg0:hl.Bytes):Int;
 	@:hlNative("flight", "flight_get_awd2_all_block_handlers_at")
 	public static function getAwd2AllBlockHandlersAt(arg0:Int):hl.Bytes;
 	@:hlNative("flight", "flight_get_awd2_all_block_handlers_len")
@@ -1776,6 +1834,8 @@ extern class RawG0 {
 	public static function getCanvasTextMetricsFontBoundingBoxDescent(arg0:hl.Bytes):Single;
 	@:hlNative("flight", "flight_get_canvas_text_metrics_width")
 	public static function getCanvasTextMetricsWidth(arg0:hl.Bytes):Single;
+	@:hlNative("flight", "flight_get_canvas_text_raster_fractional_positioning")
+	public static function getCanvasTextRasterFractionalPositioning(arg0:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_get_canvas_transform_a")
 	public static function getCanvasTransformA(arg0:hl.Bytes):Float;
 	@:hlNative("flight", "flight_get_canvas_transform_b")
@@ -2942,64 +3002,4 @@ extern class RawG0 {
 	public static function getFlightDocumentRefusalReasonCollectionEntriesLimitExceeded():Int;
 	@:hlNative("flight", "flight_get_flight_document_refusal_reason_default_scene_out_of_range")
 	public static function getFlightDocumentRefusalReasonDefaultSceneOutOfRange():Int;
-	@:hlNative("flight", "flight_get_flight_document_refusal_reason_document_code_units_limit_exceeded")
-	public static function getFlightDocumentRefusalReasonDocumentCodeUnitsLimitExceeded():Int;
-	@:hlNative("flight", "flight_get_flight_document_refusal_reason_document_separator_unsupported")
-	public static function getFlightDocumentRefusalReasonDocumentSeparatorUnsupported():Int;
-	@:hlNative("flight", "flight_get_flight_document_refusal_reason_duplicate_ambient_light")
-	public static function getFlightDocumentRefusalReasonDuplicateAmbientLight():Int;
-	@:hlNative("flight", "flight_get_flight_document_refusal_reason_duplicate_directional_light")
-	public static function getFlightDocumentRefusalReasonDuplicateDirectionalLight():Int;
-	@:hlNative("flight", "flight_get_flight_document_refusal_reason_duplicate_key")
-	public static function getFlightDocumentRefusalReasonDuplicateKey():Int;
-	@:hlNative("flight", "flight_get_flight_document_refusal_reason_expected_flow_delimiter")
-	public static function getFlightDocumentRefusalReasonExpectedFlowDelimiter():Int;
-	@:hlNative("flight", "flight_get_flight_document_refusal_reason_expected_mapping_entry")
-	public static function getFlightDocumentRefusalReasonExpectedMappingEntry():Int;
-	@:hlNative("flight", "flight_get_flight_document_refusal_reason_expected_mapping_key")
-	public static function getFlightDocumentRefusalReasonExpectedMappingKey():Int;
-	@:hlNative("flight", "flight_get_flight_document_refusal_reason_expected_scalar")
-	public static function getFlightDocumentRefusalReasonExpectedScalar():Int;
-	@:hlNative("flight", "flight_get_flight_document_refusal_reason_expected_value")
-	public static function getFlightDocumentRefusalReasonExpectedValue():Int;
-	@:hlNative("flight", "flight_get_flight_document_refusal_reason_field_invalid")
-	public static function getFlightDocumentRefusalReasonFieldInvalid():Int;
-	@:hlNative("flight", "flight_get_flight_document_refusal_reason_flow_sequence_unsupported")
-	public static function getFlightDocumentRefusalReasonFlowSequenceUnsupported():Int;
-	@:hlNative("flight", "flight_get_flight_document_refusal_reason_interactive_state_extension_kind_duplicate")
-	public static function getFlightDocumentRefusalReasonInteractiveStateExtensionKindDuplicate():Int;
-	@:hlNative("flight", "flight_get_flight_document_refusal_reason_interactive_state_extension_kind_unregistered")
-	public static function getFlightDocumentRefusalReasonInteractiveStateExtensionKindUnregistered():Int;
-	@:hlNative("flight", "flight_get_flight_document_refusal_reason_interactive_state_target_unsupported")
-	public static function getFlightDocumentRefusalReasonInteractiveStateTargetUnsupported():Int;
-	@:hlNative("flight", "flight_get_flight_document_refusal_reason_interactive_state_transition_kind_unregistered")
-	public static function getFlightDocumentRefusalReasonInteractiveStateTransitionKindUnregistered():Int;
-	@:hlNative("flight", "flight_get_flight_document_refusal_reason_invalid_document")
-	public static function getFlightDocumentRefusalReasonInvalidDocument():Int;
-	@:hlNative("flight", "flight_get_flight_document_refusal_reason_invalid_escape")
-	public static function getFlightDocumentRefusalReasonInvalidEscape():Int;
-	@:hlNative("flight", "flight_get_flight_document_refusal_reason_key_code_units_limit_exceeded")
-	public static function getFlightDocumentRefusalReasonKeyCodeUnitsLimitExceeded():Int;
-	@:hlNative("flight", "flight_get_flight_document_refusal_reason_layout_target_ambiguous")
-	public static function getFlightDocumentRefusalReasonLayoutTargetAmbiguous():Int;
-	@:hlNative("flight", "flight_get_flight_document_refusal_reason_layout_target_unresolved")
-	public static function getFlightDocumentRefusalReasonLayoutTargetUnresolved():Int;
-	@:hlNative("flight", "flight_get_flight_document_refusal_reason_mixed_collection")
-	public static function getFlightDocumentRefusalReasonMixedCollection():Int;
-	@:hlNative("flight", "flight_get_flight_document_refusal_reason_multiple_root_values")
-	public static function getFlightDocumentRefusalReasonMultipleRootValues():Int;
-	@:hlNative("flight", "flight_get_flight_document_refusal_reason_nesting_depth_limit_exceeded")
-	public static function getFlightDocumentRefusalReasonNestingDepthLimitExceeded():Int;
-	@:hlNative("flight", "flight_get_flight_document_refusal_reason_node_kind_unregistered")
-	public static function getFlightDocumentRefusalReasonNodeKindUnregistered():Int;
-	@:hlNative("flight", "flight_get_flight_document_refusal_reason_number_out_of_range")
-	public static function getFlightDocumentRefusalReasonNumberOutOfRange():Int;
-	@:hlNative("flight", "flight_get_flight_document_refusal_reason_resource_kind_unregistered")
-	public static function getFlightDocumentRefusalReasonResourceKindUnregistered():Int;
-	@:hlNative("flight", "flight_get_flight_document_refusal_reason_resource_resolver_unregistered")
-	public static function getFlightDocumentRefusalReasonResourceResolverUnregistered():Int;
-	@:hlNative("flight", "flight_get_flight_document_refusal_reason_resource_unresolved")
-	public static function getFlightDocumentRefusalReasonResourceUnresolved():Int;
-	@:hlNative("flight", "flight_get_flight_document_refusal_reason_root_indentation")
-	public static function getFlightDocumentRefusalReasonRootIndentation():Int;
 }

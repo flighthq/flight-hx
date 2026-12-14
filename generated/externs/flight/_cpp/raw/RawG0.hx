@@ -752,10 +752,60 @@ extern class RawG0 {
 	public static function getAttachment2dRefName(arg0:cpp.Star<cpp.Void>):cpp.RawPointer<cpp.Char>;
 	@:native("flight_get_attractor_force_kind")
 	public static function getAttractorForceKind():cpp.RawPointer<cpp.Char>;
+	@:native("flight_get_audio_bus_effects_result_free")
+	public static function getAudioBusEffectsResultFree(arg0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_get_audio_bus_effects_result_get")
+	public static function getAudioBusEffectsResultGet(arg0:cpp.Star<cpp.Void>, arg1:Int):cpp.Star<cpp.Void>;
+	@:native("flight_get_audio_bus_effects_result_len")
+	public static function getAudioBusEffectsResultLen(arg0:cpp.Star<cpp.Void>):Int;
+	@:native("flight_get_audio_channel_effects_result_free")
+	public static function getAudioChannelEffectsResultFree(arg0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_get_audio_channel_effects_result_get")
+	public static function getAudioChannelEffectsResultGet(arg0:cpp.Star<cpp.Void>, arg1:Int):cpp.Star<cpp.Void>;
+	@:native("flight_get_audio_channel_effects_result_len")
+	public static function getAudioChannelEffectsResultLen(arg0:cpp.Star<cpp.Void>):Int;
+	@:native("flight_get_audio_compressor_effect_kind")
+	public static function getAudioCompressorEffectKind():cpp.RawPointer<cpp.Char>;
 	@:native("flight_get_audio_decode_slot")
 	public static function getAudioDecodeSlot(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar):cpp.Star<cpp.Void>;
+	@:native("flight_get_audio_delay_effect_kind")
+	public static function getAudioDelayEffectKind():cpp.RawPointer<cpp.Char>;
+	@:native("flight_get_audio_distance_model_exponential")
+	public static function getAudioDistanceModelExponential():Int;
+	@:native("flight_get_audio_distance_model_inverse")
+	public static function getAudioDistanceModelInverse():Int;
+	@:native("flight_get_audio_distance_model_linear")
+	public static function getAudioDistanceModelLinear():Int;
+	@:native("flight_get_audio_effect_explanation_reason_effects_unsupported")
+	public static function getAudioEffectExplanationReasonEffectsUnsupported():Int;
+	@:native("flight_get_audio_effect_explanation_reason_kind_unsupported")
+	public static function getAudioEffectExplanationReasonKindUnsupported():Int;
+	@:native("flight_get_audio_effect_explanation_reason_ready")
+	public static function getAudioEffectExplanationReasonReady():Int;
+	@:native("flight_get_audio_effect_kind")
+	public static function getAudioEffectKind(arg0:cpp.Star<cpp.Void>):cpp.RawPointer<cpp.Char>;
+	@:native("flight_get_audio_filter_effect_kind")
+	public static function getAudioFilterEffectKind():cpp.RawPointer<cpp.Char>;
+	@:native("flight_get_audio_filter_type_band_pass")
+	public static function getAudioFilterTypeBandPass():Int;
+	@:native("flight_get_audio_filter_type_high_pass")
+	public static function getAudioFilterTypeHighPass():Int;
+	@:native("flight_get_audio_filter_type_high_shelf")
+	public static function getAudioFilterTypeHighShelf():Int;
+	@:native("flight_get_audio_filter_type_low_pass")
+	public static function getAudioFilterTypeLowPass():Int;
+	@:native("flight_get_audio_filter_type_low_shelf")
+	public static function getAudioFilterTypeLowShelf():Int;
+	@:native("flight_get_audio_filter_type_notch")
+	public static function getAudioFilterTypeNotch():Int;
+	@:native("flight_get_audio_filter_type_peak")
+	public static function getAudioFilterTypePeak():Int;
 	@:native("flight_get_audio_mixer_active_channels")
 	public static function getAudioMixerActiveChannels(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Void;
+	@:native("flight_get_audio_mixer_spatial_explanation_reason_ready")
+	public static function getAudioMixerSpatialExplanationReasonReady():Int;
+	@:native("flight_get_audio_mixer_spatial_explanation_reason_spatial_unsupported")
+	public static function getAudioMixerSpatialExplanationReasonSpatialUnsupported():Int;
 	@:native("flight_get_audio_resource_channel_data")
 	public static function getAudioResourceChannelData(arg0:cpp.Star<cpp.Void>, arg1:Int):cpp.Star<cpp.Void>;
 	@:native("flight_get_audio_resource_failure_kind_error")
@@ -772,6 +822,14 @@ extern class RawG0 {
 	public static function getAudioResourceReferenceKindExternal():Int;
 	@:native("flight_get_audio_resource_reference_variant")
 	public static function getAudioResourceReferenceVariant(arg0:cpp.Star<cpp.Void>):Int;
+	@:native("flight_get_audio_reverb_effect_kind")
+	public static function getAudioReverbEffectKind():cpp.RawPointer<cpp.Char>;
+	@:native("flight_get_audio_stream_effects_result_free")
+	public static function getAudioStreamEffectsResultFree(arg0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_get_audio_stream_effects_result_get")
+	public static function getAudioStreamEffectsResultGet(arg0:cpp.Star<cpp.Void>, arg1:Int):cpp.Star<cpp.Void>;
+	@:native("flight_get_audio_stream_effects_result_len")
+	public static function getAudioStreamEffectsResultLen(arg0:cpp.Star<cpp.Void>):Int;
 	@:native("flight_get_awd2_all_block_handlers_at")
 	public static function getAwd2AllBlockHandlersAt(arg0:Int):cpp.Star<cpp.Void>;
 	@:native("flight_get_awd2_all_block_handlers_len")
@@ -2656,6 +2714,8 @@ extern class RawG0 {
 	public static function getLogSignalsOnLogEntry(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_get_log_signals_on_log_error")
 	public static function getLogSignalsOnLogError(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	@:native("flight_get_log_signals_sink")
+	public static function getLogSignalsSink(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_get_log_sink_list_length")
 	public static function getLogSinkListLength(arg0:cpp.Star<cpp.Void>):Int;
 	@:native("flight_get_log_value_bool")
@@ -2942,64 +3002,4 @@ extern class RawG0 {
 	public static function getMeshGeometryVertexColor0(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
 	@:native("flight_get_mesh_geometry_vertex_count")
 	public static function getMeshGeometryVertexCount(arg0:cpp.Star<cpp.Void>):Int;
-	@:native("flight_get_mesh_geometry_vertex_joints0")
-	public static function getMeshGeometryVertexJoints0(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
-	@:native("flight_get_mesh_geometry_vertex_normal")
-	public static function getMeshGeometryVertexNormal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
-	@:native("flight_get_mesh_geometry_vertex_position")
-	public static function getMeshGeometryVertexPosition(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
-	@:native("flight_get_mesh_geometry_vertex_tangent")
-	public static function getMeshGeometryVertexTangent(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
-	@:native("flight_get_mesh_geometry_vertex_uv0")
-	public static function getMeshGeometryVertexUv0(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
-	@:native("flight_get_mesh_geometry_vertex_uv1")
-	public static function getMeshGeometryVertexUv1(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
-	@:native("flight_get_mesh_geometry_vertex_weights0")
-	public static function getMeshGeometryVertexWeights0(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
-	@:native("flight_get_mesh_geometry_vertices")
-	public static function getMeshGeometryVertices(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int, arg3:cpp.Star<cpp.Void>):Bool;
-	@:native("flight_get_mesh_kind")
-	public static function getMeshKind():cpp.RawPointer<cpp.Char>;
-	@:native("flight_get_mesh_morph_bind_pose_blended_positions")
-	public static function getMeshMorphBindPoseBlendedPositions(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int, arg3:cpp.Star<cpp.Void>):Bool;
-	@:native("flight_get_mesh_morph_bind_pose_positions")
-	public static function getMeshMorphBindPosePositions(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int, arg3:cpp.Star<cpp.Void>):Bool;
-	@:native("flight_get_mesh_morph_target_position_deltas")
-	public static function getMeshMorphTargetPositionDeltas(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int, arg3:cpp.Star<cpp.Void>):Bool;
-	@:native("flight_get_mesh_morph_weights")
-	public static function getMeshMorphWeights(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int, arg3:cpp.Star<cpp.Void>):Bool;
-	@:native("flight_get_mesh_signals")
-	public static function getMeshSignals(arg0:flight._cpp.FlightNode):cpp.Star<cpp.Void>;
-	@:native("flight_get_mesh_skin_bind_pose_joints")
-	public static function getMeshSkinBindPoseJoints(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int, arg3:cpp.Star<cpp.Void>):Bool;
-	@:native("flight_get_mesh_skin_bind_pose_normals")
-	public static function getMeshSkinBindPoseNormals(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int, arg3:cpp.Star<cpp.Void>):Bool;
-	@:native("flight_get_mesh_skin_bind_pose_positions")
-	public static function getMeshSkinBindPosePositions(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int, arg3:cpp.Star<cpp.Void>):Bool;
-	@:native("flight_get_mesh_skin_bind_pose_skinned_normals")
-	public static function getMeshSkinBindPoseSkinnedNormals(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int, arg3:cpp.Star<cpp.Void>):Bool;
-	@:native("flight_get_mesh_skin_bind_pose_skinned_positions")
-	public static function getMeshSkinBindPoseSkinnedPositions(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int, arg3:cpp.Star<cpp.Void>):Bool;
-	@:native("flight_get_mesh_skin_bind_pose_skinned_tangents")
-	public static function getMeshSkinBindPoseSkinnedTangents(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int, arg3:cpp.Star<cpp.Void>):Bool;
-	@:native("flight_get_mesh_skin_bind_pose_tangents")
-	public static function getMeshSkinBindPoseTangents(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int, arg3:cpp.Star<cpp.Void>):Bool;
-	@:native("flight_get_mesh_skin_bind_pose_weights")
-	public static function getMeshSkinBindPoseWeights(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int, arg3:cpp.Star<cpp.Void>):Bool;
-	@:native("flight_get_mesh_skin_conservative_bounds")
-	public static function getMeshSkinConservativeBounds(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>):Void;
-	@:native("flight_get_mesh_skin_exact_bounds")
-	public static function getMeshSkinExactBounds(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>):Void;
-	@:native("flight_get_mesh_subset_index_count")
-	public static function getMeshSubsetIndexCount(arg0:cpp.Star<cpp.Void>):Int;
-	@:native("flight_get_mesh_subset_index_offset")
-	public static function getMeshSubsetIndexOffset(arg0:cpp.Star<cpp.Void>):Int;
-	@:native("flight_get_mesh_triangle_vertex_indices_i0")
-	public static function getMeshTriangleVertexIndicesI0(arg0:cpp.Star<cpp.Void>):Int;
-	@:native("flight_get_mesh_triangle_vertex_indices_i1")
-	public static function getMeshTriangleVertexIndicesI1(arg0:cpp.Star<cpp.Void>):Int;
-	@:native("flight_get_mesh_triangle_vertex_indices_i2")
-	public static function getMeshTriangleVertexIndicesI2(arg0:cpp.Star<cpp.Void>):Int;
-	@:native("flight_get_midi_access_dispose_outcome_failures_at")
-	public static function getMidiAccessDisposeOutcomeFailuresAt(arg0:cpp.Star<cpp.Void>, arg1:Int):cpp.Star<cpp.Void>;
 }

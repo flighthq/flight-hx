@@ -1,6 +1,8 @@
 package flight._hl._fn;
 
 extern class Clip {
+	@:hlNative("flight", "flight_release_guarded_clip_region")
+	public static function releaseGuardedClipRegion(guards:flight._hl.ClipGuards, clip:hl.Bytes):Void;
 	@:hlNative("flight", "flight_create_clip_region_from_rectangle")
 	public static function createClipRegionFromRectangle(rectangle:flight._hl.Rectangle):hl.Bytes;
 	@:hlNative("flight", "flight_acquire_clip_region")
@@ -51,8 +53,8 @@ extern class Clip {
 	public static function createClipRegionFromPath(path:flight._hl.Path, tolerance:Float):hl.Bytes;
 	@:hlNative("flight", "flight_create_clip_region_from_rounded_rectangle")
 	public static function createClipRegionFromRoundedRectangle(rectangle:flight._hl.Rectangle, radius:Float, tolerance:Float):hl.Bytes;
-	@:hlNative("flight", "flight_disable_clip_guards")
-	public static function disableClipGuards():Void;
+	@:hlNative("flight", "flight_free_clip_guards")
+	public static function freeClipGuards(ptr:flight._hl.ClipGuards):Void;
 	@:hlNative("flight", "flight_free_clip_region_ref")
 	public static function freeClipRegionRef(ptr:flight._hl.ClipRegion):Void;
 	@:hlNative("flight", "flight_free_clip_region_explanation")

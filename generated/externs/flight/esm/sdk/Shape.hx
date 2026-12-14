@@ -4,7 +4,7 @@ package flight.esm.sdk;
 @:jsRequire("@flighthq/sdk/shape")
 extern class Shape {
   public static final MorphShapeKind:String;
-  public static final PathCommand:flight.esm.types.path.Types.PathCommand;
+  public static final PathCommand:{ NO_OP:Float, MOVE_TO:Float, LINE_TO:Float, QUADRATIC_CURVE_TO:Float, WIDE_MOVE_TO:Float, WIDE_LINE_TO:Float, CUBIC_CURVE_TO:Float, CLOSE:Float };
   public static final Scale9ShapeKind:String;
   public static final ShapeKind:String;
   public static function appendMorphShapeBeginFill(shape:flight.esm.types.shape.Types.MorphShape, start:flight.esm.types.shape.Types.MorphShapeColorEndpoint, end:flight.esm.types.shape.Types.MorphShapeColorEndpoint):Void;

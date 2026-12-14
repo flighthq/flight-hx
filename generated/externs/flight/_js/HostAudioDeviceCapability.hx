@@ -9,8 +9,10 @@ typedef HostAudioDeviceCapability = {
 	var destroySource:(source:flight._js.AudioSourceHandle) -> Void;
 	@:optional var fadeSourceGain:(source:flight._js.AudioSourceHandle, targetGain:Float, durationMs:Float) -> Void;
 	var getDeviceTime:(device:flight._js.AudioDeviceHandle) -> Float;
+	@:optional var isSourceEffectKindSupported:(kind:String) -> Bool;
 	var onSourceEnded:(source:flight._js.AudioSourceHandle, callback_:Null<() -> Void>) -> Void;
 	var resumeDevice:(device:flight._js.AudioDeviceHandle) -> Void;
+	@:optional var setSourceEffects:(source:flight._js.AudioSourceHandle, effects:haxe.ds.ReadOnlyArray<flight._js.AudioEffect>) -> Bool;
 	var setSourceGain:(source:flight._js.AudioSourceHandle, gain:Float) -> Void;
 	var setSourcePan:(source:flight._js.AudioSourceHandle, pan:Float) -> Void;
 	var setSourcePlaybackRate:(source:flight._js.AudioSourceHandle, rate:Float) -> Void;

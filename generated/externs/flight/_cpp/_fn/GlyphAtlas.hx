@@ -5,10 +5,10 @@ extern class GlyphAtlas {
 	public static function disableGlyphAtlasGuards(atlas:cpp.Star<cpp.Void>):Void;
 	@:native("flight_explain_glyph_atlas_entry")
 	public static function explainGlyphAtlasEntry(atlas:cpp.Star<cpp.Void>, codepoint:Int):flight._cpp.GlyphAtlasEntryExplanation;
-	@:native("flight_create_glyph_atlas_options")
-	public static function createGlyphAtlasOptions(rasterizerBackend:flight._cpp.HostGlyphRasterizerCapability):flight._cpp.GlyphAtlasOptions;
 	@:native("flight_create_glyph_atlas")
 	public static function createGlyphAtlas(options:flight._cpp.GlyphAtlasOptions):cpp.Star<cpp.Void>;
+	@:native("flight_create_glyph_atlas_options")
+	public static function createGlyphAtlasOptions(rasterizerBackend:flight._cpp.HostGlyphRasterizerCapability):flight._cpp.GlyphAtlasOptions;
 	@:native("flight_derive_glyph_metrics_from_font_size")
 	public static function deriveGlyphMetricsFromFontSize(fontSize:Single):flight._cpp.GlyphMetrics;
 	@:native("flight_dispose_glyph_atlas")
@@ -31,10 +31,10 @@ extern class GlyphAtlas {
 	public static function createGlyphSourceFromGlyphAtlas(atlas:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_free_glyph_atlas_entry_explanation")
 	public static function freeGlyphAtlasEntryExplanation(ptr:flight._cpp.GlyphAtlasEntryExplanation):Void;
-	@:native("flight_free_glyph_atlas_options")
-	public static function freeGlyphAtlasOptions(ptr:flight._cpp.GlyphAtlasOptions):Void;
 	@:native("flight_free_glyph_atlas_ref")
 	public static function freeGlyphAtlasRef(ptr:flight._cpp.GlyphAtlas):Void;
+	@:native("flight_free_glyph_atlas_options")
+	public static function freeGlyphAtlasOptions(ptr:flight._cpp.GlyphAtlasOptions):Void;
 	@:native("flight_free_host_glyph_rasterizer_capability")
 	public static function freeHostGlyphRasterizerCapability(ptr:flight._cpp.HostGlyphRasterizerCapability):Void;
 	@:native("flight_free_glyph_entry_ref")

@@ -396,8 +396,6 @@ extern class RawE {
 	public static function enableBitmapTextGuards(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes, arg3:hl.Bytes, arg4:hl.Bytes):Void;
 	@:hlNative("flight", "flight_enable_camera_guards")
 	public static function enableCameraGuards(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes, arg3:hl.Bytes, arg4:hl.Bytes):Void;
-	@:hlNative("flight", "flight_enable_clip_guards")
-	public static function enableClipGuards(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes, arg3:hl.Bytes):Void;
 	@:hlNative("flight", "flight_enable_clock_signals")
 	public static function enableClockSignals(arg0:hl.Bytes):hl.Bytes;
 	@:hlNative("flight", "flight_enable_collision_guards")

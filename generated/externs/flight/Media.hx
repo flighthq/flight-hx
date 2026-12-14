@@ -76,6 +76,21 @@ extern inline function getAudioChannelDuration(channel:Dynamic):Float {
 }
 #end
 #if (js && flight_esm)
+extern inline function getAudioChannelEffects(channel:Dynamic):Dynamic {
+	return flight._js._fn.Media.getAudioChannelEffects(channel);
+}
+#else
+extern inline function getAudioChannelEffects(channel:Dynamic):Dynamic {
+#if hl
+	return flight._hl._fn.Media.getAudioChannelEffects(channel);
+#elseif cpp
+	return flight._cpp._fn.Media.getAudioChannelEffects(channel);
+#else
+	#error "flight.Media: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
 extern inline function getAudioChannelSourceHandle(channel:Dynamic):AudioSourceHandle {
 	return flight._js._fn.Media.getAudioChannelSourceHandle(channel);
 }
@@ -196,6 +211,21 @@ extern inline function setAudioChannelCurrentTime(channel:Dynamic, value:Float):
 }
 #end
 #if (js && flight_esm)
+extern inline function setAudioChannelEffects(channel:Dynamic, effects:Dynamic):Bool {
+	return flight._js._fn.Media.setAudioChannelEffects(channel, effects);
+}
+#else
+extern inline function setAudioChannelEffects(channel:Dynamic, effects:Dynamic, effectsLen:Int):Bool {
+#if hl
+	return flight._hl._fn.Media.setAudioChannelEffects(channel, effects, effectsLen);
+#elseif cpp
+	return flight._cpp._fn.Media.setAudioChannelEffects(channel, effects, effectsLen);
+#else
+	#error "flight.Media: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
 extern inline function setAudioChannelGain(channel:Dynamic, value:Float):Float {
 	return flight._js._fn.Media.setAudioChannelGain(channel, value);
 }
@@ -280,6 +310,21 @@ extern inline function stopAudioChannel(channel:Dynamic):Void {
 	flight._hl._fn.Media.stopAudioChannel(channel);
 #elseif cpp
 	flight._cpp._fn.Media.stopAudioChannel(channel);
+#else
+	#error "flight.Media: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
+extern inline function explainAudioDeviceEffect(hostAudioDevice:HostAudioDeviceCapability, effect:AudioEffectRef):Dynamic {
+	return flight._js._fn.Media.explainAudioDeviceEffect(hostAudioDevice, effect);
+}
+#else
+extern inline function explainAudioDeviceEffect(hostAudioDevice:HostAudioDeviceCapability, effect:AudioEffectRef):Int {
+#if hl
+	return flight._hl._fn.Media.explainAudioDeviceEffect(hostAudioDevice, effect);
+#elseif cpp
+	return flight._cpp._fn.Media.explainAudioDeviceEffect(hostAudioDevice, effect);
 #else
 	#error "flight.Media: no backend for this target."
 #end
@@ -376,6 +421,36 @@ extern inline function destroyAudioMixer(hostAudioMixer:HostAudioMixerCapability
 }
 #end
 #if (js && flight_esm)
+extern inline function explainAudioMixerEffect(hostAudioMixer:HostAudioMixerCapability, effect:AudioEffectRef):Dynamic {
+	return flight._js._fn.Media.explainAudioMixerEffect(hostAudioMixer, effect);
+}
+#else
+extern inline function explainAudioMixerEffect(hostAudioMixer:HostAudioMixerCapability, effect:AudioEffectRef):Int {
+#if hl
+	return flight._hl._fn.Media.explainAudioMixerEffect(hostAudioMixer, effect);
+#elseif cpp
+	return flight._cpp._fn.Media.explainAudioMixerEffect(hostAudioMixer, effect);
+#else
+	#error "flight.Media: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
+extern inline function explainAudioMixerSpatial(hostAudioMixer:HostAudioMixerCapability):Dynamic {
+	return flight._js._fn.Media.explainAudioMixerSpatial(hostAudioMixer);
+}
+#else
+extern inline function explainAudioMixerSpatial(hostAudioMixer:HostAudioMixerCapability):Int {
+#if hl
+	return flight._hl._fn.Media.explainAudioMixerSpatial(hostAudioMixer);
+#elseif cpp
+	return flight._cpp._fn.Media.explainAudioMixerSpatial(hostAudioMixer);
+#else
+	#error "flight.Media: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
 extern inline function fadeAudioBusGain(hostAudioMixer:HostAudioMixerCapability, mixer:Dynamic, bus:Dynamic, targetGain:Float, durationMs:Float):Void {
 	flight._js._fn.Media.fadeAudioBusGain(hostAudioMixer, mixer, bus, targetGain, durationMs);
 }
@@ -385,6 +460,21 @@ extern inline function fadeAudioBusGain(hostAudioMixer:HostAudioMixerCapability,
 	flight._hl._fn.Media.fadeAudioBusGain(hostAudioMixer, mixer, bus, targetGain, durationMs);
 #elseif cpp
 	flight._cpp._fn.Media.fadeAudioBusGain(hostAudioMixer, mixer, bus, targetGain, durationMs);
+#else
+	#error "flight.Media: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
+extern inline function getAudioBusEffects(bus:Dynamic):Dynamic {
+	return flight._js._fn.Media.getAudioBusEffects(bus);
+}
+#else
+extern inline function getAudioBusEffects(bus:Dynamic):Dynamic {
+#if hl
+	return flight._hl._fn.Media.getAudioBusEffects(bus);
+#elseif cpp
+	return flight._cpp._fn.Media.getAudioBusEffects(bus);
 #else
 	#error "flight.Media: no backend for this target."
 #end
@@ -421,6 +511,21 @@ extern inline function resumeAllAudioMixerChannels(mixer:Dynamic):Void {
 }
 #end
 #if (js && flight_esm)
+extern inline function routeAudioBusToMixerBus(hostAudioMixer:HostAudioMixerCapability, mixer:Dynamic, bus:Dynamic, parent:Dynamic):Bool {
+	return flight._js._fn.Media.routeAudioBusToMixerBus(hostAudioMixer, mixer, bus, parent);
+}
+#else
+extern inline function routeAudioBusToMixerBus(hostAudioMixer:HostAudioMixerCapability, mixer:Dynamic, bus:Dynamic, parent:Dynamic):Bool {
+#if hl
+	return flight._hl._fn.Media.routeAudioBusToMixerBus(hostAudioMixer, mixer, bus, parent);
+#elseif cpp
+	return flight._cpp._fn.Media.routeAudioBusToMixerBus(hostAudioMixer, mixer, bus, parent);
+#else
+	#error "flight.Media: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
 extern inline function routeAudioChannelToMixerBus(hostAudioMixer:HostAudioMixerCapability, mixer:Dynamic, channel:Dynamic, bus:Dynamic):Void {
 	flight._js._fn.Media.routeAudioChannelToMixerBus(hostAudioMixer, mixer, channel, bus);
 }
@@ -445,6 +550,21 @@ extern inline function routeAudioStreamToMixerBus(hostAudioMixer:HostAudioMixerC
 	flight._hl._fn.Media.routeAudioStreamToMixerBus(hostAudioMixer, mixer, stream, bus);
 #elseif cpp
 	flight._cpp._fn.Media.routeAudioStreamToMixerBus(hostAudioMixer, mixer, stream, bus);
+#else
+	#error "flight.Media: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
+extern inline function setAudioBusEffects(hostAudioMixer:HostAudioMixerCapability, bus:Dynamic, effects:Dynamic):Bool {
+	return flight._js._fn.Media.setAudioBusEffects(hostAudioMixer, bus, effects);
+}
+#else
+extern inline function setAudioBusEffects(hostAudioMixer:HostAudioMixerCapability, bus:Dynamic, effects:Dynamic, effectsLen:Int):Bool {
+#if hl
+	return flight._hl._fn.Media.setAudioBusEffects(hostAudioMixer, bus, effects, effectsLen);
+#elseif cpp
+	return flight._cpp._fn.Media.setAudioBusEffects(hostAudioMixer, bus, effects, effectsLen);
 #else
 	#error "flight.Media: no backend for this target."
 #end
@@ -496,6 +616,36 @@ extern inline function setAudioBusPan(hostAudioMixer:HostAudioMixerCapability, g
 }
 #end
 #if (js && flight_esm)
+extern inline function setAudioBusSend(hostAudioMixer:HostAudioMixerCapability, mixer:Dynamic, bus:Dynamic, target:Dynamic, gain:Float):Bool {
+	return flight._js._fn.Media.setAudioBusSend(hostAudioMixer, mixer, bus, target, gain);
+}
+#else
+extern inline function setAudioBusSend(hostAudioMixer:HostAudioMixerCapability, mixer:Dynamic, bus:Dynamic, target:Dynamic, gain:Float):Bool {
+#if hl
+	return flight._hl._fn.Media.setAudioBusSend(hostAudioMixer, mixer, bus, target, gain);
+#elseif cpp
+	return flight._cpp._fn.Media.setAudioBusSend(hostAudioMixer, mixer, bus, target, gain);
+#else
+	#error "flight.Media: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
+extern inline function setAudioChannelEmitter(mixer:Dynamic, channel:Dynamic, emitter:Null<Dynamic>):Void {
+	flight._js._fn.Media.setAudioChannelEmitter(mixer, channel, emitter);
+}
+#else
+extern inline function setAudioChannelEmitter(mixer:Dynamic, channel:Dynamic, emitter:Dynamic):Void {
+#if hl
+	flight._hl._fn.Media.setAudioChannelEmitter(mixer, channel, emitter);
+#elseif cpp
+	flight._cpp._fn.Media.setAudioChannelEmitter(mixer, channel, emitter);
+#else
+	#error "flight.Media: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
 extern inline function setAudioMixerMasterGain(hostAudioMixer:HostAudioMixerCapability, mixer:Dynamic, value:Float):Float {
 	return flight._js._fn.Media.setAudioMixerMasterGain(hostAudioMixer, mixer, value);
 }
@@ -526,6 +676,21 @@ extern inline function setAudioMixerMasterMuted(hostAudioMixer:HostAudioMixerCap
 }
 #end
 #if (js && flight_esm)
+extern inline function setAudioStreamEmitter(mixer:Dynamic, stream:Dynamic, emitter:Null<Dynamic>):Void {
+	flight._js._fn.Media.setAudioStreamEmitter(mixer, stream, emitter);
+}
+#else
+extern inline function setAudioStreamEmitter(mixer:Dynamic, stream:Dynamic, emitter:Dynamic):Void {
+#if hl
+	flight._hl._fn.Media.setAudioStreamEmitter(mixer, stream, emitter);
+#elseif cpp
+	flight._cpp._fn.Media.setAudioStreamEmitter(mixer, stream, emitter);
+#else
+	#error "flight.Media: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
 extern inline function stopAllAudioMixerChannels(mixer:Dynamic):Void {
 	flight._js._fn.Media.stopAllAudioMixerChannels(mixer);
 }
@@ -535,6 +700,21 @@ extern inline function stopAllAudioMixerChannels(mixer:Dynamic):Void {
 	flight._hl._fn.Media.stopAllAudioMixerChannels(mixer);
 #elseif cpp
 	flight._cpp._fn.Media.stopAllAudioMixerChannels(mixer);
+#else
+	#error "flight.Media: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
+extern inline function unrouteAudioBusFromMixerBus(hostAudioMixer:HostAudioMixerCapability, mixer:Dynamic, bus:Dynamic):Bool {
+	return flight._js._fn.Media.unrouteAudioBusFromMixerBus(hostAudioMixer, mixer, bus);
+}
+#else
+extern inline function unrouteAudioBusFromMixerBus(hostAudioMixer:HostAudioMixerCapability, mixer:Dynamic, bus:Dynamic):Bool {
+#if hl
+	return flight._hl._fn.Media.unrouteAudioBusFromMixerBus(hostAudioMixer, mixer, bus);
+#elseif cpp
+	return flight._cpp._fn.Media.unrouteAudioBusFromMixerBus(hostAudioMixer, mixer, bus);
 #else
 	#error "flight.Media: no backend for this target."
 #end
@@ -571,6 +751,51 @@ extern inline function unrouteAudioStreamFromMixerBus(hostAudioMixer:HostAudioMi
 }
 #end
 #if (js && flight_esm)
+extern inline function updateAudioMixer(hostAudioMixer:HostAudioMixerCapability, mixer:Dynamic, listener:Dynamic):Bool {
+	return flight._js._fn.Media.updateAudioMixer(hostAudioMixer, mixer, listener);
+}
+#else
+extern inline function updateAudioMixer(hostAudioMixer:HostAudioMixerCapability, mixer:Dynamic, listener:Dynamic):Bool {
+#if hl
+	return flight._hl._fn.Media.updateAudioMixer(hostAudioMixer, mixer, listener);
+#elseif cpp
+	return flight._cpp._fn.Media.updateAudioMixer(hostAudioMixer, mixer, listener);
+#else
+	#error "flight.Media: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
+extern inline function createAudioEmitter():Dynamic {
+	return flight._js._fn.Media.createAudioEmitter();
+}
+#else
+extern inline function createAudioEmitter():Dynamic {
+#if hl
+	return flight._hl._fn.Media.createAudioEmitter();
+#elseif cpp
+	return flight._cpp._fn.Media.createAudioEmitter();
+#else
+	#error "flight.Media: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
+extern inline function createAudioListener():Dynamic {
+	return flight._js._fn.Media.createAudioListener();
+}
+#else
+extern inline function createAudioListener():Dynamic {
+#if hl
+	return flight._hl._fn.Media.createAudioListener();
+#elseif cpp
+	return flight._cpp._fn.Media.createAudioListener();
+#else
+	#error "flight.Media: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
 extern inline function createAudioStream(channels:Int, sampleRate:Float):Dynamic {
 	return flight._js._fn.Media.createAudioStream(channels, sampleRate);
 }
@@ -595,6 +820,21 @@ extern inline function destroyAudioStream(stream:Dynamic):Void {
 	flight._hl._fn.Media.destroyAudioStream(stream);
 #elseif cpp
 	flight._cpp._fn.Media.destroyAudioStream(stream);
+#else
+	#error "flight.Media: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
+extern inline function getAudioStreamEffects(stream:Dynamic):Dynamic {
+	return flight._js._fn.Media.getAudioStreamEffects(stream);
+}
+#else
+extern inline function getAudioStreamEffects(stream:Dynamic):Dynamic {
+#if hl
+	return flight._hl._fn.Media.getAudioStreamEffects(stream);
+#elseif cpp
+	return flight._cpp._fn.Media.getAudioStreamEffects(stream);
 #else
 	#error "flight.Media: no backend for this target."
 #end
@@ -715,6 +955,21 @@ extern inline function resumeAudioStream(stream:Dynamic):Void {
 	flight._hl._fn.Media.resumeAudioStream(stream);
 #elseif cpp
 	flight._cpp._fn.Media.resumeAudioStream(stream);
+#else
+	#error "flight.Media: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
+extern inline function setAudioStreamEffects(stream:Dynamic, effects:Dynamic):Bool {
+	return flight._js._fn.Media.setAudioStreamEffects(stream, effects);
+}
+#else
+extern inline function setAudioStreamEffects(stream:Dynamic, effects:Dynamic, effectsLen:Int):Bool {
+#if hl
+	return flight._hl._fn.Media.setAudioStreamEffects(stream, effects, effectsLen);
+#elseif cpp
+	return flight._cpp._fn.Media.setAudioStreamEffects(stream, effects, effectsLen);
 #else
 	#error "flight.Media: no backend for this target."
 #end
@@ -1140,6 +1395,36 @@ extern inline function freeAudioMixerRef(ptr:AudioMixer):Void {
 	flight._hl._fn.Media.freeAudioMixerRef(ptr);
 #elseif cpp
 	flight._cpp._fn.Media.freeAudioMixerRef(ptr);
+#else
+	#error "flight.Media: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
+extern inline function freeAudioEmitterRef(ptr:AudioEmitter):Void {
+	flight._js._fn.Media.freeAudioEmitterRef(ptr);
+}
+#else
+extern inline function freeAudioEmitterRef(ptr:AudioEmitter):Void {
+#if hl
+	flight._hl._fn.Media.freeAudioEmitterRef(ptr);
+#elseif cpp
+	flight._cpp._fn.Media.freeAudioEmitterRef(ptr);
+#else
+	#error "flight.Media: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
+extern inline function freeAudioListenerRef(ptr:AudioListener):Void {
+	flight._js._fn.Media.freeAudioListenerRef(ptr);
+}
+#else
+extern inline function freeAudioListenerRef(ptr:AudioListener):Void {
+#if hl
+	flight._hl._fn.Media.freeAudioListenerRef(ptr);
+#elseif cpp
+	flight._cpp._fn.Media.freeAudioListenerRef(ptr);
 #else
 	#error "flight.Media: no backend for this target."
 #end

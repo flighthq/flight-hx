@@ -13,7 +13,9 @@ typedef GamepadRumbleOptions = { durationMs:Float, strongMagnitude:Float, weakMa
 
 typedef GamepadStickOutput = { x:Float, y:Float };
 
-typedef HostInputCapabilities = { ?dropFile:Null<flight.esm.types.input.Types.HostInputDropFileCapability>, ?focus:Null<flight.esm.types.input.Types.HostInputFocusCapability>, ?gamepadRumble:Null<flight.esm.types.input.Types.HostInputGamepadRumbleCapability>, ?ingress:Null<flight.esm.types.input.Types.HostInputIngressCapability>, ?pointerLock:Null<flight.esm.types.input.Types.HostInputPointerLockCapability>, ?target:Null<flight.esm.types.input.Types.HostInputTargetCapability>, ?textInput:Null<flight.esm.types.input.Types.HostInputTextInputCapability> };
+typedef HostInputCapabilities = { ?cursorPosition:Null<flight.esm.types.input.Types.HostInputCursorPositionCapability>, ?dropFile:Null<flight.esm.types.input.Types.HostInputDropFileCapability>, ?focus:Null<flight.esm.types.input.Types.HostInputFocusCapability>, ?gamepadRumble:Null<flight.esm.types.input.Types.HostInputGamepadRumbleCapability>, ?ingress:Null<flight.esm.types.input.Types.HostInputIngressCapability>, ?pointerLock:Null<flight.esm.types.input.Types.HostInputPointerLockCapability>, ?target:Null<flight.esm.types.input.Types.HostInputTargetCapability>, ?textInput:Null<flight.esm.types.input.Types.HostInputTextInputCapability> };
+
+typedef HostInputCursorPositionCapability = { provider:Dynamic, setPosition:((source:flight.esm.types.host.Types.InputIngressSource, x:Float, y:Float) -> Bool) };
 
 typedef HostInputDropFileCapability = { provider:Dynamic, subscribe:((arg0:flight.esm.types.input.Types.InputTargetHandleRaw, arg1:Dynamic) -> flight.esm.types.input.Types.InputIngressRelease) };
 

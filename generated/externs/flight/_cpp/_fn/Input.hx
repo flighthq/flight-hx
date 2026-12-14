@@ -13,8 +13,6 @@ extern class Input {
 	public static function attachTextInput(hostInputIngress:flight._cpp.HostInputIngressCapability, manager:cpp.Star<cpp.Void>, source:flight._cpp.InputIngressSource, options:flight._cpp.AttachInputOptions):Void;
 	@:native("flight_attach_wheel_input")
 	public static function attachWheelInput(hostInputIngress:flight._cpp.HostInputIngressCapability, manager:cpp.Star<cpp.Void>, source:flight._cpp.InputIngressSource, options:flight._cpp.AttachInputOptions):Void;
-	@:native("flight_set_input_text_candidate_rectangle")
-	public static function setInputTextCandidateRectangle(hostInputTextInput:flight._cpp.HostInputTextInputCapability, source:flight._cpp.InputIngressSource, rectangle:flight._cpp.InputTextCandidateRectangle):Bool;
 	@:native("flight_detach_gamepad_input")
 	public static function detachGamepadInput(manager:cpp.Star<cpp.Void>, source:flight._cpp.InputIngressSource):Void;
 	@:native("flight_detach_keyboard_input")
@@ -27,6 +25,42 @@ extern class Input {
 	public static function detachTextInput(manager:cpp.Star<cpp.Void>, source:flight._cpp.InputIngressSource):Void;
 	@:native("flight_detach_wheel_input")
 	public static function detachWheelInput(manager:cpp.Star<cpp.Void>, source:flight._cpp.InputIngressSource):Void;
+	@:native("flight_dispatch_input_gamepad_axis_move")
+	public static function dispatchInputGamepadAxisMove(manager:cpp.Star<cpp.Void>, data:flight._cpp.InputGamepadAxisData):Void;
+	@:native("flight_dispatch_input_gamepad_button_down")
+	public static function dispatchInputGamepadButtonDown(manager:cpp.Star<cpp.Void>, data:flight._cpp.InputGamepadButtonData):Void;
+	@:native("flight_dispatch_input_gamepad_button_up")
+	public static function dispatchInputGamepadButtonUp(manager:cpp.Star<cpp.Void>, data:flight._cpp.InputGamepadButtonData):Void;
+	@:native("flight_dispatch_input_gamepad_connect")
+	public static function dispatchInputGamepadConnect(manager:cpp.Star<cpp.Void>, data:flight._cpp.InputGamepadConnectData):Void;
+	@:native("flight_dispatch_input_gamepad_disconnect")
+	public static function dispatchInputGamepadDisconnect(manager:cpp.Star<cpp.Void>, data:flight._cpp.InputGamepadConnectData):Void;
+	@:native("flight_dispatch_input_key_down")
+	public static function dispatchInputKeyDown(manager:cpp.Star<cpp.Void>, data:flight._cpp.InputKeyboardData):Void;
+	@:native("flight_dispatch_input_key_up")
+	public static function dispatchInputKeyUp(manager:cpp.Star<cpp.Void>, data:flight._cpp.InputKeyboardData):Void;
+	@:native("flight_dispatch_input_pointer_cancel")
+	public static function dispatchInputPointerCancel(manager:cpp.Star<cpp.Void>, data:flight._cpp.InputPointerData):Void;
+	@:native("flight_dispatch_input_pointer_down")
+	public static function dispatchInputPointerDown(manager:cpp.Star<cpp.Void>, data:flight._cpp.InputPointerData):Void;
+	@:native("flight_dispatch_input_pointer_leave")
+	public static function dispatchInputPointerLeave(manager:cpp.Star<cpp.Void>, data:flight._cpp.InputPointerData):Void;
+	@:native("flight_dispatch_input_pointer_move")
+	public static function dispatchInputPointerMove(manager:cpp.Star<cpp.Void>, data:flight._cpp.InputPointerData):Void;
+	@:native("flight_dispatch_input_pointer_move_relative")
+	public static function dispatchInputPointerMoveRelative(manager:cpp.Star<cpp.Void>, data:flight._cpp.InputPointerData):Void;
+	@:native("flight_dispatch_input_pointer_up")
+	public static function dispatchInputPointerUp(manager:cpp.Star<cpp.Void>, data:flight._cpp.InputPointerData):Void;
+	@:native("flight_dispatch_input_text_edit")
+	public static function dispatchInputTextEdit(manager:cpp.Star<cpp.Void>, data:flight._cpp.InputTextData):Void;
+	@:native("flight_dispatch_input_text_input")
+	public static function dispatchInputTextInput(manager:cpp.Star<cpp.Void>, data:flight._cpp.InputTextData):Void;
+	@:native("flight_dispatch_input_wheel")
+	public static function dispatchInputWheel(manager:cpp.Star<cpp.Void>, data:flight._cpp.InputPointerData):Void;
+	@:native("flight_set_input_cursor_position")
+	public static function setInputCursorPosition(hostInputCursorPosition:flight._cpp.HostInputCursorPositionCapability, source:flight._cpp.InputIngressSource, x:Float, y:Float):Bool;
+	@:native("flight_set_input_text_candidate_rectangle")
+	public static function setInputTextCandidateRectangle(hostInputTextInput:flight._cpp.HostInputTextInputCapability, source:flight._cpp.InputIngressSource, rectangle:flight._cpp.InputTextCandidateRectangle):Bool;
 	@:native("flight_apply_gamepad_axis_dead_zone")
 	public static function applyGamepadAxisDeadZone(value:Single, deadZone:Single):Single;
 	@:native("flight_apply_gamepad_stick_dead_zone")

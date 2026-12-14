@@ -2,6 +2,12 @@ package flight._hl.raw;
 
 // Raw externs generated from the native surface for C functions no typed extern binds.
 extern class RawS1 {
+	@:hlNative("flight", "flight_set_physics2_dworld_gravity_x")
+	public static function setPhysics2DworldGravityX(arg0:hl.Bytes, arg1:Float):Float;
+	@:hlNative("flight", "flight_set_physics2_dworld_gravity_y")
+	public static function setPhysics2DworldGravityY(arg0:hl.Bytes, arg1:Float):Float;
+	@:hlNative("flight", "flight_set_physics2_dworld_next_body_index")
+	public static function setPhysics2DworldNextBodyIndex(arg0:hl.Bytes, arg1:Int):Int;
 	@:hlNative("flight", "flight_set_physics2_dworld_previous_timestep")
 	public static function setPhysics2DworldPreviousTimestep(arg0:hl.Bytes, arg1:Float):Float;
 	@:hlNative("flight", "flight_set_physics2_dworld_solve_island_body_counts")
@@ -656,8 +662,20 @@ extern class RawS1 {
 	public static function setResourceLoadReportElapsedMs(arg0:hl.Bytes, arg1:Float):Float;
 	@:hlNative("flight", "flight_set_resource_loader_concurrency")
 	public static function setResourceLoaderConcurrency(arg0:hl.Bytes, arg1:Single):Void;
+	@:hlNative("flight", "flight_set_rich_text_antialiasing")
+	public static function setRichTextAntialiasing(arg0:flight._hl.FlightNode, arg1:Int):Bool;
 	@:hlNative("flight", "flight_set_rich_text_auto_size")
 	public static function setRichTextAutoSize(arg0:flight._hl.FlightNode, arg1:Int):Bool;
+	@:hlNative("flight", "flight_set_rich_text_fractional_positioning")
+	public static function setRichTextFractionalPositioning(arg0:flight._hl.FlightNode, arg1:Bool):Bool;
+	@:hlNative("flight", "flight_set_rich_text_hinting")
+	public static function setRichTextHinting(arg0:flight._hl.FlightNode, arg1:Int):Bool;
+	@:hlNative("flight", "flight_set_rich_text_raster_scale")
+	public static function setRichTextRasterScale(arg0:flight._hl.FlightNode, arg1:Float):Bool;
+	@:hlNative("flight", "flight_set_rich_text_raster_scale_mode")
+	public static function setRichTextRasterScaleMode(arg0:flight._hl.FlightNode, arg1:Int):Bool;
+	@:hlNative("flight", "flight_set_rich_text_smoothing")
+	public static function setRichTextSmoothing(arg0:flight._hl.FlightNode, arg1:Bool):Bool;
 	@:hlNative("flight", "flight_set_rich_text_text")
 	public static function setRichTextText(arg0:flight._hl.FlightNode, arg1:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_set_rich_text_text_format")
@@ -982,6 +1000,8 @@ extern class RawS1 {
 	public static function setShapeBoundsExplanationComplete(arg0:hl.Bytes, arg1:Bool):Bool;
 	@:hlNative("flight", "flight_set_shape_bounds_state")
 	public static function setShapeBoundsState(arg0:flight._hl.FlightNode, arg1:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_set_shape_command_numbers_values")
+	public static function setShapeCommandNumbersValues(arg0:hl.Bytes, arg1:hl.Bytes, arg2:Int):Bool;
 	@:hlNative("flight", "flight_set_shape_commands")
 	public static function setShapeCommands(arg0:flight._hl.FlightNode, arg1:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_set_shape_fill_region_alpha")
@@ -1614,14 +1634,32 @@ extern class RawS1 {
 	public static function setTextItemEnd(arg0:hl.Bytes, arg1:Int):Int;
 	@:hlNative("flight", "flight_set_text_item_start")
 	public static function setTextItemStart(arg0:hl.Bytes, arg1:Int):Int;
+	@:hlNative("flight", "flight_set_text_label_antialiasing")
+	public static function setTextLabelAntialiasing(arg0:flight._hl.FlightNode, arg1:Int):Bool;
 	@:hlNative("flight", "flight_set_text_label_content_explanation_agreement")
 	public static function setTextLabelContentExplanationAgreement(arg0:hl.Bytes, arg1:Bool):Bool;
 	@:hlNative("flight", "flight_set_text_label_content_explanation_revision")
 	public static function setTextLabelContentExplanationRevision(arg0:hl.Bytes, arg1:Int):Int;
+	@:hlNative("flight", "flight_set_text_label_data_fractional_positioning")
+	public static function setTextLabelDataFractionalPositioning(arg0:hl.Bytes, arg1:Bool):Bool;
 	@:hlNative("flight", "flight_set_text_label_data_height")
 	public static function setTextLabelDataHeight(arg0:hl.Bytes, arg1:Float):Float;
+	@:hlNative("flight", "flight_set_text_label_data_raster_scale")
+	public static function setTextLabelDataRasterScale(arg0:hl.Bytes, arg1:Float):Float;
+	@:hlNative("flight", "flight_set_text_label_data_smoothing")
+	public static function setTextLabelDataSmoothing(arg0:hl.Bytes, arg1:Bool):Bool;
 	@:hlNative("flight", "flight_set_text_label_data_width")
 	public static function setTextLabelDataWidth(arg0:hl.Bytes, arg1:Float):Float;
+	@:hlNative("flight", "flight_set_text_label_fractional_positioning")
+	public static function setTextLabelFractionalPositioning(arg0:flight._hl.FlightNode, arg1:Bool):Bool;
+	@:hlNative("flight", "flight_set_text_label_hinting")
+	public static function setTextLabelHinting(arg0:flight._hl.FlightNode, arg1:Int):Bool;
+	@:hlNative("flight", "flight_set_text_label_raster_scale")
+	public static function setTextLabelRasterScale(arg0:flight._hl.FlightNode, arg1:Float):Bool;
+	@:hlNative("flight", "flight_set_text_label_raster_scale_mode")
+	public static function setTextLabelRasterScaleMode(arg0:flight._hl.FlightNode, arg1:Int):Bool;
+	@:hlNative("flight", "flight_set_text_label_smoothing")
+	public static function setTextLabelSmoothing(arg0:flight._hl.FlightNode, arg1:Bool):Bool;
 	@:hlNative("flight", "flight_set_text_label_text")
 	public static function setTextLabelText(arg0:flight._hl.FlightNode, arg1:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_set_text_label_text_format")
@@ -2274,6 +2312,14 @@ extern class RawS1 {
 	public static function setWgpuCompressedTextureSupportBc(arg0:hl.Bytes, arg1:Bool):Bool;
 	@:hlNative("flight", "flight_set_wgpu_compressed_texture_support_etc2")
 	public static function setWgpuCompressedTextureSupportEtc2(arg0:hl.Bytes, arg1:Bool):Bool;
+	@:hlNative("flight", "flight_set_wgpu_custom_shader_effect_bindings_uniform_byte_size")
+	public static function setWgpuCustomShaderEffectBindingsUniformByteSize(arg0:hl.Bytes, arg1:Int):Int;
+	@:hlNative("flight", "flight_set_wgpu_custom_shader_effect_uniform_binding_byte_offset")
+	public static function setWgpuCustomShaderEffectUniformBindingByteOffset(arg0:hl.Bytes, arg1:Int):Int;
+	@:hlNative("flight", "flight_set_wgpu_custom_shader_effect_uniform_binding_byte_stride")
+	public static function setWgpuCustomShaderEffectUniformBindingByteStride(arg0:hl.Bytes, arg1:Int):Int;
+	@:hlNative("flight", "flight_set_wgpu_custom_shader_effect_uniform_binding_value_count")
+	public static function setWgpuCustomShaderEffectUniformBindingValueCount(arg0:hl.Bytes, arg1:Int):Int;
 	@:hlNative("flight", "flight_set_wgpu_draw_indexed_record_base_vertex")
 	public static function setWgpuDrawIndexedRecordBaseVertex(arg0:hl.Bytes, arg1:Int):Int;
 	@:hlNative("flight", "flight_set_wgpu_draw_indexed_record_first_index")
@@ -2462,6 +2508,14 @@ extern class RawS1 {
 	public static function setWindowControllerPosition(arg0:hl.Bytes, arg1:Float, arg2:Float):Void;
 	@:hlNative("flight", "flight_set_window_controller_size")
 	public static function setWindowControllerSize(arg0:hl.Bytes, arg1:Float, arg2:Float):Void;
+	@:hlNative("flight", "flight_set_window_focus_data_focused")
+	public static function setWindowFocusDataFocused(arg0:hl.Bytes, arg1:Bool):Bool;
+	@:hlNative("flight", "flight_set_window_resize_data_height")
+	public static function setWindowResizeDataHeight(arg0:hl.Bytes, arg1:Single):Single;
+	@:hlNative("flight", "flight_set_window_resize_data_width")
+	public static function setWindowResizeDataWidth(arg0:hl.Bytes, arg1:Single):Single;
+	@:hlNative("flight", "flight_set_window_scale_data_device_pixel_ratio")
+	public static function setWindowScaleDataDevicePixelRatio(arg0:hl.Bytes, arg1:Float):Float;
 	@:hlNative("flight", "flight_set_wireframe_material_color")
 	public static function setWireframeMaterialColor(arg0:hl.Bytes, arg1:Int):Int;
 	@:hlNative("flight", "flight_set_wireframe_material_thickness")

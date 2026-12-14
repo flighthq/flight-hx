@@ -432,6 +432,8 @@ extern class RawR {
 	public static function registerWgpuConvolutionEffectPaddingResolver(arg0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_register_wgpu_custom_batch_shader")
 	public static function registerWgpuCustomBatchShader(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes, arg3:hl.Bytes):Void;
+	@:hlNative("flight", "flight_register_wgpu_custom_shader_source")
+	public static function registerWgpuCustomShaderSource(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes, arg3:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_register_wgpu_directional_blur_effect_padding_resolver")
 	public static function registerWgpuDirectionalBlurEffectPaddingResolver(arg0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_register_wgpu_displacement_effect_padding_resolver")
@@ -494,6 +496,8 @@ extern class RawR {
 	public static function releasePathMesh(arg0:hl.Bytes, arg1:hl.Bytes):Void;
 	@:hlNative("flight", "flight_release_path_mesh_typed")
 	public static function releasePathMeshTyped(arg0:hl.Bytes, arg1:hl.Bytes):Void;
+	@:hlNative("flight", "flight_release_power_keep_awake")
+	public static function releasePowerKeepAwake(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes):Void;
 	@:hlNative("flight", "flight_release_shaped_run")
 	public static function releaseShapedRun(arg0:hl.Bytes, arg1:hl.Bytes):Void;
 	@:hlNative("flight", "flight_release_wgpu_acquisition")

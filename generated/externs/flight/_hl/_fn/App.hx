@@ -135,6 +135,12 @@ extern class App {
 	public static function attachWindowOrientation(hostScreenChange:flight._hl.HostScreenChangeCapability, win:hl.Bytes):Void;
 	@:hlNative("flight", "flight_attach_window_resize")
 	public static function attachWindowResize(hostWindowGeometry:flight._hl.HostWindowGeometryCapability, win:hl.Bytes, target:hl.Bytes):Void;
+	@:hlNative("flight", "flight_dispatch_window_focus")
+	public static function dispatchWindowFocus(win:hl.Bytes, data:flight._hl.WindowFocusData):Void;
+	@:hlNative("flight", "flight_dispatch_window_resize")
+	public static function dispatchWindowResize(win:hl.Bytes, data:flight._hl.WindowResizeData):Void;
+	@:hlNative("flight", "flight_dispatch_window_scale")
+	public static function dispatchWindowScale(win:hl.Bytes, data:flight._hl.WindowScaleData):Void;
 	@:hlNative("flight", "flight_attach_window_state")
 	public static function attachWindowState(hostWindowState:flight._hl.HostWindowStateCapability, win:hl.Bytes):Void;
 	@:hlNative("flight", "flight_attach_window_visibility")

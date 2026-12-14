@@ -2,6 +2,98 @@ package flight._cpp.raw;
 
 // Raw externs generated from the native surface for C functions no typed extern binds.
 extern class RawG2 {
+	@:native("flight_get_tray_tooltip_read_result_variant")
+	public static function getTrayTooltipReadResultVariant(arg0:cpp.Star<cpp.Void>):Int;
+	@:native("flight_get_tray_tooltip_update_result_tooltip_update_failed")
+	public static function getTrayTooltipUpdateResultTooltipUpdateFailed(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	@:native("flight_get_tray_tooltip_update_result_variant")
+	public static function getTrayTooltipUpdateResultVariant(arg0:cpp.Star<cpp.Void>):Int;
+	@:native("flight_get_tree_view_controller_item_expanded")
+	public static function getTreeViewControllerItemExpanded(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_get_tree_view_controller_item_signal_slot_count")
+	public static function getTreeViewControllerItemSignalSlotCount(arg0:cpp.Star<cpp.Void>):Int;
+	@:native("flight_get_tree_view_controller_selected_item")
+	public static function getTreeViewControllerSelectedItem(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	@:native("flight_get_tree_view_controller_signals")
+	public static function getTreeViewControllerSignals(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	@:native("flight_get_triangle_batch_attribute_count")
+	public static function getTriangleBatchAttributeCount(arg0:flight._cpp.FlightNode):Int;
+	@:native("flight_get_triangle_batch_attribute_name")
+	public static function getTriangleBatchAttributeName(arg0:flight._cpp.FlightNode, arg1:Int):cpp.RawPointer<cpp.Char>;
+	@:native("flight_get_triangle_batch_attributes")
+	public static function getTriangleBatchAttributes(arg0:flight._cpp.FlightNode, arg1:cpp.ConstCharStar, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_get_triangle_batch_colors")
+	public static function getTriangleBatchColors(arg0:flight._cpp.FlightNode, arg1:cpp.Star<cpp.Void>, arg2:Int, arg3:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_get_triangle_batch_culling")
+	public static function getTriangleBatchCulling(arg0:flight._cpp.FlightNode):Int;
+	@:native("flight_get_triangle_batch_index_capacity")
+	public static function getTriangleBatchIndexCapacity(arg0:flight._cpp.FlightNode):Int;
+	@:native("flight_get_triangle_batch_index_count")
+	public static function getTriangleBatchIndexCount(arg0:flight._cpp.FlightNode):Int;
+	@:native("flight_get_triangle_batch_indices")
+	public static function getTriangleBatchIndices(arg0:flight._cpp.FlightNode, arg1:cpp.Star<cpp.Void>, arg2:Int, arg3:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_get_triangle_batch_kind")
+	public static function getTriangleBatchKind():cpp.RawPointer<cpp.Char>;
+	@:native("flight_get_triangle_batch_positions")
+	public static function getTriangleBatchPositions(arg0:flight._cpp.FlightNode, arg1:cpp.Star<cpp.Void>, arg2:Int, arg3:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_get_triangle_batch_signals")
+	public static function getTriangleBatchSignals(arg0:flight._cpp.FlightNode):cpp.Star<cpp.Void>;
+	@:native("flight_get_triangle_batch_texture")
+	public static function getTriangleBatchTexture(arg0:flight._cpp.FlightNode):cpp.Star<cpp.Void>;
+	@:native("flight_get_triangle_batch_uvs")
+	public static function getTriangleBatchUvs(arg0:flight._cpp.FlightNode, arg1:cpp.Star<cpp.Void>, arg2:Int, arg3:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_get_triangle_batch_version")
+	public static function getTriangleBatchVersion(arg0:flight._cpp.FlightNode):Int;
+	@:native("flight_get_triangle_batch_vertex_capacity")
+	public static function getTriangleBatchVertexCapacity(arg0:flight._cpp.FlightNode):Int;
+	@:native("flight_get_triangle_batch_vertex_count")
+	public static function getTriangleBatchVertexCount(arg0:flight._cpp.FlightNode):Int;
+	@:native("flight_get_turbulence_force_kind")
+	public static function getTurbulenceForceKind():cpp.RawPointer<cpp.Char>;
+	@:native("flight_get_tween_color")
+	public static function getTweenColor(arg0:cpp.Star<cpp.Void>):Int;
+	@:native("flight_get_tween_stagger_options_from_kind")
+	public static function getTweenStaggerOptionsFromKind(arg0:cpp.Star<cpp.Void>):haxe.Int64;
+	@:native("flight_get_tween_stagger_options_from_origin")
+	public static function getTweenStaggerOptionsFromOrigin(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_get_u32_signal_slot_count")
+	public static function getU32SignalSlotCount(arg0:cpp.Star<cpp.Void>):Int;
+	@:native("flight_get_u64_count_map_key")
+	public static function getU64CountMapKey(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_get_u64_count_map_length")
+	public static function getU64CountMapLength(arg0:cpp.Star<cpp.Void>):Int;
+	@:native("flight_get_u64_count_map_value")
+	public static function getU64CountMapValue(arg0:cpp.Star<cpp.Void>, arg1:haxe.Int64):haxe.Int64;
+	@:native("flight_get_udp_datagram_signal_slot_count")
+	public static function getUdpDatagramSignalSlotCount(arg0:cpp.Star<cpp.Void>):Int;
+	@:native("flight_get_udp_socket_on_udp_datagram")
+	public static function getUdpSocketOnUdpDatagram(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	@:native("flight_get_udp_socket_on_udp_socket_close")
+	public static function getUdpSocketOnUdpSocketClose(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	@:native("flight_get_uint8_array_ref_length")
+	public static function getUint8ArrayRefLength(arg0:cpp.Star<cpp.Void>):Int;
+	@:native("flight_get_unit_signal_slot_count")
+	public static function getUnitSignalSlotCount(arg0:cpp.Star<cpp.Void>):Int;
+	@:native("flight_get_unitless_light_unit")
+	public static function getUnitlessLightUnit():Int;
+	@:native("flight_get_unity_animation_curve_keys_at")
+	public static function getUnityAnimationCurveKeysAt(arg0:cpp.Star<cpp.Void>, arg1:Int):cpp.Star<cpp.Void>;
+	@:native("flight_get_unity_animation_curve_keys_at_mut")
+	public static function getUnityAnimationCurveKeysAtMut(arg0:cpp.Star<cpp.Void>, arg1:Int):cpp.Star<cpp.Void>;
+	@:native("flight_get_unity_animation_curve_keys_len")
+	public static function getUnityAnimationCurveKeysLen(arg0:cpp.Star<cpp.Void>):Int;
+	@:native("flight_get_unity_gradient_alpha_keys_at")
+	public static function getUnityGradientAlphaKeysAt(arg0:cpp.Star<cpp.Void>, arg1:Int):cpp.Star<cpp.Void>;
+	@:native("flight_get_unity_gradient_alpha_keys_at_mut")
+	public static function getUnityGradientAlphaKeysAtMut(arg0:cpp.Star<cpp.Void>, arg1:Int):cpp.Star<cpp.Void>;
+	@:native("flight_get_unity_gradient_alpha_keys_len")
+	public static function getUnityGradientAlphaKeysLen(arg0:cpp.Star<cpp.Void>):Int;
+	@:native("flight_get_unity_gradient_color_keys_at")
+	public static function getUnityGradientColorKeysAt(arg0:cpp.Star<cpp.Void>, arg1:Int):cpp.Star<cpp.Void>;
+	@:native("flight_get_unity_gradient_color_keys_at_mut")
+	public static function getUnityGradientColorKeysAtMut(arg0:cpp.Star<cpp.Void>, arg1:Int):cpp.Star<cpp.Void>;
+	@:native("flight_get_unity_gradient_color_keys_len")
+	public static function getUnityGradientColorKeysLen(arg0:cpp.Star<cpp.Void>):Int;
 	@:native("flight_get_unity_parse_result_diagnostics_at_mut")
 	public static function getUnityParseResultDiagnosticsAtMut(arg0:cpp.Star<cpp.Void>, arg1:Int):cpp.Star<cpp.Void>;
 	@:native("flight_get_unity_particle_format_kind")
@@ -106,6 +198,12 @@ extern class RawG2 {
 	public static function getWgpuColorWriteLen():Int;
 	@:native("flight_get_wgpu_color_write_value_at")
 	public static function getWgpuColorWriteValueAt(arg0:Int, arg1:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_get_wgpu_custom_shader_effect_bindings_uniforms_at")
+	public static function getWgpuCustomShaderEffectBindingsUniformsAt(arg0:cpp.Star<cpp.Void>, arg1:Int):cpp.Star<cpp.Void>;
+	@:native("flight_get_wgpu_custom_shader_effect_bindings_uniforms_at_mut")
+	public static function getWgpuCustomShaderEffectBindingsUniformsAtMut(arg0:cpp.Star<cpp.Void>, arg1:Int):cpp.Star<cpp.Void>;
+	@:native("flight_get_wgpu_custom_shader_effect_bindings_uniforms_len")
+	public static function getWgpuCustomShaderEffectBindingsUniformsLen(arg0:cpp.Star<cpp.Void>):Int;
 	@:native("flight_get_wgpu_custom_shader_mesh_material_renderer")
 	public static function getWgpuCustomShaderMeshMaterialRenderer():cpp.Star<cpp.Void>;
 	@:native("flight_get_wgpu_custom_shader_quad_batch_renderer")

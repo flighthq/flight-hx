@@ -33,7 +33,7 @@ extern class Contract {
   public static function electronHostAppUserModelId(electron:flight.esm.types.host_electron.Types.ElectronApi):flight.esm.types.app.Types.HostAppUserModelIdCapability;
   public static function electronHostAppVersion(electron:flight.esm.types.host_electron.Types.ElectronApi):flight.esm.types.app.Types.HostAppVersionCapability;
   public static function electronHostAudioDecodeGroup(_electron:flight.esm.types.host_electron.Types.ElectronApi):flight.esm.types.audio.Types.HostAudioDecodeCapabilities;
-  public static function electronHostAudioGroup(_electron:flight.esm.types.host_electron.Types.ElectronApi):flight.esm.types.media_contract.Types.HostAudioCapabilities;
+  public static function electronHostAudioGroup(_electron:flight.esm.types.host_electron.Types.ElectronApi):flight.esm.types.media.Types.HostAudioCapabilities;
   public static function electronHostBitmapGroup(_electron:flight.esm.types.host_electron.Types.ElectronApi):flight.esm.types.host_contract.Types.HostBitmapCapabilities;
   public static function electronHostCanvasGroup(_electron:flight.esm.types.host_electron.Types.ElectronApi):flight.esm.types.surface.Types.HostCanvasCapabilities;
   public static function electronHostClipboard(electron:flight.esm.types.host_electron.Types.ElectronApi):{ image:flight.esm.types.clipboard.Types.HostClipboardImageCapability, text:flight.esm.types.clipboard.Types.HostClipboardTextCapability, bookmark:flight.esm.types.clipboard.Types.HostClipboardBookmarkCapability, formats:flight.esm.types.clipboard.Types.HostClipboardFormatsCapability };

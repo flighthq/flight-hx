@@ -7,7 +7,7 @@ typedef GlyphAtlasEntryBlockReason = String;
 
 typedef GlyphAtlasEntryExplanation = { renderable:Bool, reason:flight.esm.types.glyphatlas_contract.Types.GlyphAtlasEntryBlockReason, glyphWidth:Float, glyphHeight:Float, usableWidth:Float, usableHeight:Float };
 
-typedef GlyphAtlasOptions = { fontFamily:String, fontSize:Float, ?fontStyle:Null<String>, ?fontWeight:Null<String>, height:Float, ?maxArea:Null<Float>, ?maxBytes:Null<Float>, ?maxGlyphs:Null<Float>, ?padding:Null<Float>, rasterizerBackend:flight.esm.types.font.Types.HostGlyphRasterizerCapability, width:Float };
+typedef GlyphAtlasOptions = { ?antialiasing:Null<String>, fontFamily:String, fontSize:Float, ?fontStyle:Null<String>, ?fontWeight:Null<String>, height:Float, ?hinting:Null<String>, ?maxArea:Null<Float>, ?maxBytes:Null<Float>, ?maxGlyphs:Null<Float>, ?padding:Null<Float>, rasterizerBackend:flight.esm.types.font.Types.HostGlyphRasterizerCapability, width:Float };
 
 typedef GlyphAtlasRuntime = { bitmaps:js.lib.Map<Float, flight.esm.types.font.Types.GlyphRasterizedBitmap>, dirty:Bool, dirtyMaxX:Float, dirtyMaxY:Float, dirtyMinX:Float, dirtyMinY:Float, entries:js.lib.Map<Float, flight.esm.types.glyphatlas_contract.Types.GlyphEntry>, lru:js.lib.Map<Float, Bool>, layoutVersion:Float, maxArea:Float, maxBytes:Float, maxGlyphs:Float, occupiedArea:Float, retainedBytes:Float, metrics:flight.esm.types.font.Types.GlyphMetrics, packBottom:Float, padding:Float, rasterizerBackend:flight.esm.types.font.Types.HostGlyphRasterizerCapability, rasterizeOptions:flight.esm.types.font.Types.GlyphRasterizeOptions, shelves:Array<flight.esm.types.glyphatlas_contract.Types.GlyphAtlasShelf>, bitmap:flight.esm.types.bitmap.Types.Bitmap };
 

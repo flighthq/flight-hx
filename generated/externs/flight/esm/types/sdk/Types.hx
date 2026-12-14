@@ -277,19 +277,39 @@ typedef AudioChannel = flight.esm.types.media.Types.AudioChannel;
 
 typedef AudioChannelState = flight.esm.types.audio.Types.AudioChannelState;
 
+typedef AudioCompressorEffect = flight.esm.types.audio_effects.Types.AudioCompressorEffect;
+
 typedef AudioDecoder = flight.esm.types.audio.Types.AudioDecoder;
 
 typedef AudioDecoderRegistry = flight.esm.types.audio.Types.AudioDecoderRegistry;
 
+typedef AudioDelayEffect = flight.esm.types.audio_effects.Types.AudioDelayEffect;
+
 typedef AudioDeviceHandle = flight.esm.types.host_contract.Types.AudioDeviceHandle;
 
-typedef AudioDeviceOperation = flight.esm.types.media_contract.Types.AudioDeviceOperation;
+typedef AudioDeviceOperation = flight.esm.types.media.Types.AudioDeviceOperation;
+
+typedef AudioDistanceModel = flight.esm.types.media.Types.AudioDistanceModel;
+
+typedef AudioEffect = flight.esm.types.audio_effects.Types.AudioEffect;
+
+typedef AudioEffectExplanationReason = flight.esm.types.media.Types.AudioEffectExplanationReason;
+
+typedef AudioEmitter = flight.esm.types.media.Types.AudioEmitter;
+
+typedef AudioFilterEffect = flight.esm.types.audio_effects.Types.AudioFilterEffect;
+
+typedef AudioFilterType = flight.esm.types.audio_effects.Types.AudioFilterType;
+
+typedef AudioListener = flight.esm.types.media.Types.AudioListener;
 
 typedef AudioMixer = flight.esm.types.media.Types.AudioMixer;
 
 typedef AudioMixerGraphHandle = flight.esm.types.host_contract.Types.AudioMixerGraphHandle;
 
 typedef AudioMixerOptions = flight.esm.types.media.Types.AudioMixerOptions;
+
+typedef AudioMixerSpatialExplanationReason = flight.esm.types.media.Types.AudioMixerSpatialExplanationReason;
 
 typedef AudioPlayOptions = flight.esm.types.audio.Types.AudioPlayOptions;
 
@@ -308,6 +328,8 @@ typedef AudioResourceReferenceKind = flight.esm.types.audio.Types.AudioResourceR
 typedef AudioResourceReferenceResolutionExplanation = flight.esm.types.audio.Types.AudioResourceReferenceResolutionExplanation;
 
 typedef AudioResourceUrl = flight.esm.types.audio.Types.AudioResourceUrl;
+
+typedef AudioReverbEffect = flight.esm.types.audio_effects.Types.AudioReverbEffect;
 
 typedef AudioSourceHandle = flight.esm.types.host_contract.Types.AudioSourceHandle;
 
@@ -577,6 +599,12 @@ typedef CanvasSurface = flight.esm.types.surface.Types.CanvasSurface;
 
 typedef CanvasTextInputOverlay = flight.esm.types.scene2d_canvas.Types.CanvasTextInputOverlay;
 
+typedef CanvasTextRaster = flight.esm.types.surface.Types.CanvasTextRaster;
+
+typedef CanvasTextRasterExplanation = flight.esm.types.surface.Types.CanvasTextRasterExplanation;
+
+typedef CanvasTextRasterExplanationReason = flight.esm.types.surface.Types.CanvasTextRasterExplanationReason;
+
 typedef CanvasTextShaperBackend = flight.esm.types.textshaper.Types.CanvasTextShaperBackend;
 
 typedef CanvasTextureRenderTarget = flight.esm.types.scene2d_canvas.Types.CanvasTextureRenderTarget;
@@ -631,23 +659,19 @@ typedef CircleCollider = flight.esm.types.particles.Types.CircleCollider;
 
 typedef ClearcoatPbrExtension = flight.esm.types.materials_contract.Types.ClearcoatPbrExtension;
 
+typedef ClipGuards = flight.esm.types.clip.Types.ClipGuards;
+
 typedef ClipNode<Fields> = flight.esm.types.node.Types.ClipNode<Fields>;
 
 typedef ClipRegion = flight.esm.types.clip.Types.ClipRegion;
 
 typedef ClipRegionContoursExplanation = flight.esm.types.clip.Types.ClipRegionContoursExplanation;
 
-typedef ClipRegionContoursGuard = flight.esm.types.clip.Types.ClipRegionContoursGuard;
-
 typedef ClipRegionContoursReason = flight.esm.types.clip.Types.ClipRegionContoursReason;
 
 typedef ClipRegionExplanation = flight.esm.types.clip.Types.ClipRegionExplanation;
 
-typedef ClipRegionReleaseGuard = flight.esm.types.clip.Types.ClipRegionReleaseGuard;
-
 typedef ClipRegionStatus = flight.esm.types.clip.Types.ClipRegionStatus;
-
-typedef ClipRegionUseGuard = flight.esm.types.clip.Types.ClipRegionUseGuard;
 
 typedef ClipboardBookmark = flight.esm.types.clipboard.Types.ClipboardBookmark;
 
@@ -1569,6 +1593,8 @@ typedef GlobalShortcutDetachOutcome = flight.esm.types.shortcut.Types.GlobalShor
 
 typedef GlobalShortcutQueryOutcome = flight.esm.types.shortcut.Types.GlobalShortcutQueryOutcome;
 
+typedef GlyphAntialiasing = flight.esm.types.font.Types.GlyphAntialiasing;
+
 typedef GlyphAtlas = flight.esm.types.glyphatlas_contract.Types.GlyphAtlas;
 
 typedef GlyphAtlasEntryBlockReason = flight.esm.types.glyphatlas_contract.Types.GlyphAtlasEntryBlockReason;
@@ -1584,6 +1610,8 @@ typedef GlyphAtlasShelf = flight.esm.types.glyphatlas_contract.Types.GlyphAtlasS
 typedef GlyphEntry = flight.esm.types.glyphatlas_contract.Types.GlyphEntry;
 
 typedef GlyphExtents = flight.esm.types.textshaper.Types.GlyphExtents;
+
+typedef GlyphHinting = flight.esm.types.font.Types.GlyphHinting;
 
 typedef GlyphMetrics = flight.esm.types.font.Types.GlyphMetrics;
 
@@ -1755,7 +1783,7 @@ typedef HostAppUserModelIdCapability = flight.esm.types.app.Types.HostAppUserMod
 
 typedef HostAppVersionCapability = flight.esm.types.app.Types.HostAppVersionCapability;
 
-typedef HostAudioCapabilities = flight.esm.types.media_contract.Types.HostAudioCapabilities;
+typedef HostAudioCapabilities = flight.esm.types.media.Types.HostAudioCapabilities;
 
 typedef HostAudioCodecCapability = flight.esm.types.audio.Types.HostAudioCodecCapability;
 
@@ -1763,9 +1791,11 @@ typedef HostAudioDecodeCapabilities = flight.esm.types.audio.Types.HostAudioDeco
 
 typedef HostAudioDecodeFormatCapability = flight.esm.types.audio.Types.HostAudioDecodeFormatCapability;
 
-typedef HostAudioDeviceCapability = flight.esm.types.media_contract.Types.HostAudioDeviceCapability;
+typedef HostAudioDeviceCapability = flight.esm.types.media.Types.HostAudioDeviceCapability;
 
-typedef HostAudioMixerCapability = flight.esm.types.media_contract.Types.HostAudioMixerCapability;
+typedef HostAudioMixerCapability = flight.esm.types.media.Types.HostAudioMixerCapability;
+
+typedef HostAudioStreamCapability = flight.esm.types.media.Types.HostAudioStreamCapability;
 
 typedef HostBitmapCapabilities = flight.esm.types.host_contract.Types.HostBitmapCapabilities;
 
@@ -1886,6 +1916,8 @@ typedef HostImageOpenDialogCapability = flight.esm.types.dialog_contract.Types.H
 typedef HostImageSource = flight.esm.types.host_contract.Types.HostImageSource;
 
 typedef HostInputCapabilities = flight.esm.types.input.Types.HostInputCapabilities;
+
+typedef HostInputCursorPositionCapability = flight.esm.types.input.Types.HostInputCursorPositionCapability;
 
 typedef HostInputDropFileCapability = flight.esm.types.input.Types.HostInputDropFileCapability;
 
@@ -4799,6 +4831,8 @@ typedef TextMeasureFunction = flight.esm.types.textshaper.Types.TextMeasureFunct
 
 typedef TextMetrics = flight.esm.types.textlayout.Types.TextMetrics;
 
+typedef TextRasterScaleMode = flight.esm.types.text.Types.TextRasterScaleMode;
+
 typedef TextSegment = flight.esm.types.textsegment.Types.TextSegment;
 
 typedef TextSegmentGranularity = flight.esm.types.textsegment.Types.TextSegmentGranularity;
@@ -5539,9 +5573,15 @@ typedef WindowControllerOptions = flight.esm.types.gui.Types.WindowControllerOpt
 
 typedef WindowControllerSignals = flight.esm.types.gui.Types.WindowControllerSignals;
 
+typedef WindowFocusData = flight.esm.types.app.Types.WindowFocusData;
+
 typedef WindowOptions = flight.esm.types.app.Types.WindowOptions;
 
+typedef WindowResizeData = flight.esm.types.app.Types.WindowResizeData;
+
 typedef WindowResizeTargetHandle = flight.esm.types.app.Types.WindowResizeTargetHandle;
+
+typedef WindowScaleData = flight.esm.types.app.Types.WindowScaleData;
 
 typedef WireframeMaterial = flight.esm.types.materials_contract.Types.WireframeMaterial;
 

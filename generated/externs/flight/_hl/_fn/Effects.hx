@@ -77,6 +77,10 @@ extern class Effects {
 	public static function createCustomShaderEffect():hl.Bytes;
 	@:hlNative("flight", "flight_set_custom_shader_effect_bitmap_input")
 	public static function setCustomShaderEffectBitmapInput(out:hl.Bytes, name:hl.Bytes, bitmap:hl.Bytes):Void;
+	@:hlNative("flight", "flight_set_custom_shader_effect_uniform_number")
+	public static function setCustomShaderEffectUniformNumber(out:hl.Bytes, name:hl.Bytes, value:Single):Void;
+	@:hlNative("flight", "flight_set_custom_shader_effect_uniform_numbers")
+	public static function setCustomShaderEffectUniformNumbers(out:hl.Bytes, name:hl.Bytes, values:hl.Bytes, valuesLen:Int):Void;
 	@:hlNative("flight", "flight_compute_depth_of_field_coc")
 	public static function computeDepthOfFieldCoc(depth:Single, focusDistance:Single, aperture:Single, focalLength:Single):Single;
 	@:hlNative("flight", "flight_compute_linear_depth_from_nonlinear")

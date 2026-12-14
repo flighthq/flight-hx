@@ -135,6 +135,12 @@ extern class App {
 	public static function attachWindowOrientation(hostScreenChange:flight._cpp.HostScreenChangeCapability, win:cpp.Star<cpp.Void>):Void;
 	@:native("flight_attach_window_resize")
 	public static function attachWindowResize(hostWindowGeometry:flight._cpp.HostWindowGeometryCapability, win:cpp.Star<cpp.Void>, target:cpp.Star<cpp.Void>):Void;
+	@:native("flight_dispatch_window_focus")
+	public static function dispatchWindowFocus(win:cpp.Star<cpp.Void>, data:flight._cpp.WindowFocusData):Void;
+	@:native("flight_dispatch_window_resize")
+	public static function dispatchWindowResize(win:cpp.Star<cpp.Void>, data:flight._cpp.WindowResizeData):Void;
+	@:native("flight_dispatch_window_scale")
+	public static function dispatchWindowScale(win:cpp.Star<cpp.Void>, data:flight._cpp.WindowScaleData):Void;
 	@:native("flight_attach_window_state")
 	public static function attachWindowState(hostWindowState:flight._cpp.HostWindowStateCapability, win:cpp.Star<cpp.Void>):Void;
 	@:native("flight_attach_window_visibility")

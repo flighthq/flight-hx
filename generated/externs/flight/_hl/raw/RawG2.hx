@@ -2,6 +2,70 @@ package flight._hl.raw;
 
 // Raw externs generated from the native surface for C functions no typed extern binds.
 extern class RawG2 {
+	@:hlNative("flight", "flight_get_physics3_dcollider_filter_mask_bits")
+	public static function getPhysics3DcolliderFilterMaskBits(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_physics3_dcollision_filter_category_bits")
+	public static function getPhysics3DcollisionFilterCategoryBits(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_physics3_dcollision_filter_group_index")
+	public static function getPhysics3DcollisionFilterGroupIndex(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_physics3_dcollision_filter_mask_bits")
+	public static function getPhysics3DcollisionFilterMaskBits(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_physics3_dcontact_constraint_contact")
+	public static function getPhysics3DcontactConstraintContact(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_physics3_dcontact_constraint_point_bias")
+	public static function getPhysics3DcontactConstraintPointBias(arg0:hl.Bytes):Float;
+	@:hlNative("flight", "flight_get_physics3_dcontact_constraint_point_count")
+	public static function getPhysics3DcontactConstraintPointCount(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_physics3_dcontact_constraint_point_feature_id")
+	public static function getPhysics3DcontactConstraintPointFeatureId(arg0:hl.Bytes):haxe.Int64;
+	@:hlNative("flight", "flight_get_physics3_dcontact_constraint_point_normal_impulse")
+	public static function getPhysics3DcontactConstraintPointNormalImpulse(arg0:hl.Bytes):Float;
+	@:hlNative("flight", "flight_get_physics3_dcontact_constraint_point_normal_mass")
+	public static function getPhysics3DcontactConstraintPointNormalMass(arg0:hl.Bytes):Float;
+	@:hlNative("flight", "flight_get_physics3_dcontact_constraint_point_tangent_impulse0")
+	public static function getPhysics3DcontactConstraintPointTangentImpulse0(arg0:hl.Bytes):Float;
+	@:hlNative("flight", "flight_get_physics3_dcontact_constraint_point_tangent_impulse1")
+	public static function getPhysics3DcontactConstraintPointTangentImpulse1(arg0:hl.Bytes):Float;
+	@:hlNative("flight", "flight_get_physics3_dcontact_constraint_point_tangent_mass0")
+	public static function getPhysics3DcontactConstraintPointTangentMass0(arg0:hl.Bytes):Float;
+	@:hlNative("flight", "flight_get_physics3_dcontact_constraint_point_tangent_mass1")
+	public static function getPhysics3DcontactConstraintPointTangentMass1(arg0:hl.Bytes):Float;
+	@:hlNative("flight", "flight_get_physics3_dcontact_constraint_points_at")
+	public static function getPhysics3DcontactConstraintPointsAt(arg0:hl.Bytes, arg1:Int):hl.Bytes;
+	@:hlNative("flight", "flight_get_physics3_dcontact_constraint_points_at_mut")
+	public static function getPhysics3DcontactConstraintPointsAtMut(arg0:hl.Bytes, arg1:Int):hl.Bytes;
+	@:hlNative("flight", "flight_get_physics3_dcontact_constraint_points_len")
+	public static function getPhysics3DcontactConstraintPointsLen(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_physics3_dcontact_constraint_tangent0_x")
+	public static function getPhysics3DcontactConstraintTangent0X(arg0:hl.Bytes):Float;
+	@:hlNative("flight", "flight_get_physics3_dcontact_constraint_tangent0_y")
+	public static function getPhysics3DcontactConstraintTangent0Y(arg0:hl.Bytes):Float;
+	@:hlNative("flight", "flight_get_physics3_dcontact_constraint_tangent0_z")
+	public static function getPhysics3DcontactConstraintTangent0Z(arg0:hl.Bytes):Float;
+	@:hlNative("flight", "flight_get_physics3_dcontact_constraint_tangent1_x")
+	public static function getPhysics3DcontactConstraintTangent1X(arg0:hl.Bytes):Float;
+	@:hlNative("flight", "flight_get_physics3_dcontact_constraint_tangent1_y")
+	public static function getPhysics3DcontactConstraintTangent1Y(arg0:hl.Bytes):Float;
+	@:hlNative("flight", "flight_get_physics3_dcontact_constraint_tangent1_z")
+	public static function getPhysics3DcontactConstraintTangent1Z(arg0:hl.Bytes):Float;
+	@:hlNative("flight", "flight_get_physics3_dcontact_point_depth")
+	public static function getPhysics3DcontactPointDepth(arg0:hl.Bytes):Float;
+	@:hlNative("flight", "flight_get_physics3_dcontact_point_feature_id")
+	public static function getPhysics3DcontactPointFeatureId(arg0:hl.Bytes):haxe.Int64;
+	@:hlNative("flight", "flight_get_physics3_dcontact_point_r_ax")
+	public static function getPhysics3DcontactPointRAx(arg0:hl.Bytes):Float;
+	@:hlNative("flight", "flight_get_physics3_dcontact_point_r_ay")
+	public static function getPhysics3DcontactPointRAy(arg0:hl.Bytes):Float;
+	@:hlNative("flight", "flight_get_physics3_dcontact_point_r_az")
+	public static function getPhysics3DcontactPointRAz(arg0:hl.Bytes):Float;
+	@:hlNative("flight", "flight_get_physics3_dcontact_point_r_bx")
+	public static function getPhysics3DcontactPointRBx(arg0:hl.Bytes):Float;
+	@:hlNative("flight", "flight_get_physics3_dcontact_point_r_by")
+	public static function getPhysics3DcontactPointRBy(arg0:hl.Bytes):Float;
+	@:hlNative("flight", "flight_get_physics3_dcontact_point_r_bz")
+	public static function getPhysics3DcontactPointRBz(arg0:hl.Bytes):Float;
+	@:hlNative("flight", "flight_get_physics3_dcontact_point_x")
+	public static function getPhysics3DcontactPointX(arg0:hl.Bytes):Float;
 	@:hlNative("flight", "flight_get_physics3_dcontact_point_y")
 	public static function getPhysics3DcontactPointY(arg0:hl.Bytes):Float;
 	@:hlNative("flight", "flight_get_physics3_dcontact_point_z")
@@ -842,6 +906,8 @@ extern class RawG2 {
 	public static function getResourceResolutionStateResolved():Int;
 	@:hlNative("flight", "flight_get_resource_resolution_state_unresolved")
 	public static function getResourceResolutionStateUnresolved():Int;
+	@:hlNative("flight", "flight_get_rich_text_antialiasing")
+	public static function getRichTextAntialiasing(arg0:flight._hl.FlightNode):Int;
 	@:hlNative("flight", "flight_get_rich_text_auto_size")
 	public static function getRichTextAutoSize(arg0:flight._hl.FlightNode):Int;
 	@:hlNative("flight", "flight_get_rich_text_background")
@@ -860,8 +926,12 @@ extern class RawG2 {
 	public static function getRichTextContentFormatRangesAtMut(arg0:hl.Bytes, arg1:Int):hl.Bytes;
 	@:hlNative("flight", "flight_get_rich_text_content_format_ranges_len")
 	public static function getRichTextContentFormatRangesLen(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_rich_text_fractional_positioning")
+	public static function getRichTextFractionalPositioning(arg0:flight._hl.FlightNode):Bool;
 	@:hlNative("flight", "flight_get_rich_text_height")
 	public static function getRichTextHeight(arg0:flight._hl.FlightNode):Float;
+	@:hlNative("flight", "flight_get_rich_text_hinting")
+	public static function getRichTextHinting(arg0:flight._hl.FlightNode):Int;
 	@:hlNative("flight", "flight_get_rich_text_kind")
 	public static function getRichTextKind():hl.Bytes;
 	@:hlNative("flight", "flight_get_rich_text_max_chars")
@@ -870,12 +940,18 @@ extern class RawG2 {
 	public static function getRichTextMouseWheelEnabled(arg0:flight._hl.FlightNode):Bool;
 	@:hlNative("flight", "flight_get_rich_text_multiline")
 	public static function getRichTextMultiline(arg0:flight._hl.FlightNode):Bool;
+	@:hlNative("flight", "flight_get_rich_text_raster_scale")
+	public static function getRichTextRasterScale(arg0:flight._hl.FlightNode):Float;
+	@:hlNative("flight", "flight_get_rich_text_raster_scale_mode")
+	public static function getRichTextRasterScaleMode(arg0:flight._hl.FlightNode):Int;
 	@:hlNative("flight", "flight_get_rich_text_scroll_h")
 	public static function getRichTextScrollH(arg0:flight._hl.FlightNode):Float;
 	@:hlNative("flight", "flight_get_rich_text_scroll_v")
 	public static function getRichTextScrollV(arg0:flight._hl.FlightNode):Float;
 	@:hlNative("flight", "flight_get_rich_text_selectable")
 	public static function getRichTextSelectable(arg0:flight._hl.FlightNode):Bool;
+	@:hlNative("flight", "flight_get_rich_text_smoothing")
+	public static function getRichTextSmoothing(arg0:flight._hl.FlightNode):Bool;
 	@:hlNative("flight", "flight_get_rich_text_text")
 	public static function getRichTextText(arg0:flight._hl.FlightNode):hl.Bytes;
 	@:hlNative("flight", "flight_get_rich_text_text_color")
@@ -1470,6 +1546,10 @@ extern class RawG2 {
 	public static function getScreenModeColorDepth(arg0:hl.Bytes):Float;
 	@:hlNative("flight", "flight_get_screen_mode_height")
 	public static function getScreenModeHeight(arg0:hl.Bytes):Float;
+	@:hlNative("flight", "flight_get_screen_mode_list_item")
+	public static function getScreenModeListItem(arg0:hl.Bytes, arg1:Int):hl.Bytes;
+	@:hlNative("flight", "flight_get_screen_mode_list_length")
+	public static function getScreenModeListLength(arg0:hl.Bytes):Int;
 	@:hlNative("flight", "flight_get_screen_mode_refresh_rate")
 	public static function getScreenModeRefreshRate(arg0:hl.Bytes):Float;
 	@:hlNative("flight", "flight_get_screen_mode_width")
@@ -1582,6 +1662,8 @@ extern class RawG2 {
 	public static function getShapeBoundsExplanationComplete(arg0:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_get_shape_bounds_state")
 	public static function getShapeBoundsState(arg0:flight._hl.FlightNode):hl.Bytes;
+	@:hlNative("flight", "flight_get_shape_command_numbers_values")
+	public static function getShapeCommandNumbersValues(arg0:hl.Bytes, arg1:hl.Bytes, arg2:Int, arg3:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_get_shape_command_token_boolean")
 	public static function getShapeCommandTokenBoolean(arg0:hl.Bytes, arg1:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_get_shape_command_token_matrix")
@@ -2920,86 +3002,4 @@ extern class RawG2 {
 	public static function getTextFormatTabStops(arg0:hl.Bytes, arg1:hl.Bytes, arg2:Int, arg3:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_get_text_format_variations_axis")
 	public static function getTextFormatVariationsAxis(arg0:hl.Bytes, arg1:Int):hl.Bytes;
-	@:hlNative("flight", "flight_get_text_format_variations_len")
-	public static function getTextFormatVariationsLen(arg0:hl.Bytes, arg1:hl.Bytes):Bool;
-	@:hlNative("flight", "flight_get_text_format_variations_value")
-	public static function getTextFormatVariationsValue(arg0:hl.Bytes, arg1:Int, arg2:hl.Bytes):Bool;
-	@:hlNative("flight", "flight_get_text_input_controller_signals")
-	public static function getTextInputControllerSignals(arg0:hl.Bytes):hl.Bytes;
-	@:hlNative("flight", "flight_get_text_input_edit_record_caret_index_after")
-	public static function getTextInputEditRecordCaretIndexAfter(arg0:hl.Bytes):Int;
-	@:hlNative("flight", "flight_get_text_input_edit_record_caret_index_before")
-	public static function getTextInputEditRecordCaretIndexBefore(arg0:hl.Bytes):Int;
-	@:hlNative("flight", "flight_get_text_input_edit_record_selection_index_after")
-	public static function getTextInputEditRecordSelectionIndexAfter(arg0:hl.Bytes):Int;
-	@:hlNative("flight", "flight_get_text_input_edit_record_selection_index_before")
-	public static function getTextInputEditRecordSelectionIndexBefore(arg0:hl.Bytes):Int;
-	@:hlNative("flight", "flight_get_text_input_history_entry_caret_index_after")
-	public static function getTextInputHistoryEntryCaretIndexAfter(arg0:hl.Bytes):Int;
-	@:hlNative("flight", "flight_get_text_input_history_entry_caret_index_before")
-	public static function getTextInputHistoryEntryCaretIndexBefore(arg0:hl.Bytes):Int;
-	@:hlNative("flight", "flight_get_text_input_history_entry_selection_index_after")
-	public static function getTextInputHistoryEntrySelectionIndexAfter(arg0:hl.Bytes):Int;
-	@:hlNative("flight", "flight_get_text_input_history_entry_selection_index_before")
-	public static function getTextInputHistoryEntrySelectionIndexBefore(arg0:hl.Bytes):Int;
-	@:hlNative("flight", "flight_get_text_input_options_history_limit")
-	public static function getTextInputOptionsHistoryLimit(arg0:hl.Bytes, arg1:hl.Bytes):Bool;
-	@:hlNative("flight", "flight_get_text_input_source_on_key_down")
-	public static function getTextInputSourceOnKeyDown(arg0:hl.Bytes):hl.Bytes;
-	@:hlNative("flight", "flight_get_text_input_source_on_text_input")
-	public static function getTextInputSourceOnTextInput(arg0:hl.Bytes):hl.Bytes;
-	@:hlNative("flight", "flight_get_text_item_end")
-	public static function getTextItemEnd(arg0:hl.Bytes):Int;
-	@:hlNative("flight", "flight_get_text_item_start")
-	public static function getTextItemStart(arg0:hl.Bytes):Int;
-	@:hlNative("flight", "flight_get_text_label_auto_size")
-	public static function getTextLabelAutoSize(arg0:flight._hl.FlightNode):Int;
-	@:hlNative("flight", "flight_get_text_label_content_explanation_agreement")
-	public static function getTextLabelContentExplanationAgreement(arg0:hl.Bytes):Bool;
-	@:hlNative("flight", "flight_get_text_label_content_explanation_revision")
-	public static function getTextLabelContentExplanationRevision(arg0:hl.Bytes):Int;
-	@:hlNative("flight", "flight_get_text_label_data_height")
-	public static function getTextLabelDataHeight(arg0:hl.Bytes):Float;
-	@:hlNative("flight", "flight_get_text_label_data_width")
-	public static function getTextLabelDataWidth(arg0:hl.Bytes):Float;
-	@:hlNative("flight", "flight_get_text_label_height")
-	public static function getTextLabelHeight(arg0:flight._hl.FlightNode):Float;
-	@:hlNative("flight", "flight_get_text_label_kind")
-	public static function getTextLabelKind():hl.Bytes;
-	@:hlNative("flight", "flight_get_text_label_text")
-	public static function getTextLabelText(arg0:flight._hl.FlightNode):hl.Bytes;
-	@:hlNative("flight", "flight_get_text_label_text_format")
-	public static function getTextLabelTextFormat(arg0:flight._hl.FlightNode):hl.Bytes;
-	@:hlNative("flight", "flight_get_text_label_vertical_align")
-	public static function getTextLabelVerticalAlign(arg0:flight._hl.FlightNode):Int;
-	@:hlNative("flight", "flight_get_text_label_width")
-	public static function getTextLabelWidth(arg0:flight._hl.FlightNode):Float;
-	@:hlNative("flight", "flight_get_text_layout_group_ascent")
-	public static function getTextLayoutGroupAscent(arg0:hl.Bytes):Single;
-	@:hlNative("flight", "flight_get_text_layout_group_descent")
-	public static function getTextLayoutGroupDescent(arg0:hl.Bytes):Single;
-	@:hlNative("flight", "flight_get_text_layout_group_end_index")
-	public static function getTextLayoutGroupEndIndex(arg0:hl.Bytes):Int;
-	@:hlNative("flight", "flight_get_text_layout_group_height")
-	public static function getTextLayoutGroupHeight(arg0:hl.Bytes):Single;
-	@:hlNative("flight", "flight_get_text_layout_group_leading")
-	public static function getTextLayoutGroupLeading(arg0:hl.Bytes):Single;
-	@:hlNative("flight", "flight_get_text_layout_group_line_index")
-	public static function getTextLayoutGroupLineIndex(arg0:hl.Bytes):Int;
-	@:hlNative("flight", "flight_get_text_layout_group_offset_x")
-	public static function getTextLayoutGroupOffsetX(arg0:hl.Bytes):Single;
-	@:hlNative("flight", "flight_get_text_layout_group_offset_y")
-	public static function getTextLayoutGroupOffsetY(arg0:hl.Bytes):Single;
-	@:hlNative("flight", "flight_get_text_layout_group_positions")
-	public static function getTextLayoutGroupPositions(arg0:hl.Bytes, arg1:hl.Bytes, arg2:Int, arg3:hl.Bytes):Bool;
-	@:hlNative("flight", "flight_get_text_layout_group_start_index")
-	public static function getTextLayoutGroupStartIndex(arg0:hl.Bytes):Int;
-	@:hlNative("flight", "flight_get_text_layout_group_width")
-	public static function getTextLayoutGroupWidth(arg0:hl.Bytes):Single;
-	@:hlNative("flight", "flight_get_text_layout_gutter")
-	public static function getTextLayoutGutter():Single;
-	@:hlNative("flight", "flight_get_text_layout_params_format_ranges_at")
-	public static function getTextLayoutParamsFormatRangesAt(arg0:hl.Bytes, arg1:Int):hl.Bytes;
-	@:hlNative("flight", "flight_get_text_layout_params_format_ranges_at_mut")
-	public static function getTextLayoutParamsFormatRangesAtMut(arg0:hl.Bytes, arg1:Int):hl.Bytes;
 }

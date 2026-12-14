@@ -119,9 +119,15 @@ typedef WindowAttachmentOwnership = String;
 
 typedef WindowBounds = { x:Float, y:Float, width:Float, height:Float };
 
+typedef WindowFocusData = { focused:Bool };
+
 typedef WindowOptions = { ?title:Null<String>, ?x:Null<Float>, ?y:Null<Float>, ?width:Null<Float>, ?height:Null<Float>, ?resizable:Null<Bool>, ?alwaysOnTop:Null<Bool>, ?fullscreen:Null<Bool>, ?minimized:Null<Bool>, ?maximized:Null<Bool>, ?visible:Null<Bool>, ?minWidth:Null<Float>, ?minHeight:Null<Float>, ?maxWidth:Null<Float>, ?maxHeight:Null<Float>, ?center:Null<Bool>, ?frame:Null<Bool>, ?transparent:Null<Bool> };
 
+typedef WindowResizeData = { width:Float, height:Float };
+
 typedef WindowResizeTargetHandle = { __brand:String };
+
+typedef WindowScaleData = { devicePixelRatio:Float };
 
 #else
 #error "Flight ESM bindings require the JavaScript target and flight_esm."

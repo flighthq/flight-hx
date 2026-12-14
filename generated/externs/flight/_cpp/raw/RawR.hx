@@ -432,6 +432,8 @@ extern class RawR {
 	public static function registerWgpuConvolutionEffectPaddingResolver(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_register_wgpu_custom_batch_shader")
 	public static function registerWgpuCustomBatchShader(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar, arg2:cpp.ConstCharStar, arg3:cpp.ConstCharStar):Void;
+	@:native("flight_register_wgpu_custom_shader_source")
+	public static function registerWgpuCustomShaderSource(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar, arg2:cpp.ConstCharStar, arg3:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_register_wgpu_directional_blur_effect_padding_resolver")
 	public static function registerWgpuDirectionalBlurEffectPaddingResolver(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_register_wgpu_displacement_effect_padding_resolver")
@@ -494,6 +496,8 @@ extern class RawR {
 	public static function releasePathMesh(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Void;
 	@:native("flight_release_path_mesh_typed")
 	public static function releasePathMeshTyped(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Void;
+	@:native("flight_release_power_keep_awake")
+	public static function releasePowerKeepAwake(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>):Void;
 	@:native("flight_release_shaped_run")
 	public static function releaseShapedRun(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Void;
 	@:native("flight_release_wgpu_acquisition")

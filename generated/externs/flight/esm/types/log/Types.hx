@@ -29,13 +29,13 @@ typedef LogPredicate = ((entry:flight.esm.types.log.Types.LogEntry) -> Bool);
 
 typedef LogSerializer = ((value:Dynamic) -> Dynamic);
 
-typedef LogSignals = { onLogEntry:flight.esm.types.signals.Types.Signal<flight.esm.types.log.Types.LogEntry>, onLogError:flight.esm.types.signals.Types.Signal<flight.esm.types.log.Types.LogEntry> };
+typedef LogSignals = { onLogEntry:flight.esm.types.signals.Types.Signal<flight.esm.types.log.Types.LogEntry>, onLogError:flight.esm.types.signals.Types.Signal<flight.esm.types.log.Types.LogEntry>, sink:flight.esm.types.log.Types.LogSink };
 
 typedef LogSink = ((entry:flight.esm.types.log.Types.LogEntry) -> Void);
 
 typedef LogSpan = { id:Float, name:String, fields:Dynamic, channel:Null<String> };
 
-typedef LogState = { sinks:Array<flight.esm.types.log.Types.LogSink>, level:flight.esm.types.log_contract.Types.LogLevel, consoleLevel:flight.esm.types.log_contract.Types.LogLevel, channelLevels:js.lib.Map<String, flight.esm.types.log_contract.Types.LogLevel>, onceKeys:js.lib.Set<String>, redactionPaths:Array<String>, serializers:js.lib.Map<String, flight.esm.types.log.Types.LogSerializer>, groupDepth:Float, spans:Array<flight.esm.types.log.Types.LogSpan>, signals:Null<flight.esm.types.log.Types.LogSignals>, nextSpanId:Float };
+typedef LogState = { sinks:Array<flight.esm.types.log.Types.LogSink>, level:flight.esm.types.log_contract.Types.LogLevel, consoleLevel:flight.esm.types.log_contract.Types.LogLevel, channelLevels:js.lib.Map<String, flight.esm.types.log_contract.Types.LogLevel>, onceKeys:js.lib.Set<String>, redactionPaths:Array<String>, serializers:js.lib.Map<String, flight.esm.types.log.Types.LogSerializer>, groupDepth:Float, spans:Array<flight.esm.types.log.Types.LogSpan>, nextSpanId:Float };
 
 typedef LogTimer = { label:String, channel:Null<String>, startedAt:Float };
 

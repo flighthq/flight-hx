@@ -21,9 +21,11 @@ extern class Contract {
   public static function computeRichTextMaxScrollV(data:flight.esm.types.text.Types.RichTextData, layout:flight.esm.types.textlayout.Types.TextLayoutResult):Float;
   public static function computeRichTextTextHeight(layout:flight.esm.types.textlayout.Types.TextLayoutResult):Float;
   public static function computeRichTextTextWidth(layout:flight.esm.types.textlayout.Types.TextLayoutResult):Float;
+  public static function computeTextFormatFontKerningString(format:flight.esm.types.textformat.Types.TextFormat):String;
   public static function computeTextFormatFontString(format:flight.esm.types.textformat.Types.TextFormat):String;
   public static function computeTextFormatLetterSpacingString(format:flight.esm.types.textformat.Types.TextFormat):String;
   public static function computeTextLabelLocalBoundsRectangle(out:flight.esm.types.geometry.Types.Rectangle, source:flight.esm.types.node.Types.BoundsNode<flight.esm.types.scene2d_contract.Types.Node2DFields>):Void;
+  public static function computeTextRasterPixelRatio(mode:flight.esm.types.text.Types.TextRasterScaleMode, rasterScale:Float, displayPixelRatio:Float):Float;
   public static function createNativeText():flight.esm.types.text.Types.NativeText;
   public static function createNativeTextData():flight.esm.types.text.Types.NativeTextData;
   public static function createNativeTextRuntime():flight.esm.types.text_contract.Types.NativeTextRuntime;

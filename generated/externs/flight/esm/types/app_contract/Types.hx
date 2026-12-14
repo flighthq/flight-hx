@@ -119,9 +119,15 @@ typedef WindowAttachmentOwnership = flight.esm.types.app.Types.WindowAttachmentO
 
 typedef WindowBounds = flight.esm.types.app.Types.WindowBounds;
 
+typedef WindowFocusData = flight.esm.types.app.Types.WindowFocusData;
+
 typedef WindowOptions = flight.esm.types.app.Types.WindowOptions;
 
+typedef WindowResizeData = flight.esm.types.app.Types.WindowResizeData;
+
 typedef WindowResizeTargetHandle = flight.esm.types.app.Types.WindowResizeTargetHandle;
+
+typedef WindowScaleData = flight.esm.types.app.Types.WindowScaleData;
 
 #else
 #error "Flight ESM bindings require the JavaScript target and flight_esm."

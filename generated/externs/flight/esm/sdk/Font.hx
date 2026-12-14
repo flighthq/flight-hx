@@ -4,6 +4,7 @@ package flight.esm.sdk;
 @:jsRequire("@flighthq/sdk/font")
 extern class Font {
   public static function allocateGlyphRasterizerBackendFromGlyphOutlineSource(source:flight.esm.types.font.Types.GlyphOutlineSource):flight.esm.types.font.Types.HostGlyphRasterizerCapability;
+  public static function allocateHintedGlyphRasterizerBackendFromGlyphOutlineSource(source:flight.esm.types.font.Types.GlyphOutlineSource):flight.esm.types.font.Types.HostGlyphRasterizerCapability;
   public static function createFontResource(family:String):flight.esm.types.font.Types.FontResource;
   public static function detectFontFormat(bytes:Dynamic):Null<String>;
   public static function getFontShorthand(family:String, ?style:Null<String>):String;

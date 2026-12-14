@@ -622,6 +622,8 @@ extern class RawS0 {
 	public static function setCanvasTextMetricsFontBoundingBoxDescent(arg0:hl.Bytes, arg1:Single):Single;
 	@:hlNative("flight", "flight_set_canvas_text_metrics_width")
 	public static function setCanvasTextMetricsWidth(arg0:hl.Bytes, arg1:Single):Single;
+	@:hlNative("flight", "flight_set_canvas_text_raster_fractional_positioning")
+	public static function setCanvasTextRasterFractionalPositioning(arg0:hl.Bytes, arg1:Bool):Bool;
 	@:hlNative("flight", "flight_set_canvas_transform_a")
 	public static function setCanvasTransformA(arg0:hl.Bytes, arg1:Float):Float;
 	@:hlNative("flight", "flight_set_canvas_transform_b")
@@ -1582,6 +1584,8 @@ extern class RawS0 {
 	public static function setGridSliceOptionsImageWidth(arg0:hl.Bytes, arg1:Single):Single;
 	@:hlNative("flight", "flight_set_grid_slice_options_rows")
 	public static function setGridSliceOptionsRows(arg0:hl.Bytes, arg1:Int):Int;
+	@:hlNative("flight", "flight_set_guarded_clip_region_to_contours")
+	public static function setGuardedClipRegionToContours(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes, arg3:hl.Bytes, arg4:Int, arg5:Int):Void;
 	@:hlNative("flight", "flight_set_gui_position")
 	public static function setGuiPosition(arg0:hl.Abstract<"FlightGuiControllerRuntime">, arg1:flight._hl.FlightNode, arg2:Int, arg3:Float):Void;
 	@:hlNative("flight", "flight_set_gui_scale")
@@ -2236,6 +2240,8 @@ extern class RawS0 {
 	public static function setNetRequestMethod(arg0:hl.Bytes, arg1:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_set_net_response_explanation_status")
 	public static function setNetResponseExplanationStatus(arg0:hl.Bytes, arg1:Int):Int;
+	@:hlNative("flight", "flight_set_node2d_blend_mode_key")
+	public static function setNode2dBlendModeKey(arg0:flight._hl.FlightNode, arg1:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_set_node_2d_tween_progress")
 	public static function setNode2dTweenProgress(arg0:hl.Abstract<"FlightNode2DTween">, arg1:Single):Void;
 	@:hlNative("flight", "flight_set_node3d_look_at")
@@ -2996,10 +3002,4 @@ extern class RawS0 {
 	public static function setPhysics2DstepExplanationTimestepValid(arg0:hl.Bytes, arg1:Bool):Bool;
 	@:hlNative("flight", "flight_set_physics2_dstep_explanation_velocity_iterations_valid")
 	public static function setPhysics2DstepExplanationVelocityIterationsValid(arg0:hl.Bytes, arg1:Bool):Bool;
-	@:hlNative("flight", "flight_set_physics2_dworld_gravity_x")
-	public static function setPhysics2DworldGravityX(arg0:hl.Bytes, arg1:Float):Float;
-	@:hlNative("flight", "flight_set_physics2_dworld_gravity_y")
-	public static function setPhysics2DworldGravityY(arg0:hl.Bytes, arg1:Float):Float;
-	@:hlNative("flight", "flight_set_physics2_dworld_next_body_index")
-	public static function setPhysics2DworldNextBodyIndex(arg0:hl.Bytes, arg1:Int):Int;
 }

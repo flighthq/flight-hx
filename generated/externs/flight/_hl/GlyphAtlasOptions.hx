@@ -11,6 +11,25 @@ private extern class GlyphAtlasOptions_OptionFieldFfi {
 	static function set_padding(ptr:hl.Bytes, value:Int):Bool;
 }
 
+private extern class GlyphAtlasOptions_OptionalU32FieldFfi {
+	@:hlNative("flight", "flight_has_glyph_atlas_options_antialiasing")
+	static function has_antialiasing(ptr:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_clear_glyph_atlas_options_antialiasing")
+	static function clear_antialiasing(ptr:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_get_glyph_atlas_options_antialiasing")
+	static function get_antialiasing(ptr:hl.Bytes, out:hl.Ref<Int>):Bool;
+	@:hlNative("flight", "flight_set_glyph_atlas_options_antialiasing")
+	static function set_antialiasing(ptr:hl.Bytes, value:Int):Bool;
+	@:hlNative("flight", "flight_has_glyph_atlas_options_hinting")
+	static function has_hinting(ptr:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_clear_glyph_atlas_options_hinting")
+	static function clear_hinting(ptr:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_get_glyph_atlas_options_hinting")
+	static function get_hinting(ptr:hl.Bytes, out:hl.Ref<Int>):Bool;
+	@:hlNative("flight", "flight_set_glyph_atlas_options_hinting")
+	static function set_hinting(ptr:hl.Bytes, value:Int):Bool;
+}
+
 private extern class GlyphAtlasOptions_DirectStringFieldFfi {
 	@:hlNative("flight", "flight_get_glyph_atlas_options_font_family")
 	static function get_fontFamily(ptr:hl.Bytes):hl.Bytes;
@@ -111,6 +130,45 @@ abstract GlyphAtlasOptions(hl.Bytes) {
 	}
 
 
+	public var antialiasing(get, set):Null<flight.GlyphAntialiasing>;
+
+	inline function get_antialiasing():Null<flight.GlyphAntialiasing> {
+		var out:Int = 0;
+		return GlyphAtlasOptions_OptionalU32FieldFfi.get_antialiasing(this, hl.Ref.make(out)) ? cast out : null;
+	}
+
+	inline function set_antialiasing(value:Null<flight.GlyphAntialiasing>):Null<flight.GlyphAntialiasing> {
+		if (value == null) {
+			GlyphAtlasOptions_OptionalU32FieldFfi.clear_antialiasing(this);
+			return null;
+		}
+		GlyphAtlasOptions_OptionalU32FieldFfi.set_antialiasing(this, cast value);
+		return value;
+	}
+
+	public inline function hasAntialiasing():Bool return GlyphAtlasOptions_OptionalU32FieldFfi.has_antialiasing(this);
+	public inline function clearAntialiasing():Bool return GlyphAtlasOptions_OptionalU32FieldFfi.clear_antialiasing(this);
+
+	public var hinting(get, set):Null<flight.GlyphHinting>;
+
+	inline function get_hinting():Null<flight.GlyphHinting> {
+		var out:Int = 0;
+		return GlyphAtlasOptions_OptionalU32FieldFfi.get_hinting(this, hl.Ref.make(out)) ? cast out : null;
+	}
+
+	inline function set_hinting(value:Null<flight.GlyphHinting>):Null<flight.GlyphHinting> {
+		if (value == null) {
+			GlyphAtlasOptions_OptionalU32FieldFfi.clear_hinting(this);
+			return null;
+		}
+		GlyphAtlasOptions_OptionalU32FieldFfi.set_hinting(this, cast value);
+		return value;
+	}
+
+	public inline function hasHinting():Bool return GlyphAtlasOptions_OptionalU32FieldFfi.has_hinting(this);
+	public inline function clearHinting():Bool return GlyphAtlasOptions_OptionalU32FieldFfi.clear_hinting(this);
+
+
 	public var padding(get, set):Null<Int>;
 
 	inline function get_padding():Null<Int> {
@@ -133,17 +191,17 @@ abstract GlyphAtlasOptions(hl.Bytes) {
 
 	public var fontSize(get, set):Single;
 
-	inline function get_fontSize():Single return this.getF32(176);
+	inline function get_fontSize():Single return this.getF32(184);
 
-	inline function set_fontSize(value:Single):Single { this.setF32(176, value); return value; }
+	inline function set_fontSize(value:Single):Single { this.setF32(184, value); return value; }
 	public var height(get, set):Int;
 
-	inline function get_height():Int return this.getI32(180);
+	inline function get_height():Int return this.getI32(188);
 
-	inline function set_height(value:Int):Int { this.setI32(180, value); return value; }
+	inline function set_height(value:Int):Int { this.setI32(188, value); return value; }
 	public var width(get, set):Int;
 
-	inline function get_width():Int return this.getI32(184);
+	inline function get_width():Int return this.getI32(192);
 
-	inline function set_width(value:Int):Int { this.setI32(184, value); return value; }
+	inline function set_width(value:Int):Int { this.setI32(192, value); return value; }
 }

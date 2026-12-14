@@ -4,6 +4,7 @@ flight.Adjustment
 flight.AppUpdateCheckOutcome
 flight.AudioBufferHandle
 flight.AudioBusNodeHandle
+flight.AudioEffect
 flight.AudioMixerGraphHandle
 flight.BitmapReadbackBackendReason
 flight.BitmapReadbackOutcome
@@ -322,12 +323,12 @@ flight.InputTargetHandleRaw
 flight.LogData
 flight.LogLevel
 flight.LogSerializer
-flight.LogSignals
 flight.Material
 flight.Material2D
 flight.Material3D
 flight.MaterialAlphaMode
 flight.MaterialData
+flight.MediaWeb
 flight.MeshMorph
 flight.MeshSubset
 flight.MidiAccess

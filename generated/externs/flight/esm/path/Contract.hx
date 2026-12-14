@@ -3,7 +3,7 @@ package flight.esm.path;
 #if (js && flight_esm)
 @:jsRequire("@flighthq/path/contract")
 extern class Contract {
-  public static final PathCommand:flight.esm.types.path.Types.PathCommand;
+  public static final PathCommand:{ NO_OP:Float, MOVE_TO:Float, LINE_TO:Float, QUADRATIC_CURVE_TO:Float, WIDE_MOVE_TO:Float, WIDE_LINE_TO:Float, CUBIC_CURVE_TO:Float, CLOSE:Float };
   public static final PathMorphIssueContourClosednessMismatch:Float;
   public static final PathMorphIssueContourCountMismatch:Float;
   public static final PathMorphIssueContourOrientationMismatch:Float;

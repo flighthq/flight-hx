@@ -48,6 +48,9 @@ extern class Contract {
   public static function detachWindowResize(win:flight.esm.types.app.Types.AppWindow):Void;
   public static function detachWindowState(win:flight.esm.types.app.Types.AppWindow):Void;
   public static function detachWindowVisibility(win:flight.esm.types.app.Types.AppWindow):Void;
+  public static function dispatchWindowFocus(win:flight.esm.types.app.Types.AppWindow, data:flight.esm.types.app.Types.WindowFocusData):Void;
+  public static function dispatchWindowResize(win:flight.esm.types.app.Types.AppWindow, data:flight.esm.types.app.Types.WindowResizeData):Void;
+  public static function dispatchWindowScale(win:flight.esm.types.app.Types.AppWindow, data:flight.esm.types.app.Types.WindowScaleData):Void;
   public static function disposeAppEvents(app:flight.esm.types.app.Types.AppEvents):Void;
   public static function disposeAppLoop(app:flight.esm.types.app.Types.AppLoop):Void;
   public static function disposeAppWindow(win:flight.esm.types.app.Types.AppWindow):Void;

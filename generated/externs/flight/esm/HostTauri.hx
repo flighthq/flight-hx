@@ -14,7 +14,7 @@ extern class HostTauri {
   public static function tauriHostAppRelaunch(tauri:Dynamic):flight.esm.types.app.Types.HostAppRelaunchCapability;
   public static function tauriHostAppShow(tauri:Dynamic):flight.esm.types.app.Types.HostAppShowCapability;
   public static function tauriHostAppVersion(tauri:Dynamic):flight.esm.types.app.Types.HostAppVersionCapability;
-  public static function tauriHostAudio():flight.esm.types.media_contract.Types.HostAudioCapabilities;
+  public static function tauriHostAudio():flight.esm.types.media.Types.HostAudioCapabilities;
   public static function tauriHostAudioDecode():flight.esm.types.audio.Types.HostAudioDecodeCapabilities;
   public static function tauriHostBitmap():flight.esm.types.host_contract.Types.HostBitmapCapabilities;
   public static function tauriHostCanvas():flight.esm.types.surface.Types.HostCanvasCapabilities;

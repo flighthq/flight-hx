@@ -2,6 +2,10 @@ package flight._js._fn;
 
 @:jsRequire("@flighthq/clip")
 extern class Clip {
+	@:native("createClipGuards")
+	public static function createClipGuards(logState:Dynamic, clock:Dynamic):flight._js.ClipGuards;
+	@:native("releaseGuardedClipRegion")
+	public static function releaseGuardedClipRegion(guards:flight._js.ClipGuards, clip:Dynamic):Void;
 	@:native("createClipRegionFromRectangle")
 	public static function createClipRegionFromRectangle(rectangle:flight._js.Rectangle):Dynamic;
 	@:native("acquireClipRegion")
@@ -52,10 +56,8 @@ extern class Clip {
 	public static function createClipRegionFromPath(path:flight._js.Path, tolerance:Null<Float>):Dynamic;
 	@:native("createClipRegionFromRoundedRectangle")
 	public static function createClipRegionFromRoundedRectangle(rectangle:flight._js.Rectangle, radius:Float, tolerance:Null<Float>):Dynamic;
-	@:native("disableClipGuards")
-	public static function disableClipGuards():Void;
-	@:native("enableClipGuards")
-	public static function enableClipGuards(logState:Dynamic, clock:Dynamic):Void;
+	/** Native allocation release is unnecessary on JavaScript. */
+	public static inline function freeClipGuards(ptr:flight._js.ClipGuards):Void {}
 	/** Native allocation release is unnecessary on JavaScript. */
 	public static inline function freeClipRegionRef(ptr:flight._js.ClipRegion):Void {}
 	/** Native allocation release is unnecessary on JavaScript. */

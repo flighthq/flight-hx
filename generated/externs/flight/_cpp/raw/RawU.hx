@@ -22,6 +22,14 @@ extern class RawU {
 	public static function upcastAddNodeChildCommand(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_upcast_animated_normal_modifier")
 	public static function upcastAnimatedNormalModifier(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	@:native("flight_upcast_audio_compressor_effect")
+	public static function upcastAudioCompressorEffect(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	@:native("flight_upcast_audio_delay_effect")
+	public static function upcastAudioDelayEffect(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	@:native("flight_upcast_audio_filter_effect")
+	public static function upcastAudioFilterEffect(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	@:native("flight_upcast_audio_reverb_effect")
+	public static function upcastAudioReverbEffect(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_upcast_auto_exposure_effect")
 	public static function upcastAutoExposureEffect(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_upcast_barrel_distortion_effect")

@@ -31,6 +31,66 @@ extern inline function destroyCanvasSurface(capability:HostCanvasCapability, sur
 }
 #end
 #if (js && flight_esm)
+extern inline function createCanvasTextRaster():CanvasTextRaster {
+	return flight._js._fn.Surface.createCanvasTextRaster();
+}
+#else
+extern inline function createCanvasTextRaster():CanvasTextRaster {
+#if hl
+	return flight._hl._fn.Surface.createCanvasTextRaster();
+#elseif cpp
+	return flight._cpp._fn.Surface.createCanvasTextRaster();
+#else
+	#error "flight.Surface: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
+extern inline function createCanvasTextRasterExplanation():CanvasTextRasterExplanation {
+	return flight._js._fn.Surface.createCanvasTextRasterExplanation();
+}
+#else
+extern inline function createCanvasTextRasterExplanation():CanvasTextRasterExplanation {
+#if hl
+	return flight._hl._fn.Surface.createCanvasTextRasterExplanation();
+#elseif cpp
+	return flight._cpp._fn.Surface.createCanvasTextRasterExplanation();
+#else
+	#error "flight.Surface: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
+extern inline function explainCanvasTextRaster(out:CanvasTextRasterExplanation, hostCanvas:HostCanvasCapability, raster:CanvasTextRaster):Void {
+	flight._js._fn.Surface.explainCanvasTextRaster(out, hostCanvas, raster);
+}
+#else
+extern inline function explainCanvasTextRaster(out:CanvasTextRasterExplanation, hostCanvas:HostCanvasCapability, raster:CanvasTextRaster):Void {
+#if hl
+	flight._hl._fn.Surface.explainCanvasTextRaster(out, hostCanvas, raster);
+#elseif cpp
+	flight._cpp._fn.Surface.explainCanvasTextRaster(out, hostCanvas, raster);
+#else
+	#error "flight.Surface: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
+extern inline function setCanvasTextRaster(hostCanvas:HostCanvasCapability, surface:SurfaceRef, raster:CanvasTextRaster):Bool {
+	return flight._js._fn.Surface.setCanvasTextRaster(hostCanvas, surface, raster);
+}
+#else
+extern inline function setCanvasTextRaster(hostCanvas:HostCanvasCapability, surface:SurfaceRef, raster:CanvasTextRaster):Bool {
+#if hl
+	return flight._hl._fn.Surface.setCanvasTextRaster(hostCanvas, surface, raster);
+#elseif cpp
+	return flight._cpp._fn.Surface.setCanvasTextRaster(hostCanvas, surface, raster);
+#else
+	#error "flight.Surface: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
 extern inline function resizeSurface(capability:HostSurfaceResizeCapability, surface:SurfaceRef, width:Float, height:Float):Void {
 	flight._js._fn.Surface.resizeSurface(capability, surface, width, height);
 }
@@ -111,6 +171,36 @@ extern inline function freeCanvasSurfaceRef(ptr:CanvasSurface):Void {
 	flight._hl._fn.Surface.freeCanvasSurfaceRef(ptr);
 #elseif cpp
 	flight._cpp._fn.Surface.freeCanvasSurfaceRef(ptr);
+#else
+	#error "flight.Surface: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
+extern inline function freeCanvasTextRaster(ptr:CanvasTextRaster):Void {
+	flight._js._fn.Surface.freeCanvasTextRaster(ptr);
+}
+#else
+extern inline function freeCanvasTextRaster(ptr:CanvasTextRaster):Void {
+#if hl
+	flight._hl._fn.Surface.freeCanvasTextRaster(ptr);
+#elseif cpp
+	flight._cpp._fn.Surface.freeCanvasTextRaster(ptr);
+#else
+	#error "flight.Surface: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
+extern inline function freeCanvasTextRasterExplanation(ptr:CanvasTextRasterExplanation):Void {
+	flight._js._fn.Surface.freeCanvasTextRasterExplanation(ptr);
+}
+#else
+extern inline function freeCanvasTextRasterExplanation(ptr:CanvasTextRasterExplanation):Void {
+#if hl
+	flight._hl._fn.Surface.freeCanvasTextRasterExplanation(ptr);
+#elseif cpp
+	flight._cpp._fn.Surface.freeCanvasTextRasterExplanation(ptr);
 #else
 	#error "flight.Surface: no backend for this target."
 #end

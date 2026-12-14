@@ -6,6 +6,7 @@ typedef GlContext = {
 	var activeTexture:(texture:Float) -> Void;
 	final ALWAYS:Float;
 	final ARRAY_BUFFER:Float;
+	final ARRAY_BUFFER_BINDING:Float;
 	var attachShader:(program:Dynamic, shader:Dynamic) -> Void;
 	final BACK:Float;
 	var bindBuffer:(target:Float, buffer:Dynamic) -> Void;
@@ -86,6 +87,7 @@ typedef GlContext = {
 	var drawElementsInstanced:(mode:Float, count:Float, type:Float, offset:Float, instanceCount:Float) -> Void;
 	final drawingBufferHeight:Float;
 	final drawingBufferWidth:Float;
+	final DST_ALPHA:Float;
 	final DST_COLOR:Float;
 	final DYNAMIC_DRAW:Float;
 	final ELEMENT_ARRAY_BUFFER:Float;
@@ -147,6 +149,8 @@ typedef GlContext = {
 	final NONE:Float;
 	final NOTEQUAL:Float;
 	final ONE:Float;
+	final ONE_MINUS_DST_ALPHA:Float;
+	final ONE_MINUS_DST_COLOR:Float;
 	final ONE_MINUS_SRC_ALPHA:Float;
 	final ONE_MINUS_SRC_COLOR:Float;
 	var pixelStorei:(pname:Float, param:haxe.extern.EitherType<Float, Bool>) -> Void;
@@ -168,6 +172,8 @@ typedef GlContext = {
 	final SCISSOR_BOX:Float;
 	final SCISSOR_TEST:Float;
 	var shaderSource:(shader:Dynamic, source:String) -> Void;
+	final SRC_ALPHA:Float;
+	final SRC_COLOR:Float;
 	final SRGB8_ALPHA8:Float;
 	final STATIC_DRAW:Float;
 	final STENCIL:Float;

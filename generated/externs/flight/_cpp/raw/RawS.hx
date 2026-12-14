@@ -320,6 +320,8 @@ extern class RawS {
 	public static function setGradientGlowEffectColors(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
 	@:native("flight_set_gradient_glow_effect_ratios")
 	public static function setGradientGlowEffectRatios(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	@:native("flight_set_guarded_clip_region_to_contours")
+	public static function setGuardedClipRegionToContours(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Int):Void;
 	@:native("flight_set_gui_position")
 	public static function setGuiPosition(arg0:cpp.Star<cpp.Void>, arg1:flight._cpp.FlightNode, arg2:Int, arg3:Float):Void;
 	@:native("flight_set_gui_scale")
@@ -526,6 +528,8 @@ extern class RawS {
 	public static function setNativeTextText(arg0:flight._cpp.FlightNode, arg1:cpp.ConstCharStar):Bool;
 	@:native("flight_set_net_request_method")
 	public static function setNetRequestMethod(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar):Bool;
+	@:native("flight_set_node2d_blend_mode_key")
+	public static function setNode2dBlendModeKey(arg0:flight._cpp.FlightNode, arg1:cpp.ConstCharStar):Bool;
 	@:native("flight_set_node_2d_tween_progress")
 	public static function setNode2dTweenProgress(arg0:cpp.Star<cpp.Void>, arg1:Single):Void;
 	@:native("flight_set_node3d_look_at")
@@ -774,8 +778,20 @@ extern class RawS {
 	public static function setResourceLoadPriority(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar, arg2:Single):Void;
 	@:native("flight_set_resource_loader_concurrency")
 	public static function setResourceLoaderConcurrency(arg0:cpp.Star<cpp.Void>, arg1:Single):Void;
+	@:native("flight_set_rich_text_antialiasing")
+	public static function setRichTextAntialiasing(arg0:flight._cpp.FlightNode, arg1:Int):Bool;
 	@:native("flight_set_rich_text_auto_size")
 	public static function setRichTextAutoSize(arg0:flight._cpp.FlightNode, arg1:Int):Bool;
+	@:native("flight_set_rich_text_fractional_positioning")
+	public static function setRichTextFractionalPositioning(arg0:flight._cpp.FlightNode, arg1:Bool):Bool;
+	@:native("flight_set_rich_text_hinting")
+	public static function setRichTextHinting(arg0:flight._cpp.FlightNode, arg1:Int):Bool;
+	@:native("flight_set_rich_text_raster_scale")
+	public static function setRichTextRasterScale(arg0:flight._cpp.FlightNode, arg1:Float):Bool;
+	@:native("flight_set_rich_text_raster_scale_mode")
+	public static function setRichTextRasterScaleMode(arg0:flight._cpp.FlightNode, arg1:Int):Bool;
+	@:native("flight_set_rich_text_smoothing")
+	public static function setRichTextSmoothing(arg0:flight._cpp.FlightNode, arg1:Bool):Bool;
 	@:native("flight_set_rich_text_text")
 	public static function setRichTextText(arg0:flight._cpp.FlightNode, arg1:cpp.ConstCharStar):Bool;
 	@:native("flight_set_rich_text_text_format")
@@ -846,6 +862,8 @@ extern class RawS {
 	public static function setShaderAttributeValues(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
 	@:native("flight_set_shape_bounds_state")
 	public static function setShapeBoundsState(arg0:flight._cpp.FlightNode, arg1:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_set_shape_command_numbers_values")
+	public static function setShapeCommandNumbersValues(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
 	@:native("flight_set_shape_commands")
 	public static function setShapeCommands(arg0:flight._cpp.FlightNode, arg1:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_set_signal_timeout")
@@ -964,6 +982,18 @@ extern class RawS {
 	public static function setTextFormatVariations(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:Int):Bool;
 	@:native("flight_set_text_input_options_history_limit")
 	public static function setTextInputOptionsHistoryLimit(arg0:cpp.Star<cpp.Void>, arg1:Int):Bool;
+	@:native("flight_set_text_label_antialiasing")
+	public static function setTextLabelAntialiasing(arg0:flight._cpp.FlightNode, arg1:Int):Bool;
+	@:native("flight_set_text_label_fractional_positioning")
+	public static function setTextLabelFractionalPositioning(arg0:flight._cpp.FlightNode, arg1:Bool):Bool;
+	@:native("flight_set_text_label_hinting")
+	public static function setTextLabelHinting(arg0:flight._cpp.FlightNode, arg1:Int):Bool;
+	@:native("flight_set_text_label_raster_scale")
+	public static function setTextLabelRasterScale(arg0:flight._cpp.FlightNode, arg1:Float):Bool;
+	@:native("flight_set_text_label_raster_scale_mode")
+	public static function setTextLabelRasterScaleMode(arg0:flight._cpp.FlightNode, arg1:Int):Bool;
+	@:native("flight_set_text_label_smoothing")
+	public static function setTextLabelSmoothing(arg0:flight._cpp.FlightNode, arg1:Bool):Bool;
 	@:native("flight_set_text_label_text")
 	public static function setTextLabelText(arg0:flight._cpp.FlightNode, arg1:cpp.ConstCharStar):Bool;
 	@:native("flight_set_text_label_text_format")

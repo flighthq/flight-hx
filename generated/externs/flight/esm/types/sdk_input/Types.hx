@@ -15,6 +15,8 @@ typedef GamepadStickOutput = flight.esm.types.input.Types.GamepadStickOutput;
 
 typedef HostInputCapabilities = flight.esm.types.input.Types.HostInputCapabilities;
 
+typedef HostInputCursorPositionCapability = flight.esm.types.input.Types.HostInputCursorPositionCapability;
+
 typedef HostInputDropFileCapability = flight.esm.types.input.Types.HostInputDropFileCapability;
 
 typedef HostInputFocusCapability = flight.esm.types.input.Types.HostInputFocusCapability;

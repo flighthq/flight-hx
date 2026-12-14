@@ -14,8 +14,6 @@ extern class Input {
 	public static function attachTextInput(hostInputIngress:flight._js.HostInputIngressCapability, manager:Dynamic, source:flight._js.InputIngressSource, options:Null<flight._js.AttachInputOptions>):Void;
 	@:native("attachWheelInput")
 	public static function attachWheelInput(hostInputIngress:flight._js.HostInputIngressCapability, manager:Dynamic, source:flight._js.InputIngressSource, options:Null<flight._js.AttachInputOptions>):Void;
-	@:native("setInputTextCandidateRectangle")
-	public static function setInputTextCandidateRectangle(hostInputTextInput:flight._js.HostInputTextInputCapability, source:flight._js.InputIngressSource, rectangle:flight._js.InputTextCandidateRectangle):Bool;
 	@:native("detachGamepadInput")
 	public static function detachGamepadInput(manager:Dynamic, source:flight._js.InputIngressSource):Void;
 	@:native("detachKeyboardInput")
@@ -28,6 +26,42 @@ extern class Input {
 	public static function detachTextInput(manager:Dynamic, source:flight._js.InputIngressSource):Void;
 	@:native("detachWheelInput")
 	public static function detachWheelInput(manager:Dynamic, source:flight._js.InputIngressSource):Void;
+	@:native("dispatchInputGamepadAxisMove")
+	public static function dispatchInputGamepadAxisMove(manager:Dynamic, data:flight._js.InputGamepadAxisData):Void;
+	@:native("dispatchInputGamepadButtonDown")
+	public static function dispatchInputGamepadButtonDown(manager:Dynamic, data:flight._js.InputGamepadButtonData):Void;
+	@:native("dispatchInputGamepadButtonUp")
+	public static function dispatchInputGamepadButtonUp(manager:Dynamic, data:flight._js.InputGamepadButtonData):Void;
+	@:native("dispatchInputGamepadConnect")
+	public static function dispatchInputGamepadConnect(manager:Dynamic, data:flight._js.InputGamepadConnectData):Void;
+	@:native("dispatchInputGamepadDisconnect")
+	public static function dispatchInputGamepadDisconnect(manager:Dynamic, data:flight._js.InputGamepadConnectData):Void;
+	@:native("dispatchInputKeyDown")
+	public static function dispatchInputKeyDown(manager:Dynamic, data:flight._js.InputKeyboardData):Void;
+	@:native("dispatchInputKeyUp")
+	public static function dispatchInputKeyUp(manager:Dynamic, data:flight._js.InputKeyboardData):Void;
+	@:native("dispatchInputPointerCancel")
+	public static function dispatchInputPointerCancel(manager:Dynamic, data:flight._js.InputPointerData):Void;
+	@:native("dispatchInputPointerDown")
+	public static function dispatchInputPointerDown(manager:Dynamic, data:flight._js.InputPointerData):Void;
+	@:native("dispatchInputPointerLeave")
+	public static function dispatchInputPointerLeave(manager:Dynamic, data:flight._js.InputPointerData):Void;
+	@:native("dispatchInputPointerMove")
+	public static function dispatchInputPointerMove(manager:Dynamic, data:flight._js.InputPointerData):Void;
+	@:native("dispatchInputPointerMoveRelative")
+	public static function dispatchInputPointerMoveRelative(manager:Dynamic, data:flight._js.InputPointerData):Void;
+	@:native("dispatchInputPointerUp")
+	public static function dispatchInputPointerUp(manager:Dynamic, data:flight._js.InputPointerData):Void;
+	@:native("dispatchInputTextEdit")
+	public static function dispatchInputTextEdit(manager:Dynamic, data:flight._js.InputTextData):Void;
+	@:native("dispatchInputTextInput")
+	public static function dispatchInputTextInput(manager:Dynamic, data:flight._js.InputTextData):Void;
+	@:native("dispatchInputWheel")
+	public static function dispatchInputWheel(manager:Dynamic, data:flight._js.InputPointerData):Void;
+	@:native("setInputCursorPosition")
+	public static function setInputCursorPosition(hostInputCursorPosition:flight._js.HostInputCursorPositionCapability, source:flight._js.InputIngressSource, x:Float, y:Float):Bool;
+	@:native("setInputTextCandidateRectangle")
+	public static function setInputTextCandidateRectangle(hostInputTextInput:flight._js.HostInputTextInputCapability, source:flight._js.InputIngressSource, rectangle:flight._js.InputTextCandidateRectangle):Bool;
 	@:native("applyGamepadAxisDeadZone")
 	public static function applyGamepadAxisDeadZone(value:Float, deadZone:Float):Float;
 	@:native("applyGamepadStickDeadZone")

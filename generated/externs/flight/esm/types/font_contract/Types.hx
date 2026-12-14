@@ -7,6 +7,10 @@ typedef FontUrl = flight.esm.types.font.Types.FontUrl;
 
 typedef FontVariationAxis = flight.esm.types.font.Types.FontVariationAxis;
 
+typedef GlyphAntialiasing = flight.esm.types.font.Types.GlyphAntialiasing;
+
+typedef GlyphHinting = flight.esm.types.font.Types.GlyphHinting;
+
 typedef GlyphMetrics = flight.esm.types.font.Types.GlyphMetrics;
 
 typedef GlyphOutlineMetrics = flight.esm.types.font.Types.GlyphOutlineMetrics;
