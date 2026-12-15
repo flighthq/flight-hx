@@ -39,6 +39,8 @@ typedef TextSelectionRectangle = flight.esm.types.textlayout.Types.TextSelection
 
 typedef TextVerticalAlign = flight.esm.types.textlayout.Types.TextVerticalAlign;
 
+typedef TextWrappedTrailingWhitespace = flight.esm.types.textlayout.Types.TextWrappedTrailingWhitespace;
+
 #else
 #error "Flight ESM bindings require the JavaScript target and flight_esm."
 #end

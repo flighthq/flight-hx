@@ -33,8 +33,6 @@ extern class BitmapFont {
 	public static function freeBitmapFontRef(ptr:flight._cpp.BitmapFont):Void;
 	@:native("flight_free_bitmap_font_guard_state_ref")
 	public static function freeBitmapFontGuardStateRef(ptr:flight._cpp.BitmapFontGuardState):Void;
-	@:native("flight_free_glyph_source_ref")
-	public static function freeGlyphSourceRef(ptr:flight._cpp.GlyphSource):Void;
 	@:native("flight_free_bitmap_font_glyph_explanation")
 	public static function freeBitmapFontGlyphExplanation(ptr:flight._cpp.BitmapFontGlyphExplanation):Void;
 	@:native("flight_free_bitmap_font_summary")

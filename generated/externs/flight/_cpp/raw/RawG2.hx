@@ -2,6 +2,28 @@ package flight._cpp.raw;
 
 // Raw externs generated from the native surface for C functions no typed extern binds.
 extern class RawG2 {
+	@:native("flight_get_tray_pressed_image_update_result_pressed_image_update_failed")
+	public static function getTrayPressedImageUpdateResultPressedImageUpdateFailed(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	@:native("flight_get_tray_pressed_image_update_result_variant")
+	public static function getTrayPressedImageUpdateResultVariant(arg0:cpp.Star<cpp.Void>):Int;
+	@:native("flight_get_tray_template_image_update_result_template_image_update_failed")
+	public static function getTrayTemplateImageUpdateResultTemplateImageUpdateFailed(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	@:native("flight_get_tray_template_image_update_result_variant")
+	public static function getTrayTemplateImageUpdateResultVariant(arg0:cpp.Star<cpp.Void>):Int;
+	@:native("flight_get_tray_title_read_result_available")
+	public static function getTrayTitleReadResultAvailable(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	@:native("flight_get_tray_title_read_result_title_read_failed")
+	public static function getTrayTitleReadResultTitleReadFailed(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	@:native("flight_get_tray_title_read_result_variant")
+	public static function getTrayTitleReadResultVariant(arg0:cpp.Star<cpp.Void>):Int;
+	@:native("flight_get_tray_title_update_result_title_update_failed")
+	public static function getTrayTitleUpdateResultTitleUpdateFailed(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	@:native("flight_get_tray_title_update_result_variant")
+	public static function getTrayTitleUpdateResultVariant(arg0:cpp.Star<cpp.Void>):Int;
+	@:native("flight_get_tray_tooltip_read_result_available")
+	public static function getTrayTooltipReadResultAvailable(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	@:native("flight_get_tray_tooltip_read_result_tooltip_read_failed")
+	public static function getTrayTooltipReadResultTooltipReadFailed(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_get_tray_tooltip_read_result_variant")
 	public static function getTrayTooltipReadResultVariant(arg0:cpp.Star<cpp.Void>):Int;
 	@:native("flight_get_tray_tooltip_update_result_tooltip_update_failed")

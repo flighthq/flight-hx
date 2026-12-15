@@ -124,6 +124,8 @@ extern class App {
 	public static function attachWindowClose(hostWindowLifecycle:flight._js.HostWindowLifecycleCapability, win:Dynamic):Void;
 	@:native("attachWindowDropFile")
 	public static function attachWindowDropFile(hostInputDropFile:flight._js.HostInputDropFileCapability, win:Dynamic, target:flight._js.InputTargetHandle):Void;
+	@:native("attachWindowExpose")
+	public static function attachWindowExpose(hostWindowVisibility:flight._js.HostWindowVisibilityCapability, win:Dynamic):Void;
 	@:native("attachWindowFocus")
 	public static function attachWindowFocus(hostInputFocus:flight._js.HostInputFocusCapability, win:Dynamic, target:flight._js.InputTargetHandle):Void;
 	@:native("attachWindowFullscreen")
@@ -154,6 +156,8 @@ extern class App {
 	public static function detachWindowClose(win:Dynamic):Void;
 	@:native("detachWindowDropFile")
 	public static function detachWindowDropFile(win:Dynamic):Void;
+	@:native("detachWindowExpose")
+	public static function detachWindowExpose(win:Dynamic):Void;
 	@:native("detachWindowFocus")
 	public static function detachWindowFocus(win:Dynamic):Void;
 	@:native("detachWindowFullscreen")
@@ -202,6 +206,8 @@ extern class App {
 	public static function setWindowContentProtection(hostWindowContentProtection:flight._js.HostWindowContentProtectionCapability, win:Dynamic, enabled:Bool):Void;
 	@:native("setWindowExclusiveFullscreen")
 	public static function setWindowExclusiveFullscreen(hostWindowFullscreen:flight._js.HostWindowFullscreenCapability, win:Dynamic, screenId:Float, mode:flight._js.ScreenMode):Bool;
+	@:native("setWindowFrame")
+	public static function setWindowFrame(hostWindowAppearance:flight._js.HostWindowAppearanceCapability, win:Dynamic, frame:Bool):Void;
 	@:native("setWindowFullscreen")
 	public static function setWindowFullscreen(hostWindowFullscreen:flight._js.HostWindowFullscreenCapability, win:Dynamic, fullscreen:Bool):Void;
 	@:native("setWindowHasShadow")

@@ -970,6 +970,8 @@ extern class RawC0 {
 	public static function connectAppWindowOnCloseRequest(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes, arg3:hl.Bytes, arg4:Int, arg5:Bool, arg6:hl.Bytes):hl.Bytes;
 	@:hlNative("flight", "flight_connect_app_window_on_deactivate")
 	public static function connectAppWindowOnDeactivate(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes, arg3:hl.Bytes, arg4:Int, arg5:Bool, arg6:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_connect_app_window_on_expose")
+	public static function connectAppWindowOnExpose(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes, arg3:hl.Bytes, arg4:Int, arg5:Bool, arg6:hl.Bytes):hl.Bytes;
 	@:hlNative("flight", "flight_connect_app_window_on_focus_in")
 	public static function connectAppWindowOnFocusIn(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes, arg3:hl.Bytes, arg4:Int, arg5:Bool, arg6:hl.Bytes):hl.Bytes;
 	@:hlNative("flight", "flight_connect_app_window_on_focus_out")
@@ -1100,6 +1102,8 @@ extern class RawC0 {
 	public static function connectInputManagerOnPointerCancel(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes, arg3:hl.Bytes, arg4:Int, arg5:Bool, arg6:hl.Bytes):hl.Bytes;
 	@:hlNative("flight", "flight_connect_input_manager_on_pointer_down")
 	public static function connectInputManagerOnPointerDown(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes, arg3:hl.Bytes, arg4:Int, arg5:Bool, arg6:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_connect_input_manager_on_pointer_enter")
+	public static function connectInputManagerOnPointerEnter(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes, arg3:hl.Bytes, arg4:Int, arg5:Bool, arg6:hl.Bytes):hl.Bytes;
 	@:hlNative("flight", "flight_connect_input_manager_on_pointer_leave")
 	public static function connectInputManagerOnPointerLeave(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes, arg3:hl.Bytes, arg4:Int, arg5:Bool, arg6:hl.Bytes):hl.Bytes;
 	@:hlNative("flight", "flight_connect_input_manager_on_pointer_move")
@@ -2998,8 +3002,4 @@ extern class RawC0 {
 	public static function createScene2dFromLottieDocument(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes):hl.Bytes;
 	@:hlNative("flight", "flight_create_scene2d_from_lottie_document_with_registry")
 	public static function createScene2dFromLottieDocumentWithRegistry(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes, arg3:hl.Bytes):hl.Bytes;
-	@:hlNative("flight", "flight_create_scene2d_from_rive_document")
-	public static function createScene2dFromRiveDocument(arg0:hl.Bytes, arg1:hl.Bytes, arg2:Int, arg3:hl.Bytes):hl.Bytes;
-	@:hlNative("flight", "flight_create_scene2d_from_svg_document")
-	public static function createScene2dFromSvgDocument(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes):flight._hl.FlightNode;
 }

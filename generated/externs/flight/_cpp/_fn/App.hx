@@ -125,6 +125,8 @@ extern class App {
 	public static function attachWindowClose(hostWindowLifecycle:flight._cpp.HostWindowLifecycleCapability, win:cpp.Star<cpp.Void>):Void;
 	@:native("flight_attach_window_drop_file")
 	public static function attachWindowDropFile(hostInputDropFile:flight._cpp.HostInputDropFileCapability, win:cpp.Star<cpp.Void>, target:flight._cpp.InputTargetHandle):Void;
+	@:native("flight_attach_window_expose")
+	public static function attachWindowExpose(hostWindowVisibility:flight._cpp.HostWindowVisibilityCapability, win:cpp.Star<cpp.Void>):Void;
 	@:native("flight_attach_window_focus")
 	public static function attachWindowFocus(hostInputFocus:flight._cpp.HostInputFocusCapability, win:cpp.Star<cpp.Void>, target:flight._cpp.InputTargetHandle):Void;
 	@:native("flight_attach_window_fullscreen")
@@ -155,6 +157,8 @@ extern class App {
 	public static function detachWindowClose(win:cpp.Star<cpp.Void>):Void;
 	@:native("flight_detach_window_drop_file")
 	public static function detachWindowDropFile(win:cpp.Star<cpp.Void>):Void;
+	@:native("flight_detach_window_expose")
+	public static function detachWindowExpose(win:cpp.Star<cpp.Void>):Void;
 	@:native("flight_detach_window_focus")
 	public static function detachWindowFocus(win:cpp.Star<cpp.Void>):Void;
 	@:native("flight_detach_window_fullscreen")
@@ -199,6 +203,8 @@ extern class App {
 	public static function setWindowContentProtection(hostWindowContentProtection:flight._cpp.HostWindowContentProtectionCapability, win:cpp.Star<cpp.Void>, enabled:Bool):Void;
 	@:native("flight_set_window_exclusive_fullscreen")
 	public static function setWindowExclusiveFullscreen(hostWindowFullscreen:flight._cpp.HostWindowFullscreenCapability, win:cpp.Star<cpp.Void>, screenId:Float, mode:flight._cpp.ScreenMode):Bool;
+	@:native("flight_set_window_frame")
+	public static function setWindowFrame(hostWindowAppearance:flight._cpp.HostWindowAppearanceCapability, win:cpp.Star<cpp.Void>, frame:Bool):Void;
 	@:native("flight_set_window_fullscreen")
 	public static function setWindowFullscreen(hostWindowFullscreen:flight._cpp.HostWindowFullscreenCapability, win:cpp.Star<cpp.Void>, fullscreen:Bool):Void;
 	@:native("flight_set_window_has_shadow")

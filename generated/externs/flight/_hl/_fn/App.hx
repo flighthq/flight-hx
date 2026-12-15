@@ -125,6 +125,8 @@ extern class App {
 	public static function attachWindowClose(hostWindowLifecycle:flight._hl.HostWindowLifecycleCapability, win:hl.Bytes):Void;
 	@:hlNative("flight", "flight_attach_window_drop_file")
 	public static function attachWindowDropFile(hostInputDropFile:flight._hl.HostInputDropFileCapability, win:hl.Bytes, target:flight._hl.InputTargetHandle):Void;
+	@:hlNative("flight", "flight_attach_window_expose")
+	public static function attachWindowExpose(hostWindowVisibility:flight._hl.HostWindowVisibilityCapability, win:hl.Bytes):Void;
 	@:hlNative("flight", "flight_attach_window_focus")
 	public static function attachWindowFocus(hostInputFocus:flight._hl.HostInputFocusCapability, win:hl.Bytes, target:flight._hl.InputTargetHandle):Void;
 	@:hlNative("flight", "flight_attach_window_fullscreen")
@@ -155,6 +157,8 @@ extern class App {
 	public static function detachWindowClose(win:hl.Bytes):Void;
 	@:hlNative("flight", "flight_detach_window_drop_file")
 	public static function detachWindowDropFile(win:hl.Bytes):Void;
+	@:hlNative("flight", "flight_detach_window_expose")
+	public static function detachWindowExpose(win:hl.Bytes):Void;
 	@:hlNative("flight", "flight_detach_window_focus")
 	public static function detachWindowFocus(win:hl.Bytes):Void;
 	@:hlNative("flight", "flight_detach_window_fullscreen")
@@ -199,6 +203,8 @@ extern class App {
 	public static function setWindowContentProtection(hostWindowContentProtection:flight._hl.HostWindowContentProtectionCapability, win:hl.Bytes, enabled:Bool):Void;
 	@:hlNative("flight", "flight_set_window_exclusive_fullscreen")
 	public static function setWindowExclusiveFullscreen(hostWindowFullscreen:flight._hl.HostWindowFullscreenCapability, win:hl.Bytes, screenId:Float, mode:flight._hl.ScreenMode):Bool;
+	@:hlNative("flight", "flight_set_window_frame")
+	public static function setWindowFrame(hostWindowAppearance:flight._hl.HostWindowAppearanceCapability, win:hl.Bytes, frame:Bool):Void;
 	@:hlNative("flight", "flight_set_window_fullscreen")
 	public static function setWindowFullscreen(hostWindowFullscreen:flight._hl.HostWindowFullscreenCapability, win:hl.Bytes, fullscreen:Bool):Void;
 	@:hlNative("flight", "flight_set_window_has_shadow")

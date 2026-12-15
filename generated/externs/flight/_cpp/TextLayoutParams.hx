@@ -75,6 +75,14 @@ private extern class TextLayoutParams_OptionalU32FieldFfi {
 	static function get_verticalAlign(ptr:cpp.Star<cpp.Void>, out:cpp.RawPointer<cpp.UInt32>):Bool;
 	@:native("flight_set_text_layout_params_vertical_align")
 	static function set_verticalAlign(ptr:cpp.Star<cpp.Void>, value:Int):Bool;
+	@:native("flight_has_text_layout_params_wrapped_trailing_whitespace")
+	static function has_wrappedTrailingWhitespace(ptr:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_clear_text_layout_params_wrapped_trailing_whitespace")
+	static function clear_wrappedTrailingWhitespace(ptr:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_get_text_layout_params_wrapped_trailing_whitespace")
+	static function get_wrappedTrailingWhitespace(ptr:cpp.Star<cpp.Void>, out:cpp.RawPointer<cpp.UInt32>):Bool;
+	@:native("flight_set_text_layout_params_wrapped_trailing_whitespace")
+	static function set_wrappedTrailingWhitespace(ptr:cpp.Star<cpp.Void>, value:Int):Bool;
 }
 
 private extern class TextLayoutParams_DirectStringFieldFfi {
@@ -210,6 +218,25 @@ abstract TextLayoutParams(cpp.Star<cpp.Void>) {
 
 	public inline function hasVerticalAlign():Bool return TextLayoutParams_OptionalU32FieldFfi.has_verticalAlign(this);
 	public inline function clearVerticalAlign():Bool return TextLayoutParams_OptionalU32FieldFfi.clear_verticalAlign(this);
+
+	public var wrappedTrailingWhitespace(get, set):Null<flight.TextWrappedTrailingWhitespace>;
+
+	inline function get_wrappedTrailingWhitespace():Null<flight.TextWrappedTrailingWhitespace> {
+		var out:cpp.UInt32 = 0;
+		return TextLayoutParams_OptionalU32FieldFfi.get_wrappedTrailingWhitespace(this, cpp.RawPointer.addressOf(out)) ? cast out : null;
+	}
+
+	inline function set_wrappedTrailingWhitespace(value:Null<flight.TextWrappedTrailingWhitespace>):Null<flight.TextWrappedTrailingWhitespace> {
+		if (value == null) {
+			TextLayoutParams_OptionalU32FieldFfi.clear_wrappedTrailingWhitespace(this);
+			return null;
+		}
+		TextLayoutParams_OptionalU32FieldFfi.set_wrappedTrailingWhitespace(this, cast value);
+		return value;
+	}
+
+	public inline function hasWrappedTrailingWhitespace():Bool return TextLayoutParams_OptionalU32FieldFfi.has_wrappedTrailingWhitespace(this);
+	public inline function clearWrappedTrailingWhitespace():Bool return TextLayoutParams_OptionalU32FieldFfi.clear_wrappedTrailingWhitespace(this);
 
 
 	public var border(get, set):Null<Bool>;

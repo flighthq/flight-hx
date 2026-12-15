@@ -25,6 +25,10 @@ extern class Compression {
 	public static function decompressDeflateResultGet(result:hl.Bytes, index:Int):hl.Bytes;
 	@:hlNative("flight", "flight_decompress_deflate_result_free")
 	public static function decompressDeflateResultFree(result:hl.Bytes):Void;
+	@:hlNative("flight", "flight_decompress_deflate_member")
+	public static function decompressDeflateMember(compressed:hl.Bytes, compressedLen:Int, uncompressedLength:Int, framing:Int):flight._hl.DeflateDecodeResult;
+	@:hlNative("flight", "flight_explain_deflate_decompress")
+	public static function explainDeflateDecompress(compressed:hl.Bytes, compressedLen:Int, uncompressedLength:Int, framing:Int):Int;
 	@:hlNative("flight", "flight_decompress_lzma")
 	public static function decompressLzma(compressed:hl.Bytes, compressedLen:Int, uncompressedLength:Int, framing:Int):hl.Bytes;
 	@:hlNative("flight", "flight_decompress_lzma_result_len")
@@ -41,6 +45,8 @@ extern class Compression {
 	public static function compressLzmaResultGet(result:hl.Bytes, index:Int):hl.Bytes;
 	@:hlNative("flight", "flight_compress_lzma_result_free")
 	public static function compressLzmaResultFree(result:hl.Bytes):Void;
+	@:hlNative("flight", "flight_free_deflate_decode_result")
+	public static function freeDeflateDecodeResult(ptr:flight._hl.DeflateDecodeResult):Void;
 }
 
 final class CompressDeflateByteResult extends flight._hl.ByteResult {

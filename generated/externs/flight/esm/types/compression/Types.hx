@@ -7,6 +7,10 @@ typedef CompressionFraming = String;
 
 typedef Decompressor = ((compressed:js.lib.Uint8Array, uncompressedLength:Float, framing:flight.esm.types.compression.Types.CompressionFraming) -> Null<js.lib.Uint8Array>);
 
+typedef DeflateDecodeFailureReason = String;
+
+typedef DeflateDecodeResult = { consumedLength:Float, data:js.lib.Uint8Array };
+
 typedef HostCompressDeflateCapability = { compress:((bytes:js.lib.Uint8Array, framing:flight.esm.types.compression.Types.CompressionFraming) -> js.lib.Uint8Array) };
 
 typedef HostCompressLzmaCapability = { compress:((bytes:js.lib.Uint8Array, framing:flight.esm.types.compression.Types.CompressionFraming) -> js.lib.Uint8Array) };

@@ -1164,6 +1164,8 @@ extern class RawS0 {
 	public static function setDecodedImageHeight(arg0:hl.Bytes, arg1:Int):Int;
 	@:hlNative("flight", "flight_set_decoded_image_width")
 	public static function setDecodedImageWidth(arg0:hl.Bytes, arg1:Int):Int;
+	@:hlNative("flight", "flight_set_deflate_decode_result_consumed_length")
+	public static function setDeflateDecodeResultConsumedLength(arg0:hl.Bytes, arg1:Int):Int;
 	@:hlNative("flight", "flight_set_depth_material_far")
 	public static function setDepthMaterialFar(arg0:hl.Bytes, arg1:Single):Single;
 	@:hlNative("flight", "flight_set_depth_material_near")
@@ -3000,6 +3002,4 @@ extern class RawS0 {
 	public static function setPhysics2DstepExplanationSolverConfigValid(arg0:hl.Bytes, arg1:Bool):Bool;
 	@:hlNative("flight", "flight_set_physics2_dstep_explanation_timestep_valid")
 	public static function setPhysics2DstepExplanationTimestepValid(arg0:hl.Bytes, arg1:Bool):Bool;
-	@:hlNative("flight", "flight_set_physics2_dstep_explanation_velocity_iterations_valid")
-	public static function setPhysics2DstepExplanationVelocityIterationsValid(arg0:hl.Bytes, arg1:Bool):Bool;
 }

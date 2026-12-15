@@ -8,6 +8,7 @@ extern class Contract {
   public static final TextAutoSize:{ Center:String, Left:String, None:String, Right:String };
   public static final TextJustification:{ InterCharacter:String, InterWord:String, None:String };
   public static final TextVerticalAlign:{ Bottom:String, Middle:String, Top:String };
+  public static final TextWrappedTrailingWhitespace:{ Hang:String, Preserve:String };
   public static function computeRichTextCharIndexAtPoint(layout:flight.esm.types.textlayout.Types.TextLayoutResult, x:Float, y:Float):Float;
   public static function computeRichTextLineMetrics(layout:flight.esm.types.textlayout.Types.TextLayoutResult, lineIndex:Float):Null<flight.esm.types.textlayout.Types.TextLineMetrics>;
   public static function computeTextBoundsHeight(spec:Dynamic, layout:flight.esm.types.textlayout.Types.TextLayoutResult):Float;
@@ -36,6 +37,7 @@ extern class Contract {
   public static function getTextLineBreaks(out:Array<Float>, text:String):Void;
   public static function getTextMetrics(out:flight.esm.types.textlayout.Types.TextMetrics, layout:flight.esm.types.textlayout.Types.TextLayoutResult):Void;
   public static function getTextVerticalAlignString(value:flight.esm.types.textlayout.Types.TextVerticalAlign):String;
+  public static function getTextWrappedTrailingWhitespaceString(value:flight.esm.types.textlayout.Types.TextWrappedTrailingWhitespace):String;
   public static function initializeRichTextContent(out:flight.esm.types.entity_contract.Types.EntityConstruction<flight.esm.types.textlayout.Types.RichTextContent>):Void;
   public static function initializeTextLayoutGroup(out:flight.esm.types.entity_contract.Types.EntityConstruction<flight.esm.types.textlayout.Types.TextLayoutGroup>, format:flight.esm.types.textformat.Types.TextFormat, ?startIndex:Float, ?endIndex:Float):Void;
   public static function initializeTextLayoutResult(out:flight.esm.types.entity_contract.Types.EntityConstruction<flight.esm.types.textlayout.Types.TextLayoutResult>):Void;
@@ -44,6 +46,7 @@ extern class Contract {
   public static function parseTextAutoSize(value:String):Null<String>;
   public static function parseTextJustification(value:String):Null<String>;
   public static function parseTextVerticalAlign(value:String):Null<String>;
+  public static function parseTextWrappedTrailingWhitespace(value:String):Null<String>;
   public static function setTextLayoutMeasureProvider(measure:Null<flight.esm.types.textshaper.Types.TextMeasureFunction>):Void;
 }
 #else

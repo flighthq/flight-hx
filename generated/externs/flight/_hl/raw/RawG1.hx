@@ -2,6 +2,24 @@ package flight._hl.raw;
 
 // Raw externs generated from the native surface for C functions no typed extern binds.
 extern class RawG1 {
+	@:hlNative("flight", "flight_get_flight_document_refusal_explanation_kind")
+	public static function getFlightDocumentRefusalExplanationKind(arg0:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_get_flight_document_refusal_explanation_limit")
+	public static function getFlightDocumentRefusalExplanationLimit(arg0:hl.Bytes, arg1:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_get_flight_document_refusal_explanation_line")
+	public static function getFlightDocumentRefusalExplanationLine(arg0:hl.Bytes, arg1:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_get_flight_document_refusal_explanation_offset")
+	public static function getFlightDocumentRefusalExplanationOffset(arg0:hl.Bytes, arg1:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_get_flight_document_refusal_reason_alias_unsupported")
+	public static function getFlightDocumentRefusalReasonAliasUnsupported():Int;
+	@:hlNative("flight", "flight_get_flight_document_refusal_reason_anchor_unsupported")
+	public static function getFlightDocumentRefusalReasonAnchorUnsupported():Int;
+	@:hlNative("flight", "flight_get_flight_document_refusal_reason_block_scalar_unsupported")
+	public static function getFlightDocumentRefusalReasonBlockScalarUnsupported():Int;
+	@:hlNative("flight", "flight_get_flight_document_refusal_reason_collection_entries_limit_exceeded")
+	public static function getFlightDocumentRefusalReasonCollectionEntriesLimitExceeded():Int;
+	@:hlNative("flight", "flight_get_flight_document_refusal_reason_default_scene_out_of_range")
+	public static function getFlightDocumentRefusalReasonDefaultSceneOutOfRange():Int;
 	@:hlNative("flight", "flight_get_flight_document_refusal_reason_document_code_units_limit_exceeded")
 	public static function getFlightDocumentRefusalReasonDocumentCodeUnitsLimitExceeded():Int;
 	@:hlNative("flight", "flight_get_flight_document_refusal_reason_document_separator_unsupported")
@@ -968,6 +986,8 @@ extern class RawG1 {
 	public static function getInputSignalsOnPointerCancel(arg0:hl.Bytes):hl.Bytes;
 	@:hlNative("flight", "flight_get_input_signals_on_pointer_down")
 	public static function getInputSignalsOnPointerDown(arg0:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_get_input_signals_on_pointer_enter")
+	public static function getInputSignalsOnPointerEnter(arg0:hl.Bytes):hl.Bytes;
 	@:hlNative("flight", "flight_get_input_signals_on_pointer_leave")
 	public static function getInputSignalsOnPointerLeave(arg0:hl.Bytes):hl.Bytes;
 	@:hlNative("flight", "flight_get_input_signals_on_pointer_move")
@@ -2982,24 +3002,4 @@ extern class RawG1 {
 	public static function getPhysics3DabiContactBufferRequiredCount(arg0:hl.Bytes):Int;
 	@:hlNative("flight", "flight_get_physics3_dabi_contact_buffer_required_point_count")
 	public static function getPhysics3DabiContactBufferRequiredPointCount(arg0:hl.Bytes):Int;
-	@:hlNative("flight", "flight_get_physics3_dabi_execution_result_byte_offset")
-	public static function getPhysics3DabiExecutionResultByteOffset(arg0:hl.Bytes):Int;
-	@:hlNative("flight", "flight_get_physics3_dabi_execution_result_command_index")
-	public static function getPhysics3DabiExecutionResultCommandIndex(arg0:hl.Bytes):Int;
-	@:hlNative("flight", "flight_get_physics3_dabi_execution_result_command_kind")
-	public static function getPhysics3DabiExecutionResultCommandKind(arg0:hl.Bytes):Int;
-	@:hlNative("flight", "flight_get_physics3_dabi_joint_buffer_count")
-	public static function getPhysics3DabiJointBufferCount(arg0:hl.Bytes):Int;
-	@:hlNative("flight", "flight_get_physics3_dabi_joint_buffer_required_count")
-	public static function getPhysics3DabiJointBufferRequiredCount(arg0:hl.Bytes):Int;
-	@:hlNative("flight", "flight_get_physics3_dabi_query_buffer_count")
-	public static function getPhysics3DabiQueryBufferCount(arg0:hl.Bytes):Int;
-	@:hlNative("flight", "flight_get_physics3_dabi_query_buffer_required_count")
-	public static function getPhysics3DabiQueryBufferRequiredCount(arg0:hl.Bytes):Int;
-	@:hlNative("flight", "flight_get_physics3_dabi_version")
-	public static function getPhysics3DabiVersion(arg0:hl.Bytes):Int;
-	@:hlNative("flight", "flight_get_physics3_dcollider_filter_category_bits")
-	public static function getPhysics3DcolliderFilterCategoryBits(arg0:hl.Bytes):Int;
-	@:hlNative("flight", "flight_get_physics3_dcollider_filter_group_index")
-	public static function getPhysics3DcolliderFilterGroupIndex(arg0:hl.Bytes):Int;
 }

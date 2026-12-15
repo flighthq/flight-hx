@@ -168,6 +168,9 @@ abstract Path(hl.Bytes) {
 	inline public function translate(dx:Float, dy:Float, out:flight._hl.Path):Void {
 		flight._hl._fn.Path.translatePath(cast this, dx, dy, out);
 	}
+	inline public function freeRef():Void {
+		flight._hl._fn.Path.freePathRef(cast this);
+	}
 	inline public function explainOffset(pathBooleanKernel:flight._hl.PathBooleanKernel, delta:Float, options:flight._hl.PathOffsetOptions):flight._hl.PathBooleanExplanation {
 		return flight._hl._fn.PathBoolean.explainOffsetPath(pathBooleanKernel, cast this, delta, options);
 	}
@@ -185,9 +188,6 @@ abstract Path(hl.Bytes) {
 	}
 	inline public function formatSvgData(options:flight._hl.SvgPathDataFormatOptions):hl.Bytes {
 		return flight._hl._fn.PathFormats.formatSvgPathData(cast this, options);
-	}
-	inline public function freeRef():Void {
-		flight._hl._fn.Scene2dFormats.freePathRef(cast this);
 	}
 	inline public function compactStroke(path:flight._hl.Path, style:flight._hl.StrokeStyle, tolerance:Float):Void {
 		flight._hl._fn.Shape.compactStrokePath(cast this, path, style, tolerance);

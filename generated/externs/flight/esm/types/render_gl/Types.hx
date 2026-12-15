@@ -19,7 +19,7 @@ typedef GlBoundShader = { locations:Null<flight.esm.types.render_gl.Types.GlShad
 
 typedef GlCapabilities = { maxTextureSize:Float, maxTextureUnits:Float, maxSamples:Float, maxDrawBuffers:Float, maxColorAttachments:Float, maxRenderbufferSize:Float, supportsColorBufferFloat:Bool, supportsFloatLinear:Bool, supportsSrgb:Bool, maxAnisotropy:Float };
 
-typedef GlColorAdjustmentMaterialFeature = { fragmentShaderChunk:String, matrixFragmentShaderChunk:String, drawShapeMeshes:((state:flight.esm.types.render_gl.Types.GlRenderState, renderProxy:flight.esm.types.render_contract.Types.RenderProxy2D, meshes:Array<flight.esm.types.render_gl.Types.GlShapeMesh>) -> Void), flush:((state:flight.esm.types.render_gl.Types.GlRenderState, count:Float) -> Bool), record:((runtime:flight.esm.types.render_gl.Types.GlRenderStateRuntime, colorScaleBias:Dynamic, instanceIndex:Float) -> Void) };
+typedef GlColorAdjustmentMaterialFeature = { fragmentShaderChunk:String, matrixFragmentShaderChunk:String, drawShapeMeshes:((state:flight.esm.types.render_gl.Types.GlRenderState, renderProxy:flight.esm.types.render_contract.Types.RenderProxy2D, meshes:Array<flight.esm.types.render_gl.Types.GlShapeMesh>) -> Void), drawTextureRenderTargetResult:((state:flight.esm.types.render_gl.Types.GlRenderState, renderProxy:flight.esm.types.render_contract.Types.RenderProxy2D, target:flight.esm.types.render_gl.Types.GlTextureRenderTarget) -> Void), flush:((state:flight.esm.types.render_gl.Types.GlRenderState, count:Float) -> Bool), record:((runtime:flight.esm.types.render_gl.Types.GlRenderStateRuntime, colorScaleBias:Dynamic, instanceIndex:Float) -> Void) };
 
 typedef GlColorAdjustmentMaterialFeatureGuard = ((state:flight.esm.types.render_gl.Types.GlRenderState, colorScaleBias:Dynamic) -> Void);
 

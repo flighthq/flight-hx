@@ -2,6 +2,24 @@ package flight._cpp.raw;
 
 // Raw externs generated from the native surface for C functions no typed extern binds.
 extern class RawG1 {
+	@:native("flight_get_mesh_geometry_subsets_at")
+	public static function getMeshGeometrySubsetsAt(arg0:cpp.Star<cpp.Void>, arg1:Int):cpp.Star<cpp.Void>;
+	@:native("flight_get_mesh_geometry_subsets_at_mut")
+	public static function getMeshGeometrySubsetsAtMut(arg0:cpp.Star<cpp.Void>, arg1:Int):cpp.Star<cpp.Void>;
+	@:native("flight_get_mesh_geometry_subsets_len")
+	public static function getMeshGeometrySubsetsLen(arg0:cpp.Star<cpp.Void>):Int;
+	@:native("flight_get_mesh_geometry_triangle_count")
+	public static function getMeshGeometryTriangleCount(arg0:cpp.Star<cpp.Void>):Int;
+	@:native("flight_get_mesh_geometry_triangle_subset_index")
+	public static function getMeshGeometryTriangleSubsetIndex(arg0:cpp.Star<cpp.Void>, arg1:Int):Int;
+	@:native("flight_get_mesh_geometry_triangle_vertex_indices")
+	public static function getMeshGeometryTriangleVertexIndices(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	@:native("flight_get_mesh_geometry_version")
+	public static function getMeshGeometryVersion(arg0:cpp.Star<cpp.Void>):Int;
+	@:native("flight_get_mesh_geometry_vertex_color0")
+	public static function getMeshGeometryVertexColor0(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	@:native("flight_get_mesh_geometry_vertex_count")
+	public static function getMeshGeometryVertexCount(arg0:cpp.Star<cpp.Void>):Int;
 	@:native("flight_get_mesh_geometry_vertex_joints0")
 	public static function getMeshGeometryVertexJoints0(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
 	@:native("flight_get_mesh_geometry_vertex_normal")
@@ -1638,6 +1656,10 @@ extern class RawG1 {
 	public static function getShapeGeometryEndY(arg0:cpp.Star<cpp.Void>):Float;
 	@:native("flight_get_shape_kind")
 	public static function getShapeKind():cpp.RawPointer<cpp.Char>;
+	@:native("flight_get_shape_raster_scale")
+	public static function getShapeRasterScale(arg0:flight._cpp.FlightNode):Float;
+	@:native("flight_get_shape_raster_scale_mode")
+	public static function getShapeRasterScaleMode(arg0:flight._cpp.FlightNode):Int;
 	@:native("flight_get_shape_stroke_outline_regions")
 	public static function getShapeStrokeOutlineRegions(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_get_shape_stroke_outline_regions_result_free")
@@ -2980,26 +3002,4 @@ extern class RawG1 {
 	public static function getTrayPopupMenuResultVariant(arg0:cpp.Star<cpp.Void>):Int;
 	@:native("flight_get_tray_pressed_image_update_result_invalid_icon")
 	public static function getTrayPressedImageUpdateResultInvalidIcon(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
-	@:native("flight_get_tray_pressed_image_update_result_pressed_image_update_failed")
-	public static function getTrayPressedImageUpdateResultPressedImageUpdateFailed(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
-	@:native("flight_get_tray_pressed_image_update_result_variant")
-	public static function getTrayPressedImageUpdateResultVariant(arg0:cpp.Star<cpp.Void>):Int;
-	@:native("flight_get_tray_template_image_update_result_template_image_update_failed")
-	public static function getTrayTemplateImageUpdateResultTemplateImageUpdateFailed(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
-	@:native("flight_get_tray_template_image_update_result_variant")
-	public static function getTrayTemplateImageUpdateResultVariant(arg0:cpp.Star<cpp.Void>):Int;
-	@:native("flight_get_tray_title_read_result_available")
-	public static function getTrayTitleReadResultAvailable(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
-	@:native("flight_get_tray_title_read_result_title_read_failed")
-	public static function getTrayTitleReadResultTitleReadFailed(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
-	@:native("flight_get_tray_title_read_result_variant")
-	public static function getTrayTitleReadResultVariant(arg0:cpp.Star<cpp.Void>):Int;
-	@:native("flight_get_tray_title_update_result_title_update_failed")
-	public static function getTrayTitleUpdateResultTitleUpdateFailed(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
-	@:native("flight_get_tray_title_update_result_variant")
-	public static function getTrayTitleUpdateResultVariant(arg0:cpp.Star<cpp.Void>):Int;
-	@:native("flight_get_tray_tooltip_read_result_available")
-	public static function getTrayTooltipReadResultAvailable(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
-	@:native("flight_get_tray_tooltip_read_result_tooltip_read_failed")
-	public static function getTrayTooltipReadResultTooltipReadFailed(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 }

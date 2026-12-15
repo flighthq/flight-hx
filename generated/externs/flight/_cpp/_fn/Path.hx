@@ -121,4 +121,6 @@ extern class Path {
 	public static function freePathMesh(ptr:flight._cpp.PathMesh):Void;
 	@:native("flight_free_path_mesh_typed")
 	public static function freePathMeshTyped(ptr:flight._cpp.PathMeshTyped):Void;
+	@:native("flight_free_path_ref")
+	public static function freePathRef(ptr:flight._cpp.Path):Void;
 }

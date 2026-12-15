@@ -44,6 +44,8 @@ extern class Input {
 	public static function dispatchInputPointerCancel(manager:Dynamic, data:flight._js.InputPointerData):Void;
 	@:native("dispatchInputPointerDown")
 	public static function dispatchInputPointerDown(manager:Dynamic, data:flight._js.InputPointerData):Void;
+	@:native("dispatchInputPointerEnter")
+	public static function dispatchInputPointerEnter(manager:Dynamic, data:flight._js.InputPointerData):Void;
 	@:native("dispatchInputPointerLeave")
 	public static function dispatchInputPointerLeave(manager:Dynamic, data:flight._js.InputPointerData):Void;
 	@:native("dispatchInputPointerMove")
@@ -58,6 +60,10 @@ extern class Input {
 	public static function dispatchInputTextInput(manager:Dynamic, data:flight._js.InputTextData):Void;
 	@:native("dispatchInputWheel")
 	public static function dispatchInputWheel(manager:Dynamic, data:flight._js.InputPointerData):Void;
+	@:native("playInputGamepadRumble")
+	public static function playInputGamepadRumble(hostInputGamepadRumble:flight._js.HostInputGamepadRumbleCapability, gamepad:Int, options:flight._js.GamepadRumbleOptions):Bool;
+	@:native("resetInputGamepadRumble")
+	public static function resetInputGamepadRumble(hostInputGamepadRumble:flight._js.HostInputGamepadRumbleCapability, gamepad:Int):Bool;
 	@:native("setInputCursorPosition")
 	public static function setInputCursorPosition(hostInputCursorPosition:flight._js.HostInputCursorPositionCapability, source:flight._js.InputIngressSource, x:Float, y:Float):Bool;
 	@:native("setInputTextCandidateRectangle")

@@ -279,21 +279,6 @@ extern inline function freeGlyphAtlasOptions(ptr:GlyphAtlasOptions):Void {
 }
 #end
 #if (js && flight_esm)
-extern inline function freeHostGlyphRasterizerCapability(ptr:HostGlyphRasterizerCapability):Void {
-	flight._js._fn.GlyphAtlas.freeHostGlyphRasterizerCapability(ptr);
-}
-#else
-extern inline function freeHostGlyphRasterizerCapability(ptr:HostGlyphRasterizerCapability):Void {
-#if hl
-	flight._hl._fn.GlyphAtlas.freeHostGlyphRasterizerCapability(ptr);
-#elseif cpp
-	flight._cpp._fn.GlyphAtlas.freeHostGlyphRasterizerCapability(ptr);
-#else
-	#error "flight.GlyphAtlas: no backend for this target."
-#end
-}
-#end
-#if (js && flight_esm)
 extern inline function freeGlyphEntryRef(ptr:GlyphEntry):Void {
 	flight._js._fn.GlyphAtlas.freeGlyphEntryRef(ptr);
 }
@@ -303,6 +288,21 @@ extern inline function freeGlyphEntryRef(ptr:GlyphEntry):Void {
 	flight._hl._fn.GlyphAtlas.freeGlyphEntryRef(ptr);
 #elseif cpp
 	flight._cpp._fn.GlyphAtlas.freeGlyphEntryRef(ptr);
+#else
+	#error "flight.GlyphAtlas: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
+extern inline function freeGlyphSourceRef(ptr:GlyphSource):Void {
+	flight._js._fn.GlyphAtlas.freeGlyphSourceRef(ptr);
+}
+#else
+extern inline function freeGlyphSourceRef(ptr:GlyphSource):Void {
+#if hl
+	flight._hl._fn.GlyphAtlas.freeGlyphSourceRef(ptr);
+#elseif cpp
+	flight._cpp._fn.GlyphAtlas.freeGlyphSourceRef(ptr);
 #else
 	#error "flight.GlyphAtlas: no backend for this target."
 #end

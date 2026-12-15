@@ -45,6 +45,10 @@ private extern class AppWindow_Ffi {
 	static function get_resizable(ptr:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_set_app_window_resizable")
 	static function set_resizable(ptr:hl.Bytes, value:Bool):Bool;
+	@:hlNative("flight", "flight_get_app_window_frame")
+	static function get_frame(ptr:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_set_app_window_frame")
+	static function set_frame(ptr:hl.Bytes, value:Bool):Bool;
 	@:hlNative("flight", "flight_get_app_window_always_on_top")
 	static function get_alwaysOnTop(ptr:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_set_app_window_always_on_top")
@@ -181,6 +185,11 @@ abstract AppWindow(hl.Bytes) {
 	inline function get_resizable():Bool return AppWindow_Ffi.get_resizable(this);
 
 	inline function set_resizable(value:Bool):Bool { AppWindow_Ffi.set_resizable(this, value); return value; }
+	public var frame(get, set):Bool;
+
+	inline function get_frame():Bool return AppWindow_Ffi.get_frame(this);
+
+	inline function set_frame(value:Bool):Bool { AppWindow_Ffi.set_frame(this, value); return value; }
 	public var alwaysOnTop(get, set):Bool;
 
 	inline function get_alwaysOnTop():Bool return AppWindow_Ffi.get_alwaysOnTop(this);

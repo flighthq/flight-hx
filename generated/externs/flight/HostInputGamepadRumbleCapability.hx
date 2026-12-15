@@ -1,6 +1,14 @@
 package flight;
 
-#if (js && flight_esm)
+#if hl
+
+typedef HostInputGamepadRumbleCapability = flight._hl.HostInputGamepadRumbleCapability;
+
+#elseif cpp
+
+typedef HostInputGamepadRumbleCapability = flight._cpp.HostInputGamepadRumbleCapability;
+
+#elseif (js && flight_esm)
 
 typedef HostInputGamepadRumbleCapability = flight._js.HostInputGamepadRumbleCapability;
 
@@ -10,6 +18,6 @@ typedef HostInputGamepadRumbleCapability = flight._js.HostInputGamepadRumbleCapa
 
 #else
 
-// flight.HostInputGamepadRumbleCapability is JavaScript-only: @flighthq/input has no native backend.
+#error "flight.HostInputGamepadRumbleCapability: no backend for this target."
 
 #end

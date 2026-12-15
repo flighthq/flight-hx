@@ -43,6 +43,8 @@ extern class Input {
 	public static function dispatchInputPointerCancel(manager:hl.Bytes, data:flight._hl.InputPointerData):Void;
 	@:hlNative("flight", "flight_dispatch_input_pointer_down")
 	public static function dispatchInputPointerDown(manager:hl.Bytes, data:flight._hl.InputPointerData):Void;
+	@:hlNative("flight", "flight_dispatch_input_pointer_enter")
+	public static function dispatchInputPointerEnter(manager:hl.Bytes, data:flight._hl.InputPointerData):Void;
 	@:hlNative("flight", "flight_dispatch_input_pointer_leave")
 	public static function dispatchInputPointerLeave(manager:hl.Bytes, data:flight._hl.InputPointerData):Void;
 	@:hlNative("flight", "flight_dispatch_input_pointer_move")
@@ -57,6 +59,10 @@ extern class Input {
 	public static function dispatchInputTextInput(manager:hl.Bytes, data:flight._hl.InputTextData):Void;
 	@:hlNative("flight", "flight_dispatch_input_wheel")
 	public static function dispatchInputWheel(manager:hl.Bytes, data:flight._hl.InputPointerData):Void;
+	@:hlNative("flight", "flight_play_input_gamepad_rumble")
+	public static function playInputGamepadRumble(hostInputGamepadRumble:flight._hl.HostInputGamepadRumbleCapability, gamepad:Int, options:flight._hl.GamepadRumbleOptions):Bool;
+	@:hlNative("flight", "flight_reset_input_gamepad_rumble")
+	public static function resetInputGamepadRumble(hostInputGamepadRumble:flight._hl.HostInputGamepadRumbleCapability, gamepad:Int):Bool;
 	@:hlNative("flight", "flight_set_input_cursor_position")
 	public static function setInputCursorPosition(hostInputCursorPosition:flight._hl.HostInputCursorPositionCapability, source:flight._hl.InputIngressSource, x:Float, y:Float):Bool;
 	@:hlNative("flight", "flight_set_input_text_candidate_rectangle")

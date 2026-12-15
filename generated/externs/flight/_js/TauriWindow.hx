@@ -13,6 +13,7 @@ typedef TauriWindow = {
 	var requestUserAttention:(kind:Null<Float>) -> js.lib.Promise<Any>;
 	var setAlwaysOnTop:(alwaysOnTop:Bool) -> js.lib.Promise<Any>;
 	var setContentProtected:(protected_:Bool) -> js.lib.Promise<Any>;
+	var setDecorations:(decorations:Bool) -> js.lib.Promise<Any>;
 	var setFocus:() -> js.lib.Promise<Any>;
 	var setFullscreen:(fullscreen:Bool) -> js.lib.Promise<Any>;
 	var setIcon:(icon:String) -> js.lib.Promise<Any>;

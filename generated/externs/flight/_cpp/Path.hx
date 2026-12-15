@@ -168,6 +168,9 @@ abstract Path(cpp.Star<cpp.Void>) {
 	extern inline public function translate(dx:Float, dy:Float, out:flight._cpp.Path):Void {
 		flight._cpp._fn.Path.translatePath(cast this, dx, dy, out);
 	}
+	extern inline public function freeRef():Void {
+		flight._cpp._fn.Path.freePathRef(cast this);
+	}
 	extern inline public function explainOffset(pathBooleanKernel:flight._cpp.PathBooleanKernel, delta:Float, options:flight._cpp.PathOffsetOptions):flight._cpp.PathBooleanExplanation {
 		return flight._cpp._fn.PathBoolean.explainOffsetPath(pathBooleanKernel, cast this, delta, options);
 	}
@@ -185,9 +188,6 @@ abstract Path(cpp.Star<cpp.Void>) {
 	}
 	extern inline public function formatSvgData(options:flight._cpp.SvgPathDataFormatOptions):cpp.ConstCharStar {
 		return flight._cpp._fn.PathFormats.formatSvgPathData(cast this, options);
-	}
-	extern inline public function freeRef():Void {
-		flight._cpp._fn.Scene2dFormats.freePathRef(cast this);
 	}
 	extern inline public function compactStroke(path:flight._cpp.Path, style:flight._cpp.StrokeStyle, tolerance:Float):Void {
 		flight._cpp._fn.Shape.compactStrokePath(cast this, path, style, tolerance);

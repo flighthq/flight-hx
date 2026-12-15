@@ -35,8 +35,6 @@ extern class BitmapFont {
 	/** Native allocation release is unnecessary on JavaScript. */
 	public static inline function freeBitmapFontGuardStateRef(ptr:flight._js.BitmapFontGuardState):Void {}
 	/** Native allocation release is unnecessary on JavaScript. */
-	public static inline function freeGlyphSourceRef(ptr:flight._js.GlyphSource):Void {}
-	/** Native allocation release is unnecessary on JavaScript. */
 	public static inline function freeBitmapFontGlyphExplanation(ptr:flight._js.BitmapFontGlyphExplanation):Void {}
 	/** Native allocation release is unnecessary on JavaScript. */
 	public static inline function freeBitmapFontSummary(ptr:flight._js.BitmapFontSummary):Void {}

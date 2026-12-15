@@ -3,6 +3,8 @@ package flight._cpp;
 private extern class WgpuRenderPassBeginRecord_Ffi {
 	@:native("flight_get_wgpu_render_pass_begin_record_stencil_clear") static function get_stencilClear(ptr:cpp.Star<cpp.Void>):Int;
 	@:native("flight_set_wgpu_render_pass_begin_record_stencil_clear") static function set_stencilClear(ptr:cpp.Star<cpp.Void>, value:Int):Int;
+	@:native("flight_get_wgpu_render_pass_begin_record_stencil_load") static function get_stencilLoad(ptr:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_set_wgpu_render_pass_begin_record_stencil_load") static function set_stencilLoad(ptr:cpp.Star<cpp.Void>, value:Bool):Bool;
 }
 
 private extern class WgpuRenderPassBeginRecord_OptionFieldFfi {
@@ -42,4 +44,9 @@ abstract WgpuRenderPassBeginRecord(cpp.Star<cpp.Void>) {
 	inline function get_stencilClear():Int return WgpuRenderPassBeginRecord_Ffi.get_stencilClear(this);
 
 	inline function set_stencilClear(value:Int):Int { WgpuRenderPassBeginRecord_Ffi.set_stencilClear(this, value); return value; }
+	public var stencilLoad(get, set):Bool;
+
+	inline function get_stencilLoad():Bool return WgpuRenderPassBeginRecord_Ffi.get_stencilLoad(this);
+
+	inline function set_stencilLoad(value:Bool):Bool { WgpuRenderPassBeginRecord_Ffi.set_stencilLoad(this, value); return value; }
 }

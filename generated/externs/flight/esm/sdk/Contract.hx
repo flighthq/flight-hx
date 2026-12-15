@@ -694,6 +694,7 @@ extern class Contract {
   public static function attachWindow(hostWindowAttach:flight.esm.types.app.Types.HostWindowAttachCapability, hostWindowLifecycle:flight.esm.types.app.Types.HostWindowLifecycleCapability, win:flight.esm.types.app.Types.AppWindow, handle:Dynamic, ownership:flight.esm.types.app.Types.WindowAttachmentOwnership):Bool;
   public static function attachWindowClose(hostWindowLifecycle:Dynamic, win:flight.esm.types.app.Types.AppWindow):Void;
   public static function attachWindowDropFile(hostInputDropFile:flight.esm.types.input.Types.HostInputDropFileCapability, win:flight.esm.types.app.Types.AppWindow, target:flight.esm.types.input.Types.InputTargetHandleRaw):Void;
+  public static function attachWindowExpose(hostWindowVisibility:Dynamic, win:flight.esm.types.app.Types.AppWindow):Void;
   public static function attachWindowFocus(hostInputFocus:flight.esm.types.input.Types.HostInputFocusCapability, win:flight.esm.types.app.Types.AppWindow, target:flight.esm.types.input.Types.InputTargetHandleRaw):Void;
   public static function attachWindowFullscreen(hostFullscreen:Dynamic, win:flight.esm.types.app.Types.AppWindow):Void;
   public static function attachWindowMove(hostWindowGeometry:Dynamic, win:flight.esm.types.app.Types.AppWindow):Void;
@@ -1989,6 +1990,7 @@ extern class Contract {
   public static function detachWheelInput(manager:flight.esm.types.input.Types.InputManagerRaw, source:flight.esm.types.host.Types.InputIngressSource):Void;
   public static function detachWindowClose(win:flight.esm.types.app.Types.AppWindow):Void;
   public static function detachWindowDropFile(win:flight.esm.types.app.Types.AppWindow):Void;
+  public static function detachWindowExpose(win:flight.esm.types.app.Types.AppWindow):Void;
   public static function detachWindowFocus(win:flight.esm.types.app.Types.AppWindow):Void;
   public static function detachWindowFullscreen(win:flight.esm.types.app.Types.AppWindow):Void;
   public static function detachWindowMove(win:flight.esm.types.app.Types.AppWindow):Void;
@@ -2068,6 +2070,7 @@ extern class Contract {
   public static function dispatchInputKeyUp(manager:flight.esm.types.input.Types.InputManagerRaw, data:flight.esm.types.input.Types.InputKeyboardData):Void;
   public static function dispatchInputPointerCancel(manager:flight.esm.types.input.Types.InputManagerRaw, data:flight.esm.types.input.Types.InputPointerData):Void;
   public static function dispatchInputPointerDown(manager:flight.esm.types.input.Types.InputManagerRaw, data:flight.esm.types.input.Types.InputPointerData):Void;
+  public static function dispatchInputPointerEnter(manager:flight.esm.types.input.Types.InputManagerRaw, data:flight.esm.types.input.Types.InputPointerData):Void;
   public static function dispatchInputPointerLeave(manager:flight.esm.types.input.Types.InputManagerRaw, data:flight.esm.types.input.Types.InputPointerData):Void;
   public static function dispatchInputPointerMove(manager:flight.esm.types.input.Types.InputManagerRaw, data:flight.esm.types.input.Types.InputPointerData):Void;
   public static function dispatchInputPointerMoveRelative(manager:flight.esm.types.input.Types.InputManagerRaw, data:flight.esm.types.input.Types.InputPointerData):Void;
@@ -2459,7 +2462,7 @@ extern class Contract {
   public static function explainCanvasImageSource(image:Dynamic):flight.esm.types.scene2d_canvas.Types.CanvasImageSourceKind;
   public static function explainCanvasRenderTexture(state:flight.esm.types.scene2d_canvas.Types.CanvasRenderState, renderTexture:flight.esm.types.render_contract.Types.RenderTexture):flight.esm.types.scene2d_canvas.Types.CanvasRenderTextureExplanation;
   public static function explainCanvasScene2DCoverage(out:Array<flight.esm.types.render_contract.Types.SceneCoverageEntry>, state:flight.esm.types.scene2d_canvas.Types.CanvasRenderState, usage:flight.esm.types.scene2d_contract.Types.Scene2DKindUsage, catalog:flight.esm.types.render_contract.Types.SceneCoverageCatalog):Void;
-  public static function explainCanvasScene2DTextRaster(out:flight.esm.types.surface.Types.CanvasTextRasterExplanation, state:flight.esm.types.scene2d_canvas.Types.CanvasRenderState, raster:flight.esm.types.surface.Types.CanvasTextRaster, rasterScaleMode:flight.esm.types.text.Types.TextRasterScaleMode):Void;
+  public static function explainCanvasScene2DTextRaster(out:flight.esm.types.surface.Types.CanvasTextRasterExplanation, state:flight.esm.types.scene2d_canvas.Types.CanvasRenderState, raster:flight.esm.types.surface.Types.CanvasTextRaster, rasterScaleMode:flight.esm.types.scene2d.Types.RasterScaleMode):Void;
   public static function explainCanvasTextureResolution(resolvers:flight.esm.types.scene2d_canvas.Types.CanvasTextureResolvers, texture:flight.esm.types.texture_contract.Types.Texture):flight.esm.types.texture_contract.Types.TextureResolutionExplanation;
   public static function explainClipRegion(clip:flight.esm.types.clip.Types.ClipRegion):flight.esm.types.clip.Types.ClipRegionExplanation;
   public static function explainClipRegionContours(contours:Array<Array<Float>>):Null<flight.esm.types.clip.Types.ClipRegionContoursExplanation>;
@@ -4277,6 +4280,7 @@ extern class Contract {
   public static function playAnimationPlayer(player:flight.esm.types.animation.Types.AnimationPlayer):Void;
   public static function playAudioResource(backend:flight.esm.types.media.Types.HostAudioDeviceCapability, device:flight.esm.types.host_contract.Types.AudioDeviceHandle, source:flight.esm.types.audio.Types.AudioResource, ?options:Null<flight.esm.types.audio.Types.AudioPlayOptions>):Null<flight.esm.types.media.Types.AudioChannel>;
   public static function playAudioStream(hostAudioDevice:flight.esm.types.media.Types.HostAudioDeviceCapability, hostAudioStream:flight.esm.types.media.Types.HostAudioStreamCapability, device:flight.esm.types.host_contract.Types.AudioDeviceHandle, stream:flight.esm.types.media.Types.AudioStream):Bool;
+  public static function playInputGamepadRumble(hostInputGamepadRumble:flight.esm.types.input.Types.HostInputGamepadRumbleCapability, gamepad:Float, options:flight.esm.types.input.Types.GamepadRumbleOptions):Bool;
   public static function playMovieClip(clip:flight.esm.types.movieclip.Types.MovieClip):Void;
   public static function playSpritesheetAnimation(player:flight.esm.types.spritesheet.Types.SpritesheetPlayer, animation:Null<flight.esm.types.spritesheet.Types.SpritesheetAnimation>, ?restart:Bool):Void;
   public static function playTimeline(timeline:flight.esm.types.timeline.Types.Timeline):Void;
@@ -4864,6 +4868,7 @@ extern class Contract {
   public static function resetFailedAudioResourceReference(ref:flight.esm.types.audio.Types.AudioResourceReference):Bool;
   public static function resetFailedImageResourceReference(ref:flight.esm.types.image.Types.ImageResourceReference):Bool;
   public static function resetFlyCameraController(controller:flight.esm.types.camera_controls.Types.FlyCameraController, ?options:Null<flight.esm.types.camera_controls.Types.FlyCameraControllerOptions>):Void;
+  public static function resetInputGamepadRumble(hostInputGamepadRumble:flight.esm.types.input.Types.HostInputGamepadRumbleCapability, gamepad:Float):Bool;
   public static function resetOrbitCameraController(controller:flight.esm.types.camera_controls.Types.OrbitCameraController, ?options:Null<flight.esm.types.camera_controls.Types.OrbitCameraControllerOptions>):Void;
   public static function resetResourceLoader(loader:flight.esm.types.loader.Types.ResourceLoader):Void;
   public static function resetSkeleton2DToSetup(setup:flight.esm.types.skeleton2d.Types.Skeleton2D, pose:flight.esm.types.skeleton2d.Types.Skeleton2D):Void;
@@ -5379,6 +5384,7 @@ extern class Contract {
   public static function setWindowControllerPosition(controller:flight.esm.types.gui.Types.WindowController, x:Float, y:Float):Void;
   public static function setWindowControllerSize(controller:flight.esm.types.gui.Types.WindowController, width:Float, height:Float):Void;
   public static function setWindowExclusiveFullscreen(hostWindowFullscreen:flight.esm.types.app.Types.HostWindowFullscreenCapability, win:flight.esm.types.app.Types.AppWindow, screenId:Float, mode:flight.esm.types.screen.Types.ScreenMode):Bool;
+  public static function setWindowFrame(hostWindowAppearance:Dynamic, win:flight.esm.types.app.Types.AppWindow, frame:Bool):Void;
   public static function setWindowFullscreen(hostWindowFullscreen:flight.esm.types.app.Types.HostWindowFullscreenCapability, win:flight.esm.types.app.Types.AppWindow, fullscreen:Bool):Void;
   public static function setWindowHasShadow(hostWindowShadow:flight.esm.types.app.Types.HostWindowShadowCapability, win:flight.esm.types.app.Types.AppWindow, hasShadow:Bool):Void;
   public static function setWindowIcon(hostWindowAppearance:Dynamic, win:flight.esm.types.app.Types.AppWindow, icon:String):Void;

@@ -33,7 +33,45 @@ private extern class InputGamepadConnectData_DirectStringFieldFfi {
 	static function set_id(ptr:hl.Bytes, value:hl.Bytes):Bool;
 }
 
+private extern class InputGamepadConnectData_OptionStringFieldFfi {
+	@:hlNative("flight", "flight_has_input_gamepad_connect_data_native_device_id")
+	static function has_nativeDeviceId(ptr:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_clear_input_gamepad_connect_data_native_device_id")
+	static function clear_nativeDeviceId(ptr:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_get_input_gamepad_connect_data_native_device_id")
+	static function get_nativeDeviceId(ptr:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_set_input_gamepad_connect_data_native_device_id")
+	static function set_nativeDeviceId(ptr:hl.Bytes, value:hl.Bytes):Bool;
+}
+
 abstract InputGamepadConnectData(hl.Bytes) {
+	public var nativeDeviceId(get, set):Null<String>;
+
+	inline function get_nativeDeviceId():Null<String> {
+		var raw = InputGamepadConnectData_OptionStringFieldFfi.get_nativeDeviceId(this);
+		if (raw == null) return null;
+		var value = @:privateAccess String.fromUTF8(raw);
+		flight._hl.NativeStringFfi.freeString(raw);
+		return value;
+	}
+
+	inline function set_nativeDeviceId(value:Null<String>):Null<String> {
+		if (value == null) {
+			InputGamepadConnectData_OptionStringFieldFfi.clear_nativeDeviceId(this);
+			return null;
+		}
+		var encoded = haxe.io.Bytes.ofString(value);
+		var raw = new hl.Bytes(encoded.length + 1);
+		raw.blit(0, encoded.getData(), 0, encoded.length);
+		raw.setUI8(encoded.length, 0);
+		InputGamepadConnectData_OptionStringFieldFfi.set_nativeDeviceId(this, raw);
+		return value;
+	}
+
+	public inline function hasNativeDeviceId():Bool return InputGamepadConnectData_OptionStringFieldFfi.has_nativeDeviceId(this);
+	public inline function clearNativeDeviceId():Bool return InputGamepadConnectData_OptionStringFieldFfi.clear_nativeDeviceId(this);
+
+
 	public var id(get, set):String;
 
 	inline function get_id():String {

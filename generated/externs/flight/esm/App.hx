@@ -16,6 +16,7 @@ extern class App {
   public static function attachWindow(hostWindowAttach:flight.esm.types.app.Types.HostWindowAttachCapability, hostWindowLifecycle:flight.esm.types.app.Types.HostWindowLifecycleCapability, win:flight.esm.types.app.Types.AppWindow, handle:Dynamic, ownership:flight.esm.types.app.Types.WindowAttachmentOwnership):Bool;
   public static function attachWindowClose(hostWindowLifecycle:Dynamic, win:flight.esm.types.app.Types.AppWindow):Void;
   public static function attachWindowDropFile(hostInputDropFile:flight.esm.types.input.Types.HostInputDropFileCapability, win:flight.esm.types.app.Types.AppWindow, target:flight.esm.types.input.Types.InputTargetHandleRaw):Void;
+  public static function attachWindowExpose(hostWindowVisibility:Dynamic, win:flight.esm.types.app.Types.AppWindow):Void;
   public static function attachWindowFocus(hostInputFocus:flight.esm.types.input.Types.HostInputFocusCapability, win:flight.esm.types.app.Types.AppWindow, target:flight.esm.types.input.Types.InputTargetHandleRaw):Void;
   public static function attachWindowFullscreen(hostFullscreen:Dynamic, win:flight.esm.types.app.Types.AppWindow):Void;
   public static function attachWindowMove(hostWindowGeometry:Dynamic, win:flight.esm.types.app.Types.AppWindow):Void;
@@ -37,6 +38,7 @@ extern class App {
   public static function detachAppLoopExit(app:flight.esm.types.app.Types.AppLoop):Void;
   public static function detachWindowClose(win:flight.esm.types.app.Types.AppWindow):Void;
   public static function detachWindowDropFile(win:flight.esm.types.app.Types.AppWindow):Void;
+  public static function detachWindowExpose(win:flight.esm.types.app.Types.AppWindow):Void;
   public static function detachWindowFocus(win:flight.esm.types.app.Types.AppWindow):Void;
   public static function detachWindowFullscreen(win:flight.esm.types.app.Types.AppWindow):Void;
   public static function detachWindowMove(win:flight.esm.types.app.Types.AppWindow):Void;
@@ -103,6 +105,7 @@ extern class App {
   public static function setWindowAlwaysOnTop(hostWindowZOrder:flight.esm.types.app.Types.HostWindowZOrderCapability, win:flight.esm.types.app.Types.AppWindow, alwaysOnTop:Bool):Void;
   public static function setWindowContentProtection(hostWindowContentProtection:flight.esm.types.app.Types.HostWindowContentProtectionCapability, win:flight.esm.types.app.Types.AppWindow, enabled:Bool):Void;
   public static function setWindowExclusiveFullscreen(hostWindowFullscreen:flight.esm.types.app.Types.HostWindowFullscreenCapability, win:flight.esm.types.app.Types.AppWindow, screenId:Float, mode:flight.esm.types.screen.Types.ScreenMode):Bool;
+  public static function setWindowFrame(hostWindowAppearance:Dynamic, win:flight.esm.types.app.Types.AppWindow, frame:Bool):Void;
   public static function setWindowFullscreen(hostWindowFullscreen:flight.esm.types.app.Types.HostWindowFullscreenCapability, win:flight.esm.types.app.Types.AppWindow, fullscreen:Bool):Void;
   public static function setWindowHasShadow(hostWindowShadow:flight.esm.types.app.Types.HostWindowShadowCapability, win:flight.esm.types.app.Types.AppWindow, hasShadow:Bool):Void;
   public static function setWindowIcon(hostWindowAppearance:Dynamic, win:flight.esm.types.app.Types.AppWindow, icon:String):Void;

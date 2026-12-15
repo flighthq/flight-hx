@@ -13,4 +13,6 @@ extern class Font {
 	public static function freeFontResource(ptr:flight._hl.FontResource):Void;
 	@:hlNative("flight", "flight_free_glyph_metrics")
 	public static function freeGlyphMetrics(ptr:flight._hl.GlyphMetrics):Void;
+	@:hlNative("flight", "flight_free_host_glyph_rasterizer_capability")
+	public static function freeHostGlyphRasterizerCapability(ptr:flight._hl.HostGlyphRasterizerCapability):Void;
 }

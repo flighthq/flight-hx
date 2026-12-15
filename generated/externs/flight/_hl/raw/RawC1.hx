@@ -2,6 +2,10 @@ package flight._hl.raw;
 
 // Raw externs generated from the native surface for C functions no typed extern binds.
 extern class RawC1 {
+	@:hlNative("flight", "flight_create_scene2d_from_rive_document")
+	public static function createScene2dFromRiveDocument(arg0:hl.Bytes, arg1:hl.Bytes, arg2:Int, arg3:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_create_scene2d_from_svg_document")
+	public static function createScene2dFromSvgDocument(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes):flight._hl.FlightNode;
 	@:hlNative("flight", "flight_create_scene2d_from_svg_document_with_registry")
 	public static function createScene2dFromSvgDocumentWithRegistry(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes, arg3:hl.Bytes):flight._hl.FlightNode;
 	@:hlNative("flight", "flight_create_scene2d_from_swf")

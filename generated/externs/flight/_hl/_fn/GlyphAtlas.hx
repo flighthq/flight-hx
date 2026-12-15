@@ -35,8 +35,8 @@ extern class GlyphAtlas {
 	public static function freeGlyphAtlasRef(ptr:flight._hl.GlyphAtlas):Void;
 	@:hlNative("flight", "flight_free_glyph_atlas_options")
 	public static function freeGlyphAtlasOptions(ptr:flight._hl.GlyphAtlasOptions):Void;
-	@:hlNative("flight", "flight_free_host_glyph_rasterizer_capability")
-	public static function freeHostGlyphRasterizerCapability(ptr:flight._hl.HostGlyphRasterizerCapability):Void;
 	@:hlNative("flight", "flight_free_glyph_entry_ref")
 	public static function freeGlyphEntryRef(ptr:flight._hl.GlyphEntry):Void;
+	@:hlNative("flight", "flight_free_glyph_source_ref")
+	public static function freeGlyphSourceRef(ptr:flight._hl.GlyphSource):Void;
 }

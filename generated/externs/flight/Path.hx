@@ -936,9 +936,24 @@ extern inline function freePathMeshTyped(ptr:PathMeshTyped):Void {
 }
 #end
 #if (js && flight_esm)
+extern inline function freePathRef(ptr:Path):Void {
+	flight._js._fn.Path.freePathRef(ptr);
+}
+#else
+extern inline function freePathRef(ptr:Path):Void {
+#if hl
+	flight._hl._fn.Path.freePathRef(ptr);
+#elseif cpp
+	flight._cpp._fn.Path.freePathRef(ptr);
+#else
+	#error "flight.Path: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
 extern inline function freePath(ptr:Path):Void {}
 #elseif (hl || cpp)
 extern inline function freePath(ptr:Path):Void {
-	flight.Scene2dFormats.freePathRef(ptr);
+	flight.Path.freePathRef(ptr);
 }
 #end

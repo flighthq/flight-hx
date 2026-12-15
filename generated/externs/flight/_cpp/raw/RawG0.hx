@@ -1666,6 +1666,22 @@ extern class RawG0 {
 	public static function getDefaultShapeCommandSchemasLen():Int;
 	@:native("flight_get_default_shape_command_schemas_value_at")
 	public static function getDefaultShapeCommandSchemasValueAt(arg0:Int):cpp.Star<cpp.Void>;
+	@:native("flight_get_deflate_decode_failure_reason_checksum")
+	public static function getDeflateDecodeFailureReasonChecksum():Int;
+	@:native("flight_get_deflate_decode_failure_reason_data")
+	public static function getDeflateDecodeFailureReasonData():Int;
+	@:native("flight_get_deflate_decode_failure_reason_dictionary")
+	public static function getDeflateDecodeFailureReasonDictionary():Int;
+	@:native("flight_get_deflate_decode_failure_reason_header")
+	public static function getDeflateDecodeFailureReasonHeader():Int;
+	@:native("flight_get_deflate_decode_failure_reason_incomplete")
+	public static function getDeflateDecodeFailureReasonIncomplete():Int;
+	@:native("flight_get_deflate_decode_failure_reason_none")
+	public static function getDeflateDecodeFailureReasonNone():Int;
+	@:native("flight_get_deflate_decode_failure_reason_output_limit")
+	public static function getDeflateDecodeFailureReasonOutputLimit():Int;
+	@:native("flight_get_deflate_decode_result_data")
+	public static function getDeflateDecodeResultData(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int, arg3:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_get_deg_to_rad")
 	public static function getDegToRad():Float;
 	@:native("flight_get_depth_material_kind")
@@ -2538,6 +2554,8 @@ extern class RawG0 {
 	public static function getInputSignalsOnPointerCancel(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_get_input_signals_on_pointer_down")
 	public static function getInputSignalsOnPointerDown(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	@:native("flight_get_input_signals_on_pointer_enter")
+	public static function getInputSignalsOnPointerEnter(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_get_input_signals_on_pointer_leave")
 	public static function getInputSignalsOnPointerLeave(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_get_input_signals_on_pointer_move")
@@ -2984,22 +3002,4 @@ extern class RawG0 {
 	public static function getMeshGeometrySkinBindPose(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_get_mesh_geometry_subset_triangle_count")
 	public static function getMeshGeometrySubsetTriangleCount(arg0:cpp.Star<cpp.Void>, arg1:Int):Int;
-	@:native("flight_get_mesh_geometry_subsets_at")
-	public static function getMeshGeometrySubsetsAt(arg0:cpp.Star<cpp.Void>, arg1:Int):cpp.Star<cpp.Void>;
-	@:native("flight_get_mesh_geometry_subsets_at_mut")
-	public static function getMeshGeometrySubsetsAtMut(arg0:cpp.Star<cpp.Void>, arg1:Int):cpp.Star<cpp.Void>;
-	@:native("flight_get_mesh_geometry_subsets_len")
-	public static function getMeshGeometrySubsetsLen(arg0:cpp.Star<cpp.Void>):Int;
-	@:native("flight_get_mesh_geometry_triangle_count")
-	public static function getMeshGeometryTriangleCount(arg0:cpp.Star<cpp.Void>):Int;
-	@:native("flight_get_mesh_geometry_triangle_subset_index")
-	public static function getMeshGeometryTriangleSubsetIndex(arg0:cpp.Star<cpp.Void>, arg1:Int):Int;
-	@:native("flight_get_mesh_geometry_triangle_vertex_indices")
-	public static function getMeshGeometryTriangleVertexIndices(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
-	@:native("flight_get_mesh_geometry_version")
-	public static function getMeshGeometryVersion(arg0:cpp.Star<cpp.Void>):Int;
-	@:native("flight_get_mesh_geometry_vertex_color0")
-	public static function getMeshGeometryVertexColor0(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
-	@:native("flight_get_mesh_geometry_vertex_count")
-	public static function getMeshGeometryVertexCount(arg0:cpp.Star<cpp.Void>):Int;
 }

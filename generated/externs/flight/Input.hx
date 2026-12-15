@@ -316,6 +316,21 @@ extern inline function dispatchInputPointerDown(manager:Dynamic, data:InputPoint
 }
 #end
 #if (js && flight_esm)
+extern inline function dispatchInputPointerEnter(manager:Dynamic, data:InputPointerData):Void {
+	flight._js._fn.Input.dispatchInputPointerEnter(manager, data);
+}
+#else
+extern inline function dispatchInputPointerEnter(manager:Dynamic, data:InputPointerData):Void {
+#if hl
+	flight._hl._fn.Input.dispatchInputPointerEnter(manager, data);
+#elseif cpp
+	flight._cpp._fn.Input.dispatchInputPointerEnter(manager, data);
+#else
+	#error "flight.Input: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
 extern inline function dispatchInputPointerLeave(manager:Dynamic, data:InputPointerData):Void {
 	flight._js._fn.Input.dispatchInputPointerLeave(manager, data);
 }
@@ -415,6 +430,36 @@ extern inline function dispatchInputWheel(manager:Dynamic, data:InputPointerData
 	flight._hl._fn.Input.dispatchInputWheel(manager, data);
 #elseif cpp
 	flight._cpp._fn.Input.dispatchInputWheel(manager, data);
+#else
+	#error "flight.Input: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
+extern inline function playInputGamepadRumble(hostInputGamepadRumble:HostInputGamepadRumbleCapability, gamepad:Int, options:GamepadRumbleOptions):Bool {
+	return flight._js._fn.Input.playInputGamepadRumble(hostInputGamepadRumble, gamepad, options);
+}
+#else
+extern inline function playInputGamepadRumble(hostInputGamepadRumble:HostInputGamepadRumbleCapability, gamepad:Int, options:GamepadRumbleOptions):Bool {
+#if hl
+	return flight._hl._fn.Input.playInputGamepadRumble(hostInputGamepadRumble, gamepad, options);
+#elseif cpp
+	return flight._cpp._fn.Input.playInputGamepadRumble(hostInputGamepadRumble, gamepad, options);
+#else
+	#error "flight.Input: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
+extern inline function resetInputGamepadRumble(hostInputGamepadRumble:HostInputGamepadRumbleCapability, gamepad:Int):Bool {
+	return flight._js._fn.Input.resetInputGamepadRumble(hostInputGamepadRumble, gamepad);
+}
+#else
+extern inline function resetInputGamepadRumble(hostInputGamepadRumble:HostInputGamepadRumbleCapability, gamepad:Int):Bool {
+#if hl
+	return flight._hl._fn.Input.resetInputGamepadRumble(hostInputGamepadRumble, gamepad);
+#elseif cpp
+	return flight._cpp._fn.Input.resetInputGamepadRumble(hostInputGamepadRumble, gamepad);
 #else
 	#error "flight.Input: no backend for this target."
 #end

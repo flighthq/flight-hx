@@ -183,8 +183,6 @@ extern class Media {
 	@:native("stopVideoChannel")
 	public static function stopVideoChannel(hostVideo:flight._js.HostVideoCapability, channel:Dynamic):Void;
 	/** Native allocation release is unnecessary on JavaScript. */
-	public static inline function freeAudioSourceHandle(ptr:flight._js.AudioSourceHandle):Void {}
-	/** Native allocation release is unnecessary on JavaScript. */
 	public static inline function freeAudioChannelRef(ptr:flight._js.AudioChannel):Void {}
 	/** Native allocation release is unnecessary on JavaScript. */
 	public static inline function freeAudioBusRef(ptr:flight._js.AudioBus):Void {}

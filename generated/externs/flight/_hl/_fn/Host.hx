@@ -17,6 +17,8 @@ extern class Host {
 	public static function explainHostCapabilitySlot(capability:hl.Bytes, group:hl.Bytes, slot:hl.Bytes, isPresent:Bool, consequence:hl.Bytes, fix:hl.Bytes, backends:hl.Bytes):flight._hl.HostCapabilityExplanation;
 	@:hlNative("flight", "flight_free_host_capability_explanation")
 	public static function freeHostCapabilityExplanation(ptr:flight._hl.HostCapabilityExplanation):Void;
+	@:hlNative("flight", "flight_free_audio_source_handle")
+	public static function freeAudioSourceHandle(ptr:flight._hl.AudioSourceHandle):Void;
 	@:hlNative("flight", "flight_free_backend_operation_explanation")
 	public static function freeBackendOperationExplanation(ptr:flight._hl.BackendOperationExplanation):Void;
 }

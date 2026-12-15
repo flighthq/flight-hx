@@ -154,6 +154,9 @@ abstract Path(Dynamic) {
 	inline public function translate(dx:Float, dy:Float, out:flight._js.Path):Void {
 		flight._js._fn.Path.translatePath(cast this, dx, dy, out);
 	}
+	inline public function freeRef():Void {
+		flight._js._fn.Path.freePathRef(cast this);
+	}
 	inline public function explainOffset(pathBooleanKernel:flight._js.PathBooleanKernel, delta:Float, options:Null<flight._js.PathOffsetOptions>):Null<flight._js.PathBooleanExplanation> {
 		return flight._js._fn.PathBoolean.explainOffsetPath(pathBooleanKernel, cast this, delta, options);
 	}
@@ -171,9 +174,6 @@ abstract Path(Dynamic) {
 	}
 	inline public function formatSvgData(options:Null<flight._js.SvgPathDataFormatOptions>):String {
 		return flight._js._fn.PathFormats.formatSvgPathData(cast this, options);
-	}
-	inline public function freeRef():Void {
-		flight._js._fn.Scene2dFormats.freePathRef(cast this);
 	}
 	inline public function compactStroke(path:flight._js.Path, style:flight._js.StrokeStyle, tolerance:Null<Float>):Void {
 		flight._js._fn.Shape.compactStrokePath(cast this, path, style, tolerance);

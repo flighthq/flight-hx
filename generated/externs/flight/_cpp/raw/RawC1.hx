@@ -2,6 +2,10 @@ package flight._cpp.raw;
 
 // Raw externs generated from the native surface for C functions no typed extern binds.
 extern class RawC1 {
+	@:native("flight_create_scene2d_from_rive_document")
+	public static function createScene2dFromRiveDocument(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int, arg3:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	@:native("flight_create_scene2d_from_svg_document")
+	public static function createScene2dFromSvgDocument(arg0:cpp.ConstCharStar, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>):flight._cpp.FlightNode;
 	@:native("flight_create_scene2d_from_svg_document_with_registry")
 	public static function createScene2dFromSvgDocumentWithRegistry(arg0:cpp.ConstCharStar, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>):flight._cpp.FlightNode;
 	@:native("flight_create_scene2d_from_swf")

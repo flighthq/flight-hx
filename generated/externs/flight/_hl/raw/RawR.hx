@@ -722,6 +722,8 @@ extern class RawR {
 	public static function retainAppWindowOnDeactivate(arg0:hl.Bytes):hl.Bytes;
 	@:hlNative("flight", "flight_retain_app_window_on_drop_file")
 	public static function retainAppWindowOnDropFile(arg0:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_retain_app_window_on_expose")
+	public static function retainAppWindowOnExpose(arg0:hl.Bytes):hl.Bytes;
 	@:hlNative("flight", "flight_retain_app_window_on_focus_in")
 	public static function retainAppWindowOnFocusIn(arg0:hl.Bytes):hl.Bytes;
 	@:hlNative("flight", "flight_retain_app_window_on_focus_out")
@@ -852,6 +854,8 @@ extern class RawR {
 	public static function retainInputManagerOnPointerCancel(arg0:hl.Bytes):hl.Bytes;
 	@:hlNative("flight", "flight_retain_input_manager_on_pointer_down")
 	public static function retainInputManagerOnPointerDown(arg0:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_retain_input_manager_on_pointer_enter")
+	public static function retainInputManagerOnPointerEnter(arg0:hl.Bytes):hl.Bytes;
 	@:hlNative("flight", "flight_retain_input_manager_on_pointer_leave")
 	public static function retainInputManagerOnPointerLeave(arg0:hl.Bytes):hl.Bytes;
 	@:hlNative("flight", "flight_retain_input_manager_on_pointer_move")
@@ -886,6 +890,8 @@ extern class RawR {
 	public static function retainInputSignalsOnPointerCancel(arg0:hl.Bytes):hl.Bytes;
 	@:hlNative("flight", "flight_retain_input_signals_on_pointer_down")
 	public static function retainInputSignalsOnPointerDown(arg0:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_retain_input_signals_on_pointer_enter")
+	public static function retainInputSignalsOnPointerEnter(arg0:hl.Bytes):hl.Bytes;
 	@:hlNative("flight", "flight_retain_input_signals_on_pointer_leave")
 	public static function retainInputSignalsOnPointerLeave(arg0:hl.Bytes):hl.Bytes;
 	@:hlNative("flight", "flight_retain_input_signals_on_pointer_move")

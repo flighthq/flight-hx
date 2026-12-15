@@ -37,7 +37,7 @@ extern class GlyphAtlas {
 	/** Native allocation release is unnecessary on JavaScript. */
 	public static inline function freeGlyphAtlasOptions(ptr:flight._js.GlyphAtlasOptions):Void {}
 	/** Native allocation release is unnecessary on JavaScript. */
-	public static inline function freeHostGlyphRasterizerCapability(ptr:flight._js.HostGlyphRasterizerCapability):Void {}
-	/** Native allocation release is unnecessary on JavaScript. */
 	public static inline function freeGlyphEntryRef(ptr:flight._js.GlyphEntry):Void {}
+	/** Native allocation release is unnecessary on JavaScript. */
+	public static inline function freeGlyphSourceRef(ptr:flight._js.GlyphSource):Void {}
 }

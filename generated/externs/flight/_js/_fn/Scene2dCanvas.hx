@@ -135,7 +135,7 @@ extern class Scene2dCanvas {
 	@:native("explainCanvasScene2DCoverage")
 	public static function explainCanvasScene2DCoverage(out:Array<flight._js.SceneCoverageEntry>, state:flight._js.CanvasRenderState, usage:flight._js.Scene2DKindUsage, catalog:flight._js.SceneCoverageCatalog):Void;
 	@:native("explainCanvasScene2DTextRaster")
-	public static function explainCanvasScene2DTextRaster(out:flight._js.CanvasTextRasterExplanation, state:flight._js.CanvasRenderState, raster:flight._js.CanvasTextRaster, rasterScaleMode:flight._js.TextRasterScaleMode):Void;
+	public static function explainCanvasScene2DTextRaster(out:flight._js.CanvasTextRasterExplanation, state:flight._js.CanvasRenderState, raster:flight._js.CanvasTextRaster, rasterScaleMode:flight._js.RasterScaleMode):Void;
 	@:native("explainCanvasTextureResolution")
 	public static function explainCanvasTextureResolution(resolvers:flight._js.CanvasTextureResolvers, texture:flight._js.Texture):flight._js.TextureResolutionExplanation;
 	@:native("getCanvasActiveRenderPass")

@@ -2,6 +2,32 @@ package flight._hl.raw;
 
 // Raw externs generated from the native surface for C functions no typed extern binds.
 extern class RawG3 {
+	@:hlNative("flight", "flight_get_text_field_scroll_event_previous_scroll_h")
+	public static function getTextFieldScrollEventPreviousScrollH(arg0:hl.Bytes):Float;
+	@:hlNative("flight", "flight_get_text_field_scroll_event_previous_scroll_v")
+	public static function getTextFieldScrollEventPreviousScrollV(arg0:hl.Bytes):Float;
+	@:hlNative("flight", "flight_get_text_field_scroll_event_scroll_h")
+	public static function getTextFieldScrollEventScrollH(arg0:hl.Bytes):Float;
+	@:hlNative("flight", "flight_get_text_field_scroll_event_scroll_v")
+	public static function getTextFieldScrollEventScrollV(arg0:hl.Bytes):Float;
+	@:hlNative("flight", "flight_get_text_field_scroll_event_signal_slot_count")
+	public static function getTextFieldScrollEventSignalSlotCount(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_text_format_ascent")
+	public static function getTextFormatAscent(arg0:hl.Bytes):Single;
+	@:hlNative("flight", "flight_get_text_format_descent")
+	public static function getTextFormatDescent(arg0:hl.Bytes):Single;
+	@:hlNative("flight", "flight_get_text_format_height")
+	public static function getTextFormatHeight(arg0:hl.Bytes):Single;
+	@:hlNative("flight", "flight_get_text_format_leading")
+	public static function getTextFormatLeading(arg0:hl.Bytes):Single;
+	@:hlNative("flight", "flight_get_text_format_range_end")
+	public static function getTextFormatRangeEnd(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_text_format_range_start")
+	public static function getTextFormatRangeStart(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_text_format_tab_stops")
+	public static function getTextFormatTabStops(arg0:hl.Bytes, arg1:hl.Bytes, arg2:Int, arg3:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_get_text_format_variations_axis")
+	public static function getTextFormatVariationsAxis(arg0:hl.Bytes, arg1:Int):hl.Bytes;
 	@:hlNative("flight", "flight_get_text_format_variations_len")
 	public static function getTextFormatVariationsLen(arg0:hl.Bytes, arg1:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_get_text_format_variations_value")
@@ -1386,6 +1412,8 @@ extern class RawG3 {
 	public static function getWgpuRenderOptionsFragmentStrokeTessellatorMode(arg0:hl.Bytes):Int;
 	@:hlNative("flight", "flight_get_wgpu_render_pass_begin_record_stencil_clear")
 	public static function getWgpuRenderPassBeginRecordStencilClear(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_wgpu_render_pass_begin_record_stencil_load")
+	public static function getWgpuRenderPassBeginRecordStencilLoad(arg0:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_get_wgpu_render_pass_record_has_encoder")
 	public static function getWgpuRenderPassRecordHasEncoder(arg0:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_get_wgpu_render_pass_record_owns_frame")

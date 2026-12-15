@@ -999,21 +999,6 @@ extern inline function freeLottieShapeItemHandler(ptr:LottieShapeItemHandler):Vo
 }
 #end
 #if (js && flight_esm)
-extern inline function freePathRef(ptr:Path):Void {
-	flight._js._fn.Scene2dFormats.freePathRef(ptr);
-}
-#else
-extern inline function freePathRef(ptr:Path):Void {
-#if hl
-	flight._hl._fn.Scene2dFormats.freePathRef(ptr);
-#elseif cpp
-	flight._cpp._fn.Scene2dFormats.freePathRef(ptr);
-#else
-	#error "flight.Scene2dFormats: no backend for this target."
-#end
-}
-#end
-#if (js && flight_esm)
 extern inline function freeRiveFieldType(ptr:RiveFieldType):Void {
 	flight._js._fn.Scene2dFormats.freeRiveFieldType(ptr);
 }

@@ -7,6 +7,10 @@ typedef CompressionFraming = flight.esm.types.compression.Types.CompressionFrami
 
 typedef Decompressor = flight.esm.types.compression.Types.Decompressor;
 
+typedef DeflateDecodeFailureReason = flight.esm.types.compression.Types.DeflateDecodeFailureReason;
+
+typedef DeflateDecodeResult = flight.esm.types.compression.Types.DeflateDecodeResult;
+
 typedef HostCompressDeflateCapability = flight.esm.types.compression.Types.HostCompressDeflateCapability;
 
 typedef HostCompressLzmaCapability = flight.esm.types.compression.Types.HostCompressLzmaCapability;

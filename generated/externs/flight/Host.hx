@@ -121,6 +121,21 @@ extern inline function freeHostCapabilityExplanation(ptr:HostCapabilityExplanati
 }
 #end
 #if (js && flight_esm)
+extern inline function freeAudioSourceHandle(ptr:AudioSourceHandle):Void {
+	flight._js._fn.Host.freeAudioSourceHandle(ptr);
+}
+#else
+extern inline function freeAudioSourceHandle(ptr:AudioSourceHandle):Void {
+#if hl
+	flight._hl._fn.Host.freeAudioSourceHandle(ptr);
+#elseif cpp
+	flight._cpp._fn.Host.freeAudioSourceHandle(ptr);
+#else
+	#error "flight.Host: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
 extern inline function freeBackendOperationExplanation(ptr:BackendOperationExplanation):Void {
 	flight._js._fn.Host.freeBackendOperationExplanation(ptr);
 }

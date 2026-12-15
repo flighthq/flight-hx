@@ -13,4 +13,6 @@ extern class Font {
 	public static function freeFontResource(ptr:flight._cpp.FontResource):Void;
 	@:native("flight_free_glyph_metrics")
 	public static function freeGlyphMetrics(ptr:flight._cpp.GlyphMetrics):Void;
+	@:native("flight_free_host_glyph_rasterizer_capability")
+	public static function freeHostGlyphRasterizerCapability(ptr:flight._cpp.HostGlyphRasterizerCapability):Void;
 }

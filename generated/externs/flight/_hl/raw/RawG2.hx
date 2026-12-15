@@ -2,6 +2,26 @@ package flight._hl.raw;
 
 // Raw externs generated from the native surface for C functions no typed extern binds.
 extern class RawG2 {
+	@:hlNative("flight", "flight_get_physics3_dabi_execution_result_byte_offset")
+	public static function getPhysics3DabiExecutionResultByteOffset(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_physics3_dabi_execution_result_command_index")
+	public static function getPhysics3DabiExecutionResultCommandIndex(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_physics3_dabi_execution_result_command_kind")
+	public static function getPhysics3DabiExecutionResultCommandKind(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_physics3_dabi_joint_buffer_count")
+	public static function getPhysics3DabiJointBufferCount(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_physics3_dabi_joint_buffer_required_count")
+	public static function getPhysics3DabiJointBufferRequiredCount(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_physics3_dabi_query_buffer_count")
+	public static function getPhysics3DabiQueryBufferCount(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_physics3_dabi_query_buffer_required_count")
+	public static function getPhysics3DabiQueryBufferRequiredCount(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_physics3_dabi_version")
+	public static function getPhysics3DabiVersion(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_physics3_dcollider_filter_category_bits")
+	public static function getPhysics3DcolliderFilterCategoryBits(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_physics3_dcollider_filter_group_index")
+	public static function getPhysics3DcolliderFilterGroupIndex(arg0:hl.Bytes):Int;
 	@:hlNative("flight", "flight_get_physics3_dcollider_filter_mask_bits")
 	public static function getPhysics3DcolliderFilterMaskBits(arg0:hl.Bytes):Int;
 	@:hlNative("flight", "flight_get_physics3_dcollision_filter_category_bits")
@@ -1680,6 +1700,8 @@ extern class RawG2 {
 	public static function getShapeCommandTokenVariant(arg0:hl.Bytes):Int;
 	@:hlNative("flight", "flight_get_shape_commands")
 	public static function getShapeCommands(arg0:flight._hl.FlightNode):hl.Bytes;
+	@:hlNative("flight", "flight_get_shape_data_raster_scale")
+	public static function getShapeDataRasterScale(arg0:hl.Bytes):Float;
 	@:hlNative("flight", "flight_get_shape_fill_region_alpha")
 	public static function getShapeFillRegionAlpha(arg0:hl.Bytes):Single;
 	@:hlNative("flight", "flight_get_shape_fill_region_color")
@@ -1698,6 +1720,10 @@ extern class RawG2 {
 	public static function getShapeGeometryEndY(arg0:hl.Bytes):Float;
 	@:hlNative("flight", "flight_get_shape_kind")
 	public static function getShapeKind():hl.Bytes;
+	@:hlNative("flight", "flight_get_shape_raster_scale")
+	public static function getShapeRasterScale(arg0:flight._hl.FlightNode):Float;
+	@:hlNative("flight", "flight_get_shape_raster_scale_mode")
+	public static function getShapeRasterScaleMode(arg0:flight._hl.FlightNode):Int;
 	@:hlNative("flight", "flight_get_shape_scale9_grid_height")
 	public static function getShapeScale9GridHeight(arg0:hl.Bytes):Float;
 	@:hlNative("flight", "flight_get_shape_scale9_grid_width")
@@ -2976,30 +3002,4 @@ extern class RawG2 {
 	public static function getTextFieldLinkEventX(arg0:hl.Bytes):Float;
 	@:hlNative("flight", "flight_get_text_field_link_event_y")
 	public static function getTextFieldLinkEventY(arg0:hl.Bytes):Float;
-	@:hlNative("flight", "flight_get_text_field_scroll_event_previous_scroll_h")
-	public static function getTextFieldScrollEventPreviousScrollH(arg0:hl.Bytes):Float;
-	@:hlNative("flight", "flight_get_text_field_scroll_event_previous_scroll_v")
-	public static function getTextFieldScrollEventPreviousScrollV(arg0:hl.Bytes):Float;
-	@:hlNative("flight", "flight_get_text_field_scroll_event_scroll_h")
-	public static function getTextFieldScrollEventScrollH(arg0:hl.Bytes):Float;
-	@:hlNative("flight", "flight_get_text_field_scroll_event_scroll_v")
-	public static function getTextFieldScrollEventScrollV(arg0:hl.Bytes):Float;
-	@:hlNative("flight", "flight_get_text_field_scroll_event_signal_slot_count")
-	public static function getTextFieldScrollEventSignalSlotCount(arg0:hl.Bytes):Int;
-	@:hlNative("flight", "flight_get_text_format_ascent")
-	public static function getTextFormatAscent(arg0:hl.Bytes):Single;
-	@:hlNative("flight", "flight_get_text_format_descent")
-	public static function getTextFormatDescent(arg0:hl.Bytes):Single;
-	@:hlNative("flight", "flight_get_text_format_height")
-	public static function getTextFormatHeight(arg0:hl.Bytes):Single;
-	@:hlNative("flight", "flight_get_text_format_leading")
-	public static function getTextFormatLeading(arg0:hl.Bytes):Single;
-	@:hlNative("flight", "flight_get_text_format_range_end")
-	public static function getTextFormatRangeEnd(arg0:hl.Bytes):Int;
-	@:hlNative("flight", "flight_get_text_format_range_start")
-	public static function getTextFormatRangeStart(arg0:hl.Bytes):Int;
-	@:hlNative("flight", "flight_get_text_format_tab_stops")
-	public static function getTextFormatTabStops(arg0:hl.Bytes, arg1:hl.Bytes, arg2:Int, arg3:hl.Bytes):Bool;
-	@:hlNative("flight", "flight_get_text_format_variations_axis")
-	public static function getTextFormatVariationsAxis(arg0:hl.Bytes, arg1:Int):hl.Bytes;
 }

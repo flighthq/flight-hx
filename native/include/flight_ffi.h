@@ -950,6 +950,7 @@ void * flight_create_window_bounds(void);
 bool flight_attach_window(void * arg0, void * arg1, void * arg2, void * arg3, uint32_t arg4);
 void flight_attach_window_close(void * arg0, void * arg1);
 void flight_attach_window_drop_file(void * arg0, void * arg1, void * arg2);
+void flight_attach_window_expose(void * arg0, void * arg1);
 void flight_attach_window_focus(void * arg0, void * arg1, void * arg2);
 void flight_attach_window_fullscreen(void * arg0, void * arg1);
 void flight_attach_window_move(void * arg0, void * arg1);
@@ -965,6 +966,7 @@ bool flight_close_window(void * arg0, void * arg1);
 void flight_compute_window_device_transform(void * arg0, void * arg1);
 void flight_detach_window_close(void * arg0);
 void flight_detach_window_drop_file(void * arg0);
+void flight_detach_window_expose(void * arg0);
 void flight_detach_window_focus(void * arg0);
 void flight_detach_window_fullscreen(void * arg0);
 void flight_detach_window_move(void * arg0);
@@ -993,6 +995,7 @@ void flight_restore_window(void * arg0, void * arg1);
 void flight_set_window_always_on_top(void * arg0, void * arg1, bool arg2);
 void flight_set_window_content_protection(void * arg0, void * arg1, bool arg2);
 bool flight_set_window_exclusive_fullscreen(void * arg0, void * arg1, double arg2, void * arg3);
+void flight_set_window_frame(void * arg0, void * arg1, bool arg2);
 void flight_set_window_fullscreen(void * arg0, void * arg1, bool arg2);
 void flight_set_window_has_shadow(void * arg0, void * arg1, bool arg2);
 void flight_set_window_icon(void * arg0, void * arg1, const char * arg2);
@@ -1100,6 +1103,8 @@ bool flight_get_app_window_visible(void * arg0);
 bool flight_set_app_window_visible(void * arg0, bool arg1);
 bool flight_get_app_window_resizable(void * arg0);
 bool flight_set_app_window_resizable(void * arg0, bool arg1);
+bool flight_get_app_window_frame(void * arg0);
+bool flight_set_app_window_frame(void * arg0, bool arg1);
 bool flight_get_app_window_always_on_top(void * arg0);
 bool flight_set_app_window_always_on_top(void * arg0, bool arg1);
 bool flight_get_app_window_skip_taskbar(void * arg0);
@@ -3574,6 +3579,9 @@ size_t flight_decompress_deflate_result_len(void * arg0);
 /* Borrowed return; do not free; valid while the flight_decompress_deflate result handle remains alive. */
 void * flight_decompress_deflate_result_get(void * arg0, size_t arg1);
 void flight_decompress_deflate_result_free(void * arg0);
+/* Caller owns the return value; call flight_free_deflate_decode_result when done. */
+void * flight_decompress_deflate_member(void * arg0, size_t arg1, size_t arg2, uint32_t arg3);
+uint32_t flight_explain_deflate_decompress(void * arg0, size_t arg1, size_t arg2, uint32_t arg3);
 /* Caller owns the return value; call flight_decompress_lzma_result_free when done. */
 void * flight_decompress_lzma(void * arg0, size_t arg1, size_t arg2, uint32_t arg3);
 size_t flight_decompress_lzma_result_len(void * arg0);
@@ -3586,6 +3594,8 @@ size_t flight_compress_lzma_result_len(void * arg0);
 /* Borrowed return; do not free; valid while the flight_compress_lzma result handle remains alive. */
 void * flight_compress_lzma_result_get(void * arg0, size_t arg1);
 void flight_compress_lzma_result_free(void * arg0);
+size_t flight_get_deflate_decode_result_consumed_length(void * arg0);
+size_t flight_set_deflate_decode_result_consumed_length(void * arg0, size_t arg1);
 /* Caller owns the return value; call flight_free_connectivity when done. */
 void * flight_create_connectivity(void);
 /* Caller owns the return value; call flight_free_connectivity_reachability when done. */
@@ -7548,6 +7558,7 @@ void flight_dispatch_input_key_down(void * arg0, void * arg1);
 void flight_dispatch_input_key_up(void * arg0, void * arg1);
 void flight_dispatch_input_pointer_cancel(void * arg0, void * arg1);
 void flight_dispatch_input_pointer_down(void * arg0, void * arg1);
+void flight_dispatch_input_pointer_enter(void * arg0, void * arg1);
 void flight_dispatch_input_pointer_leave(void * arg0, void * arg1);
 void flight_dispatch_input_pointer_move(void * arg0, void * arg1);
 void flight_dispatch_input_pointer_move_relative(void * arg0, void * arg1);
@@ -7555,6 +7566,8 @@ void flight_dispatch_input_pointer_up(void * arg0, void * arg1);
 void flight_dispatch_input_text_edit(void * arg0, void * arg1);
 void flight_dispatch_input_text_input(void * arg0, void * arg1);
 void flight_dispatch_input_wheel(void * arg0, void * arg1);
+bool flight_play_input_gamepad_rumble(void * arg0, int32_t arg1, void * arg2);
+bool flight_reset_input_gamepad_rumble(void * arg0, int32_t arg1);
 bool flight_set_input_cursor_position(void * arg0, void * arg1, double arg2, double arg3);
 bool flight_set_input_text_candidate_rectangle(void * arg0, void * arg1, void * arg2);
 float flight_apply_gamepad_axis_dead_zone(float arg0, float arg1);
@@ -7615,6 +7628,11 @@ bool flight_set_input_gamepad_connect_data_id(void * arg0, const char * arg1);
 uint32_t flight_get_input_gamepad_connect_data_mapping(void * arg0);
 /* Stores a valid mapping discriminant and returns true; a NULL handle or a value that names no variant returns false and changes nothing. */
 bool flight_set_input_gamepad_connect_data_mapping(void * arg0, uint32_t arg1);
+bool flight_has_input_gamepad_connect_data_native_device_id(void * arg0);
+bool flight_clear_input_gamepad_connect_data_native_device_id(void * arg0);
+/* Caller owns the return value; call flight_free_string when done. */
+char * flight_get_input_gamepad_connect_data_native_device_id(void * arg0);
+bool flight_set_input_gamepad_connect_data_native_device_id(void * arg0, const char * arg1);
 bool flight_has_input_gamepad_connect_data_product_id(void * arg0);
 bool flight_clear_input_gamepad_connect_data_product_id(void * arg0);
 bool flight_get_input_gamepad_connect_data_product_id(void * arg0, uint16_t * arg1);
@@ -16666,6 +16684,8 @@ bool flight_get_wgpu_render_pass_begin_record_depth_clear(void * arg0, float * a
 bool flight_set_wgpu_render_pass_begin_record_depth_clear(void * arg0, float arg1);
 uint32_t flight_get_wgpu_render_pass_begin_record_stencil_clear(void * arg0);
 uint32_t flight_set_wgpu_render_pass_begin_record_stencil_clear(void * arg0, uint32_t arg1);
+bool flight_get_wgpu_render_pass_begin_record_stencil_load(void * arg0);
+bool flight_set_wgpu_render_pass_begin_record_stencil_load(void * arg0, bool arg1);
 bool flight_has_wgpu_depth_render_pass_begin_record_depth_clear(void * arg0);
 bool flight_clear_wgpu_depth_render_pass_begin_record_depth_clear(void * arg0);
 bool flight_get_wgpu_depth_render_pass_begin_record_depth_clear(void * arg0, float * arg1);
@@ -20539,6 +20559,20 @@ bool flight_set_shape_commands(FlightNode * arg0, void * arg1);
 void * flight_get_shape_bounds_state(const FlightNode * arg0);
 /* Assigns Shape.data.bounds_state from a cloned ShapeBoundsState handle and returns true. The caller retains its handle; NULL values, or a NULL or wrong-kind node handle, return false and change nothing. */
 bool flight_set_shape_bounds_state(FlightNode * arg0, void * arg1);
+/* Returns Shape.data.raster_scale, or its zero value for a NULL or wrong-kind node handle. */
+double flight_get_shape_raster_scale(const FlightNode * arg0);
+/* Assigns Shape.data.raster_scale and returns true; a NULL or wrong-kind node handle returns false and changes nothing. */
+bool flight_set_shape_raster_scale(FlightNode * arg0, double arg1);
+double flight_get_shape_data_raster_scale(void * arg0);
+double flight_set_shape_data_raster_scale(void * arg0, double arg1);
+/* Returns the Shape.data.raster_scale_mode discriminant, or 0 for a NULL or wrong-kind node handle. */
+uint32_t flight_get_shape_raster_scale_mode(const FlightNode * arg0);
+/* Assigns a valid Shape.data.raster_scale_mode discriminant and returns true; an unknown discriminant or NULL or wrong-kind node handle returns false and changes nothing. */
+bool flight_set_shape_raster_scale_mode(FlightNode * arg0, uint32_t arg1);
+/* Returns the raster_scale_mode discriminant; 0 for a NULL handle. */
+uint32_t flight_get_shape_data_raster_scale_mode(void * arg0);
+/* Stores a valid raster_scale_mode discriminant and returns true; a NULL handle or a value that names no variant returns false and changes nothing. */
+bool flight_set_shape_data_raster_scale_mode(void * arg0, uint32_t arg1);
 /* Returns an owned snapshot of MorphShape.data.commands. Its mixed-union elements remain opaque to C and may only be borrowed through flight_vec_shape_command_token_get or passed back to ShapeCommandToken consumers. NULL or wrong-kind nodes return NULL. */
 /* Caller owns the return value; call flight_vec_shape_command_token_free when done. */
 void * flight_get_morph_shape_commands(const FlightNode * arg0);
@@ -23619,6 +23653,10 @@ bool flight_has_text_layout_params_word_wrap(void * arg0);
 bool flight_clear_text_layout_params_word_wrap(void * arg0);
 bool flight_get_text_layout_params_word_wrap(void * arg0, bool * arg1);
 bool flight_set_text_layout_params_word_wrap(void * arg0, bool arg1);
+bool flight_has_text_layout_params_wrapped_trailing_whitespace(void * arg0);
+bool flight_clear_text_layout_params_wrapped_trailing_whitespace(void * arg0);
+bool flight_get_text_layout_params_wrapped_trailing_whitespace(void * arg0, uint32_t * arg1);
+bool flight_set_text_layout_params_wrapped_trailing_whitespace(void * arg0, uint32_t arg1);
 /* Reports the line_ascents length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_text_layout_result_line_ascents(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces line_ascents with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
@@ -28504,6 +28542,20 @@ uint32_t flight_get_compression_lzma(void);
 uint32_t flight_get_compression_framing_raw(void);
 /* Returns the CompressionFraming.Rfc1950 discriminant. */
 uint32_t flight_get_compression_framing_rfc1950(void);
+/* Returns the DeflateDecodeFailureReason.None discriminant. */
+uint32_t flight_get_deflate_decode_failure_reason_none(void);
+/* Returns the DeflateDecodeFailureReason.Checksum discriminant. */
+uint32_t flight_get_deflate_decode_failure_reason_checksum(void);
+/* Returns the DeflateDecodeFailureReason.Data discriminant. */
+uint32_t flight_get_deflate_decode_failure_reason_data(void);
+/* Returns the DeflateDecodeFailureReason.Dictionary discriminant. */
+uint32_t flight_get_deflate_decode_failure_reason_dictionary(void);
+/* Returns the DeflateDecodeFailureReason.Header discriminant. */
+uint32_t flight_get_deflate_decode_failure_reason_header(void);
+/* Returns the DeflateDecodeFailureReason.Incomplete discriminant. */
+uint32_t flight_get_deflate_decode_failure_reason_incomplete(void);
+/* Returns the DeflateDecodeFailureReason.OutputLimit discriminant. */
+uint32_t flight_get_deflate_decode_failure_reason_output_limit(void);
 /* Returns the EmissiveModifierFacing.AwayFromLight discriminant. */
 uint32_t flight_get_emissive_modifier_facing_away_from_light(void);
 /* Returns the EmissiveModifierFacing.Ignore discriminant. */
@@ -31355,6 +31407,8 @@ void * flight_create_amf_reference(size_t arg0);
 /* Creates a switch holding a copy of the AMF3 value, for writing it inside AMF0. NULL returns NULL. Release it with flight_free_amf_switch. */
 /* Caller owns the return value; call flight_free_amf_switch when done. */
 void * flight_create_amf_switch(void * arg0);
+/* Copies up to capacity decoded bytes into out and writes their full length to len (each nullable), so a first call with a NULL out sizes the buffer. A NULL result returns false. */
+bool flight_get_deflate_decode_result_data(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Creates an owned print capability. The callback borrows a read-only PrintJob for the call and returns a FlightPrintJobStatus value. It may read the job through the flight_get_print_job_* accessors. Calls are synchronous and may overlap. A NULL callback returns NULL without retaining ctx; otherwise release_fn runs once when the last SDK clone drops. Release the returned handle with flight_free_host_print_capability. */
 /* Caller owns the return value; call flight_free_host_print_capability when done. */
 void * flight_create_print_capability_with_callback(uint32_t (*arg0)(void *, void *), void * arg1, void (*arg2)(void *));
@@ -32918,6 +32972,9 @@ void * flight_retain_app_window_on_deactivate(void * arg0);
 /* Retains the AppWindow.on_drop_file signal with the owner's exact emit and slot cells. NULL owner returns NULL. The returned handle is independent of the owner and must be released with flight_free_string_signal. */
 /* Caller owns the return value; call flight_free_string_signal when done. */
 void * flight_retain_app_window_on_drop_file(void * arg0);
+/* Retains the AppWindow.on_expose signal with the owner's exact emit and slot cells. NULL owner returns NULL. The returned handle is independent of the owner and must be released with flight_free_unit_signal. */
+/* Caller owns the return value; call flight_free_unit_signal when done. */
+void * flight_retain_app_window_on_expose(void * arg0);
 /* Retains the AppWindow.on_focus_in signal with the owner's exact emit and slot cells. NULL owner returns NULL. The returned handle is independent of the owner and must be released with flight_free_unit_signal. */
 /* Caller owns the return value; call flight_free_unit_signal when done. */
 void * flight_retain_app_window_on_focus_in(void * arg0);
@@ -33095,6 +33152,9 @@ void * flight_retain_input_manager_on_pointer_cancel(void * arg0);
 /* Retains the InputManager.on_pointer_down signal with the owner's exact emit and slot cells. NULL owner returns NULL. The returned handle is independent of the owner and must be released with flight_free_input_pointer_data_signal. */
 /* Caller owns the return value; call flight_free_input_pointer_data_signal when done. */
 void * flight_retain_input_manager_on_pointer_down(void * arg0);
+/* Retains the InputManager.on_pointer_enter signal with the owner's exact emit and slot cells. NULL owner returns NULL. The returned handle is independent of the owner and must be released with flight_free_input_pointer_data_signal. */
+/* Caller owns the return value; call flight_free_input_pointer_data_signal when done. */
+void * flight_retain_input_manager_on_pointer_enter(void * arg0);
 /* Retains the InputManager.on_pointer_leave signal with the owner's exact emit and slot cells. NULL owner returns NULL. The returned handle is independent of the owner and must be released with flight_free_input_pointer_data_signal. */
 /* Caller owns the return value; call flight_free_input_pointer_data_signal when done. */
 void * flight_retain_input_manager_on_pointer_leave(void * arg0);
@@ -33143,6 +33203,9 @@ void * flight_retain_input_signals_on_pointer_cancel(void * arg0);
 /* Retains the InputSignals.on_pointer_down signal with the owner's exact emit and slot cells. NULL owner returns NULL. The returned handle is independent of the owner and must be released with flight_free_input_pointer_data_signal. */
 /* Caller owns the return value; call flight_free_input_pointer_data_signal when done. */
 void * flight_retain_input_signals_on_pointer_down(void * arg0);
+/* Retains the InputSignals.on_pointer_enter signal with the owner's exact emit and slot cells. NULL owner returns NULL. The returned handle is independent of the owner and must be released with flight_free_input_pointer_data_signal. */
+/* Caller owns the return value; call flight_free_input_pointer_data_signal when done. */
+void * flight_retain_input_signals_on_pointer_enter(void * arg0);
 /* Retains the InputSignals.on_pointer_leave signal with the owner's exact emit and slot cells. NULL owner returns NULL. The returned handle is independent of the owner and must be released with flight_free_input_pointer_data_signal. */
 /* Caller owns the return value; call flight_free_input_pointer_data_signal when done. */
 void * flight_retain_input_signals_on_pointer_leave(void * arg0);
@@ -33680,6 +33743,9 @@ void * flight_connect_app_window_on_close_request(void * arg0, void (*arg1)(void
 /* Connects callback_fn to the AppWindow.on_deactivate signal of a shared AppWindow handle, which is read-locked only while the connection is made. NULL owner returns NULL without calling release_fn. Callback, release and teardown follow flight_connect_unit_signal; dropping the last AppWindow handle drops the signal and releases the context once. */
 /* Caller owns the return value; call flight_free_signal_connection when done. */
 void * flight_connect_app_window_on_deactivate(void * arg0, void (*arg1)(void *), void * arg2, void (*arg3)(void *), int32_t arg4, bool arg5, void * arg6);
+/* Connects callback_fn to the AppWindow.on_expose signal of a shared AppWindow handle, which is read-locked only while the connection is made. NULL owner returns NULL without calling release_fn. Callback, release and teardown follow flight_connect_unit_signal; dropping the last AppWindow handle drops the signal and releases the context once. */
+/* Caller owns the return value; call flight_free_signal_connection when done. */
+void * flight_connect_app_window_on_expose(void * arg0, void (*arg1)(void *), void * arg2, void (*arg3)(void *), int32_t arg4, bool arg5, void * arg6);
 /* Connects callback_fn to the AppWindow.on_focus_in signal of a shared AppWindow handle, which is read-locked only while the connection is made. NULL owner returns NULL without calling release_fn. Callback, release and teardown follow flight_connect_unit_signal; dropping the last AppWindow handle drops the signal and releases the context once. */
 /* Caller owns the return value; call flight_free_signal_connection when done. */
 void * flight_connect_app_window_on_focus_in(void * arg0, void (*arg1)(void *), void * arg2, void (*arg3)(void *), int32_t arg4, bool arg5, void * arg6);
@@ -33830,6 +33896,9 @@ void * flight_connect_input_manager_on_pointer_cancel(void * arg0, void (*arg1)(
 /* Connects callback_fn to the InputManager.on_pointer_down signal of a shared InputManager handle, which is read-locked only while the connection is made. NULL owner returns NULL without calling release_fn. Callback, release and teardown follow flight_connect_input_pointer_data_signal; dropping the last InputManager handle drops the signal and releases the context once. */
 /* Caller owns the return value; call flight_free_signal_connection when done. */
 void * flight_connect_input_manager_on_pointer_down(void * arg0, void (*arg1)(void *, void *), void * arg2, void (*arg3)(void *), int32_t arg4, bool arg5, void * arg6);
+/* Connects callback_fn to the InputManager.on_pointer_enter signal of a shared InputManager handle, which is read-locked only while the connection is made. NULL owner returns NULL without calling release_fn. Callback, release and teardown follow flight_connect_input_pointer_data_signal; dropping the last InputManager handle drops the signal and releases the context once. */
+/* Caller owns the return value; call flight_free_signal_connection when done. */
+void * flight_connect_input_manager_on_pointer_enter(void * arg0, void (*arg1)(void *, void *), void * arg2, void (*arg3)(void *), int32_t arg4, bool arg5, void * arg6);
 /* Connects callback_fn to the InputManager.on_pointer_leave signal of a shared InputManager handle, which is read-locked only while the connection is made. NULL owner returns NULL without calling release_fn. Callback, release and teardown follow flight_connect_input_pointer_data_signal; dropping the last InputManager handle drops the signal and releases the context once. */
 /* Caller owns the return value; call flight_free_signal_connection when done. */
 void * flight_connect_input_manager_on_pointer_leave(void * arg0, void (*arg1)(void *, void *), void * arg2, void (*arg3)(void *), int32_t arg4, bool arg5, void * arg6);
@@ -33878,6 +33947,9 @@ void * flight_get_input_signals_on_pointer_cancel(void * arg0);
 /* Returns a borrowed pointer to the InputSignals.on_pointer_down signal for the flight_connect_*_signal wrappers; it is valid while the owner is alive and the field is not reassigned, and the caller never frees it. NULL owner returns NULL. */
 /* Borrowed return; do not free; valid while the InputSignals owner remains alive and its on_pointer_down field is not reassigned. */
 void * flight_get_input_signals_on_pointer_down(void * arg0);
+/* Returns a borrowed pointer to the InputSignals.on_pointer_enter signal for the flight_connect_*_signal wrappers; it is valid while the owner is alive and the field is not reassigned, and the caller never frees it. NULL owner returns NULL. */
+/* Borrowed return; do not free; valid while the InputSignals owner remains alive and its on_pointer_enter field is not reassigned. */
+void * flight_get_input_signals_on_pointer_enter(void * arg0);
 /* Returns a borrowed pointer to the InputSignals.on_pointer_leave signal for the flight_connect_*_signal wrappers; it is valid while the owner is alive and the field is not reassigned, and the caller never frees it. NULL owner returns NULL. */
 /* Borrowed return; do not free; valid while the InputSignals owner remains alive and its on_pointer_leave field is not reassigned. */
 void * flight_get_input_signals_on_pointer_leave(void * arg0);
@@ -39046,6 +39118,7 @@ void flight_free_date_time_format_options(void * arg0);
 void flight_free_debug_options(void * arg0);
 void flight_free_debug_subsystem_hooks(void * arg0);
 void flight_free_decoded_image(void * arg0);
+void flight_free_deflate_decode_result(void * arg0);
 void flight_free_depth_material(void * arg0);
 void flight_free_device_capabilities(void * arg0);
 void flight_free_device_display_metrics(void * arg0);

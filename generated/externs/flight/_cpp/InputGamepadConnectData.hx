@@ -38,7 +38,41 @@ private extern class InputGamepadConnectData_DirectStringFieldFfi {
 	static function set_id(ptr:cpp.Star<cpp.Void>, value:cpp.ConstCharStar):Bool;
 }
 
+private extern class InputGamepadConnectData_OptionStringFieldFfi {
+	@:native("flight_has_input_gamepad_connect_data_native_device_id")
+	static function has_nativeDeviceId(ptr:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_clear_input_gamepad_connect_data_native_device_id")
+	static function clear_nativeDeviceId(ptr:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_get_input_gamepad_connect_data_native_device_id")
+	static function get_nativeDeviceId(ptr:cpp.Star<cpp.Void>):cpp.RawPointer<cpp.Char>;
+	@:native("flight_set_input_gamepad_connect_data_native_device_id")
+	static function set_nativeDeviceId(ptr:cpp.Star<cpp.Void>, value:cpp.ConstCharStar):Bool;
+}
+
 abstract InputGamepadConnectData(cpp.Star<cpp.Void>) {
+	public var nativeDeviceId(get, set):Null<String>;
+
+	inline function get_nativeDeviceId():Null<String> {
+		var raw = InputGamepadConnectData_OptionStringFieldFfi.get_nativeDeviceId(this);
+		if (raw == null) return null;
+		var value:String = (cast raw : cpp.ConstCharStar);
+		flight._cpp.NativeStringFfi.freeString(raw);
+		return value;
+	}
+
+	inline function set_nativeDeviceId(value:Null<String>):Null<String> {
+		if (value == null) {
+			InputGamepadConnectData_OptionStringFieldFfi.clear_nativeDeviceId(this);
+			return null;
+		}
+		InputGamepadConnectData_OptionStringFieldFfi.set_nativeDeviceId(this, cast value);
+		return value;
+	}
+
+	public inline function hasNativeDeviceId():Bool return InputGamepadConnectData_OptionStringFieldFfi.has_nativeDeviceId(this);
+	public inline function clearNativeDeviceId():Bool return InputGamepadConnectData_OptionStringFieldFfi.clear_nativeDeviceId(this);
+
+
 	public var id(get, set):String;
 
 	inline function get_id():String {

@@ -4,6 +4,7 @@ typedef AppWindow = {
 	var alwaysOnTop:Bool;
 	var devicePixelRatio:Float;
 	var focused:Bool;
+	var frame:Bool;
 	var fullscreen:Bool;
 	var height:Float;
 	var icon:String;
@@ -18,6 +19,7 @@ typedef AppWindow = {
 	var onCloseRequest:flight._js.Signal<Dynamic>;
 	var onDeactivate:flight._js.Signal<Dynamic>;
 	var onDropFile:flight._js.Signal<String>;
+	var onExpose:flight._js.Signal<Dynamic>;
 	var onFocusIn:flight._js.Signal<Dynamic>;
 	var onFocusOut:flight._js.Signal<Dynamic>;
 	var onFullscreenChanged:flight._js.Signal<Dynamic>;

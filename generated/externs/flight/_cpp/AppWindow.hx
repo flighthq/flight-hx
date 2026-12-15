@@ -23,6 +23,8 @@ private extern class AppWindow_Ffi {
 	@:native("flight_set_app_window_visible") static function set_visible(ptr:cpp.Star<cpp.Void>, value:Bool):Bool;
 	@:native("flight_get_app_window_resizable") static function get_resizable(ptr:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_set_app_window_resizable") static function set_resizable(ptr:cpp.Star<cpp.Void>, value:Bool):Bool;
+	@:native("flight_get_app_window_frame") static function get_frame(ptr:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_set_app_window_frame") static function set_frame(ptr:cpp.Star<cpp.Void>, value:Bool):Bool;
 	@:native("flight_get_app_window_always_on_top") static function get_alwaysOnTop(ptr:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_set_app_window_always_on_top") static function set_alwaysOnTop(ptr:cpp.Star<cpp.Void>, value:Bool):Bool;
 	@:native("flight_get_app_window_skip_taskbar") static function get_skipTaskbar(ptr:cpp.Star<cpp.Void>):Bool;
@@ -137,6 +139,11 @@ abstract AppWindow(cpp.Star<cpp.Void>) {
 	inline function get_resizable():Bool return AppWindow_Ffi.get_resizable(this);
 
 	inline function set_resizable(value:Bool):Bool { AppWindow_Ffi.set_resizable(this, value); return value; }
+	public var frame(get, set):Bool;
+
+	inline function get_frame():Bool return AppWindow_Ffi.get_frame(this);
+
+	inline function set_frame(value:Bool):Bool { AppWindow_Ffi.set_frame(this, value); return value; }
 	public var alwaysOnTop(get, set):Bool;
 
 	inline function get_alwaysOnTop():Bool return AppWindow_Ffi.get_alwaysOnTop(this);

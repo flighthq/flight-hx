@@ -921,6 +921,10 @@ typedef Decompressor = flight.esm.types.compression.Types.Decompressor;
 
 typedef DeepReadonly<T> = flight.esm.types.snapshot.Types.DeepReadonly<T>;
 
+typedef DeflateDecodeFailureReason = flight.esm.types.compression.Types.DeflateDecodeFailureReason;
+
+typedef DeflateDecodeResult = flight.esm.types.compression.Types.DeflateDecodeResult;
+
 typedef DepthMaterial = flight.esm.types.materials_contract.Types.DepthMaterial;
 
 typedef DesktopOsProfile = flight.esm.types.tray.Types.DesktopOsProfile;
@@ -3585,6 +3589,8 @@ typedef RadioGroupControllerSignals = flight.esm.types.gui.Types.RadioGroupContr
 
 typedef RandomSource = flight.esm.types.math.Types.RandomSource;
 
+typedef RasterScaleMode = flight.esm.types.scene2d.Types.RasterScaleMode;
+
 typedef RateLimitedLogSink = flight.esm.types.log.Types.RateLimitedLogSink;
 
 typedef RateLimitedLogSinkOptions = flight.esm.types.log.Types.RateLimitedLogSinkOptions;
@@ -4831,8 +4837,6 @@ typedef TextMeasureFunction = flight.esm.types.textshaper.Types.TextMeasureFunct
 
 typedef TextMetrics = flight.esm.types.textlayout.Types.TextMetrics;
 
-typedef TextRasterScaleMode = flight.esm.types.text.Types.TextRasterScaleMode;
-
 typedef TextSegment = flight.esm.types.textsegment.Types.TextSegment;
 
 typedef TextSegmentGranularity = flight.esm.types.textsegment.Types.TextSegmentGranularity;
@@ -4854,6 +4858,8 @@ typedef TextShaperOptions = flight.esm.types.textshaper.Types.TextShaperOptions;
 typedef TextShaperSignals = flight.esm.types.textshaper.Types.TextShaperSignals;
 
 typedef TextVerticalAlign = flight.esm.types.textlayout.Types.TextVerticalAlign;
+
+typedef TextWrappedTrailingWhitespace = flight.esm.types.textlayout.Types.TextWrappedTrailingWhitespace;
 
 typedef Texture = flight.esm.types.texture_contract.Types.Texture;
 

@@ -19,5 +19,7 @@ extern class Host {
 	/** Native allocation release is unnecessary on JavaScript. */
 	public static inline function freeHostCapabilityExplanation(ptr:flight._js.HostCapabilityExplanation):Void {}
 	/** Native allocation release is unnecessary on JavaScript. */
+	public static inline function freeAudioSourceHandle(ptr:flight._js.AudioSourceHandle):Void {}
+	/** Native allocation release is unnecessary on JavaScript. */
 	public static inline function freeBackendOperationExplanation(ptr:flight._js.BackendOperationExplanation):Void {}
 }

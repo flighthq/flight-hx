@@ -43,6 +43,8 @@ extern class Input {
 	public static function dispatchInputPointerCancel(manager:cpp.Star<cpp.Void>, data:flight._cpp.InputPointerData):Void;
 	@:native("flight_dispatch_input_pointer_down")
 	public static function dispatchInputPointerDown(manager:cpp.Star<cpp.Void>, data:flight._cpp.InputPointerData):Void;
+	@:native("flight_dispatch_input_pointer_enter")
+	public static function dispatchInputPointerEnter(manager:cpp.Star<cpp.Void>, data:flight._cpp.InputPointerData):Void;
 	@:native("flight_dispatch_input_pointer_leave")
 	public static function dispatchInputPointerLeave(manager:cpp.Star<cpp.Void>, data:flight._cpp.InputPointerData):Void;
 	@:native("flight_dispatch_input_pointer_move")
@@ -57,6 +59,10 @@ extern class Input {
 	public static function dispatchInputTextInput(manager:cpp.Star<cpp.Void>, data:flight._cpp.InputTextData):Void;
 	@:native("flight_dispatch_input_wheel")
 	public static function dispatchInputWheel(manager:cpp.Star<cpp.Void>, data:flight._cpp.InputPointerData):Void;
+	@:native("flight_play_input_gamepad_rumble")
+	public static function playInputGamepadRumble(hostInputGamepadRumble:flight._cpp.HostInputGamepadRumbleCapability, gamepad:Int, options:flight._cpp.GamepadRumbleOptions):Bool;
+	@:native("flight_reset_input_gamepad_rumble")
+	public static function resetInputGamepadRumble(hostInputGamepadRumble:flight._cpp.HostInputGamepadRumbleCapability, gamepad:Int):Bool;
 	@:native("flight_set_input_cursor_position")
 	public static function setInputCursorPosition(hostInputCursorPosition:flight._cpp.HostInputCursorPositionCapability, source:flight._cpp.InputIngressSource, x:Float, y:Float):Bool;
 	@:native("flight_set_input_text_candidate_rectangle")

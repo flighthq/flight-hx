@@ -25,6 +25,10 @@ extern class Compression {
 	public static function decompressDeflateResultGet(result:cpp.Star<cpp.Void>, index:Int):cpp.Star<cpp.Void>;
 	@:native("flight_decompress_deflate_result_free")
 	public static function decompressDeflateResultFree(result:cpp.Star<cpp.Void>):Void;
+	@:native("flight_decompress_deflate_member")
+	public static function decompressDeflateMember(compressed:cpp.Star<cpp.Void>, compressedLen:Int, uncompressedLength:Int, framing:Int):flight._cpp.DeflateDecodeResult;
+	@:native("flight_explain_deflate_decompress")
+	public static function explainDeflateDecompress(compressed:cpp.Star<cpp.Void>, compressedLen:Int, uncompressedLength:Int, framing:Int):Int;
 	@:native("flight_decompress_lzma")
 	public static function decompressLzma(compressed:cpp.Star<cpp.Void>, compressedLen:Int, uncompressedLength:Int, framing:Int):cpp.Star<cpp.Void>;
 	@:native("flight_decompress_lzma_result_len")
@@ -41,6 +45,8 @@ extern class Compression {
 	public static function compressLzmaResultGet(result:cpp.Star<cpp.Void>, index:Int):cpp.Star<cpp.Void>;
 	@:native("flight_compress_lzma_result_free")
 	public static function compressLzmaResultFree(result:cpp.Star<cpp.Void>):Void;
+	@:native("flight_free_deflate_decode_result")
+	public static function freeDeflateDecodeResult(ptr:flight._cpp.DeflateDecodeResult):Void;
 }
 
 final class CompressDeflateByteResult extends flight._cpp.ByteResult {

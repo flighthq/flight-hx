@@ -179,8 +179,6 @@ extern class Media {
 	public static function setVideoChannelPlaybackRate(hostVideo:flight._hl.HostVideoCapability, channel:hl.Bytes, value:Single):Single;
 	@:hlNative("flight", "flight_stop_video_channel")
 	public static function stopVideoChannel(hostVideo:flight._hl.HostVideoCapability, channel:hl.Bytes):Void;
-	@:hlNative("flight", "flight_free_audio_source_handle")
-	public static function freeAudioSourceHandle(ptr:flight._hl.AudioSourceHandle):Void;
 	@:hlNative("flight", "flight_free_audio_channel_ref")
 	public static function freeAudioChannelRef(ptr:flight._hl.AudioChannel):Void;
 	@:hlNative("flight", "flight_free_audio_bus_ref")

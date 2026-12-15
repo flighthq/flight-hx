@@ -90,3 +90,18 @@ extern inline function freeGlyphMetrics(ptr:GlyphMetrics):Void {
 #end
 }
 #end
+#if (js && flight_esm)
+extern inline function freeHostGlyphRasterizerCapability(ptr:HostGlyphRasterizerCapability):Void {
+	flight._js._fn.Font.freeHostGlyphRasterizerCapability(ptr);
+}
+#else
+extern inline function freeHostGlyphRasterizerCapability(ptr:HostGlyphRasterizerCapability):Void {
+#if hl
+	flight._hl._fn.Font.freeHostGlyphRasterizerCapability(ptr);
+#elseif cpp
+	flight._cpp._fn.Font.freeHostGlyphRasterizerCapability(ptr);
+#else
+	#error "flight.Font: no backend for this target."
+#end
+}
+#end

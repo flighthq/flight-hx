@@ -264,21 +264,6 @@ extern inline function freeBitmapFontGuardStateRef(ptr:BitmapFontGuardState):Voi
 }
 #end
 #if (js && flight_esm)
-extern inline function freeGlyphSourceRef(ptr:GlyphSource):Void {
-	flight._js._fn.BitmapFont.freeGlyphSourceRef(ptr);
-}
-#else
-extern inline function freeGlyphSourceRef(ptr:GlyphSource):Void {
-#if hl
-	flight._hl._fn.BitmapFont.freeGlyphSourceRef(ptr);
-#elseif cpp
-	flight._cpp._fn.BitmapFont.freeGlyphSourceRef(ptr);
-#else
-	#error "flight.BitmapFont: no backend for this target."
-#end
-}
-#end
-#if (js && flight_esm)
 extern inline function freeBitmapFontGlyphExplanation(ptr:BitmapFontGlyphExplanation):Void {
 	flight._js._fn.BitmapFont.freeBitmapFontGlyphExplanation(ptr);
 }

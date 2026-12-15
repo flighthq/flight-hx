@@ -135,8 +135,6 @@ extern class Scene2dFormats {
 	public static function freeLottieMaskHandler(ptr:flight._hl.LottieMaskHandler):Void;
 	@:hlNative("flight", "flight_free_lottie_shape_item_handler")
 	public static function freeLottieShapeItemHandler(ptr:flight._hl.LottieShapeItemHandler):Void;
-	@:hlNative("flight", "flight_free_path_ref")
-	public static function freePathRef(ptr:flight._hl.Path):Void;
 	@:hlNative("flight", "flight_free_rive_field_type")
 	public static function freeRiveFieldType(ptr:flight._hl.RiveFieldType):Void;
 	@:hlNative("flight", "flight_free_rive_import_registry")

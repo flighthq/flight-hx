@@ -27,6 +27,9 @@ extern class Contract {
   public static function applyAnimationClipToNode2D(clip:flight.esm.types.animation.Types.AnimationClip, time:Float):Void;
   public static function cloneSprite(source:flight.esm.types.scene2d_contract.Types.Sprite):flight.esm.types.scene2d_contract.Types.Sprite;
   public static function computeHtmlViewLocalBoundsRectangle(out:flight.esm.types.geometry.Types.Rectangle, source:flight.esm.types.node.Types.BoundsNode<flight.esm.types.scene2d_contract.Types.Node2DFields>):Void;
+  public static function computeRasterOrigin(out:flight.esm.types.geometry.Types.Vector2Like, transform:flight.esm.types.geometry.Types.MatrixLike, raster:flight.esm.types.geometry.Types.RectangleLike, displayPixelRatio:Float):Void;
+  public static function computeRasterPixelRatio(mode:flight.esm.types.scene2d.Types.RasterScaleMode, rasterScale:Float, displayPixelRatio:Float):Float;
+  public static function computeRasterRectangle(out:flight.esm.types.geometry.Types.RectangleLike, bounds:flight.esm.types.geometry.Types.RectangleLike, pixelRatio:Float):Void;
   public static function computeSpriteLocalBoundsRectangle(out:flight.esm.types.geometry.Types.Rectangle, source:flight.esm.types.node.Types.BoundsNode<flight.esm.types.scene2d_contract.Types.Node2DFields>):Void;
   public static function createDisplayObject():flight.esm.types.scene2d_contract.Types.DisplayObject;
   public static function createDisplayObjectRuntime():flight.esm.types.scene2d_contract.Types.DisplayObjectRuntime;

@@ -2391,6 +2391,8 @@ typedef RadioGroupControllerSignals = flight.esm.types.gui.Types.RadioGroupContr
 
 typedef RandomSource = flight.esm.types.math.Types.RandomSource;
 
+typedef RasterScaleMode = flight.esm.types.scene2d.Types.RasterScaleMode;
+
 typedef RateLimitedLogSink = flight.esm.types.log.Types.RateLimitedLogSink;
 
 typedef RateLimitedLogSinkOptions = flight.esm.types.log.Types.RateLimitedLogSinkOptions;
@@ -3255,8 +3257,6 @@ typedef TextMeasureFunction = flight.esm.types.textshaper.Types.TextMeasureFunct
 
 typedef TextMetrics = flight.esm.types.textlayout.Types.TextMetrics;
 
-typedef TextRasterScaleMode = flight.esm.types.text.Types.TextRasterScaleMode;
-
 typedef TextSegment = flight.esm.types.textsegment.Types.TextSegment;
 
 typedef TextSegmentGranularity = flight.esm.types.textsegment.Types.TextSegmentGranularity;
@@ -3278,6 +3278,8 @@ typedef TextShaperOptions = flight.esm.types.textshaper.Types.TextShaperOptions;
 typedef TextShaperSignals = flight.esm.types.textshaper.Types.TextShaperSignals;
 
 typedef TextVerticalAlign = flight.esm.types.textlayout.Types.TextVerticalAlign;
+
+typedef TextWrappedTrailingWhitespace = flight.esm.types.textlayout.Types.TextWrappedTrailingWhitespace;
 
 typedef TextureAtlasAsepriteArrayDocument = flight.esm.types.textureatlas_formats.Types.TextureAtlasAsepriteArrayDocument;
 

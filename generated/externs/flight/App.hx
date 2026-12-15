@@ -927,6 +927,21 @@ extern inline function attachWindowDropFile(hostInputDropFile:HostInputDropFileC
 }
 #end
 #if (js && flight_esm)
+extern inline function attachWindowExpose(hostWindowVisibility:HostWindowVisibilityCapability, win:Dynamic):Void {
+	flight._js._fn.App.attachWindowExpose(hostWindowVisibility, win);
+}
+#else
+extern inline function attachWindowExpose(hostWindowVisibility:HostWindowVisibilityCapability, win:Dynamic):Void {
+#if hl
+	flight._hl._fn.App.attachWindowExpose(hostWindowVisibility, win);
+#elseif cpp
+	flight._cpp._fn.App.attachWindowExpose(hostWindowVisibility, win);
+#else
+	#error "flight.App: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
 extern inline function attachWindowFocus(hostInputFocus:HostInputFocusCapability, win:Dynamic, target:InputTargetHandle):Void {
 	flight._js._fn.App.attachWindowFocus(hostInputFocus, win, target);
 }
@@ -1146,6 +1161,21 @@ extern inline function detachWindowDropFile(win:Dynamic):Void {
 	flight._hl._fn.App.detachWindowDropFile(win);
 #elseif cpp
 	flight._cpp._fn.App.detachWindowDropFile(win);
+#else
+	#error "flight.App: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
+extern inline function detachWindowExpose(win:Dynamic):Void {
+	flight._js._fn.App.detachWindowExpose(win);
+}
+#else
+extern inline function detachWindowExpose(win:Dynamic):Void {
+#if hl
+	flight._hl._fn.App.detachWindowExpose(win);
+#elseif cpp
+	flight._cpp._fn.App.detachWindowExpose(win);
 #else
 	#error "flight.App: no backend for this target."
 #end
@@ -1486,6 +1516,21 @@ extern inline function setWindowExclusiveFullscreen(hostWindowFullscreen:HostWin
 	return flight._hl._fn.App.setWindowExclusiveFullscreen(hostWindowFullscreen, win, screenId, mode);
 #elseif cpp
 	return flight._cpp._fn.App.setWindowExclusiveFullscreen(hostWindowFullscreen, win, screenId, mode);
+#else
+	#error "flight.App: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
+extern inline function setWindowFrame(hostWindowAppearance:HostWindowAppearanceCapability, win:Dynamic, frame:Bool):Void {
+	flight._js._fn.App.setWindowFrame(hostWindowAppearance, win, frame);
+}
+#else
+extern inline function setWindowFrame(hostWindowAppearance:HostWindowAppearanceCapability, win:Dynamic, frame:Bool):Void {
+#if hl
+	flight._hl._fn.App.setWindowFrame(hostWindowAppearance, win, frame);
+#elseif cpp
+	flight._cpp._fn.App.setWindowFrame(hostWindowAppearance, win, frame);
 #else
 	#error "flight.App: no backend for this target."
 #end

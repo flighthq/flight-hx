@@ -205,4 +205,6 @@ extern class Path {
 	public static function freePathMesh(ptr:flight._hl.PathMesh):Void;
 	@:hlNative("flight", "flight_free_path_mesh_typed")
 	public static function freePathMeshTyped(ptr:flight._hl.PathMeshTyped):Void;
+	@:hlNative("flight", "flight_free_path_ref")
+	public static function freePathRef(ptr:flight._hl.Path):Void;
 }

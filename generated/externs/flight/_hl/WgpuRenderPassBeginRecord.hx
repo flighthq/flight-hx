@@ -37,4 +37,9 @@ abstract WgpuRenderPassBeginRecord(hl.Bytes) {
 	inline function get_stencilClear():Int return this.getI32(136);
 
 	inline function set_stencilClear(value:Int):Int { this.setI32(136, value); return value; }
+	public var stencilLoad(get, set):Bool;
+
+	inline function get_stencilLoad():Bool return this.getUI8(140) != 0;
+
+	inline function set_stencilLoad(value:Bool):Bool { this.setUI8(140, value ? 1 : 0); return value; }
 }

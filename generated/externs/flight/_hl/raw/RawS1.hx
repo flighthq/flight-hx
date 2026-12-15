@@ -2,6 +2,8 @@ package flight._hl.raw;
 
 // Raw externs generated from the native surface for C functions no typed extern binds.
 extern class RawS1 {
+	@:hlNative("flight", "flight_set_physics2_dstep_explanation_velocity_iterations_valid")
+	public static function setPhysics2DstepExplanationVelocityIterationsValid(arg0:hl.Bytes, arg1:Bool):Bool;
 	@:hlNative("flight", "flight_set_physics2_dworld_gravity_x")
 	public static function setPhysics2DworldGravityX(arg0:hl.Bytes, arg1:Float):Float;
 	@:hlNative("flight", "flight_set_physics2_dworld_gravity_y")
@@ -1004,10 +1006,16 @@ extern class RawS1 {
 	public static function setShapeCommandNumbersValues(arg0:hl.Bytes, arg1:hl.Bytes, arg2:Int):Bool;
 	@:hlNative("flight", "flight_set_shape_commands")
 	public static function setShapeCommands(arg0:flight._hl.FlightNode, arg1:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_set_shape_data_raster_scale")
+	public static function setShapeDataRasterScale(arg0:hl.Bytes, arg1:Float):Float;
 	@:hlNative("flight", "flight_set_shape_fill_region_alpha")
 	public static function setShapeFillRegionAlpha(arg0:hl.Bytes, arg1:Single):Single;
 	@:hlNative("flight", "flight_set_shape_fill_region_color")
 	public static function setShapeFillRegionColor(arg0:hl.Bytes, arg1:Int):Int;
+	@:hlNative("flight", "flight_set_shape_raster_scale")
+	public static function setShapeRasterScale(arg0:flight._hl.FlightNode, arg1:Float):Bool;
+	@:hlNative("flight", "flight_set_shape_raster_scale_mode")
+	public static function setShapeRasterScaleMode(arg0:flight._hl.FlightNode, arg1:Int):Bool;
 	@:hlNative("flight", "flight_set_shape_scale9_grid_height")
 	public static function setShapeScale9GridHeight(arg0:hl.Bytes, arg1:Float):Float;
 	@:hlNative("flight", "flight_set_shape_scale9_grid_width")
@@ -2364,6 +2372,8 @@ extern class RawS1 {
 	public static function setWgpuRenderOptionsFragmentStrokeTessellatorMode(arg0:hl.Bytes, arg1:Int):Bool;
 	@:hlNative("flight", "flight_set_wgpu_render_pass_begin_record_stencil_clear")
 	public static function setWgpuRenderPassBeginRecordStencilClear(arg0:hl.Bytes, arg1:Int):Int;
+	@:hlNative("flight", "flight_set_wgpu_render_pass_begin_record_stencil_load")
+	public static function setWgpuRenderPassBeginRecordStencilLoad(arg0:hl.Bytes, arg1:Bool):Bool;
 	@:hlNative("flight", "flight_set_wgpu_render_pass_record_has_encoder")
 	public static function setWgpuRenderPassRecordHasEncoder(arg0:hl.Bytes, arg1:Bool):Bool;
 	@:hlNative("flight", "flight_set_wgpu_render_pass_record_owns_frame")

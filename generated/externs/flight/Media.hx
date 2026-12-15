@@ -1341,21 +1341,6 @@ extern inline function stopVideoChannel(hostVideo:HostVideoCapability, channel:D
 }
 #end
 #if (js && flight_esm)
-extern inline function freeAudioSourceHandle(ptr:AudioSourceHandle):Void {
-	flight._js._fn.Media.freeAudioSourceHandle(ptr);
-}
-#else
-extern inline function freeAudioSourceHandle(ptr:AudioSourceHandle):Void {
-#if hl
-	flight._hl._fn.Media.freeAudioSourceHandle(ptr);
-#elseif cpp
-	flight._cpp._fn.Media.freeAudioSourceHandle(ptr);
-#else
-	#error "flight.Media: no backend for this target."
-#end
-}
-#end
-#if (js && flight_esm)
 extern inline function freeAudioChannelRef(ptr:AudioChannel):Void {
 	flight._js._fn.Media.freeAudioChannelRef(ptr);
 }

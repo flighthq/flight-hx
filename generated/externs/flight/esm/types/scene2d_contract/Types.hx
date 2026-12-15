@@ -31,6 +31,8 @@ typedef Node2DRuntime = { scene2d:Null<flight.esm.types.scene2d_contract.Types.S
 
 typedef Node2DRuntimeFactory<R> = (() -> R);
 
+typedef RasterScaleMode = flight.esm.types.scene2d.Types.RasterScaleMode;
+
 typedef Scale9Sprite = { data:flight.esm.types.scene2d_contract.Types.Scale9SpriteData, enabled:Bool, kind:String, name:Null<String>, alpha:Float, visible:Bool, blendMode:Null<String>, clip:Null<flight.esm.types.clip.Types.ClipRegion>, material:Null<flight.esm.types.materials_contract.Types.Material2D>, materialData:Null<flight.esm.types.materials_contract.Types.MaterialData>, pivotX:Float, pivotY:Float, rotation:Float, scaleX:Float, scaleY:Float, skewX:Float, skewY:Float, x:Float, y:Float };
 
 typedef Scale9SpriteData = { scale9Grid:flight.esm.types.geometry.Types.RectangleLike, texture:Dynamic };

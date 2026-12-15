@@ -2616,6 +2616,24 @@ extern class RawG0 {
 	public static function getDefaultShapeCommandSchemasLen():Int;
 	@:hlNative("flight", "flight_get_default_shape_command_schemas_value_at")
 	public static function getDefaultShapeCommandSchemasValueAt(arg0:Int):hl.Bytes;
+	@:hlNative("flight", "flight_get_deflate_decode_failure_reason_checksum")
+	public static function getDeflateDecodeFailureReasonChecksum():Int;
+	@:hlNative("flight", "flight_get_deflate_decode_failure_reason_data")
+	public static function getDeflateDecodeFailureReasonData():Int;
+	@:hlNative("flight", "flight_get_deflate_decode_failure_reason_dictionary")
+	public static function getDeflateDecodeFailureReasonDictionary():Int;
+	@:hlNative("flight", "flight_get_deflate_decode_failure_reason_header")
+	public static function getDeflateDecodeFailureReasonHeader():Int;
+	@:hlNative("flight", "flight_get_deflate_decode_failure_reason_incomplete")
+	public static function getDeflateDecodeFailureReasonIncomplete():Int;
+	@:hlNative("flight", "flight_get_deflate_decode_failure_reason_none")
+	public static function getDeflateDecodeFailureReasonNone():Int;
+	@:hlNative("flight", "flight_get_deflate_decode_failure_reason_output_limit")
+	public static function getDeflateDecodeFailureReasonOutputLimit():Int;
+	@:hlNative("flight", "flight_get_deflate_decode_result_consumed_length")
+	public static function getDeflateDecodeResultConsumedLength(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_deflate_decode_result_data")
+	public static function getDeflateDecodeResultData(arg0:hl.Bytes, arg1:hl.Bytes, arg2:Int, arg3:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_get_deg_to_rad")
 	public static function getDegToRad():Float;
 	@:hlNative("flight", "flight_get_depth_material_far")
@@ -2984,22 +3002,4 @@ extern class RawG0 {
 	public static function getFlightDocumentRefusalExplanationActual(arg0:hl.Bytes, arg1:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_get_flight_document_refusal_explanation_column")
 	public static function getFlightDocumentRefusalExplanationColumn(arg0:hl.Bytes, arg1:hl.Bytes):Bool;
-	@:hlNative("flight", "flight_get_flight_document_refusal_explanation_kind")
-	public static function getFlightDocumentRefusalExplanationKind(arg0:hl.Bytes):hl.Bytes;
-	@:hlNative("flight", "flight_get_flight_document_refusal_explanation_limit")
-	public static function getFlightDocumentRefusalExplanationLimit(arg0:hl.Bytes, arg1:hl.Bytes):Bool;
-	@:hlNative("flight", "flight_get_flight_document_refusal_explanation_line")
-	public static function getFlightDocumentRefusalExplanationLine(arg0:hl.Bytes, arg1:hl.Bytes):Bool;
-	@:hlNative("flight", "flight_get_flight_document_refusal_explanation_offset")
-	public static function getFlightDocumentRefusalExplanationOffset(arg0:hl.Bytes, arg1:hl.Bytes):Bool;
-	@:hlNative("flight", "flight_get_flight_document_refusal_reason_alias_unsupported")
-	public static function getFlightDocumentRefusalReasonAliasUnsupported():Int;
-	@:hlNative("flight", "flight_get_flight_document_refusal_reason_anchor_unsupported")
-	public static function getFlightDocumentRefusalReasonAnchorUnsupported():Int;
-	@:hlNative("flight", "flight_get_flight_document_refusal_reason_block_scalar_unsupported")
-	public static function getFlightDocumentRefusalReasonBlockScalarUnsupported():Int;
-	@:hlNative("flight", "flight_get_flight_document_refusal_reason_collection_entries_limit_exceeded")
-	public static function getFlightDocumentRefusalReasonCollectionEntriesLimitExceeded():Int;
-	@:hlNative("flight", "flight_get_flight_document_refusal_reason_default_scene_out_of_range")
-	public static function getFlightDocumentRefusalReasonDefaultSceneOutOfRange():Int;
 }

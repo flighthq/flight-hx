@@ -866,6 +866,10 @@ extern class RawS {
 	public static function setShapeCommandNumbersValues(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
 	@:native("flight_set_shape_commands")
 	public static function setShapeCommands(arg0:flight._cpp.FlightNode, arg1:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_set_shape_raster_scale")
+	public static function setShapeRasterScale(arg0:flight._cpp.FlightNode, arg1:Float):Bool;
+	@:native("flight_set_shape_raster_scale_mode")
+	public static function setShapeRasterScaleMode(arg0:flight._cpp.FlightNode, arg1:Int):Bool;
 	@:native("flight_set_signal_timeout")
 	public static function setSignalTimeout(arg0:cpp.Star<cpp.Void>, arg1:Float, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_set_skeleton2_d_bone_matrices")

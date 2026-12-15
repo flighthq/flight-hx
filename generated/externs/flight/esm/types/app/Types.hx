@@ -17,7 +17,7 @@ typedef AppPathKind = String;
 
 typedef AppStepOptions = { ?fixedTimeStep:Null<Float>, ?maxDeltaTime:Null<Float>, ?maxUpdatesPerFrame:Null<Float> };
 
-typedef AppWindow = { title:String, x:Float, y:Float, width:Float, height:Float, devicePixelRatio:Float, minimized:Bool, maximized:Bool, fullscreen:Bool, focused:Bool, visible:Bool, resizable:Bool, alwaysOnTop:Bool, skipTaskbar:Bool, opacity:Float, icon:String, minWidth:Float, minHeight:Float, maxWidth:Float, maxHeight:Float, onActivate:flight.esm.types.signals.Types.Signal<Void>, onClose:flight.esm.types.signals.Types.Signal<Void>, onCloseRequest:flight.esm.types.signals.Types.Signal<Void>, onDeactivate:flight.esm.types.signals.Types.Signal<Void>, onDropFile:flight.esm.types.signals.Types.Signal<String>, onFocusIn:flight.esm.types.signals.Types.Signal<Void>, onFocusOut:flight.esm.types.signals.Types.Signal<Void>, onFullscreenChanged:flight.esm.types.signals.Types.Signal<Void>, onMaximize:flight.esm.types.signals.Types.Signal<Void>, onMinimize:flight.esm.types.signals.Types.Signal<Void>, onMove:flight.esm.types.signals.Types.Signal<Void>, onOrientationChanged:flight.esm.types.signals.Types.Signal<Void>, onRenderContextLost:flight.esm.types.signals.Types.Signal<Void>, onRenderContextRestored:flight.esm.types.signals.Types.Signal<Void>, onResize:flight.esm.types.signals.Types.Signal<Void>, onRestore:flight.esm.types.signals.Types.Signal<Void> };
+typedef AppWindow = { title:String, x:Float, y:Float, width:Float, height:Float, devicePixelRatio:Float, minimized:Bool, maximized:Bool, fullscreen:Bool, focused:Bool, visible:Bool, resizable:Bool, frame:Bool, alwaysOnTop:Bool, skipTaskbar:Bool, opacity:Float, icon:String, minWidth:Float, minHeight:Float, maxWidth:Float, maxHeight:Float, onActivate:flight.esm.types.signals.Types.Signal<Void>, onClose:flight.esm.types.signals.Types.Signal<Void>, onCloseRequest:flight.esm.types.signals.Types.Signal<Void>, onDeactivate:flight.esm.types.signals.Types.Signal<Void>, onDropFile:flight.esm.types.signals.Types.Signal<String>, onExpose:flight.esm.types.signals.Types.Signal<Void>, onFocusIn:flight.esm.types.signals.Types.Signal<Void>, onFocusOut:flight.esm.types.signals.Types.Signal<Void>, onFullscreenChanged:flight.esm.types.signals.Types.Signal<Void>, onMaximize:flight.esm.types.signals.Types.Signal<Void>, onMinimize:flight.esm.types.signals.Types.Signal<Void>, onMove:flight.esm.types.signals.Types.Signal<Void>, onOrientationChanged:flight.esm.types.signals.Types.Signal<Void>, onRenderContextLost:flight.esm.types.signals.Types.Signal<Void>, onRenderContextRestored:flight.esm.types.signals.Types.Signal<Void>, onResize:flight.esm.types.signals.Types.Signal<Void>, onRestore:flight.esm.types.signals.Types.Signal<Void> };
 
 typedef FullscreenTargetHandle = { __brand:String };
 
@@ -77,7 +77,7 @@ typedef HostElementFullscreenCapability = { exit:(() -> js.lib.Promise<Bool>), r
 
 typedef HostFullscreenCapabilities = { ?element:Null<flight.esm.types.app.Types.HostElementFullscreenCapability> };
 
-typedef HostWindowAppearanceCapability = { ?setIcon:Null<((win:flight.esm.types.app.Types.AppWindow, icon:String) -> Void)>, ?setIconPixels:Null<((win:flight.esm.types.app.Types.AppWindow, width:Float, height:Float, pixels:js.lib.Uint8Array) -> Void)>, ?setOpacity:Null<((win:flight.esm.types.app.Types.AppWindow, opacity:Float) -> Void)>, setTitle:((win:flight.esm.types.app.Types.AppWindow, title:String) -> Void) };
+typedef HostWindowAppearanceCapability = { ?setFrame:Null<((win:flight.esm.types.app.Types.AppWindow, frame:Bool) -> Void)>, ?setIcon:Null<((win:flight.esm.types.app.Types.AppWindow, icon:String) -> Void)>, ?setIconPixels:Null<((win:flight.esm.types.app.Types.AppWindow, width:Float, height:Float, pixels:js.lib.Uint8Array) -> Void)>, ?setOpacity:Null<((win:flight.esm.types.app.Types.AppWindow, opacity:Float) -> Void)>, setTitle:((win:flight.esm.types.app.Types.AppWindow, title:String) -> Void) };
 
 typedef HostWindowAttachCapability = { attach:((win:flight.esm.types.app.Types.AppWindow, handle:Dynamic, ownership:flight.esm.types.app.Types.WindowAttachmentOwnership) -> Bool) };
 
@@ -107,7 +107,7 @@ typedef HostWindowSizeConstraintsCapability = { setMaximumSize:((win:flight.esm.
 
 typedef HostWindowStateCapability = { maximize:((win:flight.esm.types.app.Types.AppWindow) -> Void), minimize:((win:flight.esm.types.app.Types.AppWindow) -> Void), restore:((win:flight.esm.types.app.Types.AppWindow) -> Void), ?subscribeState:Null<((listener:Dynamic) -> Dynamic)> };
 
-typedef HostWindowVisibilityCapability = { hide:((win:flight.esm.types.app.Types.AppWindow) -> Void), show:((win:flight.esm.types.app.Types.AppWindow) -> Void), ?subscribeVisibility:Null<((listener:Dynamic) -> Dynamic)> };
+typedef HostWindowVisibilityCapability = { hide:((win:flight.esm.types.app.Types.AppWindow) -> Void), show:((win:flight.esm.types.app.Types.AppWindow) -> Void), ?subscribeExpose:Null<((listener:Dynamic) -> Dynamic)>, ?subscribeVisibility:Null<((listener:Dynamic) -> Dynamic)> };
 
 typedef HostWindowZOrderCapability = { setAlwaysOnTop:((win:flight.esm.types.app.Types.AppWindow, alwaysOnTop:Bool) -> Void) };
 

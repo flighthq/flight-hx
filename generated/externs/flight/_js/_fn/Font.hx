@@ -14,4 +14,6 @@ extern class Font {
 	public static inline function freeFontResource(ptr:flight._js.FontResource):Void {}
 	/** Native allocation release is unnecessary on JavaScript. */
 	public static inline function freeGlyphMetrics(ptr:flight._js.GlyphMetrics):Void {}
+	/** Native allocation release is unnecessary on JavaScript. */
+	public static inline function freeHostGlyphRasterizerCapability(ptr:flight._js.HostGlyphRasterizerCapability):Void {}
 }

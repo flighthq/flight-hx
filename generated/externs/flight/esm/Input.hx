@@ -37,6 +37,7 @@ extern class Input {
   public static function dispatchInputKeyUp(manager:flight.esm.types.input.Types.InputManagerRaw, data:flight.esm.types.input.Types.InputKeyboardData):Void;
   public static function dispatchInputPointerCancel(manager:flight.esm.types.input.Types.InputManagerRaw, data:flight.esm.types.input.Types.InputPointerData):Void;
   public static function dispatchInputPointerDown(manager:flight.esm.types.input.Types.InputManagerRaw, data:flight.esm.types.input.Types.InputPointerData):Void;
+  public static function dispatchInputPointerEnter(manager:flight.esm.types.input.Types.InputManagerRaw, data:flight.esm.types.input.Types.InputPointerData):Void;
   public static function dispatchInputPointerLeave(manager:flight.esm.types.input.Types.InputManagerRaw, data:flight.esm.types.input.Types.InputPointerData):Void;
   public static function dispatchInputPointerMove(manager:flight.esm.types.input.Types.InputManagerRaw, data:flight.esm.types.input.Types.InputPointerData):Void;
   public static function dispatchInputPointerMoveRelative(manager:flight.esm.types.input.Types.InputManagerRaw, data:flight.esm.types.input.Types.InputPointerData):Void;
@@ -51,6 +52,8 @@ extern class Input {
   public static function isInputGamepadButtonDown(state:flight.esm.types.input.Types.InputStateRaw, gamepad:Float, button:Float):Bool;
   public static function isInputKeyDown(state:flight.esm.types.input.Types.InputStateRaw, keyCode:Float):Bool;
   public static function isInputPointerButtonDown(state:flight.esm.types.input.Types.InputStateRaw, pointerId:Float, button:Float):Bool;
+  public static function playInputGamepadRumble(hostInputGamepadRumble:flight.esm.types.input.Types.HostInputGamepadRumbleCapability, gamepad:Float, options:flight.esm.types.input.Types.GamepadRumbleOptions):Bool;
+  public static function resetInputGamepadRumble(hostInputGamepadRumble:flight.esm.types.input.Types.HostInputGamepadRumbleCapability, gamepad:Float):Bool;
   public static function setInputCursorPosition(hostInputCursorPosition:flight.esm.types.input.Types.HostInputCursorPositionCapability, source:flight.esm.types.host.Types.InputIngressSource, x:Float, y:Float):Bool;
   public static function setInputTextCandidateRectangle(hostInputTextInput:flight.esm.types.input.Types.HostInputTextInputCapability, source:flight.esm.types.host.Types.InputIngressSource, rectangle:flight.esm.types.input.Types.InputTextCandidateRectangle):Bool;
   public static function startInputKeyRepeatTimer(timer:flight.esm.types.input.Types.InputKeyRepeatTimerRaw, callback_:flight.esm.types.input.Types.InputRepeatCallback, nowMs:Float):Void;
