@@ -154,7 +154,7 @@ extern class HostElectron {
   public static function electronHostWindowContentProtection():flight.esm.types.app.Types.HostWindowContentProtectionCapability;
   public static function electronHostWindowFocus():flight.esm.types.app.Types.HostWindowFocusCapability;
   public static function electronHostWindowFullscreen():flight.esm.types.app.Types.HostWindowFullscreenCapability;
-  public static function electronHostWindowGeometry():flight.esm.types.app.Types.HostWindowGeometryCapability;
+  public static function electronHostWindowGeometry(?electron:Null<flight.esm.types.host_electron.Types.ElectronApi>):flight.esm.types.app.Types.HostWindowGeometryCapability;
   public static function electronHostWindowHierarchy():flight.esm.types.app.Types.HostWindowHierarchyCapability;
   public static function electronHostWindowLifecycle(electron:flight.esm.types.host_electron.Types.ElectronApi):flight.esm.types.app.Types.HostWindowLifecycleCapability;
   public static function electronHostWindowProgress():flight.esm.types.app.Types.HostWindowProgressCapability;

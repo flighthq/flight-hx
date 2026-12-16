@@ -181,6 +181,16 @@ extern class App {
 	public static function focusWindow(hostWindowFocus:flight._cpp.HostWindowFocusCapability, win:cpp.Star<cpp.Void>):Void;
 	@:native("flight_get_window_bounds")
 	public static function getWindowBounds(out:flight._cpp.WindowBounds, hostWindowGeometry:flight._cpp.HostWindowGeometryCapability, win:cpp.Star<cpp.Void>):Void;
+	@:native("flight_get_window_screen_id")
+	public static function getWindowScreenId(hostWindowGeometry:flight._cpp.HostWindowGeometryCapability, win:cpp.Star<cpp.Void>):Float;
+	@:native("flight_get_window_focus_state")
+	public static function getWindowFocusState(hostWindowFocus:flight._cpp.HostWindowFocusCapability, win:cpp.Star<cpp.Void>):Int;
+	@:native("flight_get_window_fullscreen_state")
+	public static function getWindowFullscreenState(hostWindowFullscreen:flight._cpp.HostWindowFullscreenCapability, win:cpp.Star<cpp.Void>):Int;
+	@:native("flight_get_window_maximized_state")
+	public static function getWindowMaximizedState(hostWindowState:flight._cpp.HostWindowStateCapability, win:cpp.Star<cpp.Void>):Int;
+	@:native("flight_get_window_minimized_state")
+	public static function getWindowMinimizedState(hostWindowState:flight._cpp.HostWindowStateCapability, win:cpp.Star<cpp.Void>):Int;
 	@:native("flight_hide_window")
 	public static function hideWindow(hostWindowVisibility:flight._cpp.HostWindowVisibilityCapability, win:cpp.Star<cpp.Void>):Void;
 	@:native("flight_maximize_window")

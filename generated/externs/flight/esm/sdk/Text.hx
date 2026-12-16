@@ -22,6 +22,7 @@ extern class Text {
   public static function dispatchRichTextWheel(source:flight.esm.types.text.Types.RichText, deltaLines:Float, ?layout:Null<flight.esm.types.textlayout.Types.TextLayoutResult>):Void;
   public static function enableTextFieldSignals(source:flight.esm.types.text.Types.RichText):flight.esm.types.text.Types.TextFieldSignals;
   public static function enableTextLabelGuards(logState:flight.esm.types.log.Types.LogState, clock:(() -> Float)):Void;
+  public static function explainCanvasTextFormatSupport(context:Dynamic):flight.esm.types.text.Types.CanvasTextFormatSupport;
   public static function explainTextLabelContent(source:flight.esm.types.text.Types.TextLabel):flight.esm.types.text.Types.TextLabelContentExplanation;
   public static function getNativeTextMeasuredHeight(source:flight.esm.types.text.Types.NativeText):Float;
   public static function getNativeTextMeasuredWidth(source:flight.esm.types.text.Types.NativeText):Float;
@@ -31,9 +32,9 @@ extern class Text {
   public static function getRichTextCharIndexAtPoint(source:flight.esm.types.text.Types.RichText, x:Float, y:Float):Float;
   public static function getRichTextDefaultTextFormat(source:flight.esm.types.text.Types.RichText):flight.esm.types.textformat.Types.TextFormat;
   public static function getRichTextFormatRangeAt(out:flight.esm.types.textformat.Types.TextFormat, source:flight.esm.types.text.Types.RichText, index:Float):Void;
-  public static function getRichTextFormatRangeByIndex(out:flight.esm.types.textformat.Types.TextFormatRangeRaw, source:flight.esm.types.text.Types.RichText, i:Float):Bool;
+  public static function getRichTextFormatRangeByIndex(out:flight.esm.types.textformat.Types.TextFormatRange, source:flight.esm.types.text.Types.RichText, i:Float):Bool;
   public static function getRichTextFormatRangeCount(source:flight.esm.types.text.Types.RichText):Float;
-  public static function getRichTextFormatRangesIn(out:Array<flight.esm.types.textformat.Types.TextFormatRangeRaw>, source:flight.esm.types.text.Types.RichText, beginIndex:Float, endIndex:Float):Void;
+  public static function getRichTextFormatRangesIn(out:Array<flight.esm.types.textformat.Types.TextFormatRange>, source:flight.esm.types.text.Types.RichText, beginIndex:Float, endIndex:Float):Void;
   public static function getRichTextLength(source:flight.esm.types.text.Types.RichText):Float;
   public static function getRichTextLineCount(source:flight.esm.types.text.Types.RichText):Float;
   public static function getRichTextLineMetrics(source:flight.esm.types.text.Types.RichText, lineIndex:Float):Null<flight.esm.types.textlayout.Types.TextLineMetrics>;
@@ -78,12 +79,14 @@ extern class Text {
   public static function setRichTextVerticalAlign(source:flight.esm.types.text.Types.RichText, value:flight.esm.types.textlayout.Types.TextVerticalAlign):Void;
   public static function setRichTextWidth(source:flight.esm.types.text.Types.RichText, value:Float):Void;
   public static function setRichTextWordWrap(source:flight.esm.types.text.Types.RichText, value:Bool):Void;
+  public static function setRichTextWrappedTrailingWhitespace(source:flight.esm.types.text.Types.RichText, value:flight.esm.types.textlayout.Types.TextWrappedTrailingWhitespace):Void;
   public static function setTextLabelAutoSize(source:flight.esm.types.text.Types.TextLabel, value:flight.esm.types.textlayout.Types.TextAutoSize):Void;
   public static function setTextLabelFormat(source:flight.esm.types.text.Types.TextLabel, value:flight.esm.types.textformat.Types.TextFormat):Void;
   public static function setTextLabelHeight(source:flight.esm.types.text.Types.TextLabel, value:Float):Void;
   public static function setTextLabelString(source:flight.esm.types.text.Types.TextLabel, value:String):Void;
   public static function setTextLabelVerticalAlign(source:flight.esm.types.text.Types.TextLabel, value:flight.esm.types.textlayout.Types.TextVerticalAlign):Void;
   public static function setTextLabelWidth(source:flight.esm.types.text.Types.TextLabel, value:Float):Void;
+  public static function setTextLabelWrappedTrailingWhitespace(source:flight.esm.types.text.Types.TextLabel, value:flight.esm.types.textlayout.Types.TextWrappedTrailingWhitespace):Void;
 }
 #else
 #error "Flight ESM bindings require the JavaScript target and flight_esm."

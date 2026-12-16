@@ -270,6 +270,7 @@ flight.HostShellCapabilities
 flight.HostShellExternalCapability
 flight.HostShellPathOpenCapability
 flight.HostShellPathRevealCapability
+flight.HostShellProcessCapability
 flight.HostShellShortcutLinkCapability
 flight.HostShellTrashCapability
 flight.HostShortcutCapabilities
@@ -318,7 +319,6 @@ flight.ImageOpenDialogResult
 flight.InputIngressAttach
 flight.InputIngressRelease
 flight.InputIngressSink
-flight.InputTargetHandleRaw
 flight.LogData
 flight.LogLevel
 flight.LogSerializer
@@ -344,7 +344,6 @@ flight.NotificationEventAttachment
 flight.NotificationEventBackendAttachOutcome
 flight.OpenDirectoryDialogOptions
 flight.OpenImageDialogOptions
-flight.PathRaw
 flight.PermissionName
 flight.PhotoCaptureDialogResult
 flight.PrimitiveTopology

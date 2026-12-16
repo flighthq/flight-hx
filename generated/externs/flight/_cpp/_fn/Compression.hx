@@ -17,6 +17,16 @@ extern class Compression {
 	public static function compressDeflateZlibResultGet(result:cpp.Star<cpp.Void>, index:Int):cpp.Star<cpp.Void>;
 	@:native("flight_compress_deflate_zlib_result_free")
 	public static function compressDeflateZlibResultFree(result:cpp.Star<cpp.Void>):Void;
+	@:native("flight_copy_deflate_decode_data")
+	public static function copyDeflateDecodeData(result:flight._cpp.DeflateDecodeResult):cpp.Star<cpp.Void>;
+	@:native("flight_copy_deflate_decode_data_result_len")
+	public static function copyDeflateDecodeDataResultLen(result:cpp.Star<cpp.Void>):Int;
+	@:native("flight_copy_deflate_decode_data_result_get")
+	public static function copyDeflateDecodeDataResultGet(result:cpp.Star<cpp.Void>, index:Int):cpp.Star<cpp.Void>;
+	@:native("flight_copy_deflate_decode_data_result_free")
+	public static function copyDeflateDecodeDataResultFree(result:cpp.Star<cpp.Void>):Void;
+	@:native("flight_decode_deflate_member")
+	public static function decodeDeflateMember(input:cpp.Star<cpp.Void>, inputLen:Int, uncompressedLength:Int, framing:Int):flight._cpp.DeflateDecodeResult;
 	@:native("flight_decompress_deflate")
 	public static function decompressDeflate(compressed:cpp.Star<cpp.Void>, compressedLen:Int, uncompressedLength:Int, framing:Int):cpp.Star<cpp.Void>;
 	@:native("flight_decompress_deflate_result_len")
@@ -80,6 +90,23 @@ final class CompressDeflateZlibByteResult extends flight._cpp.ByteResult {
 
 	override function readNative(index:Int):Int {
 		return untyped __cpp__("(int)*(const unsigned char *)({0})", Compression.compressDeflateZlibResultGet(handle.ptr, index));
+	}
+}
+
+final class CopyDeflateDecodeDataByteResult extends flight._cpp.ByteResult {
+	var handle:cpp.Pointer<cpp.Void>;
+
+	public function new(handle:cpp.Pointer<cpp.Void>) {
+		super(Compression.copyDeflateDecodeDataResultLen(handle.ptr));
+		this.handle = handle;
+	}
+
+	override function freeNative():Void {
+		Compression.copyDeflateDecodeDataResultFree(handle.ptr);
+	}
+
+	override function readNative(index:Int):Int {
+		return untyped __cpp__("(int)*(const unsigned char *)({0})", Compression.copyDeflateDecodeDataResultGet(handle.ptr, index));
 	}
 }
 

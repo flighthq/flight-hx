@@ -1,7 +1,7 @@
 # Rust Flight extern intake
 
 The Flight producer emits Rust-backed native bindings and TypeScript-backed ESM bindings. The source is the single
-commit pin in `dependencies.lock.json`, currently Flight `develop` revision `edba4918294319709a8d6307ba14663227490ab4`.
+commit pin in `dependencies.lock.json`, currently Flight `develop` revision `afc19e5d9be897251a0e9109de7099e564c1a611`.
 
 ## Generate and copy
 

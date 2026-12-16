@@ -29,6 +29,8 @@ extern class EffectsWgpu {
 	public static function registerWgpuContactShadowsEffect(state:flight._cpp.WgpuRenderState):Void;
 	@:native("flight_register_wgpu_convolution_effect")
 	public static function registerWgpuConvolutionEffect(state:flight._cpp.WgpuRenderState):Void;
+	@:native("flight_register_wgpu_convolution_effect_large_kernel")
+	public static function registerWgpuConvolutionEffectLargeKernel(state:flight._cpp.WgpuRenderState):Void;
 	@:native("flight_register_wgpu_crt_effect")
 	public static function registerWgpuCrtEffect(state:flight._cpp.WgpuRenderState):Void;
 	@:native("flight_create_wgpu_custom_shader_effect_bindings")

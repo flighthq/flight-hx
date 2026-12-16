@@ -211,6 +211,21 @@ extern inline function registerWgpuConvolutionEffect(state:WgpuRenderState):Void
 }
 #end
 #if (js && flight_esm)
+extern inline function registerWgpuConvolutionEffectLargeKernel(state:WgpuRenderState):Void {
+	flight._js._fn.EffectsWgpu.registerWgpuConvolutionEffectLargeKernel(state);
+}
+#else
+extern inline function registerWgpuConvolutionEffectLargeKernel(state:WgpuRenderState):Void {
+#if hl
+	flight._hl._fn.EffectsWgpu.registerWgpuConvolutionEffectLargeKernel(state);
+#elseif cpp
+	flight._cpp._fn.EffectsWgpu.registerWgpuConvolutionEffectLargeKernel(state);
+#else
+	#error "flight.EffectsWgpu: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
 extern inline function registerWgpuCrtEffect(state:WgpuRenderState):Void {
 	flight._js._fn.EffectsWgpu.registerWgpuCrtEffect(state);
 }

@@ -3,7 +3,7 @@ package flight.esm.types.path;
 #if (js && flight_esm)
 typedef ContourOrientation = String;
 
-typedef Path = flight.esm.types.path_contract.Types.PathRaw;
+typedef Path = { commands:Array<Float>, data:Array<Float>, winding:flight.esm.types.path.Types.PathWinding };
 
 typedef PathCommand = Float;
 
@@ -11,7 +11,7 @@ typedef PathMesh = { vertices:Array<Float>, indices:Array<Float> };
 
 typedef PathMeshTyped = { vertices:js.lib.Float32Array, indices:js.lib.Uint32Array };
 
-typedef PathMorph = flight.esm.types.path_contract.Types.PathMorphRaw;
+typedef PathMorph = { commands:Array<Float>, startData:Array<Float>, endData:Array<Float>, winding:flight.esm.types.path.Types.PathWinding };
 
 typedef PathMorphCreationExplanation = { supported:Bool, reason:flight.esm.types.path.Types.PathMorphCreationReason, contour:Null<Float> };
 

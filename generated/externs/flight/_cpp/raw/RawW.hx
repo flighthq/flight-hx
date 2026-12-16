@@ -60,6 +60,8 @@ extern class RawW {
 	public static function wgpuCompositeEffectRunner():cpp.Star<cpp.Void>;
 	@:native("flight_wgpu_contact_shadows_effect_runner")
 	public static function wgpuContactShadowsEffectRunner():cpp.Star<cpp.Void>;
+	@:native("flight_wgpu_convolution_effect_large_kernel_runner")
+	public static function wgpuConvolutionEffectLargeKernelRunner():cpp.Star<cpp.Void>;
 	@:native("flight_wgpu_convolution_effect_runner")
 	public static function wgpuConvolutionEffectRunner():cpp.Star<cpp.Void>;
 	@:native("flight_wgpu_crt_effect_runner")

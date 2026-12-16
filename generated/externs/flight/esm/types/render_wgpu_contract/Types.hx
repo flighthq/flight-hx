@@ -103,6 +103,8 @@ typedef WgpuCustomBatchShaderSource = { fragment:String, ?vertex:Null<String> };
 
 typedef WgpuCustomDraw = { state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState };
 
+typedef WgpuCustomDrawTarget = { colorFormat:flight.esm.types.render_wgpu_contract.Types.WgpuTextureFormat, depthStencilFormat:flight.esm.types.render_wgpu_contract.Types.WgpuTextureFormat, height:Float, sampleCount:Float, stencilReference:Float, width:Float };
+
 typedef WgpuCustomMaterialShaderSource = String;
 
 typedef WgpuCustomNodeRenderer = ((pass:Dynamic, proxy:flight.esm.types.render_contract.Types.RenderProxy) -> Void);
@@ -311,7 +313,7 @@ typedef WgpuTexelCopyBufferLayout = { ?bytesPerRow:Null<Float>, ?offset:Null<Flo
 
 typedef WgpuTexelCopyTextureInfo = { ?aspect:Null<String>, ?mipLevel:Null<Float>, ?origin:Dynamic, texture:flight.esm.types.render_wgpu_contract.Types.WgpuTexture };
 
-typedef WgpuTexture = { depthOrArrayLayers:Float, dimension:flight.esm.types.render_wgpu_contract.Types.WgpuTextureDimension, format:flight.esm.types.render_wgpu_contract.Types.WgpuTextureFormat, height:Float, width:Float, createView:((?descriptor:Null<flight.esm.types.render_wgpu_contract.Types.WgpuTextureViewDescriptor>) -> Dynamic), destroy:(() -> Void) };
+typedef WgpuTexture = { depthOrArrayLayers:Float, dimension:flight.esm.types.render_wgpu_contract.Types.WgpuTextureDimension, format:flight.esm.types.render_wgpu_contract.Types.WgpuTextureFormat, height:Float, sampleCount:Float, width:Float, createView:((?descriptor:Null<flight.esm.types.render_wgpu_contract.Types.WgpuTextureViewDescriptor>) -> Dynamic), destroy:(() -> Void) };
 
 typedef WgpuTextureAspect = String;
 

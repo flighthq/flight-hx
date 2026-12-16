@@ -85,7 +85,7 @@ extern class Contract {
   public static function hasGlScene2DCoverage(state:flight.esm.types.render_gl.Types.GlRenderState, usage:flight.esm.types.scene2d_contract.Types.Scene2DKindUsage):Bool;
   public static function initializeGlRichTextData(out:flight.esm.types.entity_contract.Types.EntityConstruction<Dynamic>, _state:flight.esm.types.render_gl.Types.GlRenderState, _source:flight.esm.types.node.Types.NodeAny):Void;
   public static function initializeGlScale9ShapeData(out:flight.esm.types.entity_contract.Types.EntityConstruction<Dynamic>, _state:flight.esm.types.render_gl.Types.GlRenderState, _source:flight.esm.types.node.Types.NodeAny):Void;
-  public static function initializeGlShapeData(out:flight.esm.types.entity_contract.Types.EntityConstruction<flight.esm.types.scene2d_gl.Types.GlShapeRendererData>, _state:flight.esm.types.render_gl.Types.GlRenderState, _source:flight.esm.types.node.Types.NodeAny):Void;
+  public static function initializeGlShapeData(out:flight.esm.types.entity_contract.Types.EntityConstruction<flight.esm.types.scene2d_gl.Types.GlShapeRendererData>, state:flight.esm.types.render_gl.Types.GlRenderState, _source:flight.esm.types.node.Types.NodeAny):Void;
   public static function initializeGlTextLabelData(out:flight.esm.types.entity_contract.Types.EntityConstruction<Dynamic>):Void;
   public static function packGlQuadBatchMaterialInstance(state:flight.esm.types.render_gl.Types.GlRenderState, materialData:Null<flight.esm.types.materials_contract.Types.MaterialData>, instanceIndex:Float):Void;
   public static function popGlClipContours(state:flight.esm.types.render_gl.Types.GlRenderState):Void;

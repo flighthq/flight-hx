@@ -646,6 +646,21 @@ extern inline function setAudioChannelEmitter(mixer:Dynamic, channel:Dynamic, em
 }
 #end
 #if (js && flight_esm)
+extern inline function setAudioChannelSend(hostAudioMixer:HostAudioMixerCapability, mixer:Dynamic, channel:Dynamic, target:Dynamic, gain:Float):Bool {
+	return flight._js._fn.Media.setAudioChannelSend(hostAudioMixer, mixer, channel, target, gain);
+}
+#else
+extern inline function setAudioChannelSend(hostAudioMixer:HostAudioMixerCapability, mixer:Dynamic, channel:Dynamic, target:Dynamic, gain:Float):Bool {
+#if hl
+	return flight._hl._fn.Media.setAudioChannelSend(hostAudioMixer, mixer, channel, target, gain);
+#elseif cpp
+	return flight._cpp._fn.Media.setAudioChannelSend(hostAudioMixer, mixer, channel, target, gain);
+#else
+	#error "flight.Media: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
 extern inline function setAudioMixerMasterGain(hostAudioMixer:HostAudioMixerCapability, mixer:Dynamic, value:Float):Float {
 	return flight._js._fn.Media.setAudioMixerMasterGain(hostAudioMixer, mixer, value);
 }
@@ -685,6 +700,21 @@ extern inline function setAudioStreamEmitter(mixer:Dynamic, stream:Dynamic, emit
 	flight._hl._fn.Media.setAudioStreamEmitter(mixer, stream, emitter);
 #elseif cpp
 	flight._cpp._fn.Media.setAudioStreamEmitter(mixer, stream, emitter);
+#else
+	#error "flight.Media: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
+extern inline function setAudioStreamSend(hostAudioMixer:HostAudioMixerCapability, mixer:Dynamic, stream:Dynamic, target:Dynamic, gain:Float):Bool {
+	return flight._js._fn.Media.setAudioStreamSend(hostAudioMixer, mixer, stream, target, gain);
+}
+#else
+extern inline function setAudioStreamSend(hostAudioMixer:HostAudioMixerCapability, mixer:Dynamic, stream:Dynamic, target:Dynamic, gain:Float):Bool {
+#if hl
+	return flight._hl._fn.Media.setAudioStreamSend(hostAudioMixer, mixer, stream, target, gain);
+#elseif cpp
+	return flight._cpp._fn.Media.setAudioStreamSend(hostAudioMixer, mixer, stream, target, gain);
 #else
 	#error "flight.Media: no backend for this target."
 #end

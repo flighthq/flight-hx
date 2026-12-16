@@ -1,38 +1,5 @@
 package flight;
 
-#if (hl || cpp)
-extern inline function hslColor():HslColor {
-#if hl
-	return flight._hl._fn.Color.hslColor();
-#elseif cpp
-	return flight._cpp._fn.Color.hslColor();
-#else
-	#error "flight.Color: no backend for this target."
-#end
-}
-#end
-#if (hl || cpp)
-extern inline function hsvColor():HsvColor {
-#if hl
-	return flight._hl._fn.Color.hsvColor();
-#elseif cpp
-	return flight._cpp._fn.Color.hsvColor();
-#else
-	#error "flight.Color: no backend for this target."
-#end
-}
-#end
-#if (hl || cpp)
-extern inline function linearColor():LinearColor {
-#if hl
-	return flight._hl._fn.Color.linearColor();
-#elseif cpp
-	return flight._cpp._fn.Color.linearColor();
-#else
-	#error "flight.Color: no backend for this target."
-#end
-}
-#end
 #if (js && flight_esm)
 extern inline function colorFromKelvin(kelvin:Float):Int {
 	return flight._js._fn.Color.colorFromKelvin(kelvin);

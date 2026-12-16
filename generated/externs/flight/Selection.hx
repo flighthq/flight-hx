@@ -91,6 +91,21 @@ extern inline function findNodesInLassoSelection(out:flight.FlightNodeArray, sel
 }
 #end
 #if (js && flight_esm)
+extern inline function findNodesInMarqueeSelection(out:Dynamic, selection:MarqueeSelection, candidates:Dynamic, mode:Null<Dynamic>):Void {
+	flight._js._fn.Selection.findNodesInMarqueeSelection(out, selection, candidates, mode);
+}
+#else
+extern inline function findNodesInMarqueeSelection(out:flight.FlightNodeArray, selection:MarqueeSelection, candidates:flight.FlightNodeArray, mode:Int):Void {
+#if hl
+	flight._hl._fn.Selection.findNodesInMarqueeSelection(out, selection, candidates, mode);
+#elseif cpp
+	flight._cpp._fn.Selection.findNodesInMarqueeSelection(out, selection, candidates, mode);
+#else
+	#error "flight.Selection: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
 extern inline function createMarqueeSelection():MarqueeSelection {
 	return flight._js._fn.Selection.createMarqueeSelection();
 }

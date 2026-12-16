@@ -87,12 +87,16 @@ extern class Media {
 	public static function setAudioBusSend(hostAudioMixer:flight._hl.HostAudioMixerCapability, mixer:hl.Bytes, bus:hl.Bytes, target:hl.Bytes, gain:Single):Bool;
 	@:hlNative("flight", "flight_set_audio_channel_emitter")
 	public static function setAudioChannelEmitter(mixer:hl.Bytes, channel:hl.Bytes, emitter:hl.Bytes):Void;
+	@:hlNative("flight", "flight_set_audio_channel_send")
+	public static function setAudioChannelSend(hostAudioMixer:flight._hl.HostAudioMixerCapability, mixer:hl.Bytes, channel:hl.Bytes, target:hl.Bytes, gain:Single):Bool;
 	@:hlNative("flight", "flight_set_audio_mixer_master_gain")
 	public static function setAudioMixerMasterGain(hostAudioMixer:flight._hl.HostAudioMixerCapability, mixer:hl.Bytes, value:Single):Single;
 	@:hlNative("flight", "flight_set_audio_mixer_master_muted")
 	public static function setAudioMixerMasterMuted(hostAudioMixer:flight._hl.HostAudioMixerCapability, mixer:hl.Bytes, muted:Bool):Bool;
 	@:hlNative("flight", "flight_set_audio_stream_emitter")
 	public static function setAudioStreamEmitter(mixer:hl.Bytes, stream:hl.Bytes, emitter:hl.Bytes):Void;
+	@:hlNative("flight", "flight_set_audio_stream_send")
+	public static function setAudioStreamSend(hostAudioMixer:flight._hl.HostAudioMixerCapability, mixer:hl.Bytes, stream:hl.Bytes, target:hl.Bytes, gain:Single):Bool;
 	@:hlNative("flight", "flight_stop_all_audio_mixer_channels")
 	public static function stopAllAudioMixerChannels(mixer:hl.Bytes):Void;
 	@:hlNative("flight", "flight_unroute_audio_bus_from_mixer_bus")

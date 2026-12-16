@@ -9,6 +9,8 @@ extern class Compression {
   public static function compressDeflate(bytes:js.lib.Uint8Array):js.lib.Uint8Array;
   public static function compressDeflateZlib(bytes:js.lib.Uint8Array):js.lib.Uint8Array;
   public static function compressLzma(bytes:js.lib.Uint8Array):js.lib.Uint8Array;
+  public static function copyDeflateDecodeData(result:flight.esm.types.compression.Types.DeflateDecodeResult):js.lib.Uint8Array;
+  public static function decodeDeflateMember(input:js.lib.Uint8Array, uncompressedLength:Float, framing:flight.esm.types.compression.Types.CompressionFraming):flight.esm.types.compression.Types.DeflateDecodeResult;
   public static function decompressDeflate(compressed:js.lib.Uint8Array, uncompressedLength:Float, framing:flight.esm.types.compression.Types.CompressionFraming):Null<js.lib.Uint8Array>;
   public static function decompressDeflateMember(compressed:js.lib.Uint8Array, uncompressedLength:Float, framing:flight.esm.types.compression.Types.CompressionFraming):Null<flight.esm.types.compression.Types.DeflateDecodeResult>;
   public static function decompressLzma(compressed:js.lib.Uint8Array, uncompressedLength:Float, framing:flight.esm.types.compression.Types.CompressionFraming):Null<js.lib.Uint8Array>;

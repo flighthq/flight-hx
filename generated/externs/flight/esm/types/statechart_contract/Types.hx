@@ -15,10 +15,6 @@ typedef StatechartInputKind = flight.esm.types.statechart.Types.StatechartInputK
 
 typedef StatechartInstance = flight.esm.types.statechart.Types.StatechartInstance;
 
-typedef StatechartInstanceRaw = flight.esm.types.statechart.Types.StatechartInstanceRaw;
-
-typedef StatechartRaw = flight.esm.types.statechart.Types.StatechartRaw;
-
 typedef StatechartRegion = flight.esm.types.statechart.Types.StatechartRegion;
 
 typedef StatechartSignals = flight.esm.types.statechart.Types.StatechartSignals;

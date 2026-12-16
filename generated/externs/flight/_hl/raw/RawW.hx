@@ -60,6 +60,8 @@ extern class RawW {
 	public static function wgpuCompositeEffectRunner():hl.Abstract<"FlightWgpuEffectRunner">;
 	@:hlNative("flight", "flight_wgpu_contact_shadows_effect_runner")
 	public static function wgpuContactShadowsEffectRunner():hl.Abstract<"FlightWgpuEffectRunner">;
+	@:hlNative("flight", "flight_wgpu_convolution_effect_large_kernel_runner")
+	public static function wgpuConvolutionEffectLargeKernelRunner():hl.Abstract<"FlightWgpuEffectRunner">;
 	@:hlNative("flight", "flight_wgpu_convolution_effect_runner")
 	public static function wgpuConvolutionEffectRunner():hl.Abstract<"FlightWgpuEffectRunner">;
 	@:hlNative("flight", "flight_wgpu_crt_effect_runner")

@@ -87,12 +87,16 @@ extern class Media {
 	public static function setAudioBusSend(hostAudioMixer:flight._cpp.HostAudioMixerCapability, mixer:cpp.Star<cpp.Void>, bus:cpp.Star<cpp.Void>, target:cpp.Star<cpp.Void>, gain:Single):Bool;
 	@:native("flight_set_audio_channel_emitter")
 	public static function setAudioChannelEmitter(mixer:cpp.Star<cpp.Void>, channel:cpp.Star<cpp.Void>, emitter:cpp.Star<cpp.Void>):Void;
+	@:native("flight_set_audio_channel_send")
+	public static function setAudioChannelSend(hostAudioMixer:flight._cpp.HostAudioMixerCapability, mixer:cpp.Star<cpp.Void>, channel:cpp.Star<cpp.Void>, target:cpp.Star<cpp.Void>, gain:Single):Bool;
 	@:native("flight_set_audio_mixer_master_gain")
 	public static function setAudioMixerMasterGain(hostAudioMixer:flight._cpp.HostAudioMixerCapability, mixer:cpp.Star<cpp.Void>, value:Single):Single;
 	@:native("flight_set_audio_mixer_master_muted")
 	public static function setAudioMixerMasterMuted(hostAudioMixer:flight._cpp.HostAudioMixerCapability, mixer:cpp.Star<cpp.Void>, muted:Bool):Bool;
 	@:native("flight_set_audio_stream_emitter")
 	public static function setAudioStreamEmitter(mixer:cpp.Star<cpp.Void>, stream:cpp.Star<cpp.Void>, emitter:cpp.Star<cpp.Void>):Void;
+	@:native("flight_set_audio_stream_send")
+	public static function setAudioStreamSend(hostAudioMixer:flight._cpp.HostAudioMixerCapability, mixer:cpp.Star<cpp.Void>, stream:cpp.Star<cpp.Void>, target:cpp.Star<cpp.Void>, gain:Single):Bool;
 	@:native("flight_stop_all_audio_mixer_channels")
 	public static function stopAllAudioMixerChannels(mixer:cpp.Star<cpp.Void>):Void;
 	@:native("flight_unroute_audio_bus_from_mixer_bus")

@@ -14,6 +14,8 @@ extern class Selection {
 	public static function getLassoSelectionPath(selection:flight._js.LassoSelection):Dynamic;
 	@:native("findNodesInLassoSelection")
 	public static function findNodesInLassoSelection(out:Dynamic, selection:flight._js.LassoSelection, candidates:Dynamic):Void;
+	@:native("findNodesInMarqueeSelection")
+	public static function findNodesInMarqueeSelection(out:Dynamic, selection:flight._js.MarqueeSelection, candidates:Dynamic, mode:Null<Dynamic>):Void;
 	@:native("createMarqueeSelection")
 	public static function createMarqueeSelection():flight._js.MarqueeSelection;
 	@:native("beginMarqueeSelection")

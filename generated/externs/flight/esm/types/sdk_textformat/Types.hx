@@ -11,8 +11,6 @@ typedef TextFormatListMarker = flight.esm.types.textformat.Types.TextFormatListM
 
 typedef TextFormatRange = flight.esm.types.textformat.Types.TextFormatRange;
 
-typedef TextFormatRangeRaw = flight.esm.types.textformat.Types.TextFormatRangeRaw;
-
 #else
 #error "Flight ESM bindings require the JavaScript target and flight_esm."
 #end

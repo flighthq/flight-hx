@@ -13,6 +13,8 @@ extern class Selection {
 	public static function getLassoSelectionPath(selection:flight._hl.LassoSelection):hl.Bytes;
 	@:hlNative("flight", "flight_find_nodes_in_lasso_selection")
 	public static function findNodesInLassoSelection(out:flight._hl.FlightNodeArray, selection:flight._hl.LassoSelection, candidates:flight._hl.FlightNodeArray):Void;
+	@:hlNative("flight", "flight_find_nodes_in_marquee_selection")
+	public static function findNodesInMarqueeSelection(out:flight._hl.FlightNodeArray, selection:flight._hl.MarqueeSelection, candidates:flight._hl.FlightNodeArray, mode:Int):Void;
 	@:hlNative("flight", "flight_create_marquee_selection")
 	public static function createMarqueeSelection():flight._hl.MarqueeSelection;
 	@:hlNative("flight", "flight_begin_marquee_selection")

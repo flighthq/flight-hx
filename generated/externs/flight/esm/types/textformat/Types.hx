@@ -9,20 +9,7 @@ typedef TextFormatAlign = String;
 
 typedef TextFormatListMarker = String;
 
-@:jsRequire("@flighthq/textformat", "TextFormatRange")
-extern class TextFormatRange {
-  @:overload(function(format:Dynamic, start:Float, end:Float):Void {})
-  public function new();
-  public final raw:Dynamic;
-  public final format:Dynamic;
-  public final start:Float;
-  public final end:Float;
-  @:overload(function(format:Dynamic, start:Float, end:Float):flight.esm.types.textformat.Types.TextFormatRange {})
-  public static function create():flight.esm.types.textformat.Types.TextFormatRange;
-  public static function from(raw:Dynamic):flight.esm.types.textformat.Types.TextFormatRange;
-}
-
-typedef TextFormatRangeRaw = { end:Float, format:Dynamic, start:Float };
+typedef TextFormatRange = { end:Float, format:Dynamic, start:Float };
 
 #else
 #error "Flight ESM bindings require the JavaScript target and flight_esm."

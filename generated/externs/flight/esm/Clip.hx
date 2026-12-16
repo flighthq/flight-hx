@@ -17,7 +17,7 @@ extern class Clip {
   public static function createClipRegionFromCircle(x:Float, y:Float, radius:Float, ?tolerance:Null<Float>):flight.esm.types.clip.Types.ClipRegion;
   public static function createClipRegionFromContours(contours:Array<Array<Float>>, winding:flight.esm.types.path.Types.PathWinding):flight.esm.types.clip.Types.ClipRegion;
   public static function createClipRegionFromEllipse(rectangle:flight.esm.types.geometry.Types.RectangleLike, ?tolerance:Null<Float>):flight.esm.types.clip.Types.ClipRegion;
-  public static function createClipRegionFromPath(path:flight.esm.types.path_contract.Types.PathRaw, ?tolerance:Null<Float>):flight.esm.types.clip.Types.ClipRegion;
+  public static function createClipRegionFromPath(path:flight.esm.types.path.Types.Path, ?tolerance:Null<Float>):flight.esm.types.clip.Types.ClipRegion;
   public static function createClipRegionFromRectangle(rectangle:flight.esm.types.geometry.Types.RectangleLike):flight.esm.types.clip.Types.ClipRegion;
   public static function createClipRegionFromRoundedRectangle(rectangle:flight.esm.types.geometry.Types.RectangleLike, radius:Float, ?tolerance:Null<Float>):flight.esm.types.clip.Types.ClipRegion;
   public static function createGuardedClipRegionFromContours(guards:flight.esm.types.clip.Types.ClipGuards, contours:Array<Array<Float>>, winding:flight.esm.types.path.Types.PathWinding):flight.esm.types.clip.Types.ClipRegion;

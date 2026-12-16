@@ -38,8 +38,6 @@ extern class RawF {
 	public static function findGraphHitTargets(arg0:cpp.Star<cpp.Void>, arg1:flight._cpp.FlightNode, arg2:Float, arg3:Float, arg4:flight._cpp.FlightNodeArray):Void;
 	@:native("flight_find_graph_hit_targets_precise")
 	public static function findGraphHitTargetsPrecise(arg0:cpp.Star<cpp.Void>, arg1:flight._cpp.FlightNode, arg2:Float, arg3:Float, arg4:flight._cpp.FlightNodeArray):Void;
-	@:native("flight_find_nodes_in_marquee_selection")
-	public static function findNodesInMarqueeSelection(arg0:flight._cpp.FlightNodeArray, arg1:cpp.Star<cpp.Void>, arg2:flight._cpp.FlightNodeArray, arg3:Int):Void;
 	@:native("flight_find_open_type_unicode_subtable")
 	public static function findOpenTypeUnicodeSubtable(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:Int, arg3:Int):Int;
 	@:native("flight_find_physics_3d_body")
@@ -1702,6 +1700,8 @@ extern class RawF {
 	public static function freeShellPathOpenOutcomeOperationFailed(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_free_shell_path_reveal_outcome")
 	public static function freeShellPathRevealOutcome(arg0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_free_shell_process")
+	public static function freeShellProcess(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_free_shell_process_exit_status")
 	public static function freeShellProcessExitStatus(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_free_shell_process_options")

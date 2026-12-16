@@ -13,7 +13,7 @@ extern class Contract {
   public static function appendMorphShapeLineGradientStyle(shape:flight.esm.types.shape.Types.MorphShape, gradientType:flight.esm.types.shape.Types.GradientType, start:flight.esm.types.shape.Types.MorphShapeGradientEndpoint, end:flight.esm.types.shape.Types.MorphShapeGradientEndpoint, ?spreadMethod:flight.esm.types.shape.Types.SpreadMethod, ?interpolationMethod:flight.esm.types.shape.Types.InterpolationMethod):Bool;
   public static function appendMorphShapeLineStyle(shape:flight.esm.types.shape.Types.MorphShape, start:flight.esm.types.shape.Types.MorphShapeLineEndpoint, end:flight.esm.types.shape.Types.MorphShapeLineEndpoint, ?pixelHinting:Bool, ?scaleMode:flight.esm.types.shape.Types.LineScaleMode, ?caps:flight.esm.types.shape.Types.CapsStyle, ?joints:flight.esm.types.shape.Types.JointStyle, ?miterLimit:Float):Void;
   public static function appendMorphShapeLineTextureStyle(shape:flight.esm.types.shape.Types.MorphShape, texture:flight.esm.types.texture_contract.Types.Texture, ?startMatrix:Null<flight.esm.types.geometry.Types.Matrix>, ?endMatrix:Null<flight.esm.types.geometry.Types.Matrix>):Void;
-  public static function appendMorphShapePath(shape:flight.esm.types.shape.Types.MorphShape, ?morph:flight.esm.types.path_contract.Types.PathMorphRaw):flight.esm.types.path_contract.Types.PathRaw;
+  public static function appendMorphShapePath(shape:flight.esm.types.shape.Types.MorphShape, ?morph:flight.esm.types.path.Types.PathMorph):flight.esm.types.path.Types.Path;
   public static function appendShapeArc(shape:flight.esm.types.shape.Types.Shape, centerX:Float, centerY:Float, radius:Float, startAngle:Float, endAngle:Float, ?anticlockwise:Bool):Void;
   public static function appendShapeBeginFill(shape:flight.esm.types.shape.Types.Shape, color:Float, ?alpha:Float):Void;
   public static function appendShapeBeginGradientFill(shape:flight.esm.types.shape.Types.Shape, gradientType:flight.esm.types.shape.Types.GradientType, colors:Array<Float>, alphas:Array<Float>, ratios:Array<Float>, ?matrix:Null<flight.esm.types.geometry.Types.Matrix>, ?spreadMethod:flight.esm.types.shape.Types.SpreadMethod, ?interpolationMethod:flight.esm.types.shape.Types.InterpolationMethod, ?focalPointRatio:Float):Void;
@@ -24,7 +24,7 @@ extern class Contract {
   public static function appendShapeEllipse(shape:flight.esm.types.shape.Types.Shape, centerX:Float, centerY:Float, radiusX:Float, radiusY:Float):Void;
   public static function appendShapeEllipticalArcTo(shape:flight.esm.types.shape.Types.Shape, radiusX:Float, radiusY:Float, xAxisRotation:Float, largeArc:Bool, sweep:Bool, x:Float, y:Float):Void;
   public static function appendShapeEndFill(shape:flight.esm.types.shape.Types.Shape):Void;
-  public static function appendShapeGeometryCommand(path:flight.esm.types.path_contract.Types.PathRaw, name:String, commands:Array<flight.esm.types.shape.Types.ShapeCommandToken>, a:Float):Void;
+  public static function appendShapeGeometryCommand(path:flight.esm.types.path.Types.Path, name:String, commands:Array<flight.esm.types.shape.Types.ShapeCommandToken>, a:Float):Void;
   public static function appendShapeLineGradientStyle(shape:flight.esm.types.shape.Types.Shape, gradientType:flight.esm.types.shape.Types.GradientType, colors:Array<Float>, alphas:Array<Float>, ratios:Array<Float>, ?matrix:Null<flight.esm.types.geometry.Types.Matrix>, ?spreadMethod:flight.esm.types.shape.Types.SpreadMethod, ?interpolationMethod:flight.esm.types.shape.Types.InterpolationMethod, ?focalPointRatio:Float):Void;
   public static function appendShapeLineStyle(shape:flight.esm.types.shape.Types.Shape, ?thickness:Float, color:Float, ?alpha:Float, ?pixelHinting:Bool, ?scaleMode:flight.esm.types.shape.Types.LineScaleMode, ?caps:flight.esm.types.shape.Types.CapsStyle, ?joints:flight.esm.types.shape.Types.JointStyle, ?miterLimit:Float):Void;
   public static function appendShapeLineTextureStyle(shape:flight.esm.types.shape.Types.Shape, texture:flight.esm.types.texture_contract.Types.Texture, ?matrix:Null<flight.esm.types.geometry.Types.Matrix>):Void;
@@ -43,13 +43,13 @@ extern class Contract {
   public static function areShapeBoundsGuardsEnabled():Bool;
   public static function clearShapeBoundsCommands():Void;
   public static function clearShapeCommands(shape:flight.esm.types.shape.Types.Shape):Void;
-  public static function compactStrokePath(path:flight.esm.types.path_contract.Types.PathRaw, style:flight.esm.types.path.Types.StrokeStyle, ?tolerance:Float):flight.esm.types.path_contract.Types.PathRaw;
+  public static function compactStrokePath(path:flight.esm.types.path.Types.Path, style:flight.esm.types.path.Types.StrokeStyle, ?tolerance:Float):flight.esm.types.path.Types.Path;
   public static function computeShapeBoundsRectangle(out:flight.esm.types.geometry.Types.Rectangle, source:flight.esm.types.shape.Types.Shape, ?mode:flight.esm.types.shape.Types.ShapeBoundsMode):Bool;
   public static function computeShapeLocalBoundsRectangle(out:flight.esm.types.geometry.Types.Rectangle, source:flight.esm.types.node.Types.BoundsNode<flight.esm.types.scene2d_contract.Types.Node2DFields>):Void;
   public static function copyShapeCommands(out:flight.esm.types.shape.Types.Shape, source:flight.esm.types.shape.Types.Shape):Void;
-  public static function createMorphShape(morph:flight.esm.types.path_contract.Types.PathMorphRaw):flight.esm.types.shape.Types.MorphShape;
+  public static function createMorphShape(morph:flight.esm.types.path.Types.PathMorph):flight.esm.types.shape.Types.MorphShape;
   public static function createMorphShapeAnimationTarget(shape:flight.esm.types.shape.Types.MorphShape):flight.esm.types.shape.Types.MorphShapeAnimationTarget;
-  public static function createMorphShapeData(morph:flight.esm.types.path_contract.Types.PathMorphRaw):flight.esm.types.shape.Types.MorphShapeData;
+  public static function createMorphShapeData(morph:flight.esm.types.path.Types.PathMorph):flight.esm.types.shape.Types.MorphShapeData;
   public static function createMorphShapeRuntime():flight.esm.types.shape.Types.MorphShapeRuntime;
   public static function createScale9Shape(scale9Grid:flight.esm.types.geometry.Types.RectangleLike):flight.esm.types.shape.Types.Scale9Shape;
   public static function createScale9ShapeData(scale9Grid:flight.esm.types.geometry.Types.RectangleLike):flight.esm.types.shape.Types.Scale9ShapeData;
@@ -92,7 +92,7 @@ extern class Contract {
   public static function hasNonSolidShapeStroke(commands:Array<flight.esm.types.shape.Types.ShapeCommandToken>):Bool;
   public static function hasShapeFill(commands:Array<flight.esm.types.shape.Types.ShapeCommandToken>):Bool;
   public static function initializeMorphShapeAnimationTarget(out:flight.esm.types.entity_contract.Types.EntityConstruction<flight.esm.types.shape.Types.MorphShapeAnimationTarget>, shape:flight.esm.types.shape.Types.MorphShape):Void;
-  public static function initializeMorphShapeData(out:flight.esm.types.entity_contract.Types.EntityConstruction<flight.esm.types.shape.Types.MorphShapeData>, morph:flight.esm.types.path_contract.Types.PathMorphRaw):Void;
+  public static function initializeMorphShapeData(out:flight.esm.types.entity_contract.Types.EntityConstruction<flight.esm.types.shape.Types.MorphShapeData>, morph:flight.esm.types.path.Types.PathMorph):Void;
   public static function initializeScale9ShapeData(out:flight.esm.types.entity_contract.Types.EntityConstruction<flight.esm.types.shape.Types.Scale9ShapeData>, scale9Grid:flight.esm.types.geometry.Types.RectangleLike):Void;
   public static function initializeShapeData(out:flight.esm.types.entity_contract.Types.EntityConstruction<flight.esm.types.shape.Types.ShapeData>):Void;
   public static function isShapeEmpty(source:flight.esm.types.shape.Types.Shape):Bool;

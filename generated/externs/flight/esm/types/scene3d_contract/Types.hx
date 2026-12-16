@@ -23,7 +23,7 @@ typedef Node3DRuntime = flight.esm.types.scene3d.Types.Node3DRuntime;
 
 typedef Node3DVisitor = ((node:flight.esm.types.scene3d.Types.Node3D, depth:Float) -> Dynamic);
 
-typedef Scene3D = { animations:Dynamic, metadata:Null<flight.esm.types.scene3d_contract.Types.Scene3DMetadata>, resources:Array<flight.esm.types.image.Types.ImageResourceReference>, root:flight.esm.types.scene3d.Types.Node3D, raw:Dynamic };
+typedef Scene3D = { animations:Dynamic, metadata:Null<flight.esm.types.scene3d_contract.Types.Scene3DMetadata>, resources:Array<flight.esm.types.image.Types.ImageResourceReference>, root:flight.esm.types.scene3d.Types.Node3D };
 
 typedef Scene3DAnimationPath = flight.esm.types.scene3d.Types.Scene3DAnimationPath;
 

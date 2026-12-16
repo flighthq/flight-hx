@@ -938,18 +938,18 @@ extern class RawS {
 	public static function setSpritesheetAnimationFrames(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
 	@:native("flight_set_spritesheet_validation_diagnostic_frame_index")
 	public static function setSpritesheetValidationDiagnosticFrameIndex(arg0:cpp.Star<cpp.Void>, arg1:Int):Bool;
-	@:native("flight_set_statechart_instance_raw_input_values")
-	public static function setStatechartInstanceRawInputValues(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
-	@:native("flight_set_statechart_instance_raw_region_blend")
-	public static function setStatechartInstanceRawRegionBlend(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
-	@:native("flight_set_statechart_instance_raw_region_duration")
-	public static function setStatechartInstanceRawRegionDuration(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
-	@:native("flight_set_statechart_instance_raw_region_elapsed")
-	public static function setStatechartInstanceRawRegionElapsed(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
-	@:native("flight_set_statechart_instance_raw_region_states")
-	public static function setStatechartInstanceRawRegionStates(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
-	@:native("flight_set_statechart_instance_raw_region_transitions")
-	public static function setStatechartInstanceRawRegionTransitions(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	@:native("flight_set_statechart_instance_input_values")
+	public static function setStatechartInstanceInputValues(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	@:native("flight_set_statechart_instance_region_blend")
+	public static function setStatechartInstanceRegionBlend(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	@:native("flight_set_statechart_instance_region_duration")
+	public static function setStatechartInstanceRegionDuration(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	@:native("flight_set_statechart_instance_region_elapsed")
+	public static function setStatechartInstanceRegionElapsed(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	@:native("flight_set_statechart_instance_region_states")
+	public static function setStatechartInstanceRegionStates(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	@:native("flight_set_statechart_instance_region_transitions")
+	public static function setStatechartInstanceRegionTransitions(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
 	@:native("flight_set_storage_items")
 	public static function setStorageItems(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:Int, arg4:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_set_storage_json")
@@ -1328,6 +1328,8 @@ extern class RawS {
 	public static function solvePointBlock_physics3DsliderJoint(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int):Void;
 	@:native("flight_solve_upper_limit_row")
 	public static function solveUpperLimitRow(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:Int, arg4:Int, arg5:Float, arg6:Float, arg7:Float, arg8:Int, arg9:Float):Void;
+	@:native("flight_spawn_shell_process")
+	public static function spawnShellProcess(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar, arg2:cpp.Star<cpp.Void>, arg3:Int, arg4:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_specular_pbr_extension_into_ref")
 	public static function specularPbrExtensionIntoRef(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_spine_binary_attachment_sequence")

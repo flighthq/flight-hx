@@ -2,6 +2,28 @@ package flight._hl.raw;
 
 // Raw externs generated from the native surface for C functions no typed extern binds.
 extern class RawG2 {
+	@:hlNative("flight", "flight_get_physics2d_wheel_joint_solver")
+	public static function getPhysics2dWheelJointSolver():hl.Bytes;
+	@:hlNative("flight", "flight_get_physics2d_world_version")
+	public static function getPhysics2dWorldVersion():Int;
+	@:hlNative("flight", "flight_get_physics3_dabi_body_buffer_count")
+	public static function getPhysics3DabiBodyBufferCount(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_physics3_dabi_body_buffer_required_count")
+	public static function getPhysics3DabiBodyBufferRequiredCount(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_physics3_dabi_capabilities")
+	public static function getPhysics3DabiCapabilities(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_physics3_dabi_command_buffer_byte_length")
+	public static function getPhysics3DabiCommandBufferByteLength(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_physics3_dabi_command_buffer_command_count")
+	public static function getPhysics3DabiCommandBufferCommandCount(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_physics3_dabi_contact_buffer_count")
+	public static function getPhysics3DabiContactBufferCount(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_physics3_dabi_contact_buffer_point_count")
+	public static function getPhysics3DabiContactBufferPointCount(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_physics3_dabi_contact_buffer_required_count")
+	public static function getPhysics3DabiContactBufferRequiredCount(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_physics3_dabi_contact_buffer_required_point_count")
+	public static function getPhysics3DabiContactBufferRequiredPointCount(arg0:hl.Bytes):Int;
 	@:hlNative("flight", "flight_get_physics3_dabi_execution_result_byte_offset")
 	public static function getPhysics3DabiExecutionResultByteOffset(arg0:hl.Bytes):Int;
 	@:hlNative("flight", "flight_get_physics3_dabi_execution_result_command_index")
@@ -986,6 +1008,8 @@ extern class RawG2 {
 	public static function getRichTextWidth(arg0:flight._hl.FlightNode):Float;
 	@:hlNative("flight", "flight_get_rich_text_word_wrap")
 	public static function getRichTextWordWrap(arg0:flight._hl.FlightNode):Bool;
+	@:hlNative("flight", "flight_get_rich_text_wrapped_trailing_whitespace")
+	public static function getRichTextWrappedTrailingWhitespace(arg0:flight._hl.FlightNode):Int;
 	@:hlNative("flight", "flight_get_rim_modifier_definition")
 	public static function getRimModifierDefinition():hl.Bytes;
 	@:hlNative("flight", "flight_get_rim_modifier_kind")
@@ -1602,6 +1626,14 @@ extern class RawG2 {
 	public static function getSdkHostDecompressDeflate():hl.Bytes;
 	@:hlNative("flight", "flight_get_sdk_host_decompress_lzma")
 	public static function getSdkHostDecompressLzma():hl.Bytes;
+	@:hlNative("flight", "flight_get_selection_modifier_state_alt_key")
+	public static function getSelectionModifierStateAltKey(arg0:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_get_selection_modifier_state_ctrl_key")
+	public static function getSelectionModifierStateCtrlKey(arg0:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_get_selection_modifier_state_meta_key")
+	public static function getSelectionModifierStateMetaKey(arg0:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_get_selection_modifier_state_shift_key")
+	public static function getSelectionModifierStateShiftKey(arg0:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_get_sensor_reading_interval")
 	public static function getSensorReadingInterval(arg0:hl.Bytes):Float;
 	@:hlNative("flight", "flight_get_sensor_reading_timestamp")
@@ -2568,18 +2600,18 @@ extern class RawG2 {
 	public static function getStatechartInputKindNumber():Int;
 	@:hlNative("flight", "flight_get_statechart_input_kind_trigger")
 	public static function getStatechartInputKindTrigger():Int;
-	@:hlNative("flight", "flight_get_statechart_instance_raw_input_values")
-	public static function getStatechartInstanceRawInputValues(arg0:hl.Bytes, arg1:hl.Bytes, arg2:Int, arg3:hl.Bytes):Bool;
-	@:hlNative("flight", "flight_get_statechart_instance_raw_region_blend")
-	public static function getStatechartInstanceRawRegionBlend(arg0:hl.Bytes, arg1:hl.Bytes, arg2:Int, arg3:hl.Bytes):Bool;
-	@:hlNative("flight", "flight_get_statechart_instance_raw_region_duration")
-	public static function getStatechartInstanceRawRegionDuration(arg0:hl.Bytes, arg1:hl.Bytes, arg2:Int, arg3:hl.Bytes):Bool;
-	@:hlNative("flight", "flight_get_statechart_instance_raw_region_elapsed")
-	public static function getStatechartInstanceRawRegionElapsed(arg0:hl.Bytes, arg1:hl.Bytes, arg2:Int, arg3:hl.Bytes):Bool;
-	@:hlNative("flight", "flight_get_statechart_instance_raw_region_states")
-	public static function getStatechartInstanceRawRegionStates(arg0:hl.Bytes, arg1:hl.Bytes, arg2:Int, arg3:hl.Bytes):Bool;
-	@:hlNative("flight", "flight_get_statechart_instance_raw_region_transitions")
-	public static function getStatechartInstanceRawRegionTransitions(arg0:hl.Bytes, arg1:hl.Bytes, arg2:Int, arg3:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_get_statechart_instance_input_values")
+	public static function getStatechartInstanceInputValues(arg0:hl.Bytes, arg1:hl.Bytes, arg2:Int, arg3:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_get_statechart_instance_region_blend")
+	public static function getStatechartInstanceRegionBlend(arg0:hl.Bytes, arg1:hl.Bytes, arg2:Int, arg3:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_get_statechart_instance_region_duration")
+	public static function getStatechartInstanceRegionDuration(arg0:hl.Bytes, arg1:hl.Bytes, arg2:Int, arg3:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_get_statechart_instance_region_elapsed")
+	public static function getStatechartInstanceRegionElapsed(arg0:hl.Bytes, arg1:hl.Bytes, arg2:Int, arg3:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_get_statechart_instance_region_states")
+	public static function getStatechartInstanceRegionStates(arg0:hl.Bytes, arg1:hl.Bytes, arg2:Int, arg3:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_get_statechart_instance_region_transitions")
+	public static function getStatechartInstanceRegionTransitions(arg0:hl.Bytes, arg1:hl.Bytes, arg2:Int, arg3:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_get_statechart_region_initial_state_index")
 	public static function getStatechartRegionInitialStateIndex(arg0:hl.Bytes):Int;
 	@:hlNative("flight", "flight_get_statechart_region_states_at")
@@ -2970,36 +3002,4 @@ extern class RawG2 {
 	public static function getTextDirectionTopToBottom():Int;
 	@:hlNative("flight", "flight_get_text_feature_capitals")
 	public static function getTextFeatureCapitals():hl.Bytes;
-	@:hlNative("flight", "flight_get_text_feature_contextual_alternates")
-	public static function getTextFeatureContextualAlternates():hl.Bytes;
-	@:hlNative("flight", "flight_get_text_feature_discretionary_ligatures")
-	public static function getTextFeatureDiscretionaryLigatures():hl.Bytes;
-	@:hlNative("flight", "flight_get_text_feature_fractions")
-	public static function getTextFeatureFractions():hl.Bytes;
-	@:hlNative("flight", "flight_get_text_feature_kerning")
-	public static function getTextFeatureKerning():hl.Bytes;
-	@:hlNative("flight", "flight_get_text_feature_ligatures")
-	public static function getTextFeatureLigatures():hl.Bytes;
-	@:hlNative("flight", "flight_get_text_feature_old_style_figures")
-	public static function getTextFeatureOldStyleFigures():hl.Bytes;
-	@:hlNative("flight", "flight_get_text_feature_small_caps")
-	public static function getTextFeatureSmallCaps():hl.Bytes;
-	@:hlNative("flight", "flight_get_text_feature_stylistic_alternates")
-	public static function getTextFeatureStylisticAlternates():hl.Bytes;
-	@:hlNative("flight", "flight_get_text_feature_subscript")
-	public static function getTextFeatureSubscript():hl.Bytes;
-	@:hlNative("flight", "flight_get_text_feature_superscript")
-	public static function getTextFeatureSuperscript():hl.Bytes;
-	@:hlNative("flight", "flight_get_text_feature_tabular_figures")
-	public static function getTextFeatureTabularFigures():hl.Bytes;
-	@:hlNative("flight", "flight_get_text_feature_value")
-	public static function getTextFeatureValue(arg0:hl.Bytes):Int;
-	@:hlNative("flight", "flight_get_text_field_change_event_signal_slot_count")
-	public static function getTextFieldChangeEventSignalSlotCount(arg0:hl.Bytes):Int;
-	@:hlNative("flight", "flight_get_text_field_link_event_signal_slot_count")
-	public static function getTextFieldLinkEventSignalSlotCount(arg0:hl.Bytes):Int;
-	@:hlNative("flight", "flight_get_text_field_link_event_x")
-	public static function getTextFieldLinkEventX(arg0:hl.Bytes):Float;
-	@:hlNative("flight", "flight_get_text_field_link_event_y")
-	public static function getTextFieldLinkEventY(arg0:hl.Bytes):Float;
 }

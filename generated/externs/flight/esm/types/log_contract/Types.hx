@@ -39,8 +39,6 @@ typedef LogSpan = flight.esm.types.log.Types.LogSpan;
 
 typedef LogState = flight.esm.types.log.Types.LogState;
 
-typedef LogStateRaw = flight.esm.types.log.Types.LogState;
-
 typedef LogStateRef = flight.esm.types.log.Types.LogState;
 
 typedef LogTimer = flight.esm.types.log.Types.LogTimer;

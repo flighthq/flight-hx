@@ -16,6 +16,7 @@ extern class Contract {
   public static function computeTextBoundsRectangle(out:flight.esm.types.geometry.Types.Rectangle, spec:Dynamic, layout:flight.esm.types.textlayout.Types.TextLayoutResult):Void;
   public static function computeTextBoundsWidth(spec:Dynamic, layout:flight.esm.types.textlayout.Types.TextLayoutResult):Float;
   public static function computeTextLayout(out:flight.esm.types.textlayout.Types.TextLayoutResult, params:flight.esm.types.textlayout.Types.TextLayoutParams):Void;
+  public static function computeTextLayoutGroupRuns(out:Array<flight.esm.types.textlayout_contract.Types.TextLayoutGroupRun>, text:String, group:flight.esm.types.textlayout.Types.TextLayoutGroup):Float;
   public static function createRichTextContent():flight.esm.types.textlayout.Types.RichTextContent;
   public static function createTextLayoutGroup(format:flight.esm.types.textformat.Types.TextFormat, ?startIndex:Float, ?endIndex:Float):flight.esm.types.textlayout.Types.TextLayoutGroup;
   public static function createTextLayoutResult():flight.esm.types.textlayout.Types.TextLayoutResult;

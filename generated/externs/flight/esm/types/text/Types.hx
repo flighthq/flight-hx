@@ -1,6 +1,8 @@
 package flight.esm.types.text;
 
 #if (js && flight_esm)
+typedef CanvasTextFormatSupport = { fontKerning:Bool, letterSpacing:Bool };
+
 typedef NativeText = { data:flight.esm.types.text.Types.NativeTextData, enabled:Bool, kind:String, name:Null<String>, alpha:Float, visible:Bool, blendMode:Null<String>, clip:Null<flight.esm.types.clip.Types.ClipRegion>, material:Null<flight.esm.types.materials_contract.Types.Material2D>, materialData:Null<flight.esm.types.materials_contract.Types.MaterialData>, pivotX:Float, pivotY:Float, rotation:Float, scaleX:Float, scaleY:Float, skewX:Float, skewY:Float, x:Float, y:Float };
 
 typedef NativeTextData = { autoSize:flight.esm.types.textlayout.Types.TextAutoSize, height:Float, style:flight.esm.types.text.Types.NativeTextStyle, text:String, verticalAlign:flight.esm.types.textlayout.Types.TextVerticalAlign, width:Float };
@@ -9,7 +11,7 @@ typedef NativeTextStyle = { ?align:Null<String>, ?bold:Null<Bool>, ?color:Null<F
 
 typedef RichText = { data:flight.esm.types.text.Types.RichTextData, enabled:Bool, kind:String, name:Null<String>, alpha:Float, visible:Bool, blendMode:Null<String>, clip:Null<flight.esm.types.clip.Types.ClipRegion>, material:Null<flight.esm.types.materials_contract.Types.Material2D>, materialData:Null<flight.esm.types.materials_contract.Types.MaterialData>, pivotX:Float, pivotY:Float, rotation:Float, scaleX:Float, scaleY:Float, skewX:Float, skewY:Float, x:Float, y:Float };
 
-typedef RichTextData = { background:Bool, backgroundColor:Float, border:Bool, borderColor:Float, condenseWhite:Bool, defaultTextFormat:flight.esm.types.textformat.Types.TextFormat, maxChars:Float, mouseWheelEnabled:Bool, multiline:Bool, scrollH:Float, scrollV:Float, selectable:Bool, textColor:Float, textFormatRanges:Array<flight.esm.types.textformat.Types.TextFormatRangeRaw>, wordWrap:Bool, antialiasing:flight.esm.types.font.Types.GlyphAntialiasing, autoSize:flight.esm.types.textlayout.Types.TextAutoSize, fractionalPositioning:Bool, height:Float, hinting:flight.esm.types.font.Types.GlyphHinting, rasterScale:Float, rasterScaleMode:flight.esm.types.scene2d.Types.RasterScaleMode, smoothing:Bool, text:String, textFormat:flight.esm.types.textformat.Types.TextFormat, verticalAlign:flight.esm.types.textlayout.Types.TextVerticalAlign, width:Float };
+typedef RichTextData = { background:Bool, backgroundColor:Float, border:Bool, borderColor:Float, condenseWhite:Bool, defaultTextFormat:flight.esm.types.textformat.Types.TextFormat, maxChars:Float, mouseWheelEnabled:Bool, multiline:Bool, scrollH:Float, scrollV:Float, selectable:Bool, textColor:Float, textFormatRanges:Array<flight.esm.types.textformat.Types.TextFormatRange>, wordWrap:Bool, antialiasing:flight.esm.types.font.Types.GlyphAntialiasing, autoSize:flight.esm.types.textlayout.Types.TextAutoSize, fractionalPositioning:Bool, height:Float, hinting:flight.esm.types.font.Types.GlyphHinting, rasterScale:Float, rasterScaleMode:flight.esm.types.scene2d.Types.RasterScaleMode, smoothing:Bool, text:String, textFormat:flight.esm.types.textformat.Types.TextFormat, verticalAlign:flight.esm.types.textlayout.Types.TextVerticalAlign, width:Float, wrappedTrailingWhitespace:flight.esm.types.textlayout.Types.TextWrappedTrailingWhitespace };
 
 typedef TextFieldChangeEvent = { previousText:String, text:String };
 
@@ -29,7 +31,7 @@ typedef TextLabel = { data:flight.esm.types.text.Types.TextLabelData, enabled:Bo
 
 typedef TextLabelContentExplanation = { agreement:Bool, liveString:String, rasterizedString:Null<String>, revision:Float };
 
-typedef TextLabelData = { antialiasing:flight.esm.types.font.Types.GlyphAntialiasing, autoSize:flight.esm.types.textlayout.Types.TextAutoSize, fractionalPositioning:Bool, height:Float, hinting:flight.esm.types.font.Types.GlyphHinting, rasterScale:Float, rasterScaleMode:flight.esm.types.scene2d.Types.RasterScaleMode, smoothing:Bool, text:String, textFormat:flight.esm.types.textformat.Types.TextFormat, verticalAlign:flight.esm.types.textlayout.Types.TextVerticalAlign, width:Float };
+typedef TextLabelData = { antialiasing:flight.esm.types.font.Types.GlyphAntialiasing, autoSize:flight.esm.types.textlayout.Types.TextAutoSize, fractionalPositioning:Bool, height:Float, hinting:flight.esm.types.font.Types.GlyphHinting, rasterScale:Float, rasterScaleMode:flight.esm.types.scene2d.Types.RasterScaleMode, smoothing:Bool, text:String, textFormat:flight.esm.types.textformat.Types.TextFormat, verticalAlign:flight.esm.types.textlayout.Types.TextVerticalAlign, width:Float, wrappedTrailingWhitespace:flight.esm.types.textlayout.Types.TextWrappedTrailingWhitespace };
 
 #else
 #error "Flight ESM bindings require the JavaScript target and flight_esm."

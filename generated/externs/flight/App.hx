@@ -1352,6 +1352,81 @@ extern inline function getWindowBounds(out:WindowBounds, hostWindowGeometry:Host
 }
 #end
 #if (js && flight_esm)
+extern inline function getWindowScreenId(hostWindowGeometry:HostWindowGeometryCapability, win:Dynamic):Null<Float> {
+	return flight._js._fn.App.getWindowScreenId(hostWindowGeometry, win);
+}
+#else
+extern inline function getWindowScreenId(hostWindowGeometry:HostWindowGeometryCapability, win:Dynamic):Float {
+#if hl
+	return flight._hl._fn.App.getWindowScreenId(hostWindowGeometry, win);
+#elseif cpp
+	return flight._cpp._fn.App.getWindowScreenId(hostWindowGeometry, win);
+#else
+	#error "flight.App: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
+extern inline function getWindowFocusState(hostWindowFocus:HostWindowFocusCapability, win:Dynamic):Null<Bool> {
+	return flight._js._fn.App.getWindowFocusState(hostWindowFocus, win);
+}
+#else
+extern inline function getWindowFocusState(hostWindowFocus:HostWindowFocusCapability, win:Dynamic):Int {
+#if hl
+	return flight._hl._fn.App.getWindowFocusState(hostWindowFocus, win);
+#elseif cpp
+	return flight._cpp._fn.App.getWindowFocusState(hostWindowFocus, win);
+#else
+	#error "flight.App: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
+extern inline function getWindowFullscreenState(hostWindowFullscreen:HostWindowFullscreenCapability, win:Dynamic):Null<Bool> {
+	return flight._js._fn.App.getWindowFullscreenState(hostWindowFullscreen, win);
+}
+#else
+extern inline function getWindowFullscreenState(hostWindowFullscreen:HostWindowFullscreenCapability, win:Dynamic):Int {
+#if hl
+	return flight._hl._fn.App.getWindowFullscreenState(hostWindowFullscreen, win);
+#elseif cpp
+	return flight._cpp._fn.App.getWindowFullscreenState(hostWindowFullscreen, win);
+#else
+	#error "flight.App: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
+extern inline function getWindowMaximizedState(hostWindowState:HostWindowStateCapability, win:Dynamic):Null<Bool> {
+	return flight._js._fn.App.getWindowMaximizedState(hostWindowState, win);
+}
+#else
+extern inline function getWindowMaximizedState(hostWindowState:HostWindowStateCapability, win:Dynamic):Int {
+#if hl
+	return flight._hl._fn.App.getWindowMaximizedState(hostWindowState, win);
+#elseif cpp
+	return flight._cpp._fn.App.getWindowMaximizedState(hostWindowState, win);
+#else
+	#error "flight.App: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
+extern inline function getWindowMinimizedState(hostWindowState:HostWindowStateCapability, win:Dynamic):Null<Bool> {
+	return flight._js._fn.App.getWindowMinimizedState(hostWindowState, win);
+}
+#else
+extern inline function getWindowMinimizedState(hostWindowState:HostWindowStateCapability, win:Dynamic):Int {
+#if hl
+	return flight._hl._fn.App.getWindowMinimizedState(hostWindowState, win);
+#elseif cpp
+	return flight._cpp._fn.App.getWindowMinimizedState(hostWindowState, win);
+#else
+	#error "flight.App: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
 extern inline function hideWindow(hostWindowVisibility:HostWindowVisibilityCapability, win:Dynamic):Void {
 	flight._js._fn.App.hideWindow(hostWindowVisibility, win);
 }

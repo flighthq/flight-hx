@@ -300,7 +300,7 @@ extern class HostElectron {
 	@:native("electronHostWindowFullscreen")
 	public static function electronHostWindowFullscreen():flight._js.HostWindowFullscreenCapability;
 	@:native("electronHostWindowGeometry")
-	public static function electronHostWindowGeometry():flight._js.HostWindowGeometryCapability;
+	public static function electronHostWindowGeometry(?electron:flight._js.ElectronApi):flight._js.HostWindowGeometryCapability;
 	@:native("electronHostWindowHierarchy")
 	public static function electronHostWindowHierarchy():flight._js.HostWindowHierarchyCapability;
 	@:native("electronHostWindowLifecycle")

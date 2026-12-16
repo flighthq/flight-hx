@@ -47,11 +47,11 @@ typedef InputIngressSink = flight.esm.types.input.Types.InputIngressSink;
 
 typedef InputKeyRepeatOptions = flight.esm.types.input.Types.InputKeyRepeatOptions;
 
-typedef InputKeyRepeatTimerRaw = flight.esm.types.input.Types.InputKeyRepeatTimerRaw;
+typedef InputKeyRepeatTimer = flight.esm.types.input.Types.InputKeyRepeatTimer;
 
 typedef InputKeyboardData = flight.esm.types.input.Types.InputKeyboardData;
 
-typedef InputManagerRaw = flight.esm.types.input.Types.InputManagerRaw;
+typedef InputManager = flight.esm.types.input.Types.InputManager;
 
 typedef InputPointerData = flight.esm.types.input.Types.InputPointerData;
 
@@ -69,11 +69,11 @@ typedef InputPointerLockRequestReason = flight.esm.types.input.Types.InputPointe
 
 typedef InputRepeatCallback = flight.esm.types.input.Types.InputRepeatCallback;
 
-typedef InputSignalsRaw = flight.esm.types.input.Types.InputSignalsRaw;
+typedef InputSignals = flight.esm.types.input.Types.InputSignals;
 
-typedef InputStateRaw = flight.esm.types.input.Types.InputStateRaw;
+typedef InputState = flight.esm.types.input.Types.InputState;
 
-typedef InputTargetHandleRaw = flight.esm.types.input.Types.InputTargetHandleRaw;
+typedef InputTargetHandle = flight.esm.types.input.Types.InputTargetHandle;
 
 typedef InputTextCandidateRectangle = flight.esm.types.input.Types.InputTextCandidateRectangle;
 

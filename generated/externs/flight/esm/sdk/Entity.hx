@@ -3,7 +3,6 @@ package flight.esm.sdk;
 #if (js && flight_esm)
 @:jsRequire("@flighthq/sdk/entity")
 extern class Entity {
-  public static final Entity:Dynamic;
   public static function allocateEntity<Type>():flight.esm.types.entity_contract.Types.EntityConstruction<Type>;
   public static function areEntityRuntimeGuardsEnabled():Bool;
   public static function attachEntityBinding(entity:Dynamic, binding:Dynamic):Void;

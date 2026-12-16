@@ -13,12 +13,12 @@ extern class Contract {
   public static function createLassoSelection():flight.esm.types.selection.Types.LassoSelection;
   public static function createMarqueeSelection():flight.esm.types.selection.Types.MarqueeSelection;
   public static function createSelectionState<NodeType>():flight.esm.types.selection.Types.SelectionState<NodeType>;
-  public static function endLassoSelection(selection:flight.esm.types.selection.Types.LassoSelection):flight.esm.types.path_contract.Types.PathRaw;
+  public static function endLassoSelection(selection:flight.esm.types.selection.Types.LassoSelection):flight.esm.types.path.Types.Path;
   public static function endMarqueeSelection(selection:flight.esm.types.selection.Types.MarqueeSelection):flight.esm.types.geometry.Types.Rectangle;
   public static function findNodesInLassoSelection<NodeType>(selection:flight.esm.types.selection.Types.LassoSelection, candidates:Array<NodeType>):Array<NodeType>;
   public static function findNodesInMarqueeSelection<NodeType>(selection:flight.esm.types.selection.Types.MarqueeSelection, candidates:Array<NodeType>, ?mode:flight.esm.types.selection.Types.MarqueeSelectionMode):Array<NodeType>;
   public static function getActiveNode<NodeType>(state:flight.esm.types.selection.Types.SelectionState<NodeType>):Null<NodeType>;
-  public static function getLassoSelectionPath(selection:flight.esm.types.selection.Types.LassoSelection):flight.esm.types.path_contract.Types.PathRaw;
+  public static function getLassoSelectionPath(selection:flight.esm.types.selection.Types.LassoSelection):flight.esm.types.path.Types.Path;
   public static function getMarqueeRectangle(selection:flight.esm.types.selection.Types.MarqueeSelection):flight.esm.types.geometry.Types.Rectangle;
   public static function getSelectedNodes<NodeType>(state:flight.esm.types.selection.Types.SelectionState<NodeType>):Array<NodeType>;
   public static function getSelectionCount<NodeType>(state:flight.esm.types.selection.Types.SelectionState<NodeType>):Float;

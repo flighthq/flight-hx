@@ -88,12 +88,16 @@ extern class Media {
 	public static function setAudioBusSend(hostAudioMixer:flight._js.HostAudioMixerCapability, mixer:Dynamic, bus:Dynamic, target:Dynamic, gain:Float):Bool;
 	@:native("setAudioChannelEmitter")
 	public static function setAudioChannelEmitter(mixer:Dynamic, channel:Dynamic, emitter:Null<Dynamic>):Void;
+	@:native("setAudioChannelSend")
+	public static function setAudioChannelSend(hostAudioMixer:flight._js.HostAudioMixerCapability, mixer:Dynamic, channel:Dynamic, target:Dynamic, gain:Float):Bool;
 	@:native("setAudioMixerMasterGain")
 	public static function setAudioMixerMasterGain(hostAudioMixer:flight._js.HostAudioMixerCapability, mixer:Dynamic, value:Float):Float;
 	@:native("setAudioMixerMasterMuted")
 	public static function setAudioMixerMasterMuted(hostAudioMixer:flight._js.HostAudioMixerCapability, mixer:Dynamic, muted:Bool):Bool;
 	@:native("setAudioStreamEmitter")
 	public static function setAudioStreamEmitter(mixer:Dynamic, stream:Dynamic, emitter:Null<Dynamic>):Void;
+	@:native("setAudioStreamSend")
+	public static function setAudioStreamSend(hostAudioMixer:flight._js.HostAudioMixerCapability, mixer:Dynamic, stream:Dynamic, target:Dynamic, gain:Float):Bool;
 	@:native("stopAllAudioMixerChannels")
 	public static function stopAllAudioMixerChannels(mixer:Dynamic):Void;
 	@:native("unrouteAudioBusFromMixerBus")

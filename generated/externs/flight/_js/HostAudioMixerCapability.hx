@@ -17,6 +17,7 @@ typedef HostAudioMixerCapability = {
 	@:optional var setGraphListener:(graph:flight._js.AudioMixerGraphHandle, listener:flight._js.AudioListener) -> Bool;
 	var setMasterGain:(graph:flight._js.AudioMixerGraphHandle, gain:Float) -> Void;
 	@:optional var setSourceEmitter:(graph:flight._js.AudioMixerGraphHandle, source:flight._js.AudioSourceHandle, emitter:Null<flight._js.AudioEmitter>) -> Bool;
+	@:optional var setSourceSend:(graph:flight._js.AudioMixerGraphHandle, source:flight._js.AudioSourceHandle, target:flight._js.AudioBusNodeHandle, gain:Float) -> Bool;
 	var unrouteSource:(graph:flight._js.AudioMixerGraphHandle, source:flight._js.AudioSourceHandle) -> Void;
 	@:optional var updateMixerGraph:(graph:flight._js.AudioMixerGraphHandle) -> Void;
 };

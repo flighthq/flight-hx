@@ -17,7 +17,7 @@ extern class Statechart {
 	@:native("fireStatechartTrigger")
 	public static function fireStatechartTrigger(instance:Dynamic, inputIndex:Int):Void;
 	@:native("getStatechartInputIndex")
-	public static function getStatechartInputIndex(chart:flight._js.StatechartRaw, name:String):Int;
+	public static function getStatechartInputIndex(chart:flight._js.Statechart, name:String):Int;
 	@:native("getStatechartRegionBlend")
 	public static function getStatechartRegionBlend(instance:Dynamic, regionIndex:Int):Float;
 	@:native("getStatechartRegionState")
@@ -33,13 +33,13 @@ extern class Statechart {
 	@:native("getStatechartSignals")
 	public static function getStatechartSignals(instance:Dynamic):Null<flight._js.StatechartSignals>;
 	/** Native allocation release is unnecessary on JavaScript. */
-	public static inline function freeStatechartRawRef(ptr:flight._js.StatechartRaw):Void {}
+	public static inline function freeStatechartRef(ptr:flight._js.Statechart):Void {}
 	/** Native allocation release is unnecessary on JavaScript. */
 	public static inline function freeStatechartCondition(ptr:flight._js.StatechartCondition):Void {}
 	/** Native allocation release is unnecessary on JavaScript. */
 	public static inline function freeStatechartInput(ptr:flight._js.StatechartInput):Void {}
 	/** Native allocation release is unnecessary on JavaScript. */
-	public static inline function freeStatechartInstanceRawRef(ptr:flight._js.StatechartInstanceRaw):Void {}
+	public static inline function freeStatechartInstanceRef(ptr:flight._js.StatechartInstance):Void {}
 	/** Native allocation release is unnecessary on JavaScript. */
 	public static inline function freeStatechartRegion(ptr:flight._js.StatechartRegion):Void {}
 	/** Native allocation release is unnecessary on JavaScript. */

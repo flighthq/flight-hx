@@ -127,6 +127,8 @@ extern class Text {
 	public static function setRichTextWidth(source:flight._hl.FlightNode, value:Float):Void;
 	@:hlNative("flight", "flight_set_rich_text_word_wrap")
 	public static function setRichTextWordWrap(source:flight._hl.FlightNode, value:Bool):Void;
+	@:hlNative("flight", "flight_set_rich_text_wrapped_trailing_whitespace")
+	public static function setRichTextWrappedTrailingWhitespace(source:flight._hl.FlightNode, value:Int):Void;
 	@:hlNative("flight", "flight_compute_text_format_font_string")
 	public static function computeTextFormatFontString(format:flight._hl.TextFormat):hl.Bytes;
 	@:hlNative("flight", "flight_append_text_label_string")
@@ -149,6 +151,8 @@ extern class Text {
 	public static function setTextLabelVerticalAlign(source:flight._hl.FlightNode, value:Int):Void;
 	@:hlNative("flight", "flight_set_text_label_width")
 	public static function setTextLabelWidth(source:flight._hl.FlightNode, value:Float):Void;
+	@:hlNative("flight", "flight_set_text_label_wrapped_trailing_whitespace")
+	public static function setTextLabelWrappedTrailingWhitespace(source:flight._hl.FlightNode, value:Int):Void;
 	@:hlNative("flight", "flight_text_label_kind")
 	public static function textLabelKind():hl.Bytes;
 	@:hlNative("flight", "flight_get_text_layout")

@@ -981,6 +981,11 @@ void flight_exit_app_window_fullscreen(void * arg0, void (*arg1)(void *, bool, c
 void flight_flash_window_frame(void * arg0, void * arg1);
 void flight_focus_window(void * arg0, void * arg1);
 void flight_get_window_bounds(void * arg0, void * arg1, void * arg2);
+double flight_get_window_screen_id(void * arg0, void * arg1);
+int32_t flight_get_window_focus_state(void * arg0, void * arg1);
+int32_t flight_get_window_fullscreen_state(void * arg0, void * arg1);
+int32_t flight_get_window_maximized_state(void * arg0, void * arg1);
+int32_t flight_get_window_minimized_state(void * arg0, void * arg1);
 void flight_hide_window(void * arg0, void * arg1);
 /* On successful completion, caller owns the callback value; call flight_free_input_pointer_lock_request_outcome when done. */
 void flight_lock_app_input_pointer(void * arg0, void * arg1, void * arg2, void (*arg3)(void *, void *, char *), void * arg4);
@@ -1430,12 +1435,18 @@ float flight_get_audio_compressor_effect_release(void * arg0);
 float flight_set_audio_compressor_effect_release(void * arg0, float arg1);
 float flight_get_audio_compressor_effect_threshold(void * arg0);
 float flight_set_audio_compressor_effect_threshold(void * arg0, float arg1);
+float flight_get_audio_delay_effect_damping(void * arg0);
+float flight_set_audio_delay_effect_damping(void * arg0, float arg1);
 float flight_get_audio_delay_effect_delay_time(void * arg0);
 float flight_set_audio_delay_effect_delay_time(void * arg0, float arg1);
 float flight_get_audio_delay_effect_feedback(void * arg0);
 float flight_set_audio_delay_effect_feedback(void * arg0, float arg1);
+float flight_get_audio_delay_effect_left_delay_time(void * arg0);
+float flight_set_audio_delay_effect_left_delay_time(void * arg0, float arg1);
 float flight_get_audio_delay_effect_mix(void * arg0);
 float flight_set_audio_delay_effect_mix(void * arg0, float arg1);
+float flight_get_audio_delay_effect_right_delay_time(void * arg0);
+float flight_set_audio_delay_effect_right_delay_time(void * arg0, float arg1);
 /* Returns the filter_type discriminant; 0 for a NULL handle. */
 uint32_t flight_get_audio_filter_effect_filter_type(void * arg0);
 /* Stores a valid filter_type discriminant and returns true; a NULL handle or a value that names no variant returns false and changes nothing. */
@@ -3400,12 +3411,6 @@ double flight_get_collision_heightfield3_d_rotation_z(void * arg0);
 double flight_set_collision_heightfield3_d_rotation_z(void * arg0, double arg1);
 double flight_get_collision_heightfield3_d_rotation_w(void * arg0);
 double flight_set_collision_heightfield3_d_rotation_w(void * arg0, double arg1);
-/* Caller owns the return value; call flight_free_hsl_color when done. */
-void * flight_hsl_color(void);
-/* Caller owns the return value; call flight_free_hsv_color when done. */
-void * flight_hsv_color(void);
-/* Caller owns the return value; call flight_free_linear_color when done. */
-void * flight_linear_color(void);
 uint32_t flight_color_from_kelvin(float arg0);
 /* Caller owns the return value; call flight_free_hsl_color when done. */
 void * flight_allocate_hsl_color(void);
@@ -3573,6 +3578,14 @@ size_t flight_compress_deflate_zlib_result_len(void * arg0);
 /* Borrowed return; do not free; valid while the flight_compress_deflate_zlib result handle remains alive. */
 void * flight_compress_deflate_zlib_result_get(void * arg0, size_t arg1);
 void flight_compress_deflate_zlib_result_free(void * arg0);
+/* Caller owns the return value; call flight_copy_deflate_decode_data_result_free when done. */
+void * flight_copy_deflate_decode_data(void * arg0);
+size_t flight_copy_deflate_decode_data_result_len(void * arg0);
+/* Borrowed return; do not free; valid while the flight_copy_deflate_decode_data result handle remains alive. */
+void * flight_copy_deflate_decode_data_result_get(void * arg0, size_t arg1);
+void flight_copy_deflate_decode_data_result_free(void * arg0);
+/* Caller owns the return value; call flight_free_deflate_decode_result when done. */
+void * flight_decode_deflate_member(void * arg0, size_t arg1, size_t arg2, uint32_t arg3);
 /* Caller owns the return value; call flight_decompress_deflate_result_free when done. */
 void * flight_decompress_deflate(void * arg0, size_t arg1, size_t arg2, uint32_t arg3);
 size_t flight_decompress_deflate_result_len(void * arg0);
@@ -3596,6 +3609,10 @@ void * flight_compress_lzma_result_get(void * arg0, size_t arg1);
 void flight_compress_lzma_result_free(void * arg0);
 size_t flight_get_deflate_decode_result_consumed_length(void * arg0);
 size_t flight_set_deflate_decode_result_consumed_length(void * arg0, size_t arg1);
+/* Returns the reason discriminant; 0 for a NULL handle. */
+uint32_t flight_get_deflate_decode_result_reason(void * arg0);
+/* Stores a valid reason discriminant and returns true; a NULL handle or a value that names no variant returns false and changes nothing. */
+bool flight_set_deflate_decode_result_reason(void * arg0, uint32_t arg1);
 /* Caller owns the return value; call flight_free_connectivity when done. */
 void * flight_create_connectivity(void);
 /* Caller owns the return value; call flight_free_connectivity_reachability when done. */
@@ -5121,6 +5138,13 @@ void flight_register_wgpu_convolution_effect(void * arg0);
 /* Returns a new owned WgpuEffectRunner holding the SDK function wgpu_convolution_effect_runner as a value, for any function that takes a WgpuEffectRunner. Release it with flight_free_wgpu_effect_runner. */
 /* Caller owns the return value; call flight_free_wgpu_effect_runner when done. */
 FlightWgpuEffectRunner * flight_wgpu_convolution_effect_runner(void);
+/* Returns without touching state, with its failure value where it returns one, when state is NULL, another call on any thread holds state, or an open render pass handle borrows state. */
+void flight_apply_convolution_effect_large_kernel_to_wgpu(void * arg0, void * arg1, void * arg2, void * arg3);
+/* Returns without touching state, with its failure value where it returns one, when state is NULL, another call on any thread holds state, or an open render pass handle borrows state. */
+void flight_register_wgpu_convolution_effect_large_kernel(void * arg0);
+/* Returns a new owned WgpuEffectRunner holding the SDK function wgpu_convolution_effect_large_kernel_runner as a value, for any function that takes a WgpuEffectRunner. Release it with flight_free_wgpu_effect_runner. */
+/* Caller owns the return value; call flight_free_wgpu_effect_runner when done. */
+FlightWgpuEffectRunner * flight_wgpu_convolution_effect_large_kernel_runner(void);
 /* Returns without touching state, with its failure value where it returns one, when state is NULL, another call on any thread holds state, or an open render pass handle borrows state. */
 void flight_register_wgpu_crt_effect(void * arg0);
 /* Returns a new owned WgpuEffectRunner holding the SDK function wgpu_crt_effect_runner as a value, for any function that takes a WgpuEffectRunner. Release it with flight_free_wgpu_effect_runner. */
@@ -7633,6 +7657,27 @@ bool flight_clear_input_gamepad_connect_data_native_device_id(void * arg0);
 /* Caller owns the return value; call flight_free_string when done. */
 char * flight_get_input_gamepad_connect_data_native_device_id(void * arg0);
 bool flight_set_input_gamepad_connect_data_native_device_id(void * arg0, const char * arg1);
+bool flight_has_input_gamepad_connect_data_instance_id(void * arg0);
+bool flight_clear_input_gamepad_connect_data_instance_id(void * arg0);
+bool flight_get_input_gamepad_connect_data_instance_id(void * arg0, uint32_t * arg1);
+bool flight_set_input_gamepad_connect_data_instance_id(void * arg0, uint32_t arg1);
+bool flight_has_input_gamepad_connect_data_model_id(void * arg0);
+bool flight_clear_input_gamepad_connect_data_model_id(void * arg0);
+/* Caller owns the return value; call flight_free_string when done. */
+char * flight_get_input_gamepad_connect_data_model_id(void * arg0);
+bool flight_set_input_gamepad_connect_data_model_id(void * arg0, const char * arg1);
+bool flight_has_input_gamepad_connect_data_axis_count(void * arg0);
+bool flight_clear_input_gamepad_connect_data_axis_count(void * arg0);
+bool flight_get_input_gamepad_connect_data_axis_count(void * arg0, uint32_t * arg1);
+bool flight_set_input_gamepad_connect_data_axis_count(void * arg0, uint32_t arg1);
+bool flight_has_input_gamepad_connect_data_button_count(void * arg0);
+bool flight_clear_input_gamepad_connect_data_button_count(void * arg0);
+bool flight_get_input_gamepad_connect_data_button_count(void * arg0, uint32_t * arg1);
+bool flight_set_input_gamepad_connect_data_button_count(void * arg0, uint32_t arg1);
+bool flight_has_input_gamepad_connect_data_hat_count(void * arg0);
+bool flight_clear_input_gamepad_connect_data_hat_count(void * arg0);
+bool flight_get_input_gamepad_connect_data_hat_count(void * arg0, uint32_t * arg1);
+bool flight_set_input_gamepad_connect_data_hat_count(void * arg0, uint32_t arg1);
 bool flight_has_input_gamepad_connect_data_product_id(void * arg0);
 bool flight_clear_input_gamepad_connect_data_product_id(void * arg0);
 bool flight_get_input_gamepad_connect_data_product_id(void * arg0, uint16_t * arg1);
@@ -10026,9 +10071,11 @@ bool flight_set_audio_bus_muted(void * arg0, void * arg1, void * arg2, bool arg3
 float flight_set_audio_bus_pan(void * arg0, void * arg1, void * arg2, float arg3);
 bool flight_set_audio_bus_send(void * arg0, void * arg1, void * arg2, void * arg3, float arg4);
 void flight_set_audio_channel_emitter(void * arg0, void * arg1, void * arg2);
+bool flight_set_audio_channel_send(void * arg0, void * arg1, void * arg2, void * arg3, float arg4);
 float flight_set_audio_mixer_master_gain(void * arg0, void * arg1, float arg2);
 bool flight_set_audio_mixer_master_muted(void * arg0, void * arg1, bool arg2);
 void flight_set_audio_stream_emitter(void * arg0, void * arg1, void * arg2);
+bool flight_set_audio_stream_send(void * arg0, void * arg1, void * arg2, void * arg3, float arg4);
 void flight_stop_all_audio_mixer_channels(void * arg0);
 bool flight_unroute_audio_bus_from_mixer_bus(void * arg0, void * arg1, void * arg2);
 void flight_unroute_audio_channel_from_mixer_bus(void * arg0, void * arg1, void * arg2);
@@ -16610,6 +16657,14 @@ float flight_get_wgpu_render_pass_viewport_height(void * arg0);
 float flight_set_wgpu_render_pass_viewport_height(void * arg0, float arg1);
 float flight_get_wgpu_render_pass_viewport_width(void * arg0);
 float flight_set_wgpu_render_pass_viewport_width(void * arg0, float arg1);
+uint32_t flight_get_wgpu_custom_draw_target_height(void * arg0);
+uint32_t flight_set_wgpu_custom_draw_target_height(void * arg0, uint32_t arg1);
+uint32_t flight_get_wgpu_custom_draw_target_sample_count(void * arg0);
+uint32_t flight_set_wgpu_custom_draw_target_sample_count(void * arg0, uint32_t arg1);
+uint32_t flight_get_wgpu_custom_draw_target_stencil_reference(void * arg0);
+uint32_t flight_set_wgpu_custom_draw_target_stencil_reference(void * arg0, uint32_t arg1);
+uint32_t flight_get_wgpu_custom_draw_target_width(void * arg0);
+uint32_t flight_set_wgpu_custom_draw_target_width(void * arg0, uint32_t arg1);
 uint32_t flight_get_wgpu_saved_pass_state_current_mask_depth(void * arg0);
 uint32_t flight_set_wgpu_saved_pass_state_current_mask_depth(void * arg0, uint32_t arg1);
 bool flight_get_wgpu_saved_pass_state_mask_write_mode(void * arg0);
@@ -17974,12 +18029,18 @@ uint32_t flight_get_wgpu_render_stats_batch_flush_count(void * arg0);
 uint32_t flight_set_wgpu_render_stats_batch_flush_count(void * arg0, uint32_t arg1);
 uint32_t flight_get_wgpu_render_stats_texture_upload_count(void * arg0);
 uint32_t flight_set_wgpu_render_stats_texture_upload_count(void * arg0, uint32_t arg1);
+double flight_get_wgpu_shape_renderer_data_alloc_h(void * arg0);
+double flight_set_wgpu_shape_renderer_data_alloc_h(void * arg0, double arg1);
+double flight_get_wgpu_shape_renderer_data_alloc_w(void * arg0);
+double flight_set_wgpu_shape_renderer_data_alloc_w(void * arg0, double arg1);
 int64_t flight_get_wgpu_shape_renderer_data_last_content_id(void * arg0);
 int64_t flight_set_wgpu_shape_renderer_data_last_content_id(void * arg0, int64_t arg1);
 double flight_get_wgpu_shape_renderer_data_last_h(void * arg0);
 double flight_set_wgpu_shape_renderer_data_last_h(void * arg0, double arg1);
-double flight_get_wgpu_shape_renderer_data_last_pixel_ratio(void * arg0);
-double flight_set_wgpu_shape_renderer_data_last_pixel_ratio(void * arg0, double arg1);
+double flight_get_wgpu_shape_renderer_data_last_pixel_ratio_x(void * arg0);
+double flight_set_wgpu_shape_renderer_data_last_pixel_ratio_x(void * arg0, double arg1);
+double flight_get_wgpu_shape_renderer_data_last_pixel_ratio_y(void * arg0);
+double flight_set_wgpu_shape_renderer_data_last_pixel_ratio_y(void * arg0, double arg1);
 double flight_get_wgpu_shape_renderer_data_last_w(void * arg0);
 double flight_set_wgpu_shape_renderer_data_last_w(void * arg0, double arg1);
 int64_t flight_get_wgpu_shape_renderer_data_mesh_version(void * arg0);
@@ -20054,6 +20115,14 @@ void flight_select_node(void * arg0, const FlightNode * arg1);
 void flight_toggle_node_selection(void * arg0, const FlightNode * arg1);
 void flight_apply_pointer_selection_policy(void * arg0, const FlightNode * arg1, void * arg2);
 void flight_apply_pointer_up_selection_policy(void * arg0, const FlightNode * arg1, void * arg2, bool arg3);
+bool flight_get_selection_modifier_state_alt_key(void * arg0);
+bool flight_set_selection_modifier_state_alt_key(void * arg0, bool arg1);
+bool flight_get_selection_modifier_state_ctrl_key(void * arg0);
+bool flight_set_selection_modifier_state_ctrl_key(void * arg0, bool arg1);
+bool flight_get_selection_modifier_state_meta_key(void * arg0);
+bool flight_set_selection_modifier_state_meta_key(void * arg0, bool arg1);
+bool flight_get_selection_modifier_state_shift_key(void * arg0);
+bool flight_set_selection_modifier_state_shift_key(void * arg0, bool arg1);
 /* Caller owns the return value; call flight_free_motion_reading when done. */
 void * flight_create_motion_reading(void);
 /* Caller owns the return value; call flight_free_orientation_reading when done. */
@@ -22475,13 +22544,13 @@ bool flight_set_spritesheet_parse_options_image_width(void * arg0, float arg1);
 bool flight_are_statechart_guards_enabled(void * arg0);
 void flight_disable_statechart_guards(void * arg0);
 void flight_enable_statechart_guards(void * arg0, void * arg1, void * arg2, double (*arg3)(void *), void * arg4, void (*arg5)(void *));
-/* Caller owns the return value; call flight_free_statechart_raw_ref when done. */
+/* Caller owns the return value; call flight_free_statechart_ref when done. */
 void * flight_create_statechart(void * arg0, void * arg1);
 /* Caller owns the return value; call flight_free_statechart_condition when done. */
 void * flight_create_statechart_condition(int32_t arg0, uint32_t arg1, double arg2);
 /* Caller owns the return value; call flight_free_statechart_input when done. */
 void * flight_create_statechart_input(uint32_t arg0, double arg1);
-/* Caller owns the return value; call flight_free_statechart_instance_raw_ref when done. */
+/* Caller owns the return value; call flight_free_statechart_instance_ref when done. */
 void * flight_create_statechart_instance(void * arg0);
 /* Caller owns the return value; call flight_free_statechart_region when done. */
 void * flight_create_statechart_region(int32_t arg0, void * arg1);
@@ -22552,11 +22621,11 @@ bool flight_clear_statechart_region_name(void * arg0);
 /* Caller owns the return value; call flight_free_string when done. */
 char * flight_get_statechart_region_name(void * arg0);
 bool flight_set_statechart_region_name(void * arg0, const char * arg1);
-bool flight_has_statechart_raw_name(void * arg0);
-bool flight_clear_statechart_raw_name(void * arg0);
+bool flight_has_statechart_name(void * arg0);
+bool flight_clear_statechart_name(void * arg0);
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_get_statechart_raw_name(void * arg0);
-bool flight_set_statechart_raw_name(void * arg0, const char * arg1);
+char * flight_get_statechart_name(void * arg0);
+bool flight_set_statechart_name(void * arg0, const char * arg1);
 float flight_get_statechart_transition_explanation_blend(void * arg0);
 float flight_set_statechart_transition_explanation_blend(void * arg0, float arg1);
 int32_t flight_get_statechart_transition_explanation_condition_index(void * arg0);
@@ -22574,29 +22643,29 @@ int32_t flight_set_statechart_transition_explanation_target_state_index(void * a
 int32_t flight_get_statechart_transition_explanation_transition_index(void * arg0);
 int32_t flight_set_statechart_transition_explanation_transition_index(void * arg0, int32_t arg1);
 /* Reports the input_values length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
-bool flight_get_statechart_instance_raw_input_values(void * arg0, void * arg1, size_t arg2, void * arg3);
+bool flight_get_statechart_instance_input_values(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces input_values with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_statechart_instance_raw_input_values(void * arg0, void * arg1, size_t arg2);
+bool flight_set_statechart_instance_input_values(void * arg0, void * arg1, size_t arg2);
 /* Reports the region_blend length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
-bool flight_get_statechart_instance_raw_region_blend(void * arg0, void * arg1, size_t arg2, void * arg3);
+bool flight_get_statechart_instance_region_blend(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces region_blend with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_statechart_instance_raw_region_blend(void * arg0, void * arg1, size_t arg2);
+bool flight_set_statechart_instance_region_blend(void * arg0, void * arg1, size_t arg2);
 /* Reports the region_duration length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
-bool flight_get_statechart_instance_raw_region_duration(void * arg0, void * arg1, size_t arg2, void * arg3);
+bool flight_get_statechart_instance_region_duration(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces region_duration with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_statechart_instance_raw_region_duration(void * arg0, void * arg1, size_t arg2);
+bool flight_set_statechart_instance_region_duration(void * arg0, void * arg1, size_t arg2);
 /* Reports the region_elapsed length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
-bool flight_get_statechart_instance_raw_region_elapsed(void * arg0, void * arg1, size_t arg2, void * arg3);
+bool flight_get_statechart_instance_region_elapsed(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces region_elapsed with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_statechart_instance_raw_region_elapsed(void * arg0, void * arg1, size_t arg2);
+bool flight_set_statechart_instance_region_elapsed(void * arg0, void * arg1, size_t arg2);
 /* Reports the region_states length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
-bool flight_get_statechart_instance_raw_region_states(void * arg0, void * arg1, size_t arg2, void * arg3);
+bool flight_get_statechart_instance_region_states(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces region_states with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_statechart_instance_raw_region_states(void * arg0, void * arg1, size_t arg2);
+bool flight_set_statechart_instance_region_states(void * arg0, void * arg1, size_t arg2);
 /* Reports the region_transitions length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
-bool flight_get_statechart_instance_raw_region_transitions(void * arg0, void * arg1, size_t arg2, void * arg3);
+bool flight_get_statechart_instance_region_transitions(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces region_transitions with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_statechart_instance_raw_region_transitions(void * arg0, void * arg1, size_t arg2);
+bool flight_set_statechart_instance_region_transitions(void * arg0, void * arg1, size_t arg2);
 /* Caller owns the return value; call flight_free_status_bar when done. */
 void * flight_create_status_bar(void);
 /* Caller owns the return value; call flight_free_status_bar_info when done. */
@@ -22918,6 +22987,7 @@ void flight_set_rich_text_text_color(const FlightNode * arg0, uint32_t arg1);
 void flight_set_rich_text_vertical_align(const FlightNode * arg0, uint32_t arg1);
 void flight_set_rich_text_width(const FlightNode * arg0, double arg1);
 void flight_set_rich_text_word_wrap(const FlightNode * arg0, bool arg1);
+void flight_set_rich_text_wrapped_trailing_whitespace(const FlightNode * arg0, uint32_t arg1);
 /* Caller owns the return value; call flight_free_string when done. */
 char * flight_compute_text_format_font_string(void * arg0);
 /* Caller owns the return value; call flight_free_node when done. */
@@ -22935,6 +23005,7 @@ void flight_set_text_label_height(const FlightNode * arg0, double arg1);
 void flight_set_text_label_string(const FlightNode * arg0, const char * arg1);
 void flight_set_text_label_vertical_align(const FlightNode * arg0, uint32_t arg1);
 void flight_set_text_label_width(const FlightNode * arg0, double arg1);
+void flight_set_text_label_wrapped_trailing_whitespace(const FlightNode * arg0, uint32_t arg1);
 /* Caller owns the return value; call flight_free_string when done. */
 char * flight_text_label_kind(void);
 /* Caller owns the return value; call flight_free_text_layout_result_ref when done. */
@@ -23000,6 +23071,8 @@ uint32_t flight_get_text_label_vertical_align(const FlightNode * arg0);
 double flight_get_text_label_width(const FlightNode * arg0);
 double flight_get_text_label_data_width(void * arg0);
 double flight_set_text_label_data_width(void * arg0, double arg1);
+/* Returns the TextLabel.data.wrapped_trailing_whitespace discriminant, or 0 for a NULL or wrong-kind node handle. */
+uint32_t flight_get_text_label_wrapped_trailing_whitespace(const FlightNode * arg0);
 bool flight_has_native_text_style_align(void * arg0);
 bool flight_clear_native_text_style_align(void * arg0);
 bool flight_get_native_text_style_align(void * arg0, uint32_t * arg1);
@@ -23129,6 +23202,8 @@ uint32_t flight_get_rich_text_vertical_align(const FlightNode * arg0);
 double flight_get_rich_text_width(const FlightNode * arg0);
 /* Returns RichText.data.word_wrap, or its zero value for a NULL or wrong-kind node handle. */
 bool flight_get_rich_text_word_wrap(const FlightNode * arg0);
+/* Returns the RichText.data.wrapped_trailing_whitespace discriminant, or 0 for a NULL or wrong-kind node handle. */
+uint32_t flight_get_rich_text_wrapped_trailing_whitespace(const FlightNode * arg0);
 size_t flight_get_text_input_history_entry_caret_index_after(void * arg0);
 size_t flight_set_text_input_history_entry_caret_index_after(void * arg0, size_t arg1);
 size_t flight_get_text_input_history_entry_caret_index_before(void * arg0);
@@ -28738,6 +28813,26 @@ uint32_t flight_get_gamepad_button_kind_touchpad(void);
 uint32_t flight_get_gamepad_button_kind_trigger_left(void);
 /* Returns the GamepadButtonKind.TriggerRight discriminant. */
 uint32_t flight_get_gamepad_button_kind_trigger_right(void);
+/* Returns the GamepadButtonKind.Misc1 discriminant. */
+uint32_t flight_get_gamepad_button_kind_misc1(void);
+/* Returns the GamepadButtonKind.Misc2 discriminant. */
+uint32_t flight_get_gamepad_button_kind_misc2(void);
+/* Returns the GamepadButtonKind.Misc3 discriminant. */
+uint32_t flight_get_gamepad_button_kind_misc3(void);
+/* Returns the GamepadButtonKind.Misc4 discriminant. */
+uint32_t flight_get_gamepad_button_kind_misc4(void);
+/* Returns the GamepadButtonKind.Misc5 discriminant. */
+uint32_t flight_get_gamepad_button_kind_misc5(void);
+/* Returns the GamepadButtonKind.Misc6 discriminant. */
+uint32_t flight_get_gamepad_button_kind_misc6(void);
+/* Returns the GamepadButtonKind.RightPaddle1 discriminant. */
+uint32_t flight_get_gamepad_button_kind_right_paddle1(void);
+/* Returns the GamepadButtonKind.LeftPaddle1 discriminant. */
+uint32_t flight_get_gamepad_button_kind_left_paddle1(void);
+/* Returns the GamepadButtonKind.RightPaddle2 discriminant. */
+uint32_t flight_get_gamepad_button_kind_right_paddle2(void);
+/* Returns the GamepadButtonKind.LeftPaddle2 discriminant. */
+uint32_t flight_get_gamepad_button_kind_left_paddle2(void);
 /* Returns the GamepadMapping.Standard discriminant. */
 uint32_t flight_get_gamepad_mapping_standard(void);
 /* Returns the GamepadMapping.Raw discriminant. */
@@ -36851,6 +36946,8 @@ char * flight_get_composite_operator_key_at(size_t arg0);
 /* Returns an owned copy of the value of the COMPOSITE_OPERATOR entry at index, freed with flight_free_string. An index past the end returns NULL. */
 /* Caller owns the return value; call flight_free_string when done. */
 char * flight_get_composite_operator_value_at(size_t arg0);
+/* Returns the MAX_CONVOLUTION_EFFECT_WGPU_LARGE_KERNEL_SIZE constant. */
+uint32_t flight_get_max_convolution_effect_wgpu_large_kernel_size(void);
 /* Returns an owned copy of the ENTITY_RUNTIME_KEY constant text; call flight_free_string when done. */
 /* Caller owns the return value; call flight_free_string when done. */
 char * flight_get_entity_runtime_key(void);
@@ -39790,8 +39887,8 @@ void flight_free_spritesheet_frame_ref(void * arg0);
 void flight_free_spritesheet_player_ref(void * arg0);
 void flight_free_ssao_effect_ref(void * arg0);
 void flight_free_ssr_effect_ref(void * arg0);
-void flight_free_statechart_instance_raw_ref(void * arg0);
-void flight_free_statechart_raw_ref(void * arg0);
+void flight_free_statechart_ref(void * arg0);
+void flight_free_statechart_instance_ref(void * arg0);
 void flight_free_taa_effect_ref(void * arg0);
 void flight_free_tab_bar_controller_signals_ref(void * arg0);
 void flight_free_text_field_signals_ref(void * arg0);

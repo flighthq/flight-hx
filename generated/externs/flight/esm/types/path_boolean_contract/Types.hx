@@ -15,8 +15,6 @@ typedef PathBooleanFillRule = flight.esm.types.path_boolean.Types.PathBooleanFil
 
 typedef PathBooleanKernel = flight.esm.types.path_boolean.Types.PathBooleanKernel;
 
-typedef PathBooleanKernelRaw = { computePathBoolean:flight.esm.types.path_boolean.Types.ComputePathBooleanFunction };
-
 typedef PathBooleanOperation = flight.esm.types.path_boolean.Types.PathBooleanOperation;
 
 typedef PathBooleanOptions = flight.esm.types.path_boolean.Types.PathBooleanOptions;

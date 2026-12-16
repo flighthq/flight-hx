@@ -127,6 +127,8 @@ extern class Text {
 	public static function setRichTextWidth(source:flight._cpp.FlightNode, value:Float):Void;
 	@:native("flight_set_rich_text_word_wrap")
 	public static function setRichTextWordWrap(source:flight._cpp.FlightNode, value:Bool):Void;
+	@:native("flight_set_rich_text_wrapped_trailing_whitespace")
+	public static function setRichTextWrappedTrailingWhitespace(source:flight._cpp.FlightNode, value:Int):Void;
 	@:native("flight_compute_text_format_font_string")
 	public static function computeTextFormatFontString(format:flight._cpp.TextFormat):cpp.ConstCharStar;
 	@:native("flight_append_text_label_string")
@@ -149,6 +151,8 @@ extern class Text {
 	public static function setTextLabelVerticalAlign(source:flight._cpp.FlightNode, value:Int):Void;
 	@:native("flight_set_text_label_width")
 	public static function setTextLabelWidth(source:flight._cpp.FlightNode, value:Float):Void;
+	@:native("flight_set_text_label_wrapped_trailing_whitespace")
+	public static function setTextLabelWrappedTrailingWhitespace(source:flight._cpp.FlightNode, value:Int):Void;
 	@:native("flight_text_label_kind")
 	public static function textLabelKind():cpp.ConstCharStar;
 	@:native("flight_get_text_layout")

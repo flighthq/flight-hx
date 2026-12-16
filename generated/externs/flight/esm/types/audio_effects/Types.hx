@@ -3,7 +3,7 @@ package flight.esm.types.audio_effects;
 #if (js && flight_esm)
 typedef AudioCompressorEffect = { attack:Float, knee:Float, ratio:Float, release:Float, threshold:Float, kind:String };
 
-typedef AudioDelayEffect = { delayTime:Float, feedback:Float, mix:Float, kind:String };
+typedef AudioDelayEffect = { damping:Float, delayTime:Float, feedback:Float, leftDelayTime:Float, mix:Float, rightDelayTime:Float, kind:String };
 
 typedef AudioEffect = { kind:String };
 

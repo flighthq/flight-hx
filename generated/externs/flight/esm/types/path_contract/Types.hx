@@ -13,15 +13,11 @@ typedef PathMeshTyped = flight.esm.types.path.Types.PathMeshTyped;
 
 typedef PathMorph = flight.esm.types.path.Types.PathMorph;
 
-typedef PathMorphBuildResult = { ?contour:Null<Float>, issue:flight.esm.types.path.Types.PathMorphCreationReason, ?morph:Null<flight.esm.types.path_contract.Types.PathMorphRaw> };
+typedef PathMorphBuildResult = { ?contour:Null<Float>, issue:flight.esm.types.path.Types.PathMorphCreationReason, ?morph:Null<flight.esm.types.path.Types.PathMorph> };
 
 typedef PathMorphCreationExplanation = flight.esm.types.path.Types.PathMorphCreationExplanation;
 
 typedef PathMorphCreationReason = flight.esm.types.path.Types.PathMorphCreationReason;
-
-typedef PathMorphRaw = { commands:Array<Float>, startData:Array<Float>, endData:Array<Float>, winding:flight.esm.types.path.Types.PathWinding };
-
-typedef PathRaw = { commands:Array<Float>, data:Array<Float>, winding:flight.esm.types.path.Types.PathWinding };
 
 typedef PathSegment = flight.esm.types.path.Types.PathSegment;
 

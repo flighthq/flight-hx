@@ -13,7 +13,7 @@ typedef PathBooleanExplanationReason = String;
 
 typedef PathBooleanFillRule = String;
 
-typedef PathBooleanKernel = flight.esm.types.path_boolean_contract.Types.PathBooleanKernelRaw;
+typedef PathBooleanKernel = { computePathBoolean:flight.esm.types.path_boolean.Types.ComputePathBooleanFunction };
 
 typedef PathBooleanOperation = String;
 

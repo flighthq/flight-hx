@@ -15,7 +15,7 @@ typedef FocusManager<N> = { focused:Null<N>, root:N, wrap:Bool };
 
 typedef FocusManagerOptions = { ?wrap:Null<Bool> };
 
-typedef FocusNavigationInput = { onKeyDown:flight.esm.types.signals_contract.Types.SignalRaw<flight.esm.types.input.Types.InputKeyboardData> };
+typedef FocusNavigationInput = { onKeyDown:flight.esm.types.signals.Types.Signal<flight.esm.types.input.Types.InputKeyboardData> };
 
 typedef FocusNavigationOptions = { ?arrowKeys:Null<Bool> };
 
@@ -35,7 +35,7 @@ typedef InteractionDispatchLayerOptions = { ?priority:Null<Float> };
 
 typedef InteractionHitEligibility = { eligible:Bool, hasEligibleInSubtree:Bool };
 
-typedef InteractionInputSource = { onKeyDown:flight.esm.types.signals_contract.Types.SignalRaw<flight.esm.types.input.Types.InputKeyboardData>, onKeyUp:flight.esm.types.signals_contract.Types.SignalRaw<flight.esm.types.input.Types.InputKeyboardData>, onPointerCancel:flight.esm.types.signals_contract.Types.SignalRaw<flight.esm.types.input.Types.InputPointerData>, onPointerDown:flight.esm.types.signals_contract.Types.SignalRaw<flight.esm.types.input.Types.InputPointerData>, onPointerMove:flight.esm.types.signals_contract.Types.SignalRaw<flight.esm.types.input.Types.InputPointerData>, onPointerUp:flight.esm.types.signals_contract.Types.SignalRaw<flight.esm.types.input.Types.InputPointerData>, onWheel:flight.esm.types.signals_contract.Types.SignalRaw<flight.esm.types.input.Types.InputPointerData>, onPointerLeave:flight.esm.types.signals_contract.Types.SignalRaw<flight.esm.types.input.Types.InputPointerData> };
+typedef InteractionInputSource = { onKeyDown:flight.esm.types.signals.Types.Signal<flight.esm.types.input.Types.InputKeyboardData>, onKeyUp:flight.esm.types.signals.Types.Signal<flight.esm.types.input.Types.InputKeyboardData>, onPointerCancel:flight.esm.types.signals.Types.Signal<flight.esm.types.input.Types.InputPointerData>, onPointerDown:flight.esm.types.signals.Types.Signal<flight.esm.types.input.Types.InputPointerData>, onPointerMove:flight.esm.types.signals.Types.Signal<flight.esm.types.input.Types.InputPointerData>, onPointerUp:flight.esm.types.signals.Types.Signal<flight.esm.types.input.Types.InputPointerData>, onWheel:flight.esm.types.signals.Types.Signal<flight.esm.types.input.Types.InputPointerData>, onPointerLeave:flight.esm.types.signals.Types.Signal<flight.esm.types.input.Types.InputPointerData> };
 
 typedef InteractionManager<N> = { cursorBackend:Null<flight.esm.types.interaction.Types.CursorBackend>, cursorTarget:Null<N>, dispatchLayers:Null<Array<Dynamic>>, doubleClickDelay:Float, doubleClickDistance:Float, enabled:Bool, pointerCaptures:js.lib.Map<Float, N>, pointerStates:js.lib.Map<Float, flight.esm.types.interaction.Types.InteractionPointerState<N>>, precise:Bool, root:N, spatialIndex:Null<flight.esm.types.spatial.Types.SpatialIndex2D>, signalSubscriberCounts:js.lib.Map<flight.esm.types.interaction.Types.InteractionSignalName, Float>, suppressTouchHover:Bool, trackedSignalSlots:js.lib.Map<N, js.lib.Map<flight.esm.types.interaction.Types.InteractionSignalName, js.lib.Map<flight.esm.types.interaction.Types.AnyInteractionSignalSlot, flight.esm.types.signals_contract.Types.SlotId>>>, trackedSubscribersOnly:Bool };
 

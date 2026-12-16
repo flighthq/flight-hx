@@ -87,11 +87,11 @@ typedef HostWindowCapabilities = { ?appearance:Null<flight.esm.types.app.Types.H
 
 typedef HostWindowContentProtectionCapability = { setContentProtection:((win:flight.esm.types.app.Types.AppWindow, enabled:Bool) -> Void) };
 
-typedef HostWindowFocusCapability = { focus:((win:flight.esm.types.app.Types.AppWindow) -> Void) };
+typedef HostWindowFocusCapability = { ?isFocused:Null<((win:flight.esm.types.app.Types.AppWindow) -> Null<Bool>)>, focus:((win:flight.esm.types.app.Types.AppWindow) -> Void) };
 
-typedef HostWindowFullscreenCapability = { ?setExclusiveFullscreen:Null<((win:flight.esm.types.app.Types.AppWindow, screenId:Float, mode:flight.esm.types.screen.Types.ScreenMode) -> Bool)>, setFullscreen:((win:flight.esm.types.app.Types.AppWindow, fullscreen:Bool) -> Void) };
+typedef HostWindowFullscreenCapability = { ?isFullscreen:Null<((win:flight.esm.types.app.Types.AppWindow) -> Null<Bool>)>, ?setExclusiveFullscreen:Null<((win:flight.esm.types.app.Types.AppWindow, screenId:Float, mode:flight.esm.types.screen.Types.ScreenMode) -> Bool)>, setFullscreen:((win:flight.esm.types.app.Types.AppWindow, fullscreen:Bool) -> Void) };
 
-typedef HostWindowGeometryCapability = { ?center:Null<((win:flight.esm.types.app.Types.AppWindow) -> Void)>, getBounds:((win:flight.esm.types.app.Types.AppWindow, out:flight.esm.types.app.Types.WindowBounds) -> Void), setPosition:((win:flight.esm.types.app.Types.AppWindow, x:Float, y:Float) -> Void), setSize:((win:flight.esm.types.app.Types.AppWindow, width:Float, height:Float) -> Void), ?subscribeMove:Null<((listener:Dynamic) -> Dynamic)>, ?subscribeResize:Null<((target:flight.esm.types.app.Types.WindowResizeTargetHandle, listener:Dynamic) -> Dynamic)> };
+typedef HostWindowGeometryCapability = { ?getScreenId:Null<((win:flight.esm.types.app.Types.AppWindow) -> Null<Float>)>, ?center:Null<((win:flight.esm.types.app.Types.AppWindow) -> Void)>, getBounds:((win:flight.esm.types.app.Types.AppWindow, out:flight.esm.types.app.Types.WindowBounds) -> Void), setPosition:((win:flight.esm.types.app.Types.AppWindow, x:Float, y:Float) -> Void), setSize:((win:flight.esm.types.app.Types.AppWindow, width:Float, height:Float) -> Void), ?subscribeMove:Null<((listener:Dynamic) -> Dynamic)>, ?subscribeResize:Null<((target:flight.esm.types.app.Types.WindowResizeTargetHandle, listener:Dynamic) -> Dynamic)> };
 
 typedef HostWindowHierarchyCapability = { setParent:((win:flight.esm.types.app.Types.AppWindow, parent:Null<flight.esm.types.app.Types.AppWindow>) -> Void) };
 
@@ -105,7 +105,7 @@ typedef HostWindowShellCapability = { ?setMenuBarVisible:Null<((win:flight.esm.t
 
 typedef HostWindowSizeConstraintsCapability = { setMaximumSize:((win:flight.esm.types.app.Types.AppWindow, width:Float, height:Float) -> Void), setMinimumSize:((win:flight.esm.types.app.Types.AppWindow, width:Float, height:Float) -> Void), ?setResizable:Null<((win:flight.esm.types.app.Types.AppWindow, resizable:Bool) -> Void)> };
 
-typedef HostWindowStateCapability = { maximize:((win:flight.esm.types.app.Types.AppWindow) -> Void), minimize:((win:flight.esm.types.app.Types.AppWindow) -> Void), restore:((win:flight.esm.types.app.Types.AppWindow) -> Void), ?subscribeState:Null<((listener:Dynamic) -> Dynamic)> };
+typedef HostWindowStateCapability = { ?isMinimized:Null<((win:flight.esm.types.app.Types.AppWindow) -> Null<Bool>)>, ?isMaximized:Null<((win:flight.esm.types.app.Types.AppWindow) -> Null<Bool>)>, maximize:((win:flight.esm.types.app.Types.AppWindow) -> Void), minimize:((win:flight.esm.types.app.Types.AppWindow) -> Void), restore:((win:flight.esm.types.app.Types.AppWindow) -> Void), ?subscribeState:Null<((listener:Dynamic) -> Dynamic)> };
 
 typedef HostWindowVisibilityCapability = { hide:((win:flight.esm.types.app.Types.AppWindow) -> Void), show:((win:flight.esm.types.app.Types.AppWindow) -> Void), ?subscribeExpose:Null<((listener:Dynamic) -> Dynamic)>, ?subscribeVisibility:Null<((listener:Dynamic) -> Dynamic)> };
 

@@ -17,7 +17,7 @@ typedef WgpuRichTextOverlay = ((context:js.html.CanvasRenderingContext2D, source
 
 typedef WgpuShapeMesh = flight.esm.types.render_wgpu_contract.Types.WgpuShapeMesh;
 
-typedef WgpuShapeRendererData = { image:Null<flight.esm.types.image_contract.Types.ImageResource>, lastContentId:Float, lastH:Float, lastPixelRatio:Float, lastW:Float, meshBuffers:flight.esm.types.render_wgpu_contract.Types.WgpuShapeMeshBuffers, meshVersion:Float, meshes:Null<Array<flight.esm.types.render_wgpu_contract.Types.WgpuShapeMesh>>, surface:Null<flight.esm.types.surface.Types.CanvasSurface> };
+typedef WgpuShapeRendererData = { allocH:Float, allocW:Float, image:Null<flight.esm.types.image_contract.Types.ImageResource>, lastContentId:Float, lastH:Float, lastPixelRatioX:Float, lastPixelRatioY:Float, lastW:Float, meshBuffers:flight.esm.types.render_wgpu_contract.Types.WgpuShapeMeshBuffers, meshVersion:Float, meshes:Null<Array<flight.esm.types.render_wgpu_contract.Types.WgpuShapeMesh>>, surface:Null<flight.esm.types.surface.Types.CanvasSurface> };
 
 #else
 #error "Flight ESM bindings require the JavaScript target and flight_esm."

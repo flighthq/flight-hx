@@ -597,6 +597,8 @@ typedef CanvasShapeHandler = flight.esm.types.scene2d_canvas_contract.Types.Canv
 
 typedef CanvasSurface = flight.esm.types.surface.Types.CanvasSurface;
 
+typedef CanvasTextFormatSupport = flight.esm.types.text.Types.CanvasTextFormatSupport;
+
 typedef CanvasTextInputOverlay = flight.esm.types.scene2d_canvas.Types.CanvasTextInputOverlay;
 
 typedef CanvasTextRaster = flight.esm.types.surface.Types.CanvasTextRaster;
@@ -1063,8 +1065,6 @@ typedef Entity = flight.esm.types.entity.Types.Entity;
 
 typedef EntityConstruction<Type> = flight.esm.types.entity_contract.Types.EntityConstruction<Type>;
 
-typedef EntityRaw = flight.esm.types.entity.Types.EntityRaw;
-
 typedef EntityRuntime = flight.esm.types.entity_contract.Types.EntityRuntime;
 
 typedef EntityRuntimeWriteExplanation = flight.esm.types.entity_contract.Types.EntityRuntimeWriteExplanation;
@@ -1244,8 +1244,6 @@ typedef FlowGuardKind = flight.esm.types.flow.Types.FlowGuardKind;
 typedef FlowGuardState = flight.esm.types.flow.Types.FlowGuardState;
 
 typedef FlowStack = flight.esm.types.flow.Types.FlowStack;
-
-typedef FlowStackRaw = flight.esm.types.flow.Types.FlowStackRaw;
 
 typedef FlowState = flight.esm.types.flow.Types.FlowState;
 
@@ -2301,13 +2299,11 @@ typedef InputIngressSource = flight.esm.types.host.Types.InputIngressSource;
 
 typedef InputKeyRepeatOptions = flight.esm.types.input.Types.InputKeyRepeatOptions;
 
-typedef InputKeyRepeatTimerRaw = flight.esm.types.input.Types.InputKeyRepeatTimerRaw;
+typedef InputKeyRepeatTimer = flight.esm.types.input.Types.InputKeyRepeatTimer;
 
 typedef InputKeyboardData = flight.esm.types.input.Types.InputKeyboardData;
 
-typedef InputManager = flight.esm.types.input.Types.InputManagerRaw;
-
-typedef InputManagerRaw = flight.esm.types.input.Types.InputManagerRaw;
+typedef InputManager = flight.esm.types.input.Types.InputManager;
 
 typedef InputPointerData = flight.esm.types.input.Types.InputPointerData;
 
@@ -2325,15 +2321,11 @@ typedef InputPointerLockRequestReason = flight.esm.types.input.Types.InputPointe
 
 typedef InputRepeatCallback = flight.esm.types.input.Types.InputRepeatCallback;
 
-typedef InputSignals = flight.esm.types.input.Types.InputSignalsRaw;
+typedef InputSignals = flight.esm.types.input.Types.InputSignals;
 
-typedef InputSignalsRaw = flight.esm.types.input.Types.InputSignalsRaw;
+typedef InputState = flight.esm.types.input.Types.InputState;
 
-typedef InputStateRaw = flight.esm.types.input.Types.InputStateRaw;
-
-typedef InputTargetHandle = flight.esm.types.input.Types.InputTargetHandleRaw;
-
-typedef InputTargetHandleRaw = flight.esm.types.input.Types.InputTargetHandleRaw;
+typedef InputTargetHandle = flight.esm.types.input.Types.InputTargetHandle;
 
 typedef InputTextCandidateRectangle = flight.esm.types.input.Types.InputTextCandidateRectangle;
 
@@ -2819,11 +2811,11 @@ typedef MorphTarget = flight.esm.types.meshgeometry.Types.MorphTarget;
 
 typedef MotionBlurEffect = flight.esm.types.effects_contract.Types.MotionBlurEffect;
 
+typedef MotionPath = flight.esm.types.motionpath.Types.MotionPath;
+
 typedef MotionPathDirection = flight.esm.types.motionpath.Types.MotionPathDirection;
 
 typedef MotionPathLoopMode = flight.esm.types.motionpath.Types.MotionPathLoopMode;
-
-typedef MotionPathRaw = flight.esm.types.motionpath.Types.MotionPathRaw;
 
 typedef MotionReading = flight.esm.types.sensors.Types.MotionReading;
 
@@ -3721,8 +3713,6 @@ typedef RequirementFacet = flight.esm.types.requirement.Types.RequirementFacet;
 
 typedef RequirementSet = flight.esm.types.requirement.Types.RequirementSet;
 
-typedef RequirementSetRaw = flight.esm.types.requirement.Types.RequirementSetRaw;
-
 typedef RequirementTranslation = flight.esm.types.requirement_catalog.Types.RequirementTranslation;
 
 typedef ResolveScene2DResourcesOptions = flight.esm.types.scene2d_resources_contract.Types.ResolveScene2DResourcesOptions;
@@ -4035,7 +4025,7 @@ typedef ScrollViewControllerOptions = flight.esm.types.gui.Types.ScrollViewContr
 
 typedef ScrollViewControllerSignals = flight.esm.types.gui.Types.ScrollViewControllerSignals;
 
-typedef SelectableRichTextManagerRaw = flight.esm.types.textinput_contract.Types.SelectableRichTextManagerRaw;
+typedef SelectableRichTextManager = flight.esm.types.textinput_contract.Types.SelectableRichTextManager;
 
 typedef SelectionModifierState = flight.esm.types.selection.Types.SelectionModifierState;
 
@@ -4527,10 +4517,6 @@ typedef StatechartInputKind = flight.esm.types.statechart.Types.StatechartInputK
 
 typedef StatechartInstance = flight.esm.types.statechart.Types.StatechartInstance;
 
-typedef StatechartInstanceRaw = flight.esm.types.statechart.Types.StatechartInstanceRaw;
-
-typedef StatechartRaw = flight.esm.types.statechart.Types.StatechartRaw;
-
 typedef StatechartRegion = flight.esm.types.statechart.Types.StatechartRegion;
 
 typedef StatechartSignals = flight.esm.types.statechart.Types.StatechartSignals;
@@ -4789,8 +4775,6 @@ typedef TextFormatListMarker = flight.esm.types.textformat.Types.TextFormatListM
 
 typedef TextFormatRange = flight.esm.types.textformat.Types.TextFormatRange;
 
-typedef TextFormatRangeRaw = flight.esm.types.textformat.Types.TextFormatRangeRaw;
-
 typedef TextInputController = flight.esm.types.gui.Types.TextInputController;
 
 typedef TextInputControllerKeyboardData = flight.esm.types.gui.Types.TextInputControllerKeyboardData;
@@ -4803,7 +4787,7 @@ typedef TextInputEditRecord = flight.esm.types.textinput_contract.Types.TextInpu
 
 typedef TextInputHistoryEntry = flight.esm.types.text.Types.TextInputHistoryEntry;
 
-typedef TextInputManagerRaw = flight.esm.types.textinput_contract.Types.TextInputManagerRaw;
+typedef TextInputManager = flight.esm.types.textinput_contract.Types.TextInputManager;
 
 typedef TextInputOptions = flight.esm.types.text.Types.TextInputOptions;
 

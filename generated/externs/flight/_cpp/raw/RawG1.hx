@@ -2,6 +2,28 @@ package flight._cpp.raw;
 
 // Raw externs generated from the native surface for C functions no typed extern binds.
 extern class RawG1 {
+	@:native("flight_get_mesh_geometry_from_attributes_options_positions")
+	public static function getMeshGeometryFromAttributesOptionsPositions(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int, arg3:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_get_mesh_geometry_from_attributes_options_uvs")
+	public static function getMeshGeometryFromAttributesOptionsUvs(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int, arg3:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_get_mesh_geometry_index_count")
+	public static function getMeshGeometryIndexCount(arg0:cpp.Star<cpp.Void>):Int;
+	@:native("flight_get_mesh_geometry_morph_bind_pose")
+	public static function getMeshGeometryMorphBindPose(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	@:native("flight_get_mesh_geometry_options_indices_kind")
+	public static function getMeshGeometryOptionsIndicesKind(arg0:cpp.Star<cpp.Void>):haxe.Int64;
+	@:native("flight_get_mesh_geometry_options_subsets_index_count")
+	public static function getMeshGeometryOptionsSubsetsIndexCount(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_get_mesh_geometry_options_subsets_index_offset")
+	public static function getMeshGeometryOptionsSubsetsIndexOffset(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_get_mesh_geometry_options_subsets_len")
+	public static function getMeshGeometryOptionsSubsetsLen(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_get_mesh_geometry_options_vertices")
+	public static function getMeshGeometryOptionsVertices(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int, arg3:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_get_mesh_geometry_skin_bind_pose")
+	public static function getMeshGeometrySkinBindPose(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	@:native("flight_get_mesh_geometry_subset_triangle_count")
+	public static function getMeshGeometrySubsetTriangleCount(arg0:cpp.Star<cpp.Void>, arg1:Int):Int;
 	@:native("flight_get_mesh_geometry_subsets_at")
 	public static function getMeshGeometrySubsetsAt(arg0:cpp.Star<cpp.Void>, arg1:Int):cpp.Star<cpp.Void>;
 	@:native("flight_get_mesh_geometry_subsets_at_mut")
@@ -1186,6 +1208,8 @@ extern class RawG1 {
 	public static function getRichTextWidth(arg0:flight._cpp.FlightNode):Float;
 	@:native("flight_get_rich_text_word_wrap")
 	public static function getRichTextWordWrap(arg0:flight._cpp.FlightNode):Bool;
+	@:native("flight_get_rich_text_wrapped_trailing_whitespace")
+	public static function getRichTextWrappedTrailingWhitespace(arg0:flight._cpp.FlightNode):Int;
 	@:native("flight_get_rim_modifier_definition")
 	public static function getRimModifierDefinition():cpp.Star<cpp.Void>;
 	@:native("flight_get_rim_modifier_kind")
@@ -2134,18 +2158,18 @@ extern class RawG1 {
 	public static function getStatechartInputKindNumber():Int;
 	@:native("flight_get_statechart_input_kind_trigger")
 	public static function getStatechartInputKindTrigger():Int;
-	@:native("flight_get_statechart_instance_raw_input_values")
-	public static function getStatechartInstanceRawInputValues(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int, arg3:cpp.Star<cpp.Void>):Bool;
-	@:native("flight_get_statechart_instance_raw_region_blend")
-	public static function getStatechartInstanceRawRegionBlend(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int, arg3:cpp.Star<cpp.Void>):Bool;
-	@:native("flight_get_statechart_instance_raw_region_duration")
-	public static function getStatechartInstanceRawRegionDuration(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int, arg3:cpp.Star<cpp.Void>):Bool;
-	@:native("flight_get_statechart_instance_raw_region_elapsed")
-	public static function getStatechartInstanceRawRegionElapsed(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int, arg3:cpp.Star<cpp.Void>):Bool;
-	@:native("flight_get_statechart_instance_raw_region_states")
-	public static function getStatechartInstanceRawRegionStates(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int, arg3:cpp.Star<cpp.Void>):Bool;
-	@:native("flight_get_statechart_instance_raw_region_transitions")
-	public static function getStatechartInstanceRawRegionTransitions(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int, arg3:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_get_statechart_instance_input_values")
+	public static function getStatechartInstanceInputValues(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int, arg3:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_get_statechart_instance_region_blend")
+	public static function getStatechartInstanceRegionBlend(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int, arg3:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_get_statechart_instance_region_duration")
+	public static function getStatechartInstanceRegionDuration(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int, arg3:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_get_statechart_instance_region_elapsed")
+	public static function getStatechartInstanceRegionElapsed(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int, arg3:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_get_statechart_instance_region_states")
+	public static function getStatechartInstanceRegionStates(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int, arg3:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_get_statechart_instance_region_transitions")
+	public static function getStatechartInstanceRegionTransitions(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int, arg3:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_get_statechart_region_states_at")
 	public static function getStatechartRegionStatesAt(arg0:cpp.Star<cpp.Void>, arg1:Int):cpp.Star<cpp.Void>;
 	@:native("flight_get_statechart_region_states_at_mut")
@@ -2518,6 +2542,8 @@ extern class RawG1 {
 	public static function getTextLabelVerticalAlign(arg0:flight._cpp.FlightNode):Int;
 	@:native("flight_get_text_label_width")
 	public static function getTextLabelWidth(arg0:flight._cpp.FlightNode):Float;
+	@:native("flight_get_text_label_wrapped_trailing_whitespace")
+	public static function getTextLabelWrappedTrailingWhitespace(arg0:flight._cpp.FlightNode):Int;
 	@:native("flight_get_text_layout_group_positions")
 	public static function getTextLayoutGroupPositions(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int, arg3:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_get_text_layout_gutter")
@@ -2976,30 +3002,4 @@ extern class RawG1 {
 	public static function getTrayIconBounds(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>):Void;
 	@:native("flight_get_tray_icon_title")
 	public static function getTrayIconTitle(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>):Void;
-	@:native("flight_get_tray_icon_tooltip")
-	public static function getTrayIconTooltip(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>):Void;
-	@:native("flight_get_tray_icons")
-	public static function getTrayIcons(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Void;
-	@:native("flight_get_tray_image_update_result_image_update_failed")
-	public static function getTrayImageUpdateResultImageUpdateFailed(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
-	@:native("flight_get_tray_image_update_result_invalid_icon")
-	public static function getTrayImageUpdateResultInvalidIcon(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
-	@:native("flight_get_tray_image_update_result_variant")
-	public static function getTrayImageUpdateResultVariant(arg0:cpp.Star<cpp.Void>):Int;
-	@:native("flight_get_tray_interaction_event_signal_slot_count")
-	public static function getTrayInteractionEventSignalSlotCount(arg0:cpp.Star<cpp.Void>):Int;
-	@:native("flight_get_tray_menu_selection_event_signal_slot_count")
-	public static function getTrayMenuSelectionEventSignalSlotCount(arg0:cpp.Star<cpp.Void>):Int;
-	@:native("flight_get_tray_menu_update_result_menu_build_failed")
-	public static function getTrayMenuUpdateResultMenuBuildFailed(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
-	@:native("flight_get_tray_menu_update_result_menu_install_failed")
-	public static function getTrayMenuUpdateResultMenuInstallFailed(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
-	@:native("flight_get_tray_menu_update_result_variant")
-	public static function getTrayMenuUpdateResultVariant(arg0:cpp.Star<cpp.Void>):Int;
-	@:native("flight_get_tray_popup_menu_result_popup_failed")
-	public static function getTrayPopupMenuResultPopupFailed(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
-	@:native("flight_get_tray_popup_menu_result_variant")
-	public static function getTrayPopupMenuResultVariant(arg0:cpp.Star<cpp.Void>):Int;
-	@:native("flight_get_tray_pressed_image_update_result_invalid_icon")
-	public static function getTrayPressedImageUpdateResultInvalidIcon(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 }

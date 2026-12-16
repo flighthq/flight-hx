@@ -30,33 +30,3 @@ extern inline function shellBeep(hostShellBeep:HostShellBeepCapability):Void {
 #end
 }
 #end
-#if (js && flight_esm)
-extern inline function spawnShellProcess(hostShellProcess:HostShellProcessCapability, command:String, args:Dynamic, options:Null<ShellProcessOptions>):ShellProcess {
-	return flight._js._fn.Shell.spawnShellProcess(hostShellProcess, command, args, options);
-}
-#else
-extern inline function spawnShellProcess(hostShellProcess:HostShellProcessCapability, command:String, args:Dynamic, argsLen:Int, options:ShellProcessOptions):ShellProcess {
-#if hl
-	return flight._hl._fn.Shell.spawnShellProcess(hostShellProcess, cast command, args, argsLen, options);
-#elseif cpp
-	return flight._cpp._fn.Shell.spawnShellProcess(hostShellProcess, cast command, args, argsLen, options);
-#else
-	#error "flight.Shell: no backend for this target."
-#end
-}
-#end
-#if (js && flight_esm)
-extern inline function freeShellProcess(ptr:ShellProcess):Void {
-	flight._js._fn.Shell.freeShellProcess(ptr);
-}
-#else
-extern inline function freeShellProcess(ptr:ShellProcess):Void {
-#if hl
-	flight._hl._fn.Shell.freeShellProcess(ptr);
-#elseif cpp
-	flight._cpp._fn.Shell.freeShellProcess(ptr);
-#else
-	#error "flight.Shell: no backend for this target."
-#end
-}
-#end

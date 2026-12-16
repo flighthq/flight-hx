@@ -35,7 +35,7 @@ extern class Contract {
   public static function createSkeleton2DSlotAnimationTarget(slotIndex:Float, path:flight.esm.types.skeleton2d.Types.Skeleton2DSlotAnimationPath, ?attachments:Null<Array<Null<flight.esm.types.skeleton2d.Types.Attachment2D>>>):flight.esm.types.skeleton2d.Types.Skeleton2DSlotAnimationTarget;
   public static function createSkin2D(influenceCounts:js.lib.Uint16Array, influences:js.lib.Float32Array):flight.esm.types.skeleton2d.Types.Skin2D;
   public static function deformSkeleton2DMeshAttachment(out:js.lib.Float32Array, attachment:flight.esm.types.skeleton2d.Types.MeshAttachment2D, skeleton:flight.esm.types.skeleton2d.Types.Skeleton2D, boneIndex:Float, ?deform:Null<js.lib.Float32Array>):Void;
-  public static function deformSkeleton2DPathAttachment(out:flight.esm.types.path_contract.Types.PathRaw, attachment:flight.esm.types.skeleton2d.Types.PathAttachment2D, skeleton:flight.esm.types.skeleton2d.Types.Skeleton2D, boneIndex:Float, ?deform:Null<js.lib.Float32Array>):Void;
+  public static function deformSkeleton2DPathAttachment(out:flight.esm.types.path.Types.Path, attachment:flight.esm.types.skeleton2d.Types.PathAttachment2D, skeleton:flight.esm.types.skeleton2d.Types.Skeleton2D, boneIndex:Float, ?deform:Null<js.lib.Float32Array>):Void;
   public static function disableSkeleton2DGuards():Void;
   public static function disposeSkeleton2D(skeleton:flight.esm.types.skeleton2d.Types.Skeleton2D):Void;
   public static function enableSkeleton2DGuards(logState:flight.esm.types.log.Types.LogState, nowMs:Float):Void;

@@ -30,6 +30,8 @@ extern class EffectsWgpu {
 	public static function registerWgpuContactShadowsEffect(state:flight._js.WgpuRenderState):Void;
 	@:native("registerWgpuConvolutionEffect")
 	public static function registerWgpuConvolutionEffect(state:flight._js.WgpuRenderState):Void;
+	@:native("registerWgpuConvolutionEffectLargeKernel")
+	public static function registerWgpuConvolutionEffectLargeKernel(state:flight._js.WgpuRenderState):Void;
 	@:native("registerWgpuCrtEffect")
 	public static function registerWgpuCrtEffect(state:flight._js.WgpuRenderState):Void;
 	@:native("registerWgpuDirectionalBlurEffect")

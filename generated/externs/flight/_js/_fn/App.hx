@@ -182,6 +182,16 @@ extern class App {
 	public static function focusWindow(hostWindowFocus:flight._js.HostWindowFocusCapability, win:Dynamic):Void;
 	@:native("getWindowBounds")
 	public static function getWindowBounds(out:flight._js.WindowBounds, hostWindowGeometry:flight._js.HostWindowGeometryCapability, win:Dynamic):Void;
+	@:native("getWindowScreenId")
+	public static function getWindowScreenId(hostWindowGeometry:flight._js.HostWindowGeometryCapability, win:Dynamic):Null<Float>;
+	@:native("getWindowFocusState")
+	public static function getWindowFocusState(hostWindowFocus:flight._js.HostWindowFocusCapability, win:Dynamic):Null<Bool>;
+	@:native("getWindowFullscreenState")
+	public static function getWindowFullscreenState(hostWindowFullscreen:flight._js.HostWindowFullscreenCapability, win:Dynamic):Null<Bool>;
+	@:native("getWindowMaximizedState")
+	public static function getWindowMaximizedState(hostWindowState:flight._js.HostWindowStateCapability, win:Dynamic):Null<Bool>;
+	@:native("getWindowMinimizedState")
+	public static function getWindowMinimizedState(hostWindowState:flight._js.HostWindowStateCapability, win:Dynamic):Null<Bool>;
 	@:native("hideWindow")
 	public static function hideWindow(hostWindowVisibility:flight._js.HostWindowVisibilityCapability, win:Dynamic):Void;
 	@:native("lockAppInputPointer")

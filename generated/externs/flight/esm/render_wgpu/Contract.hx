@@ -92,6 +92,7 @@ extern class Contract {
   public static function getWgpuColorAdjustmentMaterialFeatureGuard(state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState):Null<flight.esm.types.render_wgpu_contract.Types.WgpuColorAdjustmentMaterialFeatureGuard>;
   public static function getWgpuCompressedTextureFormat(device:flight.esm.types.render_wgpu_contract.Types.WgpuDevice, format:flight.esm.types.texture_formats.Types.TextureContainerFormat):Null<String>;
   public static function getWgpuCustomDrawPass(draw:flight.esm.types.render_wgpu_contract.Types.WgpuCustomDraw):Dynamic;
+  public static function getWgpuCustomDrawTarget(draw:flight.esm.types.render_wgpu_contract.Types.WgpuCustomDraw):Null<flight.esm.types.render_wgpu_contract.Types.WgpuCustomDrawTarget>;
   public static function getWgpuDeviceLoss(state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState):Null<flight.esm.types.render_wgpu_contract.Types.WgpuDeviceLostInfo>;
   public static function getWgpuDeviceRuntime(deviceState:flight.esm.types.render_wgpu_contract.Types.WgpuDeviceState):flight.esm.types.render_wgpu_contract.Types.WgpuDeviceRuntime;
   public static function getWgpuMipLevelCount(width:Float, height:Float):Float;

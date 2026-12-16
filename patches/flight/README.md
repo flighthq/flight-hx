@@ -1,6 +1,6 @@
 # Flight producer patches
 
-`manifest.json` lists the active patch for Flight `edba4918294319709a8d6307ba14663227490ab4`. The prepare step
+`manifest.json` lists the active patch for Flight `afc19e5d9be897251a0e9109de7099e564c1a611`. The prepare step
 applies it to an isolated checkout. The extern and native artifact manifests
 record its hash.
 

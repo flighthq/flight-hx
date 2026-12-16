@@ -938,6 +938,21 @@ extern inline function setRichTextWordWrap(source:flight.FlightNode, value:Bool)
 }
 #end
 #if (js && flight_esm)
+extern inline function setRichTextWrappedTrailingWhitespace(source:Dynamic, value:Dynamic):Void {
+	flight._js._fn.Text.setRichTextWrappedTrailingWhitespace(source, value);
+}
+#else
+extern inline function setRichTextWrappedTrailingWhitespace(source:flight.FlightNode, value:flight.TextWrappedTrailingWhitespace):Void {
+#if hl
+	flight._hl._fn.Text.setRichTextWrappedTrailingWhitespace(source, value);
+#elseif cpp
+	flight._cpp._fn.Text.setRichTextWrappedTrailingWhitespace(source, value);
+#else
+	#error "flight.Text: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
 extern inline function computeTextFormatFontString(format:TextFormat):String {
 	return flight._js._fn.Text.computeTextFormatFontString(format);
 }
@@ -1097,6 +1112,21 @@ extern inline function setTextLabelWidth(source:flight.FlightNode, value:Float):
 	flight._hl._fn.Text.setTextLabelWidth(source, value);
 #elseif cpp
 	flight._cpp._fn.Text.setTextLabelWidth(source, value);
+#else
+	#error "flight.Text: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
+extern inline function setTextLabelWrappedTrailingWhitespace(source:Dynamic, value:Dynamic):Void {
+	flight._js._fn.Text.setTextLabelWrappedTrailingWhitespace(source, value);
+}
+#else
+extern inline function setTextLabelWrappedTrailingWhitespace(source:flight.FlightNode, value:flight.TextWrappedTrailingWhitespace):Void {
+#if hl
+	flight._hl._fn.Text.setTextLabelWrappedTrailingWhitespace(source, value);
+#elseif cpp
+	flight._cpp._fn.Text.setTextLabelWrappedTrailingWhitespace(source, value);
 #else
 	#error "flight.Text: no backend for this target."
 #end

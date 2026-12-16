@@ -5,8 +5,6 @@ typedef Entity = flight.esm.types.entity.Types.Entity;
 
 typedef EntityConstruction<Type> = Dynamic;
 
-typedef EntityRaw = flight.esm.types.entity.Types.EntityRaw;
-
 typedef EntityRuntime = { binding:Dynamic, ?uid:Null<String> };
 
 typedef EntityRuntimeWriteExplanation = { message:String, slot:flight.esm.types.entity_contract.Types.EntityRuntimeWriteSlot, useInstead:Array<String> };

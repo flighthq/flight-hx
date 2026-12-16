@@ -11,11 +11,7 @@ typedef SignalConnection = flight.esm.types.signals.Types.SignalConnection;
 
 typedef SignalData<T> = flight.esm.types.signals.Types.SignalData<T>;
 
-typedef SignalRaw<T> = { emit:((arg0:T) -> Void), data:Null<flight.esm.types.signals.Types.SignalData<T>> };
-
 typedef SignalScope = flight.esm.types.signals.Types.SignalScope;
-
-typedef SignalScopeRaw = { connections:Array<flight.esm.types.signals.Types.SignalConnection> };
 
 typedef SignalSlot<T> = ((arg0:T) -> Void);
 
@@ -24,8 +20,6 @@ typedef SignalThrottleOptions = flight.esm.types.signals.Types.SignalThrottleOpt
 typedef SignalTimer = { id:flight.esm.types.signals.Types.TimerId, fireAtMs:Float };
 
 typedef SignalTimerState = flight.esm.types.signals.Types.SignalTimerState;
-
-typedef SignalTimerStateRaw = { nowMs:Float, timers:Array<flight.esm.types.signals_contract.Types.SignalTimer>, nextId:Float };
 
 typedef SignalTrackedConnectOptions = flight.esm.types.signals.Types.SignalTrackedConnectOptions;
 

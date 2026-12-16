@@ -13,6 +13,7 @@ typedef RasterScaleMode = flight._js.RasterScaleMode;
 abstract RasterScaleMode(Int) from Int to Int {
 	public static inline var Display:RasterScaleMode = 0;
 	public static inline var Fixed:RasterScaleMode = 1;
+	public static inline var Screen:RasterScaleMode = 2;
 }
 
 #end

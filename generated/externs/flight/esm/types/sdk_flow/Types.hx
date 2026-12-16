@@ -9,8 +9,6 @@ typedef FlowGuardState = flight.esm.types.flow.Types.FlowGuardState;
 
 typedef FlowStack = flight.esm.types.flow.Types.FlowStack;
 
-typedef FlowStackRaw = flight.esm.types.flow.Types.FlowStackRaw;
-
 typedef FlowState = flight.esm.types.flow.Types.FlowState;
 
 #else

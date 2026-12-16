@@ -87,14 +87,14 @@ extern class Contract {
   public static function isSpineBinaryReaderOverrun(reader:flight.esm.types.buffer.Types.ByteReader):Bool;
   public static function numberOr(value:Dynamic, fallback:Float):Float;
   public static function parseDragonBonesBoneTransform(raw:Dynamic):Dynamic;
-  public static function parseDragonBonesRequirements(json:String):flight.esm.types.requirement.Types.RequirementSetRaw;
+  public static function parseDragonBonesRequirements(json:String):flight.esm.types.requirement.Types.RequirementSet;
   public static function parseDragonBonesSkeleton(json:String, ?diagnostics:Null<Array<flight.esm.types.importdiagnostics_contract.Types.ImportDiagnostic>>):Null<flight.esm.types.skeleton2d_formats.Types.Skeleton2DImport>;
   public static function parseDragonBonesSkeletonWithRegistry(json:String, registry:flight.esm.types.skeleton2d_formats.Types.DragonBonesRegistry, ?diagnostics:Null<Array<flight.esm.types.importdiagnostics_contract.Types.ImportDiagnostic>>):Null<flight.esm.types.skeleton2d_formats.Types.Skeleton2DImport>;
   public static function parseSkeleton2D(text:String, ?diagnostics:Null<Array<flight.esm.types.importdiagnostics_contract.Types.ImportDiagnostic>>):Null<flight.esm.types.skeleton2d_formats.Types.Skeleton2DImport>;
-  public static function parseSpineBinaryRequirements(source:js.lib.Uint8Array):flight.esm.types.requirement.Types.RequirementSetRaw;
+  public static function parseSpineBinaryRequirements(source:js.lib.Uint8Array):flight.esm.types.requirement.Types.RequirementSet;
   public static function parseSpineColor(value:Dynamic):Float;
   public static function parseSpineDrawOrderTimeline(raw:Dynamic, slots:Array<flight.esm.types.skeleton2d.Types.Slot2D>, ?diagnostics:Null<Array<flight.esm.types.importdiagnostics_contract.Types.ImportDiagnostic>>):Null<flight.esm.types.skeleton2d.Types.Skeleton2DDrawOrderTimeline>;
-  public static function parseSpineJsonRequirements(json:String):flight.esm.types.requirement.Types.RequirementSetRaw;
+  public static function parseSpineJsonRequirements(json:String):flight.esm.types.requirement.Types.RequirementSet;
   public static function parseSpineSkeleton(json:String, ?diagnostics:Null<Array<flight.esm.types.importdiagnostics_contract.Types.ImportDiagnostic>>):Null<flight.esm.types.skeleton2d_formats.Types.Skeleton2DImport>;
   public static function parseSpineSkeletonBinary(bytes:js.lib.Uint8Array, ?diagnostics:Null<Array<flight.esm.types.importdiagnostics_contract.Types.ImportDiagnostic>>):Null<flight.esm.types.skeleton2d_formats.Types.Skeleton2DImport>;
   public static function parseSpineSkeletonBinaryVersioned(bytes:js.lib.Uint8Array, ?diagnostics:Null<Array<flight.esm.types.importdiagnostics_contract.Types.ImportDiagnostic>>):Null<flight.esm.types.skeleton2d_formats.Types.Skeleton2DImport>;

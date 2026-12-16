@@ -1,6 +1,8 @@
 package flight.esm.types.sdk_text;
 
 #if (js && flight_esm)
+typedef CanvasTextFormatSupport = flight.esm.types.text.Types.CanvasTextFormatSupport;
+
 typedef NativeText = flight.esm.types.text.Types.NativeText;
 
 typedef NativeTextData = flight.esm.types.text.Types.NativeTextData;

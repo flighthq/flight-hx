@@ -1,12 +1,6 @@
 package flight._hl._fn;
 
 extern class Color {
-	@:hlNative("flight", "flight_hsl_color")
-	public static function hslColor():flight._hl.HslColor;
-	@:hlNative("flight", "flight_hsv_color")
-	public static function hsvColor():flight._hl.HsvColor;
-	@:hlNative("flight", "flight_linear_color")
-	public static function linearColor():flight._hl.LinearColor;
 	@:hlNative("flight", "flight_color_from_kelvin")
 	public static function colorFromKelvin(kelvin:Single):Int;
 	@:hlNative("flight", "flight_allocate_hsl_color")

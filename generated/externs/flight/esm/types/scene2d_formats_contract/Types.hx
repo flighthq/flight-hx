@@ -93,7 +93,7 @@ typedef LottieShapeItem = Dynamic;
 
 typedef LottieShapeItemBase = { ?hd:Null<Bool>, ?ix:Null<Float>, ?nm:Null<String>, ty:String };
 
-typedef LottieShapeItemContext = { claims:js.lib.Set<String>, item:flight.esm.types.scene2d_formats_contract.Types.LottieShapeItem, modifiers:Array<flight.esm.types.scene2d_formats_contract.Types.LottieShapeModifier>, painters:Array<flight.esm.types.scene2d_formats_contract.Types.LottieShapePainter>, paths:Array<flight.esm.types.path_contract.Types.PathRaw>, rerender:(() -> Void), shape:flight.esm.types.shape.Types.Shape };
+typedef LottieShapeItemContext = { claims:js.lib.Set<String>, item:flight.esm.types.scene2d_formats_contract.Types.LottieShapeItem, modifiers:Array<flight.esm.types.scene2d_formats_contract.Types.LottieShapeModifier>, painters:Array<flight.esm.types.scene2d_formats_contract.Types.LottieShapePainter>, paths:Array<flight.esm.types.path.Types.Path>, rerender:(() -> Void), shape:flight.esm.types.shape.Types.Shape };
 
 typedef LottieShapeItemHandler = ((context:flight.esm.types.scene2d_formats_contract.Types.LottieShapeItemContext) -> Void);
 
@@ -101,9 +101,9 @@ typedef LottieShapeItemHandlerEntry = { handle:flight.esm.types.scene2d_formats_
 
 typedef LottieShapeItemKind = String;
 
-typedef LottieShapeModifier = ((paths:Array<flight.esm.types.path_contract.Types.PathRaw>) -> Void);
+typedef LottieShapeModifier = ((paths:Array<flight.esm.types.path.Types.Path>) -> Void);
 
-typedef LottieShapePainter = ((shape:flight.esm.types.shape.Types.Shape, paths:Array<flight.esm.types.path_contract.Types.PathRaw>) -> Void);
+typedef LottieShapePainter = ((shape:flight.esm.types.shape.Types.Shape, paths:Array<flight.esm.types.path.Types.Path>) -> Void);
 
 typedef LottieShapePath = { c:Bool, i:Array<Array<Float>>, o:Array<Array<Float>>, v:Array<Array<Float>> };
 
@@ -163,7 +163,7 @@ typedef RiveLayoutImport = { targets:Array<flight.esm.types.scene2d_contract.Typ
 
 typedef RiveObjectGraph = { artboards:Array<flight.esm.types.scene2d_formats_contract.Types.RiveArtboardGraph> };
 
-typedef RivePathBooleanRegistrar = ((pathBooleanKernel:flight.esm.types.path_boolean_contract.Types.PathBooleanKernelRaw, registry:flight.esm.types.scene2d_formats_contract.Types.RiveImportRegistry) -> Void);
+typedef RivePathBooleanRegistrar = ((pathBooleanKernel:flight.esm.types.path_boolean.Types.PathBooleanKernel, registry:flight.esm.types.scene2d_formats_contract.Types.RiveImportRegistry) -> Void);
 
 typedef RivePathRecord = { commands:Array<Float>, data:Array<Float>, pathIndex:Float, winding:flight.esm.types.path.Types.PathWinding };
 

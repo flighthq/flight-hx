@@ -6,6 +6,7 @@ extern class Contract {
   public static final BITMAP_DISPLACEMENT_FRAGMENT_WGSL:String;
   public static final EFFECT_VERTEX_WGSL:String;
   public static final MAX_CONVOLUTION_EFFECT_WGPU_KERNEL_SIZE:Float;
+  public static final MAX_CONVOLUTION_EFFECT_WGPU_LARGE_KERNEL_SIZE:Float;
   public static final MAX_MEDIAN_EFFECT_WGPU_RADIUS:Float;
   public static final WGPU_BLEND_FRAGMENT_WGSL:String;
   public static final WGPU_COMPOSITE_FRAGMENT_WGSL:String;
@@ -20,6 +21,7 @@ extern class Contract {
   public static function applyColorMatrixPassToWgpu(state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState, source:flight.esm.types.render_wgpu_contract.Types.WgpuTextureRenderTarget, dest:flight.esm.types.render_wgpu_contract.Types.WgpuTextureRenderTarget, matrix:Array<Float>):Void;
   public static function applyCompositeEffectToWgpu(state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState, source:flight.esm.types.render_wgpu_contract.Types.WgpuTextureRenderTarget, dest:flight.esm.types.render_wgpu_contract.Types.WgpuTextureRenderTarget, effect:flight.esm.types.effects_contract.Types.CompositeEffect):Void;
   public static function applyContactShadowsEffectToWgpu(state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState, source:flight.esm.types.render_wgpu_contract.Types.WgpuTextureRenderTarget, dest:flight.esm.types.render_wgpu_contract.Types.WgpuTextureRenderTarget, effect:flight.esm.types.effects_contract.Types.ContactShadowsEffect):Void;
+  public static function applyConvolutionEffectLargeKernelToWgpu(state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState, source:flight.esm.types.render_wgpu_contract.Types.WgpuTextureRenderTarget, dest:flight.esm.types.render_wgpu_contract.Types.WgpuTextureRenderTarget, effect:flight.esm.types.effects_contract.Types.ConvolutionEffect):Void;
   public static function applyConvolutionEffectToWgpu(state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState, source:flight.esm.types.render_wgpu_contract.Types.WgpuTextureRenderTarget, dest:flight.esm.types.render_wgpu_contract.Types.WgpuTextureRenderTarget, effect:flight.esm.types.effects_contract.Types.ConvolutionEffect):Void;
   public static function applyCrtEffectToWgpu(state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState, source:flight.esm.types.render_wgpu_contract.Types.WgpuTextureRenderTarget, dest:flight.esm.types.render_wgpu_contract.Types.WgpuTextureRenderTarget, effect:flight.esm.types.effects_contract.Types.CrtEffect):Void;
   public static function applyDirectionalBlurEffectToWgpu(state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState, source:flight.esm.types.render_wgpu_contract.Types.WgpuTextureRenderTarget, dest:flight.esm.types.render_wgpu_contract.Types.WgpuTextureRenderTarget, effect:flight.esm.types.effects_contract.Types.DirectionalBlurEffect):Void;
@@ -104,6 +106,7 @@ extern class Contract {
   public static function registerWgpuCompositeEffect(state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState):Void;
   public static function registerWgpuContactShadowsEffect(state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState):Void;
   public static function registerWgpuConvolutionEffect(state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState):Void;
+  public static function registerWgpuConvolutionEffectLargeKernel(state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState):Void;
   public static function registerWgpuCrtEffect(state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState):Void;
   public static function registerWgpuDirectionalBlurEffect(state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState):Void;
   public static function registerWgpuDisplacementEffect(state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState):Void;
@@ -154,6 +157,7 @@ extern class Contract {
   public static function wgpuChromaticAberrationEffectRunner(ctx:flight.esm.types.render_wgpu_contract.Types.WgpuEffectContext, effect:flight.esm.types.effects.Types.Effect):Void;
   public static function wgpuCompositeEffectRunner(ctx:flight.esm.types.render_wgpu_contract.Types.WgpuEffectContext, effect:flight.esm.types.effects.Types.Effect):Void;
   public static function wgpuContactShadowsEffectRunner(ctx:flight.esm.types.render_wgpu_contract.Types.WgpuEffectContext, effect:flight.esm.types.effects.Types.Effect):Void;
+  public static function wgpuConvolutionEffectLargeKernelRunner(ctx:flight.esm.types.render_wgpu_contract.Types.WgpuEffectContext, effect:flight.esm.types.effects.Types.Effect):Void;
   public static function wgpuConvolutionEffectRunner(ctx:flight.esm.types.render_wgpu_contract.Types.WgpuEffectContext, effect:flight.esm.types.effects.Types.Effect):Void;
   public static function wgpuCrtEffectRunner(ctx:flight.esm.types.render_wgpu_contract.Types.WgpuEffectContext, effect:flight.esm.types.effects.Types.Effect):Void;
   public static function wgpuDirectionalBlurEffectRunner(ctx:flight.esm.types.render_wgpu_contract.Types.WgpuEffectContext, effect:flight.esm.types.effects.Types.Effect):Void;

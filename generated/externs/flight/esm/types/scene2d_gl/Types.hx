@@ -19,7 +19,7 @@ typedef GlShapeMeshBinding = flight.esm.types.render_gl.Types.GlShapeMeshBinding
 
 typedef GlShapeMeshResources = flight.esm.types.render_gl.Types.GlShapeMeshResources;
 
-typedef GlShapeRendererData = { image:Null<flight.esm.types.image_contract.Types.ImageResource>, lastContentId:Float, lastH:Float, lastPixelRatio:Float, lastW:Float, meshVersion:Float, meshes:Null<Array<flight.esm.types.render_gl.Types.GlShapeMesh>>, surface:Null<flight.esm.types.surface.Types.CanvasSurface> };
+typedef GlShapeRendererData = { allocH:Float, allocW:Float, image:Null<flight.esm.types.image_contract.Types.ImageResource>, lastContentId:Float, lastH:Float, lastPixelRatioX:Float, lastPixelRatioY:Float, lastW:Float, maxTextureSize:Float, meshVersion:Float, meshes:Null<Array<flight.esm.types.render_gl.Types.GlShapeMesh>>, surface:Null<flight.esm.types.surface.Types.CanvasSurface> };
 
 #else
 #error "Flight ESM bindings require the JavaScript target and flight_esm."

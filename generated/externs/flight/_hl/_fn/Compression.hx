@@ -17,6 +17,16 @@ extern class Compression {
 	public static function compressDeflateZlibResultGet(result:hl.Bytes, index:Int):hl.Bytes;
 	@:hlNative("flight", "flight_compress_deflate_zlib_result_free")
 	public static function compressDeflateZlibResultFree(result:hl.Bytes):Void;
+	@:hlNative("flight", "flight_copy_deflate_decode_data")
+	public static function copyDeflateDecodeData(result:flight._hl.DeflateDecodeResult):hl.Bytes;
+	@:hlNative("flight", "flight_copy_deflate_decode_data_result_len")
+	public static function copyDeflateDecodeDataResultLen(result:hl.Bytes):Int;
+	@:hlNative("flight", "flight_copy_deflate_decode_data_result_get")
+	public static function copyDeflateDecodeDataResultGet(result:hl.Bytes, index:Int):hl.Bytes;
+	@:hlNative("flight", "flight_copy_deflate_decode_data_result_free")
+	public static function copyDeflateDecodeDataResultFree(result:hl.Bytes):Void;
+	@:hlNative("flight", "flight_decode_deflate_member")
+	public static function decodeDeflateMember(input:hl.Bytes, inputLen:Int, uncompressedLength:Int, framing:Int):flight._hl.DeflateDecodeResult;
 	@:hlNative("flight", "flight_decompress_deflate")
 	public static function decompressDeflate(compressed:hl.Bytes, compressedLen:Int, uncompressedLength:Int, framing:Int):hl.Bytes;
 	@:hlNative("flight", "flight_decompress_deflate_result_len")
@@ -80,6 +90,23 @@ final class CompressDeflateZlibByteResult extends flight._hl.ByteResult {
 
 	override function readNative(index:Int):Int {
 		return Compression.compressDeflateZlibResultGet(handle, index).getUI8(0);
+	}
+}
+
+final class CopyDeflateDecodeDataByteResult extends flight._hl.ByteResult {
+	var handle:hl.Bytes;
+
+	public function new(handle:hl.Bytes) {
+		super(Compression.copyDeflateDecodeDataResultLen(handle));
+		this.handle = handle;
+	}
+
+	override function freeNative():Void {
+		Compression.copyDeflateDecodeDataResultFree(handle);
+	}
+
+	override function readNative(index:Int):Int {
+		return Compression.copyDeflateDecodeDataResultGet(handle, index).getUI8(0);
 	}
 }
 

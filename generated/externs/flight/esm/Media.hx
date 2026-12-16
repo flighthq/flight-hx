@@ -77,6 +77,7 @@ extern class Media {
   public static function setAudioChannelMuted(channel:flight.esm.types.media.Types.AudioChannel, value:Bool):Bool;
   public static function setAudioChannelPan(channel:flight.esm.types.media.Types.AudioChannel, value:Float):Float;
   public static function setAudioChannelPlaybackRate(channel:flight.esm.types.media.Types.AudioChannel, value:Float):Float;
+  public static function setAudioChannelSend(hostAudioMixer:flight.esm.types.media.Types.HostAudioMixerCapability, mixer:flight.esm.types.media.Types.AudioMixer, channel:flight.esm.types.media.Types.AudioChannel, target:flight.esm.types.media.Types.AudioBus, gain:Float):Bool;
   public static function setAudioMixerMasterGain(hostAudioMixer:flight.esm.types.media.Types.HostAudioMixerCapability, mixer:flight.esm.types.media.Types.AudioMixer, value:Float):Float;
   public static function setAudioMixerMasterMuted(hostAudioMixer:flight.esm.types.media.Types.HostAudioMixerCapability, mixer:flight.esm.types.media.Types.AudioMixer, muted:Bool):Bool;
   public static function setAudioStreamEffects(stream:flight.esm.types.media.Types.AudioStream, effects:Array<flight.esm.types.audio_effects.Types.AudioEffect>):Bool;
@@ -85,6 +86,7 @@ extern class Media {
   public static function setAudioStreamLowWaterLength(stream:flight.esm.types.media.Types.AudioStream, value:Float):Float;
   public static function setAudioStreamMuted(stream:flight.esm.types.media.Types.AudioStream, value:Bool):Bool;
   public static function setAudioStreamPan(stream:flight.esm.types.media.Types.AudioStream, value:Float):Float;
+  public static function setAudioStreamSend(hostAudioMixer:flight.esm.types.media.Types.HostAudioMixerCapability, mixer:flight.esm.types.media.Types.AudioMixer, stream:flight.esm.types.media.Types.AudioStream, target:flight.esm.types.media.Types.AudioBus, gain:Float):Bool;
   public static function setVideoChannelCurrentTime(hostVideo:flight.esm.types.video.Types.HostVideoCapability, channel:flight.esm.types.video.Types.VideoChannel, value:Float):Float;
   public static function setVideoChannelGain(hostVideo:flight.esm.types.video.Types.HostVideoCapability, channel:flight.esm.types.video.Types.VideoChannel, value:Float):Float;
   public static function setVideoChannelMuted(hostVideo:flight.esm.types.video.Types.HostVideoCapability, channel:flight.esm.types.video.Types.VideoChannel, value:Bool):Bool;

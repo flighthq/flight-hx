@@ -42,7 +42,7 @@ extern class Contract {
   public static function readOpenTypeAdvances(bytes:js.lib.Uint8Array, directory:flight.esm.types.font_formats.Types.SfntTableDirectory, glyphCount:Float):Null<js.lib.Int32Array>;
   public static function readOpenTypeCodepointMap(bytes:js.lib.Uint8Array, directory:flight.esm.types.font_formats.Types.SfntTableDirectory):Null<js.lib.Map<Float, Float>>;
   public static function readOpenTypeGlyphCount(bytes:js.lib.Uint8Array, directory:flight.esm.types.font_formats.Types.SfntTableDirectory):Float;
-  public static function readOpenTypeGlyphOutline(out:flight.esm.types.path_contract.Types.PathRaw, bytes:js.lib.Uint8Array, directory:flight.esm.types.font_formats.Types.SfntTableDirectory, ranges:js.lib.Uint32Array, glyphIndex:Float):Bool;
+  public static function readOpenTypeGlyphOutline(out:flight.esm.types.path.Types.Path, bytes:js.lib.Uint8Array, directory:flight.esm.types.font_formats.Types.SfntTableDirectory, ranges:js.lib.Uint32Array, glyphIndex:Float):Bool;
   public static function readOpenTypeGlyphRanges(bytes:js.lib.Uint8Array, directory:flight.esm.types.font_formats.Types.SfntTableDirectory, glyphCount:Float, locaFormat:Float):Null<js.lib.Uint32Array>;
   public static function readOpenTypeLocaFormat(bytes:js.lib.Uint8Array, directory:flight.esm.types.font_formats.Types.SfntTableDirectory):Float;
   public static function readOpenTypeMetrics(bytes:js.lib.Uint8Array, directory:flight.esm.types.font_formats.Types.SfntTableDirectory):Null<flight.esm.types.font.Types.GlyphOutlineMetrics>;
@@ -56,7 +56,7 @@ extern class Contract {
   public static function readWoffFont(bytes:js.lib.Uint8Array, decompress:flight.esm.types.compression.Types.Decompressor, ?diagnostics:Null<Array<flight.esm.types.importdiagnostics_contract.Types.ImportDiagnostic>>):Null<js.lib.Uint8Array>;
   public static function reverseWoff2GlyfTransform(streams:flight.esm.types.font_formats.Types.Woff2GlyfStreams):Dynamic;
   public static function ringSyntheticGlyph(?reverseCounter:Bool, ?flipBoth:Bool):flight.esm.types.font_formats.Types.SyntheticGlyph;
-  public static function runCffCharstring(out:flight.esm.types.path_contract.Types.PathRaw, bytes:js.lib.Uint8Array, charstring:Dynamic, localSubrs:Array<Dynamic>, globalSubrs:Array<Dynamic>):Bool;
+  public static function runCffCharstring(out:flight.esm.types.path.Types.Path, bytes:js.lib.Uint8Array, charstring:Dynamic, localSubrs:Array<Dynamic>, globalSubrs:Array<Dynamic>):Bool;
   public static function squareSyntheticGlyph(size:Float):flight.esm.types.font_formats.Types.SyntheticGlyph;
 }
 #else

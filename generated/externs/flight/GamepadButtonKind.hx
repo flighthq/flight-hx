@@ -19,4 +19,14 @@ abstract GamepadButtonKind(Int) from Int to Int {
 	public static inline var Touchpad:GamepadButtonKind = 15;
 	public static inline var TriggerLeft:GamepadButtonKind = 16;
 	public static inline var TriggerRight:GamepadButtonKind = 17;
+	public static inline var Misc1:GamepadButtonKind = 18;
+	public static inline var Misc2:GamepadButtonKind = 19;
+	public static inline var Misc3:GamepadButtonKind = 20;
+	public static inline var Misc4:GamepadButtonKind = 21;
+	public static inline var Misc5:GamepadButtonKind = 22;
+	public static inline var Misc6:GamepadButtonKind = 23;
+	public static inline var RightPaddle1:GamepadButtonKind = 24;
+	public static inline var LeftPaddle1:GamepadButtonKind = 25;
+	public static inline var RightPaddle2:GamepadButtonKind = 26;
+	public static inline var LeftPaddle2:GamepadButtonKind = 27;
 }

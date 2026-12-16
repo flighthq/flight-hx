@@ -11,6 +11,7 @@ typedef ElectronBrowserWindow = {
 	var hide:() -> Void;
 	var id:Float;
 	var isDestroyed:() -> Bool;
+	@:optional var isFocused:() -> Bool;
 	var isFullScreen:() -> Bool;
 	var isMaximized:() -> Bool;
 	var isMinimized:() -> Bool;

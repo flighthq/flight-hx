@@ -18,7 +18,7 @@ extern class Statechart {
 	@:native("flight_fire_statechart_trigger")
 	public static function fireStatechartTrigger(instance:cpp.Star<cpp.Void>, inputIndex:Int):Void;
 	@:native("flight_get_statechart_input_index")
-	public static function getStatechartInputIndex(chart:flight._cpp.StatechartRaw, name:cpp.ConstCharStar):Int;
+	public static function getStatechartInputIndex(chart:flight._cpp.Statechart, name:cpp.ConstCharStar):Int;
 	@:native("flight_get_statechart_region_blend")
 	public static function getStatechartRegionBlend(instance:cpp.Star<cpp.Void>, regionIndex:Int):Single;
 	@:native("flight_get_statechart_region_state")
@@ -43,14 +43,14 @@ extern class Statechart {
 	public static function statechartNestedStateKind():cpp.ConstCharStar;
 	@:native("flight_statechart_transition_status")
 	public static function statechartTransitionStatus(label:cpp.ConstCharStar):haxe.Int64;
-	@:native("flight_free_statechart_raw_ref")
-	public static function freeStatechartRawRef(ptr:flight._cpp.StatechartRaw):Void;
+	@:native("flight_free_statechart_ref")
+	public static function freeStatechartRef(ptr:flight._cpp.Statechart):Void;
 	@:native("flight_free_statechart_condition")
 	public static function freeStatechartCondition(ptr:flight._cpp.StatechartCondition):Void;
 	@:native("flight_free_statechart_input")
 	public static function freeStatechartInput(ptr:flight._cpp.StatechartInput):Void;
-	@:native("flight_free_statechart_instance_raw_ref")
-	public static function freeStatechartInstanceRawRef(ptr:flight._cpp.StatechartInstanceRaw):Void;
+	@:native("flight_free_statechart_instance_ref")
+	public static function freeStatechartInstanceRef(ptr:flight._cpp.StatechartInstance):Void;
 	@:native("flight_free_statechart_region")
 	public static function freeStatechartRegion(ptr:flight._cpp.StatechartRegion):Void;
 	@:native("flight_free_statechart_state")

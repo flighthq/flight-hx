@@ -181,6 +181,16 @@ extern class App {
 	public static function focusWindow(hostWindowFocus:flight._hl.HostWindowFocusCapability, win:hl.Bytes):Void;
 	@:hlNative("flight", "flight_get_window_bounds")
 	public static function getWindowBounds(out:flight._hl.WindowBounds, hostWindowGeometry:flight._hl.HostWindowGeometryCapability, win:hl.Bytes):Void;
+	@:hlNative("flight", "flight_get_window_screen_id")
+	public static function getWindowScreenId(hostWindowGeometry:flight._hl.HostWindowGeometryCapability, win:hl.Bytes):Float;
+	@:hlNative("flight", "flight_get_window_focus_state")
+	public static function getWindowFocusState(hostWindowFocus:flight._hl.HostWindowFocusCapability, win:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_window_fullscreen_state")
+	public static function getWindowFullscreenState(hostWindowFullscreen:flight._hl.HostWindowFullscreenCapability, win:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_window_maximized_state")
+	public static function getWindowMaximizedState(hostWindowState:flight._hl.HostWindowStateCapability, win:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_window_minimized_state")
+	public static function getWindowMinimizedState(hostWindowState:flight._hl.HostWindowStateCapability, win:hl.Bytes):Int;
 	@:hlNative("flight", "flight_hide_window")
 	public static function hideWindow(hostWindowVisibility:flight._hl.HostWindowVisibilityCapability, win:hl.Bytes):Void;
 	@:hlNative("flight", "flight_maximize_window")

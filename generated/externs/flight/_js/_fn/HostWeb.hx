@@ -35,7 +35,7 @@ extern class HostWeb {
 	@:native("createWebInputIngressSource")
 	public static function createWebInputIngressSource(target:js.html.EventTarget):flight._js.InputIngressSource;
 	@:native("createWebInputTargetHandle")
-	public static function createWebInputTargetHandle(element:js.html.Element):flight._js.InputTargetHandleRaw;
+	public static function createWebInputTargetHandle(element:js.html.Element):flight._js.InputTargetHandle;
 	@:native("createWebPageNotificationCapabilities")
 	public static function createWebPageNotificationCapabilities(api:flight._js.WebPageNotificationApi, hostNotificationPermission:flight._js.HostNotificationPermissionCapability):{ var click:flight._js.HostNotificationClickCapability; var close:flight._js.HostNotificationCloseCapability; var delivery:flight._js.HostNotificationDeliveryCapability; var dismiss:flight._js.HostNotificationDismissCapability; var lifecycle:flight._js.HostNotificationLifecycleCapability; var permission:flight._js.HostNotificationPermissionCapability; var received:flight._js.HostNotificationReceivedCapability; };
 	@:native("createWebPrintCapability")

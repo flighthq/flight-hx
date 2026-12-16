@@ -11,13 +11,13 @@ typedef SignalConnection = { disconnect:(() -> Void), setPaused:((arg0:Bool) -> 
 
 typedef SignalData<T> = { slots:Array<Null<flight.esm.types.signals_contract.Types.SignalSlot<T>>>, ids:Array<flight.esm.types.signals_contract.Types.SlotId>, priorities:Array<Float>, repeat:Array<Bool>, paused:Array<Bool>, cancelled:Bool, depth:Float };
 
-typedef SignalScope = flight.esm.types.signals_contract.Types.SignalScopeRaw;
+typedef SignalScope = { connections:Array<flight.esm.types.signals.Types.SignalConnection> };
 
 typedef SignalThrottleOptions = { ?leading:Null<Bool>, ?trailing:Null<Bool> };
 
-typedef SignalTimerState = flight.esm.types.signals_contract.Types.SignalTimerStateRaw;
+typedef SignalTimerState = { nowMs:Float, timers:Array<flight.esm.types.signals_contract.Types.SignalTimer>, nextId:Float };
 
-typedef SignalTrackedConnectOptions = { ?priority:Null<Float>, ?once:Null<Bool>, ?scope:Null<flight.esm.types.signals_contract.Types.SignalScopeRaw> };
+typedef SignalTrackedConnectOptions = { ?priority:Null<Float>, ?once:Null<Bool>, ?scope:Null<flight.esm.types.signals.Types.SignalScope> };
 
 typedef TimerId = { value:Float };
 

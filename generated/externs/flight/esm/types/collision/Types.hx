@@ -21,9 +21,9 @@ typedef CollisionColliderShape3D = { kind:String };
 
 typedef CollisionCone3D = { apexX:Float, apexY:Float, apexZ:Float, baseX:Float, baseY:Float, baseZ:Float, radius:Float };
 
-typedef CollisionContactManifold2D = { overlapping:Bool, normalX:Float, normalY:Float, depth:Float, pointCount:Float, points:Array<flight.esm.types.collision.Types.CollisionContactPoint2D>, raw:Dynamic };
+typedef CollisionContactManifold2D = { overlapping:Bool, normalX:Float, normalY:Float, depth:Float, pointCount:Float, points:Array<flight.esm.types.collision.Types.CollisionContactPoint2D> };
 
-typedef CollisionContactManifold3D = { overlapping:Bool, normalX:Float, normalY:Float, normalZ:Float, pointCount:Float, points:Array<flight.esm.types.collision.Types.CollisionContactPoint3D>, raw:Dynamic };
+typedef CollisionContactManifold3D = { overlapping:Bool, normalX:Float, normalY:Float, normalZ:Float, pointCount:Float, points:Array<flight.esm.types.collision.Types.CollisionContactPoint3D> };
 
 typedef CollisionContactPoint2D = { x:Float, y:Float, depth:Float, featureId:Float };
 
@@ -33,15 +33,15 @@ typedef CollisionConvex3D = { points:Array<Float> };
 
 typedef CollisionCylinder3D = { x0:Float, y0:Float, z0:Float, x1:Float, y1:Float, z1:Float, radius:Float };
 
-typedef CollisionDistance3D = { distance:Float, directionX:Float, directionY:Float, directionZ:Float, pointAX:Float, pointAY:Float, pointAZ:Float, pointBX:Float, pointBY:Float, pointBZ:Float, overlapping:Bool, raw:Dynamic };
+typedef CollisionDistance3D = { distance:Float, directionX:Float, directionY:Float, directionZ:Float, pointAX:Float, pointAY:Float, pointAZ:Float, pointBX:Float, pointBY:Float, pointBZ:Float, overlapping:Bool };
 
 typedef CollisionFaceQuery3D = ((shape:flight.esm.types.collision.Types.CollisionShape3D, dirX:Float, dirY:Float, dirZ:Float, out:Array<Float>) -> Float);
 
-typedef CollisionHeightfield3D = { kind:String, columns:Float, rows:Float, heights:Array<Float>, cellSizeX:Float, cellSizeZ:Float, version:Float, x:Float, y:Float, z:Float, rotationX:Float, rotationY:Float, rotationZ:Float, rotationW:Float, raw:Dynamic };
+typedef CollisionHeightfield3D = { kind:String, columns:Float, rows:Float, heights:Array<Float>, cellSizeX:Float, cellSizeZ:Float, version:Float, x:Float, y:Float, z:Float, rotationX:Float, rotationY:Float, rotationZ:Float, rotationW:Float };
 
-typedef CollisionManifold2D = { overlapping:Bool, normalX:Float, normalY:Float, depth:Float, raw:Dynamic };
+typedef CollisionManifold2D = { overlapping:Bool, normalX:Float, normalY:Float, depth:Float };
 
-typedef CollisionManifold3D = { overlapping:Bool, normalX:Float, normalY:Float, normalZ:Float, depth:Float, raw:Dynamic };
+typedef CollisionManifold3D = { overlapping:Bool, normalX:Float, normalY:Float, normalZ:Float, depth:Float };
 
 typedef CollisionObb2D = { x:Float, y:Float, halfW:Float, halfH:Float, rotation:Float };
 
@@ -53,9 +53,9 @@ typedef CollisionPoint2D = { x:Float, y:Float };
 
 typedef CollisionPolygon2D = { points:Array<Float> };
 
-typedef CollisionRaycastHit2D = { fraction:Float, x:Float, y:Float, normalX:Float, normalY:Float, raw:Dynamic };
+typedef CollisionRaycastHit2D = { fraction:Float, x:Float, y:Float, normalX:Float, normalY:Float };
 
-typedef CollisionRaycastHit3D = { fraction:Float, x:Float, y:Float, z:Float, normalX:Float, normalY:Float, normalZ:Float, raw:Dynamic };
+typedef CollisionRaycastHit3D = { fraction:Float, x:Float, y:Float, z:Float, normalX:Float, normalY:Float, normalZ:Float };
 
 typedef CollisionSegment2D = { x0:Float, y0:Float, x1:Float, y1:Float };
 
@@ -69,7 +69,7 @@ typedef CollisionShapeKind3D = Dynamic;
 
 typedef CollisionSphere3D = { x:Float, y:Float, z:Float, radius:Float };
 
-typedef CollisionStaticShape3D = { kind:String, version:Float, x:Float, y:Float, z:Float, rotationX:Float, rotationY:Float, rotationZ:Float, rotationW:Float, raw:Dynamic };
+typedef CollisionStaticShape3D = { kind:String, version:Float, x:Float, y:Float, z:Float, rotationX:Float, rotationY:Float, rotationZ:Float, rotationW:Float };
 
 typedef CollisionSupport2D = ((shape:flight.esm.types.collision.Types.CollisionShape2D, dirX:Float, dirY:Float, out:Array<Float>) -> Void);
 
@@ -85,11 +85,11 @@ typedef CollisionTestGuard3D = ((a:flight.esm.types.collision.Types.CollisionSha
 
 typedef CollisionTestStatus = String;
 
-typedef CollisionTimeOfImpact2D = { fraction:Float, x:Float, y:Float, normalX:Float, normalY:Float, raw:Dynamic };
+typedef CollisionTimeOfImpact2D = { fraction:Float, x:Float, y:Float, normalX:Float, normalY:Float };
 
-typedef CollisionTimeOfImpact3D = { fraction:Float, x:Float, y:Float, z:Float, normalX:Float, normalY:Float, normalZ:Float, raw:Dynamic };
+typedef CollisionTimeOfImpact3D = { fraction:Float, x:Float, y:Float, z:Float, normalX:Float, normalY:Float, normalZ:Float };
 
-typedef CollisionTriangleMesh3D = { kind:String, points:Array<Float>, indices:Array<Float>, version:Float, x:Float, y:Float, z:Float, rotationX:Float, rotationY:Float, rotationZ:Float, rotationW:Float, raw:Dynamic };
+typedef CollisionTriangleMesh3D = { kind:String, points:Array<Float>, indices:Array<Float>, version:Float, x:Float, y:Float, z:Float, rotationX:Float, rotationY:Float, rotationZ:Float, rotationW:Float };
 
 typedef CollisionVendorKind2D = String;
 

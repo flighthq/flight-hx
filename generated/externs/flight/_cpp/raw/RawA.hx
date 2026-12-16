@@ -170,6 +170,8 @@ extern class RawA {
 	public static function applyAnimationClipToSkeleton2d(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:Float, arg4:cpp.Star<cpp.Void>, arg5:cpp.Star<cpp.Void>):Void;
 	@:native("flight_apply_bitmap_font_import_options")
 	public static function applyBitmapFontImportOptions(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Void;
+	@:native("flight_apply_convolution_effect_large_kernel_to_wgpu")
+	public static function applyConvolutionEffectLargeKernelToWgpu(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>):Void;
 	@:native("flight_apply_node_2d_tween")
 	public static function applyNode2dTween(arg0:cpp.Star<cpp.Void>, arg1:flight._cpp.FlightNode, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int):Bool;
 	@:native("flight_apply_particle_collisions")

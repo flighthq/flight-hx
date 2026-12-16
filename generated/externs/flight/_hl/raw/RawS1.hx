@@ -954,6 +954,14 @@ extern class RawS1 {
 	public static function setScrollBarControllerValue(arg0:hl.Bytes, arg1:Float):Void;
 	@:hlNative("flight", "flight_set_scroll_view_controller_position")
 	public static function setScrollViewControllerPosition(arg0:hl.Bytes, arg1:Float, arg2:Float):Void;
+	@:hlNative("flight", "flight_set_selection_modifier_state_alt_key")
+	public static function setSelectionModifierStateAltKey(arg0:hl.Bytes, arg1:Bool):Bool;
+	@:hlNative("flight", "flight_set_selection_modifier_state_ctrl_key")
+	public static function setSelectionModifierStateCtrlKey(arg0:hl.Bytes, arg1:Bool):Bool;
+	@:hlNative("flight", "flight_set_selection_modifier_state_meta_key")
+	public static function setSelectionModifierStateMetaKey(arg0:hl.Bytes, arg1:Bool):Bool;
+	@:hlNative("flight", "flight_set_selection_modifier_state_shift_key")
+	public static function setSelectionModifierStateShiftKey(arg0:hl.Bytes, arg1:Bool):Bool;
 	@:hlNative("flight", "flight_set_sensor_reading_interval")
 	public static function setSensorReadingInterval(arg0:hl.Bytes, arg1:Float):Float;
 	@:hlNative("flight", "flight_set_sensor_reading_timestamp")
@@ -1460,18 +1468,18 @@ extern class RawS1 {
 	public static function setStatechartConditionValue(arg0:hl.Bytes, arg1:Float):Float;
 	@:hlNative("flight", "flight_set_statechart_input_initial_value")
 	public static function setStatechartInputInitialValue(arg0:hl.Bytes, arg1:Float):Float;
-	@:hlNative("flight", "flight_set_statechart_instance_raw_input_values")
-	public static function setStatechartInstanceRawInputValues(arg0:hl.Bytes, arg1:hl.Bytes, arg2:Int):Bool;
-	@:hlNative("flight", "flight_set_statechart_instance_raw_region_blend")
-	public static function setStatechartInstanceRawRegionBlend(arg0:hl.Bytes, arg1:hl.Bytes, arg2:Int):Bool;
-	@:hlNative("flight", "flight_set_statechart_instance_raw_region_duration")
-	public static function setStatechartInstanceRawRegionDuration(arg0:hl.Bytes, arg1:hl.Bytes, arg2:Int):Bool;
-	@:hlNative("flight", "flight_set_statechart_instance_raw_region_elapsed")
-	public static function setStatechartInstanceRawRegionElapsed(arg0:hl.Bytes, arg1:hl.Bytes, arg2:Int):Bool;
-	@:hlNative("flight", "flight_set_statechart_instance_raw_region_states")
-	public static function setStatechartInstanceRawRegionStates(arg0:hl.Bytes, arg1:hl.Bytes, arg2:Int):Bool;
-	@:hlNative("flight", "flight_set_statechart_instance_raw_region_transitions")
-	public static function setStatechartInstanceRawRegionTransitions(arg0:hl.Bytes, arg1:hl.Bytes, arg2:Int):Bool;
+	@:hlNative("flight", "flight_set_statechart_instance_input_values")
+	public static function setStatechartInstanceInputValues(arg0:hl.Bytes, arg1:hl.Bytes, arg2:Int):Bool;
+	@:hlNative("flight", "flight_set_statechart_instance_region_blend")
+	public static function setStatechartInstanceRegionBlend(arg0:hl.Bytes, arg1:hl.Bytes, arg2:Int):Bool;
+	@:hlNative("flight", "flight_set_statechart_instance_region_duration")
+	public static function setStatechartInstanceRegionDuration(arg0:hl.Bytes, arg1:hl.Bytes, arg2:Int):Bool;
+	@:hlNative("flight", "flight_set_statechart_instance_region_elapsed")
+	public static function setStatechartInstanceRegionElapsed(arg0:hl.Bytes, arg1:hl.Bytes, arg2:Int):Bool;
+	@:hlNative("flight", "flight_set_statechart_instance_region_states")
+	public static function setStatechartInstanceRegionStates(arg0:hl.Bytes, arg1:hl.Bytes, arg2:Int):Bool;
+	@:hlNative("flight", "flight_set_statechart_instance_region_transitions")
+	public static function setStatechartInstanceRegionTransitions(arg0:hl.Bytes, arg1:hl.Bytes, arg2:Int):Bool;
 	@:hlNative("flight", "flight_set_statechart_region_initial_state_index")
 	public static function setStatechartRegionInitialStateIndex(arg0:hl.Bytes, arg1:Int):Int;
 	@:hlNative("flight", "flight_set_statechart_transition_duration_ms")
@@ -2320,6 +2328,14 @@ extern class RawS1 {
 	public static function setWgpuCompressedTextureSupportBc(arg0:hl.Bytes, arg1:Bool):Bool;
 	@:hlNative("flight", "flight_set_wgpu_compressed_texture_support_etc2")
 	public static function setWgpuCompressedTextureSupportEtc2(arg0:hl.Bytes, arg1:Bool):Bool;
+	@:hlNative("flight", "flight_set_wgpu_custom_draw_target_height")
+	public static function setWgpuCustomDrawTargetHeight(arg0:hl.Bytes, arg1:Int):Int;
+	@:hlNative("flight", "flight_set_wgpu_custom_draw_target_sample_count")
+	public static function setWgpuCustomDrawTargetSampleCount(arg0:hl.Bytes, arg1:Int):Int;
+	@:hlNative("flight", "flight_set_wgpu_custom_draw_target_stencil_reference")
+	public static function setWgpuCustomDrawTargetStencilReference(arg0:hl.Bytes, arg1:Int):Int;
+	@:hlNative("flight", "flight_set_wgpu_custom_draw_target_width")
+	public static function setWgpuCustomDrawTargetWidth(arg0:hl.Bytes, arg1:Int):Int;
 	@:hlNative("flight", "flight_set_wgpu_custom_shader_effect_bindings_uniform_byte_size")
 	public static function setWgpuCustomShaderEffectBindingsUniformByteSize(arg0:hl.Bytes, arg1:Int):Int;
 	@:hlNative("flight", "flight_set_wgpu_custom_shader_effect_uniform_binding_byte_offset")
@@ -2458,12 +2474,18 @@ extern class RawS1 {
 	public static function setWgpuShapeMeshIndices(arg0:hl.Bytes, arg1:hl.Bytes, arg2:Int):Bool;
 	@:hlNative("flight", "flight_set_wgpu_shape_mesh_vertices")
 	public static function setWgpuShapeMeshVertices(arg0:hl.Bytes, arg1:hl.Bytes, arg2:Int):Bool;
+	@:hlNative("flight", "flight_set_wgpu_shape_renderer_data_alloc_h")
+	public static function setWgpuShapeRendererDataAllocH(arg0:hl.Bytes, arg1:Float):Float;
+	@:hlNative("flight", "flight_set_wgpu_shape_renderer_data_alloc_w")
+	public static function setWgpuShapeRendererDataAllocW(arg0:hl.Bytes, arg1:Float):Float;
 	@:hlNative("flight", "flight_set_wgpu_shape_renderer_data_last_content_id")
 	public static function setWgpuShapeRendererDataLastContentId(arg0:hl.Bytes, arg1:haxe.Int64):haxe.Int64;
 	@:hlNative("flight", "flight_set_wgpu_shape_renderer_data_last_h")
 	public static function setWgpuShapeRendererDataLastH(arg0:hl.Bytes, arg1:Float):Float;
-	@:hlNative("flight", "flight_set_wgpu_shape_renderer_data_last_pixel_ratio")
-	public static function setWgpuShapeRendererDataLastPixelRatio(arg0:hl.Bytes, arg1:Float):Float;
+	@:hlNative("flight", "flight_set_wgpu_shape_renderer_data_last_pixel_ratio_x")
+	public static function setWgpuShapeRendererDataLastPixelRatioX(arg0:hl.Bytes, arg1:Float):Float;
+	@:hlNative("flight", "flight_set_wgpu_shape_renderer_data_last_pixel_ratio_y")
+	public static function setWgpuShapeRendererDataLastPixelRatioY(arg0:hl.Bytes, arg1:Float):Float;
 	@:hlNative("flight", "flight_set_wgpu_shape_renderer_data_last_w")
 	public static function setWgpuShapeRendererDataLastW(arg0:hl.Bytes, arg1:Float):Float;
 	@:hlNative("flight", "flight_set_wgpu_shape_renderer_data_mesh_version")
@@ -2732,6 +2754,8 @@ extern class RawS1 {
 	public static function solvePointBlock_physics3DsliderJoint(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes, arg3:hl.Bytes, arg4:Int):Void;
 	@:hlNative("flight", "flight_solve_upper_limit_row")
 	public static function solveUpperLimitRow(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes, arg3:Int, arg4:Int, arg5:Float, arg6:Float, arg7:Float, arg8:Int, arg9:Float):Void;
+	@:hlNative("flight", "flight_spawn_shell_process")
+	public static function spawnShellProcess(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes, arg3:Int, arg4:hl.Bytes):hl.Bytes;
 	@:hlNative("flight", "flight_specular_pbr_extension_into_ref")
 	public static function specularPbrExtensionIntoRef(arg0:hl.Bytes):hl.Bytes;
 	@:hlNative("flight", "flight_spine_binary_attachment_sequence")

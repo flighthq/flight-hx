@@ -124,6 +124,8 @@ extern class Text {
 	public static function setRichTextWidth(source:Dynamic, value:Float):Void;
 	@:native("setRichTextWordWrap")
 	public static function setRichTextWordWrap(source:Dynamic, value:Bool):Void;
+	@:native("setRichTextWrappedTrailingWhitespace")
+	public static function setRichTextWrappedTrailingWhitespace(source:Dynamic, value:Dynamic):Void;
 	@:native("computeTextFormatFontString")
 	public static function computeTextFormatFontString(format:flight._js.TextFormat):String;
 	@:native("appendTextLabelString")
@@ -146,6 +148,8 @@ extern class Text {
 	public static function setTextLabelVerticalAlign(source:Dynamic, value:Dynamic):Void;
 	@:native("setTextLabelWidth")
 	public static function setTextLabelWidth(source:Dynamic, value:Float):Void;
+	@:native("setTextLabelWrappedTrailingWhitespace")
+	public static function setTextLabelWrappedTrailingWhitespace(source:Dynamic, value:Dynamic):Void;
 	@:native("getTextLayout")
 	public static function getTextLayout(source:Dynamic):Null<Dynamic>;
 	@:native("getTextLayoutMetrics")

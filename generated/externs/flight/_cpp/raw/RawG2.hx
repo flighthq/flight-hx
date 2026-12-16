@@ -2,6 +2,32 @@ package flight._cpp.raw;
 
 // Raw externs generated from the native surface for C functions no typed extern binds.
 extern class RawG2 {
+	@:native("flight_get_tray_icon_tooltip")
+	public static function getTrayIconTooltip(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>):Void;
+	@:native("flight_get_tray_icons")
+	public static function getTrayIcons(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Void;
+	@:native("flight_get_tray_image_update_result_image_update_failed")
+	public static function getTrayImageUpdateResultImageUpdateFailed(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	@:native("flight_get_tray_image_update_result_invalid_icon")
+	public static function getTrayImageUpdateResultInvalidIcon(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	@:native("flight_get_tray_image_update_result_variant")
+	public static function getTrayImageUpdateResultVariant(arg0:cpp.Star<cpp.Void>):Int;
+	@:native("flight_get_tray_interaction_event_signal_slot_count")
+	public static function getTrayInteractionEventSignalSlotCount(arg0:cpp.Star<cpp.Void>):Int;
+	@:native("flight_get_tray_menu_selection_event_signal_slot_count")
+	public static function getTrayMenuSelectionEventSignalSlotCount(arg0:cpp.Star<cpp.Void>):Int;
+	@:native("flight_get_tray_menu_update_result_menu_build_failed")
+	public static function getTrayMenuUpdateResultMenuBuildFailed(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	@:native("flight_get_tray_menu_update_result_menu_install_failed")
+	public static function getTrayMenuUpdateResultMenuInstallFailed(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	@:native("flight_get_tray_menu_update_result_variant")
+	public static function getTrayMenuUpdateResultVariant(arg0:cpp.Star<cpp.Void>):Int;
+	@:native("flight_get_tray_popup_menu_result_popup_failed")
+	public static function getTrayPopupMenuResultPopupFailed(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	@:native("flight_get_tray_popup_menu_result_variant")
+	public static function getTrayPopupMenuResultVariant(arg0:cpp.Star<cpp.Void>):Int;
+	@:native("flight_get_tray_pressed_image_update_result_invalid_icon")
+	public static function getTrayPressedImageUpdateResultInvalidIcon(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_get_tray_pressed_image_update_result_pressed_image_update_failed")
 	public static function getTrayPressedImageUpdateResultPressedImageUpdateFailed(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_get_tray_pressed_image_update_result_variant")

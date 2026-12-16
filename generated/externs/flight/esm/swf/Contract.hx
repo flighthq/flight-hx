@@ -66,7 +66,7 @@ extern class Contract {
   public static function mergeSwfParseOptions(...options:Dynamic):flight.esm.types.swf.Types.SwfParseOptions;
   public static function mergeSwfRectangles(a:flight.esm.types.swf.Types.SwfTagRectangle, b:flight.esm.types.swf.Types.SwfTagRectangle):flight.esm.types.swf.Types.SwfTagRectangle;
   public static function parseSwfHeader(source:js.lib.Uint8Array, deflate:Null<flight.esm.types.compression.Types.HostDecompressDeflateCapability>, lzma:Null<flight.esm.types.compression.Types.HostDecompressLzmaCapability>):Null<flight.esm.types.swf.Types.SwfHeader>;
-  public static function parseSwfRequirements(source:js.lib.Uint8Array, deflate:Null<flight.esm.types.compression.Types.HostDecompressDeflateCapability>, lzma:Null<flight.esm.types.compression.Types.HostDecompressLzmaCapability>):flight.esm.types.requirement.Types.RequirementSetRaw;
+  public static function parseSwfRequirements(source:js.lib.Uint8Array, deflate:Null<flight.esm.types.compression.Types.HostDecompressDeflateCapability>, lzma:Null<flight.esm.types.compression.Types.HostDecompressLzmaCapability>):flight.esm.types.requirement.Types.RequirementSet;
   public static function readBigEndianUint16(source:js.lib.Uint8Array, offset:Float):Float;
   public static function readBigEndianUint32(source:js.lib.Uint8Array, offset:Float):Float;
   public static function readSwfAbcFrameScripts(source:js.lib.Uint8Array, ?diagnostics:Null<Array<flight.esm.types.importdiagnostics_contract.Types.ImportDiagnostic>>):Null<js.lib.Map<String, js.lib.Map<Float, flight.esm.types.timeline.Types.FrameScript>>>;

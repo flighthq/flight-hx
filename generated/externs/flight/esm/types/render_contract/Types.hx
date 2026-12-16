@@ -145,7 +145,7 @@ typedef ShapeRasterizer = ((context:js.html.CanvasRenderingContext2D, commands:A
 
 typedef SpriteRenderer = flight.esm.types.render.Types.SpriteRenderer;
 
-typedef StrokeTessellator = ((path:flight.esm.types.path_contract.Types.PathRaw, style:flight.esm.types.path.Types.StrokeStyle, ?tolerance:Null<Float>) -> Null<flight.esm.types.path.Types.PathMesh>);
+typedef StrokeTessellator = ((path:flight.esm.types.path.Types.Path, style:flight.esm.types.path.Types.StrokeStyle, ?tolerance:Null<Float>) -> Null<flight.esm.types.path.Types.PathMesh>);
 
 typedef UnavailableSceneCoverageEntry = { coverage:String, facet:flight.esm.types.requirement.Types.RequirementFacet, kind:String, registry:flight.esm.types.render_contract.Types.RenderRegistryTable };
 

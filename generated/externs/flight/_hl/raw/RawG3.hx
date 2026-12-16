@@ -2,6 +2,38 @@ package flight._hl.raw;
 
 // Raw externs generated from the native surface for C functions no typed extern binds.
 extern class RawG3 {
+	@:hlNative("flight", "flight_get_text_feature_contextual_alternates")
+	public static function getTextFeatureContextualAlternates():hl.Bytes;
+	@:hlNative("flight", "flight_get_text_feature_discretionary_ligatures")
+	public static function getTextFeatureDiscretionaryLigatures():hl.Bytes;
+	@:hlNative("flight", "flight_get_text_feature_fractions")
+	public static function getTextFeatureFractions():hl.Bytes;
+	@:hlNative("flight", "flight_get_text_feature_kerning")
+	public static function getTextFeatureKerning():hl.Bytes;
+	@:hlNative("flight", "flight_get_text_feature_ligatures")
+	public static function getTextFeatureLigatures():hl.Bytes;
+	@:hlNative("flight", "flight_get_text_feature_old_style_figures")
+	public static function getTextFeatureOldStyleFigures():hl.Bytes;
+	@:hlNative("flight", "flight_get_text_feature_small_caps")
+	public static function getTextFeatureSmallCaps():hl.Bytes;
+	@:hlNative("flight", "flight_get_text_feature_stylistic_alternates")
+	public static function getTextFeatureStylisticAlternates():hl.Bytes;
+	@:hlNative("flight", "flight_get_text_feature_subscript")
+	public static function getTextFeatureSubscript():hl.Bytes;
+	@:hlNative("flight", "flight_get_text_feature_superscript")
+	public static function getTextFeatureSuperscript():hl.Bytes;
+	@:hlNative("flight", "flight_get_text_feature_tabular_figures")
+	public static function getTextFeatureTabularFigures():hl.Bytes;
+	@:hlNative("flight", "flight_get_text_feature_value")
+	public static function getTextFeatureValue(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_text_field_change_event_signal_slot_count")
+	public static function getTextFieldChangeEventSignalSlotCount(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_text_field_link_event_signal_slot_count")
+	public static function getTextFieldLinkEventSignalSlotCount(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_text_field_link_event_x")
+	public static function getTextFieldLinkEventX(arg0:hl.Bytes):Float;
+	@:hlNative("flight", "flight_get_text_field_link_event_y")
+	public static function getTextFieldLinkEventY(arg0:hl.Bytes):Float;
 	@:hlNative("flight", "flight_get_text_field_scroll_event_previous_scroll_h")
 	public static function getTextFieldScrollEventPreviousScrollH(arg0:hl.Bytes):Float;
 	@:hlNative("flight", "flight_get_text_field_scroll_event_previous_scroll_v")
@@ -100,6 +132,8 @@ extern class RawG3 {
 	public static function getTextLabelVerticalAlign(arg0:flight._hl.FlightNode):Int;
 	@:hlNative("flight", "flight_get_text_label_width")
 	public static function getTextLabelWidth(arg0:flight._hl.FlightNode):Float;
+	@:hlNative("flight", "flight_get_text_label_wrapped_trailing_whitespace")
+	public static function getTextLabelWrappedTrailingWhitespace(arg0:flight._hl.FlightNode):Int;
 	@:hlNative("flight", "flight_get_text_layout_group_ascent")
 	public static function getTextLayoutGroupAscent(arg0:hl.Bytes):Single;
 	@:hlNative("flight", "flight_get_text_layout_group_descent")
@@ -1316,6 +1350,14 @@ extern class RawG3 {
 	public static function getWgpuCompressedTextureSupportBc(arg0:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_get_wgpu_compressed_texture_support_etc2")
 	public static function getWgpuCompressedTextureSupportEtc2(arg0:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_get_wgpu_custom_draw_target_height")
+	public static function getWgpuCustomDrawTargetHeight(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_wgpu_custom_draw_target_sample_count")
+	public static function getWgpuCustomDrawTargetSampleCount(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_wgpu_custom_draw_target_stencil_reference")
+	public static function getWgpuCustomDrawTargetStencilReference(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_wgpu_custom_draw_target_width")
+	public static function getWgpuCustomDrawTargetWidth(arg0:hl.Bytes):Int;
 	@:hlNative("flight", "flight_get_wgpu_custom_shader_effect_bindings_uniform_byte_size")
 	public static function getWgpuCustomShaderEffectBindingsUniformByteSize(arg0:hl.Bytes):Int;
 	@:hlNative("flight", "flight_get_wgpu_custom_shader_effect_bindings_uniforms_at")
@@ -1524,12 +1566,18 @@ extern class RawG3 {
 	public static function getWgpuShapeMeshVertices(arg0:hl.Bytes, arg1:hl.Bytes, arg2:Int, arg3:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_get_wgpu_shape_renderer")
 	public static function getWgpuShapeRenderer():hl.Abstract<"FlightBuiltinWgpuNodeRenderer">;
+	@:hlNative("flight", "flight_get_wgpu_shape_renderer_data_alloc_h")
+	public static function getWgpuShapeRendererDataAllocH(arg0:hl.Bytes):Float;
+	@:hlNative("flight", "flight_get_wgpu_shape_renderer_data_alloc_w")
+	public static function getWgpuShapeRendererDataAllocW(arg0:hl.Bytes):Float;
 	@:hlNative("flight", "flight_get_wgpu_shape_renderer_data_last_content_id")
 	public static function getWgpuShapeRendererDataLastContentId(arg0:hl.Bytes):haxe.Int64;
 	@:hlNative("flight", "flight_get_wgpu_shape_renderer_data_last_h")
 	public static function getWgpuShapeRendererDataLastH(arg0:hl.Bytes):Float;
-	@:hlNative("flight", "flight_get_wgpu_shape_renderer_data_last_pixel_ratio")
-	public static function getWgpuShapeRendererDataLastPixelRatio(arg0:hl.Bytes):Float;
+	@:hlNative("flight", "flight_get_wgpu_shape_renderer_data_last_pixel_ratio_x")
+	public static function getWgpuShapeRendererDataLastPixelRatioX(arg0:hl.Bytes):Float;
+	@:hlNative("flight", "flight_get_wgpu_shape_renderer_data_last_pixel_ratio_y")
+	public static function getWgpuShapeRendererDataLastPixelRatioY(arg0:hl.Bytes):Float;
 	@:hlNative("flight", "flight_get_wgpu_shape_renderer_data_last_w")
 	public static function getWgpuShapeRendererDataLastW(arg0:hl.Bytes):Float;
 	@:hlNative("flight", "flight_get_wgpu_shape_renderer_data_mesh_version")

@@ -9,7 +9,7 @@ typedef Decompressor = ((compressed:js.lib.Uint8Array, uncompressedLength:Float,
 
 typedef DeflateDecodeFailureReason = String;
 
-typedef DeflateDecodeResult = { consumedLength:Float, data:js.lib.Uint8Array };
+typedef DeflateDecodeResult = { consumedLength:Float, data:js.lib.Uint8Array, reason:flight.esm.types.compression.Types.DeflateDecodeFailureReason };
 
 typedef HostCompressDeflateCapability = { compress:((bytes:js.lib.Uint8Array, framing:flight.esm.types.compression.Types.CompressionFraming) -> js.lib.Uint8Array) };
 

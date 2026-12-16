@@ -19,11 +19,13 @@ typedef TextFormatAlign = flight.esm.types.textformat.Types.TextFormatAlign;
 
 typedef TextFormatListMarker = flight.esm.types.textformat.Types.TextFormatListMarker;
 
-typedef TextFormatRangeRaw = flight.esm.types.textformat.Types.TextFormatRangeRaw;
+typedef TextFormatRange = flight.esm.types.textformat.Types.TextFormatRange;
 
 typedef TextJustification = flight.esm.types.textlayout.Types.TextJustification;
 
 typedef TextLayoutGroup = flight.esm.types.textlayout.Types.TextLayoutGroup;
+
+typedef TextLayoutGroupRun = { end:Float, start:Float, x:Float };
 
 typedef TextLayoutParams = flight.esm.types.textlayout.Types.TextLayoutParams;
 

@@ -322,6 +322,26 @@ extern class RawG1 {
 	public static function getGamepadButtonKindDpadUp():Int;
 	@:hlNative("flight", "flight_get_gamepad_button_kind_home")
 	public static function getGamepadButtonKindHome():Int;
+	@:hlNative("flight", "flight_get_gamepad_button_kind_left_paddle1")
+	public static function getGamepadButtonKindLeftPaddle1():Int;
+	@:hlNative("flight", "flight_get_gamepad_button_kind_left_paddle2")
+	public static function getGamepadButtonKindLeftPaddle2():Int;
+	@:hlNative("flight", "flight_get_gamepad_button_kind_misc1")
+	public static function getGamepadButtonKindMisc1():Int;
+	@:hlNative("flight", "flight_get_gamepad_button_kind_misc2")
+	public static function getGamepadButtonKindMisc2():Int;
+	@:hlNative("flight", "flight_get_gamepad_button_kind_misc3")
+	public static function getGamepadButtonKindMisc3():Int;
+	@:hlNative("flight", "flight_get_gamepad_button_kind_misc4")
+	public static function getGamepadButtonKindMisc4():Int;
+	@:hlNative("flight", "flight_get_gamepad_button_kind_misc5")
+	public static function getGamepadButtonKindMisc5():Int;
+	@:hlNative("flight", "flight_get_gamepad_button_kind_misc6")
+	public static function getGamepadButtonKindMisc6():Int;
+	@:hlNative("flight", "flight_get_gamepad_button_kind_right_paddle1")
+	public static function getGamepadButtonKindRightPaddle1():Int;
+	@:hlNative("flight", "flight_get_gamepad_button_kind_right_paddle2")
+	public static function getGamepadButtonKindRightPaddle2():Int;
 	@:hlNative("flight", "flight_get_gamepad_button_kind_select")
 	public static function getGamepadButtonKindSelect():Int;
 	@:hlNative("flight", "flight_get_gamepad_button_kind_shoulder_left")
@@ -1446,6 +1466,8 @@ extern class RawG1 {
 	public static function getMatrixTy(arg0:hl.Bytes):Float;
 	@:hlNative("flight", "flight_get_max_collision_contact_points_3d")
 	public static function getMaxCollisionContactPoints3d():Int;
+	@:hlNative("flight", "flight_get_max_convolution_effect_wgpu_large_kernel_size")
+	public static function getMaxConvolutionEffectWgpuLargeKernelSize():Int;
 	@:hlNative("flight", "flight_get_max_directional_shadow_pcf_radius")
 	public static function getMaxDirectionalShadowPcfRadius():Int;
 	@:hlNative("flight", "flight_get_max_forward_lights")
@@ -2980,26 +3002,4 @@ extern class RawG1 {
 	public static function getPhysics2dWeldJointSolver():hl.Bytes;
 	@:hlNative("flight", "flight_get_physics2d_wheel_joint_kind")
 	public static function getPhysics2dWheelJointKind():hl.Bytes;
-	@:hlNative("flight", "flight_get_physics2d_wheel_joint_solver")
-	public static function getPhysics2dWheelJointSolver():hl.Bytes;
-	@:hlNative("flight", "flight_get_physics2d_world_version")
-	public static function getPhysics2dWorldVersion():Int;
-	@:hlNative("flight", "flight_get_physics3_dabi_body_buffer_count")
-	public static function getPhysics3DabiBodyBufferCount(arg0:hl.Bytes):Int;
-	@:hlNative("flight", "flight_get_physics3_dabi_body_buffer_required_count")
-	public static function getPhysics3DabiBodyBufferRequiredCount(arg0:hl.Bytes):Int;
-	@:hlNative("flight", "flight_get_physics3_dabi_capabilities")
-	public static function getPhysics3DabiCapabilities(arg0:hl.Bytes):Int;
-	@:hlNative("flight", "flight_get_physics3_dabi_command_buffer_byte_length")
-	public static function getPhysics3DabiCommandBufferByteLength(arg0:hl.Bytes):Int;
-	@:hlNative("flight", "flight_get_physics3_dabi_command_buffer_command_count")
-	public static function getPhysics3DabiCommandBufferCommandCount(arg0:hl.Bytes):Int;
-	@:hlNative("flight", "flight_get_physics3_dabi_contact_buffer_count")
-	public static function getPhysics3DabiContactBufferCount(arg0:hl.Bytes):Int;
-	@:hlNative("flight", "flight_get_physics3_dabi_contact_buffer_point_count")
-	public static function getPhysics3DabiContactBufferPointCount(arg0:hl.Bytes):Int;
-	@:hlNative("flight", "flight_get_physics3_dabi_contact_buffer_required_count")
-	public static function getPhysics3DabiContactBufferRequiredCount(arg0:hl.Bytes):Int;
-	@:hlNative("flight", "flight_get_physics3_dabi_contact_buffer_required_point_count")
-	public static function getPhysics3DabiContactBufferRequiredPointCount(arg0:hl.Bytes):Int;
 }

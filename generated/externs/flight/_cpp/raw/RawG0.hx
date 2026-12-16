@@ -2204,6 +2204,26 @@ extern class RawG0 {
 	public static function getGamepadButtonKindDpadUp():Int;
 	@:native("flight_get_gamepad_button_kind_home")
 	public static function getGamepadButtonKindHome():Int;
+	@:native("flight_get_gamepad_button_kind_left_paddle1")
+	public static function getGamepadButtonKindLeftPaddle1():Int;
+	@:native("flight_get_gamepad_button_kind_left_paddle2")
+	public static function getGamepadButtonKindLeftPaddle2():Int;
+	@:native("flight_get_gamepad_button_kind_misc1")
+	public static function getGamepadButtonKindMisc1():Int;
+	@:native("flight_get_gamepad_button_kind_misc2")
+	public static function getGamepadButtonKindMisc2():Int;
+	@:native("flight_get_gamepad_button_kind_misc3")
+	public static function getGamepadButtonKindMisc3():Int;
+	@:native("flight_get_gamepad_button_kind_misc4")
+	public static function getGamepadButtonKindMisc4():Int;
+	@:native("flight_get_gamepad_button_kind_misc5")
+	public static function getGamepadButtonKindMisc5():Int;
+	@:native("flight_get_gamepad_button_kind_misc6")
+	public static function getGamepadButtonKindMisc6():Int;
+	@:native("flight_get_gamepad_button_kind_right_paddle1")
+	public static function getGamepadButtonKindRightPaddle1():Int;
+	@:native("flight_get_gamepad_button_kind_right_paddle2")
+	public static function getGamepadButtonKindRightPaddle2():Int;
 	@:native("flight_get_gamepad_button_kind_select")
 	public static function getGamepadButtonKindSelect():Int;
 	@:native("flight_get_gamepad_button_kind_shoulder_left")
@@ -2852,6 +2872,8 @@ extern class RawG0 {
 	public static function getMatrixIdentity():cpp.Star<cpp.Void>;
 	@:native("flight_get_max_collision_contact_points_3d")
 	public static function getMaxCollisionContactPoints3d():Int;
+	@:native("flight_get_max_convolution_effect_wgpu_large_kernel_size")
+	public static function getMaxConvolutionEffectWgpuLargeKernelSize():Int;
 	@:native("flight_get_max_directional_shadow_pcf_radius")
 	public static function getMaxDirectionalShadowPcfRadius():Int;
 	@:native("flight_get_max_forward_lights")
@@ -2980,26 +3002,4 @@ extern class RawG0 {
 	public static function getMeshGeometryFromAttributesOptionsIndicesKind(arg0:cpp.Star<cpp.Void>):haxe.Int64;
 	@:native("flight_get_mesh_geometry_from_attributes_options_normals")
 	public static function getMeshGeometryFromAttributesOptionsNormals(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int, arg3:cpp.Star<cpp.Void>):Bool;
-	@:native("flight_get_mesh_geometry_from_attributes_options_positions")
-	public static function getMeshGeometryFromAttributesOptionsPositions(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int, arg3:cpp.Star<cpp.Void>):Bool;
-	@:native("flight_get_mesh_geometry_from_attributes_options_uvs")
-	public static function getMeshGeometryFromAttributesOptionsUvs(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int, arg3:cpp.Star<cpp.Void>):Bool;
-	@:native("flight_get_mesh_geometry_index_count")
-	public static function getMeshGeometryIndexCount(arg0:cpp.Star<cpp.Void>):Int;
-	@:native("flight_get_mesh_geometry_morph_bind_pose")
-	public static function getMeshGeometryMorphBindPose(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
-	@:native("flight_get_mesh_geometry_options_indices_kind")
-	public static function getMeshGeometryOptionsIndicesKind(arg0:cpp.Star<cpp.Void>):haxe.Int64;
-	@:native("flight_get_mesh_geometry_options_subsets_index_count")
-	public static function getMeshGeometryOptionsSubsetsIndexCount(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:cpp.Star<cpp.Void>):Bool;
-	@:native("flight_get_mesh_geometry_options_subsets_index_offset")
-	public static function getMeshGeometryOptionsSubsetsIndexOffset(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:cpp.Star<cpp.Void>):Bool;
-	@:native("flight_get_mesh_geometry_options_subsets_len")
-	public static function getMeshGeometryOptionsSubsetsLen(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Bool;
-	@:native("flight_get_mesh_geometry_options_vertices")
-	public static function getMeshGeometryOptionsVertices(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int, arg3:cpp.Star<cpp.Void>):Bool;
-	@:native("flight_get_mesh_geometry_skin_bind_pose")
-	public static function getMeshGeometrySkinBindPose(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
-	@:native("flight_get_mesh_geometry_subset_triangle_count")
-	public static function getMeshGeometrySubsetTriangleCount(arg0:cpp.Star<cpp.Void>, arg1:Int):Int;
 }

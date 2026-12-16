@@ -89,7 +89,7 @@ typedef TextInputController = Dynamic;
 
 typedef TextInputControllerKeyboardData = flight.esm.types.input.Types.InputKeyboardData;
 
-typedef TextInputControllerOptions = { ?background:Null<flight.esm.types.scene2d_contract.Types.Node2D>, ?caret:Null<flight.esm.types.scene2d_contract.Types.Node2D>, ?input:Null<flight.esm.types.textinput_contract.Types.TextInputSource>, ?manager:Null<flight.esm.types.textinput_contract.Types.TextInputManagerRaw>, textField:flight.esm.types.text.Types.RichText, ?transition:Null<flight.esm.types.gui.Types.GuiTransitionDescriptor> };
+typedef TextInputControllerOptions = { ?background:Null<flight.esm.types.scene2d_contract.Types.Node2D>, ?caret:Null<flight.esm.types.scene2d_contract.Types.Node2D>, ?input:Null<flight.esm.types.textinput_contract.Types.TextInputSource>, ?manager:Null<flight.esm.types.textinput_contract.Types.TextInputManager>, textField:flight.esm.types.text.Types.RichText, ?transition:Null<flight.esm.types.gui.Types.GuiTransitionDescriptor> };
 
 typedef TextInputControllerSignals = { onChange:flight.esm.types.signals.Types.Signal<String>, onSubmit:flight.esm.types.signals.Types.Signal<String> };
 

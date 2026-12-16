@@ -18,7 +18,7 @@ extern class Statechart {
 	@:hlNative("flight", "flight_fire_statechart_trigger")
 	public static function fireStatechartTrigger(instance:hl.Bytes, inputIndex:Int):Void;
 	@:hlNative("flight", "flight_get_statechart_input_index")
-	public static function getStatechartInputIndex(chart:flight._hl.StatechartRaw, name:hl.Bytes):Int;
+	public static function getStatechartInputIndex(chart:flight._hl.Statechart, name:hl.Bytes):Int;
 	@:hlNative("flight", "flight_get_statechart_region_blend")
 	public static function getStatechartRegionBlend(instance:hl.Bytes, regionIndex:Int):Single;
 	@:hlNative("flight", "flight_get_statechart_region_state")
@@ -43,14 +43,14 @@ extern class Statechart {
 	public static function statechartNestedStateKind():hl.Bytes;
 	@:hlNative("flight", "flight_statechart_transition_status")
 	public static function statechartTransitionStatus(label:hl.Bytes):haxe.Int64;
-	@:hlNative("flight", "flight_free_statechart_raw_ref")
-	public static function freeStatechartRawRef(ptr:flight._hl.StatechartRaw):Void;
+	@:hlNative("flight", "flight_free_statechart_ref")
+	public static function freeStatechartRef(ptr:flight._hl.Statechart):Void;
 	@:hlNative("flight", "flight_free_statechart_condition")
 	public static function freeStatechartCondition(ptr:flight._hl.StatechartCondition):Void;
 	@:hlNative("flight", "flight_free_statechart_input")
 	public static function freeStatechartInput(ptr:flight._hl.StatechartInput):Void;
-	@:hlNative("flight", "flight_free_statechart_instance_raw_ref")
-	public static function freeStatechartInstanceRawRef(ptr:flight._hl.StatechartInstanceRaw):Void;
+	@:hlNative("flight", "flight_free_statechart_instance_ref")
+	public static function freeStatechartInstanceRef(ptr:flight._hl.StatechartInstance):Void;
 	@:hlNative("flight", "flight_free_statechart_region")
 	public static function freeStatechartRegion(ptr:flight._hl.StatechartRegion):Void;
 	@:hlNative("flight", "flight_free_statechart_state")

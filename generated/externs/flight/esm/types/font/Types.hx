@@ -15,7 +15,7 @@ typedef GlyphMetrics = { ascent:Float, descent:Float, lineGap:Float };
 
 typedef GlyphOutlineMetrics = { ascent:Float, descent:Float, lineGap:Float, unitsPerEm:Float };
 
-typedef GlyphOutlineSource = { getGlyphOutline:((out:flight.esm.types.path_contract.Types.PathRaw, glyphIndex:Float) -> Bool), getGlyphOutlineAdvance:((glyphIndex:Float) -> Float), getGlyphOutlineIndexForCodePoint:((codePoint:Float) -> Float), getGlyphOutlineMetrics:(() -> flight.esm.types.font.Types.GlyphOutlineMetrics) };
+typedef GlyphOutlineSource = { getGlyphOutline:((out:flight.esm.types.path.Types.Path, glyphIndex:Float) -> Bool), getGlyphOutlineAdvance:((glyphIndex:Float) -> Float), getGlyphOutlineIndexForCodePoint:((codePoint:Float) -> Float), getGlyphOutlineMetrics:(() -> flight.esm.types.font.Types.GlyphOutlineMetrics) };
 
 typedef GlyphRasterizeOptions = { ?antialiasing:Null<String>, fontFamily:String, fontSize:Float, ?fontStyle:Null<String>, ?fontWeight:Dynamic, ?hinting:Null<String>, ?subpixelOffsetX:Null<Float> };
 
