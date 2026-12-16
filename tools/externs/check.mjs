@@ -13,7 +13,7 @@ const generated = path.join(root, 'generated/externs');
 const provenance = JSON.parse(readFileSync(path.join(generated, 'provenance.json'), 'utf8'));
 assert.equal(provenance.schema, 'flight-hx-rust-externs/1');
 assert.equal(provenance.source.commit, resolveDependency(root, 'flight').commit, 'extern source differs from Flight pin');
-assert.deepEqual(provenance.source.patches, patchIdentity(root).patches, 'extern producer patch differs from tracked source');
+assert.deepEqual(provenance.source.patches ?? [], patchIdentity(root).patches, 'extern producer patch differs from tracked source');
 const expected = new Map(provenance.files.map((file) => [file.path, file.sha256]));
 assert.equal(expected.size, provenance.files.length, 'duplicate provenance path');
 const actual = filesUnder(generated).filter((file) => file !== 'provenance.json');
