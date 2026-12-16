@@ -50,13 +50,34 @@ await bundleFlightJs({entry: allExports, outfile: path.join(work, 'all-exports-b
 const packageExports = JSON.parse(readFileSync(path.join(installed, 'generated/externs/flight/esm/exports.json'), 'utf8'));
 const linked = await inspectFlightExports();
 assert.deepEqual([...linked.keys()].sort(), packageExports.map(entry => entry.specifier).sort());
+// A barrel can name a type-only export in value position (`export { T } from`); the linker lists
+// it, but no runtime value exists. Accept such a name only once a real bundle proves it absent.
+const typeOnlyLinked = packageExports.flatMap(({ specifier, values, types }) => {
+  const valueNames = new Set(values.map(value => value.name));
+  return types.filter(type => !type.ambient && !valueNames.has(type.name) && linked.get(specifier).includes(type.name))
+    .map(type => ({ specifier, name: type.name }));
+});
+const runtimeAbsent = new Set();
+if (typeOnlyLinked.length) {
+  const specifiers = [...new Set(typeOnlyLinked.map(entry => entry.specifier))];
+  const probe = path.join(work, 'type-only-probe.mjs');
+  writeFileSync(probe, [...specifiers.map((specifier, index) => `import * as ns${index} from ${JSON.stringify(specifier)};`),
+    `const names = ${JSON.stringify(typeOnlyLinked)};`,
+    `const spaces = { ${specifiers.map((specifier, index) => `${JSON.stringify(specifier)}: ns${index}`).join(', ')} };`,
+    'console.log(JSON.stringify(names.filter(({ specifier, name }) => !(name in spaces[specifier])).map(({ specifier, name }) => `${specifier}#${name}`)));',
+  ].join('\n'));
+  const probeBundle = path.join(work, 'type-only-probe-bundle.mjs');
+  await bundleFlightJs({ entry: probe, outfile: probeBundle });
+  for (const key of JSON.parse(run(process.execPath, [probeBundle]))) runtimeAbsent.add(key);
+}
 for (const { specifier, module, values, types } of packageExports) {
   const filename = path.join(installed, 'generated/externs', ...module.split('.')) + '.hx';
   const facade = readFileSync(filename, 'utf8');
   const members = [...facade.matchAll(/public static (?:function|final) ([\w]+)/gu)].map(match => match[1]);
   assert.deepEqual(members.sort(), values.map(value => value.member).sort(), module);
-  // The source bundler can retain phantom `declare const` names from TS re-export barrels.
-  const phantom = new Set(types.filter(type => type.ambient).map(type => type.name));
+  // The source bundler can retain phantom `declare const` names from TS re-export barrels, and
+  // type-only names re-exported in value position that the runtime probe proved absent.
+  const phantom = new Set(types.filter(type => type.ambient || runtimeAbsent.has(`${specifier}#${type.name}`)).map(type => type.name));
   assert.deepEqual(values.map(value => value.name).sort(),
     linked.get(specifier).filter(name => !phantom.has(name)).sort(), specifier);
 }

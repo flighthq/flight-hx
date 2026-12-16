@@ -2,7 +2,7 @@ import flight.esm.HostWeb;
 import flight.esm.Render;
 import flight.esm.Scene2DCanvas;
 import flight.esm.Shape;
-import flight.esm.types.flow.Types.FlowStack;
+import flight.esm.types.oop.Types.FlowStack;
 import js.Syntax;
 using Lambda;
 
@@ -45,7 +45,7 @@ class GeneratedCanvasSmoke {
     Scene2DCanvas.destroyCanvasRenderState(state);
     Scene2DCanvas.disposeCanvasScreenRenderTarget(screen);
     final stack = new FlowStack();
-    if (stack.stackDepth() != 0) throw 'Named ESM class constructor failed';
+    if (stack.depth != 0 || stack.activeState != null) throw 'Named ESM class constructor failed';
     trace('FLIGHT_GENERATED_CANVAS_OK');
   }
 }
