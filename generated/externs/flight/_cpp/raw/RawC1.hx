@@ -914,8 +914,12 @@ extern class RawC1 {
 	public static function createWgpuShapeRasterizer(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_create_wgpu_shape_renderer_data")
 	public static function createWgpuShapeRendererData():cpp.Star<cpp.Void>;
+	@:native("flight_create_wgpu_texture_descriptor")
+	public static function createWgpuTextureDescriptor(arg0:Int, arg1:Int):cpp.Star<cpp.Void>;
 	@:native("flight_create_wgpu_texture_handle")
 	public static function createWgpuTextureHandle(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:Int, arg3:Int):cpp.Star<cpp.Void>;
+	@:native("flight_create_wgpu_texture_handle_from_descriptor")
+	public static function createWgpuTextureHandleFromDescriptor(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_create_wgpu_texture_render_target")
 	public static function createWgpuTextureRenderTarget(arg0:cpp.Star<cpp.Void>, arg1:Float, arg2:Float, arg3:Int, arg4:Int, arg5:Int):cpp.Star<cpp.Void>;
 	@:native("flight_create_wgpu_texture_render_target_descriptor")

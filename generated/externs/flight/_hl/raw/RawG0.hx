@@ -2,6 +2,8 @@ package flight._hl.raw;
 
 // Raw externs generated from the native surface for C functions no typed extern binds.
 extern class RawG0 {
+	@:hlNative("flight", "flight_generate_wgpu_texture_handle_mipmaps")
+	public static function generateWgpuTextureHandleMipmaps(arg0:hl.Bytes, arg1:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_get_abc_file_major_version")
 	public static function getAbcFileMajorVersion(arg0:hl.Bytes):Int;
 	@:hlNative("flight", "flight_get_abc_file_minor_version")
@@ -3000,6 +3002,4 @@ extern class RawG0 {
 	public static function getFlightDocumentNodeChildrenLen(arg0:hl.Bytes):Int;
 	@:hlNative("flight", "flight_get_flight_document_refusal_explanation_actual")
 	public static function getFlightDocumentRefusalExplanationActual(arg0:hl.Bytes, arg1:hl.Bytes):Bool;
-	@:hlNative("flight", "flight_get_flight_document_refusal_explanation_column")
-	public static function getFlightDocumentRefusalExplanationColumn(arg0:hl.Bytes, arg1:hl.Bytes):Bool;
 }

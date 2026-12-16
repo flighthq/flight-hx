@@ -2490,6 +2490,14 @@ extern class RawS1 {
 	public static function setWgpuShapeRendererDataLastW(arg0:hl.Bytes, arg1:Float):Float;
 	@:hlNative("flight", "flight_set_wgpu_shape_renderer_data_mesh_version")
 	public static function setWgpuShapeRendererDataMeshVersion(arg0:hl.Bytes, arg1:haxe.Int64):haxe.Int64;
+	@:hlNative("flight", "flight_set_wgpu_texture_descriptor_depth_or_array_layers")
+	public static function setWgpuTextureDescriptorDepthOrArrayLayers(arg0:hl.Bytes, arg1:Int):Bool;
+	@:hlNative("flight", "flight_set_wgpu_texture_descriptor_dimension")
+	public static function setWgpuTextureDescriptorDimension(arg0:hl.Bytes, arg1:Int):Bool;
+	@:hlNative("flight", "flight_set_wgpu_texture_descriptor_format")
+	public static function setWgpuTextureDescriptorFormat(arg0:hl.Bytes, arg1:Int):Bool;
+	@:hlNative("flight", "flight_set_wgpu_texture_descriptor_mip_level_count")
+	public static function setWgpuTextureDescriptorMipLevelCount(arg0:hl.Bytes, arg1:Int):Bool;
 	@:hlNative("flight", "flight_set_wgpu_texture_record_mip_level_count")
 	public static function setWgpuTextureRecordMipLevelCount(arg0:hl.Bytes, arg1:Int):Int;
 	@:hlNative("flight", "flight_set_wgpu_texture_record_sample_count")

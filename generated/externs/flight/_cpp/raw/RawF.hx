@@ -2362,6 +2362,8 @@ extern class RawF {
 	public static function freeWgpuShapeMeshBuffers(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_free_wgpu_shape_renderer_data")
 	public static function freeWgpuShapeRendererData(arg0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_free_wgpu_texture_descriptor")
+	public static function freeWgpuTextureDescriptor(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_free_wgpu_texture_entry_ref")
 	public static function freeWgpuTextureEntryRef(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_free_wgpu_texture_handle")

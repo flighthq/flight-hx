@@ -2,6 +2,8 @@ package flight._hl.raw;
 
 // Raw externs generated from the native surface for C functions no typed extern binds.
 extern class RawG1 {
+	@:hlNative("flight", "flight_get_flight_document_refusal_explanation_column")
+	public static function getFlightDocumentRefusalExplanationColumn(arg0:hl.Bytes, arg1:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_get_flight_document_refusal_explanation_kind")
 	public static function getFlightDocumentRefusalExplanationKind(arg0:hl.Bytes):hl.Bytes;
 	@:hlNative("flight", "flight_get_flight_document_refusal_explanation_limit")
@@ -3000,6 +3002,4 @@ extern class RawG1 {
 	public static function getPhysics2dWeldJointKind():hl.Bytes;
 	@:hlNative("flight", "flight_get_physics2d_weld_joint_solver")
 	public static function getPhysics2dWeldJointSolver():hl.Bytes;
-	@:hlNative("flight", "flight_get_physics2d_wheel_joint_kind")
-	public static function getPhysics2dWheelJointKind():hl.Bytes;
 }

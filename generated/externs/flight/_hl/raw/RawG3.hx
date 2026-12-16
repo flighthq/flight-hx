@@ -2,6 +2,8 @@ package flight._hl.raw;
 
 // Raw externs generated from the native surface for C functions no typed extern binds.
 extern class RawG3 {
+	@:hlNative("flight", "flight_get_text_feature_capitals")
+	public static function getTextFeatureCapitals():hl.Bytes;
 	@:hlNative("flight", "flight_get_text_feature_contextual_alternates")
 	public static function getTextFeatureContextualAlternates():hl.Bytes;
 	@:hlNative("flight", "flight_get_text_feature_discretionary_ligatures")

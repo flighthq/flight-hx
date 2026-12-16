@@ -2,6 +2,8 @@ package flight._cpp.raw;
 
 // Raw externs generated from the native surface for C functions no typed extern binds.
 extern class RawG0 {
+	@:native("flight_generate_wgpu_texture_handle_mipmaps")
+	public static function generateWgpuTextureHandleMipmaps(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_get_abc_instruction_operands")
 	public static function getAbcInstructionOperands(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int, arg3:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_get_abc_multiname_kind_multiname")
@@ -3000,6 +3002,4 @@ extern class RawG0 {
 	public static function getMeshDeformerSkeletal():Int;
 	@:native("flight_get_mesh_geometry_from_attributes_options_indices_kind")
 	public static function getMeshGeometryFromAttributesOptionsIndicesKind(arg0:cpp.Star<cpp.Void>):haxe.Int64;
-	@:native("flight_get_mesh_geometry_from_attributes_options_normals")
-	public static function getMeshGeometryFromAttributesOptionsNormals(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int, arg3:cpp.Star<cpp.Void>):Bool;
 }

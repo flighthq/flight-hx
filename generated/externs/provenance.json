@@ -2,7 +2,7 @@
   "schema": "flight-hx-rust-externs/1",
   "source": {
     "repository": "https://github.com/flighthq/flight",
-    "commit": "afc19e5d9be897251a0e9109de7099e564c1a611"
+    "commit": "bc25c07abee433ae221c1a3b3c275d4acdb2debc"
   },
   "generator": "flight-bindgen --target haxe",
   "toolchain": {
@@ -11,10 +11,10 @@
     "platform": "linux",
     "architecture": "x64"
   },
-  "nativeHeaderSha256": "f5858a56c5a002ebd19668ddb95dde579d68f74d8fc367efa89117532b2b9fb0",
+  "nativeHeaderSha256": "1273b8a64e3d1d19d529dfa2b2368b664369198b19ff63b7434a6d38f8d0531c",
   "offsetsSha256": "022646773414488f37584ad171c3836c38493afa18c9e62a3c9e6a2a4f54b504",
-  "ffiNamesSha256": "0768d5e83ea2617ceb76dd5c98a3e09fc5cc3b85f3b9b2589f741af88dae06e5",
-  "ffiFunctionCount": 27270,
+  "ffiNamesSha256": "9157d1feb868bc6a78d64518e5367b95bb696a2ee298a337f174565173277e83",
+  "ffiFunctionCount": 27279,
   "files": [
     {
       "path": "flight/Aabb.hx",
@@ -19662,7 +19662,7 @@
     },
     {
       "path": "flight/_cpp/raw/RawC1.hx",
-      "sha256": "8f993ccd99531f7cf58afd2d0ad30e9d01a0eecbc4432937bf6dff977836f7b3"
+      "sha256": "65e39e0e3c01ecb92d55fba502b212acb07c2f7e5ccb42cec2f69fe2c9f23003"
     },
     {
       "path": "flight/_cpp/raw/RawD.hx",
@@ -19674,19 +19674,19 @@
     },
     {
       "path": "flight/_cpp/raw/RawF.hx",
-      "sha256": "5f074f4357cf5799d67f59f8f28898e0474c19173e2dd8169787b647ed072b4a"
+      "sha256": "b1fef0294a597e5e0ebd231eecfd8bea077c4762bdc2fadd8a726d868eae304e"
     },
     {
       "path": "flight/_cpp/raw/RawG0.hx",
-      "sha256": "32c5ece87c8060ab6ab3e0fd0d24d244880d1d70f73446ed24b83ac37516a0ad"
+      "sha256": "6271ce9a1bf28604bb32338e0bc89c35cda58a4de89b84b21848097189a18817"
     },
     {
       "path": "flight/_cpp/raw/RawG1.hx",
-      "sha256": "f0f2e6ce49cbaeaf19a32d5c945180b6bdaa4613200e7401f0ef467cfb320112"
+      "sha256": "767917f78d5ff20f0b7450de30af466942a2e85bb0db61f5eae2da37611df057"
     },
     {
       "path": "flight/_cpp/raw/RawG2.hx",
-      "sha256": "ccb417799caf44e8ba7ea661c30d1c49d9b17c1886cc5f8cf372ed7b69ba00a1"
+      "sha256": "c01a0ad7ad39014c542986b1935ab2edba48d3b224aa11bd15a3db3509d4a88b"
     },
     {
       "path": "flight/_cpp/raw/RawH.hx",
@@ -19726,7 +19726,7 @@
     },
     {
       "path": "flight/_cpp/raw/RawS.hx",
-      "sha256": "6697dd2614fe511d40d7a451156b41a9c5938535a7d1ba4b385249d31c3b65be"
+      "sha256": "57b98ea41405527fa7097cce427a6e6897f057585d51ccc3c6004acc0e77018e"
     },
     {
       "path": "flight/_cpp/raw/RawT.hx",
@@ -19742,7 +19742,7 @@
     },
     {
       "path": "flight/_cpp/raw/RawW.hx",
-      "sha256": "f5342dfe35d7a32dfe7fe5d59dfcd13bad92921df52bc7b734e81f68df61bf0e"
+      "sha256": "347e0a086cb00809d3ba865d622883ab42ef982ae03798099594b601aa41acac"
     },
     {
       "path": "flight/_hl/Aabb.hx",
@@ -27670,7 +27670,7 @@
     },
     {
       "path": "flight/_hl/raw/RawC1.hx",
-      "sha256": "b703a270ac58b038d55bc86975517e94f63d9628db3d045f1f2a22a7328681af"
+      "sha256": "5ed43a80b8eb7fecefbfa7a832fa6e3691c93518fb72997e9afec86222fc4ce0"
     },
     {
       "path": "flight/_hl/raw/RawD.hx",
@@ -27682,23 +27682,23 @@
     },
     {
       "path": "flight/_hl/raw/RawF.hx",
-      "sha256": "9ff9cea439e1bb8771dd1fa1ac6de98d665d3d0da0766df884ad4935467518a2"
+      "sha256": "dc77127e0c705989ad847a61bafea03c8b259144d589ed10cd8aaeefc27b4deb"
     },
     {
       "path": "flight/_hl/raw/RawG0.hx",
-      "sha256": "2a59b760181571233411ee5bcd9cd3204ca1af4b095ae51041cfc7246f0b3d09"
+      "sha256": "5643de164fa218d4b3004ef7adfdacbdc0862d17af814cf1304b1f6b4f25a7d4"
     },
     {
       "path": "flight/_hl/raw/RawG1.hx",
-      "sha256": "a577f02a1d3a764dfb6eb0015d12b7111c9e1ca264142e2a9a8cd5d2ba2ee8f3"
+      "sha256": "c5825667aa268a818882836abcd95629fe82fbbe4ad81df202411971591c6b52"
     },
     {
       "path": "flight/_hl/raw/RawG2.hx",
-      "sha256": "bf95a1edc3d665f0d6d137099f421a608cc156a75f3b8a57089b810716649288"
+      "sha256": "0766961f223f311e0cbcfea8da0de47dd9074f31cf1c84e604bf2558b917ec99"
     },
     {
       "path": "flight/_hl/raw/RawG3.hx",
-      "sha256": "0b9e6d8587d3c43ad84291d474041514aa9fdd5c3081e3085e66b8a9ae991a0a"
+      "sha256": "925191173b1cae3630c5a7c7b8ba945e6e9f296600d21d28b99dd06abe43b015"
     },
     {
       "path": "flight/_hl/raw/RawH.hx",
@@ -27742,7 +27742,7 @@
     },
     {
       "path": "flight/_hl/raw/RawS1.hx",
-      "sha256": "616914870faacd60c0227bd6a6cae2f74b5fcf2a5dafbfe6f7e91de689855aeb"
+      "sha256": "3dd78fb757e3defaa8ac7b9916b7801cb5dd9f238b185cf4a4390e4c8f21c65d"
     },
     {
       "path": "flight/_hl/raw/RawT.hx",
@@ -27758,7 +27758,7 @@
     },
     {
       "path": "flight/_hl/raw/RawW.hx",
-      "sha256": "5fdbae9eacc3dcf2ffaee924081e73288b1306c38b27c5c80f602d5da6037b0e"
+      "sha256": "2b42f4cadd28720ca22aaabaed059a26a6761708288919c55ad262c043f91d10"
     },
     {
       "path": "flight/_js/Aabb.hx",

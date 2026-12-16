@@ -1146,6 +1146,14 @@ extern class RawS {
 	public static function setWgpuShapeMeshIndices(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
 	@:native("flight_set_wgpu_shape_mesh_vertices")
 	public static function setWgpuShapeMeshVertices(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	@:native("flight_set_wgpu_texture_descriptor_depth_or_array_layers")
+	public static function setWgpuTextureDescriptorDepthOrArrayLayers(arg0:cpp.Star<cpp.Void>, arg1:Int):Bool;
+	@:native("flight_set_wgpu_texture_descriptor_dimension")
+	public static function setWgpuTextureDescriptorDimension(arg0:cpp.Star<cpp.Void>, arg1:Int):Bool;
+	@:native("flight_set_wgpu_texture_descriptor_format")
+	public static function setWgpuTextureDescriptorFormat(arg0:cpp.Star<cpp.Void>, arg1:Int):Bool;
+	@:native("flight_set_wgpu_texture_descriptor_mip_level_count")
+	public static function setWgpuTextureDescriptorMipLevelCount(arg0:cpp.Star<cpp.Void>, arg1:Int):Bool;
 	@:native("flight_set_wgpu_texture_write_record_data")
 	public static function setWgpuTextureWriteRecordData(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
 	@:native("flight_set_window_controller_position")

@@ -2,6 +2,8 @@ package flight._hl.raw;
 
 // Raw externs generated from the native surface for C functions no typed extern binds.
 extern class RawG2 {
+	@:hlNative("flight", "flight_get_physics2d_wheel_joint_kind")
+	public static function getPhysics2dWheelJointKind():hl.Bytes;
 	@:hlNative("flight", "flight_get_physics2d_wheel_joint_solver")
 	public static function getPhysics2dWheelJointSolver():hl.Bytes;
 	@:hlNative("flight", "flight_get_physics2d_world_version")
@@ -3000,6 +3002,4 @@ extern class RawG2 {
 	public static function getTextDirectionRightToLeft():Int;
 	@:hlNative("flight", "flight_get_text_direction_top_to_bottom")
 	public static function getTextDirectionTopToBottom():Int;
-	@:hlNative("flight", "flight_get_text_feature_capitals")
-	public static function getTextFeatureCapitals():hl.Bytes;
 }

@@ -914,8 +914,12 @@ extern class RawC1 {
 	public static function createWgpuShapeRasterizer(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes):hl.Abstract<"FlightWgpuShapeRasterizer">;
 	@:hlNative("flight", "flight_create_wgpu_shape_renderer_data")
 	public static function createWgpuShapeRendererData():hl.Bytes;
+	@:hlNative("flight", "flight_create_wgpu_texture_descriptor")
+	public static function createWgpuTextureDescriptor(arg0:Int, arg1:Int):hl.Bytes;
 	@:hlNative("flight", "flight_create_wgpu_texture_handle")
 	public static function createWgpuTextureHandle(arg0:hl.Bytes, arg1:Int, arg2:Int, arg3:Int):hl.Bytes;
+	@:hlNative("flight", "flight_create_wgpu_texture_handle_from_descriptor")
+	public static function createWgpuTextureHandleFromDescriptor(arg0:hl.Bytes, arg1:hl.Bytes):hl.Bytes;
 	@:hlNative("flight", "flight_create_wgpu_texture_render_target")
 	public static function createWgpuTextureRenderTarget(arg0:hl.Bytes, arg1:Float, arg2:Float, arg3:Int, arg4:Int, arg5:Int):hl.Bytes;
 	@:hlNative("flight", "flight_create_wgpu_texture_render_target_descriptor")
