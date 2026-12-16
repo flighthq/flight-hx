@@ -123,7 +123,7 @@ class Smoke {
     final lastPoint = flight.Path.getPathLastPoint(path);
     if (lastPoint == null || lastPoint._0 != 1.5 || lastPoint._1 != 2.5)
       throw 'native optional tuple failed';
-    flight.Path.freePath(path);
+    flight.Path.freePathRef(path);
     final compressed = compressDeflate(inputData, input.length);
     if (compressed.length <= 0) throw 'compressed buffer length missing';
     final compressedBytes = compressed.toBytes();

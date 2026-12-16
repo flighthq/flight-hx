@@ -950,10 +950,3 @@ extern inline function freePathRef(ptr:Path):Void {
 #end
 }
 #end
-#if (js && flight_esm)
-extern inline function freePath(ptr:Path):Void {}
-#elseif (hl || cpp)
-extern inline function freePath(ptr:Path):Void {
-	flight.Path.freePathRef(ptr);
-}
-#end

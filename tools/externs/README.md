@@ -7,9 +7,9 @@ commit pin in `dependencies.lock.json`, currently Flight `develop` revision `afc
 
 Use a clean checkout, the pinned Rust toolchain, and the TypeScript compiler
 installed by `npm ci`. The driver prepares an
-isolated copy under `.artifacts/flight-source-*` and applies the tracked
-`patches/flight/` producer patch there. The original checkout stays clean.
-Both generated Haxe and native binaries use this exact patched producer.
+isolated copy under `.artifacts/flight-source-*` and applies any tracked
+`patches/flight/` producer patches there (currently none). The original checkout
+stays clean. Both generated Haxe and native binaries use this exact producer.
 
 ```sh
 npm run rehydrate

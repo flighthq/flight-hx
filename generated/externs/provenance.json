@@ -2,13 +2,7 @@
   "schema": "flight-hx-rust-externs/1",
   "source": {
     "repository": "https://github.com/flighthq/flight",
-    "commit": "afc19e5d9be897251a0e9109de7099e564c1a611",
-    "patches": [
-      {
-        "path": "patches/flight/0022-preserve-path-release.patch",
-        "sha256": "4df90cf8e10dbefd681296b250076e563cda926b88bc27576de8cca93634c26f"
-      }
-    ]
+    "commit": "afc19e5d9be897251a0e9109de7099e564c1a611"
   },
   "generator": "flight-bindgen --target haxe",
   "toolchain": {
@@ -6576,7 +6570,7 @@
     },
     {
       "path": "flight/Path.hx",
-      "sha256": "b21493399a926ce80c812d043228a3c8657b97172cd8d0600c5059e731714963"
+      "sha256": "2b11cbf4c4aaaf995e9d4be8ce9625daa2fb5b9817e670522cc32ca1e4d11d3c"
     },
     {
       "path": "flight/PathAttachment2D.hx",

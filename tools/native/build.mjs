@@ -33,7 +33,8 @@ if (!existsSync(provenancePath)) throw new Error('Run npm run generate -- --host
 const provenance = readFileSync(provenancePath);
 const externs = JSON.parse(provenance);
 const producer = patchIdentity(root);
-if (externs.source.commit !== producer.commit || JSON.stringify(externs.source.patches) !== JSON.stringify(producer.patches))
+// Provenance omits `patches` when the producer is unpatched, so an absent list means none.
+if (externs.source.commit !== producer.commit || JSON.stringify(externs.source.patches ?? []) !== JSON.stringify(producer.patches))
   throw new Error('Regenerate externs from the current producer patch before staging binaries');
 if (JSON.stringify(externs.nativeHost) !== JSON.stringify(host.provenance))
   throw new Error('The selected host profile differs from the generated externs');
