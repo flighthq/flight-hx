@@ -56,8 +56,12 @@ extern class Scene3dWgpu {
 	public static function registerWgpuShadedMaterial(state:flight._js.WgpuRenderState):Void;
 	@:native("registerWgpuModifierSnippet")
 	public static function registerWgpuModifierSnippet(state:flight._js.WgpuRenderState, snippet:flight._js.WgpuModifierSnippet):Void;
+	@:native("registerBuiltInWgpuModifierSnippets")
+	public static function registerBuiltInWgpuModifierSnippets(state:flight._js.WgpuRenderState):Void;
 	@:native("renderWgpuScene3DShadowMap")
 	public static function renderWgpuScene3dShadowMap(state:flight._js.WgpuRenderState, scene:Dynamic, shadowCamera:flight._js.Camera3D, directionalLight:Null<flight._js.DirectionalLight>):Void;
+	@:native("registerWgpuGpuSkinning")
+	public static function registerWgpuGpuSkinning(state:flight._js.WgpuRenderState):Void;
 	@:native("registerWgpuSpecularGlossinessPbrMaterial")
 	public static function registerWgpuSpecularGlossinessPbrMaterial(state:flight._js.WgpuRenderState):Void;
 	@:native("registerWgpuToonMaterial")

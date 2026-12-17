@@ -3,6 +3,8 @@ package flight.esm.render_gl;
 #if (js && flight_esm)
 @:jsRequire("@flighthq/render-gl/contract")
 extern class Contract {
+  public static final GlCustomBufferUsage:{ INDEX:Float, UNIFORM:Float, VERTEX:Float };
+  public static final GlCustomColorWrite:{ ALL:Float, ALPHA:Float, BLUE:Float, GREEN:Float, RED:Float };
   public static final LINEAR_TO_SRGB_FRAGMENT_SRC:String;
   public static function acquireGlRenderPassHandle(gl:flight.esm.types.render_gl.Types.GlContext, state:flight.esm.types.render_gl.Types.GlRenderState, target:flight.esm.types.render_gl.Types.GlRenderTarget):flight.esm.types.render_gl.Types.GlRenderPass;
   public static function acquireGlRenderTexture(state:flight.esm.types.render_gl.Types.GlRenderState, pool:flight.esm.types.render_gl.Types.GlRenderTexturePool, descriptor:flight.esm.types.render_contract.Types.RenderTargetDescriptor):flight.esm.types.render_contract.Types.RenderTexture;
@@ -10,6 +12,10 @@ extern class Contract {
   @:overload(function(state:flight.esm.types.render_gl.Types.GlRenderState, pool:flight.esm.types.render_gl.Types.GlTextureRenderTargetPool, descriptor:flight.esm.types.render_contract.Types.RenderTargetDescriptor, formatPolicy:String):Null<flight.esm.types.render_gl.Types.GlTextureRenderTarget> {})
   @:overload(function(state:flight.esm.types.render_gl.Types.GlRenderState, pool:flight.esm.types.render_gl.Types.GlTextureRenderTargetPool, descriptor:flight.esm.types.render_contract.Types.RenderTargetDescriptor, formatPolicy:flight.esm.types.render_contract.Types.RenderTargetFormatPolicy):Null<flight.esm.types.render_gl.Types.GlTextureRenderTarget> {})
   public static function acquireGlTextureRenderTarget(state:flight.esm.types.render_gl.Types.GlRenderState, pool:flight.esm.types.render_gl.Types.GlTextureRenderTargetPool, descriptor:flight.esm.types.render_contract.Types.RenderTargetDescriptor):flight.esm.types.render_gl.Types.GlTextureRenderTarget;
+  public static function appendGlCustomRenderPipelineTextureUnit(descriptor:flight.esm.types.render_gl.Types.GlCustomRenderPipelineDescriptor, name:String, unit:Float):Bool;
+  public static function appendGlCustomRenderPipelineUniformBlock(descriptor:flight.esm.types.render_gl.Types.GlCustomRenderPipelineDescriptor, name:String, binding:Float):Bool;
+  public static function appendGlCustomRenderPipelineVertexAttribute(descriptor:flight.esm.types.render_gl.Types.GlCustomRenderPipelineDescriptor, format:flight.esm.types.render_gl.Types.GlCustomVertexFormat, offset:Float, shaderLocation:Float):Bool;
+  public static function appendGlCustomRenderPipelineVertexBuffer(descriptor:flight.esm.types.render_gl.Types.GlCustomRenderPipelineDescriptor, stride:Float, stepMode:flight.esm.types.render_gl.Types.GlCustomVertexStepMode):Bool;
   public static function applyGlBlendMode(state:flight.esm.types.render_gl.Types.GlRenderState, blendMode:Null<String>):Void;
   public static function applyGlSamplerState(state:flight.esm.types.render_gl.Types.GlRenderState, runtime:flight.esm.types.render_gl.Types.GlRenderStateRuntime, texture:Dynamic, sampler:Null<flight.esm.types.texture_contract.Types.SamplerLike>, ?smoothingOverride:Null<Bool>):Void;
   public static function areGlRenderStateGuardsEnabled(state:flight.esm.types.render_gl.Types.GlRenderState):Bool;
@@ -39,6 +45,15 @@ extern class Contract {
   public static function createGlBitmapShader(gl:flight.esm.types.render_gl.Types.GlContext, fragmentSrc:String, ?onBind:Null<((gl:flight.esm.types.render_gl.Types.GlContext, locations:flight.esm.types.render_gl.Types.GlShaderLocations, renderProxy:flight.esm.types.render_contract.Types.RenderProxy2D) -> Void)>):flight.esm.types.render_gl.Types.GlBitmapShader;
   public static function createGlContextState(gl:flight.esm.types.render_gl.Types.GlContext):flight.esm.types.render_gl.Types.GlContextState;
   public static function createGlCubeRenderTarget(state:flight.esm.types.render_gl.Types.GlRenderState, size:Float, ?options:Null<flight.esm.types.render_gl.Types.GlCubeRenderTargetOptions>):flight.esm.types.render_gl.Types.GlCubeRenderTarget;
+  public static function createGlCustomBuffer(state:flight.esm.types.render_gl.Types.GlRenderState, size:Float, usage:Float):Null<flight.esm.types.render_gl.Types.GlCustomBuffer>;
+  public static function createGlCustomRenderPipeline(state:flight.esm.types.render_gl.Types.GlRenderState, descriptor:flight.esm.types.render_gl.Types.GlCustomRenderPipelineDescriptor):Null<flight.esm.types.render_gl.Types.GlCustomRenderPipeline>;
+  public static function createGlCustomRenderPipelineDescriptor(program:flight.esm.types.render_gl.Types.GlCustomShaderProgram):flight.esm.types.render_gl.Types.GlCustomRenderPipelineDescriptor;
+  public static function createGlCustomSampler(state:flight.esm.types.render_gl.Types.GlRenderState, descriptor:flight.esm.types.render_gl.Types.GlCustomSamplerDescriptor):Null<flight.esm.types.render_gl.Types.GlCustomSampler>;
+  public static function createGlCustomSamplerDescriptor(filter:flight.esm.types.render_gl.Types.GlCustomFilterMode, addressMode:flight.esm.types.render_gl.Types.GlCustomAddressMode):flight.esm.types.render_gl.Types.GlCustomSamplerDescriptor;
+  public static function createGlCustomShaderProgram(state:flight.esm.types.render_gl.Types.GlRenderState, vertexSource:String, fragmentSource:String):Null<flight.esm.types.render_gl.Types.GlCustomShaderProgram>;
+  public static function createGlCustomTexture(state:flight.esm.types.render_gl.Types.GlRenderState, descriptor:flight.esm.types.render_gl.Types.GlCustomTextureDescriptor):Null<flight.esm.types.render_gl.Types.GlCustomTexture>;
+  public static function createGlCustomTextureDescriptor(dimension:flight.esm.types.render_gl.Types.GlCustomTextureDimension, format:flight.esm.types.render_gl.Types.GlCustomTextureFormat, width:Float, height:Float, depthOrArrayLayers:Float, mipLevelCount:Float):flight.esm.types.render_gl.Types.GlCustomTextureDescriptor;
+  public static function createGlCustomTextureView(texture:flight.esm.types.render_gl.Types.GlCustomTexture, baseMipLevel:Float, mipLevelCount:Float):Null<flight.esm.types.render_gl.Types.GlCustomTextureView>;
   public static function createGlProgram(gl:flight.esm.types.render_gl.Types.GlContext, vertexSource:String, fragmentSource:String, ?label:String):Dynamic;
   public static function createGlRenderState(gl:flight.esm.types.render_gl.Types.GlContext, ?options:flight.esm.types.render_gl.Types.GlRenderStateOptions):flight.esm.types.render_gl.Types.GlRenderState;
   public static function createGlRenderStateRuntime(contextState:flight.esm.types.render_gl.Types.GlContextState, options:flight.esm.types.render_gl.Types.GlRenderStateOptions):flight.esm.types.render_gl.Types.GlRenderStateRuntime;
@@ -54,6 +69,12 @@ extern class Contract {
   public static function createGlTextureRenderTargetPool():flight.esm.types.render_gl.Types.GlTextureRenderTargetPool;
   public static function declareGlRenderTargetColorSpace(state:flight.esm.types.render_gl.Types.GlRenderState, colorSpace:flight.esm.types.render_contract.Types.RenderTargetColorSpace):Bool;
   public static function destroyGlCubeRenderTarget(target:flight.esm.types.render_gl.Types.GlCubeRenderTarget):Void;
+  public static function destroyGlCustomBuffer(buffer:flight.esm.types.render_gl.Types.GlCustomBuffer):Void;
+  public static function destroyGlCustomRenderPipeline(pipeline:flight.esm.types.render_gl.Types.GlCustomRenderPipeline):Void;
+  public static function destroyGlCustomSampler(sampler:flight.esm.types.render_gl.Types.GlCustomSampler):Void;
+  public static function destroyGlCustomShaderProgram(program:flight.esm.types.render_gl.Types.GlCustomShaderProgram):Void;
+  public static function destroyGlCustomTexture(texture:flight.esm.types.render_gl.Types.GlCustomTexture):Void;
+  public static function destroyGlCustomTextureView(view:flight.esm.types.render_gl.Types.GlCustomTextureView):Void;
   public static function destroyGlRenderState(state:flight.esm.types.render_gl.Types.GlRenderState):Void;
   public static function destroyGlRenderTexture(state:flight.esm.types.render_gl.Types.GlRenderState, renderTexture:flight.esm.types.render_contract.Types.RenderTexture):Void;
   public static function destroyGlRenderTexturePool(state:flight.esm.types.render_gl.Types.GlRenderState, pool:flight.esm.types.render_gl.Types.GlRenderTexturePool):Void;
@@ -64,6 +85,8 @@ extern class Contract {
   public static function detachWindowRenderContext(win:flight.esm.types.app.Types.AppWindow):Void;
   public static function detectGlCompressedTextureSupport(gl:flight.esm.types.render_gl.Types.GlContext):flight.esm.types.render_gl.Types.GlCompressedTextureSupport;
   public static function disposeExternalGlTexture(state:flight.esm.types.render_gl.Types.GlRenderState, texture:flight.esm.types.texture_contract.Types.Texture):Bool;
+  public static function drawGlCustom(draw:flight.esm.types.render_gl_contract.Types.GlCustomDraw, vertexCount:Float, instanceCount:Float, firstVertex:Float, firstInstance:Float):Bool;
+  public static function drawGlCustomIndexed(draw:flight.esm.types.render_gl_contract.Types.GlCustomDraw, indexCount:Float, instanceCount:Float, firstIndex:Float, baseVertex:Float, firstInstance:Float):Bool;
   public static function drawGlFullscreenPass(state:flight.esm.types.render_gl.Types.GlRenderState, program:flight.esm.types.render_gl.Types.GlFullscreenProgram, inputs:Array<Dynamic>, dest:Null<flight.esm.types.render_gl.Types.GlRenderTarget>, setUniforms:((gl:flight.esm.types.render_gl.Types.GlContext, program:flight.esm.types.render_gl.Types.GlFullscreenProgram) -> Void)):Void;
   public static function drawGlLinearToSrgbPass(state:flight.esm.types.render_gl.Types.GlRenderState, source:flight.esm.types.render_gl.Types.GlTextureRenderTarget, dest:Null<flight.esm.types.render_gl.Types.GlRenderTarget>):Void;
   public static function drawGlQuad(state:flight.esm.types.render_gl.Types.GlRenderState, x0:Float, y0:Float, x1:Float, y1:Float, u0:Float, v0:Float, u1:Float, v1:Float):Void;
@@ -78,16 +101,21 @@ extern class Contract {
   public static function endGlRenderPass(pass:flight.esm.types.render_gl.Types.GlRenderPass):Void;
   public static function ensureDefaultGlBitmapShader(state:flight.esm.types.render_gl.Types.GlRenderState):flight.esm.types.render_gl.Types.GlBitmapShader;
   public static function ensureGlTrianglesResources(state:flight.esm.types.render_gl.Types.GlRenderState):flight.esm.types.render_gl.Types.GlTrianglesResources;
+  public static function explainGlCustomShaderProgram(state:flight.esm.types.render_gl.Types.GlRenderState, vertexSource:String, fragmentSource:String):Null<String>;
   public static function explainGlRenderTexture(state:flight.esm.types.render_gl.Types.GlRenderState, renderTexture:flight.esm.types.render_contract.Types.RenderTexture):flight.esm.types.render_gl.Types.GlRenderTextureExplanation;
   public static function explainGlTextureRenderTarget(target:flight.esm.types.render_gl.Types.GlTextureRenderTarget):flight.esm.types.render_contract.Types.RenderTargetExplanation;
   public static function explainGlTextureResolution(state:flight.esm.types.render_gl.Types.GlRenderState, texture:flight.esm.types.texture_contract.Types.TextureLike):flight.esm.types.texture_contract.Types.TextureResolutionExplanation;
   public static function fillGlRect(pass:flight.esm.types.render_gl.Types.GlRenderPass, color:Float, ?rect:Null<flight.esm.types.geometry.Types.RectangleLike>):Void;
+  public static function generateGlCustomTextureMipmaps(state:flight.esm.types.render_gl.Types.GlRenderState, texture:flight.esm.types.render_gl.Types.GlCustomTexture):Bool;
   public static function getGlColorAdjustmentMaterialFeature(state:flight.esm.types.render_gl.Types.GlRenderState):Null<flight.esm.types.render_gl.Types.GlColorAdjustmentMaterialFeature>;
   public static function getGlColorAdjustmentMaterialFeatureGuard(state:flight.esm.types.render_gl.Types.GlRenderState):Null<flight.esm.types.render_gl.Types.GlColorAdjustmentMaterialFeatureGuard>;
   public static function getGlCompressedTextureFormat(gl:flight.esm.types.render_gl.Types.GlContext, format:flight.esm.types.texture_formats.Types.TextureContainerFormat):Float;
   public static function getGlContextRuntime(contextState:flight.esm.types.render_gl.Types.GlContextState):flight.esm.types.render_gl.Types.GlContextRuntime;
   public static function getGlCurrentRenderPass(state:flight.esm.types.render_gl.Types.GlRenderState):Null<flight.esm.types.render_gl.Types.GlRenderPass>;
+  public static function getGlCustomDrawBindings(draw:flight.esm.types.render_gl_contract.Types.GlCustomDraw):flight.esm.types.render_gl.Types.GlCustomDrawBindings;
   public static function getGlCustomDrawContext(draw:flight.esm.types.render_gl_contract.Types.GlCustomDraw):Null<flight.esm.types.render_gl.Types.GlContext>;
+  public static function getGlCustomDrawRenderState(draw:flight.esm.types.render_gl_contract.Types.GlCustomDraw):Null<flight.esm.types.render_gl.Types.GlRenderState>;
+  public static function getGlCustomTextureDescriptor(texture:flight.esm.types.render_gl.Types.GlCustomTexture):flight.esm.types.render_gl.Types.GlCustomTextureDescriptor;
   public static function getGlMaterialShader(state:flight.esm.types.render_gl.Types.GlRenderState, kind:String):Null<flight.esm.types.render_gl.Types.GlBitmapShader>;
   public static function getGlQuadMaterialRenderer(state:flight.esm.types.render_gl.Types.GlRenderState, kind:String):Null<flight.esm.types.render_gl.Types.GlQuadMaterialRenderer>;
   public static function getGlRenderStateRuntime(state:flight.esm.types.render_gl.Types.GlRenderState):flight.esm.types.render_gl.Types.GlRenderStateRuntime;
@@ -144,8 +172,20 @@ extern class Contract {
   public static function resolveGlShader(state:flight.esm.types.render_gl.Types.GlRenderState, renderProxy:flight.esm.types.render_contract.Types.RenderProxy2D):flight.esm.types.render_gl.Types.GlBitmapShader;
   public static function resolveGlTexture(state:flight.esm.types.render_gl.Types.GlRenderState, texture:flight.esm.types.texture_contract.Types.TextureLike, ?premultiply:Bool, ?workingColorSpace:flight.esm.types.render_contract.Types.RenderTargetColorSpace):Dynamic;
   public static function resolveGlTextureRenderTarget(state:flight.esm.types.render_gl.Types.GlRenderState, target:flight.esm.types.render_gl.Types.GlTextureRenderTarget):Void;
+  public static function restoreGlCustomDrawBindings(draw:flight.esm.types.render_gl_contract.Types.GlCustomDraw):Void;
   public static function setGlAttributes(gl:flight.esm.types.render_gl.Types.GlContext, loc:flight.esm.types.render_gl.Types.GlShaderLocations):Void;
   public static function setGlBaseUniforms(gl:flight.esm.types.render_gl.Types.GlContext, loc:flight.esm.types.render_gl.Types.GlShaderLocations, renderProxy:flight.esm.types.render_contract.Types.RenderProxy):Void;
+  public static function setGlCustomDrawIndexBuffer(draw:flight.esm.types.render_gl_contract.Types.GlCustomDraw, buffer:flight.esm.types.render_gl.Types.GlCustomBuffer, format:flight.esm.types.render_gl.Types.GlCustomIndexFormat, offset:Float):Bool;
+  public static function setGlCustomDrawPipeline(draw:flight.esm.types.render_gl_contract.Types.GlCustomDraw, pipeline:flight.esm.types.render_gl.Types.GlCustomRenderPipeline):Bool;
+  public static function setGlCustomDrawScissorRect(draw:flight.esm.types.render_gl_contract.Types.GlCustomDraw, x:Float, y:Float, width:Float, height:Float):Bool;
+  public static function setGlCustomDrawTexture(draw:flight.esm.types.render_gl_contract.Types.GlCustomDraw, unit:Float, view:flight.esm.types.render_gl.Types.GlCustomTextureView, sampler:flight.esm.types.render_gl.Types.GlCustomSampler):Bool;
+  public static function setGlCustomDrawUniformBuffer(draw:flight.esm.types.render_gl_contract.Types.GlCustomDraw, binding:Float, buffer:flight.esm.types.render_gl.Types.GlCustomBuffer, offset:Float, size:Float):Bool;
+  public static function setGlCustomDrawVertexBuffer(draw:flight.esm.types.render_gl_contract.Types.GlCustomDraw, slot:Float, buffer:flight.esm.types.render_gl.Types.GlCustomBuffer, offset:Float):Bool;
+  public static function setGlCustomDrawViewport(draw:flight.esm.types.render_gl_contract.Types.GlCustomDraw, x:Float, y:Float, width:Float, height:Float, minDepth:Float, maxDepth:Float):Bool;
+  public static function setGlCustomRenderPipelineBlend(descriptor:flight.esm.types.render_gl.Types.GlCustomRenderPipelineDescriptor, colorSrcFactor:flight.esm.types.render_gl.Types.GlCustomBlendFactor, colorDstFactor:flight.esm.types.render_gl.Types.GlCustomBlendFactor, colorOperation:flight.esm.types.render_gl.Types.GlCustomBlendOperation, alphaSrcFactor:flight.esm.types.render_gl.Types.GlCustomBlendFactor, alphaDstFactor:flight.esm.types.render_gl.Types.GlCustomBlendFactor, alphaOperation:flight.esm.types.render_gl.Types.GlCustomBlendOperation):Bool;
+  public static function setGlCustomRenderPipelineColorWriteMask(descriptor:flight.esm.types.render_gl.Types.GlCustomRenderPipelineDescriptor, mask:Float):Bool;
+  public static function setGlCustomRenderPipelineDepth(descriptor:flight.esm.types.render_gl.Types.GlCustomRenderPipelineDescriptor, write:Bool, compare:flight.esm.types.render_gl.Types.GlCustomCompareFunction):Bool;
+  public static function setGlCustomRenderPipelinePrimitive(descriptor:flight.esm.types.render_gl.Types.GlCustomRenderPipelineDescriptor, topology:flight.esm.types.render_gl.Types.GlCustomPrimitiveTopology, cullMode:flight.esm.types.render_gl.Types.GlCustomCullMode, frontFace:flight.esm.types.render_gl.Types.GlCustomFrontFace):Bool;
   public static function setGlMatrixFromTransform(gl:flight.esm.types.render_gl.Types.GlContext, loc:flight.esm.types.render_gl.Types.GlShaderLocations, m:js.lib.Float32Array, t:Dynamic, viewportWidth:Float, viewportHeight:Float):Void;
   public static function setGlMatrixFromValues(gl:flight.esm.types.render_gl.Types.GlContext, loc:flight.esm.types.render_gl.Types.GlShaderLocations, m:js.lib.Float32Array, a:Float, b:Float, c:Float, d:Float, tx:Float, ty:Float, viewportWidth:Float, viewportHeight:Float):Void;
   public static function setGlQuadMatrixFromOffset(state:flight.esm.types.render_gl.Types.GlRenderState, a:Float, b:Float, c:Float, d:Float, tx:Float, ty:Float, dx:Float, dy:Float):Void;
@@ -163,6 +203,8 @@ extern class Contract {
   public static function useGlProgram(state:flight.esm.types.render_gl.Types.GlRenderState, ?shader:Null<flight.esm.types.render_gl.Types.GlBitmapShader>):Void;
   public static function withGlRenderState<T>(state:flight.esm.types.render_gl.Types.GlRenderState, callback_:(() -> T)):T;
   public static function withGlRenderTextures<T>(state:flight.esm.types.render_gl.Types.GlRenderState, pool:flight.esm.types.render_gl.Types.GlRenderTexturePool, descriptors:Array<flight.esm.types.render_contract.Types.RenderTargetDescriptor>, callback_:((textures:Array<flight.esm.types.render_contract.Types.RenderTexture>) -> T)):T;
+  public static function writeGlCustomBuffer(state:flight.esm.types.render_gl.Types.GlRenderState, buffer:flight.esm.types.render_gl.Types.GlCustomBuffer, offset:Float, bytes:js.lib.Uint8Array):Bool;
+  public static function writeGlCustomTexture(state:flight.esm.types.render_gl.Types.GlRenderState, texture:flight.esm.types.render_gl.Types.GlCustomTexture, mipLevel:Float, origin:Array<Float>, extent:Array<Float>, bytes:js.lib.Uint8Array):Bool;
   public static function writeGlRenderTextureTarget<T>(state:flight.esm.types.render_gl.Types.GlRenderState, renderTexture:flight.esm.types.render_contract.Types.RenderTexture, callback_:((target:flight.esm.types.render_gl.Types.GlTextureRenderTarget) -> T)):T;
 }
 #else

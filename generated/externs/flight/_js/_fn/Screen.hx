@@ -32,6 +32,8 @@ extern class Screen {
 	public static function getScreenBounds(out:flight._js.Rectangle, screen:flight._js.ScreenInfo):Void;
 	@:native("getScreenById")
 	public static function getScreenById(out:flight._js.ScreenInfo, scratch:flight._js.ScreenQueryScratch, hostScreenQuery:flight._js.HostScreenQueryCapability, id:Float):Bool;
+	@:native("getScreenClosestDisplayMode")
+	public static function getScreenClosestDisplayMode(modes:Dynamic, width:Float, height:Float, refreshRate:Float):Null<flight._js.ScreenMode>;
 	@:native("getScreenContainingRect")
 	public static function getScreenContainingRect(out:flight._js.ScreenInfo, scratch:flight._js.ScreenQueryScratch, hostScreenQuery:flight._js.HostScreenQueryCapability, rect:flight._js.Rectangle):Void;
 	@:native("getScreenCurrentMode")

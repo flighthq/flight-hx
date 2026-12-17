@@ -2286,18 +2286,26 @@ extern class RawF {
 	public static function freeVoxelGrid(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_free_web_gl_context_attributes")
 	public static function freeWebGlContextAttributes(arg0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_free_wgpu_bind_group")
+	public static function freeWgpuBindGroup(arg0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_free_wgpu_bind_group_descriptor")
+	public static function freeWgpuBindGroupDescriptor(arg0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_free_wgpu_bind_group_layout")
+	public static function freeWgpuBindGroupLayout(arg0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_free_wgpu_bind_group_layout_descriptor")
+	public static function freeWgpuBindGroupLayoutDescriptor(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_free_wgpu_blend_component_realization")
 	public static function freeWgpuBlendComponentRealization(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_free_wgpu_blend_realization")
 	public static function freeWgpuBlendRealization(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_free_wgpu_blend_realization_kind_map")
 	public static function freeWgpuBlendRealizationKindMap(arg0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_free_wgpu_buffer")
+	public static function freeWgpuBuffer(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_free_wgpu_color_lut_texture_cache")
 	public static function freeWgpuColorLutTextureCache(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_free_wgpu_compressed_texture_support")
 	public static function freeWgpuCompressedTextureSupport(arg0:cpp.Star<cpp.Void>):Void;
-	@:native("flight_free_wgpu_custom_shader_batch_explanation")
-	public static function freeWgpuCustomShaderBatchExplanation(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_free_wgpu_device_lost_info")
 	public static function freeWgpuDeviceLostInfo(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_free_wgpu_device_lost_info_signal")
@@ -2324,6 +2332,8 @@ extern class RawF {
 	public static function freeWgpuRenderPassHandle(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_free_wgpu_render_pass_viewport")
 	public static function freeWgpuRenderPassViewport(arg0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_free_wgpu_render_pipeline_descriptor")
+	public static function freeWgpuRenderPipelineDescriptor(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_free_wgpu_render_registries")
 	public static function freeWgpuRenderRegistries(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_free_wgpu_render_state")
@@ -2344,6 +2354,8 @@ extern class RawF {
 	public static function freeWgpuRenderTextureLeaseList(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_free_wgpu_render_texture_pool")
 	public static function freeWgpuRenderTexturePool(arg0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_free_wgpu_sampler")
+	public static function freeWgpuSampler(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_free_wgpu_scene_2d_render_proxies")
 	public static function freeWgpuScene2dRenderProxies(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_free_wgpu_scene3_dforward_light_list")
@@ -2356,6 +2368,8 @@ extern class RawF {
 	public static function freeWgpuScreenRenderTargetOptions(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_free_wgpu_screen_render_target_ref")
 	public static function freeWgpuScreenRenderTargetRef(arg0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_free_wgpu_shader_module")
+	public static function freeWgpuShaderModule(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_free_wgpu_shape_mesh")
 	public static function freeWgpuShapeMesh(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_free_wgpu_shape_mesh_buffers")
@@ -2372,6 +2386,8 @@ extern class RawF {
 	public static function freeWgpuTextureRenderTargetDescriptor(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_free_wgpu_texture_render_target_ref")
 	public static function freeWgpuTextureRenderTargetRef(arg0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_free_wgpu_texture_view")
+	public static function freeWgpuTextureView(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_free_wgpu_triangles_buffers")
 	public static function freeWgpuTrianglesBuffers(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_free_wgpu_uniform_endianness_explanation")

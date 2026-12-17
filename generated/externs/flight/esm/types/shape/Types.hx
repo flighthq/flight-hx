@@ -15,6 +15,8 @@ typedef MorphShape = { data:flight.esm.types.shape.Types.MorphShapeData, enabled
 
 typedef MorphShapeAnimationTarget = { shape:flight.esm.types.shape.Types.MorphShape };
 
+typedef MorphShapeBindingSnapshot<T> = { layout:Array<Dynamic>, owner:Dynamic, values:Array<T> };
+
 typedef MorphShapeColorEndpoint = { ?alpha:Null<Float>, color:Float };
 
 typedef MorphShapeColorPaintBinding = { commandIndex:Float, endAlpha:Float, endColor:Float, kind:String, startAlpha:Float, startColor:Float };

@@ -296,6 +296,8 @@ extern class RawW {
 	public static function writeTextFile(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes, arg3:hl.Bytes, arg4:hl.Bytes, arg5:hl.Bytes):Void;
 	@:hlNative("flight", "flight_write_uint8_array_ref")
 	public static function writeUint8ArrayRef(arg0:hl.Bytes, arg1:Int, arg2:hl.Bytes, arg3:Int):Int;
-	@:hlNative("flight", "flight_write_wgpu_texture_handle")
-	public static function writeWgpuTextureHandle(arg0:hl.Bytes, arg1:hl.Bytes, arg2:Int, arg3:Int, arg4:Int, arg5:Int, arg6:Int, arg7:Int, arg8:Int, arg9:hl.Bytes, arg10:Int, arg11:Int, arg12:Int):Bool;
+	@:hlNative("flight", "flight_write_wgpu_buffer")
+	public static function writeWgpuBuffer(arg0:hl.Bytes, arg1:hl.Abstract<"FlightWgpuBuffer">, arg2:haxe.Int64, arg3:hl.Bytes, arg4:Int):Bool;
+	@:hlNative("flight", "flight_write_wgpu_texture")
+	public static function writeWgpuTexture(arg0:hl.Bytes, arg1:hl.Bytes, arg2:Int, arg3:Int, arg4:Int, arg5:Int, arg6:Int, arg7:Int, arg8:Int, arg9:hl.Bytes, arg10:Int, arg11:Int, arg12:Int):Bool;
 }

@@ -237,6 +237,21 @@ extern inline function getScreenById(out:ScreenInfo, scratch:ScreenQueryScratch,
 }
 #end
 #if (js && flight_esm)
+extern inline function getScreenClosestDisplayMode(modes:Dynamic, width:Float, height:Float, refreshRate:Float):Null<ScreenMode> {
+	return flight._js._fn.Screen.getScreenClosestDisplayMode(modes, width, height, refreshRate);
+}
+#else
+extern inline function getScreenClosestDisplayMode(modes:Dynamic, width:Float, height:Float, refreshRate:Float):ScreenMode {
+#if hl
+	return flight._hl._fn.Screen.getScreenClosestDisplayMode(modes, width, height, refreshRate);
+#elseif cpp
+	return flight._cpp._fn.Screen.getScreenClosestDisplayMode(modes, width, height, refreshRate);
+#else
+	#error "flight.Screen: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
 extern inline function getScreenContainingRect(out:ScreenInfo, scratch:ScreenQueryScratch, hostScreenQuery:HostScreenQueryCapability, rect:Rectangle):Void {
 	flight._js._fn.Screen.getScreenContainingRect(out, scratch, hostScreenQuery, rect);
 }

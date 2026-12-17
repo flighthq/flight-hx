@@ -104,7 +104,12 @@ extern class Contract {
   public static function registerScale9ShapeCommand(key:String, remap:flight.esm.types.shape.Types.Scale9ShapeCommandRemap):Void;
   public static function registerShapeBoundsCommand<K>(command:flight.esm.types.shape.Types.ShapeBoundsCommand<K>):Void;
   public static function registerShapeDrawTriangles():Void;
+  public static function restoreMorphShapePaintBindings(shape:flight.esm.types.shape.Types.MorphShape, snapshot:flight.esm.types.shape.Types.MorphShapeBindingSnapshot<flight.esm.types.shape.Types.MorphShapePaintBinding>):Bool;
+  public static function restoreMorphShapePathBindings(shape:flight.esm.types.shape.Types.MorphShape, snapshot:flight.esm.types.shape.Types.MorphShapeBindingSnapshot<flight.esm.types.shape.Types.MorphShapePathBinding>):Bool;
   public static function sampleMorphShapePaintBindings(data:flight.esm.types.shape.Types.MorphShapeData, progress:Float):Void;
+  public static function saveMorphShapePaintBindings(shape:flight.esm.types.shape.Types.MorphShape):Null<flight.esm.types.shape.Types.MorphShapeBindingSnapshot<flight.esm.types.shape.Types.MorphShapePaintBinding>>;
+  public static function saveMorphShapePathBindings(shape:flight.esm.types.shape.Types.MorphShape):Null<flight.esm.types.shape.Types.MorphShapeBindingSnapshot<flight.esm.types.shape.Types.MorphShapePathBinding>>;
+  public static function setMorphShapePrimaryMorph(shape:flight.esm.types.shape.Types.MorphShape, morph:flight.esm.types.path.Types.PathMorph):Bool;
   public static function setMorphShapeProgress(shape:flight.esm.types.shape.Types.MorphShape, progress:Float):Void;
   public static function setShapeBoundsGuard(guard:Null<flight.esm.types.shape.Types.ShapeBoundsGuard>):Void;
   public static function shapeBoundsDrawTriangles(context:flight.esm.types.shape.Types.ShapeBoundsContext, argumentsCursor:flight.esm.types.shape.Types.ShapeCommandArgumentCursor):Void;

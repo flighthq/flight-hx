@@ -10,6 +10,22 @@ private extern class SaveFileDialogOptions_OptionStringFieldFfi {
 	static function get_defaultName(ptr:hl.Bytes):hl.Bytes;
 	@:hlNative("flight", "flight_set_save_file_dialog_options_default_name")
 	static function set_defaultName(ptr:hl.Bytes, value:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_has_save_file_dialog_options_starting_directory")
+	static function has_startingDirectory(ptr:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_clear_save_file_dialog_options_starting_directory")
+	static function clear_startingDirectory(ptr:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_get_save_file_dialog_options_starting_directory")
+	static function get_startingDirectory(ptr:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_set_save_file_dialog_options_starting_directory")
+	static function set_startingDirectory(ptr:hl.Bytes, value:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_has_save_file_dialog_options_title")
+	static function has_title(ptr:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_clear_save_file_dialog_options_title")
+	static function clear_title(ptr:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_get_save_file_dialog_options_title")
+	static function get_title(ptr:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_set_save_file_dialog_options_title")
+	static function set_title(ptr:hl.Bytes, value:hl.Bytes):Bool;
 }
 
 abstract SaveFileDialogOptions(hl.Bytes) {
@@ -38,6 +54,58 @@ abstract SaveFileDialogOptions(hl.Bytes) {
 
 	public inline function hasDefaultName():Bool return SaveFileDialogOptions_OptionStringFieldFfi.has_defaultName(this);
 	public inline function clearDefaultName():Bool return SaveFileDialogOptions_OptionStringFieldFfi.clear_defaultName(this);
+
+	public var startingDirectory(get, set):Null<String>;
+
+	inline function get_startingDirectory():Null<String> {
+		var raw = SaveFileDialogOptions_OptionStringFieldFfi.get_startingDirectory(this);
+		if (raw == null) return null;
+		var value = @:privateAccess String.fromUTF8(raw);
+		flight._hl.NativeStringFfi.freeString(raw);
+		return value;
+	}
+
+	inline function set_startingDirectory(value:Null<String>):Null<String> {
+		if (value == null) {
+			SaveFileDialogOptions_OptionStringFieldFfi.clear_startingDirectory(this);
+			return null;
+		}
+		var encoded = haxe.io.Bytes.ofString(value);
+		var raw = new hl.Bytes(encoded.length + 1);
+		raw.blit(0, encoded.getData(), 0, encoded.length);
+		raw.setUI8(encoded.length, 0);
+		SaveFileDialogOptions_OptionStringFieldFfi.set_startingDirectory(this, raw);
+		return value;
+	}
+
+	public inline function hasStartingDirectory():Bool return SaveFileDialogOptions_OptionStringFieldFfi.has_startingDirectory(this);
+	public inline function clearStartingDirectory():Bool return SaveFileDialogOptions_OptionStringFieldFfi.clear_startingDirectory(this);
+
+	public var title(get, set):Null<String>;
+
+	inline function get_title():Null<String> {
+		var raw = SaveFileDialogOptions_OptionStringFieldFfi.get_title(this);
+		if (raw == null) return null;
+		var value = @:privateAccess String.fromUTF8(raw);
+		flight._hl.NativeStringFfi.freeString(raw);
+		return value;
+	}
+
+	inline function set_title(value:Null<String>):Null<String> {
+		if (value == null) {
+			SaveFileDialogOptions_OptionStringFieldFfi.clear_title(this);
+			return null;
+		}
+		var encoded = haxe.io.Bytes.ofString(value);
+		var raw = new hl.Bytes(encoded.length + 1);
+		raw.blit(0, encoded.getData(), 0, encoded.length);
+		raw.setUI8(encoded.length, 0);
+		SaveFileDialogOptions_OptionStringFieldFfi.set_title(this, raw);
+		return value;
+	}
+
+	public inline function hasTitle():Bool return SaveFileDialogOptions_OptionStringFieldFfi.has_title(this);
+	public inline function clearTitle():Bool return SaveFileDialogOptions_OptionStringFieldFfi.clear_title(this);
 
 
 }

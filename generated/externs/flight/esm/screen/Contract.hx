@@ -18,6 +18,7 @@ extern class Contract {
   public static function getPrimaryScreen(hostScreenQuery:flight.esm.types.screen.Types.HostScreenQueryCapability, out:flight.esm.types.screen.Types.ScreenInfo):Void;
   public static function getScreenBounds(screen:flight.esm.types.screen.Types.ScreenInfo, out:Dynamic):Void;
   public static function getScreenById(hostScreenQuery:flight.esm.types.screen.Types.HostScreenQueryCapability, id:Float, out:flight.esm.types.screen.Types.ScreenInfo):Null<flight.esm.types.screen.Types.ScreenInfo>;
+  public static function getScreenClosestDisplayMode(modes:Array<flight.esm.types.screen.Types.ScreenMode>, width:Float, height:Float, refreshRate:Float):Null<flight.esm.types.screen.Types.ScreenMode>;
   public static function getScreenContainingRect(hostScreenQuery:flight.esm.types.screen.Types.HostScreenQueryCapability, rect:flight.esm.types.geometry.Types.RectangleLike, out:flight.esm.types.screen.Types.ScreenInfo):Void;
   public static function getScreenCurrentMode(screen:flight.esm.types.screen.Types.ScreenInfo, out:flight.esm.types.screen.Types.ScreenMode):Void;
   public static function getScreenCursorPosition(hostScreenQuery:flight.esm.types.screen.Types.HostScreenQueryCapability, out:Dynamic):Void;

@@ -162,6 +162,24 @@ extern class RawA {
 	public static function appendTextFile(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar, arg2:cpp.ConstCharStar, arg3:cpp.Star<cpp.Void>, arg4:cpp.Star<cpp.Void>, arg5:cpp.Star<cpp.Void>):Void;
 	@:native("flight_append_tree_view_controller_options_item")
 	public static function appendTreeViewControllerOptionsItem(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_append_wgpu_bind_group_buffer")
+	public static function appendWgpuBindGroupBuffer(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:cpp.Star<cpp.Void>, arg3:haxe.Int64, arg4:haxe.Int64):Bool;
+	@:native("flight_append_wgpu_bind_group_layout_buffer")
+	public static function appendWgpuBindGroupLayoutBuffer(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:Int, arg3:Bool, arg4:Bool):Bool;
+	@:native("flight_append_wgpu_bind_group_layout_sampler")
+	public static function appendWgpuBindGroupLayoutSampler(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:Int, arg3:Bool):Bool;
+	@:native("flight_append_wgpu_bind_group_layout_texture")
+	public static function appendWgpuBindGroupLayoutTexture(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:Int, arg3:Int):Bool;
+	@:native("flight_append_wgpu_bind_group_sampler")
+	public static function appendWgpuBindGroupSampler(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_append_wgpu_bind_group_texture_view")
+	public static function appendWgpuBindGroupTextureView(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_append_wgpu_render_pipeline_bind_group_layout")
+	public static function appendWgpuRenderPipelineBindGroupLayout(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_append_wgpu_render_pipeline_vertex_attribute")
+	public static function appendWgpuRenderPipelineVertexAttribute(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:haxe.Int64, arg3:Int):Bool;
+	@:native("flight_append_wgpu_render_pipeline_vertex_buffer")
+	public static function appendWgpuRenderPipelineVertexBuffer(arg0:cpp.Star<cpp.Void>, arg1:haxe.Int64, arg2:Int):Bool;
 	@:native("flight_append_wgpu_render_texture_descriptor_list")
 	public static function appendWgpuRenderTextureDescriptorList(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_apply_animation_clip_to_scene3d")

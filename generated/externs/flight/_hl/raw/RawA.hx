@@ -162,6 +162,24 @@ extern class RawA {
 	public static function appendTextFile(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes, arg3:hl.Bytes, arg4:hl.Bytes, arg5:hl.Bytes):Void;
 	@:hlNative("flight", "flight_append_tree_view_controller_options_item")
 	public static function appendTreeViewControllerOptionsItem(arg0:hl.Bytes, arg1:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_append_wgpu_bind_group_buffer")
+	public static function appendWgpuBindGroupBuffer(arg0:hl.Abstract<"FlightWgpuBindGroupDescriptor">, arg1:Int, arg2:hl.Abstract<"FlightWgpuBuffer">, arg3:haxe.Int64, arg4:haxe.Int64):Bool;
+	@:hlNative("flight", "flight_append_wgpu_bind_group_layout_buffer")
+	public static function appendWgpuBindGroupLayoutBuffer(arg0:hl.Abstract<"FlightWgpuBindGroupLayoutDescriptor">, arg1:Int, arg2:Int, arg3:Bool, arg4:Bool):Bool;
+	@:hlNative("flight", "flight_append_wgpu_bind_group_layout_sampler")
+	public static function appendWgpuBindGroupLayoutSampler(arg0:hl.Abstract<"FlightWgpuBindGroupLayoutDescriptor">, arg1:Int, arg2:Int, arg3:Bool):Bool;
+	@:hlNative("flight", "flight_append_wgpu_bind_group_layout_texture")
+	public static function appendWgpuBindGroupLayoutTexture(arg0:hl.Abstract<"FlightWgpuBindGroupLayoutDescriptor">, arg1:Int, arg2:Int, arg3:Int):Bool;
+	@:hlNative("flight", "flight_append_wgpu_bind_group_sampler")
+	public static function appendWgpuBindGroupSampler(arg0:hl.Abstract<"FlightWgpuBindGroupDescriptor">, arg1:Int, arg2:hl.Abstract<"FlightWgpuSampler">):Bool;
+	@:hlNative("flight", "flight_append_wgpu_bind_group_texture_view")
+	public static function appendWgpuBindGroupTextureView(arg0:hl.Abstract<"FlightWgpuBindGroupDescriptor">, arg1:Int, arg2:hl.Abstract<"FlightWgpuTextureView">):Bool;
+	@:hlNative("flight", "flight_append_wgpu_render_pipeline_bind_group_layout")
+	public static function appendWgpuRenderPipelineBindGroupLayout(arg0:hl.Abstract<"FlightWgpuRenderPipelineDescriptor">, arg1:hl.Abstract<"FlightWgpuBindGroupLayout">):Bool;
+	@:hlNative("flight", "flight_append_wgpu_render_pipeline_vertex_attribute")
+	public static function appendWgpuRenderPipelineVertexAttribute(arg0:hl.Abstract<"FlightWgpuRenderPipelineDescriptor">, arg1:Int, arg2:haxe.Int64, arg3:Int):Bool;
+	@:hlNative("flight", "flight_append_wgpu_render_pipeline_vertex_buffer")
+	public static function appendWgpuRenderPipelineVertexBuffer(arg0:hl.Abstract<"FlightWgpuRenderPipelineDescriptor">, arg1:haxe.Int64, arg2:Int):Bool;
 	@:hlNative("flight", "flight_append_wgpu_render_texture_descriptor_list")
 	public static function appendWgpuRenderTextureDescriptorList(arg0:hl.Bytes, arg1:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_apply_animation_clip_to_scene3d")

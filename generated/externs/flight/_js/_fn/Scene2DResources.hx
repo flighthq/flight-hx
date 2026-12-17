@@ -2,6 +2,12 @@ package flight._js._fn;
 
 @:jsRequire("@flighthq/scene2d-resources")
 extern class Scene2DResources {
+	@:native("registerLottieScene2DDocumentImporter")
+	public static function registerLottieScene2dDocumentImporter(registry:flight._js.Scene2DDocumentImporterRegistry):Void;
+	@:native("registerRiveScene2DDocumentImporter")
+	public static function registerRiveScene2dDocumentImporter(pathBooleanKernel:flight._js.PathBooleanKernel, registry:flight._js.Scene2DDocumentImporterRegistry):Void;
+	@:native("registerSvgScene2DDocumentImporter")
+	public static function registerSvgScene2dDocumentImporter(registry:flight._js.Scene2DDocumentImporterRegistry):Void;
 	@:native("areScene2DResourceFailureGuardsEnabled")
 	public static function areScene2dResourceFailureGuardsEnabled(guardState:Dynamic):Bool;
 	@:native("disableScene2DResourceFailureGuards")

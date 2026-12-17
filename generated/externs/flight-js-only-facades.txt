@@ -342,7 +342,6 @@ flight.NodeData
 flight.NodeRenderer
 flight.NotificationEventAttachment
 flight.NotificationEventBackendAttachOutcome
-flight.OpenDirectoryDialogOptions
 flight.OpenImageDialogOptions
 flight.PermissionName
 flight.PhotoCaptureDialogResult

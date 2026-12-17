@@ -1009,15 +1009,69 @@ typedef GlCubeRenderTargetOptions = flight.esm.types.render_gl.Types.GlCubeRende
 
 typedef GlCullFaceKind = flight.esm.types.render_gl.Types.GlCullFaceKind;
 
+typedef GlCustomAddressMode = flight.esm.types.render_gl.Types.GlCustomAddressMode;
+
 typedef GlCustomBatchShaderSource = flight.esm.types.render_gl.Types.GlCustomBatchShaderSource;
 
+typedef GlCustomBlendComponent = flight.esm.types.render_gl.Types.GlCustomBlendComponent;
+
+typedef GlCustomBlendFactor = flight.esm.types.render_gl.Types.GlCustomBlendFactor;
+
+typedef GlCustomBlendOperation = flight.esm.types.render_gl.Types.GlCustomBlendOperation;
+
+typedef GlCustomBlendState = flight.esm.types.render_gl.Types.GlCustomBlendState;
+
+typedef GlCustomBuffer = flight.esm.types.render_gl.Types.GlCustomBuffer;
+
+typedef GlCustomCompareFunction = flight.esm.types.render_gl.Types.GlCustomCompareFunction;
+
+typedef GlCustomCullMode = flight.esm.types.render_gl.Types.GlCustomCullMode;
+
+typedef GlCustomDrawBindings = flight.esm.types.render_gl.Types.GlCustomDrawBindings;
+
+typedef GlCustomFilterMode = flight.esm.types.render_gl.Types.GlCustomFilterMode;
+
+typedef GlCustomFrontFace = flight.esm.types.render_gl.Types.GlCustomFrontFace;
+
+typedef GlCustomIndexFormat = flight.esm.types.render_gl.Types.GlCustomIndexFormat;
+
 typedef GlCustomMaterialShaderSource = flight.esm.types.render_gl.Types.GlCustomMaterialShaderSource;
+
+typedef GlCustomPrimitiveTopology = flight.esm.types.render_gl.Types.GlCustomPrimitiveTopology;
+
+typedef GlCustomRenderPipeline = flight.esm.types.render_gl.Types.GlCustomRenderPipeline;
+
+typedef GlCustomRenderPipelineDescriptor = flight.esm.types.render_gl.Types.GlCustomRenderPipelineDescriptor;
+
+typedef GlCustomSampler = flight.esm.types.render_gl.Types.GlCustomSampler;
+
+typedef GlCustomSamplerDescriptor = flight.esm.types.render_gl.Types.GlCustomSamplerDescriptor;
 
 typedef GlCustomShaderBatchExplanation = flight.esm.types.scene2d_gl.Types.GlCustomShaderBatchExplanation;
 
 typedef GlCustomShaderBatchStatus = flight.esm.types.scene2d_gl.Types.GlCustomShaderBatchStatus;
 
+typedef GlCustomShaderProgram = flight.esm.types.render_gl.Types.GlCustomShaderProgram;
+
 typedef GlCustomShaderSourceGuard = flight.esm.types.effects_gl.Types.GlCustomShaderSourceGuard;
+
+typedef GlCustomTexture = flight.esm.types.render_gl.Types.GlCustomTexture;
+
+typedef GlCustomTextureDescriptor = flight.esm.types.render_gl.Types.GlCustomTextureDescriptor;
+
+typedef GlCustomTextureDimension = flight.esm.types.render_gl.Types.GlCustomTextureDimension;
+
+typedef GlCustomTextureFormat = flight.esm.types.render_gl.Types.GlCustomTextureFormat;
+
+typedef GlCustomTextureView = flight.esm.types.render_gl.Types.GlCustomTextureView;
+
+typedef GlCustomVertexAttribute = flight.esm.types.render_gl.Types.GlCustomVertexAttribute;
+
+typedef GlCustomVertexBufferLayout = flight.esm.types.render_gl.Types.GlCustomVertexBufferLayout;
+
+typedef GlCustomVertexFormat = flight.esm.types.render_gl.Types.GlCustomVertexFormat;
+
+typedef GlCustomVertexStepMode = flight.esm.types.render_gl.Types.GlCustomVertexStepMode;
 
 typedef GlDebugDefineKey = flight.esm.types.scene3d_gl.Types.GlDebugDefineKey;
 
@@ -2004,6 +2058,8 @@ typedef ModifierSlot = flight.esm.types.shading.Types.ModifierSlot;
 typedef MorphShape = flight.esm.types.shape.Types.MorphShape;
 
 typedef MorphShapeAnimationTarget = flight.esm.types.shape.Types.MorphShapeAnimationTarget;
+
+typedef MorphShapeBindingSnapshot<T> = flight.esm.types.shape.Types.MorphShapeBindingSnapshot<T>;
 
 typedef MorphShapeColorEndpoint = flight.esm.types.shape.Types.MorphShapeColorEndpoint;
 

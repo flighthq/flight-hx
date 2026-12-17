@@ -396,6 +396,21 @@ extern inline function registerWgpuModifierSnippet(state:WgpuRenderState, snippe
 }
 #end
 #if (js && flight_esm)
+extern inline function registerBuiltInWgpuModifierSnippets(state:WgpuRenderState):Void {
+	flight._js._fn.Scene3dWgpu.registerBuiltInWgpuModifierSnippets(state);
+}
+#else
+extern inline function registerBuiltInWgpuModifierSnippets(state:WgpuRenderState):Void {
+#if hl
+	flight._hl._fn.Scene3dWgpu.registerBuiltInWgpuModifierSnippets(state);
+#elseif cpp
+	flight._cpp._fn.Scene3dWgpu.registerBuiltInWgpuModifierSnippets(state);
+#else
+	#error "flight.Scene3dWgpu: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
 extern inline function renderWgpuScene3dShadowMap(state:WgpuRenderState, scene:Dynamic, shadowCamera:Camera3D, directionalLight:Null<DirectionalLight>):Void {
 	flight._js._fn.Scene3dWgpu.renderWgpuScene3dShadowMap(state, scene, shadowCamera, directionalLight);
 }
@@ -405,6 +420,21 @@ extern inline function renderWgpuScene3dShadowMap(state:WgpuRenderState, scene:f
 	flight._hl._fn.Scene3dWgpu.renderWgpuScene3dShadowMap(state, scene, shadowCamera, directionalLight);
 #elseif cpp
 	flight._cpp._fn.Scene3dWgpu.renderWgpuScene3dShadowMap(state, scene, shadowCamera, directionalLight);
+#else
+	#error "flight.Scene3dWgpu: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
+extern inline function registerWgpuGpuSkinning(state:WgpuRenderState):Void {
+	flight._js._fn.Scene3dWgpu.registerWgpuGpuSkinning(state);
+}
+#else
+extern inline function registerWgpuGpuSkinning(state:WgpuRenderState):Void {
+#if hl
+	flight._hl._fn.Scene3dWgpu.registerWgpuGpuSkinning(state);
+#elseif cpp
+	flight._cpp._fn.Scene3dWgpu.registerWgpuGpuSkinning(state);
 #else
 	#error "flight.Scene3dWgpu: no backend for this target."
 #end

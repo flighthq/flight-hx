@@ -248,6 +248,12 @@ extern class RawG2 {
 	public static function getWgpuColorWriteLen():Int;
 	@:native("flight_get_wgpu_color_write_value_at")
 	public static function getWgpuColorWriteValueAt(arg0:Int, arg1:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_get_wgpu_custom_buffer_usage_key_at")
+	public static function getWgpuCustomBufferUsageKeyAt(arg0:Int):cpp.RawPointer<cpp.Char>;
+	@:native("flight_get_wgpu_custom_buffer_usage_len")
+	public static function getWgpuCustomBufferUsageLen():Int;
+	@:native("flight_get_wgpu_custom_buffer_usage_value_at")
+	public static function getWgpuCustomBufferUsageValueAt(arg0:Int, arg1:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_get_wgpu_custom_shader_effect_bindings_uniforms_at")
 	public static function getWgpuCustomShaderEffectBindingsUniformsAt(arg0:cpp.Star<cpp.Void>, arg1:Int):cpp.Star<cpp.Void>;
 	@:native("flight_get_wgpu_custom_shader_effect_bindings_uniforms_at_mut")

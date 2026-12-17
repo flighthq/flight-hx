@@ -2,8 +2,8 @@ package flight._cpp.raw;
 
 // Raw externs generated from the native surface for C functions no typed extern binds.
 extern class RawG0 {
-	@:native("flight_generate_wgpu_texture_handle_mipmaps")
-	public static function generateWgpuTextureHandleMipmaps(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_generate_wgpu_texture_mipmaps")
+	public static function generateWgpuTextureMipmaps(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_get_abc_instruction_operands")
 	public static function getAbcInstructionOperands(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int, arg3:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_get_abc_multiname_kind_multiname")

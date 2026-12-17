@@ -1352,6 +1352,12 @@ extern class RawG3 {
 	public static function getWgpuCompressedTextureSupportBc(arg0:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_get_wgpu_compressed_texture_support_etc2")
 	public static function getWgpuCompressedTextureSupportEtc2(arg0:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_get_wgpu_custom_buffer_usage_key_at")
+	public static function getWgpuCustomBufferUsageKeyAt(arg0:Int):hl.Bytes;
+	@:hlNative("flight", "flight_get_wgpu_custom_buffer_usage_len")
+	public static function getWgpuCustomBufferUsageLen():Int;
+	@:hlNative("flight", "flight_get_wgpu_custom_buffer_usage_value_at")
+	public static function getWgpuCustomBufferUsageValueAt(arg0:Int, arg1:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_get_wgpu_custom_draw_target_height")
 	public static function getWgpuCustomDrawTargetHeight(arg0:hl.Bytes):Int;
 	@:hlNative("flight", "flight_get_wgpu_custom_draw_target_sample_count")

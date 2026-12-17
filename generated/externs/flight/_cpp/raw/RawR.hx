@@ -296,8 +296,6 @@ extern class RawR {
 	public static function registerBuiltInCollisionPairTests3d(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_register_built_in_physics_3d_joint_solvers")
 	public static function registerBuiltInPhysics3dJointSolvers(arg0:cpp.Star<cpp.Void>):Void;
-	@:native("flight_register_built_in_wgpu_modifier_snippets")
-	public static function registerBuiltInWgpuModifierSnippets(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_register_default_hit_tests")
 	public static function registerDefaultHitTests(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_register_default_wgpu_blend_modes")
@@ -336,8 +334,6 @@ extern class RawR {
 	public static function registerLayoutResolver(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar, arg2:cpp.Star<cpp.Void>):Void;
 	@:native("flight_register_log_serializer")
 	public static function registerLogSerializer(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:cpp.Star<cpp.Void>):Void;
-	@:native("flight_register_lottie_scene2d_document_importer")
-	public static function registerLottieScene2dDocumentImporter(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_register_markup_class_styles")
 	public static function registerMarkupClassStyles(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Void;
 	@:native("flight_register_markup_named_colors")
@@ -350,8 +346,6 @@ extern class RawR {
 	public static function registerQuadBatchHitTest(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_register_rive_core_object_handler")
 	public static function registerRiveCoreObjectHandler(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:cpp.Star<cpp.Void>):Void;
-	@:native("flight_register_rive_scene2d_document_importer")
-	public static function registerRiveScene2dDocumentImporter(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Void;
 	@:native("flight_register_scene2d_document_importer")
 	public static function registerScene2dDocumentImporter(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:cpp.Star<cpp.Void>, arg5:cpp.Star<cpp.Void>, arg6:cpp.Star<cpp.Void>, arg7:cpp.Star<cpp.Void>):Void;
 	@:native("flight_register_shape_bounds_command")
@@ -390,8 +384,6 @@ extern class RawR {
 	public static function registerStandardMarkupTags(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_register_standard_wgpu_texture_resolvers")
 	public static function registerStandardWgpuTextureResolvers(arg0:cpp.Star<cpp.Void>):Void;
-	@:native("flight_register_svg_scene2d_document_importer")
-	public static function registerSvgScene2dDocumentImporter(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_register_swf_scene2d_document_importer")
 	public static function registerSwfScene2dDocumentImporter(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Void;
 	@:native("flight_register_text_hit_test")
@@ -430,8 +422,6 @@ extern class RawR {
 	public static function registerWgpuContactShadowsEffectPaddingResolver(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_register_wgpu_convolution_effect_padding_resolver")
 	public static function registerWgpuConvolutionEffectPaddingResolver(arg0:cpp.Star<cpp.Void>):Void;
-	@:native("flight_register_wgpu_custom_batch_shader")
-	public static function registerWgpuCustomBatchShader(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar, arg2:cpp.ConstCharStar, arg3:cpp.ConstCharStar):Void;
 	@:native("flight_register_wgpu_custom_shader_source")
 	public static function registerWgpuCustomShaderSource(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar, arg2:cpp.ConstCharStar, arg3:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_register_wgpu_directional_blur_effect_padding_resolver")
@@ -446,8 +436,6 @@ extern class RawR {
 	public static function registerWgpuEffectPaddingResolver(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar, arg2:cpp.Star<cpp.Void>):Void;
 	@:native("flight_register_wgpu_glitch_effect_padding_resolver")
 	public static function registerWgpuGlitchEffectPaddingResolver(arg0:cpp.Star<cpp.Void>):Void;
-	@:native("flight_register_wgpu_gpu_skinning")
-	public static function registerWgpuGpuSkinning(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_register_wgpu_gradient_bevel_effect_padding_resolver")
 	public static function registerWgpuGradientBevelEffectPaddingResolver(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_register_wgpu_gradient_glow_effect_padding_resolver")

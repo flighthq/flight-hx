@@ -15,6 +15,8 @@ typedef MorphShape = flight.esm.types.shape.Types.MorphShape;
 
 typedef MorphShapeAnimationTarget = flight.esm.types.shape.Types.MorphShapeAnimationTarget;
 
+typedef MorphShapeBindingSnapshot<T> = flight.esm.types.shape.Types.MorphShapeBindingSnapshot<T>;
+
 typedef MorphShapeColorEndpoint = flight.esm.types.shape.Types.MorphShapeColorEndpoint;
 
 typedef MorphShapeColorPaintBinding = flight.esm.types.shape.Types.MorphShapeColorPaintBinding;

@@ -22,6 +22,10 @@ extern class Scene2dWgpu {
 	public static function enableWgpuClipSupport(state:flight._js.WgpuRenderState):Void;
 	@:native("registerWgpuColorAdjustmentMaterialFeature")
 	public static function registerWgpuColorAdjustmentMaterialFeature(state:flight._js.WgpuRenderState):Void;
+	@:native("explainWgpuCustomShaderBatch")
+	public static function explainWgpuCustomShaderBatch(state:flight._js.WgpuRenderState, material:flight._js.CustomShaderMaterial, source:Dynamic):flight._js.WgpuCustomShaderBatchExplanation;
+	@:native("registerWgpuCustomBatchShader")
+	public static function registerWgpuCustomBatchShader(state:flight._js.WgpuRenderState, shaderKey:String, fragment:String, vertex:Null<String>):Void;
 	@:native("getWgpuShapeRasterizer")
 	public static function getWgpuShapeRasterizer(state:flight._js.WgpuRenderState):Null<flight._js.WgpuShapeRasterizer>;
 	@:native("registerWgpuStandardMaterial")
@@ -34,6 +38,8 @@ extern class Scene2dWgpu {
 	public static function registerWgpuVelocityWriter(state:flight._js.WgpuRenderState, kind:String, writer:flight._js.WgpuVelocityWriter):Void;
 	@:native("renderWgpuVelocity")
 	public static function renderWgpuVelocity(state:flight._js.WgpuRenderState, root:Dynamic, field:flight._js.VelocityField, target:flight._js.WgpuTextureRenderTarget):Void;
+	/** Native allocation release is unnecessary on JavaScript. */
+	public static inline function freeWgpuCustomShaderBatchExplanation(ptr:flight._js.WgpuCustomShaderBatchExplanation):Void {}
 	/** Native allocation release is unnecessary on JavaScript. */
 	public static inline function freeWgpuShapeRasterizer(ptr:flight._js.WgpuShapeRasterizer):Void {}
 }

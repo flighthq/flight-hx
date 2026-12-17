@@ -93,7 +93,12 @@ extern class Shape {
   public static function registerDefaultShapeBoundsCommands():Void;
   public static function registerShapeBoundsCommand<K>(command:flight.esm.types.shape.Types.ShapeBoundsCommand<K>):Void;
   public static function registerShapeDrawTriangles():Void;
+  public static function restoreMorphShapePaintBindings(shape:flight.esm.types.shape.Types.MorphShape, snapshot:flight.esm.types.shape.Types.MorphShapeBindingSnapshot<flight.esm.types.shape.Types.MorphShapePaintBinding>):Bool;
+  public static function restoreMorphShapePathBindings(shape:flight.esm.types.shape.Types.MorphShape, snapshot:flight.esm.types.shape.Types.MorphShapeBindingSnapshot<flight.esm.types.shape.Types.MorphShapePathBinding>):Bool;
   public static function sampleMorphShapePaintBindings(data:flight.esm.types.shape.Types.MorphShapeData, progress:Float):Void;
+  public static function saveMorphShapePaintBindings(shape:flight.esm.types.shape.Types.MorphShape):Null<flight.esm.types.shape.Types.MorphShapeBindingSnapshot<flight.esm.types.shape.Types.MorphShapePaintBinding>>;
+  public static function saveMorphShapePathBindings(shape:flight.esm.types.shape.Types.MorphShape):Null<flight.esm.types.shape.Types.MorphShapeBindingSnapshot<flight.esm.types.shape.Types.MorphShapePathBinding>>;
+  public static function setMorphShapePrimaryMorph(shape:flight.esm.types.shape.Types.MorphShape, morph:flight.esm.types.path.Types.PathMorph):Bool;
   public static function setMorphShapeProgress(shape:flight.esm.types.shape.Types.MorphShape, progress:Float):Void;
   public static final shapeDrawTrianglesBoundsCommand:flight.esm.types.shape.Types.ShapeBoundsCommand<String>;
   public static function unregisterShapeBoundsCommand(key:String):Void;

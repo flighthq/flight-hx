@@ -1134,6 +1134,12 @@ extern class RawS {
 	public static function setWgpuEffectVelocityTexture(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_set_wgpu_render_options_fragment_stroke_tessellator_mode")
 	public static function setWgpuRenderOptionsFragmentStrokeTessellatorMode(arg0:cpp.Star<cpp.Void>, arg1:Int):Bool;
+	@:native("flight_set_wgpu_render_pipeline_blend")
+	public static function setWgpuRenderPipelineBlend(arg0:cpp.Star<cpp.Void>, arg1:Int):Bool;
+	@:native("flight_set_wgpu_render_pipeline_depth")
+	public static function setWgpuRenderPipelineDepth(arg0:cpp.Star<cpp.Void>, arg1:Bool, arg2:Int):Bool;
+	@:native("flight_set_wgpu_render_pipeline_primitive")
+	public static function setWgpuRenderPipelinePrimitive(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:Int, arg3:Int):Bool;
 	@:native("flight_set_wgpu_render_state_options_format")
 	public static function setWgpuRenderStateOptionsFormat(arg0:cpp.Star<cpp.Void>, arg1:Int):Bool;
 	@:native("flight_set_wgpu_set_bind_group_record_offsets")

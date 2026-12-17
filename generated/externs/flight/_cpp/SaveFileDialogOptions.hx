@@ -10,6 +10,22 @@ private extern class SaveFileDialogOptions_OptionStringFieldFfi {
 	static function get_defaultName(ptr:cpp.Star<cpp.Void>):cpp.RawPointer<cpp.Char>;
 	@:native("flight_set_save_file_dialog_options_default_name")
 	static function set_defaultName(ptr:cpp.Star<cpp.Void>, value:cpp.ConstCharStar):Bool;
+	@:native("flight_has_save_file_dialog_options_starting_directory")
+	static function has_startingDirectory(ptr:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_clear_save_file_dialog_options_starting_directory")
+	static function clear_startingDirectory(ptr:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_get_save_file_dialog_options_starting_directory")
+	static function get_startingDirectory(ptr:cpp.Star<cpp.Void>):cpp.RawPointer<cpp.Char>;
+	@:native("flight_set_save_file_dialog_options_starting_directory")
+	static function set_startingDirectory(ptr:cpp.Star<cpp.Void>, value:cpp.ConstCharStar):Bool;
+	@:native("flight_has_save_file_dialog_options_title")
+	static function has_title(ptr:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_clear_save_file_dialog_options_title")
+	static function clear_title(ptr:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_get_save_file_dialog_options_title")
+	static function get_title(ptr:cpp.Star<cpp.Void>):cpp.RawPointer<cpp.Char>;
+	@:native("flight_set_save_file_dialog_options_title")
+	static function set_title(ptr:cpp.Star<cpp.Void>, value:cpp.ConstCharStar):Bool;
 }
 
 abstract SaveFileDialogOptions(cpp.Star<cpp.Void>) {
@@ -34,6 +50,50 @@ abstract SaveFileDialogOptions(cpp.Star<cpp.Void>) {
 
 	public inline function hasDefaultName():Bool return SaveFileDialogOptions_OptionStringFieldFfi.has_defaultName(this);
 	public inline function clearDefaultName():Bool return SaveFileDialogOptions_OptionStringFieldFfi.clear_defaultName(this);
+
+	public var startingDirectory(get, set):Null<String>;
+
+	inline function get_startingDirectory():Null<String> {
+		var raw = SaveFileDialogOptions_OptionStringFieldFfi.get_startingDirectory(this);
+		if (raw == null) return null;
+		var value:String = (cast raw : cpp.ConstCharStar);
+		flight._cpp.NativeStringFfi.freeString(raw);
+		return value;
+	}
+
+	inline function set_startingDirectory(value:Null<String>):Null<String> {
+		if (value == null) {
+			SaveFileDialogOptions_OptionStringFieldFfi.clear_startingDirectory(this);
+			return null;
+		}
+		SaveFileDialogOptions_OptionStringFieldFfi.set_startingDirectory(this, cast value);
+		return value;
+	}
+
+	public inline function hasStartingDirectory():Bool return SaveFileDialogOptions_OptionStringFieldFfi.has_startingDirectory(this);
+	public inline function clearStartingDirectory():Bool return SaveFileDialogOptions_OptionStringFieldFfi.clear_startingDirectory(this);
+
+	public var title(get, set):Null<String>;
+
+	inline function get_title():Null<String> {
+		var raw = SaveFileDialogOptions_OptionStringFieldFfi.get_title(this);
+		if (raw == null) return null;
+		var value:String = (cast raw : cpp.ConstCharStar);
+		flight._cpp.NativeStringFfi.freeString(raw);
+		return value;
+	}
+
+	inline function set_title(value:Null<String>):Null<String> {
+		if (value == null) {
+			SaveFileDialogOptions_OptionStringFieldFfi.clear_title(this);
+			return null;
+		}
+		SaveFileDialogOptions_OptionStringFieldFfi.set_title(this, cast value);
+		return value;
+	}
+
+	public inline function hasTitle():Bool return SaveFileDialogOptions_OptionStringFieldFfi.has_title(this);
+	public inline function clearTitle():Bool return SaveFileDialogOptions_OptionStringFieldFfi.clear_title(this);
 
 
 }

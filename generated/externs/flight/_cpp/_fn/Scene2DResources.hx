@@ -1,6 +1,12 @@
 package flight._cpp._fn;
 
 extern class Scene2DResources {
+	@:native("flight_register_lottie_scene2d_document_importer")
+	public static function registerLottieScene2dDocumentImporter(registry:flight._cpp.Scene2DDocumentImporterRegistry):Void;
+	@:native("flight_register_rive_scene2d_document_importer")
+	public static function registerRiveScene2dDocumentImporter(pathBooleanKernel:flight._cpp.PathBooleanKernel, registry:flight._cpp.Scene2DDocumentImporterRegistry):Void;
+	@:native("flight_register_svg_scene2d_document_importer")
+	public static function registerSvgScene2dDocumentImporter(registry:flight._cpp.Scene2DDocumentImporterRegistry):Void;
 	@:native("flight_create_scene2d_resource_failure_guard_state")
 	public static function createScene2dResourceFailureGuardState():cpp.Star<cpp.Void>;
 	@:native("flight_are_scene2d_resource_failure_guards_enabled")

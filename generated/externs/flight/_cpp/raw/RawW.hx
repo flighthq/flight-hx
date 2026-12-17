@@ -296,6 +296,8 @@ extern class RawW {
 	public static function writeTextFile(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar, arg2:cpp.ConstCharStar, arg3:cpp.Star<cpp.Void>, arg4:cpp.Star<cpp.Void>, arg5:cpp.Star<cpp.Void>):Void;
 	@:native("flight_write_uint8_array_ref")
 	public static function writeUint8ArrayRef(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:cpp.Star<cpp.Void>, arg3:Int):Int;
-	@:native("flight_write_wgpu_texture_handle")
-	public static function writeWgpuTextureHandle(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int, arg3:Int, arg4:Int, arg5:Int, arg6:Int, arg7:Int, arg8:Int, arg9:cpp.Star<cpp.Void>, arg10:Int, arg11:Int, arg12:Int):Bool;
+	@:native("flight_write_wgpu_buffer")
+	public static function writeWgpuBuffer(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:haxe.Int64, arg3:cpp.Star<cpp.Void>, arg4:Int):Bool;
+	@:native("flight_write_wgpu_texture")
+	public static function writeWgpuTexture(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int, arg3:Int, arg4:Int, arg5:Int, arg6:Int, arg7:Int, arg8:Int, arg9:cpp.Star<cpp.Void>, arg10:Int, arg11:Int, arg12:Int):Bool;
 }

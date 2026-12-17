@@ -860,10 +860,20 @@ extern class RawC1 {
 	public static function createWebGlContextAttributes():cpp.Star<cpp.Void>;
 	@:native("flight_create_wgpu_acquisition")
 	public static function createWgpuAcquisition(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:cpp.Star<cpp.Void>):Void;
+	@:native("flight_create_wgpu_bind_group")
+	public static function createWgpuBindGroup(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	@:native("flight_create_wgpu_bind_group_descriptor")
+	public static function createWgpuBindGroupDescriptor(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	@:native("flight_create_wgpu_bind_group_layout")
+	public static function createWgpuBindGroupLayout(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	@:native("flight_create_wgpu_bind_group_layout_descriptor")
+	public static function createWgpuBindGroupLayoutDescriptor():cpp.Star<cpp.Void>;
 	@:native("flight_create_wgpu_blend_component_realization")
 	public static function createWgpuBlendComponentRealization(arg0:Int, arg1:Int, arg2:Int):cpp.Star<cpp.Void>;
 	@:native("flight_create_wgpu_blend_realization")
 	public static function createWgpuBlendRealization(arg0:Int, arg1:Int, arg2:Int, arg3:Int, arg4:Int, arg5:Int):cpp.Star<cpp.Void>;
+	@:native("flight_create_wgpu_buffer")
+	public static function createWgpuBuffer(arg0:cpp.Star<cpp.Void>, arg1:haxe.Int64, arg2:Int):cpp.Star<cpp.Void>;
 	@:native("flight_create_wgpu_color_lut_texture_cache")
 	public static function createWgpuColorLutTextureCache():cpp.Star<cpp.Void>;
 	@:native("flight_create_wgpu_compressed_texture_support")
@@ -886,6 +896,8 @@ extern class RawC1 {
 	public static function createWgpuRenderOptionsFragment():cpp.Star<cpp.Void>;
 	@:native("flight_create_wgpu_render_pass_viewport")
 	public static function createWgpuRenderPassViewport():cpp.Star<cpp.Void>;
+	@:native("flight_create_wgpu_render_pipeline_descriptor")
+	public static function createWgpuRenderPipelineDescriptor(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar, arg2:cpp.ConstCharStar):cpp.Star<cpp.Void>;
 	@:native("flight_create_wgpu_render_state")
 	public static function createWgpuRenderState(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_create_wgpu_render_state_options")
@@ -896,6 +908,8 @@ extern class RawC1 {
 	public static function createWgpuRenderTextureDescriptorList():cpp.Star<cpp.Void>;
 	@:native("flight_create_wgpu_render_texture_pool")
 	public static function createWgpuRenderTexturePool():cpp.Star<cpp.Void>;
+	@:native("flight_create_wgpu_sampler")
+	public static function createWgpuSampler(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:Int, arg3:Int):cpp.Star<cpp.Void>;
 	@:native("flight_create_wgpu_scene_2d_render_proxies")
 	public static function createWgpuScene2dRenderProxies():cpp.Star<cpp.Void>;
 	@:native("flight_create_wgpu_scene_3d_forward_light_list")
@@ -906,6 +920,8 @@ extern class RawC1 {
 	public static function createWgpuScreenRenderTarget(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_create_wgpu_screen_render_target_options")
 	public static function createWgpuScreenRenderTargetOptions():cpp.Star<cpp.Void>;
+	@:native("flight_create_wgpu_shader_module")
+	public static function createWgpuShaderModule(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar):cpp.Star<cpp.Void>;
 	@:native("flight_create_wgpu_shape_mesh")
 	public static function createWgpuShapeMesh():cpp.Star<cpp.Void>;
 	@:native("flight_create_wgpu_shape_mesh_buffers")
@@ -914,16 +930,18 @@ extern class RawC1 {
 	public static function createWgpuShapeRasterizer(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_create_wgpu_shape_renderer_data")
 	public static function createWgpuShapeRendererData():cpp.Star<cpp.Void>;
+	@:native("flight_create_wgpu_texture")
+	public static function createWgpuTexture(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_create_wgpu_texture_descriptor")
 	public static function createWgpuTextureDescriptor(arg0:Int, arg1:Int):cpp.Star<cpp.Void>;
 	@:native("flight_create_wgpu_texture_handle")
 	public static function createWgpuTextureHandle(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:Int, arg3:Int):cpp.Star<cpp.Void>;
-	@:native("flight_create_wgpu_texture_handle_from_descriptor")
-	public static function createWgpuTextureHandleFromDescriptor(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_create_wgpu_texture_render_target")
 	public static function createWgpuTextureRenderTarget(arg0:cpp.Star<cpp.Void>, arg1:Float, arg2:Float, arg3:Int, arg4:Int, arg5:Int):cpp.Star<cpp.Void>;
 	@:native("flight_create_wgpu_texture_render_target_descriptor")
 	public static function createWgpuTextureRenderTargetDescriptor():cpp.Star<cpp.Void>;
+	@:native("flight_create_wgpu_texture_view")
+	public static function createWgpuTextureView(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int, arg3:Int, arg4:Int, arg5:Int, arg6:Int):cpp.Star<cpp.Void>;
 	@:native("flight_create_wgpu_triangles_buffers")
 	public static function createWgpuTrianglesBuffers():cpp.Star<cpp.Void>;
 	@:native("flight_create_window_bounds")

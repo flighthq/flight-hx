@@ -22,6 +22,51 @@ typedef Scene2DResources = flight._js.Scene2DResources;
 
 #end
 
+#if (js && flight_esm)
+extern inline function registerLottieScene2dDocumentImporter(registry:Scene2DDocumentImporterRegistry):Void {
+	flight._js._fn.Scene2DResources.registerLottieScene2dDocumentImporter(registry);
+}
+#else
+extern inline function registerLottieScene2dDocumentImporter(registry:Scene2DDocumentImporterRegistry):Void {
+#if hl
+	flight._hl._fn.Scene2DResources.registerLottieScene2dDocumentImporter(registry);
+#elseif cpp
+	flight._cpp._fn.Scene2DResources.registerLottieScene2dDocumentImporter(registry);
+#else
+	#error "flight.Scene2DResources: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
+extern inline function registerRiveScene2dDocumentImporter(pathBooleanKernel:PathBooleanKernel, registry:Scene2DDocumentImporterRegistry):Void {
+	flight._js._fn.Scene2DResources.registerRiveScene2dDocumentImporter(pathBooleanKernel, registry);
+}
+#else
+extern inline function registerRiveScene2dDocumentImporter(pathBooleanKernel:PathBooleanKernel, registry:Scene2DDocumentImporterRegistry):Void {
+#if hl
+	flight._hl._fn.Scene2DResources.registerRiveScene2dDocumentImporter(pathBooleanKernel, registry);
+#elseif cpp
+	flight._cpp._fn.Scene2DResources.registerRiveScene2dDocumentImporter(pathBooleanKernel, registry);
+#else
+	#error "flight.Scene2DResources: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
+extern inline function registerSvgScene2dDocumentImporter(registry:Scene2DDocumentImporterRegistry):Void {
+	flight._js._fn.Scene2DResources.registerSvgScene2dDocumentImporter(registry);
+}
+#else
+extern inline function registerSvgScene2dDocumentImporter(registry:Scene2DDocumentImporterRegistry):Void {
+#if hl
+	flight._hl._fn.Scene2DResources.registerSvgScene2dDocumentImporter(registry);
+#elseif cpp
+	flight._cpp._fn.Scene2DResources.registerSvgScene2dDocumentImporter(registry);
+#else
+	#error "flight.Scene2DResources: no backend for this target."
+#end
+}
+#end
 #if (hl || cpp)
 extern inline function createScene2dResourceFailureGuardState():Dynamic {
 #if hl

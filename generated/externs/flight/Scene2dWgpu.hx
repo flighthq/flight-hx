@@ -151,6 +151,36 @@ extern inline function registerWgpuColorAdjustmentMaterialFeature(state:WgpuRend
 }
 #end
 #if (js && flight_esm)
+extern inline function explainWgpuCustomShaderBatch(state:WgpuRenderState, material:CustomShaderMaterial, source:Dynamic):WgpuCustomShaderBatchExplanation {
+	return flight._js._fn.Scene2dWgpu.explainWgpuCustomShaderBatch(state, material, source);
+}
+#else
+extern inline function explainWgpuCustomShaderBatch(state:WgpuRenderState, material:CustomShaderMaterial, source:flight.FlightNode):WgpuCustomShaderBatchExplanation {
+#if hl
+	return flight._hl._fn.Scene2dWgpu.explainWgpuCustomShaderBatch(state, material, source);
+#elseif cpp
+	return flight._cpp._fn.Scene2dWgpu.explainWgpuCustomShaderBatch(state, material, source);
+#else
+	#error "flight.Scene2dWgpu: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
+extern inline function registerWgpuCustomBatchShader(state:WgpuRenderState, shaderKey:String, fragment:String, vertex:Null<String>):Void {
+	flight._js._fn.Scene2dWgpu.registerWgpuCustomBatchShader(state, shaderKey, fragment, vertex);
+}
+#else
+extern inline function registerWgpuCustomBatchShader(state:WgpuRenderState, shaderKey:String, fragment:String, vertex:String):Void {
+#if hl
+	flight._hl._fn.Scene2dWgpu.registerWgpuCustomBatchShader(state, cast shaderKey, cast fragment, cast vertex);
+#elseif cpp
+	flight._cpp._fn.Scene2dWgpu.registerWgpuCustomBatchShader(state, cast shaderKey, cast fragment, cast vertex);
+#else
+	#error "flight.Scene2dWgpu: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
 extern inline function getWgpuShapeRasterizer(state:WgpuRenderState):Null<WgpuShapeRasterizer> {
 	return flight._js._fn.Scene2dWgpu.getWgpuShapeRasterizer(state);
 }
@@ -235,6 +265,21 @@ extern inline function renderWgpuVelocity(state:WgpuRenderState, root:flight.Fli
 	flight._hl._fn.Scene2dWgpu.renderWgpuVelocity(state, root, field, target);
 #elseif cpp
 	flight._cpp._fn.Scene2dWgpu.renderWgpuVelocity(state, root, field, target);
+#else
+	#error "flight.Scene2dWgpu: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
+extern inline function freeWgpuCustomShaderBatchExplanation(ptr:WgpuCustomShaderBatchExplanation):Void {
+	flight._js._fn.Scene2dWgpu.freeWgpuCustomShaderBatchExplanation(ptr);
+}
+#else
+extern inline function freeWgpuCustomShaderBatchExplanation(ptr:WgpuCustomShaderBatchExplanation):Void {
+#if hl
+	flight._hl._fn.Scene2dWgpu.freeWgpuCustomShaderBatchExplanation(ptr);
+#elseif cpp
+	flight._cpp._fn.Scene2dWgpu.freeWgpuCustomShaderBatchExplanation(ptr);
 #else
 	#error "flight.Scene2dWgpu: no backend for this target."
 #end

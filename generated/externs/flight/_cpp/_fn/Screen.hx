@@ -33,6 +33,8 @@ extern class Screen {
 	public static function getScreenBounds(out:flight._cpp.Rectangle, screen:flight._cpp.ScreenInfo):Void;
 	@:native("flight_get_screen_by_id")
 	public static function getScreenById(out:flight._cpp.ScreenInfo, scratch:flight._cpp.ScreenQueryScratch, hostScreenQuery:flight._cpp.HostScreenQueryCapability, id:Float):Bool;
+	@:native("flight_get_screen_closest_display_mode")
+	public static function getScreenClosestDisplayMode(modes:cpp.Star<cpp.Void>, width:Float, height:Float, refreshRate:Float):flight._cpp.ScreenMode;
 	@:native("flight_get_screen_containing_rect")
 	public static function getScreenContainingRect(out:flight._cpp.ScreenInfo, scratch:flight._cpp.ScreenQueryScratch, hostScreenQuery:flight._cpp.HostScreenQueryCapability, rect:flight._cpp.Rectangle):Void;
 	@:native("flight_get_screen_current_mode")

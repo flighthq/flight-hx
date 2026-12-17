@@ -1,6 +1,12 @@
 package flight._hl._fn;
 
 extern class Scene2DResources {
+	@:hlNative("flight", "flight_register_lottie_scene2d_document_importer")
+	public static function registerLottieScene2dDocumentImporter(registry:flight._hl.Scene2DDocumentImporterRegistry):Void;
+	@:hlNative("flight", "flight_register_rive_scene2d_document_importer")
+	public static function registerRiveScene2dDocumentImporter(pathBooleanKernel:flight._hl.PathBooleanKernel, registry:flight._hl.Scene2DDocumentImporterRegistry):Void;
+	@:hlNative("flight", "flight_register_svg_scene2d_document_importer")
+	public static function registerSvgScene2dDocumentImporter(registry:flight._hl.Scene2DDocumentImporterRegistry):Void;
 	@:hlNative("flight", "flight_create_scene2d_resource_failure_guard_state")
 	public static function createScene2dResourceFailureGuardState():hl.Bytes;
 	@:hlNative("flight", "flight_are_scene2d_resource_failure_guards_enabled")

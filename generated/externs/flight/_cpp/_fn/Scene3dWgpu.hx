@@ -53,8 +53,12 @@ extern class Scene3dWgpu {
 	public static function registerWgpuShadedMaterial(state:flight._cpp.WgpuRenderState):Void;
 	@:native("flight_register_wgpu_modifier_snippet")
 	public static function registerWgpuModifierSnippet(state:flight._cpp.WgpuRenderState, snippet:flight._cpp.WgpuModifierSnippet):Void;
+	@:native("flight_register_built_in_wgpu_modifier_snippets")
+	public static function registerBuiltInWgpuModifierSnippets(state:flight._cpp.WgpuRenderState):Void;
 	@:native("flight_render_wgpu_scene3d_shadow_map")
 	public static function renderWgpuScene3dShadowMap(state:flight._cpp.WgpuRenderState, scene:flight._cpp.FlightNode, shadowCamera:flight._cpp.Camera3D, directionalLight:flight._cpp.DirectionalLight):Void;
+	@:native("flight_register_wgpu_gpu_skinning")
+	public static function registerWgpuGpuSkinning(state:flight._cpp.WgpuRenderState):Void;
 	@:native("flight_register_wgpu_specular_glossiness_pbr_material")
 	public static function registerWgpuSpecularGlossinessPbrMaterial(state:flight._cpp.WgpuRenderState):Void;
 	@:native("flight_register_wgpu_toon_material")

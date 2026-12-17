@@ -101,13 +101,43 @@ typedef WgpuCullMode = String;
 
 typedef WgpuCustomBatchShaderSource = { fragment:String, ?vertex:Null<String> };
 
-typedef WgpuCustomDraw = { state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState };
+typedef WgpuCustomBindGroup = { device:flight.esm.types.render_wgpu_contract.Types.WgpuDevice, dynamicBindings:Array<flight.esm.types.render_wgpu_contract.Types.WgpuCustomDynamicBinding>, layout:flight.esm.types.render_wgpu_contract.Types.WgpuCustomBindGroupLayout, native:Dynamic };
+
+typedef WgpuCustomBindGroupDescriptor = { entries:Array<Array<Dynamic>>, layout:flight.esm.types.render_wgpu_contract.Types.WgpuCustomBindGroupLayout };
+
+typedef WgpuCustomBindGroupLayout = { device:flight.esm.types.render_wgpu_contract.Types.WgpuDevice, entries:Array<flight.esm.types.render_wgpu_contract.Types.WgpuCustomBindGroupLayoutEntry>, native:Dynamic };
+
+typedef WgpuCustomBindGroupLayoutDescriptor = { entries:Array<flight.esm.types.render_wgpu_contract.Types.WgpuCustomBindGroupLayoutEntry> };
+
+typedef WgpuCustomBindGroupLayoutEntry = { binding:Float, kind:flight.esm.types.render_wgpu_contract.Types.WgpuCustomBindingKind, visibility:Float };
+
+typedef WgpuCustomBindingKind = { kind:String };
+
+typedef WgpuCustomBindingResource = { kind:String };
+
+typedef WgpuCustomBlendPreset = String;
+
+typedef WgpuCustomDraw = { state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState, recorder:Null<flight.esm.types.render_wgpu_contract.Types.WgpuCustomDrawRecorder> };
+
+typedef WgpuCustomDrawRecorder = { bindGroups:js.lib.Map<Float, flight.esm.types.render_wgpu_contract.Types.WgpuCustomBindGroupLayout>, device:flight.esm.types.render_wgpu_contract.Types.WgpuDevice, indexBuffer:Dynamic, maxBindGroups:Float, maxVertexBuffers:Float, pipeline:Null<flight.esm.types.render_wgpu_contract.Types.WgpuCustomPipelineShape>, target:flight.esm.types.render_wgpu_contract.Types.WgpuCustomDrawTarget, vertexBuffers:js.lib.Map<Float, Float> };
 
 typedef WgpuCustomDrawTarget = { colorFormat:flight.esm.types.render_wgpu_contract.Types.WgpuTextureFormat, depthStencilFormat:flight.esm.types.render_wgpu_contract.Types.WgpuTextureFormat, height:Float, sampleCount:Float, stencilReference:Float, width:Float };
+
+typedef WgpuCustomDynamicBinding = { alignment:Float, bufferSize:Float, offset:Float, size:Float };
 
 typedef WgpuCustomMaterialShaderSource = String;
 
 typedef WgpuCustomNodeRenderer = ((pass:Dynamic, proxy:flight.esm.types.render_contract.Types.RenderProxy) -> Void);
+
+typedef WgpuCustomPipelineShape = { bindGroupLayouts:Array<flight.esm.types.render_wgpu_contract.Types.WgpuCustomBindGroupLayout>, clipped:Bool, colorFormat:String, depthStencilFormat:String, sampleCount:Float, vertexBuffers:Array<Array<Dynamic>> };
+
+typedef WgpuCustomRenderPipeline = { device:flight.esm.types.render_wgpu_contract.Types.WgpuDevice, native:Dynamic, shape:flight.esm.types.render_wgpu_contract.Types.WgpuCustomPipelineShape };
+
+typedef WgpuCustomRenderPipelineDescriptor = { bindGroupLayouts:Array<flight.esm.types.render_wgpu_contract.Types.WgpuCustomBindGroupLayout>, blend:Null<flight.esm.types.render_wgpu_contract.Types.WgpuBlendState>, cullMode:flight.esm.types.render_wgpu_contract.Types.WgpuCullMode, depthCompare:flight.esm.types.render_wgpu_contract.Types.WgpuCompareFunction, depthWrite:Bool, fragmentEntry:String, frontFace:flight.esm.types.render_wgpu_contract.Types.WgpuFrontFace, module:Dynamic, topology:flight.esm.types.render_wgpu_contract.Types.WgpuPrimitiveTopology, vertexBuffers:Array<flight.esm.types.render_wgpu_contract.Types.WgpuCustomVertexBufferLayout>, vertexEntry:String };
+
+typedef WgpuCustomTextureDescriptor = { depthOrArrayLayers:Float, dimension:flight.esm.types.render_wgpu_contract.Types.WgpuTextureViewDimension, format:Null<String>, height:Float, mipLevelCount:Float, width:Float };
+
+typedef WgpuCustomVertexBufferLayout = { attributes:Array<flight.esm.types.render_wgpu_contract.Types.WgpuVertexAttribute>, stepMode:flight.esm.types.render_wgpu_contract.Types.WgpuVertexStepMode, stride:Float };
 
 typedef WgpuDepthStencilState = { ?depthBias:Null<Float>, ?depthBiasClamp:Null<Float>, ?depthBiasSlopeScale:Null<Float>, ?depthCompare:Null<String>, ?depthWriteEnabled:Null<Bool>, format:flight.esm.types.render_wgpu_contract.Types.WgpuTextureFormat, ?stencilBack:Null<flight.esm.types.render_wgpu_contract.Types.WgpuStencilFaceState>, ?stencilFront:Null<flight.esm.types.render_wgpu_contract.Types.WgpuStencilFaceState>, ?stencilReadMask:Null<Float>, ?stencilWriteMask:Null<Float> };
 
@@ -313,7 +343,7 @@ typedef WgpuTexelCopyBufferLayout = { ?bytesPerRow:Null<Float>, ?offset:Null<Flo
 
 typedef WgpuTexelCopyTextureInfo = { ?aspect:Null<String>, ?mipLevel:Null<Float>, ?origin:Dynamic, texture:flight.esm.types.render_wgpu_contract.Types.WgpuTexture };
 
-typedef WgpuTexture = { depthOrArrayLayers:Float, dimension:flight.esm.types.render_wgpu_contract.Types.WgpuTextureDimension, format:flight.esm.types.render_wgpu_contract.Types.WgpuTextureFormat, height:Float, sampleCount:Float, width:Float, createView:((?descriptor:Null<flight.esm.types.render_wgpu_contract.Types.WgpuTextureViewDescriptor>) -> Dynamic), destroy:(() -> Void) };
+typedef WgpuTexture = { depthOrArrayLayers:Float, dimension:flight.esm.types.render_wgpu_contract.Types.WgpuTextureDimension, format:flight.esm.types.render_wgpu_contract.Types.WgpuTextureFormat, height:Float, mipLevelCount:Float, sampleCount:Float, usage:Float, width:Float, createView:((?descriptor:Null<flight.esm.types.render_wgpu_contract.Types.WgpuTextureViewDescriptor>) -> Dynamic), destroy:(() -> Void) };
 
 typedef WgpuTextureAspect = String;
 

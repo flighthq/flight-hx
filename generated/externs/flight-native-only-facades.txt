@@ -184,7 +184,6 @@ flight.UnityMinMaxValue
 flight.UnityParseResultDiagnosticsView
 flight.WebGlContextAttributes
 flight.WgpuBlendComponentRealization
-flight.WgpuCustomShaderBatchExplanation
 flight.WgpuDepthRenderPassBeginRecord
 flight.WgpuRenderPipelineDescriptorRecord
 flight.WgpuRenderTextureEntry
