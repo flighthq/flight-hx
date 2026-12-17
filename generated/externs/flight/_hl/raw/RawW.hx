@@ -288,6 +288,8 @@ extern class RawW {
 	public static function writeRigidBody3dWorldCenter(arg0:hl.Bytes, arg1:hl.Bytes):Void;
 	@:hlNative("flight", "flight_write_row")
 	public static function writeRow(arg0:hl.Bytes, arg1:Int, arg2:Int, arg3:hl.NativeArray<Float>):Void;
+	@:hlNative("flight", "flight_write_shape_command_buffer")
+	public static function writeShapeCommandBuffer(arg0:hl.Bytes, arg1:Int, arg2:hl.Bytes, arg3:hl.Bytes, arg4:Int):Int;
 	@:hlNative("flight", "flight_write_shape_geometry_command_end")
 	public static function writeShapeGeometryCommandEnd(arg0:hl.Bytes, arg1:Float, arg2:Float, arg3:hl.Bytes, arg4:hl.Bytes, arg5:Int):Bool;
 	@:hlNative("flight", "flight_write_shell_shortcut_link")

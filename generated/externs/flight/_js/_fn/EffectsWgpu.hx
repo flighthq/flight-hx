@@ -34,6 +34,14 @@ extern class EffectsWgpu {
 	public static function registerWgpuConvolutionEffectLargeKernel(state:flight._js.WgpuRenderState):Void;
 	@:native("registerWgpuCrtEffect")
 	public static function registerWgpuCrtEffect(state:flight._js.WgpuRenderState):Void;
+	@:native("createWgpuCustomShaderEffectBindings")
+	public static function createWgpuCustomShaderEffectBindings(uniformByteSize:Int):flight._js.WgpuCustomShaderEffectBindings;
+	@:native("registerWgpuCustomShaderEffect")
+	public static function registerWgpuCustomShaderEffect(state:flight._js.WgpuRenderState):Void;
+	@:native("setWgpuCustomShaderEffectBitmapBinding")
+	public static function setWgpuCustomShaderEffectBitmapBinding(out:flight._js.WgpuCustomShaderEffectBindings, name:String):Void;
+	@:native("setWgpuCustomShaderEffectUniformBinding")
+	public static function setWgpuCustomShaderEffectUniformBinding(out:flight._js.WgpuCustomShaderEffectBindings, name:String, byteOffset:Int, valueCount:Int, byteStride:Int):Void;
 	@:native("registerWgpuDirectionalBlurEffect")
 	public static function registerWgpuDirectionalBlurEffect(state:flight._js.WgpuRenderState):Void;
 	@:native("registerWgpuDisplacementEffect")
@@ -42,6 +50,8 @@ extern class EffectsWgpu {
 	public static function registerWgpuDitherEffect(state:flight._js.WgpuRenderState):Void;
 	@:native("registerWgpuDropShadowEffect")
 	public static function registerWgpuDropShadowEffect(state:flight._js.WgpuRenderState):Void;
+	@:native("invalidateWgpuEffectCache")
+	public static function invalidateWgpuEffectCache(state:flight._js.WgpuRenderState, source:Dynamic, cache:Dynamic):Void;
 	@:native("getWgpuEffectRunner")
 	public static function getWgpuEffectRunner(state:flight._js.WgpuRenderState, kind:String):Null<flight._js.WgpuEffectRunner>;
 	@:native("hasWgpuEffectRunner")

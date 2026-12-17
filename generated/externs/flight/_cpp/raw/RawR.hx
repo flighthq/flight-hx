@@ -180,6 +180,8 @@ extern class RawR {
 	public static function readSfntTableDirectory(arg0:cpp.Star<cpp.Void>, arg1:Int):cpp.Star<cpp.Void>;
 	@:native("flight_read_sfnt_tag")
 	public static function readSfntTag(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:Int):cpp.RawPointer<cpp.Char>;
+	@:native("flight_read_shape_command_buffer")
+	public static function readShapeCommandBuffer(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int, arg3:cpp.Star<cpp.Void>, arg4:Int):Bool;
 	@:native("flight_read_shell_shortcut_link")
 	public static function readShellShortcutLink(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>):Void;
 	@:native("flight_read_spine_binary_boolean")

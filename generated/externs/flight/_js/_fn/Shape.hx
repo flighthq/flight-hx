@@ -42,6 +42,8 @@ extern class Shape {
 	public static function createScale9Shape(scale9Grid:flight._js.ShapeScale9Grid):Dynamic;
 	@:native("createScale9ShapeData")
 	public static function createScale9ShapeData(scale9Grid:flight._js.ShapeScale9Grid):flight._js.Scale9ShapeData;
+	@:native("createShapeScale9MapperFromGrid")
+	public static function createShapeScale9MapperFromGrid(bounds:flight._js.Rectangle, grid:flight._js.Rectangle, scaleX:Float, scaleY:Float):Null<flight._js.ShapeScale9Mapper>;
 	@:native("mapScale9ShapeCommands")
 	public static function mapScale9ShapeCommands(out:Dynamic, source:Dynamic, mapper:flight._js.ShapeScale9Mapper, state:Null<Dynamic>):Void;
 	@:native("createShape")
@@ -98,6 +100,8 @@ extern class Shape {
 	public static inline function freeMorphShapeAnimationTargetRef(ptr:flight._js.MorphShapeAnimationTarget):Void {}
 	/** Native allocation release is unnecessary on JavaScript. */
 	public static inline function freeScale9ShapeData(ptr:flight._js.Scale9ShapeData):Void {}
+	/** Native allocation release is unnecessary on JavaScript. */
+	public static inline function freeShapeScale9Mapper(ptr:flight._js.ShapeScale9Mapper):Void {}
 	/** Native allocation release is unnecessary on JavaScript. */
 	public static inline function freeShapeData(ptr:flight._js.ShapeData):Void {}
 	/** Native allocation release is unnecessary on JavaScript. */

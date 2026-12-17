@@ -41,11 +41,13 @@ extern class Textshaper {
   public static function getGlyphIndexForCodePoint(hostTextShaper:flight.esm.types.textshaper.Types.HostTextShaperCapability, codePoint:Float, _format:flight.esm.types.textformat.Types.TextFormat):Float;
   public static function getGlyphName(hostTextShaper:flight.esm.types.textshaper.Types.HostTextShaperCapability, glyphId:Float, _format:flight.esm.types.textformat.Types.TextFormat):String;
   public static function getIndexRangeForCluster(run:flight.esm.types.textshaper.Types.ShapedRun, cluster:Float, ?stringLength:Null<Float>):Null<Array<Float>>;
+  public static function getShapedRunGlyphInto(out:flight.esm.types.textshaper.Types.ShapedGlyph, run:flight.esm.types.textshaper.Types.ShapedRun, index:Float):Bool;
   public static function getTextShaperSignals():Null<flight.esm.types.textshaper.Types.TextShaperSignals>;
   public static function hasTextShaperOperation(hostTextShaper:flight.esm.types.textshaper.Types.HostTextShaperCapability, operation:String):Bool;
   public static function itemizeText(text:String, _format:flight.esm.types.textformat.Types.TextFormat, ?options:Null<flight.esm.types.textshaper.Types.TextShaperOptions>):Array<flight.esm.types.textshaper.Types.TextItem>;
   public static function measureText(hostTextShaper:flight.esm.types.textshaper.Types.HostTextShaperCapability, text:String, format:flight.esm.types.textformat.Types.TextFormat):Float;
   public static function releaseShapedRun(run:flight.esm.types.textshaper.Types.ShapedRun):Void;
+  public static function setShapedRunGlyphPosition(run:flight.esm.types.textshaper.Types.ShapedRun, index:Float, xAdvance:Float, yAdvance:Float, xOffset:Float, yOffset:Float):Bool;
   public static function shapeTextRun(hostTextShaper:flight.esm.types.textshaper.Types.HostTextShaperCapability, text:String, format:flight.esm.types.textformat.Types.TextFormat, ?options:Null<flight.esm.types.textshaper.Types.ShapeRunOptions>):Null<flight.esm.types.textshaper.Types.ShapedRun>;
   public static function shapeTextRunCached(hostTextShaper:flight.esm.types.textshaper.Types.HostTextShaperCapability, cache:flight.esm.types.textshaper.Types.TextShaperCache, text:String, format:flight.esm.types.textformat.Types.TextFormat, ?options:Null<flight.esm.types.textshaper.Types.ShapeRunOptions>):Null<flight.esm.types.textshaper.Types.ShapedRun>;
   public static function shapeTextRunInto(hostTextShaper:flight.esm.types.textshaper.Types.HostTextShaperCapability, text:String, format:flight.esm.types.textformat.Types.TextFormat, out:flight.esm.types.textshaper.Types.ShapedRun, ?options:Null<flight.esm.types.textshaper.Types.ShapeRunOptions>):Bool;

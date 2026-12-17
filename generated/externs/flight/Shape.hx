@@ -313,6 +313,21 @@ extern inline function createScale9ShapeData(scale9Grid:ShapeScale9Grid):Scale9S
 }
 #end
 #if (js && flight_esm)
+extern inline function createShapeScale9MapperFromGrid(bounds:Rectangle, grid:Rectangle, scaleX:Float, scaleY:Float):Null<ShapeScale9Mapper> {
+	return flight._js._fn.Shape.createShapeScale9MapperFromGrid(bounds, grid, scaleX, scaleY);
+}
+#else
+extern inline function createShapeScale9MapperFromGrid(bounds:Rectangle, grid:Rectangle, scaleX:Float, scaleY:Float):ShapeScale9Mapper {
+#if hl
+	return flight._hl._fn.Shape.createShapeScale9MapperFromGrid(bounds, grid, scaleX, scaleY);
+#elseif cpp
+	return flight._cpp._fn.Shape.createShapeScale9MapperFromGrid(bounds, grid, scaleX, scaleY);
+#else
+	#error "flight.Shape: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
 extern inline function mapScale9ShapeCommands(out:Dynamic, source:Dynamic, mapper:ShapeScale9Mapper, state:Null<Dynamic>):Void {
 	flight._js._fn.Shape.mapScale9ShapeCommands(out, source, mapper, state);
 }
@@ -617,6 +632,21 @@ extern inline function freeScale9ShapeData(ptr:Scale9ShapeData):Void {
 	flight._hl._fn.Shape.freeScale9ShapeData(ptr);
 #elseif cpp
 	flight._cpp._fn.Shape.freeScale9ShapeData(ptr);
+#else
+	#error "flight.Shape: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
+extern inline function freeShapeScale9Mapper(ptr:ShapeScale9Mapper):Void {
+	flight._js._fn.Shape.freeShapeScale9Mapper(ptr);
+}
+#else
+extern inline function freeShapeScale9Mapper(ptr:ShapeScale9Mapper):Void {
+#if hl
+	flight._hl._fn.Shape.freeShapeScale9Mapper(ptr);
+#elseif cpp
+	flight._cpp._fn.Shape.freeShapeScale9Mapper(ptr);
 #else
 	#error "flight.Shape: no backend for this target."
 #end

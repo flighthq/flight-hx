@@ -49,6 +49,8 @@ extern class EffectsWgpu {
 	public static function registerWgpuDitherEffect(state:flight._cpp.WgpuRenderState):Void;
 	@:native("flight_register_wgpu_drop_shadow_effect")
 	public static function registerWgpuDropShadowEffect(state:flight._cpp.WgpuRenderState):Void;
+	@:native("flight_invalidate_wgpu_effect_cache")
+	public static function invalidateWgpuEffectCache(state:flight._cpp.WgpuRenderState, source:flight._cpp.FlightNode, cache:cpp.Star<cpp.Void>):Void;
 	@:native("flight_get_wgpu_effect_runner")
 	public static function getWgpuEffectRunner(state:flight._cpp.WgpuRenderState, kind:cpp.ConstCharStar):flight._cpp.WgpuEffectRunner;
 	@:native("flight_has_wgpu_effect_runner")

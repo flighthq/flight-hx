@@ -39,6 +39,8 @@ extern class Shape {
 	public static function createScale9Shape(scale9Grid:flight._hl.ShapeScale9Grid):flight._hl.FlightNode;
 	@:hlNative("flight", "flight_create_scale9_shape_data")
 	public static function createScale9ShapeData(scale9Grid:flight._hl.ShapeScale9Grid):flight._hl.Scale9ShapeData;
+	@:hlNative("flight", "flight_create_shape_scale9_mapper_from_grid")
+	public static function createShapeScale9MapperFromGrid(bounds:flight._hl.Rectangle, grid:flight._hl.Rectangle, scaleX:Float, scaleY:Float):flight._hl.ShapeScale9Mapper;
 	@:hlNative("flight", "flight_create_shape")
 	public static function createShape():flight._hl.FlightNode;
 	@:hlNative("flight", "flight_create_shape_data")
@@ -73,6 +75,8 @@ extern class Shape {
 	public static function freeMorphShapeAnimationTargetRef(ptr:flight._hl.MorphShapeAnimationTarget):Void;
 	@:hlNative("flight", "flight_free_scale9_shape_data")
 	public static function freeScale9ShapeData(ptr:flight._hl.Scale9ShapeData):Void;
+	@:hlNative("flight", "flight_free_shape_scale9_mapper")
+	public static function freeShapeScale9Mapper(ptr:flight._hl.ShapeScale9Mapper):Void;
 	@:hlNative("flight", "flight_free_shape_data")
 	public static function freeShapeData(ptr:flight._hl.ShapeData):Void;
 	@:hlNative("flight", "flight_free_shape_bounds_explanation")

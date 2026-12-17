@@ -78,6 +78,12 @@ extern class Effects {
 	public static function createCustomShaderEffect():Dynamic;
 	@:native("setCustomShaderEffectBitmapInput")
 	public static function setCustomShaderEffectBitmapInput(out:Dynamic, name:String, bitmap:Dynamic):Void;
+	@:native("setCustomShaderEffectBlend")
+	public static function setCustomShaderEffectBlend(out:Dynamic, preset:String):Bool;
+	@:native("setCustomShaderEffectChainInput")
+	public static function setCustomShaderEffectChainInput(out:Dynamic, name:String, step:String):Void;
+	@:native("setCustomShaderEffectInputSampling")
+	public static function setCustomShaderEffectInputSampling(out:Dynamic, name:String, filter:String, addressMode:String):Bool;
 	@:native("computeDepthOfFieldCoc")
 	public static function computeDepthOfFieldCoc(depth:Float, focusDistance:Float, aperture:Float, focalLength:Float):Float;
 	@:native("computeLinearDepthFromNonlinear")
@@ -106,6 +112,8 @@ extern class Effects {
 	public static function computeSketchEdgeParams(out:Dynamic, effect:flight._js.SketchEffect):Void;
 	@:native("getSobelKernelCoefficients")
 	public static function getSobelKernelCoefficients(out:Dynamic):Void;
+	@:native("setEffectStepName")
+	public static function setEffectStepName(effect:flight._js.EffectRef, name:String):Void;
 	@:native("getEffectDefaults")
 	public static function getEffectDefaults(out:flight._js.EffectDefaults, kind:String):Void;
 	@:native("normalizeEffect")

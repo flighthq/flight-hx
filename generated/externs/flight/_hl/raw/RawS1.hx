@@ -2402,6 +2402,8 @@ extern class RawS1 {
 	public static function setWgpuRenderPipelineBlend(arg0:hl.Abstract<"FlightWgpuRenderPipelineDescriptor">, arg1:Int):Bool;
 	@:hlNative("flight", "flight_set_wgpu_render_pipeline_depth")
 	public static function setWgpuRenderPipelineDepth(arg0:hl.Abstract<"FlightWgpuRenderPipelineDescriptor">, arg1:Bool, arg2:Int):Bool;
+	@:hlNative("flight", "flight_set_wgpu_render_pipeline_immediate_size")
+	public static function setWgpuRenderPipelineImmediateSize(arg0:hl.Abstract<"FlightWgpuRenderPipelineDescriptor">, arg1:Int):Bool;
 	@:hlNative("flight", "flight_set_wgpu_render_pipeline_primitive")
 	public static function setWgpuRenderPipelinePrimitive(arg0:hl.Abstract<"FlightWgpuRenderPipelineDescriptor">, arg1:Int, arg2:Int, arg3:Int):Bool;
 	@:hlNative("flight", "flight_set_wgpu_render_state_options_format")

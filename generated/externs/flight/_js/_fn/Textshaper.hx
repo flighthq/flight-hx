@@ -50,6 +50,10 @@ extern class Textshaper {
 	public static function getGlyphIndexForCodePoint(hostTextShaper:flight._js.HostTextShaperCapability, codePoint:Int, format:flight._js.TextFormat):Int;
 	@:native("getGlyphName")
 	public static function getGlyphName(hostTextShaper:flight._js.HostTextShaperCapability, glyphId:Int, format:flight._js.TextFormat):String;
+	@:native("getShapedRunGlyphInto")
+	public static function getShapedRunGlyphInto(out:flight._js.ShapedGlyph, run:flight._js.ShapedRun, index:Int):Bool;
+	@:native("setShapedRunGlyphPosition")
+	public static function setShapedRunGlyphPosition(run:flight._js.ShapedRun, index:Int, xAdvance:Float, yAdvance:Float, xOffset:Float, yOffset:Float):Bool;
 	@:native("shapeTextRun")
 	public static function shapeTextRun(hostTextShaper:flight._js.HostTextShaperCapability, text:String, format:flight._js.TextFormat, options:Null<flight._js.ShapeRunOptions>):Null<Dynamic>;
 	@:native("shapeTextRunInto")

@@ -77,6 +77,12 @@ extern class Effects {
 	public static function createCustomShaderEffect():cpp.Star<cpp.Void>;
 	@:native("flight_set_custom_shader_effect_bitmap_input")
 	public static function setCustomShaderEffectBitmapInput(out:cpp.Star<cpp.Void>, name:cpp.ConstCharStar, bitmap:cpp.Star<cpp.Void>):Void;
+	@:native("flight_set_custom_shader_effect_blend")
+	public static function setCustomShaderEffectBlend(out:cpp.Star<cpp.Void>, preset:cpp.ConstCharStar):Bool;
+	@:native("flight_set_custom_shader_effect_chain_input")
+	public static function setCustomShaderEffectChainInput(out:cpp.Star<cpp.Void>, name:cpp.ConstCharStar, step:cpp.ConstCharStar):Void;
+	@:native("flight_set_custom_shader_effect_input_sampling")
+	public static function setCustomShaderEffectInputSampling(out:cpp.Star<cpp.Void>, name:cpp.ConstCharStar, filter:cpp.ConstCharStar, addressMode:cpp.ConstCharStar):Bool;
 	@:native("flight_set_custom_shader_effect_uniform_number")
 	public static function setCustomShaderEffectUniformNumber(out:cpp.Star<cpp.Void>, name:cpp.ConstCharStar, value:Single):Void;
 	@:native("flight_set_custom_shader_effect_uniform_numbers")
@@ -109,6 +115,8 @@ extern class Effects {
 	public static function computeSketchEdgeParams(out:cpp.Star<cpp.Void>, effect:flight._cpp.SketchEffect):Void;
 	@:native("flight_get_sobel_kernel_coefficients")
 	public static function getSobelKernelCoefficients(out:cpp.Star<cpp.Void>, outLen:Int):Void;
+	@:native("flight_set_effect_step_name")
+	public static function setEffectStepName(effect:flight._cpp.EffectRef, name:cpp.ConstCharStar):Void;
 	@:native("flight_get_effect_defaults")
 	public static function getEffectDefaults(out:flight._cpp.EffectDefaults, kind:cpp.ConstCharStar):Void;
 	@:native("flight_normalize_effect")

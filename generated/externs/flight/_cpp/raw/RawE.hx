@@ -682,6 +682,8 @@ extern class RawE {
 	public static function explainWgpuBlendMode(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar):cpp.RawPointer<cpp.Char>;
 	@:native("flight_explain_wgpu_effect_padding")
 	public static function explainWgpuEffectPadding(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:Int):Void;
+	@:native("flight_explain_wgpu_immediate_data")
+	public static function explainWgpuImmediateData(arg0:cpp.Star<cpp.Void>, arg1:Int):cpp.RawPointer<cpp.Char>;
 	@:native("flight_explain_wgpu_render_registries_misses")
 	public static function explainWgpuRenderRegistriesMisses(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_explain_wgpu_render_texture")

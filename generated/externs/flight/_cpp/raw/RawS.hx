@@ -1138,6 +1138,8 @@ extern class RawS {
 	public static function setWgpuRenderPipelineBlend(arg0:cpp.Star<cpp.Void>, arg1:Int):Bool;
 	@:native("flight_set_wgpu_render_pipeline_depth")
 	public static function setWgpuRenderPipelineDepth(arg0:cpp.Star<cpp.Void>, arg1:Bool, arg2:Int):Bool;
+	@:native("flight_set_wgpu_render_pipeline_immediate_size")
+	public static function setWgpuRenderPipelineImmediateSize(arg0:cpp.Star<cpp.Void>, arg1:Int):Bool;
 	@:native("flight_set_wgpu_render_pipeline_primitive")
 	public static function setWgpuRenderPipelinePrimitive(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:Int, arg3:Int):Bool;
 	@:native("flight_set_wgpu_render_state_options_format")

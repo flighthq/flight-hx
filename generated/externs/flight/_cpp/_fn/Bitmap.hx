@@ -19,10 +19,10 @@ extern class Bitmap {
 	public static function multiplyBitmapAlpha(out:flight._cpp.BitmapRegion, factor:Single):Void;
 	@:native("flight_set_bitmap_alpha")
 	public static function setBitmapAlpha(out:flight._cpp.BitmapRegion, alpha:Single):Void;
-	@:native("flight_bevel_bitmap")
-	public static function bevelBitmap(out:cpp.Star<cpp.Void>, outLen:Int, scratch:cpp.Star<cpp.Void>, scratchLen:Int, source:flight._cpp.BitmapRegion, options:flight._cpp.BitmapBevelOptions):Void;
 	@:native("flight_create_bitmap_bevel_options")
 	public static function createBitmapBevelOptions():flight._cpp.BitmapBevelOptions;
+	@:native("flight_bevel_bitmap")
+	public static function bevelBitmap(out:cpp.Star<cpp.Void>, outLen:Int, scratch:cpp.Star<cpp.Void>, scratchLen:Int, source:flight._cpp.BitmapRegion, options:flight._cpp.BitmapBevelOptions):Void;
 	@:native("flight_create_bitmap_box_blur_options")
 	public static function createBitmapBoxBlurOptions():flight._cpp.BitmapBoxBlurOptions;
 	@:native("flight_blur_bitmap_pixels_horizontal")
@@ -77,10 +77,10 @@ extern class Bitmap {
 	public static function writeBitmapPixels(dest:flight._cpp.BitmapRegion, pixels:cpp.Star<cpp.Void>, pixelsLen:Int):Void;
 	@:native("flight_write_bitmap_pixels32")
 	public static function writeBitmapPixels32(dest:flight._cpp.BitmapRegion, pixels:cpp.Star<cpp.Void>, pixelsLen:Int):Void;
-	@:native("flight_convolve_bitmap")
-	public static function convolveBitmap(out:cpp.Star<cpp.Void>, outLen:Int, source:flight._cpp.BitmapRegion, options:flight._cpp.BitmapConvolutionOptions):Void;
 	@:native("flight_create_bitmap_convolution_options")
 	public static function createBitmapConvolutionOptions():flight._cpp.BitmapConvolutionOptions;
+	@:native("flight_convolve_bitmap")
+	public static function convolveBitmap(out:cpp.Star<cpp.Void>, outLen:Int, source:flight._cpp.BitmapRegion, options:flight._cpp.BitmapConvolutionOptions):Void;
 	@:native("flight_copy_bitmap_channel")
 	public static function copyBitmapChannel(dest:flight._cpp.BitmapRegion, destChannel:Int, source:flight._cpp.BitmapRegion, sourceChannel:Int):Void;
 	@:native("flight_copy_bitmap_pixels")

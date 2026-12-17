@@ -67,7 +67,7 @@ typedef GlCustomCompareFunction = String;
 
 typedef GlCustomCullMode = String;
 
-typedef GlCustomDrawBindings = { indexBuffer:Dynamic, pipeline:Null<flight.esm.types.render_gl.Types.GlCustomRenderPipeline>, savedArrayBuffer:Dynamic, savedTextureBindings:Array<Array<Dynamic>>, touchedSamplerUnits:Array<Float>, touchedUniformBindings:Array<Float>, vertexArray:Dynamic, vertexBuffers:Array<Dynamic> };
+typedef GlCustomDrawBindings = { indexBuffer:Dynamic, pipeline:Null<flight.esm.types.render_gl.Types.GlCustomRenderPipeline>, savedArrayBuffer:Dynamic, savedTextureBindings:Array<Array<Dynamic>>, touchedDepthRange:Bool, touchedSamplerUnits:Array<Float>, touchedUniformBindings:Array<Float>, vertexArray:Dynamic, vertexBuffers:Array<Dynamic> };
 
 typedef GlCustomFilterMode = String;
 
@@ -109,7 +109,7 @@ typedef GlCustomVertexStepMode = String;
 
 typedef GlDepthFuncKind = String;
 
-typedef GlEffectContext = { state:flight.esm.types.render_gl.Types.GlRenderState, source:flight.esm.types.render_gl.Types.GlTextureRenderTarget, dest:flight.esm.types.render_gl.Types.GlTextureRenderTarget, pool:flight.esm.types.render_gl.Types.GlTextureRenderTargetPool, sceneDepthTexture:Dynamic, sceneVelocityTexture:Dynamic };
+typedef GlEffectContext = { ?chainInputs:Null<js.lib.Map<String, flight.esm.types.render_gl.Types.GlTextureRenderTarget>>, state:flight.esm.types.render_gl.Types.GlRenderState, source:flight.esm.types.render_gl.Types.GlTextureRenderTarget, dest:flight.esm.types.render_gl.Types.GlTextureRenderTarget, pool:flight.esm.types.render_gl.Types.GlTextureRenderTargetPool, sceneDepthTexture:Dynamic, sceneVelocityTexture:Dynamic };
 
 typedef GlEffectRegistration = { ?isResolvable:Null<flight.esm.types.render_gl.Types.GlEffectResolver>, runner:flight.esm.types.render_gl.Types.GlEffectRunner };
 

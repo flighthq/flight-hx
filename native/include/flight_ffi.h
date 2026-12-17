@@ -1555,9 +1555,9 @@ void flight_transform_bitmap(void * arg0, void * arg1, void * arg2, uint32_t arg
 void flight_copy_bitmap_alpha(void * arg0, void * arg1);
 void flight_multiply_bitmap_alpha(void * arg0, float arg1);
 void flight_set_bitmap_alpha(void * arg0, float arg1);
-void flight_bevel_bitmap(void * arg0, size_t arg1, void * arg2, size_t arg3, void * arg4, void * arg5);
 /* Caller owns the return value; call flight_free_bitmap_bevel_options when done. */
 void * flight_create_bitmap_bevel_options(void);
+void flight_bevel_bitmap(void * arg0, size_t arg1, void * arg2, size_t arg3, void * arg4, void * arg5);
 /* Caller owns the return value; call flight_free_bitmap_box_blur_options when done. */
 void * flight_create_bitmap_box_blur_options(void);
 void flight_blur_bitmap_pixels_horizontal(void * arg0, size_t arg1, void * arg2, size_t arg3, int32_t arg4, int32_t arg5, int32_t arg6);
@@ -1594,9 +1594,9 @@ void flight_extract_bitmap_pixels(void * arg0, size_t arg1, void * arg2);
 void flight_extract_bitmap_pixels32(void * arg0, size_t arg1, void * arg2);
 void flight_write_bitmap_pixels(void * arg0, void * arg1, size_t arg2);
 void flight_write_bitmap_pixels32(void * arg0, void * arg1, size_t arg2);
-void flight_convolve_bitmap(void * arg0, size_t arg1, void * arg2, void * arg3);
 /* Caller owns the return value; call flight_free_bitmap_convolution_options when done. */
 void * flight_create_bitmap_convolution_options(void);
+void flight_convolve_bitmap(void * arg0, size_t arg1, void * arg2, void * arg3);
 /* An input may be the same object as out: the call reads its value as it was before the call and writes out as for distinct objects. NULL out or input is refused without writing anything. */
 void flight_copy_bitmap_channel(void * arg0, uint32_t arg1, void * arg2, uint32_t arg3);
 /* An input may be the same object as out: the call reads its value as it was before the call and writes out as for distinct objects. NULL out or input is refused without writing anything. */
@@ -4138,6 +4138,9 @@ void * flight_create_crt_effect(void);
 /* Caller owns the return value; call flight_free_custom_shader_effect_ref when done. */
 void * flight_create_custom_shader_effect(void);
 void flight_set_custom_shader_effect_bitmap_input(void * arg0, const char * arg1, void * arg2);
+bool flight_set_custom_shader_effect_blend(void * arg0, const char * arg1);
+void flight_set_custom_shader_effect_chain_input(void * arg0, const char * arg1, const char * arg2);
+bool flight_set_custom_shader_effect_input_sampling(void * arg0, const char * arg1, const char * arg2, const char * arg3);
 void flight_set_custom_shader_effect_uniform_number(void * arg0, const char * arg1, float arg2);
 void flight_set_custom_shader_effect_uniform_numbers(void * arg0, const char * arg1, void * arg2, size_t arg3);
 float flight_compute_depth_of_field_coc(float arg0, float arg1, float arg2, float arg3);
@@ -4158,6 +4161,7 @@ void flight_compute_outline_edge_params(void * arg0, void * arg1);
 double flight_compute_outline_thickness_px(void * arg0);
 void flight_compute_sketch_edge_params(void * arg0, void * arg1);
 void flight_get_sobel_kernel_coefficients(void * arg0, size_t arg1);
+void flight_set_effect_step_name(void * arg0, const char * arg1);
 void flight_get_effect_defaults(void * arg0, const char * arg1);
 bool flight_normalize_effect(void * arg0, void * arg1);
 /* Caller owns the return value; call flight_get_effect_inputs_result_free when done. */
@@ -4504,6 +4508,11 @@ bool flight_has_crt_effect_aberration(void * arg0);
 bool flight_clear_crt_effect_aberration(void * arg0);
 bool flight_get_crt_effect_aberration(void * arg0, float * arg1);
 bool flight_set_crt_effect_aberration(void * arg0, float arg1);
+bool flight_has_custom_shader_effect_blend_preset(void * arg0);
+bool flight_clear_custom_shader_effect_blend_preset(void * arg0);
+/* Caller owns the return value; call flight_free_string when done. */
+char * flight_get_custom_shader_effect_blend_preset(void * arg0);
+bool flight_set_custom_shader_effect_blend_preset(void * arg0, const char * arg1);
 /* Returns an owned copy of the shader_key text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
 char * flight_get_custom_shader_effect_shader_key(void * arg0);
@@ -5218,6 +5227,11 @@ void flight_register_wgpu_drop_shadow_effect(void * arg0);
 /* Returns a new owned WgpuEffectRunner holding the SDK function wgpu_drop_shadow_effect_runner as a value, for any function that takes a WgpuEffectRunner. Release it with flight_free_wgpu_effect_runner. */
 /* Caller owns the return value; call flight_free_wgpu_effect_runner when done. */
 FlightWgpuEffectRunner * flight_wgpu_drop_shadow_effect_runner(void);
+/* Returns without touching state, with its failure value where it returns one, when state is NULL, another call on any thread holds state, or an open render pass handle borrows state. */
+/* Caller owns the return value; call flight_free_render_cache when done. */
+void * flight_bake_wgpu_effect_cache(void * arg0, void * arg1, void * arg2, void * arg3, const FlightNode * arg4, const void * const * arg5, size_t arg6, void * arg7);
+/* Returns without touching state, with its failure value where it returns one, when state is NULL, another call on any thread holds state, or an open render pass handle borrows state. */
+void flight_invalidate_wgpu_effect_cache(void * arg0, const FlightNode * arg1, void * arg2);
 /* Returns without touching state, with its failure value where it returns one, when state is NULL, another call on any thread holds state, or an open render pass handle borrows state. */
 /* Caller owns the return value; call flight_free_wgpu_effect_runner when done. */
 FlightWgpuEffectRunner * flight_get_wgpu_effect_runner(void * arg0, const char * arg1);
@@ -16459,9 +16473,13 @@ bool flight_append_wgpu_render_pipeline_bind_group_layout(FlightWgpuRenderPipeli
 bool flight_append_wgpu_render_pipeline_vertex_attribute(FlightWgpuRenderPipelineDescriptor * arg0, int32_t arg1, uint64_t arg2, uint32_t arg3);
 bool flight_append_wgpu_render_pipeline_vertex_buffer(FlightWgpuRenderPipelineDescriptor * arg0, uint64_t arg1, int32_t arg2);
 /* Returns without touching state, with its failure value where it returns one, when state is NULL, another call on any thread holds state, or an open render pass handle borrows state. */
+/* Caller owns the return value; call flight_free_string when done. */
+char * flight_explain_wgpu_immediate_data(void * arg0, uint32_t arg1);
+/* Returns without touching state, with its failure value where it returns one, when state is NULL, another call on any thread holds state, or an open render pass handle borrows state. */
 bool flight_generate_wgpu_texture_mipmaps(void * arg0, void * arg1);
 bool flight_set_wgpu_render_pipeline_blend(FlightWgpuRenderPipelineDescriptor * arg0, uint32_t arg1);
 bool flight_set_wgpu_render_pipeline_depth(FlightWgpuRenderPipelineDescriptor * arg0, bool arg1, int32_t arg2);
+bool flight_set_wgpu_render_pipeline_immediate_size(FlightWgpuRenderPipelineDescriptor * arg0, uint32_t arg1);
 bool flight_set_wgpu_render_pipeline_primitive(FlightWgpuRenderPipelineDescriptor * arg0, int32_t arg1, int32_t arg2, int32_t arg3);
 bool flight_set_wgpu_texture_descriptor_depth_or_array_layers(void * arg0, uint32_t arg1);
 bool flight_set_wgpu_texture_descriptor_dimension(void * arg0, int32_t arg1);
@@ -20620,6 +20638,8 @@ void flight_register_default_shape_bounds_commands(void * arg0);
 FlightNode * flight_create_scale9_shape(void * arg0);
 /* Caller owns the return value; call flight_free_scale9_shape_data when done. */
 void * flight_create_scale9_shape_data(void * arg0);
+/* Caller owns the return value; call flight_free_shape_scale9_mapper when done. */
+void * flight_create_shape_scale9_mapper_from_grid(void * arg0, void * arg1, double arg2, double arg3);
 /* Rewrites the shape command stream in source through mapper into out, replacing out's commands; out and source may be the same list, which then maps in place. A NULL mapper, or a NULL or other-family list, leaves out unchanged. */
 void flight_map_scale9_shape_commands(void * arg0, void * arg1, void * arg2);
 /* Caller owns the return value; call flight_free_node when done. */
@@ -20677,6 +20697,8 @@ void * flight_get_shape_bounds_command(void * arg0, const char * arg1);
 uint32_t flight_get_shape_bounds_command_registry_revision(void * arg0);
 void flight_register_shape_bounds_command(void * arg0, void * arg1 /* ownership transferred; do not use or free after call */);
 void flight_unregister_shape_bounds_command(void * arg0, const char * arg1);
+bool flight_read_shape_command_buffer(void * arg0, void * arg1, size_t arg2, const void * const * arg3, size_t arg4);
+size_t flight_write_shape_command_buffer(void * arg0, size_t arg1, void * arg2, const void * const * arg3, size_t arg4);
 bool flight_write_shape_geometry_command_end(void * arg0, double arg1, double arg2, const char * arg3, void * arg4, size_t arg5);
 void flight_expand_shape_draw_triangles(void * arg0, void * arg1, size_t arg2);
 void flight_expand_shape_draw_triangles_commands(void * arg0, void * arg1);
@@ -23959,6 +23981,8 @@ bool flight_get_glyph_extents_into(void * arg0, void * arg1, int32_t arg2, void 
 int32_t flight_get_glyph_index_for_code_point(void * arg0, int32_t arg1, void * arg2);
 /* Caller owns the return value; call flight_free_string when done. */
 char * flight_get_glyph_name(void * arg0, int32_t arg1, void * arg2);
+bool flight_get_shaped_run_glyph_into(void * arg0, void * arg1, size_t arg2);
+bool flight_set_shaped_run_glyph_position(void * arg0, size_t arg1, float arg2, float arg3, float arg4, float arg5);
 /* Caller owns the return value; call flight_free_shaped_run_ref when done. */
 void * flight_shape_text_run(void * arg0, const char * arg1, void * arg2, void * arg3);
 bool flight_shape_text_run_into(void * arg0, void * arg1, const char * arg2, void * arg3, void * arg4);
@@ -30299,7 +30323,6 @@ void flight_free_spatial_indexing_guard(void * arg0);
 /* Creates a caller-owned nine-slice mapper for flight_map_scale9_shape_commands from two C functions: map_x_fn maps an x coordinate and map_y_fn a y coordinate, each receiving ctx. release_fn (nullable) receives ctx exactly once when the mapper is freed. A NULL map_x_fn or map_y_fn returns NULL without retaining ctx. Release it with flight_free_shape_scale9_mapper. */
 /* Caller owns the return value; call flight_free_shape_scale9_mapper when done. */
 void * flight_create_shape_scale9_mapper(double (*arg0)(void *, double), double (*arg1)(void *, double), void * arg2, void (*arg3)(void *));
-void flight_free_shape_scale9_mapper(void * arg0);
 /* Creates a caller-owned shape geometry end at (0, 0) for flight_write_shape_geometry_command_end. Release it with flight_free_shape_geometry_end. */
 /* Caller owns the return value; call flight_free_shape_geometry_end when done. */
 void * flight_create_shape_geometry_end(void);
@@ -40139,6 +40162,7 @@ void flight_free_shape_command_token(void * arg0);
 void flight_free_shape_data(void * arg0);
 void flight_free_shape_run_options(void * arg0);
 void flight_free_shape_scale9_grid(void * arg0);
+void flight_free_shape_scale9_mapper(void * arg0);
 void flight_free_shape_tessellation_explanation(void * arg0);
 void flight_free_shaped_glyph(void * arg0);
 void flight_free_shaped_run_pool(void * arg0);

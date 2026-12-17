@@ -218,6 +218,10 @@ extern class Contract {
   public static function registerOutlineEffectPaddingResolver(state:flight.esm.types.render_contract.Types.RenderState):Void;
   public static function registerTiltShiftEffectPaddingResolver(state:flight.esm.types.render_contract.Types.RenderState):Void;
   public static function setCustomShaderEffectBitmapInput(out:flight.esm.types.effects_contract.Types.CustomShaderEffect, name:String, bitmap:flight.esm.types.bitmap.Types.Bitmap):Void;
+  public static function setCustomShaderEffectBlend(out:flight.esm.types.effects_contract.Types.CustomShaderEffect, preset:String):Bool;
+  public static function setCustomShaderEffectChainInput(out:flight.esm.types.effects_contract.Types.CustomShaderEffect, name:String, step:String):Void;
+  public static function setCustomShaderEffectInputSampling(out:flight.esm.types.effects_contract.Types.CustomShaderEffect, name:String, filter:String, addressMode:String):Bool;
+  public static function setEffectStepName(effect:flight.esm.types.effects.Types.Effect, name:String):Void;
   public static function validateEffectList(effects:Array<flight.esm.types.effects.Types.Effect>, available:Array<flight.esm.types.effects_contract.Types.EffectInput>):Null<String>;
 }
 #else

@@ -15,6 +15,7 @@ typedef WgpuSupportedLimits = {
 	final maxComputeWorkgroupStorageSize:Float;
 	final maxDynamicStorageBuffersPerPipelineLayout:Float;
 	final maxDynamicUniformBuffersPerPipelineLayout:Float;
+	@:optional final maxImmediateSize:Float;
 	final maxInterStageShaderVariables:Float;
 	final maxSampledTexturesPerShaderStage:Float;
 	final maxSamplersPerShaderStage:Float;

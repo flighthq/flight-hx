@@ -288,6 +288,8 @@ extern class RawW {
 	public static function writeRigidBody3dWorldCenter(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Void;
 	@:native("flight_write_row")
 	public static function writeRow(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:Int, arg3:Float, arg4:Float, arg5:Float, arg6:Float, arg7:Float, arg8:Float, arg9:Float, arg10:Float, arg11:Float):Void;
+	@:native("flight_write_shape_command_buffer")
+	public static function writeShapeCommandBuffer(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int):Int;
 	@:native("flight_write_shape_geometry_command_end")
 	public static function writeShapeGeometryCommandEnd(arg0:cpp.Star<cpp.Void>, arg1:Float, arg2:Float, arg3:cpp.ConstCharStar, arg4:cpp.Star<cpp.Void>, arg5:Int):Bool;
 	@:native("flight_write_shell_shortcut_link")

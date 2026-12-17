@@ -4,6 +4,8 @@ package flight._cpp.raw;
 extern class RawB {
 	@:native("flight_bake_color_lut_for_run")
 	public static function bakeColorLutForRun(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int, arg3:haxe.Int64):cpp.Star<cpp.Void>;
+	@:native("flight_bake_wgpu_effect_cache")
+	public static function bakeWgpuEffectCache(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:flight._cpp.FlightNode, arg5:cpp.Star<cpp.Void>, arg6:Int, arg7:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_batch_format")
 	public static function batchFormat(arg0:cpp.ConstCharStar):haxe.Int64;
 	@:native("flight_begin_joint_solve__physics3_dball_and_socket_joint")

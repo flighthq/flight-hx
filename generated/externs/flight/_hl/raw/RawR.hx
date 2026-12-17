@@ -180,6 +180,8 @@ extern class RawR {
 	public static function readSfntTableDirectory(arg0:hl.Bytes, arg1:Int):hl.Bytes;
 	@:hlNative("flight", "flight_read_sfnt_tag")
 	public static function readSfntTag(arg0:hl.Bytes, arg1:Int, arg2:Int):hl.Bytes;
+	@:hlNative("flight", "flight_read_shape_command_buffer")
+	public static function readShapeCommandBuffer(arg0:hl.Bytes, arg1:hl.Bytes, arg2:Int, arg3:hl.Bytes, arg4:Int):Bool;
 	@:hlNative("flight", "flight_read_shell_shortcut_link")
 	public static function readShellShortcutLink(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes, arg3:hl.Bytes):Void;
 	@:hlNative("flight", "flight_read_spine_binary_boolean")

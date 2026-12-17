@@ -103,6 +103,7 @@ extern class Contract {
   public static function endWgpuScreenRenderTargetFrame(target:flight.esm.types.render_wgpu_contract.Types.WgpuScreenRenderTarget):Void;
   public static function ensureWgpuTrianglesResources(state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState):flight.esm.types.render_wgpu_contract.Types.WgpuTrianglesResources;
   public static function explainWgpuBlendMode(state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState, mode:String):Null<String>;
+  public static function explainWgpuImmediateData(state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState, size:Float):String;
   public static function explainWgpuRenderTexture(state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState, renderTexture:flight.esm.types.render_contract.Types.RenderTexture):flight.esm.types.render_wgpu_contract.Types.WgpuRenderTextureExplanation;
   public static function explainWgpuTextureResolution(state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState, texture:flight.esm.types.texture_contract.Types.TextureLike):flight.esm.types.texture_contract.Types.TextureResolutionExplanation;
   public static function explainWgpuUniformEndianness():flight.esm.types.render_wgpu_contract.Types.WgpuUniformEndiannessExplanation;
@@ -189,6 +190,7 @@ extern class Contract {
   public static function retireWgpuBuffer(state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState, buffer:flight.esm.types.render_wgpu_contract.Types.WgpuBuffer):Void;
   public static function retireWgpuTexture(state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState, texture:flight.esm.types.render_wgpu_contract.Types.WgpuTexture):Void;
   public static function setWgpuCustomDrawBindGroup(draw:flight.esm.types.render_wgpu_contract.Types.WgpuCustomDraw, index:Float, group:flight.esm.types.render_wgpu_contract.Types.WgpuCustomBindGroup, offsets:js.lib.Uint32Array):Bool;
+  public static function setWgpuCustomDrawImmediates(draw:flight.esm.types.render_wgpu_contract.Types.WgpuCustomDraw, offset:Float, data:js.lib.Uint8Array):Bool;
   public static function setWgpuCustomDrawIndexBuffer(draw:flight.esm.types.render_wgpu_contract.Types.WgpuCustomDraw, buffer:flight.esm.types.render_wgpu_contract.Types.WgpuBuffer, format:flight.esm.types.render_wgpu_contract.Types.WgpuIndexFormat, offset:Float):Bool;
   public static function setWgpuCustomDrawPipeline(draw:flight.esm.types.render_wgpu_contract.Types.WgpuCustomDraw, pipeline:flight.esm.types.render_wgpu_contract.Types.WgpuCustomRenderPipeline):Bool;
   public static function setWgpuCustomDrawScissorRect(draw:flight.esm.types.render_wgpu_contract.Types.WgpuCustomDraw, x:Float, y:Float, width:Float, height:Float):Bool;
@@ -198,6 +200,7 @@ extern class Contract {
   public static function setWgpuRenderPassScissorRect(state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState, pass:flight.esm.types.render_wgpu_contract.Types.WgpuRenderPassEncoder, x:Float, y:Float, width:Float, height:Float):Void;
   public static function setWgpuRenderPipelineBlend(descriptor:flight.esm.types.render_wgpu_contract.Types.WgpuCustomRenderPipelineDescriptor, preset:flight.esm.types.render_wgpu_contract.Types.WgpuCustomBlendPreset):Bool;
   public static function setWgpuRenderPipelineDepth(descriptor:flight.esm.types.render_wgpu_contract.Types.WgpuCustomRenderPipelineDescriptor, write:Bool, compare:flight.esm.types.render_wgpu_contract.Types.WgpuCompareFunction):Bool;
+  public static function setWgpuRenderPipelineImmediateSize(descriptor:flight.esm.types.render_wgpu_contract.Types.WgpuCustomRenderPipelineDescriptor, size:Float):Bool;
   public static function setWgpuRenderPipelinePrimitive(descriptor:flight.esm.types.render_wgpu_contract.Types.WgpuCustomRenderPipelineDescriptor, topology:flight.esm.types.render_wgpu_contract.Types.WgpuPrimitiveTopology, cullMode:flight.esm.types.render_wgpu_contract.Types.WgpuCullMode, frontFace:flight.esm.types.render_wgpu_contract.Types.WgpuFrontFace):Bool;
   public static function setWgpuRenderTextureGuard(state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState, guard:Null<flight.esm.types.render_wgpu_contract.Types.WgpuRenderTextureGuard>):Void;
   public static function setWgpuShader(state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState, node:flight.esm.types.scene2d_contract.Types.Node2D, shader:Null<flight.esm.types.render_wgpu_contract.Types.WgpuBitmapShader>):Void;

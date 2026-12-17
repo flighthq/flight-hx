@@ -39,6 +39,8 @@ extern class Shape {
 	public static function createScale9Shape(scale9Grid:flight._cpp.ShapeScale9Grid):flight._cpp.FlightNode;
 	@:native("flight_create_scale9_shape_data")
 	public static function createScale9ShapeData(scale9Grid:flight._cpp.ShapeScale9Grid):flight._cpp.Scale9ShapeData;
+	@:native("flight_create_shape_scale9_mapper_from_grid")
+	public static function createShapeScale9MapperFromGrid(bounds:flight._cpp.Rectangle, grid:flight._cpp.Rectangle, scaleX:Float, scaleY:Float):flight._cpp.ShapeScale9Mapper;
 	@:native("flight_create_shape")
 	public static function createShape():flight._cpp.FlightNode;
 	@:native("flight_create_shape_data")
@@ -73,6 +75,8 @@ extern class Shape {
 	public static function freeMorphShapeAnimationTargetRef(ptr:flight._cpp.MorphShapeAnimationTarget):Void;
 	@:native("flight_free_scale9_shape_data")
 	public static function freeScale9ShapeData(ptr:flight._cpp.Scale9ShapeData):Void;
+	@:native("flight_free_shape_scale9_mapper")
+	public static function freeShapeScale9Mapper(ptr:flight._cpp.ShapeScale9Mapper):Void;
 	@:native("flight_free_shape_data")
 	public static function freeShapeData(ptr:flight._cpp.ShapeData):Void;
 	@:native("flight_free_shape_bounds_explanation")

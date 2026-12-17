@@ -77,6 +77,12 @@ extern class Effects {
 	public static function createCustomShaderEffect():hl.Bytes;
 	@:hlNative("flight", "flight_set_custom_shader_effect_bitmap_input")
 	public static function setCustomShaderEffectBitmapInput(out:hl.Bytes, name:hl.Bytes, bitmap:hl.Bytes):Void;
+	@:hlNative("flight", "flight_set_custom_shader_effect_blend")
+	public static function setCustomShaderEffectBlend(out:hl.Bytes, preset:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_set_custom_shader_effect_chain_input")
+	public static function setCustomShaderEffectChainInput(out:hl.Bytes, name:hl.Bytes, step:hl.Bytes):Void;
+	@:hlNative("flight", "flight_set_custom_shader_effect_input_sampling")
+	public static function setCustomShaderEffectInputSampling(out:hl.Bytes, name:hl.Bytes, filter:hl.Bytes, addressMode:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_set_custom_shader_effect_uniform_number")
 	public static function setCustomShaderEffectUniformNumber(out:hl.Bytes, name:hl.Bytes, value:Single):Void;
 	@:hlNative("flight", "flight_set_custom_shader_effect_uniform_numbers")
@@ -109,6 +115,8 @@ extern class Effects {
 	public static function computeSketchEdgeParams(out:hl.Bytes, effect:flight._hl.SketchEffect):Void;
 	@:hlNative("flight", "flight_get_sobel_kernel_coefficients")
 	public static function getSobelKernelCoefficients(out:hl.Bytes, outLen:Int):Void;
+	@:hlNative("flight", "flight_set_effect_step_name")
+	public static function setEffectStepName(effect:flight._hl.EffectRef, name:hl.Bytes):Void;
 	@:hlNative("flight", "flight_get_effect_defaults")
 	public static function getEffectDefaults(out:flight._hl.EffectDefaults, kind:hl.Bytes):Void;
 	@:hlNative("flight", "flight_normalize_effect")

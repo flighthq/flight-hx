@@ -3,11 +3,11 @@ package flight.esm.types.effects;
 #if (js && flight_esm)
 typedef AdvancedBlendMode = String;
 
-typedef BlendEffect = { kind:String, mode:String, ?backdropKey:Null<String>, ?opacity:Null<Float> };
+typedef BlendEffect = { kind:String, mode:String, ?backdropKey:Null<String>, ?opacity:Null<Float>, ?stepName:Null<String> };
 
 typedef CompositeOperator = String;
 
-typedef Effect = { kind:String };
+typedef Effect = { kind:String, ?stepName:Null<String> };
 
 typedef EffectCaptureGeometry = { bounds:flight.esm.types.geometry.Types.RectangleLike, captureTransform:flight.esm.types.geometry.Types.MatrixLike, padding:flight.esm.types.render.Types.EffectPadding, targetHeight:Float, targetWidth:Float };
 

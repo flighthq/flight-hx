@@ -10,4 +10,5 @@ typedef ConvolutionEffect = {
 	var matrixX:Float;
 	var matrixY:Float;
 	@:optional var preserveAlpha:Bool;
+	@:optional var stepName:String;
 };

@@ -5,4 +5,5 @@ typedef DisplacementEffect = {
 	@:optional var intensity:Float;
 	var kind:String;
 	@:optional var seed:Float;
+	@:optional var stepName:String;
 };

@@ -57,6 +57,7 @@ extern class Contract {
   public static function createShape():flight.esm.types.shape.Types.Shape;
   public static function createShapeData():flight.esm.types.shape.Types.ShapeData;
   public static function createShapeRuntime():flight.esm.types.shape.Types.ShapeRuntime;
+  public static function createShapeScale9MapperFromGrid(bounds:flight.esm.types.geometry.Types.RectangleLike, grid:flight.esm.types.geometry.Types.RectangleLike, scaleX:Float, scaleY:Float):Null<flight.esm.types.shape.Types.Scale9Mapper>;
   public static function defaultShapeBoundsCubicCurveTo(context:flight.esm.types.shape.Types.ShapeBoundsContext, argumentsCursor:flight.esm.types.shape.Types.ShapeCommandArgumentCursor):Void;
   public static function defaultShapeBoundsDrawCircle(context:flight.esm.types.shape.Types.ShapeBoundsContext, argumentsCursor:flight.esm.types.shape.Types.ShapeCommandArgumentCursor):Void;
   public static function defaultShapeBoundsDrawEllipse(context:flight.esm.types.shape.Types.ShapeBoundsContext, argumentsCursor:flight.esm.types.shape.Types.ShapeCommandArgumentCursor):Void;
@@ -100,6 +101,7 @@ extern class Contract {
   public static function mapScale9ShapeDrawTriangles(out:Array<flight.esm.types.shape.Types.ShapeCommandToken>, argumentIndex:Float, mapper:flight.esm.types.shape.Types.Scale9Mapper):Void;
   public static function normalizeShapeStrokeMiterLimit(miterLimit:Float):Float;
   public static function normalizeShapeStrokeWidth(width:Float):Float;
+  public static function readShapeCommandBuffer(out:Array<flight.esm.types.shape.Types.ShapeCommandToken>, source:Dynamic, ?textures:Array<flight.esm.types.texture_contract.Types.Texture>):Bool;
   public static function registerDefaultShapeBoundsCommands():Void;
   public static function registerScale9ShapeCommand(key:String, remap:flight.esm.types.shape.Types.Scale9ShapeCommandRemap):Void;
   public static function registerShapeBoundsCommand<K>(command:flight.esm.types.shape.Types.ShapeBoundsCommand<K>):Void;
@@ -116,6 +118,7 @@ extern class Contract {
   public static final shapeDrawTrianglesBoundsCommand:flight.esm.types.shape.Types.ShapeBoundsCommand<String>;
   public static function unregisterScale9ShapeCommand(key:String):Void;
   public static function unregisterShapeBoundsCommand(key:String):Void;
+  public static function writeShapeCommandBuffer(out:js.lib.Float64Array, source:Array<flight.esm.types.shape.Types.ShapeCommandToken>, ?textures:Array<flight.esm.types.texture_contract.Types.Texture>):Float;
   public static function writeShapeGeometryCommandEnd(out:Dynamic, currentX:Float, currentY:Float, name:String, commands:Array<flight.esm.types.shape.Types.ShapeCommandToken>, argumentIndex:Float):Bool;
 }
 #else

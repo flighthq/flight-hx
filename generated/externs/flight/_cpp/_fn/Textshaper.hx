@@ -47,6 +47,10 @@ extern class Textshaper {
 	public static function getGlyphIndexForCodePoint(hostTextShaper:flight._cpp.HostTextShaperCapability, codePoint:Int, format:flight._cpp.TextFormat):Int;
 	@:native("flight_get_glyph_name")
 	public static function getGlyphName(hostTextShaper:flight._cpp.HostTextShaperCapability, glyphId:Int, format:flight._cpp.TextFormat):cpp.ConstCharStar;
+	@:native("flight_get_shaped_run_glyph_into")
+	public static function getShapedRunGlyphInto(out:flight._cpp.ShapedGlyph, run:flight._cpp.ShapedRun, index:Int):Bool;
+	@:native("flight_set_shaped_run_glyph_position")
+	public static function setShapedRunGlyphPosition(run:flight._cpp.ShapedRun, index:Int, xAdvance:Single, yAdvance:Single, xOffset:Single, yOffset:Single):Bool;
 	@:native("flight_shape_text_run")
 	public static function shapeTextRun(hostTextShaper:flight._cpp.HostTextShaperCapability, text:cpp.ConstCharStar, format:flight._cpp.TextFormat, options:flight._cpp.ShapeRunOptions):cpp.Star<cpp.Void>;
 	@:native("flight_shape_text_run_into")

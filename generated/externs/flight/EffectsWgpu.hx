@@ -240,7 +240,11 @@ extern inline function registerWgpuCrtEffect(state:WgpuRenderState):Void {
 #end
 }
 #end
-#if (hl || cpp)
+#if (js && flight_esm)
+extern inline function createWgpuCustomShaderEffectBindings(uniformByteSize:Int):WgpuCustomShaderEffectBindings {
+	return flight._js._fn.EffectsWgpu.createWgpuCustomShaderEffectBindings(uniformByteSize);
+}
+#else
 extern inline function createWgpuCustomShaderEffectBindings(uniformByteSize:Int):WgpuCustomShaderEffectBindings {
 #if hl
 	return flight._hl._fn.EffectsWgpu.createWgpuCustomShaderEffectBindings(uniformByteSize);
@@ -251,7 +255,11 @@ extern inline function createWgpuCustomShaderEffectBindings(uniformByteSize:Int)
 #end
 }
 #end
-#if (hl || cpp)
+#if (js && flight_esm)
+extern inline function registerWgpuCustomShaderEffect(state:WgpuRenderState):Void {
+	flight._js._fn.EffectsWgpu.registerWgpuCustomShaderEffect(state);
+}
+#else
 extern inline function registerWgpuCustomShaderEffect(state:WgpuRenderState):Void {
 #if hl
 	flight._hl._fn.EffectsWgpu.registerWgpuCustomShaderEffect(state);
@@ -262,7 +270,11 @@ extern inline function registerWgpuCustomShaderEffect(state:WgpuRenderState):Voi
 #end
 }
 #end
-#if (hl || cpp)
+#if (js && flight_esm)
+extern inline function setWgpuCustomShaderEffectBitmapBinding(out:WgpuCustomShaderEffectBindings, name:String):Void {
+	flight._js._fn.EffectsWgpu.setWgpuCustomShaderEffectBitmapBinding(out, name);
+}
+#else
 extern inline function setWgpuCustomShaderEffectBitmapBinding(out:WgpuCustomShaderEffectBindings, name:String):Void {
 #if hl
 	flight._hl._fn.EffectsWgpu.setWgpuCustomShaderEffectBitmapBinding(out, cast name);
@@ -273,7 +285,11 @@ extern inline function setWgpuCustomShaderEffectBitmapBinding(out:WgpuCustomShad
 #end
 }
 #end
-#if (hl || cpp)
+#if (js && flight_esm)
+extern inline function setWgpuCustomShaderEffectUniformBinding(out:WgpuCustomShaderEffectBindings, name:String, byteOffset:Int, valueCount:Int, byteStride:Int):Void {
+	flight._js._fn.EffectsWgpu.setWgpuCustomShaderEffectUniformBinding(out, name, byteOffset, valueCount, byteStride);
+}
+#else
 extern inline function setWgpuCustomShaderEffectUniformBinding(out:WgpuCustomShaderEffectBindings, name:String, byteOffset:Int, valueCount:Int, byteStride:Int):Void {
 #if hl
 	flight._hl._fn.EffectsWgpu.setWgpuCustomShaderEffectUniformBinding(out, cast name, byteOffset, valueCount, byteStride);
@@ -339,6 +355,21 @@ extern inline function registerWgpuDropShadowEffect(state:WgpuRenderState):Void 
 	flight._hl._fn.EffectsWgpu.registerWgpuDropShadowEffect(state);
 #elseif cpp
 	flight._cpp._fn.EffectsWgpu.registerWgpuDropShadowEffect(state);
+#else
+	#error "flight.EffectsWgpu: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
+extern inline function invalidateWgpuEffectCache(state:WgpuRenderState, source:Dynamic, cache:Dynamic):Void {
+	flight._js._fn.EffectsWgpu.invalidateWgpuEffectCache(state, source, cache);
+}
+#else
+extern inline function invalidateWgpuEffectCache(state:WgpuRenderState, source:flight.FlightNode, cache:Dynamic):Void {
+#if hl
+	flight._hl._fn.EffectsWgpu.invalidateWgpuEffectCache(state, source, cache);
+#elseif cpp
+	flight._cpp._fn.EffectsWgpu.invalidateWgpuEffectCache(state, source, cache);
 #else
 	#error "flight.EffectsWgpu: no backend for this target."
 #end

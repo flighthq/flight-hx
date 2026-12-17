@@ -157,6 +157,17 @@ extern inline function setBitmapAlpha(out:BitmapRegion, alpha:Float):Void {
 #end
 }
 #end
+#if (hl || cpp)
+extern inline function createBitmapBevelOptions():BitmapBevelOptions {
+#if hl
+	return flight._hl._fn.Bitmap.createBitmapBevelOptions();
+#elseif cpp
+	return flight._cpp._fn.Bitmap.createBitmapBevelOptions();
+#else
+	#error "flight.Bitmap: no backend for this target."
+#end
+}
+#end
 #if (js && flight_esm)
 extern inline function bevelBitmap(out:Dynamic, scratch:Dynamic, source:BitmapRegion, options:BitmapBevelOptions):Void {
 	flight._js._fn.Bitmap.bevelBitmap(out, scratch, source, options);
@@ -167,17 +178,6 @@ extern inline function bevelBitmap(out:Dynamic, outLen:Int, scratch:Dynamic, scr
 	flight._hl._fn.Bitmap.bevelBitmap(out, outLen, scratch, scratchLen, source, options);
 #elseif cpp
 	flight._cpp._fn.Bitmap.bevelBitmap(out, outLen, scratch, scratchLen, source, options);
-#else
-	#error "flight.Bitmap: no backend for this target."
-#end
-}
-#end
-#if (hl || cpp)
-extern inline function createBitmapBevelOptions():BitmapBevelOptions {
-#if hl
-	return flight._hl._fn.Bitmap.createBitmapBevelOptions();
-#elseif cpp
-	return flight._cpp._fn.Bitmap.createBitmapBevelOptions();
 #else
 	#error "flight.Bitmap: no backend for this target."
 #end
@@ -584,6 +584,17 @@ extern inline function writeBitmapPixels32(dest:BitmapRegion, pixels:Dynamic, pi
 #end
 }
 #end
+#if (hl || cpp)
+extern inline function createBitmapConvolutionOptions():BitmapConvolutionOptions {
+#if hl
+	return flight._hl._fn.Bitmap.createBitmapConvolutionOptions();
+#elseif cpp
+	return flight._cpp._fn.Bitmap.createBitmapConvolutionOptions();
+#else
+	#error "flight.Bitmap: no backend for this target."
+#end
+}
+#end
 #if (js && flight_esm)
 extern inline function convolveBitmap(out:Dynamic, source:BitmapRegion, options:BitmapConvolutionOptions):Void {
 	flight._js._fn.Bitmap.convolveBitmap(out, source, options);
@@ -594,17 +605,6 @@ extern inline function convolveBitmap(out:Dynamic, outLen:Int, source:BitmapRegi
 	flight._hl._fn.Bitmap.convolveBitmap(out, outLen, source, options);
 #elseif cpp
 	flight._cpp._fn.Bitmap.convolveBitmap(out, outLen, source, options);
-#else
-	#error "flight.Bitmap: no backend for this target."
-#end
-}
-#end
-#if (hl || cpp)
-extern inline function createBitmapConvolutionOptions():BitmapConvolutionOptions {
-#if hl
-	return flight._hl._fn.Bitmap.createBitmapConvolutionOptions();
-#elseif cpp
-	return flight._cpp._fn.Bitmap.createBitmapConvolutionOptions();
 #else
 	#error "flight.Bitmap: no backend for this target."
 #end

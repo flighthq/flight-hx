@@ -60,6 +60,7 @@ extern class RenderWgpu {
   public static function endWgpuRenderPass(pass:flight.esm.types.render_wgpu_contract.Types.WgpuRenderPass):Void;
   public static function endWgpuScreenRenderTargetFrame(target:flight.esm.types.render_wgpu_contract.Types.WgpuScreenRenderTarget):Void;
   public static function explainWgpuBlendMode(state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState, mode:String):Null<String>;
+  public static function explainWgpuImmediateData(state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState, size:Float):String;
   public static function explainWgpuRenderTexture(state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState, renderTexture:flight.esm.types.render_contract.Types.RenderTexture):flight.esm.types.render_wgpu_contract.Types.WgpuRenderTextureExplanation;
   public static function explainWgpuTextureResolution(state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState, texture:flight.esm.types.texture_contract.Types.TextureLike):flight.esm.types.texture_contract.Types.TextureResolutionExplanation;
   public static function explainWgpuUniformEndianness():flight.esm.types.render_wgpu_contract.Types.WgpuUniformEndiannessExplanation;
@@ -89,6 +90,7 @@ extern class RenderWgpu {
   public static function resolveWgpuTexture(state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState, texture:flight.esm.types.texture_contract.Types.TextureLike, ?premultiply:Bool, ?workingColorSpace:flight.esm.types.render_contract.Types.RenderTargetColorSpace):Null<flight.esm.types.render_wgpu_contract.Types.WgpuTextureEntry>;
   public static function setWgpuRenderPipelineBlend(descriptor:flight.esm.types.render_wgpu_contract.Types.WgpuCustomRenderPipelineDescriptor, preset:flight.esm.types.render_wgpu_contract.Types.WgpuCustomBlendPreset):Bool;
   public static function setWgpuRenderPipelineDepth(descriptor:flight.esm.types.render_wgpu_contract.Types.WgpuCustomRenderPipelineDescriptor, write:Bool, compare:flight.esm.types.render_wgpu_contract.Types.WgpuCompareFunction):Bool;
+  public static function setWgpuRenderPipelineImmediateSize(descriptor:flight.esm.types.render_wgpu_contract.Types.WgpuCustomRenderPipelineDescriptor, size:Float):Bool;
   public static function setWgpuRenderPipelinePrimitive(descriptor:flight.esm.types.render_wgpu_contract.Types.WgpuCustomRenderPipelineDescriptor, topology:flight.esm.types.render_wgpu_contract.Types.WgpuPrimitiveTopology, cullMode:flight.esm.types.render_wgpu_contract.Types.WgpuCullMode, frontFace:flight.esm.types.render_wgpu_contract.Types.WgpuFrontFace):Bool;
   public static function setWgpuTextureDescriptorDepthOrArrayLayers(descriptor:flight.esm.types.render_wgpu_contract.Types.WgpuCustomTextureDescriptor, depthOrArrayLayers:Float):Bool;
   public static function setWgpuTextureDescriptorDimension(descriptor:flight.esm.types.render_wgpu_contract.Types.WgpuCustomTextureDescriptor, dimension:flight.esm.types.render_wgpu_contract.Types.WgpuTextureViewDimension):Bool;

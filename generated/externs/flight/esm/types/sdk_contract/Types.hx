@@ -3775,6 +3775,8 @@ typedef WgpuBlendRealization = flight.esm.types.render_wgpu.Types.WgpuBlendReali
 
 typedef WgpuColorLutTextureCache = flight.esm.types.effects_wgpu.Types.WgpuColorLutTextureCache;
 
+typedef WgpuCustomShaderEffectBindings = flight.esm.types.effects_wgpu.Types.WgpuCustomShaderEffectBindings;
+
 typedef WgpuDeviceRuntime = flight.esm.types.render_wgpu_contract.Types.WgpuDeviceRuntime;
 
 typedef WgpuDeviceRuntimeResources = flight.esm.types.render_wgpu_contract.Types.WgpuDeviceRuntimeResources;

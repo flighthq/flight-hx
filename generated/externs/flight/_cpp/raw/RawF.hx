@@ -1662,8 +1662,6 @@ extern class RawF {
 	public static function freeShapeRunOptions(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_free_shape_scale9_grid")
 	public static function freeShapeScale9Grid(arg0:cpp.Star<cpp.Void>):Void;
-	@:native("flight_free_shape_scale9_mapper")
-	public static function freeShapeScale9Mapper(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_free_shaped_glyph")
 	public static function freeShapedGlyph(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_free_shaped_run_pool")

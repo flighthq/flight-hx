@@ -570,6 +570,51 @@ extern inline function setCustomShaderEffectBitmapInput(out:Dynamic, name:String
 #end
 }
 #end
+#if (js && flight_esm)
+extern inline function setCustomShaderEffectBlend(out:Dynamic, preset:String):Bool {
+	return flight._js._fn.Effects.setCustomShaderEffectBlend(out, preset);
+}
+#else
+extern inline function setCustomShaderEffectBlend(out:Dynamic, preset:String):Bool {
+#if hl
+	return flight._hl._fn.Effects.setCustomShaderEffectBlend(out, cast preset);
+#elseif cpp
+	return flight._cpp._fn.Effects.setCustomShaderEffectBlend(out, cast preset);
+#else
+	#error "flight.Effects: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
+extern inline function setCustomShaderEffectChainInput(out:Dynamic, name:String, step:String):Void {
+	flight._js._fn.Effects.setCustomShaderEffectChainInput(out, name, step);
+}
+#else
+extern inline function setCustomShaderEffectChainInput(out:Dynamic, name:String, step:String):Void {
+#if hl
+	flight._hl._fn.Effects.setCustomShaderEffectChainInput(out, cast name, cast step);
+#elseif cpp
+	flight._cpp._fn.Effects.setCustomShaderEffectChainInput(out, cast name, cast step);
+#else
+	#error "flight.Effects: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
+extern inline function setCustomShaderEffectInputSampling(out:Dynamic, name:String, filter:String, addressMode:String):Bool {
+	return flight._js._fn.Effects.setCustomShaderEffectInputSampling(out, name, filter, addressMode);
+}
+#else
+extern inline function setCustomShaderEffectInputSampling(out:Dynamic, name:String, filter:String, addressMode:String):Bool {
+#if hl
+	return flight._hl._fn.Effects.setCustomShaderEffectInputSampling(out, cast name, cast filter, cast addressMode);
+#elseif cpp
+	return flight._cpp._fn.Effects.setCustomShaderEffectInputSampling(out, cast name, cast filter, cast addressMode);
+#else
+	#error "flight.Effects: no backend for this target."
+#end
+}
+#end
 #if (hl || cpp)
 extern inline function setCustomShaderEffectUniformNumber(out:Dynamic, name:String, value:Float):Void {
 #if hl
@@ -797,6 +842,21 @@ extern inline function getSobelKernelCoefficients(out:Dynamic, outLen:Int):Void 
 	flight._hl._fn.Effects.getSobelKernelCoefficients(out, outLen);
 #elseif cpp
 	flight._cpp._fn.Effects.getSobelKernelCoefficients(out, outLen);
+#else
+	#error "flight.Effects: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
+extern inline function setEffectStepName(effect:EffectRef, name:String):Void {
+	flight._js._fn.Effects.setEffectStepName(effect, name);
+}
+#else
+extern inline function setEffectStepName(effect:EffectRef, name:String):Void {
+#if hl
+	flight._hl._fn.Effects.setEffectStepName(effect, cast name);
+#elseif cpp
+	flight._cpp._fn.Effects.setEffectStepName(effect, cast name);
 #else
 	#error "flight.Effects: no backend for this target."
 #end

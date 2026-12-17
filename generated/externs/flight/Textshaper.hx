@@ -359,6 +359,36 @@ extern inline function getGlyphName(hostTextShaper:HostTextShaperCapability, gly
 }
 #end
 #if (js && flight_esm)
+extern inline function getShapedRunGlyphInto(out:ShapedGlyph, run:ShapedRun, index:Int):Bool {
+	return flight._js._fn.Textshaper.getShapedRunGlyphInto(out, run, index);
+}
+#else
+extern inline function getShapedRunGlyphInto(out:ShapedGlyph, run:ShapedRun, index:Int):Bool {
+#if hl
+	return flight._hl._fn.Textshaper.getShapedRunGlyphInto(out, run, index);
+#elseif cpp
+	return flight._cpp._fn.Textshaper.getShapedRunGlyphInto(out, run, index);
+#else
+	#error "flight.Textshaper: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
+extern inline function setShapedRunGlyphPosition(run:ShapedRun, index:Int, xAdvance:Float, yAdvance:Float, xOffset:Float, yOffset:Float):Bool {
+	return flight._js._fn.Textshaper.setShapedRunGlyphPosition(run, index, xAdvance, yAdvance, xOffset, yOffset);
+}
+#else
+extern inline function setShapedRunGlyphPosition(run:ShapedRun, index:Int, xAdvance:Float, yAdvance:Float, xOffset:Float, yOffset:Float):Bool {
+#if hl
+	return flight._hl._fn.Textshaper.setShapedRunGlyphPosition(run, index, xAdvance, yAdvance, xOffset, yOffset);
+#elseif cpp
+	return flight._cpp._fn.Textshaper.setShapedRunGlyphPosition(run, index, xAdvance, yAdvance, xOffset, yOffset);
+#else
+	#error "flight.Textshaper: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
 extern inline function shapeTextRun(hostTextShaper:HostTextShaperCapability, text:String, format:TextFormat, options:Null<ShapeRunOptions>):Null<Dynamic> {
 	return flight._js._fn.Textshaper.shapeTextRun(hostTextShaper, text, format, options);
 }

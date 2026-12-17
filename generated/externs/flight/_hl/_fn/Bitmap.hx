@@ -19,10 +19,10 @@ extern class Bitmap {
 	public static function multiplyBitmapAlpha(out:flight._hl.BitmapRegion, factor:Single):Void;
 	@:hlNative("flight", "flight_set_bitmap_alpha")
 	public static function setBitmapAlpha(out:flight._hl.BitmapRegion, alpha:Single):Void;
-	@:hlNative("flight", "flight_bevel_bitmap")
-	public static function bevelBitmap(out:hl.Bytes, outLen:Int, scratch:hl.Bytes, scratchLen:Int, source:flight._hl.BitmapRegion, options:flight._hl.BitmapBevelOptions):Void;
 	@:hlNative("flight", "flight_create_bitmap_bevel_options")
 	public static function createBitmapBevelOptions():flight._hl.BitmapBevelOptions;
+	@:hlNative("flight", "flight_bevel_bitmap")
+	public static function bevelBitmap(out:hl.Bytes, outLen:Int, scratch:hl.Bytes, scratchLen:Int, source:flight._hl.BitmapRegion, options:flight._hl.BitmapBevelOptions):Void;
 	@:hlNative("flight", "flight_create_bitmap_box_blur_options")
 	public static function createBitmapBoxBlurOptions():flight._hl.BitmapBoxBlurOptions;
 	@:hlNative("flight", "flight_blur_bitmap_pixels_horizontal")
@@ -77,10 +77,10 @@ extern class Bitmap {
 	public static function writeBitmapPixels(dest:flight._hl.BitmapRegion, pixels:hl.Bytes, pixelsLen:Int):Void;
 	@:hlNative("flight", "flight_write_bitmap_pixels32")
 	public static function writeBitmapPixels32(dest:flight._hl.BitmapRegion, pixels:hl.Bytes, pixelsLen:Int):Void;
-	@:hlNative("flight", "flight_convolve_bitmap")
-	public static function convolveBitmap(out:hl.Bytes, outLen:Int, source:flight._hl.BitmapRegion, options:flight._hl.BitmapConvolutionOptions):Void;
 	@:hlNative("flight", "flight_create_bitmap_convolution_options")
 	public static function createBitmapConvolutionOptions():flight._hl.BitmapConvolutionOptions;
+	@:hlNative("flight", "flight_convolve_bitmap")
+	public static function convolveBitmap(out:hl.Bytes, outLen:Int, source:flight._hl.BitmapRegion, options:flight._hl.BitmapConvolutionOptions):Void;
 	@:hlNative("flight", "flight_copy_bitmap_channel")
 	public static function copyBitmapChannel(dest:flight._hl.BitmapRegion, destChannel:Int, source:flight._hl.BitmapRegion, sourceChannel:Int):Void;
 	@:hlNative("flight", "flight_copy_bitmap_pixels")

@@ -2,7 +2,7 @@
   "schema": "flight-hx-rust-externs/1",
   "source": {
     "repository": "https://github.com/flighthq/flight",
-    "commit": "97fe0b0fb3a5c20f167745b4a29a28e272dda1c9"
+    "commit": "6b9d68927289955e5e23ca2e0dafbd9d71c75587"
   },
   "generator": "flight-bindgen --target haxe",
   "toolchain": {
@@ -11,10 +11,10 @@
     "platform": "linux",
     "architecture": "x64"
   },
-  "nativeHeaderSha256": "c857588cd5470584a9db5feefe2b23e529fe69e94d36f30e626ca5a3957728e5",
-  "offsetsSha256": "e49b1fbc501461b1bd5885247b869b08a989a71740e736fc20544f25366d4daf",
-  "ffiNamesSha256": "53ecb5e862e66128f91cf3f588ff7fd34e9b3da45d3806ed88c5c1676fb16abf",
-  "ffiFunctionCount": 27338,
+  "nativeHeaderSha256": "ea5759ca8f3afdaaa96856bbdfb0c0b208ce4e6c778327052710351e282ce2f2",
+  "offsetsSha256": "b9ba88cd381f7fc537c1d005caab565a7dd149c817d1d28068aee14d08663b63",
+  "ffiNamesSha256": "bb6a0d3a478156137af4f9fed173f713ffc5335144c452e57ee412e7c4eefecb",
+  "ffiFunctionCount": 27355,
   "files": [
     {
       "path": "flight/Aabb.hx",
@@ -794,7 +794,7 @@
     },
     {
       "path": "flight/Bitmap.hx",
-      "sha256": "66612c01951688b517225a36bd09093054f5faa429c6d4086ad90e0a99a2d93a"
+      "sha256": "845b248dae99f148a6e021ddb61e964e5b53c6fd6076711dd5115495fb60611f"
     },
     {
       "path": "flight/BitmapBevelOptions.hx",
@@ -2498,7 +2498,7 @@
     },
     {
       "path": "flight/Effects.hx",
-      "sha256": "debce850e0eb6bdd8a534d3dd679ef0cd4f2cb67ff58b8c6fe367f7c51831263"
+      "sha256": "6465d9aa5a044c0237fe6a6996d53ac06f223ca2c27c0ddef6152423240f608f"
     },
     {
       "path": "flight/EffectsCanvas.hx",
@@ -2506,7 +2506,7 @@
     },
     {
       "path": "flight/EffectsWgpu.hx",
-      "sha256": "5bfd955c7919adc38f07b74e64f87abcf11bf546613c3e4ed27d82ef6947cafe"
+      "sha256": "c8c7c22462ec42591384117649027b8eaaa3dcf3606075ca6322dbfe37b211ea"
     },
     {
       "path": "flight/ElectronApi.hx",
@@ -8410,7 +8410,7 @@
     },
     {
       "path": "flight/Shape.hx",
-      "sha256": "43322132ab7f26b822a351e31e64abe70897764aa98bcc6f45c12d3afff74abf"
+      "sha256": "ffa2082e216139191b71725867ce1a8d9d925967308dc94a7b856c1003d55c1f"
     },
     {
       "path": "flight/ShapeBoundsCommand.hx",
@@ -10046,7 +10046,7 @@
     },
     {
       "path": "flight/Textshaper.hx",
-      "sha256": "3f642b62fb189afb8142fc236752fb53c8c410eecc627e832dc7b976b792dd28"
+      "sha256": "300c23ec2b0a97feaf086b31685a009fddba46dd861815a0cfff4822b44cbad6"
     },
     {
       "path": "flight/Texture.hx",
@@ -11295,6 +11295,14 @@
     {
       "path": "flight/WgpuDevice.hx",
       "sha256": "5158f9f1c84e82e4beb77f4acfdd04345e42bcc27c3ba3c7b8750eeb095aef69"
+    },
+    {
+      "path": "flight/WgpuDeviceDownlevelFlags.hx",
+      "sha256": "b994c3527aa065667dbeed800c4dcdf35729f2b26d6a01304dd5591b96cfd723"
+    },
+    {
+      "path": "flight/WgpuDeviceLimits.hx",
+      "sha256": "d162be98803cb61a1c92d995076a97bdb0d7447bea6ae2eddcb40fa27d80f2aa"
     },
     {
       "path": "flight/WgpuDeviceLostInfo.hx",
@@ -13202,7 +13210,7 @@
     },
     {
       "path": "flight/_cpp/CustomShaderEffect.hx",
-      "sha256": "f3379556c1af7a24a45ecf14eee9042a73ca2dd00411e124ad70869403c858c2"
+      "sha256": "61a738a31aa42e546d6b5be503db583270aa47dcd32ac0d2579de923d82ce445"
     },
     {
       "path": "flight/_cpp/CustomShaderMaterial.hx",
@@ -18897,6 +18905,14 @@
       "sha256": "0cfbdc6dad2816741bca1511ad37ca80d9fd865b8c768af8a9529554d4dda2c8"
     },
     {
+      "path": "flight/_cpp/WgpuDeviceDownlevelFlags.hx",
+      "sha256": "392a3a17790b779a0cff4d8748d05c6d08384384562872781d05c966d48d358e"
+    },
+    {
+      "path": "flight/_cpp/WgpuDeviceLimits.hx",
+      "sha256": "d8bf6048e24fa0a9d38de1cd2c324b3db7281b5e4c953af9a6aad6ffcb058b2d"
+    },
+    {
       "path": "flight/_cpp/WgpuDeviceLostInfo.hx",
       "sha256": "3e07d971f79a607444b56ef05d62f69205ffe519f77d15a1091d7a5a83419948"
     },
@@ -19202,7 +19218,7 @@
     },
     {
       "path": "flight/_cpp/_fn/Bitmap.hx",
-      "sha256": "76f956331abeaedfba70e6b3cb2bbdd7e2dea7c0ad035ff7a1ac433513b6199d"
+      "sha256": "68eb5f36a78ba4e3a28399af8bc00ac641b45f9418ef57d880f4a4f903952e21"
     },
     {
       "path": "flight/_cpp/_fn/BitmapFont.hx",
@@ -19282,11 +19298,11 @@
     },
     {
       "path": "flight/_cpp/_fn/Effects.hx",
-      "sha256": "0088c3c935e6441d095d26e186c4efd980faf6252c5b984f6942d16fb65a89fd"
+      "sha256": "cd6a68e5c576ec4a1ab78812c2c5dfa05fc6985c7afc8ffc76540473478306d1"
     },
     {
       "path": "flight/_cpp/_fn/EffectsWgpu.hx",
-      "sha256": "b2491a0aee6712e3839c60a367707a6ef4b4133580be4e5b2275cb32f8e3e13c"
+      "sha256": "7093921c5dc82c5d2ac828f666771403a8b8e79c94963266cb7736ecef6e6c18"
     },
     {
       "path": "flight/_cpp/_fn/Encoding.hx",
@@ -19546,7 +19562,7 @@
     },
     {
       "path": "flight/_cpp/_fn/Shape.hx",
-      "sha256": "3f26a221d8db43c94adaa7819eab38b8376bd52b525d0ee2cc338340a1096769"
+      "sha256": "4be8024226e9fda52c91ebefa93a1c0e34a079260224796f40ef988ab1eae6b9"
     },
     {
       "path": "flight/_cpp/_fn/ShapeFormats.hx",
@@ -19630,7 +19646,7 @@
     },
     {
       "path": "flight/_cpp/_fn/Textshaper.hx",
-      "sha256": "f0edc503745f27516ab0746fb42946c8b5b11d760040a458e01515fc19fa9dff"
+      "sha256": "20fb4bdf29317678760f1733aa24dc1760079c3e795235ee9f0b5dd2de995f10"
     },
     {
       "path": "flight/_cpp/_fn/Texture.hx",
@@ -19694,7 +19710,7 @@
     },
     {
       "path": "flight/_cpp/raw/RawB.hx",
-      "sha256": "52585edc7295b41e3913302260f9e5a2f323d670dc27db9b049ac0efd27a25f7"
+      "sha256": "dcbbf0241925558dfb6479772cd8f465c556ae615224a7344eb823a6ef50faf6"
     },
     {
       "path": "flight/_cpp/raw/RawC0.hx",
@@ -19710,11 +19726,11 @@
     },
     {
       "path": "flight/_cpp/raw/RawE.hx",
-      "sha256": "87d9fa38f8c78e278e0814e3353ddca4482df8b314576bd05a427eff9b2f92f5"
+      "sha256": "25e83b1f1418ad41594b85059bffc1da9971726fc34d4ee35b2c3d33af1f31d5"
     },
     {
       "path": "flight/_cpp/raw/RawF.hx",
-      "sha256": "abf8b0bb2d0cecace22f3928f7f2fc7019b2093cddb0edf5024b80b950a89b2a"
+      "sha256": "a1756856a931725198ca6251b8ab9a2565c86ac8921586342015eb6f4f810731"
     },
     {
       "path": "flight/_cpp/raw/RawG0.hx",
@@ -19762,11 +19778,11 @@
     },
     {
       "path": "flight/_cpp/raw/RawR.hx",
-      "sha256": "b0dbfff53aecafad162bc24efaf9fa6b77ebe3fd65f26ecbb6930705f41278df"
+      "sha256": "4b8cbcebda8c79499306fafd3f3e019e4c5a1bdcf0a1af8b07b99542446dba24"
     },
     {
       "path": "flight/_cpp/raw/RawS.hx",
-      "sha256": "cf90c01fc62b8531ecbf1871641768dfc03e80c80b012f316034c8c454ebc115"
+      "sha256": "a379470f1d82467ed07f7e09b6dc2c761b9b6b662db512adccfd433c35d7208a"
     },
     {
       "path": "flight/_cpp/raw/RawT.hx",
@@ -19782,7 +19798,7 @@
     },
     {
       "path": "flight/_cpp/raw/RawW.hx",
-      "sha256": "65aab3872d5483fee58b256ce5dae1cfbd8bca45b341389b8606383925912686"
+      "sha256": "b1907a868317d6e78bb9f0fbf2b85ac4336d3a8e2cf0cbeaaf36cebcd783f333"
     },
     {
       "path": "flight/_hl/Aabb.hx",
@@ -21230,7 +21246,7 @@
     },
     {
       "path": "flight/_hl/CustomShaderEffect.hx",
-      "sha256": "adaa10d17852c27dda9f8549707ed777829c61c1c4892e219856f5aecdcd10ab"
+      "sha256": "91bc5464714e6d4466bef1a584b0fe36281265429d8bf4ee7a19a512afb9b15b"
     },
     {
       "path": "flight/_hl/CustomShaderMaterial.hx",
@@ -26858,7 +26874,7 @@
     },
     {
       "path": "flight/_hl/WgpuCanvasConfiguration.hx",
-      "sha256": "c92cde12034f58259f970f8a53398d3c4170288a46ee39622a425d8b2931932f"
+      "sha256": "c1b1e80a12c2264572449a31b2a9d6bb6bcf0016b5084ac4a3e920e0431a8aba"
     },
     {
       "path": "flight/_hl/WgpuClearColorRecord.hx",
@@ -26898,7 +26914,7 @@
     },
     {
       "path": "flight/_hl/WgpuCustomRenderPipelineDescriptor.hx",
-      "sha256": "5e47fd2cda77afba66440e25045c3b757ecfa2fcf4a79a47854fbb3efdf1ad2b"
+      "sha256": "98dcdf53944a1aabd2dd46d4251fe92a10c581110a22834c4dede45eba7cd4ee"
     },
     {
       "path": "flight/_hl/WgpuCustomShaderBatchExplanation.hx",
@@ -26925,12 +26941,20 @@
       "sha256": "55f4118da45ce39173c93cd158fa321ed17e8d1c8b326c3952c52d7cd1564265"
     },
     {
+      "path": "flight/_hl/WgpuDeviceDownlevelFlags.hx",
+      "sha256": "f9f3dce02f81eb4c0f777ae64cf3ba162161ab136e934d9efca7baaf0c847c78"
+    },
+    {
+      "path": "flight/_hl/WgpuDeviceLimits.hx",
+      "sha256": "1b823159c815e740e4a70212a27dc9c309eb3596f6ef21aef3652b53a576ed46"
+    },
+    {
       "path": "flight/_hl/WgpuDeviceLostInfo.hx",
       "sha256": "9705bdfc31794af978b4c68163b1d1e0c319a4ce912290dd2ca25e623a90a105"
     },
     {
       "path": "flight/_hl/WgpuDeviceRuntime.hx",
-      "sha256": "cb86de4d5cca5ee9c7d65dfe92c47c2e1588c3c3fb349390a7576802e94043d6"
+      "sha256": "b7eaf1e505555960d6574124050b042b5c7d8457323290b591da498dbbcb4f81"
     },
     {
       "path": "flight/_hl/WgpuDeviceState.hx",
@@ -27058,7 +27082,7 @@
     },
     {
       "path": "flight/_hl/WgpuScreenRenderTarget.hx",
-      "sha256": "8e91567cc37394aff3a119f65c07dba8513c23b83cf86f8d39bc0be58c2e8b67"
+      "sha256": "f294c674a97bcc66550594fd714dabec872e3454e3dc8656b913d657d42db42b"
     },
     {
       "path": "flight/_hl/WgpuScreenRenderTargetOptions.hx",
@@ -27230,7 +27254,7 @@
     },
     {
       "path": "flight/_hl/_fn/Bitmap.hx",
-      "sha256": "10c58620a8f44330540f03783a53b69e13adec4a4fef0bf97be561466a0f01cf"
+      "sha256": "886053ddfdd540d24ee17885539f8a284cc2414e33636a8bc44aad01537a6b77"
     },
     {
       "path": "flight/_hl/_fn/BitmapFont.hx",
@@ -27310,11 +27334,11 @@
     },
     {
       "path": "flight/_hl/_fn/Effects.hx",
-      "sha256": "876621bcf86873e1cb62fe09a0c61c1963fe86aeee6d3758af1b0837c73ed0f2"
+      "sha256": "1bda5e4104f562f32fb80275d37d45ded5cd74dad0a0ec959a40b6553c95b379"
     },
     {
       "path": "flight/_hl/_fn/EffectsWgpu.hx",
-      "sha256": "ed25695301083a6107a4efd16037fc2b5430361c9b280545b0ddcacb0c2077f4"
+      "sha256": "a86042f444f169afe756024e1fdc0e1e82e21203a7273ad830dd9725f7f29248"
     },
     {
       "path": "flight/_hl/_fn/Encoding.hx",
@@ -27574,7 +27598,7 @@
     },
     {
       "path": "flight/_hl/_fn/Shape.hx",
-      "sha256": "c45b5022e8ea95ac36a1b7008fe8e0cf20d11ff1d870d943cbf23cd1448609f8"
+      "sha256": "4366889f3629e6ddac9f864b67c8cfbc8152ca4c5cc27f1be3356aec8c2f0f37"
     },
     {
       "path": "flight/_hl/_fn/ShapeFormats.hx",
@@ -27658,7 +27682,7 @@
     },
     {
       "path": "flight/_hl/_fn/Textshaper.hx",
-      "sha256": "90dad9ede192aa9ef5920119a7ad0d246bf3bbba0305e72ea2310151d4b617a6"
+      "sha256": "0146eaddbbf32f485fe924cf378eb79c5053cf4a0495ea82ac77bc22713c368e"
     },
     {
       "path": "flight/_hl/_fn/Texture.hx",
@@ -27722,7 +27746,7 @@
     },
     {
       "path": "flight/_hl/raw/RawB.hx",
-      "sha256": "f76840e750eb43925ff11322a22aa6bf1013f9d87b5bb10139331954c35ef595"
+      "sha256": "a4440802155fff7a53f1e8434205ae276c37ce50d3af853e1235dfefd191f900"
     },
     {
       "path": "flight/_hl/raw/RawC0.hx",
@@ -27738,11 +27762,11 @@
     },
     {
       "path": "flight/_hl/raw/RawE.hx",
-      "sha256": "a934e28390fe731205cdcff598df1d50e2be4d959cd214fb160e049ee68c9fdd"
+      "sha256": "9792e6bf711517ed922035c57fe26e6a5d0268d063550c796d6958dbf4573203"
     },
     {
       "path": "flight/_hl/raw/RawF.hx",
-      "sha256": "422e937425e096d73a1fb8e6ff57f99d90d91193c2072d3fb7826597b2d7ffd4"
+      "sha256": "6e2ad88ab6c6d82e5227abf021bfe34c708d6f63306a2bdc4130e55e72bd4abd"
     },
     {
       "path": "flight/_hl/raw/RawG0.hx",
@@ -27794,7 +27818,7 @@
     },
     {
       "path": "flight/_hl/raw/RawR.hx",
-      "sha256": "ce4b812254c1b59d71072e5e25ddc704b6258df85fc2da19b49f442a49b662b0"
+      "sha256": "4396fcf19882bb4f313a391ab54c3293a2af3dda89f801e1d68036ee9193eb16"
     },
     {
       "path": "flight/_hl/raw/RawS0.hx",
@@ -27802,7 +27826,7 @@
     },
     {
       "path": "flight/_hl/raw/RawS1.hx",
-      "sha256": "64f1b769b49da776368233f64c1fde5e2ff323c3bae7624be26453e29516f820"
+      "sha256": "3bd4fe15a9ea4dce78cf1a4a47b6c8f5e49e80e2c94147466c22ab8ce44ced38"
     },
     {
       "path": "flight/_hl/raw/RawT.hx",
@@ -27818,7 +27842,7 @@
     },
     {
       "path": "flight/_hl/raw/RawW.hx",
-      "sha256": "ae731c47b4b2e48b18f6ffbfb5004076d8b40c32348a73e433e67cf02f94d8e7"
+      "sha256": "39bd280f90f0836b4d3484dc9e989aedb4b3d49748a1ff56de8057c190c77946"
     },
     {
       "path": "flight/_js/Aabb.hx",
@@ -29550,7 +29574,7 @@
     },
     {
       "path": "flight/_js/ConvolutionEffect.hx",
-      "sha256": "c6e3ae7c9e14af679ad07a2d05bfcdf4ef794a4e3cc0bd3a13484ebc06107c03"
+      "sha256": "69a8123d6dee5c77609dac59f2d8aafce7f4bb9aaca4adee01fd497885661a8e"
     },
     {
       "path": "flight/_js/CreateExternalTextureOptions.hx",
@@ -29678,7 +29702,7 @@
     },
     {
       "path": "flight/_js/DisplacementEffect.hx",
-      "sha256": "edb73c764070f7bf42f9f5c77f936bf8642db02b85430de6466a9d9be3d6105a"
+      "sha256": "286b299e5d8b3410a0a50e92f73f9a5adcb0a6b5c33816045d835e3d64371206"
     },
     {
       "path": "flight/_js/DisplayObject.hx",
@@ -29770,7 +29794,7 @@
     },
     {
       "path": "flight/_js/Effect.hx",
-      "sha256": "b8f47ac979b73ed143c811ed0be6d846a15dd83ccd7b6abbb15bf11fc91be347"
+      "sha256": "ec8add84fef101872b2759c5b01a3a682134d1de72d2bb0727fca448fdc9b5dc"
     },
     {
       "path": "flight/_js/EffectCaptureGeometry.hx",
@@ -36470,7 +36494,7 @@
     },
     {
       "path": "flight/_js/WgpuCustomRenderPipelineDescriptor.hx",
-      "sha256": "b5bc099bd8666c110a52acb8e5c44816dc052ec4f86596f4025bdde818285e32"
+      "sha256": "045434190320d80b04259194b0fc661179f1a25d611dc2a3613ae5c8d7c0c052"
     },
     {
       "path": "flight/_js/WgpuCustomShaderBatchExplanation.hx",
@@ -36499,6 +36523,14 @@
     {
       "path": "flight/_js/WgpuDevice.hx",
       "sha256": "a11478ce2242ed96d9e3fea54f1a23cdcdd7d400baaae2cdf922db244855248d"
+    },
+    {
+      "path": "flight/_js/WgpuDeviceDownlevelFlags.hx",
+      "sha256": "40ca0a6ab07a07f19885a3993cb3b27b17a573b677c9ee57cd51f7ab2bbe20ed"
+    },
+    {
+      "path": "flight/_js/WgpuDeviceLimits.hx",
+      "sha256": "99986535d6c65f9e08b483e8717e7d29d6eee25f4ddb08b44fc9c5da5f369c62"
     },
     {
       "path": "flight/_js/WgpuDeviceLostInfo.hx",
@@ -36638,7 +36670,7 @@
     },
     {
       "path": "flight/_js/WgpuRenderPassEncoder.hx",
-      "sha256": "6f37631c607137eeeaa4a7933ffa8e3d8cbc6e777dee733df692c8c04642fec9"
+      "sha256": "26da3cf2d1235a959fae990f4eadde6af6c93b3a1749de8644db9f87b7f5353e"
     },
     {
       "path": "flight/_js/WgpuRenderPassRecord.hx",
@@ -36754,7 +36786,7 @@
     },
     {
       "path": "flight/_js/WgpuSupportedLimits.hx",
-      "sha256": "fdcd3b7a65b67f525176073f816baa64ac1eef9f6304fc929a352d91ad4450dd"
+      "sha256": "2a27fc656f090507ada6c0a84d32798c4d85a272f657d293baf49335c692d483"
     },
     {
       "path": "flight/_js/WgpuSurfaceAttachResult.hx",
@@ -37034,7 +37066,7 @@
     },
     {
       "path": "flight/_js/_fn/Effects.hx",
-      "sha256": "9b891d39356d9702b1d5f9f3a5bf52464d14a5a08f2f8447577b9969d4619b7b"
+      "sha256": "83155b8f8bbd917c579de9d8346483982ddb3174418a313e5b0947611a6dec4d"
     },
     {
       "path": "flight/_js/_fn/EffectsCanvas.hx",
@@ -37042,7 +37074,7 @@
     },
     {
       "path": "flight/_js/_fn/EffectsWgpu.hx",
-      "sha256": "39defb4501ecd35910daf8a4fea1c01d7128290583f9547a8283d721181e16de"
+      "sha256": "8a31ec95b53971359553a712471579e224b298af8e6a11a7e32717d3c0b2cc91"
     },
     {
       "path": "flight/_js/_fn/Encoding.hx",
@@ -37330,7 +37362,7 @@
     },
     {
       "path": "flight/_js/_fn/Shape.hx",
-      "sha256": "e737e910cdebbc4cf93cf043ba3dd22713e119a2e26f99ed7d6f0e01ddfec791"
+      "sha256": "8f9dfa52cf524a2df289622690df9ea4c68e520c0c000ae6f4d837e085114438"
     },
     {
       "path": "flight/_js/_fn/ShapeFormats.hx",
@@ -37414,7 +37446,7 @@
     },
     {
       "path": "flight/_js/_fn/Textshaper.hx",
-      "sha256": "7c11ea0395a814b245ab3373b620c371bb666f96ab173792e382add67cd4afc2"
+      "sha256": "073c96d885af432485acc5a030e091102bcf4eca39fe00092e15959f84a21d85"
     },
     {
       "path": "flight/_js/_fn/Texture.hx",
@@ -37602,7 +37634,7 @@
     },
     {
       "path": "flight/esm/Effects.hx",
-      "sha256": "b1ed8437672ee17041a507219941c38716f71c663a40f59e6162b71eb868243a"
+      "sha256": "8e5e1f0d0f4c4045477993efd9bd2fd8a95a7f08193cdb737c179bba28c43821"
     },
     {
       "path": "flight/esm/EffectsCanvas.hx",
@@ -37610,11 +37642,11 @@
     },
     {
       "path": "flight/esm/EffectsGl.hx",
-      "sha256": "6bd338197bc42e4d30a8524805ce5b00249b833ab74b545cb2ae550515051986"
+      "sha256": "e9b969a2e7b4378783f6444bf1d9b7da7b5f45a9fdd970a86e72dafde9d45d84"
     },
     {
       "path": "flight/esm/EffectsWgpu.hx",
-      "sha256": "b0afd1cdbcd1139d1bd06c551507cd5b216b6f696df2d6f74fdc283f053276a7"
+      "sha256": "efcac49fb631562d98890adc3c12812b4e2e5f53783ec217084fc690bcabb6d8"
     },
     {
       "path": "flight/esm/Encoding.hx",
@@ -37890,7 +37922,7 @@
     },
     {
       "path": "flight/esm/RenderWgpu.hx",
-      "sha256": "650c81b76ea588b7530969e60b64d96728f7c84b3f5d4deaf7b26417e93a0005"
+      "sha256": "6b3dc7bace09c4ad99159eab40a0d383c060950089701615ae14d59a0a0bf05a"
     },
     {
       "path": "flight/esm/Requirement.hx",
@@ -37966,7 +37998,7 @@
     },
     {
       "path": "flight/esm/Sdk.hx",
-      "sha256": "9e55e9dfc9a6d744bc48160fe61d6742398f50c3fa4fe82e9b431dc2136ecc3b"
+      "sha256": "cca54983a727cb0b0edc4ed11b804d4b711084c2365e205cf19e1bc1158c49a4"
     },
     {
       "path": "flight/esm/Selection.hx",
@@ -37982,7 +38014,7 @@
     },
     {
       "path": "flight/esm/Shape.hx",
-      "sha256": "c31c83d588b0655095286d58f45bb8f9e40f0a0e86bde7512050656902c22aa0"
+      "sha256": "1c3dfcbfeef4ae5c3123633646dc9ee8b01d0d67472fcf72d9b24fc762657b66"
     },
     {
       "path": "flight/esm/ShapeFormats.hx",
@@ -38086,7 +38118,7 @@
     },
     {
       "path": "flight/esm/Textshaper.hx",
-      "sha256": "0fb71c898cdfa2bbb834d74495132ab80fefd1e1286f78285d09a59f4c5f7a45"
+      "sha256": "faf9aec907cd64b80485da849ee51f2eca674156e0267d42afac18e9d6e4522c"
     },
     {
       "path": "flight/esm/Texture.hx",
@@ -38198,7 +38230,7 @@
     },
     {
       "path": "flight/esm/bitmap/Contract.hx",
-      "sha256": "0811284b3574c000a3e65646ccdfac0ab7dcc8d668f229afdc330ad7d71b09d5"
+      "sha256": "7b2711a9203182e8a1860551a2fb99859b5073214ba0dde28c13225e977f281f"
     },
     {
       "path": "flight/esm/bitmapfont/Contract.hx",
@@ -38278,7 +38310,7 @@
     },
     {
       "path": "flight/esm/effects/Contract.hx",
-      "sha256": "d4f1dcd37ad7d134b2b17635b2983c4d4ed73ee8e174dd7c2bb4460fe6a5641b"
+      "sha256": "216086e30887ff8494c7b98fe3d0df53b2e8f45ff150b45b5db98cab92960d1c"
     },
     {
       "path": "flight/esm/effects_canvas/Contract.hx",
@@ -38286,11 +38318,11 @@
     },
     {
       "path": "flight/esm/effects_gl/Contract.hx",
-      "sha256": "2101f384863b67190976a4b810304dbacaea6429061d0c4b1ccc14fbfb6f2df1"
+      "sha256": "17788d303d793a32176c23031c55808df2f5a76514c29548e63a0c30b3ce6e5a"
     },
     {
       "path": "flight/esm/effects_wgpu/Contract.hx",
-      "sha256": "682a072287dcb497c5dd850000f45f9de4ceae745def1329816d64763eb62036"
+      "sha256": "4f05709789c921e7467e9ed0dffbc29558bc1fc8372d50a734646ef3534b2039"
     },
     {
       "path": "flight/esm/encoding/Contract.hx",
@@ -38302,7 +38334,7 @@
     },
     {
       "path": "flight/esm/exports.json",
-      "sha256": "71a8d494e636a4c15fb5867fd9363fb9ec1d7f60e313c124fe1014f41339b690"
+      "sha256": "5dfdb1e8bcbc8a1731c9198cf05d07ea0eef3f7aae6bf6007ca66d6f26cbd2a7"
     },
     {
       "path": "flight/esm/filesystem/Contract.hx",
@@ -38570,7 +38602,7 @@
     },
     {
       "path": "flight/esm/render_wgpu/Contract.hx",
-      "sha256": "a65e56a32b3d8670774c1775bb04fe70e0b21227944ab0057d87568544186b16"
+      "sha256": "7865bb298401c53cd8792d4ef165506aed5b59cfbb536214d983aafdb25a843b"
     },
     {
       "path": "flight/esm/requirement/Contract.hx",
@@ -38750,7 +38782,7 @@
     },
     {
       "path": "flight/esm/sdk/Contract.hx",
-      "sha256": "451ad05fc6554f6c192d7fa307a10b7b53de4bcf18efdf29310ebd04c7479a4d"
+      "sha256": "1bd80758aef3c60eb50a1db88046ecf3b109f76e366b2e60b8cc8ac645f9e260"
     },
     {
       "path": "flight/esm/sdk/Debug.hx",
@@ -38770,7 +38802,7 @@
     },
     {
       "path": "flight/esm/sdk/Effects.hx",
-      "sha256": "d63b890e05f09af95bff856ff3b279b60fe12e9018a59ba2b784f701afdc4ef4"
+      "sha256": "b41c563d644e55044a8ef50d7b5e8f7295a3b23309534ba072a4e37c4a409c49"
     },
     {
       "path": "flight/esm/sdk/EffectsCanvas.hx",
@@ -38778,11 +38810,11 @@
     },
     {
       "path": "flight/esm/sdk/EffectsGl.hx",
-      "sha256": "2433319e25c9a1f38b3322d569bfd497dabbb216875fea027fad748b20480dfc"
+      "sha256": "f8930b33d36bee64f3f55e30d456d69dc2e253ebfa44f8cfe7b0e1e7a2806d0a"
     },
     {
       "path": "flight/esm/sdk/EffectsWgpu.hx",
-      "sha256": "f8aa005af64692946c3396925d1e5aab51b929e27d2142acec119a3216221b1a"
+      "sha256": "8fa790fb471c12cf274e7e26b976888cdd08f7161a9e4b69a6f208d7f266a66b"
     },
     {
       "path": "flight/esm/sdk/Encoding.hx",
@@ -39030,7 +39062,7 @@
     },
     {
       "path": "flight/esm/sdk/RenderWgpu.hx",
-      "sha256": "559aed9782f41cfe3e92edd3f17c5a53c47575f6dba6532a83b39c202fe21086"
+      "sha256": "6c79070efab674e249213b5567c9e4021811a78bb68dc474949fa6932ac58a21"
     },
     {
       "path": "flight/esm/sdk/Requirement.hx",
@@ -39118,7 +39150,7 @@
     },
     {
       "path": "flight/esm/sdk/Shape.hx",
-      "sha256": "62f70e20eb36a92e38da73241a694727e456d27f55c91806ae65a0af40f253ea"
+      "sha256": "0d0f258f778b1dca191aff915760486812d51973337c3c17fd810b717568daae"
     },
     {
       "path": "flight/esm/sdk/ShapeFormats.hx",
@@ -39222,7 +39254,7 @@
     },
     {
       "path": "flight/esm/sdk/Textshaper.hx",
-      "sha256": "bfc5cf836a0fb36902d2da62023324e6d26f77ed442ec2722e18be33f5acf5ae"
+      "sha256": "de53d32b88e0c1ca871a4f6b854ff346c12d74cd6ff90f25704314b70e58592a"
     },
     {
       "path": "flight/esm/sdk/Texture.hx",
@@ -39306,7 +39338,7 @@
     },
     {
       "path": "flight/esm/shape/Contract.hx",
-      "sha256": "57cf102125290abc1c2f6247512b56f4d223f8efa5a25bb48a93366ddea06fa9"
+      "sha256": "c83a6db576898fadbeed450e77a9f47ebec0a9c1b8974ceb4fe7db7672b9013a"
     },
     {
       "path": "flight/esm/shape_formats/Contract.hx",
@@ -39410,7 +39442,7 @@
     },
     {
       "path": "flight/esm/textshaper/Contract.hx",
-      "sha256": "f75e3ed102198725e25deef67929c7b5c99ecd49291eb2a72e77be83ebea4c76"
+      "sha256": "14abd67af6db107344c5d0459844d67b4b8ae6c97b66db9bcfedf92bf7638bc6"
     },
     {
       "path": "flight/esm/texture/Contract.hx",
@@ -39682,7 +39714,7 @@
     },
     {
       "path": "flight/esm/types/effects/Types.hx",
-      "sha256": "f0e8b333b31cf79c13444cad794e73ef05c5d810802792453ff4ff4c7bea4a4c"
+      "sha256": "2f8c753be4a022b6ccc2322978533b558862a3ec05032e9228d63367264832b2"
     },
     {
       "path": "flight/esm/types/effects_canvas/Types.hx",
@@ -39694,7 +39726,7 @@
     },
     {
       "path": "flight/esm/types/effects_contract/Types.hx",
-      "sha256": "492c7644c2e656b2f1a7cc31fcf54ac194c21734bcaadfed5ef4387f5f8aec9c"
+      "sha256": "4a337a934a0ca851cc2fff5cae0676e4bbf261014341060af1d20788f632e7ae"
     },
     {
       "path": "flight/esm/types/effects_gl/Types.hx",
@@ -39706,11 +39738,11 @@
     },
     {
       "path": "flight/esm/types/effects_wgpu/Types.hx",
-      "sha256": "dc33de07dbf249027ec272d8cf4327ddb84ab0cd3789d8a2ddf41c182216aab0"
+      "sha256": "f56b81aa20ff1268a77586309147c5d69849c3075ea8f904c24c698f8ce56bf0"
     },
     {
       "path": "flight/esm/types/effects_wgpu_contract/Types.hx",
-      "sha256": "12772360c345e961e333c31510f7df8da8a33cbdaded2640754079575ce575d9"
+      "sha256": "44664f91e849cdf9d5ffba37719a716e67d5dde0fa14865b771b78ef4b1f532b"
     },
     {
       "path": "flight/esm/types/entity/Types.hx",
@@ -40170,7 +40202,7 @@
     },
     {
       "path": "flight/esm/types/render_gl/Types.hx",
-      "sha256": "a0c0f3187c9d2fb5c5afa29c332449dae4ea481e73831d23e5a71634bf04e895"
+      "sha256": "cb51255207af3d14c37aeed642a00c5fff46020d406fce3a65a38c19d160c9ab"
     },
     {
       "path": "flight/esm/types/render_gl_compressed_texture_decoder_contract/Types.hx",
@@ -40190,7 +40222,7 @@
     },
     {
       "path": "flight/esm/types/render_wgpu_contract/Types.hx",
-      "sha256": "088db4e01e72c3082221f6a15fa9d0c036b0b8eb31aa1f9285d0f8c7883c4f20"
+      "sha256": "ed2a4694d7703a889d7595a72cab1bac491979b942879bb3de56d1aa604bf84b"
     },
     {
       "path": "flight/esm/types/requirement/Types.hx",
@@ -40314,7 +40346,7 @@
     },
     {
       "path": "flight/esm/types/sdk/Types.hx",
-      "sha256": "925147f2660a20a5f10b011266c611f835ca0d21a230d993670c3be98adbdbee"
+      "sha256": "28bd161a5be5edbf9a7f3f7b6e7954c4069c9f2e8ae33431cad9f98171433f2b"
     },
     {
       "path": "flight/esm/types/sdk_abc/Types.hx",
@@ -40402,7 +40434,7 @@
     },
     {
       "path": "flight/esm/types/sdk_contract/Types.hx",
-      "sha256": "c67e14623af6677b947e683f652952d6263d15517b634da4c5dd1473a8819af7"
+      "sha256": "aa5e3951c1f5be024ebf65049ec40838832e5b4e67fe4227bbfdbab8125faf7e"
     },
     {
       "path": "flight/esm/types/sdk_debug/Types.hx",
@@ -40430,7 +40462,7 @@
     },
     {
       "path": "flight/esm/types/sdk_effects_wgpu/Types.hx",
-      "sha256": "c46ca86fc636eea4adb5348b4567e4a2282180f67d4e128ffc928f4ea4ce139d"
+      "sha256": "687c3fa2a3d921725b2c864e9565b132d4a2bc93c067f187af966d15b7435050"
     },
     {
       "path": "flight/esm/types/sdk_entity/Types.hx",

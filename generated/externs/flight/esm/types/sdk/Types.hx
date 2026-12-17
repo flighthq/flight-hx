@@ -5475,6 +5475,8 @@ typedef WgpuCompressedTextureUploader = flight.esm.types.render_wgpu_contract.Ty
 
 typedef WgpuCustomMaterialShaderSource = flight.esm.types.render_wgpu_contract.Types.WgpuCustomMaterialShaderSource;
 
+typedef WgpuCustomShaderEffectBindings = flight.esm.types.effects_wgpu.Types.WgpuCustomShaderEffectBindings;
+
 typedef WgpuDeviceRuntime = flight.esm.types.render_wgpu_contract.Types.WgpuDeviceRuntime;
 
 typedef WgpuDeviceRuntimeResources = flight.esm.types.render_wgpu_contract.Types.WgpuDeviceRuntimeResources;

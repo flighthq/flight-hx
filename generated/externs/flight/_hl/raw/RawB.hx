@@ -4,6 +4,8 @@ package flight._hl.raw;
 extern class RawB {
 	@:hlNative("flight", "flight_bake_color_lut_for_run")
 	public static function bakeColorLutForRun(arg0:hl.Bytes, arg1:hl.Bytes, arg2:Int, arg3:haxe.Int64):hl.Bytes;
+	@:hlNative("flight", "flight_bake_wgpu_effect_cache")
+	public static function bakeWgpuEffectCache(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes, arg3:hl.Bytes, arg4:flight._hl.FlightNode, arg5:hl.Bytes, arg6:Int, arg7:hl.Bytes):hl.Bytes;
 	@:hlNative("flight", "flight_batch_format")
 	public static function batchFormat(arg0:hl.Bytes):haxe.Int64;
 	@:hlNative("flight", "flight_begin_joint_solve__physics3_dball_and_socket_joint")

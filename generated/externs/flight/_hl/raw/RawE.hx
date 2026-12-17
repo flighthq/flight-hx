@@ -682,6 +682,8 @@ extern class RawE {
 	public static function explainWgpuBlendMode(arg0:hl.Bytes, arg1:hl.Bytes):hl.Bytes;
 	@:hlNative("flight", "flight_explain_wgpu_effect_padding")
 	public static function explainWgpuEffectPadding(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes, arg3:Int):Void;
+	@:hlNative("flight", "flight_explain_wgpu_immediate_data")
+	public static function explainWgpuImmediateData(arg0:hl.Bytes, arg1:Int):hl.Bytes;
 	@:hlNative("flight", "flight_explain_wgpu_render_registries_misses")
 	public static function explainWgpuRenderRegistriesMisses(arg0:hl.Bytes):hl.Bytes;
 	@:hlNative("flight", "flight_explain_wgpu_render_texture")

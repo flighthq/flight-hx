@@ -3,6 +3,8 @@ package flight.esm.types.effects_wgpu;
 #if (js && flight_esm)
 typedef WgpuColorLutTextureCache = { texture:Null<flight.esm.types.render_wgpu_contract.Types.WgpuTexture>, size:Float, lut:Null<flight.esm.types.adjustments_contract.Types.ColorLut> };
 
+typedef WgpuCustomShaderEffectBindings = { bitmapInputs:Array<String>, uniformByteSize:Float, uniforms:Array<Dynamic> };
+
 typedef WgpuDualSourceEffectPipeline = flight.esm.types.effects_wgpu.Types.WgpuEffectPipeline;
 
 typedef WgpuEffectApplicationExplanation = { registeredCount:Float, requestedCount:Float, status:flight.esm.types.effects_wgpu.Types.WgpuEffectApplicationStatus, unregisteredKinds:Array<String>, unresolvedIndexes:Array<Float> };
