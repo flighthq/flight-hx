@@ -43,17 +43,17 @@ extern class RawH {
 	@:native("flight_has_buffered_log_sink_options_size")
 	public static function hasBufferedLogSinkOptionsSize(arg0:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_has_clipboard_bookmark")
-	public static function hasClipboardBookmark(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>):Void;
+	public static function hasClipboardBookmark(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->Bool->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>):Void;
 	@:native("flight_has_clipboard_format")
-	public static function hasClipboardFormat(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>):Void;
+	public static function hasClipboardFormat(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar, arg2:cpp.Function<cpp.RawPointer<cpp.Void>->Bool->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, arg3:cpp.Star<cpp.Void>):Void;
 	@:native("flight_has_clipboard_html")
-	public static function hasClipboardHtml(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>):Void;
+	public static function hasClipboardHtml(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->Bool->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>):Void;
 	@:native("flight_has_clipboard_image")
-	public static function hasClipboardImage(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>):Void;
+	public static function hasClipboardImage(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->Bool->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>):Void;
 	@:native("flight_has_clipboard_rtf")
-	public static function hasClipboardRtf(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>):Void;
+	public static function hasClipboardRtf(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->Bool->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>):Void;
 	@:native("flight_has_clipboard_text")
-	public static function hasClipboardText(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>):Void;
+	public static function hasClipboardText(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->Bool->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>):Void;
 	@:native("flight_has_clipping_attachment2_d_vertices")
 	public static function hasClippingAttachment2DVertices(arg0:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_has_collision_test_explanation2_d_shape_index")
@@ -223,7 +223,7 @@ extern class RawH {
 	@:native("flight_has_node_handle_signal_slots")
 	public static function hasNodeHandleSignalSlots(arg0:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_has_node_interaction_state_hit_area")
-	public static function hasNodeInteractionStateHitArea(arg0:cpp.Star<cpp.Void>):Bool;
+	public static function hasNodeInteractionStateHitArea(arg0:cpp.ConstStar<flight._cpp.raw.types.FlightNodeInteractionState>):Bool;
 	@:native("flight_has_non_solid_shape_fill")
 	public static function hasNonSolidShapeFill(arg0:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_has_non_solid_shape_stroke")
@@ -445,7 +445,7 @@ extern class RawH {
 	@:native("flight_has_woff2_glyph_bbox")
 	public static function hasWoff2GlyphBbox(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:Int):Bool;
 	@:native("flight_hide_soft_keyboard")
-	public static function hideSoftKeyboard(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>):Void;
+	public static function hideSoftKeyboard(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.UInt32->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>):Void;
 	@:native("flight_hide_tooltip_controller")
 	public static function hideTooltipController(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_hit_test_graph_local_bounds")

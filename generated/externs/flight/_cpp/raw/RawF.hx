@@ -19,9 +19,9 @@ extern class RawF {
 	@:native("flight_fail_scene2d_document_fetch")
 	public static function failScene2dDocumentFetch(arg0:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_file_exists")
-	public static function fileExists(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>):Void;
+	public static function fileExists(arg0:cpp.RawConstPointer<cpp.Void>, arg1:cpp.ConstCharStar, arg2:cpp.Function<cpp.RawPointer<cpp.Void>->Bool->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, arg3:cpp.Star<cpp.Void>):Void;
 	@:native("flight_find_files")
-	public static function findFiles(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar, arg2:cpp.ConstCharStar, arg3:cpp.Star<cpp.Void>, arg4:cpp.Star<cpp.Void>, arg5:cpp.Star<cpp.Void>):Void;
+	public static function findFiles(arg0:cpp.RawConstPointer<cpp.Void>, arg1:cpp.ConstCharStar, arg2:cpp.ConstCharStar, arg3:cpp.Star<cpp.Void>, arg4:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, arg5:cpp.Star<cpp.Void>):Void;
 	@:native("flight_find_files_result_free")
 	public static function findFilesResultFree(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_find_files_result_get")
@@ -85,7 +85,7 @@ extern class RawF {
 	@:native("flight_font_variation_width")
 	public static function fontVariationWidth():cpp.RawPointer<cpp.Char>;
 	@:native("flight_for_each_path_segment")
-	public static function forEachPathSegment(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>):Bool;
+	public static function forEachPathSegment(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.UInt32->cpp.Float64->cpp.Float64->cpp.Float64->cpp.Float64->cpp.Float64->cpp.Float64->Bool, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_format_bitmap_font_fnt")
 	public static function formatBitmapFontFnt(arg0:cpp.Star<cpp.Void>):cpp.RawPointer<cpp.Char>;
 	@:native("flight_format_compact_number")
@@ -241,7 +241,7 @@ extern class RawF {
 	@:native("flight_free_aseprite_serialize_options")
 	public static function freeAsepriteSerializeOptions(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_free_asset_byte_acquisition")
-	public static function freeAssetByteAcquisition(arg0:cpp.Star<cpp.Void>):Void;
+	public static function freeAssetByteAcquisition(arg0:cpp.Star<flight._cpp.raw.types.FlightAssetByteAcquisition>):Void;
 	@:native("flight_free_asset_byte_load")
 	public static function freeAssetByteLoad(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_free_asset_descriptor_ref")
@@ -457,7 +457,7 @@ extern class RawF {
 	@:native("flight_free_color_grade_adjustment_options")
 	public static function freeColorGradeAdjustmentOptions(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_free_color_tween")
-	public static function freeColorTween(arg0:cpp.Star<cpp.Void>):Void;
+	public static function freeColorTween(arg0:cpp.Star<flight._cpp.raw.types.FlightColorTween>):Void;
 	@:native("flight_free_combo_box_controller")
 	public static function freeComboBoxController(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_free_combo_box_controller_options")
@@ -535,13 +535,13 @@ extern class RawF {
 	@:native("flight_free_dragon_bones_bone_transform")
 	public static function freeDragonBonesBoneTransform(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_free_dragon_bones_frames")
-	public static function freeDragonBonesFrames(arg0:cpp.Star<cpp.Void>):Void;
+	public static function freeDragonBonesFrames(arg0:cpp.Star<flight._cpp.raw.types.FlightDragonBonesFrames>):Void;
 	@:native("flight_free_dragon_bones_registry")
 	public static function freeDragonBonesRegistry(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_free_dragon_bones_section_handler")
-	public static function freeDragonBonesSectionHandler(arg0:cpp.Star<cpp.Void>):Void;
+	public static function freeDragonBonesSectionHandler(arg0:cpp.Star<flight._cpp.raw.types.FlightDragonBonesSectionHandler>):Void;
 	@:native("flight_free_dragon_bones_timeline_handler")
-	public static function freeDragonBonesTimelineHandler(arg0:cpp.Star<cpp.Void>):Void;
+	public static function freeDragonBonesTimelineHandler(arg0:cpp.Star<flight._cpp.raw.types.FlightDragonBonesTimelineHandler>):Void;
 	@:native("flight_free_easing_segment")
 	public static function freeEasingSegment(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_free_easing_segment_list")
@@ -573,7 +573,7 @@ extern class RawF {
 	@:native("flight_free_emissive_modifier_ref")
 	public static function freeEmissiveModifierRef(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_free_entity_binding")
-	public static function freeEntityBinding(arg0:cpp.Star<cpp.Void>):Void;
+	public static function freeEntityBinding(arg0:cpp.Star<flight._cpp.raw.types.FlightEntityBinding>):Void;
 	@:native("flight_free_entity_without_runtime")
 	public static function freeEntityWithoutRuntime(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_free_env_reflect_modifier_options")
@@ -779,9 +779,9 @@ extern class RawF {
 	@:native("flight_free_grid_layout_item_style")
 	public static function freeGridLayoutItemStyle(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_free_gui_controller")
-	public static function freeGuiController(arg0:cpp.Star<cpp.Void>):Void;
+	public static function freeGuiController(arg0:cpp.Star<flight._cpp.raw.types.FlightGuiController>):Void;
 	@:native("flight_free_gui_controller_runtime")
-	public static function freeGuiControllerRuntime(arg0:cpp.Star<cpp.Void>):Void;
+	public static function freeGuiControllerRuntime(arg0:cpp.Star<flight._cpp.raw.types.FlightGuiControllerRuntime>):Void;
 	@:native("flight_free_gui_dialog")
 	public static function freeGuiDialog(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_free_gui_dialog_close_result_ref")
@@ -797,7 +797,7 @@ extern class RawF {
 	@:native("flight_free_gui_pointer_options")
 	public static function freeGuiPointerOptions(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_free_gui_unit_signal")
-	public static function freeGuiUnitSignal(arg0:cpp.Star<cpp.Void>):Void;
+	public static function freeGuiUnitSignal(arg0:cpp.Star<flight._cpp.raw.types.FlightGuiUnitSignal>):Void;
 	@:native("flight_free_handle_text_input_keyboard_options")
 	public static function freeHandleTextInputKeyboardOptions(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_free_has_appearance")
@@ -847,7 +847,7 @@ extern class RawF {
 	@:native("flight_free_i32_i32_i32_signal")
 	public static function freeI32I32I32Signal(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_free_i32_resource_load")
-	public static function freeI32ResourceLoad(arg0:cpp.Star<cpp.Void>):Void;
+	public static function freeI32ResourceLoad(arg0:cpp.Star<flight._cpp.raw.types.FlightI32ResourceLoad>):Void;
 	@:native("flight_free_i32_signal")
 	public static function freeI32Signal(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_free_image_decode_options")
@@ -917,9 +917,9 @@ extern class RawF {
 	@:native("flight_free_item_style")
 	public static function freeItemStyle(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_free_json_kind_map")
-	public static function freeJsonKindMap(arg0:cpp.Star<cpp.Void>):Void;
+	public static function freeJsonKindMap(arg0:cpp.Star<flight._cpp.raw.types.FlightJsonKindMap>):Void;
 	@:native("flight_free_json_ordinal_table")
-	public static function freeJsonOrdinalTable(arg0:cpp.Star<cpp.Void>):Void;
+	public static function freeJsonOrdinalTable(arg0:cpp.Star<flight._cpp.raw.types.FlightJsonOrdinalTable>):Void;
 	@:native("flight_free_json_record")
 	public static function freeJsonRecord(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_free_json_record_list")
@@ -933,7 +933,7 @@ extern class RawF {
 	@:native("flight_free_layout_node")
 	public static function freeLayoutNode(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_free_layout_resolver")
-	public static function freeLayoutResolver(arg0:cpp.Star<cpp.Void>):Void;
+	public static function freeLayoutResolver(arg0:cpp.Star<flight._cpp.raw.types.FlightLayoutResolver>):Void;
 	@:native("flight_free_layout_tree")
 	public static function freeLayoutTree(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_free_libgdx_active_range_value")
@@ -1103,9 +1103,9 @@ extern class RawF {
 	@:native("flight_free_morph_shape_line_endpoint")
 	public static function freeMorphShapeLineEndpoint(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_free_morph_shape_paint_bindings")
-	public static function freeMorphShapePaintBindings(arg0:cpp.Star<cpp.Void>):Void;
+	public static function freeMorphShapePaintBindings(arg0:cpp.Star<flight._cpp.raw.types.FlightMorphShapePaintBindings>):Void;
 	@:native("flight_free_morph_shape_path_bindings")
-	public static function freeMorphShapePathBindings(arg0:cpp.Star<cpp.Void>):Void;
+	public static function freeMorphShapePathBindings(arg0:cpp.Star<flight._cpp.raw.types.FlightMorphShapePathBindings>):Void;
 	@:native("flight_free_motion_reading")
 	public static function freeMotionReading(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_free_motion_reading_signal")
@@ -1125,9 +1125,9 @@ extern class RawF {
 	@:native("flight_free_net_state")
 	public static function freeNetState(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_free_node_2d_tween")
-	public static function freeNode2dTween(arg0:cpp.Star<cpp.Void>):Void;
+	public static function freeNode2dTween(arg0:cpp.Star<flight._cpp.raw.types.FlightNode2DTween>):Void;
 	@:native("flight_free_node_2d_tween_list")
-	public static function freeNode2dTweenList(arg0:cpp.Star<cpp.Void>):Void;
+	public static function freeNode2dTweenList(arg0:cpp.Star<flight._cpp.raw.types.FlightNode2DTweenList>):Void;
 	@:native("flight_free_node3_dref_vec_ref")
 	public static function freeNode3DrefVecRef(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_free_node_guard_state")
@@ -1135,11 +1135,11 @@ extern class RawF {
 	@:native("flight_free_node_handle_signal")
 	public static function freeNodeHandleSignal(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_free_node_interaction_state_ref")
-	public static function freeNodeInteractionStateRef(arg0:cpp.Star<cpp.Void>):Void;
+	public static function freeNodeInteractionStateRef(arg0:cpp.Star<flight._cpp.raw.types.FlightNodeInteractionStateRef>):Void;
 	@:native("flight_free_node_interactive_state_flags")
 	public static function freeNodeInteractiveStateFlags(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_free_node_material_data_list")
-	public static function freeNodeMaterialDataList(arg0:cpp.Star<cpp.Void>):Void;
+	public static function freeNodeMaterialDataList(arg0:cpp.Star<flight._cpp.raw.types.FlightNodeMaterialDataList>):Void;
 	@:native("flight_free_notification_active_list_outcome")
 	public static function freeNotificationActiveListOutcome(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_free_notification_cancel_outcome")
@@ -1831,9 +1831,9 @@ extern class RawF {
 	@:native("flight_free_spine_json_registry")
 	public static function freeSpineJsonRegistry(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_free_spine_json_section_handler")
-	public static function freeSpineJsonSectionHandler(arg0:cpp.Star<cpp.Void>):Void;
+	public static function freeSpineJsonSectionHandler(arg0:cpp.Star<flight._cpp.raw.types.FlightSpineJsonSectionHandler>):Void;
 	@:native("flight_free_spine_json_timeline_handler")
-	public static function freeSpineJsonTimelineHandler(arg0:cpp.Star<cpp.Void>):Void;
+	public static function freeSpineJsonTimelineHandler(arg0:cpp.Star<flight._cpp.raw.types.FlightSpineJsonTimelineHandler>):Void;
 	@:native("flight_free_spine_particle_document")
 	public static function freeSpineParticleDocument(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_free_spine_range_value")
@@ -2087,7 +2087,7 @@ extern class RawF {
 	@:native("flight_free_tilemap_format_entry")
 	public static function freeTilemapFormatEntry(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_free_tilemap_format_entry_kind_map")
-	public static function freeTilemapFormatEntryKindMap(arg0:cpp.Star<cpp.Void>):Void;
+	public static function freeTilemapFormatEntryKindMap(arg0:cpp.Star<flight._cpp.raw.types.FlightTilemapRegistry>):Void;
 	@:native("flight_free_tilemap_import_options")
 	public static function freeTilemapImportOptions(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_free_tileset_format_descriptor")
@@ -2095,7 +2095,7 @@ extern class RawF {
 	@:native("flight_free_tileset_format_entry")
 	public static function freeTilesetFormatEntry(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_free_tileset_format_entry_kind_map")
-	public static function freeTilesetFormatEntryKindMap(arg0:cpp.Star<cpp.Void>):Void;
+	public static function freeTilesetFormatEntryKindMap(arg0:cpp.Star<flight._cpp.raw.types.FlightTilesetRegistry>):Void;
 	@:native("flight_free_timeline_frame_arg")
 	public static function freeTimelineFrameArg(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_free_timeline_frame_event")
@@ -2207,7 +2207,7 @@ extern class RawF {
 	@:native("flight_free_triangle_batch_signals_ref")
 	public static function freeTriangleBatchSignalsRef(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_free_tween_color")
-	public static function freeTweenColor(arg0:cpp.Star<cpp.Void>):Void;
+	public static function freeTweenColor(arg0:cpp.Star<flight._cpp.raw.types.FlightTweenColor>):Void;
 	@:native("flight_free_tween_manager_options")
 	public static function freeTweenManagerOptions(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_free_tween_options")
@@ -2285,13 +2285,13 @@ extern class RawF {
 	@:native("flight_free_web_gl_context_attributes")
 	public static function freeWebGlContextAttributes(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_free_wgpu_bind_group")
-	public static function freeWgpuBindGroup(arg0:cpp.Star<cpp.Void>):Void;
+	public static function freeWgpuBindGroup(arg0:cpp.Star<flight._cpp.raw.types.FlightWgpuBindGroup>):Void;
 	@:native("flight_free_wgpu_bind_group_descriptor")
-	public static function freeWgpuBindGroupDescriptor(arg0:cpp.Star<cpp.Void>):Void;
+	public static function freeWgpuBindGroupDescriptor(arg0:cpp.Star<flight._cpp.raw.types.FlightWgpuBindGroupDescriptor>):Void;
 	@:native("flight_free_wgpu_bind_group_layout")
-	public static function freeWgpuBindGroupLayout(arg0:cpp.Star<cpp.Void>):Void;
+	public static function freeWgpuBindGroupLayout(arg0:cpp.Star<flight._cpp.raw.types.FlightWgpuBindGroupLayout>):Void;
 	@:native("flight_free_wgpu_bind_group_layout_descriptor")
-	public static function freeWgpuBindGroupLayoutDescriptor(arg0:cpp.Star<cpp.Void>):Void;
+	public static function freeWgpuBindGroupLayoutDescriptor(arg0:cpp.Star<flight._cpp.raw.types.FlightWgpuBindGroupLayoutDescriptor>):Void;
 	@:native("flight_free_wgpu_blend_component_realization")
 	public static function freeWgpuBlendComponentRealization(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_free_wgpu_blend_realization")
@@ -2299,11 +2299,15 @@ extern class RawF {
 	@:native("flight_free_wgpu_blend_realization_kind_map")
 	public static function freeWgpuBlendRealizationKindMap(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_free_wgpu_buffer")
-	public static function freeWgpuBuffer(arg0:cpp.Star<cpp.Void>):Void;
+	public static function freeWgpuBuffer(arg0:cpp.Star<flight._cpp.raw.types.FlightWgpuBuffer>):Void;
 	@:native("flight_free_wgpu_color_lut_texture_cache")
 	public static function freeWgpuColorLutTextureCache(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_free_wgpu_compressed_texture_support")
 	public static function freeWgpuCompressedTextureSupport(arg0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_free_wgpu_custom_render_target")
+	public static function freeWgpuCustomRenderTarget(arg0:cpp.Star<flight._cpp.raw.types.FlightWgpuCustomRenderTarget>):Void;
+	@:native("flight_free_wgpu_custom_texture_explanation")
+	public static function freeWgpuCustomTextureExplanation(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_free_wgpu_device_lost_info")
 	public static function freeWgpuDeviceLostInfo(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_free_wgpu_device_lost_info_signal")
@@ -2327,11 +2331,11 @@ extern class RawF {
 	@:native("flight_free_wgpu_render_options_fragment")
 	public static function freeWgpuRenderOptionsFragment(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_free_wgpu_render_pass_handle")
-	public static function freeWgpuRenderPassHandle(arg0:cpp.Star<cpp.Void>):Void;
+	public static function freeWgpuRenderPassHandle(arg0:cpp.Star<flight._cpp.raw.types.FlightWgpuRenderPassHandle>):Void;
 	@:native("flight_free_wgpu_render_pass_viewport")
 	public static function freeWgpuRenderPassViewport(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_free_wgpu_render_pipeline_descriptor")
-	public static function freeWgpuRenderPipelineDescriptor(arg0:cpp.Star<cpp.Void>):Void;
+	public static function freeWgpuRenderPipelineDescriptor(arg0:cpp.Star<flight._cpp.raw.types.FlightWgpuRenderPipelineDescriptor>):Void;
 	@:native("flight_free_wgpu_render_registries")
 	public static function freeWgpuRenderRegistries(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_free_wgpu_render_state")
@@ -2353,7 +2357,9 @@ extern class RawF {
 	@:native("flight_free_wgpu_render_texture_pool")
 	public static function freeWgpuRenderTexturePool(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_free_wgpu_sampler")
-	public static function freeWgpuSampler(arg0:cpp.Star<cpp.Void>):Void;
+	public static function freeWgpuSampler(arg0:cpp.Star<flight._cpp.raw.types.FlightWgpuSampler>):Void;
+	@:native("flight_free_wgpu_sampler_descriptor")
+	public static function freeWgpuSamplerDescriptor(arg0:cpp.Star<flight._cpp.raw.types.FlightWgpuSamplerDescriptor>):Void;
 	@:native("flight_free_wgpu_scene_2d_render_proxies")
 	public static function freeWgpuScene2dRenderProxies(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_free_wgpu_scene3_dforward_light_list")
@@ -2367,7 +2373,7 @@ extern class RawF {
 	@:native("flight_free_wgpu_screen_render_target_ref")
 	public static function freeWgpuScreenRenderTargetRef(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_free_wgpu_shader_module")
-	public static function freeWgpuShaderModule(arg0:cpp.Star<cpp.Void>):Void;
+	public static function freeWgpuShaderModule(arg0:cpp.Star<flight._cpp.raw.types.FlightWgpuShaderModule>):Void;
 	@:native("flight_free_wgpu_shape_mesh")
 	public static function freeWgpuShapeMesh(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_free_wgpu_shape_mesh_buffers")
@@ -2385,13 +2391,13 @@ extern class RawF {
 	@:native("flight_free_wgpu_texture_render_target_ref")
 	public static function freeWgpuTextureRenderTargetRef(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_free_wgpu_texture_view")
-	public static function freeWgpuTextureView(arg0:cpp.Star<cpp.Void>):Void;
+	public static function freeWgpuTextureView(arg0:cpp.Star<flight._cpp.raw.types.FlightWgpuTextureView>):Void;
 	@:native("flight_free_wgpu_triangles_buffers")
 	public static function freeWgpuTrianglesBuffers(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_free_wgpu_uniform_endianness_explanation")
 	public static function freeWgpuUniformEndiannessExplanation(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_free_wgpu_velocity_writer")
-	public static function freeWgpuVelocityWriter(arg0:cpp.Star<cpp.Void>):Void;
+	public static function freeWgpuVelocityWriter(arg0:cpp.Star<flight._cpp.raw.types.FlightWgpuVelocityWriter>):Void;
 	@:native("flight_free_window_bounds")
 	public static function freeWindowBounds(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_free_window_controller")

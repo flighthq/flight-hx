@@ -19,13 +19,13 @@ extern class RawA {
 	@:native("flight_accumulate_physics_3d_joint_row_reaction__physics3_dslider_joint")
 	public static function accumulatePhysics3dJointRowReaction_physics3DsliderJoint(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:Int, arg4:Int, arg5:Float):Void;
 	@:native("flight_acquire_asset_bytes")
-	public static function acquireAssetBytes(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar):cpp.Star<cpp.Void>;
+	public static function acquireAssetBytes(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar):cpp.Star<flight._cpp.raw.types.FlightAssetByteAcquisition>;
 	@:native("flight_acquire_path_mesh")
 	public static function acquirePathMesh(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Float):cpp.Star<cpp.Void>;
 	@:native("flight_acquire_path_mesh_typed")
 	public static function acquirePathMeshTyped(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Float):cpp.Star<cpp.Void>;
 	@:native("flight_acquire_power_keep_awake")
-	public static function acquirePowerKeepAwake(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>):Void;
+	public static function acquirePowerKeepAwake(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, arg3:cpp.Star<cpp.Void>):Void;
 	@:native("flight_acquire_shaped_run")
 	public static function acquireShapedRun(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_acquire_wgpu_render_texture")
@@ -159,27 +159,27 @@ extern class RawA {
 	@:native("flight_append_shape_tangent_arc_to")
 	public static function appendShapeTangentArcTo(arg0:flight._cpp.FlightNode, arg1:Float, arg2:Float, arg3:Float, arg4:Float, arg5:Float):Void;
 	@:native("flight_append_text_file")
-	public static function appendTextFile(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar, arg2:cpp.ConstCharStar, arg3:cpp.Star<cpp.Void>, arg4:cpp.Star<cpp.Void>, arg5:cpp.Star<cpp.Void>):Void;
+	public static function appendTextFile(arg0:cpp.RawConstPointer<cpp.Void>, arg1:cpp.ConstCharStar, arg2:cpp.ConstCharStar, arg3:cpp.Star<cpp.Void>, arg4:cpp.Function<cpp.RawPointer<cpp.Void>->Bool->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, arg5:cpp.Star<cpp.Void>):Void;
 	@:native("flight_append_tree_view_controller_options_item")
 	public static function appendTreeViewControllerOptionsItem(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_append_wgpu_bind_group_buffer")
-	public static function appendWgpuBindGroupBuffer(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:cpp.Star<cpp.Void>, arg3:haxe.Int64, arg4:haxe.Int64):Bool;
+	public static function appendWgpuBindGroupBuffer(arg0:cpp.Star<flight._cpp.raw.types.FlightWgpuBindGroupDescriptor>, arg1:Int, arg2:cpp.ConstStar<flight._cpp.raw.types.FlightWgpuBuffer>, arg3:haxe.Int64, arg4:haxe.Int64):Bool;
 	@:native("flight_append_wgpu_bind_group_layout_buffer")
-	public static function appendWgpuBindGroupLayoutBuffer(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:Int, arg3:Bool, arg4:Bool):Bool;
+	public static function appendWgpuBindGroupLayoutBuffer(arg0:cpp.Star<flight._cpp.raw.types.FlightWgpuBindGroupLayoutDescriptor>, arg1:Int, arg2:Int, arg3:Bool, arg4:Bool):Bool;
 	@:native("flight_append_wgpu_bind_group_layout_sampler")
-	public static function appendWgpuBindGroupLayoutSampler(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:Int, arg3:Bool):Bool;
+	public static function appendWgpuBindGroupLayoutSampler(arg0:cpp.Star<flight._cpp.raw.types.FlightWgpuBindGroupLayoutDescriptor>, arg1:Int, arg2:Int, arg3:Bool):Bool;
 	@:native("flight_append_wgpu_bind_group_layout_texture")
-	public static function appendWgpuBindGroupLayoutTexture(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:Int, arg3:Int):Bool;
+	public static function appendWgpuBindGroupLayoutTexture(arg0:cpp.Star<flight._cpp.raw.types.FlightWgpuBindGroupLayoutDescriptor>, arg1:Int, arg2:Int, arg3:Int):Bool;
 	@:native("flight_append_wgpu_bind_group_sampler")
-	public static function appendWgpuBindGroupSampler(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:cpp.Star<cpp.Void>):Bool;
+	public static function appendWgpuBindGroupSampler(arg0:cpp.Star<flight._cpp.raw.types.FlightWgpuBindGroupDescriptor>, arg1:Int, arg2:cpp.ConstStar<flight._cpp.raw.types.FlightWgpuSampler>):Bool;
 	@:native("flight_append_wgpu_bind_group_texture_view")
-	public static function appendWgpuBindGroupTextureView(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:cpp.Star<cpp.Void>):Bool;
+	public static function appendWgpuBindGroupTextureView(arg0:cpp.Star<flight._cpp.raw.types.FlightWgpuBindGroupDescriptor>, arg1:Int, arg2:cpp.ConstStar<flight._cpp.raw.types.FlightWgpuTextureView>):Bool;
 	@:native("flight_append_wgpu_render_pipeline_bind_group_layout")
-	public static function appendWgpuRenderPipelineBindGroupLayout(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Bool;
+	public static function appendWgpuRenderPipelineBindGroupLayout(arg0:cpp.Star<flight._cpp.raw.types.FlightWgpuRenderPipelineDescriptor>, arg1:cpp.ConstStar<flight._cpp.raw.types.FlightWgpuBindGroupLayout>):Bool;
 	@:native("flight_append_wgpu_render_pipeline_vertex_attribute")
-	public static function appendWgpuRenderPipelineVertexAttribute(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:haxe.Int64, arg3:Int):Bool;
+	public static function appendWgpuRenderPipelineVertexAttribute(arg0:cpp.Star<flight._cpp.raw.types.FlightWgpuRenderPipelineDescriptor>, arg1:Int, arg2:haxe.Int64, arg3:Int):Bool;
 	@:native("flight_append_wgpu_render_pipeline_vertex_buffer")
-	public static function appendWgpuRenderPipelineVertexBuffer(arg0:cpp.Star<cpp.Void>, arg1:haxe.Int64, arg2:Int):Bool;
+	public static function appendWgpuRenderPipelineVertexBuffer(arg0:cpp.Star<flight._cpp.raw.types.FlightWgpuRenderPipelineDescriptor>, arg1:haxe.Int64, arg2:Int):Bool;
 	@:native("flight_append_wgpu_render_texture_descriptor_list")
 	public static function appendWgpuRenderTextureDescriptorList(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_apply_animation_clip_to_scene3d")
@@ -191,7 +191,7 @@ extern class RawA {
 	@:native("flight_apply_convolution_effect_large_kernel_to_wgpu")
 	public static function applyConvolutionEffectLargeKernelToWgpu(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>):Void;
 	@:native("flight_apply_node_2d_tween")
-	public static function applyNode2dTween(arg0:cpp.Star<cpp.Void>, arg1:flight._cpp.FlightNode, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int):Bool;
+	public static function applyNode2dTween(arg0:cpp.Star<cpp.Void>, arg1:flight._cpp.FlightNode, arg2:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Char>>, arg3:cpp.RawConstPointer<cpp.Float64>, arg4:Int):Bool;
 	@:native("flight_apply_particle_collisions")
 	public static function applyParticleCollisions(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:cpp.Star<cpp.Void>, arg3:Int, arg4:Int, arg5:cpp.Star<cpp.Void>, arg6:cpp.Star<cpp.Void>):Void;
 	@:native("flight_apply_particle_forces")
@@ -223,7 +223,7 @@ extern class RawA {
 	@:native("flight_apply_symmetric_tensor")
 	public static function applySymmetricTensor(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Float, arg3:Float, arg4:Float):Void;
 	@:native("flight_apply_tilemap_import_options")
-	public static function applyTilemapImportOptions(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>):Void;
+	public static function applyTilemapImportOptions(arg0:cpp.Star<flight._cpp.raw.types.FlightTilemapRegistry>, arg1:cpp.Star<flight._cpp.raw.types.FlightTilesetRegistry>, arg2:cpp.Star<cpp.Void>):Void;
 	@:native("flight_are_asset_guards_enabled")
 	public static function areAssetGuardsEnabled(arg0:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_are_net_guards_enabled")
@@ -257,31 +257,31 @@ extern class RawA {
 	@:native("flight_assert_physics_3d_world_not_stepping")
 	public static function assertPhysics3dWorldNotStepping(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_attach_entity_binding")
-	public static function attachEntityBinding(arg0:flight._cpp.FlightNode, arg1:cpp.Star<cpp.Void>):Bool;
+	public static function attachEntityBinding(arg0:flight._cpp.FlightNode, arg1:cpp.ConstStar<flight._cpp.raw.types.FlightEntityBinding>):Bool;
 	@:native("flight_attach_global_shortcut")
-	public static function attachGlobalShortcut(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:cpp.Star<cpp.Void>):Void;
+	public static function attachGlobalShortcut(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, arg4:cpp.Star<cpp.Void>):Void;
 	@:native("flight_attach_gltf_pbr_extension")
 	public static function attachGltfPbrExtension(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_attach_midi_access_state_subscription")
-	public static function attachMidiAccessStateSubscription(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>):Void;
+	public static function attachMidiAccessStateSubscription(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, arg3:cpp.Star<cpp.Void>):Void;
 	@:native("flight_attach_midi_input_message_subscription")
-	public static function attachMidiInputMessageSubscription(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>):Void;
+	public static function attachMidiInputMessageSubscription(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, arg3:cpp.Star<cpp.Void>):Void;
 	@:native("flight_attach_midi_port_state_subscription")
-	public static function attachMidiPortStateSubscription(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>):Void;
+	public static function attachMidiPortStateSubscription(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, arg3:cpp.Star<cpp.Void>):Void;
 	@:native("flight_attach_notification_action_subscription")
-	public static function attachNotificationActionSubscription(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>):Void;
+	public static function attachNotificationActionSubscription(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, arg3:cpp.Star<cpp.Void>):Void;
 	@:native("flight_attach_notification_click_subscription")
-	public static function attachNotificationClickSubscription(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>):Void;
+	public static function attachNotificationClickSubscription(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, arg3:cpp.Star<cpp.Void>):Void;
 	@:native("flight_attach_notification_dismiss_subscription")
-	public static function attachNotificationDismissSubscription(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>):Void;
+	public static function attachNotificationDismissSubscription(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, arg3:cpp.Star<cpp.Void>):Void;
 	@:native("flight_attach_notification_received_subscription")
-	public static function attachNotificationReceivedSubscription(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>):Void;
+	public static function attachNotificationReceivedSubscription(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, arg3:cpp.Star<cpp.Void>):Void;
 	@:native("flight_attach_notification_reply_subscription")
-	public static function attachNotificationReplySubscription(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>):Void;
+	public static function attachNotificationReplySubscription(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, arg3:cpp.Star<cpp.Void>):Void;
 	@:native("flight_attach_share_signals")
 	public static function attachShareSignals(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Void;
 	@:native("flight_attach_soft_keyboard")
-	public static function attachSoftKeyboard(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:cpp.Star<cpp.Void>):Void;
+	public static function attachSoftKeyboard(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.UInt32->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, arg4:cpp.Star<cpp.Void>):Void;
 	@:native("flight_awd2_block_header_bytes")
 	public static function awd2BlockHeaderBytes():Int;
 	@:native("flight_awd2_compression_deflate")

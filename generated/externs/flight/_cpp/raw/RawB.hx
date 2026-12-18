@@ -3,9 +3,9 @@ package flight._cpp.raw;
 // Raw externs generated from the native surface for C functions no typed extern binds.
 extern class RawB {
 	@:native("flight_bake_color_lut_for_run")
-	public static function bakeColorLutForRun(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int, arg3:haxe.Int64):cpp.Star<cpp.Void>;
+	public static function bakeColorLutForRun(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, arg2:Int, arg3:haxe.Int64):cpp.Star<cpp.Void>;
 	@:native("flight_bake_wgpu_effect_cache")
-	public static function bakeWgpuEffectCache(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:flight._cpp.FlightNode, arg5:cpp.Star<cpp.Void>, arg6:Int, arg7:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function bakeWgpuEffectCache(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:flight._cpp.FlightNode, arg5:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, arg6:Int, arg7:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_batch_format")
 	public static function batchFormat(arg0:cpp.ConstCharStar):haxe.Int64;
 	@:native("flight_begin_joint_solve__physics3_dball_and_socket_joint")
@@ -25,11 +25,11 @@ extern class RawB {
 	@:native("flight_begin_log_group")
 	public static function beginLogGroup(arg0:cpp.Star<cpp.Void>, arg1:Float, arg2:cpp.ConstCharStar, arg3:cpp.ConstCharStar):Void;
 	@:native("flight_begin_wgpu_effect_pass")
-	public static function beginWgpuEffectPass(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:Int):cpp.Star<cpp.Void>;
+	public static function beginWgpuEffectPass(arg0:cpp.Star<flight._cpp.raw.types.FlightWgpuRenderPassHandle>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:Int):cpp.Star<flight._cpp.raw.types.FlightWgpuRenderPassHandle>;
 	@:native("flight_begin_wgpu_frame")
 	public static function beginWgpuFrame(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_begin_wgpu_render_pass")
-	public static function beginWgpuRenderPass(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function beginWgpuRenderPass(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>):cpp.Star<flight._cpp.raw.types.FlightWgpuRenderPassHandle>;
 	@:native("flight_bitmap_as_texture_source")
 	public static function bitmapAsTextureSource(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_bitmap_font_all_formats")
@@ -69,7 +69,7 @@ extern class RawB {
 	@:native("flight_build_md5_skeleton_document")
 	public static function buildMd5SkeletonDocument(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int, arg3:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_build_particle_color_curve")
-	public static function buildParticleColorCurve(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):cpp.Star<cpp.Void>;
+	public static function buildParticleColorCurve(arg0:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.Float32->cpp.RawPointer<cpp.Float32>->Bool, cpp.abi.Abi>, arg1:cpp.Star<cpp.Void>, arg2:Int):cpp.Star<cpp.Void>;
 	@:native("flight_build_particle_color_curve_result_free")
 	public static function buildParticleColorCurveResultFree(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_build_particle_color_curve_result_get")
@@ -105,9 +105,9 @@ extern class RawB {
 	@:native("flight_build_texture_atlas_region_index")
 	public static function buildTextureAtlasRegionIndex(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Void;
 	@:native("flight_build_three_ds_chunk_dispatch")
-	public static function buildThreeDsChunkDispatch(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Void;
+	public static function buildThreeDsChunkDispatch(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, arg2:Int):Void;
 	@:native("flight_build_tilemap_layers_from_tiled")
-	public static function buildTilemapLayersFromTiled(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function buildTilemapLayersFromTiled(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>, cpp.abi.Abi>, arg3:cpp.Star<cpp.Void>, arg4:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_build_tilemap_layers_from_tiled_result_free")
 	public static function buildTilemapLayersFromTiledResultFree(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_build_tilemap_layers_from_tiled_result_get")

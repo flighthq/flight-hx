@@ -7,9 +7,9 @@ extern class RawI {
 	@:native("flight_index_mesh_geometry_vertices")
 	public static function indexMeshGeometryVertices(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_index_of_bone")
-	public static function indexOfBone(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:cpp.ConstCharStar):Int;
+	public static function indexOfBone(arg0:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, arg1:Int, arg2:cpp.ConstCharStar):Int;
 	@:native("flight_index_of_spine_slot")
-	public static function indexOfSpineSlot(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:cpp.ConstCharStar):Int;
+	public static function indexOfSpineSlot(arg0:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, arg1:Int, arg2:cpp.ConstCharStar):Int;
 	@:native("flight_init_node_appearance_runtime_trait")
 	public static function initNodeAppearanceRuntimeTrait(arg0:flight._cpp.FlightNode):Bool;
 	@:native("flight_init_node_bounds_rectangle_runtime_trait")
@@ -37,7 +37,7 @@ extern class RawI {
 	@:native("flight_insert_spatial_object_3d")
 	public static function insertSpatialObject3d(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_install_downloaded_update")
-	public static function installDownloadedUpdate(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>):Void;
+	public static function installDownloadedUpdate(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, arg3:cpp.Star<cpp.Void>):Void;
 	@:native("flight_integrate_physics_3d_continuous")
 	public static function integratePhysics3dContinuous(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Float):Void;
 	@:native("flight_integrate_rigid_body_3d_pose")
@@ -151,5 +151,5 @@ extern class RawI {
 	@:native("flight_is_woff2_point_on_curve")
 	public static function isWoff2PointOnCurve(arg0:Int):Bool;
 	@:native("flight_iterate_instanced_mesh_instances")
-	public static function iterateInstancedMeshInstances(arg0:flight._cpp.FlightNode, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>):Void;
+	public static function iterateInstancedMeshInstances(arg0:flight._cpp.FlightNode, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.Int32->cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>):Void;
 }

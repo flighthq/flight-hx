@@ -688,10 +688,14 @@ extern class RawE {
 	public static function explainWgpuRenderRegistriesMisses(arg0:hl.Bytes):hl.Bytes;
 	@:hlNative("flight", "flight_explain_wgpu_render_texture")
 	public static function explainWgpuRenderTexture(arg0:hl.Bytes, arg1:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_explain_wgpu_sampler_lod_bias")
+	public static function explainWgpuSamplerLodBias(arg0:Single):hl.Bytes;
 	@:hlNative("flight", "flight_explain_wgpu_scene_2d_pipeline_coverage")
 	public static function explainWgpuScene2dPipelineCoverage(arg0:hl.Bytes, arg1:flight._hl.FlightNode):hl.Bytes;
 	@:hlNative("flight", "flight_explain_wgpu_scene_3d_pipeline_coverage")
 	public static function explainWgpuScene3dPipelineCoverage(arg0:hl.Bytes, arg1:flight._hl.FlightNode, arg2:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_explain_wgpu_texture")
+	public static function explainWgpuTexture(arg0:hl.Bytes, arg1:hl.Bytes):hl.Bytes;
 	@:hlNative("flight", "flight_explain_wgpu_texture_resolution__texture")
 	public static function explainWgpuTextureResolution_texture(arg0:hl.Bytes, arg1:hl.Bytes):hl.Bytes;
 	@:hlNative("flight", "flight_explain_wgpu_uniform_endianness")

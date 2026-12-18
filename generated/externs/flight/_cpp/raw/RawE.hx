@@ -13,9 +13,9 @@ extern class RawE {
 	@:native("flight_emit_animation_clip_event_signal_safe")
 	public static function emitAnimationClipEventSignalSafe(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Void;
 	@:native("flight_emit_app_lifecycle_state_bag_signal")
-	public static function emitAppLifecycleStateBagSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Bool;
+	public static function emitAppLifecycleStateBagSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstStar<flight._cpp.raw.types.FlightSignalPayloadRef>):Bool;
 	@:native("flight_emit_app_lifecycle_state_bag_signal_safe")
-	public static function emitAppLifecycleStateBagSignalSafe(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Bool;
+	public static function emitAppLifecycleStateBagSignalSafe(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstStar<flight._cpp.raw.types.FlightSignalPayloadRef>):Bool;
 	@:native("flight_emit_app_lifecycle_state_signal")
 	public static function emitAppLifecycleStateSignal(arg0:cpp.Star<cpp.Void>, arg1:Int):Void;
 	@:native("flight_emit_app_lifecycle_state_signal_safe")
@@ -45,9 +45,9 @@ extern class RawE {
 	@:native("flight_emit_f32_signal_safe")
 	public static function emitF32SignalSafe(arg0:cpp.Star<cpp.Void>, arg1:Single):Void;
 	@:native("flight_emit_f64_f64_signal")
-	public static function emitF64F64Signal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Bool;
+	public static function emitF64F64Signal(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstStar<flight._cpp.raw.types.FlightSignalPayloadRef>):Bool;
 	@:native("flight_emit_f64_f64_signal_safe")
-	public static function emitF64F64SignalSafe(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Bool;
+	public static function emitF64F64SignalSafe(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstStar<flight._cpp.raw.types.FlightSignalPayloadRef>):Bool;
 	@:native("flight_emit_f64_signal")
 	public static function emitF64Signal(arg0:cpp.Star<cpp.Void>, arg1:Float):Void;
 	@:native("flight_emit_f64_signal_safe")
@@ -69,17 +69,17 @@ extern class RawE {
 	@:native("flight_emit_gui_pointer")
 	public static function emitGuiPointer(arg0:flight._cpp.FlightNode, arg1:Int, arg2:cpp.Star<cpp.Void>):Void;
 	@:native("flight_emit_i32_i32_i16_signal")
-	public static function emitI32I32I16Signal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Bool;
+	public static function emitI32I32I16Signal(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstStar<flight._cpp.raw.types.FlightSignalPayloadRef>):Bool;
 	@:native("flight_emit_i32_i32_i16_signal_safe")
-	public static function emitI32I32I16SignalSafe(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Bool;
+	public static function emitI32I32I16SignalSafe(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstStar<flight._cpp.raw.types.FlightSignalPayloadRef>):Bool;
 	@:native("flight_emit_i32_i32_i32_i32_signal")
-	public static function emitI32I32I32I32Signal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Bool;
+	public static function emitI32I32I32I32Signal(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstStar<flight._cpp.raw.types.FlightSignalPayloadRef>):Bool;
 	@:native("flight_emit_i32_i32_i32_i32_signal_safe")
-	public static function emitI32I32I32I32SignalSafe(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Bool;
+	public static function emitI32I32I32I32SignalSafe(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstStar<flight._cpp.raw.types.FlightSignalPayloadRef>):Bool;
 	@:native("flight_emit_i32_i32_i32_signal")
-	public static function emitI32I32I32Signal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Bool;
+	public static function emitI32I32I32Signal(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstStar<flight._cpp.raw.types.FlightSignalPayloadRef>):Bool;
 	@:native("flight_emit_i32_i32_i32_signal_safe")
-	public static function emitI32I32I32SignalSafe(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Bool;
+	public static function emitI32I32I32SignalSafe(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstStar<flight._cpp.raw.types.FlightSignalPayloadRef>):Bool;
 	@:native("flight_emit_i32_signal")
 	public static function emitI32Signal(arg0:cpp.Star<cpp.Void>, arg1:Int):Void;
 	@:native("flight_emit_i32_signal_safe")
@@ -145,29 +145,29 @@ extern class RawE {
 	@:native("flight_emit_net_progress_signal_safe")
 	public static function emitNetProgressSignalSafe(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Void;
 	@:native("flight_emit_node_handle_signal")
-	public static function emitNodeHandleSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Bool;
+	public static function emitNodeHandleSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstStar<flight._cpp.raw.types.FlightSignalPayloadRef>):Bool;
 	@:native("flight_emit_node_handle_signal_safe")
-	public static function emitNodeHandleSignalSafe(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Bool;
+	public static function emitNodeHandleSignalSafe(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstStar<flight._cpp.raw.types.FlightSignalPayloadRef>):Bool;
 	@:native("flight_emit_notification_signal")
 	public static function emitNotificationSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Void;
 	@:native("flight_emit_notification_signal_safe")
 	public static function emitNotificationSignalSafe(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Void;
 	@:native("flight_emit_option_host_text_shaper_capability_signal")
-	public static function emitOptionHostTextShaperCapabilitySignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Bool;
+	public static function emitOptionHostTextShaperCapabilitySignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstStar<flight._cpp.raw.types.FlightSignalPayloadRef>):Bool;
 	@:native("flight_emit_option_host_text_shaper_capability_signal_safe")
-	public static function emitOptionHostTextShaperCapabilitySignalSafe(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Bool;
+	public static function emitOptionHostTextShaperCapabilitySignalSafe(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstStar<flight._cpp.raw.types.FlightSignalPayloadRef>):Bool;
 	@:native("flight_emit_option_node_ref_signal")
-	public static function emitOptionNodeRefSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Bool;
+	public static function emitOptionNodeRefSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstStar<flight._cpp.raw.types.FlightSignalPayloadRef>):Bool;
 	@:native("flight_emit_option_node_ref_signal_safe")
-	public static function emitOptionNodeRefSignalSafe(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Bool;
+	public static function emitOptionNodeRefSignalSafe(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstStar<flight._cpp.raw.types.FlightSignalPayloadRef>):Bool;
 	@:native("flight_emit_option_ref_gui_dialog_entry_signal")
-	public static function emitOptionRefGuiDialogEntrySignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Bool;
+	public static function emitOptionRefGuiDialogEntrySignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstStar<flight._cpp.raw.types.FlightSignalPayloadRef>):Bool;
 	@:native("flight_emit_option_ref_gui_dialog_entry_signal_safe")
-	public static function emitOptionRefGuiDialogEntrySignalSafe(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Bool;
+	public static function emitOptionRefGuiDialogEntrySignalSafe(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstStar<flight._cpp.raw.types.FlightSignalPayloadRef>):Bool;
 	@:native("flight_emit_option_ref_tree_view_controller_item_signal")
-	public static function emitOptionRefTreeViewControllerItemSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Bool;
+	public static function emitOptionRefTreeViewControllerItemSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstStar<flight._cpp.raw.types.FlightSignalPayloadRef>):Bool;
 	@:native("flight_emit_option_ref_tree_view_controller_item_signal_safe")
-	public static function emitOptionRefTreeViewControllerItemSignalSafe(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Bool;
+	public static function emitOptionRefTreeViewControllerItemSignalSafe(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstStar<flight._cpp.raw.types.FlightSignalPayloadRef>):Bool;
 	@:native("flight_emit_orientation_reading_signal")
 	public static function emitOrientationReadingSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Void;
 	@:native("flight_emit_orientation_reading_signal_safe")
@@ -205,25 +205,25 @@ extern class RawE {
 	@:native("flight_emit_quaternion_reading_signal_safe")
 	public static function emitQuaternionReadingSignalSafe(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Void;
 	@:native("flight_emit_ref_notification_string_signal")
-	public static function emitRefNotificationStringSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Bool;
+	public static function emitRefNotificationStringSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstStar<flight._cpp.raw.types.FlightSignalPayloadRef>):Bool;
 	@:native("flight_emit_ref_notification_string_signal_safe")
-	public static function emitRefNotificationStringSignalSafe(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Bool;
+	public static function emitRefNotificationStringSignalSafe(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstStar<flight._cpp.raw.types.FlightSignalPayloadRef>):Bool;
 	@:native("flight_emit_ref_notification_string_string_signal")
-	public static function emitRefNotificationStringStringSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Bool;
+	public static function emitRefNotificationStringStringSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstStar<flight._cpp.raw.types.FlightSignalPayloadRef>):Bool;
 	@:native("flight_emit_ref_notification_string_string_signal_safe")
-	public static function emitRefNotificationStringStringSignalSafe(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Bool;
+	public static function emitRefNotificationStringStringSignalSafe(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstStar<flight._cpp.raw.types.FlightSignalPayloadRef>):Bool;
 	@:native("flight_emit_ref_tree_view_controller_item_bool_signal")
-	public static function emitRefTreeViewControllerItemBoolSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Bool;
+	public static function emitRefTreeViewControllerItemBoolSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstStar<flight._cpp.raw.types.FlightSignalPayloadRef>):Bool;
 	@:native("flight_emit_ref_tree_view_controller_item_bool_signal_safe")
-	public static function emitRefTreeViewControllerItemBoolSignalSafe(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Bool;
+	public static function emitRefTreeViewControllerItemBoolSignalSafe(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstStar<flight._cpp.raw.types.FlightSignalPayloadRef>):Bool;
 	@:native("flight_emit_render_registry_table_kind_signal")
-	public static function emitRenderRegistryTableKindSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Bool;
+	public static function emitRenderRegistryTableKindSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstStar<flight._cpp.raw.types.FlightSignalPayloadRef>):Bool;
 	@:native("flight_emit_render_registry_table_kind_signal_safe")
-	public static function emitRenderRegistryTableKindSignalSafe(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Bool;
+	public static function emitRenderRegistryTableKindSignalSafe(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstStar<flight._cpp.raw.types.FlightSignalPayloadRef>):Bool;
 	@:native("flight_emit_resource_load_reports_signal")
-	public static function emitResourceLoadReportsSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Bool;
+	public static function emitResourceLoadReportsSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstStar<flight._cpp.raw.types.FlightSignalPayloadRef>):Bool;
 	@:native("flight_emit_resource_load_reports_signal_safe")
-	public static function emitResourceLoadReportsSignalSafe(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Bool;
+	public static function emitResourceLoadReportsSignalSafe(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstStar<flight._cpp.raw.types.FlightSignalPayloadRef>):Bool;
 	@:native("flight_emit_rotation_rate_reading_signal")
 	public static function emitRotationRateReadingSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Void;
 	@:native("flight_emit_rotation_rate_reading_signal_safe")
@@ -285,21 +285,21 @@ extern class RawE {
 	@:native("flight_emit_storage_change_signal_safe")
 	public static function emitStorageChangeSignalSafe(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Void;
 	@:native("flight_emit_string_signal")
-	public static function emitStringSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Bool;
+	public static function emitStringSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstStar<flight._cpp.raw.types.FlightSignalPayloadRef>):Bool;
 	@:native("flight_emit_string_signal_safe")
-	public static function emitStringSignalSafe(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Bool;
+	public static function emitStringSignalSafe(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstStar<flight._cpp.raw.types.FlightSignalPayloadRef>):Bool;
 	@:native("flight_emit_string_unknown_signal")
-	public static function emitStringUnknownSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Bool;
+	public static function emitStringUnknownSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstStar<flight._cpp.raw.types.FlightSignalPayloadRef>):Bool;
 	@:native("flight_emit_string_unknown_signal_safe")
-	public static function emitStringUnknownSignalSafe(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Bool;
+	public static function emitStringUnknownSignalSafe(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstStar<flight._cpp.raw.types.FlightSignalPayloadRef>):Bool;
 	@:native("flight_emit_string_unknown_usize_signal")
-	public static function emitStringUnknownUsizeSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Bool;
+	public static function emitStringUnknownUsizeSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstStar<flight._cpp.raw.types.FlightSignalPayloadRef>):Bool;
 	@:native("flight_emit_string_unknown_usize_signal_safe")
-	public static function emitStringUnknownUsizeSignalSafe(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Bool;
+	public static function emitStringUnknownUsizeSignalSafe(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstStar<flight._cpp.raw.types.FlightSignalPayloadRef>):Bool;
 	@:native("flight_emit_string_usize_f64_signal")
-	public static function emitStringUsizeF64Signal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Bool;
+	public static function emitStringUsizeF64Signal(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstStar<flight._cpp.raw.types.FlightSignalPayloadRef>):Bool;
 	@:native("flight_emit_string_usize_f64_signal_safe")
-	public static function emitStringUsizeF64SignalSafe(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Bool;
+	public static function emitStringUsizeF64SignalSafe(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstStar<flight._cpp.raw.types.FlightSignalPayloadRef>):Bool;
 	@:native("flight_emit_tcp_socket_accepted_signal")
 	public static function emitTcpSocketAcceptedSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Void;
 	@:native("flight_emit_tcp_socket_accepted_signal_safe")
@@ -353,33 +353,33 @@ extern class RawE {
 	@:native("flight_emit_unit_signal_safe")
 	public static function emitUnitSignalSafe(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_emit_unknown_signal")
-	public static function emitUnknownSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Bool;
+	public static function emitUnknownSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstStar<flight._cpp.raw.types.FlightSignalPayloadRef>):Bool;
 	@:native("flight_emit_unknown_signal_safe")
-	public static function emitUnknownSignalSafe(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Bool;
+	public static function emitUnknownSignalSafe(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstStar<flight._cpp.raw.types.FlightSignalPayloadRef>):Bool;
 	@:native("flight_emit_unknown_string_signal")
-	public static function emitUnknownStringSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Bool;
+	public static function emitUnknownStringSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstStar<flight._cpp.raw.types.FlightSignalPayloadRef>):Bool;
 	@:native("flight_emit_unknown_string_signal_safe")
-	public static function emitUnknownStringSignalSafe(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Bool;
+	public static function emitUnknownStringSignalSafe(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstStar<flight._cpp.raw.types.FlightSignalPayloadRef>):Bool;
 	@:native("flight_emit_usize_i32_signal")
-	public static function emitUsizeI32Signal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Bool;
+	public static function emitUsizeI32Signal(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstStar<flight._cpp.raw.types.FlightSignalPayloadRef>):Bool;
 	@:native("flight_emit_usize_i32_signal_safe")
-	public static function emitUsizeI32SignalSafe(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Bool;
+	public static function emitUsizeI32SignalSafe(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstStar<flight._cpp.raw.types.FlightSignalPayloadRef>):Bool;
 	@:native("flight_emit_usize_signal")
 	public static function emitUsizeSignal(arg0:cpp.Star<cpp.Void>, arg1:Int):Void;
 	@:native("flight_emit_usize_signal_safe")
 	public static function emitUsizeSignalSafe(arg0:cpp.Star<cpp.Void>, arg1:Int):Void;
 	@:native("flight_emit_vec_node_ref_signal")
-	public static function emitVecNodeRefSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Bool;
+	public static function emitVecNodeRefSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstStar<flight._cpp.raw.types.FlightSignalPayloadRef>):Bool;
 	@:native("flight_emit_vec_node_ref_signal_safe")
-	public static function emitVecNodeRefSignalSafe(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Bool;
+	public static function emitVecNodeRefSignalSafe(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstStar<flight._cpp.raw.types.FlightSignalPayloadRef>):Bool;
 	@:native("flight_emit_vec_string_signal")
-	public static function emitVecStringSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Bool;
+	public static function emitVecStringSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstStar<flight._cpp.raw.types.FlightSignalPayloadRef>):Bool;
 	@:native("flight_emit_vec_string_signal_safe")
-	public static function emitVecStringSignalSafe(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Bool;
+	public static function emitVecStringSignalSafe(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstStar<flight._cpp.raw.types.FlightSignalPayloadRef>):Bool;
 	@:native("flight_emit_wgpu_device_lost_info_signal")
-	public static function emitWgpuDeviceLostInfoSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Bool;
+	public static function emitWgpuDeviceLostInfoSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstStar<flight._cpp.raw.types.FlightSignalPayloadRef>):Bool;
 	@:native("flight_emit_wgpu_device_lost_info_signal_safe")
-	public static function emitWgpuDeviceLostInfoSignalSafe(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Bool;
+	public static function emitWgpuDeviceLostInfoSignalSafe(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstStar<flight._cpp.raw.types.FlightSignalPayloadRef>):Bool;
 	@:native("flight_empty_synthetic_glyph")
 	public static function emptySyntheticGlyph():cpp.Star<cpp.Void>;
 	@:native("flight_enable_asset_group_load_options_progress")
@@ -387,35 +387,35 @@ extern class RawE {
 	@:native("flight_enable_asset_guards")
 	public static function enableAssetGuards(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Void;
 	@:native("flight_enable_audio_mixer_guards")
-	public static function enableAudioMixerGuards(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:cpp.Star<cpp.Void>):Void;
+	public static function enableAudioMixerGuards(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.Float64, cpp.abi.Abi>, arg3:cpp.Star<cpp.Void>, arg4:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>):Void;
 	@:native("flight_enable_billboard_signals")
 	public static function enableBillboardSignals(arg0:flight._cpp.FlightNode):cpp.Star<cpp.Void>;
 	@:native("flight_enable_bitmap_font_guards")
-	public static function enableBitmapFontGuards(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:cpp.Star<cpp.Void>):Void;
+	public static function enableBitmapFontGuards(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.Float64, cpp.abi.Abi>, arg3:cpp.Star<cpp.Void>, arg4:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>):Void;
 	@:native("flight_enable_bitmap_text_guards")
-	public static function enableBitmapTextGuards(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:cpp.Star<cpp.Void>):Void;
+	public static function enableBitmapTextGuards(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.Float64, cpp.abi.Abi>, arg3:cpp.Star<cpp.Void>, arg4:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>):Void;
 	@:native("flight_enable_camera_guards")
-	public static function enableCameraGuards(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:cpp.Star<cpp.Void>):Void;
+	public static function enableCameraGuards(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.Float64, cpp.abi.Abi>, arg3:cpp.Star<cpp.Void>, arg4:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>):Void;
 	@:native("flight_enable_clock_signals")
 	public static function enableClockSignals(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_enable_collision_guards")
-	public static function enableCollisionGuards(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:cpp.Star<cpp.Void>, arg5:cpp.Star<cpp.Void>):Void;
+	public static function enableCollisionGuards(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.Float64, cpp.abi.Abi>, arg4:cpp.Star<cpp.Void>, arg5:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>):Void;
 	@:native("flight_enable_easing_guards")
-	public static function enableEasingGuards(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>):Void;
+	public static function enableEasingGuards(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.Float64, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>):Void;
 	@:native("flight_enable_entity_runtime_guards_with")
-	public static function enableEntityRuntimeGuardsWith(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>):Void;
+	public static function enableEntityRuntimeGuardsWith(arg0:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.UInt32->Void, cpp.abi.Abi>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>):Void;
 	@:native("flight_enable_flow_guards")
-	public static function enableFlowGuards(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:cpp.Star<cpp.Void>):Void;
+	public static function enableFlowGuards(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.Float64, cpp.abi.Abi>, arg3:cpp.Star<cpp.Void>, arg4:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>):Void;
 	@:native("flight_enable_geometry_pool_guards")
-	public static function enableGeometryPoolGuards(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>):Void;
+	public static function enableGeometryPoolGuards(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.Float64, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>):Void;
 	@:native("flight_enable_gltf_scene3_ddocument_load_options_progress")
 	public static function enableGltfScene3DdocumentLoadOptionsProgress(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_enable_glyph_atlas_guards")
-	public static function enableGlyphAtlasGuards(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:cpp.Star<cpp.Void>):Void;
+	public static function enableGlyphAtlasGuards(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.Float64, cpp.abi.Abi>, arg3:cpp.Star<cpp.Void>, arg4:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>):Void;
 	@:native("flight_enable_instanced_mesh_signals")
 	public static function enableInstancedMeshSignals(arg0:flight._cpp.FlightNode):cpp.Star<cpp.Void>;
 	@:native("flight_enable_layout_guards_with")
-	public static function enableLayoutGuardsWith(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>):Void;
+	public static function enableLayoutGuardsWith(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>):Void;
 	@:native("flight_enable_load_options_progress")
 	public static function enableLoadOptionsProgress(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_enable_load_scene2_daudio_resources_options_progress")
@@ -427,67 +427,67 @@ extern class RawE {
 	@:native("flight_enable_log_signals")
 	public static function enableLogSignals(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_enable_material_conversion_guards")
-	public static function enableMaterialConversionGuards(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function enableMaterialConversionGuards(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.Float64, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>):cpp.Star<cpp.Void>;
 	@:native("flight_enable_mesh_signals")
 	public static function enableMeshSignals(arg0:flight._cpp.FlightNode):cpp.Star<cpp.Void>;
 	@:native("flight_enable_movie_clip_guards")
-	public static function enableMovieClipGuards(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:cpp.Star<cpp.Void>):Void;
+	public static function enableMovieClipGuards(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.Float64, cpp.abi.Abi>, arg3:cpp.Star<cpp.Void>, arg4:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>):Void;
 	@:native("flight_enable_net_guards")
-	public static function enableNetGuards(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:cpp.Star<cpp.Void>):Void;
+	public static function enableNetGuards(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.Float64, cpp.abi.Abi>, arg3:cpp.Star<cpp.Void>, arg4:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>):Void;
 	@:native("flight_enable_net_request_options_progress")
 	public static function enableNetRequestOptionsProgress(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_enable_node3d_signals")
 	public static function enableNode3dSignals(arg0:flight._cpp.FlightNode):cpp.Star<cpp.Void>;
 	@:native("flight_enable_node_guards")
-	public static function enableNodeGuards(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:cpp.Star<cpp.Void>):Void;
+	public static function enableNodeGuards(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.Float64, cpp.abi.Abi>, arg3:cpp.Star<cpp.Void>, arg4:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>):Void;
 	@:native("flight_enable_physics2d_guards")
-	public static function enablePhysics2dGuards(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:cpp.Star<cpp.Void>):Void;
+	public static function enablePhysics2dGuards(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.Float64, cpp.abi.Abi>, arg3:cpp.Star<cpp.Void>, arg4:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>):Void;
 	@:native("flight_enable_physics_3d_guards")
-	public static function enablePhysics3dGuards(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:cpp.Star<cpp.Void>):Void;
+	public static function enablePhysics3dGuards(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.Float64, cpp.abi.Abi>, arg3:cpp.Star<cpp.Void>, arg4:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>):Void;
 	@:native("flight_enable_resource_loader_item_signals")
 	public static function enableResourceLoaderItemSignals(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_enable_scene2_ddocument_load_options_progress")
 	public static function enableScene2DdocumentLoadOptionsProgress(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_enable_scene2d_resource_failure_guards")
-	public static function enableScene2dResourceFailureGuards(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:cpp.Star<cpp.Void>):Void;
+	public static function enableScene2dResourceFailureGuards(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.Float64, cpp.abi.Abi>, arg3:cpp.Star<cpp.Void>, arg4:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>):Void;
 	@:native("flight_enable_scene3_ddocument_load_options_progress")
 	public static function enableScene3DdocumentLoadOptionsProgress(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_enable_scene3d_guards")
-	public static function enableScene3dGuards(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:cpp.Star<cpp.Void>):Void;
+	public static function enableScene3dGuards(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.Float64, cpp.abi.Abi>, arg3:cpp.Star<cpp.Void>, arg4:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>):Void;
 	@:native("flight_enable_scene3d_resource_failure_guards")
-	public static function enableScene3dResourceFailureGuards(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function enableScene3dResourceFailureGuards(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.Float64, cpp.abi.Abi>, arg3:cpp.Star<cpp.Void>, arg4:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>):cpp.Star<cpp.Void>;
 	@:native("flight_enable_share_signals")
 	public static function enableShareSignals():cpp.Star<cpp.Void>;
 	@:native("flight_enable_skeleton_2d_guards")
 	public static function enableSkeleton2dGuards(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Float):Void;
 	@:native("flight_enable_skeleton3d_guards")
-	public static function enableSkeleton3dGuards(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:cpp.Star<cpp.Void>):Void;
+	public static function enableSkeleton3dGuards(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.Float64, cpp.abi.Abi>, arg3:cpp.Star<cpp.Void>, arg4:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>):Void;
 	@:native("flight_enable_snapshot_guards")
-	public static function enableSnapshotGuards(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:cpp.Star<cpp.Void>):Void;
+	public static function enableSnapshotGuards(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.Float64, cpp.abi.Abi>, arg3:cpp.Star<cpp.Void>, arg4:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>):Void;
 	@:native("flight_enable_socket_guards")
-	public static function enableSocketGuards(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:cpp.Star<cpp.Void>):Void;
+	public static function enableSocketGuards(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.Float64, cpp.abi.Abi>, arg3:cpp.Star<cpp.Void>, arg4:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>):Void;
 	@:native("flight_enable_statechart_guards")
-	public static function enableStatechartGuards(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:cpp.Star<cpp.Void>, arg5:cpp.Star<cpp.Void>):Void;
+	public static function enableStatechartGuards(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.Float64, cpp.abi.Abi>, arg4:cpp.Star<cpp.Void>, arg5:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>):Void;
 	@:native("flight_enable_swf_guards")
-	public static function enableSwfGuards(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:cpp.Star<cpp.Void>):Void;
+	public static function enableSwfGuards(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.Float64, cpp.abi.Abi>, arg3:cpp.Star<cpp.Void>, arg4:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>):Void;
 	@:native("flight_enable_text_bidi_guards")
-	public static function enableTextBidiGuards(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>):Void;
+	public static function enableTextBidiGuards(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.Float64, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>):Void;
 	@:native("flight_enable_text_label_guards")
-	public static function enableTextLabelGuards(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:cpp.Star<cpp.Void>):Void;
+	public static function enableTextLabelGuards(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.Float64, cpp.abi.Abi>, arg3:cpp.Star<cpp.Void>, arg4:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>):Void;
 	@:native("flight_enable_text_markup_guards")
-	public static function enableTextMarkupGuards(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:cpp.Star<cpp.Void>):Void;
+	public static function enableTextMarkupGuards(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.Float64, cpp.abi.Abi>, arg3:cpp.Star<cpp.Void>, arg4:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>):Void;
 	@:native("flight_enable_text_segment_guards")
-	public static function enableTextSegmentGuards(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>):Void;
+	public static function enableTextSegmentGuards(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.Float64, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>):Void;
 	@:native("flight_enable_text_shaper_guards")
-	public static function enableTextShaperGuards(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:cpp.Star<cpp.Void>):Void;
+	public static function enableTextShaperGuards(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.Float64, cpp.abi.Abi>, arg3:cpp.Star<cpp.Void>, arg4:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>):Void;
 	@:native("flight_enable_text_shaper_signals")
 	public static function enableTextShaperSignals(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_enable_texture_atlas_guards")
-	public static function enableTextureAtlasGuards(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:cpp.Star<cpp.Void>):Void;
+	public static function enableTextureAtlasGuards(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.Float64, cpp.abi.Abi>, arg3:cpp.Star<cpp.Void>, arg4:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>):Void;
 	@:native("flight_enable_tilemap_formats_guards")
 	public static function enableTilemapFormatsGuards(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Float):Void;
 	@:native("flight_enable_tray_guards")
-	public static function enableTrayGuards(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:cpp.Star<cpp.Void>):Void;
+	public static function enableTrayGuards(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.Float64, cpp.abi.Abi>, arg3:cpp.Star<cpp.Void>, arg4:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>):Void;
 	@:native("flight_enable_triangle_batch_guards")
 	public static function enableTriangleBatchGuards(arg0:cpp.Star<cpp.Void>, arg1:Float):Void;
 	@:native("flight_enable_triangle_batch_signals")
@@ -529,7 +529,7 @@ extern class RawE {
 	@:native("flight_encode_amf3_value_result_len")
 	public static function encodeAmf3ValueResultLen(arg0:cpp.Star<cpp.Void>):Int;
 	@:native("flight_encode_image")
-	public static function encodeImage(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.ConstCharStar, arg3:cpp.Star<cpp.Void>, arg4:cpp.Star<cpp.Void>, arg5:cpp.Star<cpp.Void>):Void;
+	public static function encodeImage(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.ConstCharStar, arg3:cpp.Star<cpp.Void>, arg4:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, arg5:cpp.Star<cpp.Void>):Void;
 	@:native("flight_encode_image_result_free")
 	public static function encodeImageResultFree(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_encode_image_result_get")
@@ -589,9 +589,9 @@ extern class RawE {
 	@:native("flight_end_log_timer")
 	public static function endLogTimer(arg0:cpp.Star<cpp.Void>, arg1:Float, arg2:cpp.Star<cpp.Void>):Float;
 	@:native("flight_end_wgpu_effect_pass")
-	public static function endWgpuEffectPass(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int):Bool;
+	public static function endWgpuEffectPass(arg0:cpp.Star<flight._cpp.raw.types.FlightWgpuRenderPassHandle>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, arg4:Int):Bool;
 	@:native("flight_end_wgpu_render_pass")
-	public static function endWgpuRenderPass(arg0:cpp.Star<cpp.Void>):Bool;
+	public static function endWgpuRenderPass(arg0:cpp.Star<flight._cpp.raw.types.FlightWgpuRenderPassHandle>):Bool;
 	@:native("flight_end_wgpu_screen_render_target_frame")
 	public static function endWgpuScreenRenderTargetFrame(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_enqueue_gui_dialog")
@@ -619,9 +619,9 @@ extern class RawE {
 	@:native("flight_evaluate_physics_3d_joint_breakage")
 	public static function evaluatePhysics3dJointBreakage(arg0:cpp.Star<cpp.Void>, arg1:Float):Void;
 	@:native("flight_exit_app_input_pointer_lock")
-	public static function exitAppInputPointerLock(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>):Void;
+	public static function exitAppInputPointerLock(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, arg3:cpp.Star<cpp.Void>):Void;
 	@:native("flight_exit_app_window_fullscreen")
-	public static function exitAppWindowFullscreen(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>):Void;
+	public static function exitAppWindowFullscreen(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->Bool->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>):Void;
 	@:native("flight_exit_log_span")
 	public static function exitLogSpan(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Void;
 	@:native("flight_expand_mesh_geometry_indices")
@@ -639,7 +639,7 @@ extern class RawE {
 	@:native("flight_explain_bitmap_readback")
 	public static function explainBitmapReadback(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int, arg3:Int):cpp.Star<cpp.Void>;
 	@:native("flight_explain_clip_region_contours")
-	public static function explainClipRegionContours(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):cpp.Star<cpp.Void>;
+	public static function explainClipRegionContours(arg0:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, arg1:cpp.Star<cpp.Void>, arg2:Int):cpp.Star<cpp.Void>;
 	@:native("flight_explain_collision_test2d")
 	public static function explainCollisionTest2d(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_explain_collision_test3d")
@@ -681,17 +681,21 @@ extern class RawE {
 	@:native("flight_explain_wgpu_blend_mode")
 	public static function explainWgpuBlendMode(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar):cpp.RawPointer<cpp.Char>;
 	@:native("flight_explain_wgpu_effect_padding")
-	public static function explainWgpuEffectPadding(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:Int):Void;
+	public static function explainWgpuEffectPadding(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, arg3:Int):Void;
 	@:native("flight_explain_wgpu_immediate_data")
 	public static function explainWgpuImmediateData(arg0:cpp.Star<cpp.Void>, arg1:Int):cpp.RawPointer<cpp.Char>;
 	@:native("flight_explain_wgpu_render_registries_misses")
 	public static function explainWgpuRenderRegistriesMisses(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_explain_wgpu_render_texture")
 	public static function explainWgpuRenderTexture(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	@:native("flight_explain_wgpu_sampler_lod_bias")
+	public static function explainWgpuSamplerLodBias(arg0:Single):cpp.RawPointer<cpp.Char>;
 	@:native("flight_explain_wgpu_scene_2d_pipeline_coverage")
 	public static function explainWgpuScene2dPipelineCoverage(arg0:cpp.Star<cpp.Void>, arg1:flight._cpp.FlightNode):cpp.Star<cpp.Void>;
 	@:native("flight_explain_wgpu_scene_3d_pipeline_coverage")
 	public static function explainWgpuScene3dPipelineCoverage(arg0:cpp.Star<cpp.Void>, arg1:flight._cpp.FlightNode, arg2:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	@:native("flight_explain_wgpu_texture")
+	public static function explainWgpuTexture(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_explain_wgpu_texture_resolution__texture")
 	public static function explainWgpuTextureResolution_texture(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_explain_wgpu_uniform_endianness")

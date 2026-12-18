@@ -2,6 +2,8 @@ package flight._hl.raw;
 
 // Raw externs generated from the native surface for C functions no typed extern binds.
 extern class RawC1 {
+	@:hlNative("flight", "flight_create_scene2d_from_lottie_document_with_registry")
+	public static function createScene2dFromLottieDocumentWithRegistry(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes, arg3:hl.Bytes):hl.Bytes;
 	@:hlNative("flight", "flight_create_scene2d_from_rive_document")
 	public static function createScene2dFromRiveDocument(arg0:hl.Bytes, arg1:hl.Bytes, arg2:Int, arg3:hl.Bytes):hl.Bytes;
 	@:hlNative("flight", "flight_create_scene2d_from_svg_document")
@@ -860,6 +862,8 @@ extern class RawC1 {
 	public static function createWebGlContextAttributes():hl.Bytes;
 	@:hlNative("flight", "flight_create_wgpu_acquisition")
 	public static function createWgpuAcquisition(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes, arg3:hl.Bytes, arg4:hl.Bytes):Void;
+	@:hlNative("flight", "flight_create_wgpu_attachment_texture")
+	public static function createWgpuAttachmentTexture(arg0:hl.Bytes, arg1:Int, arg2:Int, arg3:Int, arg4:Int):hl.Bytes;
 	@:hlNative("flight", "flight_create_wgpu_bind_group")
 	public static function createWgpuBindGroup(arg0:hl.Bytes, arg1:hl.Abstract<"FlightWgpuBindGroupDescriptor">):hl.Abstract<"FlightWgpuBindGroup">;
 	@:hlNative("flight", "flight_create_wgpu_bind_group_descriptor")
@@ -878,6 +882,8 @@ extern class RawC1 {
 	public static function createWgpuColorLutTextureCache():hl.Bytes;
 	@:hlNative("flight", "flight_create_wgpu_compressed_texture_support")
 	public static function createWgpuCompressedTextureSupport():hl.Bytes;
+	@:hlNative("flight", "flight_create_wgpu_custom_render_target")
+	public static function createWgpuCustomRenderTarget(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes, arg3:hl.Bytes):hl.Abstract<"FlightWgpuCustomRenderTarget">;
 	@:hlNative("flight", "flight_create_wgpu_device_lost_info_signal")
 	public static function createWgpuDeviceLostInfoSignal():hl.Bytes;
 	@:hlNative("flight", "flight_create_wgpu_device_state")
@@ -909,7 +915,9 @@ extern class RawC1 {
 	@:hlNative("flight", "flight_create_wgpu_render_texture_pool")
 	public static function createWgpuRenderTexturePool():hl.Bytes;
 	@:hlNative("flight", "flight_create_wgpu_sampler")
-	public static function createWgpuSampler(arg0:hl.Bytes, arg1:Int, arg2:Int, arg3:Int):hl.Abstract<"FlightWgpuSampler">;
+	public static function createWgpuSampler(arg0:hl.Bytes, arg1:hl.Abstract<"FlightWgpuSamplerDescriptor">):hl.Abstract<"FlightWgpuSampler">;
+	@:hlNative("flight", "flight_create_wgpu_sampler_descriptor")
+	public static function createWgpuSamplerDescriptor(arg0:Int, arg1:Int):hl.Abstract<"FlightWgpuSamplerDescriptor">;
 	@:hlNative("flight", "flight_create_wgpu_scene_2d_render_proxies")
 	public static function createWgpuScene2dRenderProxies():hl.Bytes;
 	@:hlNative("flight", "flight_create_wgpu_scene_3d_forward_light_list")

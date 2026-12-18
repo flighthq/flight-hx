@@ -137,7 +137,7 @@ extern class RawG1 {
 	@:native("flight_get_midi_input_message_signal_slot_count")
 	public static function getMidiInputMessageSignalSlotCount(arg0:cpp.Star<cpp.Void>):Int;
 	@:native("flight_get_midi_permission")
-	public static function getMidiPermission(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>):Void;
+	public static function getMidiPermission(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>):Void;
 	@:native("flight_get_midi_port_dispose_outcome_failures_at")
 	public static function getMidiPortDisposeOutcomeFailuresAt(arg0:cpp.Star<cpp.Void>, arg1:Int):cpp.Star<cpp.Void>;
 	@:native("flight_get_midi_port_dispose_outcome_failures_at_mut")
@@ -181,15 +181,15 @@ extern class RawG1 {
 	@:native("flight_get_morph_shape_morph")
 	public static function getMorphShapeMorph(arg0:flight._cpp.FlightNode):cpp.Star<cpp.Void>;
 	@:native("flight_get_morph_shape_paint_bindings")
-	public static function getMorphShapePaintBindings(arg0:flight._cpp.FlightNode):cpp.Star<cpp.Void>;
+	public static function getMorphShapePaintBindings(arg0:flight._cpp.FlightNode):cpp.Star<flight._cpp.raw.types.FlightMorphShapePaintBindings>;
 	@:native("flight_get_morph_shape_paint_bindings_len")
-	public static function getMorphShapePaintBindingsLen(arg0:cpp.Star<cpp.Void>):Int;
+	public static function getMorphShapePaintBindingsLen(arg0:cpp.ConstStar<flight._cpp.raw.types.FlightMorphShapePaintBindings>):Int;
 	@:native("flight_get_morph_shape_path")
 	public static function getMorphShapePath(arg0:flight._cpp.FlightNode):cpp.Star<cpp.Void>;
 	@:native("flight_get_morph_shape_path_bindings")
-	public static function getMorphShapePathBindings(arg0:flight._cpp.FlightNode):cpp.Star<cpp.Void>;
+	public static function getMorphShapePathBindings(arg0:flight._cpp.FlightNode):cpp.Star<flight._cpp.raw.types.FlightMorphShapePathBindings>;
 	@:native("flight_get_morph_shape_path_bindings_len")
-	public static function getMorphShapePathBindingsLen(arg0:cpp.Star<cpp.Void>):Int;
+	public static function getMorphShapePathBindingsLen(arg0:cpp.ConstStar<flight._cpp.raw.types.FlightMorphShapePathBindings>):Int;
 	@:native("flight_get_morph_shape_progress")
 	public static function getMorphShapeProgress(arg0:flight._cpp.FlightNode):Float;
 	@:native("flight_get_motion_reading_signal_slot_count")
@@ -259,13 +259,13 @@ extern class RawG1 {
 	@:native("flight_get_node2d_fields_key")
 	public static function getNode2dFieldsKey():cpp.Star<cpp.Void>;
 	@:native("flight_get_node_2d_tween_list_at")
-	public static function getNode2dTweenListAt(arg0:cpp.Star<cpp.Void>, arg1:Int):cpp.Star<cpp.Void>;
+	public static function getNode2dTweenListAt(arg0:cpp.ConstStar<flight._cpp.raw.types.FlightNode2DTweenList>, arg1:Int):cpp.Star<flight._cpp.raw.types.FlightNode2DTween>;
 	@:native("flight_get_node_2d_tween_list_len")
-	public static function getNode2dTweenListLen(arg0:cpp.Star<cpp.Void>):Int;
+	public static function getNode2dTweenListLen(arg0:cpp.ConstStar<flight._cpp.raw.types.FlightNode2DTweenList>):Int;
 	@:native("flight_get_node_2d_tween_progress")
-	public static function getNode2dTweenProgress(arg0:cpp.Star<cpp.Void>):Single;
+	public static function getNode2dTweenProgress(arg0:cpp.ConstStar<flight._cpp.raw.types.FlightNode2DTween>):Single;
 	@:native("flight_get_node_2d_tweens_of")
-	public static function getNode2dTweensOf(arg0:cpp.Star<cpp.Void>, arg1:flight._cpp.FlightNode):cpp.Star<cpp.Void>;
+	public static function getNode2dTweensOf(arg0:cpp.Star<cpp.Void>, arg1:flight._cpp.FlightNode):cpp.Star<flight._cpp.raw.types.FlightNode2DTweenList>;
 	@:native("flight_get_node3d_fields_key")
 	public static function getNode3dFieldsKey():cpp.Star<cpp.Void>;
 	@:native("flight_get_node3d_kind")
@@ -281,7 +281,7 @@ extern class RawG1 {
 	@:native("flight_get_node_handle_signal_slot_count")
 	public static function getNodeHandleSignalSlotCount(arg0:cpp.Star<cpp.Void>):Int;
 	@:native("flight_get_node_interaction_state_hit_area_kind")
-	public static function getNodeInteractionStateHitAreaKind(arg0:cpp.Star<cpp.Void>):haxe.Int64;
+	public static function getNodeInteractionStateHitAreaKind(arg0:cpp.ConstStar<flight._cpp.raw.types.FlightNodeInteractionState>):haxe.Int64;
 	@:native("flight_get_node_interactive_state_flags_disabled")
 	public static function getNodeInteractiveStateFlagsDisabled(arg0:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_get_node_interactive_state_flags_hovered")
@@ -299,9 +299,9 @@ extern class RawG1 {
 	@:native("flight_get_node_local_matrix4")
 	public static function getNodeLocalMatrix4(arg0:flight._cpp.FlightNode):cpp.Star<cpp.Void>;
 	@:native("flight_get_node_material_data_list_at")
-	public static function getNodeMaterialDataListAt(arg0:cpp.Star<cpp.Void>, arg1:Int):cpp.Star<cpp.Void>;
+	public static function getNodeMaterialDataListAt(arg0:cpp.ConstStar<flight._cpp.raw.types.FlightNodeMaterialDataList>, arg1:Int):cpp.Star<cpp.Void>;
 	@:native("flight_get_node_material_data_list_len")
-	public static function getNodeMaterialDataListLen(arg0:cpp.Star<cpp.Void>):Int;
+	public static function getNodeMaterialDataListLen(arg0:cpp.ConstStar<flight._cpp.raw.types.FlightNodeMaterialDataList>):Int;
 	@:native("flight_get_node_order_list_sort_keys")
 	public static function getNodeOrderListSortKeys(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int, arg3:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_get_node_transform3d")
@@ -321,7 +321,7 @@ extern class RawG1 {
 	@:native("flight_get_notification_pending_list_outcome_notifications_len")
 	public static function getNotificationPendingListOutcomeNotificationsLen(arg0:cpp.Star<cpp.Void>):Int;
 	@:native("flight_get_notification_permission")
-	public static function getNotificationPermission(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>):Void;
+	public static function getNotificationPermission(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>):Void;
 	@:native("flight_get_notification_request_actions_at")
 	public static function getNotificationRequestActionsAt(arg0:cpp.Star<cpp.Void>, arg1:Int):cpp.Star<cpp.Void>;
 	@:native("flight_get_notification_request_actions_at_mut")
@@ -575,11 +575,11 @@ extern class RawG1 {
 	@:native("flight_get_path_morph_start_data")
 	public static function getPathMorphStartData(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int, arg3:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_get_pending_notifications")
-	public static function getPendingNotifications(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>):Void;
+	public static function getPendingNotifications(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>):Void;
 	@:native("flight_get_permission_state")
-	public static function getPermissionState(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.ConstCharStar, arg4:cpp.Star<cpp.Void>, arg5:cpp.Star<cpp.Void>):Void;
+	public static function getPermissionState(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.ConstCharStar, arg4:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, arg5:cpp.Star<cpp.Void>):Void;
 	@:native("flight_get_permission_states")
-	public static function getPermissionStates(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:cpp.Star<cpp.Void>, arg6:cpp.Star<cpp.Void>):Void;
+	public static function getPermissionStates(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Char>>, arg4:Int, arg5:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, arg6:cpp.Star<cpp.Void>):Void;
 	@:native("flight_get_permission_states_result_free")
 	public static function getPermissionStatesResultFree(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_get_permission_states_result_get")
@@ -997,7 +997,7 @@ extern class RawG1 {
 	@:native("flight_get_quad_batch_kind")
 	public static function getQuadBatchKind():cpp.RawPointer<cpp.Char>;
 	@:native("flight_get_quad_batch_material_data")
-	public static function getQuadBatchMaterialData(arg0:flight._cpp.FlightNode):cpp.Star<cpp.Void>;
+	public static function getQuadBatchMaterialData(arg0:flight._cpp.FlightNode):cpp.Star<flight._cpp.raw.types.FlightNodeMaterialDataList>;
 	@:native("flight_get_quad_batch_transform_type")
 	public static function getQuadBatchTransformType(arg0:flight._cpp.FlightNode):Int;
 	@:native("flight_get_quad_batch_transforms")
@@ -1539,9 +1539,9 @@ extern class RawG1 {
 	@:native("flight_get_scene_document_yaml_subset_result_variant")
 	public static function getSceneDocumentYamlSubsetResultVariant(arg0:cpp.Star<cpp.Void>):Int;
 	@:native("flight_get_scene_document_yaml_subset_value_boolean")
-	public static function getSceneDocumentYamlSubsetValueBoolean(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Bool;
+	public static function getSceneDocumentYamlSubsetValueBoolean(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawPointer<Bool>):Bool;
 	@:native("flight_get_scene_document_yaml_subset_value_number")
-	public static function getSceneDocumentYamlSubsetValueNumber(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Bool;
+	public static function getSceneDocumentYamlSubsetValueNumber(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawPointer<cpp.Float64>):Bool;
 	@:native("flight_get_scene_document_yaml_subset_value_string")
 	public static function getSceneDocumentYamlSubsetValueString(arg0:cpp.Star<cpp.Void>):cpp.RawPointer<cpp.Char>;
 	@:native("flight_get_scene_document_yaml_subset_value_variant")
@@ -1571,7 +1571,7 @@ extern class RawG1 {
 	@:native("flight_get_screen_change_event_signal_slot_count")
 	public static function getScreenChangeEventSignalSlotCount(arg0:cpp.Star<cpp.Void>):Int;
 	@:native("flight_get_screen_detail_permission")
-	public static function getScreenDetailPermission(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>):Void;
+	public static function getScreenDetailPermission(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.UInt32->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>):Void;
 	@:native("flight_get_screen_info_signal_slot_count")
 	public static function getScreenInfoSignalSlotCount(arg0:cpp.Star<cpp.Void>):Int;
 	@:native("flight_get_screen_mode_list_item")
@@ -1629,7 +1629,7 @@ extern class RawG1 {
 	@:native("flight_get_sensors_on_quaternion")
 	public static function getSensorsOnQuaternion(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_get_sensors_permission_state")
-	public static function getSensorsPermissionState(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>):Void;
+	public static function getSensorsPermissionState(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.UInt32->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, arg3:cpp.Star<cpp.Void>):Void;
 	@:native("flight_get_set_cookie_expires")
 	public static function getSetCookieExpires(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_get_set_cookie_http_only")
@@ -1653,11 +1653,11 @@ extern class RawG1 {
 	@:native("flight_get_shape_command_numbers_values")
 	public static function getShapeCommandNumbersValues(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int, arg3:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_get_shape_command_token_boolean")
-	public static function getShapeCommandTokenBoolean(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Bool;
+	public static function getShapeCommandTokenBoolean(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawPointer<Bool>):Bool;
 	@:native("flight_get_shape_command_token_matrix")
 	public static function getShapeCommandTokenMatrix(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_get_shape_command_token_number")
-	public static function getShapeCommandTokenNumber(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Bool;
+	public static function getShapeCommandTokenNumber(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawPointer<cpp.Float64>):Bool;
 	@:native("flight_get_shape_command_token_numbers")
 	public static function getShapeCommandTokenNumbers(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_get_shape_command_token_string")
@@ -1833,11 +1833,11 @@ extern class RawG1 {
 	@:native("flight_get_slot2_d_bone_index")
 	public static function getSlot2DBoneIndex(arg0:cpp.Star<cpp.Void>):Int;
 	@:native("flight_get_snapshot_value_bool")
-	public static function getSnapshotValueBool(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Bool;
+	public static function getSnapshotValueBool(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawPointer<Bool>):Bool;
 	@:native("flight_get_snapshot_value_non_plain")
 	public static function getSnapshotValueNonPlain(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_get_snapshot_value_number")
-	public static function getSnapshotValueNumber(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Bool;
+	public static function getSnapshotValueNumber(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawPointer<cpp.Float64>):Bool;
 	@:native("flight_get_snapshot_value_string")
 	public static function getSnapshotValueString(arg0:cpp.Star<cpp.Void>):cpp.RawPointer<cpp.Char>;
 	@:native("flight_get_snapshot_value_variant")
@@ -1971,27 +1971,27 @@ extern class RawG1 {
 	@:native("flight_get_spine_default_skin_name")
 	public static function getSpineDefaultSkinName():cpp.RawPointer<cpp.Char>;
 	@:native("flight_get_spine_json_animations_section_reader")
-	public static function getSpineJsonAnimationsSectionReader():cpp.Star<cpp.Void>;
+	public static function getSpineJsonAnimationsSectionReader():cpp.Star<flight._cpp.raw.types.FlightSpineJsonSectionHandler>;
 	@:native("flight_get_spine_json_bone_timeline_reader")
-	public static function getSpineJsonBoneTimelineReader():cpp.Star<cpp.Void>;
+	public static function getSpineJsonBoneTimelineReader():cpp.Star<flight._cpp.raw.types.FlightSpineJsonTimelineHandler>;
 	@:native("flight_get_spine_json_bones_section_reader")
-	public static function getSpineJsonBonesSectionReader():cpp.Star<cpp.Void>;
+	public static function getSpineJsonBonesSectionReader():cpp.Star<flight._cpp.raw.types.FlightSpineJsonSectionHandler>;
 	@:native("flight_get_spine_json_deform_timeline_reader")
-	public static function getSpineJsonDeformTimelineReader():cpp.Star<cpp.Void>;
+	public static function getSpineJsonDeformTimelineReader():cpp.Star<flight._cpp.raw.types.FlightSpineJsonTimelineHandler>;
 	@:native("flight_get_spine_json_draw_order_timeline_reader")
-	public static function getSpineJsonDrawOrderTimelineReader():cpp.Star<cpp.Void>;
+	public static function getSpineJsonDrawOrderTimelineReader():cpp.Star<flight._cpp.raw.types.FlightSpineJsonTimelineHandler>;
 	@:native("flight_get_spine_json_event_timeline_reader")
-	public static function getSpineJsonEventTimelineReader():cpp.Star<cpp.Void>;
+	public static function getSpineJsonEventTimelineReader():cpp.Star<flight._cpp.raw.types.FlightSpineJsonTimelineHandler>;
 	@:native("flight_get_spine_json_events_section_reader")
-	public static function getSpineJsonEventsSectionReader():cpp.Star<cpp.Void>;
+	public static function getSpineJsonEventsSectionReader():cpp.Star<flight._cpp.raw.types.FlightSpineJsonSectionHandler>;
 	@:native("flight_get_spine_json_ik_constraints_section_reader")
-	public static function getSpineJsonIkConstraintsSectionReader():cpp.Star<cpp.Void>;
+	public static function getSpineJsonIkConstraintsSectionReader():cpp.Star<flight._cpp.raw.types.FlightSpineJsonSectionHandler>;
 	@:native("flight_get_spine_json_ik_timeline_reader")
-	public static function getSpineJsonIkTimelineReader():cpp.Star<cpp.Void>;
+	public static function getSpineJsonIkTimelineReader():cpp.Star<flight._cpp.raw.types.FlightSpineJsonTimelineHandler>;
 	@:native("flight_get_spine_json_path_constraints_section_reader")
-	public static function getSpineJsonPathConstraintsSectionReader():cpp.Star<cpp.Void>;
+	public static function getSpineJsonPathConstraintsSectionReader():cpp.Star<flight._cpp.raw.types.FlightSpineJsonSectionHandler>;
 	@:native("flight_get_spine_json_path_timeline_reader")
-	public static function getSpineJsonPathTimelineReader():cpp.Star<cpp.Void>;
+	public static function getSpineJsonPathTimelineReader():cpp.Star<flight._cpp.raw.types.FlightSpineJsonTimelineHandler>;
 	@:native("flight_get_spine_json_registry_section_handlers_at")
 	public static function getSpineJsonRegistrySectionHandlersAt(arg0:cpp.Star<cpp.Void>, arg1:Int):cpp.Star<cpp.Void>;
 	@:native("flight_get_spine_json_registry_section_handlers_at_mut")
@@ -2005,7 +2005,7 @@ extern class RawG1 {
 	@:native("flight_get_spine_json_registry_timeline_handlers_len")
 	public static function getSpineJsonRegistryTimelineHandlersLen(arg0:cpp.Star<cpp.Void>):Int;
 	@:native("flight_get_spine_json_section_handler_entry_handle")
-	public static function getSpineJsonSectionHandlerEntryHandle(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function getSpineJsonSectionHandlerEntryHandle(arg0:cpp.Star<cpp.Void>):cpp.Star<flight._cpp.raw.types.FlightSpineJsonSectionHandler>;
 	@:native("flight_get_spine_json_section_kind_key_at")
 	public static function getSpineJsonSectionKindKeyAt(arg0:Int):cpp.RawPointer<cpp.Char>;
 	@:native("flight_get_spine_json_section_kind_len")
@@ -2013,13 +2013,13 @@ extern class RawG1 {
 	@:native("flight_get_spine_json_section_kind_value_at")
 	public static function getSpineJsonSectionKindValueAt(arg0:Int):cpp.RawPointer<cpp.Char>;
 	@:native("flight_get_spine_json_skins_section_reader")
-	public static function getSpineJsonSkinsSectionReader():cpp.Star<cpp.Void>;
+	public static function getSpineJsonSkinsSectionReader():cpp.Star<flight._cpp.raw.types.FlightSpineJsonSectionHandler>;
 	@:native("flight_get_spine_json_slot_timeline_reader")
-	public static function getSpineJsonSlotTimelineReader():cpp.Star<cpp.Void>;
+	public static function getSpineJsonSlotTimelineReader():cpp.Star<flight._cpp.raw.types.FlightSpineJsonTimelineHandler>;
 	@:native("flight_get_spine_json_slots_section_reader")
-	public static function getSpineJsonSlotsSectionReader():cpp.Star<cpp.Void>;
+	public static function getSpineJsonSlotsSectionReader():cpp.Star<flight._cpp.raw.types.FlightSpineJsonSectionHandler>;
 	@:native("flight_get_spine_json_timeline_handler_entry_handle")
-	public static function getSpineJsonTimelineHandlerEntryHandle(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function getSpineJsonTimelineHandlerEntryHandle(arg0:cpp.Star<cpp.Void>):cpp.Star<flight._cpp.raw.types.FlightSpineJsonTimelineHandler>;
 	@:native("flight_get_spine_json_timeline_kind_key_at")
 	public static function getSpineJsonTimelineKindKeyAt(arg0:Int):cpp.RawPointer<cpp.Char>;
 	@:native("flight_get_spine_json_timeline_kind_len")
@@ -2027,9 +2027,9 @@ extern class RawG1 {
 	@:native("flight_get_spine_json_timeline_kind_value_at")
 	public static function getSpineJsonTimelineKindValueAt(arg0:Int):cpp.RawPointer<cpp.Char>;
 	@:native("flight_get_spine_json_transform_constraints_section_reader")
-	public static function getSpineJsonTransformConstraintsSectionReader():cpp.Star<cpp.Void>;
+	public static function getSpineJsonTransformConstraintsSectionReader():cpp.Star<flight._cpp.raw.types.FlightSpineJsonSectionHandler>;
 	@:native("flight_get_spine_json_transform_timeline_reader")
-	public static function getSpineJsonTransformTimelineReader():cpp.Star<cpp.Void>;
+	public static function getSpineJsonTransformTimelineReader():cpp.Star<flight._cpp.raw.types.FlightSpineJsonTimelineHandler>;
 	@:native("flight_get_spine_no_attachment_index")
 	public static function getSpineNoAttachmentIndex():Int;
 	@:native("flight_get_spine_parse_result_diagnostics_at_mut")
@@ -2105,13 +2105,13 @@ extern class RawG1 {
 	@:native("flight_get_spritesheet_validation_diagnostic_frame_index")
 	public static function getSpritesheetValidationDiagnosticFrameIndex(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_get_standard_gl_quad_material_renderer")
-	public static function getStandardGlQuadMaterialRenderer():cpp.Star<cpp.Void>;
+	public static function getStandardGlQuadMaterialRenderer():cpp.ConstStar<flight._cpp.raw.types.FlightBuiltinGlQuadMaterialRenderer>;
 	@:native("flight_get_standard_material_kind")
 	public static function getStandardMaterialKind():cpp.RawPointer<cpp.Char>;
 	@:native("flight_get_standard_pbr_material_kind")
 	public static function getStandardPbrMaterialKind():cpp.RawPointer<cpp.Char>;
 	@:native("flight_get_standard_wgpu_quad_material_renderer")
-	public static function getStandardWgpuQuadMaterialRenderer():cpp.Star<cpp.Void>;
+	public static function getStandardWgpuQuadMaterialRenderer():cpp.ConstStar<flight._cpp.raw.types.FlightBuiltinWgpuQuadMaterialRenderer>;
 	@:native("flight_get_standard_wgpu_texture_resolvers_key_at")
 	public static function getStandardWgpuTextureResolversKeyAt(arg0:Int):cpp.RawPointer<cpp.Char>;
 	@:native("flight_get_standard_wgpu_texture_resolvers_len")
@@ -2137,7 +2137,7 @@ extern class RawG1 {
 	@:native("flight_get_starling_pex_parse_result_diagnostics_at_mut")
 	public static function getStarlingPexParseResultDiagnosticsAtMut(arg0:cpp.Star<cpp.Void>, arg1:Int):cpp.Star<cpp.Void>;
 	@:native("flight_get_state_ref_index")
-	public static function getStateRefIndex(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Bool;
+	public static function getStateRefIndex(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawPointer<cpp.SizeT>):Bool;
 	@:native("flight_get_state_ref_name")
 	public static function getStateRefName(arg0:cpp.Star<cpp.Void>):cpp.RawPointer<cpp.Char>;
 	@:native("flight_get_state_ref_variant")
@@ -2221,11 +2221,11 @@ extern class RawG1 {
 	@:native("flight_get_storage_change_signal_slot_count")
 	public static function getStorageChangeSignalSlotCount(arg0:cpp.Star<cpp.Void>):Int;
 	@:native("flight_get_storage_json")
-	public static function getStorageJson(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>):Int;
+	public static function getStorageJson(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar, arg2:cpp.RawPointer<cpp.RawPointer<cpp.Void>>, arg3:cpp.Star<cpp.Void>):Int;
 	@:native("flight_get_storage_json_or")
-	public static function getStorageJsonOr(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:cpp.Star<cpp.Void>):Int;
+	public static function getStorageJsonOr(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar, arg2:cpp.Star<cpp.Void>, arg3:cpp.RawPointer<cpp.RawPointer<cpp.Void>>, arg4:cpp.Star<cpp.Void>):Int;
 	@:native("flight_get_storage_persistence")
-	public static function getStoragePersistence(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>):Void;
+	public static function getStoragePersistence(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>):Void;
 	@:native("flight_get_storage_set_items_result_completed")
 	public static function getStorageSetItemsResultCompleted(arg0:cpp.Star<cpp.Void>):Int;
 	@:native("flight_get_storage_set_items_result_failed_key")
@@ -2829,13 +2829,13 @@ extern class RawG1 {
 	@:native("flight_get_tilemap_data_tiles")
 	public static function getTilemapDataTiles(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int, arg3:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_get_tilemap_format")
-	public static function getTilemapFormat(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar):cpp.Star<cpp.Void>;
+	public static function getTilemapFormat(arg0:cpp.ConstStar<flight._cpp.raw.types.FlightTilemapRegistry>, arg1:cpp.ConstCharStar):cpp.Star<cpp.Void>;
 	@:native("flight_get_tilemap_format_descriptor_entry")
 	public static function getTilemapFormatDescriptorEntry(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_get_tilemap_format_descriptor_kind")
 	public static function getTilemapFormatDescriptorKind(arg0:cpp.Star<cpp.Void>):cpp.RawPointer<cpp.Char>;
 	@:native("flight_get_tilemap_format_kind_map_keys")
-	public static function getTilemapFormatKindMapKeys(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Void;
+	public static function getTilemapFormatKindMapKeys(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstStar<flight._cpp.raw.types.FlightTilemapRegistry>):Void;
 	@:native("flight_get_tilemap_format_kind_tiled_tmj")
 	public static function getTilemapFormatKindTiledTmj():cpp.RawPointer<cpp.Char>;
 	@:native("flight_get_tilemap_format_kind_tiled_tmx")
@@ -2845,7 +2845,7 @@ extern class RawG1 {
 	@:native("flight_get_tilemap_format_kind_tiled_tsx")
 	public static function getTilemapFormatKindTiledTsx():cpp.RawPointer<cpp.Char>;
 	@:native("flight_get_tilemap_format_kinds")
-	public static function getTilemapFormatKinds(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function getTilemapFormatKinds(arg0:cpp.ConstStar<flight._cpp.raw.types.FlightTilemapRegistry>):cpp.Star<cpp.Void>;
 	@:native("flight_get_tilemap_import_options_map_formats_at")
 	public static function getTilemapImportOptionsMapFormatsAt(arg0:cpp.Star<cpp.Void>, arg1:Int):cpp.Star<cpp.Void>;
 	@:native("flight_get_tilemap_import_options_map_formats_at_mut")
@@ -2861,7 +2861,7 @@ extern class RawG1 {
 	@:native("flight_get_tilemap_kind")
 	public static function getTilemapKind():cpp.RawPointer<cpp.Char>;
 	@:native("flight_get_tilemap_material_data")
-	public static function getTilemapMaterialData(arg0:flight._cpp.FlightNode):cpp.Star<cpp.Void>;
+	public static function getTilemapMaterialData(arg0:flight._cpp.FlightNode):cpp.Star<flight._cpp.raw.types.FlightNodeMaterialDataList>;
 	@:native("flight_get_tilemap_requirement_key_namespace")
 	public static function getTilemapRequirementKeyNamespace():cpp.RawPointer<cpp.Char>;
 	@:native("flight_get_tilemap_rows")
@@ -2877,19 +2877,19 @@ extern class RawG1 {
 	@:native("flight_get_tilemap_tiles")
 	public static function getTilemapTiles(arg0:flight._cpp.FlightNode, arg1:cpp.Star<cpp.Void>, arg2:Int, arg3:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_get_tileset_format")
-	public static function getTilesetFormat(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar):cpp.Star<cpp.Void>;
+	public static function getTilesetFormat(arg0:cpp.ConstStar<flight._cpp.raw.types.FlightTilesetRegistry>, arg1:cpp.ConstCharStar):cpp.Star<cpp.Void>;
 	@:native("flight_get_tileset_format_descriptor_entry")
 	public static function getTilesetFormatDescriptorEntry(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_get_tileset_format_descriptor_kind")
 	public static function getTilesetFormatDescriptorKind(arg0:cpp.Star<cpp.Void>):cpp.RawPointer<cpp.Char>;
 	@:native("flight_get_tileset_format_kind_map_keys")
-	public static function getTilesetFormatKindMapKeys(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Void;
+	public static function getTilesetFormatKindMapKeys(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstStar<flight._cpp.raw.types.FlightTilesetRegistry>):Void;
 	@:native("flight_get_tileset_format_kinds")
-	public static function getTilesetFormatKinds(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function getTilesetFormatKinds(arg0:cpp.ConstStar<flight._cpp.raw.types.FlightTilesetRegistry>):cpp.Star<cpp.Void>;
 	@:native("flight_get_timeline_audio_cue_kind")
 	public static function getTimelineAudioCueKind():cpp.RawPointer<cpp.Char>;
 	@:native("flight_get_timeline_frame_arg_frame")
-	public static function getTimelineFrameArgFrame(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Bool;
+	public static function getTimelineFrameArgFrame(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawPointer<cpp.Int32>):Bool;
 	@:native("flight_get_timeline_frame_arg_label")
 	public static function getTimelineFrameArgLabel(arg0:cpp.Star<cpp.Void>):cpp.RawPointer<cpp.Char>;
 	@:native("flight_get_timeline_frame_arg_variant")
@@ -3001,5 +3001,5 @@ extern class RawG1 {
 	@:native("flight_get_tray_event_attach_result_variant")
 	public static function getTrayEventAttachResultVariant(arg0:cpp.Star<cpp.Void>):Int;
 	@:native("flight_get_tray_icon_bounds")
-	public static function getTrayIconBounds(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>):Void;
+	public static function getTrayIconBounds(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, arg3:cpp.Star<cpp.Void>):Void;
 }

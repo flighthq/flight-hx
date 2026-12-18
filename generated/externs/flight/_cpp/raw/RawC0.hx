@@ -9,11 +9,11 @@ extern class RawC0 {
 	@:native("flight_call_rive_all_registrars_at")
 	public static function callRiveAllRegistrarsAt(arg0:Int, arg1:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_can_access_file")
-	public static function canAccessFile(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar, arg2:Int, arg3:cpp.Star<cpp.Void>, arg4:cpp.Star<cpp.Void>):Void;
+	public static function canAccessFile(arg0:cpp.RawConstPointer<cpp.Void>, arg1:cpp.ConstCharStar, arg2:Int, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Bool->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, arg4:cpp.Star<cpp.Void>):Void;
 	@:native("flight_can_share_content")
 	public static function canShareContent(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_can_share_files")
-	public static function canShareFiles(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function canShareFiles(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, arg2:Int):Bool;
 	@:native("flight_cancel_ambient_light_reading_signal")
 	public static function cancelAmbientLightReadingSignal(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_cancel_animation_clip_event_signal")
@@ -139,7 +139,7 @@ extern class RawC0 {
 	@:native("flight_cancel_scene3d_resource_load_progress_signal")
 	public static function cancelScene3dResourceLoadProgressSignal(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_cancel_scheduled_notification")
-	public static function cancelScheduledNotification(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>):Void;
+	public static function cancelScheduledNotification(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>):Void;
 	@:native("flight_cancel_screen_change_event_signal")
 	public static function cancelScreenChangeEventSignal(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_cancel_screen_info_signal")
@@ -243,7 +243,7 @@ extern class RawC0 {
 	@:native("flight_check_flight_document_node_fields")
 	public static function checkFlightDocumentNodeFields(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:haxe.Int64, arg3:cpp.ConstCharStar):cpp.Star<cpp.Void>;
 	@:native("flight_check_for_app_update")
-	public static function checkForAppUpdate(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>):Void;
+	public static function checkForAppUpdate(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>):Void;
 	@:native("flight_check_unregistered_node_kinds")
 	public static function checkUnregisteredNodeKinds(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:haxe.Int64, arg3:cpp.ConstCharStar):cpp.Star<cpp.Void>;
 	@:native("flight_check_unregistered_node_kinds_from_raw")
@@ -297,7 +297,7 @@ extern class RawC0 {
 	@:native("flight_clear_buffered_log_sink_options_size")
 	public static function clearBufferedLogSinkOptionsSize(arg0:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_clear_clipboard")
-	public static function clearClipboard(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>):Void;
+	public static function clearClipboard(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->Bool->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>):Void;
 	@:native("flight_clear_clipping_attachment2_d_vertices")
 	public static function clearClippingAttachment2DVertices(arg0:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_clear_collision_test_explanation2_d_shape_index")
@@ -753,7 +753,7 @@ extern class RawC0 {
 	@:native("flight_clone_skeleton3d")
 	public static function cloneSkeleton3d(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_clone_skeleton3d_joint_hierarchy")
-	public static function cloneSkeleton3dJointHierarchy(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function cloneSkeleton3dJointHierarchy(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawConstPointer<flight._cpp.raw.types.FlightNode>->cpp.SizeT->cpp.RawPointer<flight._cpp.raw.types.FlightNode>, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_clone_texture_packer_spritesheet_format_entry")
 	public static function cloneTexturePackerSpritesheetFormatEntry():cpp.Star<cpp.Void>;
 	@:native("flight_clone_three_ds_all_chunk_handler")
@@ -767,13 +767,13 @@ extern class RawC0 {
 	@:native("flight_clone_triangle_batch")
 	public static function cloneTriangleBatch(arg0:flight._cpp.FlightNode):flight._cpp.FlightNode;
 	@:native("flight_close_all_notifications")
-	public static function closeAllNotifications(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>):Void;
+	public static function closeAllNotifications(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>):Void;
 	@:native("flight_close_gui_dialog")
 	public static function closeGuiDialog(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_close_midi_port")
-	public static function closeMidiPort(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>):Void;
+	public static function closeMidiPort(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>):Void;
 	@:native("flight_close_notification")
-	public static function closeNotification(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>):Void;
+	public static function closeNotification(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>):Void;
 	@:native("flight_collect_collada_element_counts")
 	public static function collectColladaElementCounts(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar):Bool;
 	@:native("flight_collect_collada_features")
@@ -793,7 +793,7 @@ extern class RawC0 {
 	@:native("flight_collect_gltf_features")
 	public static function collectGltfFeatures(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar):Bool;
 	@:native("flight_collect_import_diagnostics")
-	public static function collectImportDiagnostics(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>):Bool;
+	public static function collectImportDiagnostics(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->Bool, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_collect_lottie_counts")
 	public static function collectLottieCounts(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar):Bool;
 	@:native("flight_collect_md2_features")
@@ -865,7 +865,7 @@ extern class RawC0 {
 	@:native("flight_complete_log_transport_flush")
 	public static function completeLogTransportFlush(arg0:cpp.Star<cpp.Void>, arg1:Int):Bool;
 	@:native("flight_complete_node_2d_tween")
-	public static function completeNode2dTween(arg0:cpp.Star<cpp.Void>):Void;
+	public static function completeNode2dTween(arg0:cpp.ConstStar<flight._cpp.raw.types.FlightNode2DTween>):Void;
 	@:native("flight_complete_scene2d_document_fetch")
 	public static function completeScene2dDocumentFetch(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
 	@:native("flight_complete_timer_tween")
@@ -921,531 +921,531 @@ extern class RawC0 {
 	@:native("flight_compute_triangle_batch_local_bounds_rectangle")
 	public static function computeTriangleBatchLocalBoundsRectangle(arg0:cpp.Star<cpp.Void>, arg1:flight._cpp.FlightNode):Void;
 	@:native("flight_compute_wgpu_effect_capture_geometry")
-	public static function computeWgpuEffectCaptureGeometry(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:flight._cpp.FlightNode, arg3:cpp.Star<cpp.Void>, arg4:Int):Bool;
+	public static function computeWgpuEffectCaptureGeometry(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:flight._cpp.FlightNode, arg3:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, arg4:Int):Bool;
 	@:native("flight_compute_wgpu_effect_padding")
-	public static function computeWgpuEffectPadding(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:Int):Void;
+	public static function computeWgpuEffectPadding(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, arg3:Int):Void;
 	@:native("flight_concat_tilemap_format_kind_map")
-	public static function concatTilemapFormatKindMap(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function concatTilemapFormatKindMap(arg0:cpp.ConstStar<flight._cpp.raw.types.FlightTilemapRegistry>, arg1:cpp.ConstStar<flight._cpp.raw.types.FlightTilemapRegistry>):cpp.Star<flight._cpp.raw.types.FlightTilemapRegistry>;
 	@:native("flight_concat_tileset_format_kind_map")
-	public static function concatTilesetFormatKindMap(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function concatTilesetFormatKindMap(arg0:cpp.ConstStar<flight._cpp.raw.types.FlightTilesetRegistry>, arg1:cpp.ConstStar<flight._cpp.raw.types.FlightTilesetRegistry>):cpp.Star<flight._cpp.raw.types.FlightTilesetRegistry>;
 	@:native("flight_configure_gui_hit_area")
-	public static function configureGuiHitArea(arg0:cpp.Star<cpp.Void>, arg1:flight._cpp.FlightNode, arg2:flight._cpp.FlightNode):Void;
+	public static function configureGuiHitArea(arg0:cpp.ConstStar<flight._cpp.raw.types.FlightGuiControllerRuntime>, arg1:flight._cpp.FlightNode, arg2:flight._cpp.FlightNode):Void;
 	@:native("flight_configure_texture_container_single_2d_level")
 	public static function configureTextureContainerSingle2dLevel(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:Int, arg3:Int):Bool;
 	@:native("flight_connect_ambient_light_reading_signal")
-	public static function connectAmbientLightReadingSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectAmbientLightReadingSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_animation_clip_event_signal")
-	public static function connectAnimationClipEventSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectAnimationClipEventSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_app_lifecycle_state_bag_signal")
-	public static function connectAppLifecycleStateBagSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectAppLifecycleStateBagSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawConstPointer<flight._cpp.raw.types.FlightSignalPayloadRef>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_app_lifecycle_state_signal")
-	public static function connectAppLifecycleStateSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectAppLifecycleStateSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.UInt32->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_app_lifecycle_state_signal_debounced")
-	public static function connectAppLifecycleStateSignalDebounced(arg0:cpp.Star<cpp.Void>, arg1:Float, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:cpp.Star<cpp.Void>, arg5:cpp.Star<cpp.Void>, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectAppLifecycleStateSignalDebounced(arg0:cpp.Star<cpp.Void>, arg1:Float, arg2:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.UInt32->Void, cpp.abi.Abi>, arg3:cpp.Star<cpp.Void>, arg4:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg5:cpp.Star<cpp.Void>, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_app_lifecycle_state_signal_throttled")
-	public static function connectAppLifecycleStateSignalThrottled(arg0:cpp.Star<cpp.Void>, arg1:Float, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:cpp.Star<cpp.Void>, arg5:cpp.Star<cpp.Void>, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectAppLifecycleStateSignalThrottled(arg0:cpp.Star<cpp.Void>, arg1:Float, arg2:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.UInt32->Void, cpp.abi.Abi>, arg3:cpp.Star<cpp.Void>, arg4:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg5:cpp.Star<cpp.Void>, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_app_loop_on_activate")
-	public static function connectAppLoopOnActivate(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectAppLoopOnActivate(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_app_loop_on_deactivate")
-	public static function connectAppLoopOnDeactivate(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectAppLoopOnDeactivate(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_app_loop_on_exit")
-	public static function connectAppLoopOnExit(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectAppLoopOnExit(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_app_loop_on_fixed_update")
-	public static function connectAppLoopOnFixedUpdate(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectAppLoopOnFixedUpdate(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.Float64->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_app_loop_on_render")
-	public static function connectAppLoopOnRender(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectAppLoopOnRender(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_app_loop_on_update")
-	public static function connectAppLoopOnUpdate(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectAppLoopOnUpdate(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.Float64->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_app_memory_pressure_signal")
-	public static function connectAppMemoryPressureSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectAppMemoryPressureSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.UInt32->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_app_memory_pressure_signal_debounced")
-	public static function connectAppMemoryPressureSignalDebounced(arg0:cpp.Star<cpp.Void>, arg1:Float, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:cpp.Star<cpp.Void>, arg5:cpp.Star<cpp.Void>, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectAppMemoryPressureSignalDebounced(arg0:cpp.Star<cpp.Void>, arg1:Float, arg2:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.UInt32->Void, cpp.abi.Abi>, arg3:cpp.Star<cpp.Void>, arg4:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg5:cpp.Star<cpp.Void>, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_app_memory_pressure_signal_throttled")
-	public static function connectAppMemoryPressureSignalThrottled(arg0:cpp.Star<cpp.Void>, arg1:Float, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:cpp.Star<cpp.Void>, arg5:cpp.Star<cpp.Void>, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectAppMemoryPressureSignalThrottled(arg0:cpp.Star<cpp.Void>, arg1:Float, arg2:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.UInt32->Void, cpp.abi.Abi>, arg3:cpp.Star<cpp.Void>, arg4:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg5:cpp.Star<cpp.Void>, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_app_window_on_activate")
-	public static function connectAppWindowOnActivate(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectAppWindowOnActivate(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_app_window_on_close")
-	public static function connectAppWindowOnClose(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectAppWindowOnClose(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_app_window_on_close_request")
-	public static function connectAppWindowOnCloseRequest(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectAppWindowOnCloseRequest(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_app_window_on_deactivate")
-	public static function connectAppWindowOnDeactivate(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectAppWindowOnDeactivate(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_app_window_on_expose")
-	public static function connectAppWindowOnExpose(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectAppWindowOnExpose(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_app_window_on_focus_in")
-	public static function connectAppWindowOnFocusIn(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectAppWindowOnFocusIn(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_app_window_on_focus_out")
-	public static function connectAppWindowOnFocusOut(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectAppWindowOnFocusOut(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_app_window_on_fullscreen_changed")
-	public static function connectAppWindowOnFullscreenChanged(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectAppWindowOnFullscreenChanged(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_app_window_on_maximize")
-	public static function connectAppWindowOnMaximize(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectAppWindowOnMaximize(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_app_window_on_minimize")
-	public static function connectAppWindowOnMinimize(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectAppWindowOnMinimize(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_app_window_on_move")
-	public static function connectAppWindowOnMove(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectAppWindowOnMove(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_app_window_on_orientation_changed")
-	public static function connectAppWindowOnOrientationChanged(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectAppWindowOnOrientationChanged(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_app_window_on_render_context_lost")
-	public static function connectAppWindowOnRenderContextLost(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectAppWindowOnRenderContextLost(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_app_window_on_render_context_restored")
-	public static function connectAppWindowOnRenderContextRestored(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectAppWindowOnRenderContextRestored(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_app_window_on_resize")
-	public static function connectAppWindowOnResize(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectAppWindowOnResize(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_app_window_on_restore")
-	public static function connectAppWindowOnRestore(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectAppWindowOnRestore(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_asset_load_progress_signal")
-	public static function connectAssetLoadProgressSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectAssetLoadProgressSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_audio_channel_on_complete")
-	public static function connectAudioChannelOnComplete(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectAudioChannelOnComplete(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_audio_stream_on_needs_samples")
-	public static function connectAudioStreamOnNeedsSamples(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectAudioStreamOnNeedsSamples(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_bool_signal")
-	public static function connectBoolSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectBoolSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->Bool->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_bool_signal_debounced")
-	public static function connectBoolSignalDebounced(arg0:cpp.Star<cpp.Void>, arg1:Float, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:cpp.Star<cpp.Void>, arg5:cpp.Star<cpp.Void>, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectBoolSignalDebounced(arg0:cpp.Star<cpp.Void>, arg1:Float, arg2:cpp.Function<cpp.RawPointer<cpp.Void>->Bool->Void, cpp.abi.Abi>, arg3:cpp.Star<cpp.Void>, arg4:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg5:cpp.Star<cpp.Void>, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_bool_signal_throttled")
-	public static function connectBoolSignalThrottled(arg0:cpp.Star<cpp.Void>, arg1:Float, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:cpp.Star<cpp.Void>, arg5:cpp.Star<cpp.Void>, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectBoolSignalThrottled(arg0:cpp.Star<cpp.Void>, arg1:Float, arg2:cpp.Function<cpp.RawPointer<cpp.Void>->Bool->Void, cpp.abi.Abi>, arg3:cpp.Star<cpp.Void>, arg4:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg5:cpp.Star<cpp.Void>, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_button_controller_signals_on_click")
-	public static function connectButtonControllerSignalsOnClick(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectButtonControllerSignalsOnClick(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_button_controller_signals_on_press")
-	public static function connectButtonControllerSignalsOnPress(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectButtonControllerSignalsOnPress(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_button_controller_signals_on_release")
-	public static function connectButtonControllerSignalsOnRelease(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectButtonControllerSignalsOnRelease(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_clock_on_tick")
-	public static function connectClockOnTick(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectClockOnTick(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_combo_box_controller_signals_on_change")
-	public static function connectComboBoxControllerSignalsOnChange(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectComboBoxControllerSignalsOnChange(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.Int32->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_combo_box_controller_signals_on_open_change")
-	public static function connectComboBoxControllerSignalsOnOpenChange(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectComboBoxControllerSignalsOnOpenChange(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->Bool->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_command_history_on_change")
-	public static function connectCommandHistoryOnChange(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectCommandHistoryOnChange(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_connectivity_connection_type_signal")
-	public static function connectConnectivityConnectionTypeSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectConnectivityConnectionTypeSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.UInt32->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_connectivity_connection_type_signal_debounced")
-	public static function connectConnectivityConnectionTypeSignalDebounced(arg0:cpp.Star<cpp.Void>, arg1:Float, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:cpp.Star<cpp.Void>, arg5:cpp.Star<cpp.Void>, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectConnectivityConnectionTypeSignalDebounced(arg0:cpp.Star<cpp.Void>, arg1:Float, arg2:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.UInt32->Void, cpp.abi.Abi>, arg3:cpp.Star<cpp.Void>, arg4:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg5:cpp.Star<cpp.Void>, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_connectivity_connection_type_signal_throttled")
-	public static function connectConnectivityConnectionTypeSignalThrottled(arg0:cpp.Star<cpp.Void>, arg1:Float, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:cpp.Star<cpp.Void>, arg5:cpp.Star<cpp.Void>, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectConnectivityConnectionTypeSignalThrottled(arg0:cpp.Star<cpp.Void>, arg1:Float, arg2:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.UInt32->Void, cpp.abi.Abi>, arg3:cpp.Star<cpp.Void>, arg4:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg5:cpp.Star<cpp.Void>, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_connectivity_status_signal")
-	public static function connectConnectivityStatusSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectConnectivityStatusSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_f32_signal")
-	public static function connectF32Signal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectF32Signal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.Float32->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_f32_signal_debounced")
-	public static function connectF32SignalDebounced(arg0:cpp.Star<cpp.Void>, arg1:Float, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:cpp.Star<cpp.Void>, arg5:cpp.Star<cpp.Void>, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectF32SignalDebounced(arg0:cpp.Star<cpp.Void>, arg1:Float, arg2:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.Float32->Void, cpp.abi.Abi>, arg3:cpp.Star<cpp.Void>, arg4:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg5:cpp.Star<cpp.Void>, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_f32_signal_throttled")
-	public static function connectF32SignalThrottled(arg0:cpp.Star<cpp.Void>, arg1:Float, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:cpp.Star<cpp.Void>, arg5:cpp.Star<cpp.Void>, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectF32SignalThrottled(arg0:cpp.Star<cpp.Void>, arg1:Float, arg2:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.Float32->Void, cpp.abi.Abi>, arg3:cpp.Star<cpp.Void>, arg4:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg5:cpp.Star<cpp.Void>, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_f64_f64_signal")
-	public static function connectF64F64Signal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectF64F64Signal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawConstPointer<flight._cpp.raw.types.FlightSignalPayloadRef>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_f64_signal")
-	public static function connectF64Signal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectF64Signal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.Float64->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_f64_signal_debounced")
-	public static function connectF64SignalDebounced(arg0:cpp.Star<cpp.Void>, arg1:Float, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:cpp.Star<cpp.Void>, arg5:cpp.Star<cpp.Void>, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectF64SignalDebounced(arg0:cpp.Star<cpp.Void>, arg1:Float, arg2:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.Float64->Void, cpp.abi.Abi>, arg3:cpp.Star<cpp.Void>, arg4:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg5:cpp.Star<cpp.Void>, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_f64_signal_throttled")
-	public static function connectF64SignalThrottled(arg0:cpp.Star<cpp.Void>, arg1:Float, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:cpp.Star<cpp.Void>, arg5:cpp.Star<cpp.Void>, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectF64SignalThrottled(arg0:cpp.Star<cpp.Void>, arg1:Float, arg2:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.Float64->Void, cpp.abi.Abi>, arg3:cpp.Star<cpp.Void>, arg4:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg5:cpp.Star<cpp.Void>, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_focus_event_data_signal")
-	public static function connectFocusEventDataSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectFocusEventDataSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_focus_navigation")
 	public static function connectFocusNavigation(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_frame_tick_signal")
-	public static function connectFrameTickSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectFrameTickSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_global_shortcut_on_trigger")
-	public static function connectGlobalShortcutOnTrigger(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectGlobalShortcutOnTrigger(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_gui_dialog_close_result_signal")
-	public static function connectGuiDialogCloseResultSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectGuiDialogCloseResultSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_gui_dialog_signals_on_close")
-	public static function connectGuiDialogSignalsOnClose(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectGuiDialogSignalsOnClose(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_gui_dialog_signals_on_queue_change")
-	public static function connectGuiDialogSignalsOnQueueChange(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectGuiDialogSignalsOnQueueChange(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_gui_focus_interaction")
-	public static function connectGuiFocusInteraction(arg0:cpp.Star<cpp.Void>, arg1:flight._cpp.FlightNode, arg2:Int, arg3:cpp.Star<cpp.Void>, arg4:cpp.Star<cpp.Void>, arg5:cpp.Star<cpp.Void>):Bool;
+	public static function connectGuiFocusInteraction(arg0:cpp.ConstStar<flight._cpp.raw.types.FlightGuiControllerRuntime>, arg1:flight._cpp.FlightNode, arg2:Int, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:cpp.Star<cpp.Void>, arg5:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>):Bool;
 	@:native("flight_connect_gui_keyboard_interaction")
-	public static function connectGuiKeyboardInteraction(arg0:cpp.Star<cpp.Void>, arg1:flight._cpp.FlightNode, arg2:Int, arg3:cpp.Star<cpp.Void>, arg4:cpp.Star<cpp.Void>, arg5:cpp.Star<cpp.Void>):Bool;
+	public static function connectGuiKeyboardInteraction(arg0:cpp.ConstStar<flight._cpp.raw.types.FlightGuiControllerRuntime>, arg1:flight._cpp.FlightNode, arg2:Int, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:cpp.Star<cpp.Void>, arg5:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>):Bool;
 	@:native("flight_connect_gui_pointer_interaction")
-	public static function connectGuiPointerInteraction(arg0:cpp.Star<cpp.Void>, arg1:flight._cpp.FlightNode, arg2:Int, arg3:cpp.Star<cpp.Void>, arg4:cpp.Star<cpp.Void>, arg5:cpp.Star<cpp.Void>):Bool;
+	public static function connectGuiPointerInteraction(arg0:cpp.ConstStar<flight._cpp.raw.types.FlightGuiControllerRuntime>, arg1:flight._cpp.FlightNode, arg2:Int, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:cpp.Star<cpp.Void>, arg5:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>):Bool;
 	@:native("flight_connect_gui_signal")
-	public static function connectGuiSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:cpp.Star<cpp.Void>):Bool;
+	public static function connectGuiSignal(arg0:cpp.ConstStar<flight._cpp.raw.types.FlightGuiControllerRuntime>, arg1:cpp.ConstStar<flight._cpp.raw.types.FlightGuiUnitSignal>, arg2:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg3:cpp.Star<cpp.Void>, arg4:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>):Bool;
 	@:native("flight_connect_i32_i32_i16_signal")
-	public static function connectI32I32I16Signal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectI32I32I16Signal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawConstPointer<flight._cpp.raw.types.FlightSignalPayloadRef>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_i32_i32_i32_i32_signal")
-	public static function connectI32I32I32I32Signal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectI32I32I32I32Signal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawConstPointer<flight._cpp.raw.types.FlightSignalPayloadRef>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_i32_i32_i32_signal")
-	public static function connectI32I32I32Signal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectI32I32I32Signal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawConstPointer<flight._cpp.raw.types.FlightSignalPayloadRef>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_i32_signal")
-	public static function connectI32Signal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectI32Signal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.Int32->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_i32_signal_debounced")
-	public static function connectI32SignalDebounced(arg0:cpp.Star<cpp.Void>, arg1:Float, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:cpp.Star<cpp.Void>, arg5:cpp.Star<cpp.Void>, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectI32SignalDebounced(arg0:cpp.Star<cpp.Void>, arg1:Float, arg2:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.Int32->Void, cpp.abi.Abi>, arg3:cpp.Star<cpp.Void>, arg4:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg5:cpp.Star<cpp.Void>, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_i32_signal_throttled")
-	public static function connectI32SignalThrottled(arg0:cpp.Star<cpp.Void>, arg1:Float, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:cpp.Star<cpp.Void>, arg5:cpp.Star<cpp.Void>, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectI32SignalThrottled(arg0:cpp.Star<cpp.Void>, arg1:Float, arg2:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.Int32->Void, cpp.abi.Abi>, arg3:cpp.Star<cpp.Void>, arg4:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg5:cpp.Star<cpp.Void>, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_input_gamepad_axis_data_signal")
-	public static function connectInputGamepadAxisDataSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectInputGamepadAxisDataSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_input_gamepad_button_data_signal")
-	public static function connectInputGamepadButtonDataSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectInputGamepadButtonDataSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_input_gamepad_connect_data_signal")
-	public static function connectInputGamepadConnectDataSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectInputGamepadConnectDataSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_input_keyboard_data_signal")
-	public static function connectInputKeyboardDataSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectInputKeyboardDataSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_input_manager_on_gamepad_axis_move")
-	public static function connectInputManagerOnGamepadAxisMove(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectInputManagerOnGamepadAxisMove(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_input_manager_on_gamepad_button_down")
-	public static function connectInputManagerOnGamepadButtonDown(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectInputManagerOnGamepadButtonDown(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_input_manager_on_gamepad_button_up")
-	public static function connectInputManagerOnGamepadButtonUp(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectInputManagerOnGamepadButtonUp(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_input_manager_on_gamepad_connect")
-	public static function connectInputManagerOnGamepadConnect(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectInputManagerOnGamepadConnect(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_input_manager_on_gamepad_disconnect")
-	public static function connectInputManagerOnGamepadDisconnect(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectInputManagerOnGamepadDisconnect(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_input_manager_on_key_down")
-	public static function connectInputManagerOnKeyDown(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectInputManagerOnKeyDown(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_input_manager_on_key_up")
-	public static function connectInputManagerOnKeyUp(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectInputManagerOnKeyUp(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_input_manager_on_pointer_cancel")
-	public static function connectInputManagerOnPointerCancel(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectInputManagerOnPointerCancel(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_input_manager_on_pointer_down")
-	public static function connectInputManagerOnPointerDown(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectInputManagerOnPointerDown(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_input_manager_on_pointer_enter")
-	public static function connectInputManagerOnPointerEnter(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectInputManagerOnPointerEnter(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_input_manager_on_pointer_leave")
-	public static function connectInputManagerOnPointerLeave(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectInputManagerOnPointerLeave(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_input_manager_on_pointer_move")
-	public static function connectInputManagerOnPointerMove(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectInputManagerOnPointerMove(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_input_manager_on_pointer_move_relative")
-	public static function connectInputManagerOnPointerMoveRelative(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectInputManagerOnPointerMoveRelative(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_input_manager_on_pointer_up")
-	public static function connectInputManagerOnPointerUp(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectInputManagerOnPointerUp(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_input_manager_on_text_edit")
-	public static function connectInputManagerOnTextEdit(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectInputManagerOnTextEdit(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_input_manager_on_text_input")
-	public static function connectInputManagerOnTextInput(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectInputManagerOnTextInput(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_input_manager_on_wheel")
-	public static function connectInputManagerOnWheel(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectInputManagerOnWheel(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_input_pointer_data_signal")
-	public static function connectInputPointerDataSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectInputPointerDataSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_input_text_data_signal")
-	public static function connectInputTextDataSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectInputTextDataSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_input_to_interaction")
 	public static function connectInputToInteraction(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Float):cpp.Star<cpp.Void>;
 	@:native("flight_connect_instanced_mesh_instance_removed_signal")
-	public static function connectInstancedMeshInstanceRemovedSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectInstancedMeshInstanceRemovedSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_instanced_mesh_signals_on_cleared")
-	public static function connectInstancedMeshSignalsOnCleared(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectInstancedMeshSignalsOnCleared(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_instanced_mesh_signals_on_instance_appended")
-	public static function connectInstancedMeshSignalsOnInstanceAppended(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectInstancedMeshSignalsOnInstanceAppended(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.Int32->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_instanced_mesh_signals_on_instance_removed")
-	public static function connectInstancedMeshSignalsOnInstanceRemoved(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectInstancedMeshSignalsOnInstanceRemoved(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_interaction_signal")
-	public static function connectInteractionSignal(arg0:cpp.Star<cpp.Void>, arg1:flight._cpp.FlightNode, arg2:Int, arg3:cpp.Star<cpp.Void>, arg4:cpp.Star<cpp.Void>, arg5:cpp.Star<cpp.Void>, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectInteractionSignal(arg0:cpp.Star<cpp.Void>, arg1:flight._cpp.FlightNode, arg2:Int, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:cpp.Star<cpp.Void>, arg5:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_interaction_signals_on_click")
-	public static function connectInteractionSignalsOnClick(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectInteractionSignalsOnClick(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_interaction_signals_on_context_menu")
-	public static function connectInteractionSignalsOnContextMenu(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectInteractionSignalsOnContextMenu(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_interaction_signals_on_double_click")
-	public static function connectInteractionSignalsOnDoubleClick(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectInteractionSignalsOnDoubleClick(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_interaction_signals_on_focus_in")
-	public static function connectInteractionSignalsOnFocusIn(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectInteractionSignalsOnFocusIn(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_interaction_signals_on_focus_out")
-	public static function connectInteractionSignalsOnFocusOut(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectInteractionSignalsOnFocusOut(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_interaction_signals_on_key_down")
-	public static function connectInteractionSignalsOnKeyDown(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectInteractionSignalsOnKeyDown(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_interaction_signals_on_key_up")
-	public static function connectInteractionSignalsOnKeyUp(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectInteractionSignalsOnKeyUp(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_interaction_signals_on_pointer_cancel")
-	public static function connectInteractionSignalsOnPointerCancel(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectInteractionSignalsOnPointerCancel(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_interaction_signals_on_pointer_double_click")
-	public static function connectInteractionSignalsOnPointerDoubleClick(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectInteractionSignalsOnPointerDoubleClick(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_interaction_signals_on_pointer_down")
-	public static function connectInteractionSignalsOnPointerDown(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectInteractionSignalsOnPointerDown(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_interaction_signals_on_pointer_move")
-	public static function connectInteractionSignalsOnPointerMove(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectInteractionSignalsOnPointerMove(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_interaction_signals_on_pointer_out")
-	public static function connectInteractionSignalsOnPointerOut(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectInteractionSignalsOnPointerOut(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_interaction_signals_on_pointer_over")
-	public static function connectInteractionSignalsOnPointerOver(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectInteractionSignalsOnPointerOver(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_interaction_signals_on_pointer_roll_out")
-	public static function connectInteractionSignalsOnPointerRollOut(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectInteractionSignalsOnPointerRollOut(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_interaction_signals_on_pointer_roll_over")
-	public static function connectInteractionSignalsOnPointerRollOver(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectInteractionSignalsOnPointerRollOver(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_interaction_signals_on_pointer_up")
-	public static function connectInteractionSignalsOnPointerUp(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectInteractionSignalsOnPointerUp(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_interaction_signals_on_release_outside")
-	public static function connectInteractionSignalsOnReleaseOutside(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectInteractionSignalsOnReleaseOutside(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_interaction_signals_on_wheel")
-	public static function connectInteractionSignalsOnWheel(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectInteractionSignalsOnWheel(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_keyboard_event_data_signal")
-	public static function connectKeyboardEventDataSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectKeyboardEventDataSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_list_controller_signals_on_activate")
-	public static function connectListControllerSignalsOnActivate(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectListControllerSignalsOnActivate(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.Int32->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_list_controller_signals_on_select")
-	public static function connectListControllerSignalsOnSelect(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectListControllerSignalsOnSelect(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.Int32->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_load_progress_signal")
-	public static function connectLoadProgressSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectLoadProgressSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_log_entry_signal")
-	public static function connectLogEntrySignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectLogEntrySignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_media_channel_signals_on_buffering")
-	public static function connectMediaChannelSignalsOnBuffering(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectMediaChannelSignalsOnBuffering(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_media_channel_signals_on_complete")
-	public static function connectMediaChannelSignalsOnComplete(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectMediaChannelSignalsOnComplete(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_media_channel_signals_on_loop")
-	public static function connectMediaChannelSignalsOnLoop(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectMediaChannelSignalsOnLoop(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_media_channel_signals_on_pause")
-	public static function connectMediaChannelSignalsOnPause(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectMediaChannelSignalsOnPause(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_media_channel_signals_on_play")
-	public static function connectMediaChannelSignalsOnPlay(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectMediaChannelSignalsOnPlay(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_media_channel_signals_on_ready")
-	public static function connectMediaChannelSignalsOnReady(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectMediaChannelSignalsOnReady(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_media_channel_signals_on_seeked")
-	public static function connectMediaChannelSignalsOnSeeked(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectMediaChannelSignalsOnSeeked(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_media_channel_signals_on_stop")
-	public static function connectMediaChannelSignalsOnStop(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectMediaChannelSignalsOnStop(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_media_session_action_details_signal")
-	public static function connectMediaSessionActionDetailsSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectMediaSessionActionDetailsSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_menu_signals_on_context_menu_close")
-	public static function connectMenuSignalsOnContextMenuClose(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectMenuSignalsOnContextMenuClose(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_menu_signals_on_context_menu_open")
-	public static function connectMenuSignalsOnContextMenuOpen(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectMenuSignalsOnContextMenuOpen(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_midi_access_state_subscription_on_midi_access_state_change")
-	public static function connectMidiAccessStateSubscriptionOnMidiAccessStateChange(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectMidiAccessStateSubscriptionOnMidiAccessStateChange(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_midi_input_message_signal")
-	public static function connectMidiInputMessageSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectMidiInputMessageSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_midi_input_message_subscription_on_midi_input_message")
-	public static function connectMidiInputMessageSubscriptionOnMidiInputMessage(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectMidiInputMessageSubscriptionOnMidiInputMessage(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_midi_port_signal")
-	public static function connectMidiPortSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectMidiPortSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_midi_port_state_subscription_on_midi_port_state_change")
-	public static function connectMidiPortStateSubscriptionOnMidiPortStateChange(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectMidiPortStateSubscriptionOnMidiPortStateChange(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_motion_reading_signal")
-	public static function connectMotionReadingSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectMotionReadingSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_net_progress_signal")
-	public static function connectNetProgressSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectNetProgressSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_node_handle_signal")
-	public static function connectNodeHandleSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectNodeHandleSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawConstPointer<flight._cpp.raw.types.FlightSignalPayloadRef>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_node_signals_on_children_changed")
-	public static function connectNodeSignalsOnChildrenChanged(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectNodeSignalsOnChildrenChanged(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_node_signals_on_children_order_changed")
-	public static function connectNodeSignalsOnChildrenOrderChanged(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectNodeSignalsOnChildrenOrderChanged(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_node_signals_on_parent_changed")
-	public static function connectNodeSignalsOnParentChanged(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectNodeSignalsOnParentChanged(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_notification_click_subscription_on_notification_click")
-	public static function connectNotificationClickSubscriptionOnNotificationClick(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectNotificationClickSubscriptionOnNotificationClick(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_notification_dismiss_subscription_on_notification_dismiss")
-	public static function connectNotificationDismissSubscriptionOnNotificationDismiss(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectNotificationDismissSubscriptionOnNotificationDismiss(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_notification_received_subscription_on_notification_received")
-	public static function connectNotificationReceivedSubscriptionOnNotificationReceived(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectNotificationReceivedSubscriptionOnNotificationReceived(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_notification_signal")
-	public static function connectNotificationSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectNotificationSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_option_host_text_shaper_capability_signal")
-	public static function connectOptionHostTextShaperCapabilitySignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectOptionHostTextShaperCapabilitySignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawConstPointer<flight._cpp.raw.types.FlightSignalPayloadRef>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_option_node_ref_signal")
-	public static function connectOptionNodeRefSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectOptionNodeRefSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawConstPointer<flight._cpp.raw.types.FlightSignalPayloadRef>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_option_ref_gui_dialog_entry_signal")
-	public static function connectOptionRefGuiDialogEntrySignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectOptionRefGuiDialogEntrySignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawConstPointer<flight._cpp.raw.types.FlightSignalPayloadRef>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_option_ref_tree_view_controller_item_signal")
-	public static function connectOptionRefTreeViewControllerItemSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectOptionRefTreeViewControllerItemSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawConstPointer<flight._cpp.raw.types.FlightSignalPayloadRef>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_orientation_reading_signal")
-	public static function connectOrientationReadingSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectOrientationReadingSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_particle_death_event_signal")
-	public static function connectParticleDeathEventSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectParticleDeathEventSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_particle_spawn_event_signal")
-	public static function connectParticleSpawnEventSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectParticleSpawnEventSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_pointer_event_data_signal")
-	public static function connectPointerEventDataSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectPointerEventDataSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_power_status_signal")
-	public static function connectPowerStatusSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectPowerStatusSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_power_thermal_state_signal")
-	public static function connectPowerThermalStateSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectPowerThermalStateSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.UInt32->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_power_thermal_state_signal_debounced")
-	public static function connectPowerThermalStateSignalDebounced(arg0:cpp.Star<cpp.Void>, arg1:Float, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:cpp.Star<cpp.Void>, arg5:cpp.Star<cpp.Void>, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectPowerThermalStateSignalDebounced(arg0:cpp.Star<cpp.Void>, arg1:Float, arg2:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.UInt32->Void, cpp.abi.Abi>, arg3:cpp.Star<cpp.Void>, arg4:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg5:cpp.Star<cpp.Void>, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_power_thermal_state_signal_throttled")
-	public static function connectPowerThermalStateSignalThrottled(arg0:cpp.Star<cpp.Void>, arg1:Float, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:cpp.Star<cpp.Void>, arg5:cpp.Star<cpp.Void>, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectPowerThermalStateSignalThrottled(arg0:cpp.Star<cpp.Void>, arg1:Float, arg2:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.UInt32->Void, cpp.abi.Abi>, arg3:cpp.Star<cpp.Void>, arg4:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg5:cpp.Star<cpp.Void>, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_pressure_reading_signal")
-	public static function connectPressureReadingSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectPressureReadingSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_proximity_reading_signal")
-	public static function connectProximityReadingSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectProximityReadingSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_quad_batch_signals_on_cleared")
-	public static function connectQuadBatchSignalsOnCleared(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectQuadBatchSignalsOnCleared(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_quad_batch_signals_on_instance_appended")
-	public static function connectQuadBatchSignalsOnInstanceAppended(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectQuadBatchSignalsOnInstanceAppended(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.SizeT->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_quaternion_reading_signal")
-	public static function connectQuaternionReadingSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectQuaternionReadingSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_radio_group_controller_signals_on_change")
-	public static function connectRadioGroupControllerSignalsOnChange(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectRadioGroupControllerSignalsOnChange(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.Int32->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_ref_notification_string_signal")
-	public static function connectRefNotificationStringSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectRefNotificationStringSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawConstPointer<flight._cpp.raw.types.FlightSignalPayloadRef>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_ref_notification_string_string_signal")
-	public static function connectRefNotificationStringStringSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectRefNotificationStringStringSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawConstPointer<flight._cpp.raw.types.FlightSignalPayloadRef>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_ref_tree_view_controller_item_bool_signal")
-	public static function connectRefTreeViewControllerItemBoolSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectRefTreeViewControllerItemBoolSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawConstPointer<flight._cpp.raw.types.FlightSignalPayloadRef>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_render_registry_table_kind_signal")
-	public static function connectRenderRegistryTableKindSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectRenderRegistryTableKindSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawConstPointer<flight._cpp.raw.types.FlightSignalPayloadRef>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_resource_load_reports_signal")
-	public static function connectResourceLoadReportsSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectResourceLoadReportsSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawConstPointer<flight._cpp.raw.types.FlightSignalPayloadRef>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_resource_loader_on_cancel")
-	public static function connectResourceLoaderOnCancel(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectResourceLoaderOnCancel(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_resource_loader_on_pause")
-	public static function connectResourceLoaderOnPause(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectResourceLoaderOnPause(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_resource_loader_on_progress")
-	public static function connectResourceLoaderOnProgress(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectResourceLoaderOnProgress(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.Float32->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_resource_loader_on_resume")
-	public static function connectResourceLoaderOnResume(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectResourceLoaderOnResume(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_rotation_rate_reading_signal")
-	public static function connectRotationRateReadingSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectRotationRateReadingSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_scene2_dsignals_on_fullscreen_changed")
-	public static function connectScene2DsignalsOnFullscreenChanged(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectScene2DsignalsOnFullscreenChanged(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_scene2_dsignals_on_orientation_changed")
-	public static function connectScene2DsignalsOnOrientationChanged(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectScene2DsignalsOnOrientationChanged(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_scene2_dsignals_on_resize")
-	public static function connectScene2DsignalsOnResize(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectScene2DsignalsOnResize(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_scene2d_audio_resource_load_progress_signal")
-	public static function connectScene2dAudioResourceLoadProgressSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectScene2dAudioResourceLoadProgressSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_scene2d_document_fetch_progress_signal")
-	public static function connectScene2dDocumentFetchProgressSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectScene2dDocumentFetchProgressSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_scene2d_image_resource_load_progress_signal")
-	public static function connectScene2dImageResourceLoadProgressSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectScene2dImageResourceLoadProgressSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_scene3_dresource_signals_on_resource_failed")
-	public static function connectScene3DresourceSignalsOnResourceFailed(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectScene3DresourceSignalsOnResourceFailed(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_scene3_dresource_signals_on_resource_resolved")
-	public static function connectScene3DresourceSignalsOnResourceResolved(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectScene3DresourceSignalsOnResourceResolved(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_scene3d_document_load_progress_signal")
-	public static function connectScene3dDocumentLoadProgressSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectScene3dDocumentLoadProgressSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_scene3d_resource_event_signal")
-	public static function connectScene3dResourceEventSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectScene3dResourceEventSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_scene3d_resource_load_progress_signal")
-	public static function connectScene3dResourceLoadProgressSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectScene3dResourceLoadProgressSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_screen_change_event_signal")
-	public static function connectScreenChangeEventSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectScreenChangeEventSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_screen_info_signal")
-	public static function connectScreenInfoSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectScreenInfoSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_screen_permission_state_signal")
-	public static function connectScreenPermissionStateSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectScreenPermissionStateSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.UInt32->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_screen_permission_state_signal_debounced")
-	public static function connectScreenPermissionStateSignalDebounced(arg0:cpp.Star<cpp.Void>, arg1:Float, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:cpp.Star<cpp.Void>, arg5:cpp.Star<cpp.Void>, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectScreenPermissionStateSignalDebounced(arg0:cpp.Star<cpp.Void>, arg1:Float, arg2:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.UInt32->Void, cpp.abi.Abi>, arg3:cpp.Star<cpp.Void>, arg4:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg5:cpp.Star<cpp.Void>, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_screen_permission_state_signal_throttled")
-	public static function connectScreenPermissionStateSignalThrottled(arg0:cpp.Star<cpp.Void>, arg1:Float, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:cpp.Star<cpp.Void>, arg5:cpp.Star<cpp.Void>, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectScreenPermissionStateSignalThrottled(arg0:cpp.Star<cpp.Void>, arg1:Float, arg2:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.UInt32->Void, cpp.abi.Abi>, arg3:cpp.Star<cpp.Void>, arg4:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg5:cpp.Star<cpp.Void>, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_scroll_bar_controller_signals_on_change")
-	public static function connectScrollBarControllerSignalsOnChange(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectScrollBarControllerSignalsOnChange(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.Float64->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_share_result_signal")
-	public static function connectShareResultSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectShareResultSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_share_signals_on_share_result")
-	public static function connectShareSignalsOnShareResult(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectShareSignalsOnShareResult(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_signal_at_frame_rate")
-	public static function connectSignalAtFrameRate(arg0:cpp.Star<cpp.Void>, arg1:Float, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectSignalAtFrameRate(arg0:cpp.Star<cpp.Void>, arg1:Float, arg2:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.Float64->Void, cpp.abi.Abi>, arg3:cpp.Star<cpp.Void>, arg4:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_slider_controller_signals_on_change")
-	public static function connectSliderControllerSignalsOnChange(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectSliderControllerSignalsOnChange(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.Float64->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_socket_close_info_signal")
-	public static function connectSocketCloseInfoSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectSocketCloseInfoSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_socket_message_signal")
-	public static function connectSocketMessageSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectSocketMessageSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_socket_signals_on_socket_close")
-	public static function connectSocketSignalsOnSocketClose(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectSocketSignalsOnSocketClose(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_socket_signals_on_socket_error")
-	public static function connectSocketSignalsOnSocketError(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectSocketSignalsOnSocketError(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_socket_signals_on_socket_message")
-	public static function connectSocketSignalsOnSocketMessage(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectSocketSignalsOnSocketMessage(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_socket_signals_on_socket_open")
-	public static function connectSocketSignalsOnSocketOpen(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectSocketSignalsOnSocketOpen(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_split_pane_controller_signals_on_change")
-	public static function connectSplitPaneControllerSignalsOnChange(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectSplitPaneControllerSignalsOnChange(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.Float64->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_spritesheet_player_on_complete")
-	public static function connectSpritesheetPlayerOnComplete(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectSpritesheetPlayerOnComplete(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_spritesheet_player_on_loop")
-	public static function connectSpritesheetPlayerOnLoop(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectSpritesheetPlayerOnLoop(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_status_bar_info_signal")
-	public static function connectStatusBarInfoSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectStatusBarInfoSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_storage_change_signal")
-	public static function connectStorageChangeSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectStorageChangeSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_string_signal")
-	public static function connectStringSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectStringSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawConstPointer<flight._cpp.raw.types.FlightSignalPayloadRef>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_string_unknown_signal")
-	public static function connectStringUnknownSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectStringUnknownSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawConstPointer<flight._cpp.raw.types.FlightSignalPayloadRef>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_string_unknown_usize_signal")
-	public static function connectStringUnknownUsizeSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectStringUnknownUsizeSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawConstPointer<flight._cpp.raw.types.FlightSignalPayloadRef>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_string_usize_f64_signal")
-	public static function connectStringUsizeF64Signal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectStringUsizeF64Signal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawConstPointer<flight._cpp.raw.types.FlightSignalPayloadRef>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_tab_bar_controller_signals_on_change")
-	public static function connectTabBarControllerSignalsOnChange(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectTabBarControllerSignalsOnChange(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.Int32->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_tcp_socket")
-	public static function connectTcpSocket(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>):Void;
+	public static function connectTcpSocket(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, arg3:cpp.Star<cpp.Void>):Void;
 	@:native("flight_connect_tcp_socket_accepted_signal")
-	public static function connectTcpSocketAcceptedSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectTcpSocketAcceptedSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_text_field_change_event_signal")
-	public static function connectTextFieldChangeEventSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectTextFieldChangeEventSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_text_field_link_event_signal")
-	public static function connectTextFieldLinkEventSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectTextFieldLinkEventSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_text_field_scroll_event_signal")
-	public static function connectTextFieldScrollEventSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectTextFieldScrollEventSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_text_field_signals_on_text_field_change")
-	public static function connectTextFieldSignalsOnTextFieldChange(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectTextFieldSignalsOnTextFieldChange(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_text_field_signals_on_text_field_link")
-	public static function connectTextFieldSignalsOnTextFieldLink(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectTextFieldSignalsOnTextFieldLink(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_text_field_signals_on_text_field_scroll")
-	public static function connectTextFieldSignalsOnTextFieldScroll(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectTextFieldSignalsOnTextFieldScroll(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_timeline_frame_event_signal")
-	public static function connectTimelineFrameEventSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectTimelineFrameEventSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_timeline_signals_on_complete")
-	public static function connectTimelineSignalsOnComplete(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectTimelineSignalsOnComplete(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_timeline_signals_on_enter_frame")
-	public static function connectTimelineSignalsOnEnterFrame(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectTimelineSignalsOnEnterFrame(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_timeline_signals_on_exit_frame")
-	public static function connectTimelineSignalsOnExitFrame(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectTimelineSignalsOnExitFrame(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_timeline_signals_on_frame_constructed")
-	public static function connectTimelineSignalsOnFrameConstructed(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectTimelineSignalsOnFrameConstructed(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_timeline_signals_on_loop")
-	public static function connectTimelineSignalsOnLoop(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectTimelineSignalsOnLoop(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_tls_socket")
-	public static function connectTlsSocket(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>):Void;
+	public static function connectTlsSocket(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, arg3:cpp.Star<cpp.Void>):Void;
 	@:native("flight_connect_toggle_controller_signals_on_change")
-	public static function connectToggleControllerSignalsOnChange(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectToggleControllerSignalsOnChange(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->Bool->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_tray_balloon_event_signal")
-	public static function connectTrayBalloonEventSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectTrayBalloonEventSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_tray_drop_event_signal")
-	public static function connectTrayDropEventSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectTrayDropEventSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_tray_interaction_event_signal")
-	public static function connectTrayInteractionEventSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectTrayInteractionEventSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_tray_menu_selection_event_signal")
-	public static function connectTrayMenuSelectionEventSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectTrayMenuSelectionEventSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_tree_view_controller_item_signal")
-	public static function connectTreeViewControllerItemSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectTreeViewControllerItemSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_tree_view_controller_signals_on_activate")
-	public static function connectTreeViewControllerSignalsOnActivate(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectTreeViewControllerSignalsOnActivate(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_triangle_batch_signals_on_cleared")
-	public static function connectTriangleBatchSignalsOnCleared(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectTriangleBatchSignalsOnCleared(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_triangle_batch_signals_on_invalidated")
-	public static function connectTriangleBatchSignalsOnInvalidated(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectTriangleBatchSignalsOnInvalidated(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.UInt32->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_u32_signal")
-	public static function connectU32Signal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectU32Signal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.UInt32->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_u32_signal_debounced")
-	public static function connectU32SignalDebounced(arg0:cpp.Star<cpp.Void>, arg1:Float, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:cpp.Star<cpp.Void>, arg5:cpp.Star<cpp.Void>, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectU32SignalDebounced(arg0:cpp.Star<cpp.Void>, arg1:Float, arg2:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.UInt32->Void, cpp.abi.Abi>, arg3:cpp.Star<cpp.Void>, arg4:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg5:cpp.Star<cpp.Void>, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_u32_signal_throttled")
-	public static function connectU32SignalThrottled(arg0:cpp.Star<cpp.Void>, arg1:Float, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:cpp.Star<cpp.Void>, arg5:cpp.Star<cpp.Void>, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectU32SignalThrottled(arg0:cpp.Star<cpp.Void>, arg1:Float, arg2:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.UInt32->Void, cpp.abi.Abi>, arg3:cpp.Star<cpp.Void>, arg4:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg5:cpp.Star<cpp.Void>, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_udp_datagram_signal")
-	public static function connectUdpDatagramSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectUdpDatagramSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_unit_signal")
-	public static function connectUnitSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectUnitSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_unit_signal_debounced")
-	public static function connectUnitSignalDebounced(arg0:cpp.Star<cpp.Void>, arg1:Float, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:cpp.Star<cpp.Void>, arg5:cpp.Star<cpp.Void>, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectUnitSignalDebounced(arg0:cpp.Star<cpp.Void>, arg1:Float, arg2:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg3:cpp.Star<cpp.Void>, arg4:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg5:cpp.Star<cpp.Void>, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_unit_signal_throttled")
-	public static function connectUnitSignalThrottled(arg0:cpp.Star<cpp.Void>, arg1:Float, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:cpp.Star<cpp.Void>, arg5:cpp.Star<cpp.Void>, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectUnitSignalThrottled(arg0:cpp.Star<cpp.Void>, arg1:Float, arg2:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg3:cpp.Star<cpp.Void>, arg4:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg5:cpp.Star<cpp.Void>, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_unknown_signal")
-	public static function connectUnknownSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectUnknownSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawConstPointer<flight._cpp.raw.types.FlightSignalPayloadRef>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_unknown_string_signal")
-	public static function connectUnknownStringSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectUnknownStringSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawConstPointer<flight._cpp.raw.types.FlightSignalPayloadRef>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_usize_i32_signal")
-	public static function connectUsizeI32Signal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectUsizeI32Signal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawConstPointer<flight._cpp.raw.types.FlightSignalPayloadRef>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_usize_signal")
-	public static function connectUsizeSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectUsizeSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.SizeT->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_usize_signal_debounced")
-	public static function connectUsizeSignalDebounced(arg0:cpp.Star<cpp.Void>, arg1:Float, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:cpp.Star<cpp.Void>, arg5:cpp.Star<cpp.Void>, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectUsizeSignalDebounced(arg0:cpp.Star<cpp.Void>, arg1:Float, arg2:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.SizeT->Void, cpp.abi.Abi>, arg3:cpp.Star<cpp.Void>, arg4:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg5:cpp.Star<cpp.Void>, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_usize_signal_throttled")
-	public static function connectUsizeSignalThrottled(arg0:cpp.Star<cpp.Void>, arg1:Float, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:cpp.Star<cpp.Void>, arg5:cpp.Star<cpp.Void>, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectUsizeSignalThrottled(arg0:cpp.Star<cpp.Void>, arg1:Float, arg2:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.SizeT->Void, cpp.abi.Abi>, arg3:cpp.Star<cpp.Void>, arg4:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg5:cpp.Star<cpp.Void>, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_vec_node_ref_signal")
-	public static function connectVecNodeRefSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectVecNodeRefSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawConstPointer<flight._cpp.raw.types.FlightSignalPayloadRef>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_vec_string_signal")
-	public static function connectVecStringSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectVecStringSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawConstPointer<flight._cpp.raw.types.FlightSignalPayloadRef>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_video_channel_on_complete")
-	public static function connectVideoChannelOnComplete(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectVideoChannelOnComplete(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_wgpu_device_lost_info_signal")
-	public static function connectWgpuDeviceLostInfoSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectWgpuDeviceLostInfoSignal(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawConstPointer<flight._cpp.raw.types.FlightSignalPayloadRef>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_connect_window_controller_signals_on_close")
-	public static function connectWindowControllerSignalsOnClose(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function connectWindowControllerSignalsOnClose(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Int, arg5:Bool, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_convert_mesh_geometry_layout")
 	public static function convertMeshGeometryLayout(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_convert_node_vector2_global_to_local")
@@ -1463,9 +1463,11 @@ extern class RawC0 {
 	@:native("flight_convert_transform_lh_to_rh")
 	public static function convertTransformLhToRh(arg0:cpp.Star<cpp.Void>, arg1:Int):Void;
 	@:native("flight_copy_file")
-	public static function copyFile(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar, arg2:cpp.ConstCharStar, arg3:cpp.Star<cpp.Void>, arg4:cpp.Star<cpp.Void>):Void;
+	public static function copyFile(arg0:cpp.RawConstPointer<cpp.Void>, arg1:cpp.ConstCharStar, arg2:cpp.ConstCharStar, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Bool->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, arg4:cpp.Star<cpp.Void>):Void;
 	@:native("flight_copy_shape_commands")
 	public static function copyShapeCommands(arg0:flight._cpp.FlightNode, arg1:flight._cpp.FlightNode):Void;
+	@:native("flight_copy_wgpu_texture_to_texture")
+	public static function copyWgpuTextureToTexture(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int, arg3:Int, arg4:Int, arg5:Int, arg6:cpp.Star<cpp.Void>, arg7:Int, arg8:Int, arg9:Int, arg10:Int, arg11:Int, arg12:Int, arg13:Int):Bool;
 	@:native("flight_count_ascii_stl_facets")
 	public static function countAsciiStlFacets(arg0:cpp.ConstCharStar):haxe.Int64;
 	@:native("flight_create_abort_signal")
@@ -1615,9 +1617,9 @@ extern class RawC0 {
 	@:native("flight_create_audio_play_options")
 	public static function createAudioPlayOptions():cpp.Star<cpp.Void>;
 	@:native("flight_create_audio_resource_fetch")
-	public static function createAudioResourceFetch(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function createAudioResourceFetch(arg0:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>):cpp.Star<cpp.Void>;
 	@:native("flight_create_audio_resource_from_samples")
-	public static function createAudioResourceFromSamples(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:Single):cpp.Star<cpp.Void>;
+	public static function createAudioResourceFromSamples(arg0:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, arg1:Int, arg2:Single):cpp.Star<cpp.Void>;
 	@:native("flight_create_audio_resource_reference_from_embedded")
 	public static function createAudioResourceReferenceFromEmbedded(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_create_audio_resource_reference_from_external")
@@ -1647,7 +1649,7 @@ extern class RawC0 {
 	@:native("flight_create_bitmap_from_image_source")
 	public static function createBitmapFromImageSource(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int, arg3:Int):cpp.Star<cpp.Void>;
 	@:native("flight_create_bitmap_from_wgpu_screen_render_target")
-	public static function createBitmapFromWgpuScreenRenderTarget(arg0:cpp.Star<cpp.Void>, arg1:haxe.Int64, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>):Void;
+	public static function createBitmapFromWgpuScreenRenderTarget(arg0:cpp.Star<cpp.Void>, arg1:haxe.Int64, arg2:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, arg3:cpp.Star<cpp.Void>):Void;
 	@:native("flight_create_bitmap_glow_options")
 	public static function createBitmapGlowOptions():cpp.Star<cpp.Void>;
 	@:native("flight_create_bitmap_gradient_glow_options")
@@ -1695,7 +1697,7 @@ extern class RawC0 {
 	@:native("flight_create_button_controller_options")
 	public static function createButtonControllerOptions(arg0:flight._cpp.FlightNode):cpp.Star<cpp.Void>;
 	@:native("flight_create_byte_chunk_stream")
-	public static function createByteChunkStream(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function createByteChunkStream(arg0:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.SizeT->cpp.RawPointer<cpp.Void>->cpp.Int32, cpp.abi.Abi>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>):cpp.Star<cpp.Void>;
 	@:native("flight_create_camera_2d_follow_options")
 	public static function createCamera2dFollowOptions():cpp.Star<cpp.Void>;
 	@:native("flight_create_camera_2d_options")
@@ -1737,9 +1739,9 @@ extern class RawC0 {
 	@:native("flight_create_circle_mesh_geometry")
 	public static function createCircleMeshGeometry(arg0:Float, arg1:Int):cpp.Star<cpp.Void>;
 	@:native("flight_create_clip_guards")
-	public static function createClipGuards(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function createClipGuards(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.Float64, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>):cpp.Star<cpp.Void>;
 	@:native("flight_create_clip_region_from_contours")
-	public static function createClipRegionFromContours(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int, arg3:Int):cpp.Star<cpp.Void>;
+	public static function createClipRegionFromContours(arg0:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, arg1:cpp.Star<cpp.Void>, arg2:Int, arg3:Int):cpp.Star<cpp.Void>;
 	@:native("flight_create_clipboard_write_item")
 	public static function createClipboardWriteItem():cpp.Star<cpp.Void>;
 	@:native("flight_create_clipboard_write_item_list")
@@ -1835,9 +1837,9 @@ extern class RawC0 {
 	@:native("flight_create_color_lut")
 	public static function createColorLut():cpp.Star<cpp.Void>;
 	@:native("flight_create_color_transform_function")
-	public static function createColorTransformFunction(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function createColorTransformFunction(arg0:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.Float32->cpp.Float32->cpp.Float32->Void, cpp.abi.Abi>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>):cpp.Star<cpp.Void>;
 	@:native("flight_create_color_tween")
-	public static function createColorTween(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Float, arg3:Int, arg4:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function createColorTween(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstStar<flight._cpp.raw.types.FlightTweenColor>, arg2:Float, arg3:Int, arg4:cpp.Star<cpp.Void>):cpp.Star<flight._cpp.raw.types.FlightColorTween>;
 	@:native("flight_create_combo_box_controller")
 	public static function createComboBoxController(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_create_combo_box_controller_options")
@@ -1925,9 +1927,9 @@ extern class RawC0 {
 	@:native("flight_create_default_media_session_position_state")
 	public static function createDefaultMediaSessionPositionState():cpp.Star<cpp.Void>;
 	@:native("flight_create_default_tilemap_registry")
-	public static function createDefaultTilemapRegistry():cpp.Star<cpp.Void>;
+	public static function createDefaultTilemapRegistry():cpp.Star<flight._cpp.raw.types.FlightTilemapRegistry>;
 	@:native("flight_create_default_tileset_registry")
-	public static function createDefaultTilesetRegistry():cpp.Star<cpp.Void>;
+	public static function createDefaultTilesetRegistry():cpp.Star<flight._cpp.raw.types.FlightTilesetRegistry>;
 	@:native("flight_create_default_view_menu_template")
 	public static function createDefaultViewMenuTemplate():cpp.Star<cpp.Void>;
 	@:native("flight_create_default_window_menu_template")
@@ -2033,7 +2035,7 @@ extern class RawC0 {
 	@:native("flight_create_empty_three_ds_chunk_dispatch")
 	public static function createEmptyThreeDsChunkDispatch():cpp.Star<cpp.Void>;
 	@:native("flight_create_entity_binding")
-	public static function createEntityBinding(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function createEntityBinding(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>):cpp.Star<flight._cpp.raw.types.FlightEntityBinding>;
 	@:native("flight_create_env_reflect_modifier_options")
 	public static function createEnvReflectModifierOptions():cpp.Star<cpp.Void>;
 	@:native("flight_create_environment_options")
@@ -2089,7 +2091,7 @@ extern class RawC0 {
 	@:native("flight_create_file_stat")
 	public static function createFileStat():cpp.Star<cpp.Void>;
 	@:native("flight_create_file_symlink")
-	public static function createFileSymlink(arg0:cpp.ConstCharStar, arg1:cpp.ConstCharStar, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>):Void;
+	public static function createFileSymlink(arg0:cpp.ConstCharStar, arg1:cpp.ConstCharStar, arg2:cpp.Function<cpp.RawPointer<cpp.Void>->Bool->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, arg3:cpp.Star<cpp.Void>):Void;
 	@:native("flight_create_file_system_usage")
 	public static function createFileSystemUsage():cpp.Star<cpp.Void>;
 	@:native("flight_create_file_walk_options")
@@ -2097,7 +2099,7 @@ extern class RawC0 {
 	@:native("flight_create_filmic_tone_map_options")
 	public static function createFilmicToneMapOptions():cpp.Star<cpp.Void>;
 	@:native("flight_create_filter_log_sink")
-	public static function createFilterLogSink(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function createFilterLogSink(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->Bool, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>):cpp.Star<cpp.Void>;
 	@:native("flight_create_flex_layout_container_style")
 	public static function createFlexLayoutContainerStyle():cpp.Star<cpp.Void>;
 	@:native("flight_create_flex_layout_item_style")
@@ -2105,7 +2107,7 @@ extern class RawC0 {
 	@:native("flight_create_flight_document_binding_key_set")
 	public static function createFlightDocumentBindingKeySet():cpp.Star<cpp.Void>;
 	@:native("flight_create_flight_document_field_schema")
-	public static function createFlightDocumentFieldSchema(arg0:cpp.ConstCharStar, arg1:Bool, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function createFlightDocumentFieldSchema(arg0:cpp.ConstCharStar, arg1:Bool, arg2:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->Bool, cpp.abi.Abi>, arg3:cpp.Star<cpp.Void>, arg4:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>):cpp.Star<cpp.Void>;
 	@:native("flight_create_flight_document_field_schema_list")
 	public static function createFlightDocumentFieldSchemaList():cpp.Star<cpp.Void>;
 	@:native("flight_create_flight_document_fields")
@@ -2177,7 +2179,7 @@ extern class RawC0 {
 	@:native("flight_create_formatter_cache")
 	public static function createFormatterCache():cpp.Star<cpp.Void>;
 	@:native("flight_create_frame_script")
-	public static function createFrameScript(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function createFrameScript(arg0:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawConstPointer<flight._cpp.raw.types.FlightNode>->cpp.Int32->Void, cpp.abi.Abi>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>):cpp.Star<cpp.Void>;
 	@:native("flight_create_frame_tick")
 	public static function createFrameTick():cpp.Star<cpp.Void>;
 	@:native("flight_create_frame_tick_signal")
@@ -2243,15 +2245,15 @@ extern class RawC0 {
 	@:native("flight_create_grid_layout_item_style")
 	public static function createGridLayoutItemStyle():cpp.Star<cpp.Void>;
 	@:native("flight_create_grouped_asset_descriptor")
-	public static function createGroupedAssetDescriptor(arg0:cpp.ConstCharStar, arg1:cpp.ConstCharStar, arg2:cpp.ConstCharStar, arg3:cpp.Star<cpp.Void>, arg4:Int):cpp.Star<cpp.Void>;
+	public static function createGroupedAssetDescriptor(arg0:cpp.ConstCharStar, arg1:cpp.ConstCharStar, arg2:cpp.ConstCharStar, arg3:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Char>>, arg4:Int):cpp.Star<cpp.Void>;
 	@:native("flight_create_guarded_clip_region_from_contours")
-	public static function createGuardedClipRegionFromContours(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:Int, arg4:Int):cpp.Star<cpp.Void>;
+	public static function createGuardedClipRegionFromContours(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, arg2:cpp.Star<cpp.Void>, arg3:Int, arg4:Int):cpp.Star<cpp.Void>;
 	@:native("flight_create_guarded_sampler_entity")
 	public static function createGuardedSamplerEntity(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_create_gui_controller")
-	public static function createGuiController(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function createGuiController(arg0:cpp.ConstStar<flight._cpp.raw.types.FlightGuiControllerRuntime>):cpp.Star<flight._cpp.raw.types.FlightGuiController>;
 	@:native("flight_create_gui_controller_runtime")
-	public static function createGuiControllerRuntime():cpp.Star<cpp.Void>;
+	public static function createGuiControllerRuntime():cpp.Star<flight._cpp.raw.types.FlightGuiControllerRuntime>;
 	@:native("flight_create_gui_dialog")
 	public static function createGuiDialog(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_create_gui_dialog_close_result")
@@ -2391,7 +2393,7 @@ extern class RawC0 {
 	@:native("flight_create_instanced_mesh_signals")
 	public static function createInstancedMeshSignals():cpp.Star<cpp.Void>;
 	@:native("flight_create_interaction_dispatch_layer")
-	public static function createInteractionDispatchLayer(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function createInteractionDispatchLayer(arg0:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawConstPointer<flight._cpp.raw.types.FlightNode>->cpp.UInt32->cpp.RawPointer<cpp.Void>->Bool, cpp.abi.Abi>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>):cpp.Star<cpp.Void>;
 	@:native("flight_create_interaction_dispatch_layer_options")
 	public static function createInteractionDispatchLayerOptions():cpp.Star<cpp.Void>;
 	@:native("flight_create_interaction_manager_options")
@@ -2415,11 +2417,11 @@ extern class RawC0 {
 	@:native("flight_create_item_style_from_none")
 	public static function createItemStyleFromNone():cpp.Star<cpp.Void>;
 	@:native("flight_create_json_kind_map")
-	public static function createJsonKindMap():cpp.Star<cpp.Void>;
+	public static function createJsonKindMap():cpp.Star<flight._cpp.raw.types.FlightJsonKindMap>;
 	@:native("flight_create_json_log_formatter")
 	public static function createJsonLogFormatter(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_create_json_ordinal_table")
-	public static function createJsonOrdinalTable(arg0:cpp.Star<cpp.Void>, arg1:Int):cpp.Star<cpp.Void>;
+	public static function createJsonOrdinalTable(arg0:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Char>>, arg1:Int):cpp.Star<flight._cpp.raw.types.FlightJsonOrdinalTable>;
 	@:native("flight_create_json_record")
 	public static function createJsonRecord():cpp.Star<cpp.Void>;
 	@:native("flight_create_json_record_list")
@@ -2453,7 +2455,7 @@ extern class RawC0 {
 	@:native("flight_create_lift_gamma_gain_adjustment_options")
 	public static function createLiftGammaGainAdjustmentOptions():cpp.Star<cpp.Void>;
 	@:native("flight_create_light_probe_grid")
-	public static function createLightProbeGrid(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function createLightProbeGrid(arg0:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, arg1:Int, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_create_list_controller")
 	public static function createListController(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_create_list_controller_options")
@@ -2549,7 +2551,7 @@ extern class RawC0 {
 	@:native("flight_create_mesh_morph")
 	public static function createMeshMorph():cpp.Star<cpp.Void>;
 	@:native("flight_create_mesh_morph_target")
-	public static function createMeshMorphTarget(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:cpp.Star<cpp.Void>, arg3:Int, arg4:cpp.Star<cpp.Void>, arg5:Int):cpp.Star<cpp.Void>;
+	public static function createMeshMorphTarget(arg0:cpp.RawConstPointer<cpp.Float64>, arg1:Int, arg2:cpp.RawConstPointer<cpp.Float64>, arg3:Int, arg4:cpp.RawConstPointer<cpp.Float64>, arg5:Int):cpp.Star<cpp.Void>;
 	@:native("flight_create_mesh_triangle_vertex_indices")
 	public static function createMeshTriangleVertexIndices(arg0:Int, arg1:Int, arg2:Int):cpp.Star<cpp.Void>;
 	@:native("flight_create_midi_access")
@@ -2589,9 +2591,9 @@ extern class RawC0 {
 	@:native("flight_create_node2d")
 	public static function createNode2d(arg0:cpp.ConstCharStar):flight._cpp.FlightNode;
 	@:native("flight_create_node_2d_tween")
-	public static function createNode2dTween(arg0:cpp.Star<cpp.Void>, arg1:flight._cpp.FlightNode, arg2:Float, arg3:cpp.Star<cpp.Void>, arg4:cpp.Star<cpp.Void>, arg5:Int, arg6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function createNode2dTween(arg0:cpp.Star<cpp.Void>, arg1:flight._cpp.FlightNode, arg2:Float, arg3:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Char>>, arg4:cpp.RawConstPointer<cpp.Float64>, arg5:Int, arg6:cpp.Star<cpp.Void>):cpp.Star<flight._cpp.raw.types.FlightNode2DTween>;
 	@:native("flight_create_node_2d_tween_stagger")
-	public static function createNode2dTweenStagger(arg0:cpp.Star<cpp.Void>, arg1:flight._cpp.FlightNodeArray, arg2:Float, arg3:cpp.Star<cpp.Void>, arg4:cpp.Star<cpp.Void>, arg5:Int, arg6:cpp.Star<cpp.Void>, arg7:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function createNode2dTweenStagger(arg0:cpp.Star<cpp.Void>, arg1:flight._cpp.FlightNodeArray, arg2:Float, arg3:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Char>>, arg4:cpp.RawConstPointer<cpp.Float64>, arg5:Int, arg6:cpp.Star<cpp.Void>, arg7:cpp.Star<cpp.Void>):cpp.Star<flight._cpp.raw.types.FlightNode2DTweenList>;
 	@:native("flight_create_node3d")
 	public static function createNode3d(arg0:cpp.ConstCharStar):flight._cpp.FlightNode;
 	@:native("flight_create_node_guard_state")
@@ -2601,7 +2603,7 @@ extern class RawC0 {
 	@:native("flight_create_node_interactive_state_flags")
 	public static function createNodeInteractiveStateFlags():cpp.Star<cpp.Void>;
 	@:native("flight_create_node_material_data_list")
-	public static function createNodeMaterialDataList():cpp.Star<cpp.Void>;
+	public static function createNodeMaterialDataList():cpp.Star<flight._cpp.raw.types.FlightNodeMaterialDataList>;
 	@:native("flight_create_notification_request")
 	public static function createNotificationRequest():cpp.Star<cpp.Void>;
 	@:native("flight_create_notification_schedule")
@@ -2841,7 +2843,7 @@ extern class RawC0 {
 	@:native("flight_create_pointer_event_data_signal")
 	public static function createPointerEventDataSignal():cpp.Star<cpp.Void>;
 	@:native("flight_create_polyhedron_mesh_geometry")
-	public static function createPolyhedronMeshGeometry(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:cpp.Star<cpp.Void>, arg3:Int, arg4:Float, arg5:Int):cpp.Star<cpp.Void>;
+	public static function createPolyhedronMeshGeometry(arg0:cpp.RawConstPointer<cpp.Float64>, arg1:Int, arg2:cpp.RawConstPointer<cpp.UInt32>, arg3:Int, arg4:Float, arg5:Int):cpp.Star<cpp.Void>;
 	@:native("flight_create_power_status_signal")
 	public static function createPowerStatusSignal():cpp.Star<cpp.Void>;
 	@:native("flight_create_power_thermal_state_signal")
@@ -2849,7 +2851,7 @@ extern class RawC0 {
 	@:native("flight_create_pressure_reading_signal")
 	public static function createPressureReadingSignal():cpp.Star<cpp.Void>;
 	@:native("flight_create_print_capability_with_callback")
-	public static function createPrintCapabilityWithCallback(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function createPrintCapabilityWithCallback(arg0:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.UInt32, cpp.abi.Abi>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>):cpp.Star<cpp.Void>;
 	@:native("flight_create_print_job")
 	public static function createPrintJob(arg0:cpp.ConstCharStar, arg1:Single, arg2:Single):cpp.Star<cpp.Void>;
 	@:native("flight_create_print_page")
@@ -2921,7 +2923,7 @@ extern class RawC0 {
 	@:native("flight_create_requirement_list")
 	public static function createRequirementList():cpp.Star<cpp.Void>;
 	@:native("flight_create_requirement_set")
-	public static function createRequirementSet(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function createRequirementSet(arg0:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Char>>, arg1:Int, arg2:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_create_resolve_scene_3d_resources_options")
 	public static function createResolveScene3dResourcesOptions():cpp.Star<cpp.Void>;
 	@:native("flight_create_resource_load_bytes")
@@ -2971,7 +2973,7 @@ extern class RawC0 {
 	@:native("flight_create_rive_path_record_from_commands")
 	public static function createRivePathRecordFromCommands(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:cpp.Star<cpp.Void>, arg3:Int, arg4:Int, arg5:Int):cpp.Star<cpp.Void>;
 	@:native("flight_create_rive_rich_text")
-	public static function createRiveRichText(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:cpp.Star<cpp.Void>, arg3:Int, arg4:cpp.Star<cpp.Void>):flight._cpp.FlightNode;
+	public static function createRiveRichText(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Char>>, arg3:Int, arg4:cpp.Star<cpp.Void>):flight._cpp.FlightNode;
 	@:native("flight_create_rive_skin_2d")
 	public static function createRiveSkin2d(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:cpp.Star<cpp.Void>, arg3:Int, arg4:cpp.Star<cpp.Void>, arg5:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_create_rive_weighted_point")
@@ -2989,7 +2991,7 @@ extern class RawC0 {
 	@:native("flight_create_scene2d_document_fetch_progress_signal")
 	public static function createScene2dDocumentFetchProgressSignal():cpp.Star<cpp.Void>;
 	@:native("flight_create_scene2d_document_fetcher")
-	public static function createScene2dDocumentFetcher(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function createScene2dDocumentFetcher(arg0:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.SizeT->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>):cpp.Star<cpp.Void>;
 	@:native("flight_create_scene2d_document_from_rive_document")
 	public static function createScene2dDocumentFromRiveDocument(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int, arg3:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_create_scene_2d_document_import_context")
@@ -3000,6 +3002,4 @@ extern class RawC0 {
 	public static function createScene2dFitContext(arg0:flight._cpp.FlightNode, arg1:Int, arg2:Int):cpp.Star<cpp.Void>;
 	@:native("flight_create_scene2d_from_lottie_document")
 	public static function createScene2dFromLottieDocument(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
-	@:native("flight_create_scene2d_from_lottie_document_with_registry")
-	public static function createScene2dFromLottieDocumentWithRegistry(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 }

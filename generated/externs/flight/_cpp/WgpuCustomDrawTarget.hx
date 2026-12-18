@@ -1,6 +1,8 @@
 package flight._cpp;
 
 private extern class WgpuCustomDrawTarget_Ffi {
+	@:native("flight_get_wgpu_custom_draw_target_caller_owned") static function get_callerOwned(ptr:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_set_wgpu_custom_draw_target_caller_owned") static function set_callerOwned(ptr:cpp.Star<cpp.Void>, value:Bool):Bool;
 	@:native("flight_get_wgpu_custom_draw_target_height") static function get_height(ptr:cpp.Star<cpp.Void>):Int;
 	@:native("flight_set_wgpu_custom_draw_target_height") static function set_height(ptr:cpp.Star<cpp.Void>, value:Int):Int;
 	@:native("flight_get_wgpu_custom_draw_target_sample_count") static function get_sampleCount(ptr:cpp.Star<cpp.Void>):Int;
@@ -12,6 +14,11 @@ private extern class WgpuCustomDrawTarget_Ffi {
 }
 
 abstract WgpuCustomDrawTarget(cpp.Star<cpp.Void>) {
+	public var callerOwned(get, set):Bool;
+
+	inline function get_callerOwned():Bool return WgpuCustomDrawTarget_Ffi.get_callerOwned(this);
+
+	inline function set_callerOwned(value:Bool):Bool { WgpuCustomDrawTarget_Ffi.set_callerOwned(this, value); return value; }
 	public var height(get, set):Int;
 
 	inline function get_height():Int return WgpuCustomDrawTarget_Ffi.get_height(this);

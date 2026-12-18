@@ -3,9 +3,9 @@ package flight._cpp.raw;
 // Raw externs generated from the native surface for C functions no typed extern binds.
 extern class RawQ {
 	@:native("flight_query_global_shortcut_conflict")
-	public static function queryGlobalShortcutConflict(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>):Void;
+	public static function queryGlobalShortcutConflict(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar, arg2:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, arg3:cpp.Star<cpp.Void>):Void;
 	@:native("flight_query_global_shortcut_registration")
-	public static function queryGlobalShortcutRegistration(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>):Void;
+	public static function queryGlobalShortcutRegistration(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar, arg2:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, arg3:cpp.Star<cpp.Void>):Void;
 	@:native("flight_query_physics_3d_point")
 	public static function queryPhysics3dPoint(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Float, arg3:Float, arg4:Float, arg5:cpp.Star<cpp.Void>):Void;
 	@:native("flight_query_physics_3d_ray")
@@ -37,5 +37,5 @@ extern class RawQ {
 	@:native("flight_query_spatial_sphere_3d")
 	public static function querySpatialSphere3d(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Float, arg3:Float, arg4:Float, arg5:Float):Void;
 	@:native("flight_queue_i32_resource_load")
-	public static function queueI32ResourceLoad(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function queueI32ResourceLoad(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.Int32, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>):cpp.Star<flight._cpp.raw.types.FlightI32ResourceLoad>;
 }

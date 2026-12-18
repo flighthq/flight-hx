@@ -15,9 +15,9 @@ extern class RawS {
 	@:native("flight_scene_coverage")
 	public static function sceneCoverage(arg0:cpp.ConstCharStar):haxe.Int64;
 	@:native("flight_schedule_notification")
-	public static function scheduleNotification(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:cpp.Star<cpp.Void>):Void;
+	public static function scheduleNotification(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, arg4:cpp.Star<cpp.Void>):Void;
 	@:native("flight_seek_node_2d_tween")
-	public static function seekNode2dTween(arg0:cpp.Star<cpp.Void>, arg1:Float):Void;
+	public static function seekNode2dTween(arg0:cpp.ConstStar<flight._cpp.raw.types.FlightNode2DTween>, arg1:Float):Void;
 	@:native("flight_seek_timer_tween")
 	public static function seekTimerTween(arg0:cpp.Star<cpp.Void>, arg1:Float):Void;
 	@:native("flight_select_flight_document_scene")
@@ -27,11 +27,11 @@ extern class RawS {
 	@:native("flight_select_plural_category")
 	public static function selectPluralCategory(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Float, arg3:cpp.Star<cpp.Void>, arg4:cpp.Star<cpp.Void>):Int;
 	@:native("flight_select_texture_container")
-	public static function selectTextureContainer(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:cpp.Star<cpp.Void>, arg3:Int):cpp.Star<cpp.Void>;
+	public static function selectTextureContainer(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Char>>, arg3:Int):cpp.Star<cpp.Void>;
 	@:native("flight_select_video_resource_url")
 	public static function selectVideoResourceUrl(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_send_net_request")
-	public static function sendNetRequest(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:cpp.Star<cpp.Void>, arg5:cpp.Star<cpp.Void>):Void;
+	public static function sendNetRequest(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, arg5:cpp.Star<cpp.Void>):Void;
 	@:native("flight_serialize_log_error")
 	public static function serializeLogError(arg0:cpp.ConstCharStar):cpp.Star<cpp.Void>;
 	@:native("flight_serialize_log_error_result_free")
@@ -101,13 +101,13 @@ extern class RawS {
 	@:native("flight_set_animation_track_values")
 	public static function setAnimationTrackValues(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
 	@:native("flight_set_app_badge_count")
-	public static function setAppBadgeCount(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>):Void;
+	public static function setAppBadgeCount(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:cpp.Function<cpp.RawPointer<cpp.Void>->Bool->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, arg3:cpp.Star<cpp.Void>):Void;
 	@:native("flight_set_app_dock_menu")
-	public static function setAppDockMenu(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Void;
+	public static function setAppDockMenu(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, arg2:Int):Void;
 	@:native("flight_set_app_menu")
-	public static function setAppMenu(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setAppMenu(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, arg2:Int):Bool;
 	@:native("flight_set_aseprite_meta_layers")
-	public static function setAsepriteMetaLayers(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int):Bool;
+	public static function setAsepriteMetaLayers(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Char>>, arg2:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Char>>, arg3:cpp.Star<cpp.Void>, arg4:Int):Bool;
 	@:native("flight_set_awd2_block_handler_block_types")
 	public static function setAwd2BlockHandlerBlockTypes(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
 	@:native("flight_set_awd2_parse_state_skeleton_joint_node_indices")
@@ -131,7 +131,7 @@ extern class RawS {
 	@:native("flight_set_bitmap_font_parse_explanation_unresolved_pages")
 	public static function setBitmapFontParseExplanationUnresolvedPages(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
 	@:native("flight_set_bitmap_font_parse_options_page_resolver")
-	public static function setBitmapFontParseOptionsPageResolver(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>):Bool;
+	public static function setBitmapFontParseOptionsPageResolver(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.Int32->cpp.RawConstPointer<cpp.Char>->cpp.RawPointer<cpp.Void>, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>):Bool;
 	@:native("flight_set_bitmap_histogram_alpha")
 	public static function setBitmapHistogramAlpha(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
 	@:native("flight_set_bitmap_histogram_blue")
@@ -143,7 +143,7 @@ extern class RawS {
 	@:native("flight_set_bitmap_text_data_max_lines")
 	public static function setBitmapTextDataMaxLines(arg0:cpp.Star<cpp.Void>, arg1:Int):Bool;
 	@:native("flight_set_bitmap_text_missing_glyph_guard")
-	public static function setBitmapTextMissingGlyphGuard(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>):Void;
+	public static function setBitmapTextMissingGlyphGuard(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.UInt32->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>):Void;
 	@:native("flight_set_bitmap_text_missing_glyphs_missing_codepoints")
 	public static function setBitmapTextMissingGlyphsMissingCodepoints(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
 	@:native("flight_set_bone2_d_parent_index")
@@ -159,7 +159,7 @@ extern class RawS {
 	@:native("flight_set_button_controller_disabled")
 	public static function setButtonControllerDisabled(arg0:cpp.Star<cpp.Void>, arg1:Bool):Void;
 	@:native("flight_set_clip_region_to_contours")
-	public static function setClipRegionToContours(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:Int, arg4:Int):Void;
+	public static function setClipRegionToContours(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, arg2:cpp.Star<cpp.Void>, arg3:Int, arg4:Int):Void;
 	@:native("flight_set_clipping_attachment2_d_end_slot_index")
 	public static function setClippingAttachment2DEndSlotIndex(arg0:cpp.Star<cpp.Void>, arg1:Int):Int;
 	@:native("flight_set_clipping_attachment2_d_point_count")
@@ -225,15 +225,15 @@ extern class RawS {
 	@:native("flight_set_entity_uid")
 	public static function setEntityUid(arg0:flight._cpp.FlightNode, arg1:cpp.ConstCharStar):Bool;
 	@:native("flight_set_file_dialog_handle_operations_read_binary")
-	public static function setFileDialogHandleOperationsReadBinary(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>):Bool;
+	public static function setFileDialogHandleOperationsReadBinary(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>):Bool;
 	@:native("flight_set_file_dialog_handle_operations_read_text")
-	public static function setFileDialogHandleOperationsReadText(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>):Bool;
+	public static function setFileDialogHandleOperationsReadText(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>):Bool;
 	@:native("flight_set_file_dialog_handle_operations_write_binary")
-	public static function setFileDialogHandleOperationsWriteBinary(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>):Bool;
+	public static function setFileDialogHandleOperationsWriteBinary(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.SizeT->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>):Bool;
 	@:native("flight_set_file_dialog_handle_operations_write_text")
-	public static function setFileDialogHandleOperationsWriteText(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>):Bool;
+	public static function setFileDialogHandleOperationsWriteText(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.SizeT->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>):Bool;
 	@:native("flight_set_file_permissions")
-	public static function setFilePermissions(arg0:cpp.ConstCharStar, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>):Void;
+	public static function setFilePermissions(arg0:cpp.ConstCharStar, arg1:cpp.Star<cpp.Void>, arg2:cpp.Function<cpp.RawPointer<cpp.Void>->Bool->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, arg3:cpp.Star<cpp.Void>):Void;
 	@:native("flight_set_flight_document_default_scene")
 	public static function setFlightDocumentDefaultScene(arg0:cpp.Star<cpp.Void>, arg1:haxe.Int64):haxe.Int64;
 	@:native("flight_set_flight_document_field_schema_required")
@@ -321,15 +321,15 @@ extern class RawS {
 	@:native("flight_set_gradient_glow_effect_ratios")
 	public static function setGradientGlowEffectRatios(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
 	@:native("flight_set_guarded_clip_region_to_contours")
-	public static function setGuardedClipRegionToContours(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Int):Void;
+	public static function setGuardedClipRegionToContours(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Int):Void;
 	@:native("flight_set_gui_position")
-	public static function setGuiPosition(arg0:cpp.Star<cpp.Void>, arg1:flight._cpp.FlightNode, arg2:Int, arg3:Float):Void;
+	public static function setGuiPosition(arg0:cpp.ConstStar<flight._cpp.raw.types.FlightGuiControllerRuntime>, arg1:flight._cpp.FlightNode, arg2:Int, arg3:Float):Void;
 	@:native("flight_set_gui_scale")
-	public static function setGuiScale(arg0:cpp.Star<cpp.Void>, arg1:flight._cpp.FlightNode, arg2:Int, arg3:Float):Void;
+	public static function setGuiScale(arg0:cpp.ConstStar<flight._cpp.raw.types.FlightGuiControllerRuntime>, arg1:flight._cpp.FlightNode, arg2:Int, arg3:Float):Void;
 	@:native("flight_set_gui_visible")
-	public static function setGuiVisible(arg0:cpp.Star<cpp.Void>, arg1:flight._cpp.FlightNode, arg2:Bool):Void;
+	public static function setGuiVisible(arg0:cpp.ConstStar<flight._cpp.raw.types.FlightGuiControllerRuntime>, arg1:flight._cpp.FlightNode, arg2:Bool):Void;
 	@:native("flight_set_gui_visual_property")
-	public static function setGuiVisualProperty(arg0:cpp.Star<cpp.Void>, arg1:flight._cpp.FlightNode, arg2:Int, arg3:Float, arg4:Bool):Void;
+	public static function setGuiVisualProperty(arg0:cpp.ConstStar<flight._cpp.raw.types.FlightGuiControllerRuntime>, arg1:flight._cpp.FlightNode, arg2:Int, arg3:Float, arg4:Bool):Void;
 	@:native("flight_set_has_blend_mode_blend_mode")
 	public static function setHasBlendModeBlendMode(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar):Bool;
 	@:native("flight_set_has_blend_mode_options_blend_mode")
@@ -367,7 +367,7 @@ extern class RawS {
 	@:native("flight_set_interaction_connect_guard")
 	public static function setInteractionConnectGuard(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_set_json_ordinal_table_entry")
-	public static function setJsonOrdinalTableEntry(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:cpp.Star<cpp.Void>):Bool;
+	public static function setJsonOrdinalTableEntry(arg0:cpp.Star<flight._cpp.raw.types.FlightJsonOrdinalTable>, arg1:Int, arg2:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_set_libgdx_active_range_value_scaling")
 	public static function setLibgdxActiveRangeValueScaling(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
 	@:native("flight_set_libgdx_active_range_value_timeline")
@@ -389,15 +389,15 @@ extern class RawS {
 	@:native("flight_set_log_level")
 	public static function setLogLevel(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Void;
 	@:native("flight_set_log_redaction_paths")
-	public static function setLogRedactionPaths(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Void;
+	public static function setLogRedactionPaths(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Char>>, arg2:Int):Void;
 	@:native("flight_set_log_sink")
 	public static function setLogSink(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Void;
 	@:native("flight_set_log_transport_operations_destroy")
-	public static function setLogTransportOperationsDestroy(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>):Bool;
+	public static function setLogTransportOperationsDestroy(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>):Bool;
 	@:native("flight_set_log_transport_operations_flush")
-	public static function setLogTransportOperationsFlush(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>):Bool;
+	public static function setLogTransportOperationsFlush(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>):Bool;
 	@:native("flight_set_log_transport_operations_write")
-	public static function setLogTransportOperationsWrite(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>):Bool;
+	public static function setLogTransportOperationsWrite(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.SizeT->cpp.RawPointer<cpp.Void>->cpp.UInt32, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>):Bool;
 	@:native("flight_set_lottie_gradient_paint_alphas")
 	public static function setLottieGradientPaintAlphas(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
 	@:native("flight_set_lottie_gradient_paint_colors")
@@ -517,11 +517,11 @@ extern class RawS {
 	@:native("flight_set_morph_shape_morph")
 	public static function setMorphShapeMorph(arg0:flight._cpp.FlightNode, arg1:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_set_morph_shape_paint_bindings")
-	public static function setMorphShapePaintBindings(arg0:flight._cpp.FlightNode, arg1:cpp.Star<cpp.Void>):Bool;
+	public static function setMorphShapePaintBindings(arg0:flight._cpp.FlightNode, arg1:cpp.ConstStar<flight._cpp.raw.types.FlightMorphShapePaintBindings>):Bool;
 	@:native("flight_set_morph_shape_path")
 	public static function setMorphShapePath(arg0:flight._cpp.FlightNode, arg1:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_set_morph_shape_path_bindings")
-	public static function setMorphShapePathBindings(arg0:flight._cpp.FlightNode, arg1:cpp.Star<cpp.Void>):Bool;
+	public static function setMorphShapePathBindings(arg0:flight._cpp.FlightNode, arg1:cpp.ConstStar<flight._cpp.raw.types.FlightMorphShapePathBindings>):Bool;
 	@:native("flight_set_movie_clip_timeline")
 	public static function setMovieClipTimeline(arg0:flight._cpp.FlightNode, arg1:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_set_native_text_text")
@@ -531,7 +531,7 @@ extern class RawS {
 	@:native("flight_set_node2d_blend_mode_key")
 	public static function setNode2dBlendModeKey(arg0:flight._cpp.FlightNode, arg1:cpp.ConstCharStar):Bool;
 	@:native("flight_set_node_2d_tween_progress")
-	public static function setNode2dTweenProgress(arg0:cpp.Star<cpp.Void>, arg1:Single):Void;
+	public static function setNode2dTweenProgress(arg0:cpp.ConstStar<flight._cpp.raw.types.FlightNode2DTween>, arg1:Single):Void;
 	@:native("flight_set_node3d_look_at")
 	public static function setNode3dLookAt(arg0:flight._cpp.FlightNode, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>):Void;
 	@:native("flight_set_node_color_adjustments")
@@ -765,13 +765,13 @@ extern class RawS {
 	@:native("flight_set_quad_batch_instance_count")
 	public static function setQuadBatchInstanceCount(arg0:flight._cpp.FlightNode, arg1:Int):Bool;
 	@:native("flight_set_quad_batch_material_data")
-	public static function setQuadBatchMaterialData(arg0:flight._cpp.FlightNode, arg1:cpp.Star<cpp.Void>):Bool;
+	public static function setQuadBatchMaterialData(arg0:flight._cpp.FlightNode, arg1:cpp.ConstStar<flight._cpp.raw.types.FlightNodeMaterialDataList>):Bool;
 	@:native("flight_set_quad_batch_transforms")
 	public static function setQuadBatchTransforms(arg0:flight._cpp.FlightNode, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
 	@:native("flight_set_radio_group_controller_selected_index")
 	public static function setRadioGroupControllerSelectedIndex(arg0:cpp.Star<cpp.Void>, arg1:Int):Void;
 	@:native("flight_set_requirement_catalog_backends")
-	public static function setRequirementCatalogBackends(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int):Bool;
+	public static function setRequirementCatalogBackends(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Char>>, arg2:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Char>>, arg3:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Char>>, arg4:Int):Bool;
 	@:native("flight_set_requirement_catalog_entry_family_order")
 	public static function setRequirementCatalogEntryFamilyOrder(arg0:cpp.Star<cpp.Void>, arg1:Int):Bool;
 	@:native("flight_set_resource_load_priority")
@@ -871,7 +871,7 @@ extern class RawS {
 	@:native("flight_set_shape_raster_scale_mode")
 	public static function setShapeRasterScaleMode(arg0:flight._cpp.FlightNode, arg1:Int):Bool;
 	@:native("flight_set_signal_timeout")
-	public static function setSignalTimeout(arg0:cpp.Star<cpp.Void>, arg1:Float, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function setSignalTimeout(arg0:cpp.Star<cpp.Void>, arg1:Float, arg2:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg3:cpp.Star<cpp.Void>, arg4:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>):cpp.Star<cpp.Void>;
 	@:native("flight_set_skeleton2_d_bone_matrices")
 	public static function setSkeleton2DBoneMatrices(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
 	@:native("flight_set_skeleton2_d_inverse_bind_matrices")
@@ -911,13 +911,13 @@ extern class RawS {
 	@:native("flight_set_slot2_d_bone_index")
 	public static function setSlot2DBoneIndex(arg0:cpp.Star<cpp.Void>, arg1:Int):Int;
 	@:native("flight_set_soft_keyboard_accessory_bar_visible")
-	public static function setSoftKeyboardAccessoryBarVisible(arg0:cpp.Star<cpp.Void>, arg1:Bool, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>):Void;
+	public static function setSoftKeyboardAccessoryBarVisible(arg0:cpp.Star<cpp.Void>, arg1:Bool, arg2:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.UInt32->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, arg3:cpp.Star<cpp.Void>):Void;
 	@:native("flight_set_soft_keyboard_resize_mode")
-	public static function setSoftKeyboardResizeMode(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>):Void;
+	public static function setSoftKeyboardResizeMode(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar, arg2:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.UInt32->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, arg3:cpp.Star<cpp.Void>):Void;
 	@:native("flight_set_soft_keyboard_scroll_assist_enabled")
-	public static function setSoftKeyboardScrollAssistEnabled(arg0:cpp.Star<cpp.Void>, arg1:Bool, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>):Void;
+	public static function setSoftKeyboardScrollAssistEnabled(arg0:cpp.Star<cpp.Void>, arg1:Bool, arg2:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.UInt32->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, arg3:cpp.Star<cpp.Void>):Void;
 	@:native("flight_set_soft_keyboard_style")
-	public static function setSoftKeyboardStyle(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>):Void;
+	public static function setSoftKeyboardStyle(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar, arg2:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.UInt32->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, arg3:cpp.Star<cpp.Void>):Void;
 	@:native("flight_set_spatial_indexing_guard")
 	public static function setSpatialIndexingGuard(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_set_spine_binary_value_timeline_times")
@@ -951,7 +951,7 @@ extern class RawS {
 	@:native("flight_set_statechart_instance_region_transitions")
 	public static function setStatechartInstanceRegionTransitions(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
 	@:native("flight_set_storage_items")
-	public static function setStorageItems(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:Int, arg4:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function setStorageItems(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Char>>, arg2:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Char>>, arg3:Int, arg4:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_set_storage_json")
 	public static function setStorageJson(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:cpp.Star<cpp.Void>):Int;
 	@:native("flight_set_string_count_map_value")
@@ -983,7 +983,7 @@ extern class RawS {
 	@:native("flight_set_text_format_tab_stops")
 	public static function setTextFormatTabStops(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
 	@:native("flight_set_text_format_variations")
-	public static function setTextFormatVariations(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:Int):Bool;
+	public static function setTextFormatVariations(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Char>>, arg2:cpp.Star<cpp.Void>, arg3:Int):Bool;
 	@:native("flight_set_text_input_options_history_limit")
 	public static function setTextInputOptionsHistoryLimit(arg0:cpp.Star<cpp.Void>, arg1:Int):Bool;
 	@:native("flight_set_text_label_antialiasing")
@@ -1017,7 +1017,7 @@ extern class RawS {
 	@:native("flight_set_text_layout_result_line_widths")
 	public static function setTextLayoutResultLineWidths(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
 	@:native("flight_set_text_shaper_options_variations")
-	public static function setTextShaperOptionsVariations(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:Int):Bool;
+	public static function setTextShaperOptionsVariations(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Char>>, arg2:cpp.Star<cpp.Void>, arg3:Int):Bool;
 	@:native("flight_set_texture_resolution_explanation_kind")
 	public static function setTextureResolutionExplanationKind(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar):Bool;
 	@:native("flight_set_texture_source__texture")
@@ -1035,7 +1035,7 @@ extern class RawS {
 	@:native("flight_set_tilemap_data_tiles")
 	public static function setTilemapDataTiles(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
 	@:native("flight_set_tilemap_material_data")
-	public static function setTilemapMaterialData(arg0:flight._cpp.FlightNode, arg1:cpp.Star<cpp.Void>):Bool;
+	public static function setTilemapMaterialData(arg0:flight._cpp.FlightNode, arg1:cpp.ConstStar<flight._cpp.raw.types.FlightNodeMaterialDataList>):Bool;
 	@:native("flight_set_tilemap_rows")
 	public static function setTilemapRows(arg0:flight._cpp.FlightNode, arg1:Int):Bool;
 	@:native("flight_set_tilemap_tile_height")
@@ -1043,7 +1043,7 @@ extern class RawS {
 	@:native("flight_set_tilemap_tile_width")
 	public static function setTilemapTileWidth(arg0:flight._cpp.FlightNode, arg1:Float):Bool;
 	@:native("flight_set_timeline_source_options_labels")
-	public static function setTimelineSourceOptionsLabels(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:Int):Bool;
+	public static function setTimelineSourceOptionsLabels(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Char>>, arg3:Int):Bool;
 	@:native("flight_set_timer_tween_progress")
 	public static function setTimerTweenProgress(arg0:cpp.Star<cpp.Void>, arg1:Single):Void;
 	@:native("flight_set_toggle_controller_checked")
@@ -1057,19 +1057,19 @@ extern class RawS {
 	@:native("flight_set_transform_inherit2_d_translation")
 	public static function setTransformInherit2DTranslation(arg0:cpp.Star<cpp.Void>, arg1:Bool):Bool;
 	@:native("flight_set_tray_icon")
-	public static function setTrayIcon(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.ConstCharStar, arg3:cpp.Star<cpp.Void>, arg4:cpp.Star<cpp.Void>):Void;
+	public static function setTrayIcon(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.ConstCharStar, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, arg4:cpp.Star<cpp.Void>):Void;
 	@:native("flight_set_tray_icon_context_menu")
-	public static function setTrayIconContextMenu(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:Int, arg4:cpp.Star<cpp.Void>, arg5:cpp.Star<cpp.Void>):Void;
+	public static function setTrayIconContextMenu(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, arg3:Int, arg4:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, arg5:cpp.Star<cpp.Void>):Void;
 	@:native("flight_set_tray_icon_template")
-	public static function setTrayIconTemplate(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Bool, arg3:cpp.Star<cpp.Void>, arg4:cpp.Star<cpp.Void>):Void;
+	public static function setTrayIconTemplate(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Bool, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, arg4:cpp.Star<cpp.Void>):Void;
 	@:native("flight_set_tray_icon_title")
-	public static function setTrayIconTitle(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.ConstCharStar, arg3:cpp.Star<cpp.Void>, arg4:cpp.Star<cpp.Void>):Void;
+	public static function setTrayIconTitle(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.ConstCharStar, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, arg4:cpp.Star<cpp.Void>):Void;
 	@:native("flight_set_tray_icon_tooltip")
-	public static function setTrayIconTooltip(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.ConstCharStar, arg3:cpp.Star<cpp.Void>, arg4:cpp.Star<cpp.Void>):Void;
+	public static function setTrayIconTooltip(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.ConstCharStar, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, arg4:cpp.Star<cpp.Void>):Void;
 	@:native("flight_set_tray_ignore_double_click_events")
-	public static function setTrayIgnoreDoubleClickEvents(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Bool, arg3:cpp.Star<cpp.Void>, arg4:cpp.Star<cpp.Void>):Void;
+	public static function setTrayIgnoreDoubleClickEvents(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Bool, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, arg4:cpp.Star<cpp.Void>):Void;
 	@:native("flight_set_tray_pressed_icon")
-	public static function setTrayPressedIcon(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.ConstCharStar, arg3:cpp.Star<cpp.Void>, arg4:cpp.Star<cpp.Void>):Void;
+	public static function setTrayPressedIcon(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.ConstCharStar, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, arg4:cpp.Star<cpp.Void>):Void;
 	@:native("flight_set_tree_view_controller_item_expanded")
 	public static function setTreeViewControllerItemExpanded(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Bool):Void;
 	@:native("flight_set_tree_view_controller_selected_item")
@@ -1135,15 +1135,33 @@ extern class RawS {
 	@:native("flight_set_wgpu_render_options_fragment_stroke_tessellator_mode")
 	public static function setWgpuRenderOptionsFragmentStrokeTessellatorMode(arg0:cpp.Star<cpp.Void>, arg1:Int):Bool;
 	@:native("flight_set_wgpu_render_pipeline_blend")
-	public static function setWgpuRenderPipelineBlend(arg0:cpp.Star<cpp.Void>, arg1:Int):Bool;
+	public static function setWgpuRenderPipelineBlend(arg0:cpp.Star<flight._cpp.raw.types.FlightWgpuRenderPipelineDescriptor>, arg1:Int):Bool;
+	@:native("flight_set_wgpu_render_pipeline_blend_components")
+	public static function setWgpuRenderPipelineBlendComponents(arg0:cpp.Star<flight._cpp.raw.types.FlightWgpuRenderPipelineDescriptor>, arg1:Int, arg2:Int, arg3:Int, arg4:Int, arg5:Int, arg6:Int):Bool;
+	@:native("flight_set_wgpu_render_pipeline_color_write_mask")
+	public static function setWgpuRenderPipelineColorWriteMask(arg0:cpp.Star<flight._cpp.raw.types.FlightWgpuRenderPipelineDescriptor>, arg1:Int):Bool;
 	@:native("flight_set_wgpu_render_pipeline_depth")
-	public static function setWgpuRenderPipelineDepth(arg0:cpp.Star<cpp.Void>, arg1:Bool, arg2:Int):Bool;
+	public static function setWgpuRenderPipelineDepth(arg0:cpp.Star<flight._cpp.raw.types.FlightWgpuRenderPipelineDescriptor>, arg1:Bool, arg2:Int):Bool;
 	@:native("flight_set_wgpu_render_pipeline_immediate_size")
-	public static function setWgpuRenderPipelineImmediateSize(arg0:cpp.Star<cpp.Void>, arg1:Int):Bool;
+	public static function setWgpuRenderPipelineImmediateSize(arg0:cpp.Star<flight._cpp.raw.types.FlightWgpuRenderPipelineDescriptor>, arg1:Int):Bool;
 	@:native("flight_set_wgpu_render_pipeline_primitive")
-	public static function setWgpuRenderPipelinePrimitive(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:Int, arg3:Int):Bool;
+	public static function setWgpuRenderPipelinePrimitive(arg0:cpp.Star<flight._cpp.raw.types.FlightWgpuRenderPipelineDescriptor>, arg1:Int, arg2:Int, arg3:Int):Bool;
+	@:native("flight_set_wgpu_render_pipeline_stencil_face")
+	public static function setWgpuRenderPipelineStencilFace(arg0:cpp.Star<flight._cpp.raw.types.FlightWgpuRenderPipelineDescriptor>, arg1:Int, arg2:Int, arg3:Int, arg4:Int, arg5:Int):Bool;
+	@:native("flight_set_wgpu_render_pipeline_stencil_masks")
+	public static function setWgpuRenderPipelineStencilMasks(arg0:cpp.Star<flight._cpp.raw.types.FlightWgpuRenderPipelineDescriptor>, arg1:Int, arg2:Int):Bool;
 	@:native("flight_set_wgpu_render_state_options_format")
 	public static function setWgpuRenderStateOptionsFormat(arg0:cpp.Star<cpp.Void>, arg1:Int):Bool;
+	@:native("flight_set_wgpu_sampler_descriptor_address_modes")
+	public static function setWgpuSamplerDescriptorAddressModes(arg0:cpp.Star<flight._cpp.raw.types.FlightWgpuSamplerDescriptor>, arg1:Int, arg2:Int, arg3:Int):Bool;
+	@:native("flight_set_wgpu_sampler_descriptor_filters")
+	public static function setWgpuSamplerDescriptorFilters(arg0:cpp.Star<flight._cpp.raw.types.FlightWgpuSamplerDescriptor>, arg1:Int, arg2:Int, arg3:Int):Bool;
+	@:native("flight_set_wgpu_sampler_descriptor_lod_bias")
+	public static function setWgpuSamplerDescriptorLodBias(arg0:cpp.Star<flight._cpp.raw.types.FlightWgpuSamplerDescriptor>, arg1:Single):Bool;
+	@:native("flight_set_wgpu_sampler_descriptor_lod_clamps")
+	public static function setWgpuSamplerDescriptorLodClamps(arg0:cpp.Star<flight._cpp.raw.types.FlightWgpuSamplerDescriptor>, arg1:Single, arg2:Single):Bool;
+	@:native("flight_set_wgpu_sampler_descriptor_max_anisotropy")
+	public static function setWgpuSamplerDescriptorMaxAnisotropy(arg0:cpp.Star<flight._cpp.raw.types.FlightWgpuSamplerDescriptor>, arg1:Int):Bool;
 	@:native("flight_set_wgpu_set_bind_group_record_offsets")
 	public static function setWgpuSetBindGroupRecordOffsets(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
 	@:native("flight_set_wgpu_shape_mesh_buffers_index_capacities")
@@ -1189,59 +1207,59 @@ extern class RawS {
 	@:native("flight_shape_text_runs_result_len")
 	public static function shapeTextRunsResultLen(arg0:cpp.Star<cpp.Void>):Int;
 	@:native("flight_share_content")
-	public static function shareContent(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>):Void;
+	public static function shareContent(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Function<cpp.RawPointer<cpp.Void>->Bool->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, arg3:cpp.Star<cpp.Void>):Void;
 	@:native("flight_share_content_with_result")
-	public static function shareContentWithResult(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:cpp.Star<cpp.Void>):Void;
+	public static function shareContentWithResult(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, arg4:cpp.Star<cpp.Void>):Void;
 	@:native("flight_share_files")
-	public static function shareFiles(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int, arg3:cpp.Star<cpp.Void>, arg4:cpp.Star<cpp.Void>):Void;
+	public static function shareFiles(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, arg2:Int, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Bool->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, arg4:cpp.Star<cpp.Void>):Void;
 	@:native("flight_share_light_probe")
 	public static function shareLightProbe(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_share_node_order_list")
 	public static function shareNodeOrderList(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_share_text")
-	public static function shareText(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>):Void;
+	public static function shareText(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar, arg2:cpp.Function<cpp.RawPointer<cpp.Void>->Bool->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, arg3:cpp.Star<cpp.Void>):Void;
 	@:native("flight_share_url")
-	public static function shareUrl(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>):Void;
+	public static function shareUrl(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar, arg2:cpp.Function<cpp.RawPointer<cpp.Void>->Bool->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, arg3:cpp.Star<cpp.Void>):Void;
 	@:native("flight_sheen_pbr_extension_into_ref")
 	public static function sheenPbrExtensionIntoRef(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_show_capture_photo_dialog")
-	public static function showCapturePhotoDialog(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>):Void;
+	public static function showCapturePhotoDialog(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, arg3:cpp.Star<cpp.Void>):Void;
 	@:native("flight_show_capture_video_dialog")
-	public static function showCaptureVideoDialog(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>):Void;
+	public static function showCaptureVideoDialog(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, arg3:cpp.Star<cpp.Void>):Void;
 	@:native("flight_show_confirm_dialog")
-	public static function showConfirmDialog(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>):Void;
+	public static function showConfirmDialog(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Function<cpp.RawPointer<cpp.Void>->Bool->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, arg3:cpp.Star<cpp.Void>):Void;
 	@:native("flight_show_context_menu")
-	public static function showContextMenu(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int, arg3:Single, arg4:Single, arg5:cpp.Star<cpp.Void>, arg6:cpp.Star<cpp.Void>, arg7:cpp.Star<cpp.Void>):Void;
+	public static function showContextMenu(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, arg2:Int, arg3:Single, arg4:Single, arg5:cpp.Star<cpp.Void>, arg6:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, arg7:cpp.Star<cpp.Void>):Void;
 	@:native("flight_show_error_box")
-	public static function showErrorBox(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar, arg2:cpp.ConstCharStar, arg3:cpp.Star<cpp.Void>, arg4:cpp.Star<cpp.Void>, arg5:cpp.Star<cpp.Void>):Void;
+	public static function showErrorBox(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar, arg2:cpp.ConstCharStar, arg3:cpp.Star<cpp.Void>, arg4:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, arg5:cpp.Star<cpp.Void>):Void;
 	@:native("flight_show_error_dialog")
-	public static function showErrorDialog(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>):Void;
+	public static function showErrorDialog(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, arg3:cpp.Star<cpp.Void>):Void;
 	@:native("flight_show_info_dialog")
-	public static function showInfoDialog(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>):Void;
+	public static function showInfoDialog(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, arg3:cpp.Star<cpp.Void>):Void;
 	@:native("flight_show_message_dialog")
-	public static function showMessageDialog(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>):Void;
+	public static function showMessageDialog(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, arg3:cpp.Star<cpp.Void>):Void;
 	@:native("flight_show_notification")
-	public static function showNotification(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>):Void;
+	public static function showNotification(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, arg3:cpp.Star<cpp.Void>):Void;
 	@:native("flight_show_open_directory_dialog")
-	public static function showOpenDirectoryDialog(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>):Void;
+	public static function showOpenDirectoryDialog(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, arg3:cpp.Star<cpp.Void>):Void;
 	@:native("flight_show_open_file_dialog")
-	public static function showOpenFileDialog(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>):Void;
+	public static function showOpenFileDialog(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, arg3:cpp.Star<cpp.Void>):Void;
 	@:native("flight_show_open_image_dialog")
-	public static function showOpenImageDialog(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>):Void;
+	public static function showOpenImageDialog(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, arg3:cpp.Star<cpp.Void>):Void;
 	@:native("flight_show_prompt_dialog")
-	public static function showPromptDialog(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>):Void;
+	public static function showPromptDialog(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, arg3:cpp.Star<cpp.Void>):Void;
 	@:native("flight_show_save_file_dialog")
-	public static function showSaveFileDialog(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>):Void;
+	public static function showSaveFileDialog(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, arg3:cpp.Star<cpp.Void>):Void;
 	@:native("flight_show_soft_keyboard")
-	public static function showSoftKeyboard(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>):Void;
+	public static function showSoftKeyboard(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.UInt32->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>):Void;
 	@:native("flight_show_tooltip_controller")
 	public static function showTooltipController(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_show_warning_dialog")
-	public static function showWarningDialog(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>):Void;
+	public static function showWarningDialog(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, arg3:cpp.Star<cpp.Void>):Void;
 	@:native("flight_shuffle_numbers")
-	public static function shuffleNumbers(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int):Void;
+	public static function shuffleNumbers(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.Float64, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int):Void;
 	@:native("flight_shuffle_numbers_in_place")
-	public static function shuffleNumbersInPlace(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:Int):Void;
+	public static function shuffleNumbersInPlace(arg0:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.Float64, cpp.abi.Abi>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:Int):Void;
 	@:native("flight_skin_2d_into_ref")
 	public static function skin2dIntoRef(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_skin_mesh_geometry")
@@ -1345,7 +1363,7 @@ extern class RawS {
 	@:native("flight_solve_upper_limit_row")
 	public static function solveUpperLimitRow(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:Int, arg4:Int, arg5:Float, arg6:Float, arg7:Float, arg8:Int, arg9:Float):Void;
 	@:native("flight_spawn_shell_process")
-	public static function spawnShellProcess(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar, arg2:cpp.Star<cpp.Void>, arg3:Int, arg4:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function spawnShellProcess(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar, arg2:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Char>>, arg3:Int, arg4:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_specular_pbr_extension_into_ref")
 	public static function specularPbrExtensionIntoRef(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_spine_binary_attachment_sequence")
@@ -1357,7 +1375,7 @@ extern class RawS {
 	@:native("flight_spine_no_attachment_index")
 	public static function spineNoAttachmentIndex():Int;
 	@:native("flight_split_bitmap_channels")
-	public static function splitBitmapChannels(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Void;
+	public static function splitBitmapChannels(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawPointer<cpp.RawPointer<cpp.Void>>):Void;
 	@:native("flight_spritesheet_all_formats")
 	public static function spritesheetAllFormats(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_square_synthetic_glyph")
@@ -1365,23 +1383,23 @@ extern class RawS {
 	@:native("flight_standard_wgpu_blend_realizations")
 	public static function standardWgpuBlendRealizations():cpp.Star<cpp.Void>;
 	@:native("flight_start_input_key_repeat_timer")
-	public static function startInputKeyRepeatTimer(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Float):Void;
+	public static function startInputKeyRepeatTimer(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:Float):Void;
 	@:native("flight_start_log_timer")
 	public static function startLogTimer(arg0:cpp.ConstCharStar, arg1:cpp.ConstCharStar, arg2:Float):cpp.Star<cpp.Void>;
 	@:native("flight_start_resource_load")
 	public static function startResourceLoad(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_start_tray_icon_animation")
-	public static function startTrayIconAnimation(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Float, arg6:cpp.Star<cpp.Void>, arg7:cpp.Star<cpp.Void>):Void;
+	public static function startTrayIconAnimation(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Char>>, arg4:Int, arg5:Float, arg6:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, arg7:cpp.Star<cpp.Void>):Void;
 	@:native("flight_stat_file")
-	public static function statFile(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>):Void;
+	public static function statFile(arg0:cpp.RawConstPointer<cpp.Void>, arg1:cpp.ConstCharStar, arg2:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, arg3:cpp.Star<cpp.Void>):Void;
 	@:native("flight_step_physics_3d")
 	public static function stepPhysics3d(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Float, arg3:cpp.Star<cpp.Void>):Void;
 	@:native("flight_step_physics_3d_interval")
 	public static function stepPhysics3dInterval(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Float):Void;
 	@:native("flight_stop_node_2d_tween")
-	public static function stopNode2dTween(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Void;
+	public static function stopNode2dTween(arg0:cpp.ConstStar<flight._cpp.raw.types.FlightNode2DTween>, arg1:cpp.Star<cpp.Void>):Void;
 	@:native("flight_stop_node_2d_tweens")
-	public static function stopNode2dTweens(arg0:cpp.Star<cpp.Void>, arg1:flight._cpp.FlightNode, arg2:cpp.Star<cpp.Void>, arg3:Int, arg4:cpp.Star<cpp.Void>):Void;
+	public static function stopNode2dTweens(arg0:cpp.Star<cpp.Void>, arg1:flight._cpp.FlightNode, arg2:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Char>>, arg3:Int, arg4:cpp.Star<cpp.Void>):Void;
 	@:native("flight_stop_timer_tween")
 	public static function stopTimerTween(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Void;
 	@:native("flight_store_cookie_jar_set_cookie")

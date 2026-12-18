@@ -24,6 +24,7 @@ typedef GlContext = {
 	final BLEND_EQUATION_RGB:Float;
 	final BLEND_SRC_ALPHA:Float;
 	final BLEND_SRC_RGB:Float;
+	var blendColor:(red:Float, green:Float, blue:Float, alpha:Float) -> Void;
 	var blendEquation:(mode:Float) -> Void;
 	var blendEquationSeparate:(modeRGB:Float, modeAlpha:Float) -> Void;
 	var blendFunc:(sfactor:Float, dfactor:Float) -> Void;
@@ -50,6 +51,7 @@ typedef GlContext = {
 	final COMPILE_STATUS:Float;
 	var compileShader:(shader:Dynamic) -> Void;
 	var compressedTexImage2D:Dynamic;
+	var compressedTexSubImage2D:Dynamic;
 	var compressedTexSubImage3D:Dynamic;
 	final CONSTANT_COLOR:Float;
 	final COPY_WRITE_BUFFER:Float;
@@ -67,6 +69,7 @@ typedef GlContext = {
 	var cullFace:(mode:Float) -> Void;
 	final CURRENT_PROGRAM:Float;
 	final CW:Float;
+	final DECR:Float;
 	final DECR_WRAP:Float;
 	var deleteBuffer:(buffer:Dynamic) -> Void;
 	var deleteFramebuffer:(framebuffer:Dynamic) -> Void;
@@ -77,19 +80,25 @@ typedef GlContext = {
 	var deleteTexture:(texture:Dynamic) -> Void;
 	var deleteVertexArray:(vertexArray:Dynamic) -> Void;
 	final DEPTH:Float;
+	final DEPTH_ATTACHMENT:Float;
 	final DEPTH_BUFFER_BIT:Float;
+	final DEPTH_COMPONENT16:Float;
+	final DEPTH_COMPONENT24:Float;
+	final DEPTH_COMPONENT32F:Float;
 	final DEPTH_FUNC:Float;
 	final DEPTH_STENCIL:Float;
 	final DEPTH_STENCIL_ATTACHMENT:Float;
 	final DEPTH_TEST:Float;
 	final DEPTH_WRITEMASK:Float;
 	final DEPTH24_STENCIL8:Float;
+	final DEPTH32F_STENCIL8:Float;
 	var depthFunc:(func:Float) -> Void;
 	var depthMask:(flag:Bool) -> Void;
 	var depthRange:(zNear:Float, zFar:Float) -> Void;
 	var disable:(cap:Float) -> Void;
 	var disableVertexAttribArray:(index:Float) -> Void;
 	final DRAW_FRAMEBUFFER:Float;
+	final DRAW_FRAMEBUFFER_BINDING:Float;
 	var drawArrays:(mode:Float, first:Float, count:Float) -> Void;
 	var drawArraysInstanced:(mode:Float, first:Float, count:Float, instanceCount:Float) -> Void;
 	var drawBuffers:Dynamic;
@@ -120,6 +129,7 @@ typedef GlContext = {
 	final FRAMEBUFFER_COMPLETE:Float;
 	var framebufferRenderbuffer:(target:Float, attachment:Float, renderbuffertarget:Float, renderbuffer:Dynamic) -> Void;
 	var framebufferTexture2D:(target:Float, attachment:Float, textarget:Float, texture:Dynamic, level:Float) -> Void;
+	var framebufferTextureLayer:(target:Float, attachment:Float, texture:Dynamic, level:Float, layer:Float) -> Void;
 	final FRONT:Float;
 	final FRONT_FACE:Float;
 	var frontFace:(mode:Float) -> Void;
@@ -140,6 +150,7 @@ typedef GlContext = {
 	var getUniformLocation:(program:Dynamic, name:String) -> Dynamic;
 	final GREATER:Float;
 	final HALF_FLOAT:Float;
+	final INCR:Float;
 	final INCR_WRAP:Float;
 	final INT:Float;
 	final INVALID_INDEX:Float;
@@ -176,6 +187,7 @@ typedef GlContext = {
 	final ONE_MINUS_DST_COLOR:Float;
 	final ONE_MINUS_SRC_ALPHA:Float;
 	final ONE_MINUS_SRC_COLOR:Float;
+	final PACK_ALIGNMENT:Float;
 	var pixelStorei:(pname:Float, param:haxe.extern.EitherType<Float, Bool>) -> Void;
 	final POINTS:Float;
 	final R8:Float;
@@ -189,6 +201,7 @@ typedef GlContext = {
 	var renderbufferStorage:(target:Float, internalformat:Float, width:Float, height:Float) -> Void;
 	var renderbufferStorageMultisample:(target:Float, samples:Float, internalformat:Float, width:Float, height:Float) -> Void;
 	final REPEAT:Float;
+	final REPLACE:Float;
 	final RG:Float;
 	final RG8:Float;
 	final RGBA:Float;
@@ -208,6 +221,7 @@ typedef GlContext = {
 	final SRGB8_ALPHA8:Float;
 	final STATIC_DRAW:Float;
 	final STENCIL:Float;
+	final STENCIL_ATTACHMENT:Float;
 	final STENCIL_BACK_FAIL:Float;
 	final STENCIL_BACK_FUNC:Float;
 	final STENCIL_BACK_PASS_DEPTH_FAIL:Float;
@@ -219,6 +233,7 @@ typedef GlContext = {
 	final STENCIL_BUFFER_BIT:Float;
 	final STENCIL_FAIL:Float;
 	final STENCIL_FUNC:Float;
+	final STENCIL_INDEX8:Float;
 	final STENCIL_PASS_DEPTH_FAIL:Float;
 	final STENCIL_PASS_DEPTH_PASS:Float;
 	final STENCIL_REF:Float;

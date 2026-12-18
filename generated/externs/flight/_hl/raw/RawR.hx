@@ -236,6 +236,8 @@ extern class RawR {
 	public static function readTextFile(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes, arg3:hl.Bytes, arg4:hl.Bytes):Void;
 	@:hlNative("flight", "flight_read_uint8_array_ref")
 	public static function readUint8ArrayRef(arg0:hl.Bytes, arg1:Int, arg2:hl.Bytes, arg3:Int):Int;
+	@:hlNative("flight", "flight_read_wgpu_texture")
+	public static function readWgpuTexture(arg0:hl.Bytes, arg1:hl.Bytes, arg2:Int, arg3:Int, arg4:Int, arg5:Int, arg6:Int, arg7:Int, arg8:Int, arg9:hl.Bytes, arg10:Int):Bool;
 	@:hlNative("flight", "flight_read_woff2_font")
 	public static function readWoff2Font(arg0:hl.Bytes, arg1:Int, arg2:hl.Bytes, arg3:hl.Bytes):hl.Bytes;
 	@:hlNative("flight", "flight_read_woff2_font_result_free")

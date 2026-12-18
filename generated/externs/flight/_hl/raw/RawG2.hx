@@ -1503,9 +1503,9 @@ extern class RawG2 {
 	@:hlNative("flight", "flight_get_scene_document_yaml_subset_result_variant")
 	public static function getSceneDocumentYamlSubsetResultVariant(arg0:hl.Bytes):Int;
 	@:hlNative("flight", "flight_get_scene_document_yaml_subset_value_boolean")
-	public static function getSceneDocumentYamlSubsetValueBoolean(arg0:hl.Bytes, arg1:hl.Bytes):Bool;
+	public static function getSceneDocumentYamlSubsetValueBoolean(arg0:hl.Bytes, arg1:hl.Ref<Bool>):Bool;
 	@:hlNative("flight", "flight_get_scene_document_yaml_subset_value_number")
-	public static function getSceneDocumentYamlSubsetValueNumber(arg0:hl.Bytes, arg1:hl.Bytes):Bool;
+	public static function getSceneDocumentYamlSubsetValueNumber(arg0:hl.Bytes, arg1:hl.Ref<Float>):Bool;
 	@:hlNative("flight", "flight_get_scene_document_yaml_subset_value_string")
 	public static function getSceneDocumentYamlSubsetValueString(arg0:hl.Bytes):hl.Bytes;
 	@:hlNative("flight", "flight_get_scene_document_yaml_subset_value_variant")
@@ -1719,11 +1719,11 @@ extern class RawG2 {
 	@:hlNative("flight", "flight_get_shape_command_numbers_values")
 	public static function getShapeCommandNumbersValues(arg0:hl.Bytes, arg1:hl.Bytes, arg2:Int, arg3:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_get_shape_command_token_boolean")
-	public static function getShapeCommandTokenBoolean(arg0:hl.Bytes, arg1:hl.Bytes):Bool;
+	public static function getShapeCommandTokenBoolean(arg0:hl.Bytes, arg1:hl.Ref<Bool>):Bool;
 	@:hlNative("flight", "flight_get_shape_command_token_matrix")
 	public static function getShapeCommandTokenMatrix(arg0:hl.Bytes):hl.Bytes;
 	@:hlNative("flight", "flight_get_shape_command_token_number")
-	public static function getShapeCommandTokenNumber(arg0:hl.Bytes, arg1:hl.Bytes):Bool;
+	public static function getShapeCommandTokenNumber(arg0:hl.Bytes, arg1:hl.Ref<Float>):Bool;
 	@:hlNative("flight", "flight_get_shape_command_token_numbers")
 	public static function getShapeCommandTokenNumbers(arg0:hl.Bytes):hl.Bytes;
 	@:hlNative("flight", "flight_get_shape_command_token_string")
@@ -2023,11 +2023,11 @@ extern class RawG2 {
 	@:hlNative("flight", "flight_get_slot_id_value")
 	public static function getSlotIdValue(arg0:hl.Bytes):Int;
 	@:hlNative("flight", "flight_get_snapshot_value_bool")
-	public static function getSnapshotValueBool(arg0:hl.Bytes, arg1:hl.Bytes):Bool;
+	public static function getSnapshotValueBool(arg0:hl.Bytes, arg1:hl.Ref<Bool>):Bool;
 	@:hlNative("flight", "flight_get_snapshot_value_non_plain")
 	public static function getSnapshotValueNonPlain(arg0:hl.Bytes):hl.Bytes;
 	@:hlNative("flight", "flight_get_snapshot_value_number")
-	public static function getSnapshotValueNumber(arg0:hl.Bytes, arg1:hl.Bytes):Bool;
+	public static function getSnapshotValueNumber(arg0:hl.Bytes, arg1:hl.Ref<Float>):Bool;
 	@:hlNative("flight", "flight_get_snapshot_value_string")
 	public static function getSnapshotValueString(arg0:hl.Bytes):hl.Bytes;
 	@:hlNative("flight", "flight_get_snapshot_value_variant")

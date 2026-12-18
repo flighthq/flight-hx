@@ -1466,6 +1466,8 @@ extern class RawC0 {
 	public static function copyFile(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes, arg3:hl.Bytes, arg4:hl.Bytes):Void;
 	@:hlNative("flight", "flight_copy_shape_commands")
 	public static function copyShapeCommands(arg0:flight._hl.FlightNode, arg1:flight._hl.FlightNode):Void;
+	@:hlNative("flight", "flight_copy_wgpu_texture_to_texture")
+	public static function copyWgpuTextureToTexture(arg0:hl.Bytes, arg1:hl.Bytes, arg2:Int, arg3:Int, arg4:Int, arg5:Int, arg6:hl.Bytes, arg7:Int, arg8:Int, arg9:Int, arg10:Int, arg11:Int, arg12:Int, arg13:Int):Bool;
 	@:hlNative("flight", "flight_count_ascii_stl_facets")
 	public static function countAsciiStlFacets(arg0:hl.Bytes):haxe.Int64;
 	@:hlNative("flight", "flight_create_abort_signal")
@@ -3000,6 +3002,4 @@ extern class RawC0 {
 	public static function createScene2dFitContext(arg0:flight._hl.FlightNode, arg1:Int, arg2:Int):hl.Bytes;
 	@:hlNative("flight", "flight_create_scene2d_from_lottie_document")
 	public static function createScene2dFromLottieDocument(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes):hl.Bytes;
-	@:hlNative("flight", "flight_create_scene2d_from_lottie_document_with_registry")
-	public static function createScene2dFromLottieDocumentWithRegistry(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes, arg3:hl.Bytes):hl.Bytes;
 }

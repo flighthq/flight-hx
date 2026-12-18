@@ -31,9 +31,9 @@ extern class RawR {
 	@:native("flight_read_awd_transform")
 	public static function readAwdTransform(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:Int, arg3:Bool):cpp.Star<cpp.Void>;
 	@:native("flight_read_binary_file")
-	public static function readBinaryFile(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:cpp.Star<cpp.Void>):Void;
+	public static function readBinaryFile(arg0:cpp.RawConstPointer<cpp.Void>, arg1:cpp.ConstCharStar, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, arg4:cpp.Star<cpp.Void>):Void;
 	@:native("flight_read_binary_file_range")
-	public static function readBinaryFileRange(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar, arg2:Int, arg3:Int, arg4:cpp.Star<cpp.Void>, arg5:cpp.Star<cpp.Void>, arg6:cpp.Star<cpp.Void>):Void;
+	public static function readBinaryFileRange(arg0:cpp.RawConstPointer<cpp.Void>, arg1:cpp.ConstCharStar, arg2:Int, arg3:Int, arg4:cpp.Star<cpp.Void>, arg5:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, arg6:cpp.Star<cpp.Void>):Void;
 	@:native("flight_read_binary_file_range_result_free")
 	public static function readBinaryFileRangeResultFree(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_read_binary_file_range_result_get")
@@ -77,21 +77,21 @@ extern class RawR {
 	@:native("flight_read_chunk_length")
 	public static function readChunkLength(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:Int):Int;
 	@:native("flight_read_clipboard")
-	public static function readClipboard(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int, arg3:cpp.Star<cpp.Void>, arg4:cpp.Star<cpp.Void>):Void;
+	public static function readClipboard(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Char>>, arg2:Int, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, arg4:cpp.Star<cpp.Void>):Void;
 	@:native("flight_read_clipboard_bookmark")
-	public static function readClipboardBookmark(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>):Void;
+	public static function readClipboardBookmark(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>):Void;
 	@:native("flight_read_clipboard_format")
-	public static function readClipboardFormat(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>):Void;
+	public static function readClipboardFormat(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar, arg2:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, arg3:cpp.Star<cpp.Void>):Void;
 	@:native("flight_read_clipboard_html")
-	public static function readClipboardHtml(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>):Void;
+	public static function readClipboardHtml(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>):Void;
 	@:native("flight_read_clipboard_image")
-	public static function readClipboardImage(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>):Void;
+	public static function readClipboardImage(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>):Void;
 	@:native("flight_read_clipboard_rtf")
-	public static function readClipboardRtf(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>):Void;
+	public static function readClipboardRtf(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>):Void;
 	@:native("flight_read_clipboard_text")
-	public static function readClipboardText(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>):Void;
+	public static function readClipboardText(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>):Void;
 	@:native("flight_read_dialog_handle_binary_file")
-	public static function readDialogHandleBinaryFile(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:cpp.Star<cpp.Void>):Void;
+	public static function readDialogHandleBinaryFile(arg0:cpp.RawConstPointer<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, arg4:cpp.Star<cpp.Void>):Void;
 	@:native("flight_read_dialog_handle_binary_file_result_free")
 	public static function readDialogHandleBinaryFileResultFree(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_read_dialog_handle_binary_file_result_get")
@@ -99,11 +99,11 @@ extern class RawR {
 	@:native("flight_read_dialog_handle_binary_file_result_len")
 	public static function readDialogHandleBinaryFileResultLen(arg0:cpp.Star<cpp.Void>):Int;
 	@:native("flight_read_dialog_handle_text_file")
-	public static function readDialogHandleTextFile(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:cpp.Star<cpp.Void>):Void;
+	public static function readDialogHandleTextFile(arg0:cpp.RawConstPointer<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, arg4:cpp.Star<cpp.Void>):Void;
 	@:native("flight_read_directory")
-	public static function readDirectory(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:cpp.Star<cpp.Void>):Void;
+	public static function readDirectory(arg0:cpp.RawConstPointer<cpp.Void>, arg1:cpp.ConstCharStar, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, arg4:cpp.Star<cpp.Void>):Void;
 	@:native("flight_read_directory_recursive")
-	public static function readDirectoryRecursive(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:cpp.Star<cpp.Void>):Void;
+	public static function readDirectoryRecursive(arg0:cpp.RawConstPointer<cpp.Void>, arg1:cpp.ConstCharStar, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, arg4:cpp.Star<cpp.Void>):Void;
 	@:native("flight_read_directory_recursive_result_free")
 	public static function readDirectoryRecursiveResultFree(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_read_directory_recursive_result_get")
@@ -117,7 +117,7 @@ extern class RawR {
 	@:native("flight_read_directory_result_len")
 	public static function readDirectoryResultLen(arg0:cpp.Star<cpp.Void>):Int;
 	@:native("flight_read_file_symlink")
-	public static function readFileSymlink(arg0:cpp.ConstCharStar, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>):Void;
+	public static function readFileSymlink(arg0:cpp.ConstCharStar, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>):Void;
 	@:native("flight_read_float32_array_ref")
 	public static function readFloat32ArrayRef(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:cpp.Star<cpp.Void>, arg3:Int):Int;
 	@:native("flight_read_frame_bases")
@@ -181,9 +181,9 @@ extern class RawR {
 	@:native("flight_read_sfnt_tag")
 	public static function readSfntTag(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:Int):cpp.RawPointer<cpp.Char>;
 	@:native("flight_read_shape_command_buffer")
-	public static function readShapeCommandBuffer(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int, arg3:cpp.Star<cpp.Void>, arg4:Int):Bool;
+	public static function readShapeCommandBuffer(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int, arg3:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, arg4:Int):Bool;
 	@:native("flight_read_shell_shortcut_link")
-	public static function readShellShortcutLink(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>):Void;
+	public static function readShellShortcutLink(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar, arg2:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, arg3:cpp.Star<cpp.Void>):Void;
 	@:native("flight_read_spine_binary_boolean")
 	public static function readSpineBinaryBoolean(arg0:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_read_spine_binary_byte")
@@ -197,7 +197,7 @@ extern class RawR {
 	@:native("flight_read_spine_binary_string")
 	public static function readSpineBinaryString(arg0:cpp.Star<cpp.Void>):cpp.RawPointer<cpp.Char>;
 	@:native("flight_read_spine_binary_string_reference")
-	public static function readSpineBinaryStringReference(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):cpp.RawPointer<cpp.Char>;
+	public static function readSpineBinaryStringReference(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Char>>, arg2:Int):cpp.RawPointer<cpp.Char>;
 	@:native("flight_read_spine_binary_unsigned_short")
 	public static function readSpineBinaryUnsignedShort(arg0:cpp.Star<cpp.Void>):Int;
 	@:native("flight_read_spine_binary_varint")
@@ -233,9 +233,11 @@ extern class RawR {
 	@:native("flight_read_swf_morph_shape_paths")
 	public static function readSwfMorphShapePaths(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_read_text_file")
-	public static function readTextFile(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:cpp.Star<cpp.Void>):Void;
+	public static function readTextFile(arg0:cpp.RawConstPointer<cpp.Void>, arg1:cpp.ConstCharStar, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, arg4:cpp.Star<cpp.Void>):Void;
 	@:native("flight_read_uint8_array_ref")
 	public static function readUint8ArrayRef(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:cpp.Star<cpp.Void>, arg3:Int):Int;
+	@:native("flight_read_wgpu_texture")
+	public static function readWgpuTexture(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int, arg3:Int, arg4:Int, arg5:Int, arg6:Int, arg7:Int, arg8:Int, arg9:cpp.Star<cpp.Void>, arg10:Int):Bool;
 	@:native("flight_read_woff2_font")
 	public static function readWoff2Font(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_read_woff2_font_result_free")
@@ -285,11 +287,11 @@ extern class RawR {
 	@:native("flight_register_all_spine_json_handlers")
 	public static function registerAllSpineJsonHandlers(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_register_asset_byte_loader")
-	public static function registerAssetByteLoader(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:cpp.Star<cpp.Void>):Bool;
+	public static function registerAssetByteLoader(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar, arg2:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg3:cpp.Star<cpp.Void>, arg4:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>):Bool;
 	@:native("flight_register_asset_descriptor")
 	public static function registerAssetDescriptor(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Void;
 	@:native("flight_register_asset_manifest")
-	public static function registerAssetManifest(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Void;
+	public static function registerAssetManifest(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, arg2:Int):Void;
 	@:native("flight_register_bitmap_font_format")
 	public static function registerBitmapFontFormat(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar, arg2:cpp.Star<cpp.Void>):Void;
 	@:native("flight_register_built_in_collision_pair_tests2d")
@@ -303,15 +305,15 @@ extern class RawR {
 	@:native("flight_register_default_wgpu_blend_modes")
 	public static function registerDefaultWgpuBlendModes(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_register_dragon_bones_section_handler")
-	public static function registerDragonBonesSectionHandler(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar, arg2:cpp.Star<cpp.Void>):Void;
+	public static function registerDragonBonesSectionHandler(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar, arg2:cpp.ConstStar<flight._cpp.raw.types.FlightDragonBonesSectionHandler>):Void;
 	@:native("flight_register_dragon_bones_section_handlers")
 	public static function registerDragonBonesSectionHandlers(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_register_dragon_bones_timeline_handler")
-	public static function registerDragonBonesTimelineHandler(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar, arg2:cpp.Star<cpp.Void>):Void;
+	public static function registerDragonBonesTimelineHandler(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar, arg2:cpp.ConstStar<flight._cpp.raw.types.FlightDragonBonesTimelineHandler>):Void;
 	@:native("flight_register_dragon_bones_timeline_handlers")
 	public static function registerDragonBonesTimelineHandlers(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_register_gl_node_renderer")
-	public static function registerGlNodeRenderer(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar, arg2:cpp.Star<cpp.Void>):Void;
+	public static function registerGlNodeRenderer(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar, arg2:cpp.ConstStar<flight._cpp.raw.types.FlightBuiltinGlNodeRenderer>):Void;
 	@:native("flight_register_gltf_animation_handlers")
 	public static function registerGltfAnimationHandlers(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_register_gltf_camera_handlers")
@@ -319,7 +321,7 @@ extern class RawR {
 	@:native("flight_register_gltf_core_feature_handler")
 	public static function registerGltfCoreFeatureHandler(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Void;
 	@:native("flight_register_gltf_draco_decoder")
-	public static function registerGltfDracoDecoder(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>):Void;
+	public static function registerGltfDracoDecoder(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>):Void;
 	@:native("flight_register_gltf_extension_handler")
 	public static function registerGltfExtensionHandler(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Void;
 	@:native("flight_register_gltf_lighting_extension_handlers")
@@ -329,13 +331,13 @@ extern class RawR {
 	@:native("flight_register_gltf_skin_handlers")
 	public static function registerGltfSkinHandlers(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_register_hit_test")
-	public static function registerHitTest(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:cpp.Star<cpp.Void>):Void;
+	public static function registerHitTest(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar, arg2:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawConstPointer<flight._cpp.raw.types.FlightNode>->cpp.Float64->cpp.Float64->Bool, cpp.abi.Abi>, arg3:cpp.Star<cpp.Void>, arg4:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>):Void;
 	@:native("flight_register_hit_test_precise")
-	public static function registerHitTestPrecise(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:cpp.Star<cpp.Void>):Void;
+	public static function registerHitTestPrecise(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar, arg2:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawConstPointer<flight._cpp.raw.types.FlightNode>->cpp.Float64->cpp.Float64->cpp.Int32, cpp.abi.Abi>, arg3:cpp.Star<cpp.Void>, arg4:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>):Void;
 	@:native("flight_register_layout_resolver")
-	public static function registerLayoutResolver(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar, arg2:cpp.Star<cpp.Void>):Void;
+	public static function registerLayoutResolver(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar, arg2:cpp.ConstStar<flight._cpp.raw.types.FlightLayoutResolver>):Void;
 	@:native("flight_register_log_serializer")
-	public static function registerLogSerializer(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:cpp.Star<cpp.Void>):Void;
+	public static function registerLogSerializer(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar, arg2:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>, cpp.abi.Abi>, arg3:cpp.Star<cpp.Void>, arg4:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>):Void;
 	@:native("flight_register_markup_class_styles")
 	public static function registerMarkupClassStyles(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Void;
 	@:native("flight_register_markup_named_colors")
@@ -349,7 +351,7 @@ extern class RawR {
 	@:native("flight_register_rive_core_object_handler")
 	public static function registerRiveCoreObjectHandler(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:cpp.Star<cpp.Void>):Void;
 	@:native("flight_register_scene2d_document_importer")
-	public static function registerScene2dDocumentImporter(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:cpp.Star<cpp.Void>, arg5:cpp.Star<cpp.Void>, arg6:cpp.Star<cpp.Void>, arg7:cpp.Star<cpp.Void>):Void;
+	public static function registerScene2dDocumentImporter(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar, arg2:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.SizeT->cpp.RawPointer<cpp.Void>->Bool, cpp.abi.Abi>, arg3:cpp.Star<cpp.Void>, arg4:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg5:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.SizeT->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>, cpp.abi.Abi>, arg6:cpp.Star<cpp.Void>, arg7:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>):Void;
 	@:native("flight_register_shape_bounds_command")
 	public static function registerShapeBoundsCommand(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Void;
 	@:native("flight_register_shape_draw_triangles_hit_test")
@@ -359,7 +361,7 @@ extern class RawR {
 	@:native("flight_register_skeleton_2d_format")
 	public static function registerSkeleton2dFormat(arg0:cpp.ConstCharStar, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>):Void;
 	@:native("flight_register_skeleton_2d_json_analyzer")
-	public static function registerSkeleton2dJsonAnalyzer(arg0:cpp.ConstCharStar, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:cpp.Star<cpp.Void>, arg5:cpp.Star<cpp.Void>, arg6:cpp.Star<cpp.Void>):Void;
+	public static function registerSkeleton2dJsonAnalyzer(arg0:cpp.ConstCharStar, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->Bool, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg4:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg5:cpp.Star<cpp.Void>, arg6:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>):Void;
 	@:native("flight_register_spine_binary_section_handler")
 	public static function registerSpineBinarySectionHandler(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar, arg2:cpp.Star<cpp.Void>):Void;
 	@:native("flight_register_spine_binary_section_handlers")
@@ -369,15 +371,15 @@ extern class RawR {
 	@:native("flight_register_spine_binary_timeline_handlers")
 	public static function registerSpineBinaryTimelineHandlers(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_register_spine_json_section_handler")
-	public static function registerSpineJsonSectionHandler(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar, arg2:cpp.Star<cpp.Void>):Void;
+	public static function registerSpineJsonSectionHandler(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar, arg2:cpp.ConstStar<flight._cpp.raw.types.FlightSpineJsonSectionHandler>):Void;
 	@:native("flight_register_spine_json_section_handlers")
 	public static function registerSpineJsonSectionHandlers(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_register_spine_json_timeline_handler")
-	public static function registerSpineJsonTimelineHandler(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar, arg2:cpp.Star<cpp.Void>):Void;
+	public static function registerSpineJsonTimelineHandler(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar, arg2:cpp.ConstStar<flight._cpp.raw.types.FlightSpineJsonTimelineHandler>):Void;
 	@:native("flight_register_spine_json_timeline_handlers")
 	public static function registerSpineJsonTimelineHandlers(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_register_spine_skeleton_binary_parser")
-	public static function registerSpineSkeletonBinaryParser(arg0:cpp.ConstCharStar, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>):Void;
+	public static function registerSpineSkeletonBinaryParser(arg0:cpp.ConstCharStar, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.SizeT->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>):Void;
 	@:native("flight_register_sprite_hit_test")
 	public static function registerSpriteHitTest(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>):Void;
 	@:native("flight_register_spritesheet_format")
@@ -393,11 +395,11 @@ extern class RawR {
 	@:native("flight_register_texture_atlas_format")
 	public static function registerTextureAtlasFormat(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar, arg2:cpp.Star<cpp.Void>):Void;
 	@:native("flight_register_tilemap_format")
-	public static function registerTilemapFormat(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar, arg2:cpp.Star<cpp.Void>):Void;
+	public static function registerTilemapFormat(arg0:cpp.Star<flight._cpp.raw.types.FlightTilemapRegistry>, arg1:cpp.ConstCharStar, arg2:cpp.Star<cpp.Void>):Void;
 	@:native("flight_register_tilemap_hit_test")
 	public static function registerTilemapHitTest(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_register_tileset_format")
-	public static function registerTilesetFormat(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar, arg2:cpp.Star<cpp.Void>):Void;
+	public static function registerTilesetFormat(arg0:cpp.Star<flight._cpp.raw.types.FlightTilesetRegistry>, arg1:cpp.ConstCharStar, arg2:cpp.Star<cpp.Void>):Void;
 	@:native("flight_register_triangle_batch_hit_test")
 	public static function registerTriangleBatchHitTest(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_register_wgpu_bevel_effect_padding_resolver")
@@ -433,7 +435,7 @@ extern class RawR {
 	@:native("flight_register_wgpu_drop_shadow_effect_padding_resolver")
 	public static function registerWgpuDropShadowEffectPaddingResolver(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_register_wgpu_effect")
-	public static function registerWgpuEffect(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>):Void;
+	public static function registerWgpuEffect(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar, arg2:cpp.ConstStar<flight._cpp.raw.types.FlightWgpuEffectRunner>, arg3:cpp.ConstStar<flight._cpp.raw.types.FlightWgpuEffectResolver>):Void;
 	@:native("flight_register_wgpu_effect_padding_resolver")
 	public static function registerWgpuEffectPaddingResolver(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar, arg2:cpp.Star<cpp.Void>):Void;
 	@:native("flight_register_wgpu_glitch_effect_padding_resolver")
@@ -451,27 +453,27 @@ extern class RawR {
 	@:native("flight_register_wgpu_median_effect_padding_resolver")
 	public static function registerWgpuMedianEffectPaddingResolver(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_register_wgpu_mesh_material_renderer")
-	public static function registerWgpuMeshMaterialRenderer(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar, arg2:cpp.Star<cpp.Void>):Void;
+	public static function registerWgpuMeshMaterialRenderer(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar, arg2:cpp.ConstStar<flight._cpp.raw.types.FlightBuiltinWgpuMeshMaterialRenderer>):Void;
 	@:native("flight_register_wgpu_mipmap_generation")
 	public static function registerWgpuMipmapGeneration(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_register_wgpu_node_renderer")
-	public static function registerWgpuNodeRenderer(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar, arg2:cpp.Star<cpp.Void>):Void;
+	public static function registerWgpuNodeRenderer(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar, arg2:cpp.ConstStar<flight._cpp.raw.types.FlightBuiltinWgpuNodeRenderer>):Void;
 	@:native("flight_register_wgpu_node_renderers")
-	public static function registerWgpuNodeRenderers(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:Int):Void;
+	public static function registerWgpuNodeRenderers(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Char>>, arg2:cpp.RawConstPointer<cpp.ConstStar<flight._cpp.raw.types.FlightBuiltinWgpuNodeRenderer>>, arg3:Int):Void;
 	@:native("flight_register_wgpu_outer_glow_effect_padding_resolver")
 	public static function registerWgpuOuterGlowEffectPaddingResolver(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_register_wgpu_outline_effect_padding_resolver")
 	public static function registerWgpuOutlineEffectPaddingResolver(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_register_wgpu_quad_material_renderer")
-	public static function registerWgpuQuadMaterialRenderer(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar, arg2:cpp.Star<cpp.Void>):Void;
+	public static function registerWgpuQuadMaterialRenderer(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar, arg2:cpp.ConstStar<flight._cpp.raw.types.FlightBuiltinWgpuQuadMaterialRenderer>):Void;
 	@:native("flight_register_wgpu_render_cache_node_renderer")
-	public static function registerWgpuRenderCacheNodeRenderer(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Void;
+	public static function registerWgpuRenderCacheNodeRenderer(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstStar<flight._cpp.raw.types.FlightBuiltinWgpuNodeRenderer>):Void;
 	@:native("flight_register_wgpu_render_preset")
-	public static function registerWgpuRenderPreset(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Void;
+	public static function registerWgpuRenderPreset(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstStar<flight._cpp.raw.types.FlightBuiltinWgpuRenderPreset>):Void;
 	@:native("flight_register_wgpu_render_texture_resolver")
 	public static function registerWgpuRenderTextureResolver(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_register_wgpu_shape_rasterizer")
-	public static function registerWgpuShapeRasterizer(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Void;
+	public static function registerWgpuShapeRasterizer(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstStar<flight._cpp.raw.types.FlightWgpuShapeRasterizer>):Void;
 	@:native("flight_register_wgpu_texture_resolver")
 	public static function registerWgpuTextureResolver(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar, arg2:cpp.Star<cpp.Void>):Void;
 	@:native("flight_register_wgpu_tilt_shift_effect_padding_resolver")
@@ -487,7 +489,7 @@ extern class RawR {
 	@:native("flight_release_path_mesh_typed")
 	public static function releasePathMeshTyped(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Void;
 	@:native("flight_release_power_keep_awake")
-	public static function releasePowerKeepAwake(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>):Void;
+	public static function releasePowerKeepAwake(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>):Void;
 	@:native("flight_release_shaped_run")
 	public static function releaseShapedRun(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Void;
 	@:native("flight_release_wgpu_acquisition")
@@ -497,9 +499,9 @@ extern class RawR {
 	@:native("flight_remove_accessibility_node")
 	public static function removeAccessibilityNode(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar, arg2:cpp.RawPointer<cpp.UInt32>):Bool;
 	@:native("flight_remove_directory")
-	public static function removeDirectory(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar, arg2:Int, arg3:cpp.Star<cpp.Void>, arg4:cpp.Star<cpp.Void>):Void;
+	public static function removeDirectory(arg0:cpp.RawConstPointer<cpp.Void>, arg1:cpp.ConstCharStar, arg2:Int, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Bool->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, arg4:cpp.Star<cpp.Void>):Void;
 	@:native("flight_remove_file")
-	public static function removeFile(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>):Void;
+	public static function removeFile(arg0:cpp.RawConstPointer<cpp.Void>, arg1:cpp.ConstCharStar, arg2:cpp.Function<cpp.RawPointer<cpp.Void>->Bool->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, arg3:cpp.Star<cpp.Void>):Void;
 	@:native("flight_remove_gui_dialog_entry")
 	public static function removeGuiDialogEntry(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar):Bool;
 	@:native("flight_remove_instanced_mesh_instance")
@@ -521,19 +523,19 @@ extern class RawR {
 	@:native("flight_remove_spatial_object_3d")
 	public static function removeSpatialObject3d(arg0:cpp.Star<cpp.Void>, arg1:Int):Void;
 	@:native("flight_remove_tray_balloon")
-	public static function removeTrayBalloon(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>):Void;
+	public static function removeTrayBalloon(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, arg3:cpp.Star<cpp.Void>):Void;
 	@:native("flight_rename_file")
-	public static function renameFile(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar, arg2:cpp.ConstCharStar, arg3:cpp.Star<cpp.Void>, arg4:cpp.Star<cpp.Void>):Void;
+	public static function renameFile(arg0:cpp.RawConstPointer<cpp.Void>, arg1:cpp.ConstCharStar, arg2:cpp.ConstCharStar, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Bool->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, arg4:cpp.Star<cpp.Void>):Void;
 	@:native("flight_render_into_wgpu_render_texture")
-	public static function renderIntoWgpuRenderTexture(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:cpp.Star<cpp.Void>):Bool;
+	public static function renderIntoWgpuRenderTexture(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<flight._cpp.raw.types.FlightWgpuRenderPassHandle>->Void, cpp.abi.Abi>, arg3:cpp.Star<cpp.Void>, arg4:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_render_registry_table")
 	public static function renderRegistryTable(arg0:cpp.ConstCharStar):haxe.Int64;
 	@:native("flight_render_wgpu_environment_skybox")
-	public static function renderWgpuEnvironmentSkybox(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:Float):Bool;
+	public static function renderWgpuEnvironmentSkybox(arg0:cpp.Star<flight._cpp.raw.types.FlightWgpuRenderPassHandle>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:Float):Bool;
 	@:native("flight_render_wgpu_scene2d")
-	public static function renderWgpuScene2d(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:flight._cpp.FlightNode, arg3:cpp.Star<cpp.Void>):Bool;
+	public static function renderWgpuScene2d(arg0:cpp.Star<flight._cpp.raw.types.FlightWgpuRenderPassHandle>, arg1:cpp.Star<cpp.Void>, arg2:flight._cpp.FlightNode, arg3:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_render_wgpu_scene3d")
-	public static function renderWgpuScene3d(arg0:cpp.Star<cpp.Void>, arg1:flight._cpp.FlightNode, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:cpp.Star<cpp.Void>):Bool;
+	public static function renderWgpuScene3d(arg0:cpp.Star<flight._cpp.raw.types.FlightWgpuRenderPassHandle>, arg1:flight._cpp.FlightNode, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_reorder_node_child_command_kind")
 	public static function reorderNodeChildCommandKind():cpp.RawPointer<cpp.Char>;
 	@:native("flight_report_import_diagnostic")
@@ -543,19 +545,19 @@ extern class RawR {
 	@:native("flight_report_spatial_indexing")
 	public static function reportSpatialIndexing(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_request_app_window_fullscreen")
-	public static function requestAppWindowFullscreen(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>):Void;
+	public static function requestAppWindowFullscreen(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Function<cpp.RawPointer<cpp.Void>->Bool->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, arg3:cpp.Star<cpp.Void>):Void;
 	@:native("flight_request_midi_access")
-	public static function requestMidiAccess(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>):Void;
+	public static function requestMidiAccess(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>):Void;
 	@:native("flight_request_notification_permission")
-	public static function requestNotificationPermission(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>):Void;
+	public static function requestNotificationPermission(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>):Void;
 	@:native("flight_request_permission")
-	public static function requestPermission(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.ConstCharStar, arg4:cpp.Star<cpp.Void>, arg5:cpp.Star<cpp.Void>):Void;
+	public static function requestPermission(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.ConstCharStar, arg4:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, arg5:cpp.Star<cpp.Void>):Void;
 	@:native("flight_request_screen_details")
-	public static function requestScreenDetails(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>):Void;
+	public static function requestScreenDetails(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->Bool->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>):Void;
 	@:native("flight_request_sensors_permission")
-	public static function requestSensorsPermission(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>):Void;
+	public static function requestSensorsPermission(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->Bool->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>):Void;
 	@:native("flight_request_storage_persistence")
-	public static function requestStoragePersistence(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>):Void;
+	public static function requestStoragePersistence(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>):Void;
 	@:native("flight_reserve_float32_array_result_free")
 	public static function reserveFloat32ArrayResultFree(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_reserve_float32_array_result_get")
@@ -589,35 +591,35 @@ extern class RawR {
 	@:native("flight_resize_wgpu_texture_render_view")
 	public static function resizeWgpuTextureRenderView(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:Float, arg4:Float, arg5:Float):Bool;
 	@:native("flight_resolve_audio_resource_reference")
-	public static function resolveAudioResourceReference(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:cpp.Star<cpp.Void>, arg5:cpp.Star<cpp.Void>, arg6:cpp.Star<cpp.Void>):Void;
+	public static function resolveAudioResourceReference(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:cpp.Star<cpp.Void>, arg5:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, arg6:cpp.Star<cpp.Void>):Void;
 	@:native("flight_resolve_bidi_levels")
 	public static function resolveBidiLevels(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.ConstCharStar, arg3:Int):Void;
 	@:native("flight_resolve_color_adjustments_color_matrix")
-	public static function resolveColorAdjustmentsColorMatrix(arg0:cpp.Star<cpp.Void>, arg1:Int):cpp.Star<cpp.Void>;
+	public static function resolveColorAdjustmentsColorMatrix(arg0:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, arg1:Int):cpp.Star<cpp.Void>;
 	@:native("flight_resolve_color_adjustments_color_scale_bias")
-	public static function resolveColorAdjustmentsColorScaleBias(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:cpp.Star<cpp.Void>):Int;
+	public static function resolveColorAdjustmentsColorScaleBias(arg0:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, arg1:Int, arg2:cpp.Star<cpp.Void>):Int;
 	@:native("flight_resolve_image_resource_reference")
-	public static function resolveImageResourceReference(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:cpp.Star<cpp.Void>, arg5:cpp.Star<cpp.Void>, arg6:cpp.Star<cpp.Void>, arg7:cpp.Star<cpp.Void>):Void;
+	public static function resolveImageResourceReference(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:cpp.Star<cpp.Void>, arg5:cpp.Star<cpp.Void>, arg6:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, arg7:cpp.Star<cpp.Void>):Void;
 	@:native("flight_resolve_one_scene3d_resource_texture")
-	public static function resolveOneScene3dResourceTexture(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:cpp.Star<cpp.Void>):Void;
+	public static function resolveOneScene3dResourceTexture(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, arg4:cpp.Star<cpp.Void>):Void;
 	@:native("flight_resolve_path_regions")
-	public static function resolvePathRegions(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Int):Void;
+	public static function resolvePathRegions(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Int):Void;
 	@:native("flight_resolve_socket_hostname")
-	public static function resolveSocketHostname(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>):Void;
+	public static function resolveSocketHostname(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar, arg2:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, arg3:cpp.Star<cpp.Void>):Void;
 	@:native("flight_resolve_spine_draw_ordering")
-	public static function resolveSpineDrawOrdering(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int, arg3:Int):Bool;
+	public static function resolveSpineDrawOrdering(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, arg2:Int, arg3:Int):Bool;
 	@:native("flight_resolve_swf_font_units_per_em")
 	public static function resolveSwfFontUnitsPerEm(arg0:Int):Float;
 	@:native("flight_resolve_wgpu_mesh_material_renderer__material2_dfields")
-	public static function resolveWgpuMeshMaterialRenderer_material2Dfields(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function resolveWgpuMeshMaterialRenderer_material2Dfields(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):cpp.ConstStar<flight._cpp.raw.types.FlightBuiltinWgpuMeshMaterialRenderer>;
 	@:native("flight_resolve_wgpu_mesh_material_renderer__material3_dfields")
-	public static function resolveWgpuMeshMaterialRenderer_material3Dfields(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function resolveWgpuMeshMaterialRenderer_material3Dfields(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):cpp.ConstStar<flight._cpp.raw.types.FlightBuiltinWgpuMeshMaterialRenderer>;
 	@:native("flight_resolve_wgpu_mesh_material_renderer__material_fields")
-	public static function resolveWgpuMeshMaterialRenderer_materialFields(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function resolveWgpuMeshMaterialRenderer_materialFields(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):cpp.ConstStar<flight._cpp.raw.types.FlightBuiltinWgpuMeshMaterialRenderer>;
 	@:native("flight_resolve_wgpu_mesh_material_renderer__shaded_material")
-	public static function resolveWgpuMeshMaterialRenderer_shadedMaterial(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function resolveWgpuMeshMaterialRenderer_shadedMaterial(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):cpp.ConstStar<flight._cpp.raw.types.FlightBuiltinWgpuMeshMaterialRenderer>;
 	@:native("flight_resolve_wgpu_mesh_material_renderer__standard_material")
-	public static function resolveWgpuMeshMaterialRenderer_standardMaterial(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function resolveWgpuMeshMaterialRenderer_standardMaterial(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):cpp.ConstStar<flight._cpp.raw.types.FlightBuiltinWgpuMeshMaterialRenderer>;
 	@:native("flight_resolve_wgpu_modifier_snippet")
 	public static function resolveWgpuModifierSnippet(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar):cpp.Star<cpp.Void>;
 	@:native("flight_resolve_wgpu_quad_material_renderer__material2_dfields")
@@ -633,13 +635,13 @@ extern class RawR {
 	@:native("flight_resolve_wgpu_texture__texture")
 	public static function resolveWgpuTexture_texture(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int, arg3:Int):cpp.Star<cpp.Void>;
 	@:native("flight_restart_node_2d_tween")
-	public static function restartNode2dTween(arg0:cpp.Star<cpp.Void>, arg1:Bool):Void;
+	public static function restartNode2dTween(arg0:cpp.ConstStar<flight._cpp.raw.types.FlightNode2DTween>, arg1:Bool):Void;
 	@:native("flight_restart_timer_tween")
 	public static function restartTimerTween(arg0:cpp.Star<cpp.Void>, arg1:Bool):Void;
 	@:native("flight_restore_snapshot")
 	public static function restoreSnapshot(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Void;
 	@:native("flight_resume_node_2d_tween")
-	public static function resumeNode2dTween(arg0:cpp.Star<cpp.Void>):Void;
+	public static function resumeNode2dTween(arg0:cpp.ConstStar<flight._cpp.raw.types.FlightNode2DTween>):Void;
 	@:native("flight_resume_node_2d_tweens")
 	public static function resumeNode2dTweens(arg0:cpp.Star<cpp.Void>, arg1:flight._cpp.FlightNode):Void;
 	@:native("flight_resume_resource_load")
@@ -1357,7 +1359,7 @@ extern class RawR {
 	@:native("flight_reveal_scene3d_resources_on_resolve")
 	public static function revealScene3dResourcesOnResolve(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_reveal_shell_path")
-	public static function revealShellPath(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>):Void;
+	public static function revealShellPath(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar, arg2:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, arg3:cpp.Star<cpp.Void>):Void;
 	@:native("flight_reverse_triangle_winding")
 	public static function reverseTriangleWinding(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_reverse_vertex_triangle_winding")

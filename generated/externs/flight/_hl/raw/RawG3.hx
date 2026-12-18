@@ -755,7 +755,7 @@ extern class RawG3 {
 	@:hlNative("flight", "flight_get_timeline_audio_cue_kind")
 	public static function getTimelineAudioCueKind():hl.Bytes;
 	@:hlNative("flight", "flight_get_timeline_frame_arg_frame")
-	public static function getTimelineFrameArgFrame(arg0:hl.Bytes, arg1:hl.Bytes):Bool;
+	public static function getTimelineFrameArgFrame(arg0:hl.Bytes, arg1:hl.Ref<Int>):Bool;
 	@:hlNative("flight", "flight_get_timeline_frame_arg_label")
 	public static function getTimelineFrameArgLabel(arg0:hl.Bytes):hl.Bytes;
 	@:hlNative("flight", "flight_get_timeline_frame_arg_variant")
@@ -1358,6 +1358,8 @@ extern class RawG3 {
 	public static function getWgpuCustomBufferUsageLen():Int;
 	@:hlNative("flight", "flight_get_wgpu_custom_buffer_usage_value_at")
 	public static function getWgpuCustomBufferUsageValueAt(arg0:Int, arg1:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_get_wgpu_custom_draw_target_caller_owned")
+	public static function getWgpuCustomDrawTargetCallerOwned(arg0:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_get_wgpu_custom_draw_target_height")
 	public static function getWgpuCustomDrawTargetHeight(arg0:hl.Bytes):Int;
 	@:hlNative("flight", "flight_get_wgpu_custom_draw_target_sample_count")

@@ -2304,6 +2304,10 @@ extern class RawF {
 	public static function freeWgpuColorLutTextureCache(arg0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_free_wgpu_compressed_texture_support")
 	public static function freeWgpuCompressedTextureSupport(arg0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_free_wgpu_custom_render_target")
+	public static function freeWgpuCustomRenderTarget(arg0:hl.Abstract<"FlightWgpuCustomRenderTarget">):Void;
+	@:hlNative("flight", "flight_free_wgpu_custom_texture_explanation")
+	public static function freeWgpuCustomTextureExplanation(arg0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_free_wgpu_device_lost_info")
 	public static function freeWgpuDeviceLostInfo(arg0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_free_wgpu_device_lost_info_signal")
@@ -2354,6 +2358,8 @@ extern class RawF {
 	public static function freeWgpuRenderTexturePool(arg0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_free_wgpu_sampler")
 	public static function freeWgpuSampler(arg0:hl.Abstract<"FlightWgpuSampler">):Void;
+	@:hlNative("flight", "flight_free_wgpu_sampler_descriptor")
+	public static function freeWgpuSamplerDescriptor(arg0:hl.Abstract<"FlightWgpuSamplerDescriptor">):Void;
 	@:hlNative("flight", "flight_free_wgpu_scene_2d_render_proxies")
 	public static function freeWgpuScene2dRenderProxies(arg0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_free_wgpu_scene3_dforward_light_list")

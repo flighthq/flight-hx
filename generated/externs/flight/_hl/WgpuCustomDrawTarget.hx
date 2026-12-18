@@ -1,6 +1,11 @@
 package flight._hl;
 
 abstract WgpuCustomDrawTarget(hl.Bytes) {
+	public var callerOwned(get, set):Bool;
+
+	inline function get_callerOwned():Bool return this.getUI8(40) != 0;
+
+	inline function set_callerOwned(value:Bool):Bool { this.setUI8(40, value ? 1 : 0); return value; }
 	public var height(get, set):Int;
 
 	inline function get_height():Int return this.getI32(24);

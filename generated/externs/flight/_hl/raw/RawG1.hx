@@ -1323,9 +1323,9 @@ extern class RawG1 {
 	@:hlNative("flight", "flight_get_log_timer_started_at")
 	public static function getLogTimerStartedAt(arg0:hl.Bytes):Float;
 	@:hlNative("flight", "flight_get_log_value_bool")
-	public static function getLogValueBool(arg0:hl.Bytes, arg1:hl.Bytes):Bool;
+	public static function getLogValueBool(arg0:hl.Bytes, arg1:hl.Ref<Bool>):Bool;
 	@:hlNative("flight", "flight_get_log_value_number")
-	public static function getLogValueNumber(arg0:hl.Bytes, arg1:hl.Bytes):Bool;
+	public static function getLogValueNumber(arg0:hl.Bytes, arg1:hl.Ref<Float>):Bool;
 	@:hlNative("flight", "flight_get_log_value_str")
 	public static function getLogValueStr(arg0:hl.Bytes):hl.Bytes;
 	@:hlNative("flight", "flight_get_log_value_variant")

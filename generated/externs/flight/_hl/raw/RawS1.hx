@@ -2328,6 +2328,8 @@ extern class RawS1 {
 	public static function setWgpuCompressedTextureSupportBc(arg0:hl.Bytes, arg1:Bool):Bool;
 	@:hlNative("flight", "flight_set_wgpu_compressed_texture_support_etc2")
 	public static function setWgpuCompressedTextureSupportEtc2(arg0:hl.Bytes, arg1:Bool):Bool;
+	@:hlNative("flight", "flight_set_wgpu_custom_draw_target_caller_owned")
+	public static function setWgpuCustomDrawTargetCallerOwned(arg0:hl.Bytes, arg1:Bool):Bool;
 	@:hlNative("flight", "flight_set_wgpu_custom_draw_target_height")
 	public static function setWgpuCustomDrawTargetHeight(arg0:hl.Bytes, arg1:Int):Int;
 	@:hlNative("flight", "flight_set_wgpu_custom_draw_target_sample_count")
@@ -2400,12 +2402,20 @@ extern class RawS1 {
 	public static function setWgpuRenderPassViewportWidth(arg0:hl.Bytes, arg1:Single):Single;
 	@:hlNative("flight", "flight_set_wgpu_render_pipeline_blend")
 	public static function setWgpuRenderPipelineBlend(arg0:hl.Abstract<"FlightWgpuRenderPipelineDescriptor">, arg1:Int):Bool;
+	@:hlNative("flight", "flight_set_wgpu_render_pipeline_blend_components")
+	public static function setWgpuRenderPipelineBlendComponents(arg0:hl.Abstract<"FlightWgpuRenderPipelineDescriptor">, arg1:Int, arg2:Int, arg3:Int, arg4:Int, arg5:Int, arg6:Int):Bool;
+	@:hlNative("flight", "flight_set_wgpu_render_pipeline_color_write_mask")
+	public static function setWgpuRenderPipelineColorWriteMask(arg0:hl.Abstract<"FlightWgpuRenderPipelineDescriptor">, arg1:Int):Bool;
 	@:hlNative("flight", "flight_set_wgpu_render_pipeline_depth")
 	public static function setWgpuRenderPipelineDepth(arg0:hl.Abstract<"FlightWgpuRenderPipelineDescriptor">, arg1:Bool, arg2:Int):Bool;
 	@:hlNative("flight", "flight_set_wgpu_render_pipeline_immediate_size")
 	public static function setWgpuRenderPipelineImmediateSize(arg0:hl.Abstract<"FlightWgpuRenderPipelineDescriptor">, arg1:Int):Bool;
 	@:hlNative("flight", "flight_set_wgpu_render_pipeline_primitive")
 	public static function setWgpuRenderPipelinePrimitive(arg0:hl.Abstract<"FlightWgpuRenderPipelineDescriptor">, arg1:Int, arg2:Int, arg3:Int):Bool;
+	@:hlNative("flight", "flight_set_wgpu_render_pipeline_stencil_face")
+	public static function setWgpuRenderPipelineStencilFace(arg0:hl.Abstract<"FlightWgpuRenderPipelineDescriptor">, arg1:Int, arg2:Int, arg3:Int, arg4:Int, arg5:Int):Bool;
+	@:hlNative("flight", "flight_set_wgpu_render_pipeline_stencil_masks")
+	public static function setWgpuRenderPipelineStencilMasks(arg0:hl.Abstract<"FlightWgpuRenderPipelineDescriptor">, arg1:Int, arg2:Int):Bool;
 	@:hlNative("flight", "flight_set_wgpu_render_state_options_format")
 	public static function setWgpuRenderStateOptionsFormat(arg0:hl.Bytes, arg1:Int):Bool;
 	@:hlNative("flight", "flight_set_wgpu_render_stats_batch_flush_count")
@@ -2422,6 +2432,16 @@ extern class RawS1 {
 	public static function setWgpuRenderTextureExplanationWidth(arg0:hl.Bytes, arg1:Int):Int;
 	@:hlNative("flight", "flight_set_wgpu_render_texture_pool_destroyed")
 	public static function setWgpuRenderTexturePoolDestroyed(arg0:hl.Bytes, arg1:Bool):Bool;
+	@:hlNative("flight", "flight_set_wgpu_sampler_descriptor_address_modes")
+	public static function setWgpuSamplerDescriptorAddressModes(arg0:hl.Abstract<"FlightWgpuSamplerDescriptor">, arg1:Int, arg2:Int, arg3:Int):Bool;
+	@:hlNative("flight", "flight_set_wgpu_sampler_descriptor_filters")
+	public static function setWgpuSamplerDescriptorFilters(arg0:hl.Abstract<"FlightWgpuSamplerDescriptor">, arg1:Int, arg2:Int, arg3:Int):Bool;
+	@:hlNative("flight", "flight_set_wgpu_sampler_descriptor_lod_bias")
+	public static function setWgpuSamplerDescriptorLodBias(arg0:hl.Abstract<"FlightWgpuSamplerDescriptor">, arg1:Single):Bool;
+	@:hlNative("flight", "flight_set_wgpu_sampler_descriptor_lod_clamps")
+	public static function setWgpuSamplerDescriptorLodClamps(arg0:hl.Abstract<"FlightWgpuSamplerDescriptor">, arg1:Single, arg2:Single):Bool;
+	@:hlNative("flight", "flight_set_wgpu_sampler_descriptor_max_anisotropy")
+	public static function setWgpuSamplerDescriptorMaxAnisotropy(arg0:hl.Abstract<"FlightWgpuSamplerDescriptor">, arg1:Int):Bool;
 	@:hlNative("flight", "flight_set_wgpu_sampler_record_anisotropy_clamp")
 	public static function setWgpuSamplerRecordAnisotropyClamp(arg0:hl.Bytes, arg1:Int):Int;
 	@:hlNative("flight", "flight_set_wgpu_saved_pass_state_current_mask_depth")

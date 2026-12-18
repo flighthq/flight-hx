@@ -1,6 +1,9 @@
 package flight._js;
 
 abstract WgpuCustomDrawTarget(Dynamic) {
+	public var callerOwned(get, set):Bool;
+	inline function get_callerOwned():Bool return untyped this.callerOwned;
+	inline function set_callerOwned(value:Bool):Bool return untyped this.callerOwned = value;
 	public var height(get, set):Int;
 	inline function get_height():Int return untyped this.height;
 	inline function set_height(value:Int):Int return untyped this.height = value;

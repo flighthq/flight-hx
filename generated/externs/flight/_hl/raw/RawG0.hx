@@ -545,11 +545,11 @@ extern class RawG0 {
 	@:hlNative("flight", "flight_get_amf_value_array")
 	public static function getAmfValueArray(arg0:hl.Bytes):hl.Bytes;
 	@:hlNative("flight", "flight_get_amf_value_boolean")
-	public static function getAmfValueBoolean(arg0:hl.Bytes, arg1:hl.Bytes):Bool;
+	public static function getAmfValueBoolean(arg0:hl.Bytes, arg1:hl.Ref<Bool>):Bool;
 	@:hlNative("flight", "flight_get_amf_value_byte_array")
 	public static function getAmfValueByteArray(arg0:hl.Bytes):hl.Bytes;
 	@:hlNative("flight", "flight_get_amf_value_date")
-	public static function getAmfValueDate(arg0:hl.Bytes, arg1:hl.Bytes):Bool;
+	public static function getAmfValueDate(arg0:hl.Bytes, arg1:hl.Ref<Float>):Bool;
 	@:hlNative("flight", "flight_get_amf_value_dictionary")
 	public static function getAmfValueDictionary(arg0:hl.Bytes):hl.Bytes;
 	@:hlNative("flight", "flight_get_amf_value_double_vector")
@@ -557,9 +557,9 @@ extern class RawG0 {
 	@:hlNative("flight", "flight_get_amf_value_int_vector")
 	public static function getAmfValueIntVector(arg0:hl.Bytes):hl.Bytes;
 	@:hlNative("flight", "flight_get_amf_value_integer")
-	public static function getAmfValueInteger(arg0:hl.Bytes, arg1:hl.Bytes):Bool;
+	public static function getAmfValueInteger(arg0:hl.Bytes, arg1:hl.Ref<Int>):Bool;
 	@:hlNative("flight", "flight_get_amf_value_number")
-	public static function getAmfValueNumber(arg0:hl.Bytes, arg1:hl.Bytes):Bool;
+	public static function getAmfValueNumber(arg0:hl.Bytes, arg1:hl.Ref<Float>):Bool;
 	@:hlNative("flight", "flight_get_amf_value_object")
 	public static function getAmfValueObject(arg0:hl.Bytes):hl.Bytes;
 	@:hlNative("flight", "flight_get_amf_value_object_vector")

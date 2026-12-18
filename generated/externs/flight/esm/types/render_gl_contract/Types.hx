@@ -71,11 +71,15 @@ typedef GlCustomDraw = { gl:flight.esm.types.render_gl.Types.GlContext };
 
 typedef GlCustomDrawBindings = flight.esm.types.render_gl.Types.GlCustomDrawBindings;
 
+typedef GlCustomDrawRange = flight.esm.types.render_gl.Types.GlCustomDrawRange;
+
 typedef GlCustomFilterMode = flight.esm.types.render_gl.Types.GlCustomFilterMode;
 
 typedef GlCustomFrontFace = flight.esm.types.render_gl.Types.GlCustomFrontFace;
 
 typedef GlCustomIndexFormat = flight.esm.types.render_gl.Types.GlCustomIndexFormat;
+
+typedef GlCustomIndexedDrawRange = flight.esm.types.render_gl.Types.GlCustomIndexedDrawRange;
 
 typedef GlCustomMaterialShaderSource = flight.esm.types.render_gl.Types.GlCustomMaterialShaderSource;
 
@@ -93,13 +97,25 @@ typedef GlCustomSamplerDescriptor = flight.esm.types.render_gl.Types.GlCustomSam
 
 typedef GlCustomShaderProgram = flight.esm.types.render_gl.Types.GlCustomShaderProgram;
 
+typedef GlCustomStencilFace = flight.esm.types.render_gl.Types.GlCustomStencilFace;
+
+typedef GlCustomStencilFaceState = flight.esm.types.render_gl.Types.GlCustomStencilFaceState;
+
+typedef GlCustomStencilOperation = flight.esm.types.render_gl.Types.GlCustomStencilOperation;
+
 typedef GlCustomTexture = flight.esm.types.render_gl.Types.GlCustomTexture;
+
+typedef GlCustomTextureCompression = flight.esm.types.render_gl.Types.GlCustomTextureCompression;
 
 typedef GlCustomTextureDescriptor = flight.esm.types.render_gl.Types.GlCustomTextureDescriptor;
 
 typedef GlCustomTextureDimension = flight.esm.types.render_gl.Types.GlCustomTextureDimension;
 
+typedef GlCustomTextureExplanation = flight.esm.types.render_gl.Types.GlCustomTextureExplanation;
+
 typedef GlCustomTextureFormat = flight.esm.types.render_gl.Types.GlCustomTextureFormat;
+
+typedef GlCustomTextureStatus = flight.esm.types.render_gl.Types.GlCustomTextureStatus;
 
 typedef GlCustomTextureView = flight.esm.types.render_gl.Types.GlCustomTextureView;
 

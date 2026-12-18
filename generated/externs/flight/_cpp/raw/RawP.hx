@@ -47,7 +47,7 @@ extern class RawP {
 	@:native("flight_parse_collada_requirements")
 	public static function parseColladaRequirements(arg0:cpp.ConstCharStar):cpp.Star<cpp.Void>;
 	@:native("flight_parse_collada_with_decoders")
-	public static function parseColladaWithDecoders(arg0:cpp.ConstCharStar, arg1:cpp.Star<cpp.Void>, arg2:Int, arg3:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function parseColladaWithDecoders(arg0:cpp.ConstCharStar, arg1:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, arg2:Int, arg3:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_parse_color_chunk")
 	public static function parseColorChunk(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:Int, arg3:Int):cpp.Star<cpp.Void>;
 	@:native("flight_parse_cookie_header")
@@ -73,13 +73,13 @@ extern class RawP {
 	@:native("flight_parse_glb_requirements")
 	public static function parseGlbRequirements(arg0:cpp.Star<cpp.Void>, arg1:Int):cpp.Star<cpp.Void>;
 	@:native("flight_parse_glb_with_core_feature_handlers")
-	public static function parseGlbWithCoreFeatureHandlers(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int, arg3:cpp.Star<cpp.Void>, arg4:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function parseGlbWithCoreFeatureHandlers(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, arg2:Int, arg3:cpp.Star<cpp.Void>, arg4:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_parse_gltf")
 	public static function parseGltf(arg0:cpp.ConstCharStar, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_parse_gltf_requirements")
 	public static function parseGltfRequirements(arg0:cpp.ConstCharStar):cpp.Star<cpp.Void>;
 	@:native("flight_parse_gltf_with_core_feature_handlers")
-	public static function parseGltfWithCoreFeatureHandlers(arg0:cpp.ConstCharStar, arg1:cpp.Star<cpp.Void>, arg2:Int, arg3:cpp.Star<cpp.Void>, arg4:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function parseGltfWithCoreFeatureHandlers(arg0:cpp.ConstCharStar, arg1:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, arg2:Int, arg3:cpp.Star<cpp.Void>, arg4:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_parse_libgdx_atlas_spritesheet")
 	public static function parseLibgdxAtlasSpritesheet(arg0:cpp.ConstCharStar, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_parse_log_level")
@@ -89,7 +89,7 @@ extern class RawP {
 	@:native("flight_parse_md2_requirements")
 	public static function parseMd2Requirements(arg0:cpp.Star<cpp.Void>, arg1:Int):cpp.Star<cpp.Void>;
 	@:native("flight_parse_md2_with_section_handlers")
-	public static function parseMd2WithSectionHandlers(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int):cpp.Star<cpp.Void>;
+	public static function parseMd2WithSectionHandlers(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:cpp.Star<cpp.Void>, arg3:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, arg4:Int):cpp.Star<cpp.Void>;
 	@:native("flight_parse_md5_anim")
 	public static function parseMd5Anim(arg0:cpp.ConstCharStar, arg1:flight._cpp.FlightNodeArray, arg2:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_parse_md5_anim_requirements")
@@ -99,7 +99,7 @@ extern class RawP {
 	@:native("flight_parse_md5_mesh_requirements")
 	public static function parseMd5MeshRequirements(arg0:cpp.ConstCharStar):cpp.Star<cpp.Void>;
 	@:native("flight_parse_md5_mesh_with_section_handlers")
-	public static function parseMd5MeshWithSectionHandlers(arg0:cpp.ConstCharStar, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:Int):cpp.Star<cpp.Void>;
+	public static function parseMd5MeshWithSectionHandlers(arg0:cpp.ConstCharStar, arg1:cpp.Star<cpp.Void>, arg2:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, arg3:Int):cpp.Star<cpp.Void>;
 	@:native("flight_parse_obj")
 	public static function parseObj(arg0:cpp.ConstCharStar, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_parse_obj_material_library")
@@ -107,7 +107,7 @@ extern class RawP {
 	@:native("flight_parse_obj_requirements")
 	public static function parseObjRequirements(arg0:cpp.ConstCharStar, arg1:cpp.Star<cpp.Void>, arg2:Int):cpp.Star<cpp.Void>;
 	@:native("flight_parse_obj_with_material_handlers")
-	public static function parseObjWithMaterialHandlers(arg0:cpp.ConstCharStar, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int):cpp.Star<cpp.Void>;
+	public static function parseObjWithMaterialHandlers(arg0:cpp.ConstCharStar, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, arg4:Int):cpp.Star<cpp.Void>;
 	@:native("flight_parse_rive_document")
 	public static function parseRiveDocument(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_parse_rive_requirements")
@@ -125,7 +125,7 @@ extern class RawP {
 	@:native("flight_parse_spine_color")
 	public static function parseSpineColor(arg0:cpp.Star<cpp.Void>):Int;
 	@:native("flight_parse_spine_draw_order_timeline")
-	public static function parseSpineDrawOrderTimeline(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int, arg3:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function parseSpineDrawOrderTimeline(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Char>>, arg2:Int, arg3:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_parse_spine_json_requirements")
 	public static function parseSpineJsonRequirements(arg0:cpp.ConstCharStar):cpp.Star<cpp.Void>;
 	@:native("flight_parse_spine_skeleton")
@@ -177,9 +177,9 @@ extern class RawP {
 	@:native("flight_parse_tiled_tmx")
 	public static function parseTiledTmx(arg0:cpp.ConstCharStar, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_parse_tilemap")
-	public static function parseTilemap(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.ConstCharStar, arg3:cpp.ConstCharStar, arg4:cpp.Star<cpp.Void>, arg5:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function parseTilemap(arg0:cpp.ConstStar<flight._cpp.raw.types.FlightTilemapRegistry>, arg1:cpp.ConstStar<flight._cpp.raw.types.FlightTilesetRegistry>, arg2:cpp.ConstCharStar, arg3:cpp.ConstCharStar, arg4:cpp.Star<cpp.Void>, arg5:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_parse_tileset")
-	public static function parseTileset(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.ConstCharStar, arg3:cpp.ConstCharStar, arg4:cpp.Star<cpp.Void>, arg5:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function parseTileset(arg0:cpp.ConstStar<flight._cpp.raw.types.FlightTilemapRegistry>, arg1:cpp.ConstStar<flight._cpp.raw.types.FlightTilesetRegistry>, arg2:cpp.ConstCharStar, arg3:cpp.ConstCharStar, arg4:cpp.Star<cpp.Void>, arg5:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_parse_user_agent_runtime")
 	public static function parseUserAgentRuntime(arg0:cpp.Star<cpp.Void>):Int;
 	@:native("flight_parse_xml_attributes")
@@ -209,7 +209,7 @@ extern class RawP {
 	@:native("flight_path_morph_issue_winding_mismatch")
 	public static function pathMorphIssueWindingMismatch():Int;
 	@:native("flight_pause_node_2d_tween")
-	public static function pauseNode2dTween(arg0:cpp.Star<cpp.Void>):Void;
+	public static function pauseNode2dTween(arg0:cpp.ConstStar<flight._cpp.raw.types.FlightNode2DTween>):Void;
 	@:native("flight_pause_node_2d_tweens")
 	public static function pauseNode2dTweens(arg0:cpp.Star<cpp.Void>, arg1:flight._cpp.FlightNode):Void;
 	@:native("flight_pause_resource_load")
@@ -217,43 +217,43 @@ extern class RawP {
 	@:native("flight_pause_timer_tween")
 	public static function pauseTimerTween(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_physics2d_abi_body_value")
-	public static function physics2dAbiBodyValue(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:cpp.Star<cpp.Void>, arg5:cpp.Star<cpp.Void>, arg6:cpp.Star<cpp.Void>, arg7:cpp.Star<cpp.Void>, arg8:cpp.Star<cpp.Void>, arg9:cpp.Star<cpp.Void>, arg10:cpp.Star<cpp.Void>, arg11:cpp.Star<cpp.Void>, arg12:cpp.Star<cpp.Void>, arg13:cpp.Star<cpp.Void>, arg14:cpp.Star<cpp.Void>, arg15:cpp.Star<cpp.Void>, arg16:cpp.Star<cpp.Void>):Void;
+	public static function physics2dAbiBodyValue(arg0:cpp.RawPointer<cpp.SizeT>, arg1:cpp.RawPointer<cpp.SizeT>, arg2:cpp.RawPointer<cpp.SizeT>, arg3:cpp.RawPointer<cpp.SizeT>, arg4:cpp.RawPointer<cpp.SizeT>, arg5:cpp.RawPointer<cpp.SizeT>, arg6:cpp.RawPointer<cpp.SizeT>, arg7:cpp.RawPointer<cpp.SizeT>, arg8:cpp.RawPointer<cpp.SizeT>, arg9:cpp.RawPointer<cpp.SizeT>, arg10:cpp.RawPointer<cpp.SizeT>, arg11:cpp.RawPointer<cpp.SizeT>, arg12:cpp.RawPointer<cpp.SizeT>, arg13:cpp.RawPointer<cpp.SizeT>, arg14:cpp.RawPointer<cpp.SizeT>, arg15:cpp.RawPointer<cpp.SizeT>, arg16:cpp.RawPointer<cpp.SizeT>):Void;
 	@:native("flight_physics2d_abi_command_byte_length")
-	public static function physics2dAbiCommandByteLength(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:cpp.Star<cpp.Void>, arg5:cpp.Star<cpp.Void>, arg6:cpp.Star<cpp.Void>, arg7:cpp.Star<cpp.Void>, arg8:cpp.Star<cpp.Void>, arg9:cpp.Star<cpp.Void>):Void;
+	public static function physics2dAbiCommandByteLength(arg0:cpp.RawPointer<cpp.SizeT>, arg1:cpp.RawPointer<cpp.SizeT>, arg2:cpp.RawPointer<cpp.SizeT>, arg3:cpp.RawPointer<cpp.SizeT>, arg4:cpp.RawPointer<cpp.SizeT>, arg5:cpp.RawPointer<cpp.SizeT>, arg6:cpp.RawPointer<cpp.SizeT>, arg7:cpp.RawPointer<cpp.SizeT>, arg8:cpp.RawPointer<cpp.SizeT>, arg9:cpp.RawPointer<cpp.SizeT>):Void;
 	@:native("flight_physics2d_abi_command_header_offset")
-	public static function physics2dAbiCommandHeaderOffset(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>):Void;
+	public static function physics2dAbiCommandHeaderOffset(arg0:cpp.RawPointer<cpp.SizeT>, arg1:cpp.RawPointer<cpp.SizeT>, arg2:cpp.RawPointer<cpp.SizeT>, arg3:cpp.RawPointer<cpp.SizeT>):Void;
 	@:native("flight_physics2d_abi_command_record_offset")
-	public static function physics2dAbiCommandRecordOffset(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>):Void;
+	public static function physics2dAbiCommandRecordOffset(arg0:cpp.RawPointer<cpp.SizeT>, arg1:cpp.RawPointer<cpp.SizeT>, arg2:cpp.RawPointer<cpp.SizeT>, arg3:cpp.RawPointer<cpp.SizeT>):Void;
 	@:native("flight_physics2d_abi_contact_id")
-	public static function physics2dAbiContactId(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>):Void;
+	public static function physics2dAbiContactId(arg0:cpp.RawPointer<cpp.SizeT>, arg1:cpp.RawPointer<cpp.SizeT>, arg2:cpp.RawPointer<cpp.SizeT>, arg3:cpp.RawPointer<cpp.SizeT>):Void;
 	@:native("flight_physics2d_abi_contact_point_value")
-	public static function physics2dAbiContactPointValue(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:cpp.Star<cpp.Void>, arg5:cpp.Star<cpp.Void>, arg6:cpp.Star<cpp.Void>):Void;
+	public static function physics2dAbiContactPointValue(arg0:cpp.RawPointer<cpp.SizeT>, arg1:cpp.RawPointer<cpp.SizeT>, arg2:cpp.RawPointer<cpp.SizeT>, arg3:cpp.RawPointer<cpp.SizeT>, arg4:cpp.RawPointer<cpp.SizeT>, arg5:cpp.RawPointer<cpp.SizeT>, arg6:cpp.RawPointer<cpp.SizeT>):Void;
 	@:native("flight_physics2d_abi_contact_value")
-	public static function physics2dAbiContactValue(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>):Void;
+	public static function physics2dAbiContactValue(arg0:cpp.RawPointer<cpp.SizeT>, arg1:cpp.RawPointer<cpp.SizeT>, arg2:cpp.RawPointer<cpp.SizeT>, arg3:cpp.RawPointer<cpp.SizeT>):Void;
 	@:native("flight_physics2d_abi_joint_common_value")
-	public static function physics2dAbiJointCommonValue(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:cpp.Star<cpp.Void>, arg5:cpp.Star<cpp.Void>):Void;
+	public static function physics2dAbiJointCommonValue(arg0:cpp.RawPointer<cpp.SizeT>, arg1:cpp.RawPointer<cpp.SizeT>, arg2:cpp.RawPointer<cpp.SizeT>, arg3:cpp.RawPointer<cpp.SizeT>, arg4:cpp.RawPointer<cpp.SizeT>, arg5:cpp.RawPointer<cpp.SizeT>):Void;
 	@:native("flight_physics2d_abi_joint_value")
-	public static function physics2dAbiJointValue(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>):Void;
+	public static function physics2dAbiJointValue(arg0:cpp.RawPointer<cpp.SizeT>, arg1:cpp.RawPointer<cpp.SizeT>, arg2:cpp.RawPointer<cpp.SizeT>):Void;
 	@:native("flight_physics2d_abi_set_body_payload_offset")
-	public static function physics2dAbiSetBodyPayloadOffset(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>):Void;
+	public static function physics2dAbiSetBodyPayloadOffset(arg0:cpp.RawPointer<cpp.SizeT>, arg1:cpp.RawPointer<cpp.SizeT>, arg2:cpp.RawPointer<cpp.SizeT>):Void;
 	@:native("flight_physics2d_abi_set_collider_payload_offset")
-	public static function physics2dAbiSetColliderPayloadOffset(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:cpp.Star<cpp.Void>, arg5:cpp.Star<cpp.Void>, arg6:cpp.Star<cpp.Void>, arg7:cpp.Star<cpp.Void>):Void;
+	public static function physics2dAbiSetColliderPayloadOffset(arg0:cpp.RawPointer<cpp.SizeT>, arg1:cpp.RawPointer<cpp.SizeT>, arg2:cpp.RawPointer<cpp.SizeT>, arg3:cpp.RawPointer<cpp.SizeT>, arg4:cpp.RawPointer<cpp.SizeT>, arg5:cpp.RawPointer<cpp.SizeT>, arg6:cpp.RawPointer<cpp.SizeT>, arg7:cpp.RawPointer<cpp.SizeT>):Void;
 	@:native("flight_physics2d_abi_set_joint_payload_offset")
-	public static function physics2dAbiSetJointPayloadOffset(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:cpp.Star<cpp.Void>, arg5:cpp.Star<cpp.Void>):Void;
+	public static function physics2dAbiSetJointPayloadOffset(arg0:cpp.RawPointer<cpp.SizeT>, arg1:cpp.RawPointer<cpp.SizeT>, arg2:cpp.RawPointer<cpp.SizeT>, arg3:cpp.RawPointer<cpp.SizeT>, arg4:cpp.RawPointer<cpp.SizeT>, arg5:cpp.RawPointer<cpp.SizeT>):Void;
 	@:native("flight_physics2d_abi_set_solver_config_payload_offset")
-	public static function physics2dAbiSetSolverConfigPayloadOffset(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:cpp.Star<cpp.Void>, arg5:cpp.Star<cpp.Void>, arg6:cpp.Star<cpp.Void>, arg7:cpp.Star<cpp.Void>, arg8:cpp.Star<cpp.Void>):Void;
+	public static function physics2dAbiSetSolverConfigPayloadOffset(arg0:cpp.RawPointer<cpp.SizeT>, arg1:cpp.RawPointer<cpp.SizeT>, arg2:cpp.RawPointer<cpp.SizeT>, arg3:cpp.RawPointer<cpp.SizeT>, arg4:cpp.RawPointer<cpp.SizeT>, arg5:cpp.RawPointer<cpp.SizeT>, arg6:cpp.RawPointer<cpp.SizeT>, arg7:cpp.RawPointer<cpp.SizeT>, arg8:cpp.RawPointer<cpp.SizeT>):Void;
 	@:native("flight_physics2d_abi_shape_header_offset")
-	public static function physics2dAbiShapeHeaderOffset(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:cpp.Star<cpp.Void>):Void;
+	public static function physics2dAbiShapeHeaderOffset(arg0:cpp.RawPointer<cpp.SizeT>, arg1:cpp.RawPointer<cpp.SizeT>, arg2:cpp.RawPointer<cpp.SizeT>, arg3:cpp.RawPointer<cpp.SizeT>, arg4:cpp.RawPointer<cpp.SizeT>):Void;
 	@:native("flight_pick_number")
-	public static function pickNumber(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:Int):Float;
+	public static function pickNumber(arg0:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.Float64, cpp.abi.Abi>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:Int):Float;
 	@:native("flight_play_video_resource_outcome")
 	public static function playVideoResourceOutcome(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_poll_asset_byte_acquisition")
-	public static function pollAssetByteAcquisition(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Int;
+	public static function pollAssetByteAcquisition(arg0:cpp.ConstStar<flight._cpp.raw.types.FlightAssetByteAcquisition>, arg1:cpp.RawPointer<cpp.RawPointer<cpp.Void>>):Int;
 	@:native("flight_poll_i32_resource_load")
-	public static function pollI32ResourceLoad(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Int;
+	public static function pollI32ResourceLoad(arg0:cpp.ConstStar<flight._cpp.raw.types.FlightI32ResourceLoad>, arg1:cpp.Star<cpp.Void>):Int;
 	@:native("flight_popup_tray_context_menu")
-	public static function popupTrayContextMenu(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:cpp.Star<cpp.Void>):Void;
+	public static function popupTrayContextMenu(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, arg4:cpp.Star<cpp.Void>):Void;
 	@:native("flight_prepare_angular_block")
 	public static function prepareAngularBlock(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:Int, arg3:Int, arg4:cpp.Star<cpp.Void>, arg5:cpp.Star<cpp.Void>, arg6:cpp.Star<cpp.Void>, arg7:cpp.Star<cpp.Void>, arg8:Float):Void;
 	@:native("flight_prepare_mesh_skinning")
@@ -283,7 +283,7 @@ extern class RawP {
 	@:native("flight_prepare_wgpu_scene_3d_render")
 	public static function prepareWgpuScene3dRender(arg0:cpp.Star<cpp.Void>, arg1:flight._cpp.FlightNode, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Float):cpp.Star<cpp.Void>;
 	@:native("flight_prompt_for_geolocation_access")
-	public static function promptForGeolocationAccess(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>):Void;
+	public static function promptForGeolocationAccess(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>):Void;
 	@:native("flight_publish_bounding_box_attachment_2d")
 	public static function publishBoundingBoxAttachment2d(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_publish_brightness_contrast_adjustment")
@@ -369,7 +369,7 @@ extern class RawP {
 	@:native("flight_push_log_sink_list")
 	public static function pushLogSinkList(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_push_node_material_data_list")
-	public static function pushNodeMaterialDataList(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Bool;
+	public static function pushNodeMaterialDataList(arg0:cpp.Star<flight._cpp.raw.types.FlightNodeMaterialDataList>, arg1:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_push_rectangle_list")
 	public static function pushRectangleList(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_push_rive_core_object_list")

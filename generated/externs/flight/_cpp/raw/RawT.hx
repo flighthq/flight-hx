@@ -69,7 +69,7 @@ extern class RawT {
 	@:native("flight_transform_mesh_geometry_into")
 	public static function transformMeshGeometryInto(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_transition_animation_state_machine")
-	public static function transitionAnimationStateMachine(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Float, arg3:cpp.Star<cpp.Void>, arg4:cpp.Star<cpp.Void>, arg5:cpp.Star<cpp.Void>):Bool;
+	public static function transitionAnimationStateMachine(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Float, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.Float32->cpp.Float32, cpp.abi.Abi>, arg4:cpp.Star<cpp.Void>, arg5:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>):Bool;
 	@:native("flight_translate_mesh_geometry")
 	public static function translateMeshGeometry(arg0:cpp.Star<cpp.Void>, arg1:Float, arg2:Float, arg3:Float):Void;
 	@:native("flight_translate_symmetric_tensor")

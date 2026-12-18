@@ -3,9 +3,9 @@ package flight._cpp.raw;
 // Raw externs generated from the native surface for C functions no typed extern binds.
 extern class RawG2 {
 	@:native("flight_get_tray_icon_title")
-	public static function getTrayIconTitle(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>):Void;
+	public static function getTrayIconTitle(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, arg3:cpp.Star<cpp.Void>):Void;
 	@:native("flight_get_tray_icon_tooltip")
-	public static function getTrayIconTooltip(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>):Void;
+	public static function getTrayIconTooltip(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, arg3:cpp.Star<cpp.Void>):Void;
 	@:native("flight_get_tray_icons")
 	public static function getTrayIcons(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Void;
 	@:native("flight_get_tray_image_update_result_image_update_failed")
@@ -101,7 +101,7 @@ extern class RawG2 {
 	@:native("flight_get_turbulence_force_kind")
 	public static function getTurbulenceForceKind():cpp.RawPointer<cpp.Char>;
 	@:native("flight_get_tween_color")
-	public static function getTweenColor(arg0:cpp.Star<cpp.Void>):Int;
+	public static function getTweenColor(arg0:cpp.ConstStar<flight._cpp.raw.types.FlightTweenColor>):Int;
 	@:native("flight_get_tween_stagger_options_from_kind")
 	public static function getTweenStaggerOptionsFromKind(arg0:cpp.Star<cpp.Void>):haxe.Int64;
 	@:native("flight_get_tween_stagger_options_from_origin")
@@ -223,9 +223,9 @@ extern class RawG2 {
 	@:native("flight_get_well_known_menu_item_role_value_at")
 	public static function getWellKnownMenuItemRoleValueAt(arg0:Int, arg1:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_get_wgpu_bitmap_text_renderer")
-	public static function getWgpuBitmapTextRenderer():cpp.Star<cpp.Void>;
+	public static function getWgpuBitmapTextRenderer():cpp.ConstStar<flight._cpp.raw.types.FlightBuiltinWgpuNodeRenderer>;
 	@:native("flight_get_wgpu_blinn_phong_mesh_material_renderer")
-	public static function getWgpuBlinnPhongMeshMaterialRenderer():cpp.Star<cpp.Void>;
+	public static function getWgpuBlinnPhongMeshMaterialRenderer():cpp.ConstStar<flight._cpp.raw.types.FlightBuiltinWgpuMeshMaterialRenderer>;
 	@:native("flight_get_wgpu_buffer_binding_record_size")
 	public static function getWgpuBufferBindingRecordSize(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_get_wgpu_buffer_usage_key_at")
@@ -261,13 +261,13 @@ extern class RawG2 {
 	@:native("flight_get_wgpu_custom_shader_effect_bindings_uniforms_len")
 	public static function getWgpuCustomShaderEffectBindingsUniformsLen(arg0:cpp.Star<cpp.Void>):Int;
 	@:native("flight_get_wgpu_custom_shader_mesh_material_renderer")
-	public static function getWgpuCustomShaderMeshMaterialRenderer():cpp.Star<cpp.Void>;
+	public static function getWgpuCustomShaderMeshMaterialRenderer():cpp.ConstStar<flight._cpp.raw.types.FlightBuiltinWgpuMeshMaterialRenderer>;
 	@:native("flight_get_wgpu_custom_shader_quad_batch_renderer")
-	public static function getWgpuCustomShaderQuadBatchRenderer():cpp.Star<cpp.Void>;
+	public static function getWgpuCustomShaderQuadBatchRenderer():cpp.ConstStar<flight._cpp.raw.types.FlightBuiltinWgpuNodeRenderer>;
 	@:native("flight_get_wgpu_custom_shader_triangle_batch_renderer")
-	public static function getWgpuCustomShaderTriangleBatchRenderer():cpp.Star<cpp.Void>;
+	public static function getWgpuCustomShaderTriangleBatchRenderer():cpp.ConstStar<flight._cpp.raw.types.FlightBuiltinWgpuNodeRenderer>;
 	@:native("flight_get_wgpu_depth_mesh_material_renderer")
-	public static function getWgpuDepthMeshMaterialRenderer():cpp.Star<cpp.Void>;
+	public static function getWgpuDepthMeshMaterialRenderer():cpp.ConstStar<flight._cpp.raw.types.FlightBuiltinWgpuMeshMaterialRenderer>;
 	@:native("flight_get_wgpu_device_loss")
 	public static function getWgpuDeviceLoss(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_get_wgpu_device_lost_info_signal_slot_count")
@@ -275,9 +275,9 @@ extern class RawG2 {
 	@:native("flight_get_wgpu_effect_application_explanation_unresolved_indexes")
 	public static function getWgpuEffectApplicationExplanationUnresolvedIndexes(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int, arg3:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_get_wgpu_emissive_mesh_material_renderer")
-	public static function getWgpuEmissiveMeshMaterialRenderer():cpp.Star<cpp.Void>;
+	public static function getWgpuEmissiveMeshMaterialRenderer():cpp.ConstStar<flight._cpp.raw.types.FlightBuiltinWgpuMeshMaterialRenderer>;
 	@:native("flight_get_wgpu_lambert_mesh_material_renderer")
-	public static function getWgpuLambertMeshMaterialRenderer():cpp.Star<cpp.Void>;
+	public static function getWgpuLambertMeshMaterialRenderer():cpp.ConstStar<flight._cpp.raw.types.FlightBuiltinWgpuMeshMaterialRenderer>;
 	@:native("flight_get_wgpu_map_mode_key_at")
 	public static function getWgpuMapModeKeyAt(arg0:Int):cpp.RawPointer<cpp.Char>;
 	@:native("flight_get_wgpu_map_mode_len")
@@ -285,27 +285,27 @@ extern class RawG2 {
 	@:native("flight_get_wgpu_map_mode_value_at")
 	public static function getWgpuMapModeValueAt(arg0:Int, arg1:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_get_wgpu_matcap_mesh_material_renderer")
-	public static function getWgpuMatcapMeshMaterialRenderer():cpp.Star<cpp.Void>;
+	public static function getWgpuMatcapMeshMaterialRenderer():cpp.ConstStar<flight._cpp.raw.types.FlightBuiltinWgpuMeshMaterialRenderer>;
 	@:native("flight_get_wgpu_mesh_material_renderer")
-	public static function getWgpuMeshMaterialRenderer(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar):cpp.Star<cpp.Void>;
+	public static function getWgpuMeshMaterialRenderer(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar):cpp.ConstStar<flight._cpp.raw.types.FlightBuiltinWgpuMeshMaterialRenderer>;
 	@:native("flight_get_wgpu_mesh_shape_renderer")
-	public static function getWgpuMeshShapeRenderer():cpp.Star<cpp.Void>;
+	public static function getWgpuMeshShapeRenderer():cpp.ConstStar<flight._cpp.raw.types.FlightBuiltinWgpuNodeRenderer>;
 	@:native("flight_get_wgpu_morph_shape_renderer")
-	public static function getWgpuMorphShapeRenderer():cpp.Star<cpp.Void>;
+	public static function getWgpuMorphShapeRenderer():cpp.ConstStar<flight._cpp.raw.types.FlightBuiltinWgpuNodeRenderer>;
 	@:native("flight_get_wgpu_normal_mesh_material_renderer")
-	public static function getWgpuNormalMeshMaterialRenderer():cpp.Star<cpp.Void>;
+	public static function getWgpuNormalMeshMaterialRenderer():cpp.ConstStar<flight._cpp.raw.types.FlightBuiltinWgpuMeshMaterialRenderer>;
 	@:native("flight_get_wgpu_particle_emitter2d_renderer")
-	public static function getWgpuParticleEmitter2dRenderer():cpp.Star<cpp.Void>;
+	public static function getWgpuParticleEmitter2dRenderer():cpp.ConstStar<flight._cpp.raw.types.FlightBuiltinWgpuNodeRenderer>;
 	@:native("flight_get_wgpu_phong_mesh_material_renderer")
-	public static function getWgpuPhongMeshMaterialRenderer():cpp.Star<cpp.Void>;
+	public static function getWgpuPhongMeshMaterialRenderer():cpp.ConstStar<flight._cpp.raw.types.FlightBuiltinWgpuMeshMaterialRenderer>;
 	@:native("flight_get_wgpu_quad_batch_renderer")
-	public static function getWgpuQuadBatchRenderer():cpp.Star<cpp.Void>;
+	public static function getWgpuQuadBatchRenderer():cpp.ConstStar<flight._cpp.raw.types.FlightBuiltinWgpuNodeRenderer>;
 	@:native("flight_get_wgpu_quad_material_renderer")
 	public static function getWgpuQuadMaterialRenderer(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar):cpp.Star<cpp.Void>;
 	@:native("flight_get_wgpu_raster_shape_renderer")
-	public static function getWgpuRasterShapeRenderer():cpp.Star<cpp.Void>;
+	public static function getWgpuRasterShapeRenderer():cpp.ConstStar<flight._cpp.raw.types.FlightBuiltinWgpuNodeRenderer>;
 	@:native("flight_get_wgpu_render_cache_renderer")
-	public static function getWgpuRenderCacheRenderer():cpp.Star<cpp.Void>;
+	public static function getWgpuRenderCacheRenderer():cpp.ConstStar<flight._cpp.raw.types.FlightBuiltinWgpuNodeRenderer>;
 	@:native("flight_get_wgpu_render_infrastructure")
 	public static function getWgpuRenderInfrastructure():cpp.Star<cpp.Void>;
 	@:native("flight_get_wgpu_render_options_fragment_stroke_tessellator_mode")
@@ -315,23 +315,23 @@ extern class RawG2 {
 	@:native("flight_get_wgpu_render_texture_lease_list_len")
 	public static function getWgpuRenderTextureLeaseListLen(arg0:cpp.Star<cpp.Void>):Int;
 	@:native("flight_get_wgpu_rich_text_renderer")
-	public static function getWgpuRichTextRenderer():cpp.Star<cpp.Void>;
+	public static function getWgpuRichTextRenderer():cpp.ConstStar<flight._cpp.raw.types.FlightBuiltinWgpuNodeRenderer>;
 	@:native("flight_get_wgpu_saved_pass_state_render_target_kind")
 	public static function getWgpuSavedPassStateRenderTargetKind(arg0:cpp.Star<cpp.Void>):haxe.Int64;
 	@:native("flight_get_wgpu_scale9_shape_renderer")
-	public static function getWgpuScale9ShapeRenderer():cpp.Star<cpp.Void>;
+	public static function getWgpuScale9ShapeRenderer():cpp.ConstStar<flight._cpp.raw.types.FlightBuiltinWgpuNodeRenderer>;
 	@:native("flight_get_wgpu_scale9_sprite_renderer")
-	public static function getWgpuScale9SpriteRenderer():cpp.Star<cpp.Void>;
+	public static function getWgpuScale9SpriteRenderer():cpp.ConstStar<flight._cpp.raw.types.FlightBuiltinWgpuNodeRenderer>;
 	@:native("flight_get_wgpu_scene2d_render_preset")
-	public static function getWgpuScene2dRenderPreset():cpp.Star<cpp.Void>;
+	public static function getWgpuScene2dRenderPreset():cpp.ConstStar<flight._cpp.raw.types.FlightBuiltinWgpuRenderPreset>;
 	@:native("flight_get_wgpu_scene2d_renderer")
-	public static function getWgpuScene2dRenderer():cpp.Star<cpp.Void>;
+	public static function getWgpuScene2dRenderer():cpp.ConstStar<flight._cpp.raw.types.FlightBuiltinWgpuNodeRenderer>;
 	@:native("flight_get_wgpu_scene3d_render_preset")
-	public static function getWgpuScene3dRenderPreset():cpp.Star<cpp.Void>;
+	public static function getWgpuScene3dRenderPreset():cpp.ConstStar<flight._cpp.raw.types.FlightBuiltinWgpuRenderPreset>;
 	@:native("flight_get_wgpu_set_bind_group_record_offsets")
 	public static function getWgpuSetBindGroupRecordOffsets(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int, arg3:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_get_wgpu_shaded_mesh_material_renderer")
-	public static function getWgpuShadedMeshMaterialRenderer():cpp.Star<cpp.Void>;
+	public static function getWgpuShadedMeshMaterialRenderer():cpp.ConstStar<flight._cpp.raw.types.FlightBuiltinWgpuMeshMaterialRenderer>;
 	@:native("flight_get_wgpu_shader_stage_key_at")
 	public static function getWgpuShaderStageKeyAt(arg0:Int):cpp.RawPointer<cpp.Char>;
 	@:native("flight_get_wgpu_shader_stage_len")
@@ -347,7 +347,7 @@ extern class RawG2 {
 	@:native("flight_get_wgpu_shape_mesh_vertices")
 	public static function getWgpuShapeMeshVertices(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int, arg3:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_get_wgpu_shape_renderer")
-	public static function getWgpuShapeRenderer():cpp.Star<cpp.Void>;
+	public static function getWgpuShapeRenderer():cpp.ConstStar<flight._cpp.raw.types.FlightBuiltinWgpuNodeRenderer>;
 	@:native("flight_get_wgpu_shape_renderer_data_meshes_at")
 	public static function getWgpuShapeRendererDataMeshesAt(arg0:cpp.Star<cpp.Void>, arg1:Int):cpp.Star<cpp.Void>;
 	@:native("flight_get_wgpu_shape_renderer_data_meshes_at_mut")
@@ -357,13 +357,13 @@ extern class RawG2 {
 	@:native("flight_get_wgpu_skinning_adapter")
 	public static function getWgpuSkinningAdapter():cpp.Star<cpp.Void>;
 	@:native("flight_get_wgpu_specular_glossiness_pbr_mesh_material_renderer")
-	public static function getWgpuSpecularGlossinessPbrMeshMaterialRenderer():cpp.Star<cpp.Void>;
+	public static function getWgpuSpecularGlossinessPbrMeshMaterialRenderer():cpp.ConstStar<flight._cpp.raw.types.FlightBuiltinWgpuMeshMaterialRenderer>;
 	@:native("flight_get_wgpu_sprite_renderer")
-	public static function getWgpuSpriteRenderer():cpp.Star<cpp.Void>;
+	public static function getWgpuSpriteRenderer():cpp.ConstStar<flight._cpp.raw.types.FlightBuiltinWgpuNodeRenderer>;
 	@:native("flight_get_wgpu_standard_pbr_mesh_material_renderer")
-	public static function getWgpuStandardPbrMeshMaterialRenderer():cpp.Star<cpp.Void>;
+	public static function getWgpuStandardPbrMeshMaterialRenderer():cpp.ConstStar<flight._cpp.raw.types.FlightBuiltinWgpuMeshMaterialRenderer>;
 	@:native("flight_get_wgpu_text_label_renderer")
-	public static function getWgpuTextLabelRenderer():cpp.Star<cpp.Void>;
+	public static function getWgpuTextLabelRenderer():cpp.ConstStar<flight._cpp.raw.types.FlightBuiltinWgpuNodeRenderer>;
 	@:native("flight_get_wgpu_texture_usage_key_at")
 	public static function getWgpuTextureUsageKeyAt(arg0:Int):cpp.RawPointer<cpp.Char>;
 	@:native("flight_get_wgpu_texture_usage_len")
@@ -373,17 +373,17 @@ extern class RawG2 {
 	@:native("flight_get_wgpu_texture_write_record_data")
 	public static function getWgpuTextureWriteRecordData(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int, arg3:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_get_wgpu_tilemap_renderer")
-	public static function getWgpuTilemapRenderer():cpp.Star<cpp.Void>;
+	public static function getWgpuTilemapRenderer():cpp.ConstStar<flight._cpp.raw.types.FlightBuiltinWgpuNodeRenderer>;
 	@:native("flight_get_wgpu_toon_mesh_material_renderer")
-	public static function getWgpuToonMeshMaterialRenderer():cpp.Star<cpp.Void>;
+	public static function getWgpuToonMeshMaterialRenderer():cpp.ConstStar<flight._cpp.raw.types.FlightBuiltinWgpuMeshMaterialRenderer>;
 	@:native("flight_get_wgpu_triangle_batch_renderer")
-	public static function getWgpuTriangleBatchRenderer():cpp.Star<cpp.Void>;
+	public static function getWgpuTriangleBatchRenderer():cpp.ConstStar<flight._cpp.raw.types.FlightBuiltinWgpuNodeRenderer>;
 	@:native("flight_get_wgpu_unlit_mesh_material_renderer")
-	public static function getWgpuUnlitMeshMaterialRenderer():cpp.Star<cpp.Void>;
+	public static function getWgpuUnlitMeshMaterialRenderer():cpp.ConstStar<flight._cpp.raw.types.FlightBuiltinWgpuMeshMaterialRenderer>;
 	@:native("flight_get_wgpu_vertex_color_mesh_material_renderer")
-	public static function getWgpuVertexColorMeshMaterialRenderer():cpp.Star<cpp.Void>;
+	public static function getWgpuVertexColorMeshMaterialRenderer():cpp.ConstStar<flight._cpp.raw.types.FlightBuiltinWgpuMeshMaterialRenderer>;
 	@:native("flight_get_wgpu_wireframe_mesh_material_renderer")
-	public static function getWgpuWireframeMeshMaterialRenderer():cpp.Star<cpp.Void>;
+	public static function getWgpuWireframeMeshMaterialRenderer():cpp.ConstStar<flight._cpp.raw.types.FlightBuiltinWgpuMeshMaterialRenderer>;
 	@:native("flight_get_wind_force_kind")
 	public static function getWindForceKind():cpp.RawPointer<cpp.Char>;
 	@:native("flight_get_window_controller_signals")

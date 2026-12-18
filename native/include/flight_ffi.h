@@ -61,9 +61,11 @@ typedef struct FlightWgpuBindGroupDescriptor FlightWgpuBindGroupDescriptor;
 typedef struct FlightWgpuBindGroupLayout FlightWgpuBindGroupLayout;
 typedef struct FlightWgpuBindGroupLayoutDescriptor FlightWgpuBindGroupLayoutDescriptor;
 typedef struct FlightWgpuBuffer FlightWgpuBuffer;
+typedef struct FlightWgpuCustomRenderTarget FlightWgpuCustomRenderTarget;
 typedef struct FlightWgpuRenderPipeline FlightWgpuRenderPipeline;
 typedef struct FlightWgpuRenderPipelineDescriptor FlightWgpuRenderPipelineDescriptor;
 typedef struct FlightWgpuSampler FlightWgpuSampler;
+typedef struct FlightWgpuSamplerDescriptor FlightWgpuSamplerDescriptor;
 typedef struct FlightWgpuShaderModule FlightWgpuShaderModule;
 typedef struct FlightWgpuTextureView FlightWgpuTextureView;
 typedef struct FlightTilemapRegistry FlightTilemapRegistry;
@@ -16435,6 +16437,9 @@ void flight_register_wgpu_compressed_texture_decoder(void * arg0, void * arg1 /*
 /* Returns without touching state, with its failure value where it returns one, when state is NULL, another call on any thread holds state, or an open render pass handle borrows state. */
 void flight_register_wgpu_compressed_texture_upload(void * arg0, bool arg1);
 /* Returns without touching state, with its failure value where it returns one, when state is NULL, another call on any thread holds state, or an open render pass handle borrows state. */
+/* Caller owns the return value; call flight_free_wgpu_texture_handle when done. */
+void * flight_create_wgpu_attachment_texture(void * arg0, uint32_t arg1, uint32_t arg2, int32_t arg3, uint32_t arg4);
+/* Returns without touching state, with its failure value where it returns one, when state is NULL, another call on any thread holds state, or an open render pass handle borrows state. */
 /* Caller owns the return value; call flight_free_wgpu_bind_group when done. */
 FlightWgpuBindGroup * flight_create_wgpu_bind_group(void * arg0, const FlightWgpuBindGroupDescriptor * arg1);
 /* Caller owns the return value; call flight_free_wgpu_bind_group_descriptor when done. */
@@ -16447,11 +16452,16 @@ FlightWgpuBindGroupLayoutDescriptor * flight_create_wgpu_bind_group_layout_descr
 /* Returns without touching state, with its failure value where it returns one, when state is NULL, another call on any thread holds state, or an open render pass handle borrows state. */
 /* Caller owns the return value; call flight_free_wgpu_buffer when done. */
 FlightWgpuBuffer * flight_create_wgpu_buffer(void * arg0, uint64_t arg1, uint32_t arg2);
+/* Returns without touching state, with its failure value where it returns one, when state is NULL, another call on any thread holds state, or an open render pass handle borrows state. */
+/* Caller owns the return value; call flight_free_wgpu_custom_render_target when done. */
+FlightWgpuCustomRenderTarget * flight_create_wgpu_custom_render_target(void * arg0, void * arg1, void * arg2, void * arg3);
 /* Caller owns the return value; call flight_free_wgpu_render_pipeline_descriptor when done. */
 FlightWgpuRenderPipelineDescriptor * flight_create_wgpu_render_pipeline_descriptor(const FlightWgpuShaderModule * arg0, const char * arg1, const char * arg2);
 /* Returns without touching state, with its failure value where it returns one, when state is NULL, another call on any thread holds state, or an open render pass handle borrows state. */
 /* Caller owns the return value; call flight_free_wgpu_sampler when done. */
-FlightWgpuSampler * flight_create_wgpu_sampler(void * arg0, int32_t arg1, int32_t arg2, int32_t arg3);
+FlightWgpuSampler * flight_create_wgpu_sampler(void * arg0, const FlightWgpuSamplerDescriptor * arg1);
+/* Caller owns the return value; call flight_free_wgpu_sampler_descriptor when done. */
+FlightWgpuSamplerDescriptor * flight_create_wgpu_sampler_descriptor(int32_t arg0, int32_t arg1);
 /* Returns without touching state, with its failure value where it returns one, when state is NULL, another call on any thread holds state, or an open render pass handle borrows state. */
 /* Caller owns the return value; call flight_free_wgpu_shader_module when done. */
 FlightWgpuShaderModule * flight_create_wgpu_shader_module(void * arg0, const char * arg1);
@@ -16473,14 +16483,32 @@ bool flight_append_wgpu_render_pipeline_bind_group_layout(FlightWgpuRenderPipeli
 bool flight_append_wgpu_render_pipeline_vertex_attribute(FlightWgpuRenderPipelineDescriptor * arg0, int32_t arg1, uint64_t arg2, uint32_t arg3);
 bool flight_append_wgpu_render_pipeline_vertex_buffer(FlightWgpuRenderPipelineDescriptor * arg0, uint64_t arg1, int32_t arg2);
 /* Returns without touching state, with its failure value where it returns one, when state is NULL, another call on any thread holds state, or an open render pass handle borrows state. */
+bool flight_copy_wgpu_texture_to_texture(void * arg0, void * arg1, uint32_t arg2, uint32_t arg3, uint32_t arg4, uint32_t arg5, void * arg6, uint32_t arg7, uint32_t arg8, uint32_t arg9, uint32_t arg10, uint32_t arg11, uint32_t arg12, uint32_t arg13);
+/* Returns without touching state, with its failure value where it returns one, when state is NULL, another call on any thread holds state, or an open render pass handle borrows state. */
 /* Caller owns the return value; call flight_free_string when done. */
 char * flight_explain_wgpu_immediate_data(void * arg0, uint32_t arg1);
+/* Caller owns the return value; call flight_free_string when done. */
+char * flight_explain_wgpu_sampler_lod_bias(float arg0);
+/* Returns without touching state, with its failure value where it returns one, when state is NULL, another call on any thread holds state, or an open render pass handle borrows state. */
+/* Caller owns the return value; call flight_free_wgpu_custom_texture_explanation when done. */
+void * flight_explain_wgpu_texture(void * arg0, void * arg1);
 /* Returns without touching state, with its failure value where it returns one, when state is NULL, another call on any thread holds state, or an open render pass handle borrows state. */
 bool flight_generate_wgpu_texture_mipmaps(void * arg0, void * arg1);
+/* Returns without touching state, with its failure value where it returns one, when state is NULL, another call on any thread holds state, or an open render pass handle borrows state. */
+bool flight_read_wgpu_texture(void * arg0, void * arg1, uint32_t arg2, uint32_t arg3, uint32_t arg4, uint32_t arg5, uint32_t arg6, uint32_t arg7, uint32_t arg8, void * arg9, size_t arg10);
 bool flight_set_wgpu_render_pipeline_blend(FlightWgpuRenderPipelineDescriptor * arg0, uint32_t arg1);
+bool flight_set_wgpu_render_pipeline_blend_components(FlightWgpuRenderPipelineDescriptor * arg0, int32_t arg1, int32_t arg2, int32_t arg3, int32_t arg4, int32_t arg5, int32_t arg6);
+bool flight_set_wgpu_render_pipeline_color_write_mask(FlightWgpuRenderPipelineDescriptor * arg0, uint32_t arg1);
 bool flight_set_wgpu_render_pipeline_depth(FlightWgpuRenderPipelineDescriptor * arg0, bool arg1, int32_t arg2);
 bool flight_set_wgpu_render_pipeline_immediate_size(FlightWgpuRenderPipelineDescriptor * arg0, uint32_t arg1);
 bool flight_set_wgpu_render_pipeline_primitive(FlightWgpuRenderPipelineDescriptor * arg0, int32_t arg1, int32_t arg2, int32_t arg3);
+bool flight_set_wgpu_render_pipeline_stencil_face(FlightWgpuRenderPipelineDescriptor * arg0, int32_t arg1, int32_t arg2, int32_t arg3, int32_t arg4, int32_t arg5);
+bool flight_set_wgpu_render_pipeline_stencil_masks(FlightWgpuRenderPipelineDescriptor * arg0, uint32_t arg1, uint32_t arg2);
+bool flight_set_wgpu_sampler_descriptor_address_modes(FlightWgpuSamplerDescriptor * arg0, int32_t arg1, int32_t arg2, int32_t arg3);
+bool flight_set_wgpu_sampler_descriptor_filters(FlightWgpuSamplerDescriptor * arg0, int32_t arg1, int32_t arg2, int32_t arg3);
+bool flight_set_wgpu_sampler_descriptor_lod_bias(FlightWgpuSamplerDescriptor * arg0, float arg1);
+bool flight_set_wgpu_sampler_descriptor_lod_clamps(FlightWgpuSamplerDescriptor * arg0, float arg1, float arg2);
+bool flight_set_wgpu_sampler_descriptor_max_anisotropy(FlightWgpuSamplerDescriptor * arg0, uint16_t arg1);
 bool flight_set_wgpu_texture_descriptor_depth_or_array_layers(void * arg0, uint32_t arg1);
 bool flight_set_wgpu_texture_descriptor_dimension(void * arg0, int32_t arg1);
 bool flight_set_wgpu_texture_descriptor_format(void * arg0, int32_t arg1);
@@ -16766,6 +16794,8 @@ float flight_get_wgpu_render_pass_viewport_height(void * arg0);
 float flight_set_wgpu_render_pass_viewport_height(void * arg0, float arg1);
 float flight_get_wgpu_render_pass_viewport_width(void * arg0);
 float flight_set_wgpu_render_pass_viewport_width(void * arg0, float arg1);
+bool flight_get_wgpu_custom_draw_target_caller_owned(void * arg0);
+bool flight_set_wgpu_custom_draw_target_caller_owned(void * arg0, bool arg1);
 uint32_t flight_get_wgpu_custom_draw_target_height(void * arg0);
 uint32_t flight_set_wgpu_custom_draw_target_height(void * arg0, uint32_t arg1);
 uint32_t flight_get_wgpu_custom_draw_target_sample_count(void * arg0);
@@ -16774,6 +16804,14 @@ uint32_t flight_get_wgpu_custom_draw_target_stencil_reference(void * arg0);
 uint32_t flight_set_wgpu_custom_draw_target_stencil_reference(void * arg0, uint32_t arg1);
 uint32_t flight_get_wgpu_custom_draw_target_width(void * arg0);
 uint32_t flight_set_wgpu_custom_draw_target_width(void * arg0, uint32_t arg1);
+/* Returns the missing_compression discriminant; 0 for a NULL handle. */
+uint32_t flight_get_wgpu_custom_texture_explanation_missing_compression(void * arg0);
+/* Stores a valid missing_compression discriminant and returns true; a NULL handle or a value that names no variant returns false and changes nothing. */
+bool flight_set_wgpu_custom_texture_explanation_missing_compression(void * arg0, uint32_t arg1);
+/* Returns the status discriminant; 0 for a NULL handle. */
+uint32_t flight_get_wgpu_custom_texture_explanation_status(void * arg0);
+/* Stores a valid status discriminant and returns true; a NULL handle or a value that names no variant returns false and changes nothing. */
+bool flight_set_wgpu_custom_texture_explanation_status(void * arg0, uint32_t arg1);
 uint32_t flight_get_wgpu_saved_pass_state_current_mask_depth(void * arg0);
 uint32_t flight_set_wgpu_saved_pass_state_current_mask_depth(void * arg0, uint32_t arg1);
 bool flight_get_wgpu_saved_pass_state_mask_write_mode(void * arg0);
@@ -28656,8 +28694,12 @@ void flight_free_wgpu_bind_group(FlightWgpuBindGroup * arg0);
 void flight_free_wgpu_bind_group_layout_descriptor(FlightWgpuBindGroupLayoutDescriptor * arg0);
 /* Releases a bind group descriptor handle. Work already recorded or built from it keeps its own reference. NULL, an unknown, freed or other-kind handle is a no-op. */
 void flight_free_wgpu_bind_group_descriptor(FlightWgpuBindGroupDescriptor * arg0);
+/* Releases a set of caller-owned attachments a custom draw renders into handle. Work already recorded or built from it keeps its own reference. NULL, an unknown, freed or other-kind handle is a no-op. */
+void flight_free_wgpu_custom_render_target(FlightWgpuCustomRenderTarget * arg0);
 /* Releases a render pipeline descriptor handle. Work already recorded or built from it keeps its own reference. NULL, an unknown, freed or other-kind handle is a no-op. */
 void flight_free_wgpu_render_pipeline_descriptor(FlightWgpuRenderPipelineDescriptor * arg0);
+/* Releases a sampler descriptor handle. Work already recorded or built from it keeps its own reference. NULL, an unknown, freed or other-kind handle is a no-op. */
+void flight_free_wgpu_sampler_descriptor(FlightWgpuSamplerDescriptor * arg0);
 /* Releases a texture descriptor handle. Work already recorded or built from it keeps its own reference. NULL, an unknown, freed or other-kind handle is a no-op. */
 void flight_free_wgpu_texture_descriptor(void * arg0);
 /* Returns the AmfDecodeFailureReason.None discriminant. */
@@ -34680,17 +34722,17 @@ void * flight_create_amf_value_from_reference(void * arg0);
 void * flight_create_amf_value_from_switch(void * arg0);
 /* Returns which AmfValue variant value holds: 0 Undefined, 1 Null, 2 Boolean, 3 Integer, 4 Number, 5 String, 6 Date, 7 XmlDocument, 8 Xml, 9 Array, 10 Object, 11 ByteArray, 12 IntVector, 13 UintVector, 14 DoubleVector, 15 ObjectVector, 16 Dictionary, 17 Reference, 18 Switch; -1 for NULL. */
 int32_t flight_get_amf_value_variant(void * arg0);
-/* Writes the Boolean payload to out and returns true when value is Boolean; otherwise, or for NULL, returns false. */
-bool flight_get_amf_value_boolean(void * arg0, void * arg1);
-/* Writes the Integer payload to out and returns true when value is Integer; otherwise, or for NULL, returns false. */
-bool flight_get_amf_value_integer(void * arg0, void * arg1);
-/* Writes the Number payload to out and returns true when value is Number; otherwise, or for NULL, returns false. */
-bool flight_get_amf_value_number(void * arg0, void * arg1);
+/* Writes the Boolean payload to out_0 and returns true when value is Boolean; otherwise, or for NULL, returns false. */
+bool flight_get_amf_value_boolean(void * arg0, bool * arg1);
+/* Writes the Integer payload to out_0 and returns true when value is Integer; otherwise, or for NULL, returns false. */
+bool flight_get_amf_value_integer(void * arg0, int32_t * arg1);
+/* Writes the Number payload to out_0 and returns true when value is Number; otherwise, or for NULL, returns false. */
+bool flight_get_amf_value_number(void * arg0, double * arg1);
 /* Returns an owned copy of the String text, or NULL when value is another variant or NULL. */
 /* Caller owns the return value; call flight_free_string when done. */
 char * flight_get_amf_value_string(void * arg0);
-/* Writes the Date payload to out and returns true when value is Date; otherwise, or for NULL, returns false. */
-bool flight_get_amf_value_date(void * arg0, void * arg1);
+/* Writes the Date payload to out_0 and returns true when value is Date; otherwise, or for NULL, returns false. */
+bool flight_get_amf_value_date(void * arg0, double * arg1);
 /* Returns an owned copy of the XmlDocument text, or NULL when value is another variant or NULL. */
 /* Caller owns the return value; call flight_free_string when done. */
 char * flight_get_amf_value_xml_document(void * arg0);
@@ -35171,10 +35213,10 @@ void * flight_create_log_value_from_number(double arg0);
 void * flight_create_log_value_from_str(const char * arg0);
 /* Returns which LogValue variant value holds: 0 Null, 1 Bool, 2 Number, 3 Str, 4 Record, 5 Array, 6 Object; -1 for NULL. */
 int32_t flight_get_log_value_variant(void * arg0);
-/* Writes the Bool payload to out and returns true when value is Bool; otherwise, or for NULL, returns false. */
-bool flight_get_log_value_bool(void * arg0, void * arg1);
-/* Writes the Number payload to out and returns true when value is Number; otherwise, or for NULL, returns false. */
-bool flight_get_log_value_number(void * arg0, void * arg1);
+/* Writes the Bool payload to out_0 and returns true when value is Bool; otherwise, or for NULL, returns false. */
+bool flight_get_log_value_bool(void * arg0, bool * arg1);
+/* Writes the Number payload to out_0 and returns true when value is Number; otherwise, or for NULL, returns false. */
+bool flight_get_log_value_number(void * arg0, double * arg1);
 /* Returns an owned copy of the Str text, or NULL when value is another variant or NULL. */
 /* Caller owns the return value; call flight_free_string when done. */
 char * flight_get_log_value_str(void * arg0);
@@ -35246,10 +35288,10 @@ void * flight_create_scene_document_yaml_subset_value_from_number(double arg0);
 void * flight_create_scene_document_yaml_subset_value_from_string(const char * arg0);
 /* Returns which SceneDocumentYamlSubsetValue variant value holds: 0 Boolean, 1 Mapping, 2 Null, 3 Number, 4 Sequence, 5 String; -1 for NULL. */
 int32_t flight_get_scene_document_yaml_subset_value_variant(void * arg0);
-/* Writes the Boolean payload to out and returns true when value is Boolean; otherwise, or for NULL, returns false. */
-bool flight_get_scene_document_yaml_subset_value_boolean(void * arg0, void * arg1);
-/* Writes the Number payload to out and returns true when value is Number; otherwise, or for NULL, returns false. */
-bool flight_get_scene_document_yaml_subset_value_number(void * arg0, void * arg1);
+/* Writes the Boolean payload to out_0 and returns true when value is Boolean; otherwise, or for NULL, returns false. */
+bool flight_get_scene_document_yaml_subset_value_boolean(void * arg0, bool * arg1);
+/* Writes the Number payload to out_0 and returns true when value is Number; otherwise, or for NULL, returns false. */
+bool flight_get_scene_document_yaml_subset_value_number(void * arg0, double * arg1);
 /* Returns an owned copy of the String text, or NULL when value is another variant or NULL. */
 /* Caller owns the return value; call flight_free_string when done. */
 char * flight_get_scene_document_yaml_subset_value_string(void * arg0);
@@ -35276,13 +35318,13 @@ void * flight_create_shape_command_token_from_string(const char * arg0);
 void * flight_create_shape_command_token_from_texture(void * arg0);
 /* Returns which ShapeCommandToken variant value holds: 0 Boolean, 1 Matrix, 2 Null, 3 Number, 4 Numbers, 5 String, 6 Texture; -1 for NULL. */
 int32_t flight_get_shape_command_token_variant(void * arg0);
-/* Writes the Boolean payload to out and returns true when value is Boolean; otherwise, or for NULL, returns false. */
-bool flight_get_shape_command_token_boolean(void * arg0, void * arg1);
+/* Writes the Boolean payload to out_0 and returns true when value is Boolean; otherwise, or for NULL, returns false. */
+bool flight_get_shape_command_token_boolean(void * arg0, bool * arg1);
 /* Returns an owned copy of the Matrix Matrix, or NULL when value is another variant or NULL. */
 /* Caller owns the return value; call flight_free_matrix when done. */
 void * flight_get_shape_command_token_matrix(void * arg0);
-/* Writes the Number payload to out and returns true when value is Number; otherwise, or for NULL, returns false. */
-bool flight_get_shape_command_token_number(void * arg0, void * arg1);
+/* Writes the Number payload to out_0 and returns true when value is Number; otherwise, or for NULL, returns false. */
+bool flight_get_shape_command_token_number(void * arg0, double * arg1);
 /* Returns an owned copy of the Numbers ShapeCommandNumbers, or NULL when value is another variant or NULL. */
 /* Caller owns the return value; call flight_free_shape_command_numbers when done. */
 void * flight_get_shape_command_token_numbers(void * arg0);
@@ -35349,10 +35391,10 @@ void * flight_create_snapshot_value_from_string(const char * arg0);
 void * flight_create_snapshot_value_from_non_plain(void * arg0);
 /* Returns which SnapshotValue variant value holds: 0 Undefined, 1 Null, 2 Bool, 3 Number, 4 String, 5 Array, 6 Object, 7 NonPlain; -1 for NULL. */
 int32_t flight_get_snapshot_value_variant(void * arg0);
-/* Writes the Bool payload to out and returns true when value is Bool; otherwise, or for NULL, returns false. */
-bool flight_get_snapshot_value_bool(void * arg0, void * arg1);
-/* Writes the Number payload to out and returns true when value is Number; otherwise, or for NULL, returns false. */
-bool flight_get_snapshot_value_number(void * arg0, void * arg1);
+/* Writes the Bool payload to out_0 and returns true when value is Bool; otherwise, or for NULL, returns false. */
+bool flight_get_snapshot_value_bool(void * arg0, bool * arg1);
+/* Writes the Number payload to out_0 and returns true when value is Number; otherwise, or for NULL, returns false. */
+bool flight_get_snapshot_value_number(void * arg0, double * arg1);
 /* Returns an owned copy of the String text, or NULL when value is another variant or NULL. */
 /* Caller owns the return value; call flight_free_string when done. */
 char * flight_get_snapshot_value_string(void * arg0);
@@ -35390,8 +35432,8 @@ int32_t flight_get_state_ref_variant(void * arg0);
 /* Returns an owned copy of the Name text, or NULL when value is another variant or NULL. */
 /* Caller owns the return value; call flight_free_string when done. */
 char * flight_get_state_ref_name(void * arg0);
-/* Writes the Index payload to out and returns true when value is Index; otherwise, or for NULL, returns false. */
-bool flight_get_state_ref_index(void * arg0, void * arg1);
+/* Writes the Index payload to out_0 and returns true when value is Index; otherwise, or for NULL, returns false. */
+bool flight_get_state_ref_index(void * arg0, size_t * arg1);
 /* Creates a Array TextureAtlasAsepriteDocument holding a copy of the TextureAtlasAsepriteArrayDocumentValue; the caller keeps and still frees its own value. NULL returns NULL. */
 /* Caller owns the return value; call flight_free_texture_atlas_aseprite_document when done. */
 void * flight_create_texture_atlas_aseprite_document_from_array(void * arg0);
@@ -35426,8 +35468,8 @@ void * flight_create_timeline_frame_arg_from_frame(int32_t arg0);
 void * flight_create_timeline_frame_arg_from_label(const char * arg0);
 /* Returns which TimelineFrameArg variant value holds: 0 Frame, 1 Label; -1 for NULL. */
 int32_t flight_get_timeline_frame_arg_variant(void * arg0);
-/* Writes the Frame payload to out and returns true when value is Frame; otherwise, or for NULL, returns false. */
-bool flight_get_timeline_frame_arg_frame(void * arg0, void * arg1);
+/* Writes the Frame payload to out_0 and returns true when value is Frame; otherwise, or for NULL, returns false. */
+bool flight_get_timeline_frame_arg_frame(void * arg0, int32_t * arg1);
 /* Returns an owned copy of the Label text, or NULL when value is another variant or NULL. */
 /* Caller owns the return value; call flight_free_string when done. */
 char * flight_get_timeline_frame_arg_label(void * arg0);
@@ -40502,6 +40544,7 @@ void flight_free_wgpu_compressed_texture_support(void * arg0);
 void flight_free_wgpu_custom_material_shader_source(void * arg0);
 void flight_free_wgpu_custom_shader_batch_explanation(void * arg0);
 void flight_free_wgpu_custom_shader_effect_bindings(void * arg0);
+void flight_free_wgpu_custom_texture_explanation(void * arg0);
 void flight_free_wgpu_device_lost_info(void * arg0);
 void flight_free_wgpu_device_signals(void * arg0);
 void flight_free_wgpu_device_state(void * arg0);

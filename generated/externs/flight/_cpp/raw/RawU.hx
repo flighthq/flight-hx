@@ -15,9 +15,9 @@ extern class RawU {
 	@:native("flight_unregister_skeleton_2d_json_analyzer")
 	public static function unregisterSkeleton2dJsonAnalyzer(arg0:cpp.ConstCharStar):Bool;
 	@:native("flight_unregister_tilemap_format")
-	public static function unregisterTilemapFormat(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar):Void;
+	public static function unregisterTilemapFormat(arg0:cpp.Star<flight._cpp.raw.types.FlightTilemapRegistry>, arg1:cpp.ConstCharStar):Void;
 	@:native("flight_unregister_tileset_format")
-	public static function unregisterTilesetFormat(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar):Void;
+	public static function unregisterTilesetFormat(arg0:cpp.Star<flight._cpp.raw.types.FlightTilesetRegistry>, arg1:cpp.ConstCharStar):Void;
 	@:native("flight_upcast_add_node_child_command")
 	public static function upcastAddNodeChildCommand(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_upcast_animated_normal_modifier")
