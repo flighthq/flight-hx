@@ -2138,20 +2138,14 @@ extern class RawS0 {
 	public static function setMorphShapeColorEndpointColor(arg0:hl.Bytes, arg1:Int):Int;
 	@:hlNative("flight", "flight_set_morph_shape_color_paint_binding_command_index")
 	public static function setMorphShapeColorPaintBindingCommandIndex(arg0:hl.Bytes, arg1:Int):Int;
-	@:hlNative("flight", "flight_set_morph_shape_color_paint_binding_end_alpha")
-	public static function setMorphShapeColorPaintBindingEndAlpha(arg0:hl.Bytes, arg1:Single):Single;
 	@:hlNative("flight", "flight_set_morph_shape_color_paint_binding_end_color")
 	public static function setMorphShapeColorPaintBindingEndColor(arg0:hl.Bytes, arg1:Int):Int;
-	@:hlNative("flight", "flight_set_morph_shape_color_paint_binding_start_alpha")
-	public static function setMorphShapeColorPaintBindingStartAlpha(arg0:hl.Bytes, arg1:Single):Single;
 	@:hlNative("flight", "flight_set_morph_shape_color_paint_binding_start_color")
 	public static function setMorphShapeColorPaintBindingStartColor(arg0:hl.Bytes, arg1:Int):Int;
 	@:hlNative("flight", "flight_set_morph_shape_commands")
 	public static function setMorphShapeCommands(arg0:flight._hl.FlightNode, arg1:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_set_morph_shape_data_progress")
 	public static function setMorphShapeDataProgress(arg0:hl.Bytes, arg1:Float):Float;
-	@:hlNative("flight", "flight_set_morph_shape_gradient_endpoint_alphas")
-	public static function setMorphShapeGradientEndpointAlphas(arg0:hl.Bytes, arg1:hl.Bytes, arg2:Int):Bool;
 	@:hlNative("flight", "flight_set_morph_shape_gradient_endpoint_colors")
 	public static function setMorphShapeGradientEndpointColors(arg0:hl.Bytes, arg1:hl.Bytes, arg2:Int):Bool;
 	@:hlNative("flight", "flight_set_morph_shape_gradient_endpoint_explanation_end_stop_count")
@@ -2164,16 +2158,12 @@ extern class RawS0 {
 	public static function setMorphShapeGradientEndpointRatios(arg0:hl.Bytes, arg1:hl.Bytes, arg2:Int):Bool;
 	@:hlNative("flight", "flight_set_morph_shape_gradient_paint_binding_command_index")
 	public static function setMorphShapeGradientPaintBindingCommandIndex(arg0:hl.Bytes, arg1:Int):Int;
-	@:hlNative("flight", "flight_set_morph_shape_gradient_paint_binding_end_alphas")
-	public static function setMorphShapeGradientPaintBindingEndAlphas(arg0:hl.Bytes, arg1:hl.Bytes, arg2:Int):Bool;
 	@:hlNative("flight", "flight_set_morph_shape_gradient_paint_binding_end_colors")
 	public static function setMorphShapeGradientPaintBindingEndColors(arg0:hl.Bytes, arg1:hl.Bytes, arg2:Int):Bool;
 	@:hlNative("flight", "flight_set_morph_shape_gradient_paint_binding_end_focal_point_ratio")
 	public static function setMorphShapeGradientPaintBindingEndFocalPointRatio(arg0:hl.Bytes, arg1:Float):Float;
 	@:hlNative("flight", "flight_set_morph_shape_gradient_paint_binding_end_ratios")
 	public static function setMorphShapeGradientPaintBindingEndRatios(arg0:hl.Bytes, arg1:hl.Bytes, arg2:Int):Bool;
-	@:hlNative("flight", "flight_set_morph_shape_gradient_paint_binding_start_alphas")
-	public static function setMorphShapeGradientPaintBindingStartAlphas(arg0:hl.Bytes, arg1:hl.Bytes, arg2:Int):Bool;
 	@:hlNative("flight", "flight_set_morph_shape_gradient_paint_binding_start_colors")
 	public static function setMorphShapeGradientPaintBindingStartColors(arg0:hl.Bytes, arg1:hl.Bytes, arg2:Int):Bool;
 	@:hlNative("flight", "flight_set_morph_shape_gradient_paint_binding_start_focal_point_ratio")
@@ -2186,14 +2176,10 @@ extern class RawS0 {
 	public static function setMorphShapeLineEndpointThickness(arg0:hl.Bytes, arg1:Float):Float;
 	@:hlNative("flight", "flight_set_morph_shape_line_paint_binding_command_index")
 	public static function setMorphShapeLinePaintBindingCommandIndex(arg0:hl.Bytes, arg1:Int):Int;
-	@:hlNative("flight", "flight_set_morph_shape_line_paint_binding_end_alpha")
-	public static function setMorphShapeLinePaintBindingEndAlpha(arg0:hl.Bytes, arg1:Single):Single;
 	@:hlNative("flight", "flight_set_morph_shape_line_paint_binding_end_color")
 	public static function setMorphShapeLinePaintBindingEndColor(arg0:hl.Bytes, arg1:Int):Int;
 	@:hlNative("flight", "flight_set_morph_shape_line_paint_binding_end_thickness")
 	public static function setMorphShapeLinePaintBindingEndThickness(arg0:hl.Bytes, arg1:Float):Float;
-	@:hlNative("flight", "flight_set_morph_shape_line_paint_binding_start_alpha")
-	public static function setMorphShapeLinePaintBindingStartAlpha(arg0:hl.Bytes, arg1:Single):Single;
 	@:hlNative("flight", "flight_set_morph_shape_line_paint_binding_start_color")
 	public static function setMorphShapeLinePaintBindingStartColor(arg0:hl.Bytes, arg1:Int):Int;
 	@:hlNative("flight", "flight_set_morph_shape_line_paint_binding_start_thickness")
@@ -3002,4 +2988,18 @@ extern class RawS0 {
 	public static function setPhysics2DstepExplanationSolverConfigValid(arg0:hl.Bytes, arg1:Bool):Bool;
 	@:hlNative("flight", "flight_set_physics2_dstep_explanation_timestep_valid")
 	public static function setPhysics2DstepExplanationTimestepValid(arg0:hl.Bytes, arg1:Bool):Bool;
+	@:hlNative("flight", "flight_set_physics2_dstep_explanation_velocity_iterations_valid")
+	public static function setPhysics2DstepExplanationVelocityIterationsValid(arg0:hl.Bytes, arg1:Bool):Bool;
+	@:hlNative("flight", "flight_set_physics2_dworld_gravity_x")
+	public static function setPhysics2DworldGravityX(arg0:hl.Bytes, arg1:Float):Float;
+	@:hlNative("flight", "flight_set_physics2_dworld_gravity_y")
+	public static function setPhysics2DworldGravityY(arg0:hl.Bytes, arg1:Float):Float;
+	@:hlNative("flight", "flight_set_physics2_dworld_next_body_index")
+	public static function setPhysics2DworldNextBodyIndex(arg0:hl.Bytes, arg1:Int):Int;
+	@:hlNative("flight", "flight_set_physics2_dworld_previous_timestep")
+	public static function setPhysics2DworldPreviousTimestep(arg0:hl.Bytes, arg1:Float):Float;
+	@:hlNative("flight", "flight_set_physics2_dworld_solve_island_body_counts")
+	public static function setPhysics2DworldSolveIslandBodyCounts(arg0:hl.Bytes, arg1:hl.Bytes, arg2:Int):Bool;
+	@:hlNative("flight", "flight_set_physics2_dworld_solve_island_body_indices")
+	public static function setPhysics2DworldSolveIslandBodyIndices(arg0:hl.Bytes, arg1:hl.Bytes, arg2:Int):Bool;
 }

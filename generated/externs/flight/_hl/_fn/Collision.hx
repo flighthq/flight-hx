@@ -77,10 +77,10 @@ extern class Collision {
 	public static function supportCollisionSphere3d(shape:flight._hl.CollisionSphere3D, dirX:Float, dirY:Float, dirZ:Float, out:hl.Bytes):Void;
 	@:hlNative("flight", "flight_write_vertex_list_support3d")
 	public static function writeVertexListSupport3d(vertices:hl.Bytes, verticesLen:Int, count:Int, dirX:Float, dirY:Float, dirZ:Float, out:hl.Bytes):Void;
-	@:hlNative("flight", "flight_feature_index_limit")
-	public static function featureIndexLimit():haxe.Int64;
 	@:hlNative("flight", "flight_pack_contact_feature_id")
 	public static function packContactFeatureId(referenceIsA:Bool, referenceEdge:haxe.Int64, incidentEdge:haxe.Int64, secondPoint:Bool):haxe.Int64;
+	@:hlNative("flight", "flight_feature_index_limit")
+	public static function featureIndexLimit():haxe.Int64;
 	@:hlNative("flight", "flight_create_collision_contact_manifold2d")
 	public static function createCollisionContactManifold2d():flight._hl.CollisionContactManifold2D;
 	@:hlNative("flight", "flight_clear_collision_contact_manifold2d")

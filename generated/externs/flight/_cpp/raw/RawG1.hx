@@ -156,22 +156,16 @@ extern class RawG1 {
 	public static function getMorphShapeBoundsState(arg0:flight._cpp.FlightNode):cpp.Star<cpp.Void>;
 	@:native("flight_get_morph_shape_commands")
 	public static function getMorphShapeCommands(arg0:flight._cpp.FlightNode):cpp.Star<cpp.Void>;
-	@:native("flight_get_morph_shape_gradient_endpoint_alphas")
-	public static function getMorphShapeGradientEndpointAlphas(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int, arg3:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_get_morph_shape_gradient_endpoint_colors")
 	public static function getMorphShapeGradientEndpointColors(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int, arg3:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_get_morph_shape_gradient_endpoint_issue")
 	public static function getMorphShapeGradientEndpointIssue(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Int;
 	@:native("flight_get_morph_shape_gradient_endpoint_ratios")
 	public static function getMorphShapeGradientEndpointRatios(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int, arg3:cpp.Star<cpp.Void>):Bool;
-	@:native("flight_get_morph_shape_gradient_paint_binding_end_alphas")
-	public static function getMorphShapeGradientPaintBindingEndAlphas(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int, arg3:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_get_morph_shape_gradient_paint_binding_end_colors")
 	public static function getMorphShapeGradientPaintBindingEndColors(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int, arg3:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_get_morph_shape_gradient_paint_binding_end_ratios")
 	public static function getMorphShapeGradientPaintBindingEndRatios(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int, arg3:cpp.Star<cpp.Void>):Bool;
-	@:native("flight_get_morph_shape_gradient_paint_binding_start_alphas")
-	public static function getMorphShapeGradientPaintBindingStartAlphas(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int, arg3:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_get_morph_shape_gradient_paint_binding_start_colors")
 	public static function getMorphShapeGradientPaintBindingStartColors(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int, arg3:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_get_morph_shape_gradient_paint_binding_start_ratios")
@@ -3002,4 +2996,10 @@ extern class RawG1 {
 	public static function getTrayEventAttachResultVariant(arg0:cpp.Star<cpp.Void>):Int;
 	@:native("flight_get_tray_icon_bounds")
 	public static function getTrayIconBounds(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, arg3:cpp.Star<cpp.Void>):Void;
+	@:native("flight_get_tray_icon_title")
+	public static function getTrayIconTitle(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, arg3:cpp.Star<cpp.Void>):Void;
+	@:native("flight_get_tray_icon_tooltip")
+	public static function getTrayIconTooltip(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, arg3:cpp.Star<cpp.Void>):Void;
+	@:native("flight_get_tray_icons")
+	public static function getTrayIcons(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Void;
 }

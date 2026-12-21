@@ -22,6 +22,8 @@ private extern class Bindings {
 	public static function findGltfPbrExtension(a0:hl.Bytes, a1:Int, a2:hl.Bytes):hl.Bytes;
 	@:hlNative("flight", "flight_find_graph_hit_target")
 	public static function findGraphHitTarget(a0:hl.Bytes, a1:flight._hl.FlightNode, a2:Float, a3:Float):flight._hl.FlightNode;
+	@:hlNative("flight", "flight_find_graph_hit_target_nearest")
+	public static function findGraphHitTargetNearest(a0:hl.Bytes, a1:flight._hl.FlightNode, a2:Float, a3:Float, a4:Float, a5:Int):flight._hl.FlightNode;
 	@:hlNative("flight", "flight_find_graph_hit_target_precise")
 	public static function findGraphHitTargetPrecise(a0:hl.Bytes, a1:flight._hl.FlightNode, a2:Float, a3:Float):flight._hl.FlightNode;
 	@:hlNative("flight", "flight_find_graph_hit_targets")
@@ -73,6 +75,8 @@ private extern class Bindings {
 	public static function findGltfPbrExtension(a0:cpp.Star<cpp.Void>, a1:Int, a2:cpp.ConstCharStar):cpp.Star<cpp.Void>;
 	@:native("flight_find_graph_hit_target")
 	public static function findGraphHitTarget(a0:cpp.Star<cpp.Void>, a1:flight._cpp.FlightNode, a2:Float, a3:Float):flight._cpp.FlightNode;
+	@:native("flight_find_graph_hit_target_nearest")
+	public static function findGraphHitTargetNearest(a0:cpp.Star<cpp.Void>, a1:flight._cpp.FlightNode, a2:Float, a3:Float, a4:Float, a5:Int):flight._cpp.FlightNode;
 	@:native("flight_find_graph_hit_target_precise")
 	public static function findGraphHitTargetPrecise(a0:cpp.Star<cpp.Void>, a1:flight._cpp.FlightNode, a2:Float, a3:Float):flight._cpp.FlightNode;
 	@:native("flight_find_graph_hit_targets")
@@ -176,6 +180,14 @@ class NativeFind {
 		var result = Bindings.findGraphHitTarget((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2, a3);
 		#else
 		var result = Bindings.findGraphHitTarget((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2, a3);
+		#end
+		return result == null ? null : flight.nativeapi.Handles.HandleFlightNode.fromRaw(result);
+	}
+	public static inline function findGraphHitTargetNearest(a0:flight.nativeapi.Handles.Handleinteraction_contract_HitTestContext, a1:flight.nativeapi.Handles.HandleFlightNode, a2:Float, a3:Float, a4:Float, a5:Int):flight.nativeapi.Handles.HandleFlightNode {
+		#if hl
+		var result = Bindings.findGraphHitTargetNearest((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2, a3, a4, a5);
+		#else
+		var result = Bindings.findGraphHitTargetNearest((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2, a3, a4, a5);
 		#end
 		return result == null ? null : flight.nativeapi.Handles.HandleFlightNode.fromRaw(result);
 	}

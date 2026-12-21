@@ -496,20 +496,14 @@ extern class RawS {
 	public static function setMorphShapeBoundsState(arg0:flight._cpp.FlightNode, arg1:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_set_morph_shape_commands")
 	public static function setMorphShapeCommands(arg0:flight._cpp.FlightNode, arg1:cpp.Star<cpp.Void>):Bool;
-	@:native("flight_set_morph_shape_gradient_endpoint_alphas")
-	public static function setMorphShapeGradientEndpointAlphas(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
 	@:native("flight_set_morph_shape_gradient_endpoint_colors")
 	public static function setMorphShapeGradientEndpointColors(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
 	@:native("flight_set_morph_shape_gradient_endpoint_ratios")
 	public static function setMorphShapeGradientEndpointRatios(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
-	@:native("flight_set_morph_shape_gradient_paint_binding_end_alphas")
-	public static function setMorphShapeGradientPaintBindingEndAlphas(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
 	@:native("flight_set_morph_shape_gradient_paint_binding_end_colors")
 	public static function setMorphShapeGradientPaintBindingEndColors(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
 	@:native("flight_set_morph_shape_gradient_paint_binding_end_ratios")
 	public static function setMorphShapeGradientPaintBindingEndRatios(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
-	@:native("flight_set_morph_shape_gradient_paint_binding_start_alphas")
-	public static function setMorphShapeGradientPaintBindingStartAlphas(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
 	@:native("flight_set_morph_shape_gradient_paint_binding_start_colors")
 	public static function setMorphShapeGradientPaintBindingStartColors(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
 	@:native("flight_set_morph_shape_gradient_paint_binding_start_ratios")

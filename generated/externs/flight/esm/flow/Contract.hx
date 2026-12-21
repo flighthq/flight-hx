@@ -4,12 +4,14 @@ package flight.esm.flow;
 @:jsRequire("@flighthq/flow/contract")
 extern class Contract {
   public static function clearFlowStack(stack:flight.esm.types.flow.Types.FlowStack):Void;
+  public static function createFlowGuardState():flight.esm.types.flow.Types.FlowGuardState;
   public static function createFlowStack():flight.esm.types.flow.Types.FlowStack;
   public static function disableFlowGuards(state:flight.esm.types.flow.Types.FlowGuardState):Void;
   public static function enableFlowGuards(state:flight.esm.types.flow.Types.FlowGuardState, logState:flight.esm.types.log.Types.LogState, clock:(() -> Float)):Void;
   public static function getActiveFlowState(stack:flight.esm.types.flow.Types.FlowStack):Null<flight.esm.types.flow.Types.FlowState>;
   public static function getFlowGuardKindString(value:flight.esm.types.flow.Types.FlowGuardKind):String;
   public static function getFlowStackDepth(stack:flight.esm.types.flow.Types.FlowStack):Float;
+  public static function getFlowStackStates(stack:flight.esm.types.flow.Types.FlowStack):Array<flight.esm.types.flow.Types.FlowState>;
   public static function getFlowStackVisibleStates(out:Array<flight.esm.types.flow.Types.FlowState>, stack:flight.esm.types.flow.Types.FlowStack):Void;
   public static function initializeFlowStack(out:flight.esm.types.flow.Types.FlowStack):Void;
   public static function parseFlowGuardKind(value:String):Null<String>;

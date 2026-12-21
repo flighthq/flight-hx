@@ -113,9 +113,9 @@ extern class RawA {
 	@:native("flight_append_shape_arc")
 	public static function appendShapeArc(arg0:flight._cpp.FlightNode, arg1:Float, arg2:Float, arg3:Float, arg4:Float, arg5:Float, arg6:Int):Void;
 	@:native("flight_append_shape_begin_fill")
-	public static function appendShapeBeginFill(arg0:flight._cpp.FlightNode, arg1:Int, arg2:Float):Void;
+	public static function appendShapeBeginFill(arg0:flight._cpp.FlightNode, arg1:Int):Void;
 	@:native("flight_append_shape_begin_gradient_fill")
-	public static function appendShapeBeginGradientFill(arg0:flight._cpp.FlightNode, arg1:Int, arg2:cpp.Star<cpp.Void>, arg3:Int, arg4:cpp.Star<cpp.Void>, arg5:Int, arg6:cpp.Star<cpp.Void>, arg7:Int, arg8:cpp.Star<cpp.Void>, arg9:Int, arg10:Int, arg11:Float):Void;
+	public static function appendShapeBeginGradientFill(arg0:flight._cpp.FlightNode, arg1:Int, arg2:cpp.Star<cpp.Void>, arg3:Int, arg4:cpp.Star<cpp.Void>, arg5:Int, arg6:cpp.Star<cpp.Void>, arg7:Int, arg8:Int, arg9:Float):Void;
 	@:native("flight_append_shape_begin_texture_fill")
 	public static function appendShapeBeginTextureFill(arg0:flight._cpp.FlightNode, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>):Void;
 	@:native("flight_append_shape_circle")
@@ -130,12 +130,14 @@ extern class RawA {
 	public static function appendShapeEllipticalArcTo(arg0:flight._cpp.FlightNode, arg1:Float, arg2:Float, arg3:Float, arg4:Bool, arg5:Bool, arg6:Float, arg7:Float):Void;
 	@:native("flight_append_shape_end_fill")
 	public static function appendShapeEndFill(arg0:flight._cpp.FlightNode):Void;
+	@:native("flight_append_shape_end_stroke")
+	public static function appendShapeEndStroke(arg0:flight._cpp.FlightNode):Void;
 	@:native("flight_append_shape_geometry_command")
 	public static function appendShapeGeometryCommand(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar, arg2:cpp.Star<cpp.Void>, arg3:Int):Void;
 	@:native("flight_append_shape_line_gradient_style")
-	public static function appendShapeLineGradientStyle(arg0:flight._cpp.FlightNode, arg1:Int, arg2:cpp.Star<cpp.Void>, arg3:Int, arg4:cpp.Star<cpp.Void>, arg5:Int, arg6:cpp.Star<cpp.Void>, arg7:Int, arg8:cpp.Star<cpp.Void>, arg9:Int, arg10:Int, arg11:Float):Void;
+	public static function appendShapeLineGradientStyle(arg0:flight._cpp.FlightNode, arg1:Float, arg2:Int, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:cpp.Star<cpp.Void>, arg6:Int, arg7:cpp.Star<cpp.Void>, arg8:Int, arg9:Int, arg10:Float, arg11:cpp.Star<cpp.Void>):Void;
 	@:native("flight_append_shape_line_style")
-	public static function appendShapeLineStyle(arg0:flight._cpp.FlightNode, arg1:Float, arg2:Int, arg3:Float, arg4:Int, arg5:Int, arg6:Int, arg7:Int, arg8:Float):Void;
+	public static function appendShapeLineStyle(arg0:flight._cpp.FlightNode, arg1:Float, arg2:Int, arg3:cpp.Star<cpp.Void>):Void;
 	@:native("flight_append_shape_line_texture_style")
 	public static function appendShapeLineTextureStyle(arg0:flight._cpp.FlightNode, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>):Void;
 	@:native("flight_append_shape_line_to")

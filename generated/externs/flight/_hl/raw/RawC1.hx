@@ -182,6 +182,8 @@ extern class RawC1 {
 	public static function createShapeCommandTokenFromTexture(arg0:hl.Bytes):hl.Bytes;
 	@:hlNative("flight", "flight_create_shape_geometry_end")
 	public static function createShapeGeometryEnd():hl.Bytes;
+	@:hlNative("flight", "flight_create_shape_line_options")
+	public static function createShapeLineOptions():hl.Bytes;
 	@:hlNative("flight", "flight_create_shape_run_options")
 	public static function createShapeRunOptions():hl.Bytes;
 	@:hlNative("flight", "flight_create_shape_scale_9_grid")

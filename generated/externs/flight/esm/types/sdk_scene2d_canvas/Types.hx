@@ -53,6 +53,8 @@ typedef CanvasTextureResolver = flight.esm.types.scene2d_canvas.Types.CanvasText
 
 typedef CanvasTextureResolvers = flight.esm.types.scene2d_canvas.Types.CanvasTextureResolvers;
 
+typedef CanvasView = flight.esm.types.scene2d_canvas.Types.CanvasView;
+
 #else
 #error "Flight ESM bindings require the JavaScript target and flight_esm."
 #end

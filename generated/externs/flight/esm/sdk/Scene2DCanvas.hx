@@ -6,7 +6,7 @@ extern class Scene2DCanvas {
   public static function acquireCanvasRenderTexture(state:flight.esm.types.scene2d_canvas.Types.CanvasRenderState, pool:flight.esm.types.scene2d_canvas.Types.CanvasRenderTexturePool, descriptor:flight.esm.types.render_contract.Types.RenderTargetDescriptor):flight.esm.types.render_contract.Types.RenderTexture;
   public static function acquireCanvasSurface(canvasHost:flight.esm.types.surface.Types.HostCanvasCapability, width:Float, height:Float):Null<flight.esm.types.surface.Types.CanvasSurface>;
   public static function allocateEmptyCanvasRenderRegistries():flight.esm.types.scene2d_canvas.Types.CanvasRenderRegistries;
-  public static function applyCanvasBlendMode(state:flight.esm.types.scene2d_canvas.Types.CanvasRenderState, value:Null<String>):Void;
+  public static function applyCanvasBlendMode(state:flight.esm.types.scene2d_canvas.Types.CanvasRenderState, blendMode:Null<String>):Void;
   public static function areCanvasTextureResolverGuardsEnabled(state:flight.esm.types.scene2d_canvas.Types.CanvasRenderState):Bool;
   public static function beginCanvasRenderPass(state:flight.esm.types.scene2d_canvas.Types.CanvasRenderState, target:flight.esm.types.scene2d_canvas.Types.CanvasRenderTarget, ?clear:Null<flight.esm.types.render_contract.Types.RenderTargetClear>):flight.esm.types.scene2d_canvas.Types.CanvasRenderPass;
   public static final canvasBeginFill:flight.esm.types.scene2d_canvas_contract.Types.CanvasShapeCommand<String>;
@@ -20,6 +20,7 @@ extern class Scene2DCanvas {
   public static final canvasDrawRoundedRectangle:flight.esm.types.scene2d_canvas_contract.Types.CanvasShapeCommand<String>;
   public static final canvasDrawTriangles:flight.esm.types.scene2d_canvas_contract.Types.CanvasShapeCommand<String>;
   public static final canvasEndFill:flight.esm.types.scene2d_canvas_contract.Types.CanvasShapeCommand<String>;
+  public static final canvasEndStroke:flight.esm.types.scene2d_canvas_contract.Types.CanvasShapeCommand<String>;
   public static final canvasLineGradientStyle:flight.esm.types.scene2d_canvas_contract.Types.CanvasShapeCommand<String>;
   public static final canvasLineStyle:flight.esm.types.scene2d_canvas_contract.Types.CanvasShapeCommand<String>;
   public static final canvasLineTo:flight.esm.types.scene2d_canvas_contract.Types.CanvasShapeCommand<String>;
@@ -53,12 +54,14 @@ extern class Scene2DCanvas {
   public static function createCanvasShapeRasterizer(resolvers:flight.esm.types.scene2d_canvas.Types.CanvasTextureResolvers):flight.esm.types.render_contract.Types.ShapeRasterizer;
   public static function createCanvasTextureRenderTarget(canvasHost:flight.esm.types.surface.Types.HostCanvasCapability, width:Float, height:Float):flight.esm.types.scene2d_canvas.Types.CanvasTextureRenderTarget;
   public static function createCanvasTextureResolvers(canvasHost:flight.esm.types.surface.Types.HostCanvasCapability):flight.esm.types.scene2d_canvas.Types.CanvasTextureResolvers;
+  public static function createCanvasView(canvasHost:flight.esm.types.surface.Types.HostCanvasCapability, width:Float, height:Float, ?pixelRatio:Float, ?options:flight.esm.types.scene2d_canvas.Types.CanvasRenderStateOptions):flight.esm.types.scene2d_canvas.Types.CanvasView;
   public static function destroyCanvasRenderState(state:flight.esm.types.scene2d_canvas.Types.CanvasRenderState):Void;
   public static function destroyCanvasRenderTexture(state:flight.esm.types.scene2d_canvas.Types.CanvasRenderState, renderTexture:flight.esm.types.render_contract.Types.RenderTexture):Void;
   public static function destroyCanvasRenderTexturePool(state:flight.esm.types.scene2d_canvas.Types.CanvasRenderState, pool:flight.esm.types.scene2d_canvas.Types.CanvasRenderTexturePool):Void;
   public static function destroyCanvasSurfaceOwned(surface:flight.esm.types.surface.Types.CanvasSurface):Void;
   public static function destroyCanvasTextureRenderTarget(target:flight.esm.types.scene2d_canvas.Types.CanvasTextureRenderTarget):Void;
   public static function destroyCanvasTextureResolvers(resolvers:flight.esm.types.scene2d_canvas.Types.CanvasTextureResolvers):Void;
+  public static function destroyCanvasView(view:flight.esm.types.scene2d_canvas.Types.CanvasView, canvasHost:flight.esm.types.surface.Types.HostCanvasCapability):Void;
   public static function disposeCanvasScreenRenderTarget(target:flight.esm.types.scene2d_canvas.Types.CanvasScreenRenderTarget):Void;
   public static function drawCanvasRichTextIntoPixels(pixels:js.lib.Uint8Array, width:Float, height:Float, canvas:flight.esm.types.surface.Types.HostCanvasCapability, field:flight.esm.types.text.Types.RichText):Bool;
   public static function enableCanvasBlendMode(state:flight.esm.types.scene2d_canvas.Types.CanvasRenderState):Void;
@@ -83,13 +86,16 @@ extern class Scene2DCanvas {
   public static function registerCanvasHost(state:flight.esm.types.scene2d_canvas.Types.CanvasRenderState, canvasHost:flight.esm.types.surface.Types.HostCanvasCapability):Void;
   public static function registerCanvasImageTextureResolver(resolvers:flight.esm.types.scene2d_canvas.Types.CanvasTextureResolvers):Void;
   public static function registerCanvasQuadMaterialRenderer(state:flight.esm.types.scene2d_canvas.Types.CanvasRenderState, kind:String, renderer:flight.esm.types.scene2d_canvas.Types.CanvasQuadMaterialRenderer):Void;
+  public static function registerCanvasRenderPreset(state:flight.esm.types.scene2d_canvas.Types.CanvasRenderState, preset:flight.esm.types.scene2d_canvas.Types.CanvasRenderRegistries):Void;
   public static function registerCanvasRenderTextureResolver(resolvers:flight.esm.types.scene2d_canvas.Types.CanvasTextureResolvers, state:flight.esm.types.scene2d_canvas.Types.CanvasRenderState):Void;
+  public static function registerCanvasScene2DRenderPreset(state:flight.esm.types.scene2d_canvas.Types.CanvasRenderState):Void;
   public static function registerCanvasShapeCommands(state:flight.esm.types.render_contract.Types.RenderState, commands:Array<flight.esm.types.scene2d_canvas_contract.Types.CanvasShapeCommand<String>>):Void;
   public static function registerCanvasTextureResolver(resolvers:flight.esm.types.scene2d_canvas.Types.CanvasTextureResolvers, sourceKind:String, resolver:Null<flight.esm.types.scene2d_canvas.Types.CanvasTextureResolver>):Void;
   public static function releaseCanvasRenderTexture(state:flight.esm.types.scene2d_canvas.Types.CanvasRenderState, pool:flight.esm.types.scene2d_canvas.Types.CanvasRenderTexturePool, renderTexture:flight.esm.types.render_contract.Types.RenderTexture):Void;
   public static function renderCanvasScene2D(pass:flight.esm.types.scene2d_canvas.Types.CanvasRenderPass, source:flight.esm.types.scene2d_contract.Types.Node2D, ?renderTransform:Null<flight.esm.types.geometry.Types.Matrix>):Void;
   public static function renderIntoCanvasRenderTexture(ownerState:flight.esm.types.scene2d_canvas.Types.CanvasRenderState, renderState:flight.esm.types.scene2d_canvas.Types.CanvasRenderState, renderTexture:flight.esm.types.render_contract.Types.RenderTexture, callback_:((pass:flight.esm.types.scene2d_canvas.Types.CanvasRenderPass) -> Void)):Void;
   public static function resizeCanvasTextureRenderTarget(target:flight.esm.types.scene2d_canvas.Types.CanvasTextureRenderTarget, width:Float, height:Float):Void;
+  public static function resizeCanvasView(view:flight.esm.types.scene2d_canvas.Types.CanvasView, surfaceResize:flight.esm.types.surface.Types.HostSurfaceResizeCapability, width:Float, height:Float, pixelRatio:Float):Void;
   public static function resolveCanvasQuadMaterialRenderer(state:flight.esm.types.scene2d_canvas.Types.CanvasRenderState, material:Null<flight.esm.types.materials_contract.Types.Material>):Null<flight.esm.types.scene2d_canvas.Types.CanvasQuadMaterialRenderer>;
   public static function withCanvasRenderTextures<T>(state:flight.esm.types.scene2d_canvas.Types.CanvasRenderState, pool:flight.esm.types.scene2d_canvas.Types.CanvasRenderTexturePool, descriptors:Array<flight.esm.types.render_contract.Types.RenderTargetDescriptor>, callback_:((textures:Array<flight.esm.types.render_contract.Types.RenderTexture>) -> T)):T;
 }

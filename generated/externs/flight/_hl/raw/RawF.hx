@@ -32,6 +32,8 @@ extern class RawF {
 	public static function findGltfPbrExtension(arg0:hl.Bytes, arg1:Int, arg2:hl.Bytes):hl.Bytes;
 	@:hlNative("flight", "flight_find_graph_hit_target")
 	public static function findGraphHitTarget(arg0:hl.Bytes, arg1:flight._hl.FlightNode, arg2:Float, arg3:Float):flight._hl.FlightNode;
+	@:hlNative("flight", "flight_find_graph_hit_target_nearest")
+	public static function findGraphHitTargetNearest(arg0:hl.Bytes, arg1:flight._hl.FlightNode, arg2:Float, arg3:Float, arg4:Float, arg5:Int):flight._hl.FlightNode;
 	@:hlNative("flight", "flight_find_graph_hit_target_precise")
 	public static function findGraphHitTargetPrecise(arg0:hl.Bytes, arg1:flight._hl.FlightNode, arg2:Float, arg3:Float):flight._hl.FlightNode;
 	@:hlNative("flight", "flight_find_graph_hit_targets")
@@ -1658,6 +1660,8 @@ extern class RawF {
 	public static function freeShapeCommandToken(arg0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_free_shape_geometry_end")
 	public static function freeShapeGeometryEnd(arg0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_free_shape_line_options")
+	public static function freeShapeLineOptions(arg0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_free_shape_run_options")
 	public static function freeShapeRunOptions(arg0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_free_shape_scale9_grid")

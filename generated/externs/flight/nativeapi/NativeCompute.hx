@@ -186,6 +186,8 @@ private extern class Bindings {
 	public static function computeSpriteLocalBoundsRectangle(a0:hl.Bytes, a1:flight._hl.FlightNode):Void;
 	@:hlNative("flight", "flight_compute_ssao_sample_kernel")
 	public static function computeSsaoSampleKernel(a0:hl.Bytes, a1:Int, a2:Single):Int;
+	@:hlNative("flight", "flight_compute_surface_fit")
+	public static function computeSurfaceFit(a0:hl.Bytes, a1:Single, a2:Single, a3:Single, a4:Single, a5:Int):Void;
 	@:hlNative("flight", "flight_compute_text_bounds_height")
 	public static function computeTextBoundsHeight(a0:hl.Bytes, a1:hl.Bytes):Single;
 	@:hlNative("flight", "flight_compute_text_bounds_offset_x")
@@ -401,6 +403,8 @@ private extern class Bindings {
 	public static function computeSpriteLocalBoundsRectangle(a0:cpp.Star<cpp.Void>, a1:flight._cpp.FlightNode):Void;
 	@:native("flight_compute_ssao_sample_kernel")
 	public static function computeSsaoSampleKernel(a0:cpp.Star<cpp.Void>, a1:Int, a2:Single):Int;
+	@:native("flight_compute_surface_fit")
+	public static function computeSurfaceFit(a0:cpp.Star<cpp.Void>, a1:Single, a2:Single, a3:Single, a4:Single, a5:Int):Void;
 	@:native("flight_compute_text_bounds_height")
 	public static function computeTextBoundsHeight(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>):Single;
 	@:native("flight_compute_text_bounds_offset_x")
@@ -1109,6 +1113,13 @@ class NativeCompute {
 		var result = Bindings.computeSsaoSampleKernel((a0 == null ? null : a0.raw), a1, a2);
 		#end
 		return result;
+	}
+	public static inline function computeSurfaceFit(a0:flight.nativeapi.Handles.HandleSurfaceFit, a1:Single, a2:Single, a3:Single, a4:Single, a5:Int):Void {
+		#if hl
+		Bindings.computeSurfaceFit((a0 == null ? null : a0.raw), a1, a2, a3, a4, a5);
+		#else
+		Bindings.computeSurfaceFit((a0 == null ? null : a0.raw), a1, a2, a3, a4, a5);
+		#end
 	}
 	public static inline function computeTextBoundsHeight(a0:flight.nativeapi.Handles.HandleTextBoundsSpec, a1:flight.nativeapi.Handles.HandleRefOfTextLayoutResult):Single {
 		#if hl

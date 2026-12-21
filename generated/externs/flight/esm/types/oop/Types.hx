@@ -752,6 +752,7 @@ extern class AutoExposureEffect {
   public final maxExposure:Null<Float>;
   public final minExposure:Null<Float>;
   public final inputs:Array<flight.esm.types.effects_contract.Types.EffectInput>;
+  public final stepName:Null<String>;
   public function canLerp(b:Dynamic):Bool;
   public function lerp(b:Dynamic, t:Float, out:Dynamic, ?roles:Dynamic):Bool;
   public function normalize(out:Dynamic):Bool;
@@ -794,6 +795,7 @@ extern class BarrelDistortionEffect {
   public final kind:String;
   public final scale:Null<Float>;
   public final inputs:Array<flight.esm.types.effects_contract.Types.EffectInput>;
+  public final stepName:Null<String>;
   public function canLerp(b:Dynamic):Bool;
   public function lerp(b:Dynamic, t:Float, out:Dynamic, ?roles:Dynamic):Bool;
   public function normalize(out:Dynamic):Bool;
@@ -820,6 +822,7 @@ extern class BevelEffect {
   public final sourceMode:Null<String>;
   public final strength:Null<Float>;
   public final inputs:Array<flight.esm.types.effects_contract.Types.EffectInput>;
+  public final stepName:Null<String>;
   public function canLerp(b:Dynamic):Bool;
   public function lerp(b:Dynamic, t:Float, out:Dynamic, ?roles:Dynamic):Bool;
   public function normalize(out:Dynamic):Bool;
@@ -938,8 +941,10 @@ extern class Bitmap {
   public final BYTES_PER_ELEMENT:Float;
   public final data:js.lib.Uint8Array;
   public final format:flight.esm.types.texture_contract.Types.PixelFormat;
+  public final height:Float;
   public final kind:String;
   public final length:Float;
+  public final width:Float;
   public function clone():flight.esm.types.oop.Types.Bitmap;
   public function compare(other:Dynamic):Null<flight.esm.types.oop.Types.Bitmap>;
   public function convertAlphaType(target:flight.esm.types.texture_contract.Types.AlphaType):flight.esm.types.oop.Types.Bitmap;
@@ -961,9 +966,7 @@ extern class Bitmap {
   public function trim():flight.esm.types.oop.Types.Bitmap;
   public final alphaType:flight.esm.types.texture_contract.Types.AlphaType;
   public final gamut:String;
-  public final height:Float;
   public final version:Float;
-  public final width:Float;
   public static function captureFromImageResource(hostBitmapReadback:flight.esm.types.bitmap.Types.HostBitmapReadbackCapability, resource:Dynamic):Null<flight.esm.types.oop.Types.Bitmap>;
   public static function create(width:Float, height:Float, ?color:Null<Float>):flight.esm.types.oop.Types.Bitmap;
   public static function createFromImageSource(hostBitmapReadback:flight.esm.types.bitmap.Types.HostBitmapReadbackCapability, source:Dynamic, width:Float, height:Float):Null<flight.esm.types.oop.Types.Bitmap>;
@@ -984,6 +987,7 @@ extern class BitmapDisplacementEffect {
   public final scaleX:Null<Float>;
   public final scaleY:Null<Float>;
   public final inputs:Array<flight.esm.types.effects_contract.Types.EffectInput>;
+  public final stepName:Null<String>;
   public function canLerp(b:Dynamic):Bool;
   public function lerp(b:Dynamic, t:Float, out:Dynamic, ?roles:Dynamic):Bool;
   public function normalize(out:Dynamic):Bool;
@@ -1037,13 +1041,25 @@ extern class BitmapFontImportOptions {
   public static function from(raw:flight.esm.types.bitmapfont_formats.Types.BitmapFontImportOptions):flight.esm.types.oop.Types.BitmapFontImportOptions;
 }
 
+@:jsRequire("@flighthq/oop", "BitmapHistogram")
+extern class BitmapHistogram {
+  public function new(raw:flight.esm.types.bitmap.Types.BitmapHistogram);
+  public final raw:flight.esm.types.bitmap.Types.BitmapHistogram;
+  public final alpha:Array<Float>;
+  public final blue:Array<Float>;
+  public final green:Array<Float>;
+  public final red:Array<Float>;
+  public function getBin(channel:Float, index:Float):Float;
+  public static function from(raw:flight.esm.types.bitmap.Types.BitmapHistogram):flight.esm.types.oop.Types.BitmapHistogram;
+  public static function get(source:Dynamic):flight.esm.types.oop.Types.BitmapHistogram;
+}
+
 @:jsRequire("@flighthq/oop", "BitmapRegion")
 extern class BitmapRegion {
   public function new(raw:flight.esm.types.bitmap.Types.BitmapRegion);
   public final raw:flight.esm.types.bitmap.Types.BitmapRegion;
   public final bitmap:flight.esm.types.oop.Types.Bitmap;
   public final height:Float;
-  public final histogram:flight.esm.types.bitmap.Types.BitmapHistogram;
   public final width:Float;
   public final x:Float;
   public final y:Float;
@@ -1055,12 +1071,15 @@ extern class BitmapRegion {
   public function bevel(scratch:js.lib.Uint8Array, out:js.lib.Uint8Array, ?options:Null<flight.esm.types.bitmap.Types.BitmapBevelOptions>):Void;
   public function boxBlur(scratch:js.lib.Uint8Array, out:js.lib.Uint8Array, ?options:Null<flight.esm.types.bitmap.Types.BitmapBoxBlurOptions>):Void;
   public function colorMatrix(matrix:Dynamic, out:js.lib.Uint8Array):Void;
+  public function combineAlphaMask(source:Dynamic, mask:Dynamic):Void;
   public function composite(source:Dynamic, ?mode:Null<String>):Void;
   public function compositePixels(pixels:js.lib.Uint8Array, ?mode:Null<String>):Void;
+  public function compositePremultiplied(source:Dynamic, opaqueDestination:Bool):Void;
   public function convolve(options:flight.esm.types.bitmap.Types.BitmapConvolutionOptions, out:js.lib.Uint8Array):Void;
   public function copyAlpha(source:Dynamic):Void;
   public function copyChannel(destChannel:Float, source:Dynamic, sourceChannel:Float):Void;
   public function copyPixels(source:Dynamic, ?composite:Null<Bool>):Void;
+  public function copyWithAlpha(source:Dynamic, target:flight.esm.types.texture_contract.Types.AlphaType):Void;
   public function dilate(radius:Float, out:js.lib.Uint8Array):Void;
   public function displace(options:flight.esm.types.bitmap.Types.BitmapDisplacementMapOptions, out:js.lib.Uint8Array):Void;
   public function dissolvePixels(source:Dynamic, seed:Float, pixelCount:Float, ?fillColor:Null<Float>):Float;
@@ -1227,6 +1246,7 @@ extern class BlendEffect {
   public final mode:String;
   public final opacity:Null<Float>;
   public final inputs:Array<flight.esm.types.effects_contract.Types.EffectInput>;
+  public final stepName:Null<String>;
   public function canLerp(b:Dynamic):Bool;
   public function lerp(b:Dynamic, t:Float, out:Dynamic, ?roles:Dynamic):Bool;
   public function normalize(out:Dynamic):Bool;
@@ -1279,6 +1299,7 @@ extern class BloomEffect {
   public function computeIntensity():Float;
   public function computeThreshold():Float;
   public final inputs:Array<flight.esm.types.effects_contract.Types.EffectInput>;
+  public final stepName:Null<String>;
   public function canLerp(b:Dynamic):Bool;
   public function lerp(b:Dynamic, t:Float, out:Dynamic, ?roles:Dynamic):Bool;
   public function normalize(out:Dynamic):Bool;
@@ -1295,6 +1316,7 @@ extern class BlurEffect {
   public final kind:String;
   public final padding:flight.esm.types.render.Types.EffectPadding;
   public final inputs:Array<flight.esm.types.effects_contract.Types.EffectInput>;
+  public final stepName:Null<String>;
   public function canLerp(b:Dynamic):Bool;
   public function lerp(b:Dynamic, t:Float, out:Dynamic, ?roles:Dynamic):Bool;
   public function normalize(out:Dynamic):Bool;
@@ -1312,6 +1334,7 @@ extern class BokehDepthOfFieldEffect {
   public final maxBlur:Null<Float>;
   public final padding:flight.esm.types.render.Types.EffectPadding;
   public final inputs:Array<flight.esm.types.effects_contract.Types.EffectInput>;
+  public final stepName:Null<String>;
   public function canLerp(b:Dynamic):Bool;
   public function lerp(b:Dynamic, t:Float, out:Dynamic, ?roles:Dynamic):Bool;
   public function normalize(out:Dynamic):Bool;
@@ -1458,6 +1481,7 @@ extern class CameraMotionBlurEffect {
   public final kind:String;
   public final samples:Null<Float>;
   public final inputs:Array<flight.esm.types.effects_contract.Types.EffectInput>;
+  public final stepName:Null<String>;
   public function canLerp(b:Dynamic):Bool;
   public function lerp(b:Dynamic, t:Float, out:Dynamic, ?roles:Dynamic):Bool;
   public function normalize(out:Dynamic):Bool;
@@ -1537,7 +1561,7 @@ extern class CanvasRenderState {
   public final registries:flight.esm.types.scene2d_canvas.Types.CanvasRenderRegistries;
   public final textureResolvers:flight.esm.types.oop.Types.CanvasTextureResolvers;
   public function acquireTexture(pool:Dynamic, descriptor:flight.esm.types.render_contract.Types.RenderTargetDescriptor):flight.esm.types.render_contract.Types.RenderTexture;
-  public function applyCanvasBlendMode(value:Null<String>):Void;
+  public function applyCanvasBlendMode(blendMode:Null<String>):Void;
   public function areTextureResolverGuardsEnabled():Bool;
   public function createCacheState(registry:flight.esm.types.scene2d_canvas.Types.CanvasRenderRegistries, canvasTextureResolvers:Dynamic, ?options:Dynamic):flight.esm.types.oop.Types.CanvasRenderState;
   public function destroy():Void;
@@ -1550,7 +1574,9 @@ extern class CanvasRenderState {
   public function hasScene2DCoverage(usage:flight.esm.types.scene2d_contract.Types.Scene2DKindUsage):Bool;
   public function refreshCache(cacheState:Dynamic, cache:Dynamic, source:Dynamic, ?options:Null<flight.esm.types.render_contract.Types.RenderCacheRefreshOptions>):Bool;
   public function registerHost(canvasHost:flight.esm.types.surface.Types.HostCanvasCapability):Void;
+  public function registerPreset(preset:flight.esm.types.scene2d_canvas.Types.CanvasRenderRegistries):Void;
   public function registerQuadMaterialRenderer(kind:String, renderer:flight.esm.types.scene2d_canvas.Types.CanvasQuadMaterialRenderer):Void;
+  public function registerScene2DRenderPreset():Void;
   public function releaseTexture(pool:Dynamic, renderTexture:flight.esm.types.render_contract.Types.RenderTexture):Void;
   public function renderIntoTexture(renderState:Dynamic, renderTexture:flight.esm.types.render_contract.Types.RenderTexture, callback_:((pass:flight.esm.types.scene2d_canvas.Types.CanvasRenderPass) -> Void)):Void;
   public function resolveQuadMaterialRenderer(material:Dynamic):Null<flight.esm.types.scene2d_canvas.Types.CanvasQuadMaterialRenderer>;
@@ -1666,6 +1692,23 @@ extern class CanvasTextureResolvers {
   public static function from(raw:flight.esm.types.scene2d_canvas.Types.CanvasTextureResolvers):flight.esm.types.oop.Types.CanvasTextureResolvers;
 }
 
+@:jsRequire("@flighthq/oop", "CanvasView")
+extern class CanvasView {
+  public function new(raw:flight.esm.types.scene2d_canvas.Types.CanvasView);
+  public final raw:flight.esm.types.scene2d_canvas.Types.CanvasView;
+  public final height:Float;
+  public final pixelRatio:Float;
+  public final renderTransform:flight.esm.types.oop.Types.Matrix;
+  public final screen:flight.esm.types.oop.Types.CanvasScreenRenderTarget;
+  public final state:flight.esm.types.oop.Types.CanvasRenderState;
+  public final surface:flight.esm.types.surface.Types.CanvasSurface;
+  public final width:Float;
+  public function destroy(canvasHost:flight.esm.types.surface.Types.HostCanvasCapability):Void;
+  public function resize(surfaceResize:flight.esm.types.surface.Types.HostSurfaceResizeCapability, width:Float, height:Float, pixelRatio:Float):Void;
+  public static function create(canvasHost:flight.esm.types.surface.Types.HostCanvasCapability, width:Float, height:Float, ?pixelRatio:Null<Float>, ?options:Null<flight.esm.types.scene2d_canvas.Types.CanvasRenderStateOptions>):flight.esm.types.oop.Types.CanvasView;
+  public static function from(raw:flight.esm.types.scene2d_canvas.Types.CanvasView):flight.esm.types.oop.Types.CanvasView;
+}
+
 @:jsRequire("@flighthq/oop", "Capsule")
 extern class Capsule {
   public function new(raw:flight.esm.types.geometry.Types.Capsule);
@@ -1719,6 +1762,7 @@ extern class ChromaticAberrationEffect {
   public final kind:String;
   public final radial:Null<Bool>;
   public final inputs:Array<flight.esm.types.effects_contract.Types.EffectInput>;
+  public final stepName:Null<String>;
   public function canLerp(b:Dynamic):Bool;
   public function lerp(b:Dynamic, t:Float, out:Dynamic, ?roles:Dynamic):Bool;
   public function normalize(out:Dynamic):Bool;
@@ -2195,6 +2239,7 @@ extern class CompositeEffect {
   @:native("operator")
   public final operator_:String;
   public final inputs:Array<flight.esm.types.effects_contract.Types.EffectInput>;
+  public final stepName:Null<String>;
   public function canLerp(b:Dynamic):Bool;
   public function lerp(b:Dynamic, t:Float, out:Dynamic, ?roles:Dynamic):Bool;
   public function normalize(out:Dynamic):Bool;
@@ -2262,6 +2307,7 @@ extern class ContactShadowsEffect {
   public final samples:Null<Float>;
   public final smoothness:Null<Float>;
   public final inputs:Array<flight.esm.types.effects_contract.Types.EffectInput>;
+  public final stepName:Null<String>;
   public function canLerp(b:Dynamic):Bool;
   public function lerp(b:Dynamic, t:Float, out:Dynamic, ?roles:Dynamic):Bool;
   public function normalize(out:Dynamic):Bool;
@@ -2284,6 +2330,7 @@ extern class ConvolutionEffect {
   public final padding:flight.esm.types.render.Types.EffectPadding;
   public final preserveAlpha:Null<Bool>;
   public final inputs:Array<flight.esm.types.effects_contract.Types.EffectInput>;
+  public final stepName:Null<String>;
   public function canLerp(b:Dynamic):Bool;
   public function lerp(b:Dynamic, t:Float, out:Dynamic, ?roles:Dynamic):Bool;
   public function normalize(out:Dynamic):Bool;
@@ -2311,6 +2358,7 @@ extern class CrtEffect {
   public final scanlineIntensity:Null<Float>;
   public final vignette:Null<Float>;
   public final inputs:Array<flight.esm.types.effects_contract.Types.EffectInput>;
+  public final stepName:Null<String>;
   public function canLerp(b:Dynamic):Bool;
   public function lerp(b:Dynamic, t:Float, out:Dynamic, ?roles:Dynamic):Bool;
   public function normalize(out:Dynamic):Bool;
@@ -2345,12 +2393,22 @@ extern class CubeTexture {
 extern class CustomShaderEffect {
   public function new(raw:flight.esm.types.effects_contract.Types.CustomShaderEffect);
   public final raw:flight.esm.types.effects_contract.Types.CustomShaderEffect;
+  public final bitmapInputOrientations:Dynamic;
   public final bitmapInputs:Dynamic;
+  public final blendPreset:Null<String>;
+  public final chainInputs:Dynamic;
+  public final inputAddressModes:Dynamic;
+  public final inputFilters:Dynamic;
   public final kind:String;
   public final shaderKey:String;
   public final uniforms:Dynamic;
   public function setBitmapInput(name:String, bitmap:Dynamic):flight.esm.types.oop.Types.CustomShaderEffect;
+  public function setBitmapInputFlipY(name:String, flipY:Bool):flight.esm.types.oop.Types.CustomShaderEffect;
+  public function setBlend(preset:String):Bool;
+  public function setChainInput(name:String, step:String):flight.esm.types.oop.Types.CustomShaderEffect;
+  public function setInputSampling(name:String, filter:String, addressMode:String):Bool;
   public final inputs:Array<flight.esm.types.effects_contract.Types.EffectInput>;
+  public final stepName:Null<String>;
   public function canLerp(b:Dynamic):Bool;
   public function lerp(b:Dynamic, t:Float, out:Dynamic, ?roles:Dynamic):Bool;
   public function normalize(out:Dynamic):Bool;
@@ -2499,6 +2557,7 @@ extern class DirectionalBlurEffect {
   public final padding:flight.esm.types.render.Types.EffectPadding;
   public final samples:Null<Float>;
   public final inputs:Array<flight.esm.types.effects_contract.Types.EffectInput>;
+  public final stepName:Null<String>;
   public function canLerp(b:Dynamic):Bool;
   public function lerp(b:Dynamic, t:Float, out:Dynamic, ?roles:Dynamic):Bool;
   public function normalize(out:Dynamic):Bool;
@@ -2547,6 +2606,7 @@ extern class DisplacementEffect {
   public final padding:flight.esm.types.render.Types.EffectPadding;
   public final seed:Null<Float>;
   public final inputs:Array<flight.esm.types.effects_contract.Types.EffectInput>;
+  public final stepName:Null<String>;
   public function canLerp(b:Dynamic):Bool;
   public function lerp(b:Dynamic, t:Float, out:Dynamic, ?roles:Dynamic):Bool;
   public function normalize(out:Dynamic):Bool;
@@ -2671,6 +2731,7 @@ extern class DitherEffect {
   public final kind:String;
   public final levels:Null<Float>;
   public final inputs:Array<flight.esm.types.effects_contract.Types.EffectInput>;
+  public final stepName:Null<String>;
   public function canLerp(b:Dynamic):Bool;
   public function lerp(b:Dynamic, t:Float, out:Dynamic, ?roles:Dynamic):Bool;
   public function normalize(out:Dynamic):Bool;
@@ -2738,6 +2799,7 @@ extern class DropShadowEffect {
   public final sourceMode:Null<String>;
   public final strength:Null<Float>;
   public final inputs:Array<flight.esm.types.effects_contract.Types.EffectInput>;
+  public final stepName:Null<String>;
   public function canLerp(b:Dynamic):Bool;
   public function lerp(b:Dynamic, t:Float, out:Dynamic, ?roles:Dynamic):Bool;
   public function normalize(out:Dynamic):Bool;
@@ -2751,6 +2813,7 @@ extern class Effect {
   public final raw:flight.esm.types.effects.Types.Effect;
   public final inputs:Array<flight.esm.types.effects_contract.Types.EffectInput>;
   public final kind:String;
+  public final stepName:Null<String>;
   public function canLerp(b:Dynamic):Bool;
   public function lerp(b:Dynamic, t:Float, out:Dynamic, ?roles:Dynamic):Bool;
   public function normalize(out:Dynamic):Bool;
@@ -2967,6 +3030,7 @@ extern class FilmEmulationEffect {
   public final halationStrength:Null<Float>;
   public final kind:String;
   public final inputs:Array<flight.esm.types.effects_contract.Types.EffectInput>;
+  public final stepName:Null<String>;
   public function canLerp(b:Dynamic):Bool;
   public function lerp(b:Dynamic, t:Float, out:Dynamic, ?roles:Dynamic):Bool;
   public function normalize(out:Dynamic):Bool;
@@ -2983,6 +3047,7 @@ extern class FilmGrainEffect {
   public final seed:Null<Float>;
   public final size:Null<Float>;
   public final inputs:Array<flight.esm.types.effects_contract.Types.EffectInput>;
+  public final stepName:Null<String>;
   public function canLerp(b:Dynamic):Bool;
   public function lerp(b:Dynamic, t:Float, out:Dynamic, ?roles:Dynamic):Bool;
   public function normalize(out:Dynamic):Bool;
@@ -3155,6 +3220,7 @@ extern class FxaaEffect {
   public final kind:String;
   public final subpixel:Null<Float>;
   public final inputs:Array<flight.esm.types.effects_contract.Types.EffectInput>;
+  public final stepName:Null<String>;
   public function canLerp(b:Dynamic):Bool;
   public function lerp(b:Dynamic, t:Float, out:Dynamic, ?roles:Dynamic):Bool;
   public function normalize(out:Dynamic):Bool;
@@ -3215,6 +3281,157 @@ extern class GlCubeRenderTarget {
   public function destroy():Void;
   public static function create(state:Dynamic, size:Float, ?options:Null<flight.esm.types.render_gl.Types.GlCubeRenderTargetOptions>):flight.esm.types.oop.Types.GlCubeRenderTarget;
   public static function from(raw:flight.esm.types.render_gl.Types.GlCubeRenderTarget):flight.esm.types.oop.Types.GlCubeRenderTarget;
+}
+
+@:jsRequire("@flighthq/oop", "GlCustomBuffer")
+extern class GlCustomBuffer {
+  public function new(raw:flight.esm.types.render_gl.Types.GlCustomBuffer);
+  public final raw:flight.esm.types.render_gl.Types.GlCustomBuffer;
+  public final gl:flight.esm.types.render_gl.Types.GlContext;
+  public final native:Dynamic;
+  public final shadow:Null<js.lib.Uint8Array>;
+  public final size:Float;
+  public final usage:Float;
+  public function destroy():Void;
+  public function write(state:Dynamic, offset:Float, bytes:js.lib.Uint8Array):Bool;
+  public static function createGlCustomBuffer(state:Dynamic, size:Float, usage:Float):Null<flight.esm.types.oop.Types.GlCustomBuffer>;
+  public static function from(raw:flight.esm.types.render_gl.Types.GlCustomBuffer):flight.esm.types.oop.Types.GlCustomBuffer;
+}
+
+@:jsRequire("@flighthq/oop", "GlCustomRenderPipeline")
+extern class GlCustomRenderPipeline {
+  public function new(raw:flight.esm.types.render_gl.Types.GlCustomRenderPipeline);
+  public final raw:flight.esm.types.render_gl.Types.GlCustomRenderPipeline;
+  public final descriptor:flight.esm.types.oop.Types.GlCustomRenderPipelineDescriptor;
+  public final samplerLocations:Array<Array<Dynamic>>;
+  public final uniformBlockIndices:Array<Array<Float>>;
+  public function destroy():Void;
+  public static function createGlCustomRenderPipeline(state:Dynamic, descriptor:Dynamic):Null<flight.esm.types.oop.Types.GlCustomRenderPipeline>;
+  public static function from(raw:flight.esm.types.render_gl.Types.GlCustomRenderPipeline):flight.esm.types.oop.Types.GlCustomRenderPipeline;
+}
+
+@:jsRequire("@flighthq/oop", "GlCustomRenderPipelineDescriptor")
+extern class GlCustomRenderPipelineDescriptor {
+  public function new(raw:flight.esm.types.render_gl.Types.GlCustomRenderPipelineDescriptor);
+  public final raw:flight.esm.types.render_gl.Types.GlCustomRenderPipelineDescriptor;
+  public final blend:Null<flight.esm.types.render_gl.Types.GlCustomBlendState>;
+  public final colorWriteMask:Float;
+  public final cullMode:flight.esm.types.render_gl.Types.GlCustomCullMode;
+  public final depthCompare:flight.esm.types.render_gl.Types.GlCustomCompareFunction;
+  public final depthWrite:Bool;
+  public final frontFace:flight.esm.types.render_gl.Types.GlCustomFrontFace;
+  public final program:flight.esm.types.oop.Types.GlCustomShaderProgram;
+  public final stencilBack:flight.esm.types.render_gl.Types.GlCustomStencilFaceState;
+  public final stencilFront:flight.esm.types.render_gl.Types.GlCustomStencilFaceState;
+  public final stencilReadMask:Float;
+  public final stencilWriteMask:Float;
+  public final textureUnits:Array<Array<Dynamic>>;
+  public final topology:flight.esm.types.render_gl.Types.GlCustomPrimitiveTopology;
+  public final uniformBlocks:Array<Array<Dynamic>>;
+  public final vertexBuffers:Array<flight.esm.types.render_gl.Types.GlCustomVertexBufferLayout>;
+  public function appendTextureUnit(name:String, unit:Float):Bool;
+  public function appendUniformBlock(name:String, binding:Float):Bool;
+  public function appendVertexAttribute(format:flight.esm.types.render_gl.Types.GlCustomVertexFormat, offset:Float, shaderLocation:Float):Bool;
+  public function appendVertexBuffer(stride:Float, stepMode:flight.esm.types.render_gl.Types.GlCustomVertexStepMode):Bool;
+  public function setBlend(colorSrcFactor:flight.esm.types.render_gl.Types.GlCustomBlendFactor, colorDstFactor:flight.esm.types.render_gl.Types.GlCustomBlendFactor, colorOperation:flight.esm.types.render_gl.Types.GlCustomBlendOperation, alphaSrcFactor:flight.esm.types.render_gl.Types.GlCustomBlendFactor, alphaDstFactor:flight.esm.types.render_gl.Types.GlCustomBlendFactor, alphaOperation:flight.esm.types.render_gl.Types.GlCustomBlendOperation):Bool;
+  public function setColorWriteMask(mask:Float):Bool;
+  public function setDepth(write:Bool, compare:flight.esm.types.render_gl.Types.GlCustomCompareFunction):Bool;
+  public function setPrimitive(topology:flight.esm.types.render_gl.Types.GlCustomPrimitiveTopology, cullMode:flight.esm.types.render_gl.Types.GlCustomCullMode, frontFace:flight.esm.types.render_gl.Types.GlCustomFrontFace):Bool;
+  public function setStencilFace(face:flight.esm.types.render_gl.Types.GlCustomStencilFace, compare:flight.esm.types.render_gl.Types.GlCustomCompareFunction, failOperation:flight.esm.types.render_gl.Types.GlCustomStencilOperation, depthFailOperation:flight.esm.types.render_gl.Types.GlCustomStencilOperation, passOperation:flight.esm.types.render_gl.Types.GlCustomStencilOperation):Bool;
+  public function setStencilMasks(readMask:Float, writeMask:Float):Bool;
+  public static function create(program:Dynamic):flight.esm.types.oop.Types.GlCustomRenderPipelineDescriptor;
+  public static function from(raw:flight.esm.types.render_gl.Types.GlCustomRenderPipelineDescriptor):flight.esm.types.oop.Types.GlCustomRenderPipelineDescriptor;
+}
+
+@:jsRequire("@flighthq/oop", "GlCustomSampler")
+extern class GlCustomSampler {
+  public function new(raw:flight.esm.types.render_gl.Types.GlCustomSampler);
+  public final raw:flight.esm.types.render_gl.Types.GlCustomSampler;
+  public final gl:flight.esm.types.render_gl.Types.GlContext;
+  public final native:Dynamic;
+  public function destroy():Void;
+  public static function createGlCustomSampler(state:Dynamic, descriptor:Dynamic):Null<flight.esm.types.oop.Types.GlCustomSampler>;
+  public static function from(raw:flight.esm.types.render_gl.Types.GlCustomSampler):flight.esm.types.oop.Types.GlCustomSampler;
+}
+
+@:jsRequire("@flighthq/oop", "GlCustomSamplerDescriptor")
+extern class GlCustomSamplerDescriptor {
+  public function new(raw:flight.esm.types.render_gl.Types.GlCustomSamplerDescriptor);
+  public final raw:flight.esm.types.render_gl.Types.GlCustomSamplerDescriptor;
+  public final addressModeU:flight.esm.types.render_gl.Types.GlCustomAddressMode;
+  public final addressModeV:flight.esm.types.render_gl.Types.GlCustomAddressMode;
+  public final addressModeW:flight.esm.types.render_gl.Types.GlCustomAddressMode;
+  public final lodMaxClamp:Float;
+  public final lodMinClamp:Float;
+  public final magFilter:flight.esm.types.render_gl.Types.GlCustomFilterMode;
+  public final maxAnisotropy:Float;
+  public final minFilter:flight.esm.types.render_gl.Types.GlCustomFilterMode;
+  public final mipmapFilter:flight.esm.types.render_gl.Types.GlCustomFilterMode;
+  public function setAddressModes(u:flight.esm.types.render_gl.Types.GlCustomAddressMode, v:flight.esm.types.render_gl.Types.GlCustomAddressMode, w:flight.esm.types.render_gl.Types.GlCustomAddressMode):Bool;
+  public function setFilters(magFilter:flight.esm.types.render_gl.Types.GlCustomFilterMode, minFilter:flight.esm.types.render_gl.Types.GlCustomFilterMode, mipmapFilter:flight.esm.types.render_gl.Types.GlCustomFilterMode):Bool;
+  public function setLodBias(bias:Float):Bool;
+  public function setLodClamps(min:Float, max:Float):Bool;
+  public function setMaxAnisotropy(maxAnisotropy:Float):Bool;
+  public static function create(filter:flight.esm.types.render_gl.Types.GlCustomFilterMode, addressMode:flight.esm.types.render_gl.Types.GlCustomAddressMode):flight.esm.types.oop.Types.GlCustomSamplerDescriptor;
+  public static function from(raw:flight.esm.types.render_gl.Types.GlCustomSamplerDescriptor):flight.esm.types.oop.Types.GlCustomSamplerDescriptor;
+}
+
+@:jsRequire("@flighthq/oop", "GlCustomShaderProgram")
+extern class GlCustomShaderProgram {
+  public function new(raw:flight.esm.types.render_gl.Types.GlCustomShaderProgram);
+  public final raw:flight.esm.types.render_gl.Types.GlCustomShaderProgram;
+  public final gl:flight.esm.types.render_gl.Types.GlContext;
+  public final native:Dynamic;
+  public function destroy():Void;
+  public static function createGlCustomShaderProgram(state:Dynamic, vertexSource:String, fragmentSource:String):Null<flight.esm.types.oop.Types.GlCustomShaderProgram>;
+  public static function from(raw:flight.esm.types.render_gl.Types.GlCustomShaderProgram):flight.esm.types.oop.Types.GlCustomShaderProgram;
+}
+
+@:jsRequire("@flighthq/oop", "GlCustomTexture")
+extern class GlCustomTexture {
+  public function new(raw:flight.esm.types.render_gl.Types.GlCustomTexture);
+  public final raw:flight.esm.types.render_gl.Types.GlCustomTexture;
+  public final descriptor:flight.esm.types.oop.Types.GlCustomTextureDescriptor;
+  public final gl:flight.esm.types.render_gl.Types.GlContext;
+  public final native:Dynamic;
+  public final renderbuffer:Dynamic;
+  public final sampleCount:Float;
+  public function copyToTexture(state:Dynamic, sourceMip:Float, sourceX:Float, sourceY:Float, sourceZ:Float, destination:Dynamic, destinationMip:Float, destinationX:Float, destinationY:Float, destinationZ:Float, width:Float, height:Float, depthOrLayers:Float):Bool;
+  public function destroy():Void;
+  public function generateMipmaps(state:Dynamic):Bool;
+  public function getSampleCount():Float;
+  public function read(state:Dynamic, mipLevel:Float, x:Float, y:Float, z:Float, width:Float, height:Float, depthOrLayers:Float, out:js.lib.Uint8Array):Bool;
+  public function write(state:Dynamic, mipLevel:Float, origin:Array<Float>, extent:Array<Float>, bytes:js.lib.Uint8Array):Bool;
+  public static function createGlCustomTexture(state:Dynamic, descriptor:Dynamic):Null<flight.esm.types.oop.Types.GlCustomTexture>;
+  public static function from(raw:flight.esm.types.render_gl.Types.GlCustomTexture):flight.esm.types.oop.Types.GlCustomTexture;
+}
+
+@:jsRequire("@flighthq/oop", "GlCustomTextureDescriptor")
+extern class GlCustomTextureDescriptor {
+  public function new(raw:flight.esm.types.render_gl.Types.GlCustomTextureDescriptor);
+  public final raw:flight.esm.types.render_gl.Types.GlCustomTextureDescriptor;
+  public final depthOrArrayLayers:Float;
+  public final dimension:flight.esm.types.render_gl.Types.GlCustomTextureDimension;
+  public final format:flight.esm.types.render_gl.Types.GlCustomTextureFormat;
+  public final height:Float;
+  public final mipLevelCount:Float;
+  public final width:Float;
+  public function explain(state:Dynamic):flight.esm.types.render_gl.Types.GlCustomTextureExplanation;
+  public static function create(dimension:flight.esm.types.render_gl.Types.GlCustomTextureDimension, format:flight.esm.types.render_gl.Types.GlCustomTextureFormat, width:Float, height:Float, depthOrArrayLayers:Float, mipLevelCount:Float):flight.esm.types.oop.Types.GlCustomTextureDescriptor;
+  public static function from(raw:flight.esm.types.render_gl.Types.GlCustomTextureDescriptor):flight.esm.types.oop.Types.GlCustomTextureDescriptor;
+  public static function get(texture:Dynamic):flight.esm.types.oop.Types.GlCustomTextureDescriptor;
+}
+
+@:jsRequire("@flighthq/oop", "GlCustomTextureView")
+extern class GlCustomTextureView {
+  public function new(raw:flight.esm.types.render_gl.Types.GlCustomTextureView);
+  public final raw:flight.esm.types.render_gl.Types.GlCustomTextureView;
+  public final baseMipLevel:Float;
+  public final mipLevelCount:Float;
+  public final texture:flight.esm.types.oop.Types.GlCustomTexture;
+  public function destroy():Void;
+  public static function createGlCustomTextureView(texture:Dynamic, baseMipLevel:Float, mipLevelCount:Float):Null<flight.esm.types.oop.Types.GlCustomTextureView>;
+  public static function from(raw:flight.esm.types.render_gl.Types.GlCustomTextureView):flight.esm.types.oop.Types.GlCustomTextureView;
 }
 
 @:jsRequire("@flighthq/oop", "GlEffectState")
@@ -3350,6 +3567,8 @@ extern class GlScreenRenderTarget {
 extern class GlTextureRenderTarget {
   public function new(raw:flight.esm.types.render_gl.Types.GlTextureRenderTarget);
   public final raw:flight.esm.types.render_gl.Types.GlTextureRenderTarget;
+  public final callerAttachments:Array<flight.esm.types.render_gl.Types.GlCustomTexture>;
+  public final callerOwned:Bool;
   public final colorFormats:Array<flight.esm.types.render_contract.Types.RenderTargetFormat>;
   public final colorRenderbuffers:Array<Dynamic>;
   public final depth:flight.esm.types.render_contract.Types.RenderTargetDepth;
@@ -3386,6 +3605,7 @@ extern class GlitchEffect {
   public final padding:flight.esm.types.render.Types.EffectPadding;
   public final seed:Null<Float>;
   public final inputs:Array<flight.esm.types.effects_contract.Types.EffectInput>;
+  public final stepName:Null<String>;
   public function canLerp(b:Dynamic):Bool;
   public function lerp(b:Dynamic, t:Float, out:Dynamic, ?roles:Dynamic):Bool;
   public function normalize(out:Dynamic):Bool;
@@ -3442,6 +3662,7 @@ extern class GodRaysEffect {
   public function computeSampleWeight(sampleIndex:Float):Float;
   public function computeStepSize(px:Float, py:Float, out:Array<Float>):Void;
   public final inputs:Array<flight.esm.types.effects_contract.Types.EffectInput>;
+  public final stepName:Null<String>;
   public function canLerp(b:Dynamic):Bool;
   public function lerp(b:Dynamic, t:Float, out:Dynamic, ?roles:Dynamic):Bool;
   public function normalize(out:Dynamic):Bool;
@@ -3467,6 +3688,7 @@ extern class GradientBevelEffect {
   public final sourceMode:Null<String>;
   public final strength:Null<Float>;
   public final inputs:Array<flight.esm.types.effects_contract.Types.EffectInput>;
+  public final stepName:Null<String>;
   public function canLerp(b:Dynamic):Bool;
   public function lerp(b:Dynamic, t:Float, out:Dynamic, ?roles:Dynamic):Bool;
   public function normalize(out:Dynamic):Bool;
@@ -3489,6 +3711,7 @@ extern class GradientGlowEffect {
   public final sourceMode:Null<String>;
   public final strength:Null<Float>;
   public final inputs:Array<flight.esm.types.effects_contract.Types.EffectInput>;
+  public final stepName:Null<String>;
   public function canLerp(b:Dynamic):Bool;
   public function lerp(b:Dynamic, t:Float, out:Dynamic, ?roles:Dynamic):Bool;
   public function normalize(out:Dynamic):Bool;
@@ -3530,6 +3753,7 @@ extern class HalftoneEffect {
   public final kind:String;
   public final scale:Null<Float>;
   public final inputs:Array<flight.esm.types.effects_contract.Types.EffectInput>;
+  public final stepName:Null<String>;
   public function canLerp(b:Dynamic):Bool;
   public function lerp(b:Dynamic, t:Float, out:Dynamic, ?roles:Dynamic):Bool;
   public function normalize(out:Dynamic):Bool;
@@ -3745,6 +3969,7 @@ extern class InnerGlowEffect {
   public final sourceMode:Null<String>;
   public final strength:Null<Float>;
   public final inputs:Array<flight.esm.types.effects_contract.Types.EffectInput>;
+  public final stepName:Null<String>;
   public function canLerp(b:Dynamic):Bool;
   public function lerp(b:Dynamic, t:Float, out:Dynamic, ?roles:Dynamic):Bool;
   public function normalize(out:Dynamic):Bool;
@@ -3768,6 +3993,7 @@ extern class InnerShadowEffect {
   public final sourceMode:Null<String>;
   public final strength:Null<Float>;
   public final inputs:Array<flight.esm.types.effects_contract.Types.EffectInput>;
+  public final stepName:Null<String>;
   public function canLerp(b:Dynamic):Bool;
   public function lerp(b:Dynamic, t:Float, out:Dynamic, ?roles:Dynamic):Bool;
   public function normalize(out:Dynamic):Bool;
@@ -3879,6 +4105,7 @@ extern class InteractionManager {
   public final doubleClickDelay:Float;
   public final doubleClickDistance:Float;
   public final enabled:Bool;
+  public final hitSlop:Float;
   public final pointerCaptures:js.lib.Map<Float, Dynamic>;
   public final pointerStates:js.lib.Map<Float, flight.esm.types.interaction.Types.InteractionPointerState<Dynamic>>;
   public final precise:Bool;
@@ -3945,6 +4172,7 @@ extern class KuwaharaEffect {
   public function computeSectorPixelCount():Float;
   public function computeSectorSize():Float;
   public final inputs:Array<flight.esm.types.effects_contract.Types.EffectInput>;
+  public final stepName:Null<String>;
   public function canLerp(b:Dynamic):Bool;
   public function lerp(b:Dynamic, t:Float, out:Dynamic, ?roles:Dynamic):Bool;
   public function normalize(out:Dynamic):Bool;
@@ -4022,6 +4250,7 @@ extern class LensDirtEffect {
   public final seed:Null<Float>;
   public final threshold:Null<Float>;
   public final inputs:Array<flight.esm.types.effects_contract.Types.EffectInput>;
+  public final stepName:Null<String>;
   public function canLerp(b:Dynamic):Bool;
   public function lerp(b:Dynamic, t:Float, out:Dynamic, ?roles:Dynamic):Bool;
   public function normalize(out:Dynamic):Bool;
@@ -4037,6 +4266,7 @@ extern class LensDistortionEffect {
   public final kind:String;
   public final scale:Null<Float>;
   public final inputs:Array<flight.esm.types.effects_contract.Types.EffectInput>;
+  public final stepName:Null<String>;
   public function canLerp(b:Dynamic):Bool;
   public function lerp(b:Dynamic, t:Float, out:Dynamic, ?roles:Dynamic):Bool;
   public function normalize(out:Dynamic):Bool;
@@ -4054,6 +4284,7 @@ extern class LensFlareEffect {
   public final kind:String;
   public final threshold:Null<Float>;
   public final inputs:Array<flight.esm.types.effects_contract.Types.EffectInput>;
+  public final stepName:Null<String>;
   public function canLerp(b:Dynamic):Bool;
   public function lerp(b:Dynamic, t:Float, out:Dynamic, ?roles:Dynamic):Bool;
   public function normalize(out:Dynamic):Bool;
@@ -4471,6 +4702,7 @@ extern class MedianEffect {
   public final padding:flight.esm.types.render.Types.EffectPadding;
   public final radius:Null<Float>;
   public final inputs:Array<flight.esm.types.effects_contract.Types.EffectInput>;
+  public final stepName:Null<String>;
   public function canLerp(b:Dynamic):Bool;
   public function lerp(b:Dynamic, t:Float, out:Dynamic, ?roles:Dynamic):Bool;
   public function normalize(out:Dynamic):Bool;
@@ -4719,21 +4951,27 @@ extern class MorphShape {
   public function appendMorphShapeLineGradientStyle(gradientType:flight.esm.types.shape.Types.GradientType, start:Dynamic, end:Dynamic, ?spreadMethod:Null<String>, ?interpolationMethod:Null<String>):Bool;
   public function appendMorphShapeLineStyle(start:flight.esm.types.shape.Types.MorphShapeLineEndpoint, end:flight.esm.types.shape.Types.MorphShapeLineEndpoint, ?pixelHinting:Null<Bool>, ?scaleMode:Null<String>, ?caps:Null<String>, ?joints:Null<String>, ?miterLimit:Null<Float>):Void;
   public function appendMorphShapePath(?morph:Null<flight.esm.types.path.Types.PathMorph>):flight.esm.types.oop.Types.Path;
+  public function restorePaintBindings(snapshot:flight.esm.types.shape.Types.MorphShapeBindingSnapshot<flight.esm.types.shape.Types.MorphShapePaintBinding>):Bool;
+  public function restorePathBindings(snapshot:flight.esm.types.shape.Types.MorphShapeBindingSnapshot<flight.esm.types.shape.Types.MorphShapePathBinding>):Bool;
+  public function savePaintBindings():Null<flight.esm.types.shape.Types.MorphShapeBindingSnapshot<flight.esm.types.shape.Types.MorphShapePaintBinding>>;
+  public function savePathBindings():Null<flight.esm.types.shape.Types.MorphShapeBindingSnapshot<flight.esm.types.shape.Types.MorphShapePathBinding>>;
+  public function setPrimaryMorph(morph:flight.esm.types.path.Types.PathMorph):Bool;
   public final commandCount:Float;
   public final commands:Array<flight.esm.types.shape.Types.ShapeCommandToken>;
   public final rasterScale:Float;
   public final rasterScaleMode:flight.esm.types.scene2d.Types.RasterScaleMode;
   public function appendArc(centerX:Float, centerY:Float, radius:Float, startAngle:Float, endAngle:Float, ?anticlockwise:Null<Bool>):Void;
-  public function appendBeginFill(color:Float, ?alpha:Null<Float>):Void;
-  public function appendBeginGradientFill(gradientType:flight.esm.types.shape.Types.GradientType, colors:Array<Float>, alphas:Array<Float>, ratios:Array<Float>, ?matrix:Dynamic, ?spreadMethod:Null<String>, ?interpolationMethod:Null<String>, ?focalPointRatio:Null<Float>):Void;
+  public function appendBeginFill(color:Float):Void;
+  public function appendBeginGradientFill(gradientType:flight.esm.types.shape.Types.GradientType, colors:Array<Float>, ratios:Array<Float>, ?matrix:Dynamic, ?spreadMethod:Null<String>, ?interpolationMethod:Null<String>, ?focalPointRatio:Null<Float>):Void;
   public function appendCircle(centerX:Float, centerY:Float, radius:Float):Void;
   public function appendCubicCurveTo(controlX1:Float, controlY1:Float, controlX2:Float, controlY2:Float, x:Float, y:Float):Void;
   public function appendDrawTriangles(vertices:Array<Float>, ?indices:Null<Array<Float>>, ?uvtData:Null<Array<Float>>, ?culling:Null<String>):Void;
   public function appendEllipse(centerX:Float, centerY:Float, radiusX:Float, radiusY:Float):Void;
   public function appendEllipticalArcTo(radiusX:Float, radiusY:Float, xAxisRotation:Float, largeArc:Bool, sweep:Bool, x:Float, y:Float):Void;
   public function appendEndFill():Void;
-  public function appendLineGradientStyle(gradientType:flight.esm.types.shape.Types.GradientType, colors:Array<Float>, alphas:Array<Float>, ratios:Array<Float>, ?matrix:Dynamic, ?spreadMethod:Null<String>, ?interpolationMethod:Null<String>, ?focalPointRatio:Null<Float>):Void;
-  public function appendLineStyle(thickness:Null<Float>, color:Float, ?alpha:Null<Float>, ?pixelHinting:Null<Bool>, ?scaleMode:Null<String>, ?caps:Null<String>, ?joints:Null<String>, ?miterLimit:Null<Float>):Void;
+  public function appendEndStroke():Void;
+  public function appendLineGradientStyle(thickness:Float, gradientType:flight.esm.types.shape.Types.GradientType, colors:Array<Float>, ratios:Array<Float>, ?matrix:Dynamic, ?spreadMethod:Null<String>, ?interpolationMethod:Null<String>, ?focalPointRatio:Null<Float>, ?options:Null<flight.esm.types.shape.Types.ShapeLineOptions>):Void;
+  public function appendLineStyle(thickness:Float, color:Float, ?options:Null<flight.esm.types.shape.Types.ShapeLineOptions>):Void;
   public function appendLineTo(x:Float, y:Float):Void;
   public function appendMoveTo(x:Float, y:Float):Void;
   public function appendPath(commands:Array<Float>, pathData:Array<Float>, ?winding:Null<String>):Void;
@@ -4874,7 +5112,6 @@ extern class MorphShapeData {
 extern class MorphShapeGradientEndpoint {
   public function new(raw:flight.esm.types.shape.Types.MorphShapeGradientEndpoint);
   public final raw:flight.esm.types.shape.Types.MorphShapeGradientEndpoint;
-  public final alphas:Array<Float>;
   public final colors:Array<Float>;
   public final focalPointRatio:Null<Float>;
   public final matrix:Null<flight.esm.types.oop.Types.Matrix>;
@@ -4892,6 +5129,7 @@ extern class MotionBlurEffect {
   public final kind:String;
   public final samples:Null<Float>;
   public final inputs:Array<flight.esm.types.effects_contract.Types.EffectInput>;
+  public final stepName:Null<String>;
   public function canLerp(b:Dynamic):Bool;
   public function lerp(b:Dynamic, t:Float, out:Dynamic, ?roles:Dynamic):Bool;
   public function normalize(out:Dynamic):Bool;
@@ -5666,6 +5904,7 @@ extern class OuterGlowEffect {
   public final sourceMode:Null<String>;
   public final strength:Null<Float>;
   public final inputs:Array<flight.esm.types.effects_contract.Types.EffectInput>;
+  public final stepName:Null<String>;
   public function canLerp(b:Dynamic):Bool;
   public function lerp(b:Dynamic, t:Float, out:Dynamic, ?roles:Dynamic):Bool;
   public function normalize(out:Dynamic):Bool;
@@ -5685,6 +5924,7 @@ extern class OutlineEffect {
   public function computeEdgeParams(out:Array<Float>):Void;
   public function computeThicknessPx():Float;
   public final inputs:Array<flight.esm.types.effects_contract.Types.EffectInput>;
+  public final stepName:Null<String>;
   public function canLerp(b:Dynamic):Bool;
   public function lerp(b:Dynamic, t:Float, out:Dynamic, ?roles:Dynamic):Bool;
   public function normalize(out:Dynamic):Bool;
@@ -5712,6 +5952,7 @@ extern class PanniniProjectionEffect {
   public final crop:Null<Float>;
   public final kind:String;
   public final inputs:Array<flight.esm.types.effects_contract.Types.EffectInput>;
+  public final stepName:Null<String>;
   public function canLerp(b:Dynamic):Bool;
   public function lerp(b:Dynamic, t:Float, out:Dynamic, ?roles:Dynamic):Bool;
   public function normalize(out:Dynamic):Bool;
@@ -7860,6 +8101,7 @@ extern class PixelateEffect {
   public final kind:String;
   public final size:Null<Float>;
   public final inputs:Array<flight.esm.types.effects_contract.Types.EffectInput>;
+  public final stepName:Null<String>;
   public function canLerp(b:Dynamic):Bool;
   public function lerp(b:Dynamic, t:Float, out:Dynamic, ?roles:Dynamic):Bool;
   public function normalize(out:Dynamic):Bool;
@@ -7949,6 +8191,7 @@ extern class PosterizeEffect {
   public final kind:String;
   public final levels:Null<Float>;
   public final inputs:Array<flight.esm.types.effects_contract.Types.EffectInput>;
+  public final stepName:Null<String>;
   public function canLerp(b:Dynamic):Bool;
   public function lerp(b:Dynamic, t:Float, out:Dynamic, ?roles:Dynamic):Bool;
   public function normalize(out:Dynamic):Bool;
@@ -8196,6 +8439,7 @@ extern class RadialBlurEffect {
   public final samples:Null<Float>;
   public final strength:Null<Float>;
   public final inputs:Array<flight.esm.types.effects_contract.Types.EffectInput>;
+  public final stepName:Null<String>;
   public function canLerp(b:Dynamic):Bool;
   public function lerp(b:Dynamic, t:Float, out:Dynamic, ?roles:Dynamic):Bool;
   public function normalize(out:Dynamic):Bool;
@@ -8839,8 +9083,8 @@ extern class Scale9Shape {
   public final rasterScale:Float;
   public final rasterScaleMode:flight.esm.types.scene2d.Types.RasterScaleMode;
   public function appendArc(centerX:Float, centerY:Float, radius:Float, startAngle:Float, endAngle:Float, ?anticlockwise:Null<Bool>):Void;
-  public function appendBeginFill(color:Float, ?alpha:Null<Float>):Void;
-  public function appendBeginGradientFill(gradientType:flight.esm.types.shape.Types.GradientType, colors:Array<Float>, alphas:Array<Float>, ratios:Array<Float>, ?matrix:Dynamic, ?spreadMethod:Null<String>, ?interpolationMethod:Null<String>, ?focalPointRatio:Null<Float>):Void;
+  public function appendBeginFill(color:Float):Void;
+  public function appendBeginGradientFill(gradientType:flight.esm.types.shape.Types.GradientType, colors:Array<Float>, ratios:Array<Float>, ?matrix:Dynamic, ?spreadMethod:Null<String>, ?interpolationMethod:Null<String>, ?focalPointRatio:Null<Float>):Void;
   public function appendBeginTextureFill(texture:flight.esm.types.texture_contract.Types.Texture, ?matrix:Dynamic):Void;
   public function appendCircle(centerX:Float, centerY:Float, radius:Float):Void;
   public function appendCubicCurveTo(controlX1:Float, controlY1:Float, controlX2:Float, controlY2:Float, x:Float, y:Float):Void;
@@ -8848,8 +9092,9 @@ extern class Scale9Shape {
   public function appendEllipse(centerX:Float, centerY:Float, radiusX:Float, radiusY:Float):Void;
   public function appendEllipticalArcTo(radiusX:Float, radiusY:Float, xAxisRotation:Float, largeArc:Bool, sweep:Bool, x:Float, y:Float):Void;
   public function appendEndFill():Void;
-  public function appendLineGradientStyle(gradientType:flight.esm.types.shape.Types.GradientType, colors:Array<Float>, alphas:Array<Float>, ratios:Array<Float>, ?matrix:Dynamic, ?spreadMethod:Null<String>, ?interpolationMethod:Null<String>, ?focalPointRatio:Null<Float>):Void;
-  public function appendLineStyle(thickness:Null<Float>, color:Float, ?alpha:Null<Float>, ?pixelHinting:Null<Bool>, ?scaleMode:Null<String>, ?caps:Null<String>, ?joints:Null<String>, ?miterLimit:Null<Float>):Void;
+  public function appendEndStroke():Void;
+  public function appendLineGradientStyle(thickness:Float, gradientType:flight.esm.types.shape.Types.GradientType, colors:Array<Float>, ratios:Array<Float>, ?matrix:Dynamic, ?spreadMethod:Null<String>, ?interpolationMethod:Null<String>, ?focalPointRatio:Null<Float>, ?options:Null<flight.esm.types.shape.Types.ShapeLineOptions>):Void;
+  public function appendLineStyle(thickness:Float, color:Float, ?options:Null<flight.esm.types.shape.Types.ShapeLineOptions>):Void;
   public function appendLineTextureStyle(texture:flight.esm.types.texture_contract.Types.Texture, ?matrix:Dynamic):Void;
   public function appendLineTo(x:Float, y:Float):Void;
   public function appendMoveTo(x:Float, y:Float):Void;
@@ -9081,6 +9326,7 @@ extern class ScanlinesEffect {
   public final intensity:Null<Float>;
   public final kind:String;
   public final inputs:Array<flight.esm.types.effects_contract.Types.EffectInput>;
+  public final stepName:Null<String>;
   public function canLerp(b:Dynamic):Bool;
   public function lerp(b:Dynamic, t:Float, out:Dynamic, ?roles:Dynamic):Bool;
   public function normalize(out:Dynamic):Bool;
@@ -9306,6 +9552,7 @@ extern class ScreenSpaceFogEffect {
   public final kind:String;
   public final near:Null<Float>;
   public final inputs:Array<flight.esm.types.effects_contract.Types.EffectInput>;
+  public final stepName:Null<String>;
   public function canLerp(b:Dynamic):Bool;
   public function lerp(b:Dynamic, t:Float, out:Dynamic, ?roles:Dynamic):Bool;
   public function normalize(out:Dynamic):Bool;
@@ -9477,8 +9724,8 @@ extern class Shape {
   public final rasterScale:Float;
   public final rasterScaleMode:flight.esm.types.scene2d.Types.RasterScaleMode;
   public function appendArc(centerX:Float, centerY:Float, radius:Float, startAngle:Float, endAngle:Float, ?anticlockwise:Null<Bool>):Void;
-  public function appendBeginFill(color:Float, ?alpha:Null<Float>):Void;
-  public function appendBeginGradientFill(gradientType:flight.esm.types.shape.Types.GradientType, colors:Array<Float>, alphas:Array<Float>, ratios:Array<Float>, ?matrix:Dynamic, ?spreadMethod:Null<String>, ?interpolationMethod:Null<String>, ?focalPointRatio:Null<Float>):Void;
+  public function appendBeginFill(color:Float):Void;
+  public function appendBeginGradientFill(gradientType:flight.esm.types.shape.Types.GradientType, colors:Array<Float>, ratios:Array<Float>, ?matrix:Dynamic, ?spreadMethod:Null<String>, ?interpolationMethod:Null<String>, ?focalPointRatio:Null<Float>):Void;
   public function appendBeginTextureFill(texture:flight.esm.types.texture_contract.Types.Texture, ?matrix:Dynamic):Void;
   public function appendCircle(centerX:Float, centerY:Float, radius:Float):Void;
   public function appendCubicCurveTo(controlX1:Float, controlY1:Float, controlX2:Float, controlY2:Float, x:Float, y:Float):Void;
@@ -9486,8 +9733,9 @@ extern class Shape {
   public function appendEllipse(centerX:Float, centerY:Float, radiusX:Float, radiusY:Float):Void;
   public function appendEllipticalArcTo(radiusX:Float, radiusY:Float, xAxisRotation:Float, largeArc:Bool, sweep:Bool, x:Float, y:Float):Void;
   public function appendEndFill():Void;
-  public function appendLineGradientStyle(gradientType:flight.esm.types.shape.Types.GradientType, colors:Array<Float>, alphas:Array<Float>, ratios:Array<Float>, ?matrix:Dynamic, ?spreadMethod:Null<String>, ?interpolationMethod:Null<String>, ?focalPointRatio:Null<Float>):Void;
-  public function appendLineStyle(thickness:Null<Float>, color:Float, ?alpha:Null<Float>, ?pixelHinting:Null<Bool>, ?scaleMode:Null<String>, ?caps:Null<String>, ?joints:Null<String>, ?miterLimit:Null<Float>):Void;
+  public function appendEndStroke():Void;
+  public function appendLineGradientStyle(thickness:Float, gradientType:flight.esm.types.shape.Types.GradientType, colors:Array<Float>, ratios:Array<Float>, ?matrix:Dynamic, ?spreadMethod:Null<String>, ?interpolationMethod:Null<String>, ?focalPointRatio:Null<Float>, ?options:Null<flight.esm.types.shape.Types.ShapeLineOptions>):Void;
+  public function appendLineStyle(thickness:Float, color:Float, ?options:Null<flight.esm.types.shape.Types.ShapeLineOptions>):Void;
   public function appendLineTextureStyle(texture:flight.esm.types.texture_contract.Types.Texture, ?matrix:Dynamic):Void;
   public function appendLineTo(x:Float, y:Float):Void;
   public function appendMoveTo(x:Float, y:Float):Void;
@@ -9631,7 +9879,9 @@ extern class ShapedRun {
   public final glyphs:Array<flight.esm.types.textshaper.Types.ShapedGlyph>;
   public final script:String;
   public function clear():Void;
+  public function getGlyphInto(index:Float, out:flight.esm.types.textshaper.Types.ShapedGlyph):Bool;
   public function release():Void;
+  public function setGlyphPosition(index:Float, xAdvance:Float, yAdvance:Float, xOffset:Float, yOffset:Float):Bool;
   public static function acquire():flight.esm.types.oop.Types.ShapedRun;
   public static function from(raw:flight.esm.types.textshaper.Types.ShapedRun):flight.esm.types.oop.Types.ShapedRun;
 }
@@ -9666,6 +9916,7 @@ extern class SharpenEffect {
   public final amount:Null<Float>;
   public final kind:String;
   public final inputs:Array<flight.esm.types.effects_contract.Types.EffectInput>;
+  public final stepName:Null<String>;
   public function canLerp(b:Dynamic):Bool;
   public function lerp(b:Dynamic, t:Float, out:Dynamic, ?roles:Dynamic):Bool;
   public function normalize(out:Dynamic):Bool;
@@ -9798,6 +10049,7 @@ extern class SketchEffect {
   public final strength:Null<Float>;
   public function computeEdgeParams(out:Array<Float>):Void;
   public final inputs:Array<flight.esm.types.effects_contract.Types.EffectInput>;
+  public final stepName:Null<String>;
   public function canLerp(b:Dynamic):Bool;
   public function lerp(b:Dynamic, t:Float, out:Dynamic, ?roles:Dynamic):Bool;
   public function normalize(out:Dynamic):Bool;
@@ -9833,6 +10085,7 @@ extern class SmaaEffect {
   public final kind:String;
   public final threshold:Null<Float>;
   public final inputs:Array<flight.esm.types.effects_contract.Types.EffectInput>;
+  public final stepName:Null<String>;
   public function canLerp(b:Dynamic):Bool;
   public function lerp(b:Dynamic, t:Float, out:Dynamic, ?roles:Dynamic):Bool;
   public function normalize(out:Dynamic):Bool;
@@ -10362,6 +10615,7 @@ extern class SsaoEffect {
   public final radius:Null<Float>;
   public final samples:Null<Float>;
   public final inputs:Array<flight.esm.types.effects_contract.Types.EffectInput>;
+  public final stepName:Null<String>;
   public function canLerp(b:Dynamic):Bool;
   public function lerp(b:Dynamic, t:Float, out:Dynamic, ?roles:Dynamic):Bool;
   public function normalize(out:Dynamic):Bool;
@@ -10378,6 +10632,7 @@ extern class SsrEffect {
   public final resolution:Null<Float>;
   public final steps:Null<Float>;
   public final inputs:Array<flight.esm.types.effects_contract.Types.EffectInput>;
+  public final stepName:Null<String>;
   public function canLerp(b:Dynamic):Bool;
   public function lerp(b:Dynamic, t:Float, out:Dynamic, ?roles:Dynamic):Bool;
   public function normalize(out:Dynamic):Bool;
@@ -10533,6 +10788,20 @@ extern class StorageSignals {
   public static function from(raw:flight.esm.types.preferences_contract.Types.StorageSignals):flight.esm.types.oop.Types.StorageSignals;
 }
 
+@:jsRequire("@flighthq/oop", "SurfaceFit")
+extern class SurfaceFit {
+  public function new(?raw:flight.esm.types.surface.Types.SurfaceFit);
+  public final raw:flight.esm.types.surface.Types.SurfaceFit;
+  public final height:Float;
+  public final scale:Float;
+  public final width:Float;
+  public final x:Float;
+  public final y:Float;
+  public function compute(contentWidth:Float, contentHeight:Float, containerWidth:Float, containerHeight:Float, mode:flight.esm.types.surface.Types.SurfaceFitMode):flight.esm.types.oop.Types.SurfaceFit;
+  public static function create():flight.esm.types.oop.Types.SurfaceFit;
+  public static function from(raw:flight.esm.types.surface.Types.SurfaceFit):flight.esm.types.oop.Types.SurfaceFit;
+}
+
 @:jsRequire("@flighthq/oop", "SvgRegistry")
 extern class SvgRegistry {
   public function new(?raw:flight.esm.types.scene2d_formats_contract.Types.SvgRegistry);
@@ -10550,6 +10819,7 @@ extern class TaaEffect {
   public final feedback:Null<Float>;
   public final kind:String;
   public final inputs:Array<flight.esm.types.effects_contract.Types.EffectInput>;
+  public final stepName:Null<String>;
   public function canLerp(b:Dynamic):Bool;
   public function lerp(b:Dynamic, t:Float, out:Dynamic, ?roles:Dynamic):Bool;
   public function normalize(out:Dynamic):Bool;
@@ -11282,6 +11552,7 @@ extern class TiltShiftEffect {
   public final padding:flight.esm.types.render.Types.EffectPadding;
   public final width:Null<Float>;
   public final inputs:Array<flight.esm.types.effects_contract.Types.EffectInput>;
+  public final stepName:Null<String>;
   public function canLerp(b:Dynamic):Bool;
   public function lerp(b:Dynamic, t:Float, out:Dynamic, ?roles:Dynamic):Bool;
   public function normalize(out:Dynamic):Bool;
@@ -11382,6 +11653,7 @@ extern class ToneMapEffect {
   public final operator_:Null<String>;
   public final white:Null<Float>;
   public final inputs:Array<flight.esm.types.effects_contract.Types.EffectInput>;
+  public final stepName:Null<String>;
   public function canLerp(b:Dynamic):Bool;
   public function lerp(b:Dynamic, t:Float, out:Dynamic, ?roles:Dynamic):Bool;
   public function normalize(out:Dynamic):Bool;
@@ -11986,6 +12258,7 @@ extern class VignetteEffect {
   public final radius:Null<Float>;
   public final softness:Null<Float>;
   public final inputs:Array<flight.esm.types.effects_contract.Types.EffectInput>;
+  public final stepName:Null<String>;
   public function canLerp(b:Dynamic):Bool;
   public function lerp(b:Dynamic, t:Float, out:Dynamic, ?roles:Dynamic):Bool;
   public function normalize(out:Dynamic):Bool;
@@ -12005,6 +12278,7 @@ extern class VolumetricLightEffect {
   public final samples:Null<Float>;
   public final scattering:Null<Float>;
   public final inputs:Array<flight.esm.types.effects_contract.Types.EffectInput>;
+  public final stepName:Null<String>;
   public function canLerp(b:Dynamic):Bool;
   public function lerp(b:Dynamic, t:Float, out:Dynamic, ?roles:Dynamic):Bool;
   public function normalize(out:Dynamic):Bool;
@@ -12035,6 +12309,30 @@ extern class VoxelGrid {
   public static function get(texture:flight.esm.types.texture_contract.Types.TextureLike):Null<flight.esm.types.oop.Types.TextureSource>;
 }
 
+@:jsRequire("@flighthq/oop", "WebAudioUnlock")
+extern class WebAudioUnlock {
+  public function new(raw:flight.esm.types.host_web.Types.WebAudioUnlock);
+  public final raw:flight.esm.types.host_web.Types.WebAudioUnlock;
+  public final audioDevice:flight.esm.types.media.Types.HostAudioDeviceCapability;
+  public final device:Null<flight.esm.types.host_contract.Types.AudioDeviceHandle>;
+  public final sampleRate:Float;
+  public function attach(target:js.html.EventTarget):(() -> Void);
+  public function ensureDevice():flight.esm.types.host_contract.Types.AudioDeviceHandle;
+  public static function create(audioDevice:flight.esm.types.media.Types.HostAudioDeviceCapability, sampleRate:Float):flight.esm.types.oop.Types.WebAudioUnlock;
+  public static function from(raw:flight.esm.types.host_web.Types.WebAudioUnlock):flight.esm.types.oop.Types.WebAudioUnlock;
+}
+
+@:jsRequire("@flighthq/oop", "WebInputIngressSource")
+extern class WebInputIngressSource {
+  public function new(raw:flight.esm.types.host_web.Types.WebInputIngressSource);
+  public final raw:flight.esm.types.host_web.Types.WebInputIngressSource;
+  public final handle:Dynamic;
+  public final pixelRatio:Float;
+  public final provider:Dynamic;
+  public static function create(target:js.html.EventTarget, ?pixelRatio:Null<Float>):flight.esm.types.oop.Types.WebInputIngressSource;
+  public static function from(raw:flight.esm.types.host_web.Types.WebInputIngressSource):flight.esm.types.oop.Types.WebInputIngressSource;
+}
+
 @:jsRequire("@flighthq/oop", "WgpuBlendComponentRealization")
 extern class WgpuBlendComponentRealization {
   public function new(raw:flight.esm.types.render_wgpu.Types.WgpuBlendComponentRealization);
@@ -12054,6 +12352,19 @@ extern class WgpuBlendRealization {
   public final color:flight.esm.types.oop.Types.WgpuBlendComponentRealization;
   public static function create(colorSrcFactor:flight.esm.types.render_wgpu.Types.WgpuBlendFactor, colorDstFactor:flight.esm.types.render_wgpu.Types.WgpuBlendFactor, colorOperation:flight.esm.types.render_wgpu.Types.WgpuBlendOperation, alphaSrcFactor:flight.esm.types.render_wgpu.Types.WgpuBlendFactor, alphaDstFactor:flight.esm.types.render_wgpu.Types.WgpuBlendFactor, alphaOperation:flight.esm.types.render_wgpu.Types.WgpuBlendOperation):flight.esm.types.oop.Types.WgpuBlendRealization;
   public static function from(raw:flight.esm.types.render_wgpu.Types.WgpuBlendRealization):flight.esm.types.oop.Types.WgpuBlendRealization;
+}
+
+@:jsRequire("@flighthq/oop", "WgpuCustomShaderEffectBindings")
+extern class WgpuCustomShaderEffectBindings {
+  public function new(raw:flight.esm.types.effects_wgpu.Types.WgpuCustomShaderEffectBindings);
+  public final raw:flight.esm.types.effects_wgpu.Types.WgpuCustomShaderEffectBindings;
+  public final bitmapInputs:Array<String>;
+  public final uniformByteSize:Float;
+  public final uniforms:Array<Dynamic>;
+  public function setBitmapBinding(name:String):flight.esm.types.oop.Types.WgpuCustomShaderEffectBindings;
+  public function setUniformBinding(name:String, byteOffset:Float, valueCount:Float, byteStride:Float):flight.esm.types.oop.Types.WgpuCustomShaderEffectBindings;
+  public static function create(uniformByteSize:Float):flight.esm.types.oop.Types.WgpuCustomShaderEffectBindings;
+  public static function from(raw:flight.esm.types.effects_wgpu.Types.WgpuCustomShaderEffectBindings):flight.esm.types.oop.Types.WgpuCustomShaderEffectBindings;
 }
 
 @:jsRequire("@flighthq/oop", "WgpuDevice")
@@ -12130,7 +12441,16 @@ extern class WgpuRenderState {
   public final registries:flight.esm.types.render_wgpu_contract.Types.WgpuRenderRegistries;
   public function acquireTexture(pool:Dynamic, descriptor:flight.esm.types.render_contract.Types.RenderTargetDescriptor):flight.esm.types.render_contract.Types.RenderTexture;
   public function beginFrame():Void;
+  public function copyTextureToTexture(source:flight.esm.types.render_wgpu_contract.Types.WgpuTexture, sourceMip:Float, sourceX:Float, sourceY:Float, sourceZ:Float, destination:flight.esm.types.render_wgpu_contract.Types.WgpuTexture, destinationMip:Float, destinationX:Float, destinationY:Float, destinationZ:Float, width:Float, height:Float, depthOrLayers:Float):Bool;
+  public function createAttachmentTexture(width:Float, height:Float, format:flight.esm.types.render_wgpu_contract.Types.WgpuTextureFormat, sampleCount:Float):Null<flight.esm.types.render_wgpu_contract.Types.WgpuTexture>;
+  public function createBindGroup(descriptor:flight.esm.types.render_wgpu_contract.Types.WgpuCustomBindGroupDescriptor):Null<flight.esm.types.render_wgpu_contract.Types.WgpuCustomBindGroup>;
+  public function createBindGroupLayout(descriptor:flight.esm.types.render_wgpu_contract.Types.WgpuCustomBindGroupLayoutDescriptor):Null<flight.esm.types.render_wgpu_contract.Types.WgpuCustomBindGroupLayout>;
+  public function createBuffer(size:Float, usage:Float):Null<flight.esm.types.render_wgpu_contract.Types.WgpuBuffer>;
+  public function createCustomRenderTarget(color:flight.esm.types.render_wgpu_contract.Types.WgpuTexture, depthStencil:flight.esm.types.render_wgpu_contract.Types.WgpuTexture, resolve:Null<flight.esm.types.render_wgpu_contract.Types.WgpuTexture>):Null<flight.esm.types.render_wgpu_contract.Types.WgpuCustomRenderTarget>;
   public function createExternalTexture(handle:flight.esm.types.render_wgpu_contract.Types.WgpuTexture, options:flight.esm.types.render_contract.Types.CreateExternalTextureOptions):flight.esm.types.texture_contract.Types.Texture;
+  public function createSampler(descriptor:flight.esm.types.render_wgpu_contract.Types.WgpuCustomSamplerDescriptor):Dynamic;
+  public function createTexture(descriptor:flight.esm.types.render_wgpu_contract.Types.WgpuCustomTextureDescriptor):Null<flight.esm.types.render_wgpu_contract.Types.WgpuTexture>;
+  public function createTextureView(texture:flight.esm.types.render_wgpu_contract.Types.WgpuTexture, dimension:flight.esm.types.render_wgpu_contract.Types.WgpuTextureViewDimension, baseMipLevel:Float, mipLevelCount:Float, baseArrayLayer:Float, arrayLayerCount:Float):Dynamic;
   public function destroy():Void;
   public function destroyTexture(renderTexture:flight.esm.types.render_contract.Types.RenderTexture):Void;
   public function disposeDeviceSignals():Void;
@@ -12139,12 +12459,16 @@ extern class WgpuRenderState {
   public function enableDeviceSignals():flight.esm.types.render_wgpu_contract.Types.WgpuDeviceSignals;
   public function enableTextureResolverGuards(logState:Dynamic):Void;
   public function explainBlendMode(mode:String):Null<String>;
+  public function explainImmediateData(size:Float):String;
   public function explainTexture(renderTexture:flight.esm.types.render_contract.Types.RenderTexture):flight.esm.types.render_wgpu_contract.Types.WgpuRenderTextureExplanation;
   public function explainTextureResolution(texture:flight.esm.types.texture_contract.Types.TextureLike):flight.esm.types.texture_contract.Types.TextureResolutionExplanation;
+  public function explainWgpuTexture(descriptor:flight.esm.types.render_wgpu_contract.Types.WgpuCustomTextureDescriptor):flight.esm.types.render_wgpu_contract.Types.WgpuCustomTextureExplanation;
+  public function generateTextureMipmaps(texture:flight.esm.types.render_wgpu_contract.Types.WgpuTexture):Bool;
   public function getQuadMaterialRenderer(kind:String):Null<flight.esm.types.render_wgpu_contract.Types.WgpuQuadMaterialRenderer>;
   public function isBlendModeSupported(mode:String):Bool;
   public function isDeviceLost():Bool;
   public function isTextureReady(renderTexture:flight.esm.types.render_contract.Types.RenderTexture):Bool;
+  public function readTexture(texture:flight.esm.types.render_wgpu_contract.Types.WgpuTexture, mipLevel:Float, x:Float, y:Float, z:Float, width:Float, height:Float, depthOrLayers:Float, out:js.lib.Uint8Array):js.lib.Promise<Bool>;
   public function registerBitmapTextureResolver():Void;
   public function registerBlendMode(mode:String, realization:Dynamic):Void;
   public function registerCompressedImageTextureResolver():Void;
@@ -12164,6 +12488,8 @@ extern class WgpuRenderState {
   public function submitFrame():Void;
   public function withFrameBorrow<T>(borrowerState:Dynamic, callback_:(() -> T)):T;
   public function withTextures<T>(pool:Dynamic, descriptors:Array<flight.esm.types.render_contract.Types.RenderTargetDescriptor>, callback_:((textures:Array<flight.esm.types.render_contract.Types.RenderTexture>) -> T)):T;
+  public function writeBuffer(buffer:flight.esm.types.render_wgpu_contract.Types.WgpuBuffer, offset:Float, bytes:js.lib.Uint8Array):Bool;
+  public function writeTexture(texture:flight.esm.types.render_wgpu_contract.Types.WgpuTexture, mipLevel:Float, x:Float, y:Float, z:Float, width:Float, height:Float, depthOrLayers:Float, bytes:js.lib.Uint8Array, bytesPerRow:Float, rowsPerImage:Float):Bool;
   public final allowSmoothing:Bool;
   public final canvasHost:Null<flight.esm.types.surface.Types.HostCanvasCapability>;
   public final currentClipDepth:Float;
@@ -12239,6 +12565,17 @@ extern class WgpuScreenRenderTarget {
   public static function from(raw:flight.esm.types.render_wgpu_contract.Types.WgpuScreenRenderTarget):flight.esm.types.oop.Types.WgpuScreenRenderTarget;
 }
 
+@:jsRequire("@flighthq/oop", "WgpuShaderModule")
+extern class WgpuShaderModule {
+  public function new(raw:Dynamic);
+  public final raw:Dynamic;
+  public final getCompilationInfo:Dynamic;
+  public final label:String;
+  public function createRenderPipelineDescriptor(vertexEntry:String, fragmentEntry:String):flight.esm.types.render_wgpu_contract.Types.WgpuCustomRenderPipelineDescriptor;
+  public static function create(state:Dynamic, wgsl:String):flight.esm.types.oop.Types.WgpuShaderModule;
+  public static function from(raw:Dynamic):flight.esm.types.oop.Types.WgpuShaderModule;
+}
+
 @:jsRequire("@flighthq/oop", "WgpuTextureRenderTarget")
 extern class WgpuTextureRenderTarget {
   public function new(raw:flight.esm.types.render_wgpu_contract.Types.WgpuTextureRenderTarget);
@@ -12270,6 +12607,7 @@ extern class WhiteBalanceEffect {
   public final temperature:Null<Float>;
   public final tint:Null<Float>;
   public final inputs:Array<flight.esm.types.effects_contract.Types.EffectInput>;
+  public final stepName:Null<String>;
   public function canLerp(b:Dynamic):Bool;
   public function lerp(b:Dynamic, t:Float, out:Dynamic, ?roles:Dynamic):Bool;
   public function normalize(out:Dynamic):Bool;

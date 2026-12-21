@@ -35,12 +35,12 @@ abstract MorphShapeGradientPaintBinding(hl.Bytes) {
 	inline function set_commandIndex(value:Int):Int { this.setI32(0, value); return value; }
 	public var endFocalPointRatio(get, set):Float;
 
-	inline function get_endFocalPointRatio():Float return this.getF64(80);
+	inline function get_endFocalPointRatio():Float return this.getF64(56);
 
-	inline function set_endFocalPointRatio(value:Float):Float { this.setF64(80, value); return value; }
+	inline function set_endFocalPointRatio(value:Float):Float { this.setF64(56, value); return value; }
 	public var startFocalPointRatio(get, set):Float;
 
-	inline function get_startFocalPointRatio():Float return this.getF64(232);
+	inline function get_startFocalPointRatio():Float return this.getF64(184);
 
-	inline function set_startFocalPointRatio(value:Float):Float { this.setF64(232, value); return value; }
+	inline function set_startFocalPointRatio(value:Float):Float { this.setF64(184, value); return value; }
 }

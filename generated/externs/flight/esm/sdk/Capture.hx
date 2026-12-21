@@ -5,6 +5,8 @@ package flight.esm.sdk;
 extern class Capture {
   public static final CAPTURE_PARITY_TOLERANCE:Float;
   public static final CAPTURE_REGRESSION_TOLERANCE:Float;
+  public static function captureParityTolerance():Float;
+  public static function captureRegressionTolerance():Float;
   public static function compareCaptureFingerprints(a:String, b:String):Float;
   public static function createCaptureBaseline():flight.esm.types.capture.Types.CaptureBaseline;
   public static function evaluateCaptureParity(a:String, b:String, ?tolerance:Null<Float>):flight.esm.types.capture.Types.CaptureCheckResult;

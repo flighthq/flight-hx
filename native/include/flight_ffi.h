@@ -2967,8 +2967,8 @@ void flight_support_collision_convex3d(void * arg0, double arg1, double arg2, do
 void flight_support_collision_cylinder3d(void * arg0, double arg1, double arg2, double arg3, void * arg4);
 void flight_support_collision_sphere3d(void * arg0, double arg1, double arg2, double arg3, void * arg4);
 void flight_write_vertex_list_support3d(void * arg0, size_t arg1, size_t arg2, double arg3, double arg4, double arg5, void * arg6);
-int64_t flight_feature_index_limit(void);
 int64_t flight_pack_contact_feature_id(bool arg0, int64_t arg1, int64_t arg2, bool arg3);
+int64_t flight_feature_index_limit(void);
 /* Caller owns the return value; call flight_free_collision_contact_manifold2_d when done. */
 void * flight_create_collision_contact_manifold2d(void);
 void flight_clear_collision_contact_manifold2d(void * arg0);
@@ -7627,6 +7627,9 @@ bool flight_set_import_diagnostic_origin(void * arg0, const char * arg1);
 uint32_t flight_get_import_diagnostic_severity(void * arg0);
 /* Stores a valid severity discriminant and returns true; a NULL handle or a value that names no variant returns false and changes nothing. */
 bool flight_set_import_diagnostic_severity(void * arg0, uint32_t arg1);
+int64_t flight_gamepad_axis_kind(const char * arg0);
+int64_t flight_gamepad_button_kind(const char * arg0);
+int64_t flight_gamepad_mapping(const char * arg0);
 void flight_attach_gamepad_input(void * arg0, void * arg1, void * arg2, void * arg3);
 void flight_attach_keyboard_input(void * arg0, void * arg1, void * arg2, void * arg3);
 void flight_attach_pointer_input(void * arg0, void * arg1, void * arg2, void * arg3);
@@ -7688,9 +7691,6 @@ void flight_start_input_key_repeat_timer(void * arg0, void (*arg1)(void *), void
 void flight_stop_input_key_repeat_timer(void * arg0);
 int64_t flight_key_code(const char * arg0);
 int64_t flight_key_modifier(const char * arg0);
-int64_t flight_gamepad_axis_kind(const char * arg0);
-int64_t flight_gamepad_button_kind(const char * arg0);
-int64_t flight_gamepad_mapping(const char * arg0);
 int32_t flight_get_input_gamepad_axis_data_axis(void * arg0);
 int32_t flight_set_input_gamepad_axis_data_axis(void * arg0, int32_t arg1);
 int32_t flight_get_input_gamepad_axis_data_gamepad(void * arg0);
@@ -7921,6 +7921,9 @@ void flight_describe_graph_hit(void * arg0, const FlightNode * arg1, double arg2
 FlightNode * flight_find_graph_hit_target(void * arg0, const FlightNode * arg1, double arg2, double arg3);
 /* The handle is claimed for the duration of the call: a call made with it from inside one of its own callbacks, or concurrently on another thread, is refused and returns the failure value without effect. NULL is refused the same way. A panic inside the call returns the failure value. */
 /* Caller owns the return value; call flight_free_node when done. */
+FlightNode * flight_find_graph_hit_target_nearest(void * arg0, const FlightNode * arg1, double arg2, double arg3, double arg4, int32_t arg5);
+/* The handle is claimed for the duration of the call: a call made with it from inside one of its own callbacks, or concurrently on another thread, is refused and returns the failure value without effect. NULL is refused the same way. A panic inside the call returns the failure value. */
+/* Caller owns the return value; call flight_free_node when done. */
 FlightNode * flight_find_graph_hit_target_precise(void * arg0, const FlightNode * arg1, double arg2, double arg3);
 /* The handle is claimed for the duration of the call: a call made with it from inside one of its own callbacks, or concurrently on another thread, is refused and returns the failure value without effect. NULL is refused the same way. A panic inside the call returns the failure value. */
 void flight_find_graph_hit_targets(void * arg0, const FlightNode * arg1, double arg2, double arg3, FlightNodeArray * arg4);
@@ -8111,6 +8114,8 @@ double flight_get_interaction_manager_double_click_distance(void * arg0);
 double flight_set_interaction_manager_double_click_distance(void * arg0, double arg1);
 bool flight_get_interaction_manager_enabled(void * arg0);
 bool flight_set_interaction_manager_enabled(void * arg0, bool arg1);
+double flight_get_interaction_manager_hit_slop(void * arg0);
+double flight_set_interaction_manager_hit_slop(void * arg0, double arg1);
 bool flight_get_interaction_manager_precise(void * arg0);
 bool flight_set_interaction_manager_precise(void * arg0, bool arg1);
 bool flight_get_interaction_manager_suppress_touch_hover(void * arg0);
@@ -8129,6 +8134,10 @@ bool flight_has_interaction_manager_options_enabled(void * arg0);
 bool flight_clear_interaction_manager_options_enabled(void * arg0);
 bool flight_get_interaction_manager_options_enabled(void * arg0, bool * arg1);
 bool flight_set_interaction_manager_options_enabled(void * arg0, bool arg1);
+bool flight_has_interaction_manager_options_hit_slop(void * arg0);
+bool flight_clear_interaction_manager_options_hit_slop(void * arg0);
+bool flight_get_interaction_manager_options_hit_slop(void * arg0, double * arg1);
+bool flight_set_interaction_manager_options_hit_slop(void * arg0, double arg1);
 bool flight_has_interaction_manager_options_precise(void * arg0);
 bool flight_clear_interaction_manager_options_precise(void * arg0);
 bool flight_get_interaction_manager_options_precise(void * arg0, bool * arg1);
@@ -13053,10 +13062,10 @@ void * flight_create_martinez_path_boolean_kernel(void);
 char * flight_get_path_boolean_fill_rule_string(uint32_t arg0);
 /* Caller owns the return value; call flight_free_string when done. */
 char * flight_get_path_boolean_operation_string(uint32_t arg0);
-/* Borrowed return; do not free; valid while the process remains alive. */
-void * flight_martinez_path_boolean_kernel(void);
 int32_t flight_parse_path_boolean_fill_rule(const char * arg0);
 int32_t flight_parse_path_boolean_operation(const char * arg0);
+/* Borrowed return; do not free; valid while the process remains alive. */
+void * flight_martinez_path_boolean_kernel(void);
 /* Borrowed handles are compared by allocation before locking. Shared aliases take one read lock; any pair containing a mutable borrow returns this function's ordinary invalid-parameter sentinel when both handles refer to one allocation. Distinct allocations are locked in allocation order. */
 void flight_offset_path(void * arg0, void * arg1, void * arg2, double arg3, void * arg4);
 /* Caller owns the return value; call flight_free_string when done. */
@@ -13116,6 +13125,8 @@ bool flight_set_path_offset_options_arc_tolerance(void * arg0, double arg1);
 bool flight_append_svg_path_data(void * arg0, const char * arg1);
 /* Caller owns the return value; call flight_free_svg_path_data_explanation when done. */
 void * flight_explain_svg_path_data(const char * arg0);
+/* Caller owns the return value; call flight_free_string when done. */
+char * flight_format_svg_number(double arg0, double arg1);
 /* Caller owns the return value; call flight_free_string when done. */
 char * flight_format_svg_path_data(void * arg0, void * arg1);
 /* Caller owns the return value; call flight_free_path_ref when done. */
@@ -20717,10 +20728,14 @@ void * flight_default_shape_bounds_draw_rectangle(void);
 /* Returns a new owned ShapeBoundsCommandHandler holding the SDK function default_shape_bounds_draw_rounded_rectangle as a value, for any function that takes a ShapeBoundsCommandHandler. Release it with flight_free_shape_bounds_command_handler. */
 /* Caller owns the return value; call flight_free_shape_bounds_command_handler when done. */
 void * flight_default_shape_bounds_draw_rounded_rectangle(void);
+bool flight_default_shape_bounds_end_stroke(void * arg0, const FlightShapeBoundsContextVTable * arg1);
 /* Returns a new owned ShapeBoundsCommandHandler holding the SDK function default_shape_bounds_expand_point_pairs as a value, for any function that takes a ShapeBoundsCommandHandler. Release it with flight_free_shape_bounds_command_handler. */
 /* Caller owns the return value; call flight_free_shape_bounds_command_handler when done. */
 void * flight_default_shape_bounds_expand_point_pairs(void);
 bool flight_default_shape_bounds_flush(void * arg0, const FlightShapeBoundsContextVTable * arg1);
+/* Returns a new owned ShapeBoundsCommandHandler holding the SDK function default_shape_bounds_line_gradient_style as a value, for any function that takes a ShapeBoundsCommandHandler. Release it with flight_free_shape_bounds_command_handler. */
+/* Caller owns the return value; call flight_free_shape_bounds_command_handler when done. */
+void * flight_default_shape_bounds_line_gradient_style(void);
 /* Returns a new owned ShapeBoundsCommandHandler holding the SDK function default_shape_bounds_line_style as a value, for any function that takes a ShapeBoundsCommandHandler. Release it with flight_free_shape_bounds_command_handler. */
 /* Caller owns the return value; call flight_free_shape_bounds_command_handler when done. */
 void * flight_default_shape_bounds_line_style(void);
@@ -20777,6 +20792,26 @@ size_t flight_get_shape_stroke_outline_regions_result_len(void * arg0);
 /* Borrowed return; do not free; valid while the flight_get_shape_stroke_outline_regions result handle remains alive. */
 void * flight_get_shape_stroke_outline_regions_result_get(void * arg0, size_t arg1);
 void flight_get_shape_stroke_outline_regions_result_free(void * arg0);
+bool flight_has_shape_line_options_pixel_hinting(void * arg0);
+bool flight_clear_shape_line_options_pixel_hinting(void * arg0);
+bool flight_get_shape_line_options_pixel_hinting(void * arg0, bool * arg1);
+bool flight_set_shape_line_options_pixel_hinting(void * arg0, bool arg1);
+bool flight_has_shape_line_options_scale_mode(void * arg0);
+bool flight_clear_shape_line_options_scale_mode(void * arg0);
+bool flight_get_shape_line_options_scale_mode(void * arg0, uint32_t * arg1);
+bool flight_set_shape_line_options_scale_mode(void * arg0, uint32_t arg1);
+bool flight_has_shape_line_options_caps(void * arg0);
+bool flight_clear_shape_line_options_caps(void * arg0);
+bool flight_get_shape_line_options_caps(void * arg0, uint32_t * arg1);
+bool flight_set_shape_line_options_caps(void * arg0, uint32_t arg1);
+bool flight_has_shape_line_options_joints(void * arg0);
+bool flight_clear_shape_line_options_joints(void * arg0);
+bool flight_get_shape_line_options_joints(void * arg0, uint32_t * arg1);
+bool flight_set_shape_line_options_joints(void * arg0, uint32_t arg1);
+bool flight_has_shape_line_options_miter_limit(void * arg0);
+bool flight_clear_shape_line_options_miter_limit(void * arg0);
+bool flight_get_shape_line_options_miter_limit(void * arg0, double * arg1);
+bool flight_set_shape_line_options_miter_limit(void * arg0, double arg1);
 /* Reports the values length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_shape_command_numbers_values(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces values with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
@@ -20847,16 +20882,8 @@ void * flight_get_morph_shape_bounds_state(const FlightNode * arg0);
 bool flight_set_morph_shape_bounds_state(FlightNode * arg0, void * arg1);
 size_t flight_get_morph_shape_path_binding_command_index(void * arg0);
 size_t flight_set_morph_shape_path_binding_command_index(void * arg0, size_t arg1);
-bool flight_has_morph_shape_color_endpoint_alpha(void * arg0);
-bool flight_clear_morph_shape_color_endpoint_alpha(void * arg0);
-bool flight_get_morph_shape_color_endpoint_alpha(void * arg0, float * arg1);
-bool flight_set_morph_shape_color_endpoint_alpha(void * arg0, float arg1);
 uint32_t flight_get_morph_shape_color_endpoint_color(void * arg0);
 uint32_t flight_set_morph_shape_color_endpoint_color(void * arg0, uint32_t arg1);
-/* Reports the alphas length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
-bool flight_get_morph_shape_gradient_endpoint_alphas(void * arg0, void * arg1, size_t arg2, void * arg3);
-/* Replaces alphas with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_morph_shape_gradient_endpoint_alphas(void * arg0, void * arg1, size_t arg2);
 /* Reports the colors length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_morph_shape_gradient_endpoint_colors(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces colors with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
@@ -20869,22 +20896,14 @@ bool flight_set_morph_shape_gradient_endpoint_focal_point_ratio(void * arg0, dou
 bool flight_get_morph_shape_gradient_endpoint_ratios(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces ratios with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
 bool flight_set_morph_shape_gradient_endpoint_ratios(void * arg0, void * arg1, size_t arg2);
-bool flight_has_morph_shape_line_endpoint_alpha(void * arg0);
-bool flight_clear_morph_shape_line_endpoint_alpha(void * arg0);
-bool flight_get_morph_shape_line_endpoint_alpha(void * arg0, float * arg1);
-bool flight_set_morph_shape_line_endpoint_alpha(void * arg0, float arg1);
 uint32_t flight_get_morph_shape_line_endpoint_color(void * arg0);
 uint32_t flight_set_morph_shape_line_endpoint_color(void * arg0, uint32_t arg1);
 double flight_get_morph_shape_line_endpoint_thickness(void * arg0);
 double flight_set_morph_shape_line_endpoint_thickness(void * arg0, double arg1);
 size_t flight_get_morph_shape_color_paint_binding_command_index(void * arg0);
 size_t flight_set_morph_shape_color_paint_binding_command_index(void * arg0, size_t arg1);
-float flight_get_morph_shape_color_paint_binding_end_alpha(void * arg0);
-float flight_set_morph_shape_color_paint_binding_end_alpha(void * arg0, float arg1);
 uint32_t flight_get_morph_shape_color_paint_binding_end_color(void * arg0);
 uint32_t flight_set_morph_shape_color_paint_binding_end_color(void * arg0, uint32_t arg1);
-float flight_get_morph_shape_color_paint_binding_start_alpha(void * arg0);
-float flight_set_morph_shape_color_paint_binding_start_alpha(void * arg0, float arg1);
 uint32_t flight_get_morph_shape_color_paint_binding_start_color(void * arg0);
 uint32_t flight_set_morph_shape_color_paint_binding_start_color(void * arg0, uint32_t arg1);
 size_t flight_get_morph_shape_gradient_paint_binding_command_index(void * arg0);
@@ -20894,10 +20913,6 @@ size_t flight_set_morph_shape_gradient_paint_binding_command_index(void * arg0, 
 char * flight_get_morph_shape_gradient_paint_binding_command_key(void * arg0);
 /* Copies the borrowed UTF-8 text into command_key and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
 bool flight_set_morph_shape_gradient_paint_binding_command_key(void * arg0, const char * arg1);
-/* Reports the end_alphas length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
-bool flight_get_morph_shape_gradient_paint_binding_end_alphas(void * arg0, void * arg1, size_t arg2, void * arg3);
-/* Replaces end_alphas with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_morph_shape_gradient_paint_binding_end_alphas(void * arg0, void * arg1, size_t arg2);
 /* Reports the end_colors length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_morph_shape_gradient_paint_binding_end_colors(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces end_colors with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
@@ -20908,10 +20923,6 @@ double flight_set_morph_shape_gradient_paint_binding_end_focal_point_ratio(void 
 bool flight_get_morph_shape_gradient_paint_binding_end_ratios(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces end_ratios with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
 bool flight_set_morph_shape_gradient_paint_binding_end_ratios(void * arg0, void * arg1, size_t arg2);
-/* Reports the start_alphas length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
-bool flight_get_morph_shape_gradient_paint_binding_start_alphas(void * arg0, void * arg1, size_t arg2, void * arg3);
-/* Replaces start_alphas with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_morph_shape_gradient_paint_binding_start_alphas(void * arg0, void * arg1, size_t arg2);
 /* Reports the start_colors length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_morph_shape_gradient_paint_binding_start_colors(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces start_colors with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
@@ -20924,14 +20935,10 @@ bool flight_get_morph_shape_gradient_paint_binding_start_ratios(void * arg0, voi
 bool flight_set_morph_shape_gradient_paint_binding_start_ratios(void * arg0, void * arg1, size_t arg2);
 size_t flight_get_morph_shape_line_paint_binding_command_index(void * arg0);
 size_t flight_set_morph_shape_line_paint_binding_command_index(void * arg0, size_t arg1);
-float flight_get_morph_shape_line_paint_binding_end_alpha(void * arg0);
-float flight_set_morph_shape_line_paint_binding_end_alpha(void * arg0, float arg1);
 uint32_t flight_get_morph_shape_line_paint_binding_end_color(void * arg0);
 uint32_t flight_set_morph_shape_line_paint_binding_end_color(void * arg0, uint32_t arg1);
 double flight_get_morph_shape_line_paint_binding_end_thickness(void * arg0);
 double flight_set_morph_shape_line_paint_binding_end_thickness(void * arg0, double arg1);
-float flight_get_morph_shape_line_paint_binding_start_alpha(void * arg0);
-float flight_set_morph_shape_line_paint_binding_start_alpha(void * arg0, float arg1);
 uint32_t flight_get_morph_shape_line_paint_binding_start_color(void * arg0);
 uint32_t flight_set_morph_shape_line_paint_binding_start_color(void * arg0, uint32_t arg1);
 double flight_get_morph_shape_line_paint_binding_start_thickness(void * arg0);
@@ -20977,12 +20984,8 @@ bool flight_set_shape_bounds_explanation_complete(void * arg0, bool arg1);
 uint32_t flight_get_shape_bounds_explanation_mode(void * arg0);
 /* Stores a valid mode discriminant and returns true; a NULL handle or a value that names no variant returns false and changes nothing. */
 bool flight_set_shape_bounds_explanation_mode(void * arg0, uint32_t arg1);
-float flight_get_shape_fill_region_alpha(void * arg0);
-float flight_set_shape_fill_region_alpha(void * arg0, float arg1);
 uint32_t flight_get_shape_fill_region_color(void * arg0);
 uint32_t flight_set_shape_fill_region_color(void * arg0, uint32_t arg1);
-float flight_get_shape_stroke_region_alpha(void * arg0);
-float flight_set_shape_stroke_region_alpha(void * arg0, float arg1);
 uint32_t flight_get_shape_stroke_region_color(void * arg0);
 uint32_t flight_set_shape_stroke_region_color(void * arg0, uint32_t arg1);
 /* Returns the blocked_by discriminant; 0 for a NULL handle. */
@@ -21009,6 +21012,10 @@ char * flight_default_shape_command_schemas(void);
 char * flight_format_shape_json(const FlightNode * arg0, void * arg1);
 /* Caller owns the return value; call flight_free_node when done. */
 FlightNode * flight_parse_shape_json(const char * arg0, void * arg1);
+/* Caller owns the return value; call flight_free_shape_svg_explanation when done. */
+void * flight_explain_shape_svg(const FlightNode * arg0);
+/* Caller owns the return value; call flight_free_string when done. */
+char * flight_format_shape_svg(const FlightNode * arg0, void * arg1);
 /* Caller owns the return value; call flight_free_share_state when done. */
 void * flight_create_share_state(void);
 void flight_attach_share_signals(void * arg0, void * arg1);
@@ -22906,6 +22913,9 @@ void flight_explain_canvas_text_raster(void * arg0, void * arg1, void * arg2);
 bool flight_set_canvas_text_raster(void * arg0, void * arg1, void * arg2);
 void flight_resize_surface(void * arg0, void * arg1, float arg2, float arg3);
 void flight_set_surface_display_size(void * arg0, void * arg1, float arg2, float arg3);
+/* Caller owns the return value; call flight_free_surface_fit when done. */
+void * flight_create_surface_fit(void);
+void flight_compute_surface_fit(void * arg0, float arg1, float arg2, float arg3, float arg4, uint32_t arg5);
 /* Caller owns the return value; call flight_free_wgpu_host_acquisition when done. */
 void * flight_create_wgpu_host_acquisition(void);
 void flight_attach_window_render_state(void * arg0, void * arg1, void * arg2);
@@ -22926,6 +22936,16 @@ bool flight_has_canvas_rendering_context2_dsettings_will_read_frequently(void * 
 bool flight_clear_canvas_rendering_context2_dsettings_will_read_frequently(void * arg0);
 bool flight_get_canvas_rendering_context2_dsettings_will_read_frequently(void * arg0, bool * arg1);
 bool flight_set_canvas_rendering_context2_dsettings_will_read_frequently(void * arg0, bool arg1);
+float flight_get_surface_fit_height(void * arg0);
+float flight_set_surface_fit_height(void * arg0, float arg1);
+float flight_get_surface_fit_scale(void * arg0);
+float flight_set_surface_fit_scale(void * arg0, float arg1);
+float flight_get_surface_fit_width(void * arg0);
+float flight_set_surface_fit_width(void * arg0, float arg1);
+float flight_get_surface_fit_x(void * arg0);
+float flight_set_surface_fit_x(void * arg0, float arg1);
+float flight_get_surface_fit_y(void * arg0);
+float flight_set_surface_fit_y(void * arg0, float arg1);
 /* Returns the antialiasing discriminant; 0 for a NULL handle. */
 uint32_t flight_get_canvas_text_raster_antialiasing(void * arg0);
 /* Stores a valid antialiasing discriminant and returns true; a NULL handle or a value that names no variant returns false and changes nothing. */
@@ -26157,8 +26177,8 @@ void flight_clear_shape_commands(const FlightNode * arg0);
 /* A node input that is the same node as out is refused without writing anything. */
 void flight_copy_shape_commands(const FlightNode * arg0, const FlightNode * arg1);
 void flight_append_shape_arc(const FlightNode * arg0, double arg1, double arg2, double arg3, double arg4, double arg5, int32_t arg6);
-void flight_append_shape_begin_fill(const FlightNode * arg0, uint32_t arg1, double arg2);
-void flight_append_shape_begin_gradient_fill(const FlightNode * arg0, uint32_t arg1, void * arg2, size_t arg3, void * arg4, size_t arg5, void * arg6, size_t arg7, void * arg8, int32_t arg9, int32_t arg10, double arg11);
+void flight_append_shape_begin_fill(const FlightNode * arg0, uint32_t arg1);
+void flight_append_shape_begin_gradient_fill(const FlightNode * arg0, uint32_t arg1, void * arg2, size_t arg3, void * arg4, size_t arg5, void * arg6, int32_t arg7, int32_t arg8, double arg9);
 void flight_append_shape_begin_texture_fill(const FlightNode * arg0, void * arg1, void * arg2);
 void flight_append_shape_circle(const FlightNode * arg0, double arg1, double arg2, double arg3);
 void flight_append_shape_cubic_curve_to(const FlightNode * arg0, double arg1, double arg2, double arg3, double arg4, double arg5, double arg6);
@@ -26166,8 +26186,9 @@ void flight_append_shape_draw_triangles(const FlightNode * arg0, void * arg1, si
 void flight_append_shape_ellipse(const FlightNode * arg0, double arg1, double arg2, double arg3, double arg4);
 void flight_append_shape_elliptical_arc_to(const FlightNode * arg0, double arg1, double arg2, double arg3, bool arg4, bool arg5, double arg6, double arg7);
 void flight_append_shape_end_fill(const FlightNode * arg0);
-void flight_append_shape_line_gradient_style(const FlightNode * arg0, uint32_t arg1, void * arg2, size_t arg3, void * arg4, size_t arg5, void * arg6, size_t arg7, void * arg8, int32_t arg9, int32_t arg10, double arg11);
-void flight_append_shape_line_style(const FlightNode * arg0, double arg1, uint32_t arg2, double arg3, int32_t arg4, int32_t arg5, int32_t arg6, int32_t arg7, double arg8);
+void flight_append_shape_end_stroke(const FlightNode * arg0);
+void flight_append_shape_line_gradient_style(const FlightNode * arg0, double arg1, uint32_t arg2, void * arg3, size_t arg4, void * arg5, size_t arg6, void * arg7, int32_t arg8, int32_t arg9, double arg10, void * arg11);
+void flight_append_shape_line_style(const FlightNode * arg0, double arg1, uint32_t arg2, void * arg3);
 void flight_append_shape_line_texture_style(const FlightNode * arg0, void * arg1, void * arg2);
 void flight_append_shape_line_to(const FlightNode * arg0, double arg1, double arg2);
 void flight_append_shape_move_to(const FlightNode * arg0, double arg1, double arg2);
@@ -36512,6 +36533,9 @@ void * flight_create_shaded_material_options(void);
 /* Creates a ShaderAttribute with every field at its default (every optional field absent), the value a TypeScript caller writes as an empty literal; fill it field by field. */
 /* Caller owns the return value; call flight_free_shader_attribute when done. */
 void * flight_create_shader_attribute(void);
+/* Creates a ShapeLineOptions with every field at its default (every optional field absent), the value a TypeScript caller writes as an empty literal; fill it field by field. */
+/* Caller owns the return value; call flight_free_shape_line_options when done. */
+void * flight_create_shape_line_options(void);
 /* Creates a ShapeRunOptions with every field at its default (every optional field absent), the value a TypeScript caller writes as an empty literal; fill it field by field. */
 /* Caller owns the return value; call flight_free_shape_run_options when done. */
 void * flight_create_shape_run_options(void);
@@ -40214,6 +40238,7 @@ void flight_free_shape_bounds_explanation(void * arg0);
 void flight_free_shape_command_numbers(void * arg0);
 void flight_free_shape_command_token(void * arg0);
 void flight_free_shape_data(void * arg0);
+void flight_free_shape_line_options(void * arg0);
 void flight_free_shape_run_options(void * arg0);
 void flight_free_shape_scale9_grid(void * arg0);
 void flight_free_shape_scale9_mapper(void * arg0);
@@ -40370,6 +40395,7 @@ void flight_free_storage_set_items_result(void * arg0);
 void flight_free_storage_signals(void * arg0);
 void flight_free_stroke_path_tessellation_explanation(void * arg0);
 void flight_free_stroke_style(void * arg0);
+void flight_free_surface_fit(void * arg0);
 void flight_free_svg_clip_handler(void * arg0);
 void flight_free_svg_document_import_options(void * arg0);
 void flight_free_svg_element_handler(void * arg0);
@@ -40618,6 +40644,7 @@ void flight_free_path_mesh_pool(void * arg0);
 void flight_free_path_morph_build_result(void * arg0);
 void flight_free_stroke_path_geometry(void * arg0);
 void flight_free_shape_bounds_command_handler(void * arg0);
+void flight_free_shape_svg_explanation(void * arg0);
 void flight_free_skeleton2_dclipping_attachment_slot_range(void * arg0);
 void flight_free_skeleton2_dcoerced_interpolation(void * arg0);
 void flight_free_skeleton2_dconstraint_solver(void * arg0);

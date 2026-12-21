@@ -71,6 +71,8 @@ typedef GlCustomDrawBindings = flight.esm.types.render_gl.Types.GlCustomDrawBind
 
 typedef GlCustomDrawRange = flight.esm.types.render_gl.Types.GlCustomDrawRange;
 
+typedef GlCustomDrawRecorder = flight.esm.types.render_gl.Types.GlCustomDrawRecorder;
+
 typedef GlCustomFilterMode = flight.esm.types.render_gl.Types.GlCustomFilterMode;
 
 typedef GlCustomFrontFace = flight.esm.types.render_gl.Types.GlCustomFrontFace;

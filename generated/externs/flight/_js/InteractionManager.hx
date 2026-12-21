@@ -10,6 +10,9 @@ abstract InteractionManager(Dynamic) {
 	public var enabled(get, set):Bool;
 	inline function get_enabled():Bool return untyped this.enabled;
 	inline function set_enabled(value:Bool):Bool return untyped this.enabled = value;
+	public var hitSlop(get, set):Float;
+	inline function get_hitSlop():Float return untyped this.hitSlop;
+	inline function set_hitSlop(value:Float):Float return untyped this.hitSlop = value;
 	public var precise(get, set):Bool;
 	inline function get_precise():Bool return untyped this.precise;
 	inline function set_precise(value:Bool):Bool return untyped this.precise = value;

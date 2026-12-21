@@ -2410,12 +2410,16 @@ private extern class Bindings {
 	public static function freeShapeData(a0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_free_shape_geometry_end")
 	public static function freeShapeGeometryEnd(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_free_shape_line_options")
+	public static function freeShapeLineOptions(a0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_free_shape_run_options")
 	public static function freeShapeRunOptions(a0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_free_shape_scale9_grid")
 	public static function freeShapeScale9Grid(a0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_free_shape_scale9_mapper")
 	public static function freeShapeScale9Mapper(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_free_shape_svg_explanation")
+	public static function freeShapeSvgExplanation(a0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_free_shape_tessellation_explanation")
 	public static function freeShapeTessellationExplanation(a0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_free_shaped_glyph")
@@ -2840,6 +2844,8 @@ private extern class Bindings {
 	public static function freeStrokePathTessellationExplanation(a0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_free_stroke_style")
 	public static function freeStrokeStyle(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_free_surface_fit")
+	public static function freeSurfaceFit(a0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_free_svg_clip_handler")
 	public static function freeSvgClipHandler(a0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_free_svg_document_import_options")
@@ -5933,12 +5939,16 @@ private extern class Bindings {
 	public static function freeShapeData(a0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_free_shape_geometry_end")
 	public static function freeShapeGeometryEnd(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_free_shape_line_options")
+	public static function freeShapeLineOptions(a0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_free_shape_run_options")
 	public static function freeShapeRunOptions(a0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_free_shape_scale9_grid")
 	public static function freeShapeScale9Grid(a0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_free_shape_scale9_mapper")
 	public static function freeShapeScale9Mapper(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_free_shape_svg_explanation")
+	public static function freeShapeSvgExplanation(a0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_free_shape_tessellation_explanation")
 	public static function freeShapeTessellationExplanation(a0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_free_shaped_glyph")
@@ -6363,6 +6373,8 @@ private extern class Bindings {
 	public static function freeStrokePathTessellationExplanation(a0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_free_stroke_style")
 	public static function freeStrokeStyle(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_free_surface_fit")
+	public static function freeSurfaceFit(a0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_free_svg_clip_handler")
 	public static function freeSvgClipHandler(a0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_free_svg_document_import_options")
@@ -15474,6 +15486,13 @@ class NativeFree {
 		Bindings.freeShapeGeometryEnd((a0 == null ? null : a0.raw));
 		#end
 	}
+	public static inline function freeShapeLineOptions(a0:flight.nativeapi.Handles.HandleShapeLineOptions):Void {
+		#if hl
+		Bindings.freeShapeLineOptions((a0 == null ? null : a0.raw));
+		#else
+		Bindings.freeShapeLineOptions((a0 == null ? null : a0.raw));
+		#end
+	}
 	public static inline function freeShapeRunOptions(a0:flight.nativeapi.Handles.HandleShapeRunOptions):Void {
 		#if hl
 		Bindings.freeShapeRunOptions((a0 == null ? null : a0.raw));
@@ -15493,6 +15512,13 @@ class NativeFree {
 		Bindings.freeShapeScale9Mapper((a0 == null ? null : a0.raw));
 		#else
 		Bindings.freeShapeScale9Mapper((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function freeShapeSvgExplanation(a0:flight.nativeapi.Handles.Handleshape_formats_contract_ShapeSvgExplanation):Void {
+		#if hl
+		Bindings.freeShapeSvgExplanation((a0 == null ? null : a0.raw));
+		#else
+		Bindings.freeShapeSvgExplanation((a0 == null ? null : a0.raw));
 		#end
 	}
 	public static inline function freeShapeTessellationExplanation(a0:flight.nativeapi.Handles.HandleShapeTessellationExplanation):Void {
@@ -16977,6 +17003,13 @@ class NativeFree {
 		Bindings.freeStrokeStyle((a0 == null ? null : a0.raw));
 		#else
 		Bindings.freeStrokeStyle((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function freeSurfaceFit(a0:flight.nativeapi.Handles.HandleSurfaceFit):Void {
+		#if hl
+		Bindings.freeSurfaceFit((a0 == null ? null : a0.raw));
+		#else
+		Bindings.freeSurfaceFit((a0 == null ? null : a0.raw));
 		#end
 	}
 	public static inline function freeSvgClipHandler(a0:flight.nativeapi.Handles.HandleSvgClipHandler):Void {

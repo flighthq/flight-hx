@@ -17,23 +17,23 @@ typedef MorphShapeAnimationTarget = { shape:flight.esm.types.shape.Types.MorphSh
 
 typedef MorphShapeBindingSnapshot<T> = { layout:Array<Dynamic>, owner:Dynamic, values:Array<T> };
 
-typedef MorphShapeColorEndpoint = { ?alpha:Null<Float>, color:Float };
+typedef MorphShapeColorEndpoint = { color:Float };
 
-typedef MorphShapeColorPaintBinding = { commandIndex:Float, endAlpha:Float, endColor:Float, kind:String, startAlpha:Float, startColor:Float };
+typedef MorphShapeColorPaintBinding = { commandIndex:Float, endColor:Float, kind:String, startColor:Float };
 
 typedef MorphShapeData = { morph:flight.esm.types.path.Types.PathMorph, path:flight.esm.types.path.Types.Path, paintBindings:Array<flight.esm.types.shape.Types.MorphShapePaintBinding>, pathBindings:Array<flight.esm.types.shape.Types.MorphShapePathBinding>, progress:Float, commands:Array<flight.esm.types.shape.Types.ShapeCommandToken>, rasterScale:Float, rasterScaleMode:flight.esm.types.scene2d.Types.RasterScaleMode };
 
-typedef MorphShapeGradientEndpoint = { alphas:Array<Float>, colors:Array<Float>, ?focalPointRatio:Null<Float>, ?matrix:Null<flight.esm.types.geometry.Types.Matrix>, ratios:Array<Float> };
+typedef MorphShapeGradientEndpoint = { colors:Array<Float>, ?focalPointRatio:Null<Float>, ?matrix:Null<flight.esm.types.geometry.Types.Matrix>, ratios:Array<Float> };
 
 typedef MorphShapeGradientEndpointExplanation = { endStopCount:Float, reason:flight.esm.types.shape.Types.MorphShapeGradientEndpointReason, startStopCount:Float, supported:Bool };
 
 typedef MorphShapeGradientEndpointReason = String;
 
-typedef MorphShapeGradientPaintBinding = { commandIndex:Float, commandKey:String, endAlphas:Array<Float>, endColors:Array<Float>, endFocalPointRatio:Float, endMatrix:Null<flight.esm.types.geometry.Types.Matrix>, endRatios:Array<Float>, kind:String, startAlphas:Array<Float>, startColors:Array<Float>, startFocalPointRatio:Float, startMatrix:Null<flight.esm.types.geometry.Types.Matrix>, startRatios:Array<Float> };
+typedef MorphShapeGradientPaintBinding = { commandIndex:Float, commandKey:String, endColors:Array<Float>, endFocalPointRatio:Float, endMatrix:Null<flight.esm.types.geometry.Types.Matrix>, endRatios:Array<Float>, kind:String, startColors:Array<Float>, startFocalPointRatio:Float, startMatrix:Null<flight.esm.types.geometry.Types.Matrix>, startRatios:Array<Float> };
 
-typedef MorphShapeLineEndpoint = { thickness:Float, ?alpha:Null<Float>, color:Float };
+typedef MorphShapeLineEndpoint = { thickness:Float, color:Float };
 
-typedef MorphShapeLinePaintBinding = { commandIndex:Float, endAlpha:Float, endColor:Float, endThickness:Float, kind:String, startAlpha:Float, startColor:Float, startThickness:Float };
+typedef MorphShapeLinePaintBinding = { commandIndex:Float, endColor:Float, endThickness:Float, kind:String, startColor:Float, startThickness:Float };
 
 typedef MorphShapePaintBinding = { commandIndex:Float, kind:String };
 
@@ -73,17 +73,19 @@ typedef ShapeCommandArgumentCursor = { length:Float, getArgument:((relativeIndex
 
 typedef ShapeCommandKey = String;
 
-typedef ShapeCommandRegistry = { beginTextureFill:Array<Dynamic>, beginFill:Array<Float>, beginGradientFill:Array<Dynamic>, cubicCurveTo:Array<Float>, quadraticCurveTo:Array<Float>, drawCircle:Array<Float>, drawEllipse:Array<Float>, drawPath:Array<Dynamic>, drawRectangle:Array<Float>, drawRoundedRectangle:Array<Float>, drawTriangles:Array<Dynamic>, endFill:Array<Dynamic>, lineTextureStyle:Array<Dynamic>, lineGradientStyle:Array<Dynamic>, lineStyle:Array<Dynamic>, lineTo:Array<Float>, moveTo:Array<Float> };
+typedef ShapeCommandRegistry = { beginTextureFill:Array<Dynamic>, beginFill:Array<Float>, beginGradientFill:Array<Dynamic>, cubicCurveTo:Array<Float>, quadraticCurveTo:Array<Float>, drawCircle:Array<Float>, drawEllipse:Array<Float>, drawPath:Array<Dynamic>, drawRectangle:Array<Float>, drawRoundedRectangle:Array<Float>, drawTriangles:Array<Dynamic>, endFill:Array<Dynamic>, endStroke:Array<Dynamic>, lineTextureStyle:Array<Dynamic>, lineGradientStyle:Array<Dynamic>, lineStyle:Array<Dynamic>, lineTo:Array<Float>, moveTo:Array<Float> };
 
 typedef ShapeCommandToken = Dynamic;
 
 typedef ShapeData = { commands:Array<flight.esm.types.shape.Types.ShapeCommandToken>, rasterScale:Float, rasterScaleMode:flight.esm.types.scene2d.Types.RasterScaleMode };
 
-typedef ShapeFillRegion = { path:flight.esm.types.path.Types.Path, color:Float, alpha:Float };
+typedef ShapeFillRegion = { path:flight.esm.types.path.Types.Path, color:Float };
+
+typedef ShapeLineOptions = { ?pixelHinting:Null<Bool>, ?scaleMode:Null<String>, ?caps:Null<String>, ?joints:Null<String>, ?miterLimit:Null<Float> };
 
 typedef ShapeRuntime = { shapeBoundsCommandRegistryRevision:Float, scene2d:Null<flight.esm.types.scene2d_contract.Types.Scene2D>, appearanceId:Float, boundsUsingLocalBoundsId:Float, boundsUsingLocalTransformId:Float, canAddChild:((target:flight.esm.types.node.Types.Node<flight.esm.types.scene2d_contract.Types.Node2DFields>, child:flight.esm.types.node.Types.Node<flight.esm.types.scene2d_contract.Types.Node2DFields>) -> Bool), children:Null<Array<flight.esm.types.node.Types.NodeOf<flight.esm.types.scene2d_contract.Types.Node2DFields>>>, childrenId:Float, ?fields:Null<flight.esm.types.node.Types.NodeFieldsKey<flight.esm.types.scene2d_contract.Types.Node2DFields>>, interactionSignals:Dynamic, localBoundsId:Float, localBoundsUsingLocalBoundsId:Float, localContentId:Float, localTransformId:Float, localTransformUsingLocalTransformId:Float, nodeSignals:Null<flight.esm.types.node.Types.NodeSignals>, interactionState:Dynamic, parent:Null<flight.esm.types.node.Types.NodeOf<flight.esm.types.scene2d_contract.Types.Node2DFields>>, parentReferenceId:Float, worldBoundsUsingLocalBoundsId:Float, worldBoundsUsingWorldTransformId:Float, worldTransformId:Float, worldTransformRevisionCounter:Float, worldTransformUsingLocalTransformId:Float, worldTransformUsingParentTransformId:Float, binding:Dynamic, ?uid:Null<String>, colorAdjustments:Null<Array<flight.esm.types.adjustments_contract.Types.Adjustment>>, colorAdjustmentsUnsupported:Bool, resolvedColorMatrix:Null<js.lib.Float32Array>, resolvedColorScaleBias:Null<flight.esm.types.adjustments_contract.Types.ColorScaleBias>, localMatrix:Null<flight.esm.types.geometry.Types.Matrix>, rotationAngle:Float, rotationCosine:Float, rotationSine:Float, worldMatrix:Null<flight.esm.types.geometry.Types.Matrix>, boundsRectangle:Null<flight.esm.types.geometry.Types.Rectangle>, computeLocalBoundsRectangle:((out:flight.esm.types.geometry.Types.Rectangle, source:flight.esm.types.node.Types.BoundsNode<flight.esm.types.scene2d_contract.Types.Node2DFields>) -> Void), isLocalBoundsRectangleValid:Null<((source:flight.esm.types.node.Types.BoundsNode<Dynamic>) -> Bool)>, localBoundsRectangle:Null<flight.esm.types.geometry.Types.Rectangle>, worldBoundsRectangle:Null<flight.esm.types.geometry.Types.Rectangle> };
 
-typedef ShapeStrokeRegion = { style:flight.esm.types.path.Types.StrokeStyle, path:flight.esm.types.path.Types.Path, color:Float, alpha:Float };
+typedef ShapeStrokeRegion = { style:flight.esm.types.path.Types.StrokeStyle, path:flight.esm.types.path.Types.Path, color:Float };
 
 typedef ShapeTessellationBlocker = String;
 

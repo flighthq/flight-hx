@@ -27,6 +27,10 @@ typedef NativeSurfaceHandle = Dynamic;
 
 typedef Surface = Dynamic;
 
+typedef SurfaceFit = { height:Float, scale:Float, width:Float, x:Float, y:Float };
+
+typedef SurfaceFitMode = String;
+
 typedef SurfaceRuntime = { handle:Dynamic, binding:Dynamic, ?uid:Null<String> };
 
 typedef SurfaceWithAcquisition<Acquisition, Brand> = { __brand:Brand, acquisition:Acquisition };

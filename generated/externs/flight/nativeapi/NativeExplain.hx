@@ -112,6 +112,8 @@ private extern class Bindings {
 	public static function explainScene3dResourceCoverage(a0:hl.Bytes, a1:hl.Bytes, a2:hl.Bytes, a3:hl.Bytes):Void;
 	@:hlNative("flight", "flight_explain_shape_bounds")
 	public static function explainShapeBounds(a0:flight._hl.FlightNode, a1:Int):hl.Bytes;
+	@:hlNative("flight", "flight_explain_shape_svg")
+	public static function explainShapeSvg(a0:flight._hl.FlightNode):hl.Bytes;
 	@:hlNative("flight", "flight_explain_shape_tessellation")
 	public static function explainShapeTessellation(a0:hl.Bytes, a1:Int):hl.Bytes;
 	@:hlNative("flight", "flight_explain_simplify_path")
@@ -297,6 +299,8 @@ private extern class Bindings {
 	public static function explainScene3dResourceCoverage(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:cpp.Star<cpp.Void>, a3:cpp.Star<cpp.Void>):Void;
 	@:native("flight_explain_shape_bounds")
 	public static function explainShapeBounds(a0:flight._cpp.FlightNode, a1:Int):cpp.Star<cpp.Void>;
+	@:native("flight_explain_shape_svg")
+	public static function explainShapeSvg(a0:flight._cpp.FlightNode):cpp.Star<cpp.Void>;
 	@:native("flight_explain_shape_tessellation")
 	public static function explainShapeTessellation(a0:cpp.Star<cpp.Void>, a1:Int):cpp.Star<cpp.Void>;
 	@:native("flight_explain_simplify_path")
@@ -802,6 +806,14 @@ class NativeExplain {
 		var result = Bindings.explainShapeBounds((a0 == null ? null : a0.raw), a1);
 		#end
 		return result == null ? null : flight.nativeapi.Handles.HandleShapeBoundsExplanation.fromRaw(result);
+	}
+	public static inline function explainShapeSvg(a0:flight.nativeapi.Handles.HandleFlightNode):flight.nativeapi.Handles.Handleshape_formats_contract_ShapeSvgExplanation {
+		#if hl
+		var result = Bindings.explainShapeSvg((a0 == null ? null : a0.raw));
+		#else
+		var result = Bindings.explainShapeSvg((a0 == null ? null : a0.raw));
+		#end
+		return result == null ? null : flight.nativeapi.Handles.Handleshape_formats_contract_ShapeSvgExplanation.fromRaw(result);
 	}
 	public static inline function explainShapeTessellation(a0:flight.nativeapi.Handles.HandleFfiVecHandleOfShapeCommandToken, a1:Int):flight.nativeapi.Handles.HandleShapeTessellationExplanation {
 		#if hl

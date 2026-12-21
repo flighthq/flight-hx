@@ -77,10 +77,10 @@ extern class Collision {
 	public static function supportCollisionSphere3d(shape:flight._cpp.CollisionSphere3D, dirX:Float, dirY:Float, dirZ:Float, out:cpp.Star<cpp.Void>):Void;
 	@:native("flight_write_vertex_list_support3d")
 	public static function writeVertexListSupport3d(vertices:cpp.Star<cpp.Void>, verticesLen:Int, count:Int, dirX:Float, dirY:Float, dirZ:Float, out:cpp.Star<cpp.Void>):Void;
-	@:native("flight_feature_index_limit")
-	public static function featureIndexLimit():haxe.Int64;
 	@:native("flight_pack_contact_feature_id")
 	public static function packContactFeatureId(referenceIsA:Bool, referenceEdge:haxe.Int64, incidentEdge:haxe.Int64, secondPoint:Bool):haxe.Int64;
+	@:native("flight_feature_index_limit")
+	public static function featureIndexLimit():haxe.Int64;
 	@:native("flight_create_collision_contact_manifold2d")
 	public static function createCollisionContactManifold2d():flight._cpp.CollisionContactManifold2D;
 	@:native("flight_clear_collision_contact_manifold2d")

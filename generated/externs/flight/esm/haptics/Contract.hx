@@ -4,6 +4,7 @@ package flight.esm.haptics;
 @:jsRequire("@flighthq/haptics/contract")
 extern class Contract {
   public static function cancelDeviceVibration(hostHaptics:flight.esm.types.haptics.Types.HostHapticsCapability):Bool;
+  public static function createHapticsCapabilities():flight.esm.types.haptics.Types.HapticsCapabilities;
   public static function getHapticImpactStyleString(value:flight.esm.types.haptics.Types.HapticImpactStyle):String;
   public static function getHapticNotificationTypeString(value:flight.esm.types.haptics.Types.HapticNotificationType):String;
   public static function getHapticsCapabilities(out:flight.esm.types.haptics.Types.HapticsCapabilities, hostHaptics:flight.esm.types.haptics.Types.HostHapticsCapability):Void;

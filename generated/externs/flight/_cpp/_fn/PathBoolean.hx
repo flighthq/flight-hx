@@ -21,12 +21,12 @@ extern class PathBoolean {
 	public static function getPathBooleanFillRuleString(value:Int):cpp.ConstCharStar;
 	@:native("flight_get_path_boolean_operation_string")
 	public static function getPathBooleanOperationString(value:Int):cpp.ConstCharStar;
-	@:native("flight_martinez_path_boolean_kernel")
-	public static function martinezPathBooleanKernel():flight._cpp.PathBooleanKernel;
 	@:native("flight_parse_path_boolean_fill_rule")
 	public static function parsePathBooleanFillRule(value:cpp.ConstCharStar):Int;
 	@:native("flight_parse_path_boolean_operation")
 	public static function parsePathBooleanOperation(value:cpp.ConstCharStar):Int;
+	@:native("flight_martinez_path_boolean_kernel")
+	public static function martinezPathBooleanKernel():flight._cpp.PathBooleanKernel;
 	@:native("flight_offset_path")
 	public static function offsetPath(out:flight._cpp.Path, pathBooleanKernel:flight._cpp.PathBooleanKernel, path:flight._cpp.Path, delta:Float, options:flight._cpp.PathOffsetOptions):Void;
 	@:native("flight_get_path_boolean_explanation_operation_string")

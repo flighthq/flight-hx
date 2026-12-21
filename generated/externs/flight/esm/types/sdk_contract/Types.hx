@@ -439,6 +439,8 @@ typedef CanvasTextureResolver = flight.esm.types.scene2d_canvas.Types.CanvasText
 
 typedef CanvasTextureResolvers = flight.esm.types.scene2d_canvas.Types.CanvasTextureResolvers;
 
+typedef CanvasView = flight.esm.types.scene2d_canvas.Types.CanvasView;
+
 typedef CapsStyle = flight.esm.types.shape.Types.CapsStyle;
 
 typedef Capsule = flight.esm.types.geometry.Types.Capsule;
@@ -1030,6 +1032,8 @@ typedef GlCustomCullMode = flight.esm.types.render_gl.Types.GlCustomCullMode;
 typedef GlCustomDrawBindings = flight.esm.types.render_gl.Types.GlCustomDrawBindings;
 
 typedef GlCustomDrawRange = flight.esm.types.render_gl.Types.GlCustomDrawRange;
+
+typedef GlCustomDrawRecorder = flight.esm.types.render_gl.Types.GlCustomDrawRecorder;
 
 typedef GlCustomFilterMode = flight.esm.types.render_gl.Types.GlCustomFilterMode;
 
@@ -2820,6 +2824,8 @@ typedef ShapeCommandToken = flight.esm.types.shape.Types.ShapeCommandToken;
 typedef ShapeData = flight.esm.types.shape.Types.ShapeData;
 
 typedef ShapeFillRegion = flight.esm.types.shape.Types.ShapeFillRegion;
+
+typedef ShapeLineOptions = flight.esm.types.shape.Types.ShapeLineOptions;
 
 typedef ShapeRunOptions = flight.esm.types.textshaper.Types.ShapeRunOptions;
 

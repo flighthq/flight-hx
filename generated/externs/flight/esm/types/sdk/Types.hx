@@ -615,6 +615,8 @@ typedef CanvasTextureResolver = flight.esm.types.scene2d_canvas.Types.CanvasText
 
 typedef CanvasTextureResolvers = flight.esm.types.scene2d_canvas.Types.CanvasTextureResolvers;
 
+typedef CanvasView = flight.esm.types.scene2d_canvas.Types.CanvasView;
+
 typedef CapacitorNotificationCapabilities = flight.esm.types.notification_contract.Types.CapacitorNotificationCapabilities;
 
 typedef CapacitorShareContentOptions = flight.esm.types.share_contract.Types.CapacitorShareContentOptions;
@@ -1412,6 +1414,8 @@ typedef GlCustomCullMode = flight.esm.types.render_gl.Types.GlCustomCullMode;
 typedef GlCustomDrawBindings = flight.esm.types.render_gl.Types.GlCustomDrawBindings;
 
 typedef GlCustomDrawRange = flight.esm.types.render_gl.Types.GlCustomDrawRange;
+
+typedef GlCustomDrawRecorder = flight.esm.types.render_gl.Types.GlCustomDrawRecorder;
 
 typedef GlCustomFilterMode = flight.esm.types.render_gl.Types.GlCustomFilterMode;
 
@@ -4165,6 +4169,8 @@ typedef ShapeJsonFormatOptions = flight.esm.types.shape_formats_contract.Types.S
 
 typedef ShapeJsonParseOptions = flight.esm.types.shape_formats_contract.Types.ShapeJsonParseOptions;
 
+typedef ShapeLineOptions = flight.esm.types.shape.Types.ShapeLineOptions;
+
 typedef ShapeRasterizer = flight.esm.types.render_contract.Types.ShapeRasterizer;
 
 typedef ShapeRunOptions = flight.esm.types.textshaper.Types.ShapeRunOptions;
@@ -4708,6 +4714,10 @@ typedef StrokeStyle = flight.esm.types.path.Types.StrokeStyle;
 typedef StrokeTessellator = flight.esm.types.render_contract.Types.StrokeTessellator;
 
 typedef Surface = flight.esm.types.surface.Types.Surface;
+
+typedef SurfaceFit = flight.esm.types.surface.Types.SurfaceFit;
+
+typedef SurfaceFitMode = flight.esm.types.surface.Types.SurfaceFitMode;
 
 typedef SurfaceRuntime = flight.esm.types.surface.Types.SurfaceRuntime;
 

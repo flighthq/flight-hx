@@ -120,6 +120,36 @@ extern inline function setSurfaceDisplaySize(capability:HostSurfaceDisplayCapabi
 #end
 }
 #end
+#if (js && flight_esm)
+extern inline function createSurfaceFit():SurfaceFit {
+	return flight._js._fn.Surface.createSurfaceFit();
+}
+#else
+extern inline function createSurfaceFit():SurfaceFit {
+#if hl
+	return flight._hl._fn.Surface.createSurfaceFit();
+#elseif cpp
+	return flight._cpp._fn.Surface.createSurfaceFit();
+#else
+	#error "flight.Surface: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
+extern inline function computeSurfaceFit(out:SurfaceFit, contentWidth:Float, contentHeight:Float, containerWidth:Float, containerHeight:Float, mode:Dynamic):Void {
+	flight._js._fn.Surface.computeSurfaceFit(out, contentWidth, contentHeight, containerWidth, containerHeight, mode);
+}
+#else
+extern inline function computeSurfaceFit(out:SurfaceFit, contentWidth:Float, contentHeight:Float, containerWidth:Float, containerHeight:Float, mode:flight.SurfaceFitMode):Void {
+#if hl
+	flight._hl._fn.Surface.computeSurfaceFit(out, contentWidth, contentHeight, containerWidth, containerHeight, mode);
+#elseif cpp
+	flight._cpp._fn.Surface.computeSurfaceFit(out, contentWidth, contentHeight, containerWidth, containerHeight, mode);
+#else
+	#error "flight.Surface: no backend for this target."
+#end
+}
+#end
 #if (hl || cpp)
 extern inline function createWgpuHostAcquisition():WgpuHostAcquisition {
 #if hl
@@ -201,6 +231,21 @@ extern inline function freeCanvasTextRasterExplanation(ptr:CanvasTextRasterExpla
 	flight._hl._fn.Surface.freeCanvasTextRasterExplanation(ptr);
 #elseif cpp
 	flight._cpp._fn.Surface.freeCanvasTextRasterExplanation(ptr);
+#else
+	#error "flight.Surface: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
+extern inline function freeSurfaceFit(ptr:SurfaceFit):Void {
+	flight._js._fn.Surface.freeSurfaceFit(ptr);
+}
+#else
+extern inline function freeSurfaceFit(ptr:SurfaceFit):Void {
+#if hl
+	flight._hl._fn.Surface.freeSurfaceFit(ptr);
+#elseif cpp
+	flight._cpp._fn.Surface.freeSurfaceFit(ptr);
 #else
 	#error "flight.Surface: no backend for this target."
 #end

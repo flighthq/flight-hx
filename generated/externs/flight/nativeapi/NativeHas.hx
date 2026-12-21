@@ -1496,6 +1496,8 @@ private extern class Bindings {
 	public static function hasInteractionManagerOptionsDoubleClickDistance(a0:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_has_interaction_manager_options_enabled")
 	public static function hasInteractionManagerOptionsEnabled(a0:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_has_interaction_manager_options_hit_slop")
+	public static function hasInteractionManagerOptionsHitSlop(a0:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_has_interaction_manager_options_precise")
 	public static function hasInteractionManagerOptionsPrecise(a0:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_has_interaction_manager_options_suppress_touch_hover")
@@ -1704,12 +1706,8 @@ private extern class Bindings {
 	public static function hasMidiSubscriptionDisposeOutcomeAttachFailed(a0:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_has_midi_subscription_dispose_outcome_release_failed")
 	public static function hasMidiSubscriptionDisposeOutcomeReleaseFailed(a0:hl.Bytes):Bool;
-	@:hlNative("flight", "flight_has_morph_shape_color_endpoint_alpha")
-	public static function hasMorphShapeColorEndpointAlpha(a0:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_has_morph_shape_gradient_endpoint_focal_point_ratio")
 	public static function hasMorphShapeGradientEndpointFocalPointRatio(a0:hl.Bytes):Bool;
-	@:hlNative("flight", "flight_has_morph_shape_line_endpoint_alpha")
-	public static function hasMorphShapeLineEndpointAlpha(a0:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_has_motion_blur_effect_intensity")
 	public static function hasMotionBlurEffectIntensity(a0:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_has_motion_blur_effect_samples")
@@ -2768,6 +2766,16 @@ private extern class Bindings {
 	public static function hasShapeBoundsCommandStrokeBounds(a0:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_has_shape_fill")
 	public static function hasShapeFill(a0:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_has_shape_line_options_caps")
+	public static function hasShapeLineOptionsCaps(a0:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_has_shape_line_options_joints")
+	public static function hasShapeLineOptionsJoints(a0:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_has_shape_line_options_miter_limit")
+	public static function hasShapeLineOptionsMiterLimit(a0:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_has_shape_line_options_pixel_hinting")
+	public static function hasShapeLineOptionsPixelHinting(a0:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_has_shape_line_options_scale_mode")
+	public static function hasShapeLineOptionsScaleMode(a0:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_has_shape_run_options_direction")
 	public static function hasShapeRunOptionsDirection(a0:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_has_shape_run_options_script")
@@ -5129,6 +5137,8 @@ private extern class Bindings {
 	public static function hasInteractionManagerOptionsDoubleClickDistance(a0:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_has_interaction_manager_options_enabled")
 	public static function hasInteractionManagerOptionsEnabled(a0:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_has_interaction_manager_options_hit_slop")
+	public static function hasInteractionManagerOptionsHitSlop(a0:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_has_interaction_manager_options_precise")
 	public static function hasInteractionManagerOptionsPrecise(a0:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_has_interaction_manager_options_suppress_touch_hover")
@@ -5337,12 +5347,8 @@ private extern class Bindings {
 	public static function hasMidiSubscriptionDisposeOutcomeAttachFailed(a0:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_has_midi_subscription_dispose_outcome_release_failed")
 	public static function hasMidiSubscriptionDisposeOutcomeReleaseFailed(a0:cpp.Star<cpp.Void>):Bool;
-	@:native("flight_has_morph_shape_color_endpoint_alpha")
-	public static function hasMorphShapeColorEndpointAlpha(a0:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_has_morph_shape_gradient_endpoint_focal_point_ratio")
 	public static function hasMorphShapeGradientEndpointFocalPointRatio(a0:cpp.Star<cpp.Void>):Bool;
-	@:native("flight_has_morph_shape_line_endpoint_alpha")
-	public static function hasMorphShapeLineEndpointAlpha(a0:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_has_motion_blur_effect_intensity")
 	public static function hasMotionBlurEffectIntensity(a0:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_has_motion_blur_effect_samples")
@@ -6401,6 +6407,16 @@ private extern class Bindings {
 	public static function hasShapeBoundsCommandStrokeBounds(a0:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_has_shape_fill")
 	public static function hasShapeFill(a0:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_has_shape_line_options_caps")
+	public static function hasShapeLineOptionsCaps(a0:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_has_shape_line_options_joints")
+	public static function hasShapeLineOptionsJoints(a0:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_has_shape_line_options_miter_limit")
+	public static function hasShapeLineOptionsMiterLimit(a0:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_has_shape_line_options_pixel_hinting")
+	public static function hasShapeLineOptionsPixelHinting(a0:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_has_shape_line_options_scale_mode")
+	public static function hasShapeLineOptionsScaleMode(a0:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_has_shape_run_options_direction")
 	public static function hasShapeRunOptionsDirection(a0:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_has_shape_run_options_script")
@@ -13235,6 +13251,14 @@ class NativeHas {
 		#end
 		return result;
 	}
+	public static inline function hasInteractionManagerOptionsHitSlop(a0:flight.nativeapi.Handles.HandleInteractionManagerOptions):Bool {
+		#if hl
+		var result = Bindings.hasInteractionManagerOptionsHitSlop((a0 == null ? null : a0.raw));
+		#else
+		var result = Bindings.hasInteractionManagerOptionsHitSlop((a0 == null ? null : a0.raw));
+		#end
+		return result;
+	}
 	public static inline function hasInteractionManagerOptionsPrecise(a0:flight.nativeapi.Handles.HandleInteractionManagerOptions):Bool {
 		#if hl
 		var result = Bindings.hasInteractionManagerOptionsPrecise((a0 == null ? null : a0.raw));
@@ -14067,27 +14091,11 @@ class NativeHas {
 		#end
 		return result;
 	}
-	public static inline function hasMorphShapeColorEndpointAlpha(a0:flight.nativeapi.Handles.HandleMorphShapeColorEndpoint):Bool {
-		#if hl
-		var result = Bindings.hasMorphShapeColorEndpointAlpha((a0 == null ? null : a0.raw));
-		#else
-		var result = Bindings.hasMorphShapeColorEndpointAlpha((a0 == null ? null : a0.raw));
-		#end
-		return result;
-	}
 	public static inline function hasMorphShapeGradientEndpointFocalPointRatio(a0:flight.nativeapi.Handles.HandleMorphShapeGradientEndpoint):Bool {
 		#if hl
 		var result = Bindings.hasMorphShapeGradientEndpointFocalPointRatio((a0 == null ? null : a0.raw));
 		#else
 		var result = Bindings.hasMorphShapeGradientEndpointFocalPointRatio((a0 == null ? null : a0.raw));
-		#end
-		return result;
-	}
-	public static inline function hasMorphShapeLineEndpointAlpha(a0:flight.nativeapi.Handles.HandleMorphShapeLineEndpoint):Bool {
-		#if hl
-		var result = Bindings.hasMorphShapeLineEndpointAlpha((a0 == null ? null : a0.raw));
-		#else
-		var result = Bindings.hasMorphShapeLineEndpointAlpha((a0 == null ? null : a0.raw));
 		#end
 		return result;
 	}
@@ -18320,6 +18328,46 @@ class NativeHas {
 		var result = Bindings.hasShapeFill((a0 == null ? null : a0.raw));
 		#else
 		var result = Bindings.hasShapeFill((a0 == null ? null : a0.raw));
+		#end
+		return result;
+	}
+	public static inline function hasShapeLineOptionsCaps(a0:flight.nativeapi.Handles.HandleShapeLineOptions):Bool {
+		#if hl
+		var result = Bindings.hasShapeLineOptionsCaps((a0 == null ? null : a0.raw));
+		#else
+		var result = Bindings.hasShapeLineOptionsCaps((a0 == null ? null : a0.raw));
+		#end
+		return result;
+	}
+	public static inline function hasShapeLineOptionsJoints(a0:flight.nativeapi.Handles.HandleShapeLineOptions):Bool {
+		#if hl
+		var result = Bindings.hasShapeLineOptionsJoints((a0 == null ? null : a0.raw));
+		#else
+		var result = Bindings.hasShapeLineOptionsJoints((a0 == null ? null : a0.raw));
+		#end
+		return result;
+	}
+	public static inline function hasShapeLineOptionsMiterLimit(a0:flight.nativeapi.Handles.HandleShapeLineOptions):Bool {
+		#if hl
+		var result = Bindings.hasShapeLineOptionsMiterLimit((a0 == null ? null : a0.raw));
+		#else
+		var result = Bindings.hasShapeLineOptionsMiterLimit((a0 == null ? null : a0.raw));
+		#end
+		return result;
+	}
+	public static inline function hasShapeLineOptionsPixelHinting(a0:flight.nativeapi.Handles.HandleShapeLineOptions):Bool {
+		#if hl
+		var result = Bindings.hasShapeLineOptionsPixelHinting((a0 == null ? null : a0.raw));
+		#else
+		var result = Bindings.hasShapeLineOptionsPixelHinting((a0 == null ? null : a0.raw));
+		#end
+		return result;
+	}
+	public static inline function hasShapeLineOptionsScaleMode(a0:flight.nativeapi.Handles.HandleShapeLineOptions):Bool {
+		#if hl
+		var result = Bindings.hasShapeLineOptionsScaleMode((a0 == null ? null : a0.raw));
+		#else
+		var result = Bindings.hasShapeLineOptionsScaleMode((a0 == null ? null : a0.raw));
 		#end
 		return result;
 	}

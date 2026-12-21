@@ -30,10 +30,14 @@ private extern class Bindings {
 	public static function defaultShapeBoundsDrawRectangle():hl.Bytes;
 	@:hlNative("flight", "flight_default_shape_bounds_draw_rounded_rectangle")
 	public static function defaultShapeBoundsDrawRoundedRectangle():hl.Bytes;
+	@:hlNative("flight", "flight_default_shape_bounds_end_stroke")
+	public static function defaultShapeBoundsEndStroke(a0:hl.Bytes, a1:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_default_shape_bounds_expand_point_pairs")
 	public static function defaultShapeBoundsExpandPointPairs():hl.Bytes;
 	@:hlNative("flight", "flight_default_shape_bounds_flush")
 	public static function defaultShapeBoundsFlush(a0:hl.Bytes, a1:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_default_shape_bounds_line_gradient_style")
+	public static function defaultShapeBoundsLineGradientStyle():hl.Bytes;
 	@:hlNative("flight", "flight_default_shape_bounds_line_style")
 	public static function defaultShapeBoundsLineStyle():hl.Bytes;
 	@:hlNative("flight", "flight_default_shape_bounds_line_to")
@@ -79,10 +83,14 @@ private extern class Bindings {
 	public static function defaultShapeBoundsDrawRectangle():cpp.Star<cpp.Void>;
 	@:native("flight_default_shape_bounds_draw_rounded_rectangle")
 	public static function defaultShapeBoundsDrawRoundedRectangle():cpp.Star<cpp.Void>;
+	@:native("flight_default_shape_bounds_end_stroke")
+	public static function defaultShapeBoundsEndStroke(a0:cpp.Star<cpp.Void>, a1:cpp.ConstStar<flight._cpp.raw.types.FlightShapeBoundsContextVTable>):Bool;
 	@:native("flight_default_shape_bounds_expand_point_pairs")
 	public static function defaultShapeBoundsExpandPointPairs():cpp.Star<cpp.Void>;
 	@:native("flight_default_shape_bounds_flush")
 	public static function defaultShapeBoundsFlush(a0:cpp.Star<cpp.Void>, a1:cpp.ConstStar<flight._cpp.raw.types.FlightShapeBoundsContextVTable>):Bool;
+	@:native("flight_default_shape_bounds_line_gradient_style")
+	public static function defaultShapeBoundsLineGradientStyle():cpp.Star<cpp.Void>;
 	@:native("flight_default_shape_bounds_line_style")
 	public static function defaultShapeBoundsLineStyle():cpp.Star<cpp.Void>;
 	@:native("flight_default_shape_bounds_line_to")
@@ -208,6 +216,14 @@ class NativeDefault {
 		#end
 		return result == null ? null : flight.nativeapi.Handles.Handleshape_contract_ShapeBoundsCommandHandler.fromRaw(result);
 	}
+	public static inline function defaultShapeBoundsEndStroke(a0:flight.nativeapi.Handles.HandleOpaque, a1:flight.nativeapi.Handles.HandleFlightShapeBoundsContextVTable):Bool {
+		#if hl
+		var result = Bindings.defaultShapeBoundsEndStroke((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw));
+		#else
+		var result = Bindings.defaultShapeBoundsEndStroke((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw));
+		#end
+		return result;
+	}
 	public static inline function defaultShapeBoundsExpandPointPairs():flight.nativeapi.Handles.Handleshape_contract_ShapeBoundsCommandHandler {
 		#if hl
 		var result = Bindings.defaultShapeBoundsExpandPointPairs();
@@ -223,6 +239,14 @@ class NativeDefault {
 		var result = Bindings.defaultShapeBoundsFlush((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw));
 		#end
 		return result;
+	}
+	public static inline function defaultShapeBoundsLineGradientStyle():flight.nativeapi.Handles.Handleshape_contract_ShapeBoundsCommandHandler {
+		#if hl
+		var result = Bindings.defaultShapeBoundsLineGradientStyle();
+		#else
+		var result = Bindings.defaultShapeBoundsLineGradientStyle();
+		#end
+		return result == null ? null : flight.nativeapi.Handles.Handleshape_contract_ShapeBoundsCommandHandler.fromRaw(result);
 	}
 	public static inline function defaultShapeBoundsLineStyle():flight.nativeapi.Handles.Handleshape_contract_ShapeBoundsCommandHandler {
 		#if hl

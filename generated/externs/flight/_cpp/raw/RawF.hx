@@ -32,6 +32,8 @@ extern class RawF {
 	public static function findGltfPbrExtension(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:cpp.ConstCharStar):cpp.Star<cpp.Void>;
 	@:native("flight_find_graph_hit_target")
 	public static function findGraphHitTarget(arg0:cpp.Star<cpp.Void>, arg1:flight._cpp.FlightNode, arg2:Float, arg3:Float):flight._cpp.FlightNode;
+	@:native("flight_find_graph_hit_target_nearest")
+	public static function findGraphHitTargetNearest(arg0:cpp.Star<cpp.Void>, arg1:flight._cpp.FlightNode, arg2:Float, arg3:Float, arg4:Float, arg5:Int):flight._cpp.FlightNode;
 	@:native("flight_find_graph_hit_target_precise")
 	public static function findGraphHitTargetPrecise(arg0:cpp.Star<cpp.Void>, arg1:flight._cpp.FlightNode, arg2:Float, arg3:Float):flight._cpp.FlightNode;
 	@:native("flight_find_graph_hit_targets")
@@ -1658,6 +1660,8 @@ extern class RawF {
 	public static function freeShapeCommandToken(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_free_shape_geometry_end")
 	public static function freeShapeGeometryEnd(arg0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_free_shape_line_options")
+	public static function freeShapeLineOptions(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_free_shape_run_options")
 	public static function freeShapeRunOptions(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_free_shape_scale9_grid")

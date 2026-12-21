@@ -2,20 +2,6 @@ package flight._hl.raw;
 
 // Raw externs generated from the native surface for C functions no typed extern binds.
 extern class RawS1 {
-	@:hlNative("flight", "flight_set_physics2_dstep_explanation_velocity_iterations_valid")
-	public static function setPhysics2DstepExplanationVelocityIterationsValid(arg0:hl.Bytes, arg1:Bool):Bool;
-	@:hlNative("flight", "flight_set_physics2_dworld_gravity_x")
-	public static function setPhysics2DworldGravityX(arg0:hl.Bytes, arg1:Float):Float;
-	@:hlNative("flight", "flight_set_physics2_dworld_gravity_y")
-	public static function setPhysics2DworldGravityY(arg0:hl.Bytes, arg1:Float):Float;
-	@:hlNative("flight", "flight_set_physics2_dworld_next_body_index")
-	public static function setPhysics2DworldNextBodyIndex(arg0:hl.Bytes, arg1:Int):Int;
-	@:hlNative("flight", "flight_set_physics2_dworld_previous_timestep")
-	public static function setPhysics2DworldPreviousTimestep(arg0:hl.Bytes, arg1:Float):Float;
-	@:hlNative("flight", "flight_set_physics2_dworld_solve_island_body_counts")
-	public static function setPhysics2DworldSolveIslandBodyCounts(arg0:hl.Bytes, arg1:hl.Bytes, arg2:Int):Bool;
-	@:hlNative("flight", "flight_set_physics2_dworld_solve_island_body_indices")
-	public static function setPhysics2DworldSolveIslandBodyIndices(arg0:hl.Bytes, arg1:hl.Bytes, arg2:Int):Bool;
 	@:hlNative("flight", "flight_set_physics2_dworld_solve_island_body_starts")
 	public static function setPhysics2DworldSolveIslandBodyStarts(arg0:hl.Bytes, arg1:hl.Bytes, arg2:Int):Bool;
 	@:hlNative("flight", "flight_set_physics2_dworld_solve_island_contact_counts")
@@ -1016,8 +1002,6 @@ extern class RawS1 {
 	public static function setShapeCommands(arg0:flight._hl.FlightNode, arg1:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_set_shape_data_raster_scale")
 	public static function setShapeDataRasterScale(arg0:hl.Bytes, arg1:Float):Float;
-	@:hlNative("flight", "flight_set_shape_fill_region_alpha")
-	public static function setShapeFillRegionAlpha(arg0:hl.Bytes, arg1:Single):Single;
 	@:hlNative("flight", "flight_set_shape_fill_region_color")
 	public static function setShapeFillRegionColor(arg0:hl.Bytes, arg1:Int):Int;
 	@:hlNative("flight", "flight_set_shape_raster_scale")
@@ -1032,8 +1016,6 @@ extern class RawS1 {
 	public static function setShapeScale9GridX(arg0:hl.Bytes, arg1:Float):Float;
 	@:hlNative("flight", "flight_set_shape_scale9_grid_y")
 	public static function setShapeScale9GridY(arg0:hl.Bytes, arg1:Float):Float;
-	@:hlNative("flight", "flight_set_shape_stroke_region_alpha")
-	public static function setShapeStrokeRegionAlpha(arg0:hl.Bytes, arg1:Single):Single;
 	@:hlNative("flight", "flight_set_shape_stroke_region_color")
 	public static function setShapeStrokeRegionColor(arg0:hl.Bytes, arg1:Int):Int;
 	@:hlNative("flight", "flight_set_shaped_glyph_cluster")
@@ -1532,6 +1514,16 @@ extern class RawS1 {
 	public static function setStrokePathTessellationExplanationSupported(arg0:hl.Bytes, arg1:Bool):Bool;
 	@:hlNative("flight", "flight_set_stroke_style_dash")
 	public static function setStrokeStyleDash(arg0:hl.Bytes, arg1:hl.Bytes, arg2:Int):Bool;
+	@:hlNative("flight", "flight_set_surface_fit_height")
+	public static function setSurfaceFitHeight(arg0:hl.Bytes, arg1:Single):Single;
+	@:hlNative("flight", "flight_set_surface_fit_scale")
+	public static function setSurfaceFitScale(arg0:hl.Bytes, arg1:Single):Single;
+	@:hlNative("flight", "flight_set_surface_fit_width")
+	public static function setSurfaceFitWidth(arg0:hl.Bytes, arg1:Single):Single;
+	@:hlNative("flight", "flight_set_surface_fit_x")
+	public static function setSurfaceFitX(arg0:hl.Bytes, arg1:Single):Single;
+	@:hlNative("flight", "flight_set_surface_fit_y")
+	public static function setSurfaceFitY(arg0:hl.Bytes, arg1:Single):Single;
 	@:hlNative("flight", "flight_set_svg_color_alpha")
 	public static function setSvgColorAlpha(arg0:hl.Bytes, arg1:Float):Float;
 	@:hlNative("flight", "flight_set_svg_color_rgb")

@@ -74,10 +74,14 @@ extern class RawD {
 	public static function defaultShapeBoundsDrawRectangle():cpp.Star<cpp.Void>;
 	@:native("flight_default_shape_bounds_draw_rounded_rectangle")
 	public static function defaultShapeBoundsDrawRoundedRectangle():cpp.Star<cpp.Void>;
+	@:native("flight_default_shape_bounds_end_stroke")
+	public static function defaultShapeBoundsEndStroke(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstStar<flight._cpp.raw.types.FlightShapeBoundsContextVTable>):Bool;
 	@:native("flight_default_shape_bounds_expand_point_pairs")
 	public static function defaultShapeBoundsExpandPointPairs():cpp.Star<cpp.Void>;
 	@:native("flight_default_shape_bounds_flush")
 	public static function defaultShapeBoundsFlush(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstStar<flight._cpp.raw.types.FlightShapeBoundsContextVTable>):Bool;
+	@:native("flight_default_shape_bounds_line_gradient_style")
+	public static function defaultShapeBoundsLineGradientStyle():cpp.Star<cpp.Void>;
 	@:native("flight_default_shape_bounds_line_style")
 	public static function defaultShapeBoundsLineStyle():cpp.Star<cpp.Void>;
 	@:native("flight_default_shape_bounds_line_to")

@@ -2486,6 +2486,8 @@ private extern class Bindings {
 	public static function createShapeData():hl.Bytes;
 	@:hlNative("flight", "flight_create_shape_geometry_end")
 	public static function createShapeGeometryEnd():hl.Bytes;
+	@:hlNative("flight", "flight_create_shape_line_options")
+	public static function createShapeLineOptions():hl.Bytes;
 	@:hlNative("flight", "flight_create_shape_run_options")
 	public static function createShapeRunOptions():hl.Bytes;
 	@:hlNative("flight", "flight_create_shape_scale9_mapper")
@@ -2832,6 +2834,8 @@ private extern class Bindings {
 	public static function createStringUsizeF64Signal():hl.Bytes;
 	@:hlNative("flight", "flight_create_stroke_style")
 	public static function createStrokeStyle():hl.Bytes;
+	@:hlNative("flight", "flight_create_surface_fit")
+	public static function createSurfaceFit():hl.Bytes;
 	@:hlNative("flight", "flight_create_svg_document_import_options")
 	public static function createSvgDocumentImportOptions():hl.Bytes;
 	@:hlNative("flight", "flight_create_svg_path_data_format_options")
@@ -6001,6 +6005,8 @@ private extern class Bindings {
 	public static function createShapeData():cpp.Star<cpp.Void>;
 	@:native("flight_create_shape_geometry_end")
 	public static function createShapeGeometryEnd():cpp.Star<cpp.Void>;
+	@:native("flight_create_shape_line_options")
+	public static function createShapeLineOptions():cpp.Star<cpp.Void>;
 	@:native("flight_create_shape_run_options")
 	public static function createShapeRunOptions():cpp.Star<cpp.Void>;
 	@:native("flight_create_shape_scale9_mapper")
@@ -6347,6 +6353,8 @@ private extern class Bindings {
 	public static function createStringUsizeF64Signal():cpp.Star<cpp.Void>;
 	@:native("flight_create_stroke_style")
 	public static function createStrokeStyle():cpp.Star<cpp.Void>;
+	@:native("flight_create_surface_fit")
+	public static function createSurfaceFit():cpp.Star<cpp.Void>;
 	@:native("flight_create_svg_document_import_options")
 	public static function createSvgDocumentImportOptions():cpp.Star<cpp.Void>;
 	@:native("flight_create_svg_path_data_format_options")
@@ -17002,6 +17010,14 @@ class NativeCreate {
 		#end
 		return result == null ? null : flight.nativeapi.Handles.Handleshape_contract_ShapeGeometryEnd.fromRaw(result);
 	}
+	public static inline function createShapeLineOptions():flight.nativeapi.Handles.HandleShapeLineOptions {
+		#if hl
+		var result = Bindings.createShapeLineOptions();
+		#else
+		var result = Bindings.createShapeLineOptions();
+		#end
+		return result == null ? null : flight.nativeapi.Handles.HandleShapeLineOptions.fromRaw(result);
+	}
 	public static inline function createShapeRunOptions():flight.nativeapi.Handles.HandleShapeRunOptions {
 		#if hl
 		var result = Bindings.createShapeRunOptions();
@@ -18385,6 +18401,14 @@ class NativeCreate {
 		var result = Bindings.createStrokeStyle();
 		#end
 		return result == null ? null : flight.nativeapi.Handles.HandleStrokeStyle.fromRaw(result);
+	}
+	public static inline function createSurfaceFit():flight.nativeapi.Handles.HandleSurfaceFit {
+		#if hl
+		var result = Bindings.createSurfaceFit();
+		#else
+		var result = Bindings.createSurfaceFit();
+		#end
+		return result == null ? null : flight.nativeapi.Handles.HandleSurfaceFit.fromRaw(result);
 	}
 	public static inline function createSvgDocumentImportOptions():flight.nativeapi.Handles.HandleSvgDocumentImportOptions {
 		#if hl

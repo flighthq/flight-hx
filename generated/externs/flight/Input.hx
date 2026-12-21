@@ -1,5 +1,38 @@
 package flight;
 
+#if (hl || cpp)
+extern inline function gamepadAxisKind(label:String):haxe.Int64 {
+#if hl
+	return flight._hl._fn.Input.gamepadAxisKind(cast label);
+#elseif cpp
+	return flight._cpp._fn.Input.gamepadAxisKind(cast label);
+#else
+	#error "flight.Input: no backend for this target."
+#end
+}
+#end
+#if (hl || cpp)
+extern inline function gamepadButtonKind(label:String):haxe.Int64 {
+#if hl
+	return flight._hl._fn.Input.gamepadButtonKind(cast label);
+#elseif cpp
+	return flight._cpp._fn.Input.gamepadButtonKind(cast label);
+#else
+	#error "flight.Input: no backend for this target."
+#end
+}
+#end
+#if (hl || cpp)
+extern inline function gamepadMapping(label:String):haxe.Int64 {
+#if hl
+	return flight._hl._fn.Input.gamepadMapping(cast label);
+#elseif cpp
+	return flight._cpp._fn.Input.gamepadMapping(cast label);
+#else
+	#error "flight.Input: no backend for this target."
+#end
+}
+#end
 #if (js && flight_esm)
 extern inline function attachGamepadInput(hostInputIngress:HostInputIngressCapability, manager:Dynamic, source:InputIngressSource, options:Null<AttachInputOptions>):Void {
 	flight._js._fn.Input.attachGamepadInput(hostInputIngress, manager, source, options);
@@ -817,39 +850,6 @@ extern inline function keyModifier(label:String):haxe.Int64 {
 	return flight._hl._fn.Input.keyModifier(cast label);
 #elseif cpp
 	return flight._cpp._fn.Input.keyModifier(cast label);
-#else
-	#error "flight.Input: no backend for this target."
-#end
-}
-#end
-#if (hl || cpp)
-extern inline function gamepadAxisKind(label:String):haxe.Int64 {
-#if hl
-	return flight._hl._fn.Input.gamepadAxisKind(cast label);
-#elseif cpp
-	return flight._cpp._fn.Input.gamepadAxisKind(cast label);
-#else
-	#error "flight.Input: no backend for this target."
-#end
-}
-#end
-#if (hl || cpp)
-extern inline function gamepadButtonKind(label:String):haxe.Int64 {
-#if hl
-	return flight._hl._fn.Input.gamepadButtonKind(cast label);
-#elseif cpp
-	return flight._cpp._fn.Input.gamepadButtonKind(cast label);
-#else
-	#error "flight.Input: no backend for this target."
-#end
-}
-#end
-#if (hl || cpp)
-extern inline function gamepadMapping(label:String):haxe.Int64 {
-#if hl
-	return flight._hl._fn.Input.gamepadMapping(cast label);
-#elseif cpp
-	return flight._cpp._fn.Input.gamepadMapping(cast label);
 #else
 	#error "flight.Input: no backend for this target."
 #end

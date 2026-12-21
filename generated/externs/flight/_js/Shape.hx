@@ -13,4 +13,10 @@ abstract Shape(Dynamic) {
 	public var blendMode(get, set):Null<String>;
 	inline function get_blendMode():Null<String> return untyped this.blendMode;
 	inline function set_blendMode(value:Null<String>):Null<String> { untyped this.blendMode = value; flight.Node.invalidateNodeAppearance(cast this); return value; }
+	inline public function explainSvg():flight._js.ShapeSvgExplanation {
+		return flight._js._fn.ShapeFormats.explainShapeSvg(cast this);
+	}
+	inline public function formatSvg(options:Null<flight._js.ShapeSvgFormatOptions>):String {
+		return flight._js._fn.ShapeFormats.formatShapeSvg(cast this, options);
+	}
 }

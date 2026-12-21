@@ -5,6 +5,8 @@ extern class PathFormats {
 	public static function appendSvgPathData(path:flight._cpp.Path, d:cpp.ConstCharStar):Bool;
 	@:native("flight_explain_svg_path_data")
 	public static function explainSvgPathData(d:cpp.ConstCharStar):flight._cpp.SvgPathDataExplanation;
+	@:native("flight_format_svg_number")
+	public static function formatSvgNumber(value:Float, precision:Float):cpp.ConstCharStar;
 	@:native("flight_format_svg_path_data")
 	public static function formatSvgPathData(path:flight._cpp.Path, options:flight._cpp.SvgPathDataFormatOptions):cpp.ConstCharStar;
 	@:native("flight_parse_svg_path_data")

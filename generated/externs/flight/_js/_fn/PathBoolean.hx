@@ -22,12 +22,12 @@ extern class PathBoolean {
 	public static function getPathBooleanFillRuleString(value:Dynamic):String;
 	@:native("getPathBooleanOperationString")
 	public static function getPathBooleanOperationString(value:Dynamic):String;
-	@:native("martinezPathBooleanKernel")
-	public static function martinezPathBooleanKernel():flight._js.PathBooleanKernel;
 	@:native("parsePathBooleanFillRule")
 	public static function parsePathBooleanFillRule(value:String):Null<Dynamic>;
 	@:native("parsePathBooleanOperation")
 	public static function parsePathBooleanOperation(value:String):Null<Dynamic>;
+	@:native("martinezPathBooleanKernel")
+	public static function martinezPathBooleanKernel():flight._js.PathBooleanKernel;
 	@:native("offsetPath")
 	public static function offsetPath(out:flight._js.Path, pathBooleanKernel:flight._js.PathBooleanKernel, path:flight._js.Path, delta:Float, options:Null<flight._js.PathOffsetOptions>):Void;
 	@:native("getPathBooleanExplanationOperationString")

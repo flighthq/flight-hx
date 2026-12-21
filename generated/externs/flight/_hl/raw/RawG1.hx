@@ -1802,20 +1802,14 @@ extern class RawG1 {
 	public static function getMorphShapeColorEndpointColor(arg0:hl.Bytes):Int;
 	@:hlNative("flight", "flight_get_morph_shape_color_paint_binding_command_index")
 	public static function getMorphShapeColorPaintBindingCommandIndex(arg0:hl.Bytes):Int;
-	@:hlNative("flight", "flight_get_morph_shape_color_paint_binding_end_alpha")
-	public static function getMorphShapeColorPaintBindingEndAlpha(arg0:hl.Bytes):Single;
 	@:hlNative("flight", "flight_get_morph_shape_color_paint_binding_end_color")
 	public static function getMorphShapeColorPaintBindingEndColor(arg0:hl.Bytes):Int;
-	@:hlNative("flight", "flight_get_morph_shape_color_paint_binding_start_alpha")
-	public static function getMorphShapeColorPaintBindingStartAlpha(arg0:hl.Bytes):Single;
 	@:hlNative("flight", "flight_get_morph_shape_color_paint_binding_start_color")
 	public static function getMorphShapeColorPaintBindingStartColor(arg0:hl.Bytes):Int;
 	@:hlNative("flight", "flight_get_morph_shape_commands")
 	public static function getMorphShapeCommands(arg0:flight._hl.FlightNode):hl.Bytes;
 	@:hlNative("flight", "flight_get_morph_shape_data_progress")
 	public static function getMorphShapeDataProgress(arg0:hl.Bytes):Float;
-	@:hlNative("flight", "flight_get_morph_shape_gradient_endpoint_alphas")
-	public static function getMorphShapeGradientEndpointAlphas(arg0:hl.Bytes, arg1:hl.Bytes, arg2:Int, arg3:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_get_morph_shape_gradient_endpoint_colors")
 	public static function getMorphShapeGradientEndpointColors(arg0:hl.Bytes, arg1:hl.Bytes, arg2:Int, arg3:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_get_morph_shape_gradient_endpoint_explanation_end_stop_count")
@@ -1830,16 +1824,12 @@ extern class RawG1 {
 	public static function getMorphShapeGradientEndpointRatios(arg0:hl.Bytes, arg1:hl.Bytes, arg2:Int, arg3:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_get_morph_shape_gradient_paint_binding_command_index")
 	public static function getMorphShapeGradientPaintBindingCommandIndex(arg0:hl.Bytes):Int;
-	@:hlNative("flight", "flight_get_morph_shape_gradient_paint_binding_end_alphas")
-	public static function getMorphShapeGradientPaintBindingEndAlphas(arg0:hl.Bytes, arg1:hl.Bytes, arg2:Int, arg3:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_get_morph_shape_gradient_paint_binding_end_colors")
 	public static function getMorphShapeGradientPaintBindingEndColors(arg0:hl.Bytes, arg1:hl.Bytes, arg2:Int, arg3:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_get_morph_shape_gradient_paint_binding_end_focal_point_ratio")
 	public static function getMorphShapeGradientPaintBindingEndFocalPointRatio(arg0:hl.Bytes):Float;
 	@:hlNative("flight", "flight_get_morph_shape_gradient_paint_binding_end_ratios")
 	public static function getMorphShapeGradientPaintBindingEndRatios(arg0:hl.Bytes, arg1:hl.Bytes, arg2:Int, arg3:hl.Bytes):Bool;
-	@:hlNative("flight", "flight_get_morph_shape_gradient_paint_binding_start_alphas")
-	public static function getMorphShapeGradientPaintBindingStartAlphas(arg0:hl.Bytes, arg1:hl.Bytes, arg2:Int, arg3:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_get_morph_shape_gradient_paint_binding_start_colors")
 	public static function getMorphShapeGradientPaintBindingStartColors(arg0:hl.Bytes, arg1:hl.Bytes, arg2:Int, arg3:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_get_morph_shape_gradient_paint_binding_start_focal_point_ratio")
@@ -1854,14 +1844,10 @@ extern class RawG1 {
 	public static function getMorphShapeLineEndpointThickness(arg0:hl.Bytes):Float;
 	@:hlNative("flight", "flight_get_morph_shape_line_paint_binding_command_index")
 	public static function getMorphShapeLinePaintBindingCommandIndex(arg0:hl.Bytes):Int;
-	@:hlNative("flight", "flight_get_morph_shape_line_paint_binding_end_alpha")
-	public static function getMorphShapeLinePaintBindingEndAlpha(arg0:hl.Bytes):Single;
 	@:hlNative("flight", "flight_get_morph_shape_line_paint_binding_end_color")
 	public static function getMorphShapeLinePaintBindingEndColor(arg0:hl.Bytes):Int;
 	@:hlNative("flight", "flight_get_morph_shape_line_paint_binding_end_thickness")
 	public static function getMorphShapeLinePaintBindingEndThickness(arg0:hl.Bytes):Float;
-	@:hlNative("flight", "flight_get_morph_shape_line_paint_binding_start_alpha")
-	public static function getMorphShapeLinePaintBindingStartAlpha(arg0:hl.Bytes):Single;
 	@:hlNative("flight", "flight_get_morph_shape_line_paint_binding_start_color")
 	public static function getMorphShapeLinePaintBindingStartColor(arg0:hl.Bytes):Int;
 	@:hlNative("flight", "flight_get_morph_shape_line_paint_binding_start_thickness")
@@ -3002,4 +2988,18 @@ extern class RawG1 {
 	public static function getPhysics2dWeldJointKind():hl.Bytes;
 	@:hlNative("flight", "flight_get_physics2d_weld_joint_solver")
 	public static function getPhysics2dWeldJointSolver():hl.Bytes;
+	@:hlNative("flight", "flight_get_physics2d_wheel_joint_kind")
+	public static function getPhysics2dWheelJointKind():hl.Bytes;
+	@:hlNative("flight", "flight_get_physics2d_wheel_joint_solver")
+	public static function getPhysics2dWheelJointSolver():hl.Bytes;
+	@:hlNative("flight", "flight_get_physics2d_world_version")
+	public static function getPhysics2dWorldVersion():Int;
+	@:hlNative("flight", "flight_get_physics3_dabi_body_buffer_count")
+	public static function getPhysics3DabiBodyBufferCount(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_physics3_dabi_body_buffer_required_count")
+	public static function getPhysics3DabiBodyBufferRequiredCount(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_physics3_dabi_capabilities")
+	public static function getPhysics3DabiCapabilities(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_physics3_dabi_command_buffer_byte_length")
+	public static function getPhysics3DabiCommandBufferByteLength(arg0:hl.Bytes):Int;
 }

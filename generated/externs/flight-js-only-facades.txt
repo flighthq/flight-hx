@@ -40,6 +40,7 @@ flight.CanvasTextShaperBackend
 flight.CanvasTextureRenderTarget
 flight.CanvasTextureResolver
 flight.CanvasTextureResolvers
+flight.CanvasView
 flight.CapacitorAndroidAppCapabilities
 flight.CapacitorApi
 flight.CapacitorAppCapabilitiesFor
@@ -470,10 +471,12 @@ flight.VertexAttributeLayout
 flight.VertexFormat
 flight.VertexSemantic
 flight.VideoCaptureDialogResult
+flight.WebAudioUnlock
 flight.WebClipboardChangeProvider
 flight.WebFullscreen
 flight.WebHost
 flight.WebHostGroups
+flight.WebInputIngressSource
 flight.WebNotificationOptions
 flight.WebPageNotificationApi
 flight.WebServiceWorkerNotificationApi

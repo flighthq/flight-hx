@@ -1472,6 +1472,8 @@ private extern class Bindings {
 	public static function clearInteractionManagerOptionsDoubleClickDistance(a0:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_clear_interaction_manager_options_enabled")
 	public static function clearInteractionManagerOptionsEnabled(a0:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_clear_interaction_manager_options_hit_slop")
+	public static function clearInteractionManagerOptionsHitSlop(a0:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_clear_interaction_manager_options_precise")
 	public static function clearInteractionManagerOptionsPrecise(a0:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_clear_interaction_manager_options_suppress_touch_hover")
@@ -1700,12 +1702,8 @@ private extern class Bindings {
 	public static function clearMidiSubscriptionDisposeOutcomeAttachFailed(a0:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_clear_midi_subscription_dispose_outcome_release_failed")
 	public static function clearMidiSubscriptionDisposeOutcomeReleaseFailed(a0:hl.Bytes):Bool;
-	@:hlNative("flight", "flight_clear_morph_shape_color_endpoint_alpha")
-	public static function clearMorphShapeColorEndpointAlpha(a0:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_clear_morph_shape_gradient_endpoint_focal_point_ratio")
 	public static function clearMorphShapeGradientEndpointFocalPointRatio(a0:hl.Bytes):Bool;
-	@:hlNative("flight", "flight_clear_morph_shape_line_endpoint_alpha")
-	public static function clearMorphShapeLineEndpointAlpha(a0:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_clear_motion_blur_effect_intensity")
 	public static function clearMotionBlurEffectIntensity(a0:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_clear_motion_blur_effect_samples")
@@ -2766,6 +2764,16 @@ private extern class Bindings {
 	public static function clearShapeBoundsCommands(a0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_clear_shape_commands")
 	public static function clearShapeCommands(a0:flight._hl.FlightNode):Void;
+	@:hlNative("flight", "flight_clear_shape_line_options_caps")
+	public static function clearShapeLineOptionsCaps(a0:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_clear_shape_line_options_joints")
+	public static function clearShapeLineOptionsJoints(a0:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_clear_shape_line_options_miter_limit")
+	public static function clearShapeLineOptionsMiterLimit(a0:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_clear_shape_line_options_pixel_hinting")
+	public static function clearShapeLineOptionsPixelHinting(a0:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_clear_shape_line_options_scale_mode")
+	public static function clearShapeLineOptionsScaleMode(a0:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_clear_shape_run_options_direction")
 	public static function clearShapeRunOptionsDirection(a0:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_clear_shape_run_options_script")
@@ -5117,6 +5125,8 @@ private extern class Bindings {
 	public static function clearInteractionManagerOptionsDoubleClickDistance(a0:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_clear_interaction_manager_options_enabled")
 	public static function clearInteractionManagerOptionsEnabled(a0:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_clear_interaction_manager_options_hit_slop")
+	public static function clearInteractionManagerOptionsHitSlop(a0:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_clear_interaction_manager_options_precise")
 	public static function clearInteractionManagerOptionsPrecise(a0:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_clear_interaction_manager_options_suppress_touch_hover")
@@ -5345,12 +5355,8 @@ private extern class Bindings {
 	public static function clearMidiSubscriptionDisposeOutcomeAttachFailed(a0:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_clear_midi_subscription_dispose_outcome_release_failed")
 	public static function clearMidiSubscriptionDisposeOutcomeReleaseFailed(a0:cpp.Star<cpp.Void>):Bool;
-	@:native("flight_clear_morph_shape_color_endpoint_alpha")
-	public static function clearMorphShapeColorEndpointAlpha(a0:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_clear_morph_shape_gradient_endpoint_focal_point_ratio")
 	public static function clearMorphShapeGradientEndpointFocalPointRatio(a0:cpp.Star<cpp.Void>):Bool;
-	@:native("flight_clear_morph_shape_line_endpoint_alpha")
-	public static function clearMorphShapeLineEndpointAlpha(a0:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_clear_motion_blur_effect_intensity")
 	public static function clearMotionBlurEffectIntensity(a0:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_clear_motion_blur_effect_samples")
@@ -6411,6 +6417,16 @@ private extern class Bindings {
 	public static function clearShapeBoundsCommands(a0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_clear_shape_commands")
 	public static function clearShapeCommands(a0:flight._cpp.FlightNode):Void;
+	@:native("flight_clear_shape_line_options_caps")
+	public static function clearShapeLineOptionsCaps(a0:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_clear_shape_line_options_joints")
+	public static function clearShapeLineOptionsJoints(a0:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_clear_shape_line_options_miter_limit")
+	public static function clearShapeLineOptionsMiterLimit(a0:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_clear_shape_line_options_pixel_hinting")
+	public static function clearShapeLineOptionsPixelHinting(a0:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_clear_shape_line_options_scale_mode")
+	public static function clearShapeLineOptionsScaleMode(a0:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_clear_shape_run_options_direction")
 	public static function clearShapeRunOptionsDirection(a0:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_clear_shape_run_options_script")
@@ -13130,6 +13146,14 @@ class NativeClear {
 		#end
 		return result;
 	}
+	public static inline function clearInteractionManagerOptionsHitSlop(a0:flight.nativeapi.Handles.HandleInteractionManagerOptions):Bool {
+		#if hl
+		var result = Bindings.clearInteractionManagerOptionsHitSlop((a0 == null ? null : a0.raw));
+		#else
+		var result = Bindings.clearInteractionManagerOptionsHitSlop((a0 == null ? null : a0.raw));
+		#end
+		return result;
+	}
 	public static inline function clearInteractionManagerOptionsPrecise(a0:flight.nativeapi.Handles.HandleInteractionManagerOptions):Bool {
 		#if hl
 		var result = Bindings.clearInteractionManagerOptionsPrecise((a0 == null ? null : a0.raw));
@@ -14018,27 +14042,11 @@ class NativeClear {
 		#end
 		return result;
 	}
-	public static inline function clearMorphShapeColorEndpointAlpha(a0:flight.nativeapi.Handles.HandleMorphShapeColorEndpoint):Bool {
-		#if hl
-		var result = Bindings.clearMorphShapeColorEndpointAlpha((a0 == null ? null : a0.raw));
-		#else
-		var result = Bindings.clearMorphShapeColorEndpointAlpha((a0 == null ? null : a0.raw));
-		#end
-		return result;
-	}
 	public static inline function clearMorphShapeGradientEndpointFocalPointRatio(a0:flight.nativeapi.Handles.HandleMorphShapeGradientEndpoint):Bool {
 		#if hl
 		var result = Bindings.clearMorphShapeGradientEndpointFocalPointRatio((a0 == null ? null : a0.raw));
 		#else
 		var result = Bindings.clearMorphShapeGradientEndpointFocalPointRatio((a0 == null ? null : a0.raw));
-		#end
-		return result;
-	}
-	public static inline function clearMorphShapeLineEndpointAlpha(a0:flight.nativeapi.Handles.HandleMorphShapeLineEndpoint):Bool {
-		#if hl
-		var result = Bindings.clearMorphShapeLineEndpointAlpha((a0 == null ? null : a0.raw));
-		#else
-		var result = Bindings.clearMorphShapeLineEndpointAlpha((a0 == null ? null : a0.raw));
 		#end
 		return result;
 	}
@@ -18233,6 +18241,46 @@ class NativeClear {
 		#else
 		Bindings.clearShapeCommands((a0 == null ? null : a0.raw));
 		#end
+	}
+	public static inline function clearShapeLineOptionsCaps(a0:flight.nativeapi.Handles.HandleShapeLineOptions):Bool {
+		#if hl
+		var result = Bindings.clearShapeLineOptionsCaps((a0 == null ? null : a0.raw));
+		#else
+		var result = Bindings.clearShapeLineOptionsCaps((a0 == null ? null : a0.raw));
+		#end
+		return result;
+	}
+	public static inline function clearShapeLineOptionsJoints(a0:flight.nativeapi.Handles.HandleShapeLineOptions):Bool {
+		#if hl
+		var result = Bindings.clearShapeLineOptionsJoints((a0 == null ? null : a0.raw));
+		#else
+		var result = Bindings.clearShapeLineOptionsJoints((a0 == null ? null : a0.raw));
+		#end
+		return result;
+	}
+	public static inline function clearShapeLineOptionsMiterLimit(a0:flight.nativeapi.Handles.HandleShapeLineOptions):Bool {
+		#if hl
+		var result = Bindings.clearShapeLineOptionsMiterLimit((a0 == null ? null : a0.raw));
+		#else
+		var result = Bindings.clearShapeLineOptionsMiterLimit((a0 == null ? null : a0.raw));
+		#end
+		return result;
+	}
+	public static inline function clearShapeLineOptionsPixelHinting(a0:flight.nativeapi.Handles.HandleShapeLineOptions):Bool {
+		#if hl
+		var result = Bindings.clearShapeLineOptionsPixelHinting((a0 == null ? null : a0.raw));
+		#else
+		var result = Bindings.clearShapeLineOptionsPixelHinting((a0 == null ? null : a0.raw));
+		#end
+		return result;
+	}
+	public static inline function clearShapeLineOptionsScaleMode(a0:flight.nativeapi.Handles.HandleShapeLineOptions):Bool {
+		#if hl
+		var result = Bindings.clearShapeLineOptionsScaleMode((a0 == null ? null : a0.raw));
+		#else
+		var result = Bindings.clearShapeLineOptionsScaleMode((a0 == null ? null : a0.raw));
+		#end
+		return result;
 	}
 	public static inline function clearShapeRunOptionsDirection(a0:flight.nativeapi.Handles.HandleShapeRunOptions):Bool {
 		#if hl

@@ -53,6 +53,8 @@ typedef CanvasTextureResolver = ((resolvers:flight.esm.types.scene2d_canvas.Type
 
 typedef CanvasTextureResolvers = { canvasHost:flight.esm.types.surface.Types.HostCanvasCapability, ?registry:Null<js.lib.Map<String, flight.esm.types.scene2d_canvas.Types.CanvasTextureResolver>>, ?bitmapElementCache:Dynamic, ?textureWindowElementCache:Dynamic, ?registryMiss:Null<((registry:flight.esm.types.render_contract.Types.RenderRegistryTable, kind:String) -> Void)> };
 
+typedef CanvasView = { height:Float, pixelRatio:Float, renderTransform:flight.esm.types.geometry.Types.Matrix, screen:flight.esm.types.scene2d_canvas.Types.CanvasScreenRenderTarget, state:flight.esm.types.scene2d_canvas.Types.CanvasRenderState, surface:flight.esm.types.surface.Types.CanvasSurface, width:Float };
+
 #else
 #error "Flight ESM bindings require the JavaScript target and flight_esm."
 #end

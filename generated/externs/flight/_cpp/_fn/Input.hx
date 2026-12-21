@@ -1,6 +1,12 @@
 package flight._cpp._fn;
 
 extern class Input {
+	@:native("flight_gamepad_axis_kind")
+	public static function gamepadAxisKind(label:cpp.ConstCharStar):haxe.Int64;
+	@:native("flight_gamepad_button_kind")
+	public static function gamepadButtonKind(label:cpp.ConstCharStar):haxe.Int64;
+	@:native("flight_gamepad_mapping")
+	public static function gamepadMapping(label:cpp.ConstCharStar):haxe.Int64;
 	@:native("flight_attach_gamepad_input")
 	public static function attachGamepadInput(hostInputIngress:flight._cpp.HostInputIngressCapability, manager:cpp.Star<cpp.Void>, source:flight._cpp.InputIngressSource, options:flight._cpp.AttachInputOptions):Void;
 	@:native("flight_attach_keyboard_input")
@@ -111,12 +117,6 @@ extern class Input {
 	public static function keyCode(label:cpp.ConstCharStar):haxe.Int64;
 	@:native("flight_key_modifier")
 	public static function keyModifier(label:cpp.ConstCharStar):haxe.Int64;
-	@:native("flight_gamepad_axis_kind")
-	public static function gamepadAxisKind(label:cpp.ConstCharStar):haxe.Int64;
-	@:native("flight_gamepad_button_kind")
-	public static function gamepadButtonKind(label:cpp.ConstCharStar):haxe.Int64;
-	@:native("flight_gamepad_mapping")
-	public static function gamepadMapping(label:cpp.ConstCharStar):haxe.Int64;
 	@:native("flight_free_input_manager_ref")
 	public static function freeInputManagerRef(ptr:flight._cpp.InputManager):Void;
 	@:native("flight_free_input_state_ref")

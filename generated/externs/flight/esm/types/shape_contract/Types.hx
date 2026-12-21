@@ -81,6 +81,8 @@ typedef ShapeData = flight.esm.types.shape.Types.ShapeData;
 
 typedef ShapeFillRegion = flight.esm.types.shape.Types.ShapeFillRegion;
 
+typedef ShapeLineOptions = flight.esm.types.shape.Types.ShapeLineOptions;
+
 typedef ShapeRuntime = flight.esm.types.shape.Types.ShapeRuntime;
 
 typedef ShapeStrokeRegion = flight.esm.types.shape.Types.ShapeStrokeRegion;

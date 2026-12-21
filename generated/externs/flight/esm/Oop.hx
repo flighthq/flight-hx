@@ -52,6 +52,7 @@ extern class Oop {
   public static final BitmapFingerprint:Dynamic;
   public static final BitmapFont:Dynamic;
   public static final BitmapFontImportOptions:Dynamic;
+  public static final BitmapHistogram:Dynamic;
   public static final BitmapRegion:Dynamic;
   public static final BitmapText:Dynamic;
   public static final BlendEffect:Dynamic;
@@ -78,6 +79,7 @@ extern class Oop {
   public static final CanvasTextRasterExplanation:Dynamic;
   public static final CanvasTextureRenderTarget:Dynamic;
   public static final CanvasTextureResolvers:Dynamic;
+  public static final CanvasView:Dynamic;
   public static final Capsule:Dynamic;
   public static final CaptureBaseline:Dynamic;
   public static final ChannelMixerAdjustment:Dynamic;
@@ -165,6 +167,15 @@ extern class Oop {
   public static final GeolocationPosition:Dynamic;
   public static final GizmoState:Dynamic;
   public static final GlCubeRenderTarget:Dynamic;
+  public static final GlCustomBuffer:Dynamic;
+  public static final GlCustomRenderPipeline:Dynamic;
+  public static final GlCustomRenderPipelineDescriptor:Dynamic;
+  public static final GlCustomSampler:Dynamic;
+  public static final GlCustomSamplerDescriptor:Dynamic;
+  public static final GlCustomShaderProgram:Dynamic;
+  public static final GlCustomTexture:Dynamic;
+  public static final GlCustomTextureDescriptor:Dynamic;
+  public static final GlCustomTextureView:Dynamic;
   public static final GlEffectState:Dynamic;
   public static final GlRenderPass:Dynamic;
   public static final GlRenderState:Dynamic;
@@ -456,6 +467,7 @@ extern class Oop {
   public static final StatechartInstance:Dynamic;
   public static final StatusBar:Dynamic;
   public static final StorageSignals:Dynamic;
+  public static final SurfaceFit:Dynamic;
   public static final SvgRegistry:Dynamic;
   public static final TaaEffect:Dynamic;
   public static final TabBarController:Dynamic;
@@ -520,8 +532,11 @@ extern class Oop {
   public static final VignetteEffect:Dynamic;
   public static final VolumetricLightEffect:Dynamic;
   public static final VoxelGrid:Dynamic;
+  public static final WebAudioUnlock:Dynamic;
+  public static final WebInputIngressSource:Dynamic;
   public static final WgpuBlendComponentRealization:Dynamic;
   public static final WgpuBlendRealization:Dynamic;
+  public static final WgpuCustomShaderEffectBindings:Dynamic;
   public static final WgpuDevice:Dynamic;
   public static final WgpuDeviceState:Dynamic;
   public static final WgpuEffectState:Dynamic;
@@ -529,6 +544,7 @@ extern class Oop {
   public static final WgpuRenderState:Dynamic;
   public static final WgpuRenderTexturePool:Dynamic;
   public static final WgpuScreenRenderTarget:Dynamic;
+  public static final WgpuShaderModule:Dynamic;
   public static final WgpuTextureRenderTarget:Dynamic;
   public static final WhiteBalanceEffect:Dynamic;
   public static final WindowController:Dynamic;

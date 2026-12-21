@@ -31,6 +31,21 @@ extern inline function explainSvgPathData(d:String):SvgPathDataExplanation {
 }
 #end
 #if (js && flight_esm)
+extern inline function formatSvgNumber(value:Float, precision:Null<Float>):String {
+	return flight._js._fn.PathFormats.formatSvgNumber(value, precision);
+}
+#else
+extern inline function formatSvgNumber(value:Float, precision:Float):String {
+#if hl
+	return cast flight._hl._fn.PathFormats.formatSvgNumber(value, precision);
+#elseif cpp
+	return cast flight._cpp._fn.PathFormats.formatSvgNumber(value, precision);
+#else
+	#error "flight.PathFormats: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
 extern inline function formatSvgPathData(path:Path, options:Null<SvgPathDataFormatOptions>):String {
 	return flight._js._fn.PathFormats.formatSvgPathData(path, options);
 }

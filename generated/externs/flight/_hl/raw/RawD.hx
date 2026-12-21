@@ -74,10 +74,14 @@ extern class RawD {
 	public static function defaultShapeBoundsDrawRectangle():hl.Bytes;
 	@:hlNative("flight", "flight_default_shape_bounds_draw_rounded_rectangle")
 	public static function defaultShapeBoundsDrawRoundedRectangle():hl.Bytes;
+	@:hlNative("flight", "flight_default_shape_bounds_end_stroke")
+	public static function defaultShapeBoundsEndStroke(arg0:hl.Bytes, arg1:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_default_shape_bounds_expand_point_pairs")
 	public static function defaultShapeBoundsExpandPointPairs():hl.Bytes;
 	@:hlNative("flight", "flight_default_shape_bounds_flush")
 	public static function defaultShapeBoundsFlush(arg0:hl.Bytes, arg1:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_default_shape_bounds_line_gradient_style")
+	public static function defaultShapeBoundsLineGradientStyle():hl.Bytes;
 	@:hlNative("flight", "flight_default_shape_bounds_line_style")
 	public static function defaultShapeBoundsLineStyle():hl.Bytes;
 	@:hlNative("flight", "flight_default_shape_bounds_line_to")

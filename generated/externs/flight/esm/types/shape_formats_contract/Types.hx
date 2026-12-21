@@ -11,6 +11,10 @@ typedef ShapeJsonFormatOptions = { ?space:Dynamic };
 
 typedef ShapeJsonParseOptions = { ?resolveTexture:Null<((reference:flight.esm.types.shape_formats_contract.Types.ShapeTextureReference) -> Dynamic)> };
 
+typedef ShapeSvgExplanation = { unsupported:Array<String> };
+
+typedef ShapeSvgFormatOptions = { ?idPrefix:Null<String>, ?precision:Null<Float> };
+
 typedef ShapeTextureReference = { index:Float };
 
 #else

@@ -9,6 +9,11 @@ extern class Contract {
   public static final FontVariationWeight:String;
   public static final FontVariationWidth:String;
   public static function createTextFormatRange(format:Dynamic, start:Float, end:Float):flight.esm.types.textformat.Types.TextFormatRange;
+  public static function fontVariationItalic():String;
+  public static function fontVariationOpticalSize():String;
+  public static function fontVariationSlant():String;
+  public static function fontVariationWeight():String;
+  public static function fontVariationWidth():String;
   public static function getTextFormatAlignString(value:flight.esm.types.textformat.Types.TextFormatAlign):String;
   public static function getTextFormatAscent(format:flight.esm.types.textformat.Types.TextFormat):Float;
   public static function getTextFormatDescent(format:flight.esm.types.textformat.Types.TextFormat):Float;

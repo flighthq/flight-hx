@@ -99,6 +99,8 @@ typedef BitmapFont = flight.esm.types.oop.Types.BitmapFont;
 
 typedef BitmapFontImportOptions = flight.esm.types.oop.Types.BitmapFontImportOptions;
 
+typedef BitmapHistogram = flight.esm.types.oop.Types.BitmapHistogram;
+
 typedef BitmapRegion = flight.esm.types.oop.Types.BitmapRegion;
 
 typedef BitmapText = flight.esm.types.oop.Types.BitmapText;
@@ -150,6 +152,8 @@ typedef CanvasTextRasterExplanation = flight.esm.types.oop.Types.CanvasTextRaste
 typedef CanvasTextureRenderTarget = flight.esm.types.oop.Types.CanvasTextureRenderTarget;
 
 typedef CanvasTextureResolvers = flight.esm.types.oop.Types.CanvasTextureResolvers;
+
+typedef CanvasView = flight.esm.types.oop.Types.CanvasView;
 
 typedef Capsule = flight.esm.types.oop.Types.Capsule;
 
@@ -326,6 +330,24 @@ typedef GeolocationPosition = flight.esm.types.oop.Types.GeolocationPosition;
 typedef GizmoState = flight.esm.types.oop.Types.GizmoState;
 
 typedef GlCubeRenderTarget = flight.esm.types.oop.Types.GlCubeRenderTarget;
+
+typedef GlCustomBuffer = flight.esm.types.oop.Types.GlCustomBuffer;
+
+typedef GlCustomRenderPipeline = flight.esm.types.oop.Types.GlCustomRenderPipeline;
+
+typedef GlCustomRenderPipelineDescriptor = flight.esm.types.oop.Types.GlCustomRenderPipelineDescriptor;
+
+typedef GlCustomSampler = flight.esm.types.oop.Types.GlCustomSampler;
+
+typedef GlCustomSamplerDescriptor = flight.esm.types.oop.Types.GlCustomSamplerDescriptor;
+
+typedef GlCustomShaderProgram = flight.esm.types.oop.Types.GlCustomShaderProgram;
+
+typedef GlCustomTexture = flight.esm.types.oop.Types.GlCustomTexture;
+
+typedef GlCustomTextureDescriptor = flight.esm.types.oop.Types.GlCustomTextureDescriptor;
+
+typedef GlCustomTextureView = flight.esm.types.oop.Types.GlCustomTextureView;
 
 typedef GlEffectState = flight.esm.types.oop.Types.GlEffectState;
 
@@ -909,6 +931,8 @@ typedef StatusBar = flight.esm.types.oop.Types.StatusBar;
 
 typedef StorageSignals = flight.esm.types.oop.Types.StorageSignals;
 
+typedef SurfaceFit = flight.esm.types.oop.Types.SurfaceFit;
+
 typedef SvgRegistry = flight.esm.types.oop.Types.SvgRegistry;
 
 typedef TaaEffect = flight.esm.types.oop.Types.TaaEffect;
@@ -1037,9 +1061,15 @@ typedef VolumetricLightEffect = flight.esm.types.oop.Types.VolumetricLightEffect
 
 typedef VoxelGrid = flight.esm.types.oop.Types.VoxelGrid;
 
+typedef WebAudioUnlock = flight.esm.types.oop.Types.WebAudioUnlock;
+
+typedef WebInputIngressSource = flight.esm.types.oop.Types.WebInputIngressSource;
+
 typedef WgpuBlendComponentRealization = flight.esm.types.oop.Types.WgpuBlendComponentRealization;
 
 typedef WgpuBlendRealization = flight.esm.types.oop.Types.WgpuBlendRealization;
+
+typedef WgpuCustomShaderEffectBindings = flight.esm.types.oop.Types.WgpuCustomShaderEffectBindings;
 
 typedef WgpuDevice = flight.esm.types.oop.Types.WgpuDevice;
 
@@ -1054,6 +1084,8 @@ typedef WgpuRenderState = flight.esm.types.oop.Types.WgpuRenderState;
 typedef WgpuRenderTexturePool = flight.esm.types.oop.Types.WgpuRenderTexturePool;
 
 typedef WgpuScreenRenderTarget = flight.esm.types.oop.Types.WgpuScreenRenderTarget;
+
+typedef WgpuShaderModule = flight.esm.types.oop.Types.WgpuShaderModule;
 
 typedef WgpuTextureRenderTarget = flight.esm.types.oop.Types.WgpuTextureRenderTarget;
 

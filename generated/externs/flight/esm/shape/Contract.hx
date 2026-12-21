@@ -15,8 +15,8 @@ extern class Contract {
   public static function appendMorphShapeLineTextureStyle(shape:flight.esm.types.shape.Types.MorphShape, texture:flight.esm.types.texture_contract.Types.Texture, ?startMatrix:Null<flight.esm.types.geometry.Types.Matrix>, ?endMatrix:Null<flight.esm.types.geometry.Types.Matrix>):Void;
   public static function appendMorphShapePath(shape:flight.esm.types.shape.Types.MorphShape, ?morph:flight.esm.types.path.Types.PathMorph):flight.esm.types.path.Types.Path;
   public static function appendShapeArc(shape:flight.esm.types.shape.Types.Shape, centerX:Float, centerY:Float, radius:Float, startAngle:Float, endAngle:Float, ?anticlockwise:Bool):Void;
-  public static function appendShapeBeginFill(shape:flight.esm.types.shape.Types.Shape, color:Float, ?alpha:Float):Void;
-  public static function appendShapeBeginGradientFill(shape:flight.esm.types.shape.Types.Shape, gradientType:flight.esm.types.shape.Types.GradientType, colors:Array<Float>, alphas:Array<Float>, ratios:Array<Float>, ?matrix:Null<flight.esm.types.geometry.Types.Matrix>, ?spreadMethod:flight.esm.types.shape.Types.SpreadMethod, ?interpolationMethod:flight.esm.types.shape.Types.InterpolationMethod, ?focalPointRatio:Float):Void;
+  public static function appendShapeBeginFill(shape:flight.esm.types.shape.Types.Shape, color:Float):Void;
+  public static function appendShapeBeginGradientFill(shape:flight.esm.types.shape.Types.Shape, gradientType:flight.esm.types.shape.Types.GradientType, colors:Array<Float>, ratios:Array<Float>, ?matrix:Null<flight.esm.types.geometry.Types.Matrix>, ?spreadMethod:flight.esm.types.shape.Types.SpreadMethod, ?interpolationMethod:flight.esm.types.shape.Types.InterpolationMethod, ?focalPointRatio:Float):Void;
   public static function appendShapeBeginTextureFill(shape:flight.esm.types.shape.Types.Shape, texture:flight.esm.types.texture_contract.Types.Texture, ?matrix:Null<flight.esm.types.geometry.Types.Matrix>):Void;
   public static function appendShapeCircle(shape:flight.esm.types.shape.Types.Shape, centerX:Float, centerY:Float, radius:Float):Void;
   public static function appendShapeCubicCurveTo(shape:flight.esm.types.shape.Types.Shape, controlX1:Float, controlY1:Float, controlX2:Float, controlY2:Float, x:Float, y:Float):Void;
@@ -24,9 +24,10 @@ extern class Contract {
   public static function appendShapeEllipse(shape:flight.esm.types.shape.Types.Shape, centerX:Float, centerY:Float, radiusX:Float, radiusY:Float):Void;
   public static function appendShapeEllipticalArcTo(shape:flight.esm.types.shape.Types.Shape, radiusX:Float, radiusY:Float, xAxisRotation:Float, largeArc:Bool, sweep:Bool, x:Float, y:Float):Void;
   public static function appendShapeEndFill(shape:flight.esm.types.shape.Types.Shape):Void;
+  public static function appendShapeEndStroke(shape:flight.esm.types.shape.Types.Shape):Void;
   public static function appendShapeGeometryCommand(path:flight.esm.types.path.Types.Path, name:String, commands:Array<flight.esm.types.shape.Types.ShapeCommandToken>, a:Float):Void;
-  public static function appendShapeLineGradientStyle(shape:flight.esm.types.shape.Types.Shape, gradientType:flight.esm.types.shape.Types.GradientType, colors:Array<Float>, alphas:Array<Float>, ratios:Array<Float>, ?matrix:Null<flight.esm.types.geometry.Types.Matrix>, ?spreadMethod:flight.esm.types.shape.Types.SpreadMethod, ?interpolationMethod:flight.esm.types.shape.Types.InterpolationMethod, ?focalPointRatio:Float):Void;
-  public static function appendShapeLineStyle(shape:flight.esm.types.shape.Types.Shape, ?thickness:Float, color:Float, ?alpha:Float, ?pixelHinting:Bool, ?scaleMode:flight.esm.types.shape.Types.LineScaleMode, ?caps:flight.esm.types.shape.Types.CapsStyle, ?joints:flight.esm.types.shape.Types.JointStyle, ?miterLimit:Float):Void;
+  public static function appendShapeLineGradientStyle(shape:flight.esm.types.shape.Types.Shape, thickness:Float, gradientType:flight.esm.types.shape.Types.GradientType, colors:Array<Float>, ratios:Array<Float>, ?matrix:Null<flight.esm.types.geometry.Types.Matrix>, ?spreadMethod:flight.esm.types.shape.Types.SpreadMethod, ?interpolationMethod:flight.esm.types.shape.Types.InterpolationMethod, ?focalPointRatio:Float, ?options:Null<flight.esm.types.shape.Types.ShapeLineOptions>):Void;
+  public static function appendShapeLineStyle(shape:flight.esm.types.shape.Types.Shape, thickness:Float, color:Float, ?options:Null<flight.esm.types.shape.Types.ShapeLineOptions>):Void;
   public static function appendShapeLineTextureStyle(shape:flight.esm.types.shape.Types.Shape, texture:flight.esm.types.texture_contract.Types.Texture, ?matrix:Null<flight.esm.types.geometry.Types.Matrix>):Void;
   public static function appendShapeLineTo(shape:flight.esm.types.shape.Types.Shape, x:Float, y:Float):Void;
   public static function appendShapeMoveTo(shape:flight.esm.types.shape.Types.Shape, x:Float, y:Float):Void;
@@ -64,8 +65,10 @@ extern class Contract {
   public static function defaultShapeBoundsDrawPath(context:flight.esm.types.shape.Types.ShapeBoundsContext, argumentsCursor:flight.esm.types.shape.Types.ShapeCommandArgumentCursor):Void;
   public static function defaultShapeBoundsDrawRectangle(context:flight.esm.types.shape.Types.ShapeBoundsContext, argumentsCursor:flight.esm.types.shape.Types.ShapeCommandArgumentCursor):Void;
   public static function defaultShapeBoundsDrawRoundedRectangle(context:flight.esm.types.shape.Types.ShapeBoundsContext, argumentsCursor:flight.esm.types.shape.Types.ShapeCommandArgumentCursor):Void;
+  public static function defaultShapeBoundsEndStroke(context:flight.esm.types.shape.Types.ShapeBoundsContext, argumentsCursor:flight.esm.types.shape.Types.ShapeCommandArgumentCursor):Void;
   public static function defaultShapeBoundsExpandPointPairs(context:flight.esm.types.shape.Types.ShapeBoundsContext, argumentsCursor:flight.esm.types.shape.Types.ShapeCommandArgumentCursor):Void;
   public static function defaultShapeBoundsFlush(context:flight.esm.types.shape.Types.ShapeBoundsContext, argumentsCursor:flight.esm.types.shape.Types.ShapeCommandArgumentCursor):Void;
+  public static function defaultShapeBoundsLineGradientStyle(context:flight.esm.types.shape.Types.ShapeBoundsContext, argumentsCursor:flight.esm.types.shape.Types.ShapeCommandArgumentCursor):Void;
   public static function defaultShapeBoundsLineStyle(context:flight.esm.types.shape.Types.ShapeBoundsContext, argumentsCursor:flight.esm.types.shape.Types.ShapeCommandArgumentCursor):Void;
   public static function defaultShapeBoundsLineTo(context:flight.esm.types.shape.Types.ShapeBoundsContext, argumentsCursor:flight.esm.types.shape.Types.ShapeCommandArgumentCursor):Void;
   public static function defaultShapeBoundsMoveTo(context:flight.esm.types.shape.Types.ShapeBoundsContext, argumentsCursor:flight.esm.types.shape.Types.ShapeCommandArgumentCursor):Void;

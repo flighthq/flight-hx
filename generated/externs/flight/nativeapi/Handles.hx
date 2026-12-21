@@ -54857,6 +54857,26 @@ class HandleShapeFillRegion {
 }
 
 @:unreflective
+class HandleShapeLineOptions {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):HandleShapeLineOptions {
+		var handle = new HandleShapeLineOptions();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Star<cpp.Void>;
+	public static inline function fromRaw(value:cpp.Star<cpp.Void>):HandleShapeLineOptions {
+		var handle = new HandleShapeLineOptions();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
 class HandleShapeRunOptions {
 	private inline function new() {}
 	#if hl
@@ -60450,6 +60470,26 @@ class HandleStrokeStyle {
 	@:noCompletion public var raw(default, null):cpp.Star<cpp.Void>;
 	public static inline function fromRaw(value:cpp.Star<cpp.Void>):HandleStrokeStyle {
 		var handle = new HandleStrokeStyle();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
+class HandleSurfaceFit {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):HandleSurfaceFit {
+		var handle = new HandleSurfaceFit();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Star<cpp.Void>;
+	public static inline function fromRaw(value:cpp.Star<cpp.Void>):HandleSurfaceFit {
+		var handle = new HandleSurfaceFit();
 		handle.raw = value;
 		return handle;
 	}
@@ -68930,6 +68970,46 @@ class Handleshape_formats_contract_ShapeJsonParseOptions {
 	@:noCompletion public var raw(default, null):cpp.Star<cpp.Void>;
 	public static inline function fromRaw(value:cpp.Star<cpp.Void>):Handleshape_formats_contract_ShapeJsonParseOptions {
 		var handle = new Handleshape_formats_contract_ShapeJsonParseOptions();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
+class Handleshape_formats_contract_ShapeSvgExplanation {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):Handleshape_formats_contract_ShapeSvgExplanation {
+		var handle = new Handleshape_formats_contract_ShapeSvgExplanation();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Star<cpp.Void>;
+	public static inline function fromRaw(value:cpp.Star<cpp.Void>):Handleshape_formats_contract_ShapeSvgExplanation {
+		var handle = new Handleshape_formats_contract_ShapeSvgExplanation();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
+class Handleshape_formats_contract_ShapeSvgFormatOptions {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):Handleshape_formats_contract_ShapeSvgFormatOptions {
+		var handle = new Handleshape_formats_contract_ShapeSvgFormatOptions();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Star<cpp.Void>;
+	public static inline function fromRaw(value:cpp.Star<cpp.Void>):Handleshape_formats_contract_ShapeSvgFormatOptions {
+		var handle = new Handleshape_formats_contract_ShapeSvgFormatOptions();
 		handle.raw = value;
 		return handle;
 	}

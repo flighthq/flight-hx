@@ -25,6 +25,14 @@ private extern class InteractionManagerOptions_OptionFieldFfi {
 	static function get_enabled(ptr:cpp.Star<cpp.Void>, out:cpp.RawPointer<Bool>):Bool;
 	@:native("flight_set_interaction_manager_options_enabled")
 	static function set_enabled(ptr:cpp.Star<cpp.Void>, value:Bool):Bool;
+	@:native("flight_has_interaction_manager_options_hit_slop")
+	static function has_hitSlop(ptr:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_clear_interaction_manager_options_hit_slop")
+	static function clear_hitSlop(ptr:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_get_interaction_manager_options_hit_slop")
+	static function get_hitSlop(ptr:cpp.Star<cpp.Void>, out:cpp.RawPointer<cpp.Float64>):Bool;
+	@:native("flight_set_interaction_manager_options_hit_slop")
+	static function set_hitSlop(ptr:cpp.Star<cpp.Void>, value:Float):Bool;
 	@:native("flight_has_interaction_manager_options_precise")
 	static function has_precise(ptr:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_clear_interaction_manager_options_precise")
@@ -108,6 +116,25 @@ abstract InteractionManagerOptions(cpp.Star<cpp.Void>) {
 
 	public inline function hasEnabled():Bool return InteractionManagerOptions_OptionFieldFfi.has_enabled(this);
 	public inline function clearEnabled():Bool return InteractionManagerOptions_OptionFieldFfi.clear_enabled(this);
+
+	public var hitSlop(get, set):Null<Float>;
+
+	inline function get_hitSlop():Null<Float> {
+		var out:cpp.Float64 = 0;
+		return InteractionManagerOptions_OptionFieldFfi.get_hitSlop(this, cpp.RawPointer.addressOf(out)) ? cast out : null;
+	}
+
+	inline function set_hitSlop(value:Null<Float>):Null<Float> {
+		if (value == null) {
+			InteractionManagerOptions_OptionFieldFfi.clear_hitSlop(this);
+			return null;
+		}
+		InteractionManagerOptions_OptionFieldFfi.set_hitSlop(this, cast value);
+		return value;
+	}
+
+	public inline function hasHitSlop():Bool return InteractionManagerOptions_OptionFieldFfi.has_hitSlop(this);
+	public inline function clearHitSlop():Bool return InteractionManagerOptions_OptionFieldFfi.clear_hitSlop(this);
 
 	public var precise(get, set):Null<Bool>;
 

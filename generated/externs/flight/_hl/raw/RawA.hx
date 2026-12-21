@@ -113,9 +113,9 @@ extern class RawA {
 	@:hlNative("flight", "flight_append_shape_arc")
 	public static function appendShapeArc(arg0:flight._hl.FlightNode, arg1:Float, arg2:Float, arg3:Float, arg4:Float, arg5:Float, arg6:Int):Void;
 	@:hlNative("flight", "flight_append_shape_begin_fill")
-	public static function appendShapeBeginFill(arg0:flight._hl.FlightNode, arg1:Int, arg2:Float):Void;
+	public static function appendShapeBeginFill(arg0:flight._hl.FlightNode, arg1:Int):Void;
 	@:hlNative("flight", "flight_append_shape_begin_gradient_fill")
-	public static function appendShapeBeginGradientFill(arg0:flight._hl.FlightNode, arg1:Int, arg2:hl.Bytes, arg3:Int, arg4:hl.Bytes, arg5:Int, arg6:hl.Bytes, arg7:Int, arg8:hl.Bytes, arg9:Int, arg10:Int, arg11:Float):Void;
+	public static function appendShapeBeginGradientFill(arg0:flight._hl.FlightNode, arg1:Int, arg2:hl.Bytes, arg3:Int, arg4:hl.Bytes, arg5:Int, arg6:hl.Bytes, arg7:Int, arg8:Int, arg9:Float):Void;
 	@:hlNative("flight", "flight_append_shape_begin_texture_fill")
 	public static function appendShapeBeginTextureFill(arg0:flight._hl.FlightNode, arg1:hl.Bytes, arg2:hl.Bytes):Void;
 	@:hlNative("flight", "flight_append_shape_circle")
@@ -130,12 +130,14 @@ extern class RawA {
 	public static function appendShapeEllipticalArcTo(arg0:flight._hl.FlightNode, arg1:Float, arg2:Float, arg3:Float, arg4:Bool, arg5:Bool, arg6:Float, arg7:Float):Void;
 	@:hlNative("flight", "flight_append_shape_end_fill")
 	public static function appendShapeEndFill(arg0:flight._hl.FlightNode):Void;
+	@:hlNative("flight", "flight_append_shape_end_stroke")
+	public static function appendShapeEndStroke(arg0:flight._hl.FlightNode):Void;
 	@:hlNative("flight", "flight_append_shape_geometry_command")
 	public static function appendShapeGeometryCommand(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes, arg3:Int):Void;
 	@:hlNative("flight", "flight_append_shape_line_gradient_style")
-	public static function appendShapeLineGradientStyle(arg0:flight._hl.FlightNode, arg1:Int, arg2:hl.Bytes, arg3:Int, arg4:hl.Bytes, arg5:Int, arg6:hl.Bytes, arg7:Int, arg8:hl.Bytes, arg9:Int, arg10:Int, arg11:Float):Void;
+	public static function appendShapeLineGradientStyle(arg0:flight._hl.FlightNode, arg1:Float, arg2:Int, arg3:hl.Bytes, arg4:Int, arg5:hl.Bytes, arg6:Int, arg7:hl.Bytes, arg8:Int, arg9:Int, arg10:Float, arg11:hl.Bytes):Void;
 	@:hlNative("flight", "flight_append_shape_line_style")
-	public static function appendShapeLineStyle(arg0:flight._hl.FlightNode, arg1:Float, arg2:Int, arg3:Float, arg4:Int, arg5:Int, arg6:Int, arg7:Int, arg8:Float):Void;
+	public static function appendShapeLineStyle(arg0:flight._hl.FlightNode, arg1:Float, arg2:Int, arg3:hl.Bytes):Void;
 	@:hlNative("flight", "flight_append_shape_line_texture_style")
 	public static function appendShapeLineTextureStyle(arg0:flight._hl.FlightNode, arg1:hl.Bytes, arg2:hl.Bytes):Void;
 	@:hlNative("flight", "flight_append_shape_line_to")

@@ -17,6 +17,10 @@ extern class Surface {
 	public static function resizeSurface(capability:flight._cpp.HostSurfaceResizeCapability, surface:flight._cpp.SurfaceRef, width:Single, height:Single):Void;
 	@:native("flight_set_surface_display_size")
 	public static function setSurfaceDisplaySize(capability:flight._cpp.HostSurfaceDisplayCapability, surface:flight._cpp.SurfaceRef, width:Single, height:Single):Void;
+	@:native("flight_create_surface_fit")
+	public static function createSurfaceFit():flight._cpp.SurfaceFit;
+	@:native("flight_compute_surface_fit")
+	public static function computeSurfaceFit(out:flight._cpp.SurfaceFit, contentWidth:Single, contentHeight:Single, containerWidth:Single, containerHeight:Single, mode:Int):Void;
 	@:native("flight_create_wgpu_host_acquisition")
 	public static function createWgpuHostAcquisition():flight._cpp.WgpuHostAcquisition;
 	@:native("flight_attach_window_render_state")
@@ -29,6 +33,8 @@ extern class Surface {
 	public static function freeCanvasTextRaster(ptr:flight._cpp.CanvasTextRaster):Void;
 	@:native("flight_free_canvas_text_raster_explanation")
 	public static function freeCanvasTextRasterExplanation(ptr:flight._cpp.CanvasTextRasterExplanation):Void;
+	@:native("flight_free_surface_fit")
+	public static function freeSurfaceFit(ptr:flight._cpp.SurfaceFit):Void;
 	@:native("flight_free_wgpu_host_acquisition")
 	public static function freeWgpuHostAcquisition(ptr:flight._cpp.WgpuHostAcquisition):Void;
 }

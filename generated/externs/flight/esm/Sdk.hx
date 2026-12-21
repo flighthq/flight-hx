@@ -766,8 +766,8 @@ extern class Sdk {
   public static function appendRotationMatrix4(out:flight.esm.types.geometry.Types.Matrix4Like, source:flight.esm.types.geometry.Types.Matrix4Like, radians:Float, axis:flight.esm.types.geometry.Types.Vector4Like, ?pivotPoint:Null<flight.esm.types.geometry.Types.Vector4Like>):Void;
   public static function appendScaleMatrix4(out:flight.esm.types.geometry.Types.Matrix4Like, source:flight.esm.types.geometry.Types.Matrix4Like, xScale:Float, yScale:Float, zScale:Float):Void;
   public static function appendShapeArc(shape:flight.esm.types.shape.Types.Shape, centerX:Float, centerY:Float, radius:Float, startAngle:Float, endAngle:Float, ?anticlockwise:Bool):Void;
-  public static function appendShapeBeginFill(shape:flight.esm.types.shape.Types.Shape, color:Float, ?alpha:Float):Void;
-  public static function appendShapeBeginGradientFill(shape:flight.esm.types.shape.Types.Shape, gradientType:flight.esm.types.shape.Types.GradientType, colors:Array<Float>, alphas:Array<Float>, ratios:Array<Float>, ?matrix:Null<flight.esm.types.geometry.Types.Matrix>, ?spreadMethod:flight.esm.types.shape.Types.SpreadMethod, ?interpolationMethod:flight.esm.types.shape.Types.InterpolationMethod, ?focalPointRatio:Float):Void;
+  public static function appendShapeBeginFill(shape:flight.esm.types.shape.Types.Shape, color:Float):Void;
+  public static function appendShapeBeginGradientFill(shape:flight.esm.types.shape.Types.Shape, gradientType:flight.esm.types.shape.Types.GradientType, colors:Array<Float>, ratios:Array<Float>, ?matrix:Null<flight.esm.types.geometry.Types.Matrix>, ?spreadMethod:flight.esm.types.shape.Types.SpreadMethod, ?interpolationMethod:flight.esm.types.shape.Types.InterpolationMethod, ?focalPointRatio:Float):Void;
   public static function appendShapeBeginTextureFill(shape:flight.esm.types.shape.Types.Shape, texture:flight.esm.types.texture_contract.Types.Texture, ?matrix:Null<flight.esm.types.geometry.Types.Matrix>):Void;
   public static function appendShapeCircle(shape:flight.esm.types.shape.Types.Shape, centerX:Float, centerY:Float, radius:Float):Void;
   public static function appendShapeCubicCurveTo(shape:flight.esm.types.shape.Types.Shape, controlX1:Float, controlY1:Float, controlX2:Float, controlY2:Float, x:Float, y:Float):Void;
@@ -775,9 +775,10 @@ extern class Sdk {
   public static function appendShapeEllipse(shape:flight.esm.types.shape.Types.Shape, centerX:Float, centerY:Float, radiusX:Float, radiusY:Float):Void;
   public static function appendShapeEllipticalArcTo(shape:flight.esm.types.shape.Types.Shape, radiusX:Float, radiusY:Float, xAxisRotation:Float, largeArc:Bool, sweep:Bool, x:Float, y:Float):Void;
   public static function appendShapeEndFill(shape:flight.esm.types.shape.Types.Shape):Void;
+  public static function appendShapeEndStroke(shape:flight.esm.types.shape.Types.Shape):Void;
   public static function appendShapeGeometryCommand(path:flight.esm.types.path.Types.Path, name:String, commands:Array<flight.esm.types.shape.Types.ShapeCommandToken>, a:Float):Void;
-  public static function appendShapeLineGradientStyle(shape:flight.esm.types.shape.Types.Shape, gradientType:flight.esm.types.shape.Types.GradientType, colors:Array<Float>, alphas:Array<Float>, ratios:Array<Float>, ?matrix:Null<flight.esm.types.geometry.Types.Matrix>, ?spreadMethod:flight.esm.types.shape.Types.SpreadMethod, ?interpolationMethod:flight.esm.types.shape.Types.InterpolationMethod, ?focalPointRatio:Float):Void;
-  public static function appendShapeLineStyle(shape:flight.esm.types.shape.Types.Shape, ?thickness:Float, color:Float, ?alpha:Float, ?pixelHinting:Bool, ?scaleMode:flight.esm.types.shape.Types.LineScaleMode, ?caps:flight.esm.types.shape.Types.CapsStyle, ?joints:flight.esm.types.shape.Types.JointStyle, ?miterLimit:Float):Void;
+  public static function appendShapeLineGradientStyle(shape:flight.esm.types.shape.Types.Shape, thickness:Float, gradientType:flight.esm.types.shape.Types.GradientType, colors:Array<Float>, ratios:Array<Float>, ?matrix:Null<flight.esm.types.geometry.Types.Matrix>, ?spreadMethod:flight.esm.types.shape.Types.SpreadMethod, ?interpolationMethod:flight.esm.types.shape.Types.InterpolationMethod, ?focalPointRatio:Float, ?options:Null<flight.esm.types.shape.Types.ShapeLineOptions>):Void;
+  public static function appendShapeLineStyle(shape:flight.esm.types.shape.Types.Shape, thickness:Float, color:Float, ?options:Null<flight.esm.types.shape.Types.ShapeLineOptions>):Void;
   public static function appendShapeLineTextureStyle(shape:flight.esm.types.shape.Types.Shape, texture:flight.esm.types.texture_contract.Types.Texture, ?matrix:Null<flight.esm.types.geometry.Types.Matrix>):Void;
   public static function appendShapeLineTo(shape:flight.esm.types.shape.Types.Shape, x:Float, y:Float):Void;
   public static function appendShapeMoveTo(shape:flight.esm.types.shape.Types.Shape, x:Float, y:Float):Void;
@@ -816,7 +817,7 @@ extern class Sdk {
   public static function applyBitmapPaletteMap(dest:flight.esm.types.bitmap.Types.BitmapRegion, source:flight.esm.types.bitmap.Types.BitmapRegion, redMap:Dynamic, greenMap:Dynamic, blueMap:Dynamic, alphaMap:Dynamic):Void;
   public static function applyBitmapThreshold(dest:flight.esm.types.bitmap.Types.BitmapRegion, source:flight.esm.types.bitmap.Types.BitmapRegion, operation:flight.esm.types.bitmap.Types.ThresholdOperation, thresholdValue:Float, ?color:Float, ?mask:Float, ?copySource:Bool):Float;
   public static function applyBlurEffectToGlRenderTextures(state:flight.esm.types.render_gl.Types.GlRenderState, source:flight.esm.types.render_contract.Types.RenderTexture, dest:flight.esm.types.render_contract.Types.RenderTexture, temp:flight.esm.types.render_contract.Types.RenderTexture, effect:flight.esm.types.effects_contract.Types.BlurEffect):Bool;
-  public static function applyCanvasBlendMode(state:flight.esm.types.scene2d_canvas.Types.CanvasRenderState, value:Null<String>):Void;
+  public static function applyCanvasBlendMode(state:flight.esm.types.scene2d_canvas.Types.CanvasRenderState, blendMode:Null<String>):Void;
   public static function applyCanvasEffectsToRenderTexture(ownerState:flight.esm.types.scene2d_canvas.Types.CanvasRenderState, effectState:flight.esm.types.scene2d_canvas.Types.CanvasRenderState, pool:flight.esm.types.scene2d_canvas.Types.CanvasRenderTexturePool, source:flight.esm.types.render_contract.Types.RenderTexture, dest:flight.esm.types.render_contract.Types.RenderTexture, scratch:flight.esm.types.render_contract.Types.RenderTexture, effects:Array<flight.esm.types.effects.Types.Effect>):Bool;
   public static function applyColorMatrixToColor(matrix:js.lib.Float32Array, packedRgba:Float):Float;
   public static function applyConvolutionEffectLargeKernelToWgpu(state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState, source:flight.esm.types.render_wgpu_contract.Types.WgpuTextureRenderTarget, dest:flight.esm.types.render_wgpu_contract.Types.WgpuTextureRenderTarget, effect:flight.esm.types.effects_contract.Types.ConvolutionEffect):Void;
@@ -1088,6 +1089,7 @@ extern class Sdk {
   public static final canvasDrawTriangles:flight.esm.types.scene2d_canvas_contract.Types.CanvasShapeCommand<String>;
   public static function canvasDropShadowEffectRunner(ctx:flight.esm.types.scene2d_canvas.Types.CanvasEffectContext, effect:flight.esm.types.effects.Types.Effect):Void;
   public static final canvasEndFill:flight.esm.types.scene2d_canvas_contract.Types.CanvasShapeCommand<String>;
+  public static final canvasEndStroke:flight.esm.types.scene2d_canvas_contract.Types.CanvasShapeCommand<String>;
   public static function canvasFilmGrainEffectRunner(ctx:flight.esm.types.scene2d_canvas.Types.CanvasEffectContext, effect:flight.esm.types.effects.Types.Effect):Void;
   public static function canvasGradientBevelEffectRunner(ctx:flight.esm.types.scene2d_canvas.Types.CanvasEffectContext, effect:flight.esm.types.effects.Types.Effect):Void;
   public static function canvasGradientGlowEffectRunner(ctx:flight.esm.types.scene2d_canvas.Types.CanvasEffectContext, effect:flight.esm.types.effects.Types.Effect):Void;
@@ -1127,6 +1129,8 @@ extern class Sdk {
   public static function captureInteractionPointer<N>(manager:flight.esm.types.interaction.Types.InteractionManager<N>, pointerId:Float, target:N):Void;
   public static function captureMeshMorphBindPose(geometry:flight.esm.types.meshgeometry.Types.MeshGeometry):flight.esm.types.meshgeometry.Types.MeshMorphBindPose;
   public static function captureMeshSkinBindPose(geometry:flight.esm.types.meshgeometry.Types.MeshGeometry):flight.esm.types.meshgeometry.Types.MeshSkinBindPose;
+  public static function captureParityTolerance():Float;
+  public static function captureRegressionTolerance():Float;
   public static function captureSnapshot<T>(source:T):flight.esm.types.snapshot.Types.Snapshot<T>;
   public static function ceilPowerOfTwo(n:Float):Float;
   public static function ceilTo(value:Float, step:Float):Float;
@@ -1455,6 +1459,7 @@ extern class Sdk {
   public static function computeSketchEdgeParams(effect:flight.esm.types.effects_contract.Types.SketchEffect, out:Array<Float>):Void;
   public static function computeSpriteLocalBoundsRectangle(out:flight.esm.types.geometry.Types.Rectangle, source:flight.esm.types.node.Types.BoundsNode<flight.esm.types.scene2d_contract.Types.Node2DFields>):Void;
   public static function computeSsaoSampleKernel(samples:Float, out:js.lib.Float32Array):Float;
+  public static function computeSurfaceFit(out:flight.esm.types.surface.Types.SurfaceFit, contentWidth:Float, contentHeight:Float, containerWidth:Float, containerHeight:Float, mode:flight.esm.types.surface.Types.SurfaceFitMode):Void;
   public static function computeTextBoundsHeight(spec:Dynamic, layout:flight.esm.types.textlayout.Types.TextLayoutResult):Float;
   public static function computeTextBoundsOffsetX(spec:Dynamic, layout:flight.esm.types.textlayout.Types.TextLayoutResult):Float;
   public static function computeTextBoundsRectangle(out:flight.esm.types.geometry.Types.Rectangle, spec:Dynamic, layout:flight.esm.types.textlayout.Types.TextLayoutResult):Void;
@@ -1652,6 +1657,7 @@ extern class Sdk {
   public static function createCanvasTextRasterExplanation():flight.esm.types.surface.Types.CanvasTextRasterExplanation;
   public static function createCanvasTextureRenderTarget(canvasHost:flight.esm.types.surface.Types.HostCanvasCapability, width:Float, height:Float):flight.esm.types.scene2d_canvas.Types.CanvasTextureRenderTarget;
   public static function createCanvasTextureResolvers(canvasHost:flight.esm.types.surface.Types.HostCanvasCapability):flight.esm.types.scene2d_canvas.Types.CanvasTextureResolvers;
+  public static function createCanvasView(canvasHost:flight.esm.types.surface.Types.HostCanvasCapability, width:Float, height:Float, ?pixelRatio:Float, ?options:flight.esm.types.scene2d_canvas.Types.CanvasRenderStateOptions):flight.esm.types.scene2d_canvas.Types.CanvasView;
   public static function createCapsule(startX:Float, startY:Float, startZ:Float, endX:Float, endY:Float, endZ:Float, radius:Float):flight.esm.types.geometry.Types.Capsule;
   public static function createCapsuleMeshGeometry(?radius:Float, ?height:Float, ?radialSegments:Float, ?capSegments:Float):flight.esm.types.meshgeometry.Types.MeshGeometry;
   public static function createCaptureBaseline():flight.esm.types.capture.Types.CaptureBaseline;
@@ -2163,6 +2169,7 @@ extern class Sdk {
   public static function createStatechartInstance(chart:flight.esm.types.statechart.Types.Statechart):flight.esm.types.statechart.Types.StatechartInstance;
   public static function createStatusBar():flight.esm.types.statusbar.Types.StatusBar;
   public static function createStorageSignals():flight.esm.types.preferences_contract.Types.StorageSignals;
+  public static function createSurfaceFit():flight.esm.types.surface.Types.SurfaceFit;
   public static function createSvgRegistry():flight.esm.types.scene2d_formats_contract.Types.SvgRegistry;
   public static function createSwfGlyphShape(reader:flight.esm.types.swf_contract.Types.SwfReader):Null<flight.esm.types.shape.Types.Shape>;
   public static function createSwfJpegAlphaBitmap(decoded:flight.esm.types.image_codec_contract.Types.DecodedImage, payload:flight.esm.types.swf.Types.SwfJpegAlphaPayload, deflate:flight.esm.types.compression.Types.HostDecompressDeflateCapability):Null<flight.esm.types.bitmap.Types.Bitmap>;
@@ -2317,8 +2324,10 @@ extern class Sdk {
   public static function defaultShapeBoundsDrawPath(context:flight.esm.types.shape.Types.ShapeBoundsContext, argumentsCursor:flight.esm.types.shape.Types.ShapeCommandArgumentCursor):Void;
   public static function defaultShapeBoundsDrawRectangle(context:flight.esm.types.shape.Types.ShapeBoundsContext, argumentsCursor:flight.esm.types.shape.Types.ShapeCommandArgumentCursor):Void;
   public static function defaultShapeBoundsDrawRoundedRectangle(context:flight.esm.types.shape.Types.ShapeBoundsContext, argumentsCursor:flight.esm.types.shape.Types.ShapeCommandArgumentCursor):Void;
+  public static function defaultShapeBoundsEndStroke(context:flight.esm.types.shape.Types.ShapeBoundsContext, argumentsCursor:flight.esm.types.shape.Types.ShapeCommandArgumentCursor):Void;
   public static function defaultShapeBoundsExpandPointPairs(context:flight.esm.types.shape.Types.ShapeBoundsContext, argumentsCursor:flight.esm.types.shape.Types.ShapeCommandArgumentCursor):Void;
   public static function defaultShapeBoundsFlush(context:flight.esm.types.shape.Types.ShapeBoundsContext, argumentsCursor:flight.esm.types.shape.Types.ShapeCommandArgumentCursor):Void;
+  public static function defaultShapeBoundsLineGradientStyle(context:flight.esm.types.shape.Types.ShapeBoundsContext, argumentsCursor:flight.esm.types.shape.Types.ShapeCommandArgumentCursor):Void;
   public static function defaultShapeBoundsLineStyle(context:flight.esm.types.shape.Types.ShapeBoundsContext, argumentsCursor:flight.esm.types.shape.Types.ShapeCommandArgumentCursor):Void;
   public static function defaultShapeBoundsLineTo(context:flight.esm.types.shape.Types.ShapeBoundsContext, argumentsCursor:flight.esm.types.shape.Types.ShapeCommandArgumentCursor):Void;
   public static function defaultShapeBoundsMoveTo(context:flight.esm.types.shape.Types.ShapeBoundsContext, argumentsCursor:flight.esm.types.shape.Types.ShapeCommandArgumentCursor):Void;
@@ -2352,6 +2361,7 @@ extern class Sdk {
   public static function destroyCanvasSurfaceOwned(surface:flight.esm.types.surface.Types.CanvasSurface):Void;
   public static function destroyCanvasTextureRenderTarget(target:flight.esm.types.scene2d_canvas.Types.CanvasTextureRenderTarget):Void;
   public static function destroyCanvasTextureResolvers(resolvers:flight.esm.types.scene2d_canvas.Types.CanvasTextureResolvers):Void;
+  public static function destroyCanvasView(view:flight.esm.types.scene2d_canvas.Types.CanvasView, canvasHost:flight.esm.types.surface.Types.HostCanvasCapability):Void;
   public static function destroyConnectivity(hostConnectivityChange:flight.esm.types.connectivity_contract.Types.HostConnectivityChangeCapability):Void;
   public static function destroyFileLogSink(state:flight.esm.types.log.Types.LogState, handle:flight.esm.types.log.Types.FileLogSink):js.lib.Promise<flight.esm.types.log.Types.FileLogSinkDestroyOutcome>;
   public static function destroyGlCubeRenderTarget(target:flight.esm.types.render_gl.Types.GlCubeRenderTarget):Void;
@@ -2991,6 +3001,7 @@ extern class Sdk {
   public static function explainScene3DPipelineCoverage(state:flight.esm.types.render_contract.Types.RenderState, scene:flight.esm.types.node.Types.NodeAny, materialRenderers:Null<js.lib.Map<String, Dynamic>>):flight.esm.types.render_contract.Types.Scene3DPipelineCoverageExplanation;
   public static function explainScene3DResourceCoverage(out:Array<flight.esm.types.render_contract.Types.SceneCoverageEntry>, resolver:flight.esm.types.scene3d_resources_contract.Types.Scene3DResourceResolver, usage:Dynamic, catalog:flight.esm.types.render_contract.Types.SceneCoverageCatalog):Void;
   public static function explainShapeBounds(source:flight.esm.types.shape.Types.Shape, ?mode:flight.esm.types.shape.Types.ShapeBoundsMode):flight.esm.types.shape.Types.ShapeBoundsExplanation;
+  public static function explainShapeSvg(shape:flight.esm.types.shape.Types.Shape):flight.esm.types.shape_formats_contract.Types.ShapeSvgExplanation;
   public static function explainShapeTessellation(commands:Array<flight.esm.types.shape.Types.ShapeCommandToken>, ?strokePathTessellationEnabled:Bool):flight.esm.types.shape.Types.ShapeTessellationExplanation;
   public static function explainSimplifyPath(pathBooleanKernel:flight.esm.types.path_boolean.Types.PathBooleanKernel, path:flight.esm.types.path.Types.Path, ?options:Null<flight.esm.types.path_boolean.Types.PathBooleanOptions>):Null<flight.esm.types.path_boolean.Types.PathBooleanExplanation>;
   public static function explainSkeleton2DChannelInterpolation(channel:flight.esm.types.animation.Types.AnimationChannel, subject:String):Null<flight.esm.types.skeleton2d.Types.Skeleton2DCoercedInterpolation>;
@@ -3048,6 +3059,7 @@ extern class Sdk {
   public static function findGizmoSmartGuides(out:flight.esm.types.gizmo.Types.GizmoSmartGuideResult, movingBounds:flight.esm.types.geometry.Types.RectangleLike, candidateBounds:Array<flight.esm.types.geometry.Types.RectangleLike>, threshold:Float):Bool;
   public static function findGltfPbrExtension(document:flight.esm.types.scene3d_contract.Types.Scene3DDocument, index:Float, kind:String):Null<flight.esm.types.materials_contract.Types.PbrExtension>;
   public static function findGraphHitTarget<Fields>(source:flight.esm.types.node.Types.Node<Fields>, x:Float, y:Float):Null<flight.esm.types.node.Types.Node<Fields>>;
+  public static function findGraphHitTargetNearest<Fields>(source:flight.esm.types.node.Types.Node<Fields>, x:Float, y:Float, slop:Float, ?precise:Bool):Null<flight.esm.types.node.Types.Node<Fields>>;
   public static function findGraphHitTargetPrecise<Fields>(source:flight.esm.types.node.Types.Node<Fields>, x:Float, y:Float):Null<flight.esm.types.node.Types.Node<Fields>>;
   public static function findGraphHitTargets<Fields>(source:flight.esm.types.node.Types.Node<Fields>, x:Float, y:Float, ?out:Array<flight.esm.types.node.Types.Node<Fields>>):Array<flight.esm.types.node.Types.Node<Fields>>;
   public static function findGraphHitTargetsPrecise<Fields>(source:flight.esm.types.node.Types.Node<Fields>, x:Float, y:Float, ?out:Array<flight.esm.types.node.Types.Node<Fields>>):Array<flight.esm.types.node.Types.Node<Fields>>;
@@ -3114,7 +3126,9 @@ extern class Sdk {
   public static function formatRelativeTime(value:Float, unit:String, locale:flight.esm.types.intl.Types.LocaleInput, ?options:Dynamic):String;
   public static function formatSetCookieHeader(cookie:flight.esm.types.net_cookies.Types.SetCookie):Null<String>;
   public static function formatShapeJson(shape:flight.esm.types.shape.Types.Shape, ?options:Null<flight.esm.types.shape_formats_contract.Types.ShapeJsonFormatOptions>):String;
+  public static function formatShapeSvg(shape:flight.esm.types.shape.Types.Shape, ?options:Null<flight.esm.types.shape_formats_contract.Types.ShapeSvgFormatOptions>):String;
   public static function formatSpatialIndexingNotice(notice:flight.esm.types.spatial.Types.SpatialIndexingNotice):String;
+  public static function formatSvgNumber(value:Float, ?precision:Null<Float>):String;
   public static function formatSvgPathData(path:flight.esm.types.path.Types.Path, ?options:Null<flight.esm.types.path_formats.Types.SvgPathDataFormatOptions>):String;
   public static function formatTextMarkup(content:flight.esm.types.textlayout.Types.RichTextContent):String;
   public static function formatTiledColor(packed:Float):String;
@@ -5158,8 +5172,10 @@ extern class Sdk {
   public static function registerCanvasPixelateEffect(state:flight.esm.types.scene2d_canvas.Types.CanvasRenderState):Void;
   public static function registerCanvasPosterizeEffect(state:flight.esm.types.scene2d_canvas.Types.CanvasRenderState):Void;
   public static function registerCanvasQuadMaterialRenderer(state:flight.esm.types.scene2d_canvas.Types.CanvasRenderState, kind:String, renderer:flight.esm.types.scene2d_canvas.Types.CanvasQuadMaterialRenderer):Void;
+  public static function registerCanvasRenderPreset(state:flight.esm.types.scene2d_canvas.Types.CanvasRenderState, preset:flight.esm.types.scene2d_canvas.Types.CanvasRenderRegistries):Void;
   public static function registerCanvasRenderTextureResolver(resolvers:flight.esm.types.scene2d_canvas.Types.CanvasTextureResolvers, state:flight.esm.types.scene2d_canvas.Types.CanvasRenderState):Void;
   public static function registerCanvasScanlinesEffect(state:flight.esm.types.scene2d_canvas.Types.CanvasRenderState):Void;
+  public static function registerCanvasScene2DRenderPreset(state:flight.esm.types.scene2d_canvas.Types.CanvasRenderState):Void;
   public static function registerCanvasShapeCommands(state:flight.esm.types.render_contract.Types.RenderState, commands:Array<flight.esm.types.scene2d_canvas_contract.Types.CanvasShapeCommand<String>>):Void;
   public static function registerCanvasTextureResolver(resolvers:flight.esm.types.scene2d_canvas.Types.CanvasTextureResolvers, sourceKind:String, resolver:Null<flight.esm.types.scene2d_canvas.Types.CanvasTextureResolver>):Void;
   public static function registerCanvasTiltShiftEffect(state:flight.esm.types.scene2d_canvas.Types.CanvasRenderState):Void;
@@ -5594,6 +5610,7 @@ extern class Sdk {
   public static function resetVideoTextureFrame(texture:flight.esm.types.texture_contract.Types.TextureLike):Void;
   public static function resizeBitmap(dest:flight.esm.types.bitmap.Types.BitmapRegion, source:flight.esm.types.bitmap.Types.BitmapRegion, mode:flight.esm.types.bitmap.Types.BitmapResizeMode, edgeMode:flight.esm.types.bitmap.Types.BitmapEdgeMode, premultiplied:Bool):Void;
   public static function resizeCanvasTextureRenderTarget(target:flight.esm.types.scene2d_canvas.Types.CanvasTextureRenderTarget, width:Float, height:Float):Void;
+  public static function resizeCanvasView(view:flight.esm.types.scene2d_canvas.Types.CanvasView, surfaceResize:flight.esm.types.surface.Types.HostSurfaceResizeCapability, width:Float, height:Float, pixelRatio:Float):Void;
   public static function resizeGlRenderViewResources(resources:flight.esm.types.render_gl.Types.GlRenderViewResources, width:Float, height:Float):Void;
   public static function resizeQuadBatch(target:flight.esm.types.quadbatch.Types.QuadBatch, instanceCount:Float):Void;
   public static function resizeRenderView<State, Target>(view:flight.esm.types.render.Types.RenderView<State, Target>, logicalWidth:Float, logicalHeight:Float, devicePixelRatio:Float, resize:flight.esm.types.render.Types.RenderViewResize<State, Target>):Void;

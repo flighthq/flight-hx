@@ -2,20 +2,6 @@ package flight._hl.raw;
 
 // Raw externs generated from the native surface for C functions no typed extern binds.
 extern class RawG2 {
-	@:hlNative("flight", "flight_get_physics2d_wheel_joint_kind")
-	public static function getPhysics2dWheelJointKind():hl.Bytes;
-	@:hlNative("flight", "flight_get_physics2d_wheel_joint_solver")
-	public static function getPhysics2dWheelJointSolver():hl.Bytes;
-	@:hlNative("flight", "flight_get_physics2d_world_version")
-	public static function getPhysics2dWorldVersion():Int;
-	@:hlNative("flight", "flight_get_physics3_dabi_body_buffer_count")
-	public static function getPhysics3DabiBodyBufferCount(arg0:hl.Bytes):Int;
-	@:hlNative("flight", "flight_get_physics3_dabi_body_buffer_required_count")
-	public static function getPhysics3DabiBodyBufferRequiredCount(arg0:hl.Bytes):Int;
-	@:hlNative("flight", "flight_get_physics3_dabi_capabilities")
-	public static function getPhysics3DabiCapabilities(arg0:hl.Bytes):Int;
-	@:hlNative("flight", "flight_get_physics3_dabi_command_buffer_byte_length")
-	public static function getPhysics3DabiCommandBufferByteLength(arg0:hl.Bytes):Int;
 	@:hlNative("flight", "flight_get_physics3_dabi_command_buffer_command_count")
 	public static function getPhysics3DabiCommandBufferCommandCount(arg0:hl.Bytes):Int;
 	@:hlNative("flight", "flight_get_physics3_dabi_contact_buffer_count")
@@ -1736,8 +1722,6 @@ extern class RawG2 {
 	public static function getShapeCommands(arg0:flight._hl.FlightNode):hl.Bytes;
 	@:hlNative("flight", "flight_get_shape_data_raster_scale")
 	public static function getShapeDataRasterScale(arg0:hl.Bytes):Float;
-	@:hlNative("flight", "flight_get_shape_fill_region_alpha")
-	public static function getShapeFillRegionAlpha(arg0:hl.Bytes):Single;
 	@:hlNative("flight", "flight_get_shape_fill_region_color")
 	public static function getShapeFillRegionColor(arg0:hl.Bytes):Int;
 	@:hlNative("flight", "flight_get_shape_fill_regions")
@@ -1774,8 +1758,6 @@ extern class RawG2 {
 	public static function getShapeStrokeOutlineRegionsResultGet(arg0:hl.Bytes, arg1:Int):hl.Bytes;
 	@:hlNative("flight", "flight_get_shape_stroke_outline_regions_result_len")
 	public static function getShapeStrokeOutlineRegionsResultLen(arg0:hl.Bytes):Int;
-	@:hlNative("flight", "flight_get_shape_stroke_region_alpha")
-	public static function getShapeStrokeRegionAlpha(arg0:hl.Bytes):Single;
 	@:hlNative("flight", "flight_get_shape_stroke_region_color")
 	public static function getShapeStrokeRegionColor(arg0:hl.Bytes):Int;
 	@:hlNative("flight", "flight_get_shape_stroke_regions")
@@ -2748,6 +2730,16 @@ extern class RawG2 {
 	public static function getStrokePathTessellationIssueSelfIntersectingOutline():Int;
 	@:hlNative("flight", "flight_get_stroke_style_dash")
 	public static function getStrokeStyleDash(arg0:hl.Bytes, arg1:hl.Bytes, arg2:Int, arg3:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_get_surface_fit_height")
+	public static function getSurfaceFitHeight(arg0:hl.Bytes):Single;
+	@:hlNative("flight", "flight_get_surface_fit_scale")
+	public static function getSurfaceFitScale(arg0:hl.Bytes):Single;
+	@:hlNative("flight", "flight_get_surface_fit_width")
+	public static function getSurfaceFitWidth(arg0:hl.Bytes):Single;
+	@:hlNative("flight", "flight_get_surface_fit_x")
+	public static function getSurfaceFitX(arg0:hl.Bytes):Single;
+	@:hlNative("flight", "flight_get_surface_fit_y")
+	public static function getSurfaceFitY(arg0:hl.Bytes):Single;
 	@:hlNative("flight", "flight_get_svg_all_clip_handlers_at")
 	public static function getSvgAllClipHandlersAt(arg0:Int):hl.Bytes;
 	@:hlNative("flight", "flight_get_svg_all_clip_handlers_len")
@@ -3002,4 +2994,12 @@ extern class RawG2 {
 	public static function getTextDirectionRightToLeft():Int;
 	@:hlNative("flight", "flight_get_text_direction_top_to_bottom")
 	public static function getTextDirectionTopToBottom():Int;
+	@:hlNative("flight", "flight_get_text_feature_capitals")
+	public static function getTextFeatureCapitals():hl.Bytes;
+	@:hlNative("flight", "flight_get_text_feature_contextual_alternates")
+	public static function getTextFeatureContextualAlternates():hl.Bytes;
+	@:hlNative("flight", "flight_get_text_feature_discretionary_ligatures")
+	public static function getTextFeatureDiscretionaryLigatures():hl.Bytes;
+	@:hlNative("flight", "flight_get_text_feature_fractions")
+	public static function getTextFeatureFractions():hl.Bytes;
 }

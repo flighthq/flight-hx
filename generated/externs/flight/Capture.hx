@@ -105,7 +105,11 @@ extern inline function setCaptureBaselineProvenance(baseline:CaptureBaseline, co
 #end
 }
 #end
-#if (hl || cpp)
+#if (js && flight_esm)
+extern inline function captureParityTolerance():Float {
+	return flight._js._fn.Capture.captureParityTolerance();
+}
+#else
 extern inline function captureParityTolerance():Float {
 #if hl
 	return flight._hl._fn.Capture.captureParityTolerance();
@@ -116,7 +120,11 @@ extern inline function captureParityTolerance():Float {
 #end
 }
 #end
-#if (hl || cpp)
+#if (js && flight_esm)
+extern inline function captureRegressionTolerance():Float {
+	return flight._js._fn.Capture.captureRegressionTolerance();
+}
+#else
 extern inline function captureRegressionTolerance():Float {
 #if hl
 	return flight._hl._fn.Capture.captureRegressionTolerance();

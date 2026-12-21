@@ -18,6 +18,10 @@ extern class Surface {
 	public static function resizeSurface(capability:flight._js.HostSurfaceResizeCapability, surface:flight._js.SurfaceRef, width:Float, height:Float):Void;
 	@:native("setSurfaceDisplaySize")
 	public static function setSurfaceDisplaySize(capability:flight._js.HostSurfaceDisplayCapability, surface:flight._js.SurfaceRef, width:Float, height:Float):Void;
+	@:native("createSurfaceFit")
+	public static function createSurfaceFit():flight._js.SurfaceFit;
+	@:native("computeSurfaceFit")
+	public static function computeSurfaceFit(out:flight._js.SurfaceFit, contentWidth:Float, contentHeight:Float, containerWidth:Float, containerHeight:Float, mode:Dynamic):Void;
 	@:native("attachWindowRenderState")
 	public static function attachWindowRenderState(hostSurfaceResize:flight._js.HostSurfaceResizeCapability, win:Dynamic, surface:flight._js.SurfaceRef):Void;
 	@:native("detachWindowRenderState")
@@ -28,6 +32,8 @@ extern class Surface {
 	public static inline function freeCanvasTextRaster(ptr:flight._js.CanvasTextRaster):Void {}
 	/** Native allocation release is unnecessary on JavaScript. */
 	public static inline function freeCanvasTextRasterExplanation(ptr:flight._js.CanvasTextRasterExplanation):Void {}
+	/** Native allocation release is unnecessary on JavaScript. */
+	public static inline function freeSurfaceFit(ptr:flight._js.SurfaceFit):Void {}
 	/** Native allocation release is unnecessary on JavaScript. */
 	public static inline function freeWgpuHostAcquisition(ptr:flight._js.WgpuHostAcquisition):Void {}
 }

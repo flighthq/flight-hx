@@ -157,6 +157,7 @@ flight.ScrollBarControllerOptions
 flight.ScrollViewControllerOptions
 flight.SetCookie
 flight.ShadedMaterialOptions
+flight.ShapeLineOptions
 flight.SignalThrottleOptions
 flight.SignalTrackedConnectOptions
 flight.SliderControllerOptions

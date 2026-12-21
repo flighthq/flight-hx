@@ -182,6 +182,8 @@ extern class RawC1 {
 	public static function createShapeCommandTokenFromTexture(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_create_shape_geometry_end")
 	public static function createShapeGeometryEnd():cpp.Star<cpp.Void>;
+	@:native("flight_create_shape_line_options")
+	public static function createShapeLineOptions():cpp.Star<cpp.Void>;
 	@:native("flight_create_shape_run_options")
 	public static function createShapeRunOptions():cpp.Star<cpp.Void>;
 	@:native("flight_create_shape_scale_9_grid")

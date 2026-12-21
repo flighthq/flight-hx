@@ -8,6 +8,8 @@ extern class HostWeb {
 	public static function allocateWebSurfaceCanvas(win:flight._js.AppWindow, width:Float, height:Float):Dynamic;
 	@:native("appendWebSurface")
 	public static function appendWebSurface(surface:flight._js.Surface, parent:js.html.Element):Bool;
+	@:native("attachWebAudioUnlock")
+	public static function attachWebAudioUnlock(unlock:flight._js.WebAudioUnlock, target:js.html.EventTarget):() -> Void;
 	@:native("clearCanvasTextShaperBackendCache")
 	public static function clearCanvasTextShaperBackendCache(backend:flight._js.CanvasTextShaperBackend):Void;
 	@:native("clearWebImageBitmapComposers")
@@ -20,6 +22,8 @@ extern class HostWeb {
 	public static function createWebAppCapabilities():{ final badge:flight._js.HostAppBadgeCapability; final focus:flight._js.HostAppFocusCapability; final locale:flight._js.HostAppLocaleCapability; final name:flight._js.HostAppNameCapability; final quit:flight._js.HostAppQuitCapability; final ready:flight._js.HostAppReadyCapability; final relaunch:flight._js.HostAppRelaunchCapability; };
 	@:native("createWebAudioBufferFromAudioBuffer")
 	public static function createWebAudioBufferFromAudioBuffer(buffer:flight._js.AudioBuffer):js.html.audio.AudioBuffer;
+	@:native("createWebAudioUnlock")
+	public static function createWebAudioUnlock(audioDevice:flight._js.HostAudioDeviceCapability, sampleRate:Float):flight._js.WebAudioUnlock;
 	@:native("createWebBitmapFromCanvas")
 	public static function createWebBitmapFromCanvas(canvas:js.html.CanvasElement, ?x:Float, ?y:Float, ?width:Float, ?height:Float):flight._js.Bitmap;
 	@:native("createWebFullscreenTargetHandle")
@@ -33,7 +37,7 @@ extern class HostWeb {
 	@:native("createWebImageResourceFromImageElement")
 	public static function createWebImageResourceFromImageElement(img:js.html.ImageElement):flight._js.ImageResource;
 	@:native("createWebInputIngressSource")
-	public static function createWebInputIngressSource(target:js.html.EventTarget):flight._js.InputIngressSource;
+	public static function createWebInputIngressSource(target:js.html.EventTarget, ?pixelRatio:Float):flight._js.WebInputIngressSource;
 	@:native("createWebInputTargetHandle")
 	public static function createWebInputTargetHandle(element:js.html.Element):flight._js.InputTargetHandle;
 	@:native("createWebPageNotificationCapabilities")
@@ -68,10 +72,14 @@ extern class HostWeb {
 	public static function enableWebImageBitmapComposition():Void;
 	@:native("enableWebSafeAreaInsets")
 	public static function enableWebSafeAreaInsets():() -> Void;
+	@:native("ensureWebAudioUnlockDevice")
+	public static function ensureWebAudioUnlockDevice(unlock:flight._js.WebAudioUnlock):flight._js.AudioDeviceHandle;
 	@:native("explainWebHostSocketCapabilities")
 	public static function explainWebHostSocketCapabilities():flight._js.HostExplanation;
+	@:native("fitWebSurfaceCanvas")
+	public static function fitWebSurfaceCanvas(out:flight._js.SurfaceFit, surface:flight._js.Surface, pixelRatio:Float, containerWidth:Float, containerHeight:Float, mode:flight._js.SurfaceFitMode):Bool;
 	@:native("getWebCoalescedPointerEvents")
-	public static function getWebCoalescedPointerEvents(event:js.html.PointerEvent, callback_:(data:flight._js.InputPointerData) -> Void):Void;
+	public static function getWebCoalescedPointerEvents(event:js.html.PointerEvent, callback_:(data:flight._js.InputPointerData) -> Void, ?source:Null<flight._js.InputIngressSource>):Void;
 	@:native("getWebGlContext")
 	public static function getWebGlContext(canvas:js.html.CanvasElement, ?options:flight._js.GlContextOptions):Null<flight._js.GlContext>;
 	@:native("getWebImageBitmapComposer")

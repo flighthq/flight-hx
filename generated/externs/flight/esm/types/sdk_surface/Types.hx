@@ -27,6 +27,10 @@ typedef NativeSurfaceHandle = flight.esm.types.surface.Types.NativeSurfaceHandle
 
 typedef Surface = flight.esm.types.surface.Types.Surface;
 
+typedef SurfaceFit = flight.esm.types.surface.Types.SurfaceFit;
+
+typedef SurfaceFitMode = flight.esm.types.surface.Types.SurfaceFitMode;
+
 typedef SurfaceRuntime = flight.esm.types.surface.Types.SurfaceRuntime;
 
 typedef SurfaceWithAcquisition<Acquisition, Brand> = flight.esm.types.surface.Types.SurfaceWithAcquisition<Acquisition, Brand>;

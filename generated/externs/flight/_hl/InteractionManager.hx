@@ -13,6 +13,10 @@ private extern class InteractionManager_Ffi {
 	static function get_enabled(ptr:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_set_interaction_manager_enabled")
 	static function set_enabled(ptr:hl.Bytes, value:Bool):Bool;
+	@:hlNative("flight", "flight_get_interaction_manager_hit_slop")
+	static function get_hitSlop(ptr:hl.Bytes):Float;
+	@:hlNative("flight", "flight_set_interaction_manager_hit_slop")
+	static function set_hitSlop(ptr:hl.Bytes, value:Float):Float;
 	@:hlNative("flight", "flight_get_interaction_manager_precise")
 	static function get_precise(ptr:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_set_interaction_manager_precise")
@@ -43,6 +47,11 @@ abstract InteractionManager(hl.Bytes) {
 	inline function get_enabled():Bool return InteractionManager_Ffi.get_enabled(this);
 
 	inline function set_enabled(value:Bool):Bool { InteractionManager_Ffi.set_enabled(this, value); return value; }
+	public var hitSlop(get, set):Float;
+
+	inline function get_hitSlop():Float return InteractionManager_Ffi.get_hitSlop(this);
+
+	inline function set_hitSlop(value:Float):Float { InteractionManager_Ffi.set_hitSlop(this, value); return value; }
 	public var precise(get, set):Bool;
 
 	inline function get_precise():Bool return InteractionManager_Ffi.get_precise(this);

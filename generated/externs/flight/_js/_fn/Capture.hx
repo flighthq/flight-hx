@@ -16,6 +16,10 @@ extern class Capture {
 	public static function setCaptureBaselineField(baseline:flight._js.CaptureBaseline, column:String, field:Dynamic, value:String):Void;
 	@:native("setCaptureBaselineProvenance")
 	public static function setCaptureBaselineProvenance(baseline:flight._js.CaptureBaseline, column:String, field:Dynamic, provenance:flight._js.CaptureBaselineProvenance):Void;
+	@:native("captureParityTolerance")
+	public static function captureParityTolerance():Float;
+	@:native("captureRegressionTolerance")
+	public static function captureRegressionTolerance():Float;
 	@:native("compareCaptureFingerprints")
 	public static function compareCaptureFingerprints(a:String, b:String):Float;
 	@:native("evaluateCaptureParity")

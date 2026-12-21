@@ -4,7 +4,9 @@ package flight.esm;
 @:jsRequire("@flighthq/shape-formats")
 extern class ShapeFormats {
   public static final defaultShapeCommandSchemas:js.lib.Map<String, flight.esm.types.shape_formats_contract.Types.ShapeCommandSchema<String>>;
+  public static function explainShapeSvg(shape:flight.esm.types.shape.Types.Shape):flight.esm.types.shape_formats_contract.Types.ShapeSvgExplanation;
   public static function formatShapeJson(shape:flight.esm.types.shape.Types.Shape, ?options:Null<flight.esm.types.shape_formats_contract.Types.ShapeJsonFormatOptions>):String;
+  public static function formatShapeSvg(shape:flight.esm.types.shape.Types.Shape, ?options:Null<flight.esm.types.shape_formats_contract.Types.ShapeSvgFormatOptions>):String;
   public static function parseShapeJson(text:String, ?options:Null<flight.esm.types.shape_formats_contract.Types.ShapeJsonParseOptions>):Null<flight.esm.types.shape.Types.Shape>;
 }
 #else

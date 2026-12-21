@@ -151,21 +151,6 @@ extern inline function getPathBooleanOperationString(value:flight.PathBooleanOpe
 }
 #end
 #if (js && flight_esm)
-extern inline function martinezPathBooleanKernel():PathBooleanKernel {
-	return flight._js._fn.PathBoolean.martinezPathBooleanKernel();
-}
-#else
-extern inline function martinezPathBooleanKernel():PathBooleanKernel {
-#if hl
-	return flight._hl._fn.PathBoolean.martinezPathBooleanKernel();
-#elseif cpp
-	return flight._cpp._fn.PathBoolean.martinezPathBooleanKernel();
-#else
-	#error "flight.PathBoolean: no backend for this target."
-#end
-}
-#end
-#if (js && flight_esm)
 extern inline function parsePathBooleanFillRule(value:String):Null<Dynamic> {
 	return flight._js._fn.PathBoolean.parsePathBooleanFillRule(value);
 }
@@ -190,6 +175,21 @@ extern inline function parsePathBooleanOperation(value:String):Int {
 	return flight._hl._fn.PathBoolean.parsePathBooleanOperation(cast value);
 #elseif cpp
 	return flight._cpp._fn.PathBoolean.parsePathBooleanOperation(cast value);
+#else
+	#error "flight.PathBoolean: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
+extern inline function martinezPathBooleanKernel():PathBooleanKernel {
+	return flight._js._fn.PathBoolean.martinezPathBooleanKernel();
+}
+#else
+extern inline function martinezPathBooleanKernel():PathBooleanKernel {
+#if hl
+	return flight._hl._fn.PathBoolean.martinezPathBooleanKernel();
+#elseif cpp
+	return flight._cpp._fn.PathBoolean.martinezPathBooleanKernel();
 #else
 	#error "flight.PathBoolean: no backend for this target."
 #end

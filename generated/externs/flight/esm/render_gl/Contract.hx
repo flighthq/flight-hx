@@ -49,6 +49,7 @@ extern class Contract {
   public static function createGlContextState(gl:flight.esm.types.render_gl.Types.GlContext):flight.esm.types.render_gl.Types.GlContextState;
   public static function createGlCubeRenderTarget(state:flight.esm.types.render_gl.Types.GlRenderState, size:Float, ?options:Null<flight.esm.types.render_gl.Types.GlCubeRenderTargetOptions>):flight.esm.types.render_gl.Types.GlCubeRenderTarget;
   public static function createGlCustomBuffer(state:flight.esm.types.render_gl.Types.GlRenderState, size:Float, usage:Float):Null<flight.esm.types.render_gl.Types.GlCustomBuffer>;
+  public static function createGlCustomDrawRecorder(draw:flight.esm.types.render_gl_contract.Types.GlCustomDraw):flight.esm.types.render_gl.Types.GlCustomDrawRecorder;
   public static function createGlCustomRenderPipeline(state:flight.esm.types.render_gl.Types.GlRenderState, descriptor:flight.esm.types.render_gl.Types.GlCustomRenderPipelineDescriptor):Null<flight.esm.types.render_gl.Types.GlCustomRenderPipeline>;
   public static function createGlCustomRenderPipelineDescriptor(program:flight.esm.types.render_gl.Types.GlCustomShaderProgram):flight.esm.types.render_gl.Types.GlCustomRenderPipelineDescriptor;
   public static function createGlCustomRenderTarget(state:flight.esm.types.render_gl.Types.GlRenderState, color:flight.esm.types.render_gl.Types.GlCustomTexture, depthStencil:flight.esm.types.render_gl.Types.GlCustomTexture, resolve:Null<flight.esm.types.render_gl.Types.GlCustomTexture>):Null<flight.esm.types.render_gl.Types.GlTextureRenderTarget>;
@@ -91,6 +92,10 @@ extern class Contract {
   public static function disposeExternalGlTexture(state:flight.esm.types.render_gl.Types.GlRenderState, texture:flight.esm.types.texture_contract.Types.Texture):Bool;
   public static function drawGlCustom(draw:flight.esm.types.render_gl_contract.Types.GlCustomDraw, vertexCount:Float, instanceCount:Float, firstVertex:Float, firstInstance:Float):Bool;
   public static function drawGlCustomBatch(draw:flight.esm.types.render_gl_contract.Types.GlCustomDraw, ranges:Array<flight.esm.types.render_gl.Types.GlCustomDrawRange>, dynamicOffsets:Dynamic):Bool;
+  public static function drawGlCustomDrawRecorder(recorder:flight.esm.types.render_gl.Types.GlCustomDrawRecorder, vertexCount:Float, instanceCount:Float, firstVertex:Float, firstInstance:Float):Bool;
+  public static function drawGlCustomDrawRecorderBatch(recorder:flight.esm.types.render_gl.Types.GlCustomDrawRecorder, ranges:Array<flight.esm.types.render_gl.Types.GlCustomDrawRange>, dynamicOffsets:Dynamic):Bool;
+  public static function drawGlCustomDrawRecorderIndexed(recorder:flight.esm.types.render_gl.Types.GlCustomDrawRecorder, indexCount:Float, instanceCount:Float, firstIndex:Float, baseVertex:Float, firstInstance:Float):Bool;
+  public static function drawGlCustomDrawRecorderIndexedBatch(recorder:flight.esm.types.render_gl.Types.GlCustomDrawRecorder, ranges:Array<flight.esm.types.render_gl.Types.GlCustomIndexedDrawRange>, dynamicOffsets:Dynamic):Bool;
   public static function drawGlCustomIndexed(draw:flight.esm.types.render_gl_contract.Types.GlCustomDraw, indexCount:Float, instanceCount:Float, firstIndex:Float, baseVertex:Float, firstInstance:Float):Bool;
   public static function drawGlCustomIndexedBatch(draw:flight.esm.types.render_gl_contract.Types.GlCustomDraw, ranges:Array<flight.esm.types.render_gl.Types.GlCustomIndexedDrawRange>, dynamicOffsets:Dynamic):Bool;
   public static function drawGlFullscreenPass(state:flight.esm.types.render_gl.Types.GlRenderState, program:flight.esm.types.render_gl.Types.GlFullscreenProgram, inputs:Array<Dynamic>, dest:Null<flight.esm.types.render_gl.Types.GlRenderTarget>, setUniforms:((gl:flight.esm.types.render_gl.Types.GlContext, program:flight.esm.types.render_gl.Types.GlFullscreenProgram) -> Void)):Void;
@@ -102,6 +107,7 @@ extern class Contract {
   public static function enableGlRenderStateGuards(state:flight.esm.types.render_gl.Types.GlRenderState, logState:Null<flight.esm.types.log.Types.LogState>):Void;
   public static function enableGlRenderTextureGuards(state:flight.esm.types.render_gl.Types.GlRenderState, logState:Null<flight.esm.types.log.Types.LogState>):Void;
   public static function enableGlTextureResolverGuards(state:flight.esm.types.render_gl.Types.GlRenderState, logState:Null<flight.esm.types.log.Types.LogState>):Void;
+  public static function encodeGlCustomDrawRecorder(draw:flight.esm.types.render_gl_contract.Types.GlCustomDraw, recorder:flight.esm.types.render_gl.Types.GlCustomDrawRecorder):Bool;
   public static function endGlCubeRenderFace(pass:flight.esm.types.render_gl.Types.GlRenderPass):Void;
   public static function endGlCustomDraw(draw:flight.esm.types.render_gl_contract.Types.GlCustomDraw):Void;
   public static function endGlRenderPass(pass:flight.esm.types.render_gl.Types.GlRenderPass):Void;
@@ -190,6 +196,15 @@ extern class Contract {
   public static function setGlCustomDrawBlendConstant(draw:flight.esm.types.render_gl_contract.Types.GlCustomDraw, red:Float, green:Float, blue:Float, alpha:Float):Bool;
   public static function setGlCustomDrawIndexBuffer(draw:flight.esm.types.render_gl_contract.Types.GlCustomDraw, buffer:flight.esm.types.render_gl.Types.GlCustomBuffer, format:flight.esm.types.render_gl.Types.GlCustomIndexFormat, offset:Float):Bool;
   public static function setGlCustomDrawPipeline(draw:flight.esm.types.render_gl_contract.Types.GlCustomDraw, pipeline:flight.esm.types.render_gl.Types.GlCustomRenderPipeline):Bool;
+  public static function setGlCustomDrawRecorderBlendConstant(recorder:flight.esm.types.render_gl.Types.GlCustomDrawRecorder, red:Float, green:Float, blue:Float, alpha:Float):Bool;
+  public static function setGlCustomDrawRecorderIndexBuffer(recorder:flight.esm.types.render_gl.Types.GlCustomDrawRecorder, buffer:flight.esm.types.render_gl.Types.GlCustomBuffer, format:flight.esm.types.render_gl.Types.GlCustomIndexFormat, offset:Float):Bool;
+  public static function setGlCustomDrawRecorderPipeline(recorder:flight.esm.types.render_gl.Types.GlCustomDrawRecorder, pipeline:flight.esm.types.render_gl.Types.GlCustomRenderPipeline):Bool;
+  public static function setGlCustomDrawRecorderScissorRect(recorder:flight.esm.types.render_gl.Types.GlCustomDrawRecorder, x:Float, y:Float, width:Float, height:Float):Bool;
+  public static function setGlCustomDrawRecorderStencilReference(recorder:flight.esm.types.render_gl.Types.GlCustomDrawRecorder, reference:Float):Bool;
+  public static function setGlCustomDrawRecorderTexture(recorder:flight.esm.types.render_gl.Types.GlCustomDrawRecorder, unit:Float, view:flight.esm.types.render_gl.Types.GlCustomTextureView, sampler:flight.esm.types.render_gl.Types.GlCustomSampler):Bool;
+  public static function setGlCustomDrawRecorderUniformBuffer(recorder:flight.esm.types.render_gl.Types.GlCustomDrawRecorder, binding:Float, buffer:flight.esm.types.render_gl.Types.GlCustomBuffer, offset:Float, size:Float):Bool;
+  public static function setGlCustomDrawRecorderVertexBuffer(recorder:flight.esm.types.render_gl.Types.GlCustomDrawRecorder, slot:Float, buffer:flight.esm.types.render_gl.Types.GlCustomBuffer, offset:Float):Bool;
+  public static function setGlCustomDrawRecorderViewport(recorder:flight.esm.types.render_gl.Types.GlCustomDrawRecorder, x:Float, y:Float, width:Float, height:Float, minDepth:Float, maxDepth:Float):Bool;
   public static function setGlCustomDrawScissorRect(draw:flight.esm.types.render_gl_contract.Types.GlCustomDraw, x:Float, y:Float, width:Float, height:Float):Bool;
   public static function setGlCustomDrawStencilReference(draw:flight.esm.types.render_gl_contract.Types.GlCustomDraw, reference:Float):Bool;
   public static function setGlCustomDrawTexture(draw:flight.esm.types.render_gl_contract.Types.GlCustomDraw, unit:Float, view:flight.esm.types.render_gl.Types.GlCustomTextureView, sampler:flight.esm.types.render_gl.Types.GlCustomSampler):Bool;

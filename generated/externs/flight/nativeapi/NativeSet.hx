@@ -3980,12 +3980,16 @@ private extern class Bindings {
 	public static function setInteractionManagerDoubleClickDistance(a0:hl.Bytes, a1:Float):Float;
 	@:hlNative("flight", "flight_set_interaction_manager_enabled")
 	public static function setInteractionManagerEnabled(a0:hl.Bytes, a1:Bool):Bool;
+	@:hlNative("flight", "flight_set_interaction_manager_hit_slop")
+	public static function setInteractionManagerHitSlop(a0:hl.Bytes, a1:Float):Float;
 	@:hlNative("flight", "flight_set_interaction_manager_options_double_click_delay")
 	public static function setInteractionManagerOptionsDoubleClickDelay(a0:hl.Bytes, a1:Float):Bool;
 	@:hlNative("flight", "flight_set_interaction_manager_options_double_click_distance")
 	public static function setInteractionManagerOptionsDoubleClickDistance(a0:hl.Bytes, a1:Float):Bool;
 	@:hlNative("flight", "flight_set_interaction_manager_options_enabled")
 	public static function setInteractionManagerOptionsEnabled(a0:hl.Bytes, a1:Bool):Bool;
+	@:hlNative("flight", "flight_set_interaction_manager_options_hit_slop")
+	public static function setInteractionManagerOptionsHitSlop(a0:hl.Bytes, a1:Float):Bool;
 	@:hlNative("flight", "flight_set_interaction_manager_options_precise")
 	public static function setInteractionManagerOptionsPrecise(a0:hl.Bytes, a1:Bool):Bool;
 	@:hlNative("flight", "flight_set_interaction_manager_options_suppress_touch_hover")
@@ -4642,26 +4646,18 @@ private extern class Bindings {
 	public static function setMidiSubscriptionDisposeOutcomeReleaseFailed(a0:hl.Bytes, a1:Bool):Bool;
 	@:hlNative("flight", "flight_set_morph_shape_bounds_state")
 	public static function setMorphShapeBoundsState(a0:flight._hl.FlightNode, a1:hl.Bytes):Bool;
-	@:hlNative("flight", "flight_set_morph_shape_color_endpoint_alpha")
-	public static function setMorphShapeColorEndpointAlpha(a0:hl.Bytes, a1:Single):Bool;
 	@:hlNative("flight", "flight_set_morph_shape_color_endpoint_color")
 	public static function setMorphShapeColorEndpointColor(a0:hl.Bytes, a1:Int):Int;
 	@:hlNative("flight", "flight_set_morph_shape_color_paint_binding_command_index")
 	public static function setMorphShapeColorPaintBindingCommandIndex(a0:hl.Bytes, a1:Int):Int;
-	@:hlNative("flight", "flight_set_morph_shape_color_paint_binding_end_alpha")
-	public static function setMorphShapeColorPaintBindingEndAlpha(a0:hl.Bytes, a1:Single):Single;
 	@:hlNative("flight", "flight_set_morph_shape_color_paint_binding_end_color")
 	public static function setMorphShapeColorPaintBindingEndColor(a0:hl.Bytes, a1:Int):Int;
-	@:hlNative("flight", "flight_set_morph_shape_color_paint_binding_start_alpha")
-	public static function setMorphShapeColorPaintBindingStartAlpha(a0:hl.Bytes, a1:Single):Single;
 	@:hlNative("flight", "flight_set_morph_shape_color_paint_binding_start_color")
 	public static function setMorphShapeColorPaintBindingStartColor(a0:hl.Bytes, a1:Int):Int;
 	@:hlNative("flight", "flight_set_morph_shape_commands")
 	public static function setMorphShapeCommands(a0:flight._hl.FlightNode, a1:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_set_morph_shape_data_progress")
 	public static function setMorphShapeDataProgress(a0:hl.Bytes, a1:Float):Float;
-	@:hlNative("flight", "flight_set_morph_shape_gradient_endpoint_alphas")
-	public static function setMorphShapeGradientEndpointAlphas(a0:hl.Bytes, a1:hl.Bytes, a2:Int):Bool;
 	@:hlNative("flight", "flight_set_morph_shape_gradient_endpoint_colors")
 	public static function setMorphShapeGradientEndpointColors(a0:hl.Bytes, a1:hl.Bytes, a2:Int):Bool;
 	@:hlNative("flight", "flight_set_morph_shape_gradient_endpoint_explanation_end_stop_count")
@@ -4680,38 +4676,28 @@ private extern class Bindings {
 	public static function setMorphShapeGradientPaintBindingCommandIndex(a0:hl.Bytes, a1:Int):Int;
 	@:hlNative("flight", "flight_set_morph_shape_gradient_paint_binding_command_key")
 	public static function setMorphShapeGradientPaintBindingCommandKey(a0:hl.Bytes, a1:hl.Bytes):Bool;
-	@:hlNative("flight", "flight_set_morph_shape_gradient_paint_binding_end_alphas")
-	public static function setMorphShapeGradientPaintBindingEndAlphas(a0:hl.Bytes, a1:hl.Bytes, a2:Int):Bool;
 	@:hlNative("flight", "flight_set_morph_shape_gradient_paint_binding_end_colors")
 	public static function setMorphShapeGradientPaintBindingEndColors(a0:hl.Bytes, a1:hl.Bytes, a2:Int):Bool;
 	@:hlNative("flight", "flight_set_morph_shape_gradient_paint_binding_end_focal_point_ratio")
 	public static function setMorphShapeGradientPaintBindingEndFocalPointRatio(a0:hl.Bytes, a1:Float):Float;
 	@:hlNative("flight", "flight_set_morph_shape_gradient_paint_binding_end_ratios")
 	public static function setMorphShapeGradientPaintBindingEndRatios(a0:hl.Bytes, a1:hl.Bytes, a2:Int):Bool;
-	@:hlNative("flight", "flight_set_morph_shape_gradient_paint_binding_start_alphas")
-	public static function setMorphShapeGradientPaintBindingStartAlphas(a0:hl.Bytes, a1:hl.Bytes, a2:Int):Bool;
 	@:hlNative("flight", "flight_set_morph_shape_gradient_paint_binding_start_colors")
 	public static function setMorphShapeGradientPaintBindingStartColors(a0:hl.Bytes, a1:hl.Bytes, a2:Int):Bool;
 	@:hlNative("flight", "flight_set_morph_shape_gradient_paint_binding_start_focal_point_ratio")
 	public static function setMorphShapeGradientPaintBindingStartFocalPointRatio(a0:hl.Bytes, a1:Float):Float;
 	@:hlNative("flight", "flight_set_morph_shape_gradient_paint_binding_start_ratios")
 	public static function setMorphShapeGradientPaintBindingStartRatios(a0:hl.Bytes, a1:hl.Bytes, a2:Int):Bool;
-	@:hlNative("flight", "flight_set_morph_shape_line_endpoint_alpha")
-	public static function setMorphShapeLineEndpointAlpha(a0:hl.Bytes, a1:Single):Bool;
 	@:hlNative("flight", "flight_set_morph_shape_line_endpoint_color")
 	public static function setMorphShapeLineEndpointColor(a0:hl.Bytes, a1:Int):Int;
 	@:hlNative("flight", "flight_set_morph_shape_line_endpoint_thickness")
 	public static function setMorphShapeLineEndpointThickness(a0:hl.Bytes, a1:Float):Float;
 	@:hlNative("flight", "flight_set_morph_shape_line_paint_binding_command_index")
 	public static function setMorphShapeLinePaintBindingCommandIndex(a0:hl.Bytes, a1:Int):Int;
-	@:hlNative("flight", "flight_set_morph_shape_line_paint_binding_end_alpha")
-	public static function setMorphShapeLinePaintBindingEndAlpha(a0:hl.Bytes, a1:Single):Single;
 	@:hlNative("flight", "flight_set_morph_shape_line_paint_binding_end_color")
 	public static function setMorphShapeLinePaintBindingEndColor(a0:hl.Bytes, a1:Int):Int;
 	@:hlNative("flight", "flight_set_morph_shape_line_paint_binding_end_thickness")
 	public static function setMorphShapeLinePaintBindingEndThickness(a0:hl.Bytes, a1:Float):Float;
-	@:hlNative("flight", "flight_set_morph_shape_line_paint_binding_start_alpha")
-	public static function setMorphShapeLinePaintBindingStartAlpha(a0:hl.Bytes, a1:Single):Single;
 	@:hlNative("flight", "flight_set_morph_shape_line_paint_binding_start_color")
 	public static function setMorphShapeLinePaintBindingStartColor(a0:hl.Bytes, a1:Int):Int;
 	@:hlNative("flight", "flight_set_morph_shape_line_paint_binding_start_thickness")
@@ -8714,10 +8700,18 @@ private extern class Bindings {
 	public static function setShapeDataRasterScale(a0:hl.Bytes, a1:Float):Float;
 	@:hlNative("flight", "flight_set_shape_data_raster_scale_mode")
 	public static function setShapeDataRasterScaleMode(a0:hl.Bytes, a1:Int):Bool;
-	@:hlNative("flight", "flight_set_shape_fill_region_alpha")
-	public static function setShapeFillRegionAlpha(a0:hl.Bytes, a1:Single):Single;
 	@:hlNative("flight", "flight_set_shape_fill_region_color")
 	public static function setShapeFillRegionColor(a0:hl.Bytes, a1:Int):Int;
+	@:hlNative("flight", "flight_set_shape_line_options_caps")
+	public static function setShapeLineOptionsCaps(a0:hl.Bytes, a1:Int):Bool;
+	@:hlNative("flight", "flight_set_shape_line_options_joints")
+	public static function setShapeLineOptionsJoints(a0:hl.Bytes, a1:Int):Bool;
+	@:hlNative("flight", "flight_set_shape_line_options_miter_limit")
+	public static function setShapeLineOptionsMiterLimit(a0:hl.Bytes, a1:Float):Bool;
+	@:hlNative("flight", "flight_set_shape_line_options_pixel_hinting")
+	public static function setShapeLineOptionsPixelHinting(a0:hl.Bytes, a1:Bool):Bool;
+	@:hlNative("flight", "flight_set_shape_line_options_scale_mode")
+	public static function setShapeLineOptionsScaleMode(a0:hl.Bytes, a1:Int):Bool;
 	@:hlNative("flight", "flight_set_shape_raster_scale")
 	public static function setShapeRasterScale(a0:flight._hl.FlightNode, a1:Float):Bool;
 	@:hlNative("flight", "flight_set_shape_raster_scale_mode")
@@ -8734,8 +8728,6 @@ private extern class Bindings {
 	public static function setShapeScale9GridX(a0:hl.Bytes, a1:Float):Float;
 	@:hlNative("flight", "flight_set_shape_scale9_grid_y")
 	public static function setShapeScale9GridY(a0:hl.Bytes, a1:Float):Float;
-	@:hlNative("flight", "flight_set_shape_stroke_region_alpha")
-	public static function setShapeStrokeRegionAlpha(a0:hl.Bytes, a1:Single):Single;
 	@:hlNative("flight", "flight_set_shape_stroke_region_color")
 	public static function setShapeStrokeRegionColor(a0:hl.Bytes, a1:Int):Int;
 	@:hlNative("flight", "flight_set_shape_tessellation_explanation_blocked_by")
@@ -9748,6 +9740,16 @@ private extern class Bindings {
 	public static function setStrokeStyleWidth(a0:hl.Bytes, a1:Float):Bool;
 	@:hlNative("flight", "flight_set_surface_display_size")
 	public static function setSurfaceDisplaySize(a0:hl.Bytes, a1:hl.Bytes, a2:Single, a3:Single):Void;
+	@:hlNative("flight", "flight_set_surface_fit_height")
+	public static function setSurfaceFitHeight(a0:hl.Bytes, a1:Single):Single;
+	@:hlNative("flight", "flight_set_surface_fit_scale")
+	public static function setSurfaceFitScale(a0:hl.Bytes, a1:Single):Single;
+	@:hlNative("flight", "flight_set_surface_fit_width")
+	public static function setSurfaceFitWidth(a0:hl.Bytes, a1:Single):Single;
+	@:hlNative("flight", "flight_set_surface_fit_x")
+	public static function setSurfaceFitX(a0:hl.Bytes, a1:Single):Single;
+	@:hlNative("flight", "flight_set_surface_fit_y")
+	public static function setSurfaceFitY(a0:hl.Bytes, a1:Single):Single;
 	@:hlNative("flight", "flight_set_svg_color_alpha")
 	public static function setSvgColorAlpha(a0:hl.Bytes, a1:Float):Float;
 	@:hlNative("flight", "flight_set_svg_color_rgb")
@@ -15745,12 +15747,16 @@ private extern class Bindings {
 	public static function setInteractionManagerDoubleClickDistance(a0:cpp.Star<cpp.Void>, a1:Float):Float;
 	@:native("flight_set_interaction_manager_enabled")
 	public static function setInteractionManagerEnabled(a0:cpp.Star<cpp.Void>, a1:Bool):Bool;
+	@:native("flight_set_interaction_manager_hit_slop")
+	public static function setInteractionManagerHitSlop(a0:cpp.Star<cpp.Void>, a1:Float):Float;
 	@:native("flight_set_interaction_manager_options_double_click_delay")
 	public static function setInteractionManagerOptionsDoubleClickDelay(a0:cpp.Star<cpp.Void>, a1:Float):Bool;
 	@:native("flight_set_interaction_manager_options_double_click_distance")
 	public static function setInteractionManagerOptionsDoubleClickDistance(a0:cpp.Star<cpp.Void>, a1:Float):Bool;
 	@:native("flight_set_interaction_manager_options_enabled")
 	public static function setInteractionManagerOptionsEnabled(a0:cpp.Star<cpp.Void>, a1:Bool):Bool;
+	@:native("flight_set_interaction_manager_options_hit_slop")
+	public static function setInteractionManagerOptionsHitSlop(a0:cpp.Star<cpp.Void>, a1:Float):Bool;
 	@:native("flight_set_interaction_manager_options_precise")
 	public static function setInteractionManagerOptionsPrecise(a0:cpp.Star<cpp.Void>, a1:Bool):Bool;
 	@:native("flight_set_interaction_manager_options_suppress_touch_hover")
@@ -16407,26 +16413,18 @@ private extern class Bindings {
 	public static function setMidiSubscriptionDisposeOutcomeReleaseFailed(a0:cpp.Star<cpp.Void>, a1:Bool):Bool;
 	@:native("flight_set_morph_shape_bounds_state")
 	public static function setMorphShapeBoundsState(a0:flight._cpp.FlightNode, a1:cpp.Star<cpp.Void>):Bool;
-	@:native("flight_set_morph_shape_color_endpoint_alpha")
-	public static function setMorphShapeColorEndpointAlpha(a0:cpp.Star<cpp.Void>, a1:Single):Bool;
 	@:native("flight_set_morph_shape_color_endpoint_color")
 	public static function setMorphShapeColorEndpointColor(a0:cpp.Star<cpp.Void>, a1:Int):Int;
 	@:native("flight_set_morph_shape_color_paint_binding_command_index")
 	public static function setMorphShapeColorPaintBindingCommandIndex(a0:cpp.Star<cpp.Void>, a1:Int):Int;
-	@:native("flight_set_morph_shape_color_paint_binding_end_alpha")
-	public static function setMorphShapeColorPaintBindingEndAlpha(a0:cpp.Star<cpp.Void>, a1:Single):Single;
 	@:native("flight_set_morph_shape_color_paint_binding_end_color")
 	public static function setMorphShapeColorPaintBindingEndColor(a0:cpp.Star<cpp.Void>, a1:Int):Int;
-	@:native("flight_set_morph_shape_color_paint_binding_start_alpha")
-	public static function setMorphShapeColorPaintBindingStartAlpha(a0:cpp.Star<cpp.Void>, a1:Single):Single;
 	@:native("flight_set_morph_shape_color_paint_binding_start_color")
 	public static function setMorphShapeColorPaintBindingStartColor(a0:cpp.Star<cpp.Void>, a1:Int):Int;
 	@:native("flight_set_morph_shape_commands")
 	public static function setMorphShapeCommands(a0:flight._cpp.FlightNode, a1:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_set_morph_shape_data_progress")
 	public static function setMorphShapeDataProgress(a0:cpp.Star<cpp.Void>, a1:Float):Float;
-	@:native("flight_set_morph_shape_gradient_endpoint_alphas")
-	public static function setMorphShapeGradientEndpointAlphas(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
 	@:native("flight_set_morph_shape_gradient_endpoint_colors")
 	public static function setMorphShapeGradientEndpointColors(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
 	@:native("flight_set_morph_shape_gradient_endpoint_explanation_end_stop_count")
@@ -16445,38 +16443,28 @@ private extern class Bindings {
 	public static function setMorphShapeGradientPaintBindingCommandIndex(a0:cpp.Star<cpp.Void>, a1:Int):Int;
 	@:native("flight_set_morph_shape_gradient_paint_binding_command_key")
 	public static function setMorphShapeGradientPaintBindingCommandKey(a0:cpp.Star<cpp.Void>, a1:cpp.ConstCharStar):Bool;
-	@:native("flight_set_morph_shape_gradient_paint_binding_end_alphas")
-	public static function setMorphShapeGradientPaintBindingEndAlphas(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
 	@:native("flight_set_morph_shape_gradient_paint_binding_end_colors")
 	public static function setMorphShapeGradientPaintBindingEndColors(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
 	@:native("flight_set_morph_shape_gradient_paint_binding_end_focal_point_ratio")
 	public static function setMorphShapeGradientPaintBindingEndFocalPointRatio(a0:cpp.Star<cpp.Void>, a1:Float):Float;
 	@:native("flight_set_morph_shape_gradient_paint_binding_end_ratios")
 	public static function setMorphShapeGradientPaintBindingEndRatios(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
-	@:native("flight_set_morph_shape_gradient_paint_binding_start_alphas")
-	public static function setMorphShapeGradientPaintBindingStartAlphas(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
 	@:native("flight_set_morph_shape_gradient_paint_binding_start_colors")
 	public static function setMorphShapeGradientPaintBindingStartColors(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
 	@:native("flight_set_morph_shape_gradient_paint_binding_start_focal_point_ratio")
 	public static function setMorphShapeGradientPaintBindingStartFocalPointRatio(a0:cpp.Star<cpp.Void>, a1:Float):Float;
 	@:native("flight_set_morph_shape_gradient_paint_binding_start_ratios")
 	public static function setMorphShapeGradientPaintBindingStartRatios(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
-	@:native("flight_set_morph_shape_line_endpoint_alpha")
-	public static function setMorphShapeLineEndpointAlpha(a0:cpp.Star<cpp.Void>, a1:Single):Bool;
 	@:native("flight_set_morph_shape_line_endpoint_color")
 	public static function setMorphShapeLineEndpointColor(a0:cpp.Star<cpp.Void>, a1:Int):Int;
 	@:native("flight_set_morph_shape_line_endpoint_thickness")
 	public static function setMorphShapeLineEndpointThickness(a0:cpp.Star<cpp.Void>, a1:Float):Float;
 	@:native("flight_set_morph_shape_line_paint_binding_command_index")
 	public static function setMorphShapeLinePaintBindingCommandIndex(a0:cpp.Star<cpp.Void>, a1:Int):Int;
-	@:native("flight_set_morph_shape_line_paint_binding_end_alpha")
-	public static function setMorphShapeLinePaintBindingEndAlpha(a0:cpp.Star<cpp.Void>, a1:Single):Single;
 	@:native("flight_set_morph_shape_line_paint_binding_end_color")
 	public static function setMorphShapeLinePaintBindingEndColor(a0:cpp.Star<cpp.Void>, a1:Int):Int;
 	@:native("flight_set_morph_shape_line_paint_binding_end_thickness")
 	public static function setMorphShapeLinePaintBindingEndThickness(a0:cpp.Star<cpp.Void>, a1:Float):Float;
-	@:native("flight_set_morph_shape_line_paint_binding_start_alpha")
-	public static function setMorphShapeLinePaintBindingStartAlpha(a0:cpp.Star<cpp.Void>, a1:Single):Single;
 	@:native("flight_set_morph_shape_line_paint_binding_start_color")
 	public static function setMorphShapeLinePaintBindingStartColor(a0:cpp.Star<cpp.Void>, a1:Int):Int;
 	@:native("flight_set_morph_shape_line_paint_binding_start_thickness")
@@ -20479,10 +20467,18 @@ private extern class Bindings {
 	public static function setShapeDataRasterScale(a0:cpp.Star<cpp.Void>, a1:Float):Float;
 	@:native("flight_set_shape_data_raster_scale_mode")
 	public static function setShapeDataRasterScaleMode(a0:cpp.Star<cpp.Void>, a1:Int):Bool;
-	@:native("flight_set_shape_fill_region_alpha")
-	public static function setShapeFillRegionAlpha(a0:cpp.Star<cpp.Void>, a1:Single):Single;
 	@:native("flight_set_shape_fill_region_color")
 	public static function setShapeFillRegionColor(a0:cpp.Star<cpp.Void>, a1:Int):Int;
+	@:native("flight_set_shape_line_options_caps")
+	public static function setShapeLineOptionsCaps(a0:cpp.Star<cpp.Void>, a1:Int):Bool;
+	@:native("flight_set_shape_line_options_joints")
+	public static function setShapeLineOptionsJoints(a0:cpp.Star<cpp.Void>, a1:Int):Bool;
+	@:native("flight_set_shape_line_options_miter_limit")
+	public static function setShapeLineOptionsMiterLimit(a0:cpp.Star<cpp.Void>, a1:Float):Bool;
+	@:native("flight_set_shape_line_options_pixel_hinting")
+	public static function setShapeLineOptionsPixelHinting(a0:cpp.Star<cpp.Void>, a1:Bool):Bool;
+	@:native("flight_set_shape_line_options_scale_mode")
+	public static function setShapeLineOptionsScaleMode(a0:cpp.Star<cpp.Void>, a1:Int):Bool;
 	@:native("flight_set_shape_raster_scale")
 	public static function setShapeRasterScale(a0:flight._cpp.FlightNode, a1:Float):Bool;
 	@:native("flight_set_shape_raster_scale_mode")
@@ -20499,8 +20495,6 @@ private extern class Bindings {
 	public static function setShapeScale9GridX(a0:cpp.Star<cpp.Void>, a1:Float):Float;
 	@:native("flight_set_shape_scale9_grid_y")
 	public static function setShapeScale9GridY(a0:cpp.Star<cpp.Void>, a1:Float):Float;
-	@:native("flight_set_shape_stroke_region_alpha")
-	public static function setShapeStrokeRegionAlpha(a0:cpp.Star<cpp.Void>, a1:Single):Single;
 	@:native("flight_set_shape_stroke_region_color")
 	public static function setShapeStrokeRegionColor(a0:cpp.Star<cpp.Void>, a1:Int):Int;
 	@:native("flight_set_shape_tessellation_explanation_blocked_by")
@@ -21513,6 +21507,16 @@ private extern class Bindings {
 	public static function setStrokeStyleWidth(a0:cpp.Star<cpp.Void>, a1:Float):Bool;
 	@:native("flight_set_surface_display_size")
 	public static function setSurfaceDisplaySize(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Single, a3:Single):Void;
+	@:native("flight_set_surface_fit_height")
+	public static function setSurfaceFitHeight(a0:cpp.Star<cpp.Void>, a1:Single):Single;
+	@:native("flight_set_surface_fit_scale")
+	public static function setSurfaceFitScale(a0:cpp.Star<cpp.Void>, a1:Single):Single;
+	@:native("flight_set_surface_fit_width")
+	public static function setSurfaceFitWidth(a0:cpp.Star<cpp.Void>, a1:Single):Single;
+	@:native("flight_set_surface_fit_x")
+	public static function setSurfaceFitX(a0:cpp.Star<cpp.Void>, a1:Single):Single;
+	@:native("flight_set_surface_fit_y")
+	public static function setSurfaceFitY(a0:cpp.Star<cpp.Void>, a1:Single):Single;
 	@:native("flight_set_svg_color_alpha")
 	public static function setSvgColorAlpha(a0:cpp.Star<cpp.Void>, a1:Float):Float;
 	@:native("flight_set_svg_color_rgb")
@@ -39382,6 +39386,14 @@ class NativeSet {
 		#end
 		return result;
 	}
+	public static inline function setInteractionManagerHitSlop(a0:flight.nativeapi.Handles.HandleRefOfInteractionManager, a1:Float):Float {
+		#if hl
+		var result = Bindings.setInteractionManagerHitSlop((a0 == null ? null : a0.raw), a1);
+		#else
+		var result = Bindings.setInteractionManagerHitSlop((a0 == null ? null : a0.raw), a1);
+		#end
+		return result;
+	}
 	public static inline function setInteractionManagerOptionsDoubleClickDelay(a0:flight.nativeapi.Handles.HandleInteractionManagerOptions, a1:Float):Bool {
 		#if hl
 		var result = Bindings.setInteractionManagerOptionsDoubleClickDelay((a0 == null ? null : a0.raw), a1);
@@ -39403,6 +39415,14 @@ class NativeSet {
 		var result = Bindings.setInteractionManagerOptionsEnabled((a0 == null ? null : a0.raw), a1);
 		#else
 		var result = Bindings.setInteractionManagerOptionsEnabled((a0 == null ? null : a0.raw), a1);
+		#end
+		return result;
+	}
+	public static inline function setInteractionManagerOptionsHitSlop(a0:flight.nativeapi.Handles.HandleInteractionManagerOptions, a1:Float):Bool {
+		#if hl
+		var result = Bindings.setInteractionManagerOptionsHitSlop((a0 == null ? null : a0.raw), a1);
+		#else
+		var result = Bindings.setInteractionManagerOptionsHitSlop((a0 == null ? null : a0.raw), a1);
 		#end
 		return result;
 	}
@@ -42021,14 +42041,6 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setMorphShapeColorEndpointAlpha(a0:flight.nativeapi.Handles.HandleMorphShapeColorEndpoint, a1:Single):Bool {
-		#if hl
-		var result = Bindings.setMorphShapeColorEndpointAlpha((a0 == null ? null : a0.raw), a1);
-		#else
-		var result = Bindings.setMorphShapeColorEndpointAlpha((a0 == null ? null : a0.raw), a1);
-		#end
-		return result;
-	}
 	public static inline function setMorphShapeColorEndpointColor(a0:flight.nativeapi.Handles.HandleMorphShapeColorEndpoint, a1:Int):Int {
 		#if hl
 		var result = Bindings.setMorphShapeColorEndpointColor((a0 == null ? null : a0.raw), a1);
@@ -42045,27 +42057,11 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setMorphShapeColorPaintBindingEndAlpha(a0:flight.nativeapi.Handles.HandleMorphShapeColorPaintBinding, a1:Single):Single {
-		#if hl
-		var result = Bindings.setMorphShapeColorPaintBindingEndAlpha((a0 == null ? null : a0.raw), a1);
-		#else
-		var result = Bindings.setMorphShapeColorPaintBindingEndAlpha((a0 == null ? null : a0.raw), a1);
-		#end
-		return result;
-	}
 	public static inline function setMorphShapeColorPaintBindingEndColor(a0:flight.nativeapi.Handles.HandleMorphShapeColorPaintBinding, a1:Int):Int {
 		#if hl
 		var result = Bindings.setMorphShapeColorPaintBindingEndColor((a0 == null ? null : a0.raw), a1);
 		#else
 		var result = Bindings.setMorphShapeColorPaintBindingEndColor((a0 == null ? null : a0.raw), a1);
-		#end
-		return result;
-	}
-	public static inline function setMorphShapeColorPaintBindingStartAlpha(a0:flight.nativeapi.Handles.HandleMorphShapeColorPaintBinding, a1:Single):Single {
-		#if hl
-		var result = Bindings.setMorphShapeColorPaintBindingStartAlpha((a0 == null ? null : a0.raw), a1);
-		#else
-		var result = Bindings.setMorphShapeColorPaintBindingStartAlpha((a0 == null ? null : a0.raw), a1);
 		#end
 		return result;
 	}
@@ -42090,14 +42086,6 @@ class NativeSet {
 		var result = Bindings.setMorphShapeDataProgress((a0 == null ? null : a0.raw), a1);
 		#else
 		var result = Bindings.setMorphShapeDataProgress((a0 == null ? null : a0.raw), a1);
-		#end
-		return result;
-	}
-	public static inline function setMorphShapeGradientEndpointAlphas(a0:flight.nativeapi.Handles.HandleMorphShapeGradientEndpoint, a1:flight.nativeapi.Handles.Handlef64, a2:Int):Bool {
-		#if hl
-		var result = Bindings.setMorphShapeGradientEndpointAlphas((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
-		#else
-		var result = Bindings.setMorphShapeGradientEndpointAlphas((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#end
 		return result;
 	}
@@ -42173,14 +42161,6 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setMorphShapeGradientPaintBindingEndAlphas(a0:flight.nativeapi.Handles.HandleMorphShapeGradientPaintBinding, a1:flight.nativeapi.Handles.Handlef64, a2:Int):Bool {
-		#if hl
-		var result = Bindings.setMorphShapeGradientPaintBindingEndAlphas((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
-		#else
-		var result = Bindings.setMorphShapeGradientPaintBindingEndAlphas((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
-		#end
-		return result;
-	}
 	public static inline function setMorphShapeGradientPaintBindingEndColors(a0:flight.nativeapi.Handles.HandleMorphShapeGradientPaintBinding, a1:flight.nativeapi.Handles.Handleu32, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setMorphShapeGradientPaintBindingEndColors((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
@@ -42202,14 +42182,6 @@ class NativeSet {
 		var result = Bindings.setMorphShapeGradientPaintBindingEndRatios((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
 		var result = Bindings.setMorphShapeGradientPaintBindingEndRatios((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
-		#end
-		return result;
-	}
-	public static inline function setMorphShapeGradientPaintBindingStartAlphas(a0:flight.nativeapi.Handles.HandleMorphShapeGradientPaintBinding, a1:flight.nativeapi.Handles.Handlef64, a2:Int):Bool {
-		#if hl
-		var result = Bindings.setMorphShapeGradientPaintBindingStartAlphas((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
-		#else
-		var result = Bindings.setMorphShapeGradientPaintBindingStartAlphas((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#end
 		return result;
 	}
@@ -42237,14 +42209,6 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setMorphShapeLineEndpointAlpha(a0:flight.nativeapi.Handles.HandleMorphShapeLineEndpoint, a1:Single):Bool {
-		#if hl
-		var result = Bindings.setMorphShapeLineEndpointAlpha((a0 == null ? null : a0.raw), a1);
-		#else
-		var result = Bindings.setMorphShapeLineEndpointAlpha((a0 == null ? null : a0.raw), a1);
-		#end
-		return result;
-	}
 	public static inline function setMorphShapeLineEndpointColor(a0:flight.nativeapi.Handles.HandleMorphShapeLineEndpoint, a1:Int):Int {
 		#if hl
 		var result = Bindings.setMorphShapeLineEndpointColor((a0 == null ? null : a0.raw), a1);
@@ -42269,14 +42233,6 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setMorphShapeLinePaintBindingEndAlpha(a0:flight.nativeapi.Handles.HandleMorphShapeLinePaintBinding, a1:Single):Single {
-		#if hl
-		var result = Bindings.setMorphShapeLinePaintBindingEndAlpha((a0 == null ? null : a0.raw), a1);
-		#else
-		var result = Bindings.setMorphShapeLinePaintBindingEndAlpha((a0 == null ? null : a0.raw), a1);
-		#end
-		return result;
-	}
 	public static inline function setMorphShapeLinePaintBindingEndColor(a0:flight.nativeapi.Handles.HandleMorphShapeLinePaintBinding, a1:Int):Int {
 		#if hl
 		var result = Bindings.setMorphShapeLinePaintBindingEndColor((a0 == null ? null : a0.raw), a1);
@@ -42290,14 +42246,6 @@ class NativeSet {
 		var result = Bindings.setMorphShapeLinePaintBindingEndThickness((a0 == null ? null : a0.raw), a1);
 		#else
 		var result = Bindings.setMorphShapeLinePaintBindingEndThickness((a0 == null ? null : a0.raw), a1);
-		#end
-		return result;
-	}
-	public static inline function setMorphShapeLinePaintBindingStartAlpha(a0:flight.nativeapi.Handles.HandleMorphShapeLinePaintBinding, a1:Single):Single {
-		#if hl
-		var result = Bindings.setMorphShapeLinePaintBindingStartAlpha((a0 == null ? null : a0.raw), a1);
-		#else
-		var result = Bindings.setMorphShapeLinePaintBindingStartAlpha((a0 == null ? null : a0.raw), a1);
 		#end
 		return result;
 	}
@@ -58224,19 +58172,51 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setShapeFillRegionAlpha(a0:flight.nativeapi.Handles.HandleShapeFillRegion, a1:Single):Single {
-		#if hl
-		var result = Bindings.setShapeFillRegionAlpha((a0 == null ? null : a0.raw), a1);
-		#else
-		var result = Bindings.setShapeFillRegionAlpha((a0 == null ? null : a0.raw), a1);
-		#end
-		return result;
-	}
 	public static inline function setShapeFillRegionColor(a0:flight.nativeapi.Handles.HandleShapeFillRegion, a1:Int):Int {
 		#if hl
 		var result = Bindings.setShapeFillRegionColor((a0 == null ? null : a0.raw), a1);
 		#else
 		var result = Bindings.setShapeFillRegionColor((a0 == null ? null : a0.raw), a1);
+		#end
+		return result;
+	}
+	public static inline function setShapeLineOptionsCaps(a0:flight.nativeapi.Handles.HandleShapeLineOptions, a1:Int):Bool {
+		#if hl
+		var result = Bindings.setShapeLineOptionsCaps((a0 == null ? null : a0.raw), a1);
+		#else
+		var result = Bindings.setShapeLineOptionsCaps((a0 == null ? null : a0.raw), a1);
+		#end
+		return result;
+	}
+	public static inline function setShapeLineOptionsJoints(a0:flight.nativeapi.Handles.HandleShapeLineOptions, a1:Int):Bool {
+		#if hl
+		var result = Bindings.setShapeLineOptionsJoints((a0 == null ? null : a0.raw), a1);
+		#else
+		var result = Bindings.setShapeLineOptionsJoints((a0 == null ? null : a0.raw), a1);
+		#end
+		return result;
+	}
+	public static inline function setShapeLineOptionsMiterLimit(a0:flight.nativeapi.Handles.HandleShapeLineOptions, a1:Float):Bool {
+		#if hl
+		var result = Bindings.setShapeLineOptionsMiterLimit((a0 == null ? null : a0.raw), a1);
+		#else
+		var result = Bindings.setShapeLineOptionsMiterLimit((a0 == null ? null : a0.raw), a1);
+		#end
+		return result;
+	}
+	public static inline function setShapeLineOptionsPixelHinting(a0:flight.nativeapi.Handles.HandleShapeLineOptions, a1:Bool):Bool {
+		#if hl
+		var result = Bindings.setShapeLineOptionsPixelHinting((a0 == null ? null : a0.raw), a1);
+		#else
+		var result = Bindings.setShapeLineOptionsPixelHinting((a0 == null ? null : a0.raw), a1);
+		#end
+		return result;
+	}
+	public static inline function setShapeLineOptionsScaleMode(a0:flight.nativeapi.Handles.HandleShapeLineOptions, a1:Int):Bool {
+		#if hl
+		var result = Bindings.setShapeLineOptionsScaleMode((a0 == null ? null : a0.raw), a1);
+		#else
+		var result = Bindings.setShapeLineOptionsScaleMode((a0 == null ? null : a0.raw), a1);
 		#end
 		return result;
 	}
@@ -58301,14 +58281,6 @@ class NativeSet {
 		var result = Bindings.setShapeScale9GridY((a0 == null ? null : a0.raw), a1);
 		#else
 		var result = Bindings.setShapeScale9GridY((a0 == null ? null : a0.raw), a1);
-		#end
-		return result;
-	}
-	public static inline function setShapeStrokeRegionAlpha(a0:flight.nativeapi.Handles.HandleShapeStrokeRegion, a1:Single):Single {
-		#if hl
-		var result = Bindings.setShapeStrokeRegionAlpha((a0 == null ? null : a0.raw), a1);
-		#else
-		var result = Bindings.setShapeStrokeRegionAlpha((a0 == null ? null : a0.raw), a1);
 		#end
 		return result;
 	}
@@ -62336,6 +62308,46 @@ class NativeSet {
 		#else
 		Bindings.setSurfaceDisplaySize((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2, a3);
 		#end
+	}
+	public static inline function setSurfaceFitHeight(a0:flight.nativeapi.Handles.HandleSurfaceFit, a1:Single):Single {
+		#if hl
+		var result = Bindings.setSurfaceFitHeight((a0 == null ? null : a0.raw), a1);
+		#else
+		var result = Bindings.setSurfaceFitHeight((a0 == null ? null : a0.raw), a1);
+		#end
+		return result;
+	}
+	public static inline function setSurfaceFitScale(a0:flight.nativeapi.Handles.HandleSurfaceFit, a1:Single):Single {
+		#if hl
+		var result = Bindings.setSurfaceFitScale((a0 == null ? null : a0.raw), a1);
+		#else
+		var result = Bindings.setSurfaceFitScale((a0 == null ? null : a0.raw), a1);
+		#end
+		return result;
+	}
+	public static inline function setSurfaceFitWidth(a0:flight.nativeapi.Handles.HandleSurfaceFit, a1:Single):Single {
+		#if hl
+		var result = Bindings.setSurfaceFitWidth((a0 == null ? null : a0.raw), a1);
+		#else
+		var result = Bindings.setSurfaceFitWidth((a0 == null ? null : a0.raw), a1);
+		#end
+		return result;
+	}
+	public static inline function setSurfaceFitX(a0:flight.nativeapi.Handles.HandleSurfaceFit, a1:Single):Single {
+		#if hl
+		var result = Bindings.setSurfaceFitX((a0 == null ? null : a0.raw), a1);
+		#else
+		var result = Bindings.setSurfaceFitX((a0 == null ? null : a0.raw), a1);
+		#end
+		return result;
+	}
+	public static inline function setSurfaceFitY(a0:flight.nativeapi.Handles.HandleSurfaceFit, a1:Single):Single {
+		#if hl
+		var result = Bindings.setSurfaceFitY((a0 == null ? null : a0.raw), a1);
+		#else
+		var result = Bindings.setSurfaceFitY((a0 == null ? null : a0.raw), a1);
+		#end
+		return result;
 	}
 	public static inline function setSvgColorAlpha(a0:flight.nativeapi.Handles.HandleSvgColor, a1:Float):Float {
 		#if hl

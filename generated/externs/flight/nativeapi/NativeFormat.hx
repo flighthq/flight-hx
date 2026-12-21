@@ -44,8 +44,12 @@ private extern class Bindings {
 	public static function formatSetCookieHeader(a0:hl.Bytes):hl.Bytes;
 	@:hlNative("flight", "flight_format_shape_json")
 	public static function formatShapeJson(a0:flight._hl.FlightNode, a1:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_format_shape_svg")
+	public static function formatShapeSvg(a0:flight._hl.FlightNode, a1:hl.Bytes):hl.Bytes;
 	@:hlNative("flight", "flight_format_spatial_indexing_notice")
 	public static function formatSpatialIndexingNotice(a0:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_format_svg_number")
+	public static function formatSvgNumber(a0:Float, a1:Float):hl.Bytes;
 	@:hlNative("flight", "flight_format_svg_path_data")
 	public static function formatSvgPathData(a0:hl.Bytes, a1:hl.Bytes):hl.Bytes;
 	@:hlNative("flight", "flight_format_text_markup")
@@ -105,8 +109,12 @@ private extern class Bindings {
 	public static function formatSetCookieHeader(a0:cpp.Star<cpp.Void>):cpp.RawPointer<cpp.Char>;
 	@:native("flight_format_shape_json")
 	public static function formatShapeJson(a0:flight._cpp.FlightNode, a1:cpp.Star<cpp.Void>):cpp.RawPointer<cpp.Char>;
+	@:native("flight_format_shape_svg")
+	public static function formatShapeSvg(a0:flight._cpp.FlightNode, a1:cpp.Star<cpp.Void>):cpp.RawPointer<cpp.Char>;
 	@:native("flight_format_spatial_indexing_notice")
 	public static function formatSpatialIndexingNotice(a0:cpp.Star<cpp.Void>):cpp.RawPointer<cpp.Char>;
+	@:native("flight_format_svg_number")
+	public static function formatSvgNumber(a0:Float, a1:Float):cpp.RawPointer<cpp.Char>;
 	@:native("flight_format_svg_path_data")
 	public static function formatSvgPathData(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>):cpp.RawPointer<cpp.Char>;
 	@:native("flight_format_text_markup")
@@ -289,11 +297,27 @@ class NativeFormat {
 		#end
 		return result == null ? null : flight.nativeapi.Handles.HandleChar.fromRaw(result);
 	}
+	public static inline function formatShapeSvg(a0:flight.nativeapi.Handles.HandleFlightNode, a1:flight.nativeapi.Handles.Handleshape_formats_contract_ShapeSvgFormatOptions):flight.nativeapi.Handles.HandleChar {
+		#if hl
+		var result = Bindings.formatShapeSvg((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw));
+		#else
+		var result = Bindings.formatShapeSvg((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw));
+		#end
+		return result == null ? null : flight.nativeapi.Handles.HandleChar.fromRaw(result);
+	}
 	public static inline function formatSpatialIndexingNotice(a0:flight.nativeapi.Handles.HandleSpatialIndexingNotice):flight.nativeapi.Handles.HandleChar {
 		#if hl
 		var result = Bindings.formatSpatialIndexingNotice((a0 == null ? null : a0.raw));
 		#else
 		var result = Bindings.formatSpatialIndexingNotice((a0 == null ? null : a0.raw));
+		#end
+		return result == null ? null : flight.nativeapi.Handles.HandleChar.fromRaw(result);
+	}
+	public static inline function formatSvgNumber(a0:Float, a1:Float):flight.nativeapi.Handles.HandleChar {
+		#if hl
+		var result = Bindings.formatSvgNumber(a0, a1);
+		#else
+		var result = Bindings.formatSvgNumber(a0, a1);
 		#end
 		return result == null ? null : flight.nativeapi.Handles.HandleChar.fromRaw(result);
 	}

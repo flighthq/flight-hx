@@ -9,7 +9,7 @@ extern class Scene2dCanvas {
 	@:native("allocateEmptyCanvasRenderRegistries")
 	public static function allocateEmptyCanvasRenderRegistries():flight._js.CanvasRenderRegistries;
 	@:native("applyCanvasBlendMode")
-	public static function applyCanvasBlendMode(state:flight._js.CanvasRenderState, value:Null<String>):Void;
+	public static function applyCanvasBlendMode(state:flight._js.CanvasRenderState, blendMode:Null<String>):Void;
 	@:native("areCanvasTextureResolverGuardsEnabled")
 	public static function areCanvasTextureResolverGuardsEnabled(state:flight._js.CanvasRenderState):Bool;
 	@:native("beginCanvasRenderPass")
@@ -36,6 +36,8 @@ extern class Scene2dCanvas {
 	public static final canvasDrawTriangles:flight._js.CanvasShapeCommand<String>;
 	@:native("canvasEndFill")
 	public static final canvasEndFill:flight._js.CanvasShapeCommand<String>;
+	@:native("canvasEndStroke")
+	public static final canvasEndStroke:flight._js.CanvasShapeCommand<String>;
 	@:native("canvasLineGradientStyle")
 	public static final canvasLineGradientStyle:flight._js.CanvasShapeCommand<String>;
 	@:native("canvasLineStyle")
@@ -102,6 +104,8 @@ extern class Scene2dCanvas {
 	public static function createCanvasTextureRenderTarget(canvasHost:flight._js.HostCanvasCapability, width:Float, height:Float):flight._js.CanvasTextureRenderTarget;
 	@:native("createCanvasTextureResolvers")
 	public static function createCanvasTextureResolvers(canvasHost:flight._js.HostCanvasCapability):flight._js.CanvasTextureResolvers;
+	@:native("createCanvasView")
+	public static function createCanvasView(canvasHost:flight._js.HostCanvasCapability, width:Float, height:Float, ?pixelRatio:Float, ?options:flight._js.CanvasRenderStateOptions):flight._js.CanvasView;
 	@:native("destroyCanvasRenderState")
 	public static function destroyCanvasRenderState(state:flight._js.CanvasRenderState):Void;
 	@:native("destroyCanvasRenderTexture")
@@ -114,6 +118,8 @@ extern class Scene2dCanvas {
 	public static function destroyCanvasTextureRenderTarget(target:flight._js.CanvasTextureRenderTarget):Void;
 	@:native("destroyCanvasTextureResolvers")
 	public static function destroyCanvasTextureResolvers(resolvers:flight._js.CanvasTextureResolvers):Void;
+	@:native("destroyCanvasView")
+	public static function destroyCanvasView(view:flight._js.CanvasView, canvasHost:flight._js.HostCanvasCapability):Void;
 	@:native("disposeCanvasScreenRenderTarget")
 	public static function disposeCanvasScreenRenderTarget(target:flight._js.CanvasScreenRenderTarget):Void;
 	@:native("drawCanvasRichTextIntoPixels")
@@ -162,8 +168,12 @@ extern class Scene2dCanvas {
 	public static function registerCanvasImageTextureResolver(resolvers:flight._js.CanvasTextureResolvers):Void;
 	@:native("registerCanvasQuadMaterialRenderer")
 	public static function registerCanvasQuadMaterialRenderer(state:flight._js.CanvasRenderState, kind:String, renderer:flight._js.CanvasQuadMaterialRenderer):Void;
+	@:native("registerCanvasRenderPreset")
+	public static function registerCanvasRenderPreset(state:flight._js.CanvasRenderState, preset:flight._js.CanvasRenderRegistries):Void;
 	@:native("registerCanvasRenderTextureResolver")
 	public static function registerCanvasRenderTextureResolver(resolvers:flight._js.CanvasTextureResolvers, state:flight._js.CanvasRenderState):Void;
+	@:native("registerCanvasScene2DRenderPreset")
+	public static function registerCanvasScene2DRenderPreset(state:flight._js.CanvasRenderState):Void;
 	@:native("registerCanvasShapeCommands")
 	public static function registerCanvasShapeCommands(state:flight._js.RenderState, commands:haxe.ds.ReadOnlyArray<flight._js.CanvasShapeCommand<String>>):Void;
 	@:native("registerCanvasTextureResolver")
@@ -176,6 +186,8 @@ extern class Scene2dCanvas {
 	public static function renderIntoCanvasRenderTexture(ownerState:flight._js.CanvasRenderState, renderState:flight._js.CanvasRenderState, renderTexture:flight._js.RenderTexture, callback_:(pass:flight._js.CanvasRenderPass) -> Void):Void;
 	@:native("resizeCanvasTextureRenderTarget")
 	public static function resizeCanvasTextureRenderTarget(target:flight._js.CanvasTextureRenderTarget, width:Float, height:Float):Void;
+	@:native("resizeCanvasView")
+	public static function resizeCanvasView(view:flight._js.CanvasView, surfaceResize:flight._js.HostSurfaceResizeCapability, width:Float, height:Float, pixelRatio:Float):Void;
 	@:native("resolveCanvasQuadMaterialRenderer")
 	public static function resolveCanvasQuadMaterialRenderer(state:flight._js.CanvasRenderState, material:Null<flight._js.Material>):Null<flight._js.CanvasQuadMaterialRenderer>;
 	@:native("withCanvasRenderTextures")
