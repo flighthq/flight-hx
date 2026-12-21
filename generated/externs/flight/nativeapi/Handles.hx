@@ -53017,6 +53017,26 @@ class HandleScale9ShapeData {
 }
 
 @:unreflective
+class HandleScale9ShapePaintExplanation {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):HandleScale9ShapePaintExplanation {
+		var handle = new HandleScale9ShapePaintExplanation();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Star<cpp.Void>;
+	public static inline function fromRaw(value:cpp.Star<cpp.Void>):HandleScale9ShapePaintExplanation {
+		var handle = new HandleScale9ShapePaintExplanation();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
 class HandleScene2DAudioResourceLoadProgress {
 	private inline function new() {}
 	#if hl

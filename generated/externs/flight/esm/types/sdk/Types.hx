@@ -3923,6 +3923,14 @@ typedef Scale9ShapeCommandRemap = flight.esm.types.shape.Types.Scale9ShapeComman
 
 typedef Scale9ShapeData = flight.esm.types.shape.Types.Scale9ShapeData;
 
+typedef Scale9ShapePaintExplanation = flight.esm.types.shape.Types.Scale9ShapePaintExplanation;
+
+typedef Scale9ShapePaintGuard = flight.esm.types.shape.Types.Scale9ShapePaintGuard;
+
+typedef Scale9ShapePaintRemap = flight.esm.types.shape.Types.Scale9ShapePaintRemap;
+
+typedef Scale9ShapePaintSplit = flight.esm.types.shape.Types.Scale9ShapePaintSplit;
+
 typedef Scale9ShapeRuntime = flight.esm.types.shape.Types.Scale9ShapeRuntime;
 
 typedef Scale9Sprite = flight.esm.types.scene2d_contract.Types.Scale9Sprite;

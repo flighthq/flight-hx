@@ -38,6 +38,51 @@ extern inline function compactStrokePath(out:Path, path:Path, style:StrokeStyle,
 }
 #end
 #if (js && flight_esm)
+extern inline function areScale9ShapePaintGuardsEnabled(state:Dynamic):Bool {
+	return flight._js._fn.Shape.areScale9ShapePaintGuardsEnabled(state);
+}
+#else
+extern inline function areScale9ShapePaintGuardsEnabled(state:Dynamic):Bool {
+#if hl
+	return flight._hl._fn.Shape.areScale9ShapePaintGuardsEnabled(state);
+#elseif cpp
+	return flight._cpp._fn.Shape.areScale9ShapePaintGuardsEnabled(state);
+#else
+	#error "flight.Shape: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
+extern inline function disableScale9ShapePaintGuards(state:Dynamic):Void {
+	flight._js._fn.Shape.disableScale9ShapePaintGuards(state);
+}
+#else
+extern inline function disableScale9ShapePaintGuards(state:Dynamic):Void {
+#if hl
+	flight._hl._fn.Shape.disableScale9ShapePaintGuards(state);
+#elseif cpp
+	flight._cpp._fn.Shape.disableScale9ShapePaintGuards(state);
+#else
+	#error "flight.Shape: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
+extern inline function enableScale9ShapePaintGuards(state:Dynamic, logState:Dynamic, nowMs:Float):Void {
+	flight._js._fn.Shape.enableScale9ShapePaintGuards(state, logState, nowMs);
+}
+#else
+extern inline function enableScale9ShapePaintGuards(state:Dynamic, logState:Dynamic, nowMs:Float):Void {
+#if hl
+	flight._hl._fn.Shape.enableScale9ShapePaintGuards(state, logState, nowMs);
+#elseif cpp
+	flight._cpp._fn.Shape.enableScale9ShapePaintGuards(state, logState, nowMs);
+#else
+	#error "flight.Shape: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
 extern inline function enableShapeBoundsGuards(state:Dynamic, logState:Dynamic, nowMs:Float):Void {
 	flight._js._fn.Shape.enableShapeBoundsGuards(state, logState, nowMs);
 }
@@ -330,6 +375,41 @@ extern inline function createShapeScale9MapperFromGrid(bounds:Rectangle, grid:Re
 #if (js && flight_esm)
 extern inline function mapScale9ShapeCommands(out:Dynamic, source:Dynamic, mapper:ShapeScale9Mapper, state:Null<Dynamic>):Void {
 	flight._js._fn.Shape.mapScale9ShapeCommands(out, source, mapper, state);
+}
+#end
+#if (js && flight_esm)
+extern inline function explainScale9ShapePaint(commands:Dynamic, mapper:ShapeScale9Mapper, state:Dynamic):Scale9ShapePaintExplanation {
+	return flight._js._fn.Shape.explainScale9ShapePaint(commands, mapper, state);
+}
+#end
+#if (js && flight_esm)
+extern inline function registerScale9ShapePaintCommands(state:Dynamic):Void {
+	flight._js._fn.Shape.registerScale9ShapePaintCommands(state);
+}
+#else
+extern inline function registerScale9ShapePaintCommands(state:Dynamic):Void {
+#if hl
+	flight._hl._fn.Shape.registerScale9ShapePaintCommands(state);
+#elseif cpp
+	flight._cpp._fn.Shape.registerScale9ShapePaintCommands(state);
+#else
+	#error "flight.Shape: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
+extern inline function unregisterScale9ShapePaintCommand(state:Dynamic, key:String):Void {
+	flight._js._fn.Shape.unregisterScale9ShapePaintCommand(state, key);
+}
+#else
+extern inline function unregisterScale9ShapePaintCommand(state:Dynamic, key:String):Void {
+#if hl
+	flight._hl._fn.Shape.unregisterScale9ShapePaintCommand(state, cast key);
+#elseif cpp
+	flight._cpp._fn.Shape.unregisterScale9ShapePaintCommand(state, cast key);
+#else
+	#error "flight.Shape: no backend for this target."
+#end
 }
 #end
 #if (js && flight_esm)
@@ -647,6 +727,21 @@ extern inline function freeShapeScale9Mapper(ptr:ShapeScale9Mapper):Void {
 	flight._hl._fn.Shape.freeShapeScale9Mapper(ptr);
 #elseif cpp
 	flight._cpp._fn.Shape.freeShapeScale9Mapper(ptr);
+#else
+	#error "flight.Shape: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
+extern inline function freeScale9ShapePaintExplanation(ptr:Scale9ShapePaintExplanation):Void {
+	flight._js._fn.Shape.freeScale9ShapePaintExplanation(ptr);
+}
+#else
+extern inline function freeScale9ShapePaintExplanation(ptr:Scale9ShapePaintExplanation):Void {
+#if hl
+	flight._hl._fn.Shape.freeScale9ShapePaintExplanation(ptr);
+#elseif cpp
+	flight._cpp._fn.Shape.freeScale9ShapePaintExplanation(ptr);
 #else
 	#error "flight.Shape: no backend for this target."
 #end

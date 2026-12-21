@@ -20666,6 +20666,9 @@ bool flight_get_vertex_displace_modifier_options_speed(void * arg0, float * arg1
 bool flight_set_vertex_displace_modifier_options_speed(void * arg0, float arg1);
 /* Borrowed handles are compared by allocation before locking. Shared aliases take one read lock; any pair containing a mutable borrow returns this function's ordinary invalid-parameter sentinel when both handles refer to one allocation. Distinct allocations are locked in allocation order. */
 void flight_compact_stroke_path(void * arg0, void * arg1, void * arg2, double arg3);
+bool flight_are_scale9_shape_paint_guards_enabled(void * arg0);
+void flight_disable_scale9_shape_paint_guards(void * arg0);
+void flight_enable_scale9_shape_paint_guards(void * arg0, void * arg1, double arg2);
 bool flight_are_shape_bounds_guards_enabled(void * arg0);
 void flight_disable_shape_bounds_guards(void * arg0);
 void flight_enable_shape_bounds_guards(void * arg0, void * arg1, double arg2);
@@ -20699,8 +20702,12 @@ FlightNode * flight_create_scale9_shape(void * arg0);
 void * flight_create_scale9_shape_data(void * arg0);
 /* Caller owns the return value; call flight_free_shape_scale9_mapper when done. */
 void * flight_create_shape_scale9_mapper_from_grid(void * arg0, void * arg1, double arg2, double arg3);
-/* Rewrites the shape command stream in source through mapper into out, replacing out's commands; out and source may be the same list, which then maps in place. A NULL mapper, or a NULL or other-family list, leaves out unchanged. */
-void flight_map_scale9_shape_commands(void * arg0, void * arg1, void * arg2);
+/* Rewrites the shape command stream in source through mapper into out, replacing out's commands; out and source may be the same list, which then maps in place. state (nullable) is the shape bounds state whose registered rules map commands outside the built-in vocabulary, such as flight_register_shape_draw_triangles; with NULL state those commands keep their arguments. A NULL mapper, or a NULL or other-family list, leaves out unchanged. */
+void flight_map_scale9_shape_commands(void * arg0, void * arg1, void * arg2, void * arg3);
+/* Caller owns the return value; call flight_free_scale9_shape_paint_explanation when done. */
+void * flight_explain_scale9_shape_paint(void * arg0, void * arg1, void * arg2);
+void flight_register_scale9_shape_paint_commands(void * arg0);
+void flight_unregister_scale9_shape_paint_command(void * arg0, const char * arg1);
 /* Caller owns the return value; call flight_free_node when done. */
 FlightNode * flight_create_shape(void);
 /* Caller owns the return value; call flight_free_shape_data when done. */
@@ -20973,6 +20980,12 @@ double flight_get_shape_scale9_grid_width(void * arg0);
 double flight_set_shape_scale9_grid_width(void * arg0, double arg1);
 double flight_get_shape_scale9_grid_height(void * arg0);
 double flight_set_shape_scale9_grid_height(void * arg0, double arg1);
+bool flight_get_scale9_shape_paint_explanation_complete(void * arg0);
+bool flight_set_scale9_shape_paint_explanation_complete(void * arg0, bool arg1);
+bool flight_get_scale9_shape_paint_explanation_missing_grid(void * arg0);
+bool flight_set_scale9_shape_paint_explanation_missing_grid(void * arg0, bool arg1);
+bool flight_get_scale9_shape_paint_explanation_missing_split(void * arg0);
+bool flight_set_scale9_shape_paint_explanation_missing_split(void * arg0, bool arg1);
 /* Returns an owned copy of the key text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
 char * flight_get_shape_bounds_command_key(void * arg0);
@@ -36470,6 +36483,9 @@ void * flight_create_resource_loader_options(void);
 /* Creates a RiveImportOptions with every field at its default (every optional field absent), the value a TypeScript caller writes as an empty literal; fill it field by field. */
 /* Caller owns the return value; call flight_free_rive_import_options when done. */
 void * flight_create_rive_import_options(void);
+/* Creates a Scale9ShapePaintExplanation with every field at its default (every optional field absent), the value a TypeScript caller writes as an empty literal; fill it field by field. */
+/* Caller owns the return value; call flight_free_scale9_shape_paint_explanation when done. */
+void * flight_create_scale_9_shape_paint_explanation(void);
 /* Creates a Scene2DDocumentImportContext with every field at its default (every optional field absent), the value a TypeScript caller writes as an empty literal; fill it field by field. */
 /* Caller owns the return value; call flight_free_scene2_ddocument_import_context when done. */
 void * flight_create_scene_2d_document_import_context(void);
@@ -40177,6 +40193,7 @@ void flight_free_sampler(void * arg0);
 void flight_free_save_file_dialog_options(void * arg0);
 void flight_free_scalar_remap(void * arg0);
 void flight_free_scale9_shape_data(void * arg0);
+void flight_free_scale9_shape_paint_explanation(void * arg0);
 void flight_free_scene2_daudio_resources(void * arg0);
 void flight_free_scene2_ddocument_fetcher(void * arg0);
 void flight_free_scene2_ddocument_import_context(void * arg0);

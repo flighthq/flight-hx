@@ -668,6 +668,8 @@ extern class RawE {
 	public static function explainPhysics3dJoints(arg0:hl.Bytes, arg1:hl.Bytes):Void;
 	@:hlNative("flight", "flight_explain_physics_3d_step")
 	public static function explainPhysics3dStep(arg0:hl.Bytes, arg1:hl.Bytes, arg2:Float):Void;
+	@:hlNative("flight", "flight_explain_scale9_shape_paint")
+	public static function explainScale9ShapePaint(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes):hl.Bytes;
 	@:hlNative("flight", "flight_explain_shape_tessellation")
 	public static function explainShapeTessellation(arg0:hl.Bytes, arg1:Int):hl.Bytes;
 	@:hlNative("flight", "flight_explain_spine_binary_version_failure")

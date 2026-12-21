@@ -668,6 +668,8 @@ extern class RawE {
 	public static function explainPhysics3dJoints(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Void;
 	@:native("flight_explain_physics_3d_step")
 	public static function explainPhysics3dStep(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Float):Void;
+	@:native("flight_explain_scale9_shape_paint")
+	public static function explainScale9ShapePaint(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_explain_shape_tessellation")
 	public static function explainShapeTessellation(arg0:cpp.Star<cpp.Void>, arg1:Int):cpp.Star<cpp.Void>;
 	@:native("flight_explain_spine_binary_version_failure")

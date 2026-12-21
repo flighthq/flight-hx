@@ -26,6 +26,8 @@ private extern class Bindings {
 	public static function unregisterProtocolSchemes(a0:hl.Bytes, a1:hl.Bytes, a2:Int):Bool;
 	@:hlNative("flight", "flight_unregister_requirement_catalog_entry")
 	public static function unregisterRequirementCatalogEntry(a0:hl.Bytes, a1:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_unregister_scale9_shape_paint_command")
+	public static function unregisterScale9ShapePaintCommand(a0:hl.Bytes, a1:hl.Bytes):Void;
 	@:hlNative("flight", "flight_unregister_scene2d_document_importer")
 	public static function unregisterScene2dDocumentImporter(a0:hl.Bytes, a1:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_unregister_shape_bounds_command")
@@ -75,6 +77,8 @@ private extern class Bindings {
 	public static function unregisterProtocolSchemes(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Char>>, a2:Int):Bool;
 	@:native("flight_unregister_requirement_catalog_entry")
 	public static function unregisterRequirementCatalogEntry(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_unregister_scale9_shape_paint_command")
+	public static function unregisterScale9ShapePaintCommand(a0:cpp.Star<cpp.Void>, a1:cpp.ConstCharStar):Void;
 	@:native("flight_unregister_scene2d_document_importer")
 	public static function unregisterScene2dDocumentImporter(a0:cpp.Star<cpp.Void>, a1:cpp.ConstCharStar):Bool;
 	@:native("flight_unregister_shape_bounds_command")
@@ -189,6 +193,13 @@ class NativeUnregister {
 		var result = Bindings.unregisterRequirementCatalogEntry((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw));
 		#end
 		return result;
+	}
+	public static inline function unregisterScale9ShapePaintCommand(a0:flight.nativeapi.Handles.HandleRefOfShapeBoundsState, a1:String):Void {
+		#if hl
+		Bindings.unregisterScale9ShapePaintCommand((a0 == null ? null : a0.raw), (a1 == null ? null : @:privateAccess a1.toUtf8()));
+		#else
+		Bindings.unregisterScale9ShapePaintCommand((a0 == null ? null : a0.raw), (cast a1 : cpp.ConstCharStar));
+		#end
 	}
 	public static inline function unregisterScene2dDocumentImporter(a0:flight.nativeapi.Handles.HandleScene2DDocumentImporterRegistry, a1:String):Bool {
 		#if hl

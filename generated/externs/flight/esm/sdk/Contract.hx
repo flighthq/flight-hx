@@ -641,6 +641,7 @@ extern class Contract {
   public static function areNetGuardsEnabled():Bool;
   public static function areNodeChildrenHitTestEnabled(source:flight.esm.types.node.Types.NodeAny):Bool;
   public static function areNodeGuardsEnabled():Bool;
+  public static function areScale9ShapePaintGuardsEnabled():Bool;
   public static function areScene2DResourceFailureGuardsEnabled():Bool;
   public static function areScene3DGuardsEnabled():Bool;
   public static function areScene3DResourceFailureGuardsEnabled(resolver:flight.esm.types.scene3d_resources_contract.Types.Scene3DResourceResolverWithRuntime):Bool;
@@ -2093,6 +2094,7 @@ extern class Contract {
   public static function disableMovieClipGuards():Void;
   public static function disableNetGuards():Void;
   public static function disableNodeGuards():Void;
+  public static function disableScale9ShapePaintGuards():Void;
   public static function disableScene2DResourceFailureGuards():Void;
   public static function disableScene3DGuards():Void;
   public static function disableScene3DResourceFailureGuards(resolver:flight.esm.types.scene3d_resources_contract.Types.Scene3DResourceResolverWithRuntime):Void;
@@ -2385,6 +2387,7 @@ extern class Contract {
   public static function enableRenderRegistriesGuards(state:flight.esm.types.render_contract.Types.RenderState, logState:Null<flight.esm.types.log.Types.LogState>):Void;
   public static function enableRenderRegistrySignals(state:flight.esm.types.render_contract.Types.RenderState):flight.esm.types.render_contract.Types.RenderRegistrySignals;
   public static function enableResourceLoaderItemSignals(loader:flight.esm.types.loader.Types.ResourceLoader):flight.esm.types.loader.Types.ResourceLoaderItemSignals;
+  public static function enableScale9ShapePaintGuards(logState:flight.esm.types.log.Types.LogState, nowMs:Float):Void;
   public static function enableScene2DResourceFailureGuards(logState:flight.esm.types.log.Types.LogState, clock:(() -> Float)):Void;
   public static function enableScene2DSignals(source:flight.esm.types.scene2d_contract.Types.Scene2D):flight.esm.types.scene2d_contract.Types.Scene2DSignals;
   public static function enableScene3DGuards(logState:flight.esm.types.log.Types.LogState, clock:(() -> Float)):Void;
@@ -2566,6 +2569,7 @@ extern class Contract {
   public static function explainPathMorphCreation(start:flight.esm.types.path.Types.Path, end:flight.esm.types.path.Types.Path):flight.esm.types.path.Types.PathMorphCreationExplanation;
   public static function explainPhongConversion(source:flight.esm.types.materials_contract.Types.PhongMaterial):flight.esm.types.materials_contract.Types.MaterialConversionExplanation;
   public static function explainRenderRegistriesMisses(state:flight.esm.types.render_contract.Types.RenderState):flight.esm.types.render_contract.Types.RenderRegistriesMissExplanation;
+  public static function explainScale9ShapePaint(commands:Array<flight.esm.types.shape.Types.ShapeCommandToken>, mapper:flight.esm.types.shape.Types.Scale9Mapper):flight.esm.types.shape.Types.Scale9ShapePaintExplanation;
   public static function explainScene2DPipelineCoverage(state:flight.esm.types.render_contract.Types.RenderState, scene:flight.esm.types.node.Types.NodeAny):flight.esm.types.render_contract.Types.Scene2DPipelineCoverageExplanation;
   public static function explainScene2DResourceCoverage(document:flight.esm.types.scene2d_resources_contract.Types.Scene2DDocument):flight.esm.types.scene2d_resources_contract.Types.Scene2DResourceCoverageExplanation;
   public static function explainScene3DPipelineCoverage(state:flight.esm.types.render_contract.Types.RenderState, scene:flight.esm.types.node.Types.NodeAny, materialRenderers:Null<js.lib.Map<String, Dynamic>>):flight.esm.types.render_contract.Types.Scene3DPipelineCoverageExplanation;
@@ -4742,6 +4746,7 @@ extern class Contract {
   public static function registerRiveSoloHandlers(registry:flight.esm.types.scene2d_formats_contract.Types.RiveImportRegistry):Void;
   public static function registerRiveStateMachineHandlers(registry:flight.esm.types.scene2d_formats_contract.Types.RiveImportRegistry):Void;
   public static function registerRiveTextHandlers(registry:flight.esm.types.scene2d_formats_contract.Types.RiveImportRegistry):Void;
+  public static function registerScale9ShapePaintCommands():Void;
   public static function registerScene2DDocumentImporter(registry:flight.esm.types.scene2d_resources_contract.Types.Scene2DDocumentImporterRegistry, kind:String, matches:flight.esm.types.scene2d_resources_contract.Types.Scene2DDocumentImporterMatcher, importDocument:flight.esm.types.scene2d_resources_contract.Types.Scene2DDocumentImporter):Void;
   public static function registerShapeBoundsCommand<K>(command:flight.esm.types.shape.Types.ShapeBoundsCommand<K>):Void;
   public static function registerShapeDrawTriangles():Void;
@@ -5799,6 +5804,7 @@ extern class Contract {
   public static function unregisterProtocolScheme(hostProtocolUnregistration:flight.esm.types.protocol_contract.Types.HostProtocolUnregistrationCapability, scheme:String):Bool;
   public static function unregisterProtocolSchemes(hostProtocolUnregistration:flight.esm.types.protocol_contract.Types.HostProtocolUnregistrationCapability, schemes:Array<String>):Bool;
   public static function unregisterRequirementCatalogEntry(catalog:flight.esm.types.requirement_catalog.Types.RequirementCatalog, entry:flight.esm.types.requirement_catalog.Types.RequirementCatalogEntry):Bool;
+  public static function unregisterScale9ShapePaintCommand(key:String):Void;
   public static function unregisterScene2DDocumentImporter(registry:flight.esm.types.scene2d_resources_contract.Types.Scene2DDocumentImporterRegistry, kind:String):Bool;
   public static function unregisterShapeBoundsCommand(key:String):Void;
   public static function unregisterSkeleton2DAnimationTargetBinder(kind:String):Void;

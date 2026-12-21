@@ -3,6 +3,12 @@ package flight._cpp._fn;
 extern class Shape {
 	@:native("flight_compact_stroke_path")
 	public static function compactStrokePath(out:flight._cpp.Path, path:flight._cpp.Path, style:flight._cpp.StrokeStyle, tolerance:Float):Void;
+	@:native("flight_are_scale9_shape_paint_guards_enabled")
+	public static function areScale9ShapePaintGuardsEnabled(state:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_disable_scale9_shape_paint_guards")
+	public static function disableScale9ShapePaintGuards(state:cpp.Star<cpp.Void>):Void;
+	@:native("flight_enable_scale9_shape_paint_guards")
+	public static function enableScale9ShapePaintGuards(state:cpp.Star<cpp.Void>, logState:cpp.Star<cpp.Void>, nowMs:Float):Void;
 	@:native("flight_enable_shape_bounds_guards")
 	public static function enableShapeBoundsGuards(state:cpp.Star<cpp.Void>, logState:cpp.Star<cpp.Void>, nowMs:Float):Void;
 	@:native("flight_explain_morph_shape_gradient_endpoints")
@@ -41,6 +47,10 @@ extern class Shape {
 	public static function createScale9ShapeData(scale9Grid:flight._cpp.ShapeScale9Grid):flight._cpp.Scale9ShapeData;
 	@:native("flight_create_shape_scale9_mapper_from_grid")
 	public static function createShapeScale9MapperFromGrid(bounds:flight._cpp.Rectangle, grid:flight._cpp.Rectangle, scaleX:Float, scaleY:Float):flight._cpp.ShapeScale9Mapper;
+	@:native("flight_register_scale9_shape_paint_commands")
+	public static function registerScale9ShapePaintCommands(state:cpp.Star<cpp.Void>):Void;
+	@:native("flight_unregister_scale9_shape_paint_command")
+	public static function unregisterScale9ShapePaintCommand(state:cpp.Star<cpp.Void>, key:cpp.ConstCharStar):Void;
 	@:native("flight_create_shape")
 	public static function createShape():flight._cpp.FlightNode;
 	@:native("flight_create_shape_data")
@@ -77,6 +87,8 @@ extern class Shape {
 	public static function freeScale9ShapeData(ptr:flight._cpp.Scale9ShapeData):Void;
 	@:native("flight_free_shape_scale9_mapper")
 	public static function freeShapeScale9Mapper(ptr:flight._cpp.ShapeScale9Mapper):Void;
+	@:native("flight_free_scale9_shape_paint_explanation")
+	public static function freeScale9ShapePaintExplanation(ptr:flight._cpp.Scale9ShapePaintExplanation):Void;
 	@:native("flight_free_shape_data")
 	public static function freeShapeData(ptr:flight._cpp.ShapeData):Void;
 	@:native("flight_free_shape_bounds_explanation")

@@ -26,6 +26,8 @@ private extern class Bindings {
 	public static function arePhysics2dGuardsEnabled(a0:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_are_physics_3d_guards_enabled")
 	public static function arePhysics3dGuardsEnabled(a0:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_are_scale9_shape_paint_guards_enabled")
+	public static function areScale9ShapePaintGuardsEnabled(a0:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_are_scene2d_resource_failure_guards_enabled")
 	public static function areScene2dResourceFailureGuardsEnabled(a0:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_are_scene3d_guards_enabled")
@@ -81,6 +83,8 @@ private extern class Bindings {
 	public static function arePhysics2dGuardsEnabled(a0:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_are_physics_3d_guards_enabled")
 	public static function arePhysics3dGuardsEnabled(a0:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_are_scale9_shape_paint_guards_enabled")
+	public static function areScale9ShapePaintGuardsEnabled(a0:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_are_scene2d_resource_failure_guards_enabled")
 	public static function areScene2dResourceFailureGuardsEnabled(a0:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_are_scene3d_guards_enabled")
@@ -202,6 +206,14 @@ class NativeAre {
 		var result = Bindings.arePhysics3dGuardsEnabled((a0 == null ? null : a0.raw));
 		#else
 		var result = Bindings.arePhysics3dGuardsEnabled((a0 == null ? null : a0.raw));
+		#end
+		return result;
+	}
+	public static inline function areScale9ShapePaintGuardsEnabled(a0:flight.nativeapi.Handles.HandleRefOfShapeBoundsState):Bool {
+		#if hl
+		var result = Bindings.areScale9ShapePaintGuardsEnabled((a0 == null ? null : a0.raw));
+		#else
+		var result = Bindings.areScale9ShapePaintGuardsEnabled((a0 == null ? null : a0.raw));
 		#end
 		return result;
 	}

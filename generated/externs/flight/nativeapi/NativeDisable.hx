@@ -42,6 +42,8 @@ private extern class Bindings {
 	public static function disablePhysics2dGuards(a0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_disable_physics_3d_guards")
 	public static function disablePhysics3dGuards(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_disable_scale9_shape_paint_guards")
+	public static function disableScale9ShapePaintGuards(a0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_disable_scene2d_resource_failure_guards")
 	public static function disableScene2dResourceFailureGuards(a0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_disable_scene3d_guards")
@@ -125,6 +127,8 @@ private extern class Bindings {
 	public static function disablePhysics2dGuards(a0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_disable_physics_3d_guards")
 	public static function disablePhysics3dGuards(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_disable_scale9_shape_paint_guards")
+	public static function disableScale9ShapePaintGuards(a0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_disable_scene2d_resource_failure_guards")
 	public static function disableScene2dResourceFailureGuards(a0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_disable_scene3d_guards")
@@ -304,6 +308,13 @@ class NativeDisable {
 		Bindings.disablePhysics3dGuards((a0 == null ? null : a0.raw));
 		#else
 		Bindings.disablePhysics3dGuards((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function disableScale9ShapePaintGuards(a0:flight.nativeapi.Handles.HandleRefOfShapeBoundsState):Void {
+		#if hl
+		Bindings.disableScale9ShapePaintGuards((a0 == null ? null : a0.raw));
+		#else
+		Bindings.disableScale9ShapePaintGuards((a0 == null ? null : a0.raw));
 		#end
 	}
 	public static inline function disableScene2dResourceFailureGuards(a0:flight.nativeapi.Handles.HandleRefOfScene2DResourceFailureGuardState):Void {

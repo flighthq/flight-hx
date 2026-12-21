@@ -106,6 +106,8 @@ private extern class Bindings {
 	public static function explainPhysics3dJoints(a0:hl.Bytes, a1:hl.Bytes):Void;
 	@:hlNative("flight", "flight_explain_physics_3d_step")
 	public static function explainPhysics3dStep(a0:hl.Bytes, a1:hl.Bytes, a2:Float):Void;
+	@:hlNative("flight", "flight_explain_scale9_shape_paint")
+	public static function explainScale9ShapePaint(a0:hl.Bytes, a1:hl.Bytes, a2:hl.Bytes):hl.Bytes;
 	@:hlNative("flight", "flight_explain_scene2d_resource_coverage")
 	public static function explainScene2dResourceCoverage(a0:hl.Bytes, a1:hl.Bytes):Void;
 	@:hlNative("flight", "flight_explain_scene3d_resource_coverage")
@@ -293,6 +295,8 @@ private extern class Bindings {
 	public static function explainPhysics3dJoints(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>):Void;
 	@:native("flight_explain_physics_3d_step")
 	public static function explainPhysics3dStep(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Float):Void;
+	@:native("flight_explain_scale9_shape_paint")
+	public static function explainScale9ShapePaint(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_explain_scene2d_resource_coverage")
 	public static function explainScene2dResourceCoverage(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>):Void;
 	@:native("flight_explain_scene3d_resource_coverage")
@@ -784,6 +788,14 @@ class NativeExplain {
 		#else
 		Bindings.explainPhysics3dStep((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#end
+	}
+	public static inline function explainScale9ShapePaint(a0:flight.nativeapi.Handles.HandleFfiVecHandleOfShapeCommandToken, a1:flight.nativeapi.Handles.HandleShapeScale9Mapper, a2:flight.nativeapi.Handles.HandleRefOfShapeBoundsState):flight.nativeapi.Handles.HandleScale9ShapePaintExplanation {
+		#if hl
+		var result = Bindings.explainScale9ShapePaint((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), (a2 == null ? null : a2.raw));
+		#else
+		var result = Bindings.explainScale9ShapePaint((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), (a2 == null ? null : a2.raw));
+		#end
+		return result == null ? null : flight.nativeapi.Handles.HandleScale9ShapePaintExplanation.fromRaw(result);
 	}
 	public static inline function explainScene2dResourceCoverage(a0:flight.nativeapi.Handles.HandleScene2DResourceCoverageExplanation, a1:flight.nativeapi.Handles.HandleRefOfScene2DDocument):Void {
 		#if hl

@@ -45,13 +45,21 @@ typedef MorphShapeTexturePaintBinding = { commandIndex:Float, commandKey:String,
 
 typedef PathCommand = flight.esm.types.path.Types.PathCommand;
 
-typedef Scale9Mapper = { mapX:((x:Float) -> Float), mapY:((y:Float) -> Float) };
+typedef Scale9Mapper = { mapX:((x:Float) -> Float), mapY:((y:Float) -> Float), ?grid:Null<flight.esm.types.geometry.Types.RectangleLike> };
 
 typedef Scale9Shape = { data:flight.esm.types.shape.Types.Scale9ShapeData, enabled:Bool, kind:String, name:Null<String>, alpha:Float, visible:Bool, blendMode:Null<String>, clip:Null<flight.esm.types.clip.Types.ClipRegion>, material:Null<flight.esm.types.materials_contract.Types.Material2D>, materialData:Null<flight.esm.types.materials_contract.Types.MaterialData>, pivotX:Float, pivotY:Float, rotation:Float, scaleX:Float, scaleY:Float, skewX:Float, skewY:Float, x:Float, y:Float };
 
 typedef Scale9ShapeCommandRemap = ((out:Array<flight.esm.types.shape.Types.ShapeCommandToken>, argumentIndex:Float, mapper:flight.esm.types.shape.Types.Scale9Mapper) -> Void);
 
 typedef Scale9ShapeData = { scale9Grid:flight.esm.types.geometry.Types.RectangleLike, commands:Array<flight.esm.types.shape.Types.ShapeCommandToken>, rasterScale:Float, rasterScaleMode:flight.esm.types.scene2d.Types.RasterScaleMode };
+
+typedef Scale9ShapePaintExplanation = { complete:Bool, missingGrid:Bool, missingSplit:Bool, unmappedPaintKeys:Array<String> };
+
+typedef Scale9ShapePaintGuard = ((source:Array<flight.esm.types.shape.Types.ShapeCommandToken>, mapper:flight.esm.types.shape.Types.Scale9Mapper) -> Void);
+
+typedef Scale9ShapePaintRemap = ((out:Array<flight.esm.types.shape.Types.ShapeCommandToken>, argumentIndex:Float, region:flight.esm.types.geometry.Types.Matrix) -> Void);
+
+typedef Scale9ShapePaintSplit = ((out:Array<flight.esm.types.shape.Types.ShapeCommandToken>, mapper:flight.esm.types.shape.Types.Scale9Mapper, handlers:js.lib.Map<String, flight.esm.types.shape.Types.Scale9ShapePaintRemap>) -> Void);
 
 typedef Scale9ShapeRuntime = { shapeBoundsCommandRegistryRevision:Float, scene2d:Null<flight.esm.types.scene2d_contract.Types.Scene2D>, appearanceId:Float, boundsUsingLocalBoundsId:Float, boundsUsingLocalTransformId:Float, canAddChild:((target:flight.esm.types.node.Types.Node<flight.esm.types.scene2d_contract.Types.Node2DFields>, child:flight.esm.types.node.Types.Node<flight.esm.types.scene2d_contract.Types.Node2DFields>) -> Bool), children:Null<Array<flight.esm.types.node.Types.NodeOf<flight.esm.types.scene2d_contract.Types.Node2DFields>>>, childrenId:Float, ?fields:Null<flight.esm.types.node.Types.NodeFieldsKey<flight.esm.types.scene2d_contract.Types.Node2DFields>>, interactionSignals:Dynamic, localBoundsId:Float, localBoundsUsingLocalBoundsId:Float, localContentId:Float, localTransformId:Float, localTransformUsingLocalTransformId:Float, nodeSignals:Null<flight.esm.types.node.Types.NodeSignals>, interactionState:Dynamic, parent:Null<flight.esm.types.node.Types.NodeOf<flight.esm.types.scene2d_contract.Types.Node2DFields>>, parentReferenceId:Float, worldBoundsUsingLocalBoundsId:Float, worldBoundsUsingWorldTransformId:Float, worldTransformId:Float, worldTransformRevisionCounter:Float, worldTransformUsingLocalTransformId:Float, worldTransformUsingParentTransformId:Float, binding:Dynamic, ?uid:Null<String>, colorAdjustments:Null<Array<flight.esm.types.adjustments_contract.Types.Adjustment>>, colorAdjustmentsUnsupported:Bool, resolvedColorMatrix:Null<js.lib.Float32Array>, resolvedColorScaleBias:Null<flight.esm.types.adjustments_contract.Types.ColorScaleBias>, localMatrix:Null<flight.esm.types.geometry.Types.Matrix>, rotationAngle:Float, rotationCosine:Float, rotationSine:Float, worldMatrix:Null<flight.esm.types.geometry.Types.Matrix>, boundsRectangle:Null<flight.esm.types.geometry.Types.Rectangle>, computeLocalBoundsRectangle:((out:flight.esm.types.geometry.Types.Rectangle, source:flight.esm.types.node.Types.BoundsNode<flight.esm.types.scene2d_contract.Types.Node2DFields>) -> Void), isLocalBoundsRectangleValid:Null<((source:flight.esm.types.node.Types.BoundsNode<Dynamic>) -> Bool)>, localBoundsRectangle:Null<flight.esm.types.geometry.Types.Rectangle>, worldBoundsRectangle:Null<flight.esm.types.geometry.Types.Rectangle> };
 

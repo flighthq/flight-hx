@@ -12322,6 +12322,12 @@ private extern class Bindings {
 	public static function getScale9ShapeCommands(a0:flight._hl.FlightNode):hl.Bytes;
 	@:hlNative("flight", "flight_get_scale9_shape_kind")
 	public static function getScale9ShapeKind():hl.Bytes;
+	@:hlNative("flight", "flight_get_scale9_shape_paint_explanation_complete")
+	public static function getScale9ShapePaintExplanationComplete(a0:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_get_scale9_shape_paint_explanation_missing_grid")
+	public static function getScale9ShapePaintExplanationMissingGrid(a0:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_get_scale9_shape_paint_explanation_missing_split")
+	public static function getScale9ShapePaintExplanationMissingSplit(a0:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_get_scale9_shape_scale9_grid")
 	public static function getScale9ShapeScale9Grid(a0:flight._hl.FlightNode):hl.Bytes;
 	@:hlNative("flight", "flight_get_scale9_sprite_kind")
@@ -30035,6 +30041,12 @@ private extern class Bindings {
 	public static function getScale9ShapeCommands(a0:flight._cpp.FlightNode):cpp.Star<cpp.Void>;
 	@:native("flight_get_scale9_shape_kind")
 	public static function getScale9ShapeKind():cpp.RawPointer<cpp.Char>;
+	@:native("flight_get_scale9_shape_paint_explanation_complete")
+	public static function getScale9ShapePaintExplanationComplete(a0:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_get_scale9_shape_paint_explanation_missing_grid")
+	public static function getScale9ShapePaintExplanationMissingGrid(a0:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_get_scale9_shape_paint_explanation_missing_split")
+	public static function getScale9ShapePaintExplanationMissingSplit(a0:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_get_scale9_shape_scale9_grid")
 	public static function getScale9ShapeScale9Grid(a0:flight._cpp.FlightNode):cpp.Star<cpp.Void>;
 	@:native("flight_get_scale9_sprite_kind")
@@ -87621,6 +87633,30 @@ class NativeGet {
 		var result = Bindings.getScale9ShapeKind();
 		#end
 		return result == null ? null : flight.nativeapi.Handles.HandleChar.fromRaw(result);
+	}
+	public static inline function getScale9ShapePaintExplanationComplete(a0:flight.nativeapi.Handles.HandleScale9ShapePaintExplanation):Bool {
+		#if hl
+		var result = Bindings.getScale9ShapePaintExplanationComplete((a0 == null ? null : a0.raw));
+		#else
+		var result = Bindings.getScale9ShapePaintExplanationComplete((a0 == null ? null : a0.raw));
+		#end
+		return result;
+	}
+	public static inline function getScale9ShapePaintExplanationMissingGrid(a0:flight.nativeapi.Handles.HandleScale9ShapePaintExplanation):Bool {
+		#if hl
+		var result = Bindings.getScale9ShapePaintExplanationMissingGrid((a0 == null ? null : a0.raw));
+		#else
+		var result = Bindings.getScale9ShapePaintExplanationMissingGrid((a0 == null ? null : a0.raw));
+		#end
+		return result;
+	}
+	public static inline function getScale9ShapePaintExplanationMissingSplit(a0:flight.nativeapi.Handles.HandleScale9ShapePaintExplanation):Bool {
+		#if hl
+		var result = Bindings.getScale9ShapePaintExplanationMissingSplit((a0 == null ? null : a0.raw));
+		#else
+		var result = Bindings.getScale9ShapePaintExplanationMissingSplit((a0 == null ? null : a0.raw));
+		#end
+		return result;
 	}
 	public static inline function getScale9ShapeScale9Grid(a0:flight.nativeapi.Handles.HandleFlightNode):flight.nativeapi.Handles.HandleShapeScale9Grid {
 		#if hl

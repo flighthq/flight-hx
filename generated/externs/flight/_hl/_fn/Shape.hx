@@ -3,6 +3,12 @@ package flight._hl._fn;
 extern class Shape {
 	@:hlNative("flight", "flight_compact_stroke_path")
 	public static function compactStrokePath(out:flight._hl.Path, path:flight._hl.Path, style:flight._hl.StrokeStyle, tolerance:Float):Void;
+	@:hlNative("flight", "flight_are_scale9_shape_paint_guards_enabled")
+	public static function areScale9ShapePaintGuardsEnabled(state:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_disable_scale9_shape_paint_guards")
+	public static function disableScale9ShapePaintGuards(state:hl.Bytes):Void;
+	@:hlNative("flight", "flight_enable_scale9_shape_paint_guards")
+	public static function enableScale9ShapePaintGuards(state:hl.Bytes, logState:hl.Bytes, nowMs:Float):Void;
 	@:hlNative("flight", "flight_enable_shape_bounds_guards")
 	public static function enableShapeBoundsGuards(state:hl.Bytes, logState:hl.Bytes, nowMs:Float):Void;
 	@:hlNative("flight", "flight_explain_morph_shape_gradient_endpoints")
@@ -41,6 +47,10 @@ extern class Shape {
 	public static function createScale9ShapeData(scale9Grid:flight._hl.ShapeScale9Grid):flight._hl.Scale9ShapeData;
 	@:hlNative("flight", "flight_create_shape_scale9_mapper_from_grid")
 	public static function createShapeScale9MapperFromGrid(bounds:flight._hl.Rectangle, grid:flight._hl.Rectangle, scaleX:Float, scaleY:Float):flight._hl.ShapeScale9Mapper;
+	@:hlNative("flight", "flight_register_scale9_shape_paint_commands")
+	public static function registerScale9ShapePaintCommands(state:hl.Bytes):Void;
+	@:hlNative("flight", "flight_unregister_scale9_shape_paint_command")
+	public static function unregisterScale9ShapePaintCommand(state:hl.Bytes, key:hl.Bytes):Void;
 	@:hlNative("flight", "flight_create_shape")
 	public static function createShape():flight._hl.FlightNode;
 	@:hlNative("flight", "flight_create_shape_data")
@@ -77,6 +87,8 @@ extern class Shape {
 	public static function freeScale9ShapeData(ptr:flight._hl.Scale9ShapeData):Void;
 	@:hlNative("flight", "flight_free_shape_scale9_mapper")
 	public static function freeShapeScale9Mapper(ptr:flight._hl.ShapeScale9Mapper):Void;
+	@:hlNative("flight", "flight_free_scale9_shape_paint_explanation")
+	public static function freeScale9ShapePaintExplanation(ptr:flight._hl.Scale9ShapePaintExplanation):Void;
 	@:hlNative("flight", "flight_free_shape_data")
 	public static function freeShapeData(ptr:flight._hl.ShapeData):Void;
 	@:hlNative("flight", "flight_free_shape_bounds_explanation")

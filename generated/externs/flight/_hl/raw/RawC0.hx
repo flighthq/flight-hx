@@ -2986,6 +2986,8 @@ extern class RawC0 {
 	public static function createSampledLogSink(arg0:hl.Bytes, arg1:Int):hl.Bytes;
 	@:hlNative("flight", "flight_create_save_file_dialog_options")
 	public static function createSaveFileDialogOptions():hl.Bytes;
+	@:hlNative("flight", "flight_create_scale_9_shape_paint_explanation")
+	public static function createScale9ShapePaintExplanation():hl.Bytes;
 	@:hlNative("flight", "flight_create_scene2d_audio_resource_load_progress_signal")
 	public static function createScene2dAudioResourceLoadProgressSignal():hl.Bytes;
 	@:hlNative("flight", "flight_create_scene2d_document_fetch_progress_signal")
@@ -3000,6 +3002,4 @@ extern class RawC0 {
 	public static function createScene2dDocumentLoadOptions():hl.Bytes;
 	@:hlNative("flight", "flight_create_scene2d_fit_context")
 	public static function createScene2dFitContext(arg0:flight._hl.FlightNode, arg1:Int, arg2:Int):hl.Bytes;
-	@:hlNative("flight", "flight_create_scene2d_from_lottie_document")
-	public static function createScene2dFromLottieDocument(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes):hl.Bytes;
 }

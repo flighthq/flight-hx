@@ -758,6 +758,12 @@ extern class RawS1 {
 	public static function setScale9ShapeBoundsState(arg0:flight._hl.FlightNode, arg1:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_set_scale9_shape_commands")
 	public static function setScale9ShapeCommands(arg0:flight._hl.FlightNode, arg1:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_set_scale9_shape_paint_explanation_complete")
+	public static function setScale9ShapePaintExplanationComplete(arg0:hl.Bytes, arg1:Bool):Bool;
+	@:hlNative("flight", "flight_set_scale9_shape_paint_explanation_missing_grid")
+	public static function setScale9ShapePaintExplanationMissingGrid(arg0:hl.Bytes, arg1:Bool):Bool;
+	@:hlNative("flight", "flight_set_scale9_shape_paint_explanation_missing_split")
+	public static function setScale9ShapePaintExplanationMissingSplit(arg0:hl.Bytes, arg1:Bool):Bool;
 	@:hlNative("flight", "flight_set_scale9_shape_scale9_grid")
 	public static function setScale9ShapeScale9Grid(arg0:flight._hl.FlightNode, arg1:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_set_scale9_sprite_scale9_grid")

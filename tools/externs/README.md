@@ -1,14 +1,14 @@
 # Rust Flight extern intake
 
 The Flight producer emits Rust-backed native bindings and TypeScript-backed ESM bindings. The source is the single
-commit pin in `dependencies.lock.json`, currently Flight `develop` revision `4c413c7db2a10813389f2cf8b7d5f6fa4582c7f3`.
+commit pin in `dependencies.lock.json`, currently Flight `develop` revision `211bba2d8989660814ce28adca90117c491a2406`.
 
 ## Generate and copy
 
 Use a clean checkout, the pinned Rust toolchain, and the TypeScript compiler
 installed by `npm ci`. The driver prepares an
 isolated copy under `.artifacts/flight-source-*` and applies any tracked
-`patches/flight/` producer patches there (currently none). The original checkout
+`patches/flight/` producer patches there. The original checkout
 stays clean. Both generated Haxe and native binaries use this exact producer.
 
 ```sh

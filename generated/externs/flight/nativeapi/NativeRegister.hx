@@ -174,6 +174,8 @@ private extern class Bindings {
 	public static function registerRiveStateMachineHandlers(a0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_register_rive_text_handlers")
 	public static function registerRiveTextHandlers(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_register_scale9_shape_paint_commands")
+	public static function registerScale9ShapePaintCommands(a0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_register_scene2d_document_importer")
 	public static function registerScene2dDocumentImporter(a0:hl.Bytes, a1:hl.Bytes, a2:hl.Bytes, a3:hl.Bytes, a4:hl.Bytes, a5:hl.Bytes, a6:hl.Bytes, a7:hl.Bytes):Void;
 	@:hlNative("flight", "flight_register_shape_bounds_command")
@@ -645,6 +647,8 @@ private extern class Bindings {
 	public static function registerRiveStateMachineHandlers(a0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_register_rive_text_handlers")
 	public static function registerRiveTextHandlers(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_register_scale9_shape_paint_commands")
+	public static function registerScale9ShapePaintCommands(a0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_register_scene2d_document_importer")
 	public static function registerScene2dDocumentImporter(a0:cpp.Star<cpp.Void>, a1:cpp.ConstCharStar, a2:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.SizeT->cpp.RawPointer<cpp.Void>->Bool, cpp.abi.Abi>, a3:cpp.Star<cpp.Void>, a4:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, a5:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.SizeT->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>, cpp.abi.Abi>, a6:cpp.Star<cpp.Void>, a7:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>):Void;
 	@:native("flight_register_shape_bounds_command")
@@ -1545,6 +1549,13 @@ class NativeRegister {
 		Bindings.registerRiveTextHandlers((a0 == null ? null : a0.raw));
 		#else
 		Bindings.registerRiveTextHandlers((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function registerScale9ShapePaintCommands(a0:flight.nativeapi.Handles.HandleRefOfShapeBoundsState):Void {
+		#if hl
+		Bindings.registerScale9ShapePaintCommands((a0 == null ? null : a0.raw));
+		#else
+		Bindings.registerScale9ShapePaintCommands((a0 == null ? null : a0.raw));
 		#end
 	}
 	public static inline function registerScene2dDocumentImporter(a0:flight.nativeapi.Handles.HandleScene2DDocumentImporterRegistry, a1:String, a2:flight.nativeapi.Handles.CallbackRegisterScene2dDocumentImporterArg2, a3:flight.nativeapi.Handles.HandleOpaque, a4:flight.nativeapi.Handles.CallbackRegisterScene2dDocumentImporterArg4, a5:flight.nativeapi.Handles.CallbackRegisterScene2dDocumentImporterArg5, a6:flight.nativeapi.Handles.HandleOpaque, a7:flight.nativeapi.Handles.CallbackRegisterScene2dDocumentImporterArg7):Void {

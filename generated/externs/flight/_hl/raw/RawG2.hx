@@ -1236,6 +1236,12 @@ extern class RawG2 {
 	public static function getScale9ShapeCommands(arg0:flight._hl.FlightNode):hl.Bytes;
 	@:hlNative("flight", "flight_get_scale9_shape_kind")
 	public static function getScale9ShapeKind():hl.Bytes;
+	@:hlNative("flight", "flight_get_scale9_shape_paint_explanation_complete")
+	public static function getScale9ShapePaintExplanationComplete(arg0:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_get_scale9_shape_paint_explanation_missing_grid")
+	public static function getScale9ShapePaintExplanationMissingGrid(arg0:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_get_scale9_shape_paint_explanation_missing_split")
+	public static function getScale9ShapePaintExplanationMissingSplit(arg0:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_get_scale9_shape_scale9_grid")
 	public static function getScale9ShapeScale9Grid(arg0:flight._hl.FlightNode):hl.Bytes;
 	@:hlNative("flight", "flight_get_scale9_sprite_kind")
@@ -2996,10 +3002,4 @@ extern class RawG2 {
 	public static function getTextDirectionTopToBottom():Int;
 	@:hlNative("flight", "flight_get_text_feature_capitals")
 	public static function getTextFeatureCapitals():hl.Bytes;
-	@:hlNative("flight", "flight_get_text_feature_contextual_alternates")
-	public static function getTextFeatureContextualAlternates():hl.Bytes;
-	@:hlNative("flight", "flight_get_text_feature_discretionary_ligatures")
-	public static function getTextFeatureDiscretionaryLigatures():hl.Bytes;
-	@:hlNative("flight", "flight_get_text_feature_fractions")
-	public static function getTextFeatureFractions():hl.Bytes;
 }

@@ -5,7 +5,7 @@ extern class RawM {
 	@:hlNative("flight", "flight_make_directory")
 	public static function makeDirectory(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes, arg3:hl.Bytes):Void;
 	@:hlNative("flight", "flight_map_scale9_shape_commands")
-	public static function mapScale9ShapeCommands(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes):Void;
+	public static function mapScale9ShapeCommands(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes, arg3:hl.Bytes):Void;
 	@:hlNative("flight", "flight_map_scale9_shape_draw_triangles")
 	public static function mapScale9ShapeDrawTriangles(arg0:hl.Bytes, arg1:Int, arg2:hl.Bytes):Void;
 	@:hlNative("flight", "flight_max_indexed_cells_per_object")

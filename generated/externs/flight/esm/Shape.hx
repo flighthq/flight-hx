@@ -41,6 +41,7 @@ extern class Shape {
   public static function appendShapeTangentArcTo(shape:flight.esm.types.shape.Types.Shape, x1:Float, y1:Float, x2:Float, y2:Float, radius:Float):Void;
   public static function applyAnimationClipToMorphShape(clip:flight.esm.types.animation.Types.AnimationClip, time:Float):Void;
   public static function applyMorphShapeAnimationSample(sampled:Dynamic, channel:flight.esm.types.animation.Types.AnimationChannel):Bool;
+  public static function areScale9ShapePaintGuardsEnabled():Bool;
   public static function areShapeBoundsGuardsEnabled():Bool;
   public static function clearShapeBoundsCommands():Void;
   public static function clearShapeCommands(shape:flight.esm.types.shape.Types.Shape):Void;
@@ -70,11 +71,14 @@ extern class Shape {
   public static function defaultShapeBoundsLineTo(context:flight.esm.types.shape.Types.ShapeBoundsContext, argumentsCursor:flight.esm.types.shape.Types.ShapeCommandArgumentCursor):Void;
   public static function defaultShapeBoundsMoveTo(context:flight.esm.types.shape.Types.ShapeBoundsContext, argumentsCursor:flight.esm.types.shape.Types.ShapeCommandArgumentCursor):Void;
   public static function defaultShapeBoundsQuadraticCurveTo(context:flight.esm.types.shape.Types.ShapeBoundsContext, argumentsCursor:flight.esm.types.shape.Types.ShapeCommandArgumentCursor):Void;
+  public static function disableScale9ShapePaintGuards():Void;
   public static function disableShapeBoundsGuards():Void;
+  public static function enableScale9ShapePaintGuards(logState:flight.esm.types.log.Types.LogState, nowMs:Float):Void;
   public static function enableShapeBoundsGuards(logState:flight.esm.types.log.Types.LogState, nowMs:Float):Void;
   public static function expandShapeDrawTriangles(out:Array<flight.esm.types.shape.Types.ShapeCommandToken>, commands:Array<flight.esm.types.shape.Types.ShapeCommandToken>, argumentIndex:Float):Void;
   public static function expandShapeDrawTrianglesCommands(out:Array<flight.esm.types.shape.Types.ShapeCommandToken>, source:Array<flight.esm.types.shape.Types.ShapeCommandToken>):Void;
   public static function explainMorphShapeGradientEndpoints(start:flight.esm.types.shape.Types.MorphShapeGradientEndpoint, end:flight.esm.types.shape.Types.MorphShapeGradientEndpoint):flight.esm.types.shape.Types.MorphShapeGradientEndpointExplanation;
+  public static function explainScale9ShapePaint(commands:Array<flight.esm.types.shape.Types.ShapeCommandToken>, mapper:flight.esm.types.shape.Types.Scale9Mapper):flight.esm.types.shape.Types.Scale9ShapePaintExplanation;
   public static function explainShapeBounds(source:flight.esm.types.shape.Types.Shape, ?mode:flight.esm.types.shape.Types.ShapeBoundsMode):flight.esm.types.shape.Types.ShapeBoundsExplanation;
   public static function explainShapeTessellation(commands:Array<flight.esm.types.shape.Types.ShapeCommandToken>, ?strokePathTessellationEnabled:Bool):flight.esm.types.shape.Types.ShapeTessellationExplanation;
   public static function getMorphShapeGradientEndpointIssue(start:flight.esm.types.shape.Types.MorphShapeGradientEndpoint, end:flight.esm.types.shape.Types.MorphShapeGradientEndpoint):Float;
@@ -96,6 +100,7 @@ extern class Shape {
   public static function normalizeShapeStrokeWidth(width:Float):Float;
   public static function readShapeCommandBuffer(out:Array<flight.esm.types.shape.Types.ShapeCommandToken>, source:Dynamic, ?textures:Array<flight.esm.types.texture_contract.Types.Texture>):Bool;
   public static function registerDefaultShapeBoundsCommands():Void;
+  public static function registerScale9ShapePaintCommands():Void;
   public static function registerShapeBoundsCommand<K>(command:flight.esm.types.shape.Types.ShapeBoundsCommand<K>):Void;
   public static function registerShapeDrawTriangles():Void;
   public static function restoreMorphShapePaintBindings(shape:flight.esm.types.shape.Types.MorphShape, snapshot:flight.esm.types.shape.Types.MorphShapeBindingSnapshot<flight.esm.types.shape.Types.MorphShapePaintBinding>):Bool;
@@ -106,6 +111,7 @@ extern class Shape {
   public static function setMorphShapePrimaryMorph(shape:flight.esm.types.shape.Types.MorphShape, morph:flight.esm.types.path.Types.PathMorph):Bool;
   public static function setMorphShapeProgress(shape:flight.esm.types.shape.Types.MorphShape, progress:Float):Void;
   public static final shapeDrawTrianglesBoundsCommand:flight.esm.types.shape.Types.ShapeBoundsCommand<String>;
+  public static function unregisterScale9ShapePaintCommand(key:String):Void;
   public static function unregisterShapeBoundsCommand(key:String):Void;
   public static function writeShapeCommandBuffer(out:js.lib.Float64Array, source:Array<flight.esm.types.shape.Types.ShapeCommandToken>, ?textures:Array<flight.esm.types.texture_contract.Types.Texture>):Float;
   public static function writeShapeGeometryCommandEnd(out:Dynamic, currentX:Float, currentY:Float, name:String, commands:Array<flight.esm.types.shape.Types.ShapeCommandToken>, argumentIndex:Float):Bool;

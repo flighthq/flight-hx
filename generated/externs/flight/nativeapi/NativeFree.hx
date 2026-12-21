@@ -2208,6 +2208,8 @@ private extern class Bindings {
 	public static function freeScalarRemap(a0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_free_scale9_shape_data")
 	public static function freeScale9ShapeData(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_free_scale9_shape_paint_explanation")
+	public static function freeScale9ShapePaintExplanation(a0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_free_scanlines_effect_ref")
 	public static function freeScanlinesEffectRef(a0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_free_scene2_d_ref")
@@ -5737,6 +5739,8 @@ private extern class Bindings {
 	public static function freeScalarRemap(a0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_free_scale9_shape_data")
 	public static function freeScale9ShapeData(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_free_scale9_shape_paint_explanation")
+	public static function freeScale9ShapePaintExplanation(a0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_free_scanlines_effect_ref")
 	public static function freeScanlinesEffectRef(a0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_free_scene2_d_ref")
@@ -14777,6 +14781,13 @@ class NativeFree {
 		Bindings.freeScale9ShapeData((a0 == null ? null : a0.raw));
 		#else
 		Bindings.freeScale9ShapeData((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function freeScale9ShapePaintExplanation(a0:flight.nativeapi.Handles.HandleScale9ShapePaintExplanation):Void {
+		#if hl
+		Bindings.freeScale9ShapePaintExplanation((a0 == null ? null : a0.raw));
+		#else
+		Bindings.freeScale9ShapePaintExplanation((a0 == null ? null : a0.raw));
 		#end
 	}
 	public static inline function freeScanlinesEffectRef(a0:flight.nativeapi.Handles.HandleRefOfScanlinesEffect):Void {

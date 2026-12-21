@@ -100,6 +100,8 @@ private extern class Bindings {
 	public static function enableQuadBatchSignals(a0:flight._hl.FlightNode):hl.Bytes;
 	@:hlNative("flight", "flight_enable_resource_loader_item_signals")
 	public static function enableResourceLoaderItemSignals(a0:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_enable_scale9_shape_paint_guards")
+	public static function enableScale9ShapePaintGuards(a0:hl.Bytes, a1:hl.Bytes, a2:Float):Void;
 	@:hlNative("flight", "flight_enable_scene2_ddocument_load_options_progress")
 	public static function enableScene2DdocumentLoadOptionsProgress(a0:hl.Bytes):hl.Bytes;
 	@:hlNative("flight", "flight_enable_scene2d_resource_failure_guards")
@@ -301,6 +303,8 @@ private extern class Bindings {
 	public static function enableQuadBatchSignals(a0:flight._cpp.FlightNode):cpp.Star<cpp.Void>;
 	@:native("flight_enable_resource_loader_item_signals")
 	public static function enableResourceLoaderItemSignals(a0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	@:native("flight_enable_scale9_shape_paint_guards")
+	public static function enableScale9ShapePaintGuards(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Float):Void;
 	@:native("flight_enable_scene2_ddocument_load_options_progress")
 	public static function enableScene2DdocumentLoadOptionsProgress(a0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_enable_scene2d_resource_failure_guards")
@@ -768,6 +772,13 @@ class NativeEnable {
 		var result = Bindings.enableResourceLoaderItemSignals((a0 == null ? null : a0.raw));
 		#end
 		return result == null ? null : flight.nativeapi.Handles.HandleRefOfResourceLoaderItemSignals.fromRaw(result);
+	}
+	public static inline function enableScale9ShapePaintGuards(a0:flight.nativeapi.Handles.HandleRefOfShapeBoundsState, a1:flight.nativeapi.Handles.HandleRefOfLogState, a2:Float):Void {
+		#if hl
+		Bindings.enableScale9ShapePaintGuards((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
+		#else
+		Bindings.enableScale9ShapePaintGuards((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
+		#end
 	}
 	public static inline function enableScene2DdocumentLoadOptionsProgress(a0:flight.nativeapi.Handles.HandleScene2DDocumentLoadOptions):flight.nativeapi.Handles.HandleSignalOfScene2DDocumentFetchProgress {
 		#if hl

@@ -2232,6 +2232,8 @@ private extern class Bindings {
 	public static function createScale9ShapeData(a0:hl.Bytes):hl.Bytes;
 	@:hlNative("flight", "flight_create_scale9_sprite")
 	public static function createScale9Sprite(a0:hl.Bytes):flight._hl.FlightNode;
+	@:hlNative("flight", "flight_create_scale_9_shape_paint_explanation")
+	public static function createScale9ShapePaintExplanation():hl.Bytes;
 	@:hlNative("flight", "flight_create_scanlines_effect")
 	public static function createScanlinesEffect():hl.Bytes;
 	@:hlNative("flight", "flight_create_scene2d")
@@ -5751,6 +5753,8 @@ private extern class Bindings {
 	public static function createScale9ShapeData(a0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_create_scale9_sprite")
 	public static function createScale9Sprite(a0:cpp.Star<cpp.Void>):flight._cpp.FlightNode;
+	@:native("flight_create_scale_9_shape_paint_explanation")
+	public static function createScale9ShapePaintExplanation():cpp.Star<cpp.Void>;
 	@:native("flight_create_scanlines_effect")
 	public static function createScanlinesEffect():cpp.Star<cpp.Void>;
 	@:native("flight_create_scene2d")
@@ -15996,6 +16000,14 @@ class NativeCreate {
 		var result = Bindings.createScale9Sprite((a0 == null ? null : a0.raw));
 		#end
 		return result == null ? null : flight.nativeapi.Handles.HandleFlightNode.fromRaw(result);
+	}
+	public static inline function createScale9ShapePaintExplanation():flight.nativeapi.Handles.HandleScale9ShapePaintExplanation {
+		#if hl
+		var result = Bindings.createScale9ShapePaintExplanation();
+		#else
+		var result = Bindings.createScale9ShapePaintExplanation();
+		#end
+		return result == null ? null : flight.nativeapi.Handles.HandleScale9ShapePaintExplanation.fromRaw(result);
 	}
 	public static inline function createScanlinesEffect():flight.nativeapi.Handles.HandleRefOfScanlinesEffect {
 		#if hl

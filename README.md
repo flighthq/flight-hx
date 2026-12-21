@@ -6,7 +6,7 @@ The transpiled Haxe implementation, separate TypeScript compiler dependency,
 and flight-cpp adapters have been removed.
 
 The source is Flight `develop` revision
-`4c413c7db2a10813389f2cf8b7d5f6fa4582c7f3`, currently with no [producer patches](patches/flight/README.md).
+`211bba2d8989660814ce28adca90117c491a2406`, currently with one [producer patch](patches/flight/README.md).
 Generated Haxe is copied unchanged from Flight. Provenance records the revision
 and patch hashes.
 

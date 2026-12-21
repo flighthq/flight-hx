@@ -39,7 +39,7 @@ implementation backend or local C++ SDK adapters.
 
 ## Source and toolchains
 
-Flight is pinned to `develop` revision `4c413c7db2a10813389f2cf8b7d5f6fa4582c7f3`.
+Flight is pinned to `develop` revision `211bba2d8989660814ce28adca90117c491a2406`.
 `npm run rehydrate` materializes only Flight into ignored `.dependencies/flight`.
 Consumers use checked-in externs and need no Cargo or Node generation dependency.
 

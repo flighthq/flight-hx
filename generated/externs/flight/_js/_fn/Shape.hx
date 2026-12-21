@@ -4,6 +4,12 @@ package flight._js._fn;
 extern class Shape {
 	@:native("compactStrokePath")
 	public static function compactStrokePath(out:flight._js.Path, path:flight._js.Path, style:flight._js.StrokeStyle, tolerance:Null<Float>):Void;
+	@:native("areScale9ShapePaintGuardsEnabled")
+	public static function areScale9ShapePaintGuardsEnabled(state:Dynamic):Bool;
+	@:native("disableScale9ShapePaintGuards")
+	public static function disableScale9ShapePaintGuards(state:Dynamic):Void;
+	@:native("enableScale9ShapePaintGuards")
+	public static function enableScale9ShapePaintGuards(state:Dynamic, logState:Dynamic, nowMs:Float):Void;
 	@:native("enableShapeBoundsGuards")
 	public static function enableShapeBoundsGuards(state:Dynamic, logState:Dynamic, nowMs:Float):Void;
 	@:native("explainMorphShapeGradientEndpoints")
@@ -46,6 +52,12 @@ extern class Shape {
 	public static function createShapeScale9MapperFromGrid(bounds:flight._js.Rectangle, grid:flight._js.Rectangle, scaleX:Float, scaleY:Float):Null<flight._js.ShapeScale9Mapper>;
 	@:native("mapScale9ShapeCommands")
 	public static function mapScale9ShapeCommands(out:Dynamic, source:Dynamic, mapper:flight._js.ShapeScale9Mapper, state:Null<Dynamic>):Void;
+	@:native("explainScale9ShapePaint")
+	public static function explainScale9ShapePaint(commands:Dynamic, mapper:flight._js.ShapeScale9Mapper, state:Dynamic):flight._js.Scale9ShapePaintExplanation;
+	@:native("registerScale9ShapePaintCommands")
+	public static function registerScale9ShapePaintCommands(state:Dynamic):Void;
+	@:native("unregisterScale9ShapePaintCommand")
+	public static function unregisterScale9ShapePaintCommand(state:Dynamic, key:String):Void;
 	@:native("createShape")
 	public static function createShape():Dynamic;
 	@:native("createShapeData")
@@ -102,6 +114,8 @@ extern class Shape {
 	public static inline function freeScale9ShapeData(ptr:flight._js.Scale9ShapeData):Void {}
 	/** Native allocation release is unnecessary on JavaScript. */
 	public static inline function freeShapeScale9Mapper(ptr:flight._js.ShapeScale9Mapper):Void {}
+	/** Native allocation release is unnecessary on JavaScript. */
+	public static inline function freeScale9ShapePaintExplanation(ptr:flight._js.Scale9ShapePaintExplanation):Void {}
 	/** Native allocation release is unnecessary on JavaScript. */
 	public static inline function freeShapeData(ptr:flight._js.ShapeData):Void {}
 	/** Native allocation release is unnecessary on JavaScript. */
