@@ -11,6 +11,10 @@ extern class Bitmap {
 	public static function invalidateBitmap(bitmap:flight._hl.Bitmap):Void;
 	@:hlNative("flight", "flight_share_bitmap")
 	public static function shareBitmap(bitmap:flight._hl.Bitmap):hl.Bytes;
+	@:hlNative("flight", "flight_get_bitmap_height")
+	public static function getBitmapHeight(source:flight._hl.Bitmap):Int;
+	@:hlNative("flight", "flight_get_bitmap_width")
+	public static function getBitmapWidth(source:flight._hl.Bitmap):Int;
 	@:hlNative("flight", "flight_transform_bitmap")
 	public static function transformBitmap(dest:flight._hl.BitmapRegion, source:flight._hl.BitmapRegion, matrix:hl.Bytes, edgeMode:Int, sampleMode:Int):Void;
 	@:hlNative("flight", "flight_copy_bitmap_alpha")
@@ -149,6 +153,8 @@ extern class Bitmap {
 	public static function equalizeBitmapHistogram(dest:flight._hl.BitmapRegion, source:flight._hl.BitmapRegion):Void;
 	@:hlNative("flight", "flight_get_bitmap_histogram")
 	public static function getBitmapHistogram(source:flight._hl.BitmapRegion):flight._hl.BitmapHistogram;
+	@:hlNative("flight", "flight_get_bitmap_histogram_bin")
+	public static function getBitmapHistogramBin(histogram:flight._hl.BitmapHistogram, channel:Int, index:Int):Int;
 	@:hlNative("flight", "flight_image_channel")
 	public static function imageChannel(label:hl.Bytes):haxe.Int64;
 	@:hlNative("flight", "flight_median_bitmap")
@@ -193,6 +199,12 @@ extern class Bitmap {
 	public static function createBitmapRegion(bitmap:hl.Bytes, x:Int, y:Int, width:Int, height:Int):flight._hl.BitmapRegion;
 	@:hlNative("flight", "flight_set_bitmap_region")
 	public static function setBitmapRegion(out:flight._hl.BitmapRegion, bitmap:hl.Bytes, x:Int, y:Int, width:Int, height:Int):Void;
+	@:hlNative("flight", "flight_combine_bitmap_alpha_mask")
+	public static function combineBitmapAlphaMask(dest:flight._hl.BitmapRegion, source:flight._hl.BitmapRegion, mask:flight._hl.BitmapRegion):Void;
+	@:hlNative("flight", "flight_composite_premultiplied_bitmap_region")
+	public static function compositePremultipliedBitmapRegion(dest:flight._hl.BitmapRegion, source:flight._hl.BitmapRegion, opaqueDestination:Bool):Void;
+	@:hlNative("flight", "flight_copy_bitmap_region_with_alpha")
+	public static function copyBitmapRegionWithAlpha(dest:flight._hl.BitmapRegion, source:flight._hl.BitmapRegion, target:Int):Void;
 	@:hlNative("flight", "flight_resize_bitmap")
 	public static function resizeBitmap(dest:flight._hl.BitmapRegion, source:flight._hl.BitmapRegion, mode:Int, edgeMode:Int, premultiplied:Bool):Void;
 	@:hlNative("flight", "flight_rotate_bitmap")

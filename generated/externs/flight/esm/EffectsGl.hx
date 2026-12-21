@@ -14,6 +14,7 @@ extern class EffectsGl {
   public static function disableGlEffectGuards(state:flight.esm.types.render_gl.Types.GlRenderState):Void;
   public static function enableGlEffectGuards(state:flight.esm.types.render_gl.Types.GlRenderState, logState:Null<flight.esm.types.log.Types.LogState>):Void;
   public static function endGlEffectPass(pass:flight.esm.types.render_gl.Types.GlRenderPass, pipeline:flight.esm.types.effects_gl.Types.GlEffectState, operations:Array<Dynamic>):Void;
+  public static function endGlEffectPassToTarget(pass:flight.esm.types.render_gl.Types.GlRenderPass, pipeline:flight.esm.types.effects_gl.Types.GlEffectState, operations:Array<Dynamic>, target:Null<flight.esm.types.render_gl.Types.GlTextureRenderTarget>):Void;
   public static function explainGlEffectApplication(state:flight.esm.types.render_gl.Types.GlRenderState, effects:Array<flight.esm.types.effects.Types.Effect>, sourceAvailable:Bool, ?destinationAvailable:Bool):flight.esm.types.effects_gl.Types.GlEffectApplicationExplanation;
   public static function getGlCustomShaderSource(state:flight.esm.types.render_gl.Types.GlRenderState, shaderKey:String):Null<String>;
   public static function getGlEffectRunner(state:flight.esm.types.render_gl.Types.GlRenderState, kind:String):Null<flight.esm.types.render_gl.Types.GlEffectRunner>;

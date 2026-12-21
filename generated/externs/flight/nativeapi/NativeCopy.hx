@@ -12,6 +12,8 @@ private extern class Bindings {
 	public static function copyBitmapChannel(a0:hl.Bytes, a1:Int, a2:hl.Bytes, a3:Int):Void;
 	@:hlNative("flight", "flight_copy_bitmap_pixels")
 	public static function copyBitmapPixels(a0:hl.Bytes, a1:hl.Bytes, a2:Bool):Void;
+	@:hlNative("flight", "flight_copy_bitmap_region_with_alpha")
+	public static function copyBitmapRegionWithAlpha(a0:hl.Bytes, a1:hl.Bytes, a2:Int):Void;
 	@:hlNative("flight", "flight_copy_bounding_sphere")
 	public static function copyBoundingSphere(a0:hl.Bytes, a1:hl.Bytes):Void;
 	@:hlNative("flight", "flight_copy_clip_region")
@@ -153,6 +155,8 @@ private extern class Bindings {
 	public static function copyBitmapChannel(a0:cpp.Star<cpp.Void>, a1:Int, a2:cpp.Star<cpp.Void>, a3:Int):Void;
 	@:native("flight_copy_bitmap_pixels")
 	public static function copyBitmapPixels(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Bool):Void;
+	@:native("flight_copy_bitmap_region_with_alpha")
+	public static function copyBitmapRegionWithAlpha(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Void;
 	@:native("flight_copy_bounding_sphere")
 	public static function copyBoundingSphere(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>):Void;
 	@:native("flight_copy_clip_region")
@@ -315,6 +319,13 @@ class NativeCopy {
 		Bindings.copyBitmapPixels((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
 		Bindings.copyBitmapPixels((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
+		#end
+	}
+	public static inline function copyBitmapRegionWithAlpha(a0:flight.nativeapi.Handles.HandleBitmapRegion, a1:flight.nativeapi.Handles.HandleBitmapRegion, a2:Int):Void {
+		#if hl
+		Bindings.copyBitmapRegionWithAlpha((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
+		#else
+		Bindings.copyBitmapRegionWithAlpha((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#end
 	}
 	public static inline function copyBoundingSphere(a0:flight.nativeapi.Handles.HandleBoundingSphere, a1:flight.nativeapi.Handles.HandleBoundingSphere):Void {

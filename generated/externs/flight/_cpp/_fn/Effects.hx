@@ -77,6 +77,8 @@ extern class Effects {
 	public static function createCustomShaderEffect():cpp.Star<cpp.Void>;
 	@:native("flight_set_custom_shader_effect_bitmap_input")
 	public static function setCustomShaderEffectBitmapInput(out:cpp.Star<cpp.Void>, name:cpp.ConstCharStar, bitmap:cpp.Star<cpp.Void>):Void;
+	@:native("flight_set_custom_shader_effect_bitmap_input_flip_y")
+	public static function setCustomShaderEffectBitmapInputFlipY(out:cpp.Star<cpp.Void>, name:cpp.ConstCharStar, flipY:Bool):Void;
 	@:native("flight_set_custom_shader_effect_blend")
 	public static function setCustomShaderEffectBlend(out:cpp.Star<cpp.Void>, preset:cpp.ConstCharStar):Bool;
 	@:native("flight_set_custom_shader_effect_chain_input")

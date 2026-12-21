@@ -32,10 +32,12 @@ extern class BitmapWasm {
   public static function captureBitmapFromImageResource(hostBitmapReadback:flight.esm.types.bitmap.Types.HostBitmapReadbackCapability, resource:flight.esm.types.image_contract.Types.ImageResource):Null<flight.esm.types.bitmap.Types.Bitmap>;
   public static function cloneBitmap(source:flight.esm.types.bitmap.Types.Bitmap):flight.esm.types.bitmap.Types.Bitmap;
   public static function colorMatrixBitmap(out:js.lib.Uint8Array, source:flight.esm.types.bitmap.Types.BitmapRegion, matrix:Dynamic):Void;
+  public static function combineBitmapAlphaMask(dest:flight.esm.types.bitmap.Types.BitmapRegion, source:flight.esm.types.bitmap.Types.BitmapRegion, mask:flight.esm.types.bitmap.Types.BitmapRegion):Void;
   public static function compareBitmap(source:flight.esm.types.bitmap.Types.Bitmap, other:flight.esm.types.bitmap.Types.Bitmap):Null<flight.esm.types.bitmap.Types.Bitmap>;
   public static function compareBitmapFingerprints(first:flight.esm.types.bitmap.Types.BitmapFingerprint, second:flight.esm.types.bitmap.Types.BitmapFingerprint):Float;
   public static function compositeBitmapPixels(dest:flight.esm.types.bitmap.Types.BitmapRegion, pixels:js.lib.Uint8Array, ?mode:String):Void;
   public static function compositeBitmapRegion(dest:flight.esm.types.bitmap.Types.BitmapRegion, source:flight.esm.types.bitmap.Types.BitmapRegion, ?mode:String):Void;
+  public static function compositePremultipliedBitmapRegion(dest:flight.esm.types.bitmap.Types.BitmapRegion, source:flight.esm.types.bitmap.Types.BitmapRegion, opaqueDestination:Bool):Void;
   public static function computeGaussianKernel(out:js.lib.Float32Array, radius:Float, sigma:Float):Void;
   public static function concatBitmapColorMatrix(out:Array<Float>, first:Array<Float>, second:Array<Float>):Void;
   public static function convertBitmapAlphaType(out:flight.esm.types.bitmap.Types.Bitmap, target:flight.esm.types.texture_contract.Types.AlphaType):Void;
@@ -44,6 +46,7 @@ extern class BitmapWasm {
   public static function copyBitmapAlpha(dest:flight.esm.types.bitmap.Types.BitmapRegion, source:flight.esm.types.bitmap.Types.BitmapRegion):Void;
   public static function copyBitmapChannel(dest:flight.esm.types.bitmap.Types.BitmapRegion, destChannel:Float, source:flight.esm.types.bitmap.Types.BitmapRegion, sourceChannel:Float):Void;
   public static function copyBitmapPixels(dest:flight.esm.types.bitmap.Types.BitmapRegion, source:flight.esm.types.bitmap.Types.BitmapRegion, ?composite:Bool):Void;
+  public static function copyBitmapRegionWithAlpha(dest:flight.esm.types.bitmap.Types.BitmapRegion, source:flight.esm.types.bitmap.Types.BitmapRegion, target:flight.esm.types.texture_contract.Types.AlphaType):Void;
   public static function createBitmap(width:Float, height:Float, ?color:Float):flight.esm.types.bitmap.Types.Bitmap;
   public static function createBitmapFingerprint(source:flight.esm.types.bitmap.Types.Bitmap, ?gridSize:Float):flight.esm.types.bitmap.Types.BitmapFingerprint;
   public static function createBitmapFromImageSource(hostBitmapReadback:flight.esm.types.bitmap.Types.HostBitmapReadbackCapability, source:Dynamic, width:Float, height:Float):Null<flight.esm.types.bitmap.Types.Bitmap>;
@@ -74,12 +77,15 @@ extern class BitmapWasm {
   public static function gaussianBlurBitmap(out:js.lib.Uint8Array, scratch:js.lib.Uint8Array, source:flight.esm.types.bitmap.Types.BitmapRegion, sigmaX:Float, ?sigmaY:Float, ?passes:Float):Void;
   public static function getBitmapColorBoundsRectangle(region:flight.esm.types.bitmap.Types.BitmapRegion, mask:Float, color:Float, ?findColor:Bool):Null<flight.esm.types.geometry.Types.RectangleLike>;
   public static function getBitmapCoverage(bitmap:flight.esm.types.bitmap.Types.Bitmap, backgroundColor:Float, ?channelTolerance:Float):Float;
+  public static function getBitmapHeight(source:flight.esm.types.bitmap.Types.Bitmap):Float;
   public static function getBitmapHistogram(region:flight.esm.types.bitmap.Types.BitmapRegion):flight.esm.types.bitmap.Types.BitmapHistogram;
+  public static function getBitmapHistogramBin(histogram:flight.esm.types.bitmap.Types.BitmapHistogram, channel:Float, index:Float):Float;
   public static function getBitmapMismatch(source:flight.esm.types.bitmap.Types.Bitmap, other:flight.esm.types.bitmap.Types.Bitmap, ?channelTolerance:Float):flight.esm.types.bitmap.Types.BitmapMismatch;
   public static function getBitmapPixel(source:flight.esm.types.bitmap.Types.Bitmap, x:Float, y:Float):Float;
   public static function getBitmapPixelChannel(source:flight.esm.types.bitmap.Types.Bitmap, x:Float, y:Float, channel:Float):Float;
   public static function getBitmapPixelLuminance(source:flight.esm.types.bitmap.Types.Bitmap, x:Float, y:Float):Float;
   public static function getBitmapPixelRgb(source:flight.esm.types.bitmap.Types.Bitmap, x:Float, y:Float):Float;
+  public static function getBitmapWidth(source:flight.esm.types.bitmap.Types.Bitmap):Float;
   public static function glowBitmap(out:js.lib.Uint8Array, scratch:js.lib.Uint8Array, source:flight.esm.types.bitmap.Types.BitmapRegion, ?options:flight.esm.types.bitmap.Types.BitmapGlowOptions):Void;
   public static function gradientBevelBitmap(out:js.lib.Uint8Array, scratch:js.lib.Uint8Array, source:flight.esm.types.bitmap.Types.BitmapRegion, ramp:js.lib.Uint8Array, ?options:flight.esm.types.bitmap.Types.BitmapGradientBevelOptions):Void;
   public static function gradientGlowBitmap(out:js.lib.Uint8Array, scratch:js.lib.Uint8Array, source:flight.esm.types.bitmap.Types.BitmapRegion, ramp:js.lib.Uint8Array, ?options:flight.esm.types.bitmap.Types.BitmapGradientGlowOptions):Void;

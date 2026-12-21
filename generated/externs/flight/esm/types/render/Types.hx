@@ -11,7 +11,7 @@ typedef RenderView<State, Target> = { renderState:State, renderTarget:Target, vi
 
 typedef RenderViewResize<State, Target> = ((renderState:State, renderTarget:Target, width:Float, height:Float) -> Void);
 
-typedef RenderViewTargetOptions = { ?format:Null<String>, ?colorSpace:Null<String>, ?depth:Null<String>, ?sampleCount:Null<Float>, ?colorAttachments:Null<Float>, ?colorFormats:Null<Array<flight.esm.types.render_contract.Types.RenderTargetFormat>> };
+typedef RenderViewTargetOptions = { ?format:Null<String>, ?colorAttachments:Null<Float>, ?colorFormats:Null<Array<flight.esm.types.render_contract.Types.RenderTargetFormat>>, ?sampleCount:Null<Float>, ?depth:Null<String>, ?colorSpace:Null<String> };
 
 typedef SpriteRenderer = { createData:((state:flight.esm.types.render_contract.Types.RenderState, source:flight.esm.types.scene2d_contract.Types.Sprite) -> Null<flight.esm.types.node.Types.RendererData>), submit:((state:flight.esm.types.render_contract.Types.RenderState, node:flight.esm.types.render_contract.Types.RenderProxy2D) -> Void), ?format:Null<Float>, ?destroyData:Null<((state:flight.esm.types.render_contract.Types.RenderState, data:flight.esm.types.node.Types.RendererData) -> Void)>, ?isDirty:Null<((state:flight.esm.types.render_contract.Types.RenderState, source:flight.esm.types.node.Types.NodeAny, data:Null<flight.esm.types.node.Types.RendererData>) -> Bool)> };
 

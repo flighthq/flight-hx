@@ -77,6 +77,8 @@ extern class Effects {
 	public static function createCustomShaderEffect():hl.Bytes;
 	@:hlNative("flight", "flight_set_custom_shader_effect_bitmap_input")
 	public static function setCustomShaderEffectBitmapInput(out:hl.Bytes, name:hl.Bytes, bitmap:hl.Bytes):Void;
+	@:hlNative("flight", "flight_set_custom_shader_effect_bitmap_input_flip_y")
+	public static function setCustomShaderEffectBitmapInputFlipY(out:hl.Bytes, name:hl.Bytes, flipY:Bool):Void;
 	@:hlNative("flight", "flight_set_custom_shader_effect_blend")
 	public static function setCustomShaderEffectBlend(out:hl.Bytes, preset:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_set_custom_shader_effect_chain_input")

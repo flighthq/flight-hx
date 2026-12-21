@@ -2432,10 +2432,14 @@ private extern class Bindings {
 	public static function getBitmapGradientGlowOptionsRadiusX(a0:hl.Bytes, a1:hl.Ref<Single>):Bool;
 	@:hlNative("flight", "flight_get_bitmap_gradient_glow_options_radius_y")
 	public static function getBitmapGradientGlowOptionsRadiusY(a0:hl.Bytes, a1:hl.Ref<Single>):Bool;
+	@:hlNative("flight", "flight_get_bitmap_height")
+	public static function getBitmapHeight(a0:hl.Bytes):Int;
 	@:hlNative("flight", "flight_get_bitmap_histogram")
 	public static function getBitmapHistogram(a0:hl.Bytes):hl.Bytes;
 	@:hlNative("flight", "flight_get_bitmap_histogram_alpha")
 	public static function getBitmapHistogramAlpha(a0:hl.Bytes, a1:hl.Bytes, a2:Int, a3:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_get_bitmap_histogram_bin")
+	public static function getBitmapHistogramBin(a0:hl.Bytes, a1:Int, a2:Int):Int;
 	@:hlNative("flight", "flight_get_bitmap_histogram_blue")
 	public static function getBitmapHistogramBlue(a0:hl.Bytes, a1:hl.Bytes, a2:Int, a3:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_get_bitmap_histogram_green")
@@ -2580,6 +2584,8 @@ private extern class Bindings {
 	public static function getBitmapTextWrapWidth(a0:flight._hl.FlightNode):Single;
 	@:hlNative("flight", "flight_get_bitmap_texture_source_kind")
 	public static function getBitmapTextureSourceKind():hl.Bytes;
+	@:hlNative("flight", "flight_get_bitmap_width")
+	public static function getBitmapWidth(a0:hl.Bytes):Int;
 	@:hlNative("flight", "flight_get_blend_effect_backdrop_key")
 	public static function getBlendEffectBackdropKey(a0:hl.Bytes):hl.Bytes;
 	@:hlNative("flight", "flight_get_blend_effect_mode")
@@ -20137,10 +20143,14 @@ private extern class Bindings {
 	public static function getBitmapGradientGlowOptionsRadiusX(a0:cpp.Star<cpp.Void>, a1:cpp.RawPointer<cpp.Float32>):Bool;
 	@:native("flight_get_bitmap_gradient_glow_options_radius_y")
 	public static function getBitmapGradientGlowOptionsRadiusY(a0:cpp.Star<cpp.Void>, a1:cpp.RawPointer<cpp.Float32>):Bool;
+	@:native("flight_get_bitmap_height")
+	public static function getBitmapHeight(a0:cpp.Star<cpp.Void>):Int;
 	@:native("flight_get_bitmap_histogram")
 	public static function getBitmapHistogram(a0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_get_bitmap_histogram_alpha")
 	public static function getBitmapHistogramAlpha(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int, a3:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_get_bitmap_histogram_bin")
+	public static function getBitmapHistogramBin(a0:cpp.Star<cpp.Void>, a1:Int, a2:Int):Int;
 	@:native("flight_get_bitmap_histogram_blue")
 	public static function getBitmapHistogramBlue(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int, a3:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_get_bitmap_histogram_green")
@@ -20285,6 +20295,8 @@ private extern class Bindings {
 	public static function getBitmapTextWrapWidth(a0:flight._cpp.FlightNode):Single;
 	@:native("flight_get_bitmap_texture_source_kind")
 	public static function getBitmapTextureSourceKind():cpp.RawPointer<cpp.Char>;
+	@:native("flight_get_bitmap_width")
+	public static function getBitmapWidth(a0:cpp.Star<cpp.Void>):Int;
 	@:native("flight_get_blend_effect_backdrop_key")
 	public static function getBlendEffectBackdropKey(a0:cpp.Star<cpp.Void>):cpp.RawPointer<cpp.Char>;
 	@:native("flight_get_blend_effect_mode")
@@ -45574,6 +45586,14 @@ class NativeGet {
 		a1.value = cast v1;
 		return result;
 	}
+	public static inline function getBitmapHeight(a0:flight.nativeapi.Handles.HandleRefOfBitmap):Int {
+		#if hl
+		var result = Bindings.getBitmapHeight((a0 == null ? null : a0.raw));
+		#else
+		var result = Bindings.getBitmapHeight((a0 == null ? null : a0.raw));
+		#end
+		return result;
+	}
 	public static inline function getBitmapHistogram(a0:flight.nativeapi.Handles.HandleBitmapRegion):flight.nativeapi.Handles.HandleBitmapHistogram {
 		#if hl
 		var result = Bindings.getBitmapHistogram((a0 == null ? null : a0.raw));
@@ -45587,6 +45607,14 @@ class NativeGet {
 		var result = Bindings.getBitmapHistogramAlpha((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2, (a3 == null ? null : a3.raw));
 		#else
 		var result = Bindings.getBitmapHistogramAlpha((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2, (a3 == null ? null : a3.raw));
+		#end
+		return result;
+	}
+	public static inline function getBitmapHistogramBin(a0:flight.nativeapi.Handles.HandleBitmapHistogram, a1:Int, a2:Int):Int {
+		#if hl
+		var result = Bindings.getBitmapHistogramBin((a0 == null ? null : a0.raw), a1, a2);
+		#else
+		var result = Bindings.getBitmapHistogramBin((a0 == null ? null : a0.raw), a1, a2);
 		#end
 		return result;
 	}
@@ -46243,6 +46271,14 @@ class NativeGet {
 		var result = Bindings.getBitmapTextureSourceKind();
 		#end
 		return result == null ? null : flight.nativeapi.Handles.HandleChar.fromRaw(result);
+	}
+	public static inline function getBitmapWidth(a0:flight.nativeapi.Handles.HandleRefOfBitmap):Int {
+		#if hl
+		var result = Bindings.getBitmapWidth((a0 == null ? null : a0.raw));
+		#else
+		var result = Bindings.getBitmapWidth((a0 == null ? null : a0.raw));
+		#end
+		return result;
 	}
 	public static inline function getBlendEffectBackdropKey(a0:flight.nativeapi.Handles.HandleRefOfBlendEffect):flight.nativeapi.Handles.HandleChar {
 		#if hl

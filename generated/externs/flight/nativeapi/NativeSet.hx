@@ -2304,6 +2304,8 @@ private extern class Bindings {
 	public static function setCurveKeyframeValue(a0:hl.Bytes, a1:Single):Single;
 	@:hlNative("flight", "flight_set_custom_shader_effect_bitmap_input")
 	public static function setCustomShaderEffectBitmapInput(a0:hl.Bytes, a1:hl.Bytes, a2:hl.Bytes):Void;
+	@:hlNative("flight", "flight_set_custom_shader_effect_bitmap_input_flip_y")
+	public static function setCustomShaderEffectBitmapInputFlipY(a0:hl.Bytes, a1:hl.Bytes, a2:Bool):Void;
 	@:hlNative("flight", "flight_set_custom_shader_effect_blend")
 	public static function setCustomShaderEffectBlend(a0:hl.Bytes, a1:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_set_custom_shader_effect_blend_preset")
@@ -14067,6 +14069,8 @@ private extern class Bindings {
 	public static function setCurveKeyframeValue(a0:cpp.Star<cpp.Void>, a1:Single):Single;
 	@:native("flight_set_custom_shader_effect_bitmap_input")
 	public static function setCustomShaderEffectBitmapInput(a0:cpp.Star<cpp.Void>, a1:cpp.ConstCharStar, a2:cpp.Star<cpp.Void>):Void;
+	@:native("flight_set_custom_shader_effect_bitmap_input_flip_y")
+	public static function setCustomShaderEffectBitmapInputFlipY(a0:cpp.Star<cpp.Void>, a1:cpp.ConstCharStar, a2:Bool):Void;
 	@:native("flight_set_custom_shader_effect_blend")
 	public static function setCustomShaderEffectBlend(a0:cpp.Star<cpp.Void>, a1:cpp.ConstCharStar):Bool;
 	@:native("flight_set_custom_shader_effect_blend_preset")
@@ -32704,6 +32708,13 @@ class NativeSet {
 		Bindings.setCustomShaderEffectBitmapInput((a0 == null ? null : a0.raw), (a1 == null ? null : @:privateAccess a1.toUtf8()), (a2 == null ? null : a2.raw));
 		#else
 		Bindings.setCustomShaderEffectBitmapInput((a0 == null ? null : a0.raw), (cast a1 : cpp.ConstCharStar), (a2 == null ? null : a2.raw));
+		#end
+	}
+	public static inline function setCustomShaderEffectBitmapInputFlipY(a0:flight.nativeapi.Handles.HandleRefOfCustomShaderEffect, a1:String, a2:Bool):Void {
+		#if hl
+		Bindings.setCustomShaderEffectBitmapInputFlipY((a0 == null ? null : a0.raw), (a1 == null ? null : @:privateAccess a1.toUtf8()), a2);
+		#else
+		Bindings.setCustomShaderEffectBitmapInputFlipY((a0 == null ? null : a0.raw), (cast a1 : cpp.ConstCharStar), a2);
 		#end
 	}
 	public static inline function setCustomShaderEffectBlend(a0:flight.nativeapi.Handles.HandleRefOfCustomShaderEffect, a1:String):Bool {

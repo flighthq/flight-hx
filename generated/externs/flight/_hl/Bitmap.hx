@@ -33,6 +33,12 @@ abstract Bitmap(hl.Bytes) {
 	inline public function share():hl.Bytes {
 		return flight._hl._fn.Bitmap.shareBitmap(cast this);
 	}
+	inline public function getHeight():Int {
+		return flight._hl._fn.Bitmap.getBitmapHeight(cast this);
+	}
+	inline public function getWidth():Int {
+		return flight._hl._fn.Bitmap.getBitmapWidth(cast this);
+	}
 	inline public function compare(other:flight._hl.Bitmap):flight._hl.Bitmap {
 		return flight._hl._fn.Bitmap.compareBitmap(cast this, other);
 	}

@@ -4,6 +4,7 @@ package flight.esm.render_wgpu;
 @:jsRequire("@flighthq/render-wgpu/contract")
 extern class Contract {
   public static final UNIFORM_BYTE_SIZE:Float;
+  public static final WGPU_OPTIONAL_FEATURES:Array<flight.esm.types.render_wgpu_contract.Types.WgpuFeatureName>;
   public static final WgpuBufferUsage:{ COPY_DST:Float, COPY_SRC:Float, INDEX:Float, INDIRECT:Float, MAP_READ:Float, MAP_WRITE:Float, QUERY_RESOLVE:Float, STORAGE:Float, UNIFORM:Float, VERTEX:Float };
   public static final WgpuColorWrite:{ ALL:Float, ALPHA:Float, BLUE:Float, GREEN:Float, RED:Float };
   public static final WgpuCustomBufferUsage:{ INDEX:Float, STORAGE:Float, UNIFORM:Float, VERTEX:Float };
@@ -90,7 +91,9 @@ extern class Contract {
   public static function disposeWgpuDeviceSignals(state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState):Void;
   public static function disposeWgpuTrianglesBuffers(state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState, buffers:flight.esm.types.render_wgpu_contract.Types.WgpuTrianglesBuffers):Void;
   public static function drawWgpuCustom(draw:flight.esm.types.render_wgpu_contract.Types.WgpuCustomDraw, vertexCount:Float, instanceCount:Float, firstVertex:Float, firstInstance:Float):Bool;
+  public static function drawWgpuCustomBatch(draw:flight.esm.types.render_wgpu_contract.Types.WgpuCustomDraw, ranges:Array<flight.esm.types.render_wgpu_contract.Types.WgpuCustomDrawRange>, dynamicOffsets:js.lib.Uint32Array):Bool;
   public static function drawWgpuCustomIndexed(draw:flight.esm.types.render_wgpu_contract.Types.WgpuCustomDraw, indexCount:Float, instanceCount:Float, firstIndex:Float, baseVertex:Float, firstInstance:Float):Bool;
+  public static function drawWgpuCustomIndexedBatch(draw:flight.esm.types.render_wgpu_contract.Types.WgpuCustomDraw, ranges:Array<flight.esm.types.render_wgpu_contract.Types.WgpuCustomIndexedDrawRange>, dynamicOffsets:js.lib.Uint32Array):Bool;
   public static function drawWgpuCustomTriangles(draw:flight.esm.types.render_wgpu_contract.Types.WgpuCustomDraw, wgsl:String, vertexCount:Float):Bool;
   public static function drawWgpuFullscreenPass(state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState, wgpuPipeline:flight.esm.types.render_wgpu_contract.Types.WgpuFullscreenPipeline, inputs:Array<flight.esm.types.render_wgpu_contract.Types.WgpuTextureRenderTarget>, setUniforms:Null<((state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState, uniformBindGroupLayout:Dynamic) -> Dynamic)>):Void;
   public static function drawWgpuQuad(state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState, renderProxy:flight.esm.types.render_contract.Types.RenderProxy2D, textureEntry:flight.esm.types.render_wgpu_contract.Types.WgpuTextureEntry, x0:Float, y0:Float, x1:Float, y1:Float, u0:Float, v0:Float, u1:Float, v1:Float):Void;
@@ -109,6 +112,8 @@ extern class Contract {
   public static function endWgpuScreenRenderTargetFrame(target:flight.esm.types.render_wgpu_contract.Types.WgpuScreenRenderTarget):Void;
   public static function ensureWgpuTrianglesResources(state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState):flight.esm.types.render_wgpu_contract.Types.WgpuTrianglesResources;
   public static function explainWgpuBlendMode(state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState, mode:String):Null<String>;
+  public static function explainWgpuCustomDrawBatch(draw:flight.esm.types.render_wgpu_contract.Types.WgpuCustomDraw, ranges:Array<flight.esm.types.render_wgpu_contract.Types.WgpuCustomDrawRange>, dynamicOffsets:js.lib.Uint32Array):Float;
+  public static function explainWgpuCustomIndexedDrawBatch(draw:flight.esm.types.render_wgpu_contract.Types.WgpuCustomDraw, ranges:Array<flight.esm.types.render_wgpu_contract.Types.WgpuCustomIndexedDrawRange>, dynamicOffsets:js.lib.Uint32Array):Float;
   public static function explainWgpuImmediateData(state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState, size:Float):String;
   public static function explainWgpuRenderTexture(state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState, renderTexture:flight.esm.types.render_contract.Types.RenderTexture):flight.esm.types.render_wgpu_contract.Types.WgpuRenderTextureExplanation;
   public static function explainWgpuSamplerLodBias(bias:Float):String;
@@ -139,6 +144,8 @@ extern class Contract {
   public static function getWgpuRenderStateRuntime(state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState):flight.esm.types.render_wgpu_contract.Types.WgpuRenderStateRuntime;
   public static function getWgpuRenderTargetSupersampleScale(target:flight.esm.types.render_wgpu_contract.Types.WgpuRenderTarget):Float;
   public static function getWgpuRenderTextureTarget(state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState, renderTexture:flight.esm.types.render_contract.Types.RenderTexture):Null<flight.esm.types.render_wgpu_contract.Types.WgpuTextureRenderTarget>;
+  public static function getWgpuRequestedFeatures(adapter:flight.esm.types.render_wgpu_contract.Types.WgpuAdapter):Array<flight.esm.types.render_wgpu_contract.Types.WgpuFeatureName>;
+  public static function getWgpuRequestedLimits(adapter:flight.esm.types.render_wgpu_contract.Types.WgpuAdapter, limits:Dynamic):Dynamic;
   public static function getWgpuSampler(state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState, minFilter:flight.esm.types.render_wgpu_contract.Types.WgpuFilterMode, magFilter:flight.esm.types.render_wgpu_contract.Types.WgpuFilterMode, wrapU:flight.esm.types.texture_contract.Types.TextureWrap, wrapV:flight.esm.types.texture_contract.Types.TextureWrap, ?mipmapFilter:Null<String>, ?maxAnisotropy:Float):Dynamic;
   public static function getWgpuShader(renderProxy:flight.esm.types.render_contract.Types.RenderProxy2D):Null<flight.esm.types.render_wgpu_contract.Types.WgpuBitmapShader>;
   public static function hasWgpuCompressedTextureFormat(support:flight.esm.types.render_wgpu_contract.Types.WgpuCompressedTextureSupport, format:flight.esm.types.texture_formats.Types.TextureContainerFormat):Bool;

@@ -15,6 +15,7 @@ extern class EffectsWgpu {
   public static function disableWgpuEffectGuards(state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState):Void;
   public static function enableWgpuEffectGuards(state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState, logState:Null<flight.esm.types.log.Types.LogState>):Void;
   public static function endWgpuEffectPass(scenePass:flight.esm.types.render_wgpu_contract.Types.WgpuRenderPass, pipeline:flight.esm.types.effects_wgpu.Types.WgpuEffectState, operations:Array<Dynamic>):Void;
+  public static function endWgpuEffectPassToTarget(scenePass:flight.esm.types.render_wgpu_contract.Types.WgpuRenderPass, pipeline:flight.esm.types.effects_wgpu.Types.WgpuEffectState, operations:Array<Dynamic>, target:Null<flight.esm.types.render_wgpu_contract.Types.WgpuTextureRenderTarget>):Void;
   public static function explainWgpuEffectApplication(state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState, source:flight.esm.types.render_contract.Types.RenderTexture, dest:flight.esm.types.render_contract.Types.RenderTexture, effects:Array<flight.esm.types.effects.Types.Effect>):flight.esm.types.effects_wgpu.Types.WgpuEffectApplicationExplanation;
   public static function getWgpuEffectRunner(state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState, kind:String):Null<flight.esm.types.render_wgpu_contract.Types.WgpuEffectRunner>;
   public static function hasWgpuEffectRunner(state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState, kind:String):Bool;

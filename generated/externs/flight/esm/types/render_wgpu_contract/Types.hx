@@ -119,11 +119,15 @@ typedef WgpuCustomBlendPreset = String;
 
 typedef WgpuCustomDraw = { encoder:Null<flight.esm.types.render_wgpu_contract.Types.WgpuRenderPassEncoder>, state:flight.esm.types.render_wgpu_contract.Types.WgpuRenderState, recorder:Null<flight.esm.types.render_wgpu_contract.Types.WgpuCustomDrawRecorder> };
 
-typedef WgpuCustomDrawRecorder = { bindGroups:js.lib.Map<Float, flight.esm.types.render_wgpu_contract.Types.WgpuCustomBindGroupLayout>, device:flight.esm.types.render_wgpu_contract.Types.WgpuDevice, indexBuffer:Dynamic, maxBindGroups:Float, maxVertexBuffers:Float, pipeline:Null<flight.esm.types.render_wgpu_contract.Types.WgpuCustomPipelineShape>, target:flight.esm.types.render_wgpu_contract.Types.WgpuCustomDrawTarget, vertexBuffers:js.lib.Map<Float, Float> };
+typedef WgpuCustomDrawRange = { firstInstance:Float, firstVertex:Float, instanceCount:Float, vertexCount:Float };
+
+typedef WgpuCustomDrawRecorder = { bindGroups:js.lib.Map<Float, flight.esm.types.render_wgpu_contract.Types.WgpuCustomBindGroupLayout>, device:flight.esm.types.render_wgpu_contract.Types.WgpuDevice, dynamicGroups:js.lib.Map<Float, flight.esm.types.render_wgpu_contract.Types.WgpuCustomBindGroup>, indexBuffer:Dynamic, maxBindGroups:Float, maxVertexBuffers:Float, pipeline:Null<flight.esm.types.render_wgpu_contract.Types.WgpuCustomPipelineShape>, target:flight.esm.types.render_wgpu_contract.Types.WgpuCustomDrawTarget, vertexBuffers:js.lib.Map<Float, Float> };
 
 typedef WgpuCustomDrawTarget = { callerOwned:Bool, colorFormat:flight.esm.types.render_wgpu_contract.Types.WgpuTextureFormat, depthStencilFormat:flight.esm.types.render_wgpu_contract.Types.WgpuTextureFormat, height:Float, sampleCount:Float, stencilReference:Float, width:Float };
 
 typedef WgpuCustomDynamicBinding = { alignment:Float, bufferSize:Float, offset:Float, size:Float };
+
+typedef WgpuCustomIndexedDrawRange = { baseVertex:Float, firstIndex:Float, firstInstance:Float, indexCount:Float, instanceCount:Float };
 
 typedef WgpuCustomMaterialShaderSource = String;
 

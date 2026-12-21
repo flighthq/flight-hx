@@ -98,6 +98,36 @@ extern inline function shareBitmap(bitmap:Bitmap):Dynamic {
 }
 #end
 #if (js && flight_esm)
+extern inline function getBitmapHeight(source:Bitmap):Int {
+	return flight._js._fn.Bitmap.getBitmapHeight(source);
+}
+#else
+extern inline function getBitmapHeight(source:Bitmap):Int {
+#if hl
+	return flight._hl._fn.Bitmap.getBitmapHeight(source);
+#elseif cpp
+	return flight._cpp._fn.Bitmap.getBitmapHeight(source);
+#else
+	#error "flight.Bitmap: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
+extern inline function getBitmapWidth(source:Bitmap):Int {
+	return flight._js._fn.Bitmap.getBitmapWidth(source);
+}
+#else
+extern inline function getBitmapWidth(source:Bitmap):Int {
+#if hl
+	return flight._hl._fn.Bitmap.getBitmapWidth(source);
+#elseif cpp
+	return flight._cpp._fn.Bitmap.getBitmapWidth(source);
+#else
+	#error "flight.Bitmap: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
 extern inline function transformBitmap(dest:BitmapRegion, source:BitmapRegion, matrix:Dynamic, edgeMode:Dynamic, sampleMode:Dynamic):Void {
 	flight._js._fn.Bitmap.transformBitmap(dest, source, matrix, edgeMode, sampleMode);
 }
@@ -1063,6 +1093,21 @@ extern inline function getBitmapHistogram(source:BitmapRegion):BitmapHistogram {
 #end
 }
 #end
+#if (js && flight_esm)
+extern inline function getBitmapHistogramBin(histogram:BitmapHistogram, channel:Dynamic, index:Int):Int {
+	return flight._js._fn.Bitmap.getBitmapHistogramBin(histogram, channel, index);
+}
+#else
+extern inline function getBitmapHistogramBin(histogram:BitmapHistogram, channel:flight.ImageChannel, index:Int):Int {
+#if hl
+	return flight._hl._fn.Bitmap.getBitmapHistogramBin(histogram, channel, index);
+#elseif cpp
+	return flight._cpp._fn.Bitmap.getBitmapHistogramBin(histogram, channel, index);
+#else
+	#error "flight.Bitmap: no backend for this target."
+#end
+}
+#end
 #if (hl || cpp)
 extern inline function imageChannel(label:String):haxe.Int64 {
 #if hl
@@ -1368,6 +1413,51 @@ extern inline function setBitmapRegion(out:BitmapRegion, bitmap:Dynamic, x:Int, 
 	flight._hl._fn.Bitmap.setBitmapRegion(out, bitmap, x, y, width, height);
 #elseif cpp
 	flight._cpp._fn.Bitmap.setBitmapRegion(out, bitmap, x, y, width, height);
+#else
+	#error "flight.Bitmap: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
+extern inline function combineBitmapAlphaMask(dest:BitmapRegion, source:BitmapRegion, mask:BitmapRegion):Void {
+	flight._js._fn.Bitmap.combineBitmapAlphaMask(dest, source, mask);
+}
+#else
+extern inline function combineBitmapAlphaMask(dest:BitmapRegion, source:BitmapRegion, mask:BitmapRegion):Void {
+#if hl
+	flight._hl._fn.Bitmap.combineBitmapAlphaMask(dest, source, mask);
+#elseif cpp
+	flight._cpp._fn.Bitmap.combineBitmapAlphaMask(dest, source, mask);
+#else
+	#error "flight.Bitmap: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
+extern inline function compositePremultipliedBitmapRegion(dest:BitmapRegion, source:BitmapRegion, opaqueDestination:Bool):Void {
+	flight._js._fn.Bitmap.compositePremultipliedBitmapRegion(dest, source, opaqueDestination);
+}
+#else
+extern inline function compositePremultipliedBitmapRegion(dest:BitmapRegion, source:BitmapRegion, opaqueDestination:Bool):Void {
+#if hl
+	flight._hl._fn.Bitmap.compositePremultipliedBitmapRegion(dest, source, opaqueDestination);
+#elseif cpp
+	flight._cpp._fn.Bitmap.compositePremultipliedBitmapRegion(dest, source, opaqueDestination);
+#else
+	#error "flight.Bitmap: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
+extern inline function copyBitmapRegionWithAlpha(dest:BitmapRegion, source:BitmapRegion, target:Dynamic):Void {
+	flight._js._fn.Bitmap.copyBitmapRegionWithAlpha(dest, source, target);
+}
+#else
+extern inline function copyBitmapRegionWithAlpha(dest:BitmapRegion, source:BitmapRegion, target:flight.AlphaType):Void {
+#if hl
+	flight._hl._fn.Bitmap.copyBitmapRegionWithAlpha(dest, source, target);
+#elseif cpp
+	flight._cpp._fn.Bitmap.copyBitmapRegionWithAlpha(dest, source, target);
 #else
 	#error "flight.Bitmap: no backend for this target."
 #end

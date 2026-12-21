@@ -590,6 +590,8 @@ extern class RawE {
 	public static function endLogTimer(arg0:hl.Bytes, arg1:Float, arg2:hl.Bytes):Float;
 	@:hlNative("flight", "flight_end_wgpu_effect_pass")
 	public static function endWgpuEffectPass(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes, arg3:hl.Bytes, arg4:Int):Bool;
+	@:hlNative("flight", "flight_end_wgpu_effect_pass_to_target")
+	public static function endWgpuEffectPassToTarget(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes, arg3:hl.Bytes, arg4:Int, arg5:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_end_wgpu_render_pass")
 	public static function endWgpuRenderPass(arg0:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_end_wgpu_screen_render_target_frame")

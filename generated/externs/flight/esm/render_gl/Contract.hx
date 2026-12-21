@@ -36,6 +36,7 @@ extern class Contract {
   public static function clearGlRenderTarget(target:flight.esm.types.render_gl.Types.GlRenderTarget, clear:flight.esm.types.render_contract.Types.RenderTargetClear):Void;
   public static function clearGlRenderTargetAttachments(target:flight.esm.types.render_gl.Types.GlRenderTarget, clear:flight.esm.types.render_contract.Types.RenderTargetClear):Void;
   public static function clearGlRenderTexture(state:flight.esm.types.render_gl.Types.GlRenderState, renderTexture:flight.esm.types.render_contract.Types.RenderTexture):Void;
+  public static function commitGlTextureElement(source:Dynamic):Void;
   public static function compileDefaultGlProgram(gl:flight.esm.types.render_gl.Types.GlContext):flight.esm.types.render_gl.Types.GlShaderLocations;
   public static function compileGlBitmapProgram(gl:flight.esm.types.render_gl.Types.GlContext, ?fragmentSrc:String):flight.esm.types.render_gl.Types.GlShaderLocations;
   public static function compileGlFullscreenProgram(gl:flight.esm.types.render_gl.Types.GlContext, fragmentSource:String):flight.esm.types.render_gl.Types.GlFullscreenProgram;

@@ -11,6 +11,10 @@ extern class Bitmap {
 	public static function invalidateBitmap(bitmap:flight._cpp.Bitmap):Void;
 	@:native("flight_share_bitmap")
 	public static function shareBitmap(bitmap:flight._cpp.Bitmap):cpp.Star<cpp.Void>;
+	@:native("flight_get_bitmap_height")
+	public static function getBitmapHeight(source:flight._cpp.Bitmap):Int;
+	@:native("flight_get_bitmap_width")
+	public static function getBitmapWidth(source:flight._cpp.Bitmap):Int;
 	@:native("flight_transform_bitmap")
 	public static function transformBitmap(dest:flight._cpp.BitmapRegion, source:flight._cpp.BitmapRegion, matrix:cpp.Star<cpp.Void>, edgeMode:Int, sampleMode:Int):Void;
 	@:native("flight_copy_bitmap_alpha")
@@ -149,6 +153,8 @@ extern class Bitmap {
 	public static function equalizeBitmapHistogram(dest:flight._cpp.BitmapRegion, source:flight._cpp.BitmapRegion):Void;
 	@:native("flight_get_bitmap_histogram")
 	public static function getBitmapHistogram(source:flight._cpp.BitmapRegion):flight._cpp.BitmapHistogram;
+	@:native("flight_get_bitmap_histogram_bin")
+	public static function getBitmapHistogramBin(histogram:flight._cpp.BitmapHistogram, channel:Int, index:Int):Int;
 	@:native("flight_image_channel")
 	public static function imageChannel(label:cpp.ConstCharStar):haxe.Int64;
 	@:native("flight_median_bitmap")
@@ -193,6 +199,12 @@ extern class Bitmap {
 	public static function createBitmapRegion(bitmap:cpp.Star<cpp.Void>, x:Int, y:Int, width:Int, height:Int):flight._cpp.BitmapRegion;
 	@:native("flight_set_bitmap_region")
 	public static function setBitmapRegion(out:flight._cpp.BitmapRegion, bitmap:cpp.Star<cpp.Void>, x:Int, y:Int, width:Int, height:Int):Void;
+	@:native("flight_combine_bitmap_alpha_mask")
+	public static function combineBitmapAlphaMask(dest:flight._cpp.BitmapRegion, source:flight._cpp.BitmapRegion, mask:flight._cpp.BitmapRegion):Void;
+	@:native("flight_composite_premultiplied_bitmap_region")
+	public static function compositePremultipliedBitmapRegion(dest:flight._cpp.BitmapRegion, source:flight._cpp.BitmapRegion, opaqueDestination:Bool):Void;
+	@:native("flight_copy_bitmap_region_with_alpha")
+	public static function copyBitmapRegionWithAlpha(dest:flight._cpp.BitmapRegion, source:flight._cpp.BitmapRegion, target:Int):Void;
 	@:native("flight_resize_bitmap")
 	public static function resizeBitmap(dest:flight._cpp.BitmapRegion, source:flight._cpp.BitmapRegion, mode:Int, edgeMode:Int, premultiplied:Bool):Void;
 	@:native("flight_rotate_bitmap")

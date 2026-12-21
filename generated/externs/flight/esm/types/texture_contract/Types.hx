@@ -5,7 +5,7 @@ typedef AlphaType = String;
 
 typedef CreateCubeTextureOptions = { ?colorSpace:Null<String>, ?sampler:Null<flight.esm.types.texture_contract.Types.SamplerLike>, ?sources:Null<flight.esm.types.texture_contract.Types.TextureSourceCubeFaces> };
 
-typedef CreateTexture2DOptions = { ?version:Null<Float>, ?source:Null<flight.esm.types.texture_contract.Types.TextureSource>, ?colorSpace:Null<String>, ?sampler:Null<flight.esm.types.texture_contract.Types.Sampler>, ?flipX:Null<Bool>, ?flipY:Null<Bool>, ?uvOffset:Null<flight.esm.types.geometry.Types.Vector2>, ?uvRotation:Null<Float>, ?uvScale:Null<flight.esm.types.geometry.Types.Vector2>, ?dimension:Null<String>, ?resource:Null<flight.esm.types.texture_contract.Types.TextureResourceReference> };
+typedef CreateTexture2DOptions = { ?colorSpace:Null<String>, ?version:Null<Float>, ?source:Null<flight.esm.types.texture_contract.Types.TextureSource>, ?sampler:Null<flight.esm.types.texture_contract.Types.Sampler>, ?flipX:Null<Bool>, ?flipY:Null<Bool>, ?uvOffset:Null<flight.esm.types.geometry.Types.Vector2>, ?uvRotation:Null<Float>, ?uvScale:Null<flight.esm.types.geometry.Types.Vector2>, ?dimension:Null<String>, ?resource:Null<flight.esm.types.texture_contract.Types.TextureResourceReference> };
 
 typedef CreateTextureOptions = Dynamic;
 
@@ -27,7 +27,7 @@ typedef TextureDimension = String;
 
 typedef TextureFilter = String;
 
-typedef TextureLike = { version:Float, dimension:String, colorSpace:flight.esm.types.texture_contract.Types.TextureColorSpace, sampler:flight.esm.types.texture_contract.Types.Sampler, flipX:Bool, flipY:Bool, uvOffset:flight.esm.types.geometry.Types.Vector2, uvRotation:Float, uvScale:flight.esm.types.geometry.Types.Vector2 };
+typedef TextureLike = { colorSpace:flight.esm.types.texture_contract.Types.TextureColorSpace, version:Float, dimension:String, sampler:flight.esm.types.texture_contract.Types.Sampler, flipX:Bool, flipY:Bool, uvOffset:flight.esm.types.geometry.Types.Vector2, uvRotation:Float, uvScale:flight.esm.types.geometry.Types.Vector2 };
 
 typedef TextureResolutionExplanation = { kind:Null<String>, status:flight.esm.types.texture_contract.Types.TextureResolutionStatus };
 

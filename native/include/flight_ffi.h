@@ -1551,6 +1551,8 @@ void flight_convert_bitmap_alpha_type(void * arg0, uint32_t arg1);
 void flight_invalidate_bitmap(void * arg0);
 /* Caller owns the return value; call flight_free_bitmap_ref when done. */
 void * flight_share_bitmap(void * arg0 /* ownership transferred; do not use or free after call */);
+uint32_t flight_get_bitmap_height(void * arg0);
+uint32_t flight_get_bitmap_width(void * arg0);
 /* An input may be the same object as out: the call reads its value as it was before the call and writes out as for distinct objects. NULL out or input is refused without writing anything. */
 void flight_transform_bitmap(void * arg0, void * arg1, void * arg2, uint32_t arg3, uint32_t arg4);
 /* An input may be the same object as out: the call reads its value as it was before the call and writes out as for distinct objects. NULL out or input is refused without writing anything. */
@@ -1656,6 +1658,7 @@ void flight_fill_bitmap_radial_gradient(void * arg0, void * arg1, size_t arg2, f
 void flight_equalize_bitmap_histogram(void * arg0, void * arg1);
 /* Caller owns the return value; call flight_free_bitmap_histogram when done. */
 void * flight_get_bitmap_histogram(void * arg0);
+uint32_t flight_get_bitmap_histogram_bin(void * arg0, uint32_t arg1, uint32_t arg2);
 int64_t flight_image_channel(const char * arg0);
 void flight_median_bitmap(void * arg0, size_t arg1, void * arg2, int32_t arg3);
 void flight_dilate_bitmap(void * arg0, size_t arg1, void * arg2, int32_t arg3);
@@ -1681,6 +1684,12 @@ void * flight_get_bitmap_color_bounds_rectangle(void * arg0, uint32_t arg1, uint
 /* Caller owns the return value; call flight_free_bitmap_region when done. */
 void * flight_create_bitmap_region(void * arg0, int32_t arg1, int32_t arg2, int32_t arg3, int32_t arg4);
 void flight_set_bitmap_region(void * arg0, void * arg1, int32_t arg2, int32_t arg3, int32_t arg4, int32_t arg5);
+/* An input may be the same object as out: the call reads its value as it was before the call and writes out as for distinct objects. NULL out or input is refused without writing anything. */
+void flight_combine_bitmap_alpha_mask(void * arg0, void * arg1, void * arg2);
+/* An input may be the same object as out: the call reads its value as it was before the call and writes out as for distinct objects. NULL out or input is refused without writing anything. */
+void flight_composite_premultiplied_bitmap_region(void * arg0, void * arg1, bool arg2);
+/* An input may be the same object as out: the call reads its value as it was before the call and writes out as for distinct objects. NULL out or input is refused without writing anything. */
+void flight_copy_bitmap_region_with_alpha(void * arg0, void * arg1, uint32_t arg2);
 /* An input may be the same object as out: the call reads its value as it was before the call and writes out as for distinct objects. NULL out or input is refused without writing anything. */
 void flight_resize_bitmap(void * arg0, void * arg1, uint32_t arg2, uint32_t arg3, bool arg4);
 /* An input may be the same object as out: the call reads its value as it was before the call and writes out as for distinct objects. NULL out or input is refused without writing anything. */
@@ -4140,6 +4149,7 @@ void * flight_create_crt_effect(void);
 /* Caller owns the return value; call flight_free_custom_shader_effect_ref when done. */
 void * flight_create_custom_shader_effect(void);
 void flight_set_custom_shader_effect_bitmap_input(void * arg0, const char * arg1, void * arg2);
+void flight_set_custom_shader_effect_bitmap_input_flip_y(void * arg0, const char * arg1, bool arg2);
 bool flight_set_custom_shader_effect_blend(void * arg0, const char * arg1);
 void flight_set_custom_shader_effect_chain_input(void * arg0, const char * arg1, const char * arg2);
 bool flight_set_custom_shader_effect_input_sampling(void * arg0, const char * arg1, const char * arg2, const char * arg3);
@@ -31536,6 +31546,8 @@ bool flight_set_wgpu_effect_velocity_texture(void * arg0, void * arg1, void * ar
 FlightWgpuRenderPassHandle * flight_begin_wgpu_effect_pass(FlightWgpuRenderPassHandle * arg0, void * arg1, void * arg2, int32_t arg3);
 /* Ends an effect child pass, applies its copied operation handles and restores its parent pass. operation kind 0 names an AdjustmentRef and kind 1 an EffectRef; the handles are borrowed and cloned. pipeline must be the same live value passed to begin. The child becomes an ended tombstone released with flight_free_wgpu_render_pass_handle. Invalid arrays, a wrong pipeline, a stale, non-top or claimed pass and contained panics return false. */
 bool flight_end_wgpu_effect_pass(FlightWgpuRenderPassHandle * arg0, void * arg1, void * arg2, const void * const * arg3, size_t arg4);
+/* Ends the effect pass as flight_end_wgpu_effect_pass and presents to a borrowed live texture target from the same device. A NULL target returns false without ending the pass. */
+bool flight_end_wgpu_effect_pass_to_target(FlightWgpuRenderPassHandle * arg0, void * arg1, void * arg2, const void * const * arg3, size_t arg4, void * arg5);
 /* Switches from broadcast color to per-attachment colors and appends the next attachment's clear. Pass false for enabled to preserve that attachment. The clear is borrowed mutably for this call only. Returns false for NULL. */
 bool flight_append_render_target_clear_attachment_color(void * arg0, bool arg1, float arg2, float arg3, float arg4, float arg5);
 /* Releases an owned render target clear. NULL is ignored. */

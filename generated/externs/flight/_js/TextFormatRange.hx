@@ -1,4 +1,7 @@
 package flight._js;
 
-abstract TextFormatRange(Dynamic) {
-}
+typedef TextFormatRange = {
+	var end:Float;
+	var format:flight._js.TextFormat;
+	var start:Float;
+};

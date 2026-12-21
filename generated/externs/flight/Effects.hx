@@ -571,6 +571,21 @@ extern inline function setCustomShaderEffectBitmapInput(out:Dynamic, name:String
 }
 #end
 #if (js && flight_esm)
+extern inline function setCustomShaderEffectBitmapInputFlipY(out:Dynamic, name:String, flipY:Bool):Void {
+	flight._js._fn.Effects.setCustomShaderEffectBitmapInputFlipY(out, name, flipY);
+}
+#else
+extern inline function setCustomShaderEffectBitmapInputFlipY(out:Dynamic, name:String, flipY:Bool):Void {
+#if hl
+	flight._hl._fn.Effects.setCustomShaderEffectBitmapInputFlipY(out, cast name, flipY);
+#elseif cpp
+	flight._cpp._fn.Effects.setCustomShaderEffectBitmapInputFlipY(out, cast name, flipY);
+#else
+	#error "flight.Effects: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
 extern inline function setCustomShaderEffectBlend(out:Dynamic, preset:String):Bool {
 	return flight._js._fn.Effects.setCustomShaderEffectBlend(out, preset);
 }

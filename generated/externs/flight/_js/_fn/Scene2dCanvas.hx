@@ -116,6 +116,8 @@ extern class Scene2dCanvas {
 	public static function destroyCanvasTextureResolvers(resolvers:flight._js.CanvasTextureResolvers):Void;
 	@:native("disposeCanvasScreenRenderTarget")
 	public static function disposeCanvasScreenRenderTarget(target:flight._js.CanvasScreenRenderTarget):Void;
+	@:native("drawCanvasRichTextIntoPixels")
+	public static function drawCanvasRichTextIntoPixels(pixels:js.lib.Uint8Array, width:Float, height:Float, canvas:flight._js.HostCanvasCapability, field:flight._js.RichText):Bool;
 	@:native("enableCanvasBlendMode")
 	public static function enableCanvasBlendMode(state:flight._js.CanvasRenderState):Void;
 	@:native("enableCanvasClip")

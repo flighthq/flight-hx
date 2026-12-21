@@ -1340,6 +1340,7 @@ extern class Sdk {
   public static function collidePolygonPolygonContactManifold2D(a:flight.esm.types.collision.Types.CollisionPolygon2D, b:flight.esm.types.collision.Types.CollisionPolygon2D, out:flight.esm.types.collision.Types.CollisionContactManifold2D):Bool;
   public static function colorFromKelvin(kelvin:Float):Float;
   public static function colorMatrixBitmap(out:js.lib.Uint8Array, source:flight.esm.types.bitmap.Types.BitmapRegion, matrix:Dynamic):Void;
+  public static function combineBitmapAlphaMask(dest:flight.esm.types.bitmap.Types.BitmapRegion, source:flight.esm.types.bitmap.Types.BitmapRegion, mask:flight.esm.types.bitmap.Types.BitmapRegion):Void;
   public static function combinePhysics3DMassData(target:flight.esm.types.physics3d.Types.Physics3DMassData, addend:flight.esm.types.physics3d.Types.Physics3DMassData):Void;
   public static final compactBidiClassKernel:flight.esm.types.textbidi.Types.BidiClassKernel;
   public static function compactMeshGeometryVertices(geometry:flight.esm.types.meshgeometry.Types.MeshGeometry):flight.esm.types.meshgeometry.Types.MeshGeometry;
@@ -1357,6 +1358,7 @@ extern class Sdk {
   public static function composeMatrix4FromTransform3D(out:flight.esm.types.geometry.Types.Matrix4Like, source:flight.esm.types.geometry.Types.Transform3DLike):Void;
   public static function compositeBitmapPixels(dest:flight.esm.types.bitmap.Types.BitmapRegion, pixels:js.lib.Uint8Array, ?mode:String):Void;
   public static function compositeBitmapRegion(dest:flight.esm.types.bitmap.Types.BitmapRegion, source:flight.esm.types.bitmap.Types.BitmapRegion, ?mode:String):Void;
+  public static function compositePremultipliedBitmapRegion(dest:flight.esm.types.bitmap.Types.BitmapRegion, source:flight.esm.types.bitmap.Types.BitmapRegion, opaqueDestination:Bool):Void;
   public static function compressDeflate(bytes:js.lib.Uint8Array):js.lib.Uint8Array;
   public static function compressDeflateZlib(bytes:js.lib.Uint8Array):js.lib.Uint8Array;
   public static function compressLzma(bytes:js.lib.Uint8Array):js.lib.Uint8Array;
@@ -1518,6 +1520,7 @@ extern class Sdk {
   public static function copyBitmapAlpha(dest:flight.esm.types.bitmap.Types.BitmapRegion, source:flight.esm.types.bitmap.Types.BitmapRegion):Void;
   public static function copyBitmapChannel(dest:flight.esm.types.bitmap.Types.BitmapRegion, destChannel:Float, source:flight.esm.types.bitmap.Types.BitmapRegion, sourceChannel:Float):Void;
   public static function copyBitmapPixels(dest:flight.esm.types.bitmap.Types.BitmapRegion, source:flight.esm.types.bitmap.Types.BitmapRegion, ?composite:Bool):Void;
+  public static function copyBitmapRegionWithAlpha(dest:flight.esm.types.bitmap.Types.BitmapRegion, source:flight.esm.types.bitmap.Types.BitmapRegion, target:flight.esm.types.texture_contract.Types.AlphaType):Void;
   public static function copyBoundingSphere(out:flight.esm.types.geometry.Types.BoundingSphereLike, source:flight.esm.types.geometry.Types.BoundingSphereLike):Void;
   public static function copyClipRegion(out:flight.esm.types.clip.Types.ClipRegion, source:flight.esm.types.clip.Types.ClipRegion):Void;
   public static function copyColorScaleBias(out:flight.esm.types.adjustments_contract.Types.ColorScaleBiasLike, source:flight.esm.types.adjustments_contract.Types.ColorScaleBiasLike):Void;
@@ -2649,6 +2652,7 @@ extern class Sdk {
   public static function dragonBonesSlotTimelineReader(context:flight.esm.types.skeleton2d_formats.Types.DragonBonesTimelineContext, animName:String, animEntry:Dynamic):Void;
   public static function dragonBonesSlotsSectionReader(context:flight.esm.types.skeleton2d_formats.Types.DragonBonesSectionContext):Void;
   public static function dragonBonesZOrderTimelineReader(context:flight.esm.types.skeleton2d_formats.Types.DragonBonesTimelineContext, animName:String, animEntry:Dynamic):Void;
+  public static function drawCanvasRichTextIntoPixels(pixels:js.lib.Uint8Array, width:Float, height:Float, canvas:flight.esm.types.surface.Types.HostCanvasCapability, field:flight.esm.types.text.Types.RichText):Bool;
   public static function dropShadowBitmap(out:js.lib.Uint8Array, scratch:js.lib.Uint8Array, source:flight.esm.types.bitmap.Types.BitmapRegion, ?options:flight.esm.types.bitmap.Types.BitmapDropShadowOptions):Void;
   public static function easeClamp(ease:flight.esm.types.easing.Types.EasingFunction):flight.esm.types.easing.Types.EasingFunction;
   public static function easeClampOutput(ease:flight.esm.types.easing.Types.EasingFunction, min:Float, max:Float):flight.esm.types.easing.Types.EasingFunction;
@@ -2844,6 +2848,7 @@ extern class Sdk {
   public static function endDebugSpan(logState:flight.esm.types.log.Types.LogState, nowMs:Float, timer:Null<flight.esm.types.log.Types.LogTimer>):Float;
   public static function endGlCubeRenderFace(pass:flight.esm.types.render_gl.Types.GlRenderPass):Void;
   public static function endGlEffectPass(pass:flight.esm.types.render_gl.Types.GlRenderPass, pipeline:flight.esm.types.effects_gl.Types.GlEffectState, operations:Array<Dynamic>):Void;
+  public static function endGlEffectPassToTarget(pass:flight.esm.types.render_gl.Types.GlRenderPass, pipeline:flight.esm.types.effects_gl.Types.GlEffectState, operations:Array<Dynamic>, target:Null<flight.esm.types.render_gl.Types.GlTextureRenderTarget>):Void;
   public static function endGlRenderPass(pass:flight.esm.types.render_gl.Types.GlRenderPass):Void;
   public static function endInputStateFrame(state:flight.esm.types.input.Types.InputState):Void;
   public static function endLassoSelection(selection:flight.esm.types.selection.Types.LassoSelection):flight.esm.types.path.Types.Path;
@@ -2851,6 +2856,7 @@ extern class Sdk {
   public static function endLogTimer(state:flight.esm.types.log.Types.LogState, nowMs:Float, timer:flight.esm.types.log.Types.LogTimer):Float;
   public static function endMarqueeSelection(selection:flight.esm.types.selection.Types.MarqueeSelection):flight.esm.types.geometry.Types.Rectangle;
   public static function endWgpuEffectPass(scenePass:flight.esm.types.render_wgpu_contract.Types.WgpuRenderPass, pipeline:flight.esm.types.effects_wgpu.Types.WgpuEffectState, operations:Array<Dynamic>):Void;
+  public static function endWgpuEffectPassToTarget(scenePass:flight.esm.types.render_wgpu_contract.Types.WgpuRenderPass, pipeline:flight.esm.types.effects_wgpu.Types.WgpuEffectState, operations:Array<Dynamic>, target:Null<flight.esm.types.render_wgpu_contract.Types.WgpuTextureRenderTarget>):Void;
   public static function endWgpuRenderPass(pass:flight.esm.types.render_wgpu_contract.Types.WgpuRenderPass):Void;
   public static function endWgpuScreenRenderTargetFrame(target:flight.esm.types.render_wgpu_contract.Types.WgpuScreenRenderTarget):Void;
   public static function enqueueGuiDialog(dialog:flight.esm.types.gui.Types.GuiDialog, entry:flight.esm.types.gui.Types.GuiDialogEntry):Bool;
@@ -3208,7 +3214,9 @@ extern class Sdk {
   public static function getBitmapFontMetrics(font:flight.esm.types.bitmapfont_contract.Types.BitmapFont):flight.esm.types.font.Types.GlyphMetrics;
   public static function getBitmapFontPage(font:flight.esm.types.bitmapfont_contract.Types.BitmapFont, ?page:Float):Null<flight.esm.types.textureatlas_contract.Types.TextureAtlas>;
   public static function getBitmapFontPages(font:flight.esm.types.bitmapfont_contract.Types.BitmapFont):Array<Null<flight.esm.types.textureatlas_contract.Types.TextureAtlas>>;
+  public static function getBitmapHeight(source:flight.esm.types.bitmap.Types.Bitmap):Float;
   public static function getBitmapHistogram(source:flight.esm.types.bitmap.Types.BitmapRegion):flight.esm.types.bitmap.Types.BitmapHistogram;
+  public static function getBitmapHistogramBin(histogram:flight.esm.types.bitmap.Types.BitmapHistogram, channel:Float, index:Float):Float;
   public static function getBitmapMismatch(source:Dynamic, other:Dynamic, ?channelTolerance:Float):flight.esm.types.bitmap.Types.BitmapMismatch;
   public static function getBitmapPixel(source:flight.esm.types.bitmap.Types.Bitmap, x:Float, y:Float):Float;
   public static function getBitmapPixelChannel(source:flight.esm.types.bitmap.Types.Bitmap, x:Float, y:Float, channel:Float):Float;
@@ -3217,6 +3225,7 @@ extern class Sdk {
   public static function getBitmapTextBounds(source:flight.esm.types.bitmaptext.Types.BitmapText):flight.esm.types.geometry.Types.Rectangle;
   public static function getBitmapTextLineCount(source:flight.esm.types.bitmaptext.Types.BitmapText):Float;
   public static function getBitmapTextPages(source:flight.esm.types.bitmaptext.Types.BitmapText):Array<flight.esm.types.bitmaptext.Types.BitmapTextPage>;
+  public static function getBitmapWidth(source:flight.esm.types.bitmap.Types.Bitmap):Float;
   public static function getBloomEffectPadding(effect:flight.esm.types.effects_contract.Types.BloomEffect):flight.esm.types.render.Types.EffectPadding;
   public static function getBlurDownsampleLevel(sigma:Float):Float;
   public static function getBlurEffectPadding(effect:flight.esm.types.effects_contract.Types.BlurEffect):flight.esm.types.render.Types.EffectPadding;
@@ -5827,6 +5836,7 @@ extern class Sdk {
   public static function setComboBoxControllerOpen(controller:flight.esm.types.gui.Types.ComboBoxController, open:Bool):Void;
   public static function setCubeTextureFace(cube:{ colorSpace:flight.esm.types.texture_contract.Types.TextureColorSpace, sampler:flight.esm.types.texture_contract.Types.Sampler, version:Float, flipX:Bool, flipY:Bool, uvOffset:flight.esm.types.geometry.Types.Vector2, uvRotation:Float, uvScale:flight.esm.types.geometry.Types.Vector2, dimension:String, sources:flight.esm.types.texture_contract.Types.TextureSourceCubeFaces }, faceIndex:Float, source:Null<flight.esm.types.texture_contract.Types.TextureSource>):Void;
   public static function setCustomShaderEffectBitmapInput(out:flight.esm.types.effects_contract.Types.CustomShaderEffect, name:String, bitmap:flight.esm.types.bitmap.Types.Bitmap):Void;
+  public static function setCustomShaderEffectBitmapInputFlipY(out:flight.esm.types.effects_contract.Types.CustomShaderEffect, name:String, flipY:Bool):Void;
   public static function setCustomShaderEffectBlend(out:flight.esm.types.effects_contract.Types.CustomShaderEffect, preset:String):Bool;
   public static function setCustomShaderEffectChainInput(out:flight.esm.types.effects_contract.Types.CustomShaderEffect, name:String, step:String):Void;
   public static function setCustomShaderEffectInputSampling(out:flight.esm.types.effects_contract.Types.CustomShaderEffect, name:String, filter:String, addressMode:String):Bool;

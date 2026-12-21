@@ -77,6 +77,7 @@ extern class Contract {
   public static function drawCanvasParticleEmitter2D(state:flight.esm.types.scene2d_canvas.Types.CanvasRenderState, renderProxy:flight.esm.types.render_contract.Types.RenderProxy2D):Void;
   public static function drawCanvasQuadBatch(state:flight.esm.types.scene2d_canvas.Types.CanvasRenderState, quadBatch:flight.esm.types.render_contract.Types.RenderProxy2D):Void;
   public static function drawCanvasRichText(state:flight.esm.types.scene2d_canvas.Types.CanvasRenderState, renderProxy:flight.esm.types.render_contract.Types.RenderProxy2D):Void;
+  public static function drawCanvasRichTextIntoPixels(pixels:js.lib.Uint8Array, width:Float, height:Float, canvas:flight.esm.types.surface.Types.HostCanvasCapability, field:flight.esm.types.text.Types.RichText):Bool;
   public static function drawCanvasRichTextMask(state:flight.esm.types.scene2d_canvas.Types.CanvasRenderState, data:flight.esm.types.render_contract.Types.RenderProxy2D):Void;
   public static function drawCanvasScale9Shape(state:flight.esm.types.scene2d_canvas.Types.CanvasRenderState, renderProxy:flight.esm.types.render_contract.Types.RenderProxy2D):Void;
   public static function drawCanvasScale9Sprite(state:flight.esm.types.scene2d_canvas.Types.CanvasRenderState, renderProxy:flight.esm.types.render_contract.Types.RenderProxy2D):Void;

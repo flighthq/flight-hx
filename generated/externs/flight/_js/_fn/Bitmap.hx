@@ -12,6 +12,10 @@ extern class Bitmap {
 	public static function invalidateBitmap(bitmap:flight._js.Bitmap):Void;
 	@:native("shareBitmap")
 	public static function shareBitmap(bitmap:flight._js.Bitmap):Dynamic;
+	@:native("getBitmapHeight")
+	public static function getBitmapHeight(source:flight._js.Bitmap):Int;
+	@:native("getBitmapWidth")
+	public static function getBitmapWidth(source:flight._js.Bitmap):Int;
 	@:native("transformBitmap")
 	public static function transformBitmap(dest:flight._js.BitmapRegion, source:flight._js.BitmapRegion, matrix:Dynamic, edgeMode:Dynamic, sampleMode:Dynamic):Void;
 	@:native("copyBitmapAlpha")
@@ -132,6 +136,8 @@ extern class Bitmap {
 	public static function equalizeBitmapHistogram(dest:flight._js.BitmapRegion, source:flight._js.BitmapRegion):Void;
 	@:native("getBitmapHistogram")
 	public static function getBitmapHistogram(source:flight._js.BitmapRegion):flight._js.BitmapHistogram;
+	@:native("getBitmapHistogramBin")
+	public static function getBitmapHistogramBin(histogram:flight._js.BitmapHistogram, channel:Dynamic, index:Int):Int;
 	@:native("medianBitmap")
 	public static function medianBitmap(out:Dynamic, source:flight._js.BitmapRegion, radius:Int):Void;
 	@:native("dilateBitmap")
@@ -166,6 +172,12 @@ extern class Bitmap {
 	public static function createBitmapRegion(bitmap:Dynamic, x:Int, y:Int, width:Int, height:Int):flight._js.BitmapRegion;
 	@:native("setBitmapRegion")
 	public static function setBitmapRegion(out:flight._js.BitmapRegion, bitmap:Dynamic, x:Int, y:Int, width:Int, height:Int):Void;
+	@:native("combineBitmapAlphaMask")
+	public static function combineBitmapAlphaMask(dest:flight._js.BitmapRegion, source:flight._js.BitmapRegion, mask:flight._js.BitmapRegion):Void;
+	@:native("compositePremultipliedBitmapRegion")
+	public static function compositePremultipliedBitmapRegion(dest:flight._js.BitmapRegion, source:flight._js.BitmapRegion, opaqueDestination:Bool):Void;
+	@:native("copyBitmapRegionWithAlpha")
+	public static function copyBitmapRegionWithAlpha(dest:flight._js.BitmapRegion, source:flight._js.BitmapRegion, target:Dynamic):Void;
 	@:native("resizeBitmap")
 	public static function resizeBitmap(dest:flight._js.BitmapRegion, source:flight._js.BitmapRegion, mode:Dynamic, edgeMode:Dynamic, premultiplied:Bool):Void;
 	@:native("rotateBitmap")

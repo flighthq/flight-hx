@@ -60,6 +60,7 @@ extern class Scene2DCanvas {
   public static function destroyCanvasTextureRenderTarget(target:flight.esm.types.scene2d_canvas.Types.CanvasTextureRenderTarget):Void;
   public static function destroyCanvasTextureResolvers(resolvers:flight.esm.types.scene2d_canvas.Types.CanvasTextureResolvers):Void;
   public static function disposeCanvasScreenRenderTarget(target:flight.esm.types.scene2d_canvas.Types.CanvasScreenRenderTarget):Void;
+  public static function drawCanvasRichTextIntoPixels(pixels:js.lib.Uint8Array, width:Float, height:Float, canvas:flight.esm.types.surface.Types.HostCanvasCapability, field:flight.esm.types.text.Types.RichText):Bool;
   public static function enableCanvasBlendMode(state:flight.esm.types.scene2d_canvas.Types.CanvasRenderState):Void;
   public static function enableCanvasClip(state:flight.esm.types.scene2d_canvas.Types.CanvasRenderState):Void;
   public static function enableCanvasRenderCache(state:flight.esm.types.render_contract.Types.RenderState):Void;

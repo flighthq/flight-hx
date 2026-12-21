@@ -78,6 +78,8 @@ extern class Effects {
 	public static function createCustomShaderEffect():Dynamic;
 	@:native("setCustomShaderEffectBitmapInput")
 	public static function setCustomShaderEffectBitmapInput(out:Dynamic, name:String, bitmap:Dynamic):Void;
+	@:native("setCustomShaderEffectBitmapInputFlipY")
+	public static function setCustomShaderEffectBitmapInputFlipY(out:Dynamic, name:String, flipY:Bool):Void;
 	@:native("setCustomShaderEffectBlend")
 	public static function setCustomShaderEffectBlend(out:Dynamic, preset:String):Bool;
 	@:native("setCustomShaderEffectChainInput")

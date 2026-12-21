@@ -33,6 +33,12 @@ abstract Bitmap(cpp.Star<cpp.Void>) {
 	extern inline public function share():cpp.Star<cpp.Void> {
 		return flight._cpp._fn.Bitmap.shareBitmap(cast this);
 	}
+	extern inline public function getHeight():Int {
+		return flight._cpp._fn.Bitmap.getBitmapHeight(cast this);
+	}
+	extern inline public function getWidth():Int {
+		return flight._cpp._fn.Bitmap.getBitmapWidth(cast this);
+	}
 	extern inline public function compare(other:flight._cpp.Bitmap):flight._cpp.Bitmap {
 		return flight._cpp._fn.Bitmap.compareBitmap(cast this, other);
 	}
