@@ -53,7 +53,7 @@ typedef Scale9ShapeCommandRemap = ((out:Array<flight.esm.types.shape.Types.Shape
 
 typedef Scale9ShapeData = { scale9Grid:flight.esm.types.geometry.Types.RectangleLike, commands:Array<flight.esm.types.shape.Types.ShapeCommandToken>, rasterScale:Float, rasterScaleMode:flight.esm.types.scene2d.Types.RasterScaleMode };
 
-typedef Scale9ShapePaintExplanation = { complete:Bool, missingGrid:Bool, missingSplit:Bool, unmappedPaintKeys:Array<String> };
+typedef Scale9ShapePaintExplanation = { complete:Bool, missingGrid:Bool, missingSplit:Bool, refusedPaintKeys:Array<String>, unmappedPaintKeys:Array<String> };
 
 typedef Scale9ShapePaintGuard = ((source:Array<flight.esm.types.shape.Types.ShapeCommandToken>, mapper:flight.esm.types.shape.Types.Scale9Mapper) -> Void);
 

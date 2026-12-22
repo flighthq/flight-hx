@@ -6,13 +6,16 @@ extern class Contract {
   public static final AppearanceFlags:flight.esm.types.node_contract.Types.AppearanceFlags;
   public static final NodeKind:String;
   public static final NullScene3D:Dynamic;
+  public static function addAppearanceFlags(flags:flight.esm.types.node_contract.Types.AppearanceFlags, mask:flight.esm.types.node_contract.Types.AppearanceFlags):flight.esm.types.node_contract.Types.AppearanceFlags;
   public static function addNodeChild<Fields>(target:flight.esm.types.node.Types.Node<Fields>, child:flight.esm.types.node.Types.Node<Fields>):Void;
   public static function addNodeChildAt<Fields>(target:flight.esm.types.node.Types.Node<Fields>, child:flight.esm.types.node.Types.Node<Fields>, index:Float):Void;
   public static function addNodeChildren<Fields>(target:flight.esm.types.node.Types.Node<Fields>, ...children:flight.esm.types.node.Types.Node<Fields>):Void;
   public static function addNodeColorAdjustment<Fields>(source:flight.esm.types.node.Types.Node<Fields>, adjustment:flight.esm.types.adjustments_contract.Types.Adjustment):Void;
   public static function addNodeOrderListEntry<Fields>(list:flight.esm.types.node.Types.NodeOrderList<Fields>, node:flight.esm.types.node.Types.Node<Fields>, sortKey:Float):Void;
+  public static function anyAppearanceFlags(flags:flight.esm.types.node_contract.Types.AppearanceFlags, mask:flight.esm.types.node_contract.Types.AppearanceFlags):Bool;
   public static function applyNodeOrderList<Fields>(target:flight.esm.types.node.Types.Node<Fields>, list:flight.esm.types.node.Types.NodeOrderList<Fields>):Void;
   public static function areNodeGuardsEnabled():Bool;
+  public static function clearAppearanceFlags():flight.esm.types.node_contract.Types.AppearanceFlags;
   public static function clearNodeOrderList<Fields>(list:flight.esm.types.node.Types.NodeOrderList<Fields>):Void;
   public static function computeNodeBoundsRectangle<Fields>(out:flight.esm.types.geometry.Types.RectangleLike, source:flight.esm.types.node.Types.Spatial2DNode<Fields>, targetCoordinateSpace:Null<flight.esm.types.node.Types.Spatial2DNode<Fields>>):Void;
   public static function computeNodeRootLocalBoundsRectangle<Fields>(out:flight.esm.types.geometry.Types.RectangleLike, root:flight.esm.types.node.Types.Spatial2DNode<Fields>):Void;
@@ -88,6 +91,7 @@ extern class Contract {
   public static function getNodeWorldMatrix4<Fields>(target:flight.esm.types.node.Types.Transform3DNode<Fields>):flight.esm.types.geometry.Types.Matrix4Like;
   public static function getNodeWorldTransformRevision<Fields>(source:flight.esm.types.node.Types.Node<Fields>):Float;
   public static function getViewportAspect(viewport:flight.esm.types.node.Types.Viewport):Float;
+  public static function hasAppearanceFlags(flags:flight.esm.types.node_contract.Types.AppearanceFlags, mask:flight.esm.types.node_contract.Types.AppearanceFlags):Bool;
   public static function hasNodeOrderListEntry<Fields>(list:flight.esm.types.node.Types.NodeOrderList<Fields>, node:flight.esm.types.node.Types.Node<Fields>):Bool;
   public static function initAppearanceRuntimeTrait(target:flight.esm.types.node.Types.HasAppearanceRuntime):Void;
   public static function initAppearanceTrait(target:flight.esm.types.node.Types.HasAppearance, ?obj:Dynamic):Void;
@@ -115,6 +119,7 @@ extern class Contract {
   public static function invalidateNodeWorldBounds<Fields>(target:flight.esm.types.node.Types.Node<Fields>):Void;
   public static function isNodeAncestorOf<Fields>(ancestor:flight.esm.types.node.Types.Node<Fields>, descendant:flight.esm.types.node.Types.Node<Fields>):Bool;
   public static function isNodeLocalMatrix4Detached<Fields>(target:flight.esm.types.node.Types.Transform3DNode<Fields>):Bool;
+  public static function removeAppearanceFlags(flags:flight.esm.types.node_contract.Types.AppearanceFlags, mask:flight.esm.types.node_contract.Types.AppearanceFlags):flight.esm.types.node_contract.Types.AppearanceFlags;
   public static function removeNodeChild<Fields>(target:flight.esm.types.node.Types.Node<Fields>, child:flight.esm.types.node.Types.Node<Fields>):Void;
   public static function removeNodeChildAt<Fields>(target:flight.esm.types.node.Types.Node<Fields>, index:Float):Null<flight.esm.types.node.Types.NodeOf<Fields>>;
   public static function removeNodeChildren<Fields>(target:flight.esm.types.node.Types.Node<Fields>, ?beginIndex:Float, ?endIndex:Null<Float>):Void;

@@ -11,7 +11,7 @@ extern class Interaction {
 	@:native("disableInteractionGuards")
 	public static function disableInteractionGuards():Void;
 	@:native("enableInteractionGuards")
-	public static function enableInteractionGuards():Void;
+	public static function enableInteractionGuards(logState:Dynamic, clock:Dynamic):Void;
 	@:native("explainInteractionHitEligibility")
 	public static function explainInteractionHitEligibility(node:Dynamic):flight._js.InteractionHitEligibility;
 	@:native("createFocusManager")

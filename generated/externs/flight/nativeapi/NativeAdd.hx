@@ -20,6 +20,8 @@ private extern class Bindings {
 	public static function addAnimationSample(a0:hl.Bytes, a1:Int, a2:hl.Bytes, a3:Int, a4:hl.Bytes, a5:Int, a6:Single, a7:Bool):Void;
 	@:hlNative("flight", "flight_add_app_recent_document")
 	public static function addAppRecentDocument(a0:hl.Bytes, a1:hl.Bytes):Void;
+	@:hlNative("flight", "flight_add_appearance_flags")
+	public static function addAppearanceFlags(a0:Int, a1:Int):Int;
 	@:hlNative("flight", "flight_add_audio_bus_to_mixer")
 	public static function addAudioBusToMixer(a0:hl.Bytes, a1:hl.Bytes, a2:hl.Bytes):Void;
 	@:hlNative("flight", "flight_add_camera_shake_trauma")
@@ -119,6 +121,8 @@ private extern class Bindings {
 	public static function addAnimationSample(a0:cpp.Star<cpp.Void>, a1:Int, a2:cpp.Star<cpp.Void>, a3:Int, a4:cpp.Star<cpp.Void>, a5:Int, a6:Single, a7:Bool):Void;
 	@:native("flight_add_app_recent_document")
 	public static function addAppRecentDocument(a0:cpp.Star<cpp.Void>, a1:cpp.ConstCharStar):Void;
+	@:native("flight_add_appearance_flags")
+	public static function addAppearanceFlags(a0:Int, a1:Int):Int;
 	@:native("flight_add_audio_bus_to_mixer")
 	public static function addAudioBusToMixer(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:cpp.Star<cpp.Void>):Void;
 	@:native("flight_add_camera_shake_trauma")
@@ -266,6 +270,14 @@ class NativeAdd {
 		#else
 		Bindings.addAppRecentDocument((a0 == null ? null : a0.raw), (cast a1 : cpp.ConstCharStar));
 		#end
+	}
+	public static inline function addAppearanceFlags(a0:Int, a1:Int):Int {
+		#if hl
+		var result = Bindings.addAppearanceFlags(a0, a1);
+		#else
+		var result = Bindings.addAppearanceFlags(a0, a1);
+		#end
+		return result;
 	}
 	public static inline function addAudioBusToMixer(a0:flight.nativeapi.Handles.HandleHostAudioMixerCapability, a1:flight.nativeapi.Handles.HandleRefOfAudioMixer, a2:flight.nativeapi.Handles.HandleRefOfAudioBus):Void {
 		#if hl

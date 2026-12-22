@@ -49,7 +49,7 @@ private extern class Bindings {
 	@:hlNative("flight", "flight_enable_instanced_mesh_signals")
 	public static function enableInstancedMeshSignals(a0:flight._hl.FlightNode):hl.Bytes;
 	@:hlNative("flight", "flight_enable_interaction_guards")
-	public static function enableInteractionGuards():Void;
+	public static function enableInteractionGuards(a0:hl.Bytes, a1:hl.Bytes, a2:hl.Bytes, a3:hl.Bytes):Void;
 	@:hlNative("flight", "flight_enable_interaction_signals")
 	public static function enableInteractionSignals(a0:flight._hl.FlightNode):hl.Bytes;
 	@:hlNative("flight", "flight_enable_layout_guards")
@@ -252,7 +252,7 @@ private extern class Bindings {
 	@:native("flight_enable_instanced_mesh_signals")
 	public static function enableInstancedMeshSignals(a0:flight._cpp.FlightNode):cpp.Star<cpp.Void>;
 	@:native("flight_enable_interaction_guards")
-	public static function enableInteractionGuards():Void;
+	public static function enableInteractionGuards(a0:cpp.Star<cpp.Void>, a1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.Float64, cpp.abi.Abi>, a2:cpp.Star<cpp.Void>, a3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>):Void;
 	@:native("flight_enable_interaction_signals")
 	public static function enableInteractionSignals(a0:flight._cpp.FlightNode):cpp.Star<cpp.Void>;
 	@:native("flight_enable_layout_guards")
@@ -574,11 +574,11 @@ class NativeEnable {
 		#end
 		return result == null ? null : flight.nativeapi.Handles.HandleRefOfInstancedMeshSignals.fromRaw(result);
 	}
-	public static inline function enableInteractionGuards():Void {
+	public static inline function enableInteractionGuards(a0:flight.nativeapi.Handles.HandleRefOfLogState, a1:flight.nativeapi.Handles.CallbackEnableInteractionGuardsArg1, a2:flight.nativeapi.Handles.HandleOpaque, a3:flight.nativeapi.Handles.CallbackEnableInteractionGuardsArg3):Void {
 		#if hl
-		Bindings.enableInteractionGuards();
+		Bindings.enableInteractionGuards((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), (a2 == null ? null : a2.raw), (a3 == null ? null : a3.raw));
 		#else
-		Bindings.enableInteractionGuards();
+		Bindings.enableInteractionGuards((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), (a2 == null ? null : a2.raw), (a3 == null ? null : a3.raw));
 		#end
 	}
 	public static inline function enableInteractionSignals(a0:flight.nativeapi.Handles.HandleFlightNode):flight.nativeapi.Handles.HandleRefOfInteractionSignals {

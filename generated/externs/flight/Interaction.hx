@@ -61,18 +61,8 @@ extern inline function disableInteractionGuards():Void {
 }
 #end
 #if (js && flight_esm)
-extern inline function enableInteractionGuards():Void {
-	flight._js._fn.Interaction.enableInteractionGuards();
-}
-#else
-extern inline function enableInteractionGuards():Void {
-#if hl
-	flight._hl._fn.Interaction.enableInteractionGuards();
-#elseif cpp
-	flight._cpp._fn.Interaction.enableInteractionGuards();
-#else
-	#error "flight.Interaction: no backend for this target."
-#end
+extern inline function enableInteractionGuards(logState:Dynamic, clock:Dynamic):Void {
+	flight._js._fn.Interaction.enableInteractionGuards(logState, clock);
 }
 #end
 #if (js && flight_esm)

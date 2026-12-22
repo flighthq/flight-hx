@@ -20,6 +20,7 @@ extern class Signals {
   public static function disconnectSignalScope(scope:flight.esm.types.signals.Types.SignalScope):Void;
   public static function emitSignal<T>(signal:flight.esm.types.signals.Types.Signal<T>, args:T):Void;
   public static function emitSignalSafe<T>(signal:flight.esm.types.signals.Types.Signal<T>, args:T):Void;
+  public static function getSignalSlotCount<T>(signal:flight.esm.types.signals.Types.Signal<T>):Float;
   public static function hasSignalSlots<T>(signal:flight.esm.types.signals.Types.Signal<T>):Bool;
   public static function isSlotConnected<T>(signal:flight.esm.types.signals.Types.Signal<T>, id:flight.esm.types.signals_contract.Types.SlotId):Bool;
   public static function pauseSignalConnection(connection:flight.esm.types.signals.Types.SignalConnection):Void;

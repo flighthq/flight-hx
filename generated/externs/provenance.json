@@ -2,11 +2,15 @@
   "schema": "flight-hx-rust-externs/1",
   "source": {
     "repository": "https://github.com/flighthq/flight",
-    "commit": "211bba2d8989660814ce28adca90117c491a2406",
+    "commit": "bb3653c74f6680005e2edc0a54ca7b07c8f395ed",
     "patches": [
       {
         "path": "patches/flight/0023-skip-scale9-shape-paint-explain.patch",
         "sha256": "fd3683f61cfd626b55017e6b70ba401f57c1777ea81d4dfcbab3c1bf4462f976"
+      },
+      {
+        "path": "patches/flight/0024-skip-interaction-guards.patch",
+        "sha256": "6e5e48b8547f7267f9cfee0ec300d16271a03a8ad468db1854ff0eab2729194c"
       }
     ]
   },
@@ -17,10 +21,10 @@
     "platform": "linux",
     "architecture": "x64"
   },
-  "nativeHeaderSha256": "321c12d3629f96bd7408896710f8c41a77d2eda79290c238afc2fbbceb4d8f90",
-  "offsetsSha256": "50410f098d34256adb62a9d60b08af44f194c28a0be3be511a3893fbb1055d3a",
-  "ffiNamesSha256": "8b5f2e6751b9a6b62c1363f7a4b4bea71b6850a9331562d75e45645fdb625ffb",
-  "ffiFunctionCount": 27425,
+  "nativeHeaderSha256": "afeebf0d34af8f53dccfe60a7e81f25cdbc22fb53579bdc522e881229065190b",
+  "offsetsSha256": "63643128562b1a543c9530a2667ab81505c5880891299bf0a5e324968496eac0",
+  "ffiNamesSha256": "dd008cd82652bc45064edc8854725d26d9b53aa88e20ba13d5309223ebc88d84",
+  "ffiFunctionCount": 27430,
   "files": [
     {
       "path": "flight/Aabb.hx",
@@ -361,6 +365,10 @@
     {
       "path": "flight/AppStepOptions.hx",
       "sha256": "d5fa99306b7e673e9ca91a8e60f3a59d2653fcb2c1084ad8408f7f517a938e1f"
+    },
+    {
+      "path": "flight/AppUnsubscribe.hx",
+      "sha256": "61f1c67cb3ff4a86b0e2935ad0b3a526b50aa3014284d5b26b15e89f92d164fe"
     },
     {
       "path": "flight/AppUpdateCheckOutcome.hx",
@@ -5052,7 +5060,7 @@
     },
     {
       "path": "flight/Interaction.hx",
-      "sha256": "79ea2a52c70b71bb0cdd018ed8ae273e4cc7488bff7a9024dc32124ed1d6e17f"
+      "sha256": "ec2154fcdca5d4d800b09fc7329e0cfba0a8c262d9baf4a8b697be1c71907566"
     },
     {
       "path": "flight/InteractionDispatchLayer.hx",
@@ -6040,7 +6048,7 @@
     },
     {
       "path": "flight/Node.hx",
-      "sha256": "5de82c2122818591eca9804cc99d712dc9d1213d132616b53625791b7ec78817"
+      "sha256": "4ce43db1306ab315e95cff55bb7864f1274e7aa7f327216332a57819fb355630"
     },
     {
       "path": "flight/Node2D.hx",
@@ -12077,6 +12085,10 @@
     {
       "path": "flight/_cpp/AppStepOptions.hx",
       "sha256": "b1e0200e17da4ef33a55f7083777d96426a967c2b032b166cf704c0b356f434a"
+    },
+    {
+      "path": "flight/_cpp/AppUnsubscribe.hx",
+      "sha256": "d950ad939523b48f67e5d1467f1dd6856d700463e7e4a7770a6fb60d146f7825"
     },
     {
       "path": "flight/_cpp/AppUpdateInstallOutcome.hx",
@@ -19472,7 +19484,7 @@
     },
     {
       "path": "flight/_cpp/_fn/Interaction.hx",
-      "sha256": "a53cfb8b4f3acc1aeac4b04afe390cad82b8231fd3b045e667f7ad5f98235e27"
+      "sha256": "670a8d6a07595c34c6c1baf6cf24cd6b4c2a95f98b308a5839e78b61edc8d477"
     },
     {
       "path": "flight/_cpp/_fn/Intl.hx",
@@ -19536,7 +19548,7 @@
     },
     {
       "path": "flight/_cpp/_fn/Node.hx",
-      "sha256": "7f0e27ea46644702cd18dda2ffb3f77da08ad3fd588aeab16d115e3165f4a074"
+      "sha256": "d0d2780edbbdc931a49fa4bf3a7ddbf314360d82d59b7626f7b74797dba76c1f"
     },
     {
       "path": "flight/_cpp/_fn/Notification.hx",
@@ -19832,7 +19844,7 @@
     },
     {
       "path": "flight/_cpp/raw/RawE.hx",
-      "sha256": "d2a2fa334e58de0cbfd753bc0fb2a2571dc46707b2719afce200f1d158829eaa"
+      "sha256": "2791897a1f240fbd2ae65d5cd014ffb1d42f6a3bbbb4bb40e1e22fea23576941"
     },
     {
       "path": "flight/_cpp/raw/RawF.hx",
@@ -20357,6 +20369,10 @@
     {
       "path": "flight/_hl/AppStepOptions.hx",
       "sha256": "c9f4ccd8dfe6d50adcd655b51cf9d5d880f0532c38a5e5529fae07cb1748e3bc"
+    },
+    {
+      "path": "flight/_hl/AppUnsubscribe.hx",
+      "sha256": "2b9df3f2dc7252219fc2873eac1e2e77acb53643b251acdcefe57362283e2a5b"
     },
     {
       "path": "flight/_hl/AppUpdateInstallOutcome.hx",
@@ -25128,7 +25144,7 @@
     },
     {
       "path": "flight/_hl/Scale9ShapePaintExplanation.hx",
-      "sha256": "841e4e628e028ecb533084dbc889819e780357f1513b097c4cf97bc3f6e4d6f3"
+      "sha256": "9b8c25d5538aa9f6f6f9920b87829cba176ac292e3bd6c5ebfc9a919a55b49ad"
     },
     {
       "path": "flight/_hl/Scale9Sprite.hx",
@@ -27752,7 +27768,7 @@
     },
     {
       "path": "flight/_hl/_fn/Interaction.hx",
-      "sha256": "8e11797a97739cd9b227de5f3c3197f33387656c0d7430d2dbebdf79e3bb838f"
+      "sha256": "b380775fb6c93beb7472fdc07458f6d4e32160fb4cac5b34af700b4282699b2d"
     },
     {
       "path": "flight/_hl/_fn/Intl.hx",
@@ -27816,7 +27832,7 @@
     },
     {
       "path": "flight/_hl/_fn/Node.hx",
-      "sha256": "7612e0fe1095d63cdd9fff5c78e44462f52ec0ac3be6db90283a4f0aaabe060e"
+      "sha256": "c50d3fdf02744a08a677b48bc359043c73159895490b39b6ed5cd29734dda600"
     },
     {
       "path": "flight/_hl/_fn/Notification.hx",
@@ -28112,7 +28128,7 @@
     },
     {
       "path": "flight/_hl/raw/RawE.hx",
-      "sha256": "ab4ab3538d5088ee68038c029ab6ac8c1bbbd7e42900a4eade363182dc245f70"
+      "sha256": "cfb6bc08703af054579125fd1778aef78ece00e6e3a3f07abf4951408c92cf16"
     },
     {
       "path": "flight/_hl/raw/RawF.hx",
@@ -28457,6 +28473,10 @@
     {
       "path": "flight/_js/AppStepOptions.hx",
       "sha256": "9e5bc88864d838d74d0828199ef583cbd02ac2a6548ad422d730547a5d15ea63"
+    },
+    {
+      "path": "flight/_js/AppUnsubscribe.hx",
+      "sha256": "4bd43a3fc8dc3de24b80ea8fb4548d797779360d9391af224fba6c5bcaf7c2ac"
     },
     {
       "path": "flight/_js/AppUpdateCheckOutcome.hx",
@@ -37560,7 +37580,7 @@
     },
     {
       "path": "flight/_js/_fn/Interaction.hx",
-      "sha256": "a0abd7047e54715237d4e8ff60e8b37c97bcf0ef303002bc5af1bb66da371fce"
+      "sha256": "1bf1ea3ebed3bc6afd09941bdc6e3b5e28512831cd919ad9f9058d87a2a8c792"
     },
     {
       "path": "flight/_js/_fn/Intl.hx",
@@ -37628,7 +37648,7 @@
     },
     {
       "path": "flight/_js/_fn/Node.hx",
-      "sha256": "5c1f7ec2f021a426906ab73aef2ac3ac03688205c5ba3192029b10da770c561f"
+      "sha256": "ae9fafc9285492af5e6125c7279af44a333ef6bb7242aaf3da3e6d34b6e71281"
     },
     {
       "path": "flight/_js/_fn/Notification.hx",
@@ -37928,7 +37948,7 @@
     },
     {
       "path": "flight/esm/Animation.hx",
-      "sha256": "248b38d8726384250480a643d8a34f9ec7320805a21321f709478e2ba06d8f83"
+      "sha256": "63942da6619ef0d5dc240d4622ec402d7c65f20d96ae7d7db051abd9df014b36"
     },
     {
       "path": "flight/esm/App.hx",
@@ -38224,7 +38244,7 @@
     },
     {
       "path": "flight/esm/Node.hx",
-      "sha256": "8fab200524901ce9ce38a2402ccb9cb44ae19784e9b71c97cb7e2588f5ef1df7"
+      "sha256": "8c8c211b257ca907233519f62abde606d819958784c7fb6b99eeeefb6c5471a9"
     },
     {
       "path": "flight/esm/Notification.hx",
@@ -38232,7 +38252,7 @@
     },
     {
       "path": "flight/esm/Oop.hx",
-      "sha256": "2b21bedbf10686572b10e59a42695497e258722a2ca68ffb3e4c6923872ddec2"
+      "sha256": "e9de7c3e27826f8ee377bc4f2b9fc5651b46641d26c868ab5fd8937b78525682"
     },
     {
       "path": "flight/esm/Particleemitter.hx",
@@ -38404,7 +38424,7 @@
     },
     {
       "path": "flight/esm/Sdk.hx",
-      "sha256": "729e3789e1bb7f2337c729ae55dc726535536aa656e873f0ba8200ea7f9078c0"
+      "sha256": "6410c40998fab117c6e6cd4e0428e7bdfa906bfd49a07f723a70c8baeed1a970"
     },
     {
       "path": "flight/esm/Selection.hx",
@@ -38440,7 +38460,7 @@
     },
     {
       "path": "flight/esm/Signals.hx",
-      "sha256": "b40a2a500c07f14317fd8465045683dea21cc6f1504a858f06de35395107f95a"
+      "sha256": "5c822ecdcffd1536226d4d63c7ca2ae817f90ba4d6dece78a3ee84fd1c05c7ca"
     },
     {
       "path": "flight/esm/Skeleton2D.hx",
@@ -38612,7 +38632,7 @@
     },
     {
       "path": "flight/esm/animation/Contract.hx",
-      "sha256": "e50c5158f2c3b6b4307d302607eeec21af1988ef479eae3b178e390b255a0cca"
+      "sha256": "d551ef3e83b8cc112b28d93fb87da68292b349928e8156bafb4af29f4d58d356"
     },
     {
       "path": "flight/esm/app/Contract.hx",
@@ -38740,7 +38760,7 @@
     },
     {
       "path": "flight/esm/exports.json",
-      "sha256": "d1ab80b16e0772aa45ba808bb19a535f3387480a8dee4003bc2c7c1dd7c3f2ee"
+      "sha256": "3c25789b31b06117ed0c0d12a093e4b52b3a0de66a4d6475d480cad83fdc10fc"
     },
     {
       "path": "flight/esm/filesystem/Contract.hx",
@@ -38904,7 +38924,7 @@
     },
     {
       "path": "flight/esm/node/Contract.hx",
-      "sha256": "a0cdf38da315b1ae0bdab5e0006e71c1404a88cad114897c93c9f1506fec9cd6"
+      "sha256": "090dbf2bd78e21c1cad914d45d2d95e7b4744e885c35406d1fe5da6f72622e8f"
     },
     {
       "path": "flight/esm/notification/Contract.hx",
@@ -38912,7 +38932,7 @@
     },
     {
       "path": "flight/esm/oop/Contract.hx",
-      "sha256": "0ec7da9fdcbba7027f7e4102d0c70e91e162069e07993d7a22ec48a32ee604e5"
+      "sha256": "877c1933d190e5c1693432130c7cacf2e410f9b49484b1a39f540275b6566ef2"
     },
     {
       "path": "flight/esm/particleemitter/Contract.hx",
@@ -39100,7 +39120,7 @@
     },
     {
       "path": "flight/esm/sdk/Animation.hx",
-      "sha256": "c7d5f3e7d6ef1037d48f39958242d2b2f092908f43dd6bc9a03f55ed5016b23c"
+      "sha256": "7682e79518bec559a1f93c27fb72bf1ab7a63bc7618f8dc5b9444b48fa548343"
     },
     {
       "path": "flight/esm/sdk/App.hx",
@@ -39188,7 +39208,7 @@
     },
     {
       "path": "flight/esm/sdk/Contract.hx",
-      "sha256": "5a6f936c8d3e87db2f816cb284d33786562c20333ead1daadb34ad9698992531"
+      "sha256": "142945121dc967171451e9de29cc352b473cdfd32a32e3cf3f2ffccbc23e4fc3"
     },
     {
       "path": "flight/esm/sdk/Debug.hx",
@@ -39376,7 +39396,7 @@
     },
     {
       "path": "flight/esm/sdk/Node.hx",
-      "sha256": "fc55116dc32efdf3eae0197e80118ee2875fabe067741f7814b277c024e6c225"
+      "sha256": "3dfc0f9515929842c59398f87b42554cbe408aed7ecaa74975c2bd7c2344159d"
     },
     {
       "path": "flight/esm/sdk/Notification.hx",
@@ -39576,7 +39596,7 @@
     },
     {
       "path": "flight/esm/sdk/Signals.hx",
-      "sha256": "217060e58f5197d89bd021965600fc7d121fb4f0e3de152c74f53ef391b64c30"
+      "sha256": "3a9fa3f711a8e24b8d05920df4f3ed4ef9f77e5c43b8f9235cdfbf1969b0d064"
     },
     {
       "path": "flight/esm/sdk/Skeleton2D.hx",
@@ -39764,7 +39784,7 @@
     },
     {
       "path": "flight/esm/signals/Contract.hx",
-      "sha256": "ad7d3a9ca3a0132095a322ce4fd0226664dd41b420b9ce71dd95f48f7dc1ac07"
+      "sha256": "0250d395e8c94953c2536035562e38243632924bbd7901f1e55d4c053e8d55d0"
     },
     {
       "path": "flight/esm/skeleton2d/Contract.hx",
@@ -39804,7 +39824,7 @@
     },
     {
       "path": "flight/esm/statechart/Contract.hx",
-      "sha256": "0a8514db9626bd3ceb23c1af69b6f27ac7401567fad3a489a4dbdedcac36036d"
+      "sha256": "892df9c1a1d547efb84f5f4630f92e1c35528ecb87fed0524fe2f60e87541d4d"
     },
     {
       "path": "flight/esm/statusbar/Contract.hx",
@@ -39920,7 +39940,7 @@
     },
     {
       "path": "flight/esm/types/animation/Types.hx",
-      "sha256": "35cc48f455d3e4725ee7c428d1f601a8fcb60869ffe74a180f25bbe65f412982"
+      "sha256": "5449b8da0445a4c2b7333267a79fb7dee5c33a675b38e2a4a44a1922f6dd7558"
     },
     {
       "path": "flight/esm/types/animation_contract/Types.hx",
@@ -40448,11 +40468,11 @@
     },
     {
       "path": "flight/esm/types/oop/Types.hx",
-      "sha256": "e336a68296a63a9d4a9a9b852b102fb41cb06ce01d7a1a8b2e149bb1229cda04"
+      "sha256": "11ee52ed4532e5d73d180e05ca4b8239bd848968ecd65623d741817aa447c7aa"
     },
     {
       "path": "flight/esm/types/oop_contract/Types.hx",
-      "sha256": "4b493c2142b08ddf0b4bf6cb11f81214f7f97ac25516aa32c125272f5f6b3cbc"
+      "sha256": "c900d1928e18243e83dd5ef5c3de301daf62d40c50277fb934f7b14e38f113cc"
     },
     {
       "path": "flight/esm/types/particleemitter/Types.hx",
@@ -41288,7 +41308,7 @@
     },
     {
       "path": "flight/esm/types/shape/Types.hx",
-      "sha256": "fff6a8648a57b6bcc87b69d1b38bdfb7cbf0f6b2a46131ac3837ef5a7ee50d10"
+      "sha256": "0dc34e4305939458dd3f8b3d5c3f5a7948b7c84ddc6d2dfc427cd7d3ce4a16d3"
     },
     {
       "path": "flight/esm/types/shape_contract/Types.hx",
@@ -41636,7 +41656,7 @@
     },
     {
       "path": "flight/nativeapi/Handles.hx",
-      "sha256": "c661d780bd4fb3820c42f5902c678fdd21efa216bff57f52919759dc3707f8a3"
+      "sha256": "abcb86dea2b3d869db972d2dc6ef510f2203787325418a4054945a67d6805ad0"
     },
     {
       "path": "flight/nativeapi/NativeAbandon.hx",
@@ -41660,7 +41680,7 @@
     },
     {
       "path": "flight/nativeapi/NativeAdd.hx",
-      "sha256": "ba95c175ae644c38494d1c7f617000a34a51e1749c96ac09c9b38a3419c98c31"
+      "sha256": "c3be0ad30ef787d3f5aa3df58b3d8596faed2b48080c5cf390c62a64840ca281"
     },
     {
       "path": "flight/nativeapi/NativeAdvance.hx",
@@ -41693,6 +41713,10 @@
     {
       "path": "flight/nativeapi/NativeAnnounce.hx",
       "sha256": "382212c1574cfa2ff3e821de0f3ddc13e5bd69467383f622db627edcf98eead0"
+    },
+    {
+      "path": "flight/nativeapi/NativeAny.hx",
+      "sha256": "ef6e7e98329c1426842a05411a658f75ea2c4a7e61b4e30ca41dd1ef82a9fc19"
     },
     {
       "path": "flight/nativeapi/NativeAppend.hx",
@@ -41856,7 +41880,7 @@
     },
     {
       "path": "flight/nativeapi/NativeClear.hx",
-      "sha256": "95c8f9020b22a10f30628c9693572ba193f4f0645dab46beb346f71d9efc3a6d"
+      "sha256": "6f6e521151d382f62d27969d6b691faf4600b6a8dad3448e53b358d97aa92fbd"
     },
     {
       "path": "flight/nativeapi/NativeClearcoat.hx",
@@ -42152,7 +42176,7 @@
     },
     {
       "path": "flight/nativeapi/NativeEnable.hx",
-      "sha256": "ee67bda6d2569cfb5edd54658db92139c3e9368ad170f660a749bfc50c69e613"
+      "sha256": "428d812467aa79841497be4bdb85f1c3a1c3e57a3279533824f980b22f8aec01"
     },
     {
       "path": "flight/nativeapi/NativeEncloses.hx",
@@ -42392,7 +42416,7 @@
     },
     {
       "path": "flight/nativeapi/NativeHas.hx",
-      "sha256": "56e3b4de8c1dbe2425fc9fdac006c66183b2eac4076dc17c5c2df37ebc0fd4b1"
+      "sha256": "b2297654c7ec05fd6b60a344be2192c42646bfcb383704aa553bb85a862c09a6"
     },
     {
       "path": "flight/nativeapi/NativeHash.hx",
@@ -42940,7 +42964,7 @@
     },
     {
       "path": "flight/nativeapi/NativeRemove.hx",
-      "sha256": "8543aa7a7f0ba7f83954eb5a52a0d451dbad17bf0ff28c7db12f2a3ae7a733bc"
+      "sha256": "1663386cff0c93345f7f6b8c2d59382ca86bfb91fabf0b8356eae7e17eb9272c"
     },
     {
       "path": "flight/nativeapi/NativeRename.hx",

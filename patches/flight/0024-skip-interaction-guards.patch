@@ -1,0 +1,34 @@
+--- a/crates/flight-bindgen/src/haxe_common.rs
++++ b/crates/flight-bindgen/src/haxe_common.rs
+@@ -670,6 +670,7 @@
+                 "enable_flow_guards",
+                 "enable_geometry_pool_guards",
+                 "enable_glyph_atlas_guards",
++                "enable_interaction_guards",
+                 "enable_layout_guards_with",
+                 "enable_material_conversion_guards",
+                 "enable_movie_clip_guards",
+@@ -757,6 +758,7 @@
+                 "enable_flow_guards",
+                 "enable_geometry_pool_guards",
+                 "enable_glyph_atlas_guards",
++                "enable_interaction_guards",
+                 "enable_layout_guards_with",
+                 "enable_material_conversion_guards",
+                 "enable_movie_clip_guards",
+@@ -949,6 +951,7 @@
+     ("enable_flow_guards", RETAINED_CALLBACK_SKIP_REASON),
+     ("enable_geometry_pool_guards", RETAINED_CALLBACK_SKIP_REASON),
+     ("enable_glyph_atlas_guards", RETAINED_CALLBACK_SKIP_REASON),
++    ("enable_interaction_guards", RETAINED_CALLBACK_SKIP_REASON),
+     ("enable_layout_guards_with", RETAINED_CALLBACK_SKIP_REASON),
+     (
+         "enable_material_conversion_guards",
+@@ -1163,6 +1166,7 @@
+     "enable_flow_guards",
+     "enable_geometry_pool_guards",
+     "enable_glyph_atlas_guards",
++    "enable_interaction_guards",
+     "enable_layout_guards_with",
+     "enable_material_conversion_guards",
+     "enable_movie_clip_guards",

@@ -90,11 +90,11 @@ extern class AnimationBlendTree {
   public final channels:Array<flight.esm.types.animation.Types.AnimationBlendTreeChannel>;
   public final inputs:Array<flight.esm.types.animation.Types.AnimationBlendTreeInput>;
   public final players:Array<flight.esm.types.animation.Types.AnimationPlayer>;
-  public final sampleScratch:js.lib.Float32Array;
+  public final sampleScratch:js.lib.Float64Array;
   public function advance(dt:Float):Void;
   public function createLayer(?options:Null<flight.esm.types.animation.Types.AnimationLayerOptions>):flight.esm.types.animation.Types.AnimationLayer;
-  public function sample(visit:((sampled:js.lib.Float32Array, channel:flight.esm.types.animation.Types.AnimationChannel, index:Float) -> Void), out:js.lib.Float32Array):Void;
-  public function sampleChannel(channelIndex:Float, out:js.lib.Float32Array):Bool;
+  public function sample(visit:((sampled:js.lib.Float64Array, channel:flight.esm.types.animation.Types.AnimationChannel, index:Float) -> Void), out:js.lib.Float64Array):Void;
+  public function sampleChannel(channelIndex:Float, out:js.lib.Float64Array):Bool;
   public function setInputWeight(inputIndex:Float, weight:Float):Bool;
   public static function create(inputs:Array<flight.esm.types.animation.Types.AnimationBlendTreeInput>):flight.esm.types.oop.Types.AnimationBlendTree;
   public static function from(raw:flight.esm.types.animation.Types.AnimationBlendTree):flight.esm.types.oop.Types.AnimationBlendTree;
@@ -130,7 +130,7 @@ extern class AnimationClip {
   public final events:Array<flight.esm.types.animation.Types.AnimationClipEvent>;
   public function clone():flight.esm.types.oop.Types.AnimationClip;
   public function getDuration():Float;
-  public function sample(time:Float, visit:((sampled:js.lib.Float32Array, channel:flight.esm.types.animation.Types.AnimationChannel, index:Float) -> Void), out:js.lib.Float32Array):Void;
+  public function sample(time:Float, visit:((sampled:js.lib.Float64Array, channel:flight.esm.types.animation.Types.AnimationChannel, index:Float) -> Void), out:js.lib.Float64Array):Void;
   public static function create(channels:Array<flight.esm.types.animation.Types.AnimationChannel>, ?duration:Null<Float>, ?events:Null<Array<flight.esm.types.animation.Types.AnimationClipEvent>>):flight.esm.types.oop.Types.AnimationClip;
   public static function from(raw:flight.esm.types.animation.Types.AnimationClip):flight.esm.types.oop.Types.AnimationClip;
 }
@@ -154,13 +154,13 @@ extern class AnimationCrossfade {
   public function curve(t:Float):Float;
   public final duration:Float;
   public final elapsed:Float;
-  public final fromSample:js.lib.Float32Array;
+  public final fromSample:js.lib.Float64Array;
   public final to:flight.esm.types.oop.Types.AnimationPlayer;
-  public final toSample:js.lib.Float32Array;
+  public final toSample:js.lib.Float64Array;
   public final weight:Float;
   public function advance(dt:Float):Void;
   public function isComplete():Bool;
-  public function sample(visit:((sampled:js.lib.Float32Array, channel:flight.esm.types.animation.Types.AnimationChannel, index:Float) -> Void), out:js.lib.Float32Array):Void;
+  public function sample(visit:((sampled:js.lib.Float64Array, channel:flight.esm.types.animation.Types.AnimationChannel, index:Float) -> Void), out:js.lib.Float64Array):Void;
   public static function create(from:Dynamic, to:Dynamic, duration:Float, ?opts:Null<flight.esm.types.animation.Types.AnimationCrossfadeOptions>):flight.esm.types.oop.Types.AnimationCrossfade;
   public static function from(raw:flight.esm.types.animation.Types.AnimationCrossfade):flight.esm.types.oop.Types.AnimationCrossfade;
 }
@@ -173,11 +173,11 @@ extern class AnimationLayerStack {
   public final blendTrees:Array<flight.esm.types.animation.Types.AnimationBlendTree>;
   public final channels:Array<flight.esm.types.animation.Types.AnimationLayerStackChannel>;
   public final layers:Array<flight.esm.types.animation.Types.AnimationLayer>;
-  public final sampleScratch:js.lib.Float32Array;
+  public final sampleScratch:js.lib.Float64Array;
   public final stateMachines:Array<flight.esm.types.animation.Types.AnimationStateMachine>;
   public function advance(dt:Float):Void;
-  public function sample(visit:((sampled:js.lib.Float32Array, channel:flight.esm.types.animation.Types.AnimationChannel, index:Float) -> Void), out:js.lib.Float32Array):Void;
-  public function sampleChannel(channelIndex:Float, out:js.lib.Float32Array):Bool;
+  public function sample(visit:((sampled:js.lib.Float64Array, channel:flight.esm.types.animation.Types.AnimationChannel, index:Float) -> Void), out:js.lib.Float64Array):Void;
+  public function sampleChannel(channelIndex:Float, out:js.lib.Float64Array):Bool;
   public function setWeight(layerIndex:Float, weight:Float):Bool;
   public static function create(layers:Array<flight.esm.types.animation.Types.AnimationLayer>):flight.esm.types.oop.Types.AnimationLayerStack;
   public static function from(raw:flight.esm.types.animation.Types.AnimationLayerStack):flight.esm.types.oop.Types.AnimationLayerStack;
@@ -215,13 +215,13 @@ extern class AnimationRootMotionExtractor {
   public final channel:flight.esm.types.oop.Types.AnimationChannel;
   public final channelIndex:Float;
   public final clip:flight.esm.types.oop.Types.AnimationClip;
-  public final cycleDelta:js.lib.Float32Array;
-  public final fromMotion:js.lib.Float32Array;
-  public final fromSample:js.lib.Float32Array;
-  public final powerScratch:js.lib.Float32Array;
-  public final startSample:js.lib.Float32Array;
-  public final toMotion:js.lib.Float32Array;
-  public final toSample:js.lib.Float32Array;
+  public final cycleDelta:js.lib.Float64Array;
+  public final fromMotion:js.lib.Float64Array;
+  public final fromSample:js.lib.Float64Array;
+  public final powerScratch:js.lib.Float64Array;
+  public final startSample:js.lib.Float64Array;
+  public final toMotion:js.lib.Float64Array;
+  public final toSample:js.lib.Float64Array;
   public static function create(clip:Dynamic, channelIndex:Float):flight.esm.types.oop.Types.AnimationRootMotionExtractor;
   public static function from(raw:flight.esm.types.animation.Types.AnimationRootMotionExtractor):flight.esm.types.oop.Types.AnimationRootMotionExtractor;
 }
@@ -232,7 +232,7 @@ extern class AnimationSampleAccumulator {
   public final raw:flight.esm.types.animation.Types.AnimationSampleAccumulator;
   public final components:Float;
   public final quaternion:Bool;
-  public final values:js.lib.Float32Array;
+  public final values:js.lib.Float64Array;
   public final weight:Float;
   public function accumulate(sample:Dynamic, weight:Float):Void;
   public function reset():Void;
@@ -248,9 +248,9 @@ extern class AnimationStateMachine {
   public final channels:Array<flight.esm.types.animation.Types.AnimationStateMachineChannel>;
   public final currentState:flight.esm.types.oop.Types.AnimationStateMachineState;
   public final currentStateIndex:Float;
-  public final fromSample:js.lib.Float32Array;
+  public final fromSample:js.lib.Float64Array;
   public final states:Array<flight.esm.types.animation.Types.AnimationStateMachineState>;
-  public final toSample:js.lib.Float32Array;
+  public final toSample:js.lib.Float64Array;
   public function transitionCurve(t:Float):Float;
   public final transitionDuration:Float;
   public final transitionElapsed:Float;
@@ -260,8 +260,8 @@ extern class AnimationStateMachine {
   public function advance(dt:Float):Void;
   public function createLayer(?options:Null<flight.esm.types.animation.Types.AnimationLayerOptions>):flight.esm.types.animation.Types.AnimationLayer;
   public function isTransitioning():Bool;
-  public function sample(visit:((sampled:js.lib.Float32Array, channel:flight.esm.types.animation.Types.AnimationChannel, index:Float) -> Void), out:js.lib.Float32Array):Void;
-  public function sampleChannel(channelIndex:Float, out:js.lib.Float32Array):Bool;
+  public function sample(visit:((sampled:js.lib.Float64Array, channel:flight.esm.types.animation.Types.AnimationChannel, index:Float) -> Void), out:js.lib.Float64Array):Void;
+  public function sampleChannel(channelIndex:Float, out:js.lib.Float64Array):Bool;
   public function transition(toState:Dynamic, duration:Float, ?curve:Null<((t:Float) -> Float)>):Bool;
   public static function create(states:Array<flight.esm.types.animation.Types.AnimationStateMachineState>, ?initialState:Dynamic):flight.esm.types.oop.Types.AnimationStateMachine;
   public static function from(raw:flight.esm.types.animation.Types.AnimationStateMachine):flight.esm.types.oop.Types.AnimationStateMachine;
@@ -289,7 +289,7 @@ extern class AnimationTrack {
   public final times:Dynamic;
   public final values:Dynamic;
   public function clone():flight.esm.types.oop.Types.AnimationTrack;
-  public function sample(t:Float, out:js.lib.Float32Array):Void;
+  public function sample(t:Float, out:js.lib.Float64Array):Void;
   public function trim(startTime:Float, endTime:Float):flight.esm.types.oop.Types.AnimationTrack;
   public function validate():Null<Array<flight.esm.types.animation.Types.AnimationTrackValidationDiagnostic>>;
   public static function create(opts:Dynamic):flight.esm.types.oop.Types.AnimationTrack;
@@ -3759,6 +3759,15 @@ extern class HalftoneEffect {
   public function normalize(out:Dynamic):Bool;
   public static function create(?options:Dynamic):flight.esm.types.oop.Types.HalftoneEffect;
   public static function from(raw:flight.esm.types.effects_contract.Types.HalftoneEffect):flight.esm.types.oop.Types.HalftoneEffect;
+}
+
+@:jsRequire("@flighthq/oop", "HasAppearance")
+extern class HasAppearance {
+  public function new(raw:flight.esm.types.node.Types.HasAppearance);
+  public final raw:flight.esm.types.node.Types.HasAppearance;
+  public final alpha:Float;
+  public final visible:Bool;
+  public static function from(raw:flight.esm.types.node.Types.HasAppearance):flight.esm.types.oop.Types.HasAppearance;
 }
 
 @:jsRequire("@flighthq/oop", "HemisphereLight")

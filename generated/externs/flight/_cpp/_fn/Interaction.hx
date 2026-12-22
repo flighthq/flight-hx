@@ -9,8 +9,6 @@ extern class Interaction {
 	public static function hitTestNode2dsShape(source:flight._cpp.FlightNode, other:flight._cpp.FlightNode):Bool;
 	@:native("flight_disable_interaction_guards")
 	public static function disableInteractionGuards():Void;
-	@:native("flight_enable_interaction_guards")
-	public static function enableInteractionGuards():Void;
 	@:native("flight_explain_interaction_hit_eligibility")
 	public static function explainInteractionHitEligibility(node:flight._cpp.FlightNode):flight._cpp.InteractionHitEligibility;
 	@:native("flight_create_focus_manager")

@@ -126,6 +126,8 @@ private extern class Bindings {
 	public static function clearAppStepOptionsMaxDeltaTime(a0:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_clear_app_step_options_max_updates_per_frame")
 	public static function clearAppStepOptionsMaxUpdatesPerFrame(a0:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_clear_appearance_flags")
+	public static function clearAppearanceFlags():Int;
 	@:hlNative("flight", "flight_clear_area_light_options_casts_shadow")
 	public static function clearAreaLightOptionsCastsShadow(a0:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_clear_area_light_options_color")
@@ -3779,6 +3781,8 @@ private extern class Bindings {
 	public static function clearAppStepOptionsMaxDeltaTime(a0:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_clear_app_step_options_max_updates_per_frame")
 	public static function clearAppStepOptionsMaxUpdatesPerFrame(a0:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_clear_appearance_flags")
+	public static function clearAppearanceFlags():Int;
 	@:native("flight_clear_area_light_options_casts_shadow")
 	public static function clearAreaLightOptionsCastsShadow(a0:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_clear_area_light_options_color")
@@ -7795,6 +7799,14 @@ class NativeClear {
 		var result = Bindings.clearAppStepOptionsMaxUpdatesPerFrame((a0 == null ? null : a0.raw));
 		#else
 		var result = Bindings.clearAppStepOptionsMaxUpdatesPerFrame((a0 == null ? null : a0.raw));
+		#end
+		return result;
+	}
+	public static inline function clearAppearanceFlags():Int {
+		#if hl
+		var result = Bindings.clearAppearanceFlags();
+		#else
+		var result = Bindings.clearAppearanceFlags();
 		#end
 		return result;
 	}

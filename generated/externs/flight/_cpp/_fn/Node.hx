@@ -1,6 +1,16 @@
 package flight._cpp._fn;
 
 extern class Node {
+	@:native("flight_add_appearance_flags")
+	public static function addAppearanceFlags(flags:Int, mask:Int):Int;
+	@:native("flight_any_appearance_flags")
+	public static function anyAppearanceFlags(flags:Int, mask:Int):Bool;
+	@:native("flight_clear_appearance_flags")
+	public static function clearAppearanceFlags():Int;
+	@:native("flight_has_appearance_flags")
+	public static function hasAppearanceFlags(flags:Int, mask:Int):Bool;
+	@:native("flight_remove_appearance_flags")
+	public static function removeAppearanceFlags(flags:Int, mask:Int):Int;
 	@:native("flight_compute_node_bounds_rectangle")
 	public static function computeNodeBoundsRectangle(out:flight._cpp.Rectangle, source:flight._cpp.FlightNode, targetCoordinateSpace:Null<flight._cpp.FlightNode>):Void;
 	@:native("flight_compute_node_root_local_bounds_rectangle")

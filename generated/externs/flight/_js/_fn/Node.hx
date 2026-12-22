@@ -2,6 +2,16 @@ package flight._js._fn;
 
 @:jsRequire("@flighthq/node")
 extern class Node {
+	@:native("addAppearanceFlags")
+	public static function addAppearanceFlags(flags:Int, mask:Int):Int;
+	@:native("anyAppearanceFlags")
+	public static function anyAppearanceFlags(flags:Int, mask:Int):Bool;
+	@:native("clearAppearanceFlags")
+	public static function clearAppearanceFlags():Int;
+	@:native("hasAppearanceFlags")
+	public static function hasAppearanceFlags(flags:Int, mask:Int):Bool;
+	@:native("removeAppearanceFlags")
+	public static function removeAppearanceFlags(flags:Int, mask:Int):Int;
 	@:native("computeNodeBoundsRectangle")
 	public static function computeNodeBoundsRectangle(out:flight._js.Rectangle, source:Dynamic, targetCoordinateSpace:Null<Dynamic>):Void;
 	@:native("computeNodeRootLocalBoundsRectangle")

@@ -10,7 +10,13 @@ extern class Contract {
   public static final StatechartTransitionStatus:{ ConditionsUnmet:String, ExitTimePending:String, InvalidRegion:String, MissingRegionDuration:String, NoTransitions:String, Ready:String, Transitioning:String };
   public static function advanceStatechartInstance(instance:flight.esm.types.statechart.Types.StatechartInstance, deltaTime:Float):Float;
   public static function areStatechartGuardsEnabled(instance:flight.esm.types.statechart.Types.StatechartInstance):Bool;
+  public static function createStatechart(inputs:Array<flight.esm.types.statechart.Types.StatechartInput>, regions:Array<flight.esm.types.statechart.Types.StatechartRegion>):flight.esm.types.statechart.Types.Statechart;
+  public static function createStatechartCondition(inputIndex:Float, comparison:flight.esm.types.statechart.Types.StatechartComparison, value:Float):flight.esm.types.statechart.Types.StatechartCondition;
+  public static function createStatechartInput(kind:flight.esm.types.statechart.Types.StatechartInputKind, initialValue:Float):flight.esm.types.statechart.Types.StatechartInput;
   public static function createStatechartInstance(chart:flight.esm.types.statechart.Types.Statechart):flight.esm.types.statechart.Types.StatechartInstance;
+  public static function createStatechartRegion(initialStateIndex:Float, states:Array<flight.esm.types.statechart.Types.StatechartState>):flight.esm.types.statechart.Types.StatechartRegion;
+  public static function createStatechartState(kind:String, transitions:Array<flight.esm.types.statechart.Types.StatechartTransition>):flight.esm.types.statechart.Types.StatechartState;
+  public static function createStatechartTransition(targetStateIndex:Float, durationMs:Float, exitTimeRatio:Float, conditions:Array<flight.esm.types.statechart.Types.StatechartCondition>):flight.esm.types.statechart.Types.StatechartTransition;
   public static function disableStatechartGuards(instance:flight.esm.types.statechart.Types.StatechartInstance):Void;
   public static function enableStatechartGuards(instance:flight.esm.types.statechart.Types.StatechartInstance, logState:flight.esm.types.log.Types.LogState, clock:(() -> Float)):Void;
   public static function enableStatechartSignals(instance:flight.esm.types.statechart.Types.StatechartInstance):flight.esm.types.statechart.Types.StatechartSignals;

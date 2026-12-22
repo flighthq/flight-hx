@@ -12708,6 +12708,46 @@ class CallbackEnableGlyphAtlasGuardsArg4 {
 }
 
 @:unreflective
+class CallbackEnableInteractionGuardsArg1 {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):CallbackEnableInteractionGuardsArg1 {
+		var handle = new CallbackEnableInteractionGuardsArg1();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Function<cpp.RawPointer<cpp.Void>->cpp.Float64, cpp.abi.Abi>;
+	public static inline function fromRaw(value:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.Float64, cpp.abi.Abi>):CallbackEnableInteractionGuardsArg1 {
+		var handle = new CallbackEnableInteractionGuardsArg1();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
+class CallbackEnableInteractionGuardsArg3 {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):CallbackEnableInteractionGuardsArg3 {
+		var handle = new CallbackEnableInteractionGuardsArg3();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>;
+	public static inline function fromRaw(value:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>):CallbackEnableInteractionGuardsArg3 {
+		var handle = new CallbackEnableInteractionGuardsArg3();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
 class CallbackEnableLayoutGuardsWithArg1 {
 	private inline function new() {}
 	#if hl

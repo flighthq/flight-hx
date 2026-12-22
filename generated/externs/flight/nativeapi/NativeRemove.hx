@@ -6,6 +6,8 @@ private extern class Bindings {
 	#if hl
 	@:hlNative("flight", "flight_remove_accessibility_node")
 	public static function removeAccessibilityNode(a0:hl.Bytes, a1:hl.Bytes, a2:hl.Ref<Int>):Bool;
+	@:hlNative("flight", "flight_remove_appearance_flags")
+	public static function removeAppearanceFlags(a0:Int, a1:Int):Int;
 	@:hlNative("flight", "flight_remove_clock_child")
 	public static function removeClockChild(a0:hl.Bytes, a1:hl.Bytes):Void;
 	@:hlNative("flight", "flight_remove_directory")
@@ -75,6 +77,8 @@ private extern class Bindings {
 	#else
 	@:native("flight_remove_accessibility_node")
 	public static function removeAccessibilityNode(a0:cpp.Star<cpp.Void>, a1:cpp.ConstCharStar, a2:cpp.RawPointer<cpp.UInt32>):Bool;
+	@:native("flight_remove_appearance_flags")
+	public static function removeAppearanceFlags(a0:Int, a1:Int):Int;
 	@:native("flight_remove_clock_child")
 	public static function removeClockChild(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>):Void;
 	@:native("flight_remove_directory")
@@ -154,6 +158,14 @@ class NativeRemove {
 		var result = Bindings.removeAccessibilityNode((a0 == null ? null : a0.raw), (cast a1 : cpp.ConstCharStar), cpp.RawPointer.addressOf(v2));
 		#end
 		a2.value = cast v2;
+		return result;
+	}
+	public static inline function removeAppearanceFlags(a0:Int, a1:Int):Int {
+		#if hl
+		var result = Bindings.removeAppearanceFlags(a0, a1);
+		#else
+		var result = Bindings.removeAppearanceFlags(a0, a1);
+		#end
 		return result;
 	}
 	public static inline function removeClockChild(a0:flight.nativeapi.Handles.HandleRefOfClock, a1:flight.nativeapi.Handles.HandleRefOfClock):Void {

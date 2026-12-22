@@ -130,6 +130,8 @@ private extern class Bindings {
 	public static function hasAppStepOptionsMaxDeltaTime(a0:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_has_app_step_options_max_updates_per_frame")
 	public static function hasAppStepOptionsMaxUpdatesPerFrame(a0:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_has_appearance_flags")
+	public static function hasAppearanceFlags(a0:Int, a1:Int):Bool;
 	@:hlNative("flight", "flight_has_area_light_options_casts_shadow")
 	public static function hasAreaLightOptionsCastsShadow(a0:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_has_area_light_options_color")
@@ -3771,6 +3773,8 @@ private extern class Bindings {
 	public static function hasAppStepOptionsMaxDeltaTime(a0:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_has_app_step_options_max_updates_per_frame")
 	public static function hasAppStepOptionsMaxUpdatesPerFrame(a0:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_has_appearance_flags")
+	public static function hasAppearanceFlags(a0:Int, a1:Int):Bool;
 	@:native("flight_has_area_light_options_casts_shadow")
 	public static function hasAreaLightOptionsCastsShadow(a0:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_has_area_light_options_color")
@@ -7790,6 +7794,14 @@ class NativeHas {
 		var result = Bindings.hasAppStepOptionsMaxUpdatesPerFrame((a0 == null ? null : a0.raw));
 		#else
 		var result = Bindings.hasAppStepOptionsMaxUpdatesPerFrame((a0 == null ? null : a0.raw));
+		#end
+		return result;
+	}
+	public static inline function hasAppearanceFlags(a0:Int, a1:Int):Bool {
+		#if hl
+		var result = Bindings.hasAppearanceFlags(a0, a1);
+		#else
+		var result = Bindings.hasAppearanceFlags(a0, a1);
 		#end
 		return result;
 	}

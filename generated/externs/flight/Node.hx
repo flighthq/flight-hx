@@ -1,6 +1,81 @@
 package flight;
 
 #if (js && flight_esm)
+extern inline function addAppearanceFlags(flags:Int, mask:Int):Int {
+	return flight._js._fn.Node.addAppearanceFlags(flags, mask);
+}
+#else
+extern inline function addAppearanceFlags(flags:Int, mask:Int):Int {
+#if hl
+	return flight._hl._fn.Node.addAppearanceFlags(flags, mask);
+#elseif cpp
+	return flight._cpp._fn.Node.addAppearanceFlags(flags, mask);
+#else
+	#error "flight.Node: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
+extern inline function anyAppearanceFlags(flags:Int, mask:Int):Bool {
+	return flight._js._fn.Node.anyAppearanceFlags(flags, mask);
+}
+#else
+extern inline function anyAppearanceFlags(flags:Int, mask:Int):Bool {
+#if hl
+	return flight._hl._fn.Node.anyAppearanceFlags(flags, mask);
+#elseif cpp
+	return flight._cpp._fn.Node.anyAppearanceFlags(flags, mask);
+#else
+	#error "flight.Node: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
+extern inline function clearAppearanceFlags():Int {
+	return flight._js._fn.Node.clearAppearanceFlags();
+}
+#else
+extern inline function clearAppearanceFlags():Int {
+#if hl
+	return flight._hl._fn.Node.clearAppearanceFlags();
+#elseif cpp
+	return flight._cpp._fn.Node.clearAppearanceFlags();
+#else
+	#error "flight.Node: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
+extern inline function hasAppearanceFlags(flags:Int, mask:Int):Bool {
+	return flight._js._fn.Node.hasAppearanceFlags(flags, mask);
+}
+#else
+extern inline function hasAppearanceFlags(flags:Int, mask:Int):Bool {
+#if hl
+	return flight._hl._fn.Node.hasAppearanceFlags(flags, mask);
+#elseif cpp
+	return flight._cpp._fn.Node.hasAppearanceFlags(flags, mask);
+#else
+	#error "flight.Node: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
+extern inline function removeAppearanceFlags(flags:Int, mask:Int):Int {
+	return flight._js._fn.Node.removeAppearanceFlags(flags, mask);
+}
+#else
+extern inline function removeAppearanceFlags(flags:Int, mask:Int):Int {
+#if hl
+	return flight._hl._fn.Node.removeAppearanceFlags(flags, mask);
+#elseif cpp
+	return flight._cpp._fn.Node.removeAppearanceFlags(flags, mask);
+#else
+	#error "flight.Node: no backend for this target."
+#end
+}
+#end
+#if (js && flight_esm)
 extern inline function computeNodeBoundsRectangle(out:Rectangle, source:Dynamic, targetCoordinateSpace:Null<Dynamic>):Void {
 	flight._js._fn.Node.computeNodeBoundsRectangle(out, source, targetCoordinateSpace);
 }

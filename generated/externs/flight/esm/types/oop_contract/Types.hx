@@ -383,6 +383,8 @@ typedef GuiDialog = flight.esm.types.oop.Types.GuiDialog;
 
 typedef HalftoneEffect = flight.esm.types.oop.Types.HalftoneEffect;
 
+typedef HasAppearance = flight.esm.types.oop.Types.HasAppearance;
+
 typedef HemisphereLight = flight.esm.types.oop.Types.HemisphereLight;
 
 typedef HslColor = flight.esm.types.oop.Types.HslColor;

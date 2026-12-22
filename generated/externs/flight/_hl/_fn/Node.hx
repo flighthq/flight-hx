@@ -1,6 +1,16 @@
 package flight._hl._fn;
 
 extern class Node {
+	@:hlNative("flight", "flight_add_appearance_flags")
+	public static function addAppearanceFlags(flags:Int, mask:Int):Int;
+	@:hlNative("flight", "flight_any_appearance_flags")
+	public static function anyAppearanceFlags(flags:Int, mask:Int):Bool;
+	@:hlNative("flight", "flight_clear_appearance_flags")
+	public static function clearAppearanceFlags():Int;
+	@:hlNative("flight", "flight_has_appearance_flags")
+	public static function hasAppearanceFlags(flags:Int, mask:Int):Bool;
+	@:hlNative("flight", "flight_remove_appearance_flags")
+	public static function removeAppearanceFlags(flags:Int, mask:Int):Int;
 	@:hlNative("flight", "flight_compute_node_bounds_rectangle")
 	public static function computeNodeBoundsRectangle(out:flight._hl.Rectangle, source:flight._hl.FlightNode, targetCoordinateSpace:Null<flight._hl.FlightNode>):Void;
 	@:hlNative("flight", "flight_compute_node_root_local_bounds_rectangle")

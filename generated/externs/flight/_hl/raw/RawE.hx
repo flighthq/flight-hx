@@ -414,6 +414,8 @@ extern class RawE {
 	public static function enableGlyphAtlasGuards(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes, arg3:hl.Bytes, arg4:hl.Bytes):Void;
 	@:hlNative("flight", "flight_enable_instanced_mesh_signals")
 	public static function enableInstancedMeshSignals(arg0:flight._hl.FlightNode):hl.Bytes;
+	@:hlNative("flight", "flight_enable_interaction_guards")
+	public static function enableInteractionGuards(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes, arg3:hl.Bytes):Void;
 	@:hlNative("flight", "flight_enable_layout_guards_with")
 	public static function enableLayoutGuardsWith(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes, arg3:hl.Bytes):Void;
 	@:hlNative("flight", "flight_enable_load_options_progress")

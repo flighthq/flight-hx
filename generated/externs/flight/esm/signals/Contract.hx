@@ -20,6 +20,7 @@ extern class Contract {
   public static function disconnectSignalScope(scope:flight.esm.types.signals.Types.SignalScope):Void;
   public static function emitSignal<T>(signal:flight.esm.types.signals.Types.Signal<T>, args:T):Void;
   public static function emitSignalSafe<T>(signal:flight.esm.types.signals.Types.Signal<T>, args:T):Void;
+  public static function getSignalSlotCount<T>(signal:flight.esm.types.signals.Types.Signal<T>):Float;
   public static function hasSignalSlots<T>(signal:flight.esm.types.signals.Types.Signal<T>):Bool;
   public static function initializeSignal<T>(out:flight.esm.types.signals.Types.Signal<T>):Void;
   public static function initializeSignalScope(out:flight.esm.types.signals.Types.SignalScope):Void;

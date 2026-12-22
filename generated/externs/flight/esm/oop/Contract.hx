@@ -193,6 +193,7 @@ extern class Contract {
   public static final GrayscaleAdjustment:Dynamic;
   public static final GuiDialog:Dynamic;
   public static final HalftoneEffect:Dynamic;
+  public static final HasAppearance:Dynamic;
   public static final HemisphereLight:Dynamic;
   public static final HslColor:Dynamic;
   public static final HsvColor:Dynamic;
