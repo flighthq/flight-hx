@@ -10,7 +10,7 @@
       },
       {
         "path": "patches/flight/0024-skip-interaction-guards.patch",
-        "sha256": "6e5e48b8547f7267f9cfee0ec300d16271a03a8ad468db1854ff0eab2729194c"
+        "sha256": "1663ac42c79d4f782684b6ca49b71e2a45053d9aa1816ee879c11d471b5d297a"
       }
     ]
   },

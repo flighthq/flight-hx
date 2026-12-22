@@ -10,7 +10,8 @@ extern and native artifact manifests record each patch hash.
   generic `_hl`/`_cpp` extern would add a nonexistent count parameter and
   generation is refused. Drop it once Flight lists the function itself.
 - `0024-skip-interaction-guards.patch` adds `enable_interaction_guards` to the
-  reviewed `NATIVE_SKIPS` and retained-callback carrier lists, beside the other
+  reviewed `NATIVE_SKIPS` and retained-callback carrier lists (and the carrier
+  count, 31 to 32), beside the other
   clock-callback `enable_*_guards` functions, for the same reason. Drop it once
   Flight lists the function itself.
 
