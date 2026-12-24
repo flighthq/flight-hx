@@ -8,7 +8,8 @@ import flight.Compression;
 class Smoke {
   static inline function bytePointer(bytes:haxe.io.Bytes) {
     #if cpp
-    final pointer:cpp.Pointer<cpp.Void> = cpp.Pointer.ofArray(bytes.getData()).reinterpret();
+    // Byte slices cross as `const uint8_t *`; C++ converts `unsigned char *` to it but not `void *`.
+    final pointer:cpp.Pointer<cpp.UInt8> = cpp.Pointer.ofArray(bytes.getData());
     return pointer.ptr;
     #else
     return bytes.getData().bytes;
