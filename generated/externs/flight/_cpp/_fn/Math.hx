@@ -84,31 +84,31 @@ extern class Math {
 	@:native("flight_create_random_source")
 	public static function createRandomSource(seed:Int):flight._cpp.RandomSource;
 	@:native("flight_random_exponential")
-	public static function randomExponential(randomFn:cpp.Star<cpp.Void>, randomCtx:cpp.Star<cpp.Void>, rate:Float):Float;
+	public static function randomExponential(randomFn:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.Float64, cpp.abi.Abi>, randomCtx:cpp.Star<cpp.Void>, rate:Float):Float;
 	@:native("flight_random_gaussian")
-	public static function randomGaussian(randomFn:cpp.Star<cpp.Void>, randomCtx:cpp.Star<cpp.Void>, mean:Float, standardDeviation:Float):Float;
+	public static function randomGaussian(randomFn:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.Float64, cpp.abi.Abi>, randomCtx:cpp.Star<cpp.Void>, mean:Float, standardDeviation:Float):Float;
 	@:native("flight_random_gaussian_pair")
-	public static function randomGaussianPair(randomFn:cpp.Star<cpp.Void>, randomCtx:cpp.Star<cpp.Void>, mean:Float, standardDeviation:Float, out0:cpp.RawPointer<cpp.Float64>, out1:cpp.RawPointer<cpp.Float64>):Void;
+	public static function randomGaussianPair(randomFn:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.Float64, cpp.abi.Abi>, randomCtx:cpp.Star<cpp.Void>, mean:Float, standardDeviation:Float, out0:cpp.RawPointer<cpp.Float64>, out1:cpp.RawPointer<cpp.Float64>):Void;
 	@:native("flight_random_inside_unit_disc")
-	public static function randomInsideUnitDisc(out:cpp.Star<cpp.Void>, randomFn:cpp.Star<cpp.Void>, randomCtx:cpp.Star<cpp.Void>):Void;
+	public static function randomInsideUnitDisc(out:cpp.Star<cpp.Void>, randomFn:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.Float64, cpp.abi.Abi>, randomCtx:cpp.Star<cpp.Void>):Void;
 	@:native("flight_random_inside_unit_sphere")
-	public static function randomInsideUnitSphere(out:cpp.Star<cpp.Void>, randomFn:cpp.Star<cpp.Void>, randomCtx:cpp.Star<cpp.Void>):Void;
+	public static function randomInsideUnitSphere(out:cpp.Star<cpp.Void>, randomFn:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.Float64, cpp.abi.Abi>, randomCtx:cpp.Star<cpp.Void>):Void;
 	@:native("flight_random_on_unit_circle")
-	public static function randomOnUnitCircle(out:cpp.Star<cpp.Void>, randomFn:cpp.Star<cpp.Void>, randomCtx:cpp.Star<cpp.Void>):Void;
+	public static function randomOnUnitCircle(out:cpp.Star<cpp.Void>, randomFn:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.Float64, cpp.abi.Abi>, randomCtx:cpp.Star<cpp.Void>):Void;
 	@:native("flight_random_on_unit_sphere")
-	public static function randomOnUnitSphere(out:cpp.Star<cpp.Void>, randomFn:cpp.Star<cpp.Void>, randomCtx:cpp.Star<cpp.Void>):Void;
+	public static function randomOnUnitSphere(out:cpp.Star<cpp.Void>, randomFn:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.Float64, cpp.abi.Abi>, randomCtx:cpp.Star<cpp.Void>):Void;
 	@:native("flight_random_poisson")
-	public static function randomPoisson(randomFn:cpp.Star<cpp.Void>, randomCtx:cpp.Star<cpp.Void>, lambda:Float):Int;
+	public static function randomPoisson(randomFn:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.Float64, cpp.abi.Abi>, randomCtx:cpp.Star<cpp.Void>, lambda:Float):Int;
 	@:native("flight_random_weighted")
-	public static function randomWeighted(randomFn:cpp.Star<cpp.Void>, randomCtx:cpp.Star<cpp.Void>, weights:cpp.Star<cpp.Float64>, weightsLen:Int):Int;
+	public static function randomWeighted(randomFn:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.Float64, cpp.abi.Abi>, randomCtx:cpp.Star<cpp.Void>, weights:cpp.Star<cpp.Float64>, weightsLen:Int):Int;
 	@:native("flight_random_bool")
-	public static function randomBool(randomFn:cpp.Star<cpp.Void>, randomCtx:cpp.Star<cpp.Void>, probability:Float):Bool;
+	public static function randomBool(randomFn:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.Float64, cpp.abi.Abi>, randomCtx:cpp.Star<cpp.Void>, probability:Float):Bool;
 	@:native("flight_random_int")
-	public static function randomInt(randomFn:cpp.Star<cpp.Void>, randomCtx:cpp.Star<cpp.Void>, min:Int, max:Int):Int;
+	public static function randomInt(randomFn:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.Float64, cpp.abi.Abi>, randomCtx:cpp.Star<cpp.Void>, min:Int, max:Int):Int;
 	@:native("flight_random_range")
-	public static function randomRange(randomFn:cpp.Star<cpp.Void>, randomCtx:cpp.Star<cpp.Void>, min:Float, max:Float):Float;
+	public static function randomRange(randomFn:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.Float64, cpp.abi.Abi>, randomCtx:cpp.Star<cpp.Void>, min:Float, max:Float):Float;
 	@:native("flight_random_sign")
-	public static function randomSign(randomFn:cpp.Star<cpp.Void>, randomCtx:cpp.Star<cpp.Void>):Float;
+	public static function randomSign(randomFn:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.Float64, cpp.abi.Abi>, randomCtx:cpp.Star<cpp.Void>):Float;
 	@:native("flight_ceil_to")
 	public static function ceilTo(value:Float, step:Float):Float;
 	@:native("flight_euclidean_mod")

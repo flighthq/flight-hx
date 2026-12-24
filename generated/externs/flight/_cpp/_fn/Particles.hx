@@ -2,7 +2,7 @@ package flight._cpp._fn;
 
 extern class Particles {
 	@:native("flight_build_particle_curve")
-	public static function buildParticleCurve(out:cpp.Star<cpp.Void>, fFn:cpp.Star<cpp.Void>, fCtx:cpp.Star<cpp.Void>, samples:Int):Void;
+	public static function buildParticleCurve(out:cpp.Star<cpp.Void>, fFn:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.Float32->cpp.Float32, cpp.abi.Abi>, fCtx:cpp.Star<cpp.Void>, samples:Int):Void;
 	@:native("flight_lerp_hsv_direct")
 	public static function lerpHsvDirect(out:cpp.Star<cpp.Void>, outLen:Int, offset:Int, r0:Single, g0:Single, b0:Single, r1:Single, g1:Single, b1:Single, t:Single):Void;
 	@:native("flight_lerp_hsv_in_place")

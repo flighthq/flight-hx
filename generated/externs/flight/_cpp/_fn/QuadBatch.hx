@@ -34,7 +34,7 @@ extern class QuadBatch {
 	@:native("flight_hit_test_quad_batch_point_xy")
 	public static function hitTestQuadBatchPointXy(source:flight._cpp.FlightNode, x:Float, y:Float):Int;
 	@:native("flight_iterate_quad_batch_instances")
-	public static function iterateQuadBatchInstances(source:flight._cpp.FlightNode, visitorFn:cpp.Star<cpp.Void>, visitorCtx:cpp.Star<cpp.Void>):Void;
+	public static function iterateQuadBatchInstances(source:flight._cpp.FlightNode, visitorFn:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.SizeT->cpp.UInt16->cpp.RawPointer<cpp.Void>->cpp.SizeT->Void, cpp.abi.Abi>, visitorCtx:cpp.Star<cpp.Void>):Void;
 	@:native("flight_quad_batch_kind")
 	public static function quadBatchKind():cpp.ConstCharStar;
 	@:native("flight_remove_quad_batch_instance")

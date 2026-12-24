@@ -20,7 +20,7 @@ extern class Animation {
 	@:native("flight_advance_animation_blend_tree")
 	public static function advanceAnimationBlendTree(tree:flight._cpp.AnimationBlendTree, dt:Float):Void;
 	@:native("flight_sample_animation_blend_tree")
-	public static function sampleAnimationBlendTree(out:cpp.Star<cpp.Void>, outLen:Int, tree:flight._cpp.AnimationBlendTree, visitFn:cpp.Star<cpp.Void>, visitCtx:cpp.Star<cpp.Void>):Void;
+	public static function sampleAnimationBlendTree(out:cpp.Star<cpp.Void>, outLen:Int, tree:flight._cpp.AnimationBlendTree, visitFn:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.SizeT->cpp.RawPointer<cpp.Void>->cpp.SizeT->Void, cpp.abi.Abi>, visitCtx:cpp.Star<cpp.Void>):Void;
 	@:native("flight_sample_animation_blend_tree_channel")
 	public static function sampleAnimationBlendTreeChannel(out:cpp.Star<cpp.Void>, outLen:Int, tree:flight._cpp.AnimationBlendTree, channelIndex:Int):Bool;
 	@:native("flight_set_animation_blend_tree_input_weight")
@@ -34,7 +34,7 @@ extern class Animation {
 	@:native("flight_get_animation_clip_duration")
 	public static function getAnimationClipDuration(clip:flight._cpp.AnimationClip):Float;
 	@:native("flight_sample_animation_clip")
-	public static function sampleAnimationClip(out:cpp.Star<cpp.Void>, outLen:Int, clip:flight._cpp.AnimationClip, time:Float, visitFn:cpp.Star<cpp.Void>, visitCtx:cpp.Star<cpp.Void>):Void;
+	public static function sampleAnimationClip(out:cpp.Star<cpp.Void>, outLen:Int, clip:flight._cpp.AnimationClip, time:Float, visitFn:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.SizeT->cpp.RawPointer<cpp.Void>->cpp.SizeT->Void, cpp.abi.Abi>, visitCtx:cpp.Star<cpp.Void>):Void;
 	@:native("flight_create_animation_crossfade")
 	public static function createAnimationCrossfade(from:cpp.Star<cpp.Void>, to:cpp.Star<cpp.Void>, duration:Float, opts:flight._cpp.AnimationCrossfadeOptions):flight._cpp.AnimationCrossfade;
 	@:native("flight_advance_animation_crossfade")
@@ -42,7 +42,7 @@ extern class Animation {
 	@:native("flight_is_animation_crossfade_complete")
 	public static function isAnimationCrossfadeComplete(state:flight._cpp.AnimationCrossfade):Bool;
 	@:native("flight_sample_animation_crossfade")
-	public static function sampleAnimationCrossfade(out:cpp.Star<cpp.Void>, outLen:Int, state:flight._cpp.AnimationCrossfade, visitFn:cpp.Star<cpp.Void>, visitCtx:cpp.Star<cpp.Void>):Void;
+	public static function sampleAnimationCrossfade(out:cpp.Star<cpp.Void>, outLen:Int, state:flight._cpp.AnimationCrossfade, visitFn:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.SizeT->cpp.RawPointer<cpp.Void>->cpp.SizeT->Void, cpp.abi.Abi>, visitCtx:cpp.Star<cpp.Void>):Void;
 	@:native("flight_create_animation_blend_tree_layer")
 	public static function createAnimationBlendTreeLayer(blendTree:cpp.Star<cpp.Void>, options:flight._cpp.AnimationLayerOptions):flight._cpp.AnimationLayer;
 	@:native("flight_create_animation_layer_stack")
@@ -52,7 +52,7 @@ extern class Animation {
 	@:native("flight_advance_animation_layer_stack")
 	public static function advanceAnimationLayerStack(stack:flight._cpp.AnimationLayerStack, dt:Float):Void;
 	@:native("flight_sample_animation_layer_stack")
-	public static function sampleAnimationLayerStack(out:cpp.Star<cpp.Void>, outLen:Int, stack:flight._cpp.AnimationLayerStack, visitFn:cpp.Star<cpp.Void>, visitCtx:cpp.Star<cpp.Void>):Void;
+	public static function sampleAnimationLayerStack(out:cpp.Star<cpp.Void>, outLen:Int, stack:flight._cpp.AnimationLayerStack, visitFn:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.SizeT->cpp.RawPointer<cpp.Void>->cpp.SizeT->Void, cpp.abi.Abi>, visitCtx:cpp.Star<cpp.Void>):Void;
 	@:native("flight_sample_animation_layer_stack_channel")
 	public static function sampleAnimationLayerStackChannel(out:cpp.Star<cpp.Void>, outLen:Int, stack:flight._cpp.AnimationLayerStack, channelIndex:Int):Bool;
 	@:native("flight_set_animation_layer_weight")
@@ -86,7 +86,7 @@ extern class Animation {
 	@:native("flight_is_animation_state_machine_transitioning")
 	public static function isAnimationStateMachineTransitioning(machine:flight._cpp.AnimationStateMachine):Bool;
 	@:native("flight_sample_animation_state_machine")
-	public static function sampleAnimationStateMachine(out:cpp.Star<cpp.Void>, outLen:Int, machine:flight._cpp.AnimationStateMachine, visitFn:cpp.Star<cpp.Void>, visitCtx:cpp.Star<cpp.Void>):Void;
+	public static function sampleAnimationStateMachine(out:cpp.Star<cpp.Void>, outLen:Int, machine:flight._cpp.AnimationStateMachine, visitFn:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.SizeT->cpp.RawPointer<cpp.Void>->cpp.SizeT->Void, cpp.abi.Abi>, visitCtx:cpp.Star<cpp.Void>):Void;
 	@:native("flight_sample_animation_state_machine_channel")
 	public static function sampleAnimationStateMachineChannel(out:cpp.Star<cpp.Void>, outLen:Int, machine:flight._cpp.AnimationStateMachine, channelIndex:Int):Bool;
 	@:native("flight_create_animation_track")

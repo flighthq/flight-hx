@@ -64,7 +64,7 @@ extern class Node {
 	@:native("flight_contains_node_child")
 	public static function containsNodeChild(source:flight._cpp.FlightNode, child:flight._cpp.FlightNode):Bool;
 	@:native("flight_for_each_node_child")
-	public static function forEachNodeChild(source:flight._cpp.FlightNode, callback_Fn:cpp.Star<cpp.Void>, callback_Ctx:cpp.Star<cpp.Void>):Void;
+	public static function forEachNodeChild(source:flight._cpp.FlightNode, callback_Fn:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawConstPointer<flight._cpp.raw.types.FlightNode>->cpp.SizeT->Bool, cpp.abi.Abi>, callback_Ctx:cpp.Star<cpp.Void>):Void;
 	@:native("flight_get_node_ancestors")
 	public static function getNodeAncestors(out:flight._cpp.FlightNodeArray, source:flight._cpp.FlightNode):Void;
 	@:native("flight_get_node_child_at")
@@ -126,7 +126,7 @@ extern class Node {
 	@:native("flight_dispose_node_order_list")
 	public static function disposeNodeOrderList(list:flight._cpp.NodeOrderList):Void;
 	@:native("flight_for_each_node_order_list_entry")
-	public static function forEachNodeOrderListEntry(list:flight._cpp.NodeOrderList, callback_Fn:cpp.Star<cpp.Void>, callback_Ctx:cpp.Star<cpp.Void>):Void;
+	public static function forEachNodeOrderListEntry(list:flight._cpp.NodeOrderList, callback_Fn:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawConstPointer<flight._cpp.raw.types.FlightNode>->cpp.Float64->cpp.SizeT->Bool, cpp.abi.Abi>, callback_Ctx:cpp.Star<cpp.Void>):Void;
 	@:native("flight_get_node_order_list_entry_sort_key")
 	public static function getNodeOrderListEntrySortKey(list:flight._cpp.NodeOrderList, node:flight._cpp.FlightNode):Float;
 	@:native("flight_has_node_order_list_entry")
@@ -198,13 +198,13 @@ extern class Node {
 	@:native("flight_compute_scene2d_fit_transform")
 	public static function computeScene2dFitTransform(out:flight._cpp.Matrix, scene2d:flight._cpp.Scene2DFitContext, viewWidth:Float, viewHeight:Float):Void;
 	@:native("flight_find_node")
-	public static function findNode(source:flight._cpp.FlightNode, predicateFn:cpp.Star<cpp.Void>, predicateCtx:cpp.Star<cpp.Void>):Null<flight._cpp.FlightNode>;
+	public static function findNode(source:flight._cpp.FlightNode, predicateFn:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawConstPointer<flight._cpp.raw.types.FlightNode>->Bool, cpp.abi.Abi>, predicateCtx:cpp.Star<cpp.Void>):Null<flight._cpp.FlightNode>;
 	@:native("flight_find_node_by_name")
 	public static function findNodeByName(source:flight._cpp.FlightNode, name:cpp.ConstCharStar):Null<flight._cpp.FlightNode>;
 	@:native("flight_for_each_node_ancestor")
-	public static function forEachNodeAncestor(source:flight._cpp.FlightNode, callback_Fn:cpp.Star<cpp.Void>, callback_Ctx:cpp.Star<cpp.Void>):Void;
+	public static function forEachNodeAncestor(source:flight._cpp.FlightNode, callback_Fn:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawConstPointer<flight._cpp.raw.types.FlightNode>->Bool, cpp.abi.Abi>, callback_Ctx:cpp.Star<cpp.Void>):Void;
 	@:native("flight_for_each_node_descendant")
-	public static function forEachNodeDescendant(source:flight._cpp.FlightNode, callback_Fn:cpp.Star<cpp.Void>, callback_Ctx:cpp.Star<cpp.Void>):Void;
+	public static function forEachNodeDescendant(source:flight._cpp.FlightNode, callback_Fn:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawConstPointer<flight._cpp.raw.types.FlightNode>->Void, cpp.abi.Abi>, callback_Ctx:cpp.Star<cpp.Void>):Void;
 	@:native("flight_get_node_children")
 	public static function getNodeChildren(out:flight._cpp.FlightNodeArray, source:flight._cpp.FlightNode):Void;
 	@:native("flight_get_node_depth")
@@ -214,7 +214,7 @@ extern class Node {
 	@:native("flight_get_node_previous_sibling")
 	public static function getNodePreviousSibling(source:flight._cpp.FlightNode):Null<flight._cpp.FlightNode>;
 	@:native("flight_walk_node_descendants")
-	public static function walkNodeDescendants(source:flight._cpp.FlightNode, visitFn:cpp.Star<cpp.Void>, visitCtx:cpp.Star<cpp.Void>):Bool;
+	public static function walkNodeDescendants(source:flight._cpp.FlightNode, visitFn:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawConstPointer<flight._cpp.raw.types.FlightNode>->Bool, cpp.abi.Abi>, visitCtx:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_create_viewport")
 	public static function createViewport():flight._cpp.Viewport;
 	@:native("flight_get_viewport_aspect")

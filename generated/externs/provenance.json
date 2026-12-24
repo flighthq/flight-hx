@@ -6,7 +6,7 @@
     "patches": [
       {
         "path": "patches/flight/0026-hxcpp-typed-pointer-params.patch",
-        "sha256": "5fb424ca8e16b9cfbd99c93d938cb5afff9c7beb5d6911bb15dd467b38a7374c"
+        "sha256": "936da2d9dc4650522121a9156366c6e6a02fe8964dd4c5f0a6dbf55d96ac5fac"
       }
     ]
   },
@@ -19236,11 +19236,11 @@
     },
     {
       "path": "flight/_cpp/_fn/Animation.hx",
-      "sha256": "69a9b8a51bdd58d899117333e87fe9b9256b04c93a9d5b6cf803b3b82c96cee9"
+      "sha256": "4dfac6c0bee88e07487bd5dadf1ccc7131f766929fe03c40b86181ccc6c7bd97"
     },
     {
       "path": "flight/_cpp/_fn/App.hx",
-      "sha256": "9763d3cd26911ce9e5e55cf355e660f514375009b75b815f0cd5b84cbdfb2732"
+      "sha256": "71a7cf411cb8902ea5e3bb5c0b284fcf468ea290508e52c326c1dd093778ef86"
     },
     {
       "path": "flight/_cpp/_fn/Assets.hx",
@@ -19336,7 +19336,7 @@
     },
     {
       "path": "flight/_cpp/_fn/Easing.hx",
-      "sha256": "7d3885d331a1ca83d9756735314e5be2e9720a9c6f30bb3c516f476f9e019cf0"
+      "sha256": "3c5bd2c409e38092229c871a4af94864e9229608062374e7fcda5eb9463bba7e"
     },
     {
       "path": "flight/_cpp/_fn/Effects.hx",
@@ -19444,7 +19444,7 @@
     },
     {
       "path": "flight/_cpp/_fn/Math.hx",
-      "sha256": "6849130b625e5f855ca6dc21de9b0759141380366b03ab6b1410813df6b25f5d"
+      "sha256": "869798305fe5c6242016e1c9ea4234fe3dac7006c888babfb0576de9f048f341"
     },
     {
       "path": "flight/_cpp/_fn/Media.hx",
@@ -19472,7 +19472,7 @@
     },
     {
       "path": "flight/_cpp/_fn/Node.hx",
-      "sha256": "12712f6387ed8a743125250a811b9cb82ef0be3d3efbc548d24a2ae0127e0c43"
+      "sha256": "defaf4dc494ffb566645f8d144825ad38ad695bbf2d2f695a0bcc829d9f90120"
     },
     {
       "path": "flight/_cpp/_fn/Notification.hx",
@@ -19484,7 +19484,7 @@
     },
     {
       "path": "flight/_cpp/_fn/Particles.hx",
-      "sha256": "333dcc49c9356a3170e04f7e96c7a58f47fe20193ca4c247d2942a582661c820"
+      "sha256": "8ec608d4044b59dd469761e4a01a34e42bcc1e359bdee1b0b786d442174fea64"
     },
     {
       "path": "flight/_cpp/_fn/ParticlesFormats.hx",
@@ -19536,7 +19536,7 @@
     },
     {
       "path": "flight/_cpp/_fn/QuadBatch.hx",
-      "sha256": "25bacaca4ed352f8f51f371c15895d3b73858899e5942d40e271b9f6231bc19a"
+      "sha256": "443e2963d54e87e20b791fc7a17db3f09225571649868213fecec5520ea139fc"
     },
     {
       "path": "flight/_cpp/_fn/RenderWgpu.hx",
@@ -19544,7 +19544,7 @@
     },
     {
       "path": "flight/_cpp/_fn/Requirement.hx",
-      "sha256": "be759d23561537ed315e9baf7b19e7e19a96fc22a59ebf42b3b032982d1b40e1"
+      "sha256": "f17eff6a5eca11b01b5028d90a1503a633e518999abebc8bf7ad70b7ae5e7b6f"
     },
     {
       "path": "flight/_cpp/_fn/RequirementCatalog.hx",

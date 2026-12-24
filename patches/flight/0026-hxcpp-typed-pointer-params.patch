@@ -1,8 +1,8 @@
 diff --git a/crates/flight-bindgen/src/described_extern.rs b/crates/flight-bindgen/src/described_extern.rs
-index b861e002af..eb6e979189 100644
+index b861e002af..ea911d9d2c 100644
 --- a/crates/flight-bindgen/src/described_extern.rs
 +++ b/crates/flight-bindgen/src/described_extern.rs
-@@ -80,11 +80,48 @@ fn get_cpp_raw_type(c_type: &str, class: &str) -> String {
+@@ -80,11 +80,83 @@ fn get_cpp_raw_type(c_type: &str, class: &str) -> String {
          "u16 *" => "cpp.RawPointer<cpp.UInt16>",
          "int *" if c_type.starts_with("uint32_t") => "cpp.RawPointer<cpp.UInt32>",
          "int *" => "cpp.RawPointer<cpp.Int32>",
@@ -12,12 +12,47 @@ index b861e002af..eb6e979189 100644
      return ty.to_string();
  }
  
++/// The typed hxcpp pointer for each C parameter of `symbol` as flight-ffi described it, `None` for
++/// one that stays untyped; `None` when the surface has no description of `symbol`.
++pub(crate) fn get_cpp_typed_params(
++    surface: Option<&FfiSurface>,
++    symbol: &str,
++) -> Option<Vec<Option<String>>> {
++    let described = surface?.described.get(symbol)?;
++    return Some(
++        described
++            .params
++            .iter()
++            .map(|param| get_cpp_typed_pointer(&param.c_type))
++            .collect(),
++    );
++}
++
 +/// The typed `cpp.Star` hxcpp passes for a pointer the C header types, or `None` for `void *` and
 +/// pointers left untyped. C++ converts `T *` to `const T *` and `T **` to `const T * const *`, but
 +/// never `void *` to a typed pointer, so a `cpp.Star<cpp.Void>` argument cannot call these.
 +pub(crate) fn get_cpp_typed_pointer(c_type: &str) -> Option<String> {
-+    let c_type = c_type.split_whitespace().collect::<Vec<_>>().join(" ");
-+    let c_type = c_type.replace(" *", "*").replace('*', " *");
++    let normalize = |ty: &str| {
++        let ty = ty.split_whitespace().collect::<Vec<_>>().join(" ");
++        ty.replace(" *", "*").replace('*', " *").trim().to_string()
++    };
++    // A C function pointer crosses as the `cpp.Function` the raw externs give the same callback.
++    if let Some(open) = c_type.find("(*") {
++        let close = open + c_type[open..].find(")(")?;
++        let params = c_type[close + 2..].strip_suffix(')')?;
++        let mut lanes = params
++            .split(',')
++            .map(normalize)
++            .filter(|param| !param.is_empty() && param != "void")
++            .chain(std::iter::once(normalize(&c_type[..open])))
++            .map(|ty| crate::raw_extern::callback_lane(&ty))
++            .collect::<Option<Vec<_>>>()?;
++        if lanes.len() == 1 {
++            lanes.insert(0, "Void".into());
++        }
++        return Some(format!("cpp.Function<{}, cpp.abi.Abi>", lanes.join("->")));
++    }
++    let c_type = normalize(c_type);
 +    let element = match c_type.trim() {
 +        "const void * const *" => "cpp.Star<cpp.Void>".to_string(),
 +        "const char * const *" => "cpp.ConstCharStar".to_string(),
@@ -51,14 +86,14 @@ index b861e002af..eb6e979189 100644
  /// The extern the description gives `func` on `backend`, or `None` when the description has no such
  /// function or a C carrier has no Haxe type.
  pub fn get_described_extern(
-@@ -294,6 +331,15 @@ fn get_typed_group(
+@@ -294,6 +366,15 @@ fn get_typed_group(
      } else {
          return None;
      };
 +    // hxcpp passes a pointer the header types with that type, not the untyped Rust lowering.
 +    let ty = if backend.name == "_cpp"
 +        && ty == "cpp.Star<cpp.Void>"
-+        && carriers[0].raw.starts_with("cpp.Star<")
++        && (carriers[0].raw.starts_with("cpp.Star<") || carriers[0].raw.starts_with("cpp.Function<"))
 +    {
 +        carriers[0].raw.clone()
 +    } else {
@@ -81,19 +116,21 @@ index cb07bfbef4..545c68e61b 100644
              if other.starts_with("cpp.Function<")
                  || other.starts_with("cpp.Star<flight._cpp.raw.types.")
 diff --git a/crates/flight-bindgen/src/haxe_cpp.rs b/crates/flight-bindgen/src/haxe_cpp.rs
-index efad9c1581..90140aa16d 100644
+index efad9c1581..88a260f2ef 100644
 --- a/crates/flight-bindgen/src/haxe_cpp.rs
 +++ b/crates/flight-bindgen/src/haxe_cpp.rs
-@@ -7,7 +7,7 @@ use crate::byte_result::{
+@@ -7,7 +7,9 @@ use crate::byte_result::{
      BYTE_RESULT_TYPE, NativeByteTarget, byte_result_accessor_externs, byte_result_base_source,
      byte_result_return, byte_result_subclass_source, get_byte_result_optional, has_byte_results,
  };
 -use crate::described_extern::{NativeBackend, get_described_extern};
-+use crate::described_extern::{NativeBackend, get_cpp_typed_pointer, get_described_extern};
++use crate::described_extern::{
++    NativeBackend, get_cpp_typed_params, get_cpp_typed_pointer, get_described_extern,
++};
  use crate::ffi_surface::{FfiSurface, FieldAccess};
  use crate::haxe_common::{
      FLIGHT_NODE_ARRAY_TYPE, FLIGHT_NODE_POINTER_ARRAY_TYPE, FLIGHT_NODE_TYPE, NativeNodeTarget,
-@@ -192,7 +192,7 @@ fn emit_type_file(
+@@ -192,7 +194,7 @@ fn emit_type_file(
      }
  
      if !fields.is_empty() {
@@ -102,7 +139,7 @@ index efad9c1581..90140aa16d 100644
          writeln!(output).unwrap();
      }
  
-@@ -202,6 +202,9 @@ fn emit_type_file(
+@@ -202,6 +204,9 @@ fn emit_type_file(
          let haxe_ty = scalar_to_haxe(&field.ty);
          let haxe_name = to_camel_case(&field.name);
          let ffi_class = format!("{ty}_Ffi");
@@ -112,7 +149,7 @@ index efad9c1581..90140aa16d 100644
  
          writeln!(
              output,
-@@ -213,7 +216,7 @@ fn emit_type_file(
+@@ -213,7 +218,7 @@ fn emit_type_file(
              writeln!(output).unwrap();
              writeln!(
                  output,
@@ -121,7 +158,7 @@ index efad9c1581..90140aa16d 100644
              )
              .unwrap();
          }
-@@ -221,7 +224,7 @@ fn emit_type_file(
+@@ -221,7 +226,7 @@ fn emit_type_file(
              writeln!(output).unwrap();
              writeln!(
                  output,
@@ -130,7 +167,7 @@ index efad9c1581..90140aa16d 100644
              )
              .unwrap();
          }
-@@ -239,7 +242,28 @@ fn emit_type_file(
+@@ -239,7 +244,28 @@ fn emit_type_file(
      output
  }
  
@@ -160,7 +197,7 @@ index efad9c1581..90140aa16d 100644
      let snake = to_snake_case(ty);
      writeln!(output, "private extern class {ty}_Ffi {{").unwrap();
      for (field, access) in fields {
-@@ -251,14 +275,16 @@ fn emit_ffi_class(output: &mut String, ty: &str, fields: &[(&StructField, FieldA
+@@ -251,14 +277,16 @@ fn emit_ffi_class(output: &mut String, ty: &str, fields: &[(&StructField, FieldA
          if access.get {
              writeln!(
                  output,
@@ -179,7 +216,7 @@ index efad9c1581..90140aa16d 100644
              )
              .unwrap();
          }
-@@ -281,7 +307,7 @@ fn emit_methods(
+@@ -281,7 +309,7 @@ fn emit_methods(
          if function_has_native_node(tm.func, ffi_surface) {
              continue;
          }
@@ -188,7 +225,7 @@ index efad9c1581..90140aa16d 100644
              let method_name = derive_method_name(&tm.func.name, ty).unwrap_or_default();
              if seen_names.insert(method_name) {
                  out.push(method);
-@@ -291,7 +317,11 @@ fn emit_methods(
+@@ -291,7 +319,11 @@ fn emit_methods(
      out
  }
  
@@ -201,15 +238,15 @@ index efad9c1581..90140aa16d 100644
      let func = tm.func;
      let method_name = derive_method_name(&func.name, ty)?;
      let haxe_fn_name = to_camel_case(&func.name);
-@@ -354,6 +384,20 @@ fn emit_one_method(ty: &str, tm: &TypeMethod<'_>) -> Option<String> {
+@@ -354,6 +386,20 @@ fn emit_one_method(ty: &str, tm: &TypeMethod<'_>) -> Option<String> {
          None => return_kind_to_haxe(&ret_kind),
      };
  
 +    // Each argument lines up with its C parameter; one the header types takes that typed pointer.
-+    let c_params = native_signature_for(ffi_surface, func).map(|signature| &signature.params);
-+    if let Some(c_params) = c_params.filter(|c_params| c_params.len() == call_args.len()) {
-+        for (arg, c_type) in call_args.iter().zip(c_params) {
-+            let Some(typed) = get_cpp_typed_pointer(c_type) else {
++    let typed_params = get_cpp_typed_params(ffi_surface, &format!("flight_{}", func.name));
++    if let Some(typed_params) = typed_params.filter(|typed| typed.len() == call_args.len()) {
++        for (arg, typed) in call_args.iter().zip(typed_params) {
++            let Some(typed) = typed else {
 +                continue;
 +            };
 +            let untyped = format!("{arg}:cpp.Star<cpp.Void>");
@@ -222,17 +259,15 @@ index efad9c1581..90140aa16d 100644
      let params_str = method_params.join(", ");
      let args_str = call_args.join(", ");
      let module = &tm.module;
-@@ -514,6 +558,18 @@ pub(crate) fn get_facade_extern_signature(
+@@ -514,6 +560,16 @@ pub(crate) fn get_facade_extern_signature(
              haxe_params.push(format!("out{index}:cpp.RawPointer<{storage}>"));
          }
      }
 +    // A pointer the header types crosses as that typed pointer, as the described extern gives it.
-+    if let Some(signature) = signature.filter(|s| s.params.len() == haxe_params.len()) {
-+        for (param, c_type) in haxe_params.iter_mut().zip(&signature.params) {
-+            let (Some(name), Some(typed)) = (
-+                param.strip_suffix(":cpp.Star<cpp.Void>"),
-+                get_cpp_typed_pointer(c_type),
-+            ) else {
++    let typed_params = get_cpp_typed_params(ffi_surface, &format!("flight_{}", func.name));
++    if let Some(typed_params) = typed_params.filter(|typed| typed.len() == haxe_params.len()) {
++        for (param, typed) in haxe_params.iter_mut().zip(typed_params) {
++            let (Some(name), Some(typed)) = (param.strip_suffix(":cpp.Star<cpp.Void>"), typed) else {
 +                continue;
 +            };
 +            *param = format!("{name}:{typed}");
@@ -241,3 +276,16 @@ index efad9c1581..90140aa16d 100644
      return Some((haxe_params, haxe_ret));
  }
  
+diff --git a/crates/flight-bindgen/src/raw_extern.rs b/crates/flight-bindgen/src/raw_extern.rs
+index 1fd46c6722..f0fc69c422 100644
+--- a/crates/flight-bindgen/src/raw_extern.rs
++++ b/crates/flight-bindgen/src/raw_extern.rs
+@@ -212,7 +212,7 @@ pub fn declared_native_symbols(backend_dir: &Path, backend: &str) -> BTreeSet<St
+ 
+ // Callback arguments cross a real function pointer, so the C++ compiler cannot
+ // perform the integer widening permitted for a normal extern call.
+-fn callback_lane(ty: &str) -> Option<String> {
++pub(crate) fn callback_lane(ty: &str) -> Option<String> {
+     let lane = match ty {
+         "void" => "Void",
+         "bool" => "Bool",

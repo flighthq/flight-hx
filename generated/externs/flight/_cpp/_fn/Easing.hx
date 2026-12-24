@@ -102,9 +102,9 @@ extern class Easing {
 	@:native("flight_disable_easing_guards")
 	public static function disableEasingGuards():Void;
 	@:native("flight_get_easing_derivative")
-	public static function getEasingDerivative(easeFn:cpp.Star<cpp.Void>, easeCtx:cpp.Star<cpp.Void>, t:Single, epsilon:Single):Single;
+	public static function getEasingDerivative(easeFn:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.Float32->cpp.Float32, cpp.abi.Abi>, easeCtx:cpp.Star<cpp.Void>, t:Single, epsilon:Single):Single;
 	@:native("flight_write_easing_samples")
-	public static function writeEasingSamples(out:cpp.Star<cpp.Void>, outLen:Int, easeFn:cpp.Star<cpp.Void>, easeCtx:cpp.Star<cpp.Void>):Void;
+	public static function writeEasingSamples(out:cpp.Star<cpp.Void>, outLen:Int, easeFn:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.Float32->cpp.Float32, cpp.abi.Abi>, easeCtx:cpp.Star<cpp.Void>):Void;
 	@:native("flight_free_easing_function")
 	public static function freeEasingFunction(ptr:flight._cpp.EasingFunction):Void;
 	@:native("flight_free_scalar_remap")

@@ -92,7 +92,7 @@ extern class App {
 	@:native("flight_enable_app_loop_lifecycle_signals")
 	public static function enableAppLoopLifecycleSignals(app:cpp.Star<cpp.Void>):Void;
 	@:native("flight_for_each_app_loop_window")
-	public static function forEachAppLoopWindow(app:cpp.Star<cpp.Void>, visitorFn:cpp.Star<cpp.Void>, visitorCtx:cpp.Star<cpp.Void>):Void;
+	public static function forEachAppLoopWindow(app:cpp.Star<cpp.Void>, visitorFn:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, visitorCtx:cpp.Star<cpp.Void>):Void;
 	@:native("flight_get_app_loop_frame_rate")
 	public static function getAppLoopFrameRate(app:cpp.Star<cpp.Void>):Float;
 	@:native("flight_get_app_loop_main_window")
