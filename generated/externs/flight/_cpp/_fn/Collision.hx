@@ -50,7 +50,7 @@ extern class Collision {
 	@:native("flight_support_collision_polygon2d")
 	public static function supportCollisionPolygon2d(shape:flight._cpp.CollisionPolygon2D, dirX:Float, dirY:Float, out:cpp.Star<cpp.Void>):Void;
 	@:native("flight_write_vertex_list_support2d")
-	public static function writeVertexListSupport2d(vertices:cpp.Star<cpp.Void>, verticesLen:Int, count:Int, dirX:Float, dirY:Float, out:cpp.Star<cpp.Void>):Void;
+	public static function writeVertexListSupport2d(vertices:cpp.Star<cpp.Float64>, verticesLen:Int, count:Int, dirX:Float, dirY:Float, out:cpp.Star<cpp.Void>):Void;
 	@:native("flight_clear_collision_pair_tests3d")
 	public static function clearCollisionPairTests3d(registry:flight._cpp.CollisionRegistry3D):Void;
 	@:native("flight_clear_collision_supports3d")
@@ -76,7 +76,7 @@ extern class Collision {
 	@:native("flight_support_collision_sphere3d")
 	public static function supportCollisionSphere3d(shape:flight._cpp.CollisionSphere3D, dirX:Float, dirY:Float, dirZ:Float, out:cpp.Star<cpp.Void>):Void;
 	@:native("flight_write_vertex_list_support3d")
-	public static function writeVertexListSupport3d(vertices:cpp.Star<cpp.Void>, verticesLen:Int, count:Int, dirX:Float, dirY:Float, dirZ:Float, out:cpp.Star<cpp.Void>):Void;
+	public static function writeVertexListSupport3d(vertices:cpp.Star<cpp.Float64>, verticesLen:Int, count:Int, dirX:Float, dirY:Float, dirZ:Float, out:cpp.Star<cpp.Void>):Void;
 	@:native("flight_pack_contact_feature_id")
 	public static function packContactFeatureId(referenceIsA:Bool, referenceEdge:haxe.Int64, incidentEdge:haxe.Int64, secondPoint:Bool):haxe.Int64;
 	@:native("flight_feature_index_limit")

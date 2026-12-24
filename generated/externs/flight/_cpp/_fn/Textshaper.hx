@@ -40,7 +40,7 @@ extern class Textshaper {
 	@:native("flight_get_glyph_extents")
 	public static function getGlyphExtents(hostTextShaper:flight._cpp.HostTextShaperCapability, glyphId:Int, format:flight._cpp.TextFormat):flight._cpp.GlyphExtents;
 	@:native("flight_get_glyph_extents_batch")
-	public static function getGlyphExtentsBatch(out:cpp.Star<cpp.Void>, hostTextShaper:flight._cpp.HostTextShaperCapability, glyphIds:cpp.Star<cpp.Void>, glyphIdsLen:Int, format:flight._cpp.TextFormat):Int;
+	public static function getGlyphExtentsBatch(out:cpp.Star<cpp.Void>, hostTextShaper:flight._cpp.HostTextShaperCapability, glyphIds:cpp.Star<cpp.Int32>, glyphIdsLen:Int, format:flight._cpp.TextFormat):Int;
 	@:native("flight_get_glyph_extents_into")
 	public static function getGlyphExtentsInto(out:flight._cpp.GlyphExtents, hostTextShaper:flight._cpp.HostTextShaperCapability, glyphId:Int, format:flight._cpp.TextFormat):Bool;
 	@:native("flight_get_glyph_index_for_code_point")

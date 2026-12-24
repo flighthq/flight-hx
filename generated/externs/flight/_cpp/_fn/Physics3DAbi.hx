@@ -12,7 +12,7 @@ extern class Physics3DAbi {
 	@:native("flight_get_physics3d_abi_world_status")
 	public static function getPhysics3dAbiWorldStatus(abi:flight._cpp.Physics3DAbi, world:Int):Int;
 	@:native("flight_read_physics3d_abi_bodies")
-	public static function readPhysics3dAbiBodies(out:flight._cpp.Physics3DAbiBodyBuffer, abi:flight._cpp.Physics3DAbi, world:Int, bodyIds:cpp.Star<cpp.Void>, bodyIdsLen:Int):Bool;
+	public static function readPhysics3dAbiBodies(out:flight._cpp.Physics3DAbiBodyBuffer, abi:flight._cpp.Physics3DAbi, world:Int, bodyIds:cpp.Star<cpp.UInt32>, bodyIdsLen:Int):Bool;
 	@:native("flight_read_physics3d_abi_contacts")
 	public static function readPhysics3dAbiContacts(out:flight._cpp.Physics3DAbiContactBuffer, abi:flight._cpp.Physics3DAbi, world:Int, selection:Int):Bool;
 	@:native("flight_read_physics3d_abi_joints")

@@ -5,8 +5,8 @@
     "commit": "d3f6ae64448130d0ea0fd71187376c127b6f5fd6",
     "patches": [
       {
-        "path": "patches/flight/0025-hxcpp-const-byte-slices.patch",
-        "sha256": "7439c0e300f983d48ddca5272f11240dda2a513b700fac500ecb8e9d63c8d150"
+        "path": "patches/flight/0026-hxcpp-typed-pointer-params.patch",
+        "sha256": "5fb424ca8e16b9cfbd99c93d938cb5afff9c7beb5d6911bb15dd467b38a7374c"
       }
     ]
   },
@@ -15072,15 +15072,15 @@
     },
     {
       "path": "flight/_cpp/Matrix.hx",
-      "sha256": "5126dc2233b6a6355835093a22a46516c39e8f5274a33cc141a496c5a84c87fa"
+      "sha256": "7fc3daeb477102e19ad8b1b9203f9306523e7efb4d833575d449ddd035f93259"
     },
     {
       "path": "flight/_cpp/Matrix3.hx",
-      "sha256": "57138e4ca4308e9f9be0509018e2cbb08a9f45774658565d311118f4e766ba74"
+      "sha256": "d7ce8408eb1f90c3ee091d31d303de5e6a76f27c6db3de231478645080fd4cc0"
     },
     {
       "path": "flight/_cpp/Matrix4.hx",
-      "sha256": "07907db180d5fc2edb2d1ab3560db7fcb755e88fd17af079a0371128fd2cc719"
+      "sha256": "e8d75f43e2816ed93d4e23fc8d1f602b194342a7dd47ba9a8b10145704ea2ce0"
     },
     {
       "path": "flight/_cpp/Md2Frame.hx",
@@ -15460,7 +15460,7 @@
     },
     {
       "path": "flight/_cpp/NodeInteractionState.hx",
-      "sha256": "631b02ad6e1524121de465de0fe3925809ae8a2eab238f67dc26016f99a91dd4"
+      "sha256": "90d1c502421a2d861a2456c8a560ffdda47da78c39ff3a3713c25c6b3d438bed"
     },
     {
       "path": "flight/_cpp/NodeInteractionStateRef.hx",
@@ -15824,7 +15824,7 @@
     },
     {
       "path": "flight/_cpp/Path.hx",
-      "sha256": "39e0e7495c90ee4c266ce59a3eb1f8b73315bfbade13902504e5e2bc0f067635"
+      "sha256": "cd654fafd2445774b05dca6433fc46e768a2bc043938445a98e607ac527aebb1"
     },
     {
       "path": "flight/_cpp/PathAttachment2D.hx",
@@ -18744,15 +18744,15 @@
     },
     {
       "path": "flight/_cpp/Vector2.hx",
-      "sha256": "16aaa2384d285589859abf0528abbcd88e4145234dba242f742c79e0a974f09d"
+      "sha256": "c2f54bdd266c1b331581ff601e1a7c10715cc28a7b8bf05c894c07b05147b1a6"
     },
     {
       "path": "flight/_cpp/Vector3.hx",
-      "sha256": "6fef993b1c28499a5e10766e5efbc10591815b9a22fdc7910dbf247b6a19fd34"
+      "sha256": "e9f2cf59ef5c06e1af8a42c97069a453d60f58350f096a53dd2b7b8f5af453c2"
     },
     {
       "path": "flight/_cpp/Vector4.hx",
-      "sha256": "96756664e1031f1aa1717109cbf0b80f68a33cbcae60cf1fc992c42baa0d333f"
+      "sha256": "7f92d99b56215fd57f09a36811360ba25bbf6a2cd9d60631d4073b23c8841611"
     },
     {
       "path": "flight/_cpp/Velocity2D.hx",
@@ -19228,7 +19228,7 @@
     },
     {
       "path": "flight/_cpp/_fn/Adjustments.hx",
-      "sha256": "60ed7364207b79fe9c8664c86db92e0b3575881bc76ad410751cb57aa6712253"
+      "sha256": "aa16510706a6b20e6aae6329154dd88f5b62a86cd302d415e437b2ff25ba9548"
     },
     {
       "path": "flight/_cpp/_fn/Amf.hx",
@@ -19236,7 +19236,7 @@
     },
     {
       "path": "flight/_cpp/_fn/Animation.hx",
-      "sha256": "664ed8fc3f9a4896329750eba4df64be1bd757c6bd61f09490d420b9be671a3c"
+      "sha256": "69a9b8a51bdd58d899117333e87fe9b9256b04c93a9d5b6cf803b3b82c96cee9"
     },
     {
       "path": "flight/_cpp/_fn/App.hx",
@@ -19248,7 +19248,7 @@
     },
     {
       "path": "flight/_cpp/_fn/Audio.hx",
-      "sha256": "7f9036bd26beac3700619d4cf3b4d708c7b248aaa2a2eeb34b30abe312360dc9"
+      "sha256": "7d2d87cdbebf7ea713f013b292ac36fe766aa9df61bcbf2d74c7ce43f2e62477"
     },
     {
       "path": "flight/_cpp/_fn/AudioEffects.hx",
@@ -19260,7 +19260,7 @@
     },
     {
       "path": "flight/_cpp/_fn/Bitmap.hx",
-      "sha256": "c71aeb067260bf43ace817a79cf6a1c7ba7b359a70c1bc9d745fb55aa08bff62"
+      "sha256": "0873bf1c5a0c63f6e6b28195b7977b8e6bb839f8df90a69d21539e2b41bbf350"
     },
     {
       "path": "flight/_cpp/_fn/BitmapFont.hx",
@@ -19304,7 +19304,7 @@
     },
     {
       "path": "flight/_cpp/_fn/Collision.hx",
-      "sha256": "d92fe1ebe69e57942a9b667ce1e40c1eca0323957b8cc1c7fcb455267536a129"
+      "sha256": "fe7a9108572abf3685e3a5fe32b7446f26d222635fea582f27b4eb3912f9a860"
     },
     {
       "path": "flight/_cpp/_fn/Color.hx",
@@ -19312,7 +19312,7 @@
     },
     {
       "path": "flight/_cpp/_fn/Command.hx",
-      "sha256": "e9d7a6ba950732652144230495cb56a7fc9eb23ecf85c27a76049c2b50b17af3"
+      "sha256": "a40f0897364128aede929ed8b63811515a5e6df067bbc4ddbbf21bd7c82ee7f0"
     },
     {
       "path": "flight/_cpp/_fn/Compression.hx",
@@ -19340,11 +19340,11 @@
     },
     {
       "path": "flight/_cpp/_fn/Effects.hx",
-      "sha256": "6e106df57ae19857db4e6d7f845037db40b8c58b39d5a1728d1272b424eafd74"
+      "sha256": "883714835add2930156683b1d1769b7be413988c6d29498b855ebf763fd90886"
     },
     {
       "path": "flight/_cpp/_fn/EffectsWgpu.hx",
-      "sha256": "7093921c5dc82c5d2ac828f666771403a8b8e79c94963266cb7736ecef6e6c18"
+      "sha256": "1a4373a2842a2353c5c6ae1b1b32db49ee2f03ac9545a77e0e97700d688ed070"
     },
     {
       "path": "flight/_cpp/_fn/Encoding.hx",
@@ -19356,7 +19356,7 @@
     },
     {
       "path": "flight/_cpp/_fn/Filesystem.hx",
-      "sha256": "8268c162b5cdffea88730c4ae312e372327523821f9b8bd7716e8d0ab364875e"
+      "sha256": "bb3cce44f2f395e72cb91f1211399b974b3d82a6dc196a4cafb57f5b376f8519"
     },
     {
       "path": "flight/_cpp/_fn/Flow.hx",
@@ -19372,7 +19372,7 @@
     },
     {
       "path": "flight/_cpp/_fn/Geometry.hx",
-      "sha256": "cdd6cbef9452f9b9cb152d4cad4d887ea06afee487b1b06d347ff3b6c9f33b6a"
+      "sha256": "c34f437a05a810acf813a2ba14296f6087a295db258484636553998d24782162"
     },
     {
       "path": "flight/_cpp/_fn/Gizmo.hx",
@@ -19412,7 +19412,7 @@
     },
     {
       "path": "flight/_cpp/_fn/Intl.hx",
-      "sha256": "e72f6b6b117e692afeb9178ba0043237c2fb7da0dddd3455492462258974b24e"
+      "sha256": "8e9f6ef81811c1ae833f24c7988d9f373351bc62965fad97d6ac4d0c4c5e4558"
     },
     {
       "path": "flight/_cpp/_fn/Ipc.hx",
@@ -19424,7 +19424,7 @@
     },
     {
       "path": "flight/_cpp/_fn/Layout.hx",
-      "sha256": "e3daf0adc26ed686a7b9be5705340ccb9e63ca0030abcd06c72b7411a900e899"
+      "sha256": "88694e2cf94b8625a28293856c3b1af2986aa778822ee7fb480ced7cbd96535e"
     },
     {
       "path": "flight/_cpp/_fn/Lifecycle.hx",
@@ -19432,7 +19432,7 @@
     },
     {
       "path": "flight/_cpp/_fn/Lighting.hx",
-      "sha256": "d1c4784439f2a9484fc89d73633bac81c3fb3043066dd65db9df63b80311140e"
+      "sha256": "fcdd9d6dc18780ff33a63065ffaa3c250d4c4a294327049b32ad84a60114f2d6"
     },
     {
       "path": "flight/_cpp/_fn/Log.hx",
@@ -19444,11 +19444,11 @@
     },
     {
       "path": "flight/_cpp/_fn/Math.hx",
-      "sha256": "4b07a382aa77eeee84f519bc0ca4b3c9e9a611fa51df162402313ad1d1361dc7"
+      "sha256": "6849130b625e5f855ca6dc21de9b0759141380366b03ab6b1410813df6b25f5d"
     },
     {
       "path": "flight/_cpp/_fn/Media.hx",
-      "sha256": "07d3cf976a278ec2ef34f937416ed73b298d70c347c8af2cc4720058544e6012"
+      "sha256": "1ee06516b6f973ee956b8a0bcc51ed735893459c5e1d425659d7209237b89d78"
     },
     {
       "path": "flight/_cpp/_fn/Mediasession.hx",
@@ -19480,11 +19480,11 @@
     },
     {
       "path": "flight/_cpp/_fn/Particleemitter.hx",
-      "sha256": "1cf166fe5998ae70e014a44af3a9170bd03c900104401c95c275d46d1e3fbf57"
+      "sha256": "8d2b8a614b7f53583b70fecd9dca90e127936cc18aca56982f3d05ae56349500"
     },
     {
       "path": "flight/_cpp/_fn/Particles.hx",
-      "sha256": "f83f1be22522e2344e90de0a657c98a4c12d562d2628b9d2da4df28fba320dff"
+      "sha256": "333dcc49c9356a3170e04f7e96c7a58f47fe20193ca4c247d2942a582661c820"
     },
     {
       "path": "flight/_cpp/_fn/ParticlesFormats.hx",
@@ -19492,11 +19492,11 @@
     },
     {
       "path": "flight/_cpp/_fn/Path.hx",
-      "sha256": "1304598793d5c43244140a821b5859be20f0bd2764bc40f9a040cc1ac1e2e598"
+      "sha256": "6439b6a11db9262c405d091ff6d20fe2de348f6aeaeee387ab160022a32b3645"
     },
     {
       "path": "flight/_cpp/_fn/PathBoolean.hx",
-      "sha256": "0290352a29966928cceefc9e1cbb70ed5d0d1eeead987823b603626239854420"
+      "sha256": "1428466dba4d8bf60717660ff919dd9bf1800ecfb0c014a76ec410ff53abdf7e"
     },
     {
       "path": "flight/_cpp/_fn/PathFormats.hx",
@@ -19504,15 +19504,15 @@
     },
     {
       "path": "flight/_cpp/_fn/Physics2DAbi.hx",
-      "sha256": "1767fbe81e2f144d3bd43582393160725d8f03bcf5b8a3be52a36c7eade83217"
+      "sha256": "e215bccda2fc7a9a7c32816cf658bcc6b951344cd7d24c2327e9c9867d6b6019"
     },
     {
       "path": "flight/_cpp/_fn/Physics2d.hx",
-      "sha256": "15cff63c2c43d3f62ec3f800ff369e078906c13982ccd1947731221a57cf8c4a"
+      "sha256": "ed54d173d7ae668fb0771b9907282994102b2f0e8c310f98b67b6ee82a8c1e06"
     },
     {
       "path": "flight/_cpp/_fn/Physics3DAbi.hx",
-      "sha256": "de915a529877addc18d88e6d5ea257e4e23fc65e428104ddefe369756cef4082"
+      "sha256": "74ec60a59df932c2fe413ff4361ab523c862b80f9fe225251d53ee337b31bca8"
     },
     {
       "path": "flight/_cpp/_fn/Picking.hx",
@@ -19524,19 +19524,19 @@
     },
     {
       "path": "flight/_cpp/_fn/Power.hx",
-      "sha256": "f8dd8b4e49dff803c861ae2bc04befd520c0a7468590d75ccb8137f41208bd68"
+      "sha256": "14e16ff96d0c1a554b73d251fcabbdbce926d36a70430233911dff1abdee87fb"
     },
     {
       "path": "flight/_cpp/_fn/Preferences.hx",
-      "sha256": "144ba233ba4976d3ad51dff37ff5012d8c0cb010894c721aa60c250e368d003a"
+      "sha256": "3e3be7cf476b95f9474c12ad8563813652fb3c5a11748edb0f9c97eb3c2d015e"
     },
     {
       "path": "flight/_cpp/_fn/Protocol.hx",
-      "sha256": "8286919eecf1774bae8af61ec028bea4b0c74a17b77cf04de056c95f3fe760fe"
+      "sha256": "b91f1ba58e8d520de33e5e45864208011ea408bec9b1ffa2d094d443dbe62ba5"
     },
     {
       "path": "flight/_cpp/_fn/QuadBatch.hx",
-      "sha256": "b8431b89ab809643795a017e03cca6830c2dfca07c76ffd2a69f302a31bda235"
+      "sha256": "25bacaca4ed352f8f51f371c15895d3b73858899e5942d40e271b9f6231bc19a"
     },
     {
       "path": "flight/_cpp/_fn/RenderWgpu.hx",
@@ -19544,7 +19544,7 @@
     },
     {
       "path": "flight/_cpp/_fn/Requirement.hx",
-      "sha256": "7cd7d06f36b1a45ec962fa49ce91c40001ad69c9f81f96fe6e72c48d23b6441f"
+      "sha256": "be759d23561537ed315e9baf7b19e7e19a96fc22a59ebf42b3b032982d1b40e1"
     },
     {
       "path": "flight/_cpp/_fn/RequirementCatalog.hx",
@@ -19600,11 +19600,11 @@
     },
     {
       "path": "flight/_cpp/_fn/Shading.hx",
-      "sha256": "f339046b722cf62d6ce8a4f5261383275059ffead92d78212c96a76b4fcb13b7"
+      "sha256": "0c67eed17f1c29fdd20b5174faa3a8cc313328fca57744a96acffc01ea1a043e"
     },
     {
       "path": "flight/_cpp/_fn/Shape.hx",
-      "sha256": "126301c278ae9e903a2fb6a5eac1568e0d6b8d4158f1f2d2392a4b610c2a0a4c"
+      "sha256": "b4f63c069d35a41de224c774a950f6c33233bf19ed53593845b1cb3eb3498425"
     },
     {
       "path": "flight/_cpp/_fn/ShapeFormats.hx",
@@ -19616,7 +19616,7 @@
     },
     {
       "path": "flight/_cpp/_fn/Shortcut.hx",
-      "sha256": "44ce0514dc39e231a0e7a6c25a42b3b176fd7268e0d8e291dcae15927378645a"
+      "sha256": "194450caeeaa86cd83cea333ee5f03be08654cc107cd1f48ebcbd17a21bdc4a6"
     },
     {
       "path": "flight/_cpp/_fn/Signals.hx",
@@ -19624,7 +19624,7 @@
     },
     {
       "path": "flight/_cpp/_fn/Skeleton2D.hx",
-      "sha256": "adb47e0fc1566b56c2ed13446e6d2464552cbcc857d9546d54e0e3877070cb30"
+      "sha256": "f962f7031ea761771c011a6dc39e810c6d849765e36f7d5adf1f1f860253f239"
     },
     {
       "path": "flight/_cpp/_fn/Snapshot.hx",
@@ -19684,11 +19684,11 @@
     },
     {
       "path": "flight/_cpp/_fn/Textlayout.hx",
-      "sha256": "0023b076b39687fc358c9620ef3a69d869120e4427f720874cff4973937db047"
+      "sha256": "771cdb4b588a062cba3a596431e8f767c7ff36902966c335b2f9eed667274fbf"
     },
     {
       "path": "flight/_cpp/_fn/Textshaper.hx",
-      "sha256": "20fb4bdf29317678760f1733aa24dc1760079c3e795235ee9f0b5dd2de995f10"
+      "sha256": "e3a377e540118468ec044ea17b9031f2ee330979398e0806b390a9a865029c47"
     },
     {
       "path": "flight/_cpp/_fn/Texture.hx",
@@ -19708,7 +19708,7 @@
     },
     {
       "path": "flight/_cpp/_fn/Tilemap.hx",
-      "sha256": "a9f0594582450ff722ca9cb6e38f3a9455ee57252f41a06360802660e6c0d199"
+      "sha256": "aeeb371eda4464fb744e16d88e127d8cb202a6aef31b04d574cbba3bf559b795"
     },
     {
       "path": "flight/_cpp/_fn/Timeline.hx",

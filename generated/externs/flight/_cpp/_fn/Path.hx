@@ -10,7 +10,7 @@ extern class Path {
 	@:native("flight_copy_path")
 	public static function copyPath(out:flight._cpp.Path, source:flight._cpp.Path):Void;
 	@:native("flight_dash_path")
-	public static function dashPath(source:flight._cpp.Path, dash:cpp.Star<cpp.Void>, dashLen:Int, dashOffset:Float, out:flight._cpp.Path, tolerance:Float):Void;
+	public static function dashPath(source:flight._cpp.Path, dash:cpp.Star<cpp.Float64>, dashLen:Int, dashOffset:Float, out:flight._cpp.Path, tolerance:Float):Void;
 	@:native("flight_decimate_path")
 	public static function decimatePath(source:flight._cpp.Path, tolerance:Float, out:flight._cpp.Path, flattenTolerance:Float):Void;
 	@:native("flight_explain_path_morph_creation")
@@ -76,9 +76,9 @@ extern class Path {
 	@:native("flight_append_path_move_to")
 	public static function appendPathMoveTo(path:flight._cpp.Path, x:Float, y:Float):Void;
 	@:native("flight_append_path_polygon")
-	public static function appendPathPolygon(path:flight._cpp.Path, points:cpp.Star<cpp.Void>, pointsLen:Int):Void;
+	public static function appendPathPolygon(path:flight._cpp.Path, points:cpp.Star<cpp.Float64>, pointsLen:Int):Void;
 	@:native("flight_append_path_polyline")
-	public static function appendPathPolyline(path:flight._cpp.Path, points:cpp.Star<cpp.Void>, pointsLen:Int):Void;
+	public static function appendPathPolyline(path:flight._cpp.Path, points:cpp.Star<cpp.Float64>, pointsLen:Int):Void;
 	@:native("flight_append_path_quadratic_curve_to")
 	public static function appendPathQuadraticCurveTo(path:flight._cpp.Path, controlX:Float, controlY:Float, x:Float, y:Float):Void;
 	@:native("flight_append_path_rectangle")

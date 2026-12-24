@@ -49,7 +49,7 @@ abstract Matrix3(cpp.Star<cpp.Void>) {
 	extern inline public function setElement(row:Int, column:Int, value:Float):Void {
 		flight._cpp._fn.Geometry.setMatrix3Element(cast this, row, column, value);
 	}
-	extern inline public function setFromFloat32Array(offset:Int, source:cpp.Star<cpp.Void>, sourceLen:Int):Void {
+	extern inline public function setFromFloat32Array(offset:Int, source:cpp.Star<cpp.Float32>, sourceLen:Int):Void {
 		flight._cpp._fn.Geometry.setMatrix3FromFloat32Array(cast this, offset, source, sourceLen);
 	}
 	extern inline public function setFromMatrix(source:flight._cpp.Matrix):Void {

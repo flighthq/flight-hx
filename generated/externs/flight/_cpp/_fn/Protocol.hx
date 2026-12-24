@@ -26,7 +26,7 @@ extern class Protocol {
 	@:native("flight_register_protocol_scheme")
 	public static function registerProtocolScheme(hostProtocolRegistration:flight._cpp.HostProtocolRegistrationCapability, scheme:cpp.ConstCharStar):Bool;
 	@:native("flight_register_protocol_schemes")
-	public static function registerProtocolSchemes(hostProtocolRegistration:flight._cpp.HostProtocolRegistrationCapability, schemes:cpp.Star<cpp.Void>, schemesLen:Int):Bool;
+	public static function registerProtocolSchemes(hostProtocolRegistration:flight._cpp.HostProtocolRegistrationCapability, schemes:cpp.Star<cpp.ConstCharStar>, schemesLen:Int):Bool;
 	@:native("flight_remove_protocol_scheme_as_default")
 	public static function removeProtocolSchemeAsDefault(hostProtocolDefault:flight._cpp.HostProtocolDefaultCapability, scheme:cpp.ConstCharStar):Bool;
 	@:native("flight_set_protocol_scheme_as_default")
@@ -34,7 +34,7 @@ extern class Protocol {
 	@:native("flight_unregister_protocol_scheme")
 	public static function unregisterProtocolScheme(hostProtocolUnregistration:flight._cpp.HostProtocolUnregistrationCapability, scheme:cpp.ConstCharStar):Bool;
 	@:native("flight_unregister_protocol_schemes")
-	public static function unregisterProtocolSchemes(hostProtocolUnregistration:flight._cpp.HostProtocolUnregistrationCapability, schemes:cpp.Star<cpp.Void>, schemesLen:Int):Bool;
+	public static function unregisterProtocolSchemes(hostProtocolUnregistration:flight._cpp.HostProtocolUnregistrationCapability, schemes:cpp.Star<cpp.ConstCharStar>, schemesLen:Int):Bool;
 	@:native("flight_free_protocol_handler")
 	public static function freeProtocolHandler(ptr:flight._cpp.ProtocolHandler):Void;
 	@:native("flight_free_parsed_protocol_url")

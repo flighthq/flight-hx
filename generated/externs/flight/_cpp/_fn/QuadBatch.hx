@@ -48,7 +48,7 @@ extern class QuadBatch {
 	@:native("flight_set_quad_batch_instance_matrix")
 	public static function setQuadBatchInstanceMatrix(target:flight._cpp.FlightNode, index:Int, id:Int, a:Float, b:Float, c:Float, d:Float, tx:Float, ty:Float):Void;
 	@:native("flight_set_quad_batch_instance_range")
-	public static function setQuadBatchInstanceRange(target:flight._cpp.FlightNode, startIndex:Int, count:Int, source:cpp.Star<cpp.Void>, sourceLen:Int):Void;
+	public static function setQuadBatchInstanceRange(target:flight._cpp.FlightNode, startIndex:Int, count:Int, source:cpp.Star<cpp.Float32>, sourceLen:Int):Void;
 	@:native("flight_set_quad_batch_instance_tint")
 	public static function setQuadBatchInstanceTint(target:flight._cpp.FlightNode, index:Int, rgba:Int):Void;
 	@:native("flight_set_quad_batch_local_bounds_rectangle")

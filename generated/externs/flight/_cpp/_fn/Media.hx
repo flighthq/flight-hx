@@ -30,7 +30,7 @@ extern class Media {
 	@:native("flight_set_audio_channel_current_time")
 	public static function setAudioChannelCurrentTime(channel:cpp.Star<cpp.Void>, value:Single):Single;
 	@:native("flight_set_audio_channel_effects")
-	public static function setAudioChannelEffects(channel:cpp.Star<cpp.Void>, effects:cpp.Star<cpp.Void>, effectsLen:Int):Bool;
+	public static function setAudioChannelEffects(channel:cpp.Star<cpp.Void>, effects:cpp.Star<cpp.Star<cpp.Void>>, effectsLen:Int):Bool;
 	@:native("flight_set_audio_channel_gain")
 	public static function setAudioChannelGain(channel:cpp.Star<cpp.Void>, value:Single):Single;
 	@:native("flight_set_audio_channel_loop_region")
@@ -76,7 +76,7 @@ extern class Media {
 	@:native("flight_route_audio_stream_to_mixer_bus")
 	public static function routeAudioStreamToMixerBus(hostAudioMixer:flight._cpp.HostAudioMixerCapability, mixer:cpp.Star<cpp.Void>, stream:cpp.Star<cpp.Void>, bus:cpp.Star<cpp.Void>):Void;
 	@:native("flight_set_audio_bus_effects")
-	public static function setAudioBusEffects(hostAudioMixer:flight._cpp.HostAudioMixerCapability, bus:cpp.Star<cpp.Void>, effects:cpp.Star<cpp.Void>, effectsLen:Int):Bool;
+	public static function setAudioBusEffects(hostAudioMixer:flight._cpp.HostAudioMixerCapability, bus:cpp.Star<cpp.Void>, effects:cpp.Star<cpp.Star<cpp.Void>>, effectsLen:Int):Bool;
 	@:native("flight_set_audio_bus_gain")
 	public static function setAudioBusGain(hostAudioMixer:flight._cpp.HostAudioMixerCapability, guardState:flight._cpp.AudioMixerGuardStateRef, bus:cpp.Star<cpp.Void>, value:Single):Single;
 	@:native("flight_set_audio_bus_muted")
@@ -130,11 +130,11 @@ extern class Media {
 	@:native("flight_play_audio_stream")
 	public static function playAudioStream(hostAudioDevice:flight._cpp.HostAudioDeviceCapability, hostAudioStream:flight._cpp.HostAudioStreamCapability, device:flight._cpp.AudioDeviceHandle, stream:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_queue_audio_stream_samples")
-	public static function queueAudioStreamSamples(stream:cpp.Star<cpp.Void>, samples:cpp.Star<cpp.Void>, samplesLen:Int):Bool;
+	public static function queueAudioStreamSamples(stream:cpp.Star<cpp.Void>, samples:cpp.Star<cpp.Float32>, samplesLen:Int):Bool;
 	@:native("flight_resume_audio_stream")
 	public static function resumeAudioStream(stream:cpp.Star<cpp.Void>):Void;
 	@:native("flight_set_audio_stream_effects")
-	public static function setAudioStreamEffects(stream:cpp.Star<cpp.Void>, effects:cpp.Star<cpp.Void>, effectsLen:Int):Bool;
+	public static function setAudioStreamEffects(stream:cpp.Star<cpp.Void>, effects:cpp.Star<cpp.Star<cpp.Void>>, effectsLen:Int):Bool;
 	@:native("flight_set_audio_stream_gain")
 	public static function setAudioStreamGain(stream:cpp.Star<cpp.Void>, value:Single):Single;
 	@:native("flight_set_audio_stream_low_water_length")

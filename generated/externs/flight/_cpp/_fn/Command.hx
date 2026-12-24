@@ -4,7 +4,7 @@ extern class Command {
 	@:native("flight_create_add_node_child_command")
 	public static function createAddNodeChildCommand(parent:flight._cpp.FlightNode, child:flight._cpp.FlightNode):cpp.Star<cpp.Void>;
 	@:native("flight_create_composite_command")
-	public static function createCompositeCommand(children:cpp.Star<cpp.Void>, childrenLen:Int):cpp.Star<cpp.Void>;
+	public static function createCompositeCommand(children:cpp.Star<cpp.Star<cpp.Void>>, childrenLen:Int):cpp.Star<cpp.Void>;
 	@:native("flight_create_remove_node_child_command")
 	public static function createRemoveNodeChildCommand(parent:flight._cpp.FlightNode, child:flight._cpp.FlightNode):cpp.Star<cpp.Void>;
 	@:native("flight_create_reorder_node_child_command")

@@ -4,7 +4,7 @@ extern class Audio {
 	@:native("flight_create_audio_buffer")
 	public static function createAudioBuffer(length:Int, numberOfChannels:Int, sampleRate:Single):cpp.Star<cpp.Void>;
 	@:native("flight_copy_to_audio_buffer_channel")
-	public static function copyToAudioBufferChannel(buffer:cpp.Star<cpp.Void>, source:cpp.Star<cpp.Void>, sourceLen:Int, channel:Int):Void;
+	public static function copyToAudioBufferChannel(buffer:cpp.Star<cpp.Void>, source:cpp.Star<cpp.Float32>, sourceLen:Int, channel:Int):Void;
 	@:native("flight_has_audio_decode_slot")
 	public static function hasAudioDecodeSlot(audioDecode:flight._cpp.HostAudioDecodeCapabilities, mimeType:cpp.ConstCharStar):Bool;
 	@:native("flight_can_play_audio_type")
@@ -34,7 +34,7 @@ extern class Audio {
 	@:native("flight_is_audio_resource_empty")
 	public static function isAudioResourceEmpty(resource:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_select_audio_resource_url")
-	public static function selectAudioResourceUrl(hostAudioCodec:flight._cpp.HostAudioCodecCapability, sources:cpp.Star<cpp.Void>, sourcesLen:Int, decoders:flight._cpp.AudioDecoderRegistry):cpp.ConstCharStar;
+	public static function selectAudioResourceUrl(hostAudioCodec:flight._cpp.HostAudioCodecCapability, sources:cpp.Star<cpp.Star<cpp.Void>>, sourcesLen:Int, decoders:flight._cpp.AudioDecoderRegistry):cpp.ConstCharStar;
 	@:native("flight_create_audio_resource_failure")
 	public static function createAudioResourceFailure(cause:flight._cpp.Unknown):cpp.Star<cpp.Void>;
 	@:native("flight_create_external_audio_resource_reference")
@@ -42,7 +42,7 @@ extern class Audio {
 	@:native("flight_explain_audio_resource_reference_resolution")
 	public static function explainAudioResourceReferenceResolution(reference:flight._cpp.AudioResourceReference):flight._cpp.AudioResourceReferenceResolutionExplanation;
 	@:native("flight_find_audio_resource_reference_by_name")
-	public static function findAudioResourceReferenceByName(references:cpp.Star<cpp.Void>, referencesLen:Int, name:cpp.ConstCharStar):flight._cpp.AudioResourceReference;
+	public static function findAudioResourceReferenceByName(references:cpp.Star<cpp.Star<cpp.Void>>, referencesLen:Int, name:cpp.ConstCharStar):flight._cpp.AudioResourceReference;
 	@:native("flight_reset_failed_audio_resource_reference")
 	public static function resetFailedAudioResourceReference(reference:flight._cpp.AudioResourceReference):Bool;
 	@:native("flight_audio_resource_failure_kind")

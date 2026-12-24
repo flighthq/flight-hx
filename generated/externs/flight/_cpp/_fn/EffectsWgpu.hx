@@ -100,9 +100,9 @@ extern class EffectsWgpu {
 	@:native("flight_register_wgpu_radial_blur_effect")
 	public static function registerWgpuRadialBlurEffect(state:flight._cpp.WgpuRenderState):Void;
 	@:native("flight_apply_wgpu_effects_to_render_texture")
-	public static function applyWgpuEffectsToRenderTexture(state:flight._cpp.WgpuRenderState, pool:flight._cpp.WgpuRenderTexturePool, source:flight._cpp.RenderTexture, dest:flight._cpp.RenderTexture, scratch:flight._cpp.RenderTexture, effects:cpp.Star<cpp.Void>, effectsLen:Int):Bool;
+	public static function applyWgpuEffectsToRenderTexture(state:flight._cpp.WgpuRenderState, pool:flight._cpp.WgpuRenderTexturePool, source:flight._cpp.RenderTexture, dest:flight._cpp.RenderTexture, scratch:flight._cpp.RenderTexture, effects:cpp.Star<cpp.Star<cpp.Void>>, effectsLen:Int):Bool;
 	@:native("flight_explain_wgpu_effect_application")
-	public static function explainWgpuEffectApplication(state:flight._cpp.WgpuRenderState, source:flight._cpp.RenderTexture, dest:flight._cpp.RenderTexture, effects:cpp.Star<cpp.Void>, effectsLen:Int):flight._cpp.WgpuEffectApplicationExplanation;
+	public static function explainWgpuEffectApplication(state:flight._cpp.WgpuRenderState, source:flight._cpp.RenderTexture, dest:flight._cpp.RenderTexture, effects:cpp.Star<cpp.Star<cpp.Void>>, effectsLen:Int):flight._cpp.WgpuEffectApplicationExplanation;
 	@:native("flight_register_wgpu_scanlines_effect")
 	public static function registerWgpuScanlinesEffect(state:flight._cpp.WgpuRenderState):Void;
 	@:native("flight_register_wgpu_screen_space_fog_effect")

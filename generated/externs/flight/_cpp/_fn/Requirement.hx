@@ -6,7 +6,7 @@ extern class Requirement {
 	@:native("flight_diff_requirement_sets")
 	public static function diffRequirementSets(requirements:flight._cpp.RequirementSet, baseline:flight._cpp.RequirementSet):flight._cpp.RequirementSet;
 	@:native("flight_merge_requirement_sets")
-	public static function mergeRequirementSets(requirementSets:cpp.Star<cpp.Void>, requirementSetsLen:Int):flight._cpp.RequirementSet;
+	public static function mergeRequirementSets(requirementSets:cpp.Star<cpp.Star<cpp.Void>>, requirementSetsLen:Int):flight._cpp.RequirementSet;
 	@:native("flight_free_requirement_set")
 	public static function freeRequirementSet(ptr:flight._cpp.RequirementSet):Void;
 }

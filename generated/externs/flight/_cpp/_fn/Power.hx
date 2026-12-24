@@ -8,7 +8,7 @@ extern class Power {
 	@:native("flight_attach_power")
 	public static function attachPower(hostPowerStatus:flight._cpp.HostPowerStatusCapability, hostPowerChange:flight._cpp.HostPowerChangeCapability, hostPowerSessionLock:flight._cpp.HostPowerSessionLockCapability, hostPowerSuspension:flight._cpp.HostPowerSuspensionCapability, hostPowerThermal:flight._cpp.HostPowerThermalCapability, hostPowerIdle:flight._cpp.HostPowerIdleCapability, power:flight._cpp.Power, idleThresholdSeconds:Single):Void;
 	@:native("flight_destroy_power_keep_awake")
-	public static function destroyPowerKeepAwake(hostPowerKeepAwake:cpp.Star<cpp.Void>, hostPowerKeepAwakeLen:Int, context:flight._cpp.PowerContext):Void;
+	public static function destroyPowerKeepAwake(hostPowerKeepAwake:cpp.Star<cpp.Star<cpp.Void>>, hostPowerKeepAwakeLen:Int, context:flight._cpp.PowerContext):Void;
 	@:native("flight_detach_power")
 	public static function detachPower(power:flight._cpp.Power):Void;
 	@:native("flight_dispose_power")

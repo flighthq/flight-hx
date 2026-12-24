@@ -146,13 +146,13 @@ extern class Physics2d {
 	@:native("flight_relative_normal_velocity")
 	public static function relativeNormalVelocity(bodyA:flight._cpp.RigidBody2D, bodyB:flight._cpp.RigidBody2D, point:flight._cpp.Physics2DContactPoint, normalX:Float, normalY:Float):Float;
 	@:native("flight_solve_physics2d_contact_indices_once")
-	public static function solvePhysics2dContactIndicesOnce(world:flight._cpp.Physics2DWorld, indices:cpp.Star<cpp.Void>, indicesLen:Int, start:Int, count:Int):Void;
+	public static function solvePhysics2dContactIndicesOnce(world:flight._cpp.Physics2DWorld, indices:cpp.Star<cpp.SizeT>, indicesLen:Int, start:Int, count:Int):Void;
 	@:native("flight_solve_physics2d_contacts")
 	public static function solvePhysics2dContacts(world:flight._cpp.Physics2DWorld):Void;
 	@:native("flight_solve_physics2d_contacts_once")
 	public static function solvePhysics2dContactsOnce(world:flight._cpp.Physics2DWorld):Void;
 	@:native("flight_warm_start_physics2d_contact_indices")
-	public static function warmStartPhysics2dContactIndices(world:flight._cpp.Physics2DWorld, indices:cpp.Star<cpp.Void>, indicesLen:Int, start:Int, count:Int):Void;
+	public static function warmStartPhysics2dContactIndices(world:flight._cpp.Physics2DWorld, indices:cpp.Star<cpp.SizeT>, indicesLen:Int, start:Int, count:Int):Void;
 	@:native("flight_warm_start_physics2d_contacts")
 	public static function warmStartPhysics2dContacts(world:flight._cpp.Physics2DWorld):Void;
 	@:native("flight_step_physics2d")

@@ -34,7 +34,7 @@ extern class Tilemap {
 	@:native("flight_set_tilemap_tile_tint")
 	public static function setTilemapTileTint(tilemap:flight._cpp.FlightNode, column:Int, row:Int, rgba:Int):Void;
 	@:native("flight_set_tilemap_tiles")
-	public static function setTilemapTiles(tilemap:flight._cpp.FlightNode, ids:cpp.Star<cpp.Void>, idsLen:Int, offsetColumn:Int, offsetRow:Int, width:Int, height:Int):Void;
+	public static function setTilemapTiles(tilemap:flight._cpp.FlightNode, ids:cpp.Star<cpp.Int16>, idsLen:Int, offsetColumn:Int, offsetRow:Int, width:Int, height:Int):Void;
 	@:native("flight_tilemap_kind")
 	public static function tilemapKind():cpp.ConstCharStar;
 }

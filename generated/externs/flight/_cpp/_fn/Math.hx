@@ -100,7 +100,7 @@ extern class Math {
 	@:native("flight_random_poisson")
 	public static function randomPoisson(randomFn:cpp.Star<cpp.Void>, randomCtx:cpp.Star<cpp.Void>, lambda:Float):Int;
 	@:native("flight_random_weighted")
-	public static function randomWeighted(randomFn:cpp.Star<cpp.Void>, randomCtx:cpp.Star<cpp.Void>, weights:cpp.Star<cpp.Void>, weightsLen:Int):Int;
+	public static function randomWeighted(randomFn:cpp.Star<cpp.Void>, randomCtx:cpp.Star<cpp.Void>, weights:cpp.Star<cpp.Float64>, weightsLen:Int):Int;
 	@:native("flight_random_bool")
 	public static function randomBool(randomFn:cpp.Star<cpp.Void>, randomCtx:cpp.Star<cpp.Void>, probability:Float):Bool;
 	@:native("flight_random_int")
@@ -128,15 +128,15 @@ extern class Math {
 	@:native("flight_sign")
 	public static function sign(value:Float):Float;
 	@:native("flight_mean")
-	public static function mean(values:cpp.Star<cpp.Void>, valuesLen:Int):Float;
+	public static function mean(values:cpp.Star<cpp.Float64>, valuesLen:Int):Float;
 	@:native("flight_median")
-	public static function median(values:cpp.Star<cpp.Void>, valuesLen:Int):Float;
+	public static function median(values:cpp.Star<cpp.Float64>, valuesLen:Int):Float;
 	@:native("flight_standard_deviation")
-	public static function standardDeviation(values:cpp.Star<cpp.Void>, valuesLen:Int):Float;
+	public static function standardDeviation(values:cpp.Star<cpp.Float64>, valuesLen:Int):Float;
 	@:native("flight_variance")
-	public static function variance(values:cpp.Star<cpp.Void>, valuesLen:Int):Float;
+	public static function variance(values:cpp.Star<cpp.Float64>, valuesLen:Int):Float;
 	@:native("flight_weighted_average")
-	public static function weightedAverage(values:cpp.Star<cpp.Void>, valuesLen:Int, weights:cpp.Star<cpp.Void>, weightsLen:Int):Float;
+	public static function weightedAverage(values:cpp.Star<cpp.Float64>, valuesLen:Int, weights:cpp.Star<cpp.Float64>, weightsLen:Int):Float;
 	@:native("flight_free_random_source")
 	public static function freeRandomSource(ptr:flight._cpp.RandomSource):Void;
 }

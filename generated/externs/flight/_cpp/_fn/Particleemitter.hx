@@ -78,7 +78,7 @@ extern class Particleemitter {
 	@:native("flight_set_particle_emitter_3d_particle_velocity")
 	public static function setParticleEmitter3dParticleVelocity(target:flight._cpp.FlightNode, index:Int, vx:Single, vy:Single, vz:Single):Void;
 	@:native("flight_sort_particle_emitter_3d_indices_by_view_depth")
-	public static function sortParticleEmitter3dIndicesByViewDepth(outIndices:cpp.Star<cpp.Void>, outIndicesLen:Int, outViewDepths:cpp.Star<cpp.Void>, outViewDepthsLen:Int, source:flight._cpp.FlightNode, positionToView:cpp.Star<cpp.Void>):Bool;
+	public static function sortParticleEmitter3dIndicesByViewDepth(outIndices:cpp.Star<cpp.Void>, outIndicesLen:Int, outViewDepths:cpp.Star<cpp.Void>, outViewDepthsLen:Int, source:flight._cpp.FlightNode, positionToView:cpp.Star<cpp.Float64>):Bool;
 	@:native("flight_prewarm_particle_emitter_2d")
 	public static function prewarmParticleEmitter2d(emitter:flight._cpp.FlightNode, state:flight._cpp.ParticleEmitterState, config:flight._cpp.ParticleEmitterConfig, duration:Single, stepDeltaTime:Single, callbacks:flight._cpp.ParticleEmitterCallbacks):Void;
 	@:native("flight_prewarm_particle_emitter_3d")

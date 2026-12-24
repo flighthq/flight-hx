@@ -42,7 +42,7 @@ extern class Preferences {
 	@:native("flight_get_storage_item_presence")
 	public static function getStorageItemPresence(hostPreferences:flight._cpp.HostPreferencesCapability, key:cpp.ConstCharStar):flight._cpp.StoragePresenceResult;
 	@:native("flight_get_storage_items")
-	public static function getStorageItems(hostPreferences:flight._cpp.HostPreferencesCapability, keys:cpp.Star<cpp.Void>, keysLen:Int):flight._cpp.StorageItemsResult;
+	public static function getStorageItems(hostPreferences:flight._cpp.HostPreferencesCapability, keys:cpp.Star<cpp.ConstCharStar>, keysLen:Int):flight._cpp.StorageItemsResult;
 	@:native("flight_get_storage_keys")
 	public static function getStorageKeys(hostPreferences:flight._cpp.HostPreferencesCapability):flight._cpp.StorageKeysResult;
 	@:native("flight_get_storage_number")
@@ -50,13 +50,13 @@ extern class Preferences {
 	@:native("flight_get_storage_number_or")
 	public static function getStorageNumberOr(hostPreferences:flight._cpp.HostPreferencesCapability, key:cpp.ConstCharStar, fallback:Float):flight._cpp.StorageNumberOrResult;
 	@:native("flight_migrate_storage")
-	public static function migrateStorage(hostPreferences:flight._cpp.HostPreferencesCapability, namespace:flight._cpp.StorageNamespace, migrations:cpp.Star<cpp.Void>, migrationsLen:Int, signals:flight._cpp.StorageSignals):flight._cpp.StorageMigrationOutcome;
+	public static function migrateStorage(hostPreferences:flight._cpp.HostPreferencesCapability, namespace:flight._cpp.StorageNamespace, migrations:cpp.Star<cpp.Star<cpp.Void>>, migrationsLen:Int, signals:flight._cpp.StorageSignals):flight._cpp.StorageMigrationOutcome;
 	@:native("flight_remove_namespaced_storage_item")
 	public static function removeNamespacedStorageItem(hostPreferences:flight._cpp.HostPreferencesCapability, namespace:flight._cpp.StorageNamespace, key:cpp.ConstCharStar, signals:flight._cpp.StorageSignals):flight._cpp.StorageRemoveItemResult;
 	@:native("flight_remove_storage_item")
 	public static function removeStorageItem(hostPreferences:flight._cpp.HostPreferencesCapability, key:cpp.ConstCharStar, signals:flight._cpp.StorageSignals):flight._cpp.StorageRemoveItemResult;
 	@:native("flight_remove_storage_items")
-	public static function removeStorageItems(hostPreferences:flight._cpp.HostPreferencesCapability, keys:cpp.Star<cpp.Void>, keysLen:Int, signals:flight._cpp.StorageSignals):flight._cpp.StorageRemoveItemsResult;
+	public static function removeStorageItems(hostPreferences:flight._cpp.HostPreferencesCapability, keys:cpp.Star<cpp.ConstCharStar>, keysLen:Int, signals:flight._cpp.StorageSignals):flight._cpp.StorageRemoveItemsResult;
 	@:native("flight_set_namespaced_storage_item")
 	public static function setNamespacedStorageItem(hostPreferences:flight._cpp.HostPreferencesCapability, namespace:flight._cpp.StorageNamespace, key:cpp.ConstCharStar, value:cpp.ConstCharStar, signals:flight._cpp.StorageSignals):flight._cpp.StorageSetItemResult;
 	@:native("flight_set_storage_boolean")

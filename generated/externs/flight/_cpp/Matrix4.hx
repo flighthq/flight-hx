@@ -112,7 +112,7 @@ abstract Matrix4(cpp.Star<cpp.Void>) {
 	extern inline public function setFrom2d(a:Float, b:Float, c:Float, d:Float, tx:Float, ty:Float):Void {
 		flight._cpp._fn.Geometry.setMatrix4From2d(cast this, a, b, c, d, tx, ty);
 	}
-	extern inline public function setFromFloat32Array(offset:Int, source:cpp.Star<cpp.Void>, sourceLen:Int):Void {
+	extern inline public function setFromFloat32Array(offset:Int, source:cpp.Star<cpp.Float32>, sourceLen:Int):Void {
 		flight._cpp._fn.Geometry.setMatrix4FromFloat32Array(cast this, offset, source, sourceLen);
 	}
 	extern inline public function setFromMatrix(source:flight._cpp.Matrix):Void {

@@ -4,7 +4,7 @@ extern class Shortcut {
 	@:native("flight_equals_accelerator")
 	public static function equalsAccelerator(a:cpp.ConstCharStar, b:cpp.ConstCharStar):Bool;
 	@:native("flight_find_accelerator_conflict")
-	public static function findAcceleratorConflict(accelerator:cpp.ConstCharStar, candidates:cpp.Star<cpp.Void>, candidatesLen:Int):cpp.ConstCharStar;
+	public static function findAcceleratorConflict(accelerator:cpp.ConstCharStar, candidates:cpp.Star<cpp.ConstCharStar>, candidatesLen:Int):cpp.ConstCharStar;
 	@:native("flight_format_accelerator_for_display")
 	public static function formatAcceleratorForDisplay(accelerator:cpp.ConstCharStar, platform:Int):cpp.ConstCharStar;
 	@:native("flight_get_accelerator_key")

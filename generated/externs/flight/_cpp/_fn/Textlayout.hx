@@ -50,7 +50,7 @@ extern class Textlayout {
 	@:native("flight_get_text_layout_measure_provider")
 	public static function getTextLayoutMeasureProvider(state:flight._cpp.TextLayoutMeasureState, hostTextShaper:flight._cpp.HostTextShaperCapability):flight._cpp.TextMeasureFunction;
 	@:native("flight_get_text_line_break_index")
-	public static function getTextLineBreakIndex(lineBreaks:cpp.Star<cpp.Void>, lineBreaksLen:Int, startIndex:haxe.Int64):Int;
+	public static function getTextLineBreakIndex(lineBreaks:cpp.Star<cpp.SizeT>, lineBreaksLen:Int, startIndex:haxe.Int64):Int;
 	@:native("flight_get_text_line_breaks")
 	public static function getTextLineBreaks(out:cpp.Star<cpp.Void>, text:cpp.ConstCharStar):Void;
 	@:native("flight_create_text_metrics")

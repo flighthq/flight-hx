@@ -4,12 +4,14 @@
 The prepare step applies each listed patch to an isolated checkout, and the
 extern and native artifact manifests record each patch hash.
 
-- `0025-hxcpp-const-byte-slices.patch`: flight-ffi now declares borrowed byte
-  slices as `const uint8_t *`, but flight-bindgen still typed them
-  `cpp.Star<cpp.Void>` for hxcpp. C++ will not convert `void *` to
-  `const uint8_t *`, so hxcpp consumers failed to compile. The patch types those
-  parameters `cpp.Star<cpp.UInt8>` (still the `ptr` carrier class). Drop it once
-  Flight emits a byte type for them itself.
+- `0026-hxcpp-typed-pointer-params.patch`: flight-ffi declares typed pointer
+  parameters (`const float *`, `const double *`, `const uint8_t *`, slices of
+  handles or strings, `FlightNodeInteractionState *`), but flight-bindgen typed
+  them `cpp.Star<cpp.Void>` for hxcpp. C++ will not convert `void *` to a typed
+  pointer, so any hxcpp call to one failed to compile. The patch maps each such C
+  type to the matching typed `cpp.Star` in the described externs, facade
+  signatures, type methods and field accessors (all still the `ptr` carrier
+  class). Drop it once Flight emits typed hxcpp pointers itself.
 
 Flight now supplies the HashLink narrow reference signatures, locked Haxe
 generation, and `flight.Path.freePathRef` that were previously carried here as

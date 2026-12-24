@@ -109,7 +109,7 @@ abstract Vector2(cpp.Star<cpp.Void>) {
 	extern inline public function set(x:Float, y:Float):Void {
 		flight._cpp._fn.Geometry.setVector2(cast this, x, y);
 	}
-	extern inline public function setFromFloat32Array(offset:Int, source:cpp.Star<cpp.Void>, sourceLen:Int):Void {
+	extern inline public function setFromFloat32Array(offset:Int, source:cpp.Star<cpp.Float32>, sourceLen:Int):Void {
 		flight._cpp._fn.Geometry.setVector2FromFloat32Array(cast this, offset, source, sourceLen);
 	}
 	extern inline public function setFromPolar(length:Float, angle:Float):Void {

@@ -144,7 +144,7 @@ extern class Geometry {
 	@:native("flight_set_matrix")
 	public static function setMatrix(out:flight._cpp.Matrix, a:Float, b:Float, c:Float, d:Float, tx:Float, ty:Float):Void;
 	@:native("flight_set_matrix_from_float32_array")
-	public static function setMatrixFromFloat32Array(out:flight._cpp.Matrix, offset:Int, source:cpp.Star<cpp.Void>, sourceLen:Int):Void;
+	public static function setMatrixFromFloat32Array(out:flight._cpp.Matrix, offset:Int, source:cpp.Star<cpp.Float32>, sourceLen:Int):Void;
 	@:native("flight_set_matrix_from_matrix3")
 	public static function setMatrixFromMatrix3(out:flight._cpp.Matrix, source:flight._cpp.Matrix3):Void;
 	@:native("flight_set_matrix_from_matrix4")
@@ -198,7 +198,7 @@ extern class Geometry {
 	@:native("flight_set_matrix3_element")
 	public static function setMatrix3Element(out:flight._cpp.Matrix3, row:Int, column:Int, value:Float):Void;
 	@:native("flight_set_matrix3_from_float32_array")
-	public static function setMatrix3FromFloat32Array(out:flight._cpp.Matrix3, offset:Int, source:cpp.Star<cpp.Void>, sourceLen:Int):Void;
+	public static function setMatrix3FromFloat32Array(out:flight._cpp.Matrix3, offset:Int, source:cpp.Star<cpp.Float32>, sourceLen:Int):Void;
 	@:native("flight_set_matrix3_from_matrix")
 	public static function setMatrix3FromMatrix(out:flight._cpp.Matrix3, source:flight._cpp.Matrix):Void;
 	@:native("flight_set_matrix3_from_matrix4")
@@ -274,7 +274,7 @@ extern class Geometry {
 	@:native("flight_matrix4_transform_vector")
 	public static function matrix4TransformVector(out:flight._cpp.Vector4, source:flight._cpp.Matrix4, vector:flight._cpp.Vector4):Void;
 	@:native("flight_matrix4_transform_vectors")
-	public static function matrix4TransformVectors(out:cpp.Star<cpp.Void>, outLen:Int, source:flight._cpp.Matrix4, vectors:cpp.Star<cpp.Void>, vectorsLen:Int):Void;
+	public static function matrix4TransformVectors(out:cpp.Star<cpp.Void>, outLen:Int, source:flight._cpp.Matrix4, vectors:cpp.Star<cpp.Float32>, vectorsLen:Int):Void;
 	@:native("flight_multiply_matrix4")
 	public static function multiplyMatrix4(out:flight._cpp.Matrix4, a:flight._cpp.Matrix4, b:flight._cpp.Matrix4):Void;
 	@:native("flight_prepend_matrix4")
@@ -296,7 +296,7 @@ extern class Geometry {
 	@:native("flight_set_matrix4_from_2d")
 	public static function setMatrix4From2d(out:flight._cpp.Matrix4, a:Float, b:Float, c:Float, d:Float, tx:Float, ty:Float):Void;
 	@:native("flight_set_matrix4_from_float32_array")
-	public static function setMatrix4FromFloat32Array(out:flight._cpp.Matrix4, offset:Int, source:cpp.Star<cpp.Void>, sourceLen:Int):Void;
+	public static function setMatrix4FromFloat32Array(out:flight._cpp.Matrix4, offset:Int, source:cpp.Star<cpp.Float32>, sourceLen:Int):Void;
 	@:native("flight_set_matrix4_from_matrix")
 	public static function setMatrix4FromMatrix(out:flight._cpp.Matrix4, source:flight._cpp.Matrix):Void;
 	@:native("flight_set_matrix4_from_matrix3")
@@ -606,7 +606,7 @@ extern class Geometry {
 	@:native("flight_set_vector2")
 	public static function setVector2(out:flight._cpp.Vector2, x:Float, y:Float):Void;
 	@:native("flight_set_vector2_from_float32_array")
-	public static function setVector2FromFloat32Array(out:flight._cpp.Vector2, offset:Int, source:cpp.Star<cpp.Void>, sourceLen:Int):Void;
+	public static function setVector2FromFloat32Array(out:flight._cpp.Vector2, offset:Int, source:cpp.Star<cpp.Float32>, sourceLen:Int):Void;
 	@:native("flight_set_vector2_from_polar")
 	public static function setVector2FromPolar(out:flight._cpp.Vector2, length:Float, angle:Float):Void;
 	@:native("flight_set_vector2_from_vector3")
@@ -684,7 +684,7 @@ extern class Geometry {
 	@:native("flight_set_vector3")
 	public static function setVector3(out:flight._cpp.Vector3, x:Float, y:Float, z:Float):Void;
 	@:native("flight_set_vector3_from_float32_array")
-	public static function setVector3FromFloat32Array(out:flight._cpp.Vector3, offset:Int, source:cpp.Star<cpp.Void>, sourceLen:Int):Void;
+	public static function setVector3FromFloat32Array(out:flight._cpp.Vector3, offset:Int, source:cpp.Star<cpp.Float32>, sourceLen:Int):Void;
 	@:native("flight_set_vector3_from_spherical")
 	public static function setVector3FromSpherical(out:flight._cpp.Vector3, radius:Float, theta:Float, phi:Float):Void;
 	@:native("flight_set_vector3_from_vector4")
@@ -760,7 +760,7 @@ extern class Geometry {
 	@:native("flight_set_vector4")
 	public static function setVector4(out:flight._cpp.Vector4, x:Float, y:Float, z:Float, w:Float):Void;
 	@:native("flight_set_vector4_from_float32_array")
-	public static function setVector4FromFloat32Array(out:flight._cpp.Vector4, offset:Int, source:cpp.Star<cpp.Void>, sourceLen:Int):Void;
+	public static function setVector4FromFloat32Array(out:flight._cpp.Vector4, offset:Int, source:cpp.Star<cpp.Float32>, sourceLen:Int):Void;
 	@:native("flight_set_vector4_from_vector3")
 	public static function setVector4FromVector3(out:flight._cpp.Vector4, source:flight._cpp.Vector3, w:Float):Void;
 	@:native("flight_subtract_vector4")

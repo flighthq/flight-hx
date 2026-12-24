@@ -12,7 +12,7 @@ extern class Filesystem {
 	@:native("flight_is_absolute_file_path")
 	public static function isAbsoluteFilePath(path:cpp.ConstCharStar):Bool;
 	@:native("flight_join_file_path")
-	public static function joinFilePath(segments:cpp.Star<cpp.Void>, segmentsLen:Int):cpp.ConstCharStar;
+	public static function joinFilePath(segments:cpp.Star<cpp.ConstCharStar>, segmentsLen:Int):cpp.ConstCharStar;
 	@:native("flight_normalize_file_path")
 	public static function normalizeFilePath(path:cpp.ConstCharStar):cpp.ConstCharStar;
 	@:native("flight_free_file_watch_unsubscribe")

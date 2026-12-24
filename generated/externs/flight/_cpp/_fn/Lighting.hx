@@ -82,13 +82,13 @@ extern class Lighting {
 	@:native("flight_set_light_photometric_intensity__hemisphere_light")
 	public static function setLightPhotometricIntensityHemisphereLight(out:flight._cpp.HemisphereLight, value:Float):Void;
 	@:native("flight_create_light_probe")
-	public static function createLightProbe(position:flight._cpp.Vector3, shCoefficients:cpp.Star<cpp.Void>, shCoefficientsLen:Int):flight._cpp.LightProbe;
+	public static function createLightProbe(position:flight._cpp.Vector3, shCoefficients:cpp.Star<cpp.Float32>, shCoefficientsLen:Int):flight._cpp.LightProbe;
 	@:native("flight_evaluate_light_probe_sh")
-	public static function evaluateLightProbeSh(out:cpp.Star<cpp.Void>, outLen:Int, normal:flight._cpp.Vector3, shCoefficients:cpp.Star<cpp.Void>, shCoefficientsLen:Int):Void;
+	public static function evaluateLightProbeSh(out:cpp.Star<cpp.Void>, outLen:Int, normal:flight._cpp.Vector3, shCoefficients:cpp.Star<cpp.Float32>, shCoefficientsLen:Int):Void;
 	@:native("flight_sample_light_probe_grid")
 	public static function sampleLightProbeGrid(out:cpp.Star<cpp.Void>, outLen:Int, position:flight._cpp.Vector3, grid:flight._cpp.LightProbeGrid):Bool;
 	@:native("flight_set_light_probe_sh_from_colors")
-	public static function setLightProbeShFromColors(target:flight._cpp.LightProbe, colors:cpp.Star<cpp.Void>, colorsLen:Int, directions:cpp.Star<cpp.Void>, directionsLen:Int):Void;
+	public static function setLightProbeShFromColors(target:flight._cpp.LightProbe, colors:cpp.Star<cpp.Float32>, colorsLen:Int, directions:cpp.Star<cpp.Float32>, directionsLen:Int):Void;
 	@:native("flight_create_point_light")
 	public static function createPointLight():flight._cpp.PointLight;
 	@:native("flight_clone_point_light")

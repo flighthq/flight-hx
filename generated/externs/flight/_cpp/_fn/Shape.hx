@@ -26,7 +26,7 @@ extern class Shape {
 	@:native("flight_apply_animation_clip_to_morph_shape")
 	public static function applyAnimationClipToMorphShape(clip:flight._cpp.AnimationClip, time:Float):Void;
 	@:native("flight_apply_morph_shape_animation_sample")
-	public static function applyMorphShapeAnimationSample(sampled:cpp.Star<cpp.Void>, sampledLen:Int, channel:flight._cpp.AnimationChannel):Bool;
+	public static function applyMorphShapeAnimationSample(sampled:cpp.Star<cpp.Float64>, sampledLen:Int, channel:flight._cpp.AnimationChannel):Bool;
 	@:native("flight_append_morph_shape_begin_fill")
 	public static function appendMorphShapeBeginFill(shape:flight._cpp.FlightNode, start:flight._cpp.MorphShapeColorEndpoint, end:flight._cpp.MorphShapeColorEndpoint):Void;
 	@:native("flight_append_morph_shape_begin_gradient_fill")

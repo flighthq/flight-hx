@@ -12,13 +12,13 @@ extern class Shading {
 	@:native("flight_create_fog_modifier")
 	public static function createFogModifier():flight._cpp.FogModifier;
 	@:native("flight_get_modifier_define_key")
-	public static function getModifierDefineKey(stack:cpp.Star<cpp.Void>, stackLen:Int, registry:flight._cpp.ModifierRegistry):cpp.ConstCharStar;
+	public static function getModifierDefineKey(stack:cpp.Star<cpp.Star<cpp.Void>>, stackLen:Int, registry:flight._cpp.ModifierRegistry):cpp.ConstCharStar;
 	@:native("flight_get_unregistered_modifier_kinds")
-	public static function getUnregisteredModifierKinds(out:cpp.Star<cpp.Void>, registry:flight._cpp.ModifierRegistry, stack:cpp.Star<cpp.Void>, stackLen:Int):Void;
+	public static function getUnregisteredModifierKinds(out:cpp.Star<cpp.Void>, registry:flight._cpp.ModifierRegistry, stack:cpp.Star<cpp.Star<cpp.Void>>, stackLen:Int):Void;
 	@:native("flight_is_built_in_modifier_slot")
 	public static function isBuiltInModifierSlot(value:cpp.ConstCharStar):Bool;
 	@:native("flight_is_modifier_stack_valid")
-	public static function isModifierStackValid(registry:flight._cpp.ModifierRegistry, stack:cpp.Star<cpp.Void>, stackLen:Int):Bool;
+	public static function isModifierStackValid(registry:flight._cpp.ModifierRegistry, stack:cpp.Star<cpp.Star<cpp.Void>>, stackLen:Int):Bool;
 	@:native("flight_register_modifier")
 	public static function registerModifier(registry:flight._cpp.ModifierRegistry, definition:cpp.Star<cpp.Void>):Void;
 	@:native("flight_resolve_modifier")

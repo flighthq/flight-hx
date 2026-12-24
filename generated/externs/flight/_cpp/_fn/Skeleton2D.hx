@@ -16,7 +16,7 @@ extern class Skeleton2D {
 	@:native("flight_is_skeleton_2d_stepped_channel_subject")
 	public static function isSkeleton2dSteppedChannelSubject(subject:cpp.ConstCharStar):Bool;
 	@:native("flight_explain_skeleton_2d_deform_length")
-	public static function explainSkeleton2dDeformLength(skin:flight._cpp.Skin2D, vertices:cpp.Star<cpp.Void>, verticesLen:Int, deform:cpp.Star<cpp.Void>, deformLen:Int):flight._cpp.Skeleton2DDeformLengthExplanation;
+	public static function explainSkeleton2dDeformLength(skin:flight._cpp.Skin2D, vertices:cpp.Star<cpp.Float32>, verticesLen:Int, deform:cpp.Star<cpp.Float32>, deformLen:Int):flight._cpp.Skeleton2DDeformLengthExplanation;
 	@:native("flight_register_skeleton_2d_ik_constraint_solver")
 	public static function registerSkeleton2dIkConstraintSolver(registry:flight._cpp.Skeleton2DConstraintRegistry):Void;
 	@:native("flight_solve_skeleton_2d_ik_constraint__skeleton2_dik_constraint")
@@ -64,7 +64,7 @@ extern class Skeleton2D {
 	@:native("flight_create_skeleton_2d_slot_animation_target")
 	public static function createSkeleton2dSlotAnimationTarget():flight._cpp.Skeleton2DSlotAnimationTarget;
 	@:native("flight_find_skeleton_2d_step_keyframe")
-	public static function findSkeleton2dStepKeyframe(times:cpp.Star<cpp.Void>, timesLen:Int, time:Float):Int;
+	public static function findSkeleton2dStepKeyframe(times:cpp.Star<cpp.Float64>, timesLen:Int, time:Float):Int;
 	@:native("flight_get_skeleton_2d_animation_target_binder")
 	public static function getSkeleton2dAnimationTargetBinder(registry:flight._cpp.Skeleton2DAnimationTargetBinderRegistry, kind:cpp.ConstCharStar):flight._cpp.Skeleton2DAnimationTargetBinder;
 	@:native("flight_get_skeleton_2d_animation_target_binder_kinds")
@@ -78,7 +78,7 @@ extern class Skeleton2D {
 	@:native("flight_register_skeleton_2d_constraint_solver")
 	public static function registerSkeleton2dConstraintSolver(registry:flight._cpp.Skeleton2DConstraintRegistry, kind:cpp.ConstCharStar, solve:flight._cpp.Skeleton2DConstraintSolver):Void;
 	@:native("flight_solve_skeleton_2d_constraints")
-	public static function solveSkeleton2dConstraints(registry:flight._cpp.Skeleton2DConstraintRegistry, skeleton:flight._cpp.Skeleton2D, constraints:cpp.Star<cpp.Void>, constraintsLen:Int):Void;
+	public static function solveSkeleton2dConstraints(registry:flight._cpp.Skeleton2DConstraintRegistry, skeleton:flight._cpp.Skeleton2D, constraints:cpp.Star<cpp.Star<cpp.Void>>, constraintsLen:Int):Void;
 	@:native("flight_unregister_skeleton_2d_constraint_solver")
 	public static function unregisterSkeleton2dConstraintSolver(registry:flight._cpp.Skeleton2DConstraintRegistry, kind:cpp.ConstCharStar):Void;
 	@:native("flight_register_skeleton_2d_draw_order_animation_binder")

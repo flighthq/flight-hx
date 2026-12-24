@@ -88,7 +88,7 @@ extern class Effects {
 	@:native("flight_set_custom_shader_effect_uniform_number")
 	public static function setCustomShaderEffectUniformNumber(out:cpp.Star<cpp.Void>, name:cpp.ConstCharStar, value:Single):Void;
 	@:native("flight_set_custom_shader_effect_uniform_numbers")
-	public static function setCustomShaderEffectUniformNumbers(out:cpp.Star<cpp.Void>, name:cpp.ConstCharStar, values:cpp.Star<cpp.Void>, valuesLen:Int):Void;
+	public static function setCustomShaderEffectUniformNumbers(out:cpp.Star<cpp.Void>, name:cpp.ConstCharStar, values:cpp.Star<cpp.Float32>, valuesLen:Int):Void;
 	@:native("flight_compute_depth_of_field_coc")
 	public static function computeDepthOfFieldCoc(depth:Single, focusDistance:Single, aperture:Single, focalLength:Single):Single;
 	@:native("flight_compute_linear_depth_from_nonlinear")
@@ -130,7 +130,7 @@ extern class Effects {
 	@:native("flight_get_gaussian_effect_padding")
 	public static function getGaussianEffectPadding(out:flight._cpp.EffectPadding, blurX:Float, blurY:Float):Void;
 	@:native("flight_validate_effect_list")
-	public static function validateEffectList(effects:cpp.Star<cpp.Void>, effectsLen:Int, available:cpp.Star<cpp.Void>, availableLen:Int):Int;
+	public static function validateEffectList(effects:cpp.Star<cpp.Star<cpp.Void>>, effectsLen:Int, available:cpp.Star<cpp.Void>, availableLen:Int):Int;
 	@:native("flight_create_film_emulation_effect")
 	public static function createFilmEmulationEffect():cpp.Star<cpp.Void>;
 	@:native("flight_create_film_grain_effect")

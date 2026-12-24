@@ -1,6 +1,6 @@
 {
   "sourceCommit": "d3f6ae64448130d0ea0fd71187376c127b6f5fd6",
   "patches": [
-    "patches/flight/0025-hxcpp-const-byte-slices.patch"
+    "patches/flight/0026-hxcpp-typed-pointer-params.patch"
   ]
 }

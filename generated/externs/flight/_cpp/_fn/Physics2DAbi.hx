@@ -56,7 +56,7 @@ extern class Physics2DAbi {
 	@:native("flight_physics2d_abi_version")
 	public static function physics2dAbiVersion():Int;
 	@:native("flight_read_physics2d_abi_bodies")
-	public static function readPhysics2dAbiBodies(out:flight._cpp.Physics2DAbiBodyBuffer, abi:flight._cpp.Physics2DAbi, world:Int, bodyIds:cpp.Star<cpp.Void>, bodyIdsLen:Int):Bool;
+	public static function readPhysics2dAbiBodies(out:flight._cpp.Physics2DAbiBodyBuffer, abi:flight._cpp.Physics2DAbi, world:Int, bodyIds:cpp.Star<cpp.UInt32>, bodyIdsLen:Int):Bool;
 	@:native("flight_read_physics2d_abi_contacts")
 	public static function readPhysics2dAbiContacts(out:flight._cpp.Physics2DAbiContactBuffer, abi:flight._cpp.Physics2DAbi, world:Int, selection:Int):Bool;
 	@:native("flight_read_physics2d_abi_joints")

@@ -4,11 +4,11 @@ extern class Animation {
 	@:native("flight_create_animation_sample_accumulator")
 	public static function createAnimationSampleAccumulator(components:Int, quaternion:Bool):flight._cpp.AnimationSampleAccumulator;
 	@:native("flight_accumulate_animation_sample")
-	public static function accumulateAnimationSample(accumulator:flight._cpp.AnimationSampleAccumulator, sample:cpp.Star<cpp.Void>, sampleLen:Int, weight:Single):Void;
+	public static function accumulateAnimationSample(accumulator:flight._cpp.AnimationSampleAccumulator, sample:cpp.Star<cpp.Float64>, sampleLen:Int, weight:Single):Void;
 	@:native("flight_add_animation_sample")
-	public static function addAnimationSample(out:cpp.Star<cpp.Void>, outLen:Int, base:cpp.Star<cpp.Void>, baseLen:Int, delta:cpp.Star<cpp.Void>, deltaLen:Int, weight:Single, quaternion:Bool):Void;
+	public static function addAnimationSample(out:cpp.Star<cpp.Void>, outLen:Int, base:cpp.Star<cpp.Float64>, baseLen:Int, delta:cpp.Star<cpp.Float64>, deltaLen:Int, weight:Single, quaternion:Bool):Void;
 	@:native("flight_blend_animation_samples")
-	public static function blendAnimationSamples(out:cpp.Star<cpp.Void>, outLen:Int, a:cpp.Star<cpp.Void>, aLen:Int, b:cpp.Star<cpp.Void>, bLen:Int, alpha:Single, quaternion:Bool):Void;
+	public static function blendAnimationSamples(out:cpp.Star<cpp.Void>, outLen:Int, a:cpp.Star<cpp.Float64>, aLen:Int, b:cpp.Star<cpp.Float64>, bLen:Int, alpha:Single, quaternion:Bool):Void;
 	@:native("flight_finish_animation_sample")
 	public static function finishAnimationSample(out:cpp.Star<cpp.Void>, outLen:Int, accumulator:flight._cpp.AnimationSampleAccumulator):Bool;
 	@:native("flight_reset_animation_sample_accumulator")

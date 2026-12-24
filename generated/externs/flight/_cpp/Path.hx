@@ -33,7 +33,7 @@ abstract Path(cpp.Star<cpp.Void>) {
 	extern inline public function copy(source:flight._cpp.Path):Void {
 		flight._cpp._fn.Path.copyPath(cast this, source);
 	}
-	extern inline public function dash(dash:cpp.Star<cpp.Void>, dashLen:Int, dashOffset:Float, out:flight._cpp.Path, tolerance:Float):Void {
+	extern inline public function dash(dash:cpp.Star<cpp.Float64>, dashLen:Int, dashOffset:Float, out:flight._cpp.Path, tolerance:Float):Void {
 		flight._cpp._fn.Path.dashPath(cast this, dash, dashLen, dashOffset, out, tolerance);
 	}
 	extern inline public function decimate(tolerance:Float, out:flight._cpp.Path, flattenTolerance:Float):Void {
@@ -114,10 +114,10 @@ abstract Path(cpp.Star<cpp.Void>) {
 	extern inline public function appendMoveTo(x:Float, y:Float):Void {
 		flight._cpp._fn.Path.appendPathMoveTo(cast this, x, y);
 	}
-	extern inline public function appendPolygon(points:cpp.Star<cpp.Void>, pointsLen:Int):Void {
+	extern inline public function appendPolygon(points:cpp.Star<cpp.Float64>, pointsLen:Int):Void {
 		flight._cpp._fn.Path.appendPathPolygon(cast this, points, pointsLen);
 	}
-	extern inline public function appendPolyline(points:cpp.Star<cpp.Void>, pointsLen:Int):Void {
+	extern inline public function appendPolyline(points:cpp.Star<cpp.Float64>, pointsLen:Int):Void {
 		flight._cpp._fn.Path.appendPathPolyline(cast this, points, pointsLen);
 	}
 	extern inline public function appendQuadraticCurveTo(controlX:Float, controlY:Float, x:Float, y:Float):Void {

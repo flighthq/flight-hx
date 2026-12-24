@@ -12,13 +12,13 @@ extern class Adjustments {
 	@:native("flight_color_adjustment_none")
 	public static function colorAdjustmentNone():Int;
 	@:native("flight_is_affine_color_matrix")
-	public static function isAffineColorMatrix(matrix:cpp.Star<cpp.Void>):Bool;
+	public static function isAffineColorMatrix(matrix:cpp.Star<cpp.Float32>):Bool;
 	@:native("flight_create_color_blind_simulation_adjustment")
 	public static function createColorBlindSimulationAdjustment(options:flight._cpp.ColorBlindSimulationAdjustmentOptions):flight._cpp.ColorBlindSimulationAdjustment;
 	@:native("flight_create_color_grade_adjustment")
 	public static function createColorGradeAdjustment(options:flight._cpp.ColorGradeAdjustmentOptions):flight._cpp.ColorGradeAdjustment;
 	@:native("flight_bake_color_lut")
-	public static function bakeColorLut(transforms:cpp.Star<cpp.Void>, transformsLen:Int, size:haxe.Int64):flight._cpp.ColorLut;
+	public static function bakeColorLut(transforms:cpp.Star<cpp.Star<cpp.Void>>, transformsLen:Int, size:haxe.Int64):flight._cpp.ColorLut;
 	@:native("flight_color_lut_default_size")
 	public static function colorLutDefaultSize():Int;
 	@:native("flight_sample_color_lut")
@@ -82,7 +82,7 @@ extern class Adjustments {
 	@:native("flight_create_color_lut_cache")
 	public static function createColorLutCache():flight._cpp.ColorLutCache;
 	@:native("flight_create_color_matrix_adjustment")
-	public static function createColorMatrixAdjustment(colorMatrix:cpp.Star<cpp.Void>):flight._cpp.ColorMatrixAdjustment;
+	public static function createColorMatrixAdjustment(colorMatrix:cpp.Star<cpp.Float32>):flight._cpp.ColorMatrixAdjustment;
 	@:native("flight_is_color_matrix_adjustment__brightness_contrast_adjustment")
 	public static function isColorMatrixAdjustmentBrightnessContrastAdjustment(operation:flight._cpp.BrightnessContrastAdjustment):Bool;
 	@:native("flight_is_color_matrix_adjustment__channel_mixer_adjustment")
@@ -114,9 +114,9 @@ extern class Adjustments {
 	@:native("flight_create_brightness_color_matrix")
 	public static function createBrightnessColorMatrix(amount:Single):cpp.Star<cpp.Void>;
 	@:native("flight_create_channel_mixer_color_matrix")
-	public static function createChannelMixerColorMatrix(redOut:cpp.Star<cpp.Void>, greenOut:cpp.Star<cpp.Void>, blueOut:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function createChannelMixerColorMatrix(redOut:cpp.Star<cpp.Float32>, greenOut:cpp.Star<cpp.Float32>, blueOut:cpp.Star<cpp.Float32>):cpp.Star<cpp.Void>;
 	@:native("flight_create_color_balance_color_matrix")
-	public static function createColorBalanceColorMatrix(shadows:cpp.Star<cpp.Void>, midtones:cpp.Star<cpp.Void>, highlights:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function createColorBalanceColorMatrix(shadows:cpp.Star<cpp.Float32>, midtones:cpp.Star<cpp.Float32>, highlights:cpp.Star<cpp.Float32>):cpp.Star<cpp.Void>;
 	@:native("flight_create_color_matrix_from_tint")
 	public static function createColorMatrixFromTint(packedRgba:Int, amount:Single):cpp.Star<cpp.Void>;
 	@:native("flight_create_contrast_color_matrix")
@@ -148,15 +148,15 @@ extern class Adjustments {
 	@:native("flight_create_white_balance_color_matrix")
 	public static function createWhiteBalanceColorMatrix(temperature:Single, tint:Single):cpp.Star<cpp.Void>;
 	@:native("flight_apply_color_matrix_to_color")
-	public static function applyColorMatrixToColor(matrix:cpp.Star<cpp.Void>, packedRgba:Int):Int;
+	public static function applyColorMatrixToColor(matrix:cpp.Star<cpp.Float32>, packedRgba:Int):Int;
 	@:native("flight_color_matrix_length")
 	public static function colorMatrixLength():Int;
 	@:native("flight_concat_color_matrix")
-	public static function concatColorMatrix(target:cpp.Star<cpp.Void>, source:cpp.Star<cpp.Void>):Void;
+	public static function concatColorMatrix(target:cpp.Star<cpp.Void>, source:cpp.Star<cpp.Float32>):Void;
 	@:native("flight_fuse_color_matrices")
-	public static function fuseColorMatrices(matrices:cpp.Star<cpp.Void>, matricesLen:Int):cpp.Star<cpp.Void>;
+	public static function fuseColorMatrices(matrices:cpp.Star<cpp.Star<cpp.Void>>, matricesLen:Int):cpp.Star<cpp.Void>;
 	@:native("flight_multiply_color_matrix")
-	public static function multiplyColorMatrix(out:cpp.Star<cpp.Void>, a:cpp.Star<cpp.Void>, b:cpp.Star<cpp.Void>):Void;
+	public static function multiplyColorMatrix(out:cpp.Star<cpp.Void>, a:cpp.Star<cpp.Float32>, b:cpp.Star<cpp.Float32>):Void;
 	@:native("flight_create_color_scale_bias_adjustment")
 	public static function createColorScaleBiasAdjustment(colorScaleBias:flight._cpp.ColorScaleBias):flight._cpp.ColorScaleBiasAdjustment;
 	@:native("flight_create_exposure_adjustment")

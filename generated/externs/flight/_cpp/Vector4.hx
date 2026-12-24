@@ -114,7 +114,7 @@ abstract Vector4(cpp.Star<cpp.Void>) {
 	extern inline public function set(x:Float, y:Float, z:Float, w:Float):Void {
 		flight._cpp._fn.Geometry.setVector4(cast this, x, y, z, w);
 	}
-	extern inline public function setFromFloat32Array(offset:Int, source:cpp.Star<cpp.Void>, sourceLen:Int):Void {
+	extern inline public function setFromFloat32Array(offset:Int, source:cpp.Star<cpp.Float32>, sourceLen:Int):Void {
 		flight._cpp._fn.Geometry.setVector4FromFloat32Array(cast this, offset, source, sourceLen);
 	}
 	extern inline public function setFromVector3(source:flight._cpp.Vector3, w:Float):Void {
