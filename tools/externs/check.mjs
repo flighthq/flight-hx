@@ -7,6 +7,7 @@ import { patchIdentity } from '../flight-source.mjs';
 import { resolveDependency } from '../../scripts/dependencyLock.mjs';
 import { assertPortablePaths } from './portable-paths.mjs';
 import { targetExclusions } from './target-exclusions.mjs';
+import { untypedPointerMismatches } from './cpp-pointer-types.mjs';
 
 const root = path.resolve(import.meta.dirname, '../..');
 const generated = path.join(root, 'generated/externs');
@@ -23,6 +24,9 @@ for (const filename of actual) {
   const contents = readFileSync(path.join(generated, filename));
   assert.equal(createHash('sha256').update(contents).digest('hex'), expected.get(filename), `changed extern: ${filename}`);
 }
+
+const pointerMismatches = untypedPointerMismatches(path.join(root, 'native/include/flight_ffi.h'), path.join(generated, 'flight/_cpp'));
+assert.deepEqual(pointerMismatches, [], `hxcpp externs pass void * where the C header types the pointer:\n${pointerMismatches.join('\n')}`);
 
 // Match the upstream target exclusions while loading this repository's checked-in copy.
 for (const [target, defines] of [
