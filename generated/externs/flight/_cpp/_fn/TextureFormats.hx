@@ -2,27 +2,27 @@ package flight._cpp._fn;
 
 extern class TextureFormats {
 	@:native("flight_detect_texture_container")
-	public static function detectTextureContainer(bytes:cpp.Star<cpp.Void>, bytesLen:Int):Int;
+	public static function detectTextureContainer(bytes:cpp.Star<cpp.UInt8>, bytesLen:Int):Int;
 	@:native("flight_explain_texture_container_parse")
-	public static function explainTextureContainerParse(bytes:cpp.Star<cpp.Void>, bytesLen:Int):flight._cpp.TextureContainerParseExplanation;
+	public static function explainTextureContainerParse(bytes:cpp.Star<cpp.UInt8>, bytesLen:Int):flight._cpp.TextureContainerParseExplanation;
 	@:native("flight_get_texture_container_parse_explanation_reason")
 	public static function getTextureContainerParseExplanationReason(explanation:flight._cpp.TextureContainerParseExplanation):Int;
 	@:native("flight_get_atf_parse_failure_reason")
-	public static function getAtfParseFailureReason(bytes:cpp.Star<cpp.Void>, bytesLen:Int):Int;
+	public static function getAtfParseFailureReason(bytes:cpp.Star<cpp.UInt8>, bytesLen:Int):Int;
 	@:native("flight_parse_atf")
-	public static function parseAtf(bytes:cpp.Star<cpp.Void>, bytesLen:Int):cpp.Star<cpp.Void>;
+	public static function parseAtf(bytes:cpp.Star<cpp.UInt8>, bytesLen:Int):cpp.Star<cpp.Void>;
 	@:native("flight_get_basis_parse_failure_reason")
-	public static function getBasisParseFailureReason(bytes:cpp.Star<cpp.Void>, bytesLen:Int):Int;
+	public static function getBasisParseFailureReason(bytes:cpp.Star<cpp.UInt8>, bytesLen:Int):Int;
 	@:native("flight_parse_basis")
-	public static function parseBasis(bytes:cpp.Star<cpp.Void>, bytesLen:Int):flight._cpp.TextureContainer;
+	public static function parseBasis(bytes:cpp.Star<cpp.UInt8>, bytesLen:Int):flight._cpp.TextureContainer;
 	@:native("flight_get_dds_parse_failure_reason")
-	public static function getDdsParseFailureReason(bytes:cpp.Star<cpp.Void>, bytesLen:Int):Int;
+	public static function getDdsParseFailureReason(bytes:cpp.Star<cpp.UInt8>, bytesLen:Int):Int;
 	@:native("flight_parse_dds")
-	public static function parseDds(bytes:cpp.Star<cpp.Void>, bytesLen:Int):flight._cpp.TextureContainer;
+	public static function parseDds(bytes:cpp.Star<cpp.UInt8>, bytesLen:Int):flight._cpp.TextureContainer;
 	@:native("flight_get_ktx2_parse_failure_reason")
-	public static function getKtx2ParseFailureReason(bytes:cpp.Star<cpp.Void>, bytesLen:Int):Int;
+	public static function getKtx2ParseFailureReason(bytes:cpp.Star<cpp.UInt8>, bytesLen:Int):Int;
 	@:native("flight_parse_ktx2")
-	public static function parseKtx2(bytes:cpp.Star<cpp.Void>, bytesLen:Int):flight._cpp.TextureContainer;
+	public static function parseKtx2(bytes:cpp.Star<cpp.UInt8>, bytesLen:Int):flight._cpp.TextureContainer;
 	@:native("flight_compute_texture_container_levels")
 	public static function computeTextureContainerLevels(format:Int, baseWidth:Int, baseHeight:Int, mipLevels:Int, layers:Int, faces:Int, startOffset:Int):flight._cpp.TextureContainerLevels;
 	@:native("flight_get_texture_container_level_byte_length")

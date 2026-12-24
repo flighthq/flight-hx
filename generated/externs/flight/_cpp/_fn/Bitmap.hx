@@ -30,13 +30,13 @@ extern class Bitmap {
 	@:native("flight_create_bitmap_box_blur_options")
 	public static function createBitmapBoxBlurOptions():flight._cpp.BitmapBoxBlurOptions;
 	@:native("flight_blur_bitmap_pixels_horizontal")
-	public static function blurBitmapPixelsHorizontal(out:cpp.Star<cpp.Void>, outLen:Int, source:cpp.Star<cpp.Void>, sourceLen:Int, width:Int, height:Int, radius:Int):Void;
+	public static function blurBitmapPixelsHorizontal(out:cpp.Star<cpp.Void>, outLen:Int, source:cpp.Star<cpp.UInt8>, sourceLen:Int, width:Int, height:Int, radius:Int):Void;
 	@:native("flight_blur_bitmap_pixels_horizontal_weighted")
-	public static function blurBitmapPixelsHorizontalWeighted(out:cpp.Star<cpp.Void>, outLen:Int, source:cpp.Star<cpp.Void>, sourceLen:Int, width:Int, height:Int, kernel:cpp.Star<cpp.Void>, kernelLen:Int):Void;
+	public static function blurBitmapPixelsHorizontalWeighted(out:cpp.Star<cpp.Void>, outLen:Int, source:cpp.Star<cpp.UInt8>, sourceLen:Int, width:Int, height:Int, kernel:cpp.Star<cpp.Void>, kernelLen:Int):Void;
 	@:native("flight_blur_bitmap_pixels_vertical")
-	public static function blurBitmapPixelsVertical(out:cpp.Star<cpp.Void>, outLen:Int, source:cpp.Star<cpp.Void>, sourceLen:Int, width:Int, height:Int, radius:Int):Void;
+	public static function blurBitmapPixelsVertical(out:cpp.Star<cpp.Void>, outLen:Int, source:cpp.Star<cpp.UInt8>, sourceLen:Int, width:Int, height:Int, radius:Int):Void;
 	@:native("flight_blur_bitmap_pixels_vertical_weighted")
-	public static function blurBitmapPixelsVerticalWeighted(out:cpp.Star<cpp.Void>, outLen:Int, source:cpp.Star<cpp.Void>, sourceLen:Int, width:Int, height:Int, kernel:cpp.Star<cpp.Void>, kernelLen:Int):Void;
+	public static function blurBitmapPixelsVerticalWeighted(out:cpp.Star<cpp.Void>, outLen:Int, source:cpp.Star<cpp.UInt8>, sourceLen:Int, width:Int, height:Int, kernel:cpp.Star<cpp.Void>, kernelLen:Int):Void;
 	@:native("flight_box_blur_bitmap")
 	public static function boxBlurBitmap(out:cpp.Star<cpp.Void>, outLen:Int, scratch:cpp.Star<cpp.Void>, scratchLen:Int, source:flight._cpp.BitmapRegion, options:flight._cpp.BitmapBoxBlurOptions):Void;
 	@:native("flight_compute_gaussian_kernel")
@@ -70,7 +70,7 @@ extern class Bitmap {
 	@:native("flight_get_bitmap_mismatch")
 	public static function getBitmapMismatch(source:flight._cpp.Bitmap, other:flight._cpp.Bitmap, channelTolerance:Int):flight._cpp.BitmapMismatch;
 	@:native("flight_composite_bitmap_pixels")
-	public static function compositeBitmapPixels(dest:flight._cpp.BitmapRegion, pixels:cpp.Star<cpp.Void>, pixelsLen:Int, mode:Int):Void;
+	public static function compositeBitmapPixels(dest:flight._cpp.BitmapRegion, pixels:cpp.Star<cpp.UInt8>, pixelsLen:Int, mode:Int):Void;
 	@:native("flight_composite_bitmap_region")
 	public static function compositeBitmapRegion(dest:flight._cpp.BitmapRegion, source:flight._cpp.BitmapRegion, mode:Int):Void;
 	@:native("flight_extract_bitmap_pixels")
@@ -78,7 +78,7 @@ extern class Bitmap {
 	@:native("flight_extract_bitmap_pixels32")
 	public static function extractBitmapPixels32(out:cpp.Star<cpp.Void>, outLen:Int, source:flight._cpp.BitmapRegion):Void;
 	@:native("flight_write_bitmap_pixels")
-	public static function writeBitmapPixels(dest:flight._cpp.BitmapRegion, pixels:cpp.Star<cpp.Void>, pixelsLen:Int):Void;
+	public static function writeBitmapPixels(dest:flight._cpp.BitmapRegion, pixels:cpp.Star<cpp.UInt8>, pixelsLen:Int):Void;
 	@:native("flight_write_bitmap_pixels32")
 	public static function writeBitmapPixels32(dest:flight._cpp.BitmapRegion, pixels:cpp.Star<cpp.Void>, pixelsLen:Int):Void;
 	@:native("flight_create_bitmap_convolution_options")
@@ -132,23 +132,23 @@ extern class Bitmap {
 	@:native("flight_flip_bitmap_vertical")
 	public static function flipBitmapVertical(dest:flight._cpp.BitmapRegion, source:flight._cpp.BitmapRegion):Void;
 	@:native("flight_convert_bitmap_pixel_order")
-	public static function convertBitmapPixelOrder(out:cpp.Star<cpp.Void>, outLen:Int, source:cpp.Star<cpp.Void>, sourceLen:Int, length:Int, from:Int, to:Int):Void;
+	public static function convertBitmapPixelOrder(out:cpp.Star<cpp.Void>, outLen:Int, source:cpp.Star<cpp.UInt8>, sourceLen:Int, length:Int, from:Int, to:Int):Void;
 	@:native("flight_premultiply_bitmap_pixels")
-	public static function premultiplyBitmapPixels(out:cpp.Star<cpp.Void>, outLen:Int, source:cpp.Star<cpp.Void>, sourceLen:Int, length:Int):Void;
+	public static function premultiplyBitmapPixels(out:cpp.Star<cpp.Void>, outLen:Int, source:cpp.Star<cpp.UInt8>, sourceLen:Int, length:Int):Void;
 	@:native("flight_unpremultiply_bitmap_pixels")
-	public static function unpremultiplyBitmapPixels(out:cpp.Star<cpp.Void>, outLen:Int, source:cpp.Star<cpp.Void>, sourceLen:Int, length:Int):Void;
+	public static function unpremultiplyBitmapPixels(out:cpp.Star<cpp.Void>, outLen:Int, source:cpp.Star<cpp.UInt8>, sourceLen:Int, length:Int):Void;
 	@:native("flight_create_bitmap_gradient_bevel_options")
 	public static function createBitmapGradientBevelOptions():flight._cpp.BitmapGradientBevelOptions;
 	@:native("flight_build_bitmap_gradient_ramp")
 	public static function buildBitmapGradientRamp(out:cpp.Star<cpp.Void>, outLen:Int, colors:cpp.Star<cpp.Void>, colorsLen:Int, alphas:cpp.Star<cpp.Void>, alphasLen:Int, ratios:cpp.Star<cpp.Void>, ratiosLen:Int):Void;
 	@:native("flight_gradient_bevel_bitmap")
-	public static function gradientBevelBitmap(out:cpp.Star<cpp.Void>, outLen:Int, scratch:cpp.Star<cpp.Void>, scratchLen:Int, source:flight._cpp.BitmapRegion, ramp:cpp.Star<cpp.Void>, rampLen:Int, options:flight._cpp.BitmapGradientBevelOptions):Void;
+	public static function gradientBevelBitmap(out:cpp.Star<cpp.Void>, outLen:Int, scratch:cpp.Star<cpp.Void>, scratchLen:Int, source:flight._cpp.BitmapRegion, ramp:cpp.Star<cpp.UInt8>, rampLen:Int, options:flight._cpp.BitmapGradientBevelOptions):Void;
 	@:native("flight_gradient_glow_bitmap")
-	public static function gradientGlowBitmap(out:cpp.Star<cpp.Void>, outLen:Int, scratch:cpp.Star<cpp.Void>, scratchLen:Int, source:flight._cpp.BitmapRegion, ramp:cpp.Star<cpp.Void>, rampLen:Int, options:flight._cpp.BitmapGradientGlowOptions):Void;
+	public static function gradientGlowBitmap(out:cpp.Star<cpp.Void>, outLen:Int, scratch:cpp.Star<cpp.Void>, scratchLen:Int, source:flight._cpp.BitmapRegion, ramp:cpp.Star<cpp.UInt8>, rampLen:Int, options:flight._cpp.BitmapGradientGlowOptions):Void;
 	@:native("flight_fill_bitmap_linear_gradient")
-	public static function fillBitmapLinearGradient(dest:flight._cpp.BitmapRegion, ramp:cpp.Star<cpp.Void>, rampLen:Int, x0:Single, y0:Single, x1:Single, y1:Single, spread:Int):Void;
+	public static function fillBitmapLinearGradient(dest:flight._cpp.BitmapRegion, ramp:cpp.Star<cpp.UInt8>, rampLen:Int, x0:Single, y0:Single, x1:Single, y1:Single, spread:Int):Void;
 	@:native("flight_fill_bitmap_radial_gradient")
-	public static function fillBitmapRadialGradient(dest:flight._cpp.BitmapRegion, ramp:cpp.Star<cpp.Void>, rampLen:Int, cx:Single, cy:Single, radius:Single, focalX:Single, focalY:Single, spread:Int):Void;
+	public static function fillBitmapRadialGradient(dest:flight._cpp.BitmapRegion, ramp:cpp.Star<cpp.UInt8>, rampLen:Int, cx:Single, cy:Single, radius:Single, focalX:Single, focalY:Single, spread:Int):Void;
 	@:native("flight_equalize_bitmap_histogram")
 	public static function equalizeBitmapHistogram(dest:flight._cpp.BitmapRegion, source:flight._cpp.BitmapRegion):Void;
 	@:native("flight_get_bitmap_histogram")
@@ -178,7 +178,7 @@ extern class Bitmap {
 	@:native("flight_fill_bitmap_turbulence")
 	public static function fillBitmapTurbulence(dest:flight._cpp.BitmapRegion, baseX:Float, baseY:Float, octaves:Int, seed:Int, grayScale:Bool, stitch:Bool, channelOptions:Int):Void;
 	@:native("flight_apply_bitmap_palette_map")
-	public static function applyBitmapPaletteMap(dest:flight._cpp.BitmapRegion, source:flight._cpp.BitmapRegion, redMap:cpp.Star<cpp.Void>, redMapLen:Int, greenMap:cpp.Star<cpp.Void>, greenMapLen:Int, blueMap:cpp.Star<cpp.Void>, blueMapLen:Int, alphaMap:cpp.Star<cpp.Void>, alphaMapLen:Int):Void;
+	public static function applyBitmapPaletteMap(dest:flight._cpp.BitmapRegion, source:flight._cpp.BitmapRegion, redMap:cpp.Star<cpp.UInt8>, redMapLen:Int, greenMap:cpp.Star<cpp.UInt8>, greenMapLen:Int, blueMap:cpp.Star<cpp.UInt8>, blueMapLen:Int, alphaMap:cpp.Star<cpp.UInt8>, alphaMapLen:Int):Void;
 	@:native("flight_get_bitmap_pixel")
 	public static function getBitmapPixel(source:flight._cpp.Bitmap, x:Int, y:Int):Int;
 	@:native("flight_get_bitmap_pixel_channel")
@@ -226,7 +226,7 @@ extern class Bitmap {
 	@:native("flight_sharpen_bitmap")
 	public static function sharpenBitmap(out:cpp.Star<cpp.Void>, outLen:Int, scratch:cpp.Star<cpp.Void>, scratchLen:Int, source:flight._cpp.BitmapRegion, options:flight._cpp.BitmapSharpenOptions):Void;
 	@:native("flight_apply_bitmap_curve")
-	public static function applyBitmapCurve(out:flight._cpp.BitmapRegion, source:flight._cpp.BitmapRegion, redLut:cpp.Star<cpp.Void>, redLutLen:Int, greenLut:cpp.Star<cpp.Void>, greenLutLen:Int, blueLut:cpp.Star<cpp.Void>, blueLutLen:Int, alphaLut:cpp.Star<cpp.Void>, alphaLutLen:Int):Void;
+	public static function applyBitmapCurve(out:flight._cpp.BitmapRegion, source:flight._cpp.BitmapRegion, redLut:cpp.Star<cpp.UInt8>, redLutLen:Int, greenLut:cpp.Star<cpp.UInt8>, greenLutLen:Int, blueLut:cpp.Star<cpp.UInt8>, blueLutLen:Int, alphaLut:cpp.Star<cpp.UInt8>, alphaLutLen:Int):Void;
 	@:native("flight_apply_bitmap_levels")
 	public static function applyBitmapLevels(out:flight._cpp.BitmapRegion, source:flight._cpp.BitmapRegion, blackPoint:Single, whitePoint:Single, gamma:Single):Void;
 	@:native("flight_apply_bitmap_color_scale_bias")

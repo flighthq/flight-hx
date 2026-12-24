@@ -2,7 +2,7 @@ package flight._cpp._fn;
 
 extern class Buffer {
 	@:native("flight_create_byte_reader")
-	public static function createByteReader(bytes:cpp.Star<cpp.Void>, bytesLen:Int, offset:haxe.Int64):flight._cpp.ByteReader;
+	public static function createByteReader(bytes:cpp.Star<cpp.UInt8>, bytesLen:Int, offset:haxe.Int64):flight._cpp.ByteReader;
 	@:native("flight_has_byte_reader_bytes")
 	public static function hasByteReaderBytes(reader:flight._cpp.ByteReader, count:Int):Bool;
 	@:native("flight_read_byte_reader_u16")

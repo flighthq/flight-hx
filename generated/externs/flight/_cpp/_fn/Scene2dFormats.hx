@@ -62,7 +62,7 @@ extern class Scene2dFormats {
 	@:native("flight_is_rive_core_bytes_property")
 	public static function isRiveCoreBytesProperty(key:Int):Bool;
 	@:native("flight_is_readable_rive")
-	public static function isReadableRive(source:cpp.Star<cpp.Void>, sourceLen:Int):Bool;
+	public static function isReadableRive(source:cpp.Star<cpp.UInt8>, sourceLen:Int):Bool;
 	@:native("flight_get_rive_core_type_name")
 	public static function getRiveCoreTypeName(typeKey:Int):cpp.ConstCharStar;
 	@:native("flight_get_rive_core_type_parent")

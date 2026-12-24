@@ -6,7 +6,7 @@ extern class Midi {
 	@:native("flight_get_midi_port_state")
 	public static function getMidiPortState(port:flight._cpp.MidiPort):flight._cpp.MidiPortStateOutcome;
 	@:native("flight_send_midi_message")
-	public static function sendMidiMessage(port:cpp.Star<cpp.Void>, data:cpp.Star<cpp.Void>, dataLen:Int, timestamp:Float):flight._cpp.MidiMessageSendOutcome;
+	public static function sendMidiMessage(port:cpp.Star<cpp.Void>, data:cpp.Star<cpp.UInt8>, dataLen:Int, timestamp:Float):flight._cpp.MidiMessageSendOutcome;
 	@:native("flight_create_midi_access_state_subscription")
 	public static function createMidiAccessStateSubscription():cpp.Star<cpp.Void>;
 	@:native("flight_create_midi_input_message_subscription")

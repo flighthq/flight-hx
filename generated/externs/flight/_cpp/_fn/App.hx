@@ -222,7 +222,7 @@ extern class App {
 	@:native("flight_set_window_icon")
 	public static function setWindowIcon(hostWindowAppearance:flight._cpp.HostWindowAppearanceCapability, win:cpp.Star<cpp.Void>, icon:cpp.ConstCharStar):Void;
 	@:native("flight_set_window_icon_pixels")
-	public static function setWindowIconPixels(hostWindowAppearance:flight._cpp.HostWindowAppearanceCapability, win:cpp.Star<cpp.Void>, width:Int, height:Int, pixels:cpp.Star<cpp.Void>, pixelsLen:Int):Bool;
+	public static function setWindowIconPixels(hostWindowAppearance:flight._cpp.HostWindowAppearanceCapability, win:cpp.Star<cpp.Void>, width:Int, height:Int, pixels:cpp.Star<cpp.UInt8>, pixelsLen:Int):Bool;
 	@:native("flight_set_window_maximum_size")
 	public static function setWindowMaximumSize(hostWindowSizeConstraints:flight._cpp.HostWindowSizeConstraintsCapability, win:cpp.Star<cpp.Void>, width:Single, height:Single):Void;
 	@:native("flight_set_window_menu_bar_visible")

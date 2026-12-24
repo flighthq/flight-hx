@@ -20,7 +20,7 @@ extern class Scene2DResources {
 	@:native("flight_create_scene2d_slot_reference")
 	public static function createScene2dSlotReference():cpp.Star<cpp.Void>;
 	@:native("flight_create_scene2d_document_from_bytes")
-	public static function createScene2dDocumentFromBytes(source:cpp.Star<cpp.Void>, sourceLen:Int, registry:flight._cpp.Scene2DDocumentImporterRegistry, context:flight._cpp.Scene2DDocumentImportContext, guardState:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function createScene2dDocumentFromBytes(source:cpp.Star<cpp.UInt8>, sourceLen:Int, registry:flight._cpp.Scene2DDocumentImporterRegistry, context:flight._cpp.Scene2DDocumentImportContext, guardState:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_create_scene2d_document_importer_registry")
 	public static function createScene2dDocumentImporterRegistry():flight._cpp.Scene2DDocumentImporterRegistry;
 	@:native("flight_unregister_scene2d_document_importer")

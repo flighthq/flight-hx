@@ -8,7 +8,7 @@ commit pin in `dependencies.lock.json`, currently Flight `develop` revision `d3f
 Use a clean checkout, the pinned Rust toolchain, and the TypeScript compiler
 installed by `npm ci`. The driver prepares an
 isolated copy under `.artifacts/flight-source-*` and applies any tracked
-`patches/flight/` producer patches there (currently none). The original checkout
+`patches/flight/` producer patches there. The original checkout
 stays clean. Both generated Haxe and native binaries use this exact producer.
 
 ```sh

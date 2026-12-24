@@ -2,7 +2,7 @@ package flight._cpp._fn;
 
 extern class BitmapfontFormats {
 	@:native("flight_read_bitmap_font_format_kind")
-	public static function readBitmapFontFormatKind(bytes:cpp.Star<cpp.Void>, bytesLen:Int):cpp.ConstCharStar;
+	public static function readBitmapFontFormatKind(bytes:cpp.Star<cpp.UInt8>, bytesLen:Int):cpp.ConstCharStar;
 	@:native("flight_explain_bitmap_font_parse")
 	public static function explainBitmapFontParse(text:cpp.ConstCharStar, options:flight._cpp.BitmapFontParseOptions):flight._cpp.BitmapFontParseExplanation;
 	@:native("flight_free_bitmap_font_parse_explanation")

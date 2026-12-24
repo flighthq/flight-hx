@@ -2,7 +2,7 @@ package flight._cpp._fn;
 
 extern class Compression {
 	@:native("flight_compress_deflate")
-	public static function compressDeflate(bytes:cpp.Star<cpp.Void>, bytesLen:Int):cpp.Star<cpp.Void>;
+	public static function compressDeflate(bytes:cpp.Star<cpp.UInt8>, bytesLen:Int):cpp.Star<cpp.Void>;
 	@:native("flight_compress_deflate_result_len")
 	public static function compressDeflateResultLen(result:cpp.Star<cpp.Void>):Int;
 	@:native("flight_compress_deflate_result_get")
@@ -10,7 +10,7 @@ extern class Compression {
 	@:native("flight_compress_deflate_result_free")
 	public static function compressDeflateResultFree(result:cpp.Star<cpp.Void>):Void;
 	@:native("flight_compress_deflate_zlib")
-	public static function compressDeflateZlib(bytes:cpp.Star<cpp.Void>, bytesLen:Int):cpp.Star<cpp.Void>;
+	public static function compressDeflateZlib(bytes:cpp.Star<cpp.UInt8>, bytesLen:Int):cpp.Star<cpp.Void>;
 	@:native("flight_compress_deflate_zlib_result_len")
 	public static function compressDeflateZlibResultLen(result:cpp.Star<cpp.Void>):Int;
 	@:native("flight_compress_deflate_zlib_result_get")
@@ -26,9 +26,9 @@ extern class Compression {
 	@:native("flight_copy_deflate_decode_data_result_free")
 	public static function copyDeflateDecodeDataResultFree(result:cpp.Star<cpp.Void>):Void;
 	@:native("flight_decode_deflate_member")
-	public static function decodeDeflateMember(input:cpp.Star<cpp.Void>, inputLen:Int, uncompressedLength:Int, framing:Int):flight._cpp.DeflateDecodeResult;
+	public static function decodeDeflateMember(input:cpp.Star<cpp.UInt8>, inputLen:Int, uncompressedLength:Int, framing:Int):flight._cpp.DeflateDecodeResult;
 	@:native("flight_decompress_deflate")
-	public static function decompressDeflate(compressed:cpp.Star<cpp.Void>, compressedLen:Int, uncompressedLength:Int, framing:Int):cpp.Star<cpp.Void>;
+	public static function decompressDeflate(compressed:cpp.Star<cpp.UInt8>, compressedLen:Int, uncompressedLength:Int, framing:Int):cpp.Star<cpp.Void>;
 	@:native("flight_decompress_deflate_result_len")
 	public static function decompressDeflateResultLen(result:cpp.Star<cpp.Void>):Int;
 	@:native("flight_decompress_deflate_result_get")
@@ -36,11 +36,11 @@ extern class Compression {
 	@:native("flight_decompress_deflate_result_free")
 	public static function decompressDeflateResultFree(result:cpp.Star<cpp.Void>):Void;
 	@:native("flight_decompress_deflate_member")
-	public static function decompressDeflateMember(compressed:cpp.Star<cpp.Void>, compressedLen:Int, uncompressedLength:Int, framing:Int):flight._cpp.DeflateDecodeResult;
+	public static function decompressDeflateMember(compressed:cpp.Star<cpp.UInt8>, compressedLen:Int, uncompressedLength:Int, framing:Int):flight._cpp.DeflateDecodeResult;
 	@:native("flight_explain_deflate_decompress")
-	public static function explainDeflateDecompress(compressed:cpp.Star<cpp.Void>, compressedLen:Int, uncompressedLength:Int, framing:Int):Int;
+	public static function explainDeflateDecompress(compressed:cpp.Star<cpp.UInt8>, compressedLen:Int, uncompressedLength:Int, framing:Int):Int;
 	@:native("flight_decompress_lzma")
-	public static function decompressLzma(compressed:cpp.Star<cpp.Void>, compressedLen:Int, uncompressedLength:Int, framing:Int):cpp.Star<cpp.Void>;
+	public static function decompressLzma(compressed:cpp.Star<cpp.UInt8>, compressedLen:Int, uncompressedLength:Int, framing:Int):cpp.Star<cpp.Void>;
 	@:native("flight_decompress_lzma_result_len")
 	public static function decompressLzmaResultLen(result:cpp.Star<cpp.Void>):Int;
 	@:native("flight_decompress_lzma_result_get")
@@ -48,7 +48,7 @@ extern class Compression {
 	@:native("flight_decompress_lzma_result_free")
 	public static function decompressLzmaResultFree(result:cpp.Star<cpp.Void>):Void;
 	@:native("flight_compress_lzma")
-	public static function compressLzma(bytes:cpp.Star<cpp.Void>, bytesLen:Int):cpp.Star<cpp.Void>;
+	public static function compressLzma(bytes:cpp.Star<cpp.UInt8>, bytesLen:Int):cpp.Star<cpp.Void>;
 	@:native("flight_compress_lzma_result_len")
 	public static function compressLzmaResultLen(result:cpp.Star<cpp.Void>):Int;
 	@:native("flight_compress_lzma_result_get")
