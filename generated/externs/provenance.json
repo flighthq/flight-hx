@@ -6,7 +6,7 @@
     "patches": [
       {
         "path": "patches/flight/0026-hxcpp-typed-pointer-params.patch",
-        "sha256": "936da2d9dc4650522121a9156366c6e6a02fe8964dd4c5f0a6dbf55d96ac5fac"
+        "sha256": "3f2c9260bb384d29680ef95755bfb0df9e3e51247a83727dd867156bcd05af8c"
       }
     ]
   },

@@ -116,7 +116,7 @@ index cb07bfbef4..545c68e61b 100644
              if other.starts_with("cpp.Function<")
                  || other.starts_with("cpp.Star<flight._cpp.raw.types.")
 diff --git a/crates/flight-bindgen/src/haxe_cpp.rs b/crates/flight-bindgen/src/haxe_cpp.rs
-index efad9c1581..88a260f2ef 100644
+index efad9c1581..10ebec0701 100644
 --- a/crates/flight-bindgen/src/haxe_cpp.rs
 +++ b/crates/flight-bindgen/src/haxe_cpp.rs
 @@ -7,7 +7,9 @@ use crate::byte_result::{
@@ -276,6 +276,15 @@ index efad9c1581..88a260f2ef 100644
      return Some((haxe_params, haxe_ret));
  }
  
+@@ -617,7 +673,7 @@ mod cpp_tuple_tests {
+                 ))
+             )
+             .unwrap(),
+-            "\t@:native(\"flight_random_gaussian_pair\")\n\tpublic static function randomGaussianPair(randomFn:cpp.Star<cpp.Void>, randomCtx:cpp.Star<cpp.Void>, mean:Single, standardDeviation:Single, out0:cpp.RawPointer<cpp.Float32>, out1:cpp.RawPointer<cpp.Float32>):Void;"
++            "\t@:native(\"flight_random_gaussian_pair\")\n\tpublic static function randomGaussianPair(randomFn:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.Float32, cpp.abi.Abi>, randomCtx:cpp.Star<cpp.Void>, mean:Single, standardDeviation:Single, out0:cpp.RawPointer<cpp.Float32>, out1:cpp.RawPointer<cpp.Float32>):Void;"
+         );
+     }
+     #[test]
 diff --git a/crates/flight-bindgen/src/raw_extern.rs b/crates/flight-bindgen/src/raw_extern.rs
 index 1fd46c6722..f0fc69c422 100644
 --- a/crates/flight-bindgen/src/raw_extern.rs
