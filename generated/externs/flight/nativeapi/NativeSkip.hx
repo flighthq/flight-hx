@@ -46,7 +46,7 @@ private extern class Bindings {
 	public static function skipSpineBinaryTransformTimelines():hl.Bytes;
 	#else
 	@:native("flight_skip_awd_attr_list")
-	public static function skipAwdAttrList(a0:cpp.Star<cpp.Void>, a1:Int, a2:Int, a3:Int):Int;
+	public static function skipAwdAttrList(a0:cpp.RawConstPointer<cpp.UInt8>, a1:Int, a2:Int, a3:Int):Int;
 	@:native("flight_skip_byte_reader")
 	public static function skipByteReader(a0:cpp.Star<cpp.Void>, a1:Int):Void;
 	@:native("flight_skip_crumb_dragon_bones_group")
@@ -89,7 +89,7 @@ private extern class Bindings {
 }
 
 class NativeSkip {
-	public static inline function skipAwdAttrList(a0:flight.nativeapi.Handles.Handleu8, a1:Int, a2:Int, a3:Int):Int {
+	public static inline function skipAwdAttrList(a0:flight.nativeapi.Handles.HandleUint8TConst, a1:Int, a2:Int, a3:Int):Int {
 		#if hl
 		var result = Bindings.skipAwdAttrList((a0 == null ? null : a0.raw), a1, a2, a3);
 		#else

@@ -126,7 +126,7 @@ private extern class Bindings {
 	@:native("flight_encode_image_result_len")
 	public static function encodeImageResultLen(a0:cpp.Star<cpp.Void>):Int;
 	@:native("flight_encode_sfnt_composite_glyph")
-	public static function encodeSfntCompositeGlyph(a0:cpp.Star<cpp.Void>, a1:Int, a2:cpp.Star<cpp.Void>, a3:Int, a4:cpp.Star<cpp.Void>, a5:Bool):cpp.Star<cpp.Void>;
+	public static function encodeSfntCompositeGlyph(a0:cpp.RawConstPointer<cpp.UInt8>, a1:Int, a2:cpp.RawConstPointer<cpp.UInt8>, a3:Int, a4:cpp.Star<cpp.Void>, a5:Bool):cpp.Star<cpp.Void>;
 	@:native("flight_encode_sfnt_composite_glyph_result_free")
 	public static function encodeSfntCompositeGlyphResultFree(a0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_encode_sfnt_composite_glyph_result_get")
@@ -142,7 +142,7 @@ private extern class Bindings {
 	@:native("flight_encode_sfnt_loca_result_len")
 	public static function encodeSfntLocaResultLen(a0:cpp.Star<cpp.Void>):Int;
 	@:native("flight_encode_sfnt_simple_glyph")
-	public static function encodeSfntSimpleGlyph(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:cpp.Star<cpp.Void>, a3:cpp.Star<cpp.Void>, a4:Int, a5:cpp.Star<cpp.Void>, a6:Int, a7:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function encodeSfntSimpleGlyph(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:cpp.Star<cpp.Void>, a3:cpp.RawConstPointer<Bool>, a4:Int, a5:cpp.RawConstPointer<cpp.UInt8>, a6:Int, a7:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_encode_sfnt_simple_glyph_result_free")
 	public static function encodeSfntSimpleGlyphResultFree(a0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_encode_sfnt_simple_glyph_result_get")
@@ -158,9 +158,9 @@ private extern class Bindings {
 	@:native("flight_encode_synthetic_cff_result_len")
 	public static function encodeSyntheticCffResultLen(a0:cpp.Star<cpp.Void>):Int;
 	@:native("flight_encode_synthetic_woff")
-	public static function encodeSyntheticWoff(a0:cpp.Star<cpp.Void>, a1:Int, a2:Int):cpp.Star<cpp.Void>;
+	public static function encodeSyntheticWoff(a0:cpp.RawConstPointer<cpp.UInt8>, a1:Int, a2:Int):cpp.Star<cpp.Void>;
 	@:native("flight_encode_synthetic_woff2")
-	public static function encodeSyntheticWoff2(a0:cpp.Star<cpp.Void>, a1:Int, a2:cpp.Star<cpp.Void>, a3:Int):cpp.Star<cpp.Void>;
+	public static function encodeSyntheticWoff2(a0:cpp.RawConstPointer<cpp.UInt8>, a1:Int, a2:cpp.Star<cpp.Void>, a3:Int):cpp.Star<cpp.Void>;
 	@:native("flight_encode_synthetic_woff2_result_free")
 	public static function encodeSyntheticWoff2ResultFree(a0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_encode_synthetic_woff2_result_get")
@@ -308,7 +308,7 @@ class NativeEncode {
 		#end
 		return result;
 	}
-	public static inline function encodeSfntCompositeGlyph(a0:flight.nativeapi.Handles.Handleu8, a1:Int, a2:flight.nativeapi.Handles.Handleu8, a3:Int, a4:flight.nativeapi.Handles.HandleSfntGlyphBounds, a5:Bool):flight.nativeapi.Handles.HandleOpaque {
+	public static inline function encodeSfntCompositeGlyph(a0:flight.nativeapi.Handles.HandleUint8TConst, a1:Int, a2:flight.nativeapi.Handles.HandleUint8TConst, a3:Int, a4:flight.nativeapi.Handles.HandleSfntGlyphBounds, a5:Bool):flight.nativeapi.Handles.HandleOpaque {
 		#if hl
 		var result = Bindings.encodeSfntCompositeGlyph((a0 == null ? null : a0.raw), a1, (a2 == null ? null : a2.raw), a3, (a4 == null ? null : a4.raw), a5);
 		#else
@@ -370,7 +370,7 @@ class NativeEncode {
 		#end
 		return result;
 	}
-	public static inline function encodeSfntSimpleGlyph(a0:flight.nativeapi.Handles.HandleVecOff32, a1:flight.nativeapi.Handles.HandleVecOff32, a2:flight.nativeapi.Handles.HandleVecOff32, a3:flight.nativeapi.Handles.Handlebool, a4:Int, a5:flight.nativeapi.Handles.Handleu8, a6:Int, a7:flight.nativeapi.Handles.HandleSfntGlyphBounds):flight.nativeapi.Handles.HandleOpaque {
+	public static inline function encodeSfntSimpleGlyph(a0:flight.nativeapi.Handles.HandleVecOff32, a1:flight.nativeapi.Handles.HandleVecOff32, a2:flight.nativeapi.Handles.HandleVecOff32, a3:flight.nativeapi.Handles.HandleBoolConst, a4:Int, a5:flight.nativeapi.Handles.HandleUint8TConst, a6:Int, a7:flight.nativeapi.Handles.HandleSfntGlyphBounds):flight.nativeapi.Handles.HandleOpaque {
 		#if hl
 		var result = Bindings.encodeSfntSimpleGlyph((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), (a2 == null ? null : a2.raw), (a3 == null ? null : a3.raw), a4, (a5 == null ? null : a5.raw), a6, (a7 == null ? null : a7.raw));
 		#else
@@ -432,7 +432,7 @@ class NativeEncode {
 		#end
 		return result;
 	}
-	public static inline function encodeSyntheticWoff(a0:flight.nativeapi.Handles.Handleu8, a1:Int, a2:Int):flight.nativeapi.Handles.HandleOpaque {
+	public static inline function encodeSyntheticWoff(a0:flight.nativeapi.Handles.HandleUint8TConst, a1:Int, a2:Int):flight.nativeapi.Handles.HandleOpaque {
 		#if hl
 		var result = Bindings.encodeSyntheticWoff((a0 == null ? null : a0.raw), a1, a2);
 		#else
@@ -440,7 +440,7 @@ class NativeEncode {
 		#end
 		return result == null ? null : flight.nativeapi.Handles.HandleOpaque.fromRaw(result);
 	}
-	public static inline function encodeSyntheticWoff2(a0:flight.nativeapi.Handles.Handleu8, a1:Int, a2:flight.nativeapi.Handles.HandleString, a3:Int):flight.nativeapi.Handles.HandleOpaque {
+	public static inline function encodeSyntheticWoff2(a0:flight.nativeapi.Handles.HandleUint8TConst, a1:Int, a2:flight.nativeapi.Handles.HandleString, a3:Int):flight.nativeapi.Handles.HandleOpaque {
 		#if hl
 		var result = Bindings.encodeSyntheticWoff2((a0 == null ? null : a0.raw), a1, (a2 == null ? null : a2.raw), a3);
 		#else

@@ -13,7 +13,7 @@ extern class RawM {
 	@:native("flight_measure_debug_span")
 	public static function measureDebugSpan(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.ConstCharStar, arg3:cpp.ConstCharStar, arg4:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.Float64, cpp.abi.Abi>, arg5:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.Int32, cpp.abi.Abi>, arg6:cpp.Star<cpp.Void>, arg7:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_measure_woff2_composite_glyph")
-	public static function measureWoff2CompositeGlyph(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:Int):cpp.Star<cpp.Void>;
+	public static function measureWoff2CompositeGlyph(arg0:cpp.RawConstPointer<cpp.UInt8>, arg1:Int, arg2:Int):cpp.Star<cpp.Void>;
 	@:native("flight_merge_awd2_parse_options")
 	public static function mergeAwd2ParseOptions(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Void;
 	@:native("flight_merge_mesh_geometries")

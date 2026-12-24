@@ -74,6 +74,16 @@ extern inline function lerpHsvInPlace(colorsOut:Dynamic, colorsOutLen:Int, offse
 extern inline function particleColorCurveFromKeyframes(out:Dynamic, keys:Dynamic, samples:Int):Void {
 	flight._js._fn.Particles.particleColorCurveFromKeyframes(out, keys, samples);
 }
+#else
+extern inline function particleColorCurveFromKeyframes(out:Dynamic, keys:flight.ColorKeyframeList, samples:Int):Void {
+#if hl
+	flight._hl._fn.Particles.particleColorCurveFromKeyframes(out, keys, samples);
+#elseif cpp
+	flight._cpp._fn.Particles.particleColorCurveFromKeyframes(out, keys, samples);
+#else
+	#error "flight.Particles: no backend for this target."
+#end
+}
 #end
 #if (js && flight_esm)
 extern inline function particleColorCurveToKeyframes(out:Dynamic, lut:Dynamic):Void {
@@ -93,6 +103,16 @@ extern inline function particleColorCurveToKeyframes(out:flight.ColorKeyframeLis
 #if (js && flight_esm)
 extern inline function particleCurveFromKeyframes(out:Dynamic, keys:Dynamic, samples:Int):Void {
 	flight._js._fn.Particles.particleCurveFromKeyframes(out, keys, samples);
+}
+#else
+extern inline function particleCurveFromKeyframes(out:Dynamic, keys:flight.CurveKeyframeList, samples:Int):Void {
+#if hl
+	flight._hl._fn.Particles.particleCurveFromKeyframes(out, keys, samples);
+#elseif cpp
+	flight._cpp._fn.Particles.particleCurveFromKeyframes(out, keys, samples);
+#else
+	#error "flight.Particles: no backend for this target."
+#end
 }
 #end
 #if (js && flight_esm)

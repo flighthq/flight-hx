@@ -12,7 +12,7 @@ private extern class Bindings {
 	public static function blendNonSeparableRgb(a0:hl.Bytes, a1:Int, a2:hl.Bytes, a3:Single, a4:Single, a5:Single, a6:Single, a7:Single, a8:Single):Void;
 	#else
 	@:native("flight_blend_animation_samples")
-	public static function blendAnimationSamples(a0:cpp.Star<cpp.Void>, a1:Int, a2:cpp.Star<cpp.Void>, a3:Int, a4:cpp.Star<cpp.Void>, a5:Int, a6:Single, a7:Bool):Void;
+	public static function blendAnimationSamples(a0:cpp.Star<cpp.Void>, a1:Int, a2:cpp.RawConstPointer<cpp.Float64>, a3:Int, a4:cpp.RawConstPointer<cpp.Float64>, a5:Int, a6:Single, a7:Bool):Void;
 	@:native("flight_blend_mesh_geometry_morph")
 	public static function blendMeshGeometryMorph(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:cpp.Star<cpp.Void>):Void;
 	@:native("flight_blend_non_separable_rgb")
@@ -21,7 +21,7 @@ private extern class Bindings {
 }
 
 class NativeBlend {
-	public static inline function blendAnimationSamples(a0:flight.nativeapi.Handles.Handlef64, a1:Int, a2:flight.nativeapi.Handles.Handlef64, a3:Int, a4:flight.nativeapi.Handles.Handlef64, a5:Int, a6:Single, a7:Bool):Void {
+	public static inline function blendAnimationSamples(a0:flight.nativeapi.Handles.Handlef64, a1:Int, a2:flight.nativeapi.Handles.HandleDoubleConst, a3:Int, a4:flight.nativeapi.Handles.HandleDoubleConst, a5:Int, a6:Single, a7:Bool):Void {
 		#if hl
 		Bindings.blendAnimationSamples((a0 == null ? null : a0.raw), a1, (a2 == null ? null : a2.raw), a3, (a4 == null ? null : a4.raw), a5, a6, a7);
 		#else

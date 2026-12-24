@@ -18956,7 +18956,7 @@ private extern class Bindings {
 	@:native("flight_get_asset_ref_count")
 	public static function getAssetRefCount(a0:cpp.Star<cpp.Void>, a1:cpp.ConstCharStar):Int;
 	@:native("flight_get_atf_parse_failure_reason")
-	public static function getAtfParseFailureReason(a0:cpp.Star<cpp.Void>, a1:Int):Int;
+	public static function getAtfParseFailureReason(a0:cpp.RawConstPointer<cpp.UInt8>, a1:Int):Int;
 	@:native("flight_get_attach_input_options_prevent_default")
 	public static function getAttachInputOptionsPreventDefault(a0:cpp.Star<cpp.Void>, a1:cpp.RawPointer<Bool>):Bool;
 	@:native("flight_get_attachment_2d_ref_kind")
@@ -19762,7 +19762,7 @@ private extern class Bindings {
 	@:native("flight_get_barrel_distortion_effect_scale")
 	public static function getBarrelDistortionEffectScale(a0:cpp.Star<cpp.Void>, a1:cpp.RawPointer<cpp.Float32>):Bool;
 	@:native("flight_get_basis_parse_failure_reason")
-	public static function getBasisParseFailureReason(a0:cpp.Star<cpp.Void>, a1:Int):Int;
+	public static function getBasisParseFailureReason(a0:cpp.RawConstPointer<cpp.UInt8>, a1:Int):Int;
 	@:native("flight_get_batch_format_quad")
 	public static function getBatchFormatQuad():Int;
 	@:native("flight_get_batch_format_vertex_stream")
@@ -21750,7 +21750,7 @@ private extern class Bindings {
 	@:native("flight_get_date_time_format_options_year")
 	public static function getDateTimeFormatOptionsYear(a0:cpp.Star<cpp.Void>, a1:cpp.RawPointer<cpp.UInt32>):Bool;
 	@:native("flight_get_dds_parse_failure_reason")
-	public static function getDdsParseFailureReason(a0:cpp.Star<cpp.Void>, a1:Int):Int;
+	public static function getDdsParseFailureReason(a0:cpp.RawConstPointer<cpp.UInt8>, a1:Int):Int;
 	@:native("flight_get_debug_options_level")
 	public static function getDebugOptionsLevel(a0:cpp.Star<cpp.Void>, a1:cpp.RawPointer<cpp.UInt32>):Bool;
 	@:native("flight_get_debug_options_sink")
@@ -23466,7 +23466,7 @@ private extern class Bindings {
 	@:native("flight_get_glyph_extents")
 	public static function getGlyphExtents(a0:cpp.Star<cpp.Void>, a1:Int, a2:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_get_glyph_extents_batch")
-	public static function getGlyphExtentsBatch(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:cpp.Star<cpp.Void>, a3:Int, a4:cpp.Star<cpp.Void>):Int;
+	public static function getGlyphExtentsBatch(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:cpp.RawConstPointer<cpp.Int32>, a3:Int, a4:cpp.Star<cpp.Void>):Int;
 	@:native("flight_get_glyph_extents_height")
 	public static function getGlyphExtentsHeight(a0:cpp.Star<cpp.Void>):Single;
 	@:native("flight_get_glyph_extents_into")
@@ -24340,7 +24340,7 @@ private extern class Bindings {
 	@:native("flight_get_keyboard_event_data_signal_slot_count")
 	public static function getKeyboardEventDataSignalSlotCount(a0:cpp.Star<cpp.Void>):Int;
 	@:native("flight_get_ktx2_parse_failure_reason")
-	public static function getKtx2ParseFailureReason(a0:cpp.Star<cpp.Void>, a1:Int):Int;
+	public static function getKtx2ParseFailureReason(a0:cpp.RawConstPointer<cpp.UInt8>, a1:Int):Int;
 	@:native("flight_get_kuwahara_effect_radius")
 	public static function getKuwaharaEffectRadius(a0:cpp.Star<cpp.Void>, a1:cpp.RawPointer<cpp.Float64>):Bool;
 	@:native("flight_get_lambert_material_diffuse")
@@ -29994,9 +29994,9 @@ private extern class Bindings {
 	@:native("flight_get_row_length")
 	public static function getRowLength():Int;
 	@:native("flight_get_row_mass")
-	public static function getRowMass(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:cpp.Star<cpp.Void>, a3:Int, a4:Int):Float;
+	public static function getRowMass(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:cpp.RawConstPointer<cpp.Float64>, a3:Int, a4:Int):Float;
 	@:native("flight_get_row_velocity")
-	public static function getRowVelocity(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:cpp.Star<cpp.Void>, a3:Int, a4:Int):Float;
+	public static function getRowVelocity(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:cpp.RawConstPointer<cpp.Float64>, a3:Int, a4:Int):Float;
 	@:native("flight_get_safe_area_insets")
 	public static function getSafeAreaInsets(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>):Void;
 	@:native("flight_get_safe_area_insets_bottom")
@@ -31456,7 +31456,7 @@ private extern class Bindings {
 	@:native("flight_get_spine_binary_value_timeline_values")
 	public static function getSpineBinaryValueTimelineValues(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int, a3:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_get_spine_binary_version")
-	public static function getSpineBinaryVersion(a0:cpp.Star<cpp.Void>, a1:Int):cpp.RawPointer<cpp.Char>;
+	public static function getSpineBinaryVersion(a0:cpp.RawConstPointer<cpp.UInt8>, a1:Int):cpp.RawPointer<cpp.Char>;
 	@:native("flight_get_spine_binary_version_failure_bytes")
 	public static function getSpineBinaryVersionFailureBytes(a0:cpp.Star<cpp.Void>):Int;
 	@:native("flight_get_spine_binary_version_failure_reason")
@@ -33058,7 +33058,7 @@ private extern class Bindings {
 	@:native("flight_get_text_layout_result_text_width")
 	public static function getTextLayoutResultTextWidth(a0:cpp.Star<cpp.Void>):Single;
 	@:native("flight_get_text_line_break_index")
-	public static function getTextLineBreakIndex(a0:cpp.Star<cpp.Void>, a1:Int, a2:haxe.Int64):Int;
+	public static function getTextLineBreakIndex(a0:cpp.RawConstPointer<cpp.SizeT>, a1:Int, a2:haxe.Int64):Int;
 	@:native("flight_get_text_line_breaks")
 	public static function getTextLineBreaks(a0:cpp.Star<cpp.Void>, a1:cpp.ConstCharStar):Void;
 	@:native("flight_get_text_line_metrics_ascent")
@@ -40539,7 +40539,7 @@ class NativeGet {
 		#end
 		return result;
 	}
-	public static inline function getAtfParseFailureReason(a0:flight.nativeapi.Handles.Handleu8, a1:Int):Int {
+	public static inline function getAtfParseFailureReason(a0:flight.nativeapi.Handles.HandleUint8TConst, a1:Int):Int {
 		#if hl
 		var result = Bindings.getAtfParseFailureReason((a0 == null ? null : a0.raw), a1);
 		#else
@@ -43831,7 +43831,7 @@ class NativeGet {
 		a1.value = cast v1;
 		return result;
 	}
-	public static inline function getBasisParseFailureReason(a0:flight.nativeapi.Handles.Handleu8, a1:Int):Int {
+	public static inline function getBasisParseFailureReason(a0:flight.nativeapi.Handles.HandleUint8TConst, a1:Int):Int {
 		#if hl
 		var result = Bindings.getBasisParseFailureReason((a0 == null ? null : a0.raw), a1);
 		#else
@@ -52379,7 +52379,7 @@ class NativeGet {
 		a1.value = cast v1;
 		return result;
 	}
-	public static inline function getDdsParseFailureReason(a0:flight.nativeapi.Handles.Handleu8, a1:Int):Int {
+	public static inline function getDdsParseFailureReason(a0:flight.nativeapi.Handles.HandleUint8TConst, a1:Int):Int {
 		#if hl
 		var result = Bindings.getDdsParseFailureReason((a0 == null ? null : a0.raw), a1);
 		#else
@@ -59757,7 +59757,7 @@ class NativeGet {
 		#end
 		return result == null ? null : flight.nativeapi.Handles.HandleGlyphExtents.fromRaw(result);
 	}
-	public static inline function getGlyphExtentsBatch(a0:flight.nativeapi.Handles.HandleFfiVecHandleOfGlyphExtents, a1:flight.nativeapi.Handles.HandleHostTextShaperCapability, a2:flight.nativeapi.Handles.Handlei32, a3:Int, a4:flight.nativeapi.Handles.HandleOpaque):Int {
+	public static inline function getGlyphExtentsBatch(a0:flight.nativeapi.Handles.HandleFfiVecHandleOfGlyphExtents, a1:flight.nativeapi.Handles.HandleHostTextShaperCapability, a2:flight.nativeapi.Handles.HandleInt32TConst, a3:Int, a4:flight.nativeapi.Handles.HandleOpaque):Int {
 		#if hl
 		var result = Bindings.getGlyphExtentsBatch((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), (a2 == null ? null : a2.raw), a3, (a4 == null ? null : a4.raw));
 		#else
@@ -63610,7 +63610,7 @@ class NativeGet {
 		#end
 		return result;
 	}
-	public static inline function getKtx2ParseFailureReason(a0:flight.nativeapi.Handles.Handleu8, a1:Int):Int {
+	public static inline function getKtx2ParseFailureReason(a0:flight.nativeapi.Handles.HandleUint8TConst, a1:Int):Int {
 		#if hl
 		var result = Bindings.getKtx2ParseFailureReason((a0 == null ? null : a0.raw), a1);
 		#else
@@ -87443,7 +87443,7 @@ class NativeGet {
 		#end
 		return result;
 	}
-	public static inline function getRowMass(a0:flight.nativeapi.Handles.HandleRefOfRigidBody3D, a1:flight.nativeapi.Handles.HandleRefOfRigidBody3D, a2:flight.nativeapi.Handles.Handlef64, a3:Int, a4:Int):Float {
+	public static inline function getRowMass(a0:flight.nativeapi.Handles.HandleRefOfRigidBody3D, a1:flight.nativeapi.Handles.HandleRefOfRigidBody3D, a2:flight.nativeapi.Handles.HandleDoubleConst, a3:Int, a4:Int):Float {
 		#if hl
 		var result = Bindings.getRowMass((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), (a2 == null ? null : a2.raw), a3, a4);
 		#else
@@ -87451,7 +87451,7 @@ class NativeGet {
 		#end
 		return result;
 	}
-	public static inline function getRowVelocity(a0:flight.nativeapi.Handles.HandleRefOfRigidBody3D, a1:flight.nativeapi.Handles.HandleRefOfRigidBody3D, a2:flight.nativeapi.Handles.Handlef64, a3:Int, a4:Int):Float {
+	public static inline function getRowVelocity(a0:flight.nativeapi.Handles.HandleRefOfRigidBody3D, a1:flight.nativeapi.Handles.HandleRefOfRigidBody3D, a2:flight.nativeapi.Handles.HandleDoubleConst, a3:Int, a4:Int):Float {
 		#if hl
 		var result = Bindings.getRowVelocity((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), (a2 == null ? null : a2.raw), a3, a4);
 		#else
@@ -93466,7 +93466,7 @@ class NativeGet {
 		#end
 		return result;
 	}
-	public static inline function getSpineBinaryVersion(a0:flight.nativeapi.Handles.Handleu8, a1:Int):flight.nativeapi.Handles.HandleChar {
+	public static inline function getSpineBinaryVersion(a0:flight.nativeapi.Handles.HandleUint8TConst, a1:Int):flight.nativeapi.Handles.HandleChar {
 		#if hl
 		var result = Bindings.getSpineBinaryVersion((a0 == null ? null : a0.raw), a1);
 		#else
@@ -100254,7 +100254,7 @@ class NativeGet {
 		#end
 		return result;
 	}
-	public static inline function getTextLineBreakIndex(a0:flight.nativeapi.Handles.Handleusize, a1:Int, a2:haxe.Int64):Int {
+	public static inline function getTextLineBreakIndex(a0:flight.nativeapi.Handles.HandleSizeTConst, a1:Int, a2:haxe.Int64):Int {
 		#if hl
 		var result = Bindings.getTextLineBreakIndex((a0 == null ? null : a0.raw), a1, a2);
 		#else

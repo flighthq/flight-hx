@@ -110,9 +110,9 @@ extern class Node {
 	@:native("flight_get_node_signals")
 	public static function getNodeSignals(source:flight._cpp.FlightNode):cpp.Star<cpp.Void>;
 	@:native("flight_set_node_enabled")
-	public static function setNodeEnabled(target:flight._cpp.FlightNode, value:Bool):Bool;
+	public static function setNodeEnabled(node:flight._cpp.FlightNode, value:Bool):Bool;
 	@:native("flight_add_node_color_adjustment")
-	public static function addNodeColorAdjustment(source:flight._cpp.FlightNode, adjustment:flight._cpp.AdjustmentRef):Void;
+	public static function addNodeColorAdjustment(source:flight._cpp.FlightNode, adjustment:cpp.Star<cpp.Void>):Void;
 	@:native("flight_set_node_color_adjustments_tint")
 	public static function setNodeColorAdjustmentsTint(source:flight._cpp.FlightNode, tint:Int):Void;
 	@:native("flight_create_node_order_list")

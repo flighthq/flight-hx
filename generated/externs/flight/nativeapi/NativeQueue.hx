@@ -12,7 +12,7 @@ private extern class Bindings {
 	public static function queueSpritesheetAnimation(a0:hl.Bytes, a1:hl.Bytes):Void;
 	#else
 	@:native("flight_queue_audio_stream_samples")
-	public static function queueAudioStreamSamples(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function queueAudioStreamSamples(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Float32>, a2:Int):Bool;
 	@:native("flight_queue_i32_resource_load")
 	public static function queueI32ResourceLoad(a0:cpp.Star<cpp.Void>, a1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.Int32, cpp.abi.Abi>, a2:cpp.Star<cpp.Void>, a3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>):cpp.Star<flight._cpp.raw.types.FlightI32ResourceLoad>;
 	@:native("flight_queue_spritesheet_animation")
@@ -21,7 +21,7 @@ private extern class Bindings {
 }
 
 class NativeQueue {
-	public static inline function queueAudioStreamSamples(a0:flight.nativeapi.Handles.HandleRefOfAudioStream, a1:flight.nativeapi.Handles.Handlef32, a2:Int):Bool {
+	public static inline function queueAudioStreamSamples(a0:flight.nativeapi.Handles.HandleRefOfAudioStream, a1:flight.nativeapi.Handles.HandleFloatConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.queueAudioStreamSamples((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else

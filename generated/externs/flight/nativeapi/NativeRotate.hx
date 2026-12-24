@@ -44,7 +44,7 @@ private extern class Bindings {
 	@:native("flight_rotate_orbit_camera_controller")
 	public static function rotateOrbitCameraController(a0:cpp.Star<cpp.Void>, a1:Float, a2:Float):Void;
 	@:native("flight_rotate_symmetric_tensor")
-	public static function rotateSymmetricTensor(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Float, a3:Float, a4:Float, a5:Float):Void;
+	public static function rotateSymmetricTensor(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Float64>, a2:Float, a3:Float, a4:Float, a5:Float):Void;
 	@:native("flight_rotate_vector2")
 	public static function rotateVector2(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Float):Void;
 	@:native("flight_rotate_vector3_by_quaternion")
@@ -109,7 +109,7 @@ class NativeRotate {
 		Bindings.rotateOrbitCameraController((a0 == null ? null : a0.raw), a1, a2);
 		#end
 	}
-	public static inline function rotateSymmetricTensor(a0:flight.nativeapi.Handles.Handlef64, a1:flight.nativeapi.Handles.Handlef64, a2:Float, a3:Float, a4:Float, a5:Float):Void {
+	public static inline function rotateSymmetricTensor(a0:flight.nativeapi.Handles.Handlef64, a1:flight.nativeapi.Handles.HandleDoubleConst, a2:Float, a3:Float, a4:Float, a5:Float):Void {
 		#if hl
 		Bindings.rotateSymmetricTensor((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2, a3, a4, a5);
 		#else

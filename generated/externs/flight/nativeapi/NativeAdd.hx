@@ -118,7 +118,7 @@ private extern class Bindings {
 	@:native("flight_add_amf_object_vector_value")
 	public static function addAmfObjectVectorValue(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_add_animation_sample")
-	public static function addAnimationSample(a0:cpp.Star<cpp.Void>, a1:Int, a2:cpp.Star<cpp.Void>, a3:Int, a4:cpp.Star<cpp.Void>, a5:Int, a6:Single, a7:Bool):Void;
+	public static function addAnimationSample(a0:cpp.Star<cpp.Void>, a1:Int, a2:cpp.RawConstPointer<cpp.Float64>, a3:Int, a4:cpp.RawConstPointer<cpp.Float64>, a5:Int, a6:Single, a7:Bool):Void;
 	@:native("flight_add_app_recent_document")
 	public static function addAppRecentDocument(a0:cpp.Star<cpp.Void>, a1:cpp.ConstCharStar):Void;
 	@:native("flight_add_appearance_flags")
@@ -257,7 +257,7 @@ class NativeAdd {
 		#end
 		return result;
 	}
-	public static inline function addAnimationSample(a0:flight.nativeapi.Handles.Handlef64, a1:Int, a2:flight.nativeapi.Handles.Handlef64, a3:Int, a4:flight.nativeapi.Handles.Handlef64, a5:Int, a6:Single, a7:Bool):Void {
+	public static inline function addAnimationSample(a0:flight.nativeapi.Handles.Handlef64, a1:Int, a2:flight.nativeapi.Handles.HandleDoubleConst, a3:Int, a4:flight.nativeapi.Handles.HandleDoubleConst, a5:Int, a6:Single, a7:Bool):Void {
 		#if hl
 		Bindings.addAnimationSample((a0 == null ? null : a0.raw), a1, (a2 == null ? null : a2.raw), a3, (a4 == null ? null : a4.raw), a5, a6, a7);
 		#else

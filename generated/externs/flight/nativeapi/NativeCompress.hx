@@ -30,7 +30,7 @@ private extern class Bindings {
 	public static function compressLzmaResultLen(a0:hl.Bytes):Int;
 	#else
 	@:native("flight_compress_deflate")
-	public static function compressDeflate(a0:cpp.Star<cpp.Void>, a1:Int):cpp.Star<cpp.Void>;
+	public static function compressDeflate(a0:cpp.RawConstPointer<cpp.UInt8>, a1:Int):cpp.Star<cpp.Void>;
 	@:native("flight_compress_deflate_result_free")
 	public static function compressDeflateResultFree(a0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_compress_deflate_result_get")
@@ -38,7 +38,7 @@ private extern class Bindings {
 	@:native("flight_compress_deflate_result_len")
 	public static function compressDeflateResultLen(a0:cpp.Star<cpp.Void>):Int;
 	@:native("flight_compress_deflate_zlib")
-	public static function compressDeflateZlib(a0:cpp.Star<cpp.Void>, a1:Int):cpp.Star<cpp.Void>;
+	public static function compressDeflateZlib(a0:cpp.RawConstPointer<cpp.UInt8>, a1:Int):cpp.Star<cpp.Void>;
 	@:native("flight_compress_deflate_zlib_result_free")
 	public static function compressDeflateZlibResultFree(a0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_compress_deflate_zlib_result_get")
@@ -46,7 +46,7 @@ private extern class Bindings {
 	@:native("flight_compress_deflate_zlib_result_len")
 	public static function compressDeflateZlibResultLen(a0:cpp.Star<cpp.Void>):Int;
 	@:native("flight_compress_lzma")
-	public static function compressLzma(a0:cpp.Star<cpp.Void>, a1:Int):cpp.Star<cpp.Void>;
+	public static function compressLzma(a0:cpp.RawConstPointer<cpp.UInt8>, a1:Int):cpp.Star<cpp.Void>;
 	@:native("flight_compress_lzma_result_free")
 	public static function compressLzmaResultFree(a0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_compress_lzma_result_get")
@@ -57,7 +57,7 @@ private extern class Bindings {
 }
 
 class NativeCompress {
-	public static inline function compressDeflate(a0:flight.nativeapi.Handles.Handleu8, a1:Int):flight.nativeapi.Handles.HandleOpaque {
+	public static inline function compressDeflate(a0:flight.nativeapi.Handles.HandleUint8TConst, a1:Int):flight.nativeapi.Handles.HandleOpaque {
 		#if hl
 		var result = Bindings.compressDeflate((a0 == null ? null : a0.raw), a1);
 		#else
@@ -88,7 +88,7 @@ class NativeCompress {
 		#end
 		return result;
 	}
-	public static inline function compressDeflateZlib(a0:flight.nativeapi.Handles.Handleu8, a1:Int):flight.nativeapi.Handles.HandleOpaque {
+	public static inline function compressDeflateZlib(a0:flight.nativeapi.Handles.HandleUint8TConst, a1:Int):flight.nativeapi.Handles.HandleOpaque {
 		#if hl
 		var result = Bindings.compressDeflateZlib((a0 == null ? null : a0.raw), a1);
 		#else
@@ -119,7 +119,7 @@ class NativeCompress {
 		#end
 		return result;
 	}
-	public static inline function compressLzma(a0:flight.nativeapi.Handles.Handleu8, a1:Int):flight.nativeapi.Handles.HandleOpaque {
+	public static inline function compressLzma(a0:flight.nativeapi.Handles.HandleUint8TConst, a1:Int):flight.nativeapi.Handles.HandleOpaque {
 		#if hl
 		var result = Bindings.compressLzma((a0 == null ? null : a0.raw), a1);
 		#else

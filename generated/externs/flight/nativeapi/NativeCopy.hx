@@ -276,7 +276,7 @@ private extern class Bindings {
 	@:native("flight_copy_texture__texture__texture")
 	public static function copyTexture_texture_texture(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>):Void;
 	@:native("flight_copy_to_audio_buffer_channel")
-	public static function copyToAudioBufferChannel(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int, a3:Int):Void;
+	public static function copyToAudioBufferChannel(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Float32>, a2:Int, a3:Int):Void;
 	@:native("flight_copy_vector2")
 	public static function copyVector2(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>):Void;
 	@:native("flight_copy_vector3")
@@ -744,7 +744,7 @@ class NativeCopy {
 		Bindings.copyTexture_texture_texture((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw));
 		#end
 	}
-	public static inline function copyToAudioBufferChannel(a0:flight.nativeapi.Handles.HandleRefOfAudioBuffer, a1:flight.nativeapi.Handles.Handlef32, a2:Int, a3:Int):Void {
+	public static inline function copyToAudioBufferChannel(a0:flight.nativeapi.Handles.HandleRefOfAudioBuffer, a1:flight.nativeapi.Handles.HandleFloatConst, a2:Int, a3:Int):Void {
 		#if hl
 		Bindings.copyToAudioBufferChannel((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2, a3);
 		#else

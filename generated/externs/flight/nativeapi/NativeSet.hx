@@ -11790,7 +11790,7 @@ private extern class Bindings {
 	@:native("flight_set_abc_instruction_opcode")
 	public static function setAbcInstructionOpcode(a0:cpp.Star<cpp.Void>, a1:Int):Int;
 	@:native("flight_set_abc_instruction_operands")
-	public static function setAbcInstructionOperands(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setAbcInstructionOperands(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Int64>, a2:Int):Bool;
 	@:native("flight_set_abort_error_message")
 	public static function setAbortErrorMessage(a0:cpp.Star<cpp.Void>, a1:cpp.ConstCharStar):Bool;
 	@:native("flight_set_abort_error_name")
@@ -11888,13 +11888,13 @@ private extern class Bindings {
 	@:native("flight_set_amf_double_vector_is_fixed")
 	public static function setAmfDoubleVectorIsFixed(a0:cpp.Star<cpp.Void>, a1:Bool):Bool;
 	@:native("flight_set_amf_double_vector_values")
-	public static function setAmfDoubleVectorValues(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setAmfDoubleVectorValues(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Float64>, a2:Int):Bool;
 	@:native("flight_set_amf_encode_explanation_reason")
 	public static function setAmfEncodeExplanationReason(a0:cpp.Star<cpp.Void>, a1:Int):Bool;
 	@:native("flight_set_amf_int_vector_is_fixed")
 	public static function setAmfIntVectorIsFixed(a0:cpp.Star<cpp.Void>, a1:Bool):Bool;
 	@:native("flight_set_amf_int_vector_values")
-	public static function setAmfIntVectorValues(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setAmfIntVectorValues(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Int32>, a2:Int):Bool;
 	@:native("flight_set_amf_member_name")
 	public static function setAmfMemberName(a0:cpp.Star<cpp.Void>, a1:cpp.ConstCharStar):Bool;
 	@:native("flight_set_amf_object_is_dynamic")
@@ -11910,7 +11910,7 @@ private extern class Bindings {
 	@:native("flight_set_amf_uint_vector_is_fixed")
 	public static function setAmfUintVectorIsFixed(a0:cpp.Star<cpp.Void>, a1:Bool):Bool;
 	@:native("flight_set_amf_uint_vector_values")
-	public static function setAmfUintVectorValues(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setAmfUintVectorValues(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.UInt32>, a2:Int):Bool;
 	@:native("flight_set_anchor_layout_item_style_align")
 	public static function setAnchorLayoutItemStyleAlign(a0:cpp.Star<cpp.Void>, a1:Int):Bool;
 	@:native("flight_set_anchor_layout_item_style_bottom")
@@ -11942,7 +11942,7 @@ private extern class Bindings {
 	@:native("flight_set_animation_blend_tree_input_weight")
 	public static function setAnimationBlendTreeInputWeight(a0:cpp.Star<cpp.Void>, a1:Int, a2:Single):Bool;
 	@:native("flight_set_animation_blend_tree_sample_scratch")
-	public static function setAnimationBlendTreeSampleScratch(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setAnimationBlendTreeSampleScratch(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Float64>, a2:Int):Bool;
 	@:native("flight_set_animation_clip_duration")
 	public static function setAnimationClipDuration(a0:cpp.Star<cpp.Void>, a1:Float):Float;
 	@:native("flight_set_animation_clip_event_name")
@@ -11958,19 +11958,19 @@ private extern class Bindings {
 	@:native("flight_set_animation_crossfade_elapsed")
 	public static function setAnimationCrossfadeElapsed(a0:cpp.Star<cpp.Void>, a1:Float):Float;
 	@:native("flight_set_animation_crossfade_from_sample")
-	public static function setAnimationCrossfadeFromSample(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setAnimationCrossfadeFromSample(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Float64>, a2:Int):Bool;
 	@:native("flight_set_animation_crossfade_to_sample")
-	public static function setAnimationCrossfadeToSample(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setAnimationCrossfadeToSample(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Float64>, a2:Int):Bool;
 	@:native("flight_set_animation_crossfade_weight")
 	public static function setAnimationCrossfadeWeight(a0:cpp.Star<cpp.Void>, a1:Single):Single;
 	@:native("flight_set_animation_layer_additive")
 	public static function setAnimationLayerAdditive(a0:cpp.Star<cpp.Void>, a1:Bool):Bool;
 	@:native("flight_set_animation_layer_channel_indices")
-	public static function setAnimationLayerChannelIndices(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setAnimationLayerChannelIndices(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.SizeT>, a2:Int):Bool;
 	@:native("flight_set_animation_layer_options_additive")
 	public static function setAnimationLayerOptionsAdditive(a0:cpp.Star<cpp.Void>, a1:Bool):Bool;
 	@:native("flight_set_animation_layer_options_channel_indices")
-	public static function setAnimationLayerOptionsChannelIndices(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setAnimationLayerOptionsChannelIndices(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.SizeT>, a2:Int):Bool;
 	@:native("flight_set_animation_layer_options_weight")
 	public static function setAnimationLayerOptionsWeight(a0:cpp.Star<cpp.Void>, a1:Single):Bool;
 	@:native("flight_set_animation_layer_stack_channel_source_channel_index")
@@ -11978,7 +11978,7 @@ private extern class Bindings {
 	@:native("flight_set_animation_layer_stack_channel_source_layer_index")
 	public static function setAnimationLayerStackChannelSourceLayerIndex(a0:cpp.Star<cpp.Void>, a1:Int):Int;
 	@:native("flight_set_animation_layer_stack_sample_scratch")
-	public static function setAnimationLayerStackSampleScratch(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setAnimationLayerStackSampleScratch(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Float64>, a2:Int):Bool;
 	@:native("flight_set_animation_layer_weight")
 	public static function setAnimationLayerWeight(a0:cpp.Star<cpp.Void>, a1:Int, a2:Single):Bool;
 	@:native("flight_set_animation_player_loop_enabled")
@@ -11996,35 +11996,35 @@ private extern class Bindings {
 	@:native("flight_set_animation_root_motion_extractor_channel_index")
 	public static function setAnimationRootMotionExtractorChannelIndex(a0:cpp.Star<cpp.Void>, a1:Int):Int;
 	@:native("flight_set_animation_root_motion_extractor_cycle_delta")
-	public static function setAnimationRootMotionExtractorCycleDelta(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setAnimationRootMotionExtractorCycleDelta(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Float64>, a2:Int):Bool;
 	@:native("flight_set_animation_root_motion_extractor_from_motion")
-	public static function setAnimationRootMotionExtractorFromMotion(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setAnimationRootMotionExtractorFromMotion(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Float64>, a2:Int):Bool;
 	@:native("flight_set_animation_root_motion_extractor_from_sample")
-	public static function setAnimationRootMotionExtractorFromSample(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setAnimationRootMotionExtractorFromSample(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Float64>, a2:Int):Bool;
 	@:native("flight_set_animation_root_motion_extractor_power_scratch")
-	public static function setAnimationRootMotionExtractorPowerScratch(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setAnimationRootMotionExtractorPowerScratch(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Float64>, a2:Int):Bool;
 	@:native("flight_set_animation_root_motion_extractor_start_sample")
-	public static function setAnimationRootMotionExtractorStartSample(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setAnimationRootMotionExtractorStartSample(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Float64>, a2:Int):Bool;
 	@:native("flight_set_animation_root_motion_extractor_to_motion")
-	public static function setAnimationRootMotionExtractorToMotion(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setAnimationRootMotionExtractorToMotion(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Float64>, a2:Int):Bool;
 	@:native("flight_set_animation_root_motion_extractor_to_sample")
-	public static function setAnimationRootMotionExtractorToSample(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setAnimationRootMotionExtractorToSample(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Float64>, a2:Int):Bool;
 	@:native("flight_set_animation_sample_accumulator_components")
 	public static function setAnimationSampleAccumulatorComponents(a0:cpp.Star<cpp.Void>, a1:Int):Int;
 	@:native("flight_set_animation_sample_accumulator_quaternion")
 	public static function setAnimationSampleAccumulatorQuaternion(a0:cpp.Star<cpp.Void>, a1:Bool):Bool;
 	@:native("flight_set_animation_sample_accumulator_values")
-	public static function setAnimationSampleAccumulatorValues(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setAnimationSampleAccumulatorValues(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Float64>, a2:Int):Bool;
 	@:native("flight_set_animation_sample_accumulator_weight")
 	public static function setAnimationSampleAccumulatorWeight(a0:cpp.Star<cpp.Void>, a1:Single):Single;
 	@:native("flight_set_animation_state_machine_current_state_index")
 	public static function setAnimationStateMachineCurrentStateIndex(a0:cpp.Star<cpp.Void>, a1:Int):Int;
 	@:native("flight_set_animation_state_machine_from_sample")
-	public static function setAnimationStateMachineFromSample(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setAnimationStateMachineFromSample(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Float64>, a2:Int):Bool;
 	@:native("flight_set_animation_state_machine_state_name")
 	public static function setAnimationStateMachineStateName(a0:cpp.Star<cpp.Void>, a1:cpp.ConstCharStar):Bool;
 	@:native("flight_set_animation_state_machine_to_sample")
-	public static function setAnimationStateMachineToSample(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setAnimationStateMachineToSample(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Float64>, a2:Int):Bool;
 	@:native("flight_set_animation_state_machine_transition_duration")
 	public static function setAnimationStateMachineTransitionDuration(a0:cpp.Star<cpp.Void>, a1:Float):Float;
 	@:native("flight_set_animation_state_machine_transition_elapsed")
@@ -12042,7 +12042,7 @@ private extern class Bindings {
 	@:native("flight_set_animation_track_quaternion")
 	public static function setAnimationTrackQuaternion(a0:cpp.Star<cpp.Void>, a1:Bool):Bool;
 	@:native("flight_set_animation_track_times")
-	public static function setAnimationTrackTimes(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setAnimationTrackTimes(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Float64>, a2:Int):Bool;
 	@:native("flight_set_animation_track_validation_diagnostic_code")
 	public static function setAnimationTrackValidationDiagnosticCode(a0:cpp.Star<cpp.Void>, a1:cpp.ConstCharStar):Bool;
 	@:native("flight_set_animation_track_validation_diagnostic_index")
@@ -12050,7 +12050,7 @@ private extern class Bindings {
 	@:native("flight_set_animation_track_validation_diagnostic_message")
 	public static function setAnimationTrackValidationDiagnosticMessage(a0:cpp.Star<cpp.Void>, a1:cpp.ConstCharStar):Bool;
 	@:native("flight_set_animation_track_values")
-	public static function setAnimationTrackValues(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setAnimationTrackValues(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Float64>, a2:Int):Bool;
 	@:native("flight_set_anisotropy_pbr_extension_anisotropy_rotation")
 	public static function setAnisotropyPbrExtensionAnisotropyRotation(a0:cpp.Star<cpp.Void>, a1:Single):Single;
 	@:native("flight_set_anisotropy_pbr_extension_anisotropy_strength")
@@ -12240,7 +12240,7 @@ private extern class Bindings {
 	@:native("flight_set_aseprite_meta_image")
 	public static function setAsepriteMetaImage(a0:cpp.Star<cpp.Void>, a1:cpp.ConstCharStar):Bool;
 	@:native("flight_set_aseprite_meta_layers")
-	public static function setAsepriteMetaLayers(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Char>>, a2:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Char>>, a3:cpp.Star<cpp.Void>, a4:Int):Bool;
+	public static function setAsepriteMetaLayers(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Char>>, a2:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Char>>, a3:cpp.RawConstPointer<cpp.Float32>, a4:Int):Bool;
 	@:native("flight_set_aseprite_meta_version")
 	public static function setAsepriteMetaVersion(a0:cpp.Star<cpp.Void>, a1:cpp.ConstCharStar):Bool;
 	@:native("flight_set_aseprite_named_frame_name")
@@ -12474,7 +12474,7 @@ private extern class Bindings {
 	@:native("flight_set_awd2_block_geometry_wide")
 	public static function setAwd2BlockGeometryWide(a0:cpp.Star<cpp.Void>, a1:Bool):Bool;
 	@:native("flight_set_awd2_block_handler_block_types")
-	public static function setAwd2BlockHandlerBlockTypes(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setAwd2BlockHandlerBlockTypes(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.UInt8>, a2:Int):Bool;
 	@:native("flight_set_awd2_block_handler_build_phase")
 	public static function setAwd2BlockHandlerBuildPhase(a0:cpp.Star<cpp.Void>, a1:Float):Bool;
 	@:native("flight_set_awd2_block_handler_deferred")
@@ -12510,7 +12510,7 @@ private extern class Bindings {
 	@:native("flight_set_awd2_node_index_entry_value")
 	public static function setAwd2NodeIndexEntryValue(a0:cpp.Star<cpp.Void>, a1:Int):Int;
 	@:native("flight_set_awd2_parse_state_skeleton_joint_node_indices")
-	public static function setAwd2ParseStateSkeletonJointNodeIndices(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setAwd2ParseStateSkeletonJointNodeIndices(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Int32>, a2:Int):Bool;
 	@:native("flight_set_awd2_parse_state_skin_index")
 	public static function setAwd2ParseStateSkinIndex(a0:cpp.Star<cpp.Void>, a1:Int):Bool;
 	@:native("flight_set_awd2_parsed_camera_bottom")
@@ -12564,7 +12564,7 @@ private extern class Bindings {
 	@:native("flight_set_awd2_parsed_light_parent_id")
 	public static function setAwd2ParsedLightParentId(a0:cpp.Star<cpp.Void>, a1:Int):Int;
 	@:native("flight_set_awd2_parsed_light_picker_light_ids")
-	public static function setAwd2ParsedLightPickerLightIds(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setAwd2ParsedLightPickerLightIds(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.UInt32>, a2:Int):Bool;
 	@:native("flight_set_awd2_parsed_light_picker_name")
 	public static function setAwd2ParsedLightPickerName(a0:cpp.Star<cpp.Void>, a1:cpp.ConstCharStar):Bool;
 	@:native("flight_set_awd2_parsed_light_radius")
@@ -12596,7 +12596,7 @@ private extern class Bindings {
 	@:native("flight_set_awd2_parsed_mesh_instance_geometry_id")
 	public static function setAwd2ParsedMeshInstanceGeometryId(a0:cpp.Star<cpp.Void>, a1:Int):Int;
 	@:native("flight_set_awd2_parsed_mesh_instance_material_ids")
-	public static function setAwd2ParsedMeshInstanceMaterialIds(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setAwd2ParsedMeshInstanceMaterialIds(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.UInt32>, a2:Int):Bool;
 	@:native("flight_set_awd2_parsed_mesh_instance_name")
 	public static function setAwd2ParsedMeshInstanceName(a0:cpp.Star<cpp.Void>, a1:cpp.ConstCharStar):Bool;
 	@:native("flight_set_awd2_parsed_mesh_instance_parent_id")
@@ -12736,7 +12736,7 @@ private extern class Bindings {
 	@:native("flight_set_bitmap_convolution_options_edge")
 	public static function setBitmapConvolutionOptionsEdge(a0:cpp.Star<cpp.Void>, a1:Int):Bool;
 	@:native("flight_set_bitmap_convolution_options_matrix")
-	public static function setBitmapConvolutionOptionsMatrix(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setBitmapConvolutionOptionsMatrix(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Float32>, a2:Int):Bool;
 	@:native("flight_set_bitmap_convolution_options_matrix_x")
 	public static function setBitmapConvolutionOptionsMatrixX(a0:cpp.Star<cpp.Void>, a1:Int):Int;
 	@:native("flight_set_bitmap_convolution_options_matrix_y")
@@ -12784,7 +12784,7 @@ private extern class Bindings {
 	@:native("flight_set_bitmap_encode_failure_explanation_reason")
 	public static function setBitmapEncodeFailureExplanationReason(a0:cpp.Star<cpp.Void>, a1:cpp.ConstCharStar):Bool;
 	@:native("flight_set_bitmap_fingerprint_cells")
-	public static function setBitmapFingerprintCells(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setBitmapFingerprintCells(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.UInt8>, a2:Int):Bool;
 	@:native("flight_set_bitmap_fingerprint_grid_size")
 	public static function setBitmapFingerprintGridSize(a0:cpp.Star<cpp.Void>, a1:Int):Int;
 	@:native("flight_set_bitmap_font_char_record_height")
@@ -12808,7 +12808,7 @@ private extern class Bindings {
 	@:native("flight_set_bitmap_font_data_encoding")
 	public static function setBitmapFontDataEncoding(a0:cpp.Star<cpp.Void>, a1:Int):Bool;
 	@:native("flight_set_bitmap_font_data_kerning")
-	public static function setBitmapFontDataKerning(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:cpp.Star<cpp.Void>, a3:cpp.Star<cpp.Void>, a4:Int):Bool;
+	public static function setBitmapFontDataKerning(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Float32>, a2:cpp.RawConstPointer<cpp.UInt32>, a3:cpp.RawConstPointer<cpp.UInt32>, a4:Int):Bool;
 	@:native("flight_set_bitmap_font_glyph_data_advance")
 	public static function setBitmapFontGlyphDataAdvance(a0:cpp.Star<cpp.Void>, a1:Single):Single;
 	@:native("flight_set_bitmap_font_glyph_data_bearing_x")
@@ -12840,7 +12840,7 @@ private extern class Bindings {
 	@:native("flight_set_bitmap_font_glyph_explanation_renderable")
 	public static function setBitmapFontGlyphExplanationRenderable(a0:cpp.Star<cpp.Void>, a1:Bool):Bool;
 	@:native("flight_set_bitmap_font_glyph_order")
-	public static function setBitmapFontGlyphOrder(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setBitmapFontGlyphOrder(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.UInt32>, a2:Int):Bool;
 	@:native("flight_set_bitmap_font_kerning_data_amount")
 	public static function setBitmapFontKerningDataAmount(a0:cpp.Star<cpp.Void>, a1:Single):Single;
 	@:native("flight_set_bitmap_font_kerning_data_left")
@@ -12848,7 +12848,7 @@ private extern class Bindings {
 	@:native("flight_set_bitmap_font_kerning_data_right")
 	public static function setBitmapFontKerningDataRight(a0:cpp.Star<cpp.Void>, a1:Int):Int;
 	@:native("flight_set_bitmap_font_kerning_order")
-	public static function setBitmapFontKerningOrder(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setBitmapFontKerningOrder(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.UInt64>, a2:Int):Bool;
 	@:native("flight_set_bitmap_font_kerning_pair_left")
 	public static function setBitmapFontKerningPairLeft(a0:cpp.Star<cpp.Void>, a1:Int):Int;
 	@:native("flight_set_bitmap_font_kerning_pair_right")
@@ -12876,7 +12876,7 @@ private extern class Bindings {
 	@:native("flight_set_bitmap_font_parse_explanation_success")
 	public static function setBitmapFontParseExplanationSuccess(a0:cpp.Star<cpp.Void>, a1:Bool):Bool;
 	@:native("flight_set_bitmap_font_parse_explanation_unresolved_pages")
-	public static function setBitmapFontParseExplanationUnresolvedPages(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setBitmapFontParseExplanationUnresolvedPages(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Int32>, a2:Int):Bool;
 	@:native("flight_set_bitmap_font_parse_options_page_resolver")
 	public static function setBitmapFontParseOptionsPageResolver(a0:cpp.Star<cpp.Void>, a1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.Int32->cpp.RawConstPointer<cpp.Char>->cpp.RawPointer<cpp.Void>, cpp.abi.Abi>, a2:cpp.Star<cpp.Void>, a3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>):Bool;
 	@:native("flight_set_bitmap_font_record_base")
@@ -12932,13 +12932,13 @@ private extern class Bindings {
 	@:native("flight_set_bitmap_gradient_glow_options_radius_y")
 	public static function setBitmapGradientGlowOptionsRadiusY(a0:cpp.Star<cpp.Void>, a1:Single):Bool;
 	@:native("flight_set_bitmap_histogram_alpha")
-	public static function setBitmapHistogramAlpha(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setBitmapHistogramAlpha(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.UInt32>, a2:Int):Bool;
 	@:native("flight_set_bitmap_histogram_blue")
-	public static function setBitmapHistogramBlue(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setBitmapHistogramBlue(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.UInt32>, a2:Int):Bool;
 	@:native("flight_set_bitmap_histogram_green")
-	public static function setBitmapHistogramGreen(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setBitmapHistogramGreen(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.UInt32>, a2:Int):Bool;
 	@:native("flight_set_bitmap_histogram_red")
-	public static function setBitmapHistogramRed(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setBitmapHistogramRed(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.UInt32>, a2:Int):Bool;
 	@:native("flight_set_bitmap_inner_glow_options_color")
 	public static function setBitmapInnerGlowOptionsColor(a0:cpp.Star<cpp.Void>, a1:Int):Bool;
 	@:native("flight_set_bitmap_inner_glow_options_intensity")
@@ -13038,7 +13038,7 @@ private extern class Bindings {
 	@:native("flight_set_bitmap_text_missing_glyph_guard")
 	public static function setBitmapTextMissingGlyphGuard(a0:cpp.Star<cpp.Void>, a1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.UInt32->Void, cpp.abi.Abi>, a2:cpp.Star<cpp.Void>, a3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>):Void;
 	@:native("flight_set_bitmap_text_missing_glyphs_missing_codepoints")
-	public static function setBitmapTextMissingGlyphsMissingCodepoints(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setBitmapTextMissingGlyphsMissingCodepoints(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.UInt32>, a2:Int):Bool;
 	@:native("flight_set_bitmap_text_missing_glyphs_total_codepoints")
 	public static function setBitmapTextMissingGlyphsTotalCodepoints(a0:cpp.Star<cpp.Void>, a1:Int):Int;
 	@:native("flight_set_bitmap_text_options_align")
@@ -13120,7 +13120,7 @@ private extern class Bindings {
 	@:native("flight_set_bounding_box_attachment2_d_point_count")
 	public static function setBoundingBoxAttachment2DPointCount(a0:cpp.Star<cpp.Void>, a1:Int):Int;
 	@:native("flight_set_bounding_box_attachment2_d_vertices")
-	public static function setBoundingBoxAttachment2DVertices(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setBoundingBoxAttachment2DVertices(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Float32>, a2:Int):Bool;
 	@:native("flight_set_bounding_sphere")
 	public static function setBoundingSphere(a0:cpp.Star<cpp.Void>, a1:Float, a2:Float, a3:Float, a4:Float):Void;
 	@:native("flight_set_bounding_sphere_from_aabb")
@@ -13358,7 +13358,7 @@ private extern class Bindings {
 	@:native("flight_set_clip_region_rect_y")
 	public static function setClipRegionRectY(a0:cpp.Star<cpp.Void>, a1:Float):Float;
 	@:native("flight_set_clip_region_to_contours")
-	public static function setClipRegionToContours(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, a2:cpp.Star<cpp.Void>, a3:Int, a4:Int):Void;
+	public static function setClipRegionToContours(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, a2:cpp.RawConstPointer<cpp.SizeT>, a3:Int, a4:Int):Void;
 	@:native("flight_set_clip_region_to_rectangle")
 	public static function setClipRegionToRectangle(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>):Void;
 	@:native("flight_set_clip_region_version")
@@ -13380,7 +13380,7 @@ private extern class Bindings {
 	@:native("flight_set_clipping_attachment2_d_point_count")
 	public static function setClippingAttachment2DPointCount(a0:cpp.Star<cpp.Void>, a1:Int):Int;
 	@:native("flight_set_clipping_attachment2_d_vertices")
-	public static function setClippingAttachment2DVertices(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setClippingAttachment2DVertices(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Float32>, a2:Int):Bool;
 	@:native("flight_set_clock_delta_time")
 	public static function setClockDeltaTime(a0:cpp.Star<cpp.Void>, a1:Float):Float;
 	@:native("flight_set_clock_elapsed")
@@ -13412,19 +13412,19 @@ private extern class Bindings {
 	@:native("flight_set_cocos_plist_metadata_texture_file_name")
 	public static function setCocosPlistMetadataTextureFileName(a0:cpp.Star<cpp.Void>, a1:cpp.ConstCharStar):Bool;
 	@:native("flight_set_collada_build_context_root_node_indices")
-	public static function setColladaBuildContextRootNodeIndices(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setColladaBuildContextRootNodeIndices(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Int32>, a2:Int):Bool;
 	@:native("flight_set_collada_camera_entry_key")
 	public static function setColladaCameraEntryKey(a0:cpp.Star<cpp.Void>, a1:cpp.ConstCharStar):Bool;
 	@:native("flight_set_collada_decoded_animation_channel_in_tangents")
-	public static function setColladaDecodedAnimationChannelInTangents(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setColladaDecodedAnimationChannelInTangents(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Float64>, a2:Int):Bool;
 	@:native("flight_set_collada_decoded_animation_channel_out_tangents")
-	public static function setColladaDecodedAnimationChannelOutTangents(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setColladaDecodedAnimationChannelOutTangents(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Float64>, a2:Int):Bool;
 	@:native("flight_set_collada_decoded_animation_channel_target")
 	public static function setColladaDecodedAnimationChannelTarget(a0:cpp.Star<cpp.Void>, a1:cpp.ConstCharStar):Bool;
 	@:native("flight_set_collada_decoded_animation_channel_times")
-	public static function setColladaDecodedAnimationChannelTimes(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setColladaDecodedAnimationChannelTimes(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Float64>, a2:Int):Bool;
 	@:native("flight_set_collada_decoded_animation_channel_values")
-	public static function setColladaDecodedAnimationChannelValues(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setColladaDecodedAnimationChannelValues(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Float64>, a2:Int):Bool;
 	@:native("flight_set_collada_decoded_morph_base_geometry")
 	public static function setColladaDecodedMorphBaseGeometry(a0:cpp.Star<cpp.Void>, a1:cpp.ConstCharStar):Bool;
 	@:native("flight_set_collada_decoded_morph_controller_id")
@@ -13432,9 +13432,9 @@ private extern class Bindings {
 	@:native("flight_set_collada_decoded_morph_method")
 	public static function setColladaDecodedMorphMethod(a0:cpp.Star<cpp.Void>, a1:Int):Bool;
 	@:native("flight_set_collada_decoded_morph_weights")
-	public static function setColladaDecodedMorphWeights(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setColladaDecodedMorphWeights(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Float64>, a2:Int):Bool;
 	@:native("flight_set_collada_decoded_skin_bind_shape_matrix")
-	public static function setColladaDecodedSkinBindShapeMatrix(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setColladaDecodedSkinBindShapeMatrix(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Float64>, a2:Int):Bool;
 	@:native("flight_set_collada_decoded_skin_controller_id")
 	public static function setColladaDecodedSkinControllerId(a0:cpp.Star<cpp.Void>, a1:cpp.ConstCharStar):Bool;
 	@:native("flight_set_collada_decoded_skin_geometry_ref")
@@ -13654,7 +13654,7 @@ private extern class Bindings {
 	@:native("flight_set_collision_contact_point3_d_z")
 	public static function setCollisionContactPoint3DZ(a0:cpp.Star<cpp.Void>, a1:Float):Float;
 	@:native("flight_set_collision_convex3_d_points")
-	public static function setCollisionConvex3DPoints(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setCollisionConvex3DPoints(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Float64>, a2:Int):Bool;
 	@:native("flight_set_collision_cylinder3_d_radius")
 	public static function setCollisionCylinder3DRadius(a0:cpp.Star<cpp.Void>, a1:Float):Float;
 	@:native("flight_set_collision_cylinder3_d_x0")
@@ -13698,7 +13698,7 @@ private extern class Bindings {
 	@:native("flight_set_collision_heightfield3_d_columns")
 	public static function setCollisionHeightfield3DColumns(a0:cpp.Star<cpp.Void>, a1:Int):Int;
 	@:native("flight_set_collision_heightfield3_d_heights")
-	public static function setCollisionHeightfield3DHeights(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setCollisionHeightfield3DHeights(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Float64>, a2:Int):Bool;
 	@:native("flight_set_collision_heightfield3_d_rotation_w")
 	public static function setCollisionHeightfield3DRotationW(a0:cpp.Star<cpp.Void>, a1:Float):Float;
 	@:native("flight_set_collision_heightfield3_d_rotation_x")
@@ -13752,7 +13752,7 @@ private extern class Bindings {
 	@:native("flight_set_collision_point2_d_y")
 	public static function setCollisionPoint2DY(a0:cpp.Star<cpp.Void>, a1:Float):Float;
 	@:native("flight_set_collision_polygon2_d_points")
-	public static function setCollisionPolygon2DPoints(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setCollisionPolygon2DPoints(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Float64>, a2:Int):Bool;
 	@:native("flight_set_collision_raycast_hit2_d_fraction")
 	public static function setCollisionRaycastHit2DFraction(a0:cpp.Star<cpp.Void>, a1:Float):Float;
 	@:native("flight_set_collision_raycast_hit2_d_normal_x")
@@ -13838,9 +13838,9 @@ private extern class Bindings {
 	@:native("flight_set_collision_time_of_impact3_d_z")
 	public static function setCollisionTimeOfImpact3DZ(a0:cpp.Star<cpp.Void>, a1:Float):Float;
 	@:native("flight_set_collision_triangle_mesh3_d_indices")
-	public static function setCollisionTriangleMesh3DIndices(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setCollisionTriangleMesh3DIndices(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.SizeT>, a2:Int):Bool;
 	@:native("flight_set_collision_triangle_mesh3_d_points")
-	public static function setCollisionTriangleMesh3DPoints(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setCollisionTriangleMesh3DPoints(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Float64>, a2:Int):Bool;
 	@:native("flight_set_collision_triangle_mesh3_d_rotation_w")
 	public static function setCollisionTriangleMesh3DRotationW(a0:cpp.Star<cpp.Void>, a1:Float):Float;
 	@:native("flight_set_collision_triangle_mesh3_d_rotation_x")
@@ -13918,7 +13918,7 @@ private extern class Bindings {
 	@:native("flight_set_color_lut_cache_signature")
 	public static function setColorLutCacheSignature(a0:cpp.Star<cpp.Void>, a1:cpp.ConstCharStar):Bool;
 	@:native("flight_set_color_lut_samples")
-	public static function setColorLutSamples(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setColorLutSamples(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Float32>, a2:Int):Bool;
 	@:native("flight_set_color_lut_size")
 	public static function setColorLutSize(a0:cpp.Star<cpp.Void>, a1:Int):Int;
 	@:native("flight_set_color_scale_bias")
@@ -14014,7 +14014,7 @@ private extern class Bindings {
 	@:native("flight_set_convolution_effect_divisor")
 	public static function setConvolutionEffectDivisor(a0:cpp.Star<cpp.Void>, a1:Single):Bool;
 	@:native("flight_set_convolution_effect_matrix")
-	public static function setConvolutionEffectMatrix(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setConvolutionEffectMatrix(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Float32>, a2:Int):Bool;
 	@:native("flight_set_convolution_effect_matrix_x")
 	public static function setConvolutionEffectMatrixX(a0:cpp.Star<cpp.Void>, a1:Float):Float;
 	@:native("flight_set_convolution_effect_matrix_y")
@@ -14092,13 +14092,13 @@ private extern class Bindings {
 	@:native("flight_set_custom_shader_effect_uniform_number")
 	public static function setCustomShaderEffectUniformNumber(a0:cpp.Star<cpp.Void>, a1:cpp.ConstCharStar, a2:Single):Void;
 	@:native("flight_set_custom_shader_effect_uniform_numbers")
-	public static function setCustomShaderEffectUniformNumbers(a0:cpp.Star<cpp.Void>, a1:cpp.ConstCharStar, a2:cpp.Star<cpp.Void>, a3:Int):Void;
+	public static function setCustomShaderEffectUniformNumbers(a0:cpp.Star<cpp.Void>, a1:cpp.ConstCharStar, a2:cpp.RawConstPointer<cpp.Float32>, a3:Int):Void;
 	@:native("flight_set_custom_shader_material_shader_key")
 	public static function setCustomShaderMaterialShaderKey(a0:cpp.Star<cpp.Void>, a1:cpp.ConstCharStar):Bool;
 	@:native("flight_set_custom_shader_material_texture")
 	public static function setCustomShaderMaterialTexture(a0:cpp.Star<cpp.Void>, a1:cpp.ConstCharStar, a2:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_set_custom_shader_material_uniform")
-	public static function setCustomShaderMaterialUniform(a0:cpp.Star<cpp.Void>, a1:cpp.ConstCharStar, a2:cpp.Star<cpp.Void>, a3:Int):Bool;
+	public static function setCustomShaderMaterialUniform(a0:cpp.Star<cpp.Void>, a1:cpp.ConstCharStar, a2:cpp.RawConstPointer<cpp.Float32>, a3:Int):Bool;
 	@:native("flight_set_date_time_format_options_calendar")
 	public static function setDateTimeFormatOptionsCalendar(a0:cpp.Star<cpp.Void>, a1:cpp.ConstCharStar):Bool;
 	@:native("flight_set_date_time_format_options_date_style")
@@ -14144,7 +14144,7 @@ private extern class Bindings {
 	@:native("flight_set_debug_options_sink")
 	public static function setDebugOptionsSink(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_set_decoded_image_data")
-	public static function setDecodedImageData(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setDecodedImageData(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.UInt8>, a2:Int):Bool;
 	@:native("flight_set_decoded_image_height")
 	public static function setDecodedImageHeight(a0:cpp.Star<cpp.Void>, a1:Int):Int;
 	@:native("flight_set_decoded_image_width")
@@ -14246,7 +14246,7 @@ private extern class Bindings {
 	@:native("flight_set_directional_light_cascade_count")
 	public static function setDirectionalLightCascadeCount(a0:cpp.Star<cpp.Void>, a1:Int):Int;
 	@:native("flight_set_directional_light_cascade_splits")
-	public static function setDirectionalLightCascadeSplits(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setDirectionalLightCascadeSplits(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Float64>, a2:Int):Bool;
 	@:native("flight_set_directional_light_casts_shadow")
 	public static function setDirectionalLightCastsShadow(a0:cpp.Star<cpp.Void>, a1:Bool):Bool;
 	@:native("flight_set_directional_light_color")
@@ -14264,7 +14264,7 @@ private extern class Bindings {
 	@:native("flight_set_directional_light_options_cascade_count")
 	public static function setDirectionalLightOptionsCascadeCount(a0:cpp.Star<cpp.Void>, a1:Int):Bool;
 	@:native("flight_set_directional_light_options_cascade_splits")
-	public static function setDirectionalLightOptionsCascadeSplits(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setDirectionalLightOptionsCascadeSplits(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Float64>, a2:Int):Bool;
 	@:native("flight_set_directional_light_options_casts_shadow")
 	public static function setDirectionalLightOptionsCastsShadow(a0:cpp.Star<cpp.Void>, a1:Bool):Bool;
 	@:native("flight_set_directional_light_options_color")
@@ -14898,11 +14898,11 @@ private extern class Bindings {
 	@:native("flight_set_gltf_document_scene")
 	public static function setGltfDocumentScene(a0:cpp.Star<cpp.Void>, a1:Float):Bool;
 	@:native("flight_set_gltf_draco_mesh_attribute")
-	public static function setGltfDracoMeshAttribute(a0:cpp.Star<cpp.Void>, a1:cpp.ConstCharStar, a2:cpp.Star<cpp.Void>, a3:Int):Bool;
+	public static function setGltfDracoMeshAttribute(a0:cpp.Star<cpp.Void>, a1:cpp.ConstCharStar, a2:cpp.RawConstPointer<cpp.Float32>, a3:Int):Bool;
 	@:native("flight_set_gltf_draco_mesh_compression_buffer_view")
 	public static function setGltfDracoMeshCompressionBufferView(a0:cpp.Star<cpp.Void>, a1:Float):Float;
 	@:native("flight_set_gltf_draco_mesh_indices")
-	public static function setGltfDracoMeshIndices(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setGltfDracoMeshIndices(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.UInt32>, a2:Int):Bool;
 	@:native("flight_set_gltf_draco_mesh_vertex_count")
 	public static function setGltfDracoMeshVertexCount(a0:cpp.Star<cpp.Void>, a1:Int):Int;
 	@:native("flight_set_gltf_draco_mesh_vertex_count_ref")
@@ -14926,7 +14926,7 @@ private extern class Bindings {
 	@:native("flight_set_gltf_material_double_sided")
 	public static function setGltfMaterialDoubleSided(a0:cpp.Star<cpp.Void>, a1:Bool):Bool;
 	@:native("flight_set_gltf_material_emissive_factor")
-	public static function setGltfMaterialEmissiveFactor(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setGltfMaterialEmissiveFactor(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Float64>, a2:Int):Bool;
 	@:native("flight_set_gltf_material_name")
 	public static function setGltfMaterialName(a0:cpp.Star<cpp.Void>, a1:cpp.ConstCharStar):Bool;
 	@:native("flight_set_gltf_materials_anisotropy_anisotropy_rotation")
@@ -14950,23 +14950,23 @@ private extern class Bindings {
 	@:native("flight_set_gltf_materials_iridescence_iridescence_thickness_minimum")
 	public static function setGltfMaterialsIridescenceIridescenceThicknessMinimum(a0:cpp.Star<cpp.Void>, a1:Float):Bool;
 	@:native("flight_set_gltf_materials_pbr_specular_glossiness_diffuse_factor")
-	public static function setGltfMaterialsPbrSpecularGlossinessDiffuseFactor(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setGltfMaterialsPbrSpecularGlossinessDiffuseFactor(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Float64>, a2:Int):Bool;
 	@:native("flight_set_gltf_materials_pbr_specular_glossiness_glossiness_factor")
 	public static function setGltfMaterialsPbrSpecularGlossinessGlossinessFactor(a0:cpp.Star<cpp.Void>, a1:Float):Bool;
 	@:native("flight_set_gltf_materials_pbr_specular_glossiness_specular_factor")
-	public static function setGltfMaterialsPbrSpecularGlossinessSpecularFactor(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setGltfMaterialsPbrSpecularGlossinessSpecularFactor(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Float64>, a2:Int):Bool;
 	@:native("flight_set_gltf_materials_sheen_sheen_color_factor")
-	public static function setGltfMaterialsSheenSheenColorFactor(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setGltfMaterialsSheenSheenColorFactor(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Float64>, a2:Int):Bool;
 	@:native("flight_set_gltf_materials_sheen_sheen_roughness_factor")
 	public static function setGltfMaterialsSheenSheenRoughnessFactor(a0:cpp.Star<cpp.Void>, a1:Float):Bool;
 	@:native("flight_set_gltf_materials_specular_specular_color_factor")
-	public static function setGltfMaterialsSpecularSpecularColorFactor(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setGltfMaterialsSpecularSpecularColorFactor(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Float64>, a2:Int):Bool;
 	@:native("flight_set_gltf_materials_specular_specular_factor")
 	public static function setGltfMaterialsSpecularSpecularFactor(a0:cpp.Star<cpp.Void>, a1:Float):Bool;
 	@:native("flight_set_gltf_materials_transmission_transmission_factor")
 	public static function setGltfMaterialsTransmissionTransmissionFactor(a0:cpp.Star<cpp.Void>, a1:Float):Bool;
 	@:native("flight_set_gltf_materials_volume_attenuation_color")
-	public static function setGltfMaterialsVolumeAttenuationColor(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setGltfMaterialsVolumeAttenuationColor(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Float64>, a2:Int):Bool;
 	@:native("flight_set_gltf_materials_volume_attenuation_distance")
 	public static function setGltfMaterialsVolumeAttenuationDistance(a0:cpp.Star<cpp.Void>, a1:Float):Bool;
 	@:native("flight_set_gltf_materials_volume_thickness_factor")
@@ -14974,7 +14974,7 @@ private extern class Bindings {
 	@:native("flight_set_gltf_mesh_name")
 	public static function setGltfMeshName(a0:cpp.Star<cpp.Void>, a1:cpp.ConstCharStar):Bool;
 	@:native("flight_set_gltf_mesh_weights")
-	public static function setGltfMeshWeights(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setGltfMeshWeights(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Float64>, a2:Int):Bool;
 	@:native("flight_set_gltf_morph_target_normal")
 	public static function setGltfMorphTargetNormal(a0:cpp.Star<cpp.Void>, a1:Float):Bool;
 	@:native("flight_set_gltf_morph_target_position")
@@ -14984,9 +14984,9 @@ private extern class Bindings {
 	@:native("flight_set_gltf_node_camera")
 	public static function setGltfNodeCamera(a0:cpp.Star<cpp.Void>, a1:Float):Bool;
 	@:native("flight_set_gltf_node_children")
-	public static function setGltfNodeChildren(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setGltfNodeChildren(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Float64>, a2:Int):Bool;
 	@:native("flight_set_gltf_node_matrix")
-	public static function setGltfNodeMatrix(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setGltfNodeMatrix(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Float64>, a2:Int):Bool;
 	@:native("flight_set_gltf_node_mesh")
 	public static function setGltfNodeMesh(a0:cpp.Star<cpp.Void>, a1:Float):Bool;
 	@:native("flight_set_gltf_node_name")
@@ -14994,13 +14994,13 @@ private extern class Bindings {
 	@:native("flight_set_gltf_node_punctual_light_light")
 	public static function setGltfNodePunctualLightLight(a0:cpp.Star<cpp.Void>, a1:Float):Float;
 	@:native("flight_set_gltf_node_rotation")
-	public static function setGltfNodeRotation(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setGltfNodeRotation(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Float64>, a2:Int):Bool;
 	@:native("flight_set_gltf_node_scale")
-	public static function setGltfNodeScale(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setGltfNodeScale(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Float64>, a2:Int):Bool;
 	@:native("flight_set_gltf_node_skin")
 	public static function setGltfNodeSkin(a0:cpp.Star<cpp.Void>, a1:Float):Bool;
 	@:native("flight_set_gltf_node_translation")
-	public static function setGltfNodeTranslation(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setGltfNodeTranslation(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Float64>, a2:Int):Bool;
 	@:native("flight_set_gltf_normal_texture_info_scale")
 	public static function setGltfNormalTextureInfoScale(a0:cpp.Star<cpp.Void>, a1:Float):Bool;
 	@:native("flight_set_gltf_occlusion_texture_info_strength")
@@ -15014,7 +15014,7 @@ private extern class Bindings {
 	@:native("flight_set_gltf_orthographic_camera_znear")
 	public static function setGltfOrthographicCameraZnear(a0:cpp.Star<cpp.Void>, a1:Float):Float;
 	@:native("flight_set_gltf_pbr_metallic_roughness_base_color_factor")
-	public static function setGltfPbrMetallicRoughnessBaseColorFactor(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setGltfPbrMetallicRoughnessBaseColorFactor(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Float64>, a2:Int):Bool;
 	@:native("flight_set_gltf_pbr_metallic_roughness_metallic_factor")
 	public static function setGltfPbrMetallicRoughnessMetallicFactor(a0:cpp.Star<cpp.Void>, a1:Float):Bool;
 	@:native("flight_set_gltf_pbr_metallic_roughness_roughness_factor")
@@ -15046,7 +15046,7 @@ private extern class Bindings {
 	@:native("flight_set_gltf_primitive_mode")
 	public static function setGltfPrimitiveMode(a0:cpp.Star<cpp.Void>, a1:Float):Bool;
 	@:native("flight_set_gltf_punctual_light_color")
-	public static function setGltfPunctualLightColor(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setGltfPunctualLightColor(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Float64>, a2:Int):Bool;
 	@:native("flight_set_gltf_punctual_light_intensity")
 	public static function setGltfPunctualLightIntensity(a0:cpp.Star<cpp.Void>, a1:Float):Bool;
 	@:native("flight_set_gltf_punctual_light_name")
@@ -15070,11 +15070,11 @@ private extern class Bindings {
 	@:native("flight_set_gltf_scene3_d_name")
 	public static function setGltfScene3DName(a0:cpp.Star<cpp.Void>, a1:cpp.ConstCharStar):Bool;
 	@:native("flight_set_gltf_scene3_d_nodes")
-	public static function setGltfScene3DNodes(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setGltfScene3DNodes(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Float64>, a2:Int):Bool;
 	@:native("flight_set_gltf_skin_inverse_bind_matrices")
 	public static function setGltfSkinInverseBindMatrices(a0:cpp.Star<cpp.Void>, a1:Float):Bool;
 	@:native("flight_set_gltf_skin_joints")
-	public static function setGltfSkinJoints(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setGltfSkinJoints(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Float64>, a2:Int):Bool;
 	@:native("flight_set_gltf_skin_name")
 	public static function setGltfSkinName(a0:cpp.Star<cpp.Void>, a1:cpp.ConstCharStar):Bool;
 	@:native("flight_set_gltf_skin_skeleton")
@@ -15090,11 +15090,11 @@ private extern class Bindings {
 	@:native("flight_set_gltf_texture_source")
 	public static function setGltfTextureSource(a0:cpp.Star<cpp.Void>, a1:Float):Bool;
 	@:native("flight_set_gltf_texture_transform_offset")
-	public static function setGltfTextureTransformOffset(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setGltfTextureTransformOffset(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Float64>, a2:Int):Bool;
 	@:native("flight_set_gltf_texture_transform_rotation")
 	public static function setGltfTextureTransformRotation(a0:cpp.Star<cpp.Void>, a1:Float):Bool;
 	@:native("flight_set_gltf_texture_transform_scale")
-	public static function setGltfTextureTransformScale(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setGltfTextureTransformScale(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Float64>, a2:Int):Bool;
 	@:native("flight_set_gltf_texture_transform_tex_coord")
 	public static function setGltfTextureTransformTexCoord(a0:cpp.Star<cpp.Void>, a1:Float):Bool;
 	@:native("flight_set_glyph_atlas_entry_explanation_glyph_height")
@@ -15224,7 +15224,7 @@ private extern class Bindings {
 	@:native("flight_set_god_rays_effect_weight")
 	public static function setGodRaysEffectWeight(a0:cpp.Star<cpp.Void>, a1:Single):Bool;
 	@:native("flight_set_gradient_bevel_effect_alphas")
-	public static function setGradientBevelEffectAlphas(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setGradientBevelEffectAlphas(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Float32>, a2:Int):Bool;
 	@:native("flight_set_gradient_bevel_effect_angle")
 	public static function setGradientBevelEffectAngle(a0:cpp.Star<cpp.Void>, a1:Float):Bool;
 	@:native("flight_set_gradient_bevel_effect_bevel_type")
@@ -15234,29 +15234,29 @@ private extern class Bindings {
 	@:native("flight_set_gradient_bevel_effect_blur_y")
 	public static function setGradientBevelEffectBlurY(a0:cpp.Star<cpp.Void>, a1:Float):Bool;
 	@:native("flight_set_gradient_bevel_effect_colors")
-	public static function setGradientBevelEffectColors(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setGradientBevelEffectColors(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.UInt32>, a2:Int):Bool;
 	@:native("flight_set_gradient_bevel_effect_distance")
 	public static function setGradientBevelEffectDistance(a0:cpp.Star<cpp.Void>, a1:Float):Bool;
 	@:native("flight_set_gradient_bevel_effect_quality")
 	public static function setGradientBevelEffectQuality(a0:cpp.Star<cpp.Void>, a1:Single):Bool;
 	@:native("flight_set_gradient_bevel_effect_ratios")
-	public static function setGradientBevelEffectRatios(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setGradientBevelEffectRatios(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Float32>, a2:Int):Bool;
 	@:native("flight_set_gradient_bevel_effect_source_mode")
 	public static function setGradientBevelEffectSourceMode(a0:cpp.Star<cpp.Void>, a1:Int):Bool;
 	@:native("flight_set_gradient_bevel_effect_strength")
 	public static function setGradientBevelEffectStrength(a0:cpp.Star<cpp.Void>, a1:Single):Bool;
 	@:native("flight_set_gradient_glow_effect_alphas")
-	public static function setGradientGlowEffectAlphas(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setGradientGlowEffectAlphas(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Float32>, a2:Int):Bool;
 	@:native("flight_set_gradient_glow_effect_blur_x")
 	public static function setGradientGlowEffectBlurX(a0:cpp.Star<cpp.Void>, a1:Float):Bool;
 	@:native("flight_set_gradient_glow_effect_blur_y")
 	public static function setGradientGlowEffectBlurY(a0:cpp.Star<cpp.Void>, a1:Float):Bool;
 	@:native("flight_set_gradient_glow_effect_colors")
-	public static function setGradientGlowEffectColors(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setGradientGlowEffectColors(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.UInt32>, a2:Int):Bool;
 	@:native("flight_set_gradient_glow_effect_quality")
 	public static function setGradientGlowEffectQuality(a0:cpp.Star<cpp.Void>, a1:Single):Bool;
 	@:native("flight_set_gradient_glow_effect_ratios")
-	public static function setGradientGlowEffectRatios(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setGradientGlowEffectRatios(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Float32>, a2:Int):Bool;
 	@:native("flight_set_gradient_glow_effect_source_mode")
 	public static function setGradientGlowEffectSourceMode(a0:cpp.Star<cpp.Void>, a1:Int):Bool;
 	@:native("flight_set_gradient_glow_effect_strength")
@@ -15312,7 +15312,7 @@ private extern class Bindings {
 	@:native("flight_set_grid_slice_options_spacing_y")
 	public static function setGridSliceOptionsSpacingY(a0:cpp.Star<cpp.Void>, a1:Single):Bool;
 	@:native("flight_set_guarded_clip_region_to_contours")
-	public static function setGuardedClipRegionToContours(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, a3:cpp.Star<cpp.Void>, a4:Int, a5:Int):Void;
+	public static function setGuardedClipRegionToContours(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, a3:cpp.RawConstPointer<cpp.SizeT>, a4:Int, a5:Int):Void;
 	@:native("flight_set_gui_dialog_close_result_entry_id")
 	public static function setGuiDialogCloseResultEntryId(a0:cpp.Star<cpp.Void>, a1:cpp.ConstCharStar):Bool;
 	@:native("flight_set_gui_dialog_close_result_reason")
@@ -15732,7 +15732,7 @@ private extern class Bindings {
 	@:native("flight_set_instanced_mesh_instance_matrix")
 	public static function setInstancedMeshInstanceMatrix(a0:flight._cpp.FlightNode, a1:Int, a2:cpp.Star<cpp.Void>):Void;
 	@:native("flight_set_instanced_mesh_instance_matrix_range")
-	public static function setInstancedMeshInstanceMatrixRange(a0:flight._cpp.FlightNode, a1:Int, a2:Int, a3:cpp.Star<cpp.Void>, a4:Int):Void;
+	public static function setInstancedMeshInstanceMatrixRange(a0:flight._cpp.FlightNode, a1:Int, a2:Int, a3:cpp.RawConstPointer<cpp.Float32>, a4:Int):Void;
 	@:native("flight_set_instanced_mesh_instance_removed_index")
 	public static function setInstancedMeshInstanceRemovedIndex(a0:cpp.Star<cpp.Void>, a1:Int):Int;
 	@:native("flight_set_instanced_mesh_instance_removed_swap_source")
@@ -15892,9 +15892,9 @@ private extern class Bindings {
 	@:native("flight_set_libgdx_active_range_value_relative")
 	public static function setLibgdxActiveRangeValueRelative(a0:cpp.Star<cpp.Void>, a1:Bool):Bool;
 	@:native("flight_set_libgdx_active_range_value_scaling")
-	public static function setLibgdxActiveRangeValueScaling(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setLibgdxActiveRangeValueScaling(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Float32>, a2:Int):Bool;
 	@:native("flight_set_libgdx_active_range_value_timeline")
-	public static function setLibgdxActiveRangeValueTimeline(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setLibgdxActiveRangeValueTimeline(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Float32>, a2:Int):Bool;
 	@:native("flight_set_libgdx_atlas_parse_options_frame_duration")
 	public static function setLibgdxAtlasParseOptionsFrameDuration(a0:cpp.Star<cpp.Void>, a1:Float):Bool;
 	@:native("flight_set_libgdx_parse_options_texture_size")
@@ -15924,9 +15924,9 @@ private extern class Bindings {
 	@:native("flight_set_libgdx_range_value_relative")
 	public static function setLibgdxRangeValueRelative(a0:cpp.Star<cpp.Void>, a1:Bool):Bool;
 	@:native("flight_set_libgdx_range_value_scaling")
-	public static function setLibgdxRangeValueScaling(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setLibgdxRangeValueScaling(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Float32>, a2:Int):Bool;
 	@:native("flight_set_libgdx_range_value_timeline")
-	public static function setLibgdxRangeValueTimeline(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setLibgdxRangeValueTimeline(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Float32>, a2:Int):Bool;
 	@:native("flight_set_libgdx_serialize_options_texture_size")
 	public static function setLibgdxSerializeOptionsTextureSize(a0:cpp.Star<cpp.Void>, a1:Single):Bool;
 	@:native("flight_set_libgdx_spawn_shape_value_edges")
@@ -15936,7 +15936,7 @@ private extern class Bindings {
 	@:native("flight_set_libgdx_spawn_shape_value_side")
 	public static function setLibgdxSpawnShapeValueSide(a0:cpp.Star<cpp.Void>, a1:Int):Bool;
 	@:native("flight_set_libgdx_tint_timeline")
-	public static function setLibgdxTintTimeline(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setLibgdxTintTimeline(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Float32>, a2:Int):Bool;
 	@:native("flight_set_lift_gamma_gain_adjustment_gain")
 	public static function setLiftGammaGainAdjustmentGain(a0:cpp.Star<cpp.Void>, a1:Int):Int;
 	@:native("flight_set_lift_gamma_gain_adjustment_gamma")
@@ -15960,7 +15960,7 @@ private extern class Bindings {
 	@:native("flight_set_light_probe_grid_enabled")
 	public static function setLightProbeGridEnabled(a0:cpp.Star<cpp.Void>, a1:Bool):Bool;
 	@:native("flight_set_light_probe_sh_from_colors")
-	public static function setLightProbeShFromColors(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int, a3:cpp.Star<cpp.Void>, a4:Int):Void;
+	public static function setLightProbeShFromColors(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Float32>, a2:Int, a3:cpp.RawConstPointer<cpp.Float32>, a4:Int):Void;
 	@:native("flight_set_linear_color_a")
 	public static function setLinearColorA(a0:cpp.Star<cpp.Void>, a1:Single):Single;
 	@:native("flight_set_linear_color_b")
@@ -16048,11 +16048,11 @@ private extern class Bindings {
 	@:native("flight_set_lottie_gradient_opacity_stop_offset")
 	public static function setLottieGradientOpacityStopOffset(a0:cpp.Star<cpp.Void>, a1:Float):Float;
 	@:native("flight_set_lottie_gradient_paint_alphas")
-	public static function setLottieGradientPaintAlphas(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setLottieGradientPaintAlphas(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Float64>, a2:Int):Bool;
 	@:native("flight_set_lottie_gradient_paint_colors")
-	public static function setLottieGradientPaintColors(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setLottieGradientPaintColors(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.UInt32>, a2:Int):Bool;
 	@:native("flight_set_lottie_gradient_paint_ratios")
-	public static function setLottieGradientPaintRatios(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setLottieGradientPaintRatios(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.UInt32>, a2:Int):Bool;
 	@:native("flight_set_lottie_shape_path_c")
 	public static function setLottieShapePathC(a0:cpp.Star<cpp.Void>, a1:Bool):Bool;
 	@:native("flight_set_markup_class_style")
@@ -16076,7 +16076,7 @@ private extern class Bindings {
 	@:native("flight_set_matrix3_element")
 	public static function setMatrix3Element(a0:cpp.Star<cpp.Void>, a1:Int, a2:Int, a3:Float):Void;
 	@:native("flight_set_matrix3_from_float32_array")
-	public static function setMatrix3FromFloat32Array(a0:cpp.Star<cpp.Void>, a1:Int, a2:cpp.Star<cpp.Void>, a3:Int):Void;
+	public static function setMatrix3FromFloat32Array(a0:cpp.Star<cpp.Void>, a1:Int, a2:cpp.RawConstPointer<cpp.Float32>, a3:Int):Void;
 	@:native("flight_set_matrix3_from_matrix")
 	public static function setMatrix3FromMatrix(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>):Void;
 	@:native("flight_set_matrix3_from_matrix4")
@@ -16092,7 +16092,7 @@ private extern class Bindings {
 	@:native("flight_set_matrix4_from_2d")
 	public static function setMatrix4From2d(a0:cpp.Star<cpp.Void>, a1:Float, a2:Float, a3:Float, a4:Float, a5:Float, a6:Float):Void;
 	@:native("flight_set_matrix4_from_float32_array")
-	public static function setMatrix4FromFloat32Array(a0:cpp.Star<cpp.Void>, a1:Int, a2:cpp.Star<cpp.Void>, a3:Int):Void;
+	public static function setMatrix4FromFloat32Array(a0:cpp.Star<cpp.Void>, a1:Int, a2:cpp.RawConstPointer<cpp.Float32>, a3:Int):Void;
 	@:native("flight_set_matrix4_from_matrix")
 	public static function setMatrix4FromMatrix(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>):Void;
 	@:native("flight_set_matrix4_from_matrix3")
@@ -16114,7 +16114,7 @@ private extern class Bindings {
 	@:native("flight_set_matrix_d")
 	public static function setMatrixD(a0:cpp.Star<cpp.Void>, a1:Float):Float;
 	@:native("flight_set_matrix_from_float32_array")
-	public static function setMatrixFromFloat32Array(a0:cpp.Star<cpp.Void>, a1:Int, a2:cpp.Star<cpp.Void>, a3:Int):Void;
+	public static function setMatrixFromFloat32Array(a0:cpp.Star<cpp.Void>, a1:Int, a2:cpp.RawConstPointer<cpp.Float32>, a3:Int):Void;
 	@:native("flight_set_matrix_from_matrix3")
 	public static function setMatrixFromMatrix3(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>):Void;
 	@:native("flight_set_matrix_from_matrix4")
@@ -16156,7 +16156,7 @@ private extern class Bindings {
 	@:native("flight_set_md5_joint_position_z")
 	public static function setMd5JointPositionZ(a0:cpp.Star<cpp.Void>, a1:Float):Float;
 	@:native("flight_set_md5_mesh_indices")
-	public static function setMd5MeshIndices(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setMd5MeshIndices(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Float64>, a2:Int):Bool;
 	@:native("flight_set_md5_mesh_shader")
 	public static function setMd5MeshShader(a0:cpp.Star<cpp.Void>, a1:cpp.ConstCharStar):Bool;
 	@:native("flight_set_md5_section_handler_feature")
@@ -16236,33 +16236,33 @@ private extern class Bindings {
 	@:native("flight_set_mesh_attachment2_d_name")
 	public static function setMeshAttachment2DName(a0:cpp.Star<cpp.Void>, a1:cpp.ConstCharStar):Bool;
 	@:native("flight_set_mesh_attachment2_d_triangles")
-	public static function setMeshAttachment2DTriangles(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setMeshAttachment2DTriangles(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.UInt16>, a2:Int):Bool;
 	@:native("flight_set_mesh_attachment2_d_uvs")
-	public static function setMeshAttachment2DUvs(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setMeshAttachment2DUvs(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Float32>, a2:Int):Bool;
 	@:native("flight_set_mesh_attachment2_d_vertex_count")
 	public static function setMeshAttachment2DVertexCount(a0:cpp.Star<cpp.Void>, a1:Int):Int;
 	@:native("flight_set_mesh_attachment2_d_vertices")
-	public static function setMeshAttachment2DVertices(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setMeshAttachment2DVertices(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Float32>, a2:Int):Bool;
 	@:native("flight_set_mesh_geometry_from_attributes_options_indices")
-	public static function setMeshGeometryFromAttributesOptionsIndices(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setMeshGeometryFromAttributesOptionsIndices(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.UInt32>, a2:Int):Bool;
 	@:native("flight_set_mesh_geometry_from_attributes_options_normals")
-	public static function setMeshGeometryFromAttributesOptionsNormals(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setMeshGeometryFromAttributesOptionsNormals(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Float64>, a2:Int):Bool;
 	@:native("flight_set_mesh_geometry_from_attributes_options_positions")
-	public static function setMeshGeometryFromAttributesOptionsPositions(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setMeshGeometryFromAttributesOptionsPositions(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Float64>, a2:Int):Bool;
 	@:native("flight_set_mesh_geometry_from_attributes_options_uvs")
-	public static function setMeshGeometryFromAttributesOptionsUvs(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setMeshGeometryFromAttributesOptionsUvs(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Float32>, a2:Int):Bool;
 	@:native("flight_set_mesh_geometry_morph_bind_pose")
 	public static function setMeshGeometryMorphBindPose(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>):Void;
 	@:native("flight_set_mesh_geometry_options_indices_u16")
-	public static function setMeshGeometryOptionsIndicesU16(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setMeshGeometryOptionsIndicesU16(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.UInt16>, a2:Int):Bool;
 	@:native("flight_set_mesh_geometry_options_indices_u32")
-	public static function setMeshGeometryOptionsIndicesU32(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setMeshGeometryOptionsIndicesU32(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.UInt32>, a2:Int):Bool;
 	@:native("flight_set_mesh_geometry_options_subsets")
-	public static function setMeshGeometryOptionsSubsets(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:cpp.Star<cpp.Void>, a3:Int):Bool;
+	public static function setMeshGeometryOptionsSubsets(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.UInt32>, a2:cpp.RawConstPointer<cpp.UInt32>, a3:Int):Bool;
 	@:native("flight_set_mesh_geometry_options_topology")
 	public static function setMeshGeometryOptionsTopology(a0:cpp.Star<cpp.Void>, a1:Int):Bool;
 	@:native("flight_set_mesh_geometry_options_vertices")
-	public static function setMeshGeometryOptionsVertices(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setMeshGeometryOptionsVertices(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Float32>, a2:Int):Bool;
 	@:native("flight_set_mesh_geometry_skin_bind_pose")
 	public static function setMeshGeometrySkinBindPose(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>):Void;
 	@:native("flight_set_mesh_geometry_subsets")
@@ -16288,31 +16288,31 @@ private extern class Bindings {
 	@:native("flight_set_mesh_geometry_vertex_weights0")
 	public static function setMeshGeometryVertexWeights0(a0:cpp.Star<cpp.Void>, a1:Int, a2:Single, a3:Single, a4:Single, a5:Single):Bool;
 	@:native("flight_set_mesh_geometry_vertices")
-	public static function setMeshGeometryVertices(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setMeshGeometryVertices(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Float32>, a2:Int):Bool;
 	@:native("flight_set_mesh_morph_bind_pose_blended_positions")
-	public static function setMeshMorphBindPoseBlendedPositions(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setMeshMorphBindPoseBlendedPositions(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Float64>, a2:Int):Bool;
 	@:native("flight_set_mesh_morph_bind_pose_positions")
-	public static function setMeshMorphBindPosePositions(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setMeshMorphBindPosePositions(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Float64>, a2:Int):Bool;
 	@:native("flight_set_mesh_morph_target_position_deltas")
-	public static function setMeshMorphTargetPositionDeltas(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setMeshMorphTargetPositionDeltas(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Float64>, a2:Int):Bool;
 	@:native("flight_set_mesh_morph_weights")
-	public static function setMeshMorphWeights(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setMeshMorphWeights(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Float64>, a2:Int):Bool;
 	@:native("flight_set_mesh_skin_bind_pose_joints")
-	public static function setMeshSkinBindPoseJoints(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setMeshSkinBindPoseJoints(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Float32>, a2:Int):Bool;
 	@:native("flight_set_mesh_skin_bind_pose_normals")
-	public static function setMeshSkinBindPoseNormals(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setMeshSkinBindPoseNormals(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Float64>, a2:Int):Bool;
 	@:native("flight_set_mesh_skin_bind_pose_positions")
-	public static function setMeshSkinBindPosePositions(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setMeshSkinBindPosePositions(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Float64>, a2:Int):Bool;
 	@:native("flight_set_mesh_skin_bind_pose_skinned_normals")
-	public static function setMeshSkinBindPoseSkinnedNormals(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setMeshSkinBindPoseSkinnedNormals(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Float64>, a2:Int):Bool;
 	@:native("flight_set_mesh_skin_bind_pose_skinned_positions")
-	public static function setMeshSkinBindPoseSkinnedPositions(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setMeshSkinBindPoseSkinnedPositions(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Float64>, a2:Int):Bool;
 	@:native("flight_set_mesh_skin_bind_pose_skinned_tangents")
-	public static function setMeshSkinBindPoseSkinnedTangents(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setMeshSkinBindPoseSkinnedTangents(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Float64>, a2:Int):Bool;
 	@:native("flight_set_mesh_skin_bind_pose_tangents")
-	public static function setMeshSkinBindPoseTangents(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setMeshSkinBindPoseTangents(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Float64>, a2:Int):Bool;
 	@:native("flight_set_mesh_skin_bind_pose_weights")
-	public static function setMeshSkinBindPoseWeights(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setMeshSkinBindPoseWeights(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Float32>, a2:Int):Bool;
 	@:native("flight_set_mesh_subset_index_count")
 	public static function setMeshSubsetIndexCount(a0:cpp.Star<cpp.Void>, a1:Int):Int;
 	@:native("flight_set_mesh_subset_index_offset")
@@ -16432,7 +16432,7 @@ private extern class Bindings {
 	@:native("flight_set_morph_shape_data_progress")
 	public static function setMorphShapeDataProgress(a0:cpp.Star<cpp.Void>, a1:Float):Float;
 	@:native("flight_set_morph_shape_gradient_endpoint_colors")
-	public static function setMorphShapeGradientEndpointColors(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setMorphShapeGradientEndpointColors(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.UInt32>, a2:Int):Bool;
 	@:native("flight_set_morph_shape_gradient_endpoint_explanation_end_stop_count")
 	public static function setMorphShapeGradientEndpointExplanationEndStopCount(a0:cpp.Star<cpp.Void>, a1:Int):Int;
 	@:native("flight_set_morph_shape_gradient_endpoint_explanation_reason")
@@ -16444,23 +16444,23 @@ private extern class Bindings {
 	@:native("flight_set_morph_shape_gradient_endpoint_focal_point_ratio")
 	public static function setMorphShapeGradientEndpointFocalPointRatio(a0:cpp.Star<cpp.Void>, a1:Float):Bool;
 	@:native("flight_set_morph_shape_gradient_endpoint_ratios")
-	public static function setMorphShapeGradientEndpointRatios(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setMorphShapeGradientEndpointRatios(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Float64>, a2:Int):Bool;
 	@:native("flight_set_morph_shape_gradient_paint_binding_command_index")
 	public static function setMorphShapeGradientPaintBindingCommandIndex(a0:cpp.Star<cpp.Void>, a1:Int):Int;
 	@:native("flight_set_morph_shape_gradient_paint_binding_command_key")
 	public static function setMorphShapeGradientPaintBindingCommandKey(a0:cpp.Star<cpp.Void>, a1:cpp.ConstCharStar):Bool;
 	@:native("flight_set_morph_shape_gradient_paint_binding_end_colors")
-	public static function setMorphShapeGradientPaintBindingEndColors(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setMorphShapeGradientPaintBindingEndColors(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.UInt32>, a2:Int):Bool;
 	@:native("flight_set_morph_shape_gradient_paint_binding_end_focal_point_ratio")
 	public static function setMorphShapeGradientPaintBindingEndFocalPointRatio(a0:cpp.Star<cpp.Void>, a1:Float):Float;
 	@:native("flight_set_morph_shape_gradient_paint_binding_end_ratios")
-	public static function setMorphShapeGradientPaintBindingEndRatios(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setMorphShapeGradientPaintBindingEndRatios(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Float64>, a2:Int):Bool;
 	@:native("flight_set_morph_shape_gradient_paint_binding_start_colors")
-	public static function setMorphShapeGradientPaintBindingStartColors(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setMorphShapeGradientPaintBindingStartColors(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.UInt32>, a2:Int):Bool;
 	@:native("flight_set_morph_shape_gradient_paint_binding_start_focal_point_ratio")
 	public static function setMorphShapeGradientPaintBindingStartFocalPointRatio(a0:cpp.Star<cpp.Void>, a1:Float):Float;
 	@:native("flight_set_morph_shape_gradient_paint_binding_start_ratios")
-	public static function setMorphShapeGradientPaintBindingStartRatios(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setMorphShapeGradientPaintBindingStartRatios(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Float64>, a2:Int):Bool;
 	@:native("flight_set_morph_shape_line_endpoint_color")
 	public static function setMorphShapeLineEndpointColor(a0:cpp.Star<cpp.Void>, a1:Int):Int;
 	@:native("flight_set_morph_shape_line_endpoint_thickness")
@@ -16728,7 +16728,7 @@ private extern class Bindings {
 	@:native("flight_set_node_order_list_from_node_children")
 	public static function setNodeOrderListFromNodeChildren(a0:cpp.Star<cpp.Void>, a1:flight._cpp.FlightNode):Void;
 	@:native("flight_set_node_order_list_sort_keys")
-	public static function setNodeOrderListSortKeys(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setNodeOrderListSortKeys(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Float64>, a2:Int):Bool;
 	@:native("flight_set_node_pointer_double_click_enabled")
 	public static function setNodePointerDoubleClickEnabled(a0:flight._cpp.FlightNode, a1:Bool):Void;
 	@:native("flight_set_node_property_command_kind")
@@ -16806,7 +16806,7 @@ private extern class Bindings {
 	@:native("flight_set_notification_request_title")
 	public static function setNotificationRequestTitle(a0:cpp.Star<cpp.Void>, a1:cpp.ConstCharStar):Bool;
 	@:native("flight_set_notification_request_vibrate")
-	public static function setNotificationRequestVibrate(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setNotificationRequestVibrate(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Float32>, a2:Int):Bool;
 	@:native("flight_set_notification_schedule_at")
 	public static function setNotificationScheduleAt(a0:cpp.Star<cpp.Void>, a1:Single):Single;
 	@:native("flight_set_notification_schedule_outcome_precision")
@@ -17196,41 +17196,41 @@ private extern class Bindings {
 	@:native("flight_set_particle_designer_serialize_options_texture_size")
 	public static function setParticleDesignerSerializeOptionsTextureSize(a0:cpp.Star<cpp.Void>, a1:Single):Bool;
 	@:native("flight_set_particle_emitter2_d_alphas")
-	public static function setParticleEmitter2DAlphas(a0:flight._cpp.FlightNode, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setParticleEmitter2DAlphas(a0:flight._cpp.FlightNode, a1:cpp.RawConstPointer<cpp.Float32>, a2:Int):Bool;
 	@:native("flight_set_particle_emitter2_d_atlas")
 	public static function setParticleEmitter2DAtlas(a0:flight._cpp.FlightNode, a1:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_set_particle_emitter2_d_colors")
-	public static function setParticleEmitter2DColors(a0:flight._cpp.FlightNode, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setParticleEmitter2DColors(a0:flight._cpp.FlightNode, a1:cpp.RawConstPointer<cpp.Float32>, a2:Int):Bool;
 	@:native("flight_set_particle_emitter2_d_ids")
-	public static function setParticleEmitter2DIds(a0:flight._cpp.FlightNode, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setParticleEmitter2DIds(a0:flight._cpp.FlightNode, a1:cpp.RawConstPointer<cpp.UInt16>, a2:Int):Bool;
 	@:native("flight_set_particle_emitter2_d_particle_count")
 	public static function setParticleEmitter2DParticleCount(a0:flight._cpp.FlightNode, a1:Int):Bool;
 	@:native("flight_set_particle_emitter2_d_positions_z")
-	public static function setParticleEmitter2DPositionsZ(a0:flight._cpp.FlightNode, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setParticleEmitter2DPositionsZ(a0:flight._cpp.FlightNode, a1:cpp.RawConstPointer<cpp.Float32>, a2:Int):Bool;
 	@:native("flight_set_particle_emitter2_d_transforms")
-	public static function setParticleEmitter2DTransforms(a0:flight._cpp.FlightNode, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setParticleEmitter2DTransforms(a0:flight._cpp.FlightNode, a1:cpp.RawConstPointer<cpp.Float32>, a2:Int):Bool;
 	@:native("flight_set_particle_emitter2_d_velocities")
-	public static function setParticleEmitter2DVelocities(a0:flight._cpp.FlightNode, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setParticleEmitter2DVelocities(a0:flight._cpp.FlightNode, a1:cpp.RawConstPointer<cpp.Float32>, a2:Int):Bool;
 	@:native("flight_set_particle_emitter2_d_world_space")
 	public static function setParticleEmitter2DWorldSpace(a0:flight._cpp.FlightNode, a1:Bool):Bool;
 	@:native("flight_set_particle_emitter3_d_alphas")
-	public static function setParticleEmitter3DAlphas(a0:flight._cpp.FlightNode, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setParticleEmitter3DAlphas(a0:flight._cpp.FlightNode, a1:cpp.RawConstPointer<cpp.Float32>, a2:Int):Bool;
 	@:native("flight_set_particle_emitter3_d_atlas")
 	public static function setParticleEmitter3DAtlas(a0:flight._cpp.FlightNode, a1:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_set_particle_emitter3_d_blend_mode")
 	public static function setParticleEmitter3DBlendMode(a0:cpp.Star<cpp.Void>, a1:cpp.ConstCharStar):Bool;
 	@:native("flight_set_particle_emitter3_d_colors")
-	public static function setParticleEmitter3DColors(a0:flight._cpp.FlightNode, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setParticleEmitter3DColors(a0:flight._cpp.FlightNode, a1:cpp.RawConstPointer<cpp.Float32>, a2:Int):Bool;
 	@:native("flight_set_particle_emitter3_d_ids")
-	public static function setParticleEmitter3DIds(a0:flight._cpp.FlightNode, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setParticleEmitter3DIds(a0:flight._cpp.FlightNode, a1:cpp.RawConstPointer<cpp.UInt16>, a2:Int):Bool;
 	@:native("flight_set_particle_emitter3_d_particle_count")
 	public static function setParticleEmitter3DParticleCount(a0:flight._cpp.FlightNode, a1:Int):Bool;
 	@:native("flight_set_particle_emitter3_d_positions_z")
-	public static function setParticleEmitter3DPositionsZ(a0:flight._cpp.FlightNode, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setParticleEmitter3DPositionsZ(a0:flight._cpp.FlightNode, a1:cpp.RawConstPointer<cpp.Float32>, a2:Int):Bool;
 	@:native("flight_set_particle_emitter3_d_transforms")
-	public static function setParticleEmitter3DTransforms(a0:flight._cpp.FlightNode, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setParticleEmitter3DTransforms(a0:flight._cpp.FlightNode, a1:cpp.RawConstPointer<cpp.Float32>, a2:Int):Bool;
 	@:native("flight_set_particle_emitter3_d_velocities")
-	public static function setParticleEmitter3DVelocities(a0:flight._cpp.FlightNode, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setParticleEmitter3DVelocities(a0:flight._cpp.FlightNode, a1:cpp.RawConstPointer<cpp.Float32>, a2:Int):Bool;
 	@:native("flight_set_particle_emitter3_d_world_space")
 	public static function setParticleEmitter3DWorldSpace(a0:flight._cpp.FlightNode, a1:Bool):Bool;
 	@:native("flight_set_particle_emitter_2d_local_bounds_rectangle")
@@ -17252,7 +17252,7 @@ private extern class Bindings {
 	@:native("flight_set_particle_emitter_3d_particle_velocity")
 	public static function setParticleEmitter3dParticleVelocity(a0:flight._cpp.FlightNode, a1:Int, a2:Single, a3:Single, a4:Single):Void;
 	@:native("flight_set_particle_emitter_config_alpha_curve")
-	public static function setParticleEmitterConfigAlphaCurve(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setParticleEmitterConfigAlphaCurve(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Float32>, a2:Int):Bool;
 	@:native("flight_set_particle_emitter_config_alpha_end")
 	public static function setParticleEmitterConfigAlphaEnd(a0:cpp.Star<cpp.Void>, a1:Single):Single;
 	@:native("flight_set_particle_emitter_config_alpha_start")
@@ -17264,7 +17264,7 @@ private extern class Bindings {
 	@:native("flight_set_particle_emitter_config_burst_interval")
 	public static function setParticleEmitterConfigBurstInterval(a0:cpp.Star<cpp.Void>, a1:Single):Single;
 	@:native("flight_set_particle_emitter_config_color_curve")
-	public static function setParticleEmitterConfigColorCurve(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setParticleEmitterConfigColorCurve(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Float32>, a2:Int):Bool;
 	@:native("flight_set_particle_emitter_config_color_end_b")
 	public static function setParticleEmitterConfigColorEndB(a0:cpp.Star<cpp.Void>, a1:Single):Single;
 	@:native("flight_set_particle_emitter_config_color_end_g")
@@ -17430,7 +17430,7 @@ private extern class Bindings {
 	@:native("flight_set_particle_emitter_config_rotation_speed_min")
 	public static function setParticleEmitterConfigRotationSpeedMin(a0:cpp.Star<cpp.Void>, a1:Single):Single;
 	@:native("flight_set_particle_emitter_config_scale_curve")
-	public static function setParticleEmitterConfigScaleCurve(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setParticleEmitterConfigScaleCurve(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Float32>, a2:Int):Bool;
 	@:native("flight_set_particle_emitter_config_scale_end")
 	public static function setParticleEmitterConfigScaleEnd(a0:cpp.Star<cpp.Void>, a1:Single):Single;
 	@:native("flight_set_particle_emitter_config_scale_max")
@@ -17450,31 +17450,31 @@ private extern class Bindings {
 	@:native("flight_set_particle_emitter_config_world_space")
 	public static function setParticleEmitterConfigWorldSpace(a0:cpp.Star<cpp.Void>, a1:Bool):Bool;
 	@:native("flight_set_particle_emitter_data_alphas")
-	public static function setParticleEmitterDataAlphas(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setParticleEmitterDataAlphas(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Float32>, a2:Int):Bool;
 	@:native("flight_set_particle_emitter_data_colors")
-	public static function setParticleEmitterDataColors(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setParticleEmitterDataColors(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Float32>, a2:Int):Bool;
 	@:native("flight_set_particle_emitter_data_ids")
-	public static function setParticleEmitterDataIds(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setParticleEmitterDataIds(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.UInt16>, a2:Int):Bool;
 	@:native("flight_set_particle_emitter_data_particle_count")
 	public static function setParticleEmitterDataParticleCount(a0:cpp.Star<cpp.Void>, a1:Int):Int;
 	@:native("flight_set_particle_emitter_data_positions_z")
-	public static function setParticleEmitterDataPositionsZ(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setParticleEmitterDataPositionsZ(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Float32>, a2:Int):Bool;
 	@:native("flight_set_particle_emitter_data_transforms")
-	public static function setParticleEmitterDataTransforms(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setParticleEmitterDataTransforms(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Float32>, a2:Int):Bool;
 	@:native("flight_set_particle_emitter_data_velocities")
-	public static function setParticleEmitterDataVelocities(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setParticleEmitterDataVelocities(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Float32>, a2:Int):Bool;
 	@:native("flight_set_particle_emitter_data_world_space")
 	public static function setParticleEmitterDataWorldSpace(a0:cpp.Star<cpp.Void>, a1:Bool):Bool;
 	@:native("flight_set_particle_emitter_state_burst_timer")
 	public static function setParticleEmitterStateBurstTimer(a0:cpp.Star<cpp.Void>, a1:Single):Single;
 	@:native("flight_set_particle_emitter_state_color_birth")
-	public static function setParticleEmitterStateColorBirth(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setParticleEmitterStateColorBirth(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Float32>, a2:Int):Bool;
 	@:native("flight_set_particle_emitter_state_color_death")
-	public static function setParticleEmitterStateColorDeath(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setParticleEmitterStateColorDeath(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Float32>, a2:Int):Bool;
 	@:native("flight_set_particle_emitter_state_emitter_age")
 	public static function setParticleEmitterStateEmitterAge(a0:cpp.Star<cpp.Void>, a1:Single):Single;
 	@:native("flight_set_particle_emitter_state_lifetimes")
-	public static function setParticleEmitterStateLifetimes(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setParticleEmitterStateLifetimes(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Float32>, a2:Int):Bool;
 	@:native("flight_set_particle_emitter_state_prev_x")
 	public static function setParticleEmitterStatePrevX(a0:cpp.Star<cpp.Void>, a1:Single):Single;
 	@:native("flight_set_particle_emitter_state_prev_y")
@@ -17482,13 +17482,13 @@ private extern class Bindings {
 	@:native("flight_set_particle_emitter_state_prev_z")
 	public static function setParticleEmitterStatePrevZ(a0:cpp.Star<cpp.Void>, a1:Single):Single;
 	@:native("flight_set_particle_emitter_state_rotation_speeds")
-	public static function setParticleEmitterStateRotationSpeeds(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setParticleEmitterStateRotationSpeeds(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Float32>, a2:Int):Bool;
 	@:native("flight_set_particle_emitter_state_scales")
-	public static function setParticleEmitterStateScales(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setParticleEmitterStateScales(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Float32>, a2:Int):Bool;
 	@:native("flight_set_particle_emitter_state_spawn_accumulator")
 	public static function setParticleEmitterStateSpawnAccumulator(a0:cpp.Star<cpp.Void>, a1:Single):Single;
 	@:native("flight_set_particle_emitter_state_velocities")
-	public static function setParticleEmitterStateVelocities(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setParticleEmitterStateVelocities(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Float32>, a2:Int):Bool;
 	@:native("flight_set_particle_format_warning_code")
 	public static function setParticleFormatWarningCode(a0:cpp.Star<cpp.Void>, a1:cpp.ConstCharStar):Bool;
 	@:native("flight_set_particle_format_warning_message")
@@ -17498,7 +17498,7 @@ private extern class Bindings {
 	@:native("flight_set_particle_object_blend_mode")
 	public static function setParticleObjectBlendMode(a0:cpp.Star<cpp.Void>, a1:Int):Bool;
 	@:native("flight_set_particle_object_color_scale_bias")
-	public static function setParticleObjectColorScaleBias(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setParticleObjectColorScaleBias(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Float32>, a2:Int):Bool;
 	@:native("flight_set_particle_object_rotation")
 	public static function setParticleObjectRotation(a0:cpp.Star<cpp.Void>, a1:Single):Single;
 	@:native("flight_set_particle_object_scale_x")
@@ -17516,19 +17516,19 @@ private extern class Bindings {
 	@:native("flight_set_particle_objects_state_emitter_age")
 	public static function setParticleObjectsStateEmitterAge(a0:cpp.Star<cpp.Void>, a1:Single):Single;
 	@:native("flight_set_particle_objects_state_lifetimes")
-	public static function setParticleObjectsStateLifetimes(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setParticleObjectsStateLifetimes(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Float32>, a2:Int):Bool;
 	@:native("flight_set_particle_objects_state_prev_x")
 	public static function setParticleObjectsStatePrevX(a0:cpp.Star<cpp.Void>, a1:Single):Single;
 	@:native("flight_set_particle_objects_state_prev_y")
 	public static function setParticleObjectsStatePrevY(a0:cpp.Star<cpp.Void>, a1:Single):Single;
 	@:native("flight_set_particle_objects_state_rotation_speeds")
-	public static function setParticleObjectsStateRotationSpeeds(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setParticleObjectsStateRotationSpeeds(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Float32>, a2:Int):Bool;
 	@:native("flight_set_particle_objects_state_scales")
-	public static function setParticleObjectsStateScales(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setParticleObjectsStateScales(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Float32>, a2:Int):Bool;
 	@:native("flight_set_particle_objects_state_spawn_accumulator")
 	public static function setParticleObjectsStateSpawnAccumulator(a0:cpp.Star<cpp.Void>, a1:Single):Single;
 	@:native("flight_set_particle_objects_state_velocities")
-	public static function setParticleObjectsStateVelocities(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setParticleObjectsStateVelocities(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Float32>, a2:Int):Bool;
 	@:native("flight_set_particle_objects_update_options_emitter_x")
 	public static function setParticleObjectsUpdateOptionsEmitterX(a0:cpp.Star<cpp.Void>, a1:Single):Single;
 	@:native("flight_set_particle_objects_update_options_emitter_y")
@@ -17548,13 +17548,13 @@ private extern class Bindings {
 	@:native("flight_set_particle_spawn_event_z")
 	public static function setParticleSpawnEventZ(a0:cpp.Star<cpp.Void>, a1:Single):Single;
 	@:native("flight_set_path_attachment2_d_commands")
-	public static function setPathAttachment2DCommands(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setPathAttachment2DCommands(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.UInt8>, a2:Int):Bool;
 	@:native("flight_set_path_attachment2_d_name")
 	public static function setPathAttachment2DName(a0:cpp.Star<cpp.Void>, a1:cpp.ConstCharStar):Bool;
 	@:native("flight_set_path_attachment2_d_point_count")
 	public static function setPathAttachment2DPointCount(a0:cpp.Star<cpp.Void>, a1:Int):Int;
 	@:native("flight_set_path_attachment2_d_vertices")
-	public static function setPathAttachment2DVertices(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setPathAttachment2DVertices(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Float32>, a2:Int):Bool;
 	@:native("flight_set_path_attachment2_d_winding")
 	public static function setPathAttachment2DWinding(a0:cpp.Star<cpp.Void>, a1:Int):Bool;
 	@:native("flight_set_path_boolean_explanation_operation")
@@ -17566,15 +17566,15 @@ private extern class Bindings {
 	@:native("flight_set_path_boolean_options_tolerance")
 	public static function setPathBooleanOptionsTolerance(a0:cpp.Star<cpp.Void>, a1:Float):Bool;
 	@:native("flight_set_path_commands")
-	public static function setPathCommands(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setPathCommands(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.UInt8>, a2:Int):Bool;
 	@:native("flight_set_path_data")
-	public static function setPathData(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setPathData(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Float64>, a2:Int):Bool;
 	@:native("flight_set_path_mesh_indices")
-	public static function setPathMeshIndices(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setPathMeshIndices(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.UInt32>, a2:Int):Bool;
 	@:native("flight_set_path_mesh_vertices")
-	public static function setPathMeshVertices(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setPathMeshVertices(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Float64>, a2:Int):Bool;
 	@:native("flight_set_path_morph_commands")
-	public static function setPathMorphCommands(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setPathMorphCommands(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.UInt8>, a2:Int):Bool;
 	@:native("flight_set_path_morph_creation_explanation_contour")
 	public static function setPathMorphCreationExplanationContour(a0:cpp.Star<cpp.Void>, a1:Int):Bool;
 	@:native("flight_set_path_morph_creation_explanation_reason")
@@ -17582,9 +17582,9 @@ private extern class Bindings {
 	@:native("flight_set_path_morph_creation_explanation_supported")
 	public static function setPathMorphCreationExplanationSupported(a0:cpp.Star<cpp.Void>, a1:Bool):Bool;
 	@:native("flight_set_path_morph_end_data")
-	public static function setPathMorphEndData(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setPathMorphEndData(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Float64>, a2:Int):Bool;
 	@:native("flight_set_path_morph_start_data")
-	public static function setPathMorphStartData(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setPathMorphStartData(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Float64>, a2:Int):Bool;
 	@:native("flight_set_path_morph_winding")
 	public static function setPathMorphWinding(a0:cpp.Star<cpp.Void>, a1:Int):Bool;
 	@:native("flight_set_path_offset_options_arc_tolerance")
@@ -18204,27 +18204,27 @@ private extern class Bindings {
 	@:native("flight_set_physics2_dworld_previous_timestep")
 	public static function setPhysics2DworldPreviousTimestep(a0:cpp.Star<cpp.Void>, a1:Float):Float;
 	@:native("flight_set_physics2_dworld_solve_island_body_counts")
-	public static function setPhysics2DworldSolveIslandBodyCounts(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setPhysics2DworldSolveIslandBodyCounts(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.SizeT>, a2:Int):Bool;
 	@:native("flight_set_physics2_dworld_solve_island_body_indices")
-	public static function setPhysics2DworldSolveIslandBodyIndices(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setPhysics2DworldSolveIslandBodyIndices(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.SizeT>, a2:Int):Bool;
 	@:native("flight_set_physics2_dworld_solve_island_body_starts")
-	public static function setPhysics2DworldSolveIslandBodyStarts(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setPhysics2DworldSolveIslandBodyStarts(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.SizeT>, a2:Int):Bool;
 	@:native("flight_set_physics2_dworld_solve_island_contact_counts")
-	public static function setPhysics2DworldSolveIslandContactCounts(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setPhysics2DworldSolveIslandContactCounts(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.SizeT>, a2:Int):Bool;
 	@:native("flight_set_physics2_dworld_solve_island_contact_indices")
-	public static function setPhysics2DworldSolveIslandContactIndices(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setPhysics2DworldSolveIslandContactIndices(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.SizeT>, a2:Int):Bool;
 	@:native("flight_set_physics2_dworld_solve_island_contact_starts")
-	public static function setPhysics2DworldSolveIslandContactStarts(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setPhysics2DworldSolveIslandContactStarts(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.SizeT>, a2:Int):Bool;
 	@:native("flight_set_physics2_dworld_solve_island_cursors")
-	public static function setPhysics2DworldSolveIslandCursors(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setPhysics2DworldSolveIslandCursors(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.SizeT>, a2:Int):Bool;
 	@:native("flight_set_physics2_dworld_solve_island_joint_counts")
-	public static function setPhysics2DworldSolveIslandJointCounts(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setPhysics2DworldSolveIslandJointCounts(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.SizeT>, a2:Int):Bool;
 	@:native("flight_set_physics2_dworld_solve_island_joint_indices")
-	public static function setPhysics2DworldSolveIslandJointIndices(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setPhysics2DworldSolveIslandJointIndices(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.SizeT>, a2:Int):Bool;
 	@:native("flight_set_physics2_dworld_solve_island_joint_starts")
-	public static function setPhysics2DworldSolveIslandJointStarts(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setPhysics2DworldSolveIslandJointStarts(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.SizeT>, a2:Int):Bool;
 	@:native("flight_set_physics2_dworld_solve_island_roots")
-	public static function setPhysics2DworldSolveIslandRoots(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setPhysics2DworldSolveIslandRoots(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Int32>, a2:Int):Bool;
 	@:native("flight_set_physics2_dworld_version")
 	public static function setPhysics2DworldVersion(a0:cpp.Star<cpp.Void>, a1:Int):Int;
 	@:native("flight_set_physics2d_body_bullet")
@@ -18558,7 +18558,7 @@ private extern class Bindings {
 	@:native("flight_set_physics3_dgeneric6_dof_joint_lower_angular_z")
 	public static function setPhysics3Dgeneric6DofJointLowerAngularZ(a0:cpp.Star<cpp.Void>, a1:Float):Float;
 	@:native("flight_set_physics3_dgeneric6_dof_joint_lower_limit_impulses")
-	public static function setPhysics3Dgeneric6DofJointLowerLimitImpulses(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setPhysics3Dgeneric6DofJointLowerLimitImpulses(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Float64>, a2:Int):Bool;
 	@:native("flight_set_physics3_dgeneric6_dof_joint_lower_linear_x")
 	public static function setPhysics3Dgeneric6DofJointLowerLinearX(a0:cpp.Star<cpp.Void>, a1:Float):Float;
 	@:native("flight_set_physics3_dgeneric6_dof_joint_lower_linear_y")
@@ -18602,7 +18602,7 @@ private extern class Bindings {
 	@:native("flight_set_physics3_dgeneric6_dof_joint_upper_angular_z")
 	public static function setPhysics3Dgeneric6DofJointUpperAngularZ(a0:cpp.Star<cpp.Void>, a1:Float):Float;
 	@:native("flight_set_physics3_dgeneric6_dof_joint_upper_limit_impulses")
-	public static function setPhysics3Dgeneric6DofJointUpperLimitImpulses(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setPhysics3Dgeneric6DofJointUpperLimitImpulses(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Float64>, a2:Int):Bool;
 	@:native("flight_set_physics3_dgeneric6_dof_joint_upper_linear_x")
 	public static function setPhysics3Dgeneric6DofJointUpperLinearX(a0:cpp.Star<cpp.Void>, a1:Float):Float;
 	@:native("flight_set_physics3_dgeneric6_dof_joint_upper_linear_y")
@@ -18984,27 +18984,27 @@ private extern class Bindings {
 	@:native("flight_set_physics3_dworld_previous_timestep")
 	public static function setPhysics3DworldPreviousTimestep(a0:cpp.Star<cpp.Void>, a1:Float):Float;
 	@:native("flight_set_physics3_dworld_solve_island_body_counts")
-	public static function setPhysics3DworldSolveIslandBodyCounts(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setPhysics3DworldSolveIslandBodyCounts(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.SizeT>, a2:Int):Bool;
 	@:native("flight_set_physics3_dworld_solve_island_body_indices")
-	public static function setPhysics3DworldSolveIslandBodyIndices(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setPhysics3DworldSolveIslandBodyIndices(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.SizeT>, a2:Int):Bool;
 	@:native("flight_set_physics3_dworld_solve_island_body_starts")
-	public static function setPhysics3DworldSolveIslandBodyStarts(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setPhysics3DworldSolveIslandBodyStarts(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.SizeT>, a2:Int):Bool;
 	@:native("flight_set_physics3_dworld_solve_island_contact_counts")
-	public static function setPhysics3DworldSolveIslandContactCounts(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setPhysics3DworldSolveIslandContactCounts(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.SizeT>, a2:Int):Bool;
 	@:native("flight_set_physics3_dworld_solve_island_contact_indices")
-	public static function setPhysics3DworldSolveIslandContactIndices(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setPhysics3DworldSolveIslandContactIndices(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.SizeT>, a2:Int):Bool;
 	@:native("flight_set_physics3_dworld_solve_island_contact_starts")
-	public static function setPhysics3DworldSolveIslandContactStarts(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setPhysics3DworldSolveIslandContactStarts(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.SizeT>, a2:Int):Bool;
 	@:native("flight_set_physics3_dworld_solve_island_cursors")
-	public static function setPhysics3DworldSolveIslandCursors(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setPhysics3DworldSolveIslandCursors(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.SizeT>, a2:Int):Bool;
 	@:native("flight_set_physics3_dworld_solve_island_joint_counts")
-	public static function setPhysics3DworldSolveIslandJointCounts(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setPhysics3DworldSolveIslandJointCounts(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.SizeT>, a2:Int):Bool;
 	@:native("flight_set_physics3_dworld_solve_island_joint_indices")
-	public static function setPhysics3DworldSolveIslandJointIndices(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setPhysics3DworldSolveIslandJointIndices(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.SizeT>, a2:Int):Bool;
 	@:native("flight_set_physics3_dworld_solve_island_joint_starts")
-	public static function setPhysics3DworldSolveIslandJointStarts(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setPhysics3DworldSolveIslandJointStarts(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.SizeT>, a2:Int):Bool;
 	@:native("flight_set_physics3_dworld_solve_island_roots")
-	public static function setPhysics3DworldSolveIslandRoots(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setPhysics3DworldSolveIslandRoots(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Int32>, a2:Int):Bool;
 	@:native("flight_set_physics3_dworld_version")
 	public static function setPhysics3DworldVersion(a0:cpp.Star<cpp.Void>, a1:Int):Int;
 	@:native("flight_set_physics_2d_joint_break_force")
@@ -19344,15 +19344,15 @@ private extern class Bindings {
 	@:native("flight_set_quad_batch_atlas")
 	public static function setQuadBatchAtlas(a0:flight._cpp.FlightNode, a1:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_set_quad_batch_attributes")
-	public static function setQuadBatchAttributes(a0:flight._cpp.FlightNode, a1:cpp.ConstCharStar, a2:Int, a3:cpp.Star<cpp.Void>, a4:Int):Bool;
+	public static function setQuadBatchAttributes(a0:flight._cpp.FlightNode, a1:cpp.ConstCharStar, a2:Int, a3:cpp.RawConstPointer<cpp.Float32>, a4:Int):Bool;
 	@:native("flight_set_quad_batch_data_ids")
-	public static function setQuadBatchDataIds(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setQuadBatchDataIds(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.UInt16>, a2:Int):Bool;
 	@:native("flight_set_quad_batch_data_instance_count")
 	public static function setQuadBatchDataInstanceCount(a0:cpp.Star<cpp.Void>, a1:Int):Int;
 	@:native("flight_set_quad_batch_data_transforms")
-	public static function setQuadBatchDataTransforms(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setQuadBatchDataTransforms(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Float32>, a2:Int):Bool;
 	@:native("flight_set_quad_batch_ids")
-	public static function setQuadBatchIds(a0:flight._cpp.FlightNode, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setQuadBatchIds(a0:flight._cpp.FlightNode, a1:cpp.RawConstPointer<cpp.UInt16>, a2:Int):Bool;
 	@:native("flight_set_quad_batch_instance")
 	public static function setQuadBatchInstance(a0:flight._cpp.FlightNode, a1:Int, a2:Int, a3:Float, a4:Float):Void;
 	@:native("flight_set_quad_batch_instance_count")
@@ -19360,7 +19360,7 @@ private extern class Bindings {
 	@:native("flight_set_quad_batch_instance_matrix")
 	public static function setQuadBatchInstanceMatrix(a0:flight._cpp.FlightNode, a1:Int, a2:Int, a3:Float, a4:Float, a5:Float, a6:Float, a7:Float, a8:Float):Void;
 	@:native("flight_set_quad_batch_instance_range")
-	public static function setQuadBatchInstanceRange(a0:flight._cpp.FlightNode, a1:Int, a2:Int, a3:cpp.Star<cpp.Void>, a4:Int):Void;
+	public static function setQuadBatchInstanceRange(a0:flight._cpp.FlightNode, a1:Int, a2:Int, a3:cpp.RawConstPointer<cpp.Float32>, a4:Int):Void;
 	@:native("flight_set_quad_batch_instance_tint")
 	public static function setQuadBatchInstanceTint(a0:flight._cpp.FlightNode, a1:Int, a2:Int):Void;
 	@:native("flight_set_quad_batch_local_bounds_rectangle")
@@ -19370,7 +19370,7 @@ private extern class Bindings {
 	@:native("flight_set_quad_batch_transform_type")
 	public static function setQuadBatchTransformType(a0:flight._cpp.FlightNode, a1:Int):Void;
 	@:native("flight_set_quad_batch_transforms")
-	public static function setQuadBatchTransforms(a0:flight._cpp.FlightNode, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setQuadBatchTransforms(a0:flight._cpp.FlightNode, a1:cpp.RawConstPointer<cpp.Float32>, a2:Int):Bool;
 	@:native("flight_set_quaternion")
 	public static function setQuaternion(a0:cpp.Star<cpp.Void>, a1:Float, a2:Float, a3:Float, a4:Float):Void;
 	@:native("flight_set_quaternion_from_axis_angle")
@@ -19918,7 +19918,7 @@ private extern class Bindings {
 	@:native("flight_set_rive_animation_clip_work_area_start")
 	public static function setRiveAnimationClipWorkAreaStart(a0:cpp.Star<cpp.Void>, a1:Float):Bool;
 	@:native("flight_set_rive_artboard_graph_parent_indices")
-	public static function setRiveArtboardGraphParentIndices(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setRiveArtboardGraphParentIndices(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Int32>, a2:Int):Bool;
 	@:native("flight_set_rive_artboard_graph_stream_end")
 	public static function setRiveArtboardGraphStreamEnd(a0:cpp.Star<cpp.Void>, a1:Int):Int;
 	@:native("flight_set_rive_artboard_graph_stream_start")
@@ -19954,9 +19954,9 @@ private extern class Bindings {
 	@:native("flight_set_rive_object_range_start")
 	public static function setRiveObjectRangeStart(a0:cpp.Star<cpp.Void>, a1:Int):Int;
 	@:native("flight_set_rive_path_record_commands")
-	public static function setRivePathRecordCommands(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setRivePathRecordCommands(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.UInt8>, a2:Int):Bool;
 	@:native("flight_set_rive_path_record_data")
-	public static function setRivePathRecordData(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setRivePathRecordData(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Float64>, a2:Int):Bool;
 	@:native("flight_set_rive_path_record_path_index")
 	public static function setRivePathRecordPathIndex(a0:cpp.Star<cpp.Void>, a1:Int):Int;
 	@:native("flight_set_rive_path_record_winding")
@@ -19968,7 +19968,7 @@ private extern class Bindings {
 	@:native("flight_set_rive_property_type")
 	public static function setRivePropertyType(a0:cpp.Star<cpp.Void>, a1:Int):Bool;
 	@:native("flight_set_rive_skeleton2_dimport_bone_indices")
-	public static function setRiveSkeleton2DimportBoneIndices(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setRiveSkeleton2DimportBoneIndices(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Int32>, a2:Int):Bool;
 	@:native("flight_set_rive_state_machine_descriptor_name")
 	public static function setRiveStateMachineDescriptorName(a0:cpp.Star<cpp.Void>, a1:cpp.ConstCharStar):Bool;
 	@:native("flight_set_rive_state_machine_input_kind")
@@ -20160,13 +20160,13 @@ private extern class Bindings {
 	@:native("flight_set_scene3_ddocument_material_fields_name")
 	public static function setScene3DdocumentMaterialFieldsName(a0:cpp.Star<cpp.Void>, a1:cpp.ConstCharStar):Bool;
 	@:native("flight_set_scene3_ddocument_mesh_materials")
-	public static function setScene3DdocumentMeshMaterials(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setScene3DdocumentMeshMaterials(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Int32>, a2:Int):Bool;
 	@:native("flight_set_scene3_ddocument_mesh_name")
 	public static function setScene3DdocumentMeshName(a0:cpp.Star<cpp.Void>, a1:cpp.ConstCharStar):Bool;
 	@:native("flight_set_scene3_ddocument_mesh_skin")
 	public static function setScene3DdocumentMeshSkin(a0:cpp.Star<cpp.Void>, a1:Int):Bool;
 	@:native("flight_set_scene3_ddocument_node_children")
-	public static function setScene3DdocumentNodeChildren(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setScene3DdocumentNodeChildren(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Int32>, a2:Int):Bool;
 	@:native("flight_set_scene3_ddocument_node_mesh")
 	public static function setScene3DdocumentNodeMesh(a0:cpp.Star<cpp.Void>, a1:Int):Bool;
 	@:native("flight_set_scene3_ddocument_node_name")
@@ -20174,9 +20174,9 @@ private extern class Bindings {
 	@:native("flight_set_scene3_ddocument_scene_name")
 	public static function setScene3DdocumentSceneName(a0:cpp.Star<cpp.Void>, a1:cpp.ConstCharStar):Bool;
 	@:native("flight_set_scene3_ddocument_scene_root_nodes")
-	public static function setScene3DdocumentSceneRootNodes(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setScene3DdocumentSceneRootNodes(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Int32>, a2:Int):Bool;
 	@:native("flight_set_scene3_ddocument_skin_joints")
-	public static function setScene3DdocumentSkinJoints(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setScene3DdocumentSkinJoints(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Int32>, a2:Int):Bool;
 	@:native("flight_set_scene3_dformat_feature_requirements_feature")
 	public static function setScene3DformatFeatureRequirementsFeature(a0:cpp.Star<cpp.Void>, a1:cpp.ConstCharStar):Bool;
 	@:native("flight_set_scene3_dforward_light_selection_explanation_point_light_count")
@@ -20188,7 +20188,7 @@ private extern class Bindings {
 	@:native("flight_set_scene3_dforward_light_selection_explanation_spot_light_count")
 	public static function setScene3DforwardLightSelectionExplanationSpotLightCount(a0:cpp.Star<cpp.Void>, a1:Int):Int;
 	@:native("flight_set_scene3_dforward_light_selection_indices")
-	public static function setScene3DforwardLightSelectionIndices(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setScene3DforwardLightSelectionIndices(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Int32>, a2:Int):Bool;
 	@:native("flight_set_scene3_dguard_state_enabled")
 	public static function setScene3DguardStateEnabled(a0:cpp.Star<cpp.Void>, a1:Bool):Bool;
 	@:native("flight_set_scene3_dhit_distance")
@@ -20238,11 +20238,11 @@ private extern class Bindings {
 	@:native("flight_set_scene3_drender_proxy_alpha")
 	public static function setScene3DrenderProxyAlpha(a0:cpp.Star<cpp.Void>, a1:Single):Bool;
 	@:native("flight_set_scene3_drender_proxy_instance_colors")
-	public static function setScene3DrenderProxyInstanceColors(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setScene3DrenderProxyInstanceColors(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Float32>, a2:Int):Bool;
 	@:native("flight_set_scene3_drender_proxy_instance_count")
 	public static function setScene3DrenderProxyInstanceCount(a0:cpp.Star<cpp.Void>, a1:Int):Bool;
 	@:native("flight_set_scene3_drender_proxy_instance_matrices")
-	public static function setScene3DrenderProxyInstanceMatrices(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setScene3DrenderProxyInstanceMatrices(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Float32>, a2:Int):Bool;
 	@:native("flight_set_scene3_dresource_load_progress_loaded")
 	public static function setScene3DresourceLoadProgressLoaded(a0:cpp.Star<cpp.Void>, a1:Int):Int;
 	@:native("flight_set_scene3_dresource_load_progress_total")
@@ -20458,7 +20458,7 @@ private extern class Bindings {
 	@:native("flight_set_shader_attribute_components")
 	public static function setShaderAttributeComponents(a0:cpp.Star<cpp.Void>, a1:Int):Int;
 	@:native("flight_set_shader_attribute_values")
-	public static function setShaderAttributeValues(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setShaderAttributeValues(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Float32>, a2:Int):Bool;
 	@:native("flight_set_shape_bounds_command_fill_bounds")
 	public static function setShapeBoundsCommandFillBounds(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_set_shape_bounds_command_key")
@@ -20472,7 +20472,7 @@ private extern class Bindings {
 	@:native("flight_set_shape_bounds_state")
 	public static function setShapeBoundsState(a0:flight._cpp.FlightNode, a1:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_set_shape_command_numbers_values")
-	public static function setShapeCommandNumbersValues(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setShapeCommandNumbersValues(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Float64>, a2:Int):Bool;
 	@:native("flight_set_shape_commands")
 	public static function setShapeCommands(a0:flight._cpp.FlightNode, a1:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_set_shape_data_raster_scale")
@@ -20630,11 +20630,11 @@ private extern class Bindings {
 	@:native("flight_set_signal_tracked_connect_options_priority")
 	public static function setSignalTrackedConnectOptionsPriority(a0:cpp.Star<cpp.Void>, a1:Int):Bool;
 	@:native("flight_set_skeleton2_d_bone_matrices")
-	public static function setSkeleton2DBoneMatrices(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setSkeleton2DBoneMatrices(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Float32>, a2:Int):Bool;
 	@:native("flight_set_skeleton2_d_inverse_bind_matrices")
-	public static function setSkeleton2DInverseBindMatrices(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setSkeleton2DInverseBindMatrices(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Float32>, a2:Int):Bool;
 	@:native("flight_set_skeleton2_d_world_matrices")
-	public static function setSkeleton2DWorldMatrices(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setSkeleton2DWorldMatrices(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Float64>, a2:Int):Bool;
 	@:native("flight_set_skeleton2_danimation_target_bone_index")
 	public static function setSkeleton2DanimationTargetBoneIndex(a0:cpp.Star<cpp.Void>, a1:Int):Int;
 	@:native("flight_set_skeleton2_danimation_target_path")
@@ -20660,13 +20660,13 @@ private extern class Bindings {
 	@:native("flight_set_skeleton2_ddeform_length_mismatch_subject")
 	public static function setSkeleton2DdeformLengthMismatchSubject(a0:cpp.Star<cpp.Void>, a1:cpp.ConstCharStar):Bool;
 	@:native("flight_set_skeleton2_ddraw_order_timeline_orderings")
-	public static function setSkeleton2DdrawOrderTimelineOrderings(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setSkeleton2DdrawOrderTimelineOrderings(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Float32>, a2:Int):Bool;
 	@:native("flight_set_skeleton2_ddraw_order_timeline_times")
-	public static function setSkeleton2DdrawOrderTimelineTimes(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setSkeleton2DdrawOrderTimelineTimes(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Float32>, a2:Int):Bool;
 	@:native("flight_set_skeleton2_dik_constraint_bend_positive")
 	public static function setSkeleton2DikConstraintBendPositive(a0:cpp.Star<cpp.Void>, a1:Bool):Bool;
 	@:native("flight_set_skeleton2_dik_constraint_bone_indices")
-	public static function setSkeleton2DikConstraintBoneIndices(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setSkeleton2DikConstraintBoneIndices(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Int32>, a2:Int):Bool;
 	@:native("flight_set_skeleton2_dik_constraint_compress")
 	public static function setSkeleton2DikConstraintCompress(a0:cpp.Star<cpp.Void>, a1:Bool):Bool;
 	@:native("flight_set_skeleton2_dik_constraint_mix")
@@ -20680,7 +20680,7 @@ private extern class Bindings {
 	@:native("flight_set_skeleton2_djson_analysis_format")
 	public static function setSkeleton2DjsonAnalysisFormat(a0:cpp.Star<cpp.Void>, a1:cpp.ConstCharStar):Bool;
 	@:native("flight_set_skeleton2_dpath_constraint_bone_indices")
-	public static function setSkeleton2DpathConstraintBoneIndices(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setSkeleton2DpathConstraintBoneIndices(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Int32>, a2:Int):Bool;
 	@:native("flight_set_skeleton2_dpath_constraint_mix")
 	public static function setSkeleton2DpathConstraintMix(a0:cpp.Star<cpp.Void>, a1:Float):Float;
 	@:native("flight_set_skeleton2_dpath_constraint_mix_rotate")
@@ -20706,9 +20706,9 @@ private extern class Bindings {
 	@:native("flight_set_skeleton2_dslot_animation_target_slot_index")
 	public static function setSkeleton2DslotAnimationTargetSlotIndex(a0:cpp.Star<cpp.Void>, a1:Int):Int;
 	@:native("flight_set_skeleton2_dslot_deform_offsets")
-	public static function setSkeleton2DslotDeformOffsets(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setSkeleton2DslotDeformOffsets(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Float32>, a2:Int):Bool;
 	@:native("flight_set_skeleton2_dtransform_constraint_bone_indices")
-	public static function setSkeleton2DtransformConstraintBoneIndices(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setSkeleton2DtransformConstraintBoneIndices(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Int32>, a2:Int):Bool;
 	@:native("flight_set_skeleton2_dtransform_constraint_mix")
 	public static function setSkeleton2DtransformConstraintMix(a0:cpp.Star<cpp.Void>, a1:Float):Float;
 	@:native("flight_set_skeleton2_dtransform_constraint_mix_rotate")
@@ -20754,13 +20754,13 @@ private extern class Bindings {
 	@:native("flight_set_skeleton_2d_skin")
 	public static function setSkeleton2dSkin(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>):Void;
 	@:native("flight_set_skeleton_2d_slot_deform")
-	public static function setSkeleton2dSlotDeform(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:cpp.Star<cpp.Void>, a3:Int):cpp.Star<cpp.Void>;
+	public static function setSkeleton2dSlotDeform(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:cpp.RawConstPointer<cpp.Float32>, a3:Int):cpp.Star<cpp.Void>;
 	@:native("flight_set_sketch_effect_strength")
 	public static function setSketchEffectStrength(a0:cpp.Star<cpp.Void>, a1:Single):Bool;
 	@:native("flight_set_skin2_d_influence_counts")
-	public static function setSkin2DInfluenceCounts(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setSkin2DInfluenceCounts(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.UInt16>, a2:Int):Bool;
 	@:native("flight_set_skin2_d_influences")
-	public static function setSkin2DInfluences(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setSkin2DInfluences(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Float32>, a2:Int):Bool;
 	@:native("flight_set_skin_influence_joint_index")
 	public static function setSkinInfluenceJointIndex(a0:cpp.Star<cpp.Void>, a1:Float):Float;
 	@:native("flight_set_skin_influence_weight")
@@ -20900,9 +20900,9 @@ private extern class Bindings {
 	@:native("flight_set_spine_binary_timeline_handler_entry_kind")
 	public static function setSpineBinaryTimelineHandlerEntryKind(a0:cpp.Star<cpp.Void>, a1:cpp.ConstCharStar):Bool;
 	@:native("flight_set_spine_binary_value_timeline_times")
-	public static function setSpineBinaryValueTimelineTimes(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setSpineBinaryValueTimelineTimes(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Float64>, a2:Int):Bool;
 	@:native("flight_set_spine_binary_value_timeline_values")
-	public static function setSpineBinaryValueTimelineValues(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setSpineBinaryValueTimelineValues(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Float64>, a2:Int):Bool;
 	@:native("flight_set_spine_binary_version_failure_bytes")
 	public static function setSpineBinaryVersionFailureBytes(a0:cpp.Star<cpp.Void>, a1:Int):Int;
 	@:native("flight_set_spine_binary_version_failure_reason")
@@ -21060,7 +21060,7 @@ private extern class Bindings {
 	@:native("flight_set_spritesheet_animation_data_frame_duration")
 	public static function setSpritesheetAnimationDataFrameDuration(a0:cpp.Star<cpp.Void>, a1:Float):Float;
 	@:native("flight_set_spritesheet_animation_data_frame_durations")
-	public static function setSpritesheetAnimationDataFrameDurations(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setSpritesheetAnimationDataFrameDurations(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Float64>, a2:Int):Bool;
 	@:native("flight_set_spritesheet_animation_data_name")
 	public static function setSpritesheetAnimationDataName(a0:cpp.Star<cpp.Void>, a1:cpp.ConstCharStar):Bool;
 	@:native("flight_set_spritesheet_animation_data_origin_x")
@@ -21074,13 +21074,13 @@ private extern class Bindings {
 	@:native("flight_set_spritesheet_animation_frame_duration")
 	public static function setSpritesheetAnimationFrameDuration(a0:cpp.Star<cpp.Void>, a1:Float):Float;
 	@:native("flight_set_spritesheet_animation_frame_durations")
-	public static function setSpritesheetAnimationFrameDurations(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setSpritesheetAnimationFrameDurations(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Float64>, a2:Int):Bool;
 	@:native("flight_set_spritesheet_animation_frame_name_options_direction")
 	public static function setSpritesheetAnimationFrameNameOptionsDirection(a0:cpp.Star<cpp.Void>, a1:Int):Bool;
 	@:native("flight_set_spritesheet_animation_frame_name_options_frame_duration")
 	public static function setSpritesheetAnimationFrameNameOptionsFrameDuration(a0:cpp.Star<cpp.Void>, a1:Float):Bool;
 	@:native("flight_set_spritesheet_animation_frame_name_options_frame_durations")
-	public static function setSpritesheetAnimationFrameNameOptionsFrameDurations(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setSpritesheetAnimationFrameNameOptionsFrameDurations(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Float64>, a2:Int):Bool;
 	@:native("flight_set_spritesheet_animation_frame_name_options_origin_x")
 	public static function setSpritesheetAnimationFrameNameOptionsOriginX(a0:cpp.Star<cpp.Void>, a1:Single):Bool;
 	@:native("flight_set_spritesheet_animation_frame_name_options_origin_y")
@@ -21088,7 +21088,7 @@ private extern class Bindings {
 	@:native("flight_set_spritesheet_animation_frame_name_options_repeat_count")
 	public static function setSpritesheetAnimationFrameNameOptionsRepeatCount(a0:cpp.Star<cpp.Void>, a1:Int):Bool;
 	@:native("flight_set_spritesheet_animation_frames")
-	public static function setSpritesheetAnimationFrames(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setSpritesheetAnimationFrames(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Float64>, a2:Int):Bool;
 	@:native("flight_set_spritesheet_animation_origin_x")
 	public static function setSpritesheetAnimationOriginX(a0:cpp.Star<cpp.Void>, a1:Single):Single;
 	@:native("flight_set_spritesheet_animation_origin_y")
@@ -21372,17 +21372,17 @@ private extern class Bindings {
 	@:native("flight_set_statechart_input_name")
 	public static function setStatechartInputName(a0:cpp.Star<cpp.Void>, a1:cpp.ConstCharStar):Bool;
 	@:native("flight_set_statechart_instance_input_values")
-	public static function setStatechartInstanceInputValues(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setStatechartInstanceInputValues(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Float64>, a2:Int):Bool;
 	@:native("flight_set_statechart_instance_region_blend")
-	public static function setStatechartInstanceRegionBlend(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setStatechartInstanceRegionBlend(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Float32>, a2:Int):Bool;
 	@:native("flight_set_statechart_instance_region_duration")
-	public static function setStatechartInstanceRegionDuration(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setStatechartInstanceRegionDuration(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Float64>, a2:Int):Bool;
 	@:native("flight_set_statechart_instance_region_elapsed")
-	public static function setStatechartInstanceRegionElapsed(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setStatechartInstanceRegionElapsed(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Float64>, a2:Int):Bool;
 	@:native("flight_set_statechart_instance_region_states")
-	public static function setStatechartInstanceRegionStates(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setStatechartInstanceRegionStates(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Int32>, a2:Int):Bool;
 	@:native("flight_set_statechart_instance_region_transitions")
-	public static function setStatechartInstanceRegionTransitions(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setStatechartInstanceRegionTransitions(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Int32>, a2:Int):Bool;
 	@:native("flight_set_statechart_name")
 	public static function setStatechartName(a0:cpp.Star<cpp.Void>, a1:cpp.ConstCharStar):Bool;
 	@:native("flight_set_statechart_number_input")
@@ -21508,7 +21508,7 @@ private extern class Bindings {
 	@:native("flight_set_stroke_style_cap")
 	public static function setStrokeStyleCap(a0:cpp.Star<cpp.Void>, a1:Int):Bool;
 	@:native("flight_set_stroke_style_dash")
-	public static function setStrokeStyleDash(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setStrokeStyleDash(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Float64>, a2:Int):Bool;
 	@:native("flight_set_stroke_style_dash_offset")
 	public static function setStrokeStyleDashOffset(a0:cpp.Star<cpp.Void>, a1:Float):Bool;
 	@:native("flight_set_stroke_style_join")
@@ -21632,9 +21632,9 @@ private extern class Bindings {
 	@:native("flight_set_svg_viewport_y")
 	public static function setSvgViewportY(a0:cpp.Star<cpp.Void>, a1:Float):Float;
 	@:native("flight_set_synthetic_cid_options_fd_select")
-	public static function setSyntheticCidOptionsFdSelect(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setSyntheticCidOptionsFdSelect(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Float32>, a2:Int):Bool;
 	@:native("flight_set_synthetic_font_options_advances")
-	public static function setSyntheticFontOptionsAdvances(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setSyntheticFontOptionsAdvances(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Float32>, a2:Int):Bool;
 	@:native("flight_set_synthetic_font_options_flavor")
 	public static function setSyntheticFontOptionsFlavor(a0:cpp.Star<cpp.Void>, a1:Int):Bool;
 	@:native("flight_set_synthetic_font_options_omit_table")
@@ -21642,7 +21642,7 @@ private extern class Bindings {
 	@:native("flight_set_synthetic_font_options_units_per_em")
 	public static function setSyntheticFontOptionsUnitsPerEm(a0:cpp.Star<cpp.Void>, a1:Single):Bool;
 	@:native("flight_set_synthetic_glyph_end_points")
-	public static function setSyntheticGlyphEndPoints(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setSyntheticGlyphEndPoints(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Float32>, a2:Int):Bool;
 	@:native("flight_set_synthetic_glyph_point_on_curve")
 	public static function setSyntheticGlyphPointOnCurve(a0:cpp.Star<cpp.Void>, a1:Bool):Bool;
 	@:native("flight_set_synthetic_glyph_point_x")
@@ -21730,7 +21730,7 @@ private extern class Bindings {
 	@:native("flight_set_text_format_strikethrough")
 	public static function setTextFormatStrikethrough(a0:cpp.Star<cpp.Void>, a1:Bool):Bool;
 	@:native("flight_set_text_format_tab_stops")
-	public static function setTextFormatTabStops(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setTextFormatTabStops(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Float32>, a2:Int):Bool;
 	@:native("flight_set_text_format_target")
 	public static function setTextFormatTarget(a0:cpp.Star<cpp.Void>, a1:cpp.ConstCharStar):Bool;
 	@:native("flight_set_text_format_underline")
@@ -21738,7 +21738,7 @@ private extern class Bindings {
 	@:native("flight_set_text_format_url")
 	public static function setTextFormatUrl(a0:cpp.Star<cpp.Void>, a1:cpp.ConstCharStar):Bool;
 	@:native("flight_set_text_format_variations")
-	public static function setTextFormatVariations(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Char>>, a2:cpp.Star<cpp.Void>, a3:Int):Bool;
+	public static function setTextFormatVariations(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Char>>, a2:cpp.RawConstPointer<cpp.Float32>, a3:Int):Bool;
 	@:native("flight_set_text_input_edit_record_caret_index_after")
 	public static function setTextInputEditRecordCaretIndexAfter(a0:cpp.Star<cpp.Void>, a1:Int):Int;
 	@:native("flight_set_text_input_edit_record_caret_index_before")
@@ -21892,7 +21892,7 @@ private extern class Bindings {
 	@:native("flight_set_text_layout_group_offset_y")
 	public static function setTextLayoutGroupOffsetY(a0:cpp.Star<cpp.Void>, a1:Single):Single;
 	@:native("flight_set_text_layout_group_positions")
-	public static function setTextLayoutGroupPositions(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setTextLayoutGroupPositions(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Float32>, a2:Int):Bool;
 	@:native("flight_set_text_layout_group_start_index")
 	public static function setTextLayoutGroupStartIndex(a0:cpp.Star<cpp.Void>, a1:Int):Int;
 	@:native("flight_set_text_layout_group_width")
@@ -21926,15 +21926,15 @@ private extern class Bindings {
 	@:native("flight_set_text_layout_params_wrapped_trailing_whitespace")
 	public static function setTextLayoutParamsWrappedTrailingWhitespace(a0:cpp.Star<cpp.Void>, a1:Int):Bool;
 	@:native("flight_set_text_layout_result_line_ascents")
-	public static function setTextLayoutResultLineAscents(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setTextLayoutResultLineAscents(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Float32>, a2:Int):Bool;
 	@:native("flight_set_text_layout_result_line_descents")
-	public static function setTextLayoutResultLineDescents(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setTextLayoutResultLineDescents(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Float32>, a2:Int):Bool;
 	@:native("flight_set_text_layout_result_line_heights")
-	public static function setTextLayoutResultLineHeights(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setTextLayoutResultLineHeights(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Float32>, a2:Int):Bool;
 	@:native("flight_set_text_layout_result_line_leadings")
-	public static function setTextLayoutResultLineLeadings(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setTextLayoutResultLineLeadings(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Float32>, a2:Int):Bool;
 	@:native("flight_set_text_layout_result_line_widths")
-	public static function setTextLayoutResultLineWidths(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setTextLayoutResultLineWidths(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Float32>, a2:Int):Bool;
 	@:native("flight_set_text_layout_result_num_lines")
 	public static function setTextLayoutResultNumLines(a0:cpp.Star<cpp.Void>, a1:Int):Int;
 	@:native("flight_set_text_layout_result_text_height")
@@ -22000,7 +22000,7 @@ private extern class Bindings {
 	@:native("flight_set_text_shaper_options_script")
 	public static function setTextShaperOptionsScript(a0:cpp.Star<cpp.Void>, a1:cpp.ConstCharStar):Bool;
 	@:native("flight_set_text_shaper_options_variations")
-	public static function setTextShaperOptionsVariations(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Char>>, a2:cpp.Star<cpp.Void>, a3:Int):Bool;
+	public static function setTextShaperOptionsVariations(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Char>>, a2:cpp.RawConstPointer<cpp.Float32>, a3:Int):Bool;
 	@:native("flight_set_texture_atlas_aseprite_array_frame_duration")
 	public static function setTextureAtlasAsepriteArrayFrameDuration(a0:cpp.Star<cpp.Void>, a1:Single):Single;
 	@:native("flight_set_texture_atlas_aseprite_array_frame_filename")
@@ -22272,7 +22272,7 @@ private extern class Bindings {
 	@:native("flight_set_three_ds_chunk_dispatch_entry_chunk_id")
 	public static function setThreeDsChunkDispatchEntryChunkId(a0:cpp.Star<cpp.Void>, a1:Int):Int;
 	@:native("flight_set_three_ds_chunk_handler_chunk_ids")
-	public static function setThreeDsChunkHandlerChunkIds(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setThreeDsChunkHandlerChunkIds(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.UInt16>, a2:Int):Bool;
 	@:native("flight_set_three_ds_drop_tally_count")
 	public static function setThreeDsDropTallyCount(a0:cpp.Star<cpp.Void>, a1:Int):Int;
 	@:native("flight_set_three_ds_drop_tally_entry_key")
@@ -22404,7 +22404,7 @@ private extern class Bindings {
 	@:native("flight_set_tiled_property_property_type")
 	public static function setTiledPropertyPropertyType(a0:cpp.Star<cpp.Void>, a1:Int):Bool;
 	@:native("flight_set_tiled_tile_layer_data_data")
-	public static function setTiledTileLayerDataData(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setTiledTileLayerDataData(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.UInt32>, a2:Int):Bool;
 	@:native("flight_set_tiled_tile_layer_data_height")
 	public static function setTiledTileLayerDataHeight(a0:cpp.Star<cpp.Void>, a1:Int):Int;
 	@:native("flight_set_tiled_tile_layer_data_width")
@@ -22432,7 +22432,7 @@ private extern class Bindings {
 	@:native("flight_set_tiled_tileset_spacing")
 	public static function setTiledTilesetSpacing(a0:cpp.Star<cpp.Void>, a1:Int):Int;
 	@:native("flight_set_tiled_tileset_tile_animation")
-	public static function setTiledTilesetTileAnimation(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:cpp.Star<cpp.Void>, a3:Int):Bool;
+	public static function setTiledTilesetTileAnimation(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Int32>, a2:cpp.RawConstPointer<cpp.Int32>, a3:Int):Bool;
 	@:native("flight_set_tiled_tileset_tile_count")
 	public static function setTiledTilesetTileCount(a0:cpp.Star<cpp.Void>, a1:Int):Int;
 	@:native("flight_set_tiled_tileset_tile_frame_duration")
@@ -22466,7 +22466,7 @@ private extern class Bindings {
 	@:native("flight_set_tilemap_data_tile_width")
 	public static function setTilemapDataTileWidth(a0:cpp.Star<cpp.Void>, a1:Float):Float;
 	@:native("flight_set_tilemap_data_tiles")
-	public static function setTilemapDataTiles(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setTilemapDataTiles(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Int16>, a2:Int):Bool;
 	@:native("flight_set_tilemap_material_data")
 	public static function setTilemapMaterialData(a0:flight._cpp.FlightNode, a1:cpp.ConstStar<flight._cpp.raw.types.FlightNodeMaterialDataList>):Bool;
 	@:native("flight_set_tilemap_rows")
@@ -22480,7 +22480,7 @@ private extern class Bindings {
 	@:native("flight_set_tilemap_tile_width")
 	public static function setTilemapTileWidth(a0:flight._cpp.FlightNode, a1:Float):Bool;
 	@:native("flight_set_tilemap_tiles")
-	public static function setTilemapTiles(a0:flight._cpp.FlightNode, a1:cpp.Star<cpp.Void>, a2:Int, a3:Int, a4:Int, a5:Int, a6:Int):Void;
+	public static function setTilemapTiles(a0:flight._cpp.FlightNode, a1:cpp.RawConstPointer<cpp.Int16>, a2:Int, a3:Int, a4:Int, a5:Int, a6:Int):Void;
 	@:native("flight_set_tilt_shift_effect_blur")
 	public static function setTiltShiftEffectBlur(a0:cpp.Star<cpp.Void>, a1:Float):Bool;
 	@:native("flight_set_tilt_shift_effect_center")
@@ -22514,7 +22514,7 @@ private extern class Bindings {
 	@:native("flight_set_timeline_source_options_frame_rate")
 	public static function setTimelineSourceOptionsFrameRate(a0:cpp.Star<cpp.Void>, a1:Float):Bool;
 	@:native("flight_set_timeline_source_options_labels")
-	public static function setTimelineSourceOptionsLabels(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Char>>, a3:Int):Bool;
+	public static function setTimelineSourceOptionsLabels(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Int32>, a2:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Char>>, a3:Int):Bool;
 	@:native("flight_set_timeline_source_options_total_frames")
 	public static function setTimelineSourceOptionsTotalFrames(a0:cpp.Star<cpp.Void>, a1:Int):Bool;
 	@:native("flight_set_timeline_source_total_frames")
@@ -22666,11 +22666,11 @@ private extern class Bindings {
 	@:native("flight_set_tree_view_controller_selected_item")
 	public static function setTreeViewControllerSelectedItem(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>):Void;
 	@:native("flight_set_triangle_batch_attributes")
-	public static function setTriangleBatchAttributes(a0:flight._cpp.FlightNode, a1:cpp.ConstCharStar, a2:Int, a3:cpp.Star<cpp.Void>, a4:Int):Bool;
+	public static function setTriangleBatchAttributes(a0:flight._cpp.FlightNode, a1:cpp.ConstCharStar, a2:Int, a3:cpp.RawConstPointer<cpp.Float32>, a4:Int):Bool;
 	@:native("flight_set_triangle_batch_color_range")
-	public static function setTriangleBatchColorRange(a0:flight._cpp.FlightNode, a1:Int, a2:cpp.Star<cpp.Void>, a3:Int):Void;
+	public static function setTriangleBatchColorRange(a0:flight._cpp.FlightNode, a1:Int, a2:cpp.RawConstPointer<cpp.UInt32>, a3:Int):Void;
 	@:native("flight_set_triangle_batch_colors")
-	public static function setTriangleBatchColors(a0:flight._cpp.FlightNode, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setTriangleBatchColors(a0:flight._cpp.FlightNode, a1:cpp.RawConstPointer<cpp.UInt32>, a2:Int):Bool;
 	@:native("flight_set_triangle_batch_culling")
 	public static function setTriangleBatchCulling(a0:flight._cpp.FlightNode, a1:Int):Bool;
 	@:native("flight_set_triangle_batch_explanation_out_of_range_index_count")
@@ -22684,19 +22684,19 @@ private extern class Bindings {
 	@:native("flight_set_triangle_batch_index_count")
 	public static function setTriangleBatchIndexCount(a0:flight._cpp.FlightNode, a1:Int):Bool;
 	@:native("flight_set_triangle_batch_index_range")
-	public static function setTriangleBatchIndexRange(a0:flight._cpp.FlightNode, a1:Int, a2:cpp.Star<cpp.Void>, a3:Int):Void;
+	public static function setTriangleBatchIndexRange(a0:flight._cpp.FlightNode, a1:Int, a2:cpp.RawConstPointer<cpp.UInt32>, a3:Int):Void;
 	@:native("flight_set_triangle_batch_indices")
-	public static function setTriangleBatchIndices(a0:flight._cpp.FlightNode, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setTriangleBatchIndices(a0:flight._cpp.FlightNode, a1:cpp.RawConstPointer<cpp.UInt32>, a2:Int):Bool;
 	@:native("flight_set_triangle_batch_position_range")
-	public static function setTriangleBatchPositionRange(a0:flight._cpp.FlightNode, a1:Int, a2:cpp.Star<cpp.Void>, a3:Int):Void;
+	public static function setTriangleBatchPositionRange(a0:flight._cpp.FlightNode, a1:Int, a2:cpp.RawConstPointer<cpp.Float64>, a3:Int):Void;
 	@:native("flight_set_triangle_batch_positions")
-	public static function setTriangleBatchPositions(a0:flight._cpp.FlightNode, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setTriangleBatchPositions(a0:flight._cpp.FlightNode, a1:cpp.RawConstPointer<cpp.Float32>, a2:Int):Bool;
 	@:native("flight_set_triangle_batch_texture")
 	public static function setTriangleBatchTexture(a0:flight._cpp.FlightNode, a1:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_set_triangle_batch_uv_range")
-	public static function setTriangleBatchUvRange(a0:flight._cpp.FlightNode, a1:Int, a2:cpp.Star<cpp.Void>, a3:Int):Void;
+	public static function setTriangleBatchUvRange(a0:flight._cpp.FlightNode, a1:Int, a2:cpp.RawConstPointer<cpp.Float64>, a3:Int):Void;
 	@:native("flight_set_triangle_batch_uvs")
-	public static function setTriangleBatchUvs(a0:flight._cpp.FlightNode, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setTriangleBatchUvs(a0:flight._cpp.FlightNode, a1:cpp.RawConstPointer<cpp.Float32>, a2:Int):Bool;
 	@:native("flight_set_triangle_batch_version")
 	public static function setTriangleBatchVersion(a0:flight._cpp.FlightNode, a1:Int):Bool;
 	@:native("flight_set_triangle_batch_vertex_count")
@@ -22838,7 +22838,7 @@ private extern class Bindings {
 	@:native("flight_set_vector2")
 	public static function setVector2(a0:cpp.Star<cpp.Void>, a1:Float, a2:Float):Void;
 	@:native("flight_set_vector2_from_float32_array")
-	public static function setVector2FromFloat32Array(a0:cpp.Star<cpp.Void>, a1:Int, a2:cpp.Star<cpp.Void>, a3:Int):Void;
+	public static function setVector2FromFloat32Array(a0:cpp.Star<cpp.Void>, a1:Int, a2:cpp.RawConstPointer<cpp.Float32>, a3:Int):Void;
 	@:native("flight_set_vector2_from_polar")
 	public static function setVector2FromPolar(a0:cpp.Star<cpp.Void>, a1:Float, a2:Float):Void;
 	@:native("flight_set_vector2_from_vector3")
@@ -22850,7 +22850,7 @@ private extern class Bindings {
 	@:native("flight_set_vector3")
 	public static function setVector3(a0:cpp.Star<cpp.Void>, a1:Float, a2:Float, a3:Float):Void;
 	@:native("flight_set_vector3_from_float32_array")
-	public static function setVector3FromFloat32Array(a0:cpp.Star<cpp.Void>, a1:Int, a2:cpp.Star<cpp.Void>, a3:Int):Void;
+	public static function setVector3FromFloat32Array(a0:cpp.Star<cpp.Void>, a1:Int, a2:cpp.RawConstPointer<cpp.Float32>, a3:Int):Void;
 	@:native("flight_set_vector3_from_spherical")
 	public static function setVector3FromSpherical(a0:cpp.Star<cpp.Void>, a1:Float, a2:Float, a3:Float):Void;
 	@:native("flight_set_vector3_from_vector4")
@@ -22864,7 +22864,7 @@ private extern class Bindings {
 	@:native("flight_set_vector4")
 	public static function setVector4(a0:cpp.Star<cpp.Void>, a1:Float, a2:Float, a3:Float, a4:Float):Void;
 	@:native("flight_set_vector4_from_float32_array")
-	public static function setVector4FromFloat32Array(a0:cpp.Star<cpp.Void>, a1:Int, a2:cpp.Star<cpp.Void>, a3:Int):Void;
+	public static function setVector4FromFloat32Array(a0:cpp.Star<cpp.Void>, a1:Int, a2:cpp.RawConstPointer<cpp.Float32>, a3:Int):Void;
 	@:native("flight_set_vector4_from_vector3")
 	public static function setVector4FromVector3(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Float):Void;
 	@:native("flight_set_vector4_w")
@@ -23046,7 +23046,7 @@ private extern class Bindings {
 	@:native("flight_set_wgpu_buffer_record_size")
 	public static function setWgpuBufferRecordSize(a0:cpp.Star<cpp.Void>, a1:haxe.Int64):haxe.Int64;
 	@:native("flight_set_wgpu_buffer_write_record_data")
-	public static function setWgpuBufferWriteRecordData(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setWgpuBufferWriteRecordData(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.UInt8>, a2:Int):Bool;
 	@:native("flight_set_wgpu_buffer_write_record_offset")
 	public static function setWgpuBufferWriteRecordOffset(a0:cpp.Star<cpp.Void>, a1:haxe.Int64):haxe.Int64;
 	@:native("flight_set_wgpu_canvas_configuration_height")
@@ -23066,15 +23066,15 @@ private extern class Bindings {
 	@:native("flight_set_wgpu_clip_contour_entry_vertex_count")
 	public static function setWgpuClipContourEntryVertexCount(a0:cpp.Star<cpp.Void>, a1:Int):Int;
 	@:native("flight_set_wgpu_color_adjustment_flush_f32_data")
-	public static function setWgpuColorAdjustmentFlushF32Data(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setWgpuColorAdjustmentFlushF32Data(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Float32>, a2:Int):Bool;
 	@:native("flight_set_wgpu_color_adjustment_flush_floats")
 	public static function setWgpuColorAdjustmentFlushFloats(a0:cpp.Star<cpp.Void>, a1:Int):Int;
 	@:native("flight_set_wgpu_color_adjustment_flush_u32_data")
-	public static function setWgpuColorAdjustmentFlushU32Data(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setWgpuColorAdjustmentFlushU32Data(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.UInt32>, a2:Int):Bool;
 	@:native("flight_set_wgpu_color_lut_texture_cache_size")
 	public static function setWgpuColorLutTextureCacheSize(a0:cpp.Star<cpp.Void>, a1:Int):Int;
 	@:native("flight_set_wgpu_color_scale_bias_values_values")
-	public static function setWgpuColorScaleBiasValuesValues(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setWgpuColorScaleBiasValuesValues(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Float32>, a2:Int):Bool;
 	@:native("flight_set_wgpu_compressed_texture_support_astc")
 	public static function setWgpuCompressedTextureSupportAstc(a0:cpp.Star<cpp.Void>, a1:Bool):Bool;
 	@:native("flight_set_wgpu_compressed_texture_support_bc")
@@ -23138,7 +23138,7 @@ private extern class Bindings {
 	@:native("flight_set_wgpu_effect_application_explanation_status")
 	public static function setWgpuEffectApplicationExplanationStatus(a0:cpp.Star<cpp.Void>, a1:Int):Bool;
 	@:native("flight_set_wgpu_effect_application_explanation_unresolved_indexes")
-	public static function setWgpuEffectApplicationExplanationUnresolvedIndexes(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setWgpuEffectApplicationExplanationUnresolvedIndexes(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.SizeT>, a2:Int):Bool;
 	@:native("flight_set_wgpu_effect_application_guard")
 	public static function setWgpuEffectApplicationGuard(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>):Void;
 	@:native("flight_set_wgpu_effect_state_sample_count_guard")
@@ -23292,7 +23292,7 @@ private extern class Bindings {
 	@:native("flight_set_wgpu_set_bind_group_record_index")
 	public static function setWgpuSetBindGroupRecordIndex(a0:cpp.Star<cpp.Void>, a1:Int):Int;
 	@:native("flight_set_wgpu_set_bind_group_record_offsets")
-	public static function setWgpuSetBindGroupRecordOffsets(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setWgpuSetBindGroupRecordOffsets(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.UInt32>, a2:Int):Bool;
 	@:native("flight_set_wgpu_set_vertex_buffer_record_slot")
 	public static function setWgpuSetVertexBufferRecordSlot(a0:cpp.Star<cpp.Void>, a1:Int):Int;
 	@:native("flight_set_wgpu_shader_module_record_source")
@@ -23300,15 +23300,15 @@ private extern class Bindings {
 	@:native("flight_set_wgpu_shape_mesh_alpha")
 	public static function setWgpuShapeMeshAlpha(a0:cpp.Star<cpp.Void>, a1:Single):Single;
 	@:native("flight_set_wgpu_shape_mesh_buffers_index_capacities")
-	public static function setWgpuShapeMeshBuffersIndexCapacities(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setWgpuShapeMeshBuffersIndexCapacities(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.UInt64>, a2:Int):Bool;
 	@:native("flight_set_wgpu_shape_mesh_buffers_vertex_capacities")
-	public static function setWgpuShapeMeshBuffersVertexCapacities(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setWgpuShapeMeshBuffersVertexCapacities(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.UInt64>, a2:Int):Bool;
 	@:native("flight_set_wgpu_shape_mesh_color")
 	public static function setWgpuShapeMeshColor(a0:cpp.Star<cpp.Void>, a1:Int):Int;
 	@:native("flight_set_wgpu_shape_mesh_indices")
-	public static function setWgpuShapeMeshIndices(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setWgpuShapeMeshIndices(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.UInt16>, a2:Int):Bool;
 	@:native("flight_set_wgpu_shape_mesh_vertices")
-	public static function setWgpuShapeMeshVertices(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setWgpuShapeMeshVertices(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Float32>, a2:Int):Bool;
 	@:native("flight_set_wgpu_shape_renderer_data_alloc_h")
 	public static function setWgpuShapeRendererDataAllocH(a0:cpp.Star<cpp.Void>, a1:Float):Float;
 	@:native("flight_set_wgpu_shape_renderer_data_alloc_w")
@@ -23368,7 +23368,7 @@ private extern class Bindings {
 	@:native("flight_set_wgpu_texture_write_record_bytes_per_row")
 	public static function setWgpuTextureWriteRecordBytesPerRow(a0:cpp.Star<cpp.Void>, a1:Int):Bool;
 	@:native("flight_set_wgpu_texture_write_record_data")
-	public static function setWgpuTextureWriteRecordData(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function setWgpuTextureWriteRecordData(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.UInt8>, a2:Int):Bool;
 	@:native("flight_set_wgpu_texture_write_record_mip_level")
 	public static function setWgpuTextureWriteRecordMipLevel(a0:cpp.Star<cpp.Void>, a1:Int):Int;
 	@:native("flight_set_wgpu_texture_write_record_rows_per_image")
@@ -23434,7 +23434,7 @@ private extern class Bindings {
 	@:native("flight_set_window_icon")
 	public static function setWindowIcon(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:cpp.ConstCharStar):Void;
 	@:native("flight_set_window_icon_pixels")
-	public static function setWindowIconPixels(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int, a3:Int, a4:cpp.Star<cpp.Void>, a5:Int):Bool;
+	public static function setWindowIconPixels(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int, a3:Int, a4:cpp.RawConstPointer<cpp.UInt8>, a5:Int):Bool;
 	@:native("flight_set_window_maximum_size")
 	public static function setWindowMaximumSize(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Single, a3:Single):Void;
 	@:native("flight_set_window_menu_bar_visible")
@@ -23599,7 +23599,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setAbcInstructionOperands(a0:flight.nativeapi.Handles.HandleAbcInstruction, a1:flight.nativeapi.Handles.Handlei64, a2:Int):Bool {
+	public static inline function setAbcInstructionOperands(a0:flight.nativeapi.Handles.HandleAbcInstruction, a1:flight.nativeapi.Handles.HandleInt64TConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setAbcInstructionOperands((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -23997,7 +23997,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setAmfDoubleVectorValues(a0:flight.nativeapi.Handles.HandleAmfDoubleVector, a1:flight.nativeapi.Handles.Handlef64, a2:Int):Bool {
+	public static inline function setAmfDoubleVectorValues(a0:flight.nativeapi.Handles.HandleAmfDoubleVector, a1:flight.nativeapi.Handles.HandleDoubleConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setAmfDoubleVectorValues((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -24021,7 +24021,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setAmfIntVectorValues(a0:flight.nativeapi.Handles.HandleAmfIntVector, a1:flight.nativeapi.Handles.Handlei32, a2:Int):Bool {
+	public static inline function setAmfIntVectorValues(a0:flight.nativeapi.Handles.HandleAmfIntVector, a1:flight.nativeapi.Handles.HandleInt32TConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setAmfIntVectorValues((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -24085,7 +24085,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setAmfUintVectorValues(a0:flight.nativeapi.Handles.HandleAmfUintVector, a1:flight.nativeapi.Handles.Handleu32, a2:Int):Bool {
+	public static inline function setAmfUintVectorValues(a0:flight.nativeapi.Handles.HandleAmfUintVector, a1:flight.nativeapi.Handles.HandleUint32TConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setAmfUintVectorValues((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -24213,7 +24213,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setAnimationBlendTreeSampleScratch(a0:flight.nativeapi.Handles.HandleAnimationBlendTree, a1:flight.nativeapi.Handles.Handlef64, a2:Int):Bool {
+	public static inline function setAnimationBlendTreeSampleScratch(a0:flight.nativeapi.Handles.HandleAnimationBlendTree, a1:flight.nativeapi.Handles.HandleDoubleConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setAnimationBlendTreeSampleScratch((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -24277,7 +24277,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setAnimationCrossfadeFromSample(a0:flight.nativeapi.Handles.HandleAnimationCrossfade, a1:flight.nativeapi.Handles.Handlef64, a2:Int):Bool {
+	public static inline function setAnimationCrossfadeFromSample(a0:flight.nativeapi.Handles.HandleAnimationCrossfade, a1:flight.nativeapi.Handles.HandleDoubleConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setAnimationCrossfadeFromSample((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -24285,7 +24285,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setAnimationCrossfadeToSample(a0:flight.nativeapi.Handles.HandleAnimationCrossfade, a1:flight.nativeapi.Handles.Handlef64, a2:Int):Bool {
+	public static inline function setAnimationCrossfadeToSample(a0:flight.nativeapi.Handles.HandleAnimationCrossfade, a1:flight.nativeapi.Handles.HandleDoubleConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setAnimationCrossfadeToSample((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -24309,7 +24309,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setAnimationLayerChannelIndices(a0:flight.nativeapi.Handles.HandleAnimationLayer, a1:flight.nativeapi.Handles.Handleusize, a2:Int):Bool {
+	public static inline function setAnimationLayerChannelIndices(a0:flight.nativeapi.Handles.HandleAnimationLayer, a1:flight.nativeapi.Handles.HandleSizeTConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setAnimationLayerChannelIndices((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -24325,7 +24325,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setAnimationLayerOptionsChannelIndices(a0:flight.nativeapi.Handles.HandleAnimationLayerOptions, a1:flight.nativeapi.Handles.Handleusize, a2:Int):Bool {
+	public static inline function setAnimationLayerOptionsChannelIndices(a0:flight.nativeapi.Handles.HandleAnimationLayerOptions, a1:flight.nativeapi.Handles.HandleSizeTConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setAnimationLayerOptionsChannelIndices((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -24357,7 +24357,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setAnimationLayerStackSampleScratch(a0:flight.nativeapi.Handles.HandleAnimationLayerStack, a1:flight.nativeapi.Handles.Handlef64, a2:Int):Bool {
+	public static inline function setAnimationLayerStackSampleScratch(a0:flight.nativeapi.Handles.HandleAnimationLayerStack, a1:flight.nativeapi.Handles.HandleDoubleConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setAnimationLayerStackSampleScratch((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -24429,7 +24429,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setAnimationRootMotionExtractorCycleDelta(a0:flight.nativeapi.Handles.HandleAnimationRootMotionExtractor, a1:flight.nativeapi.Handles.Handlef64, a2:Int):Bool {
+	public static inline function setAnimationRootMotionExtractorCycleDelta(a0:flight.nativeapi.Handles.HandleAnimationRootMotionExtractor, a1:flight.nativeapi.Handles.HandleDoubleConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setAnimationRootMotionExtractorCycleDelta((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -24437,7 +24437,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setAnimationRootMotionExtractorFromMotion(a0:flight.nativeapi.Handles.HandleAnimationRootMotionExtractor, a1:flight.nativeapi.Handles.Handlef64, a2:Int):Bool {
+	public static inline function setAnimationRootMotionExtractorFromMotion(a0:flight.nativeapi.Handles.HandleAnimationRootMotionExtractor, a1:flight.nativeapi.Handles.HandleDoubleConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setAnimationRootMotionExtractorFromMotion((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -24445,7 +24445,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setAnimationRootMotionExtractorFromSample(a0:flight.nativeapi.Handles.HandleAnimationRootMotionExtractor, a1:flight.nativeapi.Handles.Handlef64, a2:Int):Bool {
+	public static inline function setAnimationRootMotionExtractorFromSample(a0:flight.nativeapi.Handles.HandleAnimationRootMotionExtractor, a1:flight.nativeapi.Handles.HandleDoubleConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setAnimationRootMotionExtractorFromSample((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -24453,7 +24453,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setAnimationRootMotionExtractorPowerScratch(a0:flight.nativeapi.Handles.HandleAnimationRootMotionExtractor, a1:flight.nativeapi.Handles.Handlef64, a2:Int):Bool {
+	public static inline function setAnimationRootMotionExtractorPowerScratch(a0:flight.nativeapi.Handles.HandleAnimationRootMotionExtractor, a1:flight.nativeapi.Handles.HandleDoubleConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setAnimationRootMotionExtractorPowerScratch((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -24461,7 +24461,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setAnimationRootMotionExtractorStartSample(a0:flight.nativeapi.Handles.HandleAnimationRootMotionExtractor, a1:flight.nativeapi.Handles.Handlef64, a2:Int):Bool {
+	public static inline function setAnimationRootMotionExtractorStartSample(a0:flight.nativeapi.Handles.HandleAnimationRootMotionExtractor, a1:flight.nativeapi.Handles.HandleDoubleConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setAnimationRootMotionExtractorStartSample((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -24469,7 +24469,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setAnimationRootMotionExtractorToMotion(a0:flight.nativeapi.Handles.HandleAnimationRootMotionExtractor, a1:flight.nativeapi.Handles.Handlef64, a2:Int):Bool {
+	public static inline function setAnimationRootMotionExtractorToMotion(a0:flight.nativeapi.Handles.HandleAnimationRootMotionExtractor, a1:flight.nativeapi.Handles.HandleDoubleConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setAnimationRootMotionExtractorToMotion((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -24477,7 +24477,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setAnimationRootMotionExtractorToSample(a0:flight.nativeapi.Handles.HandleAnimationRootMotionExtractor, a1:flight.nativeapi.Handles.Handlef64, a2:Int):Bool {
+	public static inline function setAnimationRootMotionExtractorToSample(a0:flight.nativeapi.Handles.HandleAnimationRootMotionExtractor, a1:flight.nativeapi.Handles.HandleDoubleConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setAnimationRootMotionExtractorToSample((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -24501,7 +24501,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setAnimationSampleAccumulatorValues(a0:flight.nativeapi.Handles.HandleAnimationSampleAccumulator, a1:flight.nativeapi.Handles.Handlef64, a2:Int):Bool {
+	public static inline function setAnimationSampleAccumulatorValues(a0:flight.nativeapi.Handles.HandleAnimationSampleAccumulator, a1:flight.nativeapi.Handles.HandleDoubleConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setAnimationSampleAccumulatorValues((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -24525,7 +24525,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setAnimationStateMachineFromSample(a0:flight.nativeapi.Handles.HandleAnimationStateMachine, a1:flight.nativeapi.Handles.Handlef64, a2:Int):Bool {
+	public static inline function setAnimationStateMachineFromSample(a0:flight.nativeapi.Handles.HandleAnimationStateMachine, a1:flight.nativeapi.Handles.HandleDoubleConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setAnimationStateMachineFromSample((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -24541,7 +24541,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setAnimationStateMachineToSample(a0:flight.nativeapi.Handles.HandleAnimationStateMachine, a1:flight.nativeapi.Handles.Handlef64, a2:Int):Bool {
+	public static inline function setAnimationStateMachineToSample(a0:flight.nativeapi.Handles.HandleAnimationStateMachine, a1:flight.nativeapi.Handles.HandleDoubleConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setAnimationStateMachineToSample((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -24613,7 +24613,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setAnimationTrackTimes(a0:flight.nativeapi.Handles.HandleAnimationTrack, a1:flight.nativeapi.Handles.Handlef64, a2:Int):Bool {
+	public static inline function setAnimationTrackTimes(a0:flight.nativeapi.Handles.HandleAnimationTrack, a1:flight.nativeapi.Handles.HandleDoubleConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setAnimationTrackTimes((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -24645,7 +24645,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setAnimationTrackValues(a0:flight.nativeapi.Handles.HandleAnimationTrack, a1:flight.nativeapi.Handles.Handlef64, a2:Int):Bool {
+	public static inline function setAnimationTrackValues(a0:flight.nativeapi.Handles.HandleAnimationTrack, a1:flight.nativeapi.Handles.HandleDoubleConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setAnimationTrackValues((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -25396,7 +25396,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setAsepriteMetaLayers(a0:flight.nativeapi.Handles.HandleAsepriteMeta, a1:flight.nativeapi.Handles.HandleCharPtrConstConst, a2:flight.nativeapi.Handles.HandleCharPtrConstConst, a3:flight.nativeapi.Handles.Handlef32, a4:Int):Bool {
+	public static inline function setAsepriteMetaLayers(a0:flight.nativeapi.Handles.HandleAsepriteMeta, a1:flight.nativeapi.Handles.HandleCharPtrConstConst, a2:flight.nativeapi.Handles.HandleCharPtrConstConst, a3:flight.nativeapi.Handles.HandleFloatConst, a4:Int):Bool {
 		#if hl
 		var result = Bindings.setAsepriteMetaLayers((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), (a2 == null ? null : a2.raw), (a3 == null ? null : a3.raw), a4);
 		#else
@@ -26330,7 +26330,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setAwd2BlockHandlerBlockTypes(a0:flight.nativeapi.Handles.HandleAwd2BlockHandler, a1:flight.nativeapi.Handles.Handleu8, a2:Int):Bool {
+	public static inline function setAwd2BlockHandlerBlockTypes(a0:flight.nativeapi.Handles.HandleAwd2BlockHandler, a1:flight.nativeapi.Handles.HandleUint8TConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setAwd2BlockHandlerBlockTypes((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -26474,7 +26474,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setAwd2ParseStateSkeletonJointNodeIndices(a0:flight.nativeapi.Handles.HandleAwd2ParseState, a1:flight.nativeapi.Handles.Handlei32, a2:Int):Bool {
+	public static inline function setAwd2ParseStateSkeletonJointNodeIndices(a0:flight.nativeapi.Handles.HandleAwd2ParseState, a1:flight.nativeapi.Handles.HandleInt32TConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setAwd2ParseStateSkeletonJointNodeIndices((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -26690,7 +26690,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setAwd2ParsedLightPickerLightIds(a0:flight.nativeapi.Handles.HandleAwd2ParsedLightPicker, a1:flight.nativeapi.Handles.Handleu32, a2:Int):Bool {
+	public static inline function setAwd2ParsedLightPickerLightIds(a0:flight.nativeapi.Handles.HandleAwd2ParsedLightPicker, a1:flight.nativeapi.Handles.HandleUint32TConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setAwd2ParsedLightPickerLightIds((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -26818,7 +26818,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setAwd2ParsedMeshInstanceMaterialIds(a0:flight.nativeapi.Handles.HandleAwd2ParsedMeshInstance, a1:flight.nativeapi.Handles.Handleu32, a2:Int):Bool {
+	public static inline function setAwd2ParsedMeshInstanceMaterialIds(a0:flight.nativeapi.Handles.HandleAwd2ParsedMeshInstance, a1:flight.nativeapi.Handles.HandleUint32TConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setAwd2ParsedMeshInstanceMaterialIds((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -27376,7 +27376,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setBitmapConvolutionOptionsMatrix(a0:flight.nativeapi.Handles.HandleBitmapConvolutionOptions, a1:flight.nativeapi.Handles.Handlef32, a2:Int):Bool {
+	public static inline function setBitmapConvolutionOptionsMatrix(a0:flight.nativeapi.Handles.HandleBitmapConvolutionOptions, a1:flight.nativeapi.Handles.HandleFloatConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setBitmapConvolutionOptionsMatrix((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -27568,7 +27568,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setBitmapFingerprintCells(a0:flight.nativeapi.Handles.HandleBitmapFingerprint, a1:flight.nativeapi.Handles.Handleu8, a2:Int):Bool {
+	public static inline function setBitmapFingerprintCells(a0:flight.nativeapi.Handles.HandleBitmapFingerprint, a1:flight.nativeapi.Handles.HandleUint8TConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setBitmapFingerprintCells((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -27664,7 +27664,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setBitmapFontDataKerning(a0:flight.nativeapi.Handles.HandleBitmapFontData, a1:flight.nativeapi.Handles.Handlef32, a2:flight.nativeapi.Handles.Handleu32, a3:flight.nativeapi.Handles.Handleu32, a4:Int):Bool {
+	public static inline function setBitmapFontDataKerning(a0:flight.nativeapi.Handles.HandleBitmapFontData, a1:flight.nativeapi.Handles.HandleFloatConst, a2:flight.nativeapi.Handles.HandleUint32TConst, a3:flight.nativeapi.Handles.HandleUint32TConst, a4:Int):Bool {
 		#if hl
 		var result = Bindings.setBitmapFontDataKerning((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), (a2 == null ? null : a2.raw), (a3 == null ? null : a3.raw), a4);
 		#else
@@ -27792,7 +27792,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setBitmapFontGlyphOrder(a0:flight.nativeapi.Handles.HandleRefOfBitmapFont, a1:flight.nativeapi.Handles.Handleu32, a2:Int):Bool {
+	public static inline function setBitmapFontGlyphOrder(a0:flight.nativeapi.Handles.HandleRefOfBitmapFont, a1:flight.nativeapi.Handles.HandleUint32TConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setBitmapFontGlyphOrder((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -27824,7 +27824,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setBitmapFontKerningOrder(a0:flight.nativeapi.Handles.HandleRefOfBitmapFont, a1:flight.nativeapi.Handles.Handleu64, a2:Int):Bool {
+	public static inline function setBitmapFontKerningOrder(a0:flight.nativeapi.Handles.HandleRefOfBitmapFont, a1:flight.nativeapi.Handles.HandleUint64TConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setBitmapFontKerningOrder((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -27936,7 +27936,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setBitmapFontParseExplanationUnresolvedPages(a0:flight.nativeapi.Handles.HandleBitmapFontParseExplanation, a1:flight.nativeapi.Handles.Handlei32, a2:Int):Bool {
+	public static inline function setBitmapFontParseExplanationUnresolvedPages(a0:flight.nativeapi.Handles.HandleBitmapFontParseExplanation, a1:flight.nativeapi.Handles.HandleInt32TConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setBitmapFontParseExplanationUnresolvedPages((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -28160,7 +28160,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setBitmapHistogramAlpha(a0:flight.nativeapi.Handles.HandleBitmapHistogram, a1:flight.nativeapi.Handles.Handleu32, a2:Int):Bool {
+	public static inline function setBitmapHistogramAlpha(a0:flight.nativeapi.Handles.HandleBitmapHistogram, a1:flight.nativeapi.Handles.HandleUint32TConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setBitmapHistogramAlpha((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -28168,7 +28168,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setBitmapHistogramBlue(a0:flight.nativeapi.Handles.HandleBitmapHistogram, a1:flight.nativeapi.Handles.Handleu32, a2:Int):Bool {
+	public static inline function setBitmapHistogramBlue(a0:flight.nativeapi.Handles.HandleBitmapHistogram, a1:flight.nativeapi.Handles.HandleUint32TConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setBitmapHistogramBlue((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -28176,7 +28176,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setBitmapHistogramGreen(a0:flight.nativeapi.Handles.HandleBitmapHistogram, a1:flight.nativeapi.Handles.Handleu32, a2:Int):Bool {
+	public static inline function setBitmapHistogramGreen(a0:flight.nativeapi.Handles.HandleBitmapHistogram, a1:flight.nativeapi.Handles.HandleUint32TConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setBitmapHistogramGreen((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -28184,7 +28184,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setBitmapHistogramRed(a0:flight.nativeapi.Handles.HandleBitmapHistogram, a1:flight.nativeapi.Handles.Handleu32, a2:Int):Bool {
+	public static inline function setBitmapHistogramRed(a0:flight.nativeapi.Handles.HandleBitmapHistogram, a1:flight.nativeapi.Handles.HandleUint32TConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setBitmapHistogramRed((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -28574,7 +28574,7 @@ class NativeSet {
 		Bindings.setBitmapTextMissingGlyphGuard((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), (a2 == null ? null : a2.raw), (a3 == null ? null : a3.raw));
 		#end
 	}
-	public static inline function setBitmapTextMissingGlyphsMissingCodepoints(a0:flight.nativeapi.Handles.HandleBitmapTextMissingGlyphs, a1:flight.nativeapi.Handles.Handleu32, a2:Int):Bool {
+	public static inline function setBitmapTextMissingGlyphsMissingCodepoints(a0:flight.nativeapi.Handles.HandleBitmapTextMissingGlyphs, a1:flight.nativeapi.Handles.HandleUint32TConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setBitmapTextMissingGlyphsMissingCodepoints((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -28900,7 +28900,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setBoundingBoxAttachment2DVertices(a0:flight.nativeapi.Handles.Handleskeleton2d_contract_BoundingBoxAttachment2D, a1:flight.nativeapi.Handles.Handlef32, a2:Int):Bool {
+	public static inline function setBoundingBoxAttachment2DVertices(a0:flight.nativeapi.Handles.Handleskeleton2d_contract_BoundingBoxAttachment2D, a1:flight.nativeapi.Handles.HandleFloatConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setBoundingBoxAttachment2DVertices((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -29849,7 +29849,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setClipRegionToContours(a0:flight.nativeapi.Handles.HandleRefOfClipRegion, a1:flight.nativeapi.Handles.HandleVoidPtrConstConst, a2:flight.nativeapi.Handles.Handleusize, a3:Int, a4:Int):Void {
+	public static inline function setClipRegionToContours(a0:flight.nativeapi.Handles.HandleRefOfClipRegion, a1:flight.nativeapi.Handles.HandleVoidPtrConstConst, a2:flight.nativeapi.Handles.HandleSizeTConst, a3:Int, a4:Int):Void {
 		#if hl
 		Bindings.setClipRegionToContours((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), (a2 == null ? null : a2.raw), a3, a4);
 		#else
@@ -29935,7 +29935,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setClippingAttachment2DVertices(a0:flight.nativeapi.Handles.Handleskeleton2d_contract_ClippingAttachment2D, a1:flight.nativeapi.Handles.Handlef32, a2:Int):Bool {
+	public static inline function setClippingAttachment2DVertices(a0:flight.nativeapi.Handles.Handleskeleton2d_contract_ClippingAttachment2D, a1:flight.nativeapi.Handles.HandleFloatConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setClippingAttachment2DVertices((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -30062,7 +30062,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setColladaBuildContextRootNodeIndices(a0:flight.nativeapi.Handles.HandleColladaBuildContext, a1:flight.nativeapi.Handles.Handlei32, a2:Int):Bool {
+	public static inline function setColladaBuildContextRootNodeIndices(a0:flight.nativeapi.Handles.HandleColladaBuildContext, a1:flight.nativeapi.Handles.HandleInt32TConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setColladaBuildContextRootNodeIndices((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -30078,7 +30078,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setColladaDecodedAnimationChannelInTangents(a0:flight.nativeapi.Handles.HandleColladaDecodedAnimationChannel, a1:flight.nativeapi.Handles.Handlef64, a2:Int):Bool {
+	public static inline function setColladaDecodedAnimationChannelInTangents(a0:flight.nativeapi.Handles.HandleColladaDecodedAnimationChannel, a1:flight.nativeapi.Handles.HandleDoubleConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setColladaDecodedAnimationChannelInTangents((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -30086,7 +30086,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setColladaDecodedAnimationChannelOutTangents(a0:flight.nativeapi.Handles.HandleColladaDecodedAnimationChannel, a1:flight.nativeapi.Handles.Handlef64, a2:Int):Bool {
+	public static inline function setColladaDecodedAnimationChannelOutTangents(a0:flight.nativeapi.Handles.HandleColladaDecodedAnimationChannel, a1:flight.nativeapi.Handles.HandleDoubleConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setColladaDecodedAnimationChannelOutTangents((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -30102,7 +30102,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setColladaDecodedAnimationChannelTimes(a0:flight.nativeapi.Handles.HandleColladaDecodedAnimationChannel, a1:flight.nativeapi.Handles.Handlef64, a2:Int):Bool {
+	public static inline function setColladaDecodedAnimationChannelTimes(a0:flight.nativeapi.Handles.HandleColladaDecodedAnimationChannel, a1:flight.nativeapi.Handles.HandleDoubleConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setColladaDecodedAnimationChannelTimes((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -30110,7 +30110,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setColladaDecodedAnimationChannelValues(a0:flight.nativeapi.Handles.HandleColladaDecodedAnimationChannel, a1:flight.nativeapi.Handles.Handlef64, a2:Int):Bool {
+	public static inline function setColladaDecodedAnimationChannelValues(a0:flight.nativeapi.Handles.HandleColladaDecodedAnimationChannel, a1:flight.nativeapi.Handles.HandleDoubleConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setColladaDecodedAnimationChannelValues((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -30142,7 +30142,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setColladaDecodedMorphWeights(a0:flight.nativeapi.Handles.HandleColladaDecodedMorph, a1:flight.nativeapi.Handles.Handlef64, a2:Int):Bool {
+	public static inline function setColladaDecodedMorphWeights(a0:flight.nativeapi.Handles.HandleColladaDecodedMorph, a1:flight.nativeapi.Handles.HandleDoubleConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setColladaDecodedMorphWeights((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -30150,7 +30150,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setColladaDecodedSkinBindShapeMatrix(a0:flight.nativeapi.Handles.HandleColladaDecodedSkin, a1:flight.nativeapi.Handles.Handlef64, a2:Int):Bool {
+	public static inline function setColladaDecodedSkinBindShapeMatrix(a0:flight.nativeapi.Handles.HandleColladaDecodedSkin, a1:flight.nativeapi.Handles.HandleDoubleConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setColladaDecodedSkinBindShapeMatrix((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -31030,7 +31030,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setCollisionConvex3DPoints(a0:flight.nativeapi.Handles.HandleCollisionConvex3D, a1:flight.nativeapi.Handles.Handlef64, a2:Int):Bool {
+	public static inline function setCollisionConvex3DPoints(a0:flight.nativeapi.Handles.HandleCollisionConvex3D, a1:flight.nativeapi.Handles.HandleDoubleConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setCollisionConvex3DPoints((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -31206,7 +31206,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setCollisionHeightfield3DHeights(a0:flight.nativeapi.Handles.HandleCollisionHeightfield3D, a1:flight.nativeapi.Handles.Handlef64, a2:Int):Bool {
+	public static inline function setCollisionHeightfield3DHeights(a0:flight.nativeapi.Handles.HandleCollisionHeightfield3D, a1:flight.nativeapi.Handles.HandleDoubleConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setCollisionHeightfield3DHeights((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -31422,7 +31422,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setCollisionPolygon2DPoints(a0:flight.nativeapi.Handles.HandleCollisionPolygon2D, a1:flight.nativeapi.Handles.Handlef64, a2:Int):Bool {
+	public static inline function setCollisionPolygon2DPoints(a0:flight.nativeapi.Handles.HandleCollisionPolygon2D, a1:flight.nativeapi.Handles.HandleDoubleConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setCollisionPolygon2DPoints((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -31764,7 +31764,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setCollisionTriangleMesh3DIndices(a0:flight.nativeapi.Handles.HandleCollisionTriangleMesh3D, a1:flight.nativeapi.Handles.Handleusize, a2:Int):Bool {
+	public static inline function setCollisionTriangleMesh3DIndices(a0:flight.nativeapi.Handles.HandleCollisionTriangleMesh3D, a1:flight.nativeapi.Handles.HandleSizeTConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setCollisionTriangleMesh3DIndices((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -31772,7 +31772,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setCollisionTriangleMesh3DPoints(a0:flight.nativeapi.Handles.HandleCollisionTriangleMesh3D, a1:flight.nativeapi.Handles.Handlef64, a2:Int):Bool {
+	public static inline function setCollisionTriangleMesh3DPoints(a0:flight.nativeapi.Handles.HandleCollisionTriangleMesh3D, a1:flight.nativeapi.Handles.HandleDoubleConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setCollisionTriangleMesh3DPoints((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -32084,7 +32084,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setColorLutSamples(a0:flight.nativeapi.Handles.HandleColorLut, a1:flight.nativeapi.Handles.Handlef32, a2:Int):Bool {
+	public static inline function setColorLutSamples(a0:flight.nativeapi.Handles.HandleColorLut, a1:flight.nativeapi.Handles.HandleFloatConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setColorLutSamples((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -32472,7 +32472,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setConvolutionEffectMatrix(a0:flight.nativeapi.Handles.HandleRefOfConvolutionEffect, a1:flight.nativeapi.Handles.Handlef32, a2:Int):Bool {
+	public static inline function setConvolutionEffectMatrix(a0:flight.nativeapi.Handles.HandleRefOfConvolutionEffect, a1:flight.nativeapi.Handles.HandleFloatConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setConvolutionEffectMatrix((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -32779,7 +32779,7 @@ class NativeSet {
 		Bindings.setCustomShaderEffectUniformNumber((a0 == null ? null : a0.raw), (cast a1 : cpp.ConstCharStar), a2);
 		#end
 	}
-	public static inline function setCustomShaderEffectUniformNumbers(a0:flight.nativeapi.Handles.HandleRefOfCustomShaderEffect, a1:String, a2:flight.nativeapi.Handles.Handlef32, a3:Int):Void {
+	public static inline function setCustomShaderEffectUniformNumbers(a0:flight.nativeapi.Handles.HandleRefOfCustomShaderEffect, a1:String, a2:flight.nativeapi.Handles.HandleFloatConst, a3:Int):Void {
 		#if hl
 		Bindings.setCustomShaderEffectUniformNumbers((a0 == null ? null : a0.raw), (a1 == null ? null : @:privateAccess a1.toUtf8()), (a2 == null ? null : a2.raw), a3);
 		#else
@@ -32802,7 +32802,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setCustomShaderMaterialUniform(a0:flight.nativeapi.Handles.HandleCustomShaderMaterial, a1:String, a2:flight.nativeapi.Handles.Handlef32, a3:Int):Bool {
+	public static inline function setCustomShaderMaterialUniform(a0:flight.nativeapi.Handles.HandleCustomShaderMaterial, a1:String, a2:flight.nativeapi.Handles.HandleFloatConst, a3:Int):Bool {
 		#if hl
 		var result = Bindings.setCustomShaderMaterialUniform((a0 == null ? null : a0.raw), (a1 == null ? null : @:privateAccess a1.toUtf8()), (a2 == null ? null : a2.raw), a3);
 		#else
@@ -32986,7 +32986,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setDecodedImageData(a0:flight.nativeapi.Handles.HandleDecodedImage, a1:flight.nativeapi.Handles.Handleu8, a2:Int):Bool {
+	public static inline function setDecodedImageData(a0:flight.nativeapi.Handles.HandleDecodedImage, a1:flight.nativeapi.Handles.HandleUint8TConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setDecodedImageData((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -33394,7 +33394,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setDirectionalLightCascadeSplits(a0:flight.nativeapi.Handles.HandleDirectionalLight, a1:flight.nativeapi.Handles.Handlef64, a2:Int):Bool {
+	public static inline function setDirectionalLightCascadeSplits(a0:flight.nativeapi.Handles.HandleDirectionalLight, a1:flight.nativeapi.Handles.HandleDoubleConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setDirectionalLightCascadeSplits((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -33465,7 +33465,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setDirectionalLightOptionsCascadeSplits(a0:flight.nativeapi.Handles.HandleDirectionalLightOptions, a1:flight.nativeapi.Handles.Handlef64, a2:Int):Bool {
+	public static inline function setDirectionalLightOptionsCascadeSplits(a0:flight.nativeapi.Handles.HandleDirectionalLightOptions, a1:flight.nativeapi.Handles.HandleDoubleConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setDirectionalLightOptionsCascadeSplits((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -35986,7 +35986,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setGltfDracoMeshAttribute(a0:flight.nativeapi.Handles.HandleRefOfGltfDracoMesh, a1:String, a2:flight.nativeapi.Handles.Handlef32, a3:Int):Bool {
+	public static inline function setGltfDracoMeshAttribute(a0:flight.nativeapi.Handles.HandleRefOfGltfDracoMesh, a1:String, a2:flight.nativeapi.Handles.HandleFloatConst, a3:Int):Bool {
 		#if hl
 		var result = Bindings.setGltfDracoMeshAttribute((a0 == null ? null : a0.raw), (a1 == null ? null : @:privateAccess a1.toUtf8()), (a2 == null ? null : a2.raw), a3);
 		#else
@@ -36002,7 +36002,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setGltfDracoMeshIndices(a0:flight.nativeapi.Handles.HandleRefOfGltfDracoMesh, a1:flight.nativeapi.Handles.Handleu32, a2:Int):Bool {
+	public static inline function setGltfDracoMeshIndices(a0:flight.nativeapi.Handles.HandleRefOfGltfDracoMesh, a1:flight.nativeapi.Handles.HandleUint32TConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setGltfDracoMeshIndices((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -36098,7 +36098,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setGltfMaterialEmissiveFactor(a0:flight.nativeapi.Handles.HandleGltfMaterial, a1:flight.nativeapi.Handles.Handlef64, a2:Int):Bool {
+	public static inline function setGltfMaterialEmissiveFactor(a0:flight.nativeapi.Handles.HandleGltfMaterial, a1:flight.nativeapi.Handles.HandleDoubleConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setGltfMaterialEmissiveFactor((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -36194,7 +36194,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setGltfMaterialsPbrSpecularGlossinessDiffuseFactor(a0:flight.nativeapi.Handles.HandleGltfMaterialsPbrSpecularGlossiness, a1:flight.nativeapi.Handles.Handlef64, a2:Int):Bool {
+	public static inline function setGltfMaterialsPbrSpecularGlossinessDiffuseFactor(a0:flight.nativeapi.Handles.HandleGltfMaterialsPbrSpecularGlossiness, a1:flight.nativeapi.Handles.HandleDoubleConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setGltfMaterialsPbrSpecularGlossinessDiffuseFactor((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -36210,7 +36210,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setGltfMaterialsPbrSpecularGlossinessSpecularFactor(a0:flight.nativeapi.Handles.HandleGltfMaterialsPbrSpecularGlossiness, a1:flight.nativeapi.Handles.Handlef64, a2:Int):Bool {
+	public static inline function setGltfMaterialsPbrSpecularGlossinessSpecularFactor(a0:flight.nativeapi.Handles.HandleGltfMaterialsPbrSpecularGlossiness, a1:flight.nativeapi.Handles.HandleDoubleConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setGltfMaterialsPbrSpecularGlossinessSpecularFactor((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -36218,7 +36218,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setGltfMaterialsSheenSheenColorFactor(a0:flight.nativeapi.Handles.HandleGltfMaterialsSheen, a1:flight.nativeapi.Handles.Handlef64, a2:Int):Bool {
+	public static inline function setGltfMaterialsSheenSheenColorFactor(a0:flight.nativeapi.Handles.HandleGltfMaterialsSheen, a1:flight.nativeapi.Handles.HandleDoubleConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setGltfMaterialsSheenSheenColorFactor((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -36234,7 +36234,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setGltfMaterialsSpecularSpecularColorFactor(a0:flight.nativeapi.Handles.HandleGltfMaterialsSpecular, a1:flight.nativeapi.Handles.Handlef64, a2:Int):Bool {
+	public static inline function setGltfMaterialsSpecularSpecularColorFactor(a0:flight.nativeapi.Handles.HandleGltfMaterialsSpecular, a1:flight.nativeapi.Handles.HandleDoubleConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setGltfMaterialsSpecularSpecularColorFactor((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -36258,7 +36258,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setGltfMaterialsVolumeAttenuationColor(a0:flight.nativeapi.Handles.HandleGltfMaterialsVolume, a1:flight.nativeapi.Handles.Handlef64, a2:Int):Bool {
+	public static inline function setGltfMaterialsVolumeAttenuationColor(a0:flight.nativeapi.Handles.HandleGltfMaterialsVolume, a1:flight.nativeapi.Handles.HandleDoubleConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setGltfMaterialsVolumeAttenuationColor((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -36290,7 +36290,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setGltfMeshWeights(a0:flight.nativeapi.Handles.HandleGltfMesh, a1:flight.nativeapi.Handles.Handlef64, a2:Int):Bool {
+	public static inline function setGltfMeshWeights(a0:flight.nativeapi.Handles.HandleGltfMesh, a1:flight.nativeapi.Handles.HandleDoubleConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setGltfMeshWeights((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -36330,7 +36330,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setGltfNodeChildren(a0:flight.nativeapi.Handles.HandleGltfNode, a1:flight.nativeapi.Handles.Handlef64, a2:Int):Bool {
+	public static inline function setGltfNodeChildren(a0:flight.nativeapi.Handles.HandleGltfNode, a1:flight.nativeapi.Handles.HandleDoubleConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setGltfNodeChildren((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -36338,7 +36338,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setGltfNodeMatrix(a0:flight.nativeapi.Handles.HandleGltfNode, a1:flight.nativeapi.Handles.Handlef64, a2:Int):Bool {
+	public static inline function setGltfNodeMatrix(a0:flight.nativeapi.Handles.HandleGltfNode, a1:flight.nativeapi.Handles.HandleDoubleConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setGltfNodeMatrix((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -36370,7 +36370,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setGltfNodeRotation(a0:flight.nativeapi.Handles.HandleGltfNode, a1:flight.nativeapi.Handles.Handlef64, a2:Int):Bool {
+	public static inline function setGltfNodeRotation(a0:flight.nativeapi.Handles.HandleGltfNode, a1:flight.nativeapi.Handles.HandleDoubleConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setGltfNodeRotation((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -36378,7 +36378,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setGltfNodeScale(a0:flight.nativeapi.Handles.HandleGltfNode, a1:flight.nativeapi.Handles.Handlef64, a2:Int):Bool {
+	public static inline function setGltfNodeScale(a0:flight.nativeapi.Handles.HandleGltfNode, a1:flight.nativeapi.Handles.HandleDoubleConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setGltfNodeScale((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -36394,7 +36394,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setGltfNodeTranslation(a0:flight.nativeapi.Handles.HandleGltfNode, a1:flight.nativeapi.Handles.Handlef64, a2:Int):Bool {
+	public static inline function setGltfNodeTranslation(a0:flight.nativeapi.Handles.HandleGltfNode, a1:flight.nativeapi.Handles.HandleDoubleConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setGltfNodeTranslation((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -36450,7 +36450,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setGltfPbrMetallicRoughnessBaseColorFactor(a0:flight.nativeapi.Handles.HandleGltfPbrMetallicRoughness, a1:flight.nativeapi.Handles.Handlef64, a2:Int):Bool {
+	public static inline function setGltfPbrMetallicRoughnessBaseColorFactor(a0:flight.nativeapi.Handles.HandleGltfPbrMetallicRoughness, a1:flight.nativeapi.Handles.HandleDoubleConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setGltfPbrMetallicRoughnessBaseColorFactor((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -36578,7 +36578,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setGltfPunctualLightColor(a0:flight.nativeapi.Handles.HandleGltfPunctualLight, a1:flight.nativeapi.Handles.Handlef64, a2:Int):Bool {
+	public static inline function setGltfPunctualLightColor(a0:flight.nativeapi.Handles.HandleGltfPunctualLight, a1:flight.nativeapi.Handles.HandleDoubleConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setGltfPunctualLightColor((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -36674,7 +36674,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setGltfScene3DNodes(a0:flight.nativeapi.Handles.HandleGltfScene3D, a1:flight.nativeapi.Handles.Handlef64, a2:Int):Bool {
+	public static inline function setGltfScene3DNodes(a0:flight.nativeapi.Handles.HandleGltfScene3D, a1:flight.nativeapi.Handles.HandleDoubleConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setGltfScene3DNodes((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -36690,7 +36690,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setGltfSkinJoints(a0:flight.nativeapi.Handles.HandleGltfSkin, a1:flight.nativeapi.Handles.Handlef64, a2:Int):Bool {
+	public static inline function setGltfSkinJoints(a0:flight.nativeapi.Handles.HandleGltfSkin, a1:flight.nativeapi.Handles.HandleDoubleConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setGltfSkinJoints((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -36754,7 +36754,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setGltfTextureTransformOffset(a0:flight.nativeapi.Handles.HandleGltfTextureTransform, a1:flight.nativeapi.Handles.Handlef64, a2:Int):Bool {
+	public static inline function setGltfTextureTransformOffset(a0:flight.nativeapi.Handles.HandleGltfTextureTransform, a1:flight.nativeapi.Handles.HandleDoubleConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setGltfTextureTransformOffset((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -36770,7 +36770,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setGltfTextureTransformScale(a0:flight.nativeapi.Handles.HandleGltfTextureTransform, a1:flight.nativeapi.Handles.Handlef64, a2:Int):Bool {
+	public static inline function setGltfTextureTransformScale(a0:flight.nativeapi.Handles.HandleGltfTextureTransform, a1:flight.nativeapi.Handles.HandleDoubleConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setGltfTextureTransformScale((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -37290,7 +37290,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setGradientBevelEffectAlphas(a0:flight.nativeapi.Handles.HandleRefOfGradientBevelEffect, a1:flight.nativeapi.Handles.Handlef32, a2:Int):Bool {
+	public static inline function setGradientBevelEffectAlphas(a0:flight.nativeapi.Handles.HandleRefOfGradientBevelEffect, a1:flight.nativeapi.Handles.HandleFloatConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setGradientBevelEffectAlphas((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -37330,7 +37330,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setGradientBevelEffectColors(a0:flight.nativeapi.Handles.HandleRefOfGradientBevelEffect, a1:flight.nativeapi.Handles.Handleu32, a2:Int):Bool {
+	public static inline function setGradientBevelEffectColors(a0:flight.nativeapi.Handles.HandleRefOfGradientBevelEffect, a1:flight.nativeapi.Handles.HandleUint32TConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setGradientBevelEffectColors((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -37354,7 +37354,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setGradientBevelEffectRatios(a0:flight.nativeapi.Handles.HandleRefOfGradientBevelEffect, a1:flight.nativeapi.Handles.Handlef32, a2:Int):Bool {
+	public static inline function setGradientBevelEffectRatios(a0:flight.nativeapi.Handles.HandleRefOfGradientBevelEffect, a1:flight.nativeapi.Handles.HandleFloatConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setGradientBevelEffectRatios((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -37378,7 +37378,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setGradientGlowEffectAlphas(a0:flight.nativeapi.Handles.HandleRefOfGradientGlowEffect, a1:flight.nativeapi.Handles.Handlef32, a2:Int):Bool {
+	public static inline function setGradientGlowEffectAlphas(a0:flight.nativeapi.Handles.HandleRefOfGradientGlowEffect, a1:flight.nativeapi.Handles.HandleFloatConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setGradientGlowEffectAlphas((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -37402,7 +37402,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setGradientGlowEffectColors(a0:flight.nativeapi.Handles.HandleRefOfGradientGlowEffect, a1:flight.nativeapi.Handles.Handleu32, a2:Int):Bool {
+	public static inline function setGradientGlowEffectColors(a0:flight.nativeapi.Handles.HandleRefOfGradientGlowEffect, a1:flight.nativeapi.Handles.HandleUint32TConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setGradientGlowEffectColors((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -37418,7 +37418,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setGradientGlowEffectRatios(a0:flight.nativeapi.Handles.HandleRefOfGradientGlowEffect, a1:flight.nativeapi.Handles.Handlef32, a2:Int):Bool {
+	public static inline function setGradientGlowEffectRatios(a0:flight.nativeapi.Handles.HandleRefOfGradientGlowEffect, a1:flight.nativeapi.Handles.HandleFloatConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setGradientGlowEffectRatios((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -37641,7 +37641,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setGuardedClipRegionToContours(a0:flight.nativeapi.Handles.HandleClipGuards, a1:flight.nativeapi.Handles.HandleRefOfClipRegion, a2:flight.nativeapi.Handles.HandleVoidPtrConstConst, a3:flight.nativeapi.Handles.Handleusize, a4:Int, a5:Int):Void {
+	public static inline function setGuardedClipRegionToContours(a0:flight.nativeapi.Handles.HandleClipGuards, a1:flight.nativeapi.Handles.HandleRefOfClipRegion, a2:flight.nativeapi.Handles.HandleVoidPtrConstConst, a3:flight.nativeapi.Handles.HandleSizeTConst, a4:Int, a5:Int):Void {
 		#if hl
 		Bindings.setGuardedClipRegionToContours((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), (a2 == null ? null : a2.raw), (a3 == null ? null : a3.raw), a4, a5);
 		#else
@@ -39312,7 +39312,7 @@ class NativeSet {
 		Bindings.setInstancedMeshInstanceMatrix((a0 == null ? null : a0.raw), a1, (a2 == null ? null : a2.raw));
 		#end
 	}
-	public static inline function setInstancedMeshInstanceMatrixRange(a0:flight.nativeapi.Handles.HandleFlightNode, a1:Int, a2:Int, a3:flight.nativeapi.Handles.Handlef32, a4:Int):Void {
+	public static inline function setInstancedMeshInstanceMatrixRange(a0:flight.nativeapi.Handles.HandleFlightNode, a1:Int, a2:Int, a3:flight.nativeapi.Handles.HandleFloatConst, a4:Int):Void {
 		#if hl
 		Bindings.setInstancedMeshInstanceMatrixRange((a0 == null ? null : a0.raw), a1, a2, (a3 == null ? null : a3.raw), a4);
 		#else
@@ -39950,7 +39950,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setLibgdxActiveRangeValueScaling(a0:flight.nativeapi.Handles.HandleLibgdxActiveRangeValue, a1:flight.nativeapi.Handles.Handlef32, a2:Int):Bool {
+	public static inline function setLibgdxActiveRangeValueScaling(a0:flight.nativeapi.Handles.HandleLibgdxActiveRangeValue, a1:flight.nativeapi.Handles.HandleFloatConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setLibgdxActiveRangeValueScaling((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -39958,7 +39958,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setLibgdxActiveRangeValueTimeline(a0:flight.nativeapi.Handles.HandleLibgdxActiveRangeValue, a1:flight.nativeapi.Handles.Handlef32, a2:Int):Bool {
+	public static inline function setLibgdxActiveRangeValueTimeline(a0:flight.nativeapi.Handles.HandleLibgdxActiveRangeValue, a1:flight.nativeapi.Handles.HandleFloatConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setLibgdxActiveRangeValueTimeline((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -40078,7 +40078,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setLibgdxRangeValueScaling(a0:flight.nativeapi.Handles.HandleLibgdxRangeValue, a1:flight.nativeapi.Handles.Handlef32, a2:Int):Bool {
+	public static inline function setLibgdxRangeValueScaling(a0:flight.nativeapi.Handles.HandleLibgdxRangeValue, a1:flight.nativeapi.Handles.HandleFloatConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setLibgdxRangeValueScaling((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -40086,7 +40086,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setLibgdxRangeValueTimeline(a0:flight.nativeapi.Handles.HandleLibgdxRangeValue, a1:flight.nativeapi.Handles.Handlef32, a2:Int):Bool {
+	public static inline function setLibgdxRangeValueTimeline(a0:flight.nativeapi.Handles.HandleLibgdxRangeValue, a1:flight.nativeapi.Handles.HandleFloatConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setLibgdxRangeValueTimeline((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -40126,7 +40126,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setLibgdxTintTimeline(a0:flight.nativeapi.Handles.HandleLibgdxTint, a1:flight.nativeapi.Handles.Handlef32, a2:Int):Bool {
+	public static inline function setLibgdxTintTimeline(a0:flight.nativeapi.Handles.HandleLibgdxTint, a1:flight.nativeapi.Handles.HandleFloatConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setLibgdxTintTimeline((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -40219,7 +40219,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setLightProbeShFromColors(a0:flight.nativeapi.Handles.HandleLightProbe, a1:flight.nativeapi.Handles.Handlef32, a2:Int, a3:flight.nativeapi.Handles.Handlef32, a4:Int):Void {
+	public static inline function setLightProbeShFromColors(a0:flight.nativeapi.Handles.HandleLightProbe, a1:flight.nativeapi.Handles.HandleFloatConst, a2:Int, a3:flight.nativeapi.Handles.HandleFloatConst, a4:Int):Void {
 		#if hl
 		Bindings.setLightProbeShFromColors((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2, (a3 == null ? null : a3.raw), a4);
 		#else
@@ -40563,7 +40563,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setLottieGradientPaintAlphas(a0:flight.nativeapi.Handles.HandleLottieGradientPaint, a1:flight.nativeapi.Handles.Handlef64, a2:Int):Bool {
+	public static inline function setLottieGradientPaintAlphas(a0:flight.nativeapi.Handles.HandleLottieGradientPaint, a1:flight.nativeapi.Handles.HandleDoubleConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setLottieGradientPaintAlphas((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -40571,7 +40571,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setLottieGradientPaintColors(a0:flight.nativeapi.Handles.HandleLottieGradientPaint, a1:flight.nativeapi.Handles.Handleu32, a2:Int):Bool {
+	public static inline function setLottieGradientPaintColors(a0:flight.nativeapi.Handles.HandleLottieGradientPaint, a1:flight.nativeapi.Handles.HandleUint32TConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setLottieGradientPaintColors((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -40579,7 +40579,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setLottieGradientPaintRatios(a0:flight.nativeapi.Handles.HandleLottieGradientPaint, a1:flight.nativeapi.Handles.Handleu32, a2:Int):Bool {
+	public static inline function setLottieGradientPaintRatios(a0:flight.nativeapi.Handles.HandleLottieGradientPaint, a1:flight.nativeapi.Handles.HandleUint32TConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setLottieGradientPaintRatios((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -40682,7 +40682,7 @@ class NativeSet {
 		Bindings.setMatrix3Element((a0 == null ? null : a0.raw), a1, a2, a3);
 		#end
 	}
-	public static inline function setMatrix3FromFloat32Array(a0:flight.nativeapi.Handles.HandleMatrix3, a1:Int, a2:flight.nativeapi.Handles.Handlef32, a3:Int):Void {
+	public static inline function setMatrix3FromFloat32Array(a0:flight.nativeapi.Handles.HandleMatrix3, a1:Int, a2:flight.nativeapi.Handles.HandleFloatConst, a3:Int):Void {
 		#if hl
 		Bindings.setMatrix3FromFloat32Array((a0 == null ? null : a0.raw), a1, (a2 == null ? null : a2.raw), a3);
 		#else
@@ -40755,7 +40755,7 @@ class NativeSet {
 		Bindings.setMatrix4From2d((a0 == null ? null : a0.raw), a1, a2, a3, a4, a5, a6);
 		#end
 	}
-	public static inline function setMatrix4FromFloat32Array(a0:flight.nativeapi.Handles.HandleMatrix4, a1:Int, a2:flight.nativeapi.Handles.Handlef32, a3:Int):Void {
+	public static inline function setMatrix4FromFloat32Array(a0:flight.nativeapi.Handles.HandleMatrix4, a1:Int, a2:flight.nativeapi.Handles.HandleFloatConst, a3:Int):Void {
 		#if hl
 		Bindings.setMatrix4FromFloat32Array((a0 == null ? null : a0.raw), a1, (a2 == null ? null : a2.raw), a3);
 		#else
@@ -40836,7 +40836,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setMatrixFromFloat32Array(a0:flight.nativeapi.Handles.HandleMatrix, a1:Int, a2:flight.nativeapi.Handles.Handlef32, a3:Int):Void {
+	public static inline function setMatrixFromFloat32Array(a0:flight.nativeapi.Handles.HandleMatrix, a1:Int, a2:flight.nativeapi.Handles.HandleFloatConst, a3:Int):Void {
 		#if hl
 		Bindings.setMatrixFromFloat32Array((a0 == null ? null : a0.raw), a1, (a2 == null ? null : a2.raw), a3);
 		#else
@@ -41000,7 +41000,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setMd5MeshIndices(a0:flight.nativeapi.Handles.HandleMd5Mesh, a1:flight.nativeapi.Handles.Handlef64, a2:Int):Bool {
+	public static inline function setMd5MeshIndices(a0:flight.nativeapi.Handles.HandleMd5Mesh, a1:flight.nativeapi.Handles.HandleDoubleConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setMd5MeshIndices((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -41320,7 +41320,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setMeshAttachment2DTriangles(a0:flight.nativeapi.Handles.Handleskeleton2d_contract_MeshAttachment2D, a1:flight.nativeapi.Handles.Handleu16, a2:Int):Bool {
+	public static inline function setMeshAttachment2DTriangles(a0:flight.nativeapi.Handles.Handleskeleton2d_contract_MeshAttachment2D, a1:flight.nativeapi.Handles.HandleUint16TConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setMeshAttachment2DTriangles((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -41328,7 +41328,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setMeshAttachment2DUvs(a0:flight.nativeapi.Handles.Handleskeleton2d_contract_MeshAttachment2D, a1:flight.nativeapi.Handles.Handlef32, a2:Int):Bool {
+	public static inline function setMeshAttachment2DUvs(a0:flight.nativeapi.Handles.Handleskeleton2d_contract_MeshAttachment2D, a1:flight.nativeapi.Handles.HandleFloatConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setMeshAttachment2DUvs((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -41344,7 +41344,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setMeshAttachment2DVertices(a0:flight.nativeapi.Handles.Handleskeleton2d_contract_MeshAttachment2D, a1:flight.nativeapi.Handles.Handlef32, a2:Int):Bool {
+	public static inline function setMeshAttachment2DVertices(a0:flight.nativeapi.Handles.Handleskeleton2d_contract_MeshAttachment2D, a1:flight.nativeapi.Handles.HandleFloatConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setMeshAttachment2DVertices((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -41352,7 +41352,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setMeshGeometryFromAttributesOptionsIndices(a0:flight.nativeapi.Handles.HandleMeshGeometryFromAttributesOptions, a1:flight.nativeapi.Handles.Handleu32, a2:Int):Bool {
+	public static inline function setMeshGeometryFromAttributesOptionsIndices(a0:flight.nativeapi.Handles.HandleMeshGeometryFromAttributesOptions, a1:flight.nativeapi.Handles.HandleUint32TConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setMeshGeometryFromAttributesOptionsIndices((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -41360,7 +41360,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setMeshGeometryFromAttributesOptionsNormals(a0:flight.nativeapi.Handles.HandleMeshGeometryFromAttributesOptions, a1:flight.nativeapi.Handles.Handlef64, a2:Int):Bool {
+	public static inline function setMeshGeometryFromAttributesOptionsNormals(a0:flight.nativeapi.Handles.HandleMeshGeometryFromAttributesOptions, a1:flight.nativeapi.Handles.HandleDoubleConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setMeshGeometryFromAttributesOptionsNormals((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -41368,7 +41368,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setMeshGeometryFromAttributesOptionsPositions(a0:flight.nativeapi.Handles.HandleMeshGeometryFromAttributesOptions, a1:flight.nativeapi.Handles.Handlef64, a2:Int):Bool {
+	public static inline function setMeshGeometryFromAttributesOptionsPositions(a0:flight.nativeapi.Handles.HandleMeshGeometryFromAttributesOptions, a1:flight.nativeapi.Handles.HandleDoubleConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setMeshGeometryFromAttributesOptionsPositions((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -41376,7 +41376,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setMeshGeometryFromAttributesOptionsUvs(a0:flight.nativeapi.Handles.HandleMeshGeometryFromAttributesOptions, a1:flight.nativeapi.Handles.Handlef32, a2:Int):Bool {
+	public static inline function setMeshGeometryFromAttributesOptionsUvs(a0:flight.nativeapi.Handles.HandleMeshGeometryFromAttributesOptions, a1:flight.nativeapi.Handles.HandleFloatConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setMeshGeometryFromAttributesOptionsUvs((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -41391,7 +41391,7 @@ class NativeSet {
 		Bindings.setMeshGeometryMorphBindPose((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw));
 		#end
 	}
-	public static inline function setMeshGeometryOptionsIndicesU16(a0:flight.nativeapi.Handles.HandleMeshGeometryOptions, a1:flight.nativeapi.Handles.Handleu16, a2:Int):Bool {
+	public static inline function setMeshGeometryOptionsIndicesU16(a0:flight.nativeapi.Handles.HandleMeshGeometryOptions, a1:flight.nativeapi.Handles.HandleUint16TConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setMeshGeometryOptionsIndicesU16((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -41399,7 +41399,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setMeshGeometryOptionsIndicesU32(a0:flight.nativeapi.Handles.HandleMeshGeometryOptions, a1:flight.nativeapi.Handles.Handleu32, a2:Int):Bool {
+	public static inline function setMeshGeometryOptionsIndicesU32(a0:flight.nativeapi.Handles.HandleMeshGeometryOptions, a1:flight.nativeapi.Handles.HandleUint32TConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setMeshGeometryOptionsIndicesU32((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -41407,7 +41407,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setMeshGeometryOptionsSubsets(a0:flight.nativeapi.Handles.HandleMeshGeometryOptions, a1:flight.nativeapi.Handles.Handleu32, a2:flight.nativeapi.Handles.Handleu32, a3:Int):Bool {
+	public static inline function setMeshGeometryOptionsSubsets(a0:flight.nativeapi.Handles.HandleMeshGeometryOptions, a1:flight.nativeapi.Handles.HandleUint32TConst, a2:flight.nativeapi.Handles.HandleUint32TConst, a3:Int):Bool {
 		#if hl
 		var result = Bindings.setMeshGeometryOptionsSubsets((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), (a2 == null ? null : a2.raw), a3);
 		#else
@@ -41423,7 +41423,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setMeshGeometryOptionsVertices(a0:flight.nativeapi.Handles.HandleMeshGeometryOptions, a1:flight.nativeapi.Handles.Handlef32, a2:Int):Bool {
+	public static inline function setMeshGeometryOptionsVertices(a0:flight.nativeapi.Handles.HandleMeshGeometryOptions, a1:flight.nativeapi.Handles.HandleFloatConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setMeshGeometryOptionsVertices((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -41525,7 +41525,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setMeshGeometryVertices(a0:flight.nativeapi.Handles.HandleMeshGeometry, a1:flight.nativeapi.Handles.Handlef32, a2:Int):Bool {
+	public static inline function setMeshGeometryVertices(a0:flight.nativeapi.Handles.HandleMeshGeometry, a1:flight.nativeapi.Handles.HandleFloatConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setMeshGeometryVertices((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -41533,7 +41533,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setMeshMorphBindPoseBlendedPositions(a0:flight.nativeapi.Handles.HandleMeshMorphBindPose, a1:flight.nativeapi.Handles.Handlef64, a2:Int):Bool {
+	public static inline function setMeshMorphBindPoseBlendedPositions(a0:flight.nativeapi.Handles.HandleMeshMorphBindPose, a1:flight.nativeapi.Handles.HandleDoubleConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setMeshMorphBindPoseBlendedPositions((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -41541,7 +41541,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setMeshMorphBindPosePositions(a0:flight.nativeapi.Handles.HandleMeshMorphBindPose, a1:flight.nativeapi.Handles.Handlef64, a2:Int):Bool {
+	public static inline function setMeshMorphBindPosePositions(a0:flight.nativeapi.Handles.HandleMeshMorphBindPose, a1:flight.nativeapi.Handles.HandleDoubleConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setMeshMorphBindPosePositions((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -41549,7 +41549,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setMeshMorphTargetPositionDeltas(a0:flight.nativeapi.Handles.HandleMeshMorphTarget, a1:flight.nativeapi.Handles.Handlef64, a2:Int):Bool {
+	public static inline function setMeshMorphTargetPositionDeltas(a0:flight.nativeapi.Handles.HandleMeshMorphTarget, a1:flight.nativeapi.Handles.HandleDoubleConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setMeshMorphTargetPositionDeltas((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -41557,7 +41557,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setMeshMorphWeights(a0:flight.nativeapi.Handles.HandleMeshMorph, a1:flight.nativeapi.Handles.Handlef64, a2:Int):Bool {
+	public static inline function setMeshMorphWeights(a0:flight.nativeapi.Handles.HandleMeshMorph, a1:flight.nativeapi.Handles.HandleDoubleConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setMeshMorphWeights((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -41565,7 +41565,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setMeshSkinBindPoseJoints(a0:flight.nativeapi.Handles.HandleMeshSkinBindPose, a1:flight.nativeapi.Handles.Handlef32, a2:Int):Bool {
+	public static inline function setMeshSkinBindPoseJoints(a0:flight.nativeapi.Handles.HandleMeshSkinBindPose, a1:flight.nativeapi.Handles.HandleFloatConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setMeshSkinBindPoseJoints((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -41573,7 +41573,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setMeshSkinBindPoseNormals(a0:flight.nativeapi.Handles.HandleMeshSkinBindPose, a1:flight.nativeapi.Handles.Handlef64, a2:Int):Bool {
+	public static inline function setMeshSkinBindPoseNormals(a0:flight.nativeapi.Handles.HandleMeshSkinBindPose, a1:flight.nativeapi.Handles.HandleDoubleConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setMeshSkinBindPoseNormals((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -41581,7 +41581,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setMeshSkinBindPosePositions(a0:flight.nativeapi.Handles.HandleMeshSkinBindPose, a1:flight.nativeapi.Handles.Handlef64, a2:Int):Bool {
+	public static inline function setMeshSkinBindPosePositions(a0:flight.nativeapi.Handles.HandleMeshSkinBindPose, a1:flight.nativeapi.Handles.HandleDoubleConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setMeshSkinBindPosePositions((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -41589,7 +41589,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setMeshSkinBindPoseSkinnedNormals(a0:flight.nativeapi.Handles.HandleMeshSkinBindPose, a1:flight.nativeapi.Handles.Handlef64, a2:Int):Bool {
+	public static inline function setMeshSkinBindPoseSkinnedNormals(a0:flight.nativeapi.Handles.HandleMeshSkinBindPose, a1:flight.nativeapi.Handles.HandleDoubleConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setMeshSkinBindPoseSkinnedNormals((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -41597,7 +41597,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setMeshSkinBindPoseSkinnedPositions(a0:flight.nativeapi.Handles.HandleMeshSkinBindPose, a1:flight.nativeapi.Handles.Handlef64, a2:Int):Bool {
+	public static inline function setMeshSkinBindPoseSkinnedPositions(a0:flight.nativeapi.Handles.HandleMeshSkinBindPose, a1:flight.nativeapi.Handles.HandleDoubleConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setMeshSkinBindPoseSkinnedPositions((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -41605,7 +41605,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setMeshSkinBindPoseSkinnedTangents(a0:flight.nativeapi.Handles.HandleMeshSkinBindPose, a1:flight.nativeapi.Handles.Handlef64, a2:Int):Bool {
+	public static inline function setMeshSkinBindPoseSkinnedTangents(a0:flight.nativeapi.Handles.HandleMeshSkinBindPose, a1:flight.nativeapi.Handles.HandleDoubleConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setMeshSkinBindPoseSkinnedTangents((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -41613,7 +41613,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setMeshSkinBindPoseTangents(a0:flight.nativeapi.Handles.HandleMeshSkinBindPose, a1:flight.nativeapi.Handles.Handlef64, a2:Int):Bool {
+	public static inline function setMeshSkinBindPoseTangents(a0:flight.nativeapi.Handles.HandleMeshSkinBindPose, a1:flight.nativeapi.Handles.HandleDoubleConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setMeshSkinBindPoseTangents((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -41621,7 +41621,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setMeshSkinBindPoseWeights(a0:flight.nativeapi.Handles.HandleMeshSkinBindPose, a1:flight.nativeapi.Handles.Handlef32, a2:Int):Bool {
+	public static inline function setMeshSkinBindPoseWeights(a0:flight.nativeapi.Handles.HandleMeshSkinBindPose, a1:flight.nativeapi.Handles.HandleFloatConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setMeshSkinBindPoseWeights((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -42101,7 +42101,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setMorphShapeGradientEndpointColors(a0:flight.nativeapi.Handles.HandleMorphShapeGradientEndpoint, a1:flight.nativeapi.Handles.Handleu32, a2:Int):Bool {
+	public static inline function setMorphShapeGradientEndpointColors(a0:flight.nativeapi.Handles.HandleMorphShapeGradientEndpoint, a1:flight.nativeapi.Handles.HandleUint32TConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setMorphShapeGradientEndpointColors((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -42149,7 +42149,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setMorphShapeGradientEndpointRatios(a0:flight.nativeapi.Handles.HandleMorphShapeGradientEndpoint, a1:flight.nativeapi.Handles.Handlef64, a2:Int):Bool {
+	public static inline function setMorphShapeGradientEndpointRatios(a0:flight.nativeapi.Handles.HandleMorphShapeGradientEndpoint, a1:flight.nativeapi.Handles.HandleDoubleConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setMorphShapeGradientEndpointRatios((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -42173,7 +42173,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setMorphShapeGradientPaintBindingEndColors(a0:flight.nativeapi.Handles.HandleMorphShapeGradientPaintBinding, a1:flight.nativeapi.Handles.Handleu32, a2:Int):Bool {
+	public static inline function setMorphShapeGradientPaintBindingEndColors(a0:flight.nativeapi.Handles.HandleMorphShapeGradientPaintBinding, a1:flight.nativeapi.Handles.HandleUint32TConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setMorphShapeGradientPaintBindingEndColors((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -42189,7 +42189,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setMorphShapeGradientPaintBindingEndRatios(a0:flight.nativeapi.Handles.HandleMorphShapeGradientPaintBinding, a1:flight.nativeapi.Handles.Handlef64, a2:Int):Bool {
+	public static inline function setMorphShapeGradientPaintBindingEndRatios(a0:flight.nativeapi.Handles.HandleMorphShapeGradientPaintBinding, a1:flight.nativeapi.Handles.HandleDoubleConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setMorphShapeGradientPaintBindingEndRatios((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -42197,7 +42197,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setMorphShapeGradientPaintBindingStartColors(a0:flight.nativeapi.Handles.HandleMorphShapeGradientPaintBinding, a1:flight.nativeapi.Handles.Handleu32, a2:Int):Bool {
+	public static inline function setMorphShapeGradientPaintBindingStartColors(a0:flight.nativeapi.Handles.HandleMorphShapeGradientPaintBinding, a1:flight.nativeapi.Handles.HandleUint32TConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setMorphShapeGradientPaintBindingStartColors((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -42213,7 +42213,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setMorphShapeGradientPaintBindingStartRatios(a0:flight.nativeapi.Handles.HandleMorphShapeGradientPaintBinding, a1:flight.nativeapi.Handles.Handlef64, a2:Int):Bool {
+	public static inline function setMorphShapeGradientPaintBindingStartRatios(a0:flight.nativeapi.Handles.HandleMorphShapeGradientPaintBinding, a1:flight.nativeapi.Handles.HandleDoubleConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setMorphShapeGradientPaintBindingStartRatios((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -43257,7 +43257,7 @@ class NativeSet {
 		Bindings.setNodeOrderListFromNodeChildren((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw));
 		#end
 	}
-	public static inline function setNodeOrderListSortKeys(a0:flight.nativeapi.Handles.HandleNodeOrderList, a1:flight.nativeapi.Handles.Handlef64, a2:Int):Bool {
+	public static inline function setNodeOrderListSortKeys(a0:flight.nativeapi.Handles.HandleNodeOrderList, a1:flight.nativeapi.Handles.HandleDoubleConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setNodeOrderListSortKeys((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -43564,7 +43564,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setNotificationRequestVibrate(a0:flight.nativeapi.Handles.HandleNotificationRequest, a1:flight.nativeapi.Handles.Handlef32, a2:Int):Bool {
+	public static inline function setNotificationRequestVibrate(a0:flight.nativeapi.Handles.HandleNotificationRequest, a1:flight.nativeapi.Handles.HandleFloatConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setNotificationRequestVibrate((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -45132,7 +45132,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setParticleEmitter2DAlphas(a0:flight.nativeapi.Handles.HandleFlightNode, a1:flight.nativeapi.Handles.Handlef32, a2:Int):Bool {
+	public static inline function setParticleEmitter2DAlphas(a0:flight.nativeapi.Handles.HandleFlightNode, a1:flight.nativeapi.Handles.HandleFloatConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setParticleEmitter2DAlphas((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -45148,7 +45148,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setParticleEmitter2DColors(a0:flight.nativeapi.Handles.HandleFlightNode, a1:flight.nativeapi.Handles.Handlef32, a2:Int):Bool {
+	public static inline function setParticleEmitter2DColors(a0:flight.nativeapi.Handles.HandleFlightNode, a1:flight.nativeapi.Handles.HandleFloatConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setParticleEmitter2DColors((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -45156,7 +45156,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setParticleEmitter2DIds(a0:flight.nativeapi.Handles.HandleFlightNode, a1:flight.nativeapi.Handles.Handleu16, a2:Int):Bool {
+	public static inline function setParticleEmitter2DIds(a0:flight.nativeapi.Handles.HandleFlightNode, a1:flight.nativeapi.Handles.HandleUint16TConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setParticleEmitter2DIds((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -45172,7 +45172,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setParticleEmitter2DPositionsZ(a0:flight.nativeapi.Handles.HandleFlightNode, a1:flight.nativeapi.Handles.Handlef32, a2:Int):Bool {
+	public static inline function setParticleEmitter2DPositionsZ(a0:flight.nativeapi.Handles.HandleFlightNode, a1:flight.nativeapi.Handles.HandleFloatConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setParticleEmitter2DPositionsZ((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -45180,7 +45180,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setParticleEmitter2DTransforms(a0:flight.nativeapi.Handles.HandleFlightNode, a1:flight.nativeapi.Handles.Handlef32, a2:Int):Bool {
+	public static inline function setParticleEmitter2DTransforms(a0:flight.nativeapi.Handles.HandleFlightNode, a1:flight.nativeapi.Handles.HandleFloatConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setParticleEmitter2DTransforms((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -45188,7 +45188,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setParticleEmitter2DVelocities(a0:flight.nativeapi.Handles.HandleFlightNode, a1:flight.nativeapi.Handles.Handlef32, a2:Int):Bool {
+	public static inline function setParticleEmitter2DVelocities(a0:flight.nativeapi.Handles.HandleFlightNode, a1:flight.nativeapi.Handles.HandleFloatConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setParticleEmitter2DVelocities((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -45204,7 +45204,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setParticleEmitter3DAlphas(a0:flight.nativeapi.Handles.HandleFlightNode, a1:flight.nativeapi.Handles.Handlef32, a2:Int):Bool {
+	public static inline function setParticleEmitter3DAlphas(a0:flight.nativeapi.Handles.HandleFlightNode, a1:flight.nativeapi.Handles.HandleFloatConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setParticleEmitter3DAlphas((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -45228,7 +45228,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setParticleEmitter3DColors(a0:flight.nativeapi.Handles.HandleFlightNode, a1:flight.nativeapi.Handles.Handlef32, a2:Int):Bool {
+	public static inline function setParticleEmitter3DColors(a0:flight.nativeapi.Handles.HandleFlightNode, a1:flight.nativeapi.Handles.HandleFloatConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setParticleEmitter3DColors((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -45236,7 +45236,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setParticleEmitter3DIds(a0:flight.nativeapi.Handles.HandleFlightNode, a1:flight.nativeapi.Handles.Handleu16, a2:Int):Bool {
+	public static inline function setParticleEmitter3DIds(a0:flight.nativeapi.Handles.HandleFlightNode, a1:flight.nativeapi.Handles.HandleUint16TConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setParticleEmitter3DIds((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -45252,7 +45252,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setParticleEmitter3DPositionsZ(a0:flight.nativeapi.Handles.HandleFlightNode, a1:flight.nativeapi.Handles.Handlef32, a2:Int):Bool {
+	public static inline function setParticleEmitter3DPositionsZ(a0:flight.nativeapi.Handles.HandleFlightNode, a1:flight.nativeapi.Handles.HandleFloatConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setParticleEmitter3DPositionsZ((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -45260,7 +45260,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setParticleEmitter3DTransforms(a0:flight.nativeapi.Handles.HandleFlightNode, a1:flight.nativeapi.Handles.Handlef32, a2:Int):Bool {
+	public static inline function setParticleEmitter3DTransforms(a0:flight.nativeapi.Handles.HandleFlightNode, a1:flight.nativeapi.Handles.HandleFloatConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setParticleEmitter3DTransforms((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -45268,7 +45268,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setParticleEmitter3DVelocities(a0:flight.nativeapi.Handles.HandleFlightNode, a1:flight.nativeapi.Handles.Handlef32, a2:Int):Bool {
+	public static inline function setParticleEmitter3DVelocities(a0:flight.nativeapi.Handles.HandleFlightNode, a1:flight.nativeapi.Handles.HandleFloatConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setParticleEmitter3DVelocities((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -45347,7 +45347,7 @@ class NativeSet {
 		Bindings.setParticleEmitter3dParticleVelocity((a0 == null ? null : a0.raw), a1, a2, a3, a4);
 		#end
 	}
-	public static inline function setParticleEmitterConfigAlphaCurve(a0:flight.nativeapi.Handles.HandleParticleEmitterConfig, a1:flight.nativeapi.Handles.Handlef32, a2:Int):Bool {
+	public static inline function setParticleEmitterConfigAlphaCurve(a0:flight.nativeapi.Handles.HandleParticleEmitterConfig, a1:flight.nativeapi.Handles.HandleFloatConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setParticleEmitterConfigAlphaCurve((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -45395,7 +45395,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setParticleEmitterConfigColorCurve(a0:flight.nativeapi.Handles.HandleParticleEmitterConfig, a1:flight.nativeapi.Handles.Handlef32, a2:Int):Bool {
+	public static inline function setParticleEmitterConfigColorCurve(a0:flight.nativeapi.Handles.HandleParticleEmitterConfig, a1:flight.nativeapi.Handles.HandleFloatConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setParticleEmitterConfigColorCurve((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -46059,7 +46059,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setParticleEmitterConfigScaleCurve(a0:flight.nativeapi.Handles.HandleParticleEmitterConfig, a1:flight.nativeapi.Handles.Handlef32, a2:Int):Bool {
+	public static inline function setParticleEmitterConfigScaleCurve(a0:flight.nativeapi.Handles.HandleParticleEmitterConfig, a1:flight.nativeapi.Handles.HandleFloatConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setParticleEmitterConfigScaleCurve((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -46139,7 +46139,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setParticleEmitterDataAlphas(a0:flight.nativeapi.Handles.HandleParticleEmitterData, a1:flight.nativeapi.Handles.Handlef32, a2:Int):Bool {
+	public static inline function setParticleEmitterDataAlphas(a0:flight.nativeapi.Handles.HandleParticleEmitterData, a1:flight.nativeapi.Handles.HandleFloatConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setParticleEmitterDataAlphas((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -46147,7 +46147,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setParticleEmitterDataColors(a0:flight.nativeapi.Handles.HandleParticleEmitterData, a1:flight.nativeapi.Handles.Handlef32, a2:Int):Bool {
+	public static inline function setParticleEmitterDataColors(a0:flight.nativeapi.Handles.HandleParticleEmitterData, a1:flight.nativeapi.Handles.HandleFloatConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setParticleEmitterDataColors((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -46155,7 +46155,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setParticleEmitterDataIds(a0:flight.nativeapi.Handles.HandleParticleEmitterData, a1:flight.nativeapi.Handles.Handleu16, a2:Int):Bool {
+	public static inline function setParticleEmitterDataIds(a0:flight.nativeapi.Handles.HandleParticleEmitterData, a1:flight.nativeapi.Handles.HandleUint16TConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setParticleEmitterDataIds((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -46171,7 +46171,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setParticleEmitterDataPositionsZ(a0:flight.nativeapi.Handles.HandleParticleEmitterData, a1:flight.nativeapi.Handles.Handlef32, a2:Int):Bool {
+	public static inline function setParticleEmitterDataPositionsZ(a0:flight.nativeapi.Handles.HandleParticleEmitterData, a1:flight.nativeapi.Handles.HandleFloatConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setParticleEmitterDataPositionsZ((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -46179,7 +46179,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setParticleEmitterDataTransforms(a0:flight.nativeapi.Handles.HandleParticleEmitterData, a1:flight.nativeapi.Handles.Handlef32, a2:Int):Bool {
+	public static inline function setParticleEmitterDataTransforms(a0:flight.nativeapi.Handles.HandleParticleEmitterData, a1:flight.nativeapi.Handles.HandleFloatConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setParticleEmitterDataTransforms((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -46187,7 +46187,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setParticleEmitterDataVelocities(a0:flight.nativeapi.Handles.HandleParticleEmitterData, a1:flight.nativeapi.Handles.Handlef32, a2:Int):Bool {
+	public static inline function setParticleEmitterDataVelocities(a0:flight.nativeapi.Handles.HandleParticleEmitterData, a1:flight.nativeapi.Handles.HandleFloatConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setParticleEmitterDataVelocities((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -46211,7 +46211,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setParticleEmitterStateColorBirth(a0:flight.nativeapi.Handles.HandleParticleEmitterState, a1:flight.nativeapi.Handles.Handlef32, a2:Int):Bool {
+	public static inline function setParticleEmitterStateColorBirth(a0:flight.nativeapi.Handles.HandleParticleEmitterState, a1:flight.nativeapi.Handles.HandleFloatConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setParticleEmitterStateColorBirth((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -46219,7 +46219,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setParticleEmitterStateColorDeath(a0:flight.nativeapi.Handles.HandleParticleEmitterState, a1:flight.nativeapi.Handles.Handlef32, a2:Int):Bool {
+	public static inline function setParticleEmitterStateColorDeath(a0:flight.nativeapi.Handles.HandleParticleEmitterState, a1:flight.nativeapi.Handles.HandleFloatConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setParticleEmitterStateColorDeath((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -46235,7 +46235,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setParticleEmitterStateLifetimes(a0:flight.nativeapi.Handles.HandleParticleEmitterState, a1:flight.nativeapi.Handles.Handlef32, a2:Int):Bool {
+	public static inline function setParticleEmitterStateLifetimes(a0:flight.nativeapi.Handles.HandleParticleEmitterState, a1:flight.nativeapi.Handles.HandleFloatConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setParticleEmitterStateLifetimes((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -46267,7 +46267,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setParticleEmitterStateRotationSpeeds(a0:flight.nativeapi.Handles.HandleParticleEmitterState, a1:flight.nativeapi.Handles.Handlef32, a2:Int):Bool {
+	public static inline function setParticleEmitterStateRotationSpeeds(a0:flight.nativeapi.Handles.HandleParticleEmitterState, a1:flight.nativeapi.Handles.HandleFloatConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setParticleEmitterStateRotationSpeeds((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -46275,7 +46275,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setParticleEmitterStateScales(a0:flight.nativeapi.Handles.HandleParticleEmitterState, a1:flight.nativeapi.Handles.Handlef32, a2:Int):Bool {
+	public static inline function setParticleEmitterStateScales(a0:flight.nativeapi.Handles.HandleParticleEmitterState, a1:flight.nativeapi.Handles.HandleFloatConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setParticleEmitterStateScales((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -46291,7 +46291,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setParticleEmitterStateVelocities(a0:flight.nativeapi.Handles.HandleParticleEmitterState, a1:flight.nativeapi.Handles.Handlef32, a2:Int):Bool {
+	public static inline function setParticleEmitterStateVelocities(a0:flight.nativeapi.Handles.HandleParticleEmitterState, a1:flight.nativeapi.Handles.HandleFloatConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setParticleEmitterStateVelocities((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -46331,7 +46331,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setParticleObjectColorScaleBias(a0:flight.nativeapi.Handles.HandleParticleObject, a1:flight.nativeapi.Handles.Handlef32, a2:Int):Bool {
+	public static inline function setParticleObjectColorScaleBias(a0:flight.nativeapi.Handles.HandleParticleObject, a1:flight.nativeapi.Handles.HandleFloatConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setParticleObjectColorScaleBias((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -46403,7 +46403,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setParticleObjectsStateLifetimes(a0:flight.nativeapi.Handles.HandleParticleObjectsState, a1:flight.nativeapi.Handles.Handlef32, a2:Int):Bool {
+	public static inline function setParticleObjectsStateLifetimes(a0:flight.nativeapi.Handles.HandleParticleObjectsState, a1:flight.nativeapi.Handles.HandleFloatConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setParticleObjectsStateLifetimes((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -46427,7 +46427,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setParticleObjectsStateRotationSpeeds(a0:flight.nativeapi.Handles.HandleParticleObjectsState, a1:flight.nativeapi.Handles.Handlef32, a2:Int):Bool {
+	public static inline function setParticleObjectsStateRotationSpeeds(a0:flight.nativeapi.Handles.HandleParticleObjectsState, a1:flight.nativeapi.Handles.HandleFloatConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setParticleObjectsStateRotationSpeeds((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -46435,7 +46435,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setParticleObjectsStateScales(a0:flight.nativeapi.Handles.HandleParticleObjectsState, a1:flight.nativeapi.Handles.Handlef32, a2:Int):Bool {
+	public static inline function setParticleObjectsStateScales(a0:flight.nativeapi.Handles.HandleParticleObjectsState, a1:flight.nativeapi.Handles.HandleFloatConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setParticleObjectsStateScales((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -46451,7 +46451,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setParticleObjectsStateVelocities(a0:flight.nativeapi.Handles.HandleParticleObjectsState, a1:flight.nativeapi.Handles.Handlef32, a2:Int):Bool {
+	public static inline function setParticleObjectsStateVelocities(a0:flight.nativeapi.Handles.HandleParticleObjectsState, a1:flight.nativeapi.Handles.HandleFloatConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setParticleObjectsStateVelocities((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -46531,7 +46531,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setPathAttachment2DCommands(a0:flight.nativeapi.Handles.Handleskeleton2d_contract_PathAttachment2D, a1:flight.nativeapi.Handles.Handleu8, a2:Int):Bool {
+	public static inline function setPathAttachment2DCommands(a0:flight.nativeapi.Handles.Handleskeleton2d_contract_PathAttachment2D, a1:flight.nativeapi.Handles.HandleUint8TConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setPathAttachment2DCommands((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -46555,7 +46555,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setPathAttachment2DVertices(a0:flight.nativeapi.Handles.Handleskeleton2d_contract_PathAttachment2D, a1:flight.nativeapi.Handles.Handlef32, a2:Int):Bool {
+	public static inline function setPathAttachment2DVertices(a0:flight.nativeapi.Handles.Handleskeleton2d_contract_PathAttachment2D, a1:flight.nativeapi.Handles.HandleFloatConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setPathAttachment2DVertices((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -46603,7 +46603,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setPathCommands(a0:flight.nativeapi.Handles.HandleRefOfPath, a1:flight.nativeapi.Handles.Handleu8, a2:Int):Bool {
+	public static inline function setPathCommands(a0:flight.nativeapi.Handles.HandleRefOfPath, a1:flight.nativeapi.Handles.HandleUint8TConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setPathCommands((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -46611,7 +46611,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setPathData(a0:flight.nativeapi.Handles.HandleRefOfPath, a1:flight.nativeapi.Handles.Handlef64, a2:Int):Bool {
+	public static inline function setPathData(a0:flight.nativeapi.Handles.HandleRefOfPath, a1:flight.nativeapi.Handles.HandleDoubleConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setPathData((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -46619,7 +46619,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setPathMeshIndices(a0:flight.nativeapi.Handles.HandlePathMesh, a1:flight.nativeapi.Handles.Handleu32, a2:Int):Bool {
+	public static inline function setPathMeshIndices(a0:flight.nativeapi.Handles.HandlePathMesh, a1:flight.nativeapi.Handles.HandleUint32TConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setPathMeshIndices((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -46627,7 +46627,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setPathMeshVertices(a0:flight.nativeapi.Handles.HandlePathMesh, a1:flight.nativeapi.Handles.Handlef64, a2:Int):Bool {
+	public static inline function setPathMeshVertices(a0:flight.nativeapi.Handles.HandlePathMesh, a1:flight.nativeapi.Handles.HandleDoubleConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setPathMeshVertices((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -46635,7 +46635,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setPathMorphCommands(a0:flight.nativeapi.Handles.HandleRefOfPathMorph, a1:flight.nativeapi.Handles.Handleu8, a2:Int):Bool {
+	public static inline function setPathMorphCommands(a0:flight.nativeapi.Handles.HandleRefOfPathMorph, a1:flight.nativeapi.Handles.HandleUint8TConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setPathMorphCommands((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -46667,7 +46667,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setPathMorphEndData(a0:flight.nativeapi.Handles.HandleRefOfPathMorph, a1:flight.nativeapi.Handles.Handlef64, a2:Int):Bool {
+	public static inline function setPathMorphEndData(a0:flight.nativeapi.Handles.HandleRefOfPathMorph, a1:flight.nativeapi.Handles.HandleDoubleConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setPathMorphEndData((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -46675,7 +46675,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setPathMorphStartData(a0:flight.nativeapi.Handles.HandleRefOfPathMorph, a1:flight.nativeapi.Handles.Handlef64, a2:Int):Bool {
+	public static inline function setPathMorphStartData(a0:flight.nativeapi.Handles.HandleRefOfPathMorph, a1:flight.nativeapi.Handles.HandleDoubleConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setPathMorphStartData((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -49154,7 +49154,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setPhysics2DworldSolveIslandBodyCounts(a0:flight.nativeapi.Handles.HandlePhysics2DWorld, a1:flight.nativeapi.Handles.Handleusize, a2:Int):Bool {
+	public static inline function setPhysics2DworldSolveIslandBodyCounts(a0:flight.nativeapi.Handles.HandlePhysics2DWorld, a1:flight.nativeapi.Handles.HandleSizeTConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setPhysics2DworldSolveIslandBodyCounts((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -49162,7 +49162,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setPhysics2DworldSolveIslandBodyIndices(a0:flight.nativeapi.Handles.HandlePhysics2DWorld, a1:flight.nativeapi.Handles.Handleusize, a2:Int):Bool {
+	public static inline function setPhysics2DworldSolveIslandBodyIndices(a0:flight.nativeapi.Handles.HandlePhysics2DWorld, a1:flight.nativeapi.Handles.HandleSizeTConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setPhysics2DworldSolveIslandBodyIndices((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -49170,7 +49170,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setPhysics2DworldSolveIslandBodyStarts(a0:flight.nativeapi.Handles.HandlePhysics2DWorld, a1:flight.nativeapi.Handles.Handleusize, a2:Int):Bool {
+	public static inline function setPhysics2DworldSolveIslandBodyStarts(a0:flight.nativeapi.Handles.HandlePhysics2DWorld, a1:flight.nativeapi.Handles.HandleSizeTConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setPhysics2DworldSolveIslandBodyStarts((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -49178,7 +49178,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setPhysics2DworldSolveIslandContactCounts(a0:flight.nativeapi.Handles.HandlePhysics2DWorld, a1:flight.nativeapi.Handles.Handleusize, a2:Int):Bool {
+	public static inline function setPhysics2DworldSolveIslandContactCounts(a0:flight.nativeapi.Handles.HandlePhysics2DWorld, a1:flight.nativeapi.Handles.HandleSizeTConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setPhysics2DworldSolveIslandContactCounts((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -49186,7 +49186,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setPhysics2DworldSolveIslandContactIndices(a0:flight.nativeapi.Handles.HandlePhysics2DWorld, a1:flight.nativeapi.Handles.Handleusize, a2:Int):Bool {
+	public static inline function setPhysics2DworldSolveIslandContactIndices(a0:flight.nativeapi.Handles.HandlePhysics2DWorld, a1:flight.nativeapi.Handles.HandleSizeTConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setPhysics2DworldSolveIslandContactIndices((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -49194,7 +49194,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setPhysics2DworldSolveIslandContactStarts(a0:flight.nativeapi.Handles.HandlePhysics2DWorld, a1:flight.nativeapi.Handles.Handleusize, a2:Int):Bool {
+	public static inline function setPhysics2DworldSolveIslandContactStarts(a0:flight.nativeapi.Handles.HandlePhysics2DWorld, a1:flight.nativeapi.Handles.HandleSizeTConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setPhysics2DworldSolveIslandContactStarts((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -49202,7 +49202,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setPhysics2DworldSolveIslandCursors(a0:flight.nativeapi.Handles.HandlePhysics2DWorld, a1:flight.nativeapi.Handles.Handleusize, a2:Int):Bool {
+	public static inline function setPhysics2DworldSolveIslandCursors(a0:flight.nativeapi.Handles.HandlePhysics2DWorld, a1:flight.nativeapi.Handles.HandleSizeTConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setPhysics2DworldSolveIslandCursors((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -49210,7 +49210,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setPhysics2DworldSolveIslandJointCounts(a0:flight.nativeapi.Handles.HandlePhysics2DWorld, a1:flight.nativeapi.Handles.Handleusize, a2:Int):Bool {
+	public static inline function setPhysics2DworldSolveIslandJointCounts(a0:flight.nativeapi.Handles.HandlePhysics2DWorld, a1:flight.nativeapi.Handles.HandleSizeTConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setPhysics2DworldSolveIslandJointCounts((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -49218,7 +49218,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setPhysics2DworldSolveIslandJointIndices(a0:flight.nativeapi.Handles.HandlePhysics2DWorld, a1:flight.nativeapi.Handles.Handleusize, a2:Int):Bool {
+	public static inline function setPhysics2DworldSolveIslandJointIndices(a0:flight.nativeapi.Handles.HandlePhysics2DWorld, a1:flight.nativeapi.Handles.HandleSizeTConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setPhysics2DworldSolveIslandJointIndices((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -49226,7 +49226,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setPhysics2DworldSolveIslandJointStarts(a0:flight.nativeapi.Handles.HandlePhysics2DWorld, a1:flight.nativeapi.Handles.Handleusize, a2:Int):Bool {
+	public static inline function setPhysics2DworldSolveIslandJointStarts(a0:flight.nativeapi.Handles.HandlePhysics2DWorld, a1:flight.nativeapi.Handles.HandleSizeTConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setPhysics2DworldSolveIslandJointStarts((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -49234,7 +49234,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setPhysics2DworldSolveIslandRoots(a0:flight.nativeapi.Handles.HandlePhysics2DWorld, a1:flight.nativeapi.Handles.Handlei32, a2:Int):Bool {
+	public static inline function setPhysics2DworldSolveIslandRoots(a0:flight.nativeapi.Handles.HandlePhysics2DWorld, a1:flight.nativeapi.Handles.HandleInt32TConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setPhysics2DworldSolveIslandRoots((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -50570,7 +50570,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setPhysics3Dgeneric6DofJointLowerLimitImpulses(a0:flight.nativeapi.Handles.HandleRefOfPhysics3DGeneric6DofJoint, a1:flight.nativeapi.Handles.Handlef64, a2:Int):Bool {
+	public static inline function setPhysics3Dgeneric6DofJointLowerLimitImpulses(a0:flight.nativeapi.Handles.HandleRefOfPhysics3DGeneric6DofJoint, a1:flight.nativeapi.Handles.HandleDoubleConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setPhysics3Dgeneric6DofJointLowerLimitImpulses((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -50746,7 +50746,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setPhysics3Dgeneric6DofJointUpperLimitImpulses(a0:flight.nativeapi.Handles.HandleRefOfPhysics3DGeneric6DofJoint, a1:flight.nativeapi.Handles.Handlef64, a2:Int):Bool {
+	public static inline function setPhysics3Dgeneric6DofJointUpperLimitImpulses(a0:flight.nativeapi.Handles.HandleRefOfPhysics3DGeneric6DofJoint, a1:flight.nativeapi.Handles.HandleDoubleConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setPhysics3Dgeneric6DofJointUpperLimitImpulses((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -52274,7 +52274,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setPhysics3DworldSolveIslandBodyCounts(a0:flight.nativeapi.Handles.HandlePhysics3DWorld, a1:flight.nativeapi.Handles.Handleusize, a2:Int):Bool {
+	public static inline function setPhysics3DworldSolveIslandBodyCounts(a0:flight.nativeapi.Handles.HandlePhysics3DWorld, a1:flight.nativeapi.Handles.HandleSizeTConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setPhysics3DworldSolveIslandBodyCounts((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -52282,7 +52282,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setPhysics3DworldSolveIslandBodyIndices(a0:flight.nativeapi.Handles.HandlePhysics3DWorld, a1:flight.nativeapi.Handles.Handleusize, a2:Int):Bool {
+	public static inline function setPhysics3DworldSolveIslandBodyIndices(a0:flight.nativeapi.Handles.HandlePhysics3DWorld, a1:flight.nativeapi.Handles.HandleSizeTConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setPhysics3DworldSolveIslandBodyIndices((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -52290,7 +52290,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setPhysics3DworldSolveIslandBodyStarts(a0:flight.nativeapi.Handles.HandlePhysics3DWorld, a1:flight.nativeapi.Handles.Handleusize, a2:Int):Bool {
+	public static inline function setPhysics3DworldSolveIslandBodyStarts(a0:flight.nativeapi.Handles.HandlePhysics3DWorld, a1:flight.nativeapi.Handles.HandleSizeTConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setPhysics3DworldSolveIslandBodyStarts((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -52298,7 +52298,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setPhysics3DworldSolveIslandContactCounts(a0:flight.nativeapi.Handles.HandlePhysics3DWorld, a1:flight.nativeapi.Handles.Handleusize, a2:Int):Bool {
+	public static inline function setPhysics3DworldSolveIslandContactCounts(a0:flight.nativeapi.Handles.HandlePhysics3DWorld, a1:flight.nativeapi.Handles.HandleSizeTConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setPhysics3DworldSolveIslandContactCounts((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -52306,7 +52306,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setPhysics3DworldSolveIslandContactIndices(a0:flight.nativeapi.Handles.HandlePhysics3DWorld, a1:flight.nativeapi.Handles.Handleusize, a2:Int):Bool {
+	public static inline function setPhysics3DworldSolveIslandContactIndices(a0:flight.nativeapi.Handles.HandlePhysics3DWorld, a1:flight.nativeapi.Handles.HandleSizeTConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setPhysics3DworldSolveIslandContactIndices((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -52314,7 +52314,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setPhysics3DworldSolveIslandContactStarts(a0:flight.nativeapi.Handles.HandlePhysics3DWorld, a1:flight.nativeapi.Handles.Handleusize, a2:Int):Bool {
+	public static inline function setPhysics3DworldSolveIslandContactStarts(a0:flight.nativeapi.Handles.HandlePhysics3DWorld, a1:flight.nativeapi.Handles.HandleSizeTConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setPhysics3DworldSolveIslandContactStarts((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -52322,7 +52322,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setPhysics3DworldSolveIslandCursors(a0:flight.nativeapi.Handles.HandlePhysics3DWorld, a1:flight.nativeapi.Handles.Handleusize, a2:Int):Bool {
+	public static inline function setPhysics3DworldSolveIslandCursors(a0:flight.nativeapi.Handles.HandlePhysics3DWorld, a1:flight.nativeapi.Handles.HandleSizeTConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setPhysics3DworldSolveIslandCursors((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -52330,7 +52330,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setPhysics3DworldSolveIslandJointCounts(a0:flight.nativeapi.Handles.HandlePhysics3DWorld, a1:flight.nativeapi.Handles.Handleusize, a2:Int):Bool {
+	public static inline function setPhysics3DworldSolveIslandJointCounts(a0:flight.nativeapi.Handles.HandlePhysics3DWorld, a1:flight.nativeapi.Handles.HandleSizeTConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setPhysics3DworldSolveIslandJointCounts((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -52338,7 +52338,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setPhysics3DworldSolveIslandJointIndices(a0:flight.nativeapi.Handles.HandlePhysics3DWorld, a1:flight.nativeapi.Handles.Handleusize, a2:Int):Bool {
+	public static inline function setPhysics3DworldSolveIslandJointIndices(a0:flight.nativeapi.Handles.HandlePhysics3DWorld, a1:flight.nativeapi.Handles.HandleSizeTConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setPhysics3DworldSolveIslandJointIndices((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -52346,7 +52346,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setPhysics3DworldSolveIslandJointStarts(a0:flight.nativeapi.Handles.HandlePhysics3DWorld, a1:flight.nativeapi.Handles.Handleusize, a2:Int):Bool {
+	public static inline function setPhysics3DworldSolveIslandJointStarts(a0:flight.nativeapi.Handles.HandlePhysics3DWorld, a1:flight.nativeapi.Handles.HandleSizeTConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setPhysics3DworldSolveIslandJointStarts((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -52354,7 +52354,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setPhysics3DworldSolveIslandRoots(a0:flight.nativeapi.Handles.HandlePhysics3DWorld, a1:flight.nativeapi.Handles.Handlei32, a2:Int):Bool {
+	public static inline function setPhysics3DworldSolveIslandRoots(a0:flight.nativeapi.Handles.HandlePhysics3DWorld, a1:flight.nativeapi.Handles.HandleInt32TConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setPhysics3DworldSolveIslandRoots((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -53716,7 +53716,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setQuadBatchAttributes(a0:flight.nativeapi.Handles.HandleFlightNode, a1:String, a2:Int, a3:flight.nativeapi.Handles.Handlef32, a4:Int):Bool {
+	public static inline function setQuadBatchAttributes(a0:flight.nativeapi.Handles.HandleFlightNode, a1:String, a2:Int, a3:flight.nativeapi.Handles.HandleFloatConst, a4:Int):Bool {
 		#if hl
 		var result = Bindings.setQuadBatchAttributes((a0 == null ? null : a0.raw), (a1 == null ? null : @:privateAccess a1.toUtf8()), a2, (a3 == null ? null : a3.raw), a4);
 		#else
@@ -53724,7 +53724,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setQuadBatchDataIds(a0:flight.nativeapi.Handles.HandleQuadBatchData, a1:flight.nativeapi.Handles.Handleu16, a2:Int):Bool {
+	public static inline function setQuadBatchDataIds(a0:flight.nativeapi.Handles.HandleQuadBatchData, a1:flight.nativeapi.Handles.HandleUint16TConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setQuadBatchDataIds((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -53740,7 +53740,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setQuadBatchDataTransforms(a0:flight.nativeapi.Handles.HandleQuadBatchData, a1:flight.nativeapi.Handles.Handlef32, a2:Int):Bool {
+	public static inline function setQuadBatchDataTransforms(a0:flight.nativeapi.Handles.HandleQuadBatchData, a1:flight.nativeapi.Handles.HandleFloatConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setQuadBatchDataTransforms((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -53748,7 +53748,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setQuadBatchIds(a0:flight.nativeapi.Handles.HandleFlightNode, a1:flight.nativeapi.Handles.Handleu16, a2:Int):Bool {
+	public static inline function setQuadBatchIds(a0:flight.nativeapi.Handles.HandleFlightNode, a1:flight.nativeapi.Handles.HandleUint16TConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setQuadBatchIds((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -53778,7 +53778,7 @@ class NativeSet {
 		Bindings.setQuadBatchInstanceMatrix((a0 == null ? null : a0.raw), a1, a2, a3, a4, a5, a6, a7, a8);
 		#end
 	}
-	public static inline function setQuadBatchInstanceRange(a0:flight.nativeapi.Handles.HandleFlightNode, a1:Int, a2:Int, a3:flight.nativeapi.Handles.Handlef32, a4:Int):Void {
+	public static inline function setQuadBatchInstanceRange(a0:flight.nativeapi.Handles.HandleFlightNode, a1:Int, a2:Int, a3:flight.nativeapi.Handles.HandleFloatConst, a4:Int):Void {
 		#if hl
 		Bindings.setQuadBatchInstanceRange((a0 == null ? null : a0.raw), a1, a2, (a3 == null ? null : a3.raw), a4);
 		#else
@@ -53814,7 +53814,7 @@ class NativeSet {
 		Bindings.setQuadBatchTransformType((a0 == null ? null : a0.raw), a1);
 		#end
 	}
-	public static inline function setQuadBatchTransforms(a0:flight.nativeapi.Handles.HandleFlightNode, a1:flight.nativeapi.Handles.Handlef32, a2:Int):Bool {
+	public static inline function setQuadBatchTransforms(a0:flight.nativeapi.Handles.HandleFlightNode, a1:flight.nativeapi.Handles.HandleFloatConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setQuadBatchTransforms((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -55965,7 +55965,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setRiveArtboardGraphParentIndices(a0:flight.nativeapi.Handles.HandleRiveArtboardGraph, a1:flight.nativeapi.Handles.Handlei32, a2:Int):Bool {
+	public static inline function setRiveArtboardGraphParentIndices(a0:flight.nativeapi.Handles.HandleRiveArtboardGraph, a1:flight.nativeapi.Handles.HandleInt32TConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setRiveArtboardGraphParentIndices((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -56109,7 +56109,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setRivePathRecordCommands(a0:flight.nativeapi.Handles.HandleRivePathRecord, a1:flight.nativeapi.Handles.Handleu8, a2:Int):Bool {
+	public static inline function setRivePathRecordCommands(a0:flight.nativeapi.Handles.HandleRivePathRecord, a1:flight.nativeapi.Handles.HandleUint8TConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setRivePathRecordCommands((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -56117,7 +56117,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setRivePathRecordData(a0:flight.nativeapi.Handles.HandleRivePathRecord, a1:flight.nativeapi.Handles.Handlef64, a2:Int):Bool {
+	public static inline function setRivePathRecordData(a0:flight.nativeapi.Handles.HandleRivePathRecord, a1:flight.nativeapi.Handles.HandleDoubleConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setRivePathRecordData((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -56165,7 +56165,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setRiveSkeleton2DimportBoneIndices(a0:flight.nativeapi.Handles.HandleRiveSkeleton2DImport, a1:flight.nativeapi.Handles.Handlei32, a2:Int):Bool {
+	public static inline function setRiveSkeleton2DimportBoneIndices(a0:flight.nativeapi.Handles.HandleRiveSkeleton2DImport, a1:flight.nativeapi.Handles.HandleInt32TConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setRiveSkeleton2DimportBoneIndices((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -56931,7 +56931,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setScene3DdocumentMeshMaterials(a0:flight.nativeapi.Handles.HandleScene3DDocumentMesh, a1:flight.nativeapi.Handles.Handlei32, a2:Int):Bool {
+	public static inline function setScene3DdocumentMeshMaterials(a0:flight.nativeapi.Handles.HandleScene3DDocumentMesh, a1:flight.nativeapi.Handles.HandleInt32TConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setScene3DdocumentMeshMaterials((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -56955,7 +56955,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setScene3DdocumentNodeChildren(a0:flight.nativeapi.Handles.HandleScene3DDocumentNode, a1:flight.nativeapi.Handles.Handlei32, a2:Int):Bool {
+	public static inline function setScene3DdocumentNodeChildren(a0:flight.nativeapi.Handles.HandleScene3DDocumentNode, a1:flight.nativeapi.Handles.HandleInt32TConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setScene3DdocumentNodeChildren((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -56987,7 +56987,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setScene3DdocumentSceneRootNodes(a0:flight.nativeapi.Handles.HandleScene3DDocumentScene, a1:flight.nativeapi.Handles.Handlei32, a2:Int):Bool {
+	public static inline function setScene3DdocumentSceneRootNodes(a0:flight.nativeapi.Handles.HandleScene3DDocumentScene, a1:flight.nativeapi.Handles.HandleInt32TConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setScene3DdocumentSceneRootNodes((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -56995,7 +56995,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setScene3DdocumentSkinJoints(a0:flight.nativeapi.Handles.HandleScene3DDocumentSkin, a1:flight.nativeapi.Handles.Handlei32, a2:Int):Bool {
+	public static inline function setScene3DdocumentSkinJoints(a0:flight.nativeapi.Handles.HandleScene3DDocumentSkin, a1:flight.nativeapi.Handles.HandleInt32TConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setScene3DdocumentSkinJoints((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -57043,7 +57043,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setScene3DforwardLightSelectionIndices(a0:flight.nativeapi.Handles.HandleScene3DForwardLightSelection, a1:flight.nativeapi.Handles.Handlei32, a2:Int):Bool {
+	public static inline function setScene3DforwardLightSelectionIndices(a0:flight.nativeapi.Handles.HandleScene3DForwardLightSelection, a1:flight.nativeapi.Handles.HandleInt32TConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setScene3DforwardLightSelectionIndices((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -57243,7 +57243,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setScene3DrenderProxyInstanceColors(a0:flight.nativeapi.Handles.HandleScene3DRenderProxy, a1:flight.nativeapi.Handles.Handlef32, a2:Int):Bool {
+	public static inline function setScene3DrenderProxyInstanceColors(a0:flight.nativeapi.Handles.HandleScene3DRenderProxy, a1:flight.nativeapi.Handles.HandleFloatConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setScene3DrenderProxyInstanceColors((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -57259,7 +57259,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setScene3DrenderProxyInstanceMatrices(a0:flight.nativeapi.Handles.HandleScene3DRenderProxy, a1:flight.nativeapi.Handles.Handlef32, a2:Int):Bool {
+	public static inline function setScene3DrenderProxyInstanceMatrices(a0:flight.nativeapi.Handles.HandleScene3DRenderProxy, a1:flight.nativeapi.Handles.HandleFloatConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setScene3DrenderProxyInstanceMatrices((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -58120,7 +58120,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setShaderAttributeValues(a0:flight.nativeapi.Handles.HandleShaderAttribute, a1:flight.nativeapi.Handles.Handlef32, a2:Int):Bool {
+	public static inline function setShaderAttributeValues(a0:flight.nativeapi.Handles.HandleShaderAttribute, a1:flight.nativeapi.Handles.HandleFloatConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setShaderAttributeValues((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -58176,7 +58176,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setShapeCommandNumbersValues(a0:flight.nativeapi.Handles.HandleShapeCommandNumbers, a1:flight.nativeapi.Handles.Handlef64, a2:Int):Bool {
+	public static inline function setShapeCommandNumbersValues(a0:flight.nativeapi.Handles.HandleShapeCommandNumbers, a1:flight.nativeapi.Handles.HandleDoubleConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setShapeCommandNumbersValues((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -58808,7 +58808,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setSkeleton2DBoneMatrices(a0:flight.nativeapi.Handles.HandleSkeleton2D, a1:flight.nativeapi.Handles.Handlef32, a2:Int):Bool {
+	public static inline function setSkeleton2DBoneMatrices(a0:flight.nativeapi.Handles.HandleSkeleton2D, a1:flight.nativeapi.Handles.HandleFloatConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setSkeleton2DBoneMatrices((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -58816,7 +58816,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setSkeleton2DInverseBindMatrices(a0:flight.nativeapi.Handles.HandleSkeleton2D, a1:flight.nativeapi.Handles.Handlef32, a2:Int):Bool {
+	public static inline function setSkeleton2DInverseBindMatrices(a0:flight.nativeapi.Handles.HandleSkeleton2D, a1:flight.nativeapi.Handles.HandleFloatConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setSkeleton2DInverseBindMatrices((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -58824,7 +58824,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setSkeleton2DWorldMatrices(a0:flight.nativeapi.Handles.HandleSkeleton2D, a1:flight.nativeapi.Handles.Handlef64, a2:Int):Bool {
+	public static inline function setSkeleton2DWorldMatrices(a0:flight.nativeapi.Handles.HandleSkeleton2D, a1:flight.nativeapi.Handles.HandleDoubleConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setSkeleton2DWorldMatrices((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -58928,7 +58928,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setSkeleton2DdrawOrderTimelineOrderings(a0:flight.nativeapi.Handles.HandleSkeleton2DDrawOrderTimeline, a1:flight.nativeapi.Handles.Handlef32, a2:Int):Bool {
+	public static inline function setSkeleton2DdrawOrderTimelineOrderings(a0:flight.nativeapi.Handles.HandleSkeleton2DDrawOrderTimeline, a1:flight.nativeapi.Handles.HandleFloatConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setSkeleton2DdrawOrderTimelineOrderings((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -58936,7 +58936,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setSkeleton2DdrawOrderTimelineTimes(a0:flight.nativeapi.Handles.HandleSkeleton2DDrawOrderTimeline, a1:flight.nativeapi.Handles.Handlef32, a2:Int):Bool {
+	public static inline function setSkeleton2DdrawOrderTimelineTimes(a0:flight.nativeapi.Handles.HandleSkeleton2DDrawOrderTimeline, a1:flight.nativeapi.Handles.HandleFloatConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setSkeleton2DdrawOrderTimelineTimes((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -58952,7 +58952,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setSkeleton2DikConstraintBoneIndices(a0:flight.nativeapi.Handles.HandleSkeleton2DIkConstraint, a1:flight.nativeapi.Handles.Handlei32, a2:Int):Bool {
+	public static inline function setSkeleton2DikConstraintBoneIndices(a0:flight.nativeapi.Handles.HandleSkeleton2DIkConstraint, a1:flight.nativeapi.Handles.HandleInt32TConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setSkeleton2DikConstraintBoneIndices((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -59008,7 +59008,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setSkeleton2DpathConstraintBoneIndices(a0:flight.nativeapi.Handles.HandleSkeleton2DPathConstraint, a1:flight.nativeapi.Handles.Handlei32, a2:Int):Bool {
+	public static inline function setSkeleton2DpathConstraintBoneIndices(a0:flight.nativeapi.Handles.HandleSkeleton2DPathConstraint, a1:flight.nativeapi.Handles.HandleInt32TConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setSkeleton2DpathConstraintBoneIndices((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -59112,7 +59112,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setSkeleton2DslotDeformOffsets(a0:flight.nativeapi.Handles.HandleSkeleton2DSlotDeform, a1:flight.nativeapi.Handles.Handlef32, a2:Int):Bool {
+	public static inline function setSkeleton2DslotDeformOffsets(a0:flight.nativeapi.Handles.HandleSkeleton2DSlotDeform, a1:flight.nativeapi.Handles.HandleFloatConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setSkeleton2DslotDeformOffsets((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -59120,7 +59120,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setSkeleton2DtransformConstraintBoneIndices(a0:flight.nativeapi.Handles.HandleSkeleton2DTransformConstraint, a1:flight.nativeapi.Handles.Handlei32, a2:Int):Bool {
+	public static inline function setSkeleton2DtransformConstraintBoneIndices(a0:flight.nativeapi.Handles.HandleSkeleton2DTransformConstraint, a1:flight.nativeapi.Handles.HandleInt32TConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setSkeleton2DtransformConstraintBoneIndices((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -59301,7 +59301,7 @@ class NativeSet {
 		Bindings.setSkeleton2dSkin((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw));
 		#end
 	}
-	public static inline function setSkeleton2dSlotDeform(a0:flight.nativeapi.Handles.Handleskeleton2d_contract_Slot2D, a1:flight.nativeapi.Handles.Handleskeleton2d_contract_Attachment2DRef, a2:flight.nativeapi.Handles.Handlef32, a3:Int):flight.nativeapi.Handles.HandleSkeleton2DSlotDeform {
+	public static inline function setSkeleton2dSlotDeform(a0:flight.nativeapi.Handles.Handleskeleton2d_contract_Slot2D, a1:flight.nativeapi.Handles.Handleskeleton2d_contract_Attachment2DRef, a2:flight.nativeapi.Handles.HandleFloatConst, a3:Int):flight.nativeapi.Handles.HandleSkeleton2DSlotDeform {
 		#if hl
 		var result = Bindings.setSkeleton2dSlotDeform((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), (a2 == null ? null : a2.raw), a3);
 		#else
@@ -59317,7 +59317,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setSkin2DInfluenceCounts(a0:flight.nativeapi.Handles.HandleSkin2D, a1:flight.nativeapi.Handles.Handleu16, a2:Int):Bool {
+	public static inline function setSkin2DInfluenceCounts(a0:flight.nativeapi.Handles.HandleSkin2D, a1:flight.nativeapi.Handles.HandleUint16TConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setSkin2DInfluenceCounts((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -59325,7 +59325,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setSkin2DInfluences(a0:flight.nativeapi.Handles.HandleSkin2D, a1:flight.nativeapi.Handles.Handlef32, a2:Int):Bool {
+	public static inline function setSkin2DInfluences(a0:flight.nativeapi.Handles.HandleSkin2D, a1:flight.nativeapi.Handles.HandleFloatConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setSkin2DInfluences((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -59878,7 +59878,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setSpineBinaryValueTimelineTimes(a0:flight.nativeapi.Handles.HandleSpineBinaryValueTimeline, a1:flight.nativeapi.Handles.Handlef64, a2:Int):Bool {
+	public static inline function setSpineBinaryValueTimelineTimes(a0:flight.nativeapi.Handles.HandleSpineBinaryValueTimeline, a1:flight.nativeapi.Handles.HandleDoubleConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setSpineBinaryValueTimelineTimes((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -59886,7 +59886,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setSpineBinaryValueTimelineValues(a0:flight.nativeapi.Handles.HandleSpineBinaryValueTimeline, a1:flight.nativeapi.Handles.Handlef64, a2:Int):Bool {
+	public static inline function setSpineBinaryValueTimelineValues(a0:flight.nativeapi.Handles.HandleSpineBinaryValueTimeline, a1:flight.nativeapi.Handles.HandleDoubleConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setSpineBinaryValueTimelineValues((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -60513,7 +60513,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setSpritesheetAnimationDataFrameDurations(a0:flight.nativeapi.Handles.HandleSpritesheetAnimationData, a1:flight.nativeapi.Handles.Handlef64, a2:Int):Bool {
+	public static inline function setSpritesheetAnimationDataFrameDurations(a0:flight.nativeapi.Handles.HandleSpritesheetAnimationData, a1:flight.nativeapi.Handles.HandleDoubleConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setSpritesheetAnimationDataFrameDurations((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -60569,7 +60569,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setSpritesheetAnimationFrameDurations(a0:flight.nativeapi.Handles.HandleRefOfSpritesheetAnimation, a1:flight.nativeapi.Handles.Handlef64, a2:Int):Bool {
+	public static inline function setSpritesheetAnimationFrameDurations(a0:flight.nativeapi.Handles.HandleRefOfSpritesheetAnimation, a1:flight.nativeapi.Handles.HandleDoubleConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setSpritesheetAnimationFrameDurations((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -60593,7 +60593,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setSpritesheetAnimationFrameNameOptionsFrameDurations(a0:flight.nativeapi.Handles.HandleSpritesheetAnimationFrameNameOptions, a1:flight.nativeapi.Handles.Handlef64, a2:Int):Bool {
+	public static inline function setSpritesheetAnimationFrameNameOptionsFrameDurations(a0:flight.nativeapi.Handles.HandleSpritesheetAnimationFrameNameOptions, a1:flight.nativeapi.Handles.HandleDoubleConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setSpritesheetAnimationFrameNameOptionsFrameDurations((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -60625,7 +60625,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setSpritesheetAnimationFrames(a0:flight.nativeapi.Handles.HandleRefOfSpritesheetAnimation, a1:flight.nativeapi.Handles.Handlef64, a2:Int):Bool {
+	public static inline function setSpritesheetAnimationFrames(a0:flight.nativeapi.Handles.HandleRefOfSpritesheetAnimation, a1:flight.nativeapi.Handles.HandleDoubleConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setSpritesheetAnimationFrames((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -61760,7 +61760,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setStatechartInstanceInputValues(a0:flight.nativeapi.Handles.HandleRefOfStatechartInstance, a1:flight.nativeapi.Handles.Handlef64, a2:Int):Bool {
+	public static inline function setStatechartInstanceInputValues(a0:flight.nativeapi.Handles.HandleRefOfStatechartInstance, a1:flight.nativeapi.Handles.HandleDoubleConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setStatechartInstanceInputValues((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -61768,7 +61768,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setStatechartInstanceRegionBlend(a0:flight.nativeapi.Handles.HandleRefOfStatechartInstance, a1:flight.nativeapi.Handles.Handlef32, a2:Int):Bool {
+	public static inline function setStatechartInstanceRegionBlend(a0:flight.nativeapi.Handles.HandleRefOfStatechartInstance, a1:flight.nativeapi.Handles.HandleFloatConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setStatechartInstanceRegionBlend((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -61776,7 +61776,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setStatechartInstanceRegionDuration(a0:flight.nativeapi.Handles.HandleRefOfStatechartInstance, a1:flight.nativeapi.Handles.Handlef64, a2:Int):Bool {
+	public static inline function setStatechartInstanceRegionDuration(a0:flight.nativeapi.Handles.HandleRefOfStatechartInstance, a1:flight.nativeapi.Handles.HandleDoubleConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setStatechartInstanceRegionDuration((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -61784,7 +61784,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setStatechartInstanceRegionElapsed(a0:flight.nativeapi.Handles.HandleRefOfStatechartInstance, a1:flight.nativeapi.Handles.Handlef64, a2:Int):Bool {
+	public static inline function setStatechartInstanceRegionElapsed(a0:flight.nativeapi.Handles.HandleRefOfStatechartInstance, a1:flight.nativeapi.Handles.HandleDoubleConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setStatechartInstanceRegionElapsed((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -61792,7 +61792,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setStatechartInstanceRegionStates(a0:flight.nativeapi.Handles.HandleRefOfStatechartInstance, a1:flight.nativeapi.Handles.Handlei32, a2:Int):Bool {
+	public static inline function setStatechartInstanceRegionStates(a0:flight.nativeapi.Handles.HandleRefOfStatechartInstance, a1:flight.nativeapi.Handles.HandleInt32TConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setStatechartInstanceRegionStates((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -61800,7 +61800,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setStatechartInstanceRegionTransitions(a0:flight.nativeapi.Handles.HandleRefOfStatechartInstance, a1:flight.nativeapi.Handles.Handlei32, a2:Int):Bool {
+	public static inline function setStatechartInstanceRegionTransitions(a0:flight.nativeapi.Handles.HandleRefOfStatechartInstance, a1:flight.nativeapi.Handles.HandleInt32TConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setStatechartInstanceRegionTransitions((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -62298,7 +62298,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setStrokeStyleDash(a0:flight.nativeapi.Handles.HandleStrokeStyle, a1:flight.nativeapi.Handles.Handlef64, a2:Int):Bool {
+	public static inline function setStrokeStyleDash(a0:flight.nativeapi.Handles.HandleStrokeStyle, a1:flight.nativeapi.Handles.HandleDoubleConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setStrokeStyleDash((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -62793,7 +62793,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setSyntheticCidOptionsFdSelect(a0:flight.nativeapi.Handles.HandleSyntheticCidOptions, a1:flight.nativeapi.Handles.Handlef32, a2:Int):Bool {
+	public static inline function setSyntheticCidOptionsFdSelect(a0:flight.nativeapi.Handles.HandleSyntheticCidOptions, a1:flight.nativeapi.Handles.HandleFloatConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setSyntheticCidOptionsFdSelect((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -62801,7 +62801,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setSyntheticFontOptionsAdvances(a0:flight.nativeapi.Handles.HandleSyntheticFontOptions, a1:flight.nativeapi.Handles.Handlef32, a2:Int):Bool {
+	public static inline function setSyntheticFontOptionsAdvances(a0:flight.nativeapi.Handles.HandleSyntheticFontOptions, a1:flight.nativeapi.Handles.HandleFloatConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setSyntheticFontOptionsAdvances((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -62833,7 +62833,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setSyntheticGlyphEndPoints(a0:flight.nativeapi.Handles.HandleSyntheticGlyph, a1:flight.nativeapi.Handles.Handlef32, a2:Int):Bool {
+	public static inline function setSyntheticGlyphEndPoints(a0:flight.nativeapi.Handles.HandleSyntheticGlyph, a1:flight.nativeapi.Handles.HandleFloatConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setSyntheticGlyphEndPoints((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -63184,7 +63184,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setTextFormatTabStops(a0:flight.nativeapi.Handles.HandleOpaque, a1:flight.nativeapi.Handles.Handlef32, a2:Int):Bool {
+	public static inline function setTextFormatTabStops(a0:flight.nativeapi.Handles.HandleOpaque, a1:flight.nativeapi.Handles.HandleFloatConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setTextFormatTabStops((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -63216,7 +63216,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setTextFormatVariations(a0:flight.nativeapi.Handles.HandleOpaque, a1:flight.nativeapi.Handles.HandleCharPtrConstConst, a2:flight.nativeapi.Handles.Handlef32, a3:Int):Bool {
+	public static inline function setTextFormatVariations(a0:flight.nativeapi.Handles.HandleOpaque, a1:flight.nativeapi.Handles.HandleCharPtrConstConst, a2:flight.nativeapi.Handles.HandleFloatConst, a3:Int):Bool {
 		#if hl
 		var result = Bindings.setTextFormatVariations((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), (a2 == null ? null : a2.raw), a3);
 		#else
@@ -63824,7 +63824,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setTextLayoutGroupPositions(a0:flight.nativeapi.Handles.HandleTextLayoutGroup, a1:flight.nativeapi.Handles.Handlef32, a2:Int):Bool {
+	public static inline function setTextLayoutGroupPositions(a0:flight.nativeapi.Handles.HandleTextLayoutGroup, a1:flight.nativeapi.Handles.HandleFloatConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setTextLayoutGroupPositions((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -63959,7 +63959,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setTextLayoutResultLineAscents(a0:flight.nativeapi.Handles.HandleRefOfTextLayoutResult, a1:flight.nativeapi.Handles.Handlef32, a2:Int):Bool {
+	public static inline function setTextLayoutResultLineAscents(a0:flight.nativeapi.Handles.HandleRefOfTextLayoutResult, a1:flight.nativeapi.Handles.HandleFloatConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setTextLayoutResultLineAscents((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -63967,7 +63967,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setTextLayoutResultLineDescents(a0:flight.nativeapi.Handles.HandleRefOfTextLayoutResult, a1:flight.nativeapi.Handles.Handlef32, a2:Int):Bool {
+	public static inline function setTextLayoutResultLineDescents(a0:flight.nativeapi.Handles.HandleRefOfTextLayoutResult, a1:flight.nativeapi.Handles.HandleFloatConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setTextLayoutResultLineDescents((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -63975,7 +63975,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setTextLayoutResultLineHeights(a0:flight.nativeapi.Handles.HandleRefOfTextLayoutResult, a1:flight.nativeapi.Handles.Handlef32, a2:Int):Bool {
+	public static inline function setTextLayoutResultLineHeights(a0:flight.nativeapi.Handles.HandleRefOfTextLayoutResult, a1:flight.nativeapi.Handles.HandleFloatConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setTextLayoutResultLineHeights((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -63983,7 +63983,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setTextLayoutResultLineLeadings(a0:flight.nativeapi.Handles.HandleRefOfTextLayoutResult, a1:flight.nativeapi.Handles.Handlef32, a2:Int):Bool {
+	public static inline function setTextLayoutResultLineLeadings(a0:flight.nativeapi.Handles.HandleRefOfTextLayoutResult, a1:flight.nativeapi.Handles.HandleFloatConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setTextLayoutResultLineLeadings((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -63991,7 +63991,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setTextLayoutResultLineWidths(a0:flight.nativeapi.Handles.HandleRefOfTextLayoutResult, a1:flight.nativeapi.Handles.Handlef32, a2:Int):Bool {
+	public static inline function setTextLayoutResultLineWidths(a0:flight.nativeapi.Handles.HandleRefOfTextLayoutResult, a1:flight.nativeapi.Handles.HandleFloatConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setTextLayoutResultLineWidths((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -64255,7 +64255,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setTextShaperOptionsVariations(a0:flight.nativeapi.Handles.HandleTextShaperOptions, a1:flight.nativeapi.Handles.HandleCharPtrConstConst, a2:flight.nativeapi.Handles.Handlef32, a3:Int):Bool {
+	public static inline function setTextShaperOptionsVariations(a0:flight.nativeapi.Handles.HandleTextShaperOptions, a1:flight.nativeapi.Handles.HandleCharPtrConstConst, a2:flight.nativeapi.Handles.HandleFloatConst, a3:Int):Bool {
 		#if hl
 		var result = Bindings.setTextShaperOptionsVariations((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), (a2 == null ? null : a2.raw), a3);
 		#else
@@ -65336,7 +65336,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setThreeDsChunkHandlerChunkIds(a0:flight.nativeapi.Handles.HandleThreeDsChunkHandler, a1:flight.nativeapi.Handles.Handleu16, a2:Int):Bool {
+	public static inline function setThreeDsChunkHandlerChunkIds(a0:flight.nativeapi.Handles.HandleThreeDsChunkHandler, a1:flight.nativeapi.Handles.HandleUint16TConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setThreeDsChunkHandlerChunkIds((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -65864,7 +65864,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setTiledTileLayerDataData(a0:flight.nativeapi.Handles.HandleTiledTileLayerData, a1:flight.nativeapi.Handles.Handleu32, a2:Int):Bool {
+	public static inline function setTiledTileLayerDataData(a0:flight.nativeapi.Handles.HandleTiledTileLayerData, a1:flight.nativeapi.Handles.HandleUint32TConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setTiledTileLayerDataData((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -65976,7 +65976,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setTiledTilesetTileAnimation(a0:flight.nativeapi.Handles.HandleTiledTilesetTile, a1:flight.nativeapi.Handles.Handlei32, a2:flight.nativeapi.Handles.Handlei32, a3:Int):Bool {
+	public static inline function setTiledTilesetTileAnimation(a0:flight.nativeapi.Handles.HandleTiledTilesetTile, a1:flight.nativeapi.Handles.HandleInt32TConst, a2:flight.nativeapi.Handles.HandleInt32TConst, a3:Int):Bool {
 		#if hl
 		var result = Bindings.setTiledTilesetTileAnimation((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), (a2 == null ? null : a2.raw), a3);
 		#else
@@ -66112,7 +66112,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setTilemapDataTiles(a0:flight.nativeapi.Handles.HandleTilemapData, a1:flight.nativeapi.Handles.Handlei16, a2:Int):Bool {
+	public static inline function setTilemapDataTiles(a0:flight.nativeapi.Handles.HandleTilemapData, a1:flight.nativeapi.Handles.HandleInt16TConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setTilemapDataTiles((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -66166,7 +66166,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setTilemapTiles(a0:flight.nativeapi.Handles.HandleFlightNode, a1:flight.nativeapi.Handles.Handlei16, a2:Int, a3:Int, a4:Int, a5:Int, a6:Int):Void {
+	public static inline function setTilemapTiles(a0:flight.nativeapi.Handles.HandleFlightNode, a1:flight.nativeapi.Handles.HandleInt16TConst, a2:Int, a3:Int, a4:Int, a5:Int, a6:Int):Void {
 		#if hl
 		Bindings.setTilemapTiles((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2, a3, a4, a5, a6);
 		#else
@@ -66301,7 +66301,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setTimelineSourceOptionsLabels(a0:flight.nativeapi.Handles.HandleTimelineSourceOptions, a1:flight.nativeapi.Handles.Handlei32, a2:flight.nativeapi.Handles.HandleCharPtrConstConst, a3:Int):Bool {
+	public static inline function setTimelineSourceOptionsLabels(a0:flight.nativeapi.Handles.HandleTimelineSourceOptions, a1:flight.nativeapi.Handles.HandleInt32TConst, a2:flight.nativeapi.Handles.HandleCharPtrConstConst, a3:Int):Bool {
 		#if hl
 		var result = Bindings.setTimelineSourceOptionsLabels((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), (a2 == null ? null : a2.raw), a3);
 		#else
@@ -66897,7 +66897,7 @@ class NativeSet {
 		Bindings.setTreeViewControllerSelectedItem((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw));
 		#end
 	}
-	public static inline function setTriangleBatchAttributes(a0:flight.nativeapi.Handles.HandleFlightNode, a1:String, a2:Int, a3:flight.nativeapi.Handles.Handlef32, a4:Int):Bool {
+	public static inline function setTriangleBatchAttributes(a0:flight.nativeapi.Handles.HandleFlightNode, a1:String, a2:Int, a3:flight.nativeapi.Handles.HandleFloatConst, a4:Int):Bool {
 		#if hl
 		var result = Bindings.setTriangleBatchAttributes((a0 == null ? null : a0.raw), (a1 == null ? null : @:privateAccess a1.toUtf8()), a2, (a3 == null ? null : a3.raw), a4);
 		#else
@@ -66905,14 +66905,14 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setTriangleBatchColorRange(a0:flight.nativeapi.Handles.HandleFlightNode, a1:Int, a2:flight.nativeapi.Handles.Handleu32, a3:Int):Void {
+	public static inline function setTriangleBatchColorRange(a0:flight.nativeapi.Handles.HandleFlightNode, a1:Int, a2:flight.nativeapi.Handles.HandleUint32TConst, a3:Int):Void {
 		#if hl
 		Bindings.setTriangleBatchColorRange((a0 == null ? null : a0.raw), a1, (a2 == null ? null : a2.raw), a3);
 		#else
 		Bindings.setTriangleBatchColorRange((a0 == null ? null : a0.raw), a1, (a2 == null ? null : a2.raw), a3);
 		#end
 	}
-	public static inline function setTriangleBatchColors(a0:flight.nativeapi.Handles.HandleFlightNode, a1:flight.nativeapi.Handles.Handleu32, a2:Int):Bool {
+	public static inline function setTriangleBatchColors(a0:flight.nativeapi.Handles.HandleFlightNode, a1:flight.nativeapi.Handles.HandleUint32TConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setTriangleBatchColors((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -66968,14 +66968,14 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setTriangleBatchIndexRange(a0:flight.nativeapi.Handles.HandleFlightNode, a1:Int, a2:flight.nativeapi.Handles.Handleu32, a3:Int):Void {
+	public static inline function setTriangleBatchIndexRange(a0:flight.nativeapi.Handles.HandleFlightNode, a1:Int, a2:flight.nativeapi.Handles.HandleUint32TConst, a3:Int):Void {
 		#if hl
 		Bindings.setTriangleBatchIndexRange((a0 == null ? null : a0.raw), a1, (a2 == null ? null : a2.raw), a3);
 		#else
 		Bindings.setTriangleBatchIndexRange((a0 == null ? null : a0.raw), a1, (a2 == null ? null : a2.raw), a3);
 		#end
 	}
-	public static inline function setTriangleBatchIndices(a0:flight.nativeapi.Handles.HandleFlightNode, a1:flight.nativeapi.Handles.Handleu32, a2:Int):Bool {
+	public static inline function setTriangleBatchIndices(a0:flight.nativeapi.Handles.HandleFlightNode, a1:flight.nativeapi.Handles.HandleUint32TConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setTriangleBatchIndices((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -66983,14 +66983,14 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setTriangleBatchPositionRange(a0:flight.nativeapi.Handles.HandleFlightNode, a1:Int, a2:flight.nativeapi.Handles.Handlef64, a3:Int):Void {
+	public static inline function setTriangleBatchPositionRange(a0:flight.nativeapi.Handles.HandleFlightNode, a1:Int, a2:flight.nativeapi.Handles.HandleDoubleConst, a3:Int):Void {
 		#if hl
 		Bindings.setTriangleBatchPositionRange((a0 == null ? null : a0.raw), a1, (a2 == null ? null : a2.raw), a3);
 		#else
 		Bindings.setTriangleBatchPositionRange((a0 == null ? null : a0.raw), a1, (a2 == null ? null : a2.raw), a3);
 		#end
 	}
-	public static inline function setTriangleBatchPositions(a0:flight.nativeapi.Handles.HandleFlightNode, a1:flight.nativeapi.Handles.Handlef32, a2:Int):Bool {
+	public static inline function setTriangleBatchPositions(a0:flight.nativeapi.Handles.HandleFlightNode, a1:flight.nativeapi.Handles.HandleFloatConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setTriangleBatchPositions((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -67006,14 +67006,14 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setTriangleBatchUvRange(a0:flight.nativeapi.Handles.HandleFlightNode, a1:Int, a2:flight.nativeapi.Handles.Handlef64, a3:Int):Void {
+	public static inline function setTriangleBatchUvRange(a0:flight.nativeapi.Handles.HandleFlightNode, a1:Int, a2:flight.nativeapi.Handles.HandleDoubleConst, a3:Int):Void {
 		#if hl
 		Bindings.setTriangleBatchUvRange((a0 == null ? null : a0.raw), a1, (a2 == null ? null : a2.raw), a3);
 		#else
 		Bindings.setTriangleBatchUvRange((a0 == null ? null : a0.raw), a1, (a2 == null ? null : a2.raw), a3);
 		#end
 	}
-	public static inline function setTriangleBatchUvs(a0:flight.nativeapi.Handles.HandleFlightNode, a1:flight.nativeapi.Handles.Handlef32, a2:Int):Bool {
+	public static inline function setTriangleBatchUvs(a0:flight.nativeapi.Handles.HandleFlightNode, a1:flight.nativeapi.Handles.HandleFloatConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setTriangleBatchUvs((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -67580,7 +67580,7 @@ class NativeSet {
 		Bindings.setVector2((a0 == null ? null : a0.raw), a1, a2);
 		#end
 	}
-	public static inline function setVector2FromFloat32Array(a0:flight.nativeapi.Handles.HandleVector2, a1:Int, a2:flight.nativeapi.Handles.Handlef32, a3:Int):Void {
+	public static inline function setVector2FromFloat32Array(a0:flight.nativeapi.Handles.HandleVector2, a1:Int, a2:flight.nativeapi.Handles.HandleFloatConst, a3:Int):Void {
 		#if hl
 		Bindings.setVector2FromFloat32Array((a0 == null ? null : a0.raw), a1, (a2 == null ? null : a2.raw), a3);
 		#else
@@ -67624,7 +67624,7 @@ class NativeSet {
 		Bindings.setVector3((a0 == null ? null : a0.raw), a1, a2, a3);
 		#end
 	}
-	public static inline function setVector3FromFloat32Array(a0:flight.nativeapi.Handles.HandleVector3, a1:Int, a2:flight.nativeapi.Handles.Handlef32, a3:Int):Void {
+	public static inline function setVector3FromFloat32Array(a0:flight.nativeapi.Handles.HandleVector3, a1:Int, a2:flight.nativeapi.Handles.HandleFloatConst, a3:Int):Void {
 		#if hl
 		Bindings.setVector3FromFloat32Array((a0 == null ? null : a0.raw), a1, (a2 == null ? null : a2.raw), a3);
 		#else
@@ -67676,7 +67676,7 @@ class NativeSet {
 		Bindings.setVector4((a0 == null ? null : a0.raw), a1, a2, a3, a4);
 		#end
 	}
-	public static inline function setVector4FromFloat32Array(a0:flight.nativeapi.Handles.HandleVector4, a1:Int, a2:flight.nativeapi.Handles.Handlef32, a3:Int):Void {
+	public static inline function setVector4FromFloat32Array(a0:flight.nativeapi.Handles.HandleVector4, a1:Int, a2:flight.nativeapi.Handles.HandleFloatConst, a3:Int):Void {
 		#if hl
 		Bindings.setVector4FromFloat32Array((a0 == null ? null : a0.raw), a1, (a2 == null ? null : a2.raw), a3);
 		#else
@@ -68401,7 +68401,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setWgpuBufferWriteRecordData(a0:flight.nativeapi.Handles.HandleWgpuBufferWriteRecord, a1:flight.nativeapi.Handles.Handleu8, a2:Int):Bool {
+	public static inline function setWgpuBufferWriteRecordData(a0:flight.nativeapi.Handles.HandleWgpuBufferWriteRecord, a1:flight.nativeapi.Handles.HandleUint8TConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setWgpuBufferWriteRecordData((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -68481,7 +68481,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setWgpuColorAdjustmentFlushF32Data(a0:flight.nativeapi.Handles.HandleWgpuColorAdjustmentFlushF32, a1:flight.nativeapi.Handles.Handlef32, a2:Int):Bool {
+	public static inline function setWgpuColorAdjustmentFlushF32Data(a0:flight.nativeapi.Handles.HandleWgpuColorAdjustmentFlushF32, a1:flight.nativeapi.Handles.HandleFloatConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setWgpuColorAdjustmentFlushF32Data((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -68497,7 +68497,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setWgpuColorAdjustmentFlushU32Data(a0:flight.nativeapi.Handles.HandleWgpuColorAdjustmentFlushU32, a1:flight.nativeapi.Handles.Handleu32, a2:Int):Bool {
+	public static inline function setWgpuColorAdjustmentFlushU32Data(a0:flight.nativeapi.Handles.HandleWgpuColorAdjustmentFlushU32, a1:flight.nativeapi.Handles.HandleUint32TConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setWgpuColorAdjustmentFlushU32Data((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -68513,7 +68513,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setWgpuColorScaleBiasValuesValues(a0:flight.nativeapi.Handles.HandleWgpuColorScaleBiasValues, a1:flight.nativeapi.Handles.Handlef32, a2:Int):Bool {
+	public static inline function setWgpuColorScaleBiasValuesValues(a0:flight.nativeapi.Handles.HandleWgpuColorScaleBiasValues, a1:flight.nativeapi.Handles.HandleFloatConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setWgpuColorScaleBiasValuesValues((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -68767,7 +68767,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setWgpuEffectApplicationExplanationUnresolvedIndexes(a0:flight.nativeapi.Handles.HandleWgpuEffectApplicationExplanation, a1:flight.nativeapi.Handles.Handleusize, a2:Int):Bool {
+	public static inline function setWgpuEffectApplicationExplanationUnresolvedIndexes(a0:flight.nativeapi.Handles.HandleWgpuEffectApplicationExplanation, a1:flight.nativeapi.Handles.HandleSizeTConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setWgpuEffectApplicationExplanationUnresolvedIndexes((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -69379,7 +69379,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setWgpuSetBindGroupRecordOffsets(a0:flight.nativeapi.Handles.HandleWgpuSetBindGroupRecord, a1:flight.nativeapi.Handles.Handleu32, a2:Int):Bool {
+	public static inline function setWgpuSetBindGroupRecordOffsets(a0:flight.nativeapi.Handles.HandleWgpuSetBindGroupRecord, a1:flight.nativeapi.Handles.HandleUint32TConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setWgpuSetBindGroupRecordOffsets((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -69411,7 +69411,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setWgpuShapeMeshBuffersIndexCapacities(a0:flight.nativeapi.Handles.HandleWgpuShapeMeshBuffers, a1:flight.nativeapi.Handles.Handleu64, a2:Int):Bool {
+	public static inline function setWgpuShapeMeshBuffersIndexCapacities(a0:flight.nativeapi.Handles.HandleWgpuShapeMeshBuffers, a1:flight.nativeapi.Handles.HandleUint64TConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setWgpuShapeMeshBuffersIndexCapacities((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -69419,7 +69419,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setWgpuShapeMeshBuffersVertexCapacities(a0:flight.nativeapi.Handles.HandleWgpuShapeMeshBuffers, a1:flight.nativeapi.Handles.Handleu64, a2:Int):Bool {
+	public static inline function setWgpuShapeMeshBuffersVertexCapacities(a0:flight.nativeapi.Handles.HandleWgpuShapeMeshBuffers, a1:flight.nativeapi.Handles.HandleUint64TConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setWgpuShapeMeshBuffersVertexCapacities((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -69435,7 +69435,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setWgpuShapeMeshIndices(a0:flight.nativeapi.Handles.HandleWgpuShapeMesh, a1:flight.nativeapi.Handles.Handleu16, a2:Int):Bool {
+	public static inline function setWgpuShapeMeshIndices(a0:flight.nativeapi.Handles.HandleWgpuShapeMesh, a1:flight.nativeapi.Handles.HandleUint16TConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setWgpuShapeMeshIndices((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -69443,7 +69443,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setWgpuShapeMeshVertices(a0:flight.nativeapi.Handles.HandleWgpuShapeMesh, a1:flight.nativeapi.Handles.Handlef32, a2:Int):Bool {
+	public static inline function setWgpuShapeMeshVertices(a0:flight.nativeapi.Handles.HandleWgpuShapeMesh, a1:flight.nativeapi.Handles.HandleFloatConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setWgpuShapeMeshVertices((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -69683,7 +69683,7 @@ class NativeSet {
 		#end
 		return result;
 	}
-	public static inline function setWgpuTextureWriteRecordData(a0:flight.nativeapi.Handles.HandleWgpuTextureWriteRecord, a1:flight.nativeapi.Handles.Handleu8, a2:Int):Bool {
+	public static inline function setWgpuTextureWriteRecordData(a0:flight.nativeapi.Handles.HandleWgpuTextureWriteRecord, a1:flight.nativeapi.Handles.HandleUint8TConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.setWgpuTextureWriteRecordData((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -69939,7 +69939,7 @@ class NativeSet {
 		Bindings.setWindowIcon((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), (cast a2 : cpp.ConstCharStar));
 		#end
 	}
-	public static inline function setWindowIconPixels(a0:flight.nativeapi.Handles.HandleHostWindowAppearanceCapability, a1:flight.nativeapi.Handles.HandleRefOfAppWindow, a2:Int, a3:Int, a4:flight.nativeapi.Handles.Handleu8, a5:Int):Bool {
+	public static inline function setWindowIconPixels(a0:flight.nativeapi.Handles.HandleHostWindowAppearanceCapability, a1:flight.nativeapi.Handles.HandleRefOfAppWindow, a2:Int, a3:Int, a4:flight.nativeapi.Handles.HandleUint8TConst, a5:Int):Bool {
 		#if hl
 		var result = Bindings.setWindowIconPixels((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2, a3, (a4 == null ? null : a4.raw), a5);
 		#else

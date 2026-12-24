@@ -25,7 +25,7 @@ extern class Scene2DResources {
 	@:native("createScene2DDocumentImporterRegistry")
 	public static function createScene2dDocumentImporterRegistry():flight._js.Scene2DDocumentImporterRegistry;
 	@:native("registerScene2DDocumentImporter")
-	public static function registerScene2dDocumentImporter(registry:flight._js.Scene2DDocumentImporterRegistry, kind:String, matches:flight._js.Scene2DDocumentImporterMatcher, importDocument:flight._js.Scene2DDocumentImporter):Void;
+	public static function registerScene2dDocumentImporter(registry:flight._js.Scene2DDocumentImporterRegistry, kind:String, matches:Dynamic, importDocument:Dynamic):Void;
 	@:native("unregisterScene2DDocumentImporter")
 	public static function unregisterScene2dDocumentImporter(registry:flight._js.Scene2DDocumentImporterRegistry, kind:String):Bool;
 	@:native("explainScene2DResourceCoverage")

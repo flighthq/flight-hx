@@ -30,7 +30,7 @@ private extern class Bindings {
 	@:native("flight_transform_aabb_by_matrix4")
 	public static function transformAabbByMatrix4(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:cpp.Star<cpp.Void>):Void;
 	@:native("flight_transform_bitmap")
-	public static function transformBitmap(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:cpp.Star<cpp.Void>, a3:Int, a4:Int):Void;
+	public static function transformBitmap(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:cpp.RawConstPointer<cpp.Float64>, a3:Int, a4:Int):Void;
 	@:native("flight_transform_bounding_sphere_by_matrix4")
 	public static function transformBoundingSphereByMatrix4(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:cpp.Star<cpp.Void>):Void;
 	@:native("flight_transform_clip_region")
@@ -60,7 +60,7 @@ class NativeTransform {
 		Bindings.transformAabbByMatrix4((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), (a2 == null ? null : a2.raw));
 		#end
 	}
-	public static inline function transformBitmap(a0:flight.nativeapi.Handles.HandleBitmapRegion, a1:flight.nativeapi.Handles.HandleBitmapRegion, a2:flight.nativeapi.Handles.Handlef64, a3:Int, a4:Int):Void {
+	public static inline function transformBitmap(a0:flight.nativeapi.Handles.HandleBitmapRegion, a1:flight.nativeapi.Handles.HandleBitmapRegion, a2:flight.nativeapi.Handles.HandleDoubleConst, a3:Int, a4:Int):Void {
 		#if hl
 		Bindings.transformBitmap((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), (a2 == null ? null : a2.raw), a3, a4);
 		#else

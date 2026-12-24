@@ -194,10 +194,6 @@ extern class RawP {
 	public static function parseXmlAttributesResultGetValue(arg0:hl.Bytes, arg1:Int):hl.Bytes;
 	@:hlNative("flight", "flight_parse_xml_attributes_result_len")
 	public static function parseXmlAttributesResultLen(arg0:hl.Bytes):Int;
-	@:hlNative("flight", "flight_particle_color_curve_from_keyframes")
-	public static function particleColorCurveFromKeyframes(arg0:hl.Bytes, arg1:hl.Bytes, arg2:Int):Void;
-	@:hlNative("flight", "flight_particle_curve_from_keyframes")
-	public static function particleCurveFromKeyframes(arg0:hl.Bytes, arg1:hl.Bytes, arg2:Int):Void;
 	@:hlNative("flight", "flight_path_morph_issue_contour_closedness_mismatch")
 	public static function pathMorphIssueContourClosednessMismatch():Int;
 	@:hlNative("flight", "flight_path_morph_issue_contour_count_mismatch")

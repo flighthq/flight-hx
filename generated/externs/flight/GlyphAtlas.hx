@@ -38,7 +38,7 @@ extern inline function disableGlyphAtlasGuards(atlas:Dynamic):Void {
 }
 #end
 #if (js && flight_esm)
-extern inline function enableGlyphAtlasGuards(atlas:Dynamic, logState:Dynamic, clock:GlyphAtlasClock):Void {
+extern inline function enableGlyphAtlasGuards(atlas:Dynamic, logState:Dynamic, clock:Dynamic):Void {
 	flight._js._fn.GlyphAtlas.enableGlyphAtlasGuards(atlas, logState, clock);
 }
 #end

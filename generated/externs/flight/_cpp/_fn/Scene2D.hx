@@ -6,7 +6,7 @@ extern class Scene2D {
 	@:native("flight_is_node2d")
 	public static function isNode2d(node:flight._cpp.FlightNode):Bool;
 	@:native("flight_set_node2d_clip")
-	public static function setNode2dClip(source:flight._cpp.FlightNode, value:cpp.Star<cpp.Void>):Bool;
+	public static function setNode2dClip(node:flight._cpp.FlightNode, value:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_apply_animation_clip_to_node2d")
 	public static function applyAnimationClipToNode2d(clip:flight._cpp.AnimationClip, time:Float):Void;
 	@:native("flight_create_html_view")

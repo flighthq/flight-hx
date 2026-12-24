@@ -34,7 +34,7 @@ private extern class Bindings {
 	@:native("flight_convert_bitmap_alpha_type")
 	public static function convertBitmapAlphaType(a0:cpp.Star<cpp.Void>, a1:Int):Void;
 	@:native("flight_convert_bitmap_pixel_order")
-	public static function convertBitmapPixelOrder(a0:cpp.Star<cpp.Void>, a1:Int, a2:cpp.Star<cpp.Void>, a3:Int, a4:Int, a5:Int, a6:Int):Void;
+	public static function convertBitmapPixelOrder(a0:cpp.Star<cpp.Void>, a1:Int, a2:cpp.RawConstPointer<cpp.UInt8>, a3:Int, a4:Int, a5:Int, a6:Int):Void;
 	@:native("flight_convert_light_intensity")
 	public static function convertLightIntensity(a0:Int, a1:Int, a2:Float):Float;
 	@:native("flight_convert_mesh_geometry_layout")
@@ -68,7 +68,7 @@ class NativeConvert {
 		Bindings.convertBitmapAlphaType((a0 == null ? null : a0.raw), a1);
 		#end
 	}
-	public static inline function convertBitmapPixelOrder(a0:flight.nativeapi.Handles.Handleu8, a1:Int, a2:flight.nativeapi.Handles.Handleu8, a3:Int, a4:Int, a5:Int, a6:Int):Void {
+	public static inline function convertBitmapPixelOrder(a0:flight.nativeapi.Handles.Handleu8, a1:Int, a2:flight.nativeapi.Handles.HandleUint8TConst, a3:Int, a4:Int, a5:Int, a6:Int):Void {
 		#if hl
 		Bindings.convertBitmapPixelOrder((a0 == null ? null : a0.raw), a1, (a2 == null ? null : a2.raw), a3, a4, a5, a6);
 		#else

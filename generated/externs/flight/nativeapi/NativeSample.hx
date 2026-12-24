@@ -62,9 +62,9 @@ private extern class Bindings {
 	@:native("flight_sample_morph_shape_paint_bindings")
 	public static function sampleMorphShapePaintBindings(a0:cpp.Star<cpp.Void>, a1:Float):Void;
 	@:native("flight_sample_particle_color_curve")
-	public static function sampleParticleColorCurve(a0:cpp.Star<cpp.Void>, a1:Int, a2:Int, a3:cpp.Star<cpp.Void>, a4:Int, a5:Single):Void;
+	public static function sampleParticleColorCurve(a0:cpp.Star<cpp.Void>, a1:Int, a2:Int, a3:cpp.RawConstPointer<cpp.Float32>, a4:Int, a5:Single):Void;
 	@:native("flight_sample_particle_curve")
-	public static function sampleParticleCurve(a0:cpp.Star<cpp.Void>, a1:Int, a2:Single):Single;
+	public static function sampleParticleCurve(a0:cpp.RawConstPointer<cpp.Float32>, a1:Int, a2:Single):Single;
 	@:native("flight_sample_path_morph")
 	public static function samplePathMorph(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Float):Void;
 	@:native("flight_sample_skeleton_2d_segment_easing")
@@ -161,14 +161,14 @@ class NativeSample {
 		Bindings.sampleMorphShapePaintBindings((a0 == null ? null : a0.raw), a1);
 		#end
 	}
-	public static inline function sampleParticleColorCurve(a0:flight.nativeapi.Handles.Handlef32, a1:Int, a2:Int, a3:flight.nativeapi.Handles.Handlef32, a4:Int, a5:Single):Void {
+	public static inline function sampleParticleColorCurve(a0:flight.nativeapi.Handles.Handlef32, a1:Int, a2:Int, a3:flight.nativeapi.Handles.HandleFloatConst, a4:Int, a5:Single):Void {
 		#if hl
 		Bindings.sampleParticleColorCurve((a0 == null ? null : a0.raw), a1, a2, (a3 == null ? null : a3.raw), a4, a5);
 		#else
 		Bindings.sampleParticleColorCurve((a0 == null ? null : a0.raw), a1, a2, (a3 == null ? null : a3.raw), a4, a5);
 		#end
 	}
-	public static inline function sampleParticleCurve(a0:flight.nativeapi.Handles.Handlef32, a1:Int, a2:Single):Single {
+	public static inline function sampleParticleCurve(a0:flight.nativeapi.Handles.HandleFloatConst, a1:Int, a2:Single):Single {
 		#if hl
 		var result = Bindings.sampleParticleCurve((a0 == null ? null : a0.raw), a1, a2);
 		#else

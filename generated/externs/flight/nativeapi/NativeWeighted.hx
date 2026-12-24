@@ -8,12 +8,12 @@ private extern class Bindings {
 	public static function weightedAverage(a0:hl.Bytes, a1:Int, a2:hl.Bytes, a3:Int):Float;
 	#else
 	@:native("flight_weighted_average")
-	public static function weightedAverage(a0:cpp.Star<cpp.Void>, a1:Int, a2:cpp.Star<cpp.Void>, a3:Int):Float;
+	public static function weightedAverage(a0:cpp.RawConstPointer<cpp.Float64>, a1:Int, a2:cpp.RawConstPointer<cpp.Float64>, a3:Int):Float;
 	#end
 }
 
 class NativeWeighted {
-	public static inline function weightedAverage(a0:flight.nativeapi.Handles.Handlef64, a1:Int, a2:flight.nativeapi.Handles.Handlef64, a3:Int):Float {
+	public static inline function weightedAverage(a0:flight.nativeapi.Handles.HandleDoubleConst, a1:Int, a2:flight.nativeapi.Handles.HandleDoubleConst, a3:Int):Float {
 		#if hl
 		var result = Bindings.weightedAverage((a0 == null ? null : a0.raw), a1, (a2 == null ? null : a2.raw), a3);
 		#else

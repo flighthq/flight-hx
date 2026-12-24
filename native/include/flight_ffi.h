@@ -104,9 +104,9 @@ void * flight_get_material_data_color_scale_bias(void * arg0);
 /* Caller owns the return value; call flight_free_material_data_ref when done. */
 void * flight_get_node_material_data_list_at(const FlightNodeMaterialDataList * arg0, size_t arg1);
 /* Caller owns the return value; call flight_free_abc_file when done. */
-void * flight_read_abc_file(void * arg0, size_t arg1);
+void * flight_read_abc_file(const uint8_t * arg0, size_t arg1);
 /* Caller owns the return value; call flight_read_abc_instructions_result_free when done. */
-void * flight_read_abc_instructions(void * arg0, size_t arg1);
+void * flight_read_abc_instructions(const uint8_t * arg0, size_t arg1);
 size_t flight_read_abc_instructions_result_len(void * arg0);
 /* Borrowed return; do not free; valid while the flight_read_abc_instructions result handle remains alive. */
 void * flight_read_abc_instructions_result_get(void * arg0, size_t arg1);
@@ -125,7 +125,7 @@ uint8_t flight_set_abc_instruction_opcode(void * arg0, uint8_t arg1);
 /* Reports the operands length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_abc_instruction_operands(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces operands with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_abc_instruction_operands(void * arg0, void * arg1, size_t arg2);
+bool flight_set_abc_instruction_operands(void * arg0, const int64_t * arg1, size_t arg2);
 bool flight_announce_accessibility(void * arg0, const char * arg1, int32_t arg2, uint32_t * arg3);
 bool flight_clear_accessibility_tree(void * arg0, uint32_t * arg1);
 void flight_destroy_accessibility(void * arg0);
@@ -230,7 +230,7 @@ void * flight_create_channel_mixer_adjustment(void * arg0);
 uint32_t flight_color_adjustment_affine(void);
 uint32_t flight_color_adjustment_channel_mixing(void);
 uint32_t flight_color_adjustment_none(void);
-bool flight_is_affine_color_matrix(void * arg0);
+bool flight_is_affine_color_matrix(const float * arg0);
 /* Caller owns the return value; call flight_free_f32_array_20 when done. */
 void * flight_resolve_color_adjustments_color_matrix(const void * const * arg0, size_t arg1);
 uint32_t flight_resolve_color_adjustments_color_scale_bias(const void * const * arg0, size_t arg1, void * arg2);
@@ -290,7 +290,7 @@ void * flight_create_color_lut_cache(void);
 /* Caller owns the return value; call flight_free_color_lut when done. */
 void * flight_bake_color_lut_for_run(void * arg0, const void * const * arg1, size_t arg2, int64_t arg3);
 /* Caller owns the return value; call flight_free_color_matrix_adjustment when done. */
-void * flight_create_color_matrix_adjustment(void * arg0);
+void * flight_create_color_matrix_adjustment(const float * arg0);
 /* Borrowed return; do not free; valid while the operation input handle remains alive. */
 void * flight_get_adjustment_color_matrix__brightness_contrast_adjustment(void * arg0);
 /* Borrowed return; do not free; valid while the operation input handle remains alive. */
@@ -336,9 +336,9 @@ bool flight_is_color_matrix_adjustment__tint_adjustment(void * arg0);
 /* Caller owns the return value; call flight_free_f32_array_20 when done. */
 void * flight_create_brightness_color_matrix(float arg0);
 /* Caller owns the return value; call flight_free_f32_array_20 when done. */
-void * flight_create_channel_mixer_color_matrix(void * arg0, void * arg1, void * arg2);
+void * flight_create_channel_mixer_color_matrix(const float * arg0, const float * arg1, const float * arg2);
 /* Caller owns the return value; call flight_free_f32_array_20 when done. */
-void * flight_create_color_balance_color_matrix(void * arg0, void * arg1, void * arg2);
+void * flight_create_color_balance_color_matrix(const float * arg0, const float * arg1, const float * arg2);
 /* Caller owns the return value; call flight_free_f32_array_20 when done. */
 void * flight_create_color_matrix_from_tint(uint32_t arg0, float arg1);
 /* Caller owns the return value; call flight_free_f32_array_20 when done. */
@@ -369,12 +369,12 @@ void * flight_create_technicolor_color_matrix(void);
 void * flight_create_vintage_color_matrix(void);
 /* Caller owns the return value; call flight_free_f32_array_20 when done. */
 void * flight_create_white_balance_color_matrix(float arg0, float arg1);
-uint32_t flight_apply_color_matrix_to_color(void * arg0, uint32_t arg1);
+uint32_t flight_apply_color_matrix_to_color(const float * arg0, uint32_t arg1);
 size_t flight_color_matrix_length(void);
-void flight_concat_color_matrix(void * arg0, void * arg1);
+void flight_concat_color_matrix(void * arg0, const float * arg1);
 /* Caller owns the return value; call flight_free_f32_array_20 when done. */
 void * flight_fuse_color_matrices(const void * const * arg0, size_t arg1);
-void flight_multiply_color_matrix(void * arg0, void * arg1, void * arg2);
+void flight_multiply_color_matrix(void * arg0, const float * arg1, const float * arg2);
 /* Caller owns the return value; call flight_free_color_scale_bias_adjustment when done. */
 void * flight_create_color_scale_bias_adjustment(void * arg0);
 /* Caller owns the return value; call flight_free_exposure_adjustment when done. */
@@ -472,7 +472,7 @@ uint32_t flight_set_color_lut_size(void * arg0, uint32_t arg1);
 /* Reports the samples length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_color_lut_samples(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces samples with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_color_lut_samples(void * arg0, void * arg1, size_t arg2);
+bool flight_set_color_lut_samples(void * arg0, const float * arg1, size_t arg2);
 bool flight_has_color_lut_cache_signature(void * arg0);
 bool flight_clear_color_lut_cache_signature(void * arg0);
 /* Caller owns the return value; call flight_free_string when done. */
@@ -545,7 +545,7 @@ bool flight_clear_sepia_adjustment_options_intensity(void * arg0);
 bool flight_get_sepia_adjustment_options_intensity(void * arg0, float * arg1);
 bool flight_set_sepia_adjustment_options_intensity(void * arg0, float arg1);
 /* Caller owns the return value; call flight_free_amf_decode_result when done. */
-void * flight_decode_amf0_value(void * arg0, size_t arg1, size_t arg2);
+void * flight_decode_amf0_value(const uint8_t * arg0, size_t arg1, size_t arg2);
 /* Caller owns the return value; call flight_encode_amf0_value_result_free when done. */
 void * flight_encode_amf0_value(void * arg0);
 size_t flight_encode_amf0_value_result_len(void * arg0);
@@ -553,11 +553,11 @@ size_t flight_encode_amf0_value_result_len(void * arg0);
 void * flight_encode_amf0_value_result_get(void * arg0, size_t arg1);
 void flight_encode_amf0_value_result_free(void * arg0);
 /* Caller owns the return value; call flight_free_amf_decode_explanation when done. */
-void * flight_explain_amf0_value_decode(void * arg0, size_t arg1, size_t arg2);
+void * flight_explain_amf0_value_decode(const uint8_t * arg0, size_t arg1, size_t arg2);
 /* Caller owns the return value; call flight_free_amf_encode_explanation when done. */
 void * flight_explain_amf0_value_encode(void * arg0);
 /* Caller owns the return value; call flight_free_amf_decode_result when done. */
-void * flight_decode_amf3_value(void * arg0, size_t arg1, size_t arg2);
+void * flight_decode_amf3_value(const uint8_t * arg0, size_t arg1, size_t arg2);
 /* Caller owns the return value; call flight_encode_amf3_value_result_free when done. */
 void * flight_encode_amf3_value(void * arg0);
 size_t flight_encode_amf3_value_result_len(void * arg0);
@@ -565,7 +565,7 @@ size_t flight_encode_amf3_value_result_len(void * arg0);
 void * flight_encode_amf3_value_result_get(void * arg0, size_t arg1);
 void flight_encode_amf3_value_result_free(void * arg0);
 /* Caller owns the return value; call flight_free_amf_decode_explanation when done. */
-void * flight_explain_amf3_value_decode(void * arg0, size_t arg1, size_t arg2);
+void * flight_explain_amf3_value_decode(const uint8_t * arg0, size_t arg1, size_t arg2);
 /* Caller owns the return value; call flight_free_amf_encode_explanation when done. */
 void * flight_explain_amf3_value_encode(void * arg0);
 /* Borrowed return; do not free; valid while the root input handle remains alive. */
@@ -597,13 +597,13 @@ bool flight_set_amf_double_vector_is_fixed(void * arg0, bool arg1);
 /* Reports the values length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_amf_double_vector_values(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces values with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_amf_double_vector_values(void * arg0, void * arg1, size_t arg2);
+bool flight_set_amf_double_vector_values(void * arg0, const double * arg1, size_t arg2);
 bool flight_get_amf_int_vector_is_fixed(void * arg0);
 bool flight_set_amf_int_vector_is_fixed(void * arg0, bool arg1);
 /* Reports the values length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_amf_int_vector_values(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces values with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_amf_int_vector_values(void * arg0, void * arg1, size_t arg2);
+bool flight_set_amf_int_vector_values(void * arg0, const int32_t * arg1, size_t arg2);
 bool flight_get_amf_object_is_dynamic(void * arg0);
 bool flight_set_amf_object_is_dynamic(void * arg0, bool arg1);
 /* Returns an owned copy of the type_name text, or NULL for a NULL handle. */
@@ -623,7 +623,7 @@ bool flight_set_amf_uint_vector_is_fixed(void * arg0, bool arg1);
 /* Reports the values length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_amf_uint_vector_values(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces values with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_amf_uint_vector_values(void * arg0, void * arg1, size_t arg2);
+bool flight_set_amf_uint_vector_values(void * arg0, const uint32_t * arg1, size_t arg2);
 size_t flight_get_amf_reference_index(void * arg0);
 size_t flight_set_amf_reference_index(void * arg0, size_t arg1);
 /* Returns the reason discriminant; 0 for a NULL handle. */
@@ -632,9 +632,9 @@ uint32_t flight_get_amf_encode_explanation_reason(void * arg0);
 bool flight_set_amf_encode_explanation_reason(void * arg0, uint32_t arg1);
 /* Caller owns the return value; call flight_free_animation_sample_accumulator when done. */
 void * flight_create_animation_sample_accumulator(size_t arg0, bool arg1);
-void flight_accumulate_animation_sample(void * arg0, void * arg1, size_t arg2, float arg3);
-void flight_add_animation_sample(void * arg0, size_t arg1, void * arg2, size_t arg3, void * arg4, size_t arg5, float arg6, bool arg7);
-void flight_blend_animation_samples(void * arg0, size_t arg1, void * arg2, size_t arg3, void * arg4, size_t arg5, float arg6, bool arg7);
+void flight_accumulate_animation_sample(void * arg0, const double * arg1, size_t arg2, float arg3);
+void flight_add_animation_sample(void * arg0, size_t arg1, const double * arg2, size_t arg3, const double * arg4, size_t arg5, float arg6, bool arg7);
+void flight_blend_animation_samples(void * arg0, size_t arg1, const double * arg2, size_t arg3, const double * arg4, size_t arg5, float arg6, bool arg7);
 bool flight_finish_animation_sample(void * arg0, size_t arg1, void * arg2);
 void flight_reset_animation_sample_accumulator(void * arg0);
 /* Caller owns the return value; call flight_free_animation_blend_tree when done. */
@@ -710,7 +710,7 @@ uint8_t flight_animation_loop_mode_repeat(void);
 /* Reports the sample_scratch length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_animation_blend_tree_sample_scratch(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces sample_scratch with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_animation_blend_tree_sample_scratch(void * arg0, void * arg1, size_t arg2);
+bool flight_set_animation_blend_tree_sample_scratch(void * arg0, const double * arg1, size_t arg2);
 size_t flight_get_animation_blend_tree_channel_source_channel_index(void * arg0);
 size_t flight_set_animation_blend_tree_channel_source_channel_index(void * arg0, size_t arg1);
 size_t flight_get_animation_blend_tree_channel_source_input_index(void * arg0);
@@ -733,11 +733,11 @@ double flight_set_animation_crossfade_elapsed(void * arg0, double arg1);
 /* Reports the from_sample length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_animation_crossfade_from_sample(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces from_sample with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_animation_crossfade_from_sample(void * arg0, void * arg1, size_t arg2);
+bool flight_set_animation_crossfade_from_sample(void * arg0, const double * arg1, size_t arg2);
 /* Reports the to_sample length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_animation_crossfade_to_sample(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces to_sample with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_animation_crossfade_to_sample(void * arg0, void * arg1, size_t arg2);
+bool flight_set_animation_crossfade_to_sample(void * arg0, const double * arg1, size_t arg2);
 float flight_get_animation_crossfade_weight(void * arg0);
 float flight_set_animation_crossfade_weight(void * arg0, float arg1);
 bool flight_has_animation_crossfade_channel_from_index(void * arg0);
@@ -753,7 +753,7 @@ bool flight_set_animation_layer_additive(void * arg0, bool arg1);
 bool flight_has_animation_layer_channel_indices(void * arg0);
 bool flight_clear_animation_layer_channel_indices(void * arg0);
 bool flight_get_animation_layer_channel_indices(void * arg0, void * arg1, size_t arg2, void * arg3);
-bool flight_set_animation_layer_channel_indices(void * arg0, void * arg1, size_t arg2);
+bool flight_set_animation_layer_channel_indices(void * arg0, const size_t * arg1, size_t arg2);
 float flight_get_animation_layer_weight(void * arg0);
 bool flight_has_animation_layer_options_additive(void * arg0);
 bool flight_clear_animation_layer_options_additive(void * arg0);
@@ -762,7 +762,7 @@ bool flight_set_animation_layer_options_additive(void * arg0, bool arg1);
 bool flight_has_animation_layer_options_channel_indices(void * arg0);
 bool flight_clear_animation_layer_options_channel_indices(void * arg0);
 bool flight_get_animation_layer_options_channel_indices(void * arg0, void * arg1, size_t arg2, void * arg3);
-bool flight_set_animation_layer_options_channel_indices(void * arg0, void * arg1, size_t arg2);
+bool flight_set_animation_layer_options_channel_indices(void * arg0, const size_t * arg1, size_t arg2);
 bool flight_has_animation_layer_options_weight(void * arg0);
 bool flight_clear_animation_layer_options_weight(void * arg0);
 bool flight_get_animation_layer_options_weight(void * arg0, float * arg1);
@@ -770,7 +770,7 @@ bool flight_set_animation_layer_options_weight(void * arg0, float arg1);
 /* Reports the sample_scratch length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_animation_layer_stack_sample_scratch(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces sample_scratch with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_animation_layer_stack_sample_scratch(void * arg0, void * arg1, size_t arg2);
+bool flight_set_animation_layer_stack_sample_scratch(void * arg0, const double * arg1, size_t arg2);
 size_t flight_get_animation_layer_stack_channel_source_channel_index(void * arg0);
 size_t flight_set_animation_layer_stack_channel_source_channel_index(void * arg0, size_t arg1);
 size_t flight_get_animation_layer_stack_channel_source_layer_index(void * arg0);
@@ -790,31 +790,31 @@ size_t flight_set_animation_root_motion_extractor_channel_index(void * arg0, siz
 /* Reports the cycle_delta length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_animation_root_motion_extractor_cycle_delta(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces cycle_delta with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_animation_root_motion_extractor_cycle_delta(void * arg0, void * arg1, size_t arg2);
+bool flight_set_animation_root_motion_extractor_cycle_delta(void * arg0, const double * arg1, size_t arg2);
 /* Reports the from_motion length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_animation_root_motion_extractor_from_motion(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces from_motion with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_animation_root_motion_extractor_from_motion(void * arg0, void * arg1, size_t arg2);
+bool flight_set_animation_root_motion_extractor_from_motion(void * arg0, const double * arg1, size_t arg2);
 /* Reports the from_sample length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_animation_root_motion_extractor_from_sample(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces from_sample with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_animation_root_motion_extractor_from_sample(void * arg0, void * arg1, size_t arg2);
+bool flight_set_animation_root_motion_extractor_from_sample(void * arg0, const double * arg1, size_t arg2);
 /* Reports the power_scratch length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_animation_root_motion_extractor_power_scratch(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces power_scratch with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_animation_root_motion_extractor_power_scratch(void * arg0, void * arg1, size_t arg2);
+bool flight_set_animation_root_motion_extractor_power_scratch(void * arg0, const double * arg1, size_t arg2);
 /* Reports the start_sample length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_animation_root_motion_extractor_start_sample(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces start_sample with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_animation_root_motion_extractor_start_sample(void * arg0, void * arg1, size_t arg2);
+bool flight_set_animation_root_motion_extractor_start_sample(void * arg0, const double * arg1, size_t arg2);
 /* Reports the to_motion length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_animation_root_motion_extractor_to_motion(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces to_motion with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_animation_root_motion_extractor_to_motion(void * arg0, void * arg1, size_t arg2);
+bool flight_set_animation_root_motion_extractor_to_motion(void * arg0, const double * arg1, size_t arg2);
 /* Reports the to_sample length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_animation_root_motion_extractor_to_sample(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces to_sample with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_animation_root_motion_extractor_to_sample(void * arg0, void * arg1, size_t arg2);
+bool flight_set_animation_root_motion_extractor_to_sample(void * arg0, const double * arg1, size_t arg2);
 size_t flight_get_animation_sample_accumulator_components(void * arg0);
 size_t flight_set_animation_sample_accumulator_components(void * arg0, size_t arg1);
 bool flight_get_animation_sample_accumulator_quaternion(void * arg0);
@@ -822,7 +822,7 @@ bool flight_set_animation_sample_accumulator_quaternion(void * arg0, bool arg1);
 /* Reports the values length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_animation_sample_accumulator_values(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces values with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_animation_sample_accumulator_values(void * arg0, void * arg1, size_t arg2);
+bool flight_set_animation_sample_accumulator_values(void * arg0, const double * arg1, size_t arg2);
 float flight_get_animation_sample_accumulator_weight(void * arg0);
 float flight_set_animation_sample_accumulator_weight(void * arg0, float arg1);
 size_t flight_get_animation_state_machine_current_state_index(void * arg0);
@@ -830,11 +830,11 @@ size_t flight_set_animation_state_machine_current_state_index(void * arg0, size_
 /* Reports the from_sample length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_animation_state_machine_from_sample(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces from_sample with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_animation_state_machine_from_sample(void * arg0, void * arg1, size_t arg2);
+bool flight_set_animation_state_machine_from_sample(void * arg0, const double * arg1, size_t arg2);
 /* Reports the to_sample length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_animation_state_machine_to_sample(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces to_sample with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_animation_state_machine_to_sample(void * arg0, void * arg1, size_t arg2);
+bool flight_set_animation_state_machine_to_sample(void * arg0, const double * arg1, size_t arg2);
 double flight_get_animation_state_machine_transition_duration(void * arg0);
 double flight_set_animation_state_machine_transition_duration(void * arg0, double arg1);
 double flight_get_animation_state_machine_transition_elapsed(void * arg0);
@@ -857,11 +857,11 @@ bool flight_set_animation_state_machine_state_name(void * arg0, const char * arg
 /* Reports the times length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_animation_track_times(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces times with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_animation_track_times(void * arg0, void * arg1, size_t arg2);
+bool flight_set_animation_track_times(void * arg0, const double * arg1, size_t arg2);
 /* Reports the values length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_animation_track_values(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces values with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_animation_track_values(void * arg0, void * arg1, size_t arg2);
+bool flight_set_animation_track_values(void * arg0, const double * arg1, size_t arg2);
 size_t flight_get_animation_track_components(void * arg0);
 size_t flight_set_animation_track_components(void * arg0, size_t arg1);
 bool flight_get_animation_track_quaternion(void * arg0);
@@ -1016,7 +1016,7 @@ void flight_set_window_frame(void * arg0, void * arg1, bool arg2);
 void flight_set_window_fullscreen(void * arg0, void * arg1, bool arg2);
 void flight_set_window_has_shadow(void * arg0, void * arg1, bool arg2);
 void flight_set_window_icon(void * arg0, void * arg1, const char * arg2);
-bool flight_set_window_icon_pixels(void * arg0, void * arg1, uint32_t arg2, uint32_t arg3, void * arg4, size_t arg5);
+bool flight_set_window_icon_pixels(void * arg0, void * arg1, uint32_t arg2, uint32_t arg3, const uint8_t * arg4, size_t arg5);
 void flight_set_window_maximum_size(void * arg0, void * arg1, float arg2, float arg3);
 void flight_set_window_menu_bar_visible(void * arg0, void * arg1, bool arg2);
 void flight_set_window_minimum_size(void * arg0, void * arg1, float arg2, float arg3);
@@ -1282,7 +1282,7 @@ size_t flight_get_asset_load_progress_total(void * arg0);
 size_t flight_set_asset_load_progress_total(void * arg0, size_t arg1);
 /* Caller owns the return value; call flight_free_audio_buffer_ref when done. */
 void * flight_create_audio_buffer(size_t arg0, size_t arg1, float arg2);
-void flight_copy_to_audio_buffer_channel(void * arg0, void * arg1, size_t arg2, size_t arg3);
+void flight_copy_to_audio_buffer_channel(void * arg0, const float * arg1, size_t arg2, size_t arg3);
 /* Borrowed return; do not free; valid while the audio_decode input handle remains alive. */
 void * flight_get_audio_decode_slot(void * arg0, const char * arg1);
 bool flight_has_audio_decode_slot(void * arg0, const char * arg1);
@@ -1554,7 +1554,7 @@ void * flight_share_bitmap(void * arg0 /* ownership transferred; do not use or f
 uint32_t flight_get_bitmap_height(void * arg0);
 uint32_t flight_get_bitmap_width(void * arg0);
 /* An input may be the same object as out: the call reads its value as it was before the call and writes out as for distinct objects. NULL out or input is refused without writing anything. */
-void flight_transform_bitmap(void * arg0, void * arg1, void * arg2, uint32_t arg3, uint32_t arg4);
+void flight_transform_bitmap(void * arg0, void * arg1, const double * arg2, uint32_t arg3, uint32_t arg4);
 /* An input may be the same object as out: the call reads its value as it was before the call and writes out as for distinct objects. NULL out or input is refused without writing anything. */
 void flight_copy_bitmap_alpha(void * arg0, void * arg1);
 void flight_multiply_bitmap_alpha(void * arg0, float arg1);
@@ -1564,10 +1564,10 @@ void * flight_create_bitmap_bevel_options(void);
 void flight_bevel_bitmap(void * arg0, size_t arg1, void * arg2, size_t arg3, void * arg4, void * arg5);
 /* Caller owns the return value; call flight_free_bitmap_box_blur_options when done. */
 void * flight_create_bitmap_box_blur_options(void);
-void flight_blur_bitmap_pixels_horizontal(void * arg0, size_t arg1, void * arg2, size_t arg3, int32_t arg4, int32_t arg5, int32_t arg6);
-void flight_blur_bitmap_pixels_horizontal_weighted(void * arg0, size_t arg1, void * arg2, size_t arg3, int32_t arg4, int32_t arg5, void * arg6, size_t arg7);
-void flight_blur_bitmap_pixels_vertical(void * arg0, size_t arg1, void * arg2, size_t arg3, int32_t arg4, int32_t arg5, int32_t arg6);
-void flight_blur_bitmap_pixels_vertical_weighted(void * arg0, size_t arg1, void * arg2, size_t arg3, int32_t arg4, int32_t arg5, void * arg6, size_t arg7);
+void flight_blur_bitmap_pixels_horizontal(void * arg0, size_t arg1, const uint8_t * arg2, size_t arg3, int32_t arg4, int32_t arg5, int32_t arg6);
+void flight_blur_bitmap_pixels_horizontal_weighted(void * arg0, size_t arg1, const uint8_t * arg2, size_t arg3, int32_t arg4, int32_t arg5, const float * arg6, size_t arg7);
+void flight_blur_bitmap_pixels_vertical(void * arg0, size_t arg1, const uint8_t * arg2, size_t arg3, int32_t arg4, int32_t arg5, int32_t arg6);
+void flight_blur_bitmap_pixels_vertical_weighted(void * arg0, size_t arg1, const uint8_t * arg2, size_t arg3, int32_t arg4, int32_t arg5, const float * arg6, size_t arg7);
 void flight_box_blur_bitmap(void * arg0, size_t arg1, void * arg2, size_t arg3, void * arg4, void * arg5);
 void flight_compute_gaussian_kernel(void * arg0, size_t arg1, size_t arg2, float arg3);
 void flight_gaussian_blur_bitmap(void * arg0, size_t arg1, void * arg2, size_t arg3, void * arg4, float arg5, float arg6, int32_t arg7);
@@ -1582,8 +1582,8 @@ void flight_build_bitmap_hue_rotation_color_matrix(void * arg0, float arg1);
 void flight_build_bitmap_invert_color_matrix(void * arg0);
 void flight_build_bitmap_saturation_color_matrix(void * arg0, float arg1);
 void flight_build_bitmap_sepia_color_matrix(void * arg0);
-void flight_color_matrix_bitmap(void * arg0, size_t arg1, void * arg2, void * arg3, size_t arg4);
-void flight_concat_bitmap_color_matrix(void * arg0, void * arg1, void * arg2);
+void flight_color_matrix_bitmap(void * arg0, size_t arg1, void * arg2, const float * arg3, size_t arg4);
+void flight_concat_bitmap_color_matrix(void * arg0, const float * arg1, const float * arg2);
 void flight_set_bitmap_color_matrix_identity(void * arg0);
 /* Borrowed handles are compared by allocation before locking. Shared aliases take one read lock; any pair containing a mutable borrow returns this function's ordinary invalid-parameter sentinel when both handles refer to one allocation. Distinct allocations are locked in allocation order. */
 /* Caller owns the return value; call flight_free_bitmap_ref when done. */
@@ -1591,13 +1591,13 @@ void * flight_compare_bitmap(void * arg0, void * arg1);
 /* Borrowed handles are compared by allocation before locking. Shared aliases take one read lock; any pair containing a mutable borrow returns this function's ordinary invalid-parameter sentinel when both handles refer to one allocation. Distinct allocations are locked in allocation order. */
 /* Caller owns the return value; call flight_free_bitmap_mismatch when done. */
 void * flight_get_bitmap_mismatch(void * arg0, void * arg1, uint32_t arg2);
-void flight_composite_bitmap_pixels(void * arg0, void * arg1, size_t arg2, uint32_t arg3);
+void flight_composite_bitmap_pixels(void * arg0, const uint8_t * arg1, size_t arg2, uint32_t arg3);
 /* An input may be the same object as out: the call reads its value as it was before the call and writes out as for distinct objects. NULL out or input is refused without writing anything. */
 void flight_composite_bitmap_region(void * arg0, void * arg1, uint32_t arg2);
 void flight_extract_bitmap_pixels(void * arg0, size_t arg1, void * arg2);
 void flight_extract_bitmap_pixels32(void * arg0, size_t arg1, void * arg2);
-void flight_write_bitmap_pixels(void * arg0, void * arg1, size_t arg2);
-void flight_write_bitmap_pixels32(void * arg0, void * arg1, size_t arg2);
+void flight_write_bitmap_pixels(void * arg0, const uint8_t * arg1, size_t arg2);
+void flight_write_bitmap_pixels32(void * arg0, const uint32_t * arg1, size_t arg2);
 /* Caller owns the return value; call flight_free_bitmap_convolution_options when done. */
 void * flight_create_bitmap_convolution_options(void);
 void flight_convolve_bitmap(void * arg0, size_t arg1, void * arg2, void * arg3);
@@ -1640,20 +1640,20 @@ void * flight_parse_bitmap_fingerprint(const char * arg0);
 void flight_flip_bitmap_horizontal(void * arg0, void * arg1);
 /* An input may be the same object as out: the call reads its value as it was before the call and writes out as for distinct objects. NULL out or input is refused without writing anything. */
 void flight_flip_bitmap_vertical(void * arg0, void * arg1);
-void flight_convert_bitmap_pixel_order(void * arg0, size_t arg1, void * arg2, size_t arg3, size_t arg4, uint32_t arg5, uint32_t arg6);
-void flight_premultiply_bitmap_pixels(void * arg0, size_t arg1, void * arg2, size_t arg3, size_t arg4);
-void flight_unpremultiply_bitmap_pixels(void * arg0, size_t arg1, void * arg2, size_t arg3, size_t arg4);
+void flight_convert_bitmap_pixel_order(void * arg0, size_t arg1, const uint8_t * arg2, size_t arg3, size_t arg4, uint32_t arg5, uint32_t arg6);
+void flight_premultiply_bitmap_pixels(void * arg0, size_t arg1, const uint8_t * arg2, size_t arg3, size_t arg4);
+void flight_unpremultiply_bitmap_pixels(void * arg0, size_t arg1, const uint8_t * arg2, size_t arg3, size_t arg4);
 /* Caller owns the return value; call flight_free_bitmap_ref when done. */
 void * flight_create_bitmap_from_image_source(void * arg0, void * arg1, uint32_t arg2, uint32_t arg3);
 /* Caller owns the return value; call flight_free_bitmap_gradient_bevel_options when done. */
 void * flight_create_bitmap_gradient_bevel_options(void);
 /* Caller owns the return value; call flight_free_bitmap_gradient_glow_options when done. */
 void * flight_create_bitmap_gradient_glow_options(void);
-void flight_build_bitmap_gradient_ramp(void * arg0, size_t arg1, void * arg2, size_t arg3, void * arg4, size_t arg5, void * arg6, size_t arg7);
-void flight_gradient_bevel_bitmap(void * arg0, size_t arg1, void * arg2, size_t arg3, void * arg4, void * arg5, size_t arg6, void * arg7);
-void flight_gradient_glow_bitmap(void * arg0, size_t arg1, void * arg2, size_t arg3, void * arg4, void * arg5, size_t arg6, void * arg7);
-void flight_fill_bitmap_linear_gradient(void * arg0, void * arg1, size_t arg2, float arg3, float arg4, float arg5, float arg6, uint32_t arg7);
-void flight_fill_bitmap_radial_gradient(void * arg0, void * arg1, size_t arg2, float arg3, float arg4, float arg5, float arg6, float arg7, uint32_t arg8);
+void flight_build_bitmap_gradient_ramp(void * arg0, size_t arg1, const uint32_t * arg2, size_t arg3, const float * arg4, size_t arg5, const float * arg6, size_t arg7);
+void flight_gradient_bevel_bitmap(void * arg0, size_t arg1, void * arg2, size_t arg3, void * arg4, const uint8_t * arg5, size_t arg6, void * arg7);
+void flight_gradient_glow_bitmap(void * arg0, size_t arg1, void * arg2, size_t arg3, void * arg4, const uint8_t * arg5, size_t arg6, void * arg7);
+void flight_fill_bitmap_linear_gradient(void * arg0, const uint8_t * arg1, size_t arg2, float arg3, float arg4, float arg5, float arg6, uint32_t arg7);
+void flight_fill_bitmap_radial_gradient(void * arg0, const uint8_t * arg1, size_t arg2, float arg3, float arg4, float arg5, float arg6, float arg7, uint32_t arg8);
 /* An input may be the same object as out: the call reads its value as it was before the call and writes out as for distinct objects. NULL out or input is refused without writing anything. */
 void flight_equalize_bitmap_histogram(void * arg0, void * arg1);
 /* Caller owns the return value; call flight_free_bitmap_histogram when done. */
@@ -1671,7 +1671,7 @@ void flight_fill_bitmap_noise(void * arg0, uint32_t arg1, uint8_t arg2, uint8_t 
 void flight_fill_bitmap_perlin_noise(void * arg0, double arg1, double arg2, int32_t arg3, int32_t arg4, bool arg5, bool arg6, uint32_t arg7);
 void flight_fill_bitmap_turbulence(void * arg0, double arg1, double arg2, int32_t arg3, int32_t arg4, bool arg5, bool arg6, uint32_t arg7);
 /* An input may be the same object as out: the call reads its value as it was before the call and writes out as for distinct objects. NULL out or input is refused without writing anything. */
-void flight_apply_bitmap_palette_map(void * arg0, void * arg1, void * arg2, size_t arg3, void * arg4, size_t arg5, void * arg6, size_t arg7, void * arg8, size_t arg9);
+void flight_apply_bitmap_palette_map(void * arg0, void * arg1, const uint8_t * arg2, size_t arg3, const uint8_t * arg4, size_t arg5, const uint8_t * arg6, size_t arg7, const uint8_t * arg8, size_t arg9);
 uint32_t flight_get_bitmap_pixel(void * arg0, uint32_t arg1, uint32_t arg2);
 uint8_t flight_get_bitmap_pixel_channel(void * arg0, uint32_t arg1, uint32_t arg2, uint32_t arg3);
 uint8_t flight_get_bitmap_pixel_luminance(void * arg0, uint32_t arg1, uint32_t arg2);
@@ -1716,7 +1716,7 @@ void flight_inner_shadow_bitmap(void * arg0, size_t arg1, void * arg2, size_t ar
 void * flight_create_bitmap_sharpen_options(void);
 void flight_sharpen_bitmap(void * arg0, size_t arg1, void * arg2, size_t arg3, void * arg4, void * arg5);
 /* An input may be the same object as out: the call reads its value as it was before the call and writes out as for distinct objects. NULL out or input is refused without writing anything. */
-void flight_apply_bitmap_curve(void * arg0, void * arg1, void * arg2, size_t arg3, void * arg4, size_t arg5, void * arg6, size_t arg7, void * arg8, size_t arg9);
+void flight_apply_bitmap_curve(void * arg0, void * arg1, const uint8_t * arg2, size_t arg3, const uint8_t * arg4, size_t arg5, const uint8_t * arg6, size_t arg7, const uint8_t * arg8, size_t arg9);
 /* An input may be the same object as out: the call reads its value as it was before the call and writes out as for distinct objects. NULL out or input is refused without writing anything. */
 void flight_apply_bitmap_levels(void * arg0, void * arg1, float arg2, float arg3, float arg4);
 /* An input may be the same object as out: the call reads its value as it was before the call and writes out as for distinct objects. NULL out or input is refused without writing anything. */
@@ -1727,9 +1727,9 @@ uint32_t flight_apply_bitmap_threshold(void * arg0, void * arg1, uint32_t arg2, 
 void flight_merge_bitmap(void * arg0, void * arg1, float arg2, float arg3, float arg4, float arg5);
 void flight_scroll_bitmap(void * arg0, int32_t arg1, int32_t arg2);
 /* An input may be the same object as out: the call reads its value as it was before the call and writes out as for distinct objects. NULL out or input is refused without writing anything. */
-void flight_warp_bitmap(void * arg0, void * arg1, void * arg2, uint32_t arg3, uint32_t arg4);
+void flight_warp_bitmap(void * arg0, void * arg1, const double * arg2, uint32_t arg3, uint32_t arg4);
 /* An input may be the same object as out: the call reads its value as it was before the call and writes out as for distinct objects. NULL out or input is refused without writing anything. */
-void flight_warp_bitmap_quad(void * arg0, void * arg1, void * arg2, uint32_t arg3, uint32_t arg4);
+void flight_warp_bitmap_quad(void * arg0, void * arg1, const double * arg2, uint32_t arg3, uint32_t arg4);
 /* Caller owns the return value; call flight_free_bitmap_readback_explanation when done. */
 void * flight_explain_bitmap_readback(void * arg0, void * arg1, uint32_t arg2, uint32_t arg3);
 /* Returns the format discriminant; 0 for a NULL handle. */
@@ -1755,25 +1755,25 @@ uint32_t flight_set_bitmap_mismatch_max_channel_delta(void * arg0, uint32_t arg1
 /* Reports the red length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_bitmap_histogram_red(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces red with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_bitmap_histogram_red(void * arg0, void * arg1, size_t arg2);
+bool flight_set_bitmap_histogram_red(void * arg0, const uint32_t * arg1, size_t arg2);
 /* Reports the green length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_bitmap_histogram_green(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces green with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_bitmap_histogram_green(void * arg0, void * arg1, size_t arg2);
+bool flight_set_bitmap_histogram_green(void * arg0, const uint32_t * arg1, size_t arg2);
 /* Reports the blue length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_bitmap_histogram_blue(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces blue with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_bitmap_histogram_blue(void * arg0, void * arg1, size_t arg2);
+bool flight_set_bitmap_histogram_blue(void * arg0, const uint32_t * arg1, size_t arg2);
 /* Reports the alpha length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_bitmap_histogram_alpha(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces alpha with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_bitmap_histogram_alpha(void * arg0, void * arg1, size_t arg2);
+bool flight_set_bitmap_histogram_alpha(void * arg0, const uint32_t * arg1, size_t arg2);
 uint32_t flight_get_bitmap_fingerprint_grid_size(void * arg0);
 uint32_t flight_set_bitmap_fingerprint_grid_size(void * arg0, uint32_t arg1);
 /* Reports the cells length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_bitmap_fingerprint_cells(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces cells with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_bitmap_fingerprint_cells(void * arg0, void * arg1, size_t arg2);
+bool flight_set_bitmap_fingerprint_cells(void * arg0, const uint8_t * arg1, size_t arg2);
 bool flight_has_bitmap_box_blur_options_radius_x(void * arg0);
 bool flight_clear_bitmap_box_blur_options_radius_x(void * arg0);
 bool flight_get_bitmap_box_blur_options_radius_x(void * arg0, int32_t * arg1);
@@ -1837,7 +1837,7 @@ bool flight_set_bitmap_bevel_options_passes(void * arg0, int32_t arg1);
 /* Reports the matrix length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_bitmap_convolution_options_matrix(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces matrix with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_bitmap_convolution_options_matrix(void * arg0, void * arg1, size_t arg2);
+bool flight_set_bitmap_convolution_options_matrix(void * arg0, const float * arg1, size_t arg2);
 int32_t flight_get_bitmap_convolution_options_matrix_x(void * arg0);
 int32_t flight_set_bitmap_convolution_options_matrix_x(void * arg0, int32_t arg1);
 int32_t flight_get_bitmap_convolution_options_matrix_y(void * arg0);
@@ -2095,11 +2095,11 @@ void * flight_summarize_bitmap_font(void * arg0);
 /* Reports the glyph_order length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_bitmap_font_glyph_order(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces glyph_order with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_bitmap_font_glyph_order(void * arg0, void * arg1, size_t arg2);
+bool flight_set_bitmap_font_glyph_order(void * arg0, const uint32_t * arg1, size_t arg2);
 /* Reports the kerning_order length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_bitmap_font_kerning_order(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces kerning_order with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_bitmap_font_kerning_order(void * arg0, void * arg1, size_t arg2);
+bool flight_set_bitmap_font_kerning_order(void * arg0, const uint64_t * arg1, size_t arg2);
 bool flight_has_bitmap_font_data_encoding(void * arg0);
 bool flight_clear_bitmap_font_data_encoding(void * arg0);
 bool flight_get_bitmap_font_data_encoding(void * arg0, uint32_t * arg1);
@@ -2111,7 +2111,7 @@ bool flight_get_bitmap_font_data_kerning_amount(void * arg0, size_t arg1, void *
 bool flight_get_bitmap_font_data_kerning_left(void * arg0, size_t arg1, void * arg2);
 bool flight_get_bitmap_font_data_kerning_right(void * arg0, size_t arg1, void * arg2);
 /* Sets the list from parallel arrays of len items, one per record field in declaration order; a NULL array with len 0 sets an empty list, and NULL or invalid UTF-8 text refuses the call without change. */
-bool flight_set_bitmap_font_data_kerning(void * arg0, void * arg1, void * arg2, void * arg3, size_t arg4);
+bool flight_set_bitmap_font_data_kerning(void * arg0, const float * arg1, const uint32_t * arg2, const uint32_t * arg3, size_t arg4);
 float flight_get_bitmap_font_glyph_data_advance(void * arg0);
 float flight_set_bitmap_font_glyph_data_advance(void * arg0, float arg1);
 int32_t flight_get_bitmap_font_glyph_data_bearing_x(void * arg0);
@@ -2169,7 +2169,7 @@ int32_t flight_set_bitmap_font_summary_min_codepoint(void * arg0, int32_t arg1);
 size_t flight_get_bitmap_font_summary_page_count(void * arg0);
 size_t flight_set_bitmap_font_summary_page_count(void * arg0, size_t arg1);
 /* Caller owns the return value; call flight_free_bitmap_font_ref when done. */
-void * flight_parse_bitmap_font_binary(void * arg0, void * arg1, size_t arg2, void * arg3, void * arg4);
+void * flight_parse_bitmap_font_binary(void * arg0, const uint8_t * arg1, size_t arg2, void * arg3, void * arg4);
 /* Caller owns the return value; call flight_free_bitmap_font_format_registry when done. */
 void * flight_create_bitmap_font_format_registry(void * arg0);
 void flight_apply_bitmap_font_import_options(void * arg0, void * arg1);
@@ -2184,12 +2184,12 @@ void * flight_bm_font_text_format(void * arg0);
 /* Borrowed return; do not free; valid while the registry input handle remains alive. */
 void * flight_bm_font_xml_format(void * arg0);
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_detect_bitmap_font_format(void * arg0, void * arg1, size_t arg2);
+char * flight_detect_bitmap_font_format(void * arg0, const uint8_t * arg1, size_t arg2);
 /* Caller owns the return value; call flight_free_bitmap_font_format_entry when done. */
 void * flight_get_bitmap_font_format(void * arg0, const char * arg1);
 void flight_get_bitmap_font_format_kinds(void * arg0, void * arg1);
 /* Caller owns the return value; call flight_free_bitmap_font_ref when done. */
-void * flight_parse_bitmap_font(void * arg0, void * arg1, size_t arg2, const char * arg3, void * arg4, void * arg5);
+void * flight_parse_bitmap_font(void * arg0, const uint8_t * arg1, size_t arg2, const char * arg3, void * arg4, void * arg5);
 void flight_register_bitmap_font_format(void * arg0, const char * arg1, void * arg2 /* cloned; caller retains its handle */);
 void flight_unregister_bitmap_font_format(void * arg0, const char * arg1);
 /* Caller owns the return value; call flight_free_string when done. */
@@ -2205,7 +2205,7 @@ char * flight_bitmap_font_format_kind_bm_font_text(void);
 /* Caller owns the return value; call flight_free_string when done. */
 char * flight_bitmap_font_format_kind_bm_font_xml(void);
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_read_bitmap_font_format_kind(void * arg0, size_t arg1);
+char * flight_read_bitmap_font_format_kind(const uint8_t * arg0, size_t arg1);
 /* Caller owns the return value; call flight_free_bitmap_font_ref when done. */
 void * flight_parse_bitmap_font_json(void * arg0, const char * arg1, void * arg2, void * arg3);
 /* Caller owns the return value; call flight_free_bitmap_font_ref when done. */
@@ -2272,7 +2272,7 @@ bool flight_set_bitmap_font_parse_explanation_success(void * arg0, bool arg1);
 /* Reports the unresolved_pages length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_bitmap_font_parse_explanation_unresolved_pages(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces unresolved_pages with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_bitmap_font_parse_explanation_unresolved_pages(void * arg0, void * arg1, size_t arg2);
+bool flight_set_bitmap_font_parse_explanation_unresolved_pages(void * arg0, const int32_t * arg1, size_t arg2);
 /* Caller owns the return value; call flight_free_node when done. */
 FlightNode * flight_create_bitmap_text(void * arg0 /* cloned; caller retains its handle */);
 void flight_compute_bitmap_text_local_bounds_rectangle(void * arg0, const FlightNode * arg1);
@@ -2369,11 +2369,11 @@ size_t flight_set_bitmap_text_page_instance_count(void * arg0, size_t arg1);
 /* Reports the missing_codepoints length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_bitmap_text_missing_glyphs_missing_codepoints(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces missing_codepoints with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_bitmap_text_missing_glyphs_missing_codepoints(void * arg0, void * arg1, size_t arg2);
+bool flight_set_bitmap_text_missing_glyphs_missing_codepoints(void * arg0, const uint32_t * arg1, size_t arg2);
 size_t flight_get_bitmap_text_missing_glyphs_total_codepoints(void * arg0);
 size_t flight_set_bitmap_text_missing_glyphs_total_codepoints(void * arg0, size_t arg1);
 /* Caller owns the return value; call flight_free_owned_byte_reader when done. */
-void * flight_create_byte_reader(void * arg0, size_t arg1, int64_t arg2);
+void * flight_create_byte_reader(const uint8_t * arg0, size_t arg1, int64_t arg2);
 bool flight_has_byte_reader_bytes(void * arg0, size_t arg1);
 uint16_t flight_read_byte_reader_u16(void * arg0);
 uint32_t flight_read_byte_reader_u24(void * arg0);
@@ -2756,11 +2756,11 @@ uint32_t flight_set_capture_baseline_provenance_warmup_frames(void * arg0, uint3
 /* Caller owns the return value; call flight_free_clip_guards when done. */
 void * flight_create_clip_guards(void * arg0, double (*arg1)(void *), void * arg2, void (*arg3)(void *));
 /* Caller owns the return value; call flight_free_clip_region_ref when done. */
-void * flight_create_guarded_clip_region_from_contours(void * arg0, const void * const * arg1, void * arg2, size_t arg3, uint32_t arg4);
+void * flight_create_guarded_clip_region_from_contours(void * arg0, const void * const * arg1, const size_t * arg2, size_t arg3, uint32_t arg4);
 void flight_release_guarded_clip_region(void * arg0, void * arg1);
-void flight_set_guarded_clip_region_to_contours(void * arg0, void * arg1, const void * const * arg2, void * arg3, size_t arg4, uint32_t arg5);
+void flight_set_guarded_clip_region_to_contours(void * arg0, void * arg1, const void * const * arg2, const size_t * arg3, size_t arg4, uint32_t arg5);
 /* Caller owns the return value; call flight_free_clip_region_ref when done. */
-void * flight_create_clip_region_from_contours(const void * const * arg0, void * arg1, size_t arg2, uint32_t arg3);
+void * flight_create_clip_region_from_contours(const void * const * arg0, const size_t * arg1, size_t arg2, uint32_t arg3);
 /* Caller owns the return value; call flight_free_clip_region_ref when done. */
 void * flight_create_clip_region_from_rectangle(void * arg0);
 /* Caller owns the return value; call flight_free_clip_region_ref when done. */
@@ -2777,7 +2777,7 @@ bool flight_equals_clip_region(void * arg0, void * arg1);
 /* Caller owns the return value; call flight_free_clip_region_explanation when done. */
 void * flight_explain_clip_region(void * arg0);
 /* Caller owns the return value; call flight_free_clip_region_contours_explanation when done. */
-void * flight_explain_clip_region_contours(const void * const * arg0, void * arg1, size_t arg2);
+void * flight_explain_clip_region_contours(const void * const * arg0, const size_t * arg1, size_t arg2);
 void flight_get_clip_region_bounds(void * arg0, void * arg1);
 void flight_intersect_clip_regions(void * arg0, void * arg1, void * arg2);
 void flight_invalidate_clip_region(void * arg0);
@@ -2785,7 +2785,7 @@ bool flight_is_clip_region_empty(void * arg0);
 bool flight_is_clip_region_rectangular(void * arg0);
 void flight_normalize_clip_region(void * arg0, void * arg1);
 void flight_release_clip_region(void * arg0);
-void flight_set_clip_region_to_contours(void * arg0, const void * const * arg1, void * arg2, size_t arg3, uint32_t arg4);
+void flight_set_clip_region_to_contours(void * arg0, const void * const * arg1, const size_t * arg2, size_t arg3, uint32_t arg4);
 void flight_set_clip_region_to_rectangle(void * arg0, void * arg1);
 void flight_transform_clip_region(void * arg0, void * arg1, void * arg2);
 void flight_union_clip_regions(void * arg0, void * arg1, void * arg2);
@@ -2949,7 +2949,7 @@ void flight_support_collision_aabb2d(void * arg0, double arg1, double arg2, void
 void flight_support_collision_circle2d(void * arg0, double arg1, double arg2, void * arg3);
 void flight_support_collision_obb2d(void * arg0, double arg1, double arg2, void * arg3);
 void flight_support_collision_polygon2d(void * arg0, double arg1, double arg2, void * arg3);
-void flight_write_vertex_list_support2d(void * arg0, size_t arg1, size_t arg2, double arg3, double arg4, void * arg5);
+void flight_write_vertex_list_support2d(const double * arg0, size_t arg1, size_t arg2, double arg3, double arg4, void * arg5);
 void flight_clear_collision_pair_tests3d(void * arg0);
 void flight_clear_collision_supports3d(void * arg0);
 /* Borrowed return; do not free; valid while the registry input handle remains alive. */
@@ -2966,7 +2966,7 @@ void flight_support_collision_cone3d(void * arg0, double arg1, double arg2, doub
 void flight_support_collision_convex3d(void * arg0, double arg1, double arg2, double arg3, void * arg4);
 void flight_support_collision_cylinder3d(void * arg0, double arg1, double arg2, double arg3, void * arg4);
 void flight_support_collision_sphere3d(void * arg0, double arg1, double arg2, double arg3, void * arg4);
-void flight_write_vertex_list_support3d(void * arg0, size_t arg1, size_t arg2, double arg3, double arg4, double arg5, void * arg6);
+void flight_write_vertex_list_support3d(const double * arg0, size_t arg1, size_t arg2, double arg3, double arg4, double arg5, void * arg6);
 int64_t flight_pack_contact_feature_id(bool arg0, int64_t arg1, int64_t arg2, bool arg3);
 int64_t flight_feature_index_limit(void);
 /* Caller owns the return value; call flight_free_collision_contact_manifold2_d when done. */
@@ -3117,7 +3117,7 @@ double flight_set_collision_obb2_d_rotation(void * arg0, double arg1);
 /* Reports the points length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_collision_polygon2_d_points(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces points with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_collision_polygon2_d_points(void * arg0, void * arg1, size_t arg2);
+bool flight_set_collision_polygon2_d_points(void * arg0, const double * arg1, size_t arg2);
 double flight_get_collision_capsule2_d_x0(void * arg0);
 double flight_set_collision_capsule2_d_x0(void * arg0, double arg1);
 double flight_get_collision_capsule2_d_y0(void * arg0);
@@ -3225,7 +3225,7 @@ double flight_set_collision_cone3_d_radius(void * arg0, double arg1);
 /* Reports the points length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_collision_convex3_d_points(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces points with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_collision_convex3_d_points(void * arg0, void * arg1, size_t arg2);
+bool flight_set_collision_convex3_d_points(void * arg0, const double * arg1, size_t arg2);
 bool flight_get_collision_manifold2_d_overlapping(void * arg0);
 bool flight_set_collision_manifold2_d_overlapping(void * arg0, bool arg1);
 double flight_get_collision_manifold2_d_normal_x(void * arg0);
@@ -3383,11 +3383,11 @@ bool flight_set_collision_test_explanation3_d_status(void * arg0, uint32_t arg1)
 /* Reports the points length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_collision_triangle_mesh3_d_points(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces points with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_collision_triangle_mesh3_d_points(void * arg0, void * arg1, size_t arg2);
+bool flight_set_collision_triangle_mesh3_d_points(void * arg0, const double * arg1, size_t arg2);
 /* Reports the indices length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_collision_triangle_mesh3_d_indices(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces indices with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_collision_triangle_mesh3_d_indices(void * arg0, void * arg1, size_t arg2);
+bool flight_set_collision_triangle_mesh3_d_indices(void * arg0, const size_t * arg1, size_t arg2);
 int64_t flight_get_collision_triangle_mesh3_d_version(void * arg0);
 int64_t flight_set_collision_triangle_mesh3_d_version(void * arg0, int64_t arg1);
 double flight_get_collision_triangle_mesh3_d_x(void * arg0);
@@ -3411,7 +3411,7 @@ size_t flight_set_collision_heightfield3_d_rows(void * arg0, size_t arg1);
 /* Reports the heights length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_collision_heightfield3_d_heights(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces heights with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_collision_heightfield3_d_heights(void * arg0, void * arg1, size_t arg2);
+bool flight_set_collision_heightfield3_d_heights(void * arg0, const double * arg1, size_t arg2);
 double flight_get_collision_heightfield3_d_cell_size_x(void * arg0);
 double flight_set_collision_heightfield3_d_cell_size_x(void * arg0, double arg1);
 double flight_get_collision_heightfield3_d_cell_size_z(void * arg0);
@@ -3588,13 +3588,13 @@ bool flight_set_command_dispatch_explanation_missing_kind(void * arg0, const cha
 bool flight_get_command_dispatch_explanation_resolved(void * arg0);
 bool flight_set_command_dispatch_explanation_resolved(void * arg0, bool arg1);
 /* Caller owns the return value; call flight_compress_deflate_result_free when done. */
-void * flight_compress_deflate(void * arg0, size_t arg1);
+void * flight_compress_deflate(const uint8_t * arg0, size_t arg1);
 size_t flight_compress_deflate_result_len(void * arg0);
 /* Borrowed return; do not free; valid while the flight_compress_deflate result handle remains alive. */
 void * flight_compress_deflate_result_get(void * arg0, size_t arg1);
 void flight_compress_deflate_result_free(void * arg0);
 /* Caller owns the return value; call flight_compress_deflate_zlib_result_free when done. */
-void * flight_compress_deflate_zlib(void * arg0, size_t arg1);
+void * flight_compress_deflate_zlib(const uint8_t * arg0, size_t arg1);
 size_t flight_compress_deflate_zlib_result_len(void * arg0);
 /* Borrowed return; do not free; valid while the flight_compress_deflate_zlib result handle remains alive. */
 void * flight_compress_deflate_zlib_result_get(void * arg0, size_t arg1);
@@ -3606,24 +3606,24 @@ size_t flight_copy_deflate_decode_data_result_len(void * arg0);
 void * flight_copy_deflate_decode_data_result_get(void * arg0, size_t arg1);
 void flight_copy_deflate_decode_data_result_free(void * arg0);
 /* Caller owns the return value; call flight_free_deflate_decode_result when done. */
-void * flight_decode_deflate_member(void * arg0, size_t arg1, size_t arg2, uint32_t arg3);
+void * flight_decode_deflate_member(const uint8_t * arg0, size_t arg1, size_t arg2, uint32_t arg3);
 /* Caller owns the return value; call flight_decompress_deflate_result_free when done. */
-void * flight_decompress_deflate(void * arg0, size_t arg1, size_t arg2, uint32_t arg3);
+void * flight_decompress_deflate(const uint8_t * arg0, size_t arg1, size_t arg2, uint32_t arg3);
 size_t flight_decompress_deflate_result_len(void * arg0);
 /* Borrowed return; do not free; valid while the flight_decompress_deflate result handle remains alive. */
 void * flight_decompress_deflate_result_get(void * arg0, size_t arg1);
 void flight_decompress_deflate_result_free(void * arg0);
 /* Caller owns the return value; call flight_free_deflate_decode_result when done. */
-void * flight_decompress_deflate_member(void * arg0, size_t arg1, size_t arg2, uint32_t arg3);
-uint32_t flight_explain_deflate_decompress(void * arg0, size_t arg1, size_t arg2, uint32_t arg3);
+void * flight_decompress_deflate_member(const uint8_t * arg0, size_t arg1, size_t arg2, uint32_t arg3);
+uint32_t flight_explain_deflate_decompress(const uint8_t * arg0, size_t arg1, size_t arg2, uint32_t arg3);
 /* Caller owns the return value; call flight_decompress_lzma_result_free when done. */
-void * flight_decompress_lzma(void * arg0, size_t arg1, size_t arg2, uint32_t arg3);
+void * flight_decompress_lzma(const uint8_t * arg0, size_t arg1, size_t arg2, uint32_t arg3);
 size_t flight_decompress_lzma_result_len(void * arg0);
 /* Borrowed return; do not free; valid while the flight_decompress_lzma result handle remains alive. */
 void * flight_decompress_lzma_result_get(void * arg0, size_t arg1);
 void flight_decompress_lzma_result_free(void * arg0);
 /* Caller owns the return value; call flight_compress_lzma_result_free when done. */
-void * flight_compress_lzma(void * arg0, size_t arg1);
+void * flight_compress_lzma(const uint8_t * arg0, size_t arg1);
 size_t flight_compress_lzma_result_len(void * arg0);
 /* Borrowed return; do not free; valid while the flight_compress_lzma result handle remains alive. */
 void * flight_compress_lzma_result_get(void * arg0, size_t arg1);
@@ -4154,7 +4154,7 @@ bool flight_set_custom_shader_effect_blend(void * arg0, const char * arg1);
 void flight_set_custom_shader_effect_chain_input(void * arg0, const char * arg1, const char * arg2);
 bool flight_set_custom_shader_effect_input_sampling(void * arg0, const char * arg1, const char * arg2, const char * arg3);
 void flight_set_custom_shader_effect_uniform_number(void * arg0, const char * arg1, float arg2);
-void flight_set_custom_shader_effect_uniform_numbers(void * arg0, const char * arg1, void * arg2, size_t arg3);
+void flight_set_custom_shader_effect_uniform_numbers(void * arg0, const char * arg1, const float * arg2, size_t arg3);
 float flight_compute_depth_of_field_coc(float arg0, float arg1, float arg2, float arg3);
 float flight_compute_linear_depth_from_nonlinear(float arg0, float arg1, float arg2);
 size_t flight_compute_ssao_sample_kernel(void * arg0, size_t arg1, float arg2);
@@ -4479,7 +4479,7 @@ bool flight_set_contact_shadows_effect_smoothness(void * arg0, float arg1);
 /* Reports the matrix length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_convolution_effect_matrix(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces matrix with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_convolution_effect_matrix(void * arg0, void * arg1, size_t arg2);
+bool flight_set_convolution_effect_matrix(void * arg0, const float * arg1, size_t arg2);
 double flight_get_convolution_effect_matrix_x(void * arg0);
 double flight_set_convolution_effect_matrix_x(void * arg0, double arg1);
 double flight_get_convolution_effect_matrix_y(void * arg0);
@@ -4729,7 +4729,7 @@ bool flight_set_god_rays_effect_samples(void * arg0, float arg1);
 /* Reports the alphas length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_gradient_bevel_effect_alphas(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces alphas with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_gradient_bevel_effect_alphas(void * arg0, void * arg1, size_t arg2);
+bool flight_set_gradient_bevel_effect_alphas(void * arg0, const float * arg1, size_t arg2);
 bool flight_has_gradient_bevel_effect_angle(void * arg0);
 bool flight_clear_gradient_bevel_effect_angle(void * arg0);
 bool flight_get_gradient_bevel_effect_angle(void * arg0, double * arg1);
@@ -4749,7 +4749,7 @@ bool flight_set_gradient_bevel_effect_blur_y(void * arg0, double arg1);
 /* Reports the colors length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_gradient_bevel_effect_colors(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces colors with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_gradient_bevel_effect_colors(void * arg0, void * arg1, size_t arg2);
+bool flight_set_gradient_bevel_effect_colors(void * arg0, const uint32_t * arg1, size_t arg2);
 bool flight_has_gradient_bevel_effect_distance(void * arg0);
 bool flight_clear_gradient_bevel_effect_distance(void * arg0);
 bool flight_get_gradient_bevel_effect_distance(void * arg0, double * arg1);
@@ -4761,7 +4761,7 @@ bool flight_set_gradient_bevel_effect_quality(void * arg0, float arg1);
 /* Reports the ratios length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_gradient_bevel_effect_ratios(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces ratios with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_gradient_bevel_effect_ratios(void * arg0, void * arg1, size_t arg2);
+bool flight_set_gradient_bevel_effect_ratios(void * arg0, const float * arg1, size_t arg2);
 bool flight_has_gradient_bevel_effect_source_mode(void * arg0);
 bool flight_clear_gradient_bevel_effect_source_mode(void * arg0);
 bool flight_get_gradient_bevel_effect_source_mode(void * arg0, uint32_t * arg1);
@@ -4773,7 +4773,7 @@ bool flight_set_gradient_bevel_effect_strength(void * arg0, float arg1);
 /* Reports the alphas length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_gradient_glow_effect_alphas(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces alphas with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_gradient_glow_effect_alphas(void * arg0, void * arg1, size_t arg2);
+bool flight_set_gradient_glow_effect_alphas(void * arg0, const float * arg1, size_t arg2);
 bool flight_has_gradient_glow_effect_blur_x(void * arg0);
 bool flight_clear_gradient_glow_effect_blur_x(void * arg0);
 bool flight_get_gradient_glow_effect_blur_x(void * arg0, double * arg1);
@@ -4785,7 +4785,7 @@ bool flight_set_gradient_glow_effect_blur_y(void * arg0, double arg1);
 /* Reports the colors length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_gradient_glow_effect_colors(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces colors with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_gradient_glow_effect_colors(void * arg0, void * arg1, size_t arg2);
+bool flight_set_gradient_glow_effect_colors(void * arg0, const uint32_t * arg1, size_t arg2);
 bool flight_has_gradient_glow_effect_quality(void * arg0);
 bool flight_clear_gradient_glow_effect_quality(void * arg0);
 bool flight_get_gradient_glow_effect_quality(void * arg0, float * arg1);
@@ -4793,7 +4793,7 @@ bool flight_set_gradient_glow_effect_quality(void * arg0, float arg1);
 /* Reports the ratios length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_gradient_glow_effect_ratios(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces ratios with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_gradient_glow_effect_ratios(void * arg0, void * arg1, size_t arg2);
+bool flight_set_gradient_glow_effect_ratios(void * arg0, const float * arg1, size_t arg2);
 bool flight_has_gradient_glow_effect_source_mode(void * arg0);
 bool flight_clear_gradient_glow_effect_source_mode(void * arg0);
 bool flight_get_gradient_glow_effect_source_mode(void * arg0, uint32_t * arg1);
@@ -5434,9 +5434,9 @@ bool flight_set_wgpu_effect_application_explanation_status(void * arg0, uint32_t
 /* Reports the unresolved_indexes length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_wgpu_effect_application_explanation_unresolved_indexes(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces unresolved_indexes with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_wgpu_effect_application_explanation_unresolved_indexes(void * arg0, void * arg1, size_t arg2);
+bool flight_set_wgpu_effect_application_explanation_unresolved_indexes(void * arg0, const size_t * arg1, size_t arg2);
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_decode_utf8(void * arg0, size_t arg1, int64_t arg2, int64_t arg3);
+char * flight_decode_utf8(const uint8_t * arg0, size_t arg1, int64_t arg2, int64_t arg3);
 /* Caller owns the return value; call flight_encode_utf8_result_free when done. */
 void * flight_encode_utf8(const char * arg0);
 size_t flight_encode_utf8_result_len(void * arg0);
@@ -5549,9 +5549,9 @@ void flight_set_file_permissions(const char * arg0, void * arg1, void (*arg2)(vo
 void flight_stat_file(const void * arg0, const char * arg1, void (*arg2)(void *, void *, char *), void * arg3);
 /* Caller owns the return value; call flight_free_file_watch_unsubscribe when done. */
 void * flight_watch_path(const char * arg0, void (*arg1)(void *, void *), void * arg2, void (*arg3)(void *));
-void flight_write_binary_file(const void * arg0, const char * arg1, void * arg2, size_t arg3, void * arg4, void (*arg5)(void *, bool, char *), void * arg6);
+void flight_write_binary_file(const void * arg0, const char * arg1, const uint8_t * arg2, size_t arg3, void * arg4, void (*arg5)(void *, bool, char *), void * arg6);
 void flight_write_binary_file_chunks(const void * arg0, const char * arg1, void * arg2 /* ownership transferred; do not use or free after call */, void * arg3, void (*arg4)(void *, bool, char *), void * arg5);
-void flight_write_dialog_handle_binary_file(const void * arg0, void * arg1, void * arg2, size_t arg3, void * arg4, void (*arg5)(void *, bool, char *), void * arg6);
+void flight_write_dialog_handle_binary_file(const void * arg0, void * arg1, const uint8_t * arg2, size_t arg3, void * arg4, void (*arg5)(void *, bool, char *), void * arg6);
 void flight_write_dialog_handle_text_file(const void * arg0, void * arg1, const char * arg2, void * arg3, void (*arg4)(void *, bool, char *), void * arg5);
 /* data_kind tag: 0 means bytes; 1 means UTF-8 text; all other tags are invalid. */
 void flight_write_file_atomic(const void * arg0, const char * arg1, uint32_t arg2, const uint8_t * arg3, size_t arg4, void * arg5, void (*arg6)(void *, bool, char *), void * arg7);
@@ -5772,7 +5772,7 @@ uint32_t flight_set_glyph_rasterized_bitmap_height(void * arg0, uint32_t arg1);
 uint32_t flight_get_glyph_rasterized_bitmap_width(void * arg0);
 uint32_t flight_set_glyph_rasterized_bitmap_width(void * arg0, uint32_t arg1);
 size_t flight_cff_subroutine_bias(size_t arg0);
-bool flight_run_cff_charstring(void * arg0, void * arg1, size_t arg2, void * arg3, void * arg4, void * arg5);
+bool flight_run_cff_charstring(void * arg0, const uint8_t * arg1, size_t arg2, void * arg3, void * arg4, void * arg5);
 size_t flight_cff_operator_charstrings(void);
 size_t flight_cff_operator_fd_array(void);
 size_t flight_cff_operator_fd_select(void);
@@ -5780,7 +5780,7 @@ size_t flight_cff_operator_private(void);
 size_t flight_cff_operator_ros(void);
 size_t flight_cff_operator_subrs(void);
 /* Caller owns the return value; call flight_read_cff_dict_result_free when done. */
-void * flight_read_cff_dict(void * arg0, size_t arg1, size_t arg2, size_t arg3);
+void * flight_read_cff_dict(const uint8_t * arg0, size_t arg1, size_t arg2, size_t arg3);
 size_t flight_read_cff_dict_result_len(void * arg0);
 /* Returns the number of scalar values stored for key, or zero for a NULL result or missing key. */
 size_t flight_read_cff_dict_result_get_len(void * arg0, size_t arg1);
@@ -5789,27 +5789,27 @@ bool flight_read_cff_dict_result_get(void * arg0, size_t arg1, size_t arg2, void
 bool flight_read_cff_dict_result_get_key(void * arg0, size_t arg1, void * arg2);
 void flight_read_cff_dict_result_free(void * arg0);
 /* Caller owns the return value; call flight_read_cff_fd_select_result_free when done. */
-void * flight_read_cff_fd_select(void * arg0, size_t arg1, size_t arg2, size_t arg3);
+void * flight_read_cff_fd_select(const uint8_t * arg0, size_t arg1, size_t arg2, size_t arg3);
 size_t flight_read_cff_fd_select_result_len(void * arg0);
 /* Borrowed return; do not free; valid while the flight_read_cff_fd_select result handle remains alive. */
 void * flight_read_cff_fd_select_result_get(void * arg0, size_t arg1);
 void flight_read_cff_fd_select_result_free(void * arg0);
 /* Caller owns the return value; call flight_free_cff_index when done. */
-void * flight_read_cff_index(void * arg0, size_t arg1, size_t arg2);
+void * flight_read_cff_index(const uint8_t * arg0, size_t arg1, size_t arg2);
 /* Caller owns the return value; call flight_free_cff_table when done. */
-void * flight_read_cff_table(void * arg0, size_t arg1, void * arg2);
+void * flight_read_cff_table(const uint8_t * arg0, size_t arg1, void * arg2);
 int32_t flight_find_open_type_unicode_subtable(void * arg0, size_t arg1, size_t arg2, size_t arg3);
 int32_t flight_rank_open_type_unicode_encoding(int32_t arg0, int32_t arg1);
 /* Caller owns the return value; call flight_read_open_type_codepoint_map_result_free when done. */
-void * flight_read_open_type_codepoint_map(void * arg0, size_t arg1, void * arg2);
+void * flight_read_open_type_codepoint_map(const uint8_t * arg0, size_t arg1, void * arg2);
 size_t flight_read_open_type_codepoint_map_result_len(void * arg0);
 /* Borrowed return; do not free; valid while the flight_read_open_type_codepoint_map result handle remains alive. */
 void * flight_read_open_type_codepoint_map_result_get(void * arg0, uint32_t arg1);
 bool flight_read_open_type_codepoint_map_result_get_key(void * arg0, size_t arg1, void * arg2);
 void flight_read_open_type_codepoint_map_result_free(void * arg0);
-bool flight_read_open_type_glyph_outline(void * arg0, void * arg1, size_t arg2, void * arg3, void * arg4, size_t arg5, int32_t arg6);
+bool flight_read_open_type_glyph_outline(void * arg0, const uint8_t * arg1, size_t arg2, void * arg3, const uint32_t * arg4, size_t arg5, int32_t arg6);
 /* Caller owns the return value; call flight_read_open_type_glyph_ranges_result_free when done. */
-void * flight_read_open_type_glyph_ranges(void * arg0, size_t arg1, void * arg2, size_t arg3, int32_t arg4);
+void * flight_read_open_type_glyph_ranges(const uint8_t * arg0, size_t arg1, void * arg2, size_t arg3, int32_t arg4);
 size_t flight_read_open_type_glyph_ranges_result_len(void * arg0);
 /* Borrowed return; do not free; valid while the flight_read_open_type_glyph_ranges result handle remains alive. */
 void * flight_read_open_type_glyph_ranges_result_get(void * arg0, size_t arg1);
@@ -5817,17 +5817,17 @@ void flight_read_open_type_glyph_ranges_result_free(void * arg0);
 /* Caller owns the return value; call flight_free_glyph_outline_source_arc when done. */
 void * flight_create_glyph_outline_source_from_open_type_font(void * arg0, void * arg1, void * arg2);
 /* Caller owns the return value; call flight_free_open_type_font_explanation when done. */
-void * flight_explain_open_type_font(void * arg0, size_t arg1, void * arg2);
+void * flight_explain_open_type_font(const uint8_t * arg0, size_t arg1, void * arg2);
 /* Caller owns the return value; call flight_read_open_type_advances_result_free when done. */
-void * flight_read_open_type_advances(void * arg0, size_t arg1, void * arg2, size_t arg3);
+void * flight_read_open_type_advances(const uint8_t * arg0, size_t arg1, void * arg2, size_t arg3);
 size_t flight_read_open_type_advances_result_len(void * arg0);
 /* Borrowed return; do not free; valid while the flight_read_open_type_advances result handle remains alive. */
 void * flight_read_open_type_advances_result_get(void * arg0, size_t arg1);
 void flight_read_open_type_advances_result_free(void * arg0);
-int32_t flight_read_open_type_glyph_count(void * arg0, size_t arg1, void * arg2);
-int32_t flight_read_open_type_loca_format(void * arg0, size_t arg1, void * arg2);
+int32_t flight_read_open_type_glyph_count(const uint8_t * arg0, size_t arg1, void * arg2);
+int32_t flight_read_open_type_loca_format(const uint8_t * arg0, size_t arg1, void * arg2);
 /* Caller owns the return value; call flight_free_glyph_outline_metrics when done. */
-void * flight_read_open_type_metrics(void * arg0, size_t arg1, void * arg2);
+void * flight_read_open_type_metrics(const uint8_t * arg0, size_t arg1, void * arg2);
 /* Caller owns the return value; call flight_create_synthetic_font_result_free when done. */
 void * flight_create_synthetic_font(void * arg0);
 size_t flight_create_synthetic_font_result_len(void * arg0);
@@ -5844,13 +5844,13 @@ size_t flight_encode_synthetic_cff_result_len(void * arg0);
 void * flight_encode_synthetic_cff_result_get(void * arg0, size_t arg1);
 void flight_encode_synthetic_cff_result_free(void * arg0);
 /* Caller owns the return value; call flight_encode_synthetic_woff_result_free when done. */
-void * flight_encode_synthetic_woff(void * arg0, size_t arg1, int32_t arg2);
+void * flight_encode_synthetic_woff(const uint8_t * arg0, size_t arg1, int32_t arg2);
 size_t flight_encode_synthetic_woff_result_len(void * arg0);
 /* Borrowed return; do not free; valid while the flight_encode_synthetic_woff result handle remains alive. */
 void * flight_encode_synthetic_woff_result_get(void * arg0, size_t arg1);
 void flight_encode_synthetic_woff_result_free(void * arg0);
 /* Caller owns the return value; call flight_encode_synthetic_woff2_result_free when done. */
-void * flight_encode_synthetic_woff2(void * arg0, size_t arg1, void * arg2, size_t arg3);
+void * flight_encode_synthetic_woff2(const uint8_t * arg0, size_t arg1, void * arg2, size_t arg3);
 size_t flight_encode_synthetic_woff2_result_len(void * arg0);
 /* Borrowed return; do not free; valid while the flight_encode_synthetic_woff2 result handle remains alive. */
 void * flight_encode_synthetic_woff2_result_get(void * arg0, size_t arg1);
@@ -5865,9 +5865,9 @@ size_t flight_assemble_sfnt_font_result_len(void * arg0);
 /* Borrowed return; do not free; valid while the flight_assemble_sfnt_font result handle remains alive. */
 void * flight_assemble_sfnt_font_result_get(void * arg0, size_t arg1);
 void flight_assemble_sfnt_font_result_free(void * arg0);
-uint32_t flight_compute_sfnt_table_checksum(void * arg0, size_t arg1, int32_t arg2);
+uint32_t flight_compute_sfnt_table_checksum(const uint8_t * arg0, size_t arg1, int32_t arg2);
 /* Caller owns the return value; call flight_encode_sfnt_composite_glyph_result_free when done. */
-void * flight_encode_sfnt_composite_glyph(void * arg0, size_t arg1, void * arg2, size_t arg3, void * arg4, bool arg5);
+void * flight_encode_sfnt_composite_glyph(const uint8_t * arg0, size_t arg1, const uint8_t * arg2, size_t arg3, void * arg4, bool arg5);
 size_t flight_encode_sfnt_composite_glyph_result_len(void * arg0);
 /* Borrowed return; do not free; valid while the flight_encode_sfnt_composite_glyph result handle remains alive. */
 void * flight_encode_sfnt_composite_glyph_result_get(void * arg0, size_t arg1);
@@ -5879,49 +5879,49 @@ size_t flight_encode_sfnt_loca_result_len(void * arg0);
 void * flight_encode_sfnt_loca_result_get(void * arg0, size_t arg1);
 void flight_encode_sfnt_loca_result_free(void * arg0);
 /* Caller owns the return value; call flight_encode_sfnt_simple_glyph_result_free when done. */
-void * flight_encode_sfnt_simple_glyph(void * arg0, void * arg1, void * arg2, void * arg3, size_t arg4, void * arg5, size_t arg6, void * arg7);
+void * flight_encode_sfnt_simple_glyph(void * arg0, void * arg1, void * arg2, const bool * arg3, size_t arg4, const uint8_t * arg5, size_t arg6, void * arg7);
 size_t flight_encode_sfnt_simple_glyph_result_len(void * arg0);
 /* Borrowed return; do not free; valid while the flight_encode_sfnt_simple_glyph result handle remains alive. */
 void * flight_encode_sfnt_simple_glyph_result_get(void * arg0, size_t arg1);
 void flight_encode_sfnt_simple_glyph_result_free(void * arg0);
 uint32_t flight_pack_sfnt_tag(const char * arg0);
 /* Caller owns the return value; call flight_free_sfnt_table_directory when done. */
-void * flight_read_sfnt_table_directory(void * arg0, size_t arg1);
+void * flight_read_sfnt_table_directory(const uint8_t * arg0, size_t arg1);
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_read_sfnt_tag(void * arg0, size_t arg1, size_t arg2);
+char * flight_read_sfnt_tag(const uint8_t * arg0, size_t arg1, size_t arg2);
 /* Caller owns the return value; call flight_read_woff2_font_result_free when done. */
-void * flight_read_woff2_font(void * arg0, size_t arg1, void * arg2, void * arg3);
+void * flight_read_woff2_font(const uint8_t * arg0, size_t arg1, void * arg2, void * arg3);
 size_t flight_read_woff2_font_result_len(void * arg0);
 /* Borrowed return; do not free; valid while the flight_read_woff2_font result handle remains alive. */
 void * flight_read_woff2_font_result_get(void * arg0, size_t arg1);
 void flight_read_woff2_font_result_free(void * arg0);
 /* Caller owns the return value; call flight_free_woff2_table_directory when done. */
-void * flight_read_woff2_table_directory(void * arg0, size_t arg1);
+void * flight_read_woff2_table_directory(const uint8_t * arg0, size_t arg1);
 uint32_t flight_woff2_compression(void);
 /* Caller owns the return value; call flight_free_woff2_cursor when done. */
 void * flight_create_woff2_cursor(void);
 /* Caller owns the return value; call flight_free_woff2_transform_reverser when done. */
 void * flight_create_woff2_transform_reverser(void);
 /* Caller owns the return value; call flight_free_woff2_triplet when done. */
-void * flight_decode_woff2_triplet(int32_t arg0, void * arg1, size_t arg2, size_t arg3);
+void * flight_decode_woff2_triplet(int32_t arg0, const uint8_t * arg1, size_t arg2, size_t arg3);
 size_t flight_get_woff2_bbox_bitmap_byte_length(size_t arg0);
-bool flight_has_woff2_glyph_bbox(void * arg0, size_t arg1, int32_t arg2);
+bool flight_has_woff2_glyph_bbox(const uint8_t * arg0, size_t arg1, int32_t arg2);
 bool flight_is_woff2_point_on_curve(int32_t arg0);
 /* Caller owns the return value; call flight_free_woff2_composite_glyph_measure when done. */
-void * flight_measure_woff2_composite_glyph(void * arg0, size_t arg1, size_t arg2);
+void * flight_measure_woff2_composite_glyph(const uint8_t * arg0, size_t arg1, size_t arg2);
 /* Caller owns the return value; call flight_free_woff2_glyf_streams when done. */
 void * flight_read_woff2_glyf_streams(void * arg0);
-int32_t flight_read_woff2_short(void * arg0, size_t arg1, void * arg2, size_t arg3);
+int32_t flight_read_woff2_short(const uint8_t * arg0, size_t arg1, void * arg2, size_t arg3);
 /* Caller owns the return value; call flight_free_woff2_reversed_tables when done. */
 void * flight_reverse_woff2_glyf_transform(void * arg0);
 /* Caller owns the return value; call flight_read_woff_checksum_mismatches_result_free when done. */
-void * flight_read_woff_checksum_mismatches(void * arg0, size_t arg1, void * arg2);
+void * flight_read_woff_checksum_mismatches(const uint8_t * arg0, size_t arg1, void * arg2);
 size_t flight_read_woff_checksum_mismatches_result_len(void * arg0);
 /* Borrowed return; do not free; valid while the flight_read_woff_checksum_mismatches result handle remains alive. */
 void * flight_read_woff_checksum_mismatches_result_get(void * arg0, size_t arg1);
 void flight_read_woff_checksum_mismatches_result_free(void * arg0);
 /* Caller owns the return value; call flight_read_woff_font_result_free when done. */
-void * flight_read_woff_font(void * arg0, size_t arg1, void * arg2, void * arg3);
+void * flight_read_woff_font(const uint8_t * arg0, size_t arg1, void * arg2, void * arg3);
 size_t flight_read_woff_font_result_len(void * arg0);
 /* Borrowed return; do not free; valid while the flight_read_woff_font result handle remains alive. */
 void * flight_read_woff_font_result_get(void * arg0, size_t arg1);
@@ -5950,7 +5950,7 @@ size_t flight_set_open_type_font_explanation_readable_table_count(void * arg0, s
 /* Reports the end_points length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_synthetic_glyph_end_points(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces end_points with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_synthetic_glyph_end_points(void * arg0, void * arg1, size_t arg2);
+bool flight_set_synthetic_glyph_end_points(void * arg0, const float * arg1, size_t arg2);
 float flight_get_synthetic_glyph_point_x(void * arg0);
 float flight_set_synthetic_glyph_point_x(void * arg0, float arg1);
 float flight_get_synthetic_glyph_point_y(void * arg0);
@@ -5960,11 +5960,11 @@ bool flight_set_synthetic_glyph_point_on_curve(void * arg0, bool arg1);
 /* Reports the fd_select length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_synthetic_cid_options_fd_select(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces fd_select with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_synthetic_cid_options_fd_select(void * arg0, void * arg1, size_t arg2);
+bool flight_set_synthetic_cid_options_fd_select(void * arg0, const float * arg1, size_t arg2);
 bool flight_has_synthetic_font_options_advances(void * arg0);
 bool flight_clear_synthetic_font_options_advances(void * arg0);
 bool flight_get_synthetic_font_options_advances(void * arg0, void * arg1, size_t arg2, void * arg3);
-bool flight_set_synthetic_font_options_advances(void * arg0, void * arg1, size_t arg2);
+bool flight_set_synthetic_font_options_advances(void * arg0, const float * arg1, size_t arg2);
 bool flight_has_synthetic_font_options_flavor(void * arg0);
 bool flight_clear_synthetic_font_options_flavor(void * arg0);
 bool flight_get_synthetic_font_options_flavor(void * arg0, uint32_t * arg1);
@@ -6199,7 +6199,7 @@ void flight_rotate_matrix(void * arg0, void * arg1, double arg2);
 void flight_scale_matrix(void * arg0, void * arg1, double arg2, double arg3);
 void flight_set_gradient_transform_matrix(void * arg0, double arg1, double arg2, double arg3, double arg4, double arg5);
 void flight_set_matrix(void * arg0, double arg1, double arg2, double arg3, double arg4, double arg5, double arg6);
-void flight_set_matrix_from_float32_array(void * arg0, size_t arg1, void * arg2, size_t arg3);
+void flight_set_matrix_from_float32_array(void * arg0, size_t arg1, const float * arg2, size_t arg3);
 void flight_set_matrix_from_matrix3(void * arg0, void * arg1);
 void flight_set_matrix_from_matrix4(void * arg0, void * arg1);
 void flight_set_matrix_identity(void * arg0);
@@ -6237,7 +6237,7 @@ void flight_rotate_matrix3(void * arg0, void * arg1, double arg2);
 void flight_scale_matrix3(void * arg0, void * arg1, double arg2, double arg3);
 void flight_set_matrix3(void * arg0, double arg1, double arg2, double arg3, double arg4, double arg5, double arg6, double arg7, double arg8, double arg9);
 void flight_set_matrix3_element(void * arg0, size_t arg1, size_t arg2, double arg3);
-void flight_set_matrix3_from_float32_array(void * arg0, size_t arg1, void * arg2, size_t arg3);
+void flight_set_matrix3_from_float32_array(void * arg0, size_t arg1, const float * arg2, size_t arg3);
 void flight_set_matrix3_from_matrix(void * arg0, void * arg1);
 void flight_set_matrix3_from_matrix4(void * arg0, void * arg1);
 void flight_set_matrix3_identity(void * arg0);
@@ -6294,7 +6294,7 @@ bool flight_is_affine_matrix4(void * arg0);
 void flight_matrix4_transform_point(void * arg0, void * arg1, void * arg2);
 /* An input may be the same object as out: the call reads its value as it was before the call and writes out as for distinct objects. NULL out or input is refused without writing anything. */
 void flight_matrix4_transform_vector(void * arg0, void * arg1, void * arg2);
-void flight_matrix4_transform_vectors(void * arg0, size_t arg1, void * arg2, void * arg3, size_t arg4);
+void flight_matrix4_transform_vectors(void * arg0, size_t arg1, void * arg2, const float * arg3, size_t arg4);
 /* An input may be the same object as out: the call reads its value as it was before the call and writes out as for distinct objects. NULL out or input is refused without writing anything. */
 void flight_multiply_matrix4(void * arg0, void * arg1, void * arg2);
 /* An input may be the same object as out: the call reads its value as it was before the call and writes out as for distinct objects. NULL out or input is refused without writing anything. */
@@ -6312,7 +6312,7 @@ void flight_scale_matrix4(void * arg0, void * arg1, double arg2, double arg3, do
 void flight_set_matrix4(void * arg0, double arg1, double arg2, double arg3, double arg4, double arg5, double arg6, double arg7, double arg8, double arg9, double arg10, double arg11, double arg12, double arg13, double arg14, double arg15, double arg16);
 void flight_set_matrix4_element(void * arg0, size_t arg1, size_t arg2, double arg3);
 void flight_set_matrix4_from_2d(void * arg0, double arg1, double arg2, double arg3, double arg4, double arg5, double arg6);
-void flight_set_matrix4_from_float32_array(void * arg0, size_t arg1, void * arg2, size_t arg3);
+void flight_set_matrix4_from_float32_array(void * arg0, size_t arg1, const float * arg2, size_t arg3);
 void flight_set_matrix4_from_matrix(void * arg0, void * arg1);
 void flight_set_matrix4_from_matrix3(void * arg0, void * arg1);
 void flight_set_matrix4_from_quaternion(void * arg0, void * arg1);
@@ -6543,7 +6543,7 @@ void flight_scale_vector2(void * arg0, void * arg1, double arg2);
 /* An input may be the same object as out: the call reads its value as it was before the call and writes out as for distinct objects. NULL out or input is refused without writing anything. */
 void flight_scale_vector2_to_length(void * arg0, void * arg1, double arg2);
 void flight_set_vector2(void * arg0, double arg1, double arg2);
-void flight_set_vector2_from_float32_array(void * arg0, size_t arg1, void * arg2, size_t arg3);
+void flight_set_vector2_from_float32_array(void * arg0, size_t arg1, const float * arg2, size_t arg3);
 void flight_set_vector2_from_polar(void * arg0, double arg1, double arg2);
 void flight_set_vector2_from_vector3(void * arg0, void * arg1);
 /* An input may be the same object as out: the call reads its value as it was before the call and writes out as for distinct objects. NULL out or input is refused without writing anything. */
@@ -6605,7 +6605,7 @@ void flight_reflect_vector3(void * arg0, void * arg1, void * arg2);
 /* An input may be the same object as out: the call reads its value as it was before the call and writes out as for distinct objects. NULL out or input is refused without writing anything. */
 void flight_scale_vector3(void * arg0, void * arg1, double arg2);
 void flight_set_vector3(void * arg0, double arg1, double arg2, double arg3);
-void flight_set_vector3_from_float32_array(void * arg0, size_t arg1, void * arg2, size_t arg3);
+void flight_set_vector3_from_float32_array(void * arg0, size_t arg1, const float * arg2, size_t arg3);
 void flight_set_vector3_from_spherical(void * arg0, double arg1, double arg2, double arg3);
 void flight_set_vector3_from_vector4(void * arg0, void * arg1);
 /* An input may be the same object as out: the call reads its value as it was before the call and writes out as for distinct objects. NULL out or input is refused without writing anything. */
@@ -6665,7 +6665,7 @@ void flight_reflect_vector4(void * arg0, void * arg1, void * arg2);
 /* An input may be the same object as out: the call reads its value as it was before the call and writes out as for distinct objects. NULL out or input is refused without writing anything. */
 void flight_scale_vector4(void * arg0, void * arg1, double arg2);
 void flight_set_vector4(void * arg0, double arg1, double arg2, double arg3, double arg4);
-void flight_set_vector4_from_float32_array(void * arg0, size_t arg1, void * arg2, size_t arg3);
+void flight_set_vector4_from_float32_array(void * arg0, size_t arg1, const float * arg2, size_t arg3);
 void flight_set_vector4_from_vector3(void * arg0, void * arg1, double arg2);
 /* An input may be the same object as out: the call reads its value as it was before the call and writes out as for distinct objects. NULL out or input is refused without writing anything. */
 void flight_subtract_vector4(void * arg0, void * arg1, void * arg2);
@@ -7483,7 +7483,7 @@ void flight_load_image_resource_from_base64(void * arg0, const char * arg1, cons
 /* On successful completion, caller owns the callback value; call flight_free_image_resource_ref when done. */
 void flight_load_image_resource_from_blob(void * arg0, void * arg1, void * arg2, void (*arg3)(void *, void *, char *), void * arg4);
 /* On successful completion, caller owns the callback value; call flight_free_image_resource_ref when done. */
-void flight_load_image_resource_from_bytes(void * arg0, void * arg1, size_t arg2, const char * arg3, void * arg4, void (*arg5)(void *, void *, char *), void * arg6);
+void flight_load_image_resource_from_bytes(void * arg0, const uint8_t * arg1, size_t arg2, const char * arg3, void * arg4, void (*arg5)(void *, void *, char *), void * arg6);
 /* On successful completion, caller owns the callback value; call flight_free_image_resource_ref when done. */
 void flight_load_image_resource_from_url(void * arg0, const char * arg1, int32_t arg2, void * arg3, void (*arg4)(void *, void *, char *), void * arg5);
 /* Caller owns the return value; call flight_free_embedded_image_resource_reference_ref when done. */
@@ -7577,13 +7577,13 @@ char * flight_get_image_url_origin_context_origin(void * arg0);
 /* Copies the borrowed UTF-8 text into origin and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
 bool flight_set_image_url_origin_context_origin(void * arg0, const char * arg1);
 /* On successful completion, caller owns the callback value; call flight_free_decoded_image when done. */
-void flight_decode_image(void * arg0, void * arg1, size_t arg2, const char * arg3, void (*arg4)(void *, void *, char *), void * arg5);
+void flight_decode_image(void * arg0, const uint8_t * arg1, size_t arg2, const char * arg3, void (*arg4)(void *, void *, char *), void * arg5);
 /* On successful completion, caller owns the callback value; call flight_free_decoded_image when done. */
-void flight_decode_image_premultiplied(void * arg0, void * arg1, size_t arg2, const char * arg3, void (*arg4)(void *, void *, char *), void * arg5);
+void flight_decode_image_premultiplied(void * arg0, const uint8_t * arg1, size_t arg2, const char * arg3, void (*arg4)(void *, void *, char *), void * arg5);
 /* Caller owns the return value; call flight_free_decoded_image when done. */
 void * flight_create_decoded_image(void);
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_detect_image_mime_type(void * arg0, size_t arg1);
+char * flight_detect_image_mime_type(const uint8_t * arg0, size_t arg1);
 /* On successful completion, caller owns the callback value; call flight_encode_image_result_free when done. */
 void flight_encode_image(void * arg0, void * arg1, const char * arg2, void * arg3, void (*arg4)(void *, void *, char *), void * arg5);
 size_t flight_encode_image_result_len(void * arg0);
@@ -7593,7 +7593,7 @@ void flight_encode_image_result_free(void * arg0);
 /* Reports the data length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_decoded_image_data(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces data with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_decoded_image_data(void * arg0, void * arg1, size_t arg2);
+bool flight_set_decoded_image_data(void * arg0, const uint8_t * arg1, size_t arg2);
 size_t flight_get_decoded_image_height(void * arg0);
 size_t flight_set_decoded_image_height(void * arg0, size_t arg1);
 size_t flight_get_decoded_image_width(void * arg0);
@@ -8495,7 +8495,7 @@ void * flight_create_layout_state(void);
 void flight_register_layout_resolver(void * arg0, const char * arg1, const FlightLayoutResolver * arg2);
 /* Caller owns the return value; call flight_free_layout_resolution_explanation when done. */
 void * flight_explain_layout_resolution(void * arg0, void * arg1, int32_t arg2);
-bool flight_resolve_layout_tree(void * arg0, size_t arg1, void * arg2, void * arg3, void * arg4, size_t arg5, double arg6, double arg7);
+bool flight_resolve_layout_tree(void * arg0, size_t arg1, void * arg2, void * arg3, const double * arg4, size_t arg5, double arg6, double arg7);
 /* Caller owns the return value; call flight_free_string when done. */
 char * flight_anchor_layout_kind(void);
 /* Caller owns the return value; call flight_free_string when done. */
@@ -8696,12 +8696,12 @@ void flight_set_light_photometric_intensity__ambient_light(void * arg0, double a
 void flight_set_light_photometric_intensity__directional_light(void * arg0, double arg1);
 void flight_set_light_photometric_intensity__hemisphere_light(void * arg0, double arg1);
 /* Caller owns the return value; call flight_free_light_probe when done. */
-void * flight_create_light_probe(void * arg0, void * arg1, size_t arg2);
+void * flight_create_light_probe(void * arg0, const float * arg1, size_t arg2);
 /* Caller owns the return value; call flight_free_light_probe_grid when done. */
 void * flight_create_light_probe_grid(const void * const * arg0, size_t arg1, void * arg2, void * arg3);
-void flight_evaluate_light_probe_sh(void * arg0, size_t arg1, void * arg2, void * arg3, size_t arg4);
+void flight_evaluate_light_probe_sh(void * arg0, size_t arg1, void * arg2, const float * arg3, size_t arg4);
 bool flight_sample_light_probe_grid(void * arg0, size_t arg1, void * arg2, void * arg3);
-void flight_set_light_probe_sh_from_colors(void * arg0, void * arg1, size_t arg2, void * arg3, size_t arg4);
+void flight_set_light_probe_sh_from_colors(void * arg0, const float * arg1, size_t arg2, const float * arg3, size_t arg4);
 /* Caller owns the return value; call flight_free_point_light when done. */
 void * flight_create_point_light(void);
 /* Caller owns the return value; call flight_free_point_light when done. */
@@ -8751,7 +8751,7 @@ uint32_t flight_set_directional_light_cascade_count(void * arg0, uint32_t arg1);
 /* Reports the cascade_splits length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_directional_light_cascade_splits(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces cascade_splits with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_directional_light_cascade_splits(void * arg0, void * arg1, size_t arg2);
+bool flight_set_directional_light_cascade_splits(void * arg0, const double * arg1, size_t arg2);
 bool flight_get_directional_light_casts_shadow(void * arg0);
 bool flight_set_directional_light_casts_shadow(void * arg0, bool arg1);
 uint32_t flight_get_directional_light_color(void * arg0);
@@ -8785,7 +8785,7 @@ bool flight_set_directional_light_options_cascade_count(void * arg0, uint32_t ar
 bool flight_has_directional_light_options_cascade_splits(void * arg0);
 bool flight_clear_directional_light_options_cascade_splits(void * arg0);
 bool flight_get_directional_light_options_cascade_splits(void * arg0, void * arg1, size_t arg2, void * arg3);
-bool flight_set_directional_light_options_cascade_splits(void * arg0, void * arg1, size_t arg2);
+bool flight_set_directional_light_options_cascade_splits(void * arg0, const double * arg1, size_t arg2);
 bool flight_has_directional_light_options_casts_shadow(void * arg0);
 bool flight_clear_directional_light_options_casts_shadow(void * arg0);
 bool flight_get_directional_light_options_casts_shadow(void * arg0, bool * arg1);
@@ -9189,7 +9189,7 @@ bool flight_set_light_probe_grid_enabled(void * arg0, bool arg1);
 /* Reports the indices length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_scene3_dforward_light_selection_indices(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces indices with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_scene3_dforward_light_selection_indices(void * arg0, void * arg1, size_t arg2);
+bool flight_set_scene3_dforward_light_selection_indices(void * arg0, const int32_t * arg1, size_t arg2);
 size_t flight_get_scene3_dforward_light_selection_explanation_point_light_count(void * arg0);
 size_t flight_set_scene3_dforward_light_selection_explanation_point_light_count(void * arg0, size_t arg1);
 /* Returns the reason discriminant; 0 for a NULL handle. */
@@ -9846,7 +9846,7 @@ size_t flight_set_shader_attribute_components(void * arg0, size_t arg1);
 /* Reports the values length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_shader_attribute_values(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces values with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_shader_attribute_values(void * arg0, void * arg1, size_t arg2);
+bool flight_set_shader_attribute_values(void * arg0, const float * arg1, size_t arg2);
 float flight_get_anisotropy_pbr_extension_anisotropy_rotation(void * arg0);
 float flight_set_anisotropy_pbr_extension_anisotropy_rotation(void * arg0, float arg1);
 float flight_get_anisotropy_pbr_extension_anisotropy_strength(void * arg0);
@@ -10069,7 +10069,7 @@ void flight_random_inside_unit_sphere(void * arg0, double (*arg1)(void *), void 
 void flight_random_on_unit_circle(void * arg0, double (*arg1)(void *), void * arg2);
 void flight_random_on_unit_sphere(void * arg0, double (*arg1)(void *), void * arg2);
 int32_t flight_random_poisson(double (*arg0)(void *), void * arg1, double arg2);
-int32_t flight_random_weighted(double (*arg0)(void *), void * arg1, void * arg2, size_t arg3);
+int32_t flight_random_weighted(double (*arg0)(void *), void * arg1, const double * arg2, size_t arg3);
 bool flight_random_bool(double (*arg0)(void *), void * arg1, double arg2);
 int32_t flight_random_int(double (*arg0)(void *), void * arg1, int32_t arg2, int32_t arg3);
 double flight_random_range(double (*arg0)(void *), void * arg1, double arg2, double arg3);
@@ -10083,11 +10083,11 @@ uint32_t flight_ceil_power_of_two(int32_t arg0);
 uint32_t flight_floor_power_of_two(int32_t arg0);
 double flight_quantize(double arg0, double arg1, double arg2, double arg3);
 double flight_sign(double arg0);
-double flight_mean(void * arg0, size_t arg1);
-double flight_median(void * arg0, size_t arg1);
-double flight_standard_deviation(void * arg0, size_t arg1);
-double flight_variance(void * arg0, size_t arg1);
-double flight_weighted_average(void * arg0, size_t arg1, void * arg2, size_t arg3);
+double flight_mean(const double * arg0, size_t arg1);
+double flight_median(const double * arg0, size_t arg1);
+double flight_standard_deviation(const double * arg0, size_t arg1);
+double flight_variance(const double * arg0, size_t arg1);
+double flight_weighted_average(const double * arg0, size_t arg1, const double * arg2, size_t arg3);
 void flight_clear_audio_channel_loop_region(void * arg0);
 void flight_destroy_audio_channel(void * arg0);
 void flight_fade_audio_channel_gain(void * arg0, void * arg1, float arg2, float arg3);
@@ -10176,7 +10176,7 @@ void * flight_get_audio_stream_source_handle(void * arg0);
 bool flight_is_audio_stream_playing(void * arg0);
 void flight_pause_audio_stream(void * arg0);
 bool flight_play_audio_stream(void * arg0, void * arg1, void * arg2, void * arg3);
-bool flight_queue_audio_stream_samples(void * arg0, void * arg1, size_t arg2);
+bool flight_queue_audio_stream_samples(void * arg0, const float * arg1, size_t arg2);
 void flight_resume_audio_stream(void * arg0);
 bool flight_set_audio_stream_effects(void * arg0, const void * const * arg1, size_t arg2);
 float flight_set_audio_stream_gain(void * arg0, float arg1);
@@ -10566,10 +10566,10 @@ void flight_compute_mesh_geometry_bounds(void * arg0, void * arg1);
 /* An input may be the same object as out: the call reads its value as it was before the call and writes out as for distinct objects. NULL out or input is refused without writing anything. */
 void flight_compute_mesh_geometry_flat_normals(void * arg0, void * arg1);
 /* An input may be the same object as out: the call reads its value as it was before the call and writes out as for distinct objects. NULL out or input is refused without writing anything. */
-void flight_compute_mesh_geometry_normals(void * arg0, void * arg1, void * arg2, size_t arg3);
+void flight_compute_mesh_geometry_normals(void * arg0, void * arg1, const uint32_t * arg2, size_t arg3);
 void flight_compute_mesh_geometry_position_groups(void * arg0, void * arg1);
 /* An input may be the same object as out: the call reads its value as it was before the call and writes out as for distinct objects. NULL out or input is refused without writing anything. */
-void flight_compute_mesh_geometry_tangents(void * arg0, void * arg1, void * arg2, size_t arg3);
+void flight_compute_mesh_geometry_tangents(void * arg0, void * arg1, const uint32_t * arg2, size_t arg3);
 void flight_refresh_mesh_geometry_bounds(void * arg0);
 /* Caller owns the return value; call flight_free_mesh_geometry when done. */
 void * flight_clone_mesh_geometry_for_deformation(void * arg0);
@@ -10621,55 +10621,55 @@ uint32_t flight_set_mesh_subset_index_offset(void * arg0, uint32_t arg1);
 /* Reports the blended_positions length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_mesh_morph_bind_pose_blended_positions(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces blended_positions with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_mesh_morph_bind_pose_blended_positions(void * arg0, void * arg1, size_t arg2);
+bool flight_set_mesh_morph_bind_pose_blended_positions(void * arg0, const double * arg1, size_t arg2);
 /* Reports the positions length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_mesh_morph_bind_pose_positions(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces positions with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_mesh_morph_bind_pose_positions(void * arg0, void * arg1, size_t arg2);
+bool flight_set_mesh_morph_bind_pose_positions(void * arg0, const double * arg1, size_t arg2);
 /* Reports the joints length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_mesh_skin_bind_pose_joints(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces joints with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_mesh_skin_bind_pose_joints(void * arg0, void * arg1, size_t arg2);
+bool flight_set_mesh_skin_bind_pose_joints(void * arg0, const float * arg1, size_t arg2);
 /* Reports the normals length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_mesh_skin_bind_pose_normals(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces normals with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_mesh_skin_bind_pose_normals(void * arg0, void * arg1, size_t arg2);
+bool flight_set_mesh_skin_bind_pose_normals(void * arg0, const double * arg1, size_t arg2);
 /* Reports the positions length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_mesh_skin_bind_pose_positions(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces positions with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_mesh_skin_bind_pose_positions(void * arg0, void * arg1, size_t arg2);
+bool flight_set_mesh_skin_bind_pose_positions(void * arg0, const double * arg1, size_t arg2);
 /* Reports the skinned_normals length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_mesh_skin_bind_pose_skinned_normals(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces skinned_normals with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_mesh_skin_bind_pose_skinned_normals(void * arg0, void * arg1, size_t arg2);
+bool flight_set_mesh_skin_bind_pose_skinned_normals(void * arg0, const double * arg1, size_t arg2);
 /* Reports the skinned_positions length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_mesh_skin_bind_pose_skinned_positions(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces skinned_positions with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_mesh_skin_bind_pose_skinned_positions(void * arg0, void * arg1, size_t arg2);
+bool flight_set_mesh_skin_bind_pose_skinned_positions(void * arg0, const double * arg1, size_t arg2);
 /* Reports the skinned_tangents length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_mesh_skin_bind_pose_skinned_tangents(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces skinned_tangents with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_mesh_skin_bind_pose_skinned_tangents(void * arg0, void * arg1, size_t arg2);
+bool flight_set_mesh_skin_bind_pose_skinned_tangents(void * arg0, const double * arg1, size_t arg2);
 /* Reports the tangents length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_mesh_skin_bind_pose_tangents(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces tangents with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_mesh_skin_bind_pose_tangents(void * arg0, void * arg1, size_t arg2);
+bool flight_set_mesh_skin_bind_pose_tangents(void * arg0, const double * arg1, size_t arg2);
 /* Reports the weights length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_mesh_skin_bind_pose_weights(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces weights with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_mesh_skin_bind_pose_weights(void * arg0, void * arg1, size_t arg2);
+bool flight_set_mesh_skin_bind_pose_weights(void * arg0, const float * arg1, size_t arg2);
 /* Reports the position_deltas length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_mesh_morph_target_position_deltas(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces position_deltas with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_mesh_morph_target_position_deltas(void * arg0, void * arg1, size_t arg2);
+bool flight_set_mesh_morph_target_position_deltas(void * arg0, const double * arg1, size_t arg2);
 /* Reports the weights length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_mesh_morph_weights(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces weights with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_mesh_morph_weights(void * arg0, void * arg1, size_t arg2);
+bool flight_set_mesh_morph_weights(void * arg0, const double * arg1, size_t arg2);
 /* Reports the vertices length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_mesh_geometry_options_vertices(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces vertices with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_mesh_geometry_options_vertices(void * arg0, void * arg1, size_t arg2);
+bool flight_set_mesh_geometry_options_vertices(void * arg0, const float * arg1, size_t arg2);
 bool flight_has_mesh_geometry_options_indices(void * arg0);
 int64_t flight_get_mesh_geometry_options_indices_kind(void * arg0);
 bool flight_has_mesh_geometry_options_subsets(void * arg0);
@@ -10678,7 +10678,7 @@ bool flight_get_mesh_geometry_options_subsets_len(void * arg0, void * arg1);
 bool flight_get_mesh_geometry_options_subsets_index_count(void * arg0, size_t arg1, void * arg2);
 bool flight_get_mesh_geometry_options_subsets_index_offset(void * arg0, size_t arg1, void * arg2);
 /* Sets the list from parallel arrays of len items, one per record field in declaration order; a NULL array with len 0 sets an empty list, and NULL or invalid UTF-8 text refuses the call without change. */
-bool flight_set_mesh_geometry_options_subsets(void * arg0, void * arg1, void * arg2, size_t arg3);
+bool flight_set_mesh_geometry_options_subsets(void * arg0, const uint32_t * arg1, const uint32_t * arg2, size_t arg3);
 bool flight_has_mesh_geometry_options_topology(void * arg0);
 bool flight_clear_mesh_geometry_options_topology(void * arg0);
 bool flight_get_mesh_geometry_options_topology(void * arg0, uint32_t * arg1);
@@ -10686,15 +10686,15 @@ bool flight_set_mesh_geometry_options_topology(void * arg0, uint32_t arg1);
 /* Reports the positions length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_mesh_geometry_from_attributes_options_positions(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces positions with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_mesh_geometry_from_attributes_options_positions(void * arg0, void * arg1, size_t arg2);
+bool flight_set_mesh_geometry_from_attributes_options_positions(void * arg0, const double * arg1, size_t arg2);
 bool flight_has_mesh_geometry_from_attributes_options_normals(void * arg0);
 bool flight_clear_mesh_geometry_from_attributes_options_normals(void * arg0);
 bool flight_get_mesh_geometry_from_attributes_options_normals(void * arg0, void * arg1, size_t arg2, void * arg3);
-bool flight_set_mesh_geometry_from_attributes_options_normals(void * arg0, void * arg1, size_t arg2);
+bool flight_set_mesh_geometry_from_attributes_options_normals(void * arg0, const double * arg1, size_t arg2);
 bool flight_has_mesh_geometry_from_attributes_options_uvs(void * arg0);
 bool flight_clear_mesh_geometry_from_attributes_options_uvs(void * arg0);
 bool flight_get_mesh_geometry_from_attributes_options_uvs(void * arg0, void * arg1, size_t arg2, void * arg3);
-bool flight_set_mesh_geometry_from_attributes_options_uvs(void * arg0, void * arg1, size_t arg2);
+bool flight_set_mesh_geometry_from_attributes_options_uvs(void * arg0, const float * arg1, size_t arg2);
 bool flight_has_mesh_geometry_from_attributes_options_indices(void * arg0);
 int64_t flight_get_mesh_geometry_from_attributes_options_indices_kind(void * arg0);
 uint32_t flight_get_mesh_triangle_vertex_indices_i0(void * arg0);
@@ -10706,7 +10706,7 @@ uint32_t flight_set_mesh_triangle_vertex_indices_i2(void * arg0, uint32_t arg1);
 /* Reports the vertices length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_mesh_geometry_vertices(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces vertices with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_mesh_geometry_vertices(void * arg0, void * arg1, size_t arg2);
+bool flight_set_mesh_geometry_vertices(void * arg0, const float * arg1, size_t arg2);
 /* Returns the topology discriminant; 0 for a NULL handle. */
 uint32_t flight_get_mesh_geometry_topology(void * arg0);
 /* Stores a valid topology discriminant and returns true; a NULL handle or a value that names no variant returns false and changes nothing. */
@@ -10758,7 +10758,7 @@ void * flight_get_midi_port_state(void * arg0);
 /* On successful completion, caller owns the callback value; call flight_free_midi_port_open_outcome when done. */
 void flight_open_midi_port(void * arg0, void (*arg1)(void *, void *, char *), void * arg2);
 /* Caller owns the return value; call flight_free_midi_message_send_outcome when done. */
-void * flight_send_midi_message(void * arg0, void * arg1, size_t arg2, double arg3);
+void * flight_send_midi_message(void * arg0, const uint8_t * arg1, size_t arg2, double arg3);
 /* Caller owns the return value; call flight_free_midi_access_state_subscription_ref when done. */
 void * flight_create_midi_access_state_subscription(void);
 /* Caller owns the return value; call flight_free_midi_input_message_subscription_ref when done. */
@@ -11407,7 +11407,7 @@ size_t flight_set_node_order_list_entry_count(void * arg0, size_t arg1);
 /* Reports the sort_keys length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_node_order_list_sort_keys(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces sort_keys with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_node_order_list_sort_keys(void * arg0, void * arg1, size_t arg2);
+bool flight_set_node_order_list_sort_keys(void * arg0, const double * arg1, size_t arg2);
 double flight_get_viewport_device_pixel_ratio(void * arg0);
 double flight_set_viewport_device_pixel_ratio(void * arg0, double arg1);
 double flight_get_viewport_height(void * arg0);
@@ -11644,7 +11644,7 @@ bool flight_set_notification_request_timestamp(void * arg0, float arg1);
 bool flight_has_notification_request_vibrate(void * arg0);
 bool flight_clear_notification_request_vibrate(void * arg0);
 bool flight_get_notification_request_vibrate(void * arg0, void * arg1, size_t arg2, void * arg3);
-bool flight_set_notification_request_vibrate(void * arg0, void * arg1, size_t arg2);
+bool flight_set_notification_request_vibrate(void * arg0, const float * arg1, size_t arg2);
 float flight_get_notification_schedule_at(void * arg0);
 float flight_set_notification_schedule_at(void * arg0, float arg1);
 bool flight_has_notification_schedule_repeat(void * arg0);
@@ -11742,7 +11742,7 @@ void flight_set_particle_emitter_3d_particle(const FlightNode * arg0, size_t arg
 void flight_set_particle_emitter_3d_particle_alpha(const FlightNode * arg0, size_t arg1, float arg2);
 void flight_set_particle_emitter_3d_particle_color(const FlightNode * arg0, size_t arg1, float arg2, float arg3, float arg4);
 void flight_set_particle_emitter_3d_particle_velocity(const FlightNode * arg0, size_t arg1, float arg2, float arg3, float arg4);
-bool flight_sort_particle_emitter_3d_indices_by_view_depth(void * arg0, size_t arg1, void * arg2, size_t arg3, const FlightNode * arg4, void * arg5);
+bool flight_sort_particle_emitter_3d_indices_by_view_depth(void * arg0, size_t arg1, void * arg2, size_t arg3, const FlightNode * arg4, const double * arg5);
 void flight_prewarm_particle_emitter_2d(const FlightNode * arg0, void * arg1, void * arg2, float arg3, float arg4, void * arg5);
 void flight_prewarm_particle_emitter_3d(const FlightNode * arg0, void * arg1, void * arg2, float arg3, float arg4, void * arg5);
 void flight_step_particle_emitter_2d(const FlightNode * arg0, void * arg1, void * arg2, float arg3, void * arg4, void * arg5, void * arg6);
@@ -11754,15 +11754,15 @@ void flight_update_particle_emitter_3d(const FlightNode * arg0, void * arg1, voi
 /* Reports the ParticleEmitter2D.data.alphas length through len and copies at most capacity elements into out; either may be NULL. Returns false for a NULL or wrong-kind node handle. */
 bool flight_get_particle_emitter2_d_alphas(const FlightNode * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces ParticleEmitter2D.data.alphas with a copy of len elements and returns true; NULL values with nonzero len, or a NULL or wrong-kind node handle, returns false and changes nothing. */
-bool flight_set_particle_emitter2_d_alphas(FlightNode * arg0, void * arg1, size_t arg2);
+bool flight_set_particle_emitter2_d_alphas(FlightNode * arg0, const float * arg1, size_t arg2);
 /* Reports the ParticleEmitter3D.data.alphas length through len and copies at most capacity elements into out; either may be NULL. Returns false for a NULL or wrong-kind node handle. */
 bool flight_get_particle_emitter3_d_alphas(const FlightNode * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces ParticleEmitter3D.data.alphas with a copy of len elements and returns true; NULL values with nonzero len, or a NULL or wrong-kind node handle, returns false and changes nothing. */
-bool flight_set_particle_emitter3_d_alphas(FlightNode * arg0, void * arg1, size_t arg2);
+bool flight_set_particle_emitter3_d_alphas(FlightNode * arg0, const float * arg1, size_t arg2);
 /* Reports the alphas length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_particle_emitter_data_alphas(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces alphas with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_particle_emitter_data_alphas(void * arg0, void * arg1, size_t arg2);
+bool flight_set_particle_emitter_data_alphas(void * arg0, const float * arg1, size_t arg2);
 /* Returns an owned clone of ParticleEmitter2D.data.atlas, or NULL when absent, the node handle is NULL, or the node has another kind. Release a non-NULL result with flight_free_texture_atlas_ref. */
 /* Caller owns the return value; call flight_free_texture_atlas_ref when done. */
 void * flight_get_particle_emitter2_d_atlas(const FlightNode * arg0);
@@ -11776,27 +11776,27 @@ bool flight_set_particle_emitter3_d_atlas(FlightNode * arg0, void * arg1);
 /* Reports the ParticleEmitter2D.data.colors length through len and copies at most capacity elements into out; either may be NULL. Returns false for a NULL or wrong-kind node handle. */
 bool flight_get_particle_emitter2_d_colors(const FlightNode * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces ParticleEmitter2D.data.colors with a copy of len elements and returns true; NULL values with nonzero len, or a NULL or wrong-kind node handle, returns false and changes nothing. */
-bool flight_set_particle_emitter2_d_colors(FlightNode * arg0, void * arg1, size_t arg2);
+bool flight_set_particle_emitter2_d_colors(FlightNode * arg0, const float * arg1, size_t arg2);
 /* Reports the ParticleEmitter3D.data.colors length through len and copies at most capacity elements into out; either may be NULL. Returns false for a NULL or wrong-kind node handle. */
 bool flight_get_particle_emitter3_d_colors(const FlightNode * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces ParticleEmitter3D.data.colors with a copy of len elements and returns true; NULL values with nonzero len, or a NULL or wrong-kind node handle, returns false and changes nothing. */
-bool flight_set_particle_emitter3_d_colors(FlightNode * arg0, void * arg1, size_t arg2);
+bool flight_set_particle_emitter3_d_colors(FlightNode * arg0, const float * arg1, size_t arg2);
 /* Reports the colors length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_particle_emitter_data_colors(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces colors with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_particle_emitter_data_colors(void * arg0, void * arg1, size_t arg2);
+bool flight_set_particle_emitter_data_colors(void * arg0, const float * arg1, size_t arg2);
 /* Reports the ParticleEmitter2D.data.ids length through len and copies at most capacity elements into out; either may be NULL. Returns false for a NULL or wrong-kind node handle. */
 bool flight_get_particle_emitter2_d_ids(const FlightNode * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces ParticleEmitter2D.data.ids with a copy of len elements and returns true; NULL values with nonzero len, or a NULL or wrong-kind node handle, returns false and changes nothing. */
-bool flight_set_particle_emitter2_d_ids(FlightNode * arg0, void * arg1, size_t arg2);
+bool flight_set_particle_emitter2_d_ids(FlightNode * arg0, const uint16_t * arg1, size_t arg2);
 /* Reports the ParticleEmitter3D.data.ids length through len and copies at most capacity elements into out; either may be NULL. Returns false for a NULL or wrong-kind node handle. */
 bool flight_get_particle_emitter3_d_ids(const FlightNode * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces ParticleEmitter3D.data.ids with a copy of len elements and returns true; NULL values with nonzero len, or a NULL or wrong-kind node handle, returns false and changes nothing. */
-bool flight_set_particle_emitter3_d_ids(FlightNode * arg0, void * arg1, size_t arg2);
+bool flight_set_particle_emitter3_d_ids(FlightNode * arg0, const uint16_t * arg1, size_t arg2);
 /* Reports the ids length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_particle_emitter_data_ids(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces ids with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_particle_emitter_data_ids(void * arg0, void * arg1, size_t arg2);
+bool flight_set_particle_emitter_data_ids(void * arg0, const uint16_t * arg1, size_t arg2);
 /* Returns ParticleEmitter2D.data.particle_count, or its zero value for a NULL or wrong-kind node handle. */
 size_t flight_get_particle_emitter2_d_particle_count(const FlightNode * arg0);
 /* Assigns ParticleEmitter2D.data.particle_count and returns true; a NULL or wrong-kind node handle returns false and changes nothing. */
@@ -11810,39 +11810,39 @@ size_t flight_set_particle_emitter_data_particle_count(void * arg0, size_t arg1)
 /* Reports the ParticleEmitter2D.data.positions_z length through len and copies at most capacity elements into out; either may be NULL. Returns false for a NULL or wrong-kind node handle. */
 bool flight_get_particle_emitter2_d_positions_z(const FlightNode * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces ParticleEmitter2D.data.positions_z with a copy of len elements and returns true; NULL values with nonzero len, or a NULL or wrong-kind node handle, returns false and changes nothing. */
-bool flight_set_particle_emitter2_d_positions_z(FlightNode * arg0, void * arg1, size_t arg2);
+bool flight_set_particle_emitter2_d_positions_z(FlightNode * arg0, const float * arg1, size_t arg2);
 /* Reports the ParticleEmitter3D.data.positions_z length through len and copies at most capacity elements into out; either may be NULL. Returns false for a NULL or wrong-kind node handle. */
 bool flight_get_particle_emitter3_d_positions_z(const FlightNode * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces ParticleEmitter3D.data.positions_z with a copy of len elements and returns true; NULL values with nonzero len, or a NULL or wrong-kind node handle, returns false and changes nothing. */
-bool flight_set_particle_emitter3_d_positions_z(FlightNode * arg0, void * arg1, size_t arg2);
+bool flight_set_particle_emitter3_d_positions_z(FlightNode * arg0, const float * arg1, size_t arg2);
 /* Reports the positions_z length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_particle_emitter_data_positions_z(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces positions_z with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_particle_emitter_data_positions_z(void * arg0, void * arg1, size_t arg2);
+bool flight_set_particle_emitter_data_positions_z(void * arg0, const float * arg1, size_t arg2);
 /* Reports the ParticleEmitter2D.data.transforms length through len and copies at most capacity elements into out; either may be NULL. Returns false for a NULL or wrong-kind node handle. */
 bool flight_get_particle_emitter2_d_transforms(const FlightNode * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces ParticleEmitter2D.data.transforms with a copy of len elements and returns true; NULL values with nonzero len, or a NULL or wrong-kind node handle, returns false and changes nothing. */
-bool flight_set_particle_emitter2_d_transforms(FlightNode * arg0, void * arg1, size_t arg2);
+bool flight_set_particle_emitter2_d_transforms(FlightNode * arg0, const float * arg1, size_t arg2);
 /* Reports the ParticleEmitter3D.data.transforms length through len and copies at most capacity elements into out; either may be NULL. Returns false for a NULL or wrong-kind node handle. */
 bool flight_get_particle_emitter3_d_transforms(const FlightNode * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces ParticleEmitter3D.data.transforms with a copy of len elements and returns true; NULL values with nonzero len, or a NULL or wrong-kind node handle, returns false and changes nothing. */
-bool flight_set_particle_emitter3_d_transforms(FlightNode * arg0, void * arg1, size_t arg2);
+bool flight_set_particle_emitter3_d_transforms(FlightNode * arg0, const float * arg1, size_t arg2);
 /* Reports the transforms length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_particle_emitter_data_transforms(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces transforms with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_particle_emitter_data_transforms(void * arg0, void * arg1, size_t arg2);
+bool flight_set_particle_emitter_data_transforms(void * arg0, const float * arg1, size_t arg2);
 /* Reports the ParticleEmitter2D.data.velocities length through len and copies at most capacity elements into out; either may be NULL. Returns false for a NULL or wrong-kind node handle. */
 bool flight_get_particle_emitter2_d_velocities(const FlightNode * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces ParticleEmitter2D.data.velocities with a copy of len elements and returns true; NULL values with nonzero len, or a NULL or wrong-kind node handle, returns false and changes nothing. */
-bool flight_set_particle_emitter2_d_velocities(FlightNode * arg0, void * arg1, size_t arg2);
+bool flight_set_particle_emitter2_d_velocities(FlightNode * arg0, const float * arg1, size_t arg2);
 /* Reports the ParticleEmitter3D.data.velocities length through len and copies at most capacity elements into out; either may be NULL. Returns false for a NULL or wrong-kind node handle. */
 bool flight_get_particle_emitter3_d_velocities(const FlightNode * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces ParticleEmitter3D.data.velocities with a copy of len elements and returns true; NULL values with nonzero len, or a NULL or wrong-kind node handle, returns false and changes nothing. */
-bool flight_set_particle_emitter3_d_velocities(FlightNode * arg0, void * arg1, size_t arg2);
+bool flight_set_particle_emitter3_d_velocities(FlightNode * arg0, const float * arg1, size_t arg2);
 /* Reports the velocities length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_particle_emitter_data_velocities(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces velocities with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_particle_emitter_data_velocities(void * arg0, void * arg1, size_t arg2);
+bool flight_set_particle_emitter_data_velocities(void * arg0, const float * arg1, size_t arg2);
 /* Returns ParticleEmitter2D.data.world_space, or its zero value for a NULL or wrong-kind node handle. */
 bool flight_get_particle_emitter2_d_world_space(const FlightNode * arg0);
 /* Assigns ParticleEmitter2D.data.world_space and returns true; a NULL or wrong-kind node handle returns false and changes nothing. */
@@ -11860,7 +11860,7 @@ char * flight_get_particle_emitter3_d_blend_mode(void * arg0);
 bool flight_set_particle_emitter3_d_blend_mode(void * arg0, const char * arg1);
 void flight_apply_particle_collisions(void * arg0, size_t arg1, void * arg2, size_t arg3, size_t arg4, void * arg5, void * arg6);
 void flight_apply_particle_object_collisions(void * arg0, void * arg1, void * arg2);
-void flight_apply_particle_forces(void * arg0, size_t arg1, void * arg2, size_t arg3, size_t arg4, void * arg5, void * arg6, float arg7);
+void flight_apply_particle_forces(const float * arg0, size_t arg1, const float * arg2, size_t arg3, size_t arg4, void * arg5, void * arg6, float arg7);
 void flight_apply_particle_object_forces(void * arg0, void * arg1, void * arg2, float arg3);
 /* Callback and context are valid only until this function returns and must not be retained. The callback output buffer is valid only for the callback duration and must not be retained. */
 /* Caller owns the return value; call flight_build_particle_color_curve_result_free when done. */
@@ -11871,13 +11871,13 @@ void * flight_build_particle_color_curve_result_get(void * arg0, size_t arg1);
 void flight_build_particle_color_curve_result_free(void * arg0);
 void flight_build_particle_curve(void * arg0, float (*arg1)(void *, float), void * arg2, int32_t arg3);
 void flight_lerp_hsv_direct(void * arg0, size_t arg1, size_t arg2, float arg3, float arg4, float arg5, float arg6, float arg7, float arg8, float arg9);
-void flight_lerp_hsv_in_place(void * arg0, size_t arg1, size_t arg2, void * arg3, size_t arg4, void * arg5, size_t arg6, float arg7);
+void flight_lerp_hsv_in_place(void * arg0, size_t arg1, size_t arg2, const float * arg3, size_t arg4, const float * arg5, size_t arg6, float arg7);
 void flight_particle_color_curve_from_keyframes(void * arg0, void * arg1, int32_t arg2);
-void flight_particle_color_curve_to_keyframes(void * arg0, void * arg1, size_t arg2);
+void flight_particle_color_curve_to_keyframes(void * arg0, const float * arg1, size_t arg2);
 void flight_particle_curve_from_keyframes(void * arg0, void * arg1, int32_t arg2);
-void flight_particle_curve_to_keyframes(void * arg0, void * arg1, size_t arg2);
-void flight_sample_particle_color_curve(void * arg0, size_t arg1, size_t arg2, void * arg3, size_t arg4, float arg5);
-float flight_sample_particle_curve(void * arg0, size_t arg1, float arg2);
+void flight_particle_curve_to_keyframes(void * arg0, const float * arg1, size_t arg2);
+void flight_sample_particle_color_curve(void * arg0, size_t arg1, size_t arg2, const float * arg3, size_t arg4, float arg5);
+float flight_sample_particle_curve(const float * arg0, size_t arg1, float arg2);
 /* Caller owns the return value; call flight_free_particle_emitter_config when done. */
 void * flight_create_particle_emitter_config(void * arg0);
 float flight_get_particle_emitter_config_alpha_end(void * arg0);
@@ -11975,7 +11975,7 @@ float flight_set_particle_spawn_event_vz(void * arg0, float arg1);
 bool flight_has_particle_emitter_config_alpha_curve(void * arg0);
 bool flight_clear_particle_emitter_config_alpha_curve(void * arg0);
 bool flight_get_particle_emitter_config_alpha_curve(void * arg0, void * arg1, size_t arg2, void * arg3);
-bool flight_set_particle_emitter_config_alpha_curve(void * arg0, void * arg1, size_t arg2);
+bool flight_set_particle_emitter_config_alpha_curve(void * arg0, const float * arg1, size_t arg2);
 float flight_set_particle_emitter_config_alpha_end(void * arg0, float arg1);
 float flight_set_particle_emitter_config_alpha_start(void * arg0, float arg1);
 bool flight_has_particle_emitter_config_blend_mode(void * arg0);
@@ -11987,7 +11987,7 @@ float flight_set_particle_emitter_config_burst_interval(void * arg0, float arg1)
 bool flight_has_particle_emitter_config_color_curve(void * arg0);
 bool flight_clear_particle_emitter_config_color_curve(void * arg0);
 bool flight_get_particle_emitter_config_color_curve(void * arg0, void * arg1, size_t arg2, void * arg3);
-bool flight_set_particle_emitter_config_color_curve(void * arg0, void * arg1, size_t arg2);
+bool flight_set_particle_emitter_config_color_curve(void * arg0, const float * arg1, size_t arg2);
 float flight_set_particle_emitter_config_color_end_b(void * arg0, float arg1);
 float flight_set_particle_emitter_config_color_end_g(void * arg0, float arg1);
 float flight_set_particle_emitter_config_color_end_r(void * arg0, float arg1);
@@ -12026,7 +12026,7 @@ float flight_set_particle_emitter_config_rotation_speed_min(void * arg0, float a
 bool flight_has_particle_emitter_config_scale_curve(void * arg0);
 bool flight_clear_particle_emitter_config_scale_curve(void * arg0);
 bool flight_get_particle_emitter_config_scale_curve(void * arg0, void * arg1, size_t arg2, void * arg3);
-bool flight_set_particle_emitter_config_scale_curve(void * arg0, void * arg1, size_t arg2);
+bool flight_set_particle_emitter_config_scale_curve(void * arg0, const float * arg1, size_t arg2);
 float flight_set_particle_emitter_config_scale_end(void * arg0, float arg1);
 float flight_set_particle_emitter_config_scale_max(void * arg0, float arg1);
 float flight_set_particle_emitter_config_scale_min(void * arg0, float arg1);
@@ -12229,17 +12229,17 @@ float flight_set_particle_emitter_state_burst_timer(void * arg0, float arg1);
 /* Reports the color_birth length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_particle_emitter_state_color_birth(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces color_birth with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_particle_emitter_state_color_birth(void * arg0, void * arg1, size_t arg2);
+bool flight_set_particle_emitter_state_color_birth(void * arg0, const float * arg1, size_t arg2);
 /* Reports the color_death length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_particle_emitter_state_color_death(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces color_death with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_particle_emitter_state_color_death(void * arg0, void * arg1, size_t arg2);
+bool flight_set_particle_emitter_state_color_death(void * arg0, const float * arg1, size_t arg2);
 float flight_get_particle_emitter_state_emitter_age(void * arg0);
 float flight_set_particle_emitter_state_emitter_age(void * arg0, float arg1);
 /* Reports the lifetimes length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_particle_emitter_state_lifetimes(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces lifetimes with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_particle_emitter_state_lifetimes(void * arg0, void * arg1, size_t arg2);
+bool flight_set_particle_emitter_state_lifetimes(void * arg0, const float * arg1, size_t arg2);
 float flight_get_particle_emitter_state_prev_x(void * arg0);
 float flight_set_particle_emitter_state_prev_x(void * arg0, float arg1);
 float flight_get_particle_emitter_state_prev_y(void * arg0);
@@ -12249,17 +12249,17 @@ float flight_set_particle_emitter_state_prev_z(void * arg0, float arg1);
 /* Reports the rotation_speeds length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_particle_emitter_state_rotation_speeds(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces rotation_speeds with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_particle_emitter_state_rotation_speeds(void * arg0, void * arg1, size_t arg2);
+bool flight_set_particle_emitter_state_rotation_speeds(void * arg0, const float * arg1, size_t arg2);
 /* Reports the scales length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_particle_emitter_state_scales(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces scales with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_particle_emitter_state_scales(void * arg0, void * arg1, size_t arg2);
+bool flight_set_particle_emitter_state_scales(void * arg0, const float * arg1, size_t arg2);
 float flight_get_particle_emitter_state_spawn_accumulator(void * arg0);
 float flight_set_particle_emitter_state_spawn_accumulator(void * arg0, float arg1);
 /* Reports the velocities length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_particle_emitter_state_velocities(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces velocities with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_particle_emitter_state_velocities(void * arg0, void * arg1, size_t arg2);
+bool flight_set_particle_emitter_state_velocities(void * arg0, const float * arg1, size_t arg2);
 float flight_get_particle_objects_state_burst_timer(void * arg0);
 float flight_set_particle_objects_state_burst_timer(void * arg0, float arg1);
 float flight_get_particle_objects_state_emitter_age(void * arg0);
@@ -12267,7 +12267,7 @@ float flight_set_particle_objects_state_emitter_age(void * arg0, float arg1);
 /* Reports the lifetimes length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_particle_objects_state_lifetimes(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces lifetimes with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_particle_objects_state_lifetimes(void * arg0, void * arg1, size_t arg2);
+bool flight_set_particle_objects_state_lifetimes(void * arg0, const float * arg1, size_t arg2);
 float flight_get_particle_objects_state_prev_x(void * arg0);
 float flight_set_particle_objects_state_prev_x(void * arg0, float arg1);
 float flight_get_particle_objects_state_prev_y(void * arg0);
@@ -12275,17 +12275,17 @@ float flight_set_particle_objects_state_prev_y(void * arg0, float arg1);
 /* Reports the rotation_speeds length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_particle_objects_state_rotation_speeds(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces rotation_speeds with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_particle_objects_state_rotation_speeds(void * arg0, void * arg1, size_t arg2);
+bool flight_set_particle_objects_state_rotation_speeds(void * arg0, const float * arg1, size_t arg2);
 /* Reports the scales length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_particle_objects_state_scales(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces scales with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_particle_objects_state_scales(void * arg0, void * arg1, size_t arg2);
+bool flight_set_particle_objects_state_scales(void * arg0, const float * arg1, size_t arg2);
 float flight_get_particle_objects_state_spawn_accumulator(void * arg0);
 float flight_set_particle_objects_state_spawn_accumulator(void * arg0, float arg1);
 /* Reports the velocities length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_particle_objects_state_velocities(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces velocities with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_particle_objects_state_velocities(void * arg0, void * arg1, size_t arg2);
+bool flight_set_particle_objects_state_velocities(void * arg0, const float * arg1, size_t arg2);
 float flight_get_particle_object_alpha(void * arg0);
 float flight_set_particle_object_alpha(void * arg0, float arg1);
 bool flight_has_particle_object_blend_mode(void * arg0);
@@ -12295,7 +12295,7 @@ bool flight_set_particle_object_blend_mode(void * arg0, uint32_t arg1);
 bool flight_has_particle_object_color_scale_bias(void * arg0);
 bool flight_clear_particle_object_color_scale_bias(void * arg0);
 bool flight_get_particle_object_color_scale_bias(void * arg0, void * arg1, size_t arg2, void * arg3);
-bool flight_set_particle_object_color_scale_bias(void * arg0, void * arg1, size_t arg2);
+bool flight_set_particle_object_color_scale_bias(void * arg0, const float * arg1, size_t arg2);
 float flight_get_particle_object_rotation(void * arg0);
 float flight_set_particle_object_rotation(void * arg0, float arg1);
 float flight_get_particle_object_scale_x(void * arg0);
@@ -12443,11 +12443,11 @@ bool flight_set_libgdx_range_value_relative(void * arg0, bool arg1);
 /* Reports the scaling length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_libgdx_range_value_scaling(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces scaling with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_libgdx_range_value_scaling(void * arg0, void * arg1, size_t arg2);
+bool flight_set_libgdx_range_value_scaling(void * arg0, const float * arg1, size_t arg2);
 /* Reports the timeline length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_libgdx_range_value_timeline(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces timeline with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_libgdx_range_value_timeline(void * arg0, void * arg1, size_t arg2);
+bool flight_set_libgdx_range_value_timeline(void * arg0, const float * arg1, size_t arg2);
 bool flight_get_libgdx_active_range_value_active(void * arg0);
 bool flight_set_libgdx_active_range_value_active(void * arg0, bool arg1);
 float flight_get_libgdx_active_range_value_low_min(void * arg0);
@@ -12463,11 +12463,11 @@ bool flight_set_libgdx_active_range_value_relative(void * arg0, bool arg1);
 /* Reports the scaling length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_libgdx_active_range_value_scaling(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces scaling with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_libgdx_active_range_value_scaling(void * arg0, void * arg1, size_t arg2);
+bool flight_set_libgdx_active_range_value_scaling(void * arg0, const float * arg1, size_t arg2);
 /* Reports the timeline length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_libgdx_active_range_value_timeline(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces timeline with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_libgdx_active_range_value_timeline(void * arg0, void * arg1, size_t arg2);
+bool flight_set_libgdx_active_range_value_timeline(void * arg0, const float * arg1, size_t arg2);
 bool flight_get_libgdx_spawn_shape_value_edges(void * arg0);
 bool flight_set_libgdx_spawn_shape_value_edges(void * arg0, bool arg1);
 /* Returns the shape discriminant; 0 for a NULL handle. */
@@ -12481,7 +12481,7 @@ bool flight_set_libgdx_spawn_shape_value_side(void * arg0, uint32_t arg1);
 /* Reports the timeline length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_libgdx_tint_timeline(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces timeline with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_libgdx_tint_timeline(void * arg0, void * arg1, size_t arg2);
+bool flight_set_libgdx_tint_timeline(void * arg0, const float * arg1, size_t arg2);
 bool flight_get_libgdx_particle_document_additive(void * arg0);
 bool flight_set_libgdx_particle_document_additive(void * arg0, bool arg1);
 float flight_get_libgdx_particle_document_image_count(void * arg0);
@@ -12867,7 +12867,7 @@ void * flight_clone_path(void * arg0);
 /* Borrowed handles are compared by allocation before locking. Shared aliases take one read lock; any pair containing a mutable borrow returns this function's ordinary invalid-parameter sentinel when both handles refer to one allocation. Distinct allocations are locked in allocation order. */
 void flight_copy_path(void * arg0, void * arg1);
 /* Borrowed handles are compared by allocation before locking. Shared aliases take one read lock; any pair containing a mutable borrow returns this function's ordinary invalid-parameter sentinel when both handles refer to one allocation. Distinct allocations are locked in allocation order. */
-void flight_dash_path(void * arg0, void * arg1, size_t arg2, double arg3, void * arg4, double arg5);
+void flight_dash_path(void * arg0, const double * arg1, size_t arg2, double arg3, void * arg4, double arg5);
 /* Borrowed handles are compared by allocation before locking. Shared aliases take one read lock; any pair containing a mutable borrow returns this function's ordinary invalid-parameter sentinel when both handles refer to one allocation. Distinct allocations are locked in allocation order. */
 void flight_decimate_path(void * arg0, double arg1, void * arg2, double arg3);
 /* Borrowed handles are compared by allocation before locking. Shared aliases take one read lock; any pair containing a mutable borrow returns this function's ordinary invalid-parameter sentinel when both handles refer to one allocation. Distinct allocations are locked in allocation order. */
@@ -12920,8 +12920,8 @@ void flight_append_path_ellipse(void * arg0, double arg1, double arg2, double ar
 void flight_append_path_elliptical_arc_to(void * arg0, double arg1, double arg2, double arg3, bool arg4, bool arg5, double arg6, double arg7);
 void flight_append_path_line_to(void * arg0, double arg1, double arg2);
 void flight_append_path_move_to(void * arg0, double arg1, double arg2);
-void flight_append_path_polygon(void * arg0, void * arg1, size_t arg2);
-void flight_append_path_polyline(void * arg0, void * arg1, size_t arg2);
+void flight_append_path_polygon(void * arg0, const double * arg1, size_t arg2);
+void flight_append_path_polyline(void * arg0, const double * arg1, size_t arg2);
 void flight_append_path_quadratic_curve_to(void * arg0, double arg1, double arg2, double arg3, double arg4);
 void flight_append_path_rectangle(void * arg0, double arg1, double arg2, double arg3, double arg4);
 void flight_append_path_rounded_rectangle(void * arg0, double arg1, double arg2, double arg3, double arg4, double arg5);
@@ -12975,11 +12975,11 @@ void flight_translate_path(void * arg0, double arg1, double arg2, void * arg3);
 /* Reports the commands length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_path_commands(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces commands with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_path_commands(void * arg0, void * arg1, size_t arg2);
+bool flight_set_path_commands(void * arg0, const uint8_t * arg1, size_t arg2);
 /* Reports the data length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_path_data(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces data with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_path_data(void * arg0, void * arg1, size_t arg2);
+bool flight_set_path_data(void * arg0, const double * arg1, size_t arg2);
 /* Returns the winding discriminant; 0 for a NULL handle. */
 uint32_t flight_get_path_winding(void * arg0);
 /* Stores a valid winding discriminant and returns true; a NULL handle or a value that names no variant returns false and changes nothing. */
@@ -12987,11 +12987,11 @@ bool flight_set_path_winding(void * arg0, uint32_t arg1);
 /* Reports the vertices length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_path_mesh_vertices(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces vertices with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_path_mesh_vertices(void * arg0, void * arg1, size_t arg2);
+bool flight_set_path_mesh_vertices(void * arg0, const double * arg1, size_t arg2);
 /* Reports the indices length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_path_mesh_indices(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces indices with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_path_mesh_indices(void * arg0, void * arg1, size_t arg2);
+bool flight_set_path_mesh_indices(void * arg0, const uint32_t * arg1, size_t arg2);
 bool flight_has_stroke_style_width(void * arg0);
 bool flight_clear_stroke_style_width(void * arg0);
 bool flight_get_stroke_style_width(void * arg0, double * arg1);
@@ -13011,7 +13011,7 @@ bool flight_set_stroke_style_miter_limit(void * arg0, double arg1);
 bool flight_has_stroke_style_dash(void * arg0);
 bool flight_clear_stroke_style_dash(void * arg0);
 bool flight_get_stroke_style_dash(void * arg0, void * arg1, size_t arg2, void * arg3);
-bool flight_set_stroke_style_dash(void * arg0, void * arg1, size_t arg2);
+bool flight_set_stroke_style_dash(void * arg0, const double * arg1, size_t arg2);
 bool flight_has_stroke_style_dash_offset(void * arg0);
 bool flight_clear_stroke_style_dash_offset(void * arg0);
 bool flight_get_stroke_style_dash_offset(void * arg0, double * arg1);
@@ -13019,15 +13019,15 @@ bool flight_set_stroke_style_dash_offset(void * arg0, double arg1);
 /* Reports the commands length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_path_morph_commands(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces commands with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_path_morph_commands(void * arg0, void * arg1, size_t arg2);
+bool flight_set_path_morph_commands(void * arg0, const uint8_t * arg1, size_t arg2);
 /* Reports the start_data length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_path_morph_start_data(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces start_data with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_path_morph_start_data(void * arg0, void * arg1, size_t arg2);
+bool flight_set_path_morph_start_data(void * arg0, const double * arg1, size_t arg2);
 /* Reports the end_data length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_path_morph_end_data(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces end_data with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_path_morph_end_data(void * arg0, void * arg1, size_t arg2);
+bool flight_set_path_morph_end_data(void * arg0, const double * arg1, size_t arg2);
 /* Returns the winding discriminant; 0 for a NULL handle. */
 uint32_t flight_get_path_morph_winding(void * arg0);
 /* Stores a valid winding discriminant and returns true; a NULL handle or a value that names no variant returns false and changes nothing. */
@@ -13085,12 +13085,12 @@ int32_t flight_parse_path_boolean_explanation_operation(const char * arg0);
 int32_t flight_parse_path_boolean_explanation_reason(const char * arg0);
 int32_t flight_parse_path_offset_end(const char * arg0);
 int32_t flight_parse_path_offset_join(const char * arg0);
-void flight_resolve_path_regions(void * arg0, void * arg1, const void * const * arg2, void * arg3, size_t arg4, uint32_t arg5);
+void flight_resolve_path_regions(void * arg0, void * arg1, const void * const * arg2, const size_t * arg3, size_t arg4, uint32_t arg5);
 /* Borrowed handles are compared by allocation before locking. Shared aliases take one read lock; any pair containing a mutable borrow returns this function's ordinary invalid-parameter sentinel when both handles refer to one allocation. Distinct allocations are locked in allocation order. */
 void flight_simplify_path(void * arg0, void * arg1, void * arg2, void * arg3);
 /* Writes the union of paths_len borrowed Path handles into out. Returns without writing when out or path_boolean_kernel is NULL, when paths_ptr is NULL with a nonzero paths_len, when any element is NULL, or when out is also one of the paths. Repeated inputs are read once. */
 void flight_union_all_paths(void * arg0, void * arg1, const void * const * arg2, size_t arg3, void * arg4);
-void flight_write_path_boolean_contours(void * arg0, const void * const * arg1, void * arg2, size_t arg3);
+void flight_write_path_boolean_contours(void * arg0, const void * const * arg1, const size_t * arg2, size_t arg3);
 bool flight_has_path_boolean_options_fill_rule(void * arg0);
 bool flight_clear_path_boolean_options_fill_rule(void * arg0);
 bool flight_get_path_boolean_options_fill_rule(void * arg0, uint32_t * arg1);
@@ -13292,10 +13292,10 @@ void flight_register_built_in_physics2d_joint_solvers(void * arg0);
 void flight_apply_physics2d_impulse(void * arg0, void * arg1, double arg2, double arg3, double arg4, double arg5, double arg6, double arg7);
 /* Borrowed handles are compared by allocation before locking. Shared aliases take one read lock; any pair containing a mutable borrow returns this function's ordinary invalid-parameter sentinel when both handles refer to one allocation. Distinct allocations are locked in allocation order. */
 double flight_relative_normal_velocity(void * arg0, void * arg1, void * arg2, double arg3, double arg4);
-void flight_solve_physics2d_contact_indices_once(void * arg0, void * arg1, size_t arg2, size_t arg3, size_t arg4);
+void flight_solve_physics2d_contact_indices_once(void * arg0, const size_t * arg1, size_t arg2, size_t arg3, size_t arg4);
 void flight_solve_physics2d_contacts(void * arg0);
 void flight_solve_physics2d_contacts_once(void * arg0);
-void flight_warm_start_physics2d_contact_indices(void * arg0, void * arg1, size_t arg2, size_t arg3, size_t arg4);
+void flight_warm_start_physics2d_contact_indices(void * arg0, const size_t * arg1, size_t arg2, size_t arg3, size_t arg4);
 void flight_warm_start_physics2d_contacts(void * arg0);
 void flight_step_physics2d(void * arg0, double arg1, void * arg2, void * arg3);
 bool flight_is_physics2d_body_state_valid(void * arg0);
@@ -13583,47 +13583,47 @@ double flight_set_physics2_dworld_previous_timestep(void * arg0, double arg1);
 /* Reports the solve_island_body_counts length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_physics2_dworld_solve_island_body_counts(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces solve_island_body_counts with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_physics2_dworld_solve_island_body_counts(void * arg0, void * arg1, size_t arg2);
+bool flight_set_physics2_dworld_solve_island_body_counts(void * arg0, const size_t * arg1, size_t arg2);
 /* Reports the solve_island_body_indices length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_physics2_dworld_solve_island_body_indices(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces solve_island_body_indices with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_physics2_dworld_solve_island_body_indices(void * arg0, void * arg1, size_t arg2);
+bool flight_set_physics2_dworld_solve_island_body_indices(void * arg0, const size_t * arg1, size_t arg2);
 /* Reports the solve_island_body_starts length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_physics2_dworld_solve_island_body_starts(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces solve_island_body_starts with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_physics2_dworld_solve_island_body_starts(void * arg0, void * arg1, size_t arg2);
+bool flight_set_physics2_dworld_solve_island_body_starts(void * arg0, const size_t * arg1, size_t arg2);
 /* Reports the solve_island_contact_counts length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_physics2_dworld_solve_island_contact_counts(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces solve_island_contact_counts with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_physics2_dworld_solve_island_contact_counts(void * arg0, void * arg1, size_t arg2);
+bool flight_set_physics2_dworld_solve_island_contact_counts(void * arg0, const size_t * arg1, size_t arg2);
 /* Reports the solve_island_contact_indices length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_physics2_dworld_solve_island_contact_indices(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces solve_island_contact_indices with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_physics2_dworld_solve_island_contact_indices(void * arg0, void * arg1, size_t arg2);
+bool flight_set_physics2_dworld_solve_island_contact_indices(void * arg0, const size_t * arg1, size_t arg2);
 /* Reports the solve_island_contact_starts length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_physics2_dworld_solve_island_contact_starts(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces solve_island_contact_starts with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_physics2_dworld_solve_island_contact_starts(void * arg0, void * arg1, size_t arg2);
+bool flight_set_physics2_dworld_solve_island_contact_starts(void * arg0, const size_t * arg1, size_t arg2);
 /* Reports the solve_island_cursors length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_physics2_dworld_solve_island_cursors(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces solve_island_cursors with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_physics2_dworld_solve_island_cursors(void * arg0, void * arg1, size_t arg2);
+bool flight_set_physics2_dworld_solve_island_cursors(void * arg0, const size_t * arg1, size_t arg2);
 /* Reports the solve_island_joint_counts length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_physics2_dworld_solve_island_joint_counts(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces solve_island_joint_counts with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_physics2_dworld_solve_island_joint_counts(void * arg0, void * arg1, size_t arg2);
+bool flight_set_physics2_dworld_solve_island_joint_counts(void * arg0, const size_t * arg1, size_t arg2);
 /* Reports the solve_island_joint_indices length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_physics2_dworld_solve_island_joint_indices(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces solve_island_joint_indices with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_physics2_dworld_solve_island_joint_indices(void * arg0, void * arg1, size_t arg2);
+bool flight_set_physics2_dworld_solve_island_joint_indices(void * arg0, const size_t * arg1, size_t arg2);
 /* Reports the solve_island_joint_starts length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_physics2_dworld_solve_island_joint_starts(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces solve_island_joint_starts with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_physics2_dworld_solve_island_joint_starts(void * arg0, void * arg1, size_t arg2);
+bool flight_set_physics2_dworld_solve_island_joint_starts(void * arg0, const size_t * arg1, size_t arg2);
 /* Reports the solve_island_roots length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_physics2_dworld_solve_island_roots(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces solve_island_roots with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_physics2_dworld_solve_island_roots(void * arg0, void * arg1, size_t arg2);
+bool flight_set_physics2_dworld_solve_island_roots(void * arg0, const int32_t * arg1, size_t arg2);
 uint32_t flight_get_physics2_dworld_version(void * arg0);
 uint32_t flight_set_physics2_dworld_version(void * arg0, uint32_t arg1);
 double flight_get_physics2_dbroken_joint_force_x(void * arg0);
@@ -14186,7 +14186,7 @@ void flight_physics2d_abi_shape_header_offset(size_t * arg0, size_t * arg1, size
 void flight_physics2d_abi_shape_kind(uint32_t * arg0, uint32_t * arg1, uint32_t * arg2, uint32_t * arg3, uint32_t * arg4, uint32_t * arg5, uint32_t * arg6);
 void flight_physics2d_abi_solver_config_flag(uint32_t * arg0, uint32_t * arg1, uint32_t * arg2);
 uint32_t flight_physics2d_abi_version(void);
-bool flight_read_physics2d_abi_bodies(void * arg0, void * arg1, uint32_t arg2, void * arg3, size_t arg4);
+bool flight_read_physics2d_abi_bodies(void * arg0, void * arg1, uint32_t arg2, const uint32_t * arg3, size_t arg4);
 bool flight_read_physics2d_abi_contacts(void * arg0, void * arg1, uint32_t arg2, uint32_t arg3);
 bool flight_read_physics2d_abi_joints(void * arg0, void * arg1, uint32_t arg2);
 uint32_t flight_step_physics2d_abi_world(void * arg0, uint32_t arg1, double arg2, void * arg3);
@@ -14378,13 +14378,13 @@ void flight_write_physics_3d_joint_separation__physics3_dhinge_joint(void * arg0
 void flight_write_physics_3d_joint_separation__physics3_dslider_joint(void * arg0, void * arg1, void * arg2, void * arg3);
 /* Caller owns the return value; call flight_free_physics3_djoint_reaction when done. */
 void * flight_create_physics_3d_joint_reaction(void);
-void flight_accumulate_physics_3d_joint_row_reaction__physics3_dball_and_socket_joint(void * arg0, void * arg1, void * arg2, size_t arg3, size_t arg4, double arg5);
-void flight_accumulate_physics_3d_joint_row_reaction__physics3_dcone_twist_joint(void * arg0, void * arg1, void * arg2, size_t arg3, size_t arg4, double arg5);
-void flight_accumulate_physics_3d_joint_row_reaction__physics3_ddistance_joint(void * arg0, void * arg1, void * arg2, size_t arg3, size_t arg4, double arg5);
-void flight_accumulate_physics_3d_joint_row_reaction__physics3_dfixed_joint(void * arg0, void * arg1, void * arg2, size_t arg3, size_t arg4, double arg5);
-void flight_accumulate_physics_3d_joint_row_reaction__physics3_dgeneric6_dof_joint(void * arg0, void * arg1, void * arg2, size_t arg3, size_t arg4, double arg5);
-void flight_accumulate_physics_3d_joint_row_reaction__physics3_dhinge_joint(void * arg0, void * arg1, void * arg2, size_t arg3, size_t arg4, double arg5);
-void flight_accumulate_physics_3d_joint_row_reaction__physics3_dslider_joint(void * arg0, void * arg1, void * arg2, size_t arg3, size_t arg4, double arg5);
+void flight_accumulate_physics_3d_joint_row_reaction__physics3_dball_and_socket_joint(void * arg0, void * arg1, const double * arg2, size_t arg3, size_t arg4, double arg5);
+void flight_accumulate_physics_3d_joint_row_reaction__physics3_dcone_twist_joint(void * arg0, void * arg1, const double * arg2, size_t arg3, size_t arg4, double arg5);
+void flight_accumulate_physics_3d_joint_row_reaction__physics3_ddistance_joint(void * arg0, void * arg1, const double * arg2, size_t arg3, size_t arg4, double arg5);
+void flight_accumulate_physics_3d_joint_row_reaction__physics3_dfixed_joint(void * arg0, void * arg1, const double * arg2, size_t arg3, size_t arg4, double arg5);
+void flight_accumulate_physics_3d_joint_row_reaction__physics3_dgeneric6_dof_joint(void * arg0, void * arg1, const double * arg2, size_t arg3, size_t arg4, double arg5);
+void flight_accumulate_physics_3d_joint_row_reaction__physics3_dhinge_joint(void * arg0, void * arg1, const double * arg2, size_t arg3, size_t arg4, double arg5);
+void flight_accumulate_physics_3d_joint_row_reaction__physics3_dslider_joint(void * arg0, void * arg1, const double * arg2, size_t arg3, size_t arg4, double arg5);
 void flight_clear_physics_3d_joint_reaction(void * arg0);
 double flight_get_physics_3d_joint_reaction_force(void * arg0);
 double flight_get_physics_3d_joint_reaction_torque(void * arg0);
@@ -14396,7 +14396,7 @@ bool flight_is_physics_3d_pair_ordered(int32_t arg0, int32_t arg1);
 void flight_register_physics_3d_joint_solver(void * arg0, const char * arg1, void * arg2 /* ownership transferred; do not use or free after call */);
 bool flight_remove_physics_3d_joint(void * arg0, void * arg1);
 /* Borrowed handles are compared by allocation before locking. Shared aliases take one read lock; any pair containing a mutable borrow returns this function's ordinary invalid-parameter sentinel when both handles refer to one allocation. Distinct allocations are locked in allocation order. */
-void flight_apply_row(void * arg0, void * arg1, void * arg2, size_t arg3, size_t arg4, double arg5);
+void flight_apply_row(void * arg0, void * arg1, const double * arg2, size_t arg3, size_t arg4, double arg5);
 /* Borrowed return; do not free; valid while the joint input handle remains alive. */
 void * flight_begin_joint_solve__physics3_dball_and_socket_joint(void * arg0, size_t arg1, void * arg2);
 /* Borrowed return; do not free; valid while the joint input handle remains alive. */
@@ -14433,11 +14433,11 @@ void * flight_get_joint_solve_state__physics3_dhinge_joint(void * arg0);
 /* Borrowed return; do not free; valid while the joint input handle remains alive. */
 void * flight_get_joint_solve_state__physics3_dslider_joint(void * arg0);
 /* Borrowed handles are compared by allocation before locking. Shared aliases take one read lock; any pair containing a mutable borrow returns this function's ordinary invalid-parameter sentinel when both handles refer to one allocation. Distinct allocations are locked in allocation order. */
-double flight_get_row_mass(void * arg0, void * arg1, void * arg2, size_t arg3, size_t arg4);
+double flight_get_row_mass(void * arg0, void * arg1, const double * arg2, size_t arg3, size_t arg4);
 /* Borrowed handles are compared by allocation before locking. Shared aliases take one read lock; any pair containing a mutable borrow returns this function's ordinary invalid-parameter sentinel when both handles refer to one allocation. Distinct allocations are locked in allocation order. */
-double flight_get_row_velocity(void * arg0, void * arg1, void * arg2, size_t arg3, size_t arg4);
+double flight_get_row_velocity(void * arg0, void * arg1, const double * arg2, size_t arg3, size_t arg4);
 /* Borrowed handles are compared by allocation before locking. Shared aliases take one read lock; any pair containing a mutable borrow returns this function's ordinary invalid-parameter sentinel when both handles refer to one allocation. Distinct allocations are locked in allocation order. */
-void flight_prepare_angular_block(void * arg0, size_t arg1, size_t arg2, size_t arg3, void * arg4, void * arg5, void * arg6, void * arg7, double arg8);
+void flight_prepare_angular_block(void * arg0, size_t arg1, size_t arg2, size_t arg3, void * arg4, void * arg5, const double * arg6, const double * arg7, double arg8);
 void flight_prepare_point_block__physics3_dball_and_socket_joint(void * arg0, void * arg1, void * arg2, void * arg3, size_t arg4, double arg5);
 void flight_prepare_point_block__physics3_dcone_twist_joint(void * arg0, void * arg1, void * arg2, void * arg3, size_t arg4, double arg5);
 void flight_prepare_point_block__physics3_ddistance_joint(void * arg0, void * arg1, void * arg2, void * arg3, size_t arg4, double arg5);
@@ -14456,31 +14456,31 @@ double flight_read_joint_impulse__physics3_dfixed_joint(void * arg0, size_t arg1
 double flight_read_joint_impulse__physics3_dgeneric6_dof_joint(void * arg0, size_t arg1);
 double flight_read_joint_impulse__physics3_dhinge_joint(void * arg0, size_t arg1);
 double flight_read_joint_impulse__physics3_dslider_joint(void * arg0, size_t arg1);
-void flight_solve_angular_block__physics3_dball_and_socket_joint(void * arg0, void * arg1, void * arg2, void * arg3, size_t arg4, size_t arg5, size_t arg6);
-void flight_solve_angular_block__physics3_dcone_twist_joint(void * arg0, void * arg1, void * arg2, void * arg3, size_t arg4, size_t arg5, size_t arg6);
-void flight_solve_angular_block__physics3_ddistance_joint(void * arg0, void * arg1, void * arg2, void * arg3, size_t arg4, size_t arg5, size_t arg6);
-void flight_solve_angular_block__physics3_dfixed_joint(void * arg0, void * arg1, void * arg2, void * arg3, size_t arg4, size_t arg5, size_t arg6);
-void flight_solve_angular_block__physics3_dgeneric6_dof_joint(void * arg0, void * arg1, void * arg2, void * arg3, size_t arg4, size_t arg5, size_t arg6);
-void flight_solve_angular_block__physics3_dhinge_joint(void * arg0, void * arg1, void * arg2, void * arg3, size_t arg4, size_t arg5, size_t arg6);
-void flight_solve_angular_block__physics3_dslider_joint(void * arg0, void * arg1, void * arg2, void * arg3, size_t arg4, size_t arg5, size_t arg6);
-void flight_solve_equality_row__physics3_dball_and_socket_joint(void * arg0, void * arg1, void * arg2, size_t arg3, void * arg4, size_t arg5, size_t arg6, double arg7, double arg8, double arg9);
-void flight_solve_equality_row__physics3_dcone_twist_joint(void * arg0, void * arg1, void * arg2, size_t arg3, void * arg4, size_t arg5, size_t arg6, double arg7, double arg8, double arg9);
-void flight_solve_equality_row__physics3_ddistance_joint(void * arg0, void * arg1, void * arg2, size_t arg3, void * arg4, size_t arg5, size_t arg6, double arg7, double arg8, double arg9);
-void flight_solve_equality_row__physics3_dfixed_joint(void * arg0, void * arg1, void * arg2, size_t arg3, void * arg4, size_t arg5, size_t arg6, double arg7, double arg8, double arg9);
-void flight_solve_equality_row__physics3_dgeneric6_dof_joint(void * arg0, void * arg1, void * arg2, size_t arg3, void * arg4, size_t arg5, size_t arg6, double arg7, double arg8, double arg9);
-void flight_solve_equality_row__physics3_dhinge_joint(void * arg0, void * arg1, void * arg2, size_t arg3, void * arg4, size_t arg5, size_t arg6, double arg7, double arg8, double arg9);
-void flight_solve_equality_row__physics3_dslider_joint(void * arg0, void * arg1, void * arg2, size_t arg3, void * arg4, size_t arg5, size_t arg6, double arg7, double arg8, double arg9);
+void flight_solve_angular_block__physics3_dball_and_socket_joint(void * arg0, void * arg1, void * arg2, const double * arg3, size_t arg4, size_t arg5, size_t arg6);
+void flight_solve_angular_block__physics3_dcone_twist_joint(void * arg0, void * arg1, void * arg2, const double * arg3, size_t arg4, size_t arg5, size_t arg6);
+void flight_solve_angular_block__physics3_ddistance_joint(void * arg0, void * arg1, void * arg2, const double * arg3, size_t arg4, size_t arg5, size_t arg6);
+void flight_solve_angular_block__physics3_dfixed_joint(void * arg0, void * arg1, void * arg2, const double * arg3, size_t arg4, size_t arg5, size_t arg6);
+void flight_solve_angular_block__physics3_dgeneric6_dof_joint(void * arg0, void * arg1, void * arg2, const double * arg3, size_t arg4, size_t arg5, size_t arg6);
+void flight_solve_angular_block__physics3_dhinge_joint(void * arg0, void * arg1, void * arg2, const double * arg3, size_t arg4, size_t arg5, size_t arg6);
+void flight_solve_angular_block__physics3_dslider_joint(void * arg0, void * arg1, void * arg2, const double * arg3, size_t arg4, size_t arg5, size_t arg6);
+void flight_solve_equality_row__physics3_dball_and_socket_joint(void * arg0, void * arg1, void * arg2, size_t arg3, const double * arg4, size_t arg5, size_t arg6, double arg7, double arg8, double arg9);
+void flight_solve_equality_row__physics3_dcone_twist_joint(void * arg0, void * arg1, void * arg2, size_t arg3, const double * arg4, size_t arg5, size_t arg6, double arg7, double arg8, double arg9);
+void flight_solve_equality_row__physics3_ddistance_joint(void * arg0, void * arg1, void * arg2, size_t arg3, const double * arg4, size_t arg5, size_t arg6, double arg7, double arg8, double arg9);
+void flight_solve_equality_row__physics3_dfixed_joint(void * arg0, void * arg1, void * arg2, size_t arg3, const double * arg4, size_t arg5, size_t arg6, double arg7, double arg8, double arg9);
+void flight_solve_equality_row__physics3_dgeneric6_dof_joint(void * arg0, void * arg1, void * arg2, size_t arg3, const double * arg4, size_t arg5, size_t arg6, double arg7, double arg8, double arg9);
+void flight_solve_equality_row__physics3_dhinge_joint(void * arg0, void * arg1, void * arg2, size_t arg3, const double * arg4, size_t arg5, size_t arg6, double arg7, double arg8, double arg9);
+void flight_solve_equality_row__physics3_dslider_joint(void * arg0, void * arg1, void * arg2, size_t arg3, const double * arg4, size_t arg5, size_t arg6, double arg7, double arg8, double arg9);
 /* Borrowed handles are compared by allocation before locking. Shared aliases take one read lock; any pair containing a mutable borrow returns this function's ordinary invalid-parameter sentinel when both handles refer to one allocation. Distinct allocations are locked in allocation order. */
 void flight_solve_lower_limit_row(void * arg0, void * arg1, void * arg2, size_t arg3, size_t arg4, double arg5, double arg6, double arg7, size_t arg8, double arg9);
 /* Borrowed handles are compared by allocation before locking. Shared aliases take one read lock; any pair containing a mutable borrow returns this function's ordinary invalid-parameter sentinel when both handles refer to one allocation. Distinct allocations are locked in allocation order. */
-double flight_solve_motor_row(void * arg0, void * arg1, void * arg2, size_t arg3, size_t arg4, double arg5, double arg6, double arg7, double arg8);
-void flight_solve_point_block__physics3_dball_and_socket_joint(void * arg0, void * arg1, void * arg2, void * arg3, size_t arg4);
-void flight_solve_point_block__physics3_dcone_twist_joint(void * arg0, void * arg1, void * arg2, void * arg3, size_t arg4);
-void flight_solve_point_block__physics3_ddistance_joint(void * arg0, void * arg1, void * arg2, void * arg3, size_t arg4);
-void flight_solve_point_block__physics3_dfixed_joint(void * arg0, void * arg1, void * arg2, void * arg3, size_t arg4);
-void flight_solve_point_block__physics3_dgeneric6_dof_joint(void * arg0, void * arg1, void * arg2, void * arg3, size_t arg4);
-void flight_solve_point_block__physics3_dhinge_joint(void * arg0, void * arg1, void * arg2, void * arg3, size_t arg4);
-void flight_solve_point_block__physics3_dslider_joint(void * arg0, void * arg1, void * arg2, void * arg3, size_t arg4);
+double flight_solve_motor_row(void * arg0, void * arg1, const double * arg2, size_t arg3, size_t arg4, double arg5, double arg6, double arg7, double arg8);
+void flight_solve_point_block__physics3_dball_and_socket_joint(void * arg0, void * arg1, void * arg2, const double * arg3, size_t arg4);
+void flight_solve_point_block__physics3_dcone_twist_joint(void * arg0, void * arg1, void * arg2, const double * arg3, size_t arg4);
+void flight_solve_point_block__physics3_ddistance_joint(void * arg0, void * arg1, void * arg2, const double * arg3, size_t arg4);
+void flight_solve_point_block__physics3_dfixed_joint(void * arg0, void * arg1, void * arg2, const double * arg3, size_t arg4);
+void flight_solve_point_block__physics3_dgeneric6_dof_joint(void * arg0, void * arg1, void * arg2, const double * arg3, size_t arg4);
+void flight_solve_point_block__physics3_dhinge_joint(void * arg0, void * arg1, void * arg2, const double * arg3, size_t arg4);
+void flight_solve_point_block__physics3_dslider_joint(void * arg0, void * arg1, void * arg2, const double * arg3, size_t arg4);
 /* Borrowed handles are compared by allocation before locking. Shared aliases take one read lock; any pair containing a mutable borrow returns this function's ordinary invalid-parameter sentinel when both handles refer to one allocation. Distinct allocations are locked in allocation order. */
 void flight_solve_upper_limit_row(void * arg0, void * arg1, void * arg2, size_t arg3, size_t arg4, double arg5, double arg6, double arg7, size_t arg8, double arg9);
 void flight_warm_start_angular_block__physics3_dball_and_socket_joint(void * arg0, void * arg1, void * arg2);
@@ -14550,10 +14550,10 @@ bool flight_is_physics_3d_solver_config_valid(void * arg0);
 bool flight_is_physics_3d_substeps_valid(void * arg0);
 bool flight_is_physics_3d_timestep_valid(double arg0);
 bool flight_is_physics_3d_velocity_iterations_valid(void * arg0);
-void flight_apply_symmetric_tensor(void * arg0, void * arg1, double arg2, double arg3, double arg4);
-bool flight_inverse_symmetric_tensor(void * arg0, void * arg1);
-void flight_rotate_symmetric_tensor(void * arg0, void * arg1, double arg2, double arg3, double arg4, double arg5);
-void flight_translate_symmetric_tensor(void * arg0, void * arg1, double arg2, double arg3, double arg4, double arg5);
+void flight_apply_symmetric_tensor(void * arg0, const double * arg1, double arg2, double arg3, double arg4);
+bool flight_inverse_symmetric_tensor(void * arg0, const double * arg1);
+void flight_rotate_symmetric_tensor(void * arg0, const double * arg1, double arg2, double arg3, double arg4, double arg5);
+void flight_translate_symmetric_tensor(void * arg0, const double * arg1, double arg2, double arg3, double arg4, double arg5);
 /* Caller owns the return value; call flight_free_physics3_dcollider_ref when done. */
 void * flight_create_physics_3d_collider(void * arg0);
 /* Caller owns the return value; call flight_free_physics3_dsequential_impulse_config when done. */
@@ -15189,11 +15189,11 @@ double flight_set_physics3_dgeneric6_dof_joint_limit_damping_ratio(void * arg0, 
 /* Reports the lower_limit_impulses length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_physics3_dgeneric6_dof_joint_lower_limit_impulses(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces lower_limit_impulses with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_physics3_dgeneric6_dof_joint_lower_limit_impulses(void * arg0, void * arg1, size_t arg2);
+bool flight_set_physics3_dgeneric6_dof_joint_lower_limit_impulses(void * arg0, const double * arg1, size_t arg2);
 /* Reports the upper_limit_impulses length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_physics3_dgeneric6_dof_joint_upper_limit_impulses(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces upper_limit_impulses with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_physics3_dgeneric6_dof_joint_upper_limit_impulses(void * arg0, void * arg1, size_t arg2);
+bool flight_set_physics3_dgeneric6_dof_joint_upper_limit_impulses(void * arg0, const double * arg1, size_t arg2);
 bool flight_has_physics3_ddistance_joint_options_length(void * arg0);
 bool flight_clear_physics3_ddistance_joint_options_length(void * arg0);
 bool flight_get_physics3_ddistance_joint_options_length(void * arg0, double * arg1);
@@ -15395,47 +15395,47 @@ size_t flight_set_physics3_dworld_version(void * arg0, size_t arg1);
 /* Reports the solve_island_roots length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_physics3_dworld_solve_island_roots(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces solve_island_roots with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_physics3_dworld_solve_island_roots(void * arg0, void * arg1, size_t arg2);
+bool flight_set_physics3_dworld_solve_island_roots(void * arg0, const int32_t * arg1, size_t arg2);
 /* Reports the solve_island_body_starts length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_physics3_dworld_solve_island_body_starts(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces solve_island_body_starts with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_physics3_dworld_solve_island_body_starts(void * arg0, void * arg1, size_t arg2);
+bool flight_set_physics3_dworld_solve_island_body_starts(void * arg0, const size_t * arg1, size_t arg2);
 /* Reports the solve_island_body_counts length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_physics3_dworld_solve_island_body_counts(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces solve_island_body_counts with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_physics3_dworld_solve_island_body_counts(void * arg0, void * arg1, size_t arg2);
+bool flight_set_physics3_dworld_solve_island_body_counts(void * arg0, const size_t * arg1, size_t arg2);
 /* Reports the solve_island_contact_starts length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_physics3_dworld_solve_island_contact_starts(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces solve_island_contact_starts with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_physics3_dworld_solve_island_contact_starts(void * arg0, void * arg1, size_t arg2);
+bool flight_set_physics3_dworld_solve_island_contact_starts(void * arg0, const size_t * arg1, size_t arg2);
 /* Reports the solve_island_contact_counts length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_physics3_dworld_solve_island_contact_counts(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces solve_island_contact_counts with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_physics3_dworld_solve_island_contact_counts(void * arg0, void * arg1, size_t arg2);
+bool flight_set_physics3_dworld_solve_island_contact_counts(void * arg0, const size_t * arg1, size_t arg2);
 /* Reports the solve_island_joint_starts length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_physics3_dworld_solve_island_joint_starts(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces solve_island_joint_starts with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_physics3_dworld_solve_island_joint_starts(void * arg0, void * arg1, size_t arg2);
+bool flight_set_physics3_dworld_solve_island_joint_starts(void * arg0, const size_t * arg1, size_t arg2);
 /* Reports the solve_island_joint_counts length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_physics3_dworld_solve_island_joint_counts(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces solve_island_joint_counts with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_physics3_dworld_solve_island_joint_counts(void * arg0, void * arg1, size_t arg2);
+bool flight_set_physics3_dworld_solve_island_joint_counts(void * arg0, const size_t * arg1, size_t arg2);
 /* Reports the solve_island_body_indices length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_physics3_dworld_solve_island_body_indices(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces solve_island_body_indices with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_physics3_dworld_solve_island_body_indices(void * arg0, void * arg1, size_t arg2);
+bool flight_set_physics3_dworld_solve_island_body_indices(void * arg0, const size_t * arg1, size_t arg2);
 /* Reports the solve_island_contact_indices length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_physics3_dworld_solve_island_contact_indices(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces solve_island_contact_indices with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_physics3_dworld_solve_island_contact_indices(void * arg0, void * arg1, size_t arg2);
+bool flight_set_physics3_dworld_solve_island_contact_indices(void * arg0, const size_t * arg1, size_t arg2);
 /* Reports the solve_island_joint_indices length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_physics3_dworld_solve_island_joint_indices(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces solve_island_joint_indices with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_physics3_dworld_solve_island_joint_indices(void * arg0, void * arg1, size_t arg2);
+bool flight_set_physics3_dworld_solve_island_joint_indices(void * arg0, const size_t * arg1, size_t arg2);
 /* Reports the solve_island_cursors length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_physics3_dworld_solve_island_cursors(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces solve_island_cursors with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_physics3_dworld_solve_island_cursors(void * arg0, void * arg1, size_t arg2);
+bool flight_set_physics3_dworld_solve_island_cursors(void * arg0, const size_t * arg1, size_t arg2);
 double flight_get_physics3_dworld_gravity_x(void * arg0);
 double flight_set_physics3_dworld_gravity_x(void * arg0, double arg1);
 double flight_get_physics3_dworld_gravity_y(void * arg0);
@@ -15556,7 +15556,7 @@ uint32_t flight_create_physics3d_abi_world(void * arg0);
 bool flight_destroy_physics3d_abi_world(void * arg0, uint32_t arg1);
 bool flight_execute_physics3d_abi_commands(void * arg0, void * arg1, uint32_t arg2, void * arg3);
 uint32_t flight_get_physics3d_abi_world_status(void * arg0, uint32_t arg1);
-bool flight_read_physics3d_abi_bodies(void * arg0, void * arg1, uint32_t arg2, void * arg3, size_t arg4);
+bool flight_read_physics3d_abi_bodies(void * arg0, void * arg1, uint32_t arg2, const uint32_t * arg3, size_t arg4);
 bool flight_read_physics3d_abi_contacts(void * arg0, void * arg1, uint32_t arg2, uint32_t arg3);
 bool flight_read_physics3d_abi_joints(void * arg0, void * arg1, uint32_t arg2);
 uint32_t flight_step_physics3d_abi_world(void * arg0, uint32_t arg1, double arg2, void * arg3);
@@ -16081,7 +16081,7 @@ void flight_reserve_quad_batch(FlightNode * arg0, size_t arg1);
 void flight_resize_quad_batch(FlightNode * arg0, size_t arg1);
 void flight_set_quad_batch_instance(FlightNode * arg0, int32_t arg1, uint16_t arg2, double arg3, double arg4);
 void flight_set_quad_batch_instance_matrix(FlightNode * arg0, int32_t arg1, uint16_t arg2, double arg3, double arg4, double arg5, double arg6, double arg7, double arg8);
-void flight_set_quad_batch_instance_range(FlightNode * arg0, int32_t arg1, int32_t arg2, void * arg3, size_t arg4);
+void flight_set_quad_batch_instance_range(FlightNode * arg0, int32_t arg1, int32_t arg2, const float * arg3, size_t arg4);
 void flight_set_quad_batch_instance_tint(FlightNode * arg0, int32_t arg1, uint32_t arg2);
 void flight_set_quad_batch_local_bounds_rectangle(const FlightNode * arg0, void * arg1);
 void flight_set_quad_batch_transform_type(FlightNode * arg0, uint32_t arg1);
@@ -16100,15 +16100,15 @@ char * flight_get_quad_batch_attribute_name(const FlightNode * arg0, size_t arg1
 /* Reads the shader attribute stream named name from QuadBatch.data.attributes: reports its component count through components and its value count through len, and copies at most capacity floats into out; components, len and out may each be NULL. Returns false, writing nothing, when no stream has that name, name is NULL or not UTF-8, or the node handle is NULL or of another kind. */
 bool flight_get_quad_batch_attributes(const FlightNode * arg0, const char * arg1, void * arg2, void * arg3, size_t arg4, void * arg5);
 /* Writes the shader attribute stream named name in QuadBatch.data.attributes: copies len floats of components (1 to 4) each, replacing a stream of that name in place or appending a new one, then invalidates the batch. NULL values with len 0 removes the stream. len must be a multiple of components. Any invalid input, or a NULL or wrong-kind node handle, returns false and changes nothing. */
-bool flight_set_quad_batch_attributes(FlightNode * arg0, const char * arg1, size_t arg2, void * arg3, size_t arg4);
+bool flight_set_quad_batch_attributes(FlightNode * arg0, const char * arg1, size_t arg2, const float * arg3, size_t arg4);
 /* Reports the QuadBatch.data.ids length through len and copies at most capacity elements into out; either may be NULL. Returns false for a NULL or wrong-kind node handle. */
 bool flight_get_quad_batch_ids(const FlightNode * arg0, void * arg1, size_t arg2, void * arg3);
 /* Copies exactly the existing length of QuadBatch.data.ids and invalidates content and bounds. Invalid inputs return false without changing instance count, capacity, or transform layout. */
-bool flight_set_quad_batch_ids(FlightNode * arg0, void * arg1, size_t arg2);
+bool flight_set_quad_batch_ids(FlightNode * arg0, const uint16_t * arg1, size_t arg2);
 /* Reports the ids length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_quad_batch_data_ids(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces ids with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_quad_batch_data_ids(void * arg0, void * arg1, size_t arg2);
+bool flight_set_quad_batch_data_ids(void * arg0, const uint16_t * arg1, size_t arg2);
 /* Returns QuadBatch.data.instance_count, or its zero value for a NULL or wrong-kind node handle. */
 size_t flight_get_quad_batch_instance_count(const FlightNode * arg0);
 /* Resizes QuadBatch.data.instance_count through the SDK resize verb so ids and transforms retain sufficient capacity. A NULL or wrong-kind node handle returns false and changes nothing. */
@@ -16123,11 +16123,11 @@ bool flight_set_quad_batch_material_data(FlightNode * arg0, const FlightNodeMate
 /* Reports the QuadBatch.data.transforms length through len and copies at most capacity elements into out; either may be NULL. Returns false for a NULL or wrong-kind node handle. */
 bool flight_get_quad_batch_transforms(const FlightNode * arg0, void * arg1, size_t arg2, void * arg3);
 /* Copies exactly the existing length of QuadBatch.data.transforms and invalidates content and bounds. Invalid inputs return false without changing instance count, capacity, or transform layout. */
-bool flight_set_quad_batch_transforms(FlightNode * arg0, void * arg1, size_t arg2);
+bool flight_set_quad_batch_transforms(FlightNode * arg0, const float * arg1, size_t arg2);
 /* Reports the transforms length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_quad_batch_data_transforms(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces transforms with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_quad_batch_data_transforms(void * arg0, void * arg1, size_t arg2);
+bool flight_set_quad_batch_data_transforms(void * arg0, const float * arg1, size_t arg2);
 /* Returns the QuadBatch.data.transform_type discriminant, or 0 for a NULL or wrong-kind node handle. */
 uint32_t flight_get_quad_batch_transform_type(const FlightNode * arg0);
 size_t flight_get_reg_exp_match_range_end(void * arg0);
@@ -16422,11 +16422,11 @@ bool flight_set_scene3_drender_proxy_instance_count(void * arg0, size_t arg1);
 bool flight_has_scene3_drender_proxy_instance_matrices(void * arg0);
 bool flight_clear_scene3_drender_proxy_instance_matrices(void * arg0);
 bool flight_get_scene3_drender_proxy_instance_matrices(void * arg0, void * arg1, size_t arg2, void * arg3);
-bool flight_set_scene3_drender_proxy_instance_matrices(void * arg0, void * arg1, size_t arg2);
+bool flight_set_scene3_drender_proxy_instance_matrices(void * arg0, const float * arg1, size_t arg2);
 bool flight_has_scene3_drender_proxy_instance_colors(void * arg0);
 bool flight_clear_scene3_drender_proxy_instance_colors(void * arg0);
 bool flight_get_scene3_drender_proxy_instance_colors(void * arg0, void * arg1, size_t arg2, void * arg3);
-bool flight_set_scene3_drender_proxy_instance_colors(void * arg0, void * arg1, size_t arg2);
+bool flight_set_scene3_drender_proxy_instance_colors(void * arg0, const float * arg1, size_t arg2);
 bool flight_has_texture_resolution_explanation_kind(void * arg0);
 bool flight_clear_texture_resolution_explanation_kind(void * arg0);
 /* Caller owns the return value; call flight_free_string when done. */
@@ -16540,9 +16540,9 @@ bool flight_set_wgpu_texture_descriptor_dimension(void * arg0, int32_t arg1);
 bool flight_set_wgpu_texture_descriptor_format(void * arg0, int32_t arg1);
 bool flight_set_wgpu_texture_descriptor_mip_level_count(void * arg0, uint32_t arg1);
 /* Returns without touching state, with its failure value where it returns one, when state is NULL, another call on any thread holds state, or an open render pass handle borrows state. */
-bool flight_write_wgpu_buffer(void * arg0, const FlightWgpuBuffer * arg1, uint64_t arg2, void * arg3, size_t arg4);
+bool flight_write_wgpu_buffer(void * arg0, const FlightWgpuBuffer * arg1, uint64_t arg2, const uint8_t * arg3, size_t arg4);
 /* Returns without touching state, with its failure value where it returns one, when state is NULL, another call on any thread holds state, or an open render pass handle borrows state. */
-bool flight_write_wgpu_texture(void * arg0, void * arg1, uint32_t arg2, uint32_t arg3, uint32_t arg4, uint32_t arg5, uint32_t arg6, uint32_t arg7, uint32_t arg8, void * arg9, size_t arg10, uint32_t arg11, uint32_t arg12);
+bool flight_write_wgpu_texture(void * arg0, void * arg1, uint32_t arg2, uint32_t arg3, uint32_t arg4, uint32_t arg5, uint32_t arg6, uint32_t arg7, uint32_t arg8, const uint8_t * arg9, size_t arg10, uint32_t arg11, uint32_t arg12);
 /* Returns without touching state, with its failure value where it returns one, when state is NULL, another call on any thread holds state, or an open render pass handle borrows state. */
 void flight_dispose_wgpu_device_signals(void * arg0);
 /* Returns without touching state, with its failure value where it returns one, when state is NULL, another call on any thread holds state, or an open render pass handle borrows state. */
@@ -16656,11 +16656,11 @@ bool flight_set_wgpu_device_lost_info_reason(void * arg0, uint32_t arg1);
 /* Reports the vertices length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_wgpu_shape_mesh_vertices(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces vertices with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_wgpu_shape_mesh_vertices(void * arg0, void * arg1, size_t arg2);
+bool flight_set_wgpu_shape_mesh_vertices(void * arg0, const float * arg1, size_t arg2);
 /* Reports the indices length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_wgpu_shape_mesh_indices(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces indices with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_wgpu_shape_mesh_indices(void * arg0, void * arg1, size_t arg2);
+bool flight_set_wgpu_shape_mesh_indices(void * arg0, const uint16_t * arg1, size_t arg2);
 uint32_t flight_get_wgpu_shape_mesh_color(void * arg0);
 uint32_t flight_set_wgpu_shape_mesh_color(void * arg0, uint32_t arg1);
 float flight_get_wgpu_shape_mesh_alpha(void * arg0);
@@ -16668,17 +16668,17 @@ float flight_set_wgpu_shape_mesh_alpha(void * arg0, float arg1);
 /* Reports the values length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_wgpu_color_scale_bias_values_values(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces values with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_wgpu_color_scale_bias_values_values(void * arg0, void * arg1, size_t arg2);
+bool flight_set_wgpu_color_scale_bias_values_values(void * arg0, const float * arg1, size_t arg2);
 uint32_t flight_get_wgpu_color_adjustment_flush_floats(void * arg0);
 uint32_t flight_set_wgpu_color_adjustment_flush_floats(void * arg0, uint32_t arg1);
 /* Reports the data length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_wgpu_color_adjustment_flush_f32_data(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces data with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_wgpu_color_adjustment_flush_f32_data(void * arg0, void * arg1, size_t arg2);
+bool flight_set_wgpu_color_adjustment_flush_f32_data(void * arg0, const float * arg1, size_t arg2);
 /* Reports the data length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_wgpu_color_adjustment_flush_u32_data(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces data with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_wgpu_color_adjustment_flush_u32_data(void * arg0, void * arg1, size_t arg2);
+bool flight_set_wgpu_color_adjustment_flush_u32_data(void * arg0, const uint32_t * arg1, size_t arg2);
 uint32_t flight_get_wgpu_custom_shader_effect_bindings_uniform_byte_size(void * arg0);
 uint32_t flight_set_wgpu_custom_shader_effect_bindings_uniform_byte_size(void * arg0, uint32_t arg1);
 uint32_t flight_get_wgpu_custom_shader_effect_uniform_binding_byte_offset(void * arg0);
@@ -16749,11 +16749,11 @@ float flight_set_wgpu_scissor_rect_y(void * arg0, float arg1);
 /* Reports the vertex_capacities length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_wgpu_shape_mesh_buffers_vertex_capacities(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces vertex_capacities with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_wgpu_shape_mesh_buffers_vertex_capacities(void * arg0, void * arg1, size_t arg2);
+bool flight_set_wgpu_shape_mesh_buffers_vertex_capacities(void * arg0, const uint64_t * arg1, size_t arg2);
 /* Reports the index_capacities length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_wgpu_shape_mesh_buffers_index_capacities(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces index_capacities with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_wgpu_shape_mesh_buffers_index_capacities(void * arg0, void * arg1, size_t arg2);
+bool flight_set_wgpu_shape_mesh_buffers_index_capacities(void * arg0, const uint64_t * arg1, size_t arg2);
 uint64_t flight_get_wgpu_quad_batch_writer_buffer_slot_instance_capacity(void * arg0);
 uint64_t flight_set_wgpu_quad_batch_writer_buffer_slot_instance_capacity(void * arg0, uint64_t arg1);
 uint64_t flight_get_wgpu_quad_batch_writer_buffer_slot_material_capacity(void * arg0);
@@ -16927,7 +16927,7 @@ uint32_t flight_set_wgpu_set_bind_group_record_index(void * arg0, uint32_t arg1)
 /* Reports the offsets length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_wgpu_set_bind_group_record_offsets(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces offsets with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_wgpu_set_bind_group_record_offsets(void * arg0, void * arg1, size_t arg2);
+bool flight_set_wgpu_set_bind_group_record_offsets(void * arg0, const uint32_t * arg1, size_t arg2);
 uint16_t flight_get_wgpu_sampler_record_anisotropy_clamp(void * arg0);
 uint16_t flight_set_wgpu_sampler_record_anisotropy_clamp(void * arg0, uint16_t arg1);
 uint32_t flight_get_wgpu_scissor_rect_record_height(void * arg0);
@@ -16941,7 +16941,7 @@ uint32_t flight_set_wgpu_scissor_rect_record_y(void * arg0, uint32_t arg1);
 /* Reports the data length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_wgpu_buffer_write_record_data(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces data with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_wgpu_buffer_write_record_data(void * arg0, void * arg1, size_t arg2);
+bool flight_set_wgpu_buffer_write_record_data(void * arg0, const uint8_t * arg1, size_t arg2);
 uint64_t flight_get_wgpu_buffer_write_record_offset(void * arg0);
 uint64_t flight_set_wgpu_buffer_write_record_offset(void * arg0, uint64_t arg1);
 bool flight_has_wgpu_texture_write_record_bytes_per_row(void * arg0);
@@ -16951,7 +16951,7 @@ bool flight_set_wgpu_texture_write_record_bytes_per_row(void * arg0, uint32_t ar
 /* Reports the data length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_wgpu_texture_write_record_data(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces data with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_wgpu_texture_write_record_data(void * arg0, void * arg1, size_t arg2);
+bool flight_set_wgpu_texture_write_record_data(void * arg0, const uint8_t * arg1, size_t arg2);
 uint32_t flight_get_wgpu_texture_write_record_mip_level(void * arg0);
 uint32_t flight_set_wgpu_texture_write_record_mip_level(void * arg0, uint32_t arg1);
 bool flight_has_wgpu_texture_write_record_rows_per_image(void * arg0);
@@ -17639,18 +17639,18 @@ void flight_register_rive_clipping_handlers(void * arg0, void * arg1);
 /* Caller owns the return value; call flight_free_rive_field_type when done. */
 void * flight_get_rive_core_property_field_type(uint32_t arg0);
 bool flight_is_rive_core_bytes_property(uint32_t arg0);
-bool flight_collect_rive_core_type_counts(void * arg0, void * arg1, size_t arg2, void * arg3);
-bool flight_is_readable_rive(void * arg0, size_t arg1);
+bool flight_collect_rive_core_type_counts(void * arg0, const uint8_t * arg1, size_t arg2, void * arg3);
+bool flight_is_readable_rive(const uint8_t * arg0, size_t arg1);
 /* Caller owns the return value; call flight_free_string when done. */
 char * flight_get_rive_core_type_name(int32_t arg0);
 int64_t flight_get_rive_core_type_parent(int32_t arg0);
 bool flight_is_rive_core_type_derived_from(int32_t arg0, int32_t arg1);
 /* Caller owns the return value; call flight_free_rive_document when done. */
-void * flight_parse_rive_document(void * arg0, size_t arg1, void * arg2);
+void * flight_parse_rive_document(const uint8_t * arg0, size_t arg1, void * arg2);
 void flight_register_rive_draw_order_handlers(void * arg0);
 void flight_register_all_rive_handlers(void * arg0, void * arg1);
 /* Caller owns the return value; call flight_free_rive_document_import_result when done. */
-void * flight_create_scene2d_from_rive_document(void * arg0, void * arg1, size_t arg2, void * arg3);
+void * flight_create_scene2d_from_rive_document(void * arg0, const uint8_t * arg1, size_t arg2, void * arg3);
 /* Caller owns the return value; call flight_free_rive_import_registry when done. */
 void * flight_create_rive_import_registry(void);
 void flight_register_rive_core_object_handler(void * arg0, int32_t arg1, void * arg2 /* cloned; caller retains its handle */);
@@ -17661,13 +17661,13 @@ void * flight_create_rive_object_graph(void * arg0, void * arg1);
 void * flight_create_rive_import_registry_from_options(void * arg0, void * arg1);
 void flight_apply_rive_import_options(void * arg0, void * arg1, void * arg2);
 /* Caller owns the return value; call flight_free_requirement_set when done. */
-void * flight_parse_rive_requirements(void * arg0, size_t arg1, void * arg2);
+void * flight_parse_rive_requirements(const uint8_t * arg0, size_t arg1, void * arg2);
 /* Caller owns the return value; call flight_free_string when done. */
 char * flight_rive_requirement_key_namespace(void);
 /* Caller owns the return value; call flight_free_rive_document_import_result when done. */
-void * flight_create_rive_document_import_result(void * arg0, void * arg1, size_t arg2, void * arg3);
+void * flight_create_rive_document_import_result(void * arg0, const uint8_t * arg1, size_t arg2, void * arg3);
 /* Caller owns the return value; call flight_free_rive_scene2_ddocument_result when done. */
-void * flight_create_scene2d_document_from_rive_document(void * arg0, void * arg1, size_t arg2, void * arg3);
+void * flight_create_scene2d_document_from_rive_document(void * arg0, const uint8_t * arg1, size_t arg2, void * arg3);
 void flight_register_rive_shape_handlers(void * arg0);
 void flight_append_rive_shape_geometry(const FlightNode * arg0, void * arg1);
 void flight_append_rive_shape_paint(const FlightNode * arg0, void * arg1, size_t arg2, void * arg3, void * arg4);
@@ -17679,7 +17679,7 @@ void * flight_create_rive_path_record(void * arg0, size_t arg1, void * arg2);
 void flight_register_rive_path_handlers(void * arg0);
 void flight_register_rive_skeleton_handlers(void * arg0);
 /* Caller owns the return value; call flight_free_skin2_d when done. */
-void * flight_create_rive_skin_2d(void * arg0, size_t arg1, void * arg2, size_t arg3, void * arg4, void * arg5);
+void * flight_create_rive_skin_2d(void * arg0, size_t arg1, const int32_t * arg2, size_t arg3, void * arg4, void * arg5);
 void flight_register_rive_solo_handlers(void * arg0);
 void flight_register_rive_state_machine_handlers(void * arg0);
 /* Caller owns the return value; call flight_free_node when done. */
@@ -17741,7 +17741,7 @@ uint64_t flight_set_rive_document_header_minor_version(void * arg0, uint64_t arg
 /* Reports the parent_indices length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_rive_artboard_graph_parent_indices(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces parent_indices with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_rive_artboard_graph_parent_indices(void * arg0, void * arg1, size_t arg2);
+bool flight_set_rive_artboard_graph_parent_indices(void * arg0, const int32_t * arg1, size_t arg2);
 size_t flight_get_rive_artboard_graph_stream_end(void * arg0);
 size_t flight_set_rive_artboard_graph_stream_end(void * arg0, size_t arg1);
 size_t flight_get_rive_artboard_graph_stream_start(void * arg0);
@@ -17807,11 +17807,11 @@ double flight_set_rive_file_asset_width(void * arg0, double arg1);
 /* Reports the commands length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_rive_path_record_commands(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces commands with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_rive_path_record_commands(void * arg0, void * arg1, size_t arg2);
+bool flight_set_rive_path_record_commands(void * arg0, const uint8_t * arg1, size_t arg2);
 /* Reports the data length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_rive_path_record_data(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces data with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_rive_path_record_data(void * arg0, void * arg1, size_t arg2);
+bool flight_set_rive_path_record_data(void * arg0, const double * arg1, size_t arg2);
 size_t flight_get_rive_path_record_path_index(void * arg0);
 size_t flight_set_rive_path_record_path_index(void * arg0, size_t arg1);
 /* Returns the winding discriminant; 0 for a NULL handle. */
@@ -17821,7 +17821,7 @@ bool flight_set_rive_path_record_winding(void * arg0, uint32_t arg1);
 /* Reports the bone_indices length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_rive_skeleton2_dimport_bone_indices(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces bone_indices with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_rive_skeleton2_dimport_bone_indices(void * arg0, void * arg1, size_t arg2);
+bool flight_set_rive_skeleton2_dimport_bone_indices(void * arg0, const int32_t * arg1, size_t arg2);
 double flight_get_rive_state_machine_transition_duration(void * arg0);
 double flight_set_rive_state_machine_transition_duration(void * arg0, double arg1);
 double flight_get_rive_state_machine_transition_exit_time(void * arg0);
@@ -17875,15 +17875,15 @@ double flight_set_lottie_document_import_result_frame_rate(void * arg0, double a
 /* Reports the alphas length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_lottie_gradient_paint_alphas(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces alphas with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_lottie_gradient_paint_alphas(void * arg0, void * arg1, size_t arg2);
+bool flight_set_lottie_gradient_paint_alphas(void * arg0, const double * arg1, size_t arg2);
 /* Reports the colors length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_lottie_gradient_paint_colors(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces colors with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_lottie_gradient_paint_colors(void * arg0, void * arg1, size_t arg2);
+bool flight_set_lottie_gradient_paint_colors(void * arg0, const uint32_t * arg1, size_t arg2);
 /* Reports the ratios length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_lottie_gradient_paint_ratios(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces ratios with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_lottie_gradient_paint_ratios(void * arg0, void * arg1, size_t arg2);
+bool flight_set_lottie_gradient_paint_ratios(void * arg0, const uint32_t * arg1, size_t arg2);
 double flight_get_lottie_gradient_opacity_stop_alpha(void * arg0);
 double flight_set_lottie_gradient_opacity_stop_alpha(void * arg0, double arg1);
 double flight_get_lottie_gradient_opacity_stop_offset(void * arg0);
@@ -18062,7 +18062,7 @@ void * flight_create_scene2d_document(void);
 /* Caller owns the return value; call flight_free_scene2_dslot_reference_ref when done. */
 void * flight_create_scene2d_slot_reference(void);
 /* Caller owns the return value; call flight_free_scene2_ddocument_ref when done. */
-void * flight_create_scene2d_document_from_bytes(void * arg0, size_t arg1, void * arg2, void * arg3, void * arg4);
+void * flight_create_scene2d_document_from_bytes(const uint8_t * arg0, size_t arg1, void * arg2, void * arg3, void * arg4);
 /* Caller owns the return value; call flight_free_scene2_ddocument_importer_registry when done. */
 void * flight_create_scene2d_document_importer_registry(void);
 void flight_register_scene2d_document_importer(void * arg0, const char * arg1, bool (*arg2)(void *, void *, size_t, void *), void * arg3, void (*arg4)(void *), void * (*arg5)(void *, void *, size_t, void *), void * arg6, void (*arg7)(void *));
@@ -18264,7 +18264,7 @@ void flight_reserve_instanced_mesh(const FlightNode * arg0, int32_t arg1);
 void flight_set_instanced_mesh_instance_color(const FlightNode * arg0, int32_t arg1, uint32_t arg2);
 void flight_set_instanced_mesh_instance_count(const FlightNode * arg0, int32_t arg1);
 void flight_set_instanced_mesh_instance_matrix(const FlightNode * arg0, int32_t arg1, void * arg2);
-void flight_set_instanced_mesh_instance_matrix_range(const FlightNode * arg0, int32_t arg1, int32_t arg2, void * arg3, size_t arg4);
+void flight_set_instanced_mesh_instance_matrix_range(const FlightNode * arg0, int32_t arg1, int32_t arg2, const float * arg3, size_t arg4);
 /* Caller owns the return value; call flight_free_node when done. */
 FlightNode * flight_create_mesh(void * arg0 /* cloned; caller retains its handle */, void * arg1 /* cloned; caller retains its handle */);
 /* Caller owns the return value; call flight_free_node when done. */
@@ -18357,7 +18357,7 @@ bool flight_set_scene3_ddocument_material_fields_name(void * arg0, const char * 
 /* Reports the materials length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_scene3_ddocument_mesh_materials(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces materials with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_scene3_ddocument_mesh_materials(void * arg0, void * arg1, size_t arg2);
+bool flight_set_scene3_ddocument_mesh_materials(void * arg0, const int32_t * arg1, size_t arg2);
 bool flight_has_scene3_ddocument_mesh_name(void * arg0);
 bool flight_clear_scene3_ddocument_mesh_name(void * arg0);
 /* Caller owns the return value; call flight_free_string when done. */
@@ -18370,7 +18370,7 @@ bool flight_set_scene3_ddocument_mesh_skin(void * arg0, int32_t arg1);
 /* Reports the children length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_scene3_ddocument_node_children(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces children with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_scene3_ddocument_node_children(void * arg0, void * arg1, size_t arg2);
+bool flight_set_scene3_ddocument_node_children(void * arg0, const int32_t * arg1, size_t arg2);
 bool flight_has_scene3_ddocument_node_mesh(void * arg0);
 bool flight_clear_scene3_ddocument_node_mesh(void * arg0);
 bool flight_get_scene3_ddocument_node_mesh(void * arg0, int32_t * arg1);
@@ -18388,11 +18388,11 @@ bool flight_set_scene3_ddocument_scene_name(void * arg0, const char * arg1);
 /* Reports the root_nodes length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_scene3_ddocument_scene_root_nodes(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces root_nodes with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_scene3_ddocument_scene_root_nodes(void * arg0, void * arg1, size_t arg2);
+bool flight_set_scene3_ddocument_scene_root_nodes(void * arg0, const int32_t * arg1, size_t arg2);
 /* Reports the joints length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_scene3_ddocument_skin_joints(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces joints with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_scene3_ddocument_skin_joints(void * arg0, void * arg1, size_t arg2);
+bool flight_set_scene3_ddocument_skin_joints(void * arg0, const int32_t * arg1, size_t arg2);
 bool flight_get_scene3_dguard_state_enabled(void * arg0);
 bool flight_set_scene3_dguard_state_enabled(void * arg0, bool arg1);
 int32_t flight_get_instanced_mesh_instance_count(void * arg0);
@@ -18491,7 +18491,7 @@ bool flight_set_scene3_dmetadata_version(void * arg0, const char * arg1);
 /* Caller owns the return value; call flight_free_awd2_parse_state when done. */
 void * flight_create_awd2_parse_state(void);
 /* Caller owns the return value; call flight_free_awd2_header when done. */
-void * flight_parse_awd2_header(void * arg0, size_t arg1, void * arg2, void * arg3);
+void * flight_parse_awd2_header(const uint8_t * arg0, size_t arg1, void * arg2, void * arg3);
 /* Caller owns the return value; call flight_free_scene3_d when done. */
 void * flight_create_scene3d_from_awd2(void * arg0, void * arg1, void * arg2);
 /* Caller owns the return value; call flight_free_scene3_ddocument_ref when done. */
@@ -18499,21 +18499,21 @@ void * flight_parse_awd2(void * arg0, void * arg1, void * arg2);
 /* Caller owns the return value; call flight_free_awd2_rehydrated_body when done. */
 void * flight_rehydrate_awd2_body(void * arg0, void * arg1, void * arg2, void * arg3);
 size_t flight_awd_data_type_byte_size(uint8_t arg0);
-void flight_awd_transform_to_matrix4(void * arg0, void * arg1, size_t arg2);
-void flight_awd_transform_to_transform3d(void * arg0, void * arg1, size_t arg2);
+void flight_awd_transform_to_matrix4(void * arg0, const double * arg1, size_t arg2);
+void flight_awd_transform_to_transform3d(void * arg0, const double * arg1, size_t arg2);
 bool flight_has_non_unit_scale(double arg0, double arg1, double arg2);
-double flight_read_awd_data_value(void * arg0, size_t arg1, size_t arg2, uint8_t arg3);
+double flight_read_awd_data_value(const uint8_t * arg0, size_t arg1, size_t arg2, uint8_t arg3);
 /* Caller owns the return value; call flight_free_awd2_properties_read when done. */
-void * flight_read_awd_properties(void * arg0, size_t arg1, size_t arg2, size_t arg3);
-double flight_read_awd_property_float32(void * arg0, size_t arg1, void * arg2, size_t arg3, uint16_t arg4);
-double flight_read_awd_property_number(void * arg0, size_t arg1, void * arg2, size_t arg3, uint16_t arg4);
-int64_t flight_read_awd_property_uint32(void * arg0, size_t arg1, void * arg2, size_t arg3, uint16_t arg4);
-int64_t flight_read_awd_property_uint8(void * arg0, size_t arg1, void * arg2, size_t arg3, uint16_t arg4);
+void * flight_read_awd_properties(const uint8_t * arg0, size_t arg1, size_t arg2, size_t arg3);
+double flight_read_awd_property_float32(const uint8_t * arg0, size_t arg1, void * arg2, size_t arg3, uint16_t arg4);
+double flight_read_awd_property_number(const uint8_t * arg0, size_t arg1, void * arg2, size_t arg3, uint16_t arg4);
+int64_t flight_read_awd_property_uint32(const uint8_t * arg0, size_t arg1, void * arg2, size_t arg3, uint16_t arg4);
+int64_t flight_read_awd_property_uint8(const uint8_t * arg0, size_t arg1, void * arg2, size_t arg3, uint16_t arg4);
 /* Caller owns the return value; call flight_free_awd2_string_read when done. */
-void * flight_read_awd_string(void * arg0, size_t arg1, void * arg2, size_t arg3, size_t arg4);
+void * flight_read_awd_string(const uint8_t * arg0, size_t arg1, const uint8_t * arg2, size_t arg3, size_t arg4);
 /* Caller owns the return value; call flight_free_awd2_transform_read when done. */
-void * flight_read_awd_transform(void * arg0, size_t arg1, size_t arg2, bool arg3);
-size_t flight_skip_awd_attr_list(void * arg0, size_t arg1, size_t arg2, size_t arg3);
+void * flight_read_awd_transform(const uint8_t * arg0, size_t arg1, size_t arg2, bool arg3);
+size_t flight_skip_awd_attr_list(const uint8_t * arg0, size_t arg1, size_t arg2, size_t arg3);
 size_t flight_awd2_block_header_bytes(void);
 uint8_t flight_awd2_compression_deflate(void);
 uint8_t flight_awd2_compression_lzma(void);
@@ -18555,11 +18555,11 @@ bool flight_has_gltf_draco_decoder(void * arg0);
 void flight_register_gltf_draco_decoder(void * arg0, void * (*arg1)(void *, void *, void *), void * arg2, void (*arg3)(void *));
 void flight_unregister_gltf_draco_decoder(void * arg0);
 void flight_register_gltf_extension_handler(void * arg0, void * arg1 /* cloned; caller retains its handle */);
-bool flight_collect_glb_features(void * arg0, void * arg1, size_t arg2);
+bool flight_collect_glb_features(void * arg0, const uint8_t * arg1, size_t arg2);
 /* source is the glTF document as UTF-8 JSON text; NULL or invalid UTF-8 is refused. */
 bool flight_collect_gltf_features(void * arg0, const char * arg1);
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_extract_glb_json_chunk(void * arg0, size_t arg1);
+char * flight_extract_glb_json_chunk(const uint8_t * arg0, size_t arg1);
 /* Caller owns the return value; call flight_free_scene3_d when done. */
 void * flight_create_scene3d_from_glb(void * arg0, void * arg1, void * arg2);
 /* source is the glTF document as UTF-8 JSON text; NULL or invalid UTF-8 is refused. */
@@ -18597,19 +18597,19 @@ void * flight_parse_glb_with_core_feature_handlers(void * arg0, const void * con
 /* Caller owns the return value; call flight_free_scene3_ddocument_ref when done. */
 void * flight_parse_gltf_with_core_feature_handlers(const char * arg0, const void * const * arg1, size_t arg2, void * arg3, void * arg4);
 /* Caller owns the return value; call flight_free_requirement_set when done. */
-void * flight_parse_glb_requirements(void * arg0, size_t arg1);
+void * flight_parse_glb_requirements(const uint8_t * arg0, size_t arg1);
 /* source is the glTF document as UTF-8 JSON text; NULL or invalid UTF-8 is refused. */
 /* Caller owns the return value; call flight_free_requirement_set when done. */
 void * flight_parse_gltf_requirements(const char * arg0);
 /* Caller owns the return value; call flight_free_scene3_d when done. */
-void * flight_create_scene3d_from_md2(void * arg0, size_t arg1, void * arg2, void * arg3);
+void * flight_create_scene3d_from_md2(const uint8_t * arg0, size_t arg1, void * arg2, void * arg3);
 /* Caller owns the return value; call flight_free_scene3_ddocument_ref when done. */
-void * flight_parse_md2(void * arg0, size_t arg1, void * arg2, void * arg3);
-bool flight_collect_md2_features(void * arg0, void * arg1, size_t arg2);
+void * flight_parse_md2(const uint8_t * arg0, size_t arg1, void * arg2, void * arg3);
+bool flight_collect_md2_features(void * arg0, const uint8_t * arg1, size_t arg2);
 /* Caller owns the return value; call flight_free_scene3_ddocument_ref when done. */
-void * flight_parse_md2_with_section_handlers(void * arg0, size_t arg1, void * arg2, const void * const * arg3, size_t arg4);
+void * flight_parse_md2_with_section_handlers(const uint8_t * arg0, size_t arg1, void * arg2, const void * const * arg3, size_t arg4);
 /* Caller owns the return value; call flight_free_requirement_set when done. */
-void * flight_parse_md2_requirements(void * arg0, size_t arg1);
+void * flight_parse_md2_requirements(const uint8_t * arg0, size_t arg1);
 void flight_collect_md5_anim_features(void * arg0, const char * arg1);
 /* Caller owns the return value; call flight_free_animation_clip_ref when done. */
 void * flight_parse_md5_anim(const char * arg0, const FlightNodeArray * arg1, void * arg2);
@@ -18644,7 +18644,7 @@ void flight_collect_obj_material_library_references(void * arg0, const char * ar
 float flight_clamp_channel(float arg0);
 /* Caller owns the return value; call flight_free_texture_ref when done. */
 void * flight_external_obj_texture(void * arg0, const char * arg1, uint32_t arg2);
-uint32_t flight_pack_obj_color(void * arg0, float arg1);
+uint32_t flight_pack_obj_color(const float * arg0, float arg1);
 void flight_collect_obj_material_models(void * arg0, const char * arg1);
 bool flight_has_obj_pbr_directives(void * arg0);
 /* Caller owns the return value; call flight_free_scene3_ddocument_ref when done. */
@@ -18674,43 +18674,43 @@ void flight_negate_vec3_z(void * arg0);
 void flight_pack_skin_influences(void * arg0, void * arg1, void * arg2, size_t arg3);
 void flight_reverse_triangle_winding(void * arg0);
 void flight_reverse_vertex_triangle_winding(void * arg0, size_t arg1, int32_t arg2);
-bool flight_collect_stl_features(void * arg0, void * arg1, size_t arg2);
+bool flight_collect_stl_features(void * arg0, const uint8_t * arg1, size_t arg2);
 int64_t flight_count_ascii_stl_facets(const char * arg0);
-int64_t flight_read_binary_stl_triangle_count(void * arg0, size_t arg1);
+int64_t flight_read_binary_stl_triangle_count(const uint8_t * arg0, size_t arg1);
 /* Caller owns the return value; call flight_free_mesh_geometry when done. */
-void * flight_parse_stl(void * arg0, size_t arg1, void * arg2);
+void * flight_parse_stl(const uint8_t * arg0, size_t arg1, void * arg2);
 /* Caller owns the return value; call flight_free_requirement_set when done. */
-void * flight_parse_stl_requirements(void * arg0, size_t arg1);
+void * flight_parse_stl_requirements(const uint8_t * arg0, size_t arg1);
 /* Caller owns the return value; call flight_free_three_ds_camera when done. */
-void * flight_parse_three_ds_camera(void * arg0, size_t arg1, size_t arg2, size_t arg3, const char * arg4, void * arg5);
-bool flight_collect_three_ds_chunk_counts(void * arg0, void * arg1, size_t arg2);
+void * flight_parse_three_ds_camera(const uint8_t * arg0, size_t arg1, size_t arg2, size_t arg3, const char * arg4, void * arg5);
+bool flight_collect_three_ds_chunk_counts(void * arg0, const uint8_t * arg1, size_t arg2);
 /* Caller owns the return value; call flight_free_string when done. */
 char * flight_get_three_ds_chunk_name(uint16_t arg0);
 void flight_get_three_ds_feature_names(void * arg0);
 void flight_build_three_ds_chunk_dispatch(void * arg0, const void * const * arg1, size_t arg2);
 /* Caller owns the return value; call flight_free_scene3_d when done. */
-void * flight_create_scene3d_from_3ds(void * arg0, size_t arg1, void * arg2, void * arg3);
+void * flight_create_scene3d_from_3ds(const uint8_t * arg0, size_t arg1, void * arg2, void * arg3);
 /* Caller owns the return value; call flight_free_scene3_ddocument_ref when done. */
-void * flight_parse3ds(void * arg0, size_t arg1, void * arg2, void * arg3);
-void flight_collect_three_ds_pivots(void * arg0, void * arg1, size_t arg2, size_t arg3);
+void * flight_parse3ds(const uint8_t * arg0, size_t arg1, void * arg2, void * arg3);
+void flight_collect_three_ds_pivots(void * arg0, const uint8_t * arg1, size_t arg2, size_t arg3);
 /* Caller owns the return value; call flight_free_three_ds_light when done. */
-void * flight_parse_three_ds_light(void * arg0, size_t arg1, size_t arg2, size_t arg3, const char * arg4, void * arg5);
+void * flight_parse_three_ds_light(const uint8_t * arg0, size_t arg1, size_t arg2, size_t arg3, const char * arg4, void * arg5);
 /* Caller owns the return value; call flight_free_three_ds_material when done. */
-void * flight_parse_three_ds_material(void * arg0, size_t arg1, size_t arg2, size_t arg3);
+void * flight_parse_three_ds_material(const uint8_t * arg0, size_t arg1, size_t arg2, size_t arg3);
 /* Caller owns the return value; call flight_free_three_ds_mesh when done. */
-void * flight_parse_three_ds_trimesh(void * arg0, size_t arg1, size_t arg2, size_t arg3, const char * arg4, void * arg5);
-uint32_t flight_pack_three_ds_color(void * arg0, double arg1);
+void * flight_parse_three_ds_trimesh(const uint8_t * arg0, size_t arg1, size_t arg2, size_t arg3, const char * arg4, void * arg5);
+uint32_t flight_pack_three_ds_color(const double * arg0, double arg1);
 /* Caller owns the return value; call flight_free_f64_array_3 when done. */
-void * flight_parse_color_chunk(void * arg0, size_t arg1, size_t arg2, size_t arg3);
+void * flight_parse_color_chunk(const uint8_t * arg0, size_t arg1, size_t arg2, size_t arg3);
 /* Caller owns the return value; call flight_free_scene3_ddocument_ref when done. */
-void * flight_parse_three_ds_document_with_dispatch(void * arg0, size_t arg1, void * arg2, void * arg3);
-int64_t flight_read_chunk_end(void * arg0, size_t arg1, size_t arg2, size_t arg3);
-uint32_t flight_read_chunk_length(void * arg0, size_t arg1, size_t arg2);
+void * flight_parse_three_ds_document_with_dispatch(const uint8_t * arg0, size_t arg1, void * arg2, void * arg3);
+int64_t flight_read_chunk_end(const uint8_t * arg0, size_t arg1, size_t arg2, size_t arg3);
+uint32_t flight_read_chunk_length(const uint8_t * arg0, size_t arg1, size_t arg2);
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_read_null_terminated_string(void * arg0, size_t arg1, size_t arg2, size_t arg3);
+char * flight_read_null_terminated_string(const uint8_t * arg0, size_t arg1, size_t arg2, size_t arg3);
 void flight_tally_three_ds_drop(void * arg0, uint32_t arg1, const char * arg2, const char * arg3, void * arg4 /* ownership transferred; do not use or free after call */);
 /* Caller owns the return value; call flight_free_requirement_set when done. */
-void * flight_parse_three_ds_requirements(void * arg0, size_t arg1);
+void * flight_parse_three_ds_requirements(const uint8_t * arg0, size_t arg1);
 uint16_t flight_get_awd2_property_entry_key(void * arg0);
 uint16_t flight_set_awd2_property_entry_key(void * arg0, uint16_t arg1);
 size_t flight_get_awd2_property_span_length(void * arg0);
@@ -18755,7 +18755,7 @@ uint8_t flight_set_awd2_block_dispatch_entry_block_type(void * arg0, uint8_t arg
 /* Reports the block_types length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_awd2_block_handler_block_types(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces block_types with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_awd2_block_handler_block_types(void * arg0, void * arg1, size_t arg2);
+bool flight_set_awd2_block_handler_block_types(void * arg0, const uint8_t * arg1, size_t arg2);
 bool flight_has_awd2_block_handler_build_phase(void * arg0);
 bool flight_clear_awd2_block_handler_build_phase(void * arg0);
 bool flight_get_awd2_block_handler_build_phase(void * arg0, double * arg1);
@@ -18767,7 +18767,7 @@ bool flight_set_awd2_block_handler_deferred(void * arg0, bool arg1);
 /* Reports the skeleton_joint_node_indices length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_awd2_parse_state_skeleton_joint_node_indices(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces skeleton_joint_node_indices with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_awd2_parse_state_skeleton_joint_node_indices(void * arg0, void * arg1, size_t arg2);
+bool flight_set_awd2_parse_state_skeleton_joint_node_indices(void * arg0, const int32_t * arg1, size_t arg2);
 bool flight_has_awd2_parse_state_skin_index(void * arg0);
 bool flight_clear_awd2_parse_state_skin_index(void * arg0);
 bool flight_get_awd2_parse_state_skin_index(void * arg0, int32_t * arg1);
@@ -18843,7 +18843,7 @@ double flight_set_awd2_parsed_light_specular(void * arg0, double arg1);
 /* Reports the light_ids length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_awd2_parsed_light_picker_light_ids(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces light_ids with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_awd2_parsed_light_picker_light_ids(void * arg0, void * arg1, size_t arg2);
+bool flight_set_awd2_parsed_light_picker_light_ids(void * arg0, const uint32_t * arg1, size_t arg2);
 /* Returns an owned copy of the name text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
 char * flight_get_awd2_parsed_light_picker_name(void * arg0);
@@ -18887,7 +18887,7 @@ uint32_t flight_set_awd2_parsed_mesh_instance_geometry_id(void * arg0, uint32_t 
 /* Reports the material_ids length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_awd2_parsed_mesh_instance_material_ids(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces material_ids with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_awd2_parsed_mesh_instance_material_ids(void * arg0, void * arg1, size_t arg2);
+bool flight_set_awd2_parsed_mesh_instance_material_ids(void * arg0, const uint32_t * arg1, size_t arg2);
 /* Returns an owned copy of the name text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
 char * flight_get_awd2_parsed_mesh_instance_name(void * arg0);
@@ -18970,7 +18970,7 @@ bool flight_set_collada_feature_elements_feature(void * arg0, const char * arg1)
 /* Reports the root_node_indices length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_collada_build_context_root_node_indices(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces root_node_indices with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_collada_build_context_root_node_indices(void * arg0, void * arg1, size_t arg2);
+bool flight_set_collada_build_context_root_node_indices(void * arg0, const int32_t * arg1, size_t arg2);
 /* Returns an owned copy of the key text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
 char * flight_get_collada_camera_entry_key(void * arg0);
@@ -18984,19 +18984,19 @@ bool flight_set_collada_decoded_animation_channel_target(void * arg0, const char
 /* Reports the times length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_collada_decoded_animation_channel_times(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces times with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_collada_decoded_animation_channel_times(void * arg0, void * arg1, size_t arg2);
+bool flight_set_collada_decoded_animation_channel_times(void * arg0, const double * arg1, size_t arg2);
 /* Reports the values length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_collada_decoded_animation_channel_values(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces values with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_collada_decoded_animation_channel_values(void * arg0, void * arg1, size_t arg2);
+bool flight_set_collada_decoded_animation_channel_values(void * arg0, const double * arg1, size_t arg2);
 /* Reports the in_tangents length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_collada_decoded_animation_channel_in_tangents(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces in_tangents with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_collada_decoded_animation_channel_in_tangents(void * arg0, void * arg1, size_t arg2);
+bool flight_set_collada_decoded_animation_channel_in_tangents(void * arg0, const double * arg1, size_t arg2);
 /* Reports the out_tangents length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_collada_decoded_animation_channel_out_tangents(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces out_tangents with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_collada_decoded_animation_channel_out_tangents(void * arg0, void * arg1, size_t arg2);
+bool flight_set_collada_decoded_animation_channel_out_tangents(void * arg0, const double * arg1, size_t arg2);
 /* Returns an owned copy of the controller_id text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
 char * flight_get_collada_decoded_morph_controller_id(void * arg0);
@@ -19014,11 +19014,11 @@ bool flight_set_collada_decoded_morph_method(void * arg0, uint32_t arg1);
 /* Reports the weights length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_collada_decoded_morph_weights(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces weights with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_collada_decoded_morph_weights(void * arg0, void * arg1, size_t arg2);
+bool flight_set_collada_decoded_morph_weights(void * arg0, const double * arg1, size_t arg2);
 /* Reports the bind_shape_matrix length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_collada_decoded_skin_bind_shape_matrix(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces bind_shape_matrix with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_collada_decoded_skin_bind_shape_matrix(void * arg0, void * arg1, size_t arg2);
+bool flight_set_collada_decoded_skin_bind_shape_matrix(void * arg0, const double * arg1, size_t arg2);
 /* Returns an owned copy of the controller_id text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
 char * flight_get_collada_decoded_skin_controller_id(void * arg0);
@@ -19277,7 +19277,7 @@ bool flight_set_gltf_material_name(void * arg0, const char * arg1);
 bool flight_has_gltf_material_emissive_factor(void * arg0);
 bool flight_clear_gltf_material_emissive_factor(void * arg0);
 bool flight_get_gltf_material_emissive_factor(void * arg0, void * arg1, size_t arg2, void * arg3);
-bool flight_set_gltf_material_emissive_factor(void * arg0, void * arg1, size_t arg2);
+bool flight_set_gltf_material_emissive_factor(void * arg0, const double * arg1, size_t arg2);
 bool flight_has_gltf_material_alpha_mode(void * arg0);
 bool flight_clear_gltf_material_alpha_mode(void * arg0);
 /* Caller owns the return value; call flight_free_string when done. */
@@ -19334,7 +19334,7 @@ bool flight_set_gltf_materials_iridescence_iridescence_thickness_minimum(void * 
 bool flight_has_gltf_materials_pbr_specular_glossiness_diffuse_factor(void * arg0);
 bool flight_clear_gltf_materials_pbr_specular_glossiness_diffuse_factor(void * arg0);
 bool flight_get_gltf_materials_pbr_specular_glossiness_diffuse_factor(void * arg0, void * arg1, size_t arg2, void * arg3);
-bool flight_set_gltf_materials_pbr_specular_glossiness_diffuse_factor(void * arg0, void * arg1, size_t arg2);
+bool flight_set_gltf_materials_pbr_specular_glossiness_diffuse_factor(void * arg0, const double * arg1, size_t arg2);
 bool flight_has_gltf_materials_pbr_specular_glossiness_glossiness_factor(void * arg0);
 bool flight_clear_gltf_materials_pbr_specular_glossiness_glossiness_factor(void * arg0);
 bool flight_get_gltf_materials_pbr_specular_glossiness_glossiness_factor(void * arg0, double * arg1);
@@ -19342,11 +19342,11 @@ bool flight_set_gltf_materials_pbr_specular_glossiness_glossiness_factor(void * 
 bool flight_has_gltf_materials_pbr_specular_glossiness_specular_factor(void * arg0);
 bool flight_clear_gltf_materials_pbr_specular_glossiness_specular_factor(void * arg0);
 bool flight_get_gltf_materials_pbr_specular_glossiness_specular_factor(void * arg0, void * arg1, size_t arg2, void * arg3);
-bool flight_set_gltf_materials_pbr_specular_glossiness_specular_factor(void * arg0, void * arg1, size_t arg2);
+bool flight_set_gltf_materials_pbr_specular_glossiness_specular_factor(void * arg0, const double * arg1, size_t arg2);
 bool flight_has_gltf_materials_sheen_sheen_color_factor(void * arg0);
 bool flight_clear_gltf_materials_sheen_sheen_color_factor(void * arg0);
 bool flight_get_gltf_materials_sheen_sheen_color_factor(void * arg0, void * arg1, size_t arg2, void * arg3);
-bool flight_set_gltf_materials_sheen_sheen_color_factor(void * arg0, void * arg1, size_t arg2);
+bool flight_set_gltf_materials_sheen_sheen_color_factor(void * arg0, const double * arg1, size_t arg2);
 bool flight_has_gltf_materials_sheen_sheen_roughness_factor(void * arg0);
 bool flight_clear_gltf_materials_sheen_sheen_roughness_factor(void * arg0);
 bool flight_get_gltf_materials_sheen_sheen_roughness_factor(void * arg0, double * arg1);
@@ -19354,7 +19354,7 @@ bool flight_set_gltf_materials_sheen_sheen_roughness_factor(void * arg0, double 
 bool flight_has_gltf_materials_specular_specular_color_factor(void * arg0);
 bool flight_clear_gltf_materials_specular_specular_color_factor(void * arg0);
 bool flight_get_gltf_materials_specular_specular_color_factor(void * arg0, void * arg1, size_t arg2, void * arg3);
-bool flight_set_gltf_materials_specular_specular_color_factor(void * arg0, void * arg1, size_t arg2);
+bool flight_set_gltf_materials_specular_specular_color_factor(void * arg0, const double * arg1, size_t arg2);
 bool flight_has_gltf_materials_specular_specular_factor(void * arg0);
 bool flight_clear_gltf_materials_specular_specular_factor(void * arg0);
 bool flight_get_gltf_materials_specular_specular_factor(void * arg0, double * arg1);
@@ -19366,7 +19366,7 @@ bool flight_set_gltf_materials_transmission_transmission_factor(void * arg0, dou
 bool flight_has_gltf_materials_volume_attenuation_color(void * arg0);
 bool flight_clear_gltf_materials_volume_attenuation_color(void * arg0);
 bool flight_get_gltf_materials_volume_attenuation_color(void * arg0, void * arg1, size_t arg2, void * arg3);
-bool flight_set_gltf_materials_volume_attenuation_color(void * arg0, void * arg1, size_t arg2);
+bool flight_set_gltf_materials_volume_attenuation_color(void * arg0, const double * arg1, size_t arg2);
 bool flight_has_gltf_materials_volume_attenuation_distance(void * arg0);
 bool flight_clear_gltf_materials_volume_attenuation_distance(void * arg0);
 bool flight_get_gltf_materials_volume_attenuation_distance(void * arg0, double * arg1);
@@ -19383,7 +19383,7 @@ bool flight_set_gltf_mesh_name(void * arg0, const char * arg1);
 bool flight_has_gltf_mesh_weights(void * arg0);
 bool flight_clear_gltf_mesh_weights(void * arg0);
 bool flight_get_gltf_mesh_weights(void * arg0, void * arg1, size_t arg2, void * arg3);
-bool flight_set_gltf_mesh_weights(void * arg0, void * arg1, size_t arg2);
+bool flight_set_gltf_mesh_weights(void * arg0, const double * arg1, size_t arg2);
 bool flight_has_gltf_morph_target_normal(void * arg0);
 bool flight_clear_gltf_morph_target_normal(void * arg0);
 bool flight_get_gltf_morph_target_normal(void * arg0, double * arg1);
@@ -19408,7 +19408,7 @@ bool flight_set_gltf_node_name(void * arg0, const char * arg1);
 bool flight_has_gltf_node_children(void * arg0);
 bool flight_clear_gltf_node_children(void * arg0);
 bool flight_get_gltf_node_children(void * arg0, void * arg1, size_t arg2, void * arg3);
-bool flight_set_gltf_node_children(void * arg0, void * arg1, size_t arg2);
+bool flight_set_gltf_node_children(void * arg0, const double * arg1, size_t arg2);
 bool flight_has_gltf_node_mesh(void * arg0);
 bool flight_clear_gltf_node_mesh(void * arg0);
 bool flight_get_gltf_node_mesh(void * arg0, double * arg1);
@@ -19420,19 +19420,19 @@ bool flight_set_gltf_node_skin(void * arg0, double arg1);
 bool flight_has_gltf_node_matrix(void * arg0);
 bool flight_clear_gltf_node_matrix(void * arg0);
 bool flight_get_gltf_node_matrix(void * arg0, void * arg1, size_t arg2, void * arg3);
-bool flight_set_gltf_node_matrix(void * arg0, void * arg1, size_t arg2);
+bool flight_set_gltf_node_matrix(void * arg0, const double * arg1, size_t arg2);
 bool flight_has_gltf_node_translation(void * arg0);
 bool flight_clear_gltf_node_translation(void * arg0);
 bool flight_get_gltf_node_translation(void * arg0, void * arg1, size_t arg2, void * arg3);
-bool flight_set_gltf_node_translation(void * arg0, void * arg1, size_t arg2);
+bool flight_set_gltf_node_translation(void * arg0, const double * arg1, size_t arg2);
 bool flight_has_gltf_node_rotation(void * arg0);
 bool flight_clear_gltf_node_rotation(void * arg0);
 bool flight_get_gltf_node_rotation(void * arg0, void * arg1, size_t arg2, void * arg3);
-bool flight_set_gltf_node_rotation(void * arg0, void * arg1, size_t arg2);
+bool flight_set_gltf_node_rotation(void * arg0, const double * arg1, size_t arg2);
 bool flight_has_gltf_node_scale(void * arg0);
 bool flight_clear_gltf_node_scale(void * arg0);
 bool flight_get_gltf_node_scale(void * arg0, void * arg1, size_t arg2, void * arg3);
-bool flight_set_gltf_node_scale(void * arg0, void * arg1, size_t arg2);
+bool flight_set_gltf_node_scale(void * arg0, const double * arg1, size_t arg2);
 double flight_get_gltf_node_punctual_light_light(void * arg0);
 double flight_set_gltf_node_punctual_light_light(void * arg0, double arg1);
 bool flight_has_gltf_normal_texture_info_scale(void * arg0);
@@ -19454,7 +19454,7 @@ double flight_set_gltf_orthographic_camera_znear(void * arg0, double arg1);
 bool flight_has_gltf_pbr_metallic_roughness_base_color_factor(void * arg0);
 bool flight_clear_gltf_pbr_metallic_roughness_base_color_factor(void * arg0);
 bool flight_get_gltf_pbr_metallic_roughness_base_color_factor(void * arg0, void * arg1, size_t arg2, void * arg3);
-bool flight_set_gltf_pbr_metallic_roughness_base_color_factor(void * arg0, void * arg1, size_t arg2);
+bool flight_set_gltf_pbr_metallic_roughness_base_color_factor(void * arg0, const double * arg1, size_t arg2);
 bool flight_has_gltf_pbr_metallic_roughness_metallic_factor(void * arg0);
 bool flight_clear_gltf_pbr_metallic_roughness_metallic_factor(void * arg0);
 bool flight_get_gltf_pbr_metallic_roughness_metallic_factor(void * arg0, double * arg1);
@@ -19514,7 +19514,7 @@ bool flight_set_gltf_primitive_attributes_weights_0(void * arg0, double arg1);
 bool flight_has_gltf_punctual_light_color(void * arg0);
 bool flight_clear_gltf_punctual_light_color(void * arg0);
 bool flight_get_gltf_punctual_light_color(void * arg0, void * arg1, size_t arg2, void * arg3);
-bool flight_set_gltf_punctual_light_color(void * arg0, void * arg1, size_t arg2);
+bool flight_set_gltf_punctual_light_color(void * arg0, const double * arg1, size_t arg2);
 bool flight_has_gltf_punctual_light_intensity(void * arg0);
 bool flight_clear_gltf_punctual_light_intensity(void * arg0);
 bool flight_get_gltf_punctual_light_intensity(void * arg0, double * arg1);
@@ -19565,7 +19565,7 @@ bool flight_set_gltf_scene3_d_name(void * arg0, const char * arg1);
 bool flight_has_gltf_scene3_d_nodes(void * arg0);
 bool flight_clear_gltf_scene3_d_nodes(void * arg0);
 bool flight_get_gltf_scene3_d_nodes(void * arg0, void * arg1, size_t arg2, void * arg3);
-bool flight_set_gltf_scene3_d_nodes(void * arg0, void * arg1, size_t arg2);
+bool flight_set_gltf_scene3_d_nodes(void * arg0, const double * arg1, size_t arg2);
 bool flight_has_gltf_skin_name(void * arg0);
 bool flight_clear_gltf_skin_name(void * arg0);
 /* Caller owns the return value; call flight_free_string when done. */
@@ -19578,7 +19578,7 @@ bool flight_set_gltf_skin_inverse_bind_matrices(void * arg0, double arg1);
 /* Reports the joints length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_gltf_skin_joints(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces joints with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_gltf_skin_joints(void * arg0, void * arg1, size_t arg2);
+bool flight_set_gltf_skin_joints(void * arg0, const double * arg1, size_t arg2);
 bool flight_has_gltf_skin_skeleton(void * arg0);
 bool flight_clear_gltf_skin_skeleton(void * arg0);
 bool flight_get_gltf_skin_skeleton(void * arg0, double * arg1);
@@ -19602,7 +19602,7 @@ bool flight_set_gltf_texture_info_tex_coord(void * arg0, double arg1);
 bool flight_has_gltf_texture_transform_offset(void * arg0);
 bool flight_clear_gltf_texture_transform_offset(void * arg0);
 bool flight_get_gltf_texture_transform_offset(void * arg0, void * arg1, size_t arg2, void * arg3);
-bool flight_set_gltf_texture_transform_offset(void * arg0, void * arg1, size_t arg2);
+bool flight_set_gltf_texture_transform_offset(void * arg0, const double * arg1, size_t arg2);
 bool flight_has_gltf_texture_transform_rotation(void * arg0);
 bool flight_clear_gltf_texture_transform_rotation(void * arg0);
 bool flight_get_gltf_texture_transform_rotation(void * arg0, double * arg1);
@@ -19610,7 +19610,7 @@ bool flight_set_gltf_texture_transform_rotation(void * arg0, double arg1);
 bool flight_has_gltf_texture_transform_scale(void * arg0);
 bool flight_clear_gltf_texture_transform_scale(void * arg0);
 bool flight_get_gltf_texture_transform_scale(void * arg0, void * arg1, size_t arg2, void * arg3);
-bool flight_set_gltf_texture_transform_scale(void * arg0, void * arg1, size_t arg2);
+bool flight_set_gltf_texture_transform_scale(void * arg0, const double * arg1, size_t arg2);
 bool flight_has_gltf_texture_transform_tex_coord(void * arg0);
 bool flight_clear_gltf_texture_transform_tex_coord(void * arg0);
 bool flight_get_gltf_texture_transform_tex_coord(void * arg0, double * arg1);
@@ -19689,7 +19689,7 @@ double flight_set_md5_joint_position_z(void * arg0, double arg1);
 /* Reports the indices length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_md5_mesh_indices(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces indices with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_md5_mesh_indices(void * arg0, void * arg1, size_t arg2);
+bool flight_set_md5_mesh_indices(void * arg0, const double * arg1, size_t arg2);
 /* Returns an owned copy of the shader text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
 char * flight_get_md5_mesh_shader(void * arg0);
@@ -19925,7 +19925,7 @@ uint16_t flight_set_three_ds_chunk_dispatch_entry_chunk_id(void * arg0, uint16_t
 /* Reports the chunk_ids length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_three_ds_chunk_handler_chunk_ids(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces chunk_ids with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_three_ds_chunk_handler_chunk_ids(void * arg0, void * arg1, size_t arg2);
+bool flight_set_three_ds_chunk_handler_chunk_ids(void * arg0, const uint16_t * arg1, size_t arg2);
 /* Returns an owned copy of the key text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
 char * flight_get_three_ds_drop_tally_entry_key(void * arg0);
@@ -20692,7 +20692,7 @@ void flight_set_morph_shape_progress(const FlightNode * arg0, double arg1);
 /* Caller owns the return value; call flight_free_morph_shape_animation_target_ref when done. */
 void * flight_create_morph_shape_animation_target(const FlightNode * arg0);
 void flight_apply_animation_clip_to_morph_shape(void * arg0, double arg1);
-bool flight_apply_morph_shape_animation_sample(void * arg0, size_t arg1, void * arg2);
+bool flight_apply_morph_shape_animation_sample(const double * arg0, size_t arg1, void * arg2);
 void flight_append_morph_shape_begin_fill(const FlightNode * arg0, void * arg1, void * arg2);
 bool flight_append_morph_shape_begin_gradient_fill(const FlightNode * arg0, uint32_t arg1, void * arg2, void * arg3, int32_t arg4, int32_t arg5);
 void flight_append_morph_shape_begin_texture_fill(const FlightNode * arg0, void * arg1, void * arg2, void * arg3);
@@ -20772,7 +20772,7 @@ void * flight_get_shape_bounds_command(void * arg0, const char * arg1);
 uint32_t flight_get_shape_bounds_command_registry_revision(void * arg0);
 void flight_register_shape_bounds_command(void * arg0, void * arg1 /* ownership transferred; do not use or free after call */);
 void flight_unregister_shape_bounds_command(void * arg0, const char * arg1);
-bool flight_read_shape_command_buffer(void * arg0, void * arg1, size_t arg2, const void * const * arg3, size_t arg4);
+bool flight_read_shape_command_buffer(void * arg0, const double * arg1, size_t arg2, const void * const * arg3, size_t arg4);
 size_t flight_write_shape_command_buffer(void * arg0, size_t arg1, void * arg2, const void * const * arg3, size_t arg4);
 bool flight_write_shape_geometry_command_end(void * arg0, double arg1, double arg2, const char * arg3, void * arg4, size_t arg5);
 void flight_expand_shape_draw_triangles(void * arg0, void * arg1, size_t arg2);
@@ -20827,7 +20827,7 @@ bool flight_set_shape_line_options_miter_limit(void * arg0, double arg1);
 /* Reports the values length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_shape_command_numbers_values(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces values with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_shape_command_numbers_values(void * arg0, void * arg1, size_t arg2);
+bool flight_set_shape_command_numbers_values(void * arg0, const double * arg1, size_t arg2);
 /* Returns an owned snapshot of Shape.data.commands. Its mixed-union elements remain opaque to C and may only be borrowed through flight_vec_shape_command_token_get or passed back to ShapeCommandToken consumers. NULL or wrong-kind nodes return NULL. */
 /* Caller owns the return value; call flight_vec_shape_command_token_free when done. */
 void * flight_get_shape_commands(const FlightNode * arg0);
@@ -20899,7 +20899,7 @@ uint32_t flight_set_morph_shape_color_endpoint_color(void * arg0, uint32_t arg1)
 /* Reports the colors length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_morph_shape_gradient_endpoint_colors(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces colors with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_morph_shape_gradient_endpoint_colors(void * arg0, void * arg1, size_t arg2);
+bool flight_set_morph_shape_gradient_endpoint_colors(void * arg0, const uint32_t * arg1, size_t arg2);
 bool flight_has_morph_shape_gradient_endpoint_focal_point_ratio(void * arg0);
 bool flight_clear_morph_shape_gradient_endpoint_focal_point_ratio(void * arg0);
 bool flight_get_morph_shape_gradient_endpoint_focal_point_ratio(void * arg0, double * arg1);
@@ -20907,7 +20907,7 @@ bool flight_set_morph_shape_gradient_endpoint_focal_point_ratio(void * arg0, dou
 /* Reports the ratios length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_morph_shape_gradient_endpoint_ratios(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces ratios with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_morph_shape_gradient_endpoint_ratios(void * arg0, void * arg1, size_t arg2);
+bool flight_set_morph_shape_gradient_endpoint_ratios(void * arg0, const double * arg1, size_t arg2);
 uint32_t flight_get_morph_shape_line_endpoint_color(void * arg0);
 uint32_t flight_set_morph_shape_line_endpoint_color(void * arg0, uint32_t arg1);
 double flight_get_morph_shape_line_endpoint_thickness(void * arg0);
@@ -20928,23 +20928,23 @@ bool flight_set_morph_shape_gradient_paint_binding_command_key(void * arg0, cons
 /* Reports the end_colors length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_morph_shape_gradient_paint_binding_end_colors(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces end_colors with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_morph_shape_gradient_paint_binding_end_colors(void * arg0, void * arg1, size_t arg2);
+bool flight_set_morph_shape_gradient_paint_binding_end_colors(void * arg0, const uint32_t * arg1, size_t arg2);
 double flight_get_morph_shape_gradient_paint_binding_end_focal_point_ratio(void * arg0);
 double flight_set_morph_shape_gradient_paint_binding_end_focal_point_ratio(void * arg0, double arg1);
 /* Reports the end_ratios length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_morph_shape_gradient_paint_binding_end_ratios(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces end_ratios with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_morph_shape_gradient_paint_binding_end_ratios(void * arg0, void * arg1, size_t arg2);
+bool flight_set_morph_shape_gradient_paint_binding_end_ratios(void * arg0, const double * arg1, size_t arg2);
 /* Reports the start_colors length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_morph_shape_gradient_paint_binding_start_colors(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces start_colors with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_morph_shape_gradient_paint_binding_start_colors(void * arg0, void * arg1, size_t arg2);
+bool flight_set_morph_shape_gradient_paint_binding_start_colors(void * arg0, const uint32_t * arg1, size_t arg2);
 double flight_get_morph_shape_gradient_paint_binding_start_focal_point_ratio(void * arg0);
 double flight_set_morph_shape_gradient_paint_binding_start_focal_point_ratio(void * arg0, double arg1);
 /* Reports the start_ratios length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_morph_shape_gradient_paint_binding_start_ratios(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces start_ratios with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_morph_shape_gradient_paint_binding_start_ratios(void * arg0, void * arg1, size_t arg2);
+bool flight_set_morph_shape_gradient_paint_binding_start_ratios(void * arg0, const double * arg1, size_t arg2);
 size_t flight_get_morph_shape_line_paint_binding_command_index(void * arg0);
 size_t flight_set_morph_shape_line_paint_binding_command_index(void * arg0, size_t arg1);
 uint32_t flight_get_morph_shape_line_paint_binding_end_color(void * arg0);
@@ -21345,17 +21345,17 @@ uint64_t flight_set_signal_timer_state_next_id(void * arg0, uint64_t arg1);
 void flight_apply_animation_clip_to_skeleton_2d(void * arg0, void * arg1, void * arg2, double arg3, void * arg4, void * arg5);
 /* Caller owns the return value; call flight_free_string when done. */
 char * flight_bounding_box_attachment_2d_kind(void);
-void flight_compute_skeleton_2d_bounding_box_attachment_vertices(void * arg0, size_t arg1, void * arg2, void * arg3, int32_t arg4, void * arg5, size_t arg6, void * arg7);
+void flight_compute_skeleton_2d_bounding_box_attachment_vertices(void * arg0, size_t arg1, void * arg2, void * arg3, int32_t arg4, const float * arg5, size_t arg6, void * arg7);
 /* Caller owns the return value; call flight_free_string when done. */
 char * flight_clipping_attachment_2d_kind(void);
-void flight_compute_skeleton_2d_clipping_attachment_vertices(void * arg0, size_t arg1, void * arg2, void * arg3, int32_t arg4, void * arg5, size_t arg6, void * arg7);
+void flight_compute_skeleton_2d_clipping_attachment_vertices(void * arg0, size_t arg1, void * arg2, void * arg3, int32_t arg4, const float * arg5, size_t arg6, void * arg7);
 /* Caller owns the return value; call flight_free_skeleton2_dclipping_attachment_slot_range when done. */
 void * flight_get_skeleton_2d_clipping_attachment_slot_range(void * arg0, int32_t arg1, int32_t arg2);
 void flight_register_skeleton_2d_deform_animation_target(void * arg0);
-void flight_deform_skeleton_2d_mesh_attachment(void * arg0, size_t arg1, void * arg2, void * arg3, int32_t arg4, void * arg5, size_t arg6, void * arg7);
+void flight_deform_skeleton_2d_mesh_attachment(void * arg0, size_t arg1, void * arg2, void * arg3, int32_t arg4, const float * arg5, size_t arg6, void * arg7);
 /* Caller owns the return value; call flight_free_string when done. */
 char * flight_mesh_attachment_2d_kind(void);
-void flight_deform_skeleton_2d_path_attachment(void * arg0, void * arg1, void * arg2, int32_t arg3, void * arg4, size_t arg5, void * arg6);
+void flight_deform_skeleton_2d_path_attachment(void * arg0, void * arg1, void * arg2, int32_t arg3, const float * arg4, size_t arg5, void * arg6);
 /* Caller owns the return value; call flight_free_string when done. */
 char * flight_path_attachment_2d_kind(void);
 /* Caller owns the return value; call flight_free_skeleton2_dguard_state when done. */
@@ -21366,7 +21366,7 @@ void flight_enable_skeleton_2d_guards(void * arg0, void * arg1, double arg2);
 void * flight_explain_skeleton_2d_channel_interpolation(void * arg0, const char * arg1);
 bool flight_is_skeleton_2d_stepped_channel_subject(const char * arg0);
 /* Caller owns the return value; call flight_free_skeleton2_ddeform_length_explanation when done. */
-void * flight_explain_skeleton_2d_deform_length(void * arg0, void * arg1, size_t arg2, void * arg3, size_t arg4);
+void * flight_explain_skeleton_2d_deform_length(void * arg0, const float * arg1, size_t arg2, const float * arg3, size_t arg4);
 void flight_register_skeleton_2d_ik_constraint_solver(void * arg0);
 void flight_solve_skeleton_2d_ik_constraint__skeleton2_dik_constraint(void * arg0, void * arg1);
 void flight_solve_skeleton_2d_ik_constraint__skeleton2_dpath_constraint(void * arg0, void * arg1);
@@ -21405,7 +21405,7 @@ char * flight_validate_skeleton_2d(void * arg0);
 void * flight_create_skeleton_2d_bone_animation_target(int32_t arg0, const char * arg1);
 /* Caller owns the return value; call flight_free_skeleton2_dslot_animation_target when done. */
 void * flight_create_skeleton_2d_slot_animation_target(void);
-int32_t flight_find_skeleton_2d_step_keyframe(void * arg0, size_t arg1, double arg2);
+int32_t flight_find_skeleton_2d_step_keyframe(const double * arg0, size_t arg1, double arg2);
 /* Caller owns the return value; call flight_free_skeleton2_danimation_target_binder when done. */
 void * flight_get_skeleton_2d_animation_target_binder(void * arg0, const char * arg1);
 void flight_get_skeleton_2d_animation_target_binder_kinds(void * arg0, void * arg1);
@@ -21426,13 +21426,13 @@ void flight_register_skeleton_2d_draw_order_animation_binder(void * arg0);
 void flight_unregister_skeleton_2d_draw_order_animation_binder(void * arg0);
 /* Creates a caller-owned Skin2D from copies of influence_counts (one count per vertex) and influences (bone index, x, y and weight per influence). The caller keeps its arrays. A NULL array with a nonzero length, a length too large to address, or counts that do not address exactly the influences given (four floats each) return NULL. */
 /* Caller owns the return value; call flight_free_skin2_d when done. */
-void * flight_create_skin_2d(void * arg0, size_t arg1, void * arg2, size_t arg3);
+void * flight_create_skin_2d(const uint16_t * arg0, size_t arg1, const float * arg2, size_t arg3);
 /* Skins an attachment's points into out, two floats per point, through the SDK. With a skin it is refused, leaving out untouched, when the skin's counts do not address exactly its influences, an influence's bone index is not a whole number naming a bone of skeleton, or out holds fewer than two floats per vertex. Without a skin it is refused when vertices has an odd length or out is shorter than vertices. A NULL array with a nonzero length, a length too large to address, or a NULL skeleton, subject or guards also does nothing. A deform stream of the wrong length is ignored and reported, as in the SDK. */
-void flight_skin_skeleton_2d_attachment_points(void * arg0, size_t arg1, void * arg2, void * arg3, size_t arg4, void * arg5, int32_t arg6, void * arg7, size_t arg8, const char * arg9, void * arg10);
+void flight_skin_skeleton_2d_attachment_points(void * arg0, size_t arg1, void * arg2, const float * arg3, size_t arg4, void * arg5, int32_t arg6, const float * arg7, size_t arg8, const char * arg9, void * arg10);
 /* Borrowed return; do not free; valid while the slot input handle remains alive. */
 void * flight_get_skeleton_2d_slot_deform_offsets(void * arg0);
 /* Borrowed return; do not free; valid while the slot input handle remains alive. */
-void * flight_set_skeleton_2d_slot_deform(void * arg0, void * arg1 /* cloned; caller retains its handle */, void * arg2, size_t arg3);
+void * flight_set_skeleton_2d_slot_deform(void * arg0, void * arg1 /* cloned; caller retains its handle */, const float * arg2, size_t arg3);
 void flight_register_skeleton_2d_transform_constraint_solver(void * arg0);
 void flight_solve_skeleton_2d_transform_constraint__skeleton2_dik_constraint(void * arg0, void * arg1);
 void flight_solve_skeleton_2d_transform_constraint__skeleton2_dpath_constraint(void * arg0, void * arg1);
@@ -21486,27 +21486,27 @@ bool flight_set_slot2_d_name(void * arg0, const char * arg1);
 /* Reports the offsets length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_skeleton2_dslot_deform_offsets(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces offsets with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_skeleton2_dslot_deform_offsets(void * arg0, void * arg1, size_t arg2);
+bool flight_set_skeleton2_dslot_deform_offsets(void * arg0, const float * arg1, size_t arg2);
 /* Reports the bone_matrices length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_skeleton2_d_bone_matrices(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces bone_matrices with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_skeleton2_d_bone_matrices(void * arg0, void * arg1, size_t arg2);
+bool flight_set_skeleton2_d_bone_matrices(void * arg0, const float * arg1, size_t arg2);
 /* Reports the inverse_bind_matrices length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_skeleton2_d_inverse_bind_matrices(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces inverse_bind_matrices with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_skeleton2_d_inverse_bind_matrices(void * arg0, void * arg1, size_t arg2);
+bool flight_set_skeleton2_d_inverse_bind_matrices(void * arg0, const float * arg1, size_t arg2);
 /* Reports the world_matrices length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_skeleton2_d_world_matrices(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces world_matrices with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_skeleton2_d_world_matrices(void * arg0, void * arg1, size_t arg2);
+bool flight_set_skeleton2_d_world_matrices(void * arg0, const double * arg1, size_t arg2);
 /* Reports the influence_counts length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_skin2_d_influence_counts(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces influence_counts with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_skin2_d_influence_counts(void * arg0, void * arg1, size_t arg2);
+bool flight_set_skin2_d_influence_counts(void * arg0, const uint16_t * arg1, size_t arg2);
 /* Reports the influences length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_skin2_d_influences(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces influences with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_skin2_d_influences(void * arg0, void * arg1, size_t arg2);
+bool flight_set_skin2_d_influences(void * arg0, const float * arg1, size_t arg2);
 double flight_get_region_attachment2_d_height(void * arg0);
 double flight_set_region_attachment2_d_height(void * arg0, double arg1);
 bool flight_has_region_attachment2_d_name(void * arg0);
@@ -21534,21 +21534,21 @@ bool flight_set_mesh_attachment2_d_name(void * arg0, const char * arg1);
 /* Reports the triangles length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_mesh_attachment2_d_triangles(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces triangles with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_mesh_attachment2_d_triangles(void * arg0, void * arg1, size_t arg2);
+bool flight_set_mesh_attachment2_d_triangles(void * arg0, const uint16_t * arg1, size_t arg2);
 /* Reports the uvs length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_mesh_attachment2_d_uvs(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces uvs with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_mesh_attachment2_d_uvs(void * arg0, void * arg1, size_t arg2);
+bool flight_set_mesh_attachment2_d_uvs(void * arg0, const float * arg1, size_t arg2);
 size_t flight_get_mesh_attachment2_d_vertex_count(void * arg0);
 size_t flight_set_mesh_attachment2_d_vertex_count(void * arg0, size_t arg1);
 bool flight_has_mesh_attachment2_d_vertices(void * arg0);
 bool flight_clear_mesh_attachment2_d_vertices(void * arg0);
 bool flight_get_mesh_attachment2_d_vertices(void * arg0, void * arg1, size_t arg2, void * arg3);
-bool flight_set_mesh_attachment2_d_vertices(void * arg0, void * arg1, size_t arg2);
+bool flight_set_mesh_attachment2_d_vertices(void * arg0, const float * arg1, size_t arg2);
 /* Reports the commands length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_path_attachment2_d_commands(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces commands with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_path_attachment2_d_commands(void * arg0, void * arg1, size_t arg2);
+bool flight_set_path_attachment2_d_commands(void * arg0, const uint8_t * arg1, size_t arg2);
 bool flight_has_path_attachment2_d_name(void * arg0);
 bool flight_clear_path_attachment2_d_name(void * arg0);
 /* Caller owns the return value; call flight_free_string when done. */
@@ -21559,7 +21559,7 @@ size_t flight_set_path_attachment2_d_point_count(void * arg0, size_t arg1);
 bool flight_has_path_attachment2_d_vertices(void * arg0);
 bool flight_clear_path_attachment2_d_vertices(void * arg0);
 bool flight_get_path_attachment2_d_vertices(void * arg0, void * arg1, size_t arg2, void * arg3);
-bool flight_set_path_attachment2_d_vertices(void * arg0, void * arg1, size_t arg2);
+bool flight_set_path_attachment2_d_vertices(void * arg0, const float * arg1, size_t arg2);
 /* Returns the winding discriminant; 0 for a NULL handle. */
 uint32_t flight_get_path_attachment2_d_winding(void * arg0);
 /* Stores a valid winding discriminant and returns true; a NULL handle or a value that names no variant returns false and changes nothing. */
@@ -21585,7 +21585,7 @@ size_t flight_set_bounding_box_attachment2_d_point_count(void * arg0, size_t arg
 bool flight_has_bounding_box_attachment2_d_vertices(void * arg0);
 bool flight_clear_bounding_box_attachment2_d_vertices(void * arg0);
 bool flight_get_bounding_box_attachment2_d_vertices(void * arg0, void * arg1, size_t arg2, void * arg3);
-bool flight_set_bounding_box_attachment2_d_vertices(void * arg0, void * arg1, size_t arg2);
+bool flight_set_bounding_box_attachment2_d_vertices(void * arg0, const float * arg1, size_t arg2);
 int32_t flight_get_clipping_attachment2_d_end_slot_index(void * arg0);
 int32_t flight_set_clipping_attachment2_d_end_slot_index(void * arg0, int32_t arg1);
 bool flight_has_clipping_attachment2_d_name(void * arg0);
@@ -21598,13 +21598,13 @@ size_t flight_set_clipping_attachment2_d_point_count(void * arg0, size_t arg1);
 bool flight_has_clipping_attachment2_d_vertices(void * arg0);
 bool flight_clear_clipping_attachment2_d_vertices(void * arg0);
 bool flight_get_clipping_attachment2_d_vertices(void * arg0, void * arg1, size_t arg2, void * arg3);
-bool flight_set_clipping_attachment2_d_vertices(void * arg0, void * arg1, size_t arg2);
+bool flight_set_clipping_attachment2_d_vertices(void * arg0, const float * arg1, size_t arg2);
 bool flight_get_skeleton2_dik_constraint_bend_positive(void * arg0);
 bool flight_set_skeleton2_dik_constraint_bend_positive(void * arg0, bool arg1);
 /* Reports the bone_indices length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_skeleton2_dik_constraint_bone_indices(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces bone_indices with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_skeleton2_dik_constraint_bone_indices(void * arg0, void * arg1, size_t arg2);
+bool flight_set_skeleton2_dik_constraint_bone_indices(void * arg0, const int32_t * arg1, size_t arg2);
 bool flight_get_skeleton2_dik_constraint_compress(void * arg0);
 bool flight_set_skeleton2_dik_constraint_compress(void * arg0, bool arg1);
 double flight_get_skeleton2_dik_constraint_mix(void * arg0);
@@ -21616,7 +21616,7 @@ int32_t flight_set_skeleton2_dik_constraint_target_bone_index(void * arg0, int32
 /* Reports the bone_indices length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_skeleton2_dpath_constraint_bone_indices(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces bone_indices with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_skeleton2_dpath_constraint_bone_indices(void * arg0, void * arg1, size_t arg2);
+bool flight_set_skeleton2_dpath_constraint_bone_indices(void * arg0, const int32_t * arg1, size_t arg2);
 double flight_get_skeleton2_dpath_constraint_mix(void * arg0);
 double flight_set_skeleton2_dpath_constraint_mix(void * arg0, double arg1);
 double flight_get_skeleton2_dpath_constraint_mix_rotate(void * arg0);
@@ -21649,7 +21649,7 @@ int32_t flight_set_skeleton2_dpath_constraint_target_slot_index(void * arg0, int
 /* Reports the bone_indices length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_skeleton2_dtransform_constraint_bone_indices(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces bone_indices with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_skeleton2_dtransform_constraint_bone_indices(void * arg0, void * arg1, size_t arg2);
+bool flight_set_skeleton2_dtransform_constraint_bone_indices(void * arg0, const int32_t * arg1, size_t arg2);
 double flight_get_skeleton2_dtransform_constraint_mix(void * arg0);
 double flight_set_skeleton2_dtransform_constraint_mix(void * arg0, double arg1);
 double flight_get_skeleton2_dtransform_constraint_mix_rotate(void * arg0);
@@ -21717,11 +21717,11 @@ int32_t flight_set_skeleton2_ddeform_animation_target_slot_index(void * arg0, in
 /* Reports the orderings length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_skeleton2_ddraw_order_timeline_orderings(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces orderings with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_skeleton2_ddraw_order_timeline_orderings(void * arg0, void * arg1, size_t arg2);
+bool flight_set_skeleton2_ddraw_order_timeline_orderings(void * arg0, const float * arg1, size_t arg2);
 /* Reports the times length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_skeleton2_ddraw_order_timeline_times(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces times with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_skeleton2_ddraw_order_timeline_times(void * arg0, void * arg1, size_t arg2);
+bool flight_set_skeleton2_ddraw_order_timeline_times(void * arg0, const float * arg1, size_t arg2);
 /* Caller owns the return value; call flight_free_skeleton2_dimport when done. */
 void * flight_parse_dragon_bones_skeleton(const char * arg0, void * arg1);
 void flight_register_all_dragon_bones_handlers(void * arg0);
@@ -21780,10 +21780,10 @@ void * flight_skip_spine_binary_bone_timelines(void);
 /* Caller owns the return value; call flight_free_spine_binary_timeline_handler when done. */
 void * flight_skip_spine_binary_draw_order_timeline(void);
 /* Caller owns the return value; call flight_free_skeleton2_dimport when done. */
-void * flight_parse_spine_skeleton_binary(void * arg0, size_t arg1, void * arg2);
+void * flight_parse_spine_skeleton_binary(const uint8_t * arg0, size_t arg1, void * arg2);
 void flight_register_all_spine_binary_handlers(void * arg0);
 /* Caller owns the return value; call flight_free_skeleton2_dimport when done. */
-void * flight_parse_spine_skeleton_binary_with_registry(void * arg0, size_t arg1, void * arg2, void * arg3);
+void * flight_parse_spine_skeleton_binary_with_registry(const uint8_t * arg0, size_t arg1, void * arg2, void * arg3);
 double flight_clamp_spine_binary_unit(double arg0);
 /* Caller owns the return value; call flight_free_string when done. */
 char * flight_read_spine_binary_string_reference(void * arg0, const char * const * arg1, size_t arg2);
@@ -21793,7 +21793,7 @@ uint8_t flight_spine_binary_attachment_sequence(void);
 size_t flight_spine_binary_bounds_bytes(void);
 void flight_tally(void * arg0, const char * arg1);
 /* Caller owns the return value; call flight_free_owned_byte_reader when done. */
-void * flight_create_spine_binary_reader(void * arg0, size_t arg1);
+void * flight_create_spine_binary_reader(const uint8_t * arg0, size_t arg1);
 bool flight_has_spine_binary_bytes(void * arg0, size_t arg1);
 bool flight_is_spine_binary_reader_overrun(void * arg0);
 bool flight_read_spine_binary_boolean(void * arg0);
@@ -21810,11 +21810,11 @@ void flight_skip_spine_binary_bytes(void * arg0, size_t arg1);
 void * flight_create_spine_binary_registry(void);
 void flight_register_spine_binary_section_handler(void * arg0, const char * arg1, void * arg2 /* cloned; caller retains its handle */);
 void flight_register_spine_binary_timeline_handler(void * arg0, const char * arg1, void * arg2 /* cloned; caller retains its handle */);
-bool flight_is_readable_spine_binary(void * arg0, size_t arg1);
+bool flight_is_readable_spine_binary(const uint8_t * arg0, size_t arg1);
 /* Caller owns the return value; call flight_free_requirement_set when done. */
-void * flight_parse_spine_binary_requirements(void * arg0, size_t arg1);
+void * flight_parse_spine_binary_requirements(const uint8_t * arg0, size_t arg1);
 /* Caller owns the return value; call flight_collect_spine_binary_section_counts_result_free when done. */
-void * flight_collect_spine_binary_section_counts(void * arg0, size_t arg1);
+void * flight_collect_spine_binary_section_counts(const uint8_t * arg0, size_t arg1);
 size_t flight_collect_spine_binary_section_counts_result_len(void * arg0);
 /* Borrowed return; do not free; valid while the flight_collect_spine_binary_section_counts result handle remains alive. */
 void * flight_collect_spine_binary_section_counts_result_get(void * arg0, const char * arg1);
@@ -21854,11 +21854,11 @@ void * flight_skip_spine_binary_path_timelines(void);
 void * flight_skip_spine_binary_transform_timelines(void);
 void flight_register_spine_binary_timeline_handlers(void * arg0);
 /* Caller owns the return value; call flight_free_spine_binary_version_failure when done. */
-void * flight_explain_spine_binary_version_failure(void * arg0, size_t arg1);
+void * flight_explain_spine_binary_version_failure(const uint8_t * arg0, size_t arg1);
 /* Caller owns the return value; call flight_free_string when done. */
-char * flight_get_spine_binary_version(void * arg0, size_t arg1);
+char * flight_get_spine_binary_version(const uint8_t * arg0, size_t arg1);
 /* Caller owns the return value; call flight_free_skeleton2_dimport when done. */
-void * flight_parse_spine_skeleton_binary_versioned(void * arg0, size_t arg1, void * arg2);
+void * flight_parse_spine_skeleton_binary_versioned(const uint8_t * arg0, size_t arg1, void * arg2);
 /* Installs parser_fn for every .skel whose header version folds to the same major.minor key as version, replacing and releasing any earlier parser for that key. parser_fn runs synchronously inside flight_parse_spine_skeleton_binary_versioned with bytes_ptr and bytes_len borrowed for that call only. diagnostics is NULL when the caller collects none; otherwise it is a borrowed diagnostic list, valid for that call only, that the parser may append to, for example by passing it to flight_parse_spine_skeleton_binary, and must not retain. Return a new Skeleton2DImport, which the SDK takes ownership of, or NULL to refuse the file. Calls from different threads may overlap, so parser_fn and parser_ctx must be thread-safe. NULL version or parser_fn returns without calling parser_release. Otherwise parser_release(parser_ctx) (nullable) runs exactly once, after a later registration replaces this parser for its key and any parse already using it finishes. */
 void flight_register_spine_skeleton_binary_parser(const char * arg0, void * (*arg1)(void *, void *, size_t, void *), void * arg2, void (*arg3)(void *));
 /* Caller owns the return value; call flight_free_string when done. */
@@ -21913,11 +21913,11 @@ double flight_set_dragon_bones_bone_transform_y(void * arg0, double arg1);
 /* Reports the times length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_spine_binary_value_timeline_times(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces times with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_spine_binary_value_timeline_times(void * arg0, void * arg1, size_t arg2);
+bool flight_set_spine_binary_value_timeline_times(void * arg0, const double * arg1, size_t arg2);
 /* Reports the values length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_spine_binary_value_timeline_values(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces values with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_spine_binary_value_timeline_values(void * arg0, void * arg1, size_t arg2);
+bool flight_set_spine_binary_value_timeline_values(void * arg0, const double * arg1, size_t arg2);
 int32_t flight_get_spine_draw_order_move_offset(void * arg0);
 int32_t flight_set_spine_draw_order_move_offset(void * arg0, int32_t arg1);
 int32_t flight_get_spine_draw_order_move_slot_index(void * arg0);
@@ -22007,8 +22007,8 @@ void * flight_validate_skeleton3d(void * arg0);
 void * flight_capture_mesh_skin_bind_pose(void * arg0);
 void flight_skin_mesh_geometry(void * arg0, void * arg1, void * arg2);
 void flight_update_mesh_skin_bind_pose_deform_input(void * arg0, void * arg1);
-void flight_skin_tangents(void * arg0, size_t arg1, void * arg2, size_t arg3, void * arg4, size_t arg5, void * arg6, size_t arg7, void * arg8, size_t arg9);
-void flight_skin_vertices(void * arg0, size_t arg1, void * arg2, size_t arg3, void * arg4, size_t arg5, void * arg6, size_t arg7, void * arg8, size_t arg9, void * arg10, size_t arg11, void * arg12, size_t arg13, void * arg14, size_t arg15);
+void flight_skin_tangents(void * arg0, size_t arg1, const double * arg2, size_t arg3, const float * arg4, size_t arg5, const float * arg6, size_t arg7, const float * arg8, size_t arg9);
+void flight_skin_vertices(void * arg0, size_t arg1, void * arg2, size_t arg3, const double * arg4, size_t arg5, const double * arg6, size_t arg7, const float * arg8, size_t arg9, const float * arg10, size_t arg11, const float * arg12, size_t arg13, const float * arg14, size_t arg15);
 void flight_update_mesh_deformation(const FlightNode * arg0);
 void flight_update_mesh_skin(const FlightNode * arg0);
 size_t flight_get_skeleton3_dvalidation_diagnostic_joint_count(void * arg0);
@@ -22383,13 +22383,13 @@ bool flight_set_spritesheet_frame_rotated(void * arg0, bool arg1);
 /* Reports the frames length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_spritesheet_animation_frames(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces frames with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_spritesheet_animation_frames(void * arg0, void * arg1, size_t arg2);
+bool flight_set_spritesheet_animation_frames(void * arg0, const double * arg1, size_t arg2);
 double flight_get_spritesheet_animation_frame_duration(void * arg0);
 double flight_set_spritesheet_animation_frame_duration(void * arg0, double arg1);
 bool flight_has_spritesheet_animation_frame_durations(void * arg0);
 bool flight_clear_spritesheet_animation_frame_durations(void * arg0);
 bool flight_get_spritesheet_animation_frame_durations(void * arg0, void * arg1, size_t arg2, void * arg3);
-bool flight_set_spritesheet_animation_frame_durations(void * arg0, void * arg1, size_t arg2);
+bool flight_set_spritesheet_animation_frame_durations(void * arg0, const double * arg1, size_t arg2);
 /* Returns the direction discriminant; 0 for a NULL handle. */
 uint32_t flight_get_spritesheet_animation_direction(void * arg0);
 /* Stores a valid direction discriminant and returns true; a NULL handle or a value that names no variant returns false and changes nothing. */
@@ -22411,7 +22411,7 @@ bool flight_set_spritesheet_animation_frame_name_options_frame_duration(void * a
 bool flight_has_spritesheet_animation_frame_name_options_frame_durations(void * arg0);
 bool flight_clear_spritesheet_animation_frame_name_options_frame_durations(void * arg0);
 bool flight_get_spritesheet_animation_frame_name_options_frame_durations(void * arg0, void * arg1, size_t arg2, void * arg3);
-bool flight_set_spritesheet_animation_frame_name_options_frame_durations(void * arg0, void * arg1, size_t arg2);
+bool flight_set_spritesheet_animation_frame_name_options_frame_durations(void * arg0, const double * arg1, size_t arg2);
 bool flight_has_spritesheet_animation_frame_name_options_origin_x(void * arg0);
 bool flight_clear_spritesheet_animation_frame_name_options_origin_x(void * arg0);
 bool flight_get_spritesheet_animation_frame_name_options_origin_x(void * arg0, float * arg1);
@@ -22464,7 +22464,7 @@ double flight_set_spritesheet_animation_data_frame_duration(void * arg0, double 
 bool flight_has_spritesheet_animation_data_frame_durations(void * arg0);
 bool flight_clear_spritesheet_animation_data_frame_durations(void * arg0);
 bool flight_get_spritesheet_animation_data_frame_durations(void * arg0, void * arg1, size_t arg2, void * arg3);
-bool flight_set_spritesheet_animation_data_frame_durations(void * arg0, void * arg1, size_t arg2);
+bool flight_set_spritesheet_animation_data_frame_durations(void * arg0, const double * arg1, size_t arg2);
 int32_t flight_get_spritesheet_animation_data_repeat_count(void * arg0);
 int32_t flight_set_spritesheet_animation_data_repeat_count(void * arg0, int32_t arg1);
 /* Returns an owned copy of the name text, or NULL for a NULL handle. */
@@ -22589,7 +22589,7 @@ char * flight_get_aseprite_meta_layers_blend_mode(void * arg0, size_t arg1);
 char * flight_get_aseprite_meta_layers_name(void * arg0, size_t arg1);
 bool flight_get_aseprite_meta_layers_opacity(void * arg0, size_t arg1, void * arg2);
 /* Sets the list from parallel arrays of len items, one per record field in declaration order; a NULL array with len 0 sets an empty list, and NULL or invalid UTF-8 text refuses the call without change. */
-bool flight_set_aseprite_meta_layers(void * arg0, const char * const * arg1, const char * const * arg2, void * arg3, size_t arg4);
+bool flight_set_aseprite_meta_layers(void * arg0, const char * const * arg1, const char * const * arg2, const float * arg3, size_t arg4);
 /* Returns an owned copy of the version text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
 char * flight_get_aseprite_meta_version(void * arg0);
@@ -22833,27 +22833,27 @@ int32_t flight_set_statechart_transition_explanation_transition_index(void * arg
 /* Reports the input_values length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_statechart_instance_input_values(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces input_values with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_statechart_instance_input_values(void * arg0, void * arg1, size_t arg2);
+bool flight_set_statechart_instance_input_values(void * arg0, const double * arg1, size_t arg2);
 /* Reports the region_blend length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_statechart_instance_region_blend(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces region_blend with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_statechart_instance_region_blend(void * arg0, void * arg1, size_t arg2);
+bool flight_set_statechart_instance_region_blend(void * arg0, const float * arg1, size_t arg2);
 /* Reports the region_duration length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_statechart_instance_region_duration(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces region_duration with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_statechart_instance_region_duration(void * arg0, void * arg1, size_t arg2);
+bool flight_set_statechart_instance_region_duration(void * arg0, const double * arg1, size_t arg2);
 /* Reports the region_elapsed length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_statechart_instance_region_elapsed(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces region_elapsed with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_statechart_instance_region_elapsed(void * arg0, void * arg1, size_t arg2);
+bool flight_set_statechart_instance_region_elapsed(void * arg0, const double * arg1, size_t arg2);
 /* Reports the region_states length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_statechart_instance_region_states(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces region_states with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_statechart_instance_region_states(void * arg0, void * arg1, size_t arg2);
+bool flight_set_statechart_instance_region_states(void * arg0, const int32_t * arg1, size_t arg2);
 /* Reports the region_transitions length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_statechart_instance_region_transitions(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces region_transitions with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_statechart_instance_region_transitions(void * arg0, void * arg1, size_t arg2);
+bool flight_set_statechart_instance_region_transitions(void * arg0, const int32_t * arg1, size_t arg2);
 /* Caller owns the return value; call flight_free_status_bar when done. */
 void * flight_create_status_bar(void);
 /* Caller owns the return value; call flight_free_status_bar_info when done. */
@@ -23044,7 +23044,7 @@ void * flight_merge_swf_parse_options(const void * const * arg0, size_t arg1);
 /* Caller owns the return value; call flight_free_bitmap_ref when done. */
 void * flight_create_swf_jpeg_alpha_bitmap(void * arg0, void * arg1, void * arg2);
 /* Caller owns the return value; call flight_free_bitmap_ref when done. */
-void * flight_create_swf_lossless_bitmap(void * arg0, size_t arg1, bool arg2, void * arg3);
+void * flight_create_swf_lossless_bitmap(const uint8_t * arg0, size_t arg1, bool arg2, void * arg3);
 /* Caller owns the return value; call flight_free_swf_content_capabilities when done. */
 void * flight_collect_swf_content_capabilities(void * arg0, void * arg1, void * arg2);
 /* Caller owns the return value; call flight_create_glyph_outline_sources_from_swf_result_free when done. */
@@ -23069,7 +23069,7 @@ void * flight_uncompress_swf_source(void * arg0, void * arg1, void * arg2, void 
 void * flight_read_swf_edit_text_factory(void * arg0, double arg1, double arg2);
 bool flight_read_swf_filter_list(void * arg0, void * arg1, void * arg2, void * arg3, void * arg4);
 /* Caller owns the return value; call flight_read_swf_abc_frame_scripts_result_free when done. */
-void * flight_read_swf_abc_frame_scripts(void * arg0, size_t arg1, void * arg2);
+void * flight_read_swf_abc_frame_scripts(const uint8_t * arg0, size_t arg1, void * arg2);
 size_t flight_read_swf_abc_frame_scripts_result_len(void * arg0);
 /* Borrowed return; do not free; valid while the flight_read_swf_abc_frame_scripts result handle remains alive. */
 void * flight_read_swf_abc_frame_scripts_result_get(void * arg0, const char * arg1);
@@ -23081,7 +23081,7 @@ void * flight_read_swf_frame_actions(void * arg0);
 /* Caller owns the return value; call flight_free_swf_header when done. */
 void * flight_parse_swf_header(void * arg0, void * arg1, void * arg2);
 /* On successful completion, caller owns the callback value; call flight_free_decoded_image when done. */
-void flight_decode_swf_image(void * arg0, size_t arg1, const char * arg2, void * arg3, void * arg4, void (*arg5)(void *, void *, char *), void * arg6);
+void flight_decode_swf_image(const uint8_t * arg0, size_t arg1, const char * arg2, void * arg3, void * arg4, void (*arg5)(void *, void *, char *), void * arg6);
 /* Caller owns the return value; call flight_free_string when done. */
 char * flight_swf_lossless_alpha_mime_type(void);
 /* Caller owns the return value; call flight_free_string when done. */
@@ -23567,7 +23567,7 @@ void * flight_explain_bidi_class_kernel(void * arg0);
 void flight_disable_text_bidi_guards(void);
 void flight_enable_text_bidi_guards(void * arg0, double (*arg1)(void *), void * arg2, void (*arg3)(void *));
 void flight_get_bidi_runs(void * arg0, void * arg1, const char * arg2, uint32_t arg3);
-void flight_reorder_bidi_line(void * arg0, size_t arg1, size_t arg2, size_t arg3, void * arg4);
+void flight_reorder_bidi_line(const uint8_t * arg0, size_t arg1, size_t arg2, size_t arg3, void * arg4);
 void flight_resolve_bidi_levels(void * arg0, void * arg1, const char * arg2, uint32_t arg3);
 /* Caller owns the return value; call flight_free_string when done. */
 char * flight_font_variation_italic(void);
@@ -23663,7 +23663,7 @@ bool flight_set_text_format_strikethrough(void * arg0, bool arg1);
 bool flight_has_text_format_tab_stops(void * arg0);
 bool flight_clear_text_format_tab_stops(void * arg0);
 bool flight_get_text_format_tab_stops(void * arg0, void * arg1, size_t arg2, void * arg3);
-bool flight_set_text_format_tab_stops(void * arg0, void * arg1, size_t arg2);
+bool flight_set_text_format_tab_stops(void * arg0, const float * arg1, size_t arg2);
 bool flight_has_text_format_target(void * arg0);
 bool flight_clear_text_format_target(void * arg0);
 /* Caller owns the return value; call flight_free_string when done. */
@@ -23685,7 +23685,7 @@ bool flight_get_text_format_variations_len(void * arg0, void * arg1);
 char * flight_get_text_format_variations_axis(void * arg0, size_t arg1);
 bool flight_get_text_format_variations_value(void * arg0, size_t arg1, void * arg2);
 /* Sets the list from parallel arrays of len items, one per record field in declaration order; a NULL array with len 0 sets an empty list, and NULL or invalid UTF-8 text refuses the call without change. */
-bool flight_set_text_format_variations(void * arg0, const char * const * arg1, void * arg2, size_t arg3);
+bool flight_set_text_format_variations(void * arg0, const char * const * arg1, const float * arg2, size_t arg3);
 size_t flight_get_text_format_range_end(void * arg0);
 size_t flight_set_text_format_range_end(void * arg0, size_t arg1);
 size_t flight_get_text_format_range_start(void * arg0);
@@ -23837,7 +23837,7 @@ void * flight_create_text_layout_measure_state(void);
 /* Caller owns the return value; call flight_free_text_measure_function when done. */
 void * flight_get_text_layout_measure_provider(void * arg0, void * arg1);
 void flight_set_text_layout_measure_provider(void * arg0, void * arg1 /* cloned; caller retains its handle */);
-int32_t flight_get_text_line_break_index(void * arg0, size_t arg1, int64_t arg2);
+int32_t flight_get_text_line_break_index(const size_t * arg0, size_t arg1, int64_t arg2);
 void flight_get_text_line_breaks(void * arg0, const char * arg1);
 /* Caller owns the return value; call flight_free_text_metrics when done. */
 void * flight_create_text_metrics(void);
@@ -23878,7 +23878,7 @@ float flight_set_text_layout_group_offset_y(void * arg0, float arg1);
 /* Reports the positions length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_text_layout_group_positions(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces positions with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_text_layout_group_positions(void * arg0, void * arg1, size_t arg2);
+bool flight_set_text_layout_group_positions(void * arg0, const float * arg1, size_t arg2);
 size_t flight_get_text_layout_group_start_index(void * arg0);
 size_t flight_set_text_layout_group_start_index(void * arg0, size_t arg1);
 float flight_get_text_layout_group_width(void * arg0);
@@ -23936,23 +23936,23 @@ bool flight_set_text_layout_params_wrapped_trailing_whitespace(void * arg0, uint
 /* Reports the line_ascents length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_text_layout_result_line_ascents(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces line_ascents with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_text_layout_result_line_ascents(void * arg0, void * arg1, size_t arg2);
+bool flight_set_text_layout_result_line_ascents(void * arg0, const float * arg1, size_t arg2);
 /* Reports the line_descents length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_text_layout_result_line_descents(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces line_descents with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_text_layout_result_line_descents(void * arg0, void * arg1, size_t arg2);
+bool flight_set_text_layout_result_line_descents(void * arg0, const float * arg1, size_t arg2);
 /* Reports the line_heights length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_text_layout_result_line_heights(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces line_heights with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_text_layout_result_line_heights(void * arg0, void * arg1, size_t arg2);
+bool flight_set_text_layout_result_line_heights(void * arg0, const float * arg1, size_t arg2);
 /* Reports the line_leadings length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_text_layout_result_line_leadings(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces line_leadings with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_text_layout_result_line_leadings(void * arg0, void * arg1, size_t arg2);
+bool flight_set_text_layout_result_line_leadings(void * arg0, const float * arg1, size_t arg2);
 /* Reports the line_widths length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_text_layout_result_line_widths(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces line_widths with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_text_layout_result_line_widths(void * arg0, void * arg1, size_t arg2);
+bool flight_set_text_layout_result_line_widths(void * arg0, const float * arg1, size_t arg2);
 size_t flight_get_text_layout_result_num_lines(void * arg0);
 size_t flight_set_text_layout_result_num_lines(void * arg0, size_t arg1);
 float flight_get_text_layout_result_text_height(void * arg0);
@@ -24062,7 +24062,7 @@ bool flight_get_font_metrics_into(void * arg0, void * arg1, void * arg2);
 float flight_get_font_unit_scale(void * arg0, void * arg1);
 /* Caller owns the return value; call flight_free_glyph_extents when done. */
 void * flight_get_glyph_extents(void * arg0, int32_t arg1, void * arg2);
-size_t flight_get_glyph_extents_batch(void * arg0, void * arg1, void * arg2, size_t arg3, void * arg4);
+size_t flight_get_glyph_extents_batch(void * arg0, void * arg1, const int32_t * arg2, size_t arg3, void * arg4);
 bool flight_get_glyph_extents_into(void * arg0, void * arg1, int32_t arg2, void * arg3);
 int32_t flight_get_glyph_index_for_code_point(void * arg0, int32_t arg1, void * arg2);
 /* Caller owns the return value; call flight_free_string when done. */
@@ -24186,7 +24186,7 @@ bool flight_get_text_shaper_options_variations_len(void * arg0, void * arg1);
 char * flight_get_text_shaper_options_variations_axis(void * arg0, size_t arg1);
 bool flight_get_text_shaper_options_variations_value(void * arg0, size_t arg1, void * arg2);
 /* Sets the list from parallel arrays of len items, one per record field in declaration order; a NULL array with len 0 sets an empty list, and NULL or invalid UTF-8 text refuses the call without change. */
-bool flight_set_text_shaper_options_variations(void * arg0, const char * const * arg1, void * arg2, size_t arg3);
+bool flight_set_text_shaper_options_variations(void * arg0, const char * const * arg1, const float * arg2, size_t arg3);
 /* Caller owns the return value; call flight_free_cube_texture when done. */
 void * flight_create_cube_texture(void);
 /* Caller owns the return value; call flight_free_cube_texture when done. */
@@ -24318,26 +24318,26 @@ bool flight_has_create_texture_common_options_version(void * arg0);
 bool flight_clear_create_texture_common_options_version(void * arg0);
 bool flight_get_create_texture_common_options_version(void * arg0, uint32_t * arg1);
 bool flight_set_create_texture_common_options_version(void * arg0, uint32_t arg1);
-int32_t flight_detect_texture_container(void * arg0, size_t arg1);
+int32_t flight_detect_texture_container(const uint8_t * arg0, size_t arg1);
 /* Caller owns the return value; call flight_free_texture_container_parse_explanation when done. */
-void * flight_explain_texture_container_parse(void * arg0, size_t arg1);
+void * flight_explain_texture_container_parse(const uint8_t * arg0, size_t arg1);
 uint32_t flight_get_texture_container_parse_explanation_reason(void * arg0);
-int32_t flight_get_atf_parse_failure_reason(void * arg0, size_t arg1);
+int32_t flight_get_atf_parse_failure_reason(const uint8_t * arg0, size_t arg1);
 /* Caller owns the return value; call flight_parse_atf_result_free when done. */
-void * flight_parse_atf(void * arg0, size_t arg1);
+void * flight_parse_atf(const uint8_t * arg0, size_t arg1);
 size_t flight_parse_atf_result_len(void * arg0);
 /* Borrowed return; do not free; valid while the flight_parse_atf result handle remains alive. */
 void * flight_parse_atf_result_get(void * arg0, size_t arg1);
 void flight_parse_atf_result_free(void * arg0);
-int32_t flight_get_basis_parse_failure_reason(void * arg0, size_t arg1);
+int32_t flight_get_basis_parse_failure_reason(const uint8_t * arg0, size_t arg1);
 /* Caller owns the return value; call flight_free_texture_container when done. */
-void * flight_parse_basis(void * arg0, size_t arg1);
-int32_t flight_get_dds_parse_failure_reason(void * arg0, size_t arg1);
+void * flight_parse_basis(const uint8_t * arg0, size_t arg1);
+int32_t flight_get_dds_parse_failure_reason(const uint8_t * arg0, size_t arg1);
 /* Caller owns the return value; call flight_free_texture_container when done. */
-void * flight_parse_dds(void * arg0, size_t arg1);
-int32_t flight_get_ktx2_parse_failure_reason(void * arg0, size_t arg1);
+void * flight_parse_dds(const uint8_t * arg0, size_t arg1);
+int32_t flight_get_ktx2_parse_failure_reason(const uint8_t * arg0, size_t arg1);
 /* Caller owns the return value; call flight_free_texture_container when done. */
-void * flight_parse_ktx2(void * arg0, size_t arg1);
+void * flight_parse_ktx2(const uint8_t * arg0, size_t arg1);
 /* Borrowed return; do not free; valid while the containers input handle remains alive. */
 void * flight_select_texture_container(void * arg0, size_t arg1, const char * const * arg2, size_t arg3);
 /* Caller owns the return value; call flight_free_texture_container_levels when done. */
@@ -24387,7 +24387,7 @@ void flight_load_texture_atlas_from_base64(void * arg0, const char * arg1, const
 /* On successful completion, caller owns the callback value; call flight_free_texture_atlas_ref when done. */
 void flight_load_texture_atlas_from_blob(void * arg0, void * arg1, void * arg2, void (*arg3)(void *, void *, char *), void * arg4);
 /* On successful completion, caller owns the callback value; call flight_free_texture_atlas_ref when done. */
-void flight_load_texture_atlas_from_bytes(void * arg0, void * arg1, size_t arg2, const char * arg3, void * arg4, void (*arg5)(void *, void *, char *), void * arg6);
+void flight_load_texture_atlas_from_bytes(void * arg0, const uint8_t * arg1, size_t arg2, const char * arg3, void * arg4, void (*arg5)(void *, void *, char *), void * arg6);
 /* On successful completion, caller owns the callback value; call flight_free_texture_atlas_ref when done. */
 void flight_load_texture_atlas_from_url(void * arg0, const char * arg1, int32_t arg2, void * arg3, void (*arg4)(void *, void *, char *), void * arg5);
 /* Caller owns the return value; call flight_free_grid_slice_options when done. */
@@ -24852,7 +24852,7 @@ bool flight_get_tilemap_tile_rect(void * arg0, const FlightNode * arg1, int32_t 
 void flight_resize_tilemap(FlightNode * arg0, int32_t arg1, int32_t arg2);
 void flight_set_tilemap_tile(FlightNode * arg0, int32_t arg1, int32_t arg2, int16_t arg3);
 void flight_set_tilemap_tile_tint(FlightNode * arg0, int32_t arg1, int32_t arg2, uint32_t arg3);
-void flight_set_tilemap_tiles(FlightNode * arg0, void * arg1, size_t arg2, int32_t arg3, int32_t arg4, int32_t arg5, int32_t arg6);
+void flight_set_tilemap_tiles(FlightNode * arg0, const int16_t * arg1, size_t arg2, int32_t arg3, int32_t arg4, int32_t arg5, int32_t arg6);
 /* Caller owns the return value; call flight_free_string when done. */
 char * flight_tilemap_kind(void);
 /* Returns an owned clone of Tilemap.data.atlas, or NULL when absent, the node handle is NULL, or the node has another kind. Release a non-NULL result with flight_free_texture_atlas_ref. */
@@ -24894,7 +24894,7 @@ bool flight_get_tilemap_tiles(const FlightNode * arg0, void * arg1, size_t arg2,
 /* Reports the tiles length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_tilemap_data_tiles(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces tiles with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_tilemap_data_tiles(void * arg0, void * arg1, size_t arg2);
+bool flight_set_tilemap_data_tiles(void * arg0, const int16_t * arg1, size_t arg2);
 void flight_disable_tilemap_formats_guards(void * arg0);
 void flight_enable_tilemap_formats_guards(void * arg0, void * arg1, double arg2);
 /* Caller owns the return value; call flight_free_string when done. */
@@ -25036,7 +25036,7 @@ int32_t flight_get_tiled_tileset_tile_width(void * arg0);
 /* Reports the data length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
 bool flight_get_tiled_tile_layer_data_data(void * arg0, void * arg1, size_t arg2, void * arg3);
 /* Replaces data with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
-bool flight_set_tiled_tile_layer_data_data(void * arg0, void * arg1, size_t arg2);
+bool flight_set_tiled_tile_layer_data_data(void * arg0, const uint32_t * arg1, size_t arg2);
 int32_t flight_get_tiled_tile_layer_data_height(void * arg0);
 int32_t flight_set_tiled_tile_layer_data_height(void * arg0, int32_t arg1);
 int32_t flight_get_tiled_tile_layer_data_width(void * arg0);
@@ -25187,7 +25187,7 @@ bool flight_get_tiled_tileset_tile_animation_len(void * arg0, void * arg1);
 bool flight_get_tiled_tileset_tile_animation_duration(void * arg0, size_t arg1, void * arg2);
 bool flight_get_tiled_tileset_tile_animation_tile_id(void * arg0, size_t arg1, void * arg2);
 /* Sets the list from parallel arrays of len items, one per record field in declaration order; a NULL array with len 0 sets an empty list, and NULL or invalid UTF-8 text refuses the call without change. */
-bool flight_set_tiled_tileset_tile_animation(void * arg0, void * arg1, void * arg2, size_t arg3);
+bool flight_set_tiled_tileset_tile_animation(void * arg0, const int32_t * arg1, const int32_t * arg2, size_t arg3);
 int32_t flight_get_tiled_tileset_tile_id(void * arg0);
 int32_t flight_set_tiled_tileset_tile_id(void * arg0, int32_t arg1);
 bool flight_has_tiled_tileset_tile_image(void * arg0);
@@ -25280,7 +25280,7 @@ bool flight_get_timeline_source_options_labels_frame(void * arg0, size_t arg1, v
 /* Caller owns the return value; call flight_free_string when done. */
 char * flight_get_timeline_source_options_labels_name(void * arg0, size_t arg1);
 /* Sets the list from parallel arrays of len items, one per record field in declaration order; a NULL array with len 0 sets an empty list, and NULL or invalid UTF-8 text refuses the call without change. */
-bool flight_set_timeline_source_options_labels(void * arg0, void * arg1, const char * const * arg2, size_t arg3);
+bool flight_set_timeline_source_options_labels(void * arg0, const int32_t * arg1, const char * const * arg2, size_t arg3);
 int32_t flight_get_timeline_current_frame(void * arg0);
 int32_t flight_set_timeline_current_frame(void * arg0, int32_t arg1);
 bool flight_get_timeline_is_playing(void * arg0);
@@ -25460,10 +25460,10 @@ int32_t flight_hit_test_triangle_batch_point_xy(const FlightNode * arg0, double 
 void flight_invalidate_triangle_batch(FlightNode * arg0);
 void flight_reserve_triangle_batch(FlightNode * arg0, size_t arg1, size_t arg2);
 void flight_resize_triangle_batch(FlightNode * arg0, size_t arg1, size_t arg2);
-void flight_set_triangle_batch_color_range(FlightNode * arg0, size_t arg1, void * arg2, size_t arg3);
-void flight_set_triangle_batch_index_range(FlightNode * arg0, size_t arg1, void * arg2, size_t arg3);
-void flight_set_triangle_batch_position_range(FlightNode * arg0, size_t arg1, void * arg2, size_t arg3);
-void flight_set_triangle_batch_uv_range(FlightNode * arg0, size_t arg1, void * arg2, size_t arg3);
+void flight_set_triangle_batch_color_range(FlightNode * arg0, size_t arg1, const uint32_t * arg2, size_t arg3);
+void flight_set_triangle_batch_index_range(FlightNode * arg0, size_t arg1, const uint32_t * arg2, size_t arg3);
+void flight_set_triangle_batch_position_range(FlightNode * arg0, size_t arg1, const double * arg2, size_t arg3);
+void flight_set_triangle_batch_uv_range(FlightNode * arg0, size_t arg1, const double * arg2, size_t arg3);
 /* Drops every named shader attribute stream of TriangleBatch.data.attributes. A NULL or wrong-kind node handle returns false and changes nothing. */
 bool flight_clear_triangle_batch_attributes(FlightNode * arg0);
 /* Returns the number of named shader attribute streams in TriangleBatch.data.attributes, or 0 for a NULL or wrong-kind node handle. */
@@ -25474,11 +25474,11 @@ char * flight_get_triangle_batch_attribute_name(const FlightNode * arg0, size_t 
 /* Reads the shader attribute stream named name from TriangleBatch.data.attributes: reports its component count through components and its value count through len, and copies at most capacity floats into out; components, len and out may each be NULL. Returns false, writing nothing, when no stream has that name, name is NULL or not UTF-8, or the node handle is NULL or of another kind. */
 bool flight_get_triangle_batch_attributes(const FlightNode * arg0, const char * arg1, void * arg2, void * arg3, size_t arg4, void * arg5);
 /* Writes the shader attribute stream named name in TriangleBatch.data.attributes: copies len floats of components (1 to 4) each, replacing a stream of that name in place or appending a new one, then invalidates the batch. NULL values with len 0 removes the stream. len must be a multiple of components. Any invalid input, or a NULL or wrong-kind node handle, returns false and changes nothing. */
-bool flight_set_triangle_batch_attributes(FlightNode * arg0, const char * arg1, size_t arg2, void * arg3, size_t arg4);
+bool flight_set_triangle_batch_attributes(FlightNode * arg0, const char * arg1, size_t arg2, const float * arg3, size_t arg4);
 /* Reports the TriangleBatch.data.colors length through len (0 when the batch has no per-vertex colors) and copies at most capacity packed 0xRRGGBBAA colors into out; either may be NULL. Returns false for a NULL or wrong-kind node handle. */
 bool flight_get_triangle_batch_colors(const FlightNode * arg0, void * arg1, size_t arg2, void * arg3);
 /* Clears TriangleBatch.data.colors when values is NULL and len is 0, or replaces them with exactly one packed 0xRRGGBBAA color per reserved vertex, then invalidates the batch. Any other length, or a NULL or wrong-kind node handle, returns false and changes nothing. */
-bool flight_set_triangle_batch_colors(FlightNode * arg0, void * arg1, size_t arg2);
+bool flight_set_triangle_batch_colors(FlightNode * arg0, const uint32_t * arg1, size_t arg2);
 /* Returns the TriangleBatch.data.culling discriminant, or 0 for a NULL or wrong-kind node handle. */
 uint32_t flight_get_triangle_batch_culling(const FlightNode * arg0);
 /* Assigns a valid TriangleBatch.data.culling discriminant and returns true; an unknown discriminant or NULL or wrong-kind node handle returns false and changes nothing. */
@@ -25490,11 +25490,11 @@ bool flight_set_triangle_batch_index_count(FlightNode * arg0, size_t arg1);
 /* Reports the TriangleBatch.data.indices length through len and copies at most capacity elements into out; either may be NULL. Returns false for a NULL or wrong-kind node handle. */
 bool flight_get_triangle_batch_indices(const FlightNode * arg0, void * arg1, size_t arg2, void * arg3);
 /* Copies exactly the existing length of TriangleBatch.data.indices and invalidates the batch (version and bounds). Invalid inputs return false without changing counts or capacity. */
-bool flight_set_triangle_batch_indices(FlightNode * arg0, void * arg1, size_t arg2);
+bool flight_set_triangle_batch_indices(FlightNode * arg0, const uint32_t * arg1, size_t arg2);
 /* Reports the TriangleBatch.data.positions length through len and copies at most capacity elements into out; either may be NULL. Returns false for a NULL or wrong-kind node handle. */
 bool flight_get_triangle_batch_positions(const FlightNode * arg0, void * arg1, size_t arg2, void * arg3);
 /* Copies exactly the existing length of TriangleBatch.data.positions and invalidates the batch (version and bounds). Invalid inputs return false without changing counts or capacity. */
-bool flight_set_triangle_batch_positions(FlightNode * arg0, void * arg1, size_t arg2);
+bool flight_set_triangle_batch_positions(FlightNode * arg0, const float * arg1, size_t arg2);
 /* Returns an owned clone of TriangleBatch.data.texture, or NULL when absent, the node handle is NULL, or the node has another kind. Release a non-NULL result with flight_free_texture_ref. */
 /* Caller owns the return value; call flight_free_texture_ref when done. */
 void * flight_get_triangle_batch_texture(const FlightNode * arg0);
@@ -25503,7 +25503,7 @@ bool flight_set_triangle_batch_texture(FlightNode * arg0, void * arg1);
 /* Reports the TriangleBatch.data.uvs length through len and copies at most capacity elements into out; either may be NULL. Returns false for a NULL or wrong-kind node handle. */
 bool flight_get_triangle_batch_uvs(const FlightNode * arg0, void * arg1, size_t arg2, void * arg3);
 /* Copies exactly the existing length of TriangleBatch.data.uvs and invalidates the batch (version and bounds). Invalid inputs return false without changing counts or capacity. */
-bool flight_set_triangle_batch_uvs(FlightNode * arg0, void * arg1, size_t arg2);
+bool flight_set_triangle_batch_uvs(FlightNode * arg0, const float * arg1, size_t arg2);
 /* Returns TriangleBatch.data.version, or its zero value for a NULL or wrong-kind node handle. */
 uint32_t flight_get_triangle_batch_version(const FlightNode * arg0);
 /* Assigns TriangleBatch.data.version and returns true; a NULL or wrong-kind node handle returns false and changes nothing. */
@@ -25878,8 +25878,8 @@ void flight_stop_timer_tween(void * arg0, void * arg1);
 /* Returns without touching state, with its failure value where it returns one, when state is NULL, another call on any thread holds state, or an open render pass handle borrows state. */
 /* Caller owns the return value; call flight_free_scene3_dpipeline_coverage_explanation when done. */
 void * flight_explain_wgpu_scene_3d_pipeline_coverage(void * arg0, const FlightNode * arg1, void * arg2);
-double flight_pick_number(double (*arg0)(void *), void * arg1, void * arg2, size_t arg3);
-void flight_shuffle_numbers(void * arg0, double (*arg1)(void *), void * arg2, void * arg3, size_t arg4);
+double flight_pick_number(double (*arg0)(void *), void * arg1, const double * arg2, size_t arg3);
+void flight_shuffle_numbers(void * arg0, double (*arg1)(void *), void * arg2, const double * arg3, size_t arg4);
 void flight_shuffle_numbers_in_place(double (*arg0)(void *), void * arg1, void * arg2, size_t arg3);
 /* Caller owns the return value; call flight_free_tilemap_format_entry_kind_map when done. */
 FlightTilemapRegistry * flight_concat_tilemap_format_kind_map(const FlightTilemapRegistry * arg0, const FlightTilemapRegistry * arg1);
@@ -26196,23 +26196,23 @@ void flight_clear_shape_commands(const FlightNode * arg0);
 void flight_copy_shape_commands(const FlightNode * arg0, const FlightNode * arg1);
 void flight_append_shape_arc(const FlightNode * arg0, double arg1, double arg2, double arg3, double arg4, double arg5, int32_t arg6);
 void flight_append_shape_begin_fill(const FlightNode * arg0, uint32_t arg1);
-void flight_append_shape_begin_gradient_fill(const FlightNode * arg0, uint32_t arg1, void * arg2, size_t arg3, void * arg4, size_t arg5, void * arg6, int32_t arg7, int32_t arg8, double arg9);
+void flight_append_shape_begin_gradient_fill(const FlightNode * arg0, uint32_t arg1, const uint32_t * arg2, size_t arg3, const double * arg4, size_t arg5, void * arg6, int32_t arg7, int32_t arg8, double arg9);
 void flight_append_shape_begin_texture_fill(const FlightNode * arg0, void * arg1, void * arg2);
 void flight_append_shape_circle(const FlightNode * arg0, double arg1, double arg2, double arg3);
 void flight_append_shape_cubic_curve_to(const FlightNode * arg0, double arg1, double arg2, double arg3, double arg4, double arg5, double arg6);
-void flight_append_shape_draw_triangles(const FlightNode * arg0, void * arg1, size_t arg2, void * arg3, size_t arg4, void * arg5, size_t arg6, int32_t arg7);
+void flight_append_shape_draw_triangles(const FlightNode * arg0, const double * arg1, size_t arg2, const double * arg3, size_t arg4, const double * arg5, size_t arg6, int32_t arg7);
 void flight_append_shape_ellipse(const FlightNode * arg0, double arg1, double arg2, double arg3, double arg4);
 void flight_append_shape_elliptical_arc_to(const FlightNode * arg0, double arg1, double arg2, double arg3, bool arg4, bool arg5, double arg6, double arg7);
 void flight_append_shape_end_fill(const FlightNode * arg0);
 void flight_append_shape_end_stroke(const FlightNode * arg0);
-void flight_append_shape_line_gradient_style(const FlightNode * arg0, double arg1, uint32_t arg2, void * arg3, size_t arg4, void * arg5, size_t arg6, void * arg7, int32_t arg8, int32_t arg9, double arg10, void * arg11);
+void flight_append_shape_line_gradient_style(const FlightNode * arg0, double arg1, uint32_t arg2, const uint32_t * arg3, size_t arg4, const double * arg5, size_t arg6, void * arg7, int32_t arg8, int32_t arg9, double arg10, void * arg11);
 void flight_append_shape_line_style(const FlightNode * arg0, double arg1, uint32_t arg2, void * arg3);
 void flight_append_shape_line_texture_style(const FlightNode * arg0, void * arg1, void * arg2);
 void flight_append_shape_line_to(const FlightNode * arg0, double arg1, double arg2);
 void flight_append_shape_move_to(const FlightNode * arg0, double arg1, double arg2);
-void flight_append_shape_path(const FlightNode * arg0, void * arg1, size_t arg2, void * arg3, size_t arg4, int32_t arg5);
-void flight_append_shape_polygon(const FlightNode * arg0, void * arg1, size_t arg2);
-void flight_append_shape_polyline(const FlightNode * arg0, void * arg1, size_t arg2);
+void flight_append_shape_path(const FlightNode * arg0, const uint8_t * arg1, size_t arg2, const double * arg3, size_t arg4, int32_t arg5);
+void flight_append_shape_polygon(const FlightNode * arg0, const double * arg1, size_t arg2);
+void flight_append_shape_polyline(const FlightNode * arg0, const double * arg1, size_t arg2);
 void flight_append_shape_quadratic_curve_to(const FlightNode * arg0, double arg1, double arg2, double arg3, double arg4);
 void flight_append_shape_rectangle(const FlightNode * arg0, double arg1, double arg2, double arg3, double arg4);
 void flight_append_shape_rounded_rectangle(const FlightNode * arg0, double arg1, double arg2, double arg3, double arg4, double arg5);
@@ -29838,7 +29838,7 @@ void * flight_create_midi_port_from_input(void * arg0);
 void * flight_create_midi_port_from_output(void * arg0);
 /* Copies bytes into a caller-owned full-length Uint8Array view backed by SDK ArrayBuffer storage. NULL is accepted only with length zero. */
 /* Caller owns the return value; call flight_free_array_buffer_view when done. */
-void * flight_create_array_buffer_view_from_bytes(void * arg0, size_t arg1);
+void * flight_create_array_buffer_view_from_bytes(const uint8_t * arg0, size_t arg1);
 /* Copies at most count bytes from the borrowed ArrayBufferView starting at view-relative offset into out and returns the number copied. NULL view or out returns zero; an offset past the view returns zero. The source remains owned by the SDK. */
 size_t flight_read_array_buffer_view_bytes(void * arg0, size_t arg1, void * arg2, size_t arg3);
 /* Creates a caller-owned CFF INDEX entry over the authored half-open byte range. Release it with flight_free_cff_index_entry. */
@@ -29857,7 +29857,7 @@ void * flight_create_sfnt_glyph_bounds(float arg0, float arg1, float arg2, float
 void flight_free_sfnt_glyph_bounds(void * arg0);
 /* Copies authored bytes into a caller-owned SFNT table. NULL is accepted only with length zero. Release it with flight_free_sfnt_font_table. */
 /* Caller owns the return value; call flight_free_sfnt_font_table when done. */
-void * flight_create_sfnt_font_table(uint32_t arg0, void * arg1, size_t arg2);
+void * flight_create_sfnt_font_table(uint32_t arg0, const uint8_t * arg1, size_t arg2);
 void flight_free_sfnt_font_table(void * arg0);
 /* Clones the built-in BmFontText entry from a fresh canonical bitmap-font registry into a caller-owned shared handle. NULL guard state returns NULL. The caller may register the entry under another kind; release its handle with flight_free_bitmap_font_format_entry_arc. */
 /* Caller owns the return value; call flight_free_bitmap_font_format_entry_arc when done. */
@@ -29931,7 +29931,7 @@ void * flight_create_rive_weighted_point(uint32_t arg0, size_t arg1, double arg2
 void flight_free_rive_weighted_point(void * arg0);
 /* Copies authored path commands and coordinates into a caller-owned Rive path record. NULL is accepted only with the corresponding length zero. Returns NULL for an unknown winding. Release it with flight_free_rive_path_record. */
 /* Caller owns the return value; call flight_free_rive_path_record when done. */
-void * flight_create_rive_path_record_from_commands(void * arg0, size_t arg1, void * arg2, size_t arg3, size_t arg4, uint32_t arg5);
+void * flight_create_rive_path_record_from_commands(const uint8_t * arg0, size_t arg1, const double * arg2, size_t arg3, size_t arg4, uint32_t arg5);
 /* Creates a caller-owned empty Flight document fields map. Add authored string fields with flight_set_flight_document_fields_string; release it with flight_free_flight_document_fields. */
 /* Caller owns the return value; call flight_free_flight_document_fields when done. */
 void * flight_create_flight_document_fields(void);
@@ -30154,7 +30154,7 @@ bool flight_set_file_dialog_handle_operations_write_binary(void * arg0, void (*a
 /* Supplies one operation, replacing and releasing any earlier one. Each call of the operation calls op_fn synchronously on the calling thread with op_ctx, its borrowed inputs (valid for that call only; signal is NULL when the caller passes none) and an owned completion; op_fn settles the completion exactly once, during the call or later on any thread, and must not block waiting on it. NULL operations or op_fn returns false without calling op_release. Otherwise op_release(op_ctx) (nullable) runs exactly once, when the operations record and every handle sharing the operation are dropped. */
 bool flight_set_file_dialog_handle_operations_write_text(void * arg0, void (*arg1)(void *, void *, size_t, void *, void *), void * arg2, void (*arg3)(void *));
 /* Settles a file dialog read_binary completion with the bytes, a copy of len bytes, when present is true, or no bytes (the source's null) when present is false, and consumes it. A NULL completion or invalid input returns false and consumes nothing. */
-bool flight_complete_file_dialog_read_binary(void * arg0, bool arg1, void * arg2, size_t arg3);
+bool flight_complete_file_dialog_read_binary(void * arg0, bool arg1, const uint8_t * arg2, size_t arg3);
 /* Fails a file dialog read_binary completion with a copy of message (NULL or invalid UTF-8 uses a generic message) and consumes it. A NULL completion returns false. */
 bool flight_fail_file_dialog_read_binary(void * arg0, const char * arg1);
 /* Abandons a file dialog read_binary completion: fails it and consumes it. NULL is ignored. Each completion is passed to exactly one of flight_complete_file_dialog_read_binary, flight_fail_file_dialog_read_binary and this function. */
@@ -30173,7 +30173,7 @@ bool flight_fail_file_dialog_write(void * arg0, const char * arg1);
 void flight_free_file_dialog_write_completion(void * arg0);
 /* Creates a caller-owned shared Blob holding a copy of len bytes, with MIME type mime_type (NULL is the empty type). Each arrayBuffer read of the blob yields a new buffer with a copy of those bytes. Release the handle with flight_free_blob_ref; functions that take a blob keep their own share. NULL bytes with a nonzero len, or a mime_type that is not UTF-8, returns NULL. */
 /* Caller owns the return value; call flight_free_blob_ref when done. */
-void * flight_create_blob_from_bytes(const char * arg0, void * arg1, size_t arg2);
+void * flight_create_blob_from_bytes(const char * arg0, const uint8_t * arg1, size_t arg2);
 void flight_free_blob_ref(void * arg0);
 /* Creates a caller-owned shared statechart guard state with no charts numbered and the next chart id 1. Pass it to flight_enable_statechart_guards, which keeps its own share, and release it with flight_free_statechart_guard_state_ref. */
 /* Caller owns the return value; call flight_free_statechart_guard_state_ref when done. */
@@ -30231,7 +30231,7 @@ void flight_free_animation_player_ref(void * arg0);
 /* On successful completion, caller owns the callback value; call flight_free_asset_byte_load when done. */
 bool flight_register_asset_byte_loader(void * arg0, const char * arg1, void (*arg2)(void *, void *, void *), void * arg3, void (*arg4)(void *));
 /* Settles a byte load with a copy of len bytes and consumes the completion. A NULL completion, or NULL bytes with a nonzero len, returns false and consumes nothing. */
-bool flight_complete_asset_byte_load(void * arg0, void * arg1, size_t arg2);
+bool flight_complete_asset_byte_load(void * arg0, const uint8_t * arg1, size_t arg2);
 /* Settles a byte load as failed with a copy of message (NULL or invalid UTF-8 uses a generic message) and consumes the completion. A NULL completion returns false. */
 bool flight_fail_asset_byte_load(void * arg0, const char * arg1);
 /* Abandons a byte load: settles it as failed and consumes the completion. NULL is ignored. Settling a completion with flight_complete_asset_byte_load or flight_fail_asset_byte_load also consumes it, so each completion is passed to exactly one of the three. */
@@ -30253,7 +30253,7 @@ void * flight_get_asset_bytes(void * arg0, const char * arg1);
 /* Caller owns the return value; call flight_free_scene2_ddocument_fetcher when done. */
 void * flight_create_scene2d_document_fetcher(void (*arg0)(void *, void *, size_t, void *, void *, void *), void * arg1, void (*arg2)(void *));
 /* Settles and consumes a Scene2D document fetch completion with a copy of len bytes. NULL completion, or NULL bytes with nonzero len, returns false and consumes nothing. */
-bool flight_complete_scene2d_document_fetch(void * arg0, void * arg1, size_t arg2);
+bool flight_complete_scene2d_document_fetch(void * arg0, const uint8_t * arg1, size_t arg2);
 /* Settles and consumes a Scene2D document fetch completion as failed. NULL returns false. */
 bool flight_fail_scene2d_document_fetch(void * arg0);
 /* Abandons a Scene2D document fetch: settles it as failed and consumes the completion. NULL is accepted. A completion must be passed to exactly one complete, fail or free call. */
@@ -30335,9 +30335,9 @@ void * flight_create_gltf_draco_mesh_ref(void);
 void * flight_clone_gltf_draco_mesh_ref(void * arg0);
 void flight_free_gltf_draco_mesh_ref(void * arg0);
 /* Copies one flat f32 attribute array into the shared Draco mesh under the UTF-8 glTF semantic. NULL mesh or semantic, invalid UTF-8, or NULL values with nonzero count returns false without mutation. The mesh owns the copy. */
-bool flight_set_gltf_draco_mesh_attribute(void * arg0, const char * arg1, void * arg2, size_t arg3);
+bool flight_set_gltf_draco_mesh_attribute(void * arg0, const char * arg1, const float * arg2, size_t arg3);
 /* Copies the triangle indices into the shared Draco mesh. NULL mesh, or NULL values with nonzero count, returns false without mutation. The mesh owns the copy; an empty non-NULL/zero input records an empty index array, while an untouched mesh remains non-indexed. */
-bool flight_set_gltf_draco_mesh_indices(void * arg0, void * arg1, size_t arg2);
+bool flight_set_gltf_draco_mesh_indices(void * arg0, const uint32_t * arg1, size_t arg2);
 /* Sets the decoded vertex count on a shared Draco mesh. NULL returns false. */
 bool flight_set_gltf_draco_mesh_vertex_count_ref(void * arg0, size_t arg1);
 /* Returns the number of semantic-to-Draco-id entries in the borrowed callback attribute map. NULL returns zero. */
@@ -30399,11 +30399,11 @@ void flight_free_easing_segment(void * arg0);
 /* Returns ease evaluated at t, or NaN for NULL ease. A panic inside the easing function is contained and returns NaN. */
 float flight_evaluate_easing_function(void * arg0, float arg1);
 /* Sets the options' indices to a 16-bit index buffer holding a copy of values; createMeshGeometry promotes it to 32 bits when the vertex count needs it. Returns false for NULL options, or NULL values with a nonzero len. */
-bool flight_set_mesh_geometry_options_indices_u16(void * arg0, void * arg1, size_t arg2);
+bool flight_set_mesh_geometry_options_indices_u16(void * arg0, const uint16_t * arg1, size_t arg2);
 /* Sets the options' indices to a 32-bit index buffer holding a copy of values. Returns false for NULL options, or NULL values with a nonzero len. */
-bool flight_set_mesh_geometry_options_indices_u32(void * arg0, void * arg1, size_t arg2);
+bool flight_set_mesh_geometry_options_indices_u32(void * arg0, const uint32_t * arg1, size_t arg2);
 /* Sets the attribute options' indices to a copy of values. Returns false for NULL options, or NULL values with a nonzero len. */
-bool flight_set_mesh_geometry_from_attributes_options_indices(void * arg0, void * arg1, size_t arg2);
+bool flight_set_mesh_geometry_from_attributes_options_indices(void * arg0, const uint32_t * arg1, size_t arg2);
 /* Sets the page resolver the bitmap font parsers call once per declared page with its id and file name. resolve_fn returns a borrowed texture atlas handle, such as one from flight_create_texture_atlas, which the parser clones, or NULL to leave that page unresolved; a glyph on an unresolved page fails the parse. ctx is passed to resolve_fn and handed to release_fn (nullable) exactly once when the resolver is replaced or the options' last copy is released. A NULL resolve_fn clears the resolver and does not retain ctx. Returns false, retaining nothing, for NULL options. */
 bool flight_set_bitmap_font_parse_options_page_resolver(void * arg0, void * (*arg1)(void *, int32_t, const char *), void * arg2, void (*arg3)(void *));
 /* Creates a caller-owned spatial indexing guard for flight_set_spatial_indexing_guard, which installs its own clone for every spatial index in the process. guard_fn receives guard_ctx and a borrowed notice valid only for that call; it may read or format the notice but must not keep or free it, and it runs on whichever thread performs the reporting operation. release_fn (nullable) receives guard_ctx exactly once when the last clone of the guard is released, including the installed one when it is replaced or cleared. Release the caller's handle with flight_free_spatial_indexing_guard. NULL guard_fn returns NULL without retaining guard_ctx. */
@@ -30547,7 +30547,7 @@ void flight_free_swf_reader(void * arg0);
 void * flight_create_empty_swf_glyph_outline_source_map(void);
 /* Creates a caller-owned SWF JPEG-alpha payload by copying the compressed alpha bytes and cloning the embedded-image reference. NULL reference, or NULL bytes with a nonzero length, returns NULL. */
 /* Caller owns the return value; call flight_free_swf_jpeg_alpha_payload when done. */
-void * flight_create_swf_jpeg_alpha_payload(uint32_t arg0, void * arg1, size_t arg2, bool arg3, uint16_t arg4, uint32_t arg5, void * arg6, uint32_t arg7);
+void * flight_create_swf_jpeg_alpha_payload(uint32_t arg0, const uint8_t * arg1, size_t arg2, bool arg3, uint16_t arg4, uint32_t arg5, void * arg6, uint32_t arg7);
 void flight_free_swf_jpeg_alpha_payload(void * arg0);
 /* Consumes one caller-owned Skin2D value and moves it into the shared Ref handle that attachment skinning reads. NULL returns NULL. A skin whose counts do not address exactly its influences, as the influence field setters can leave one, returns NULL and stays the caller's to free. */
 /* Caller owns the return value; call flight_free_skin_2d_ref when done. */
@@ -30678,7 +30678,7 @@ void flight_free_shared_node_order_list(void * arg0);
 void * flight_create_spine_binary_value_timeline(void);
 void flight_free_spine_binary_value_timeline(void * arg0);
 /* Appends the next segment's curve to timeline: a copy of points, four absolute Bezier control values (time, value, time, value) per component, or no curve for NULL points. False when timeline is NULL, or points is NULL with a nonzero length. */
-bool flight_push_spine_binary_value_timeline_curve(void * arg0, void * arg1, size_t arg2);
+bool flight_push_spine_binary_value_timeline_curve(void * arg0, const double * arg1, size_t arg2);
 /* Returns the number of segment curves in timeline, curved or not; 0 for NULL. */
 size_t flight_get_spine_binary_value_timeline_curve_count(void * arg0);
 /* Samples segment index of a segment easings result (from flight_build_spine_binary_segment_easings, flight_build_spine_segment_easings or flight_build_dragon_bones_segment_easings) at progress t into out. False, leaving out unwritten, when result or out is NULL, index is out of range, or the segment has no easing (it interpolates linearly). */
@@ -30752,7 +30752,7 @@ void flight_free_share_file(void * arg0);
 /* Caller owns the return value; call flight_free_material2_d_ref when done. */
 void * flight_publish_custom_shader_material(void * arg0 /* ownership transferred; do not use or free after call */);
 /* Sets the uniform named name on a CustomShaderMaterial record: len 1 stores a scalar, a larger len an array of len floats, and NULL values with len 0 removes it. A NULL record or name, a name that is not UTF-8, or NULL values with a non-zero len returns false and changes nothing. */
-bool flight_set_custom_shader_material_uniform(void * arg0, const char * arg1, void * arg2, size_t arg3);
+bool flight_set_custom_shader_material_uniform(void * arg0, const char * arg1, const float * arg2, size_t arg3);
 /* Binds the texture handle to the name on a CustomShaderMaterial record, replacing a texture of that name in place or appending a new one; the handle is shared, so the caller keeps and still frees it. NULL texture removes the name. A NULL record or name, or a name that is not UTF-8, returns false and changes nothing. */
 bool flight_set_custom_shader_material_texture(void * arg0, const char * arg1, void * arg2);
 /* Moves a BrightnessContrastAdjustment from flight_create_brightness_contrast_adjustment into a caller-owned shared adjustment handle for a node's color adjustment stack; record is consumed. NULL returns NULL. */
@@ -30990,7 +30990,7 @@ void flight_vec_glyph_extents_free(void * arg0);
 /* Caller owns the return value; call flight_vec_i32_free when done. */
 void * flight_vec_i32_create(void);
 /* Appends a copy of *value, which may be an element of this same handle. Returns false for a NULL value or a NULL or other-family handle. */
-bool flight_vec_i32_push(void * arg0, void * arg1);
+bool flight_vec_i32_push(void * arg0, const int32_t * arg1);
 /* The number of values; 0 for a NULL or other-family handle. */
 size_t flight_vec_i32_len(void * arg0);
 /* The value at index, borrowed; NULL past the end or for a NULL or other-family handle. */
@@ -31375,7 +31375,7 @@ void flight_vec_three_ds_pivot_entry_free(void * arg0);
 /* Caller owns the return value; call flight_vec_u32_free when done. */
 void * flight_vec_u32_create(void);
 /* Appends a copy of *value, which may be an element of this same handle. Returns false for a NULL value or a NULL or other-family handle. */
-bool flight_vec_u32_push(void * arg0, void * arg1);
+bool flight_vec_u32_push(void * arg0, const uint32_t * arg1);
 /* The number of values; 0 for a NULL or other-family handle. */
 size_t flight_vec_u32_len(void * arg0);
 /* The value at index, borrowed; NULL past the end or for a NULL or other-family handle. */
@@ -31387,7 +31387,7 @@ void flight_vec_u32_free(void * arg0);
 /* Caller owns the return value; call flight_vec_u8_free when done. */
 void * flight_vec_u8_create(void);
 /* Appends a copy of *value, which may be an element of this same handle. Returns false for a NULL value or a NULL or other-family handle. */
-bool flight_vec_u8_push(void * arg0, void * arg1);
+bool flight_vec_u8_push(void * arg0, const uint8_t * arg1);
 /* The number of values; 0 for a NULL or other-family handle. */
 size_t flight_vec_u8_len(void * arg0);
 /* The value at index, borrowed; NULL past the end or for a NULL or other-family handle. */
@@ -31411,7 +31411,7 @@ void flight_vec_unpacked_rectangle_explanation_free(void * arg0);
 /* Caller owns the return value; call flight_vec_usize_free when done. */
 void * flight_vec_usize_create(void);
 /* Appends a copy of *value, which may be an element of this same handle. Returns false for a NULL value or a NULL or other-family handle. */
-bool flight_vec_usize_push(void * arg0, void * arg1);
+bool flight_vec_usize_push(void * arg0, const size_t * arg1);
 /* The number of values; 0 for a NULL or other-family handle. */
 size_t flight_vec_usize_len(void * arg0);
 /* The value at index, borrowed; NULL past the end or for a NULL or other-family handle. */
@@ -31584,9 +31584,9 @@ bool flight_set_wgpu_effect_velocity_texture(void * arg0, void * arg1, void * ar
 /* Caller owns the return value; call flight_free_wgpu_render_pass_handle when done. */
 FlightWgpuRenderPassHandle * flight_begin_wgpu_effect_pass(FlightWgpuRenderPassHandle * arg0, void * arg1, void * arg2, int32_t arg3);
 /* Ends an effect child pass, applies its copied operation handles and restores its parent pass. operation kind 0 names an AdjustmentRef and kind 1 an EffectRef; the handles are borrowed and cloned. pipeline must be the same live value passed to begin. The child becomes an ended tombstone released with flight_free_wgpu_render_pass_handle. Invalid arrays, a wrong pipeline, a stale, non-top or claimed pass and contained panics return false. */
-bool flight_end_wgpu_effect_pass(FlightWgpuRenderPassHandle * arg0, void * arg1, void * arg2, const void * const * arg3, size_t arg4);
+bool flight_end_wgpu_effect_pass(FlightWgpuRenderPassHandle * arg0, void * arg1, const uint32_t * arg2, const void * const * arg3, size_t arg4);
 /* Ends the effect pass as flight_end_wgpu_effect_pass and presents to a borrowed live texture target from the same device. A NULL target returns false without ending the pass. */
-bool flight_end_wgpu_effect_pass_to_target(FlightWgpuRenderPassHandle * arg0, void * arg1, void * arg2, const void * const * arg3, size_t arg4, void * arg5);
+bool flight_end_wgpu_effect_pass_to_target(FlightWgpuRenderPassHandle * arg0, void * arg1, const uint32_t * arg2, const void * const * arg3, size_t arg4, void * arg5);
 /* Switches from broadcast color to per-attachment colors and appends the next attachment's clear. Pass false for enabled to preserve that attachment. The clear is borrowed mutably for this call only. Returns false for NULL. */
 bool flight_append_render_target_clear_attachment_color(void * arg0, bool arg1, float arg2, float arg3, float arg4, float arg5);
 /* Releases an owned render target clear. NULL is ignored. */
@@ -31611,17 +31611,17 @@ void flight_destroy_audio_device(void * arg0, void * arg1);
 /* Releases a non-NULL owned AudioDeviceHandle wrapper after its provider device has been destroyed. NULL is a no-op. */
 void flight_free_audio_device_handle(void * arg0);
 /* Caller owns the return value; call flight_free_float32_array_ref when done. */
-void * flight_create_float32_array_ref(void * arg0, size_t arg1);
+void * flight_create_float32_array_ref(const float * arg0, size_t arg1);
 void flight_free_float32_array_ref(void * arg0);
 size_t flight_get_float32_array_ref_length(void * arg0);
 size_t flight_read_float32_array_ref(void * arg0, size_t arg1, void * arg2, size_t arg3);
-size_t flight_write_float32_array_ref(void * arg0, size_t arg1, void * arg2, size_t arg3);
+size_t flight_write_float32_array_ref(void * arg0, size_t arg1, const float * arg2, size_t arg3);
 /* Caller owns the return value; call flight_free_uint8_array_ref when done. */
-void * flight_create_uint8_array_ref(void * arg0, size_t arg1);
+void * flight_create_uint8_array_ref(const uint8_t * arg0, size_t arg1);
 void flight_free_uint8_array_ref(void * arg0);
 size_t flight_get_uint8_array_ref_length(void * arg0);
 size_t flight_read_uint8_array_ref(void * arg0, size_t arg1, void * arg2, size_t arg3);
-size_t flight_write_uint8_array_ref(void * arg0, size_t arg1, void * arg2, size_t arg3);
+size_t flight_write_uint8_array_ref(void * arg0, size_t arg1, const uint8_t * arg2, size_t arg3);
 void flight_clear_texture_atlas_region_map(void * arg0);
 /* Caller owns the return value; call flight_destroy_texture_atlas_region_map when done. */
 void * flight_create_texture_atlas_region_map(void);
@@ -31715,16 +31715,16 @@ void * flight_create_amf_object_vector(const char * arg0, bool arg1);
 bool flight_add_amf_object_vector_value(void * arg0, void * arg1);
 /* Creates a byte array holding a copy of len bytes. NULL bytes with a nonzero len returns NULL. Release it with flight_free_amf_byte_array. */
 /* Caller owns the return value; call flight_free_amf_byte_array when done. */
-void * flight_create_amf_byte_array(void * arg0, size_t arg1);
+void * flight_create_amf_byte_array(const uint8_t * arg0, size_t arg1);
 /* Creates a signed 32-bit vector holding a copy of len values. NULL values with a nonzero len returns NULL. Release it with flight_free_amf_int_vector. */
 /* Caller owns the return value; call flight_free_amf_int_vector when done. */
-void * flight_create_amf_int_vector(void * arg0, size_t arg1, bool arg2);
+void * flight_create_amf_int_vector(const int32_t * arg0, size_t arg1, bool arg2);
 /* Creates an unsigned 32-bit vector holding a copy of len values. NULL values with a nonzero len returns NULL. Release it with flight_free_amf_uint_vector. */
 /* Caller owns the return value; call flight_free_amf_uint_vector when done. */
-void * flight_create_amf_uint_vector(void * arg0, size_t arg1, bool arg2);
+void * flight_create_amf_uint_vector(const uint32_t * arg0, size_t arg1, bool arg2);
 /* Creates a double vector holding a copy of len values. NULL values with a nonzero len returns NULL. Release it with flight_free_amf_double_vector. */
 /* Caller owns the return value; call flight_free_amf_double_vector when done. */
-void * flight_create_amf_double_vector(void * arg0, size_t arg1, bool arg2);
+void * flight_create_amf_double_vector(const double * arg0, size_t arg1, bool arg2);
 /* Creates a reference to the complex value at index in its scope's reference table. Release it with flight_free_amf_reference. */
 /* Caller owns the return value; call flight_free_amf_reference when done. */
 void * flight_create_amf_reference(size_t arg0);
@@ -36997,10 +36997,10 @@ void * flight_create_md_2_import_options(void);
 void * flight_create_md_5_import_options(void);
 /* Creates a MeshGeometryFromAttributesOptions from its required fields with every optional field absent. Handle fields are borrowed: the options keep their own shared handle, so the caller keeps and still frees its handles. Value fields are copied. A NULL handle or value, or a NULL or invalid UTF-8 string, returns NULL. */
 /* Caller owns the return value; call flight_free_mesh_geometry_from_attributes_options when done. */
-void * flight_create_mesh_geometry_from_attributes_options(void * arg0, size_t arg1);
+void * flight_create_mesh_geometry_from_attributes_options(const double * arg0, size_t arg1);
 /* Creates a MeshGeometryOptions from its required fields with every optional field absent. Handle fields are borrowed: the options keep their own shared handle, so the caller keeps and still frees its handles. Value fields are copied. A NULL handle or value, or a NULL or invalid UTF-8 string, returns NULL. */
 /* Caller owns the return value; call flight_free_mesh_geometry_options when done. */
-void * flight_create_mesh_geometry_options(void * arg0, size_t arg1, void * arg2);
+void * flight_create_mesh_geometry_options(const float * arg0, size_t arg1, void * arg2);
 /* Creates a ObjImportOptions from its required fields with every optional field absent. Handle fields are borrowed: the options keep their own shared handle, so the caller keeps and still frees its handles. Value fields are copied. A NULL handle or value, or a NULL or invalid UTF-8 string, returns NULL. */
 /* Caller owns the return value; call flight_free_obj_import_options when done. */
 void * flight_create_obj_import_options(void);

@@ -1,7 +1,4 @@
 {
-  "sourceCommit": "bb3653c74f6680005e2edc0a54ca7b07c8f395ed",
-  "patches": [
-    "patches/flight/0023-skip-scale9-shape-paint-explain.patch",
-    "patches/flight/0024-skip-interaction-guards.patch"
-  ]
+  "sourceCommit": "d3f6ae64448130d0ea0fd71187376c127b6f5fd6",
+  "patches": []
 }

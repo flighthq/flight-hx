@@ -60,7 +60,7 @@ extern class Easing {
 	@:native("flight_ease_linear")
 	public static function easeLinear(t:Single):Single;
 	@:native("flight_ease_piecewise")
-	public static function easePiecewise(segments:cpp.Star<cpp.Void>, segmentsLen:Int):flight._cpp.EasingFunction;
+	public static function easePiecewise(segmentsPtr:cpp.Star<cpp.Void>, segmentsLen:Int):flight._cpp.EasingFunction;
 	@:native("flight_ease_in_out_power")
 	public static function easeInOutPower(exponent:Single):flight._cpp.EasingFunction;
 	@:native("flight_ease_in_power")

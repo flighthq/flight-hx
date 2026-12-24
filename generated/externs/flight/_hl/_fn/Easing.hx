@@ -60,7 +60,7 @@ extern class Easing {
 	@:hlNative("flight", "flight_ease_linear")
 	public static function easeLinear(t:Single):Single;
 	@:hlNative("flight", "flight_ease_piecewise")
-	public static function easePiecewise(segments:hl.Bytes, segmentsLen:Int):flight._hl.EasingFunction;
+	public static function easePiecewise(segmentsPtr:hl.Bytes, segmentsLen:Int):flight._hl.EasingFunction;
 	@:hlNative("flight", "flight_ease_in_out_power")
 	public static function easeInOutPower(exponent:Single):flight._hl.EasingFunction;
 	@:hlNative("flight", "flight_ease_in_power")

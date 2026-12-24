@@ -25,7 +25,7 @@ extern class BitmapFont {
 	@:native("disableBitmapFontGuards")
 	public static function disableBitmapFontGuards(guardState:flight._js.BitmapFontGuardStateRef):Void;
 	@:native("enableBitmapFontGuards")
-	public static function enableBitmapFontGuards(guardState:flight._js.BitmapFontGuardStateRef, logState:Dynamic, clock:flight._js.BitmapFontClock):Void;
+	public static function enableBitmapFontGuards(guardState:flight._js.BitmapFontGuardStateRef, logState:Dynamic, clock:Dynamic):Void;
 	@:native("explainBitmapFontGlyph")
 	public static function explainBitmapFontGlyph(font:Dynamic, codepoint:Int):flight._js.BitmapFontGlyphExplanation;
 	@:native("summarizeBitmapFont")

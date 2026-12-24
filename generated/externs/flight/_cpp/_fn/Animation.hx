@@ -110,9 +110,9 @@ extern class Animation {
 	@:native("flight_animation_loop_mode_repeat")
 	public static function animationLoopModeRepeat():Int;
 	@:native("flight_create_state_ref_from_index")
-	public static function createStateRefFromIndex(index:Int):flight._cpp.StateRef;
+	public static function createStateRefFromIndex(value:Int):flight._cpp.StateRef;
 	@:native("flight_create_state_ref_from_name")
-	public static function createStateRefFromName(name:cpp.ConstCharStar):flight._cpp.StateRef;
+	public static function createStateRefFromName(value:cpp.ConstCharStar):flight._cpp.StateRef;
 	@:native("flight_free_animation_sample_accumulator")
 	public static function freeAnimationSampleAccumulator(ptr:flight._cpp.AnimationSampleAccumulator):Void;
 	@:native("flight_free_animation_blend_tree")

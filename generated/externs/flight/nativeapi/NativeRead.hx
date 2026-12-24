@@ -302,9 +302,9 @@ private extern class Bindings {
 	public static function readWoffFontResultLen(a0:hl.Bytes):Int;
 	#else
 	@:native("flight_read_abc_file")
-	public static function readAbcFile(a0:cpp.Star<cpp.Void>, a1:Int):cpp.Star<cpp.Void>;
+	public static function readAbcFile(a0:cpp.RawConstPointer<cpp.UInt8>, a1:Int):cpp.Star<cpp.Void>;
 	@:native("flight_read_abc_instructions")
-	public static function readAbcInstructions(a0:cpp.Star<cpp.Void>, a1:Int):cpp.Star<cpp.Void>;
+	public static function readAbcInstructions(a0:cpp.RawConstPointer<cpp.UInt8>, a1:Int):cpp.Star<cpp.Void>;
 	@:native("flight_read_abc_instructions_result_free")
 	public static function readAbcInstructionsResultFree(a0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_read_abc_instructions_result_get")
@@ -314,21 +314,21 @@ private extern class Bindings {
 	@:native("flight_read_array_buffer_view_bytes")
 	public static function readArrayBufferViewBytes(a0:cpp.Star<cpp.Void>, a1:Int, a2:cpp.Star<cpp.Void>, a3:Int):Int;
 	@:native("flight_read_awd_data_value")
-	public static function readAwdDataValue(a0:cpp.Star<cpp.Void>, a1:Int, a2:Int, a3:Int):Float;
+	public static function readAwdDataValue(a0:cpp.RawConstPointer<cpp.UInt8>, a1:Int, a2:Int, a3:Int):Float;
 	@:native("flight_read_awd_properties")
-	public static function readAwdProperties(a0:cpp.Star<cpp.Void>, a1:Int, a2:Int, a3:Int):cpp.Star<cpp.Void>;
+	public static function readAwdProperties(a0:cpp.RawConstPointer<cpp.UInt8>, a1:Int, a2:Int, a3:Int):cpp.Star<cpp.Void>;
 	@:native("flight_read_awd_property_float32")
-	public static function readAwdPropertyFloat32(a0:cpp.Star<cpp.Void>, a1:Int, a2:cpp.Star<cpp.Void>, a3:Int, a4:Int):Float;
+	public static function readAwdPropertyFloat32(a0:cpp.RawConstPointer<cpp.UInt8>, a1:Int, a2:cpp.Star<cpp.Void>, a3:Int, a4:Int):Float;
 	@:native("flight_read_awd_property_number")
-	public static function readAwdPropertyNumber(a0:cpp.Star<cpp.Void>, a1:Int, a2:cpp.Star<cpp.Void>, a3:Int, a4:Int):Float;
+	public static function readAwdPropertyNumber(a0:cpp.RawConstPointer<cpp.UInt8>, a1:Int, a2:cpp.Star<cpp.Void>, a3:Int, a4:Int):Float;
 	@:native("flight_read_awd_property_uint32")
-	public static function readAwdPropertyUint32(a0:cpp.Star<cpp.Void>, a1:Int, a2:cpp.Star<cpp.Void>, a3:Int, a4:Int):haxe.Int64;
+	public static function readAwdPropertyUint32(a0:cpp.RawConstPointer<cpp.UInt8>, a1:Int, a2:cpp.Star<cpp.Void>, a3:Int, a4:Int):haxe.Int64;
 	@:native("flight_read_awd_property_uint8")
-	public static function readAwdPropertyUint8(a0:cpp.Star<cpp.Void>, a1:Int, a2:cpp.Star<cpp.Void>, a3:Int, a4:Int):haxe.Int64;
+	public static function readAwdPropertyUint8(a0:cpp.RawConstPointer<cpp.UInt8>, a1:Int, a2:cpp.Star<cpp.Void>, a3:Int, a4:Int):haxe.Int64;
 	@:native("flight_read_awd_string")
-	public static function readAwdString(a0:cpp.Star<cpp.Void>, a1:Int, a2:cpp.Star<cpp.Void>, a3:Int, a4:Int):cpp.Star<cpp.Void>;
+	public static function readAwdString(a0:cpp.RawConstPointer<cpp.UInt8>, a1:Int, a2:cpp.RawConstPointer<cpp.UInt8>, a3:Int, a4:Int):cpp.Star<cpp.Void>;
 	@:native("flight_read_awd_transform")
-	public static function readAwdTransform(a0:cpp.Star<cpp.Void>, a1:Int, a2:Int, a3:Bool):cpp.Star<cpp.Void>;
+	public static function readAwdTransform(a0:cpp.RawConstPointer<cpp.UInt8>, a1:Int, a2:Int, a3:Bool):cpp.Star<cpp.Void>;
 	@:native("flight_read_binary_file")
 	public static function readBinaryFile(a0:cpp.RawConstPointer<cpp.Void>, a1:cpp.ConstCharStar, a2:cpp.Star<cpp.Void>, a3:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, a4:cpp.Star<cpp.Void>):Void;
 	@:native("flight_read_binary_file_range")
@@ -346,9 +346,9 @@ private extern class Bindings {
 	@:native("flight_read_binary_file_result_len")
 	public static function readBinaryFileResultLen(a0:cpp.Star<cpp.Void>):Int;
 	@:native("flight_read_binary_stl_triangle_count")
-	public static function readBinaryStlTriangleCount(a0:cpp.Star<cpp.Void>, a1:Int):haxe.Int64;
+	public static function readBinaryStlTriangleCount(a0:cpp.RawConstPointer<cpp.UInt8>, a1:Int):haxe.Int64;
 	@:native("flight_read_bitmap_font_format_kind")
-	public static function readBitmapFontFormatKind(a0:cpp.Star<cpp.Void>, a1:Int):cpp.RawPointer<cpp.Char>;
+	public static function readBitmapFontFormatKind(a0:cpp.RawConstPointer<cpp.UInt8>, a1:Int):cpp.RawPointer<cpp.Char>;
 	@:native("flight_read_byte_reader_u16")
 	public static function readByteReaderU16(a0:cpp.Star<cpp.Void>):Int;
 	@:native("flight_read_byte_reader_u24")
@@ -364,7 +364,7 @@ private extern class Bindings {
 	@:native("flight_read_byte_reader_u8")
 	public static function readByteReaderU8(a0:cpp.Star<cpp.Void>):Int;
 	@:native("flight_read_cff_dict")
-	public static function readCffDict(a0:cpp.Star<cpp.Void>, a1:Int, a2:Int, a3:Int):cpp.Star<cpp.Void>;
+	public static function readCffDict(a0:cpp.RawConstPointer<cpp.UInt8>, a1:Int, a2:Int, a3:Int):cpp.Star<cpp.Void>;
 	@:native("flight_read_cff_dict_result_free")
 	public static function readCffDictResultFree(a0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_read_cff_dict_result_get")
@@ -376,7 +376,7 @@ private extern class Bindings {
 	@:native("flight_read_cff_dict_result_len")
 	public static function readCffDictResultLen(a0:cpp.Star<cpp.Void>):Int;
 	@:native("flight_read_cff_fd_select")
-	public static function readCffFdSelect(a0:cpp.Star<cpp.Void>, a1:Int, a2:Int, a3:Int):cpp.Star<cpp.Void>;
+	public static function readCffFdSelect(a0:cpp.RawConstPointer<cpp.UInt8>, a1:Int, a2:Int, a3:Int):cpp.Star<cpp.Void>;
 	@:native("flight_read_cff_fd_select_result_free")
 	public static function readCffFdSelectResultFree(a0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_read_cff_fd_select_result_get")
@@ -384,13 +384,13 @@ private extern class Bindings {
 	@:native("flight_read_cff_fd_select_result_len")
 	public static function readCffFdSelectResultLen(a0:cpp.Star<cpp.Void>):Int;
 	@:native("flight_read_cff_index")
-	public static function readCffIndex(a0:cpp.Star<cpp.Void>, a1:Int, a2:Int):cpp.Star<cpp.Void>;
+	public static function readCffIndex(a0:cpp.RawConstPointer<cpp.UInt8>, a1:Int, a2:Int):cpp.Star<cpp.Void>;
 	@:native("flight_read_cff_table")
-	public static function readCffTable(a0:cpp.Star<cpp.Void>, a1:Int, a2:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function readCffTable(a0:cpp.RawConstPointer<cpp.UInt8>, a1:Int, a2:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_read_chunk_end")
-	public static function readChunkEnd(a0:cpp.Star<cpp.Void>, a1:Int, a2:Int, a3:Int):haxe.Int64;
+	public static function readChunkEnd(a0:cpp.RawConstPointer<cpp.UInt8>, a1:Int, a2:Int, a3:Int):haxe.Int64;
 	@:native("flight_read_chunk_length")
-	public static function readChunkLength(a0:cpp.Star<cpp.Void>, a1:Int, a2:Int):Int;
+	public static function readChunkLength(a0:cpp.RawConstPointer<cpp.UInt8>, a1:Int, a2:Int):Int;
 	@:native("flight_read_clipboard")
 	public static function readClipboard(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Char>>, a2:Int, a3:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, a4:cpp.Star<cpp.Void>):Void;
 	@:native("flight_read_clipboard_bookmark")
@@ -456,9 +456,9 @@ private extern class Bindings {
 	@:native("flight_read_joint_impulse__physics3_dslider_joint")
 	public static function readJointImpulse_physics3DsliderJoint(a0:cpp.Star<cpp.Void>, a1:Int):Float;
 	@:native("flight_read_null_terminated_string")
-	public static function readNullTerminatedString(a0:cpp.Star<cpp.Void>, a1:Int, a2:Int, a3:Int):cpp.RawPointer<cpp.Char>;
+	public static function readNullTerminatedString(a0:cpp.RawConstPointer<cpp.UInt8>, a1:Int, a2:Int, a3:Int):cpp.RawPointer<cpp.Char>;
 	@:native("flight_read_open_type_advances")
-	public static function readOpenTypeAdvances(a0:cpp.Star<cpp.Void>, a1:Int, a2:cpp.Star<cpp.Void>, a3:Int):cpp.Star<cpp.Void>;
+	public static function readOpenTypeAdvances(a0:cpp.RawConstPointer<cpp.UInt8>, a1:Int, a2:cpp.Star<cpp.Void>, a3:Int):cpp.Star<cpp.Void>;
 	@:native("flight_read_open_type_advances_result_free")
 	public static function readOpenTypeAdvancesResultFree(a0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_read_open_type_advances_result_get")
@@ -466,7 +466,7 @@ private extern class Bindings {
 	@:native("flight_read_open_type_advances_result_len")
 	public static function readOpenTypeAdvancesResultLen(a0:cpp.Star<cpp.Void>):Int;
 	@:native("flight_read_open_type_codepoint_map")
-	public static function readOpenTypeCodepointMap(a0:cpp.Star<cpp.Void>, a1:Int, a2:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function readOpenTypeCodepointMap(a0:cpp.RawConstPointer<cpp.UInt8>, a1:Int, a2:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_read_open_type_codepoint_map_result_free")
 	public static function readOpenTypeCodepointMapResultFree(a0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_read_open_type_codepoint_map_result_get")
@@ -476,11 +476,11 @@ private extern class Bindings {
 	@:native("flight_read_open_type_codepoint_map_result_len")
 	public static function readOpenTypeCodepointMapResultLen(a0:cpp.Star<cpp.Void>):Int;
 	@:native("flight_read_open_type_glyph_count")
-	public static function readOpenTypeGlyphCount(a0:cpp.Star<cpp.Void>, a1:Int, a2:cpp.Star<cpp.Void>):Int;
+	public static function readOpenTypeGlyphCount(a0:cpp.RawConstPointer<cpp.UInt8>, a1:Int, a2:cpp.Star<cpp.Void>):Int;
 	@:native("flight_read_open_type_glyph_outline")
-	public static function readOpenTypeGlyphOutline(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int, a3:cpp.Star<cpp.Void>, a4:cpp.Star<cpp.Void>, a5:Int, a6:Int):Bool;
+	public static function readOpenTypeGlyphOutline(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.UInt8>, a2:Int, a3:cpp.Star<cpp.Void>, a4:cpp.RawConstPointer<cpp.UInt32>, a5:Int, a6:Int):Bool;
 	@:native("flight_read_open_type_glyph_ranges")
-	public static function readOpenTypeGlyphRanges(a0:cpp.Star<cpp.Void>, a1:Int, a2:cpp.Star<cpp.Void>, a3:Int, a4:Int):cpp.Star<cpp.Void>;
+	public static function readOpenTypeGlyphRanges(a0:cpp.RawConstPointer<cpp.UInt8>, a1:Int, a2:cpp.Star<cpp.Void>, a3:Int, a4:Int):cpp.Star<cpp.Void>;
 	@:native("flight_read_open_type_glyph_ranges_result_free")
 	public static function readOpenTypeGlyphRangesResultFree(a0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_read_open_type_glyph_ranges_result_get")
@@ -488,27 +488,27 @@ private extern class Bindings {
 	@:native("flight_read_open_type_glyph_ranges_result_len")
 	public static function readOpenTypeGlyphRangesResultLen(a0:cpp.Star<cpp.Void>):Int;
 	@:native("flight_read_open_type_loca_format")
-	public static function readOpenTypeLocaFormat(a0:cpp.Star<cpp.Void>, a1:Int, a2:cpp.Star<cpp.Void>):Int;
+	public static function readOpenTypeLocaFormat(a0:cpp.RawConstPointer<cpp.UInt8>, a1:Int, a2:cpp.Star<cpp.Void>):Int;
 	@:native("flight_read_open_type_metrics")
-	public static function readOpenTypeMetrics(a0:cpp.Star<cpp.Void>, a1:Int, a2:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function readOpenTypeMetrics(a0:cpp.RawConstPointer<cpp.UInt8>, a1:Int, a2:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_read_physics2d_abi_bodies")
-	public static function readPhysics2dAbiBodies(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int, a3:cpp.Star<cpp.Void>, a4:Int):Bool;
+	public static function readPhysics2dAbiBodies(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int, a3:cpp.RawConstPointer<cpp.UInt32>, a4:Int):Bool;
 	@:native("flight_read_physics2d_abi_contacts")
 	public static function readPhysics2dAbiContacts(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int, a3:Int):Bool;
 	@:native("flight_read_physics2d_abi_joints")
 	public static function readPhysics2dAbiJoints(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
 	@:native("flight_read_physics3d_abi_bodies")
-	public static function readPhysics3dAbiBodies(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int, a3:cpp.Star<cpp.Void>, a4:Int):Bool;
+	public static function readPhysics3dAbiBodies(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int, a3:cpp.RawConstPointer<cpp.UInt32>, a4:Int):Bool;
 	@:native("flight_read_physics3d_abi_contacts")
 	public static function readPhysics3dAbiContacts(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int, a3:Int):Bool;
 	@:native("flight_read_physics3d_abi_joints")
 	public static function readPhysics3dAbiJoints(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
 	@:native("flight_read_sfnt_table_directory")
-	public static function readSfntTableDirectory(a0:cpp.Star<cpp.Void>, a1:Int):cpp.Star<cpp.Void>;
+	public static function readSfntTableDirectory(a0:cpp.RawConstPointer<cpp.UInt8>, a1:Int):cpp.Star<cpp.Void>;
 	@:native("flight_read_sfnt_tag")
-	public static function readSfntTag(a0:cpp.Star<cpp.Void>, a1:Int, a2:Int):cpp.RawPointer<cpp.Char>;
+	public static function readSfntTag(a0:cpp.RawConstPointer<cpp.UInt8>, a1:Int, a2:Int):cpp.RawPointer<cpp.Char>;
 	@:native("flight_read_shape_command_buffer")
-	public static function readShapeCommandBuffer(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int, a3:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, a4:Int):Bool;
+	public static function readShapeCommandBuffer(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Float64>, a2:Int, a3:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, a4:Int):Bool;
 	@:native("flight_read_shell_shortcut_link")
 	public static function readShellShortcutLink(a0:cpp.Star<cpp.Void>, a1:cpp.ConstCharStar, a2:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, a3:cpp.Star<cpp.Void>):Void;
 	@:native("flight_read_spine_binary_boolean")
@@ -530,7 +530,7 @@ private extern class Bindings {
 	@:native("flight_read_spine_binary_varint")
 	public static function readSpineBinaryVarint(a0:cpp.Star<cpp.Void>):Int;
 	@:native("flight_read_swf_abc_frame_scripts")
-	public static function readSwfAbcFrameScripts(a0:cpp.Star<cpp.Void>, a1:Int, a2:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function readSwfAbcFrameScripts(a0:cpp.RawConstPointer<cpp.UInt8>, a1:Int, a2:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_read_swf_abc_frame_scripts_result_free")
 	public static function readSwfAbcFrameScriptsResultFree(a0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_read_swf_abc_frame_scripts_result_get")
@@ -568,7 +568,7 @@ private extern class Bindings {
 	@:native("flight_read_wgpu_texture")
 	public static function readWgpuTexture(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int, a3:Int, a4:Int, a5:Int, a6:Int, a7:Int, a8:Int, a9:cpp.Star<cpp.Void>, a10:Int):Bool;
 	@:native("flight_read_woff2_font")
-	public static function readWoff2Font(a0:cpp.Star<cpp.Void>, a1:Int, a2:cpp.Star<cpp.Void>, a3:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function readWoff2Font(a0:cpp.RawConstPointer<cpp.UInt8>, a1:Int, a2:cpp.Star<cpp.Void>, a3:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_read_woff2_font_result_free")
 	public static function readWoff2FontResultFree(a0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_read_woff2_font_result_get")
@@ -578,11 +578,11 @@ private extern class Bindings {
 	@:native("flight_read_woff2_glyf_streams")
 	public static function readWoff2GlyfStreams(a0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_read_woff2_short")
-	public static function readWoff2Short(a0:cpp.Star<cpp.Void>, a1:Int, a2:cpp.Star<cpp.Void>, a3:Int):Int;
+	public static function readWoff2Short(a0:cpp.RawConstPointer<cpp.UInt8>, a1:Int, a2:cpp.Star<cpp.Void>, a3:Int):Int;
 	@:native("flight_read_woff2_table_directory")
-	public static function readWoff2TableDirectory(a0:cpp.Star<cpp.Void>, a1:Int):cpp.Star<cpp.Void>;
+	public static function readWoff2TableDirectory(a0:cpp.RawConstPointer<cpp.UInt8>, a1:Int):cpp.Star<cpp.Void>;
 	@:native("flight_read_woff_checksum_mismatches")
-	public static function readWoffChecksumMismatches(a0:cpp.Star<cpp.Void>, a1:Int, a2:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function readWoffChecksumMismatches(a0:cpp.RawConstPointer<cpp.UInt8>, a1:Int, a2:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_read_woff_checksum_mismatches_result_free")
 	public static function readWoffChecksumMismatchesResultFree(a0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_read_woff_checksum_mismatches_result_get")
@@ -590,7 +590,7 @@ private extern class Bindings {
 	@:native("flight_read_woff_checksum_mismatches_result_len")
 	public static function readWoffChecksumMismatchesResultLen(a0:cpp.Star<cpp.Void>):Int;
 	@:native("flight_read_woff_font")
-	public static function readWoffFont(a0:cpp.Star<cpp.Void>, a1:Int, a2:cpp.Star<cpp.Void>, a3:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function readWoffFont(a0:cpp.RawConstPointer<cpp.UInt8>, a1:Int, a2:cpp.Star<cpp.Void>, a3:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_read_woff_font_result_free")
 	public static function readWoffFontResultFree(a0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_read_woff_font_result_get")
@@ -601,7 +601,7 @@ private extern class Bindings {
 }
 
 class NativeRead {
-	public static inline function readAbcFile(a0:flight.nativeapi.Handles.Handleu8, a1:Int):flight.nativeapi.Handles.HandleAbcFile {
+	public static inline function readAbcFile(a0:flight.nativeapi.Handles.HandleUint8TConst, a1:Int):flight.nativeapi.Handles.HandleAbcFile {
 		#if hl
 		var result = Bindings.readAbcFile((a0 == null ? null : a0.raw), a1);
 		#else
@@ -609,7 +609,7 @@ class NativeRead {
 		#end
 		return result == null ? null : flight.nativeapi.Handles.HandleAbcFile.fromRaw(result);
 	}
-	public static inline function readAbcInstructions(a0:flight.nativeapi.Handles.Handleu8, a1:Int):flight.nativeapi.Handles.HandleVecOfAbcInstruction {
+	public static inline function readAbcInstructions(a0:flight.nativeapi.Handles.HandleUint8TConst, a1:Int):flight.nativeapi.Handles.HandleVecOfAbcInstruction {
 		#if hl
 		var result = Bindings.readAbcInstructions((a0 == null ? null : a0.raw), a1);
 		#else
@@ -648,7 +648,7 @@ class NativeRead {
 		#end
 		return result;
 	}
-	public static inline function readAwdDataValue(a0:flight.nativeapi.Handles.Handleu8, a1:Int, a2:Int, a3:Int):Float {
+	public static inline function readAwdDataValue(a0:flight.nativeapi.Handles.HandleUint8TConst, a1:Int, a2:Int, a3:Int):Float {
 		#if hl
 		var result = Bindings.readAwdDataValue((a0 == null ? null : a0.raw), a1, a2, a3);
 		#else
@@ -656,7 +656,7 @@ class NativeRead {
 		#end
 		return result;
 	}
-	public static inline function readAwdProperties(a0:flight.nativeapi.Handles.Handleu8, a1:Int, a2:Int, a3:Int):flight.nativeapi.Handles.HandleAwd2PropertiesRead {
+	public static inline function readAwdProperties(a0:flight.nativeapi.Handles.HandleUint8TConst, a1:Int, a2:Int, a3:Int):flight.nativeapi.Handles.HandleAwd2PropertiesRead {
 		#if hl
 		var result = Bindings.readAwdProperties((a0 == null ? null : a0.raw), a1, a2, a3);
 		#else
@@ -664,7 +664,7 @@ class NativeRead {
 		#end
 		return result == null ? null : flight.nativeapi.Handles.HandleAwd2PropertiesRead.fromRaw(result);
 	}
-	public static inline function readAwdPropertyFloat32(a0:flight.nativeapi.Handles.Handleu8, a1:Int, a2:flight.nativeapi.Handles.HandleAwd2PropertyEntry, a3:Int, a4:Int):Float {
+	public static inline function readAwdPropertyFloat32(a0:flight.nativeapi.Handles.HandleUint8TConst, a1:Int, a2:flight.nativeapi.Handles.HandleAwd2PropertyEntry, a3:Int, a4:Int):Float {
 		#if hl
 		var result = Bindings.readAwdPropertyFloat32((a0 == null ? null : a0.raw), a1, (a2 == null ? null : a2.raw), a3, a4);
 		#else
@@ -672,7 +672,7 @@ class NativeRead {
 		#end
 		return result;
 	}
-	public static inline function readAwdPropertyNumber(a0:flight.nativeapi.Handles.Handleu8, a1:Int, a2:flight.nativeapi.Handles.HandleAwd2PropertyEntry, a3:Int, a4:Int):Float {
+	public static inline function readAwdPropertyNumber(a0:flight.nativeapi.Handles.HandleUint8TConst, a1:Int, a2:flight.nativeapi.Handles.HandleAwd2PropertyEntry, a3:Int, a4:Int):Float {
 		#if hl
 		var result = Bindings.readAwdPropertyNumber((a0 == null ? null : a0.raw), a1, (a2 == null ? null : a2.raw), a3, a4);
 		#else
@@ -680,7 +680,7 @@ class NativeRead {
 		#end
 		return result;
 	}
-	public static inline function readAwdPropertyUint32(a0:flight.nativeapi.Handles.Handleu8, a1:Int, a2:flight.nativeapi.Handles.HandleAwd2PropertyEntry, a3:Int, a4:Int):haxe.Int64 {
+	public static inline function readAwdPropertyUint32(a0:flight.nativeapi.Handles.HandleUint8TConst, a1:Int, a2:flight.nativeapi.Handles.HandleAwd2PropertyEntry, a3:Int, a4:Int):haxe.Int64 {
 		#if hl
 		var result = Bindings.readAwdPropertyUint32((a0 == null ? null : a0.raw), a1, (a2 == null ? null : a2.raw), a3, a4);
 		#else
@@ -688,7 +688,7 @@ class NativeRead {
 		#end
 		return result;
 	}
-	public static inline function readAwdPropertyUint8(a0:flight.nativeapi.Handles.Handleu8, a1:Int, a2:flight.nativeapi.Handles.HandleAwd2PropertyEntry, a3:Int, a4:Int):haxe.Int64 {
+	public static inline function readAwdPropertyUint8(a0:flight.nativeapi.Handles.HandleUint8TConst, a1:Int, a2:flight.nativeapi.Handles.HandleAwd2PropertyEntry, a3:Int, a4:Int):haxe.Int64 {
 		#if hl
 		var result = Bindings.readAwdPropertyUint8((a0 == null ? null : a0.raw), a1, (a2 == null ? null : a2.raw), a3, a4);
 		#else
@@ -696,7 +696,7 @@ class NativeRead {
 		#end
 		return result;
 	}
-	public static inline function readAwdString(a0:flight.nativeapi.Handles.Handleu8, a1:Int, a2:flight.nativeapi.Handles.Handleu8, a3:Int, a4:Int):flight.nativeapi.Handles.HandleAwd2StringRead {
+	public static inline function readAwdString(a0:flight.nativeapi.Handles.HandleUint8TConst, a1:Int, a2:flight.nativeapi.Handles.HandleUint8TConst, a3:Int, a4:Int):flight.nativeapi.Handles.HandleAwd2StringRead {
 		#if hl
 		var result = Bindings.readAwdString((a0 == null ? null : a0.raw), a1, (a2 == null ? null : a2.raw), a3, a4);
 		#else
@@ -704,7 +704,7 @@ class NativeRead {
 		#end
 		return result == null ? null : flight.nativeapi.Handles.HandleAwd2StringRead.fromRaw(result);
 	}
-	public static inline function readAwdTransform(a0:flight.nativeapi.Handles.Handleu8, a1:Int, a2:Int, a3:Bool):flight.nativeapi.Handles.HandleAwd2TransformRead {
+	public static inline function readAwdTransform(a0:flight.nativeapi.Handles.HandleUint8TConst, a1:Int, a2:Int, a3:Bool):flight.nativeapi.Handles.HandleAwd2TransformRead {
 		#if hl
 		var result = Bindings.readAwdTransform((a0 == null ? null : a0.raw), a1, a2, a3);
 		#else
@@ -772,7 +772,7 @@ class NativeRead {
 		#end
 		return result;
 	}
-	public static inline function readBinaryStlTriangleCount(a0:flight.nativeapi.Handles.Handleu8, a1:Int):haxe.Int64 {
+	public static inline function readBinaryStlTriangleCount(a0:flight.nativeapi.Handles.HandleUint8TConst, a1:Int):haxe.Int64 {
 		#if hl
 		var result = Bindings.readBinaryStlTriangleCount((a0 == null ? null : a0.raw), a1);
 		#else
@@ -780,7 +780,7 @@ class NativeRead {
 		#end
 		return result;
 	}
-	public static inline function readBitmapFontFormatKind(a0:flight.nativeapi.Handles.Handleu8, a1:Int):flight.nativeapi.Handles.HandleChar {
+	public static inline function readBitmapFontFormatKind(a0:flight.nativeapi.Handles.HandleUint8TConst, a1:Int):flight.nativeapi.Handles.HandleChar {
 		#if hl
 		var result = Bindings.readBitmapFontFormatKind((a0 == null ? null : a0.raw), a1);
 		#else
@@ -844,7 +844,7 @@ class NativeRead {
 		#end
 		return result;
 	}
-	public static inline function readCffDict(a0:flight.nativeapi.Handles.Handleu8, a1:Int, a2:Int, a3:Int):flight.nativeapi.Handles.HandleOpaque {
+	public static inline function readCffDict(a0:flight.nativeapi.Handles.HandleUint8TConst, a1:Int, a2:Int, a3:Int):flight.nativeapi.Handles.HandleOpaque {
 		#if hl
 		var result = Bindings.readCffDict((a0 == null ? null : a0.raw), a1, a2, a3);
 		#else
@@ -891,7 +891,7 @@ class NativeRead {
 		#end
 		return result;
 	}
-	public static inline function readCffFdSelect(a0:flight.nativeapi.Handles.Handleu8, a1:Int, a2:Int, a3:Int):flight.nativeapi.Handles.HandleOpaque {
+	public static inline function readCffFdSelect(a0:flight.nativeapi.Handles.HandleUint8TConst, a1:Int, a2:Int, a3:Int):flight.nativeapi.Handles.HandleOpaque {
 		#if hl
 		var result = Bindings.readCffFdSelect((a0 == null ? null : a0.raw), a1, a2, a3);
 		#else
@@ -922,7 +922,7 @@ class NativeRead {
 		#end
 		return result;
 	}
-	public static inline function readCffIndex(a0:flight.nativeapi.Handles.Handleu8, a1:Int, a2:Int):flight.nativeapi.Handles.HandleCffIndex {
+	public static inline function readCffIndex(a0:flight.nativeapi.Handles.HandleUint8TConst, a1:Int, a2:Int):flight.nativeapi.Handles.HandleCffIndex {
 		#if hl
 		var result = Bindings.readCffIndex((a0 == null ? null : a0.raw), a1, a2);
 		#else
@@ -930,7 +930,7 @@ class NativeRead {
 		#end
 		return result == null ? null : flight.nativeapi.Handles.HandleCffIndex.fromRaw(result);
 	}
-	public static inline function readCffTable(a0:flight.nativeapi.Handles.Handleu8, a1:Int, a2:flight.nativeapi.Handles.HandleSfntTableDirectory):flight.nativeapi.Handles.HandleCffTable {
+	public static inline function readCffTable(a0:flight.nativeapi.Handles.HandleUint8TConst, a1:Int, a2:flight.nativeapi.Handles.HandleSfntTableDirectory):flight.nativeapi.Handles.HandleCffTable {
 		#if hl
 		var result = Bindings.readCffTable((a0 == null ? null : a0.raw), a1, (a2 == null ? null : a2.raw));
 		#else
@@ -938,7 +938,7 @@ class NativeRead {
 		#end
 		return result == null ? null : flight.nativeapi.Handles.HandleCffTable.fromRaw(result);
 	}
-	public static inline function readChunkEnd(a0:flight.nativeapi.Handles.Handleu8, a1:Int, a2:Int, a3:Int):haxe.Int64 {
+	public static inline function readChunkEnd(a0:flight.nativeapi.Handles.HandleUint8TConst, a1:Int, a2:Int, a3:Int):haxe.Int64 {
 		#if hl
 		var result = Bindings.readChunkEnd((a0 == null ? null : a0.raw), a1, a2, a3);
 		#else
@@ -946,7 +946,7 @@ class NativeRead {
 		#end
 		return result;
 	}
-	public static inline function readChunkLength(a0:flight.nativeapi.Handles.Handleu8, a1:Int, a2:Int):Int {
+	public static inline function readChunkLength(a0:flight.nativeapi.Handles.HandleUint8TConst, a1:Int, a2:Int):Int {
 		#if hl
 		var result = Bindings.readChunkLength((a0 == null ? null : a0.raw), a1, a2);
 		#else
@@ -1193,7 +1193,7 @@ class NativeRead {
 		#end
 		return result;
 	}
-	public static inline function readNullTerminatedString(a0:flight.nativeapi.Handles.Handleu8, a1:Int, a2:Int, a3:Int):flight.nativeapi.Handles.HandleChar {
+	public static inline function readNullTerminatedString(a0:flight.nativeapi.Handles.HandleUint8TConst, a1:Int, a2:Int, a3:Int):flight.nativeapi.Handles.HandleChar {
 		#if hl
 		var result = Bindings.readNullTerminatedString((a0 == null ? null : a0.raw), a1, a2, a3);
 		#else
@@ -1201,7 +1201,7 @@ class NativeRead {
 		#end
 		return result == null ? null : flight.nativeapi.Handles.HandleChar.fromRaw(result);
 	}
-	public static inline function readOpenTypeAdvances(a0:flight.nativeapi.Handles.Handleu8, a1:Int, a2:flight.nativeapi.Handles.HandleSfntTableDirectory, a3:Int):flight.nativeapi.Handles.HandleOpaque {
+	public static inline function readOpenTypeAdvances(a0:flight.nativeapi.Handles.HandleUint8TConst, a1:Int, a2:flight.nativeapi.Handles.HandleSfntTableDirectory, a3:Int):flight.nativeapi.Handles.HandleOpaque {
 		#if hl
 		var result = Bindings.readOpenTypeAdvances((a0 == null ? null : a0.raw), a1, (a2 == null ? null : a2.raw), a3);
 		#else
@@ -1232,7 +1232,7 @@ class NativeRead {
 		#end
 		return result;
 	}
-	public static inline function readOpenTypeCodepointMap(a0:flight.nativeapi.Handles.Handleu8, a1:Int, a2:flight.nativeapi.Handles.HandleSfntTableDirectory):flight.nativeapi.Handles.HandleOpaque {
+	public static inline function readOpenTypeCodepointMap(a0:flight.nativeapi.Handles.HandleUint8TConst, a1:Int, a2:flight.nativeapi.Handles.HandleSfntTableDirectory):flight.nativeapi.Handles.HandleOpaque {
 		#if hl
 		var result = Bindings.readOpenTypeCodepointMap((a0 == null ? null : a0.raw), a1, (a2 == null ? null : a2.raw));
 		#else
@@ -1271,7 +1271,7 @@ class NativeRead {
 		#end
 		return result;
 	}
-	public static inline function readOpenTypeGlyphCount(a0:flight.nativeapi.Handles.Handleu8, a1:Int, a2:flight.nativeapi.Handles.HandleSfntTableDirectory):Int {
+	public static inline function readOpenTypeGlyphCount(a0:flight.nativeapi.Handles.HandleUint8TConst, a1:Int, a2:flight.nativeapi.Handles.HandleSfntTableDirectory):Int {
 		#if hl
 		var result = Bindings.readOpenTypeGlyphCount((a0 == null ? null : a0.raw), a1, (a2 == null ? null : a2.raw));
 		#else
@@ -1279,7 +1279,7 @@ class NativeRead {
 		#end
 		return result;
 	}
-	public static inline function readOpenTypeGlyphOutline(a0:flight.nativeapi.Handles.HandleRefOfPath, a1:flight.nativeapi.Handles.Handleu8, a2:Int, a3:flight.nativeapi.Handles.HandleSfntTableDirectory, a4:flight.nativeapi.Handles.Handleu32, a5:Int, a6:Int):Bool {
+	public static inline function readOpenTypeGlyphOutline(a0:flight.nativeapi.Handles.HandleRefOfPath, a1:flight.nativeapi.Handles.HandleUint8TConst, a2:Int, a3:flight.nativeapi.Handles.HandleSfntTableDirectory, a4:flight.nativeapi.Handles.HandleUint32TConst, a5:Int, a6:Int):Bool {
 		#if hl
 		var result = Bindings.readOpenTypeGlyphOutline((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2, (a3 == null ? null : a3.raw), (a4 == null ? null : a4.raw), a5, a6);
 		#else
@@ -1287,7 +1287,7 @@ class NativeRead {
 		#end
 		return result;
 	}
-	public static inline function readOpenTypeGlyphRanges(a0:flight.nativeapi.Handles.Handleu8, a1:Int, a2:flight.nativeapi.Handles.HandleSfntTableDirectory, a3:Int, a4:Int):flight.nativeapi.Handles.HandleOpaque {
+	public static inline function readOpenTypeGlyphRanges(a0:flight.nativeapi.Handles.HandleUint8TConst, a1:Int, a2:flight.nativeapi.Handles.HandleSfntTableDirectory, a3:Int, a4:Int):flight.nativeapi.Handles.HandleOpaque {
 		#if hl
 		var result = Bindings.readOpenTypeGlyphRanges((a0 == null ? null : a0.raw), a1, (a2 == null ? null : a2.raw), a3, a4);
 		#else
@@ -1318,7 +1318,7 @@ class NativeRead {
 		#end
 		return result;
 	}
-	public static inline function readOpenTypeLocaFormat(a0:flight.nativeapi.Handles.Handleu8, a1:Int, a2:flight.nativeapi.Handles.HandleSfntTableDirectory):Int {
+	public static inline function readOpenTypeLocaFormat(a0:flight.nativeapi.Handles.HandleUint8TConst, a1:Int, a2:flight.nativeapi.Handles.HandleSfntTableDirectory):Int {
 		#if hl
 		var result = Bindings.readOpenTypeLocaFormat((a0 == null ? null : a0.raw), a1, (a2 == null ? null : a2.raw));
 		#else
@@ -1326,7 +1326,7 @@ class NativeRead {
 		#end
 		return result;
 	}
-	public static inline function readOpenTypeMetrics(a0:flight.nativeapi.Handles.Handleu8, a1:Int, a2:flight.nativeapi.Handles.HandleSfntTableDirectory):flight.nativeapi.Handles.HandleGlyphOutlineMetrics {
+	public static inline function readOpenTypeMetrics(a0:flight.nativeapi.Handles.HandleUint8TConst, a1:Int, a2:flight.nativeapi.Handles.HandleSfntTableDirectory):flight.nativeapi.Handles.HandleGlyphOutlineMetrics {
 		#if hl
 		var result = Bindings.readOpenTypeMetrics((a0 == null ? null : a0.raw), a1, (a2 == null ? null : a2.raw));
 		#else
@@ -1334,7 +1334,7 @@ class NativeRead {
 		#end
 		return result == null ? null : flight.nativeapi.Handles.HandleGlyphOutlineMetrics.fromRaw(result);
 	}
-	public static inline function readPhysics2dAbiBodies(a0:flight.nativeapi.Handles.HandlePhysics2DAbiBodyBuffer, a1:flight.nativeapi.Handles.HandlePhysics2DAbi, a2:Int, a3:flight.nativeapi.Handles.Handleu32, a4:Int):Bool {
+	public static inline function readPhysics2dAbiBodies(a0:flight.nativeapi.Handles.HandlePhysics2DAbiBodyBuffer, a1:flight.nativeapi.Handles.HandlePhysics2DAbi, a2:Int, a3:flight.nativeapi.Handles.HandleUint32TConst, a4:Int):Bool {
 		#if hl
 		var result = Bindings.readPhysics2dAbiBodies((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2, (a3 == null ? null : a3.raw), a4);
 		#else
@@ -1358,7 +1358,7 @@ class NativeRead {
 		#end
 		return result;
 	}
-	public static inline function readPhysics3dAbiBodies(a0:flight.nativeapi.Handles.HandlePhysics3DAbiBodyBuffer, a1:flight.nativeapi.Handles.HandlePhysics3DAbi, a2:Int, a3:flight.nativeapi.Handles.Handleu32, a4:Int):Bool {
+	public static inline function readPhysics3dAbiBodies(a0:flight.nativeapi.Handles.HandlePhysics3DAbiBodyBuffer, a1:flight.nativeapi.Handles.HandlePhysics3DAbi, a2:Int, a3:flight.nativeapi.Handles.HandleUint32TConst, a4:Int):Bool {
 		#if hl
 		var result = Bindings.readPhysics3dAbiBodies((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2, (a3 == null ? null : a3.raw), a4);
 		#else
@@ -1382,7 +1382,7 @@ class NativeRead {
 		#end
 		return result;
 	}
-	public static inline function readSfntTableDirectory(a0:flight.nativeapi.Handles.Handleu8, a1:Int):flight.nativeapi.Handles.HandleSfntTableDirectory {
+	public static inline function readSfntTableDirectory(a0:flight.nativeapi.Handles.HandleUint8TConst, a1:Int):flight.nativeapi.Handles.HandleSfntTableDirectory {
 		#if hl
 		var result = Bindings.readSfntTableDirectory((a0 == null ? null : a0.raw), a1);
 		#else
@@ -1390,7 +1390,7 @@ class NativeRead {
 		#end
 		return result == null ? null : flight.nativeapi.Handles.HandleSfntTableDirectory.fromRaw(result);
 	}
-	public static inline function readSfntTag(a0:flight.nativeapi.Handles.Handleu8, a1:Int, a2:Int):flight.nativeapi.Handles.HandleChar {
+	public static inline function readSfntTag(a0:flight.nativeapi.Handles.HandleUint8TConst, a1:Int, a2:Int):flight.nativeapi.Handles.HandleChar {
 		#if hl
 		var result = Bindings.readSfntTag((a0 == null ? null : a0.raw), a1, a2);
 		#else
@@ -1398,7 +1398,7 @@ class NativeRead {
 		#end
 		return result == null ? null : flight.nativeapi.Handles.HandleChar.fromRaw(result);
 	}
-	public static inline function readShapeCommandBuffer(a0:flight.nativeapi.Handles.HandleFfiVecHandleOfShapeCommandToken, a1:flight.nativeapi.Handles.Handlef64, a2:Int, a3:flight.nativeapi.Handles.HandleVoidPtrConstConst, a4:Int):Bool {
+	public static inline function readShapeCommandBuffer(a0:flight.nativeapi.Handles.HandleFfiVecHandleOfShapeCommandToken, a1:flight.nativeapi.Handles.HandleDoubleConst, a2:Int, a3:flight.nativeapi.Handles.HandleVoidPtrConstConst, a4:Int):Bool {
 		#if hl
 		var result = Bindings.readShapeCommandBuffer((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2, (a3 == null ? null : a3.raw), a4);
 		#else
@@ -1485,7 +1485,7 @@ class NativeRead {
 		#end
 		return result;
 	}
-	public static inline function readSwfAbcFrameScripts(a0:flight.nativeapi.Handles.Handleu8, a1:Int, a2:flight.nativeapi.Handles.HandleFfiImportDiagnosticList):flight.nativeapi.Handles.HandleOpaque {
+	public static inline function readSwfAbcFrameScripts(a0:flight.nativeapi.Handles.HandleUint8TConst, a1:Int, a2:flight.nativeapi.Handles.HandleFfiImportDiagnosticList):flight.nativeapi.Handles.HandleOpaque {
 		#if hl
 		var result = Bindings.readSwfAbcFrameScripts((a0 == null ? null : a0.raw), a1, (a2 == null ? null : a2.raw));
 		#else
@@ -1634,7 +1634,7 @@ class NativeRead {
 		#end
 		return result;
 	}
-	public static inline function readWoff2Font(a0:flight.nativeapi.Handles.Handleu8, a1:Int, a2:flight.nativeapi.Handles.HandleDecompressor, a3:flight.nativeapi.Handles.HandleWoff2TransformReverser):flight.nativeapi.Handles.HandleOpaque {
+	public static inline function readWoff2Font(a0:flight.nativeapi.Handles.HandleUint8TConst, a1:Int, a2:flight.nativeapi.Handles.HandleDecompressor, a3:flight.nativeapi.Handles.HandleWoff2TransformReverser):flight.nativeapi.Handles.HandleOpaque {
 		#if hl
 		var result = Bindings.readWoff2Font((a0 == null ? null : a0.raw), a1, (a2 == null ? null : a2.raw), (a3 == null ? null : a3.raw));
 		#else
@@ -1673,7 +1673,7 @@ class NativeRead {
 		#end
 		return result == null ? null : flight.nativeapi.Handles.HandleWoff2GlyfStreams.fromRaw(result);
 	}
-	public static inline function readWoff2Short(a0:flight.nativeapi.Handles.Handleu8, a1:Int, a2:flight.nativeapi.Handles.HandleWoff2Cursor, a3:Int):Int {
+	public static inline function readWoff2Short(a0:flight.nativeapi.Handles.HandleUint8TConst, a1:Int, a2:flight.nativeapi.Handles.HandleWoff2Cursor, a3:Int):Int {
 		#if hl
 		var result = Bindings.readWoff2Short((a0 == null ? null : a0.raw), a1, (a2 == null ? null : a2.raw), a3);
 		#else
@@ -1681,7 +1681,7 @@ class NativeRead {
 		#end
 		return result;
 	}
-	public static inline function readWoff2TableDirectory(a0:flight.nativeapi.Handles.Handleu8, a1:Int):flight.nativeapi.Handles.HandleWoff2TableDirectory {
+	public static inline function readWoff2TableDirectory(a0:flight.nativeapi.Handles.HandleUint8TConst, a1:Int):flight.nativeapi.Handles.HandleWoff2TableDirectory {
 		#if hl
 		var result = Bindings.readWoff2TableDirectory((a0 == null ? null : a0.raw), a1);
 		#else
@@ -1689,7 +1689,7 @@ class NativeRead {
 		#end
 		return result == null ? null : flight.nativeapi.Handles.HandleWoff2TableDirectory.fromRaw(result);
 	}
-	public static inline function readWoffChecksumMismatches(a0:flight.nativeapi.Handles.Handleu8, a1:Int, a2:flight.nativeapi.Handles.HandleDecompressor):flight.nativeapi.Handles.HandleVecOfWoffChecksumMismatch {
+	public static inline function readWoffChecksumMismatches(a0:flight.nativeapi.Handles.HandleUint8TConst, a1:Int, a2:flight.nativeapi.Handles.HandleDecompressor):flight.nativeapi.Handles.HandleVecOfWoffChecksumMismatch {
 		#if hl
 		var result = Bindings.readWoffChecksumMismatches((a0 == null ? null : a0.raw), a1, (a2 == null ? null : a2.raw));
 		#else
@@ -1720,7 +1720,7 @@ class NativeRead {
 		#end
 		return result;
 	}
-	public static inline function readWoffFont(a0:flight.nativeapi.Handles.Handleu8, a1:Int, a2:flight.nativeapi.Handles.HandleDecompressor, a3:flight.nativeapi.Handles.HandleFfiImportDiagnosticList):flight.nativeapi.Handles.HandleOpaque {
+	public static inline function readWoffFont(a0:flight.nativeapi.Handles.HandleUint8TConst, a1:Int, a2:flight.nativeapi.Handles.HandleDecompressor, a3:flight.nativeapi.Handles.HandleFfiImportDiagnosticList):flight.nativeapi.Handles.HandleOpaque {
 		#if hl
 		var result = Bindings.readWoffFont((a0 == null ? null : a0.raw), a1, (a2 == null ? null : a2.raw), (a3 == null ? null : a3.raw));
 		#else

@@ -199,7 +199,7 @@ extern inline function disableBitmapFontGuards(guardState:BitmapFontGuardStateRe
 }
 #end
 #if (js && flight_esm)
-extern inline function enableBitmapFontGuards(guardState:BitmapFontGuardStateRef, logState:Dynamic, clock:BitmapFontClock):Void {
+extern inline function enableBitmapFontGuards(guardState:BitmapFontGuardStateRef, logState:Dynamic, clock:Dynamic):Void {
 	flight._js._fn.BitmapFont.enableBitmapFontGuards(guardState, logState, clock);
 }
 #end

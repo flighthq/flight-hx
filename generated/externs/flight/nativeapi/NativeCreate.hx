@@ -3550,13 +3550,13 @@ private extern class Bindings {
 	@:native("flight_create_amf_array")
 	public static function createAmfArray():cpp.Star<cpp.Void>;
 	@:native("flight_create_amf_byte_array")
-	public static function createAmfByteArray(a0:cpp.Star<cpp.Void>, a1:Int):cpp.Star<cpp.Void>;
+	public static function createAmfByteArray(a0:cpp.RawConstPointer<cpp.UInt8>, a1:Int):cpp.Star<cpp.Void>;
 	@:native("flight_create_amf_dictionary")
 	public static function createAmfDictionary(a0:Bool):cpp.Star<cpp.Void>;
 	@:native("flight_create_amf_double_vector")
-	public static function createAmfDoubleVector(a0:cpp.Star<cpp.Void>, a1:Int, a2:Bool):cpp.Star<cpp.Void>;
+	public static function createAmfDoubleVector(a0:cpp.RawConstPointer<cpp.Float64>, a1:Int, a2:Bool):cpp.Star<cpp.Void>;
 	@:native("flight_create_amf_int_vector")
-	public static function createAmfIntVector(a0:cpp.Star<cpp.Void>, a1:Int, a2:Bool):cpp.Star<cpp.Void>;
+	public static function createAmfIntVector(a0:cpp.RawConstPointer<cpp.Int32>, a1:Int, a2:Bool):cpp.Star<cpp.Void>;
 	@:native("flight_create_amf_object")
 	public static function createAmfObject(a0:cpp.ConstCharStar, a1:Bool):cpp.Star<cpp.Void>;
 	@:native("flight_create_amf_object_vector")
@@ -3566,7 +3566,7 @@ private extern class Bindings {
 	@:native("flight_create_amf_switch")
 	public static function createAmfSwitch(a0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_create_amf_uint_vector")
-	public static function createAmfUintVector(a0:cpp.Star<cpp.Void>, a1:Int, a2:Bool):cpp.Star<cpp.Void>;
+	public static function createAmfUintVector(a0:cpp.RawConstPointer<cpp.UInt32>, a1:Int, a2:Bool):cpp.Star<cpp.Void>;
 	@:native("flight_create_amf_value_from_array")
 	public static function createAmfValueFromArray(a0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_create_amf_value_from_boolean")
@@ -3696,7 +3696,7 @@ private extern class Bindings {
 	@:native("flight_create_area_light_options")
 	public static function createAreaLightOptions():cpp.Star<cpp.Void>;
 	@:native("flight_create_array_buffer_view_from_bytes")
-	public static function createArrayBufferViewFromBytes(a0:cpp.Star<cpp.Void>, a1:Int):cpp.Star<cpp.Void>;
+	public static function createArrayBufferViewFromBytes(a0:cpp.RawConstPointer<cpp.UInt8>, a1:Int):cpp.Star<cpp.Void>;
 	@:native("flight_create_aseprite_document_from_array")
 	public static function createAsepriteDocumentFromArray(a0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_create_aseprite_document_from_hash")
@@ -3846,7 +3846,7 @@ private extern class Bindings {
 	@:native("flight_create_blinn_phong_material")
 	public static function createBlinnPhongMaterial():cpp.Star<cpp.Void>;
 	@:native("flight_create_blob_from_bytes")
-	public static function createBlobFromBytes(a0:cpp.ConstCharStar, a1:cpp.Star<cpp.Void>, a2:Int):cpp.Star<cpp.Void>;
+	public static function createBlobFromBytes(a0:cpp.ConstCharStar, a1:cpp.RawConstPointer<cpp.UInt8>, a2:Int):cpp.Star<cpp.Void>;
 	@:native("flight_create_bloom_effect")
 	public static function createBloomEffect():cpp.Star<cpp.Void>;
 	@:native("flight_create_blur_effect")
@@ -3888,7 +3888,7 @@ private extern class Bindings {
 	@:native("flight_create_byte_chunk_stream")
 	public static function createByteChunkStream(a0:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.SizeT->cpp.RawPointer<cpp.Void>->cpp.Int32, cpp.abi.Abi>, a1:cpp.Star<cpp.Void>, a2:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>):cpp.Star<cpp.Void>;
 	@:native("flight_create_byte_reader")
-	public static function createByteReader(a0:cpp.Star<cpp.Void>, a1:Int, a2:haxe.Int64):cpp.Star<cpp.Void>;
+	public static function createByteReader(a0:cpp.RawConstPointer<cpp.UInt8>, a1:Int, a2:haxe.Int64):cpp.Star<cpp.Void>;
 	@:native("flight_create_camera_2d")
 	public static function createCamera2d():cpp.Star<cpp.Void>;
 	@:native("flight_create_camera_2d_follow_options")
@@ -3952,7 +3952,7 @@ private extern class Bindings {
 	@:native("flight_create_channel_mixer_adjustment_options")
 	public static function createChannelMixerAdjustmentOptions():cpp.Star<cpp.Void>;
 	@:native("flight_create_channel_mixer_color_matrix")
-	public static function createChannelMixerColorMatrix(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function createChannelMixerColorMatrix(a0:cpp.RawConstPointer<cpp.Float32>, a1:cpp.RawConstPointer<cpp.Float32>, a2:cpp.RawConstPointer<cpp.Float32>):cpp.Star<cpp.Void>;
 	@:native("flight_create_child_clock")
 	public static function createChildClock(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_create_child_log_context")
@@ -3970,7 +3970,7 @@ private extern class Bindings {
 	@:native("flight_create_clip_region_from_circle")
 	public static function createClipRegionFromCircle(a0:Float, a1:Float, a2:Float, a3:Float):cpp.Star<cpp.Void>;
 	@:native("flight_create_clip_region_from_contours")
-	public static function createClipRegionFromContours(a0:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, a1:cpp.Star<cpp.Void>, a2:Int, a3:Int):cpp.Star<cpp.Void>;
+	public static function createClipRegionFromContours(a0:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, a1:cpp.RawConstPointer<cpp.SizeT>, a2:Int, a3:Int):cpp.Star<cpp.Void>;
 	@:native("flight_create_clip_region_from_ellipse")
 	public static function createClipRegionFromEllipse(a0:cpp.Star<cpp.Void>, a1:Float):cpp.Star<cpp.Void>;
 	@:native("flight_create_clip_region_from_path")
@@ -4110,7 +4110,7 @@ private extern class Bindings {
 	@:native("flight_create_collision_triangle_mesh3d_ref")
 	public static function createCollisionTriangleMesh3dRef(a0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_create_color_balance_color_matrix")
-	public static function createColorBalanceColorMatrix(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function createColorBalanceColorMatrix(a0:cpp.RawConstPointer<cpp.Float32>, a1:cpp.RawConstPointer<cpp.Float32>, a2:cpp.RawConstPointer<cpp.Float32>):cpp.Star<cpp.Void>;
 	@:native("flight_create_color_blind_simulation_adjustment")
 	public static function createColorBlindSimulationAdjustment(a0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_create_color_blind_simulation_adjustment_options")
@@ -4126,7 +4126,7 @@ private extern class Bindings {
 	@:native("flight_create_color_lut_cache")
 	public static function createColorLutCache():cpp.Star<cpp.Void>;
 	@:native("flight_create_color_matrix_adjustment")
-	public static function createColorMatrixAdjustment(a0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function createColorMatrixAdjustment(a0:cpp.RawConstPointer<cpp.Float32>):cpp.Star<cpp.Void>;
 	@:native("flight_create_color_matrix_from_tint")
 	public static function createColorMatrixFromTint(a0:Int, a1:Single):cpp.Star<cpp.Void>;
 	@:native("flight_create_color_scale_bias")
@@ -4532,7 +4532,7 @@ private extern class Bindings {
 	@:native("flight_create_flight_error_unknown")
 	public static function createFlightErrorUnknown(a0:Int, a1:cpp.ConstCharStar):cpp.Star<cpp.Void>;
 	@:native("flight_create_float32_array_ref")
-	public static function createFloat32ArrayRef(a0:cpp.Star<cpp.Void>, a1:Int):cpp.Star<cpp.Void>;
+	public static function createFloat32ArrayRef(a0:cpp.RawConstPointer<cpp.Float32>, a1:Int):cpp.Star<cpp.Void>;
 	@:native("flight_create_flow_guard_state")
 	public static function createFlowGuardState():cpp.Star<cpp.Void>;
 	@:native("flight_create_flow_stack")
@@ -4676,7 +4676,7 @@ private extern class Bindings {
 	@:native("flight_create_grouped_asset_descriptor")
 	public static function createGroupedAssetDescriptor(a0:cpp.ConstCharStar, a1:cpp.ConstCharStar, a2:cpp.ConstCharStar, a3:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Char>>, a4:Int):cpp.Star<cpp.Void>;
 	@:native("flight_create_guarded_clip_region_from_contours")
-	public static function createGuardedClipRegionFromContours(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, a2:cpp.Star<cpp.Void>, a3:Int, a4:Int):cpp.Star<cpp.Void>;
+	public static function createGuardedClipRegionFromContours(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, a2:cpp.RawConstPointer<cpp.SizeT>, a3:Int, a4:Int):cpp.Star<cpp.Void>;
 	@:native("flight_create_guarded_sampler_entity")
 	public static function createGuardedSamplerEntity(a0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_create_gui_controller")
@@ -4946,7 +4946,7 @@ private extern class Bindings {
 	@:native("flight_create_lift_gamma_gain_adjustment_options")
 	public static function createLiftGammaGainAdjustmentOptions():cpp.Star<cpp.Void>;
 	@:native("flight_create_light_probe")
-	public static function createLightProbe(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):cpp.Star<cpp.Void>;
+	public static function createLightProbe(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Float32>, a2:Int):cpp.Star<cpp.Void>;
 	@:native("flight_create_light_probe_grid")
 	public static function createLightProbeGrid(a0:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, a1:Int, a2:cpp.Star<cpp.Void>, a3:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_create_list_controller")
@@ -5072,9 +5072,9 @@ private extern class Bindings {
 	@:native("flight_create_mesh_geometry_from_attributes")
 	public static function createMeshGeometryFromAttributes(a0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_create_mesh_geometry_from_attributes_options")
-	public static function createMeshGeometryFromAttributesOptions(a0:cpp.Star<cpp.Void>, a1:Int):cpp.Star<cpp.Void>;
+	public static function createMeshGeometryFromAttributesOptions(a0:cpp.RawConstPointer<cpp.Float64>, a1:Int):cpp.Star<cpp.Void>;
 	@:native("flight_create_mesh_geometry_options")
-	public static function createMeshGeometryOptions(a0:cpp.Star<cpp.Void>, a1:Int, a2:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function createMeshGeometryOptions(a0:cpp.RawConstPointer<cpp.Float32>, a1:Int, a2:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_create_mesh_geometry_ref")
 	public static function createMeshGeometryRef(a0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_create_mesh_materials")
@@ -5708,7 +5708,7 @@ private extern class Bindings {
 	@:native("flight_create_rive_core_object_list")
 	public static function createRiveCoreObjectList():cpp.Star<cpp.Void>;
 	@:native("flight_create_rive_document_import_result")
-	public static function createRiveDocumentImportResult(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int, a3:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function createRiveDocumentImportResult(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.UInt8>, a2:Int, a3:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_create_rive_image_sprite")
 	public static function createRiveImageSprite(a0:cpp.ConstCharStar, a1:Int):flight._cpp.FlightNode;
 	@:native("flight_create_rive_import_options")
@@ -5726,11 +5726,11 @@ private extern class Bindings {
 	@:native("flight_create_rive_path_record")
 	public static function createRivePathRecord(a0:cpp.Star<cpp.Void>, a1:Int, a2:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_create_rive_path_record_from_commands")
-	public static function createRivePathRecordFromCommands(a0:cpp.Star<cpp.Void>, a1:Int, a2:cpp.Star<cpp.Void>, a3:Int, a4:Int, a5:Int):cpp.Star<cpp.Void>;
+	public static function createRivePathRecordFromCommands(a0:cpp.RawConstPointer<cpp.UInt8>, a1:Int, a2:cpp.RawConstPointer<cpp.Float64>, a3:Int, a4:Int, a5:Int):cpp.Star<cpp.Void>;
 	@:native("flight_create_rive_rich_text")
 	public static function createRiveRichText(a0:cpp.Star<cpp.Void>, a1:Int, a2:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Char>>, a3:Int, a4:cpp.Star<cpp.Void>):flight._cpp.FlightNode;
 	@:native("flight_create_rive_skin_2d")
-	public static function createRiveSkin2d(a0:cpp.Star<cpp.Void>, a1:Int, a2:cpp.Star<cpp.Void>, a3:Int, a4:cpp.Star<cpp.Void>, a5:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function createRiveSkin2d(a0:cpp.Star<cpp.Void>, a1:Int, a2:cpp.RawConstPointer<cpp.Int32>, a3:Int, a4:cpp.Star<cpp.Void>, a5:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_create_rive_weighted_point")
 	public static function createRiveWeightedPoint(a0:Int, a1:Int, a2:Float, a3:Float):cpp.Star<cpp.Void>;
 	@:native("flight_create_rotation_rate_reading_signal")
@@ -5768,9 +5768,9 @@ private extern class Bindings {
 	@:native("flight_create_scene2d_document_fetcher")
 	public static function createScene2dDocumentFetcher(a0:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.SizeT->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, a1:cpp.Star<cpp.Void>, a2:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>):cpp.Star<cpp.Void>;
 	@:native("flight_create_scene2d_document_from_bytes")
-	public static function createScene2dDocumentFromBytes(a0:cpp.Star<cpp.Void>, a1:Int, a2:cpp.Star<cpp.Void>, a3:cpp.Star<cpp.Void>, a4:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function createScene2dDocumentFromBytes(a0:cpp.RawConstPointer<cpp.UInt8>, a1:Int, a2:cpp.Star<cpp.Void>, a3:cpp.Star<cpp.Void>, a4:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_create_scene2d_document_from_rive_document")
-	public static function createScene2dDocumentFromRiveDocument(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int, a3:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function createScene2dDocumentFromRiveDocument(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.UInt8>, a2:Int, a3:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_create_scene2d_document_importer_registry")
 	public static function createScene2dDocumentImporterRegistry():cpp.Star<cpp.Void>;
 	@:native("flight_create_scene2d_fit_context")
@@ -5780,7 +5780,7 @@ private extern class Bindings {
 	@:native("flight_create_scene2d_from_lottie_document_with_registry")
 	public static function createScene2dFromLottieDocumentWithRegistry(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:cpp.Star<cpp.Void>, a3:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_create_scene2d_from_rive_document")
-	public static function createScene2dFromRiveDocument(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int, a3:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function createScene2dFromRiveDocument(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.UInt8>, a2:Int, a3:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_create_scene2d_from_svg_document")
 	public static function createScene2dFromSvgDocument(a0:cpp.ConstCharStar, a1:cpp.Star<cpp.Void>, a2:cpp.Star<cpp.Void>):flight._cpp.FlightNode;
 	@:native("flight_create_scene2d_from_svg_document_with_registry")
@@ -5814,7 +5814,7 @@ private extern class Bindings {
 	@:native("flight_create_scene3d_document_load_progress_signal")
 	public static function createScene3dDocumentLoadProgressSignal():cpp.Star<cpp.Void>;
 	@:native("flight_create_scene3d_from_3ds")
-	public static function createScene3dFrom3ds(a0:cpp.Star<cpp.Void>, a1:Int, a2:cpp.Star<cpp.Void>, a3:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function createScene3dFrom3ds(a0:cpp.RawConstPointer<cpp.UInt8>, a1:Int, a2:cpp.Star<cpp.Void>, a3:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_create_scene3d_from_awd2")
 	public static function createScene3dFromAwd2(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_create_scene3d_from_document")
@@ -5828,7 +5828,7 @@ private extern class Bindings {
 	@:native("flight_create_scene3d_from_gltf_with_core_feature_handlers")
 	public static function createScene3dFromGltfWithCoreFeatureHandlers(a0:cpp.ConstCharStar, a1:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, a2:Int, a3:cpp.Star<cpp.Void>, a4:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_create_scene3d_from_md2")
-	public static function createScene3dFromMd2(a0:cpp.Star<cpp.Void>, a1:Int, a2:cpp.Star<cpp.Void>, a3:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function createScene3dFromMd2(a0:cpp.RawConstPointer<cpp.UInt8>, a1:Int, a2:cpp.Star<cpp.Void>, a3:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_create_scene3d_from_md5_mesh")
 	public static function createScene3dFromMd5Mesh(a0:cpp.ConstCharStar, a1:cpp.Star<cpp.Void>, a2:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_create_scene3d_from_obj")
@@ -5976,7 +5976,7 @@ private extern class Bindings {
 	@:native("flight_create_set_node_property_command_batch")
 	public static function createSetNodePropertyCommandBatch(a0:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, a1:Int, a2:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_create_sfnt_font_table")
-	public static function createSfntFontTable(a0:Int, a1:cpp.Star<cpp.Void>, a2:Int):cpp.Star<cpp.Void>;
+	public static function createSfntFontTable(a0:Int, a1:cpp.RawConstPointer<cpp.UInt8>, a2:Int):cpp.Star<cpp.Void>;
 	@:native("flight_create_sfnt_glyph_bounds")
 	public static function createSfntGlyphBounds(a0:Single, a1:Single, a2:Single, a3:Single):cpp.Star<cpp.Void>;
 	@:native("flight_create_shaded_material")
@@ -6128,7 +6128,7 @@ private extern class Bindings {
 	@:native("flight_create_sketch_effect")
 	public static function createSketchEffect():cpp.Star<cpp.Void>;
 	@:native("flight_create_skin_2d")
-	public static function createSkin2d(a0:cpp.Star<cpp.Void>, a1:Int, a2:cpp.Star<cpp.Void>, a3:Int):cpp.Star<cpp.Void>;
+	public static function createSkin2d(a0:cpp.RawConstPointer<cpp.UInt16>, a1:Int, a2:cpp.RawConstPointer<cpp.Float32>, a3:Int):cpp.Star<cpp.Void>;
 	@:native("flight_create_skin_influence")
 	public static function createSkinInfluence(a0:Float, a1:Float):cpp.Star<cpp.Void>;
 	@:native("flight_create_skin_standard_pbr_material")
@@ -6196,7 +6196,7 @@ private extern class Bindings {
 	@:native("flight_create_spine_alpha_keyframe")
 	public static function createSpineAlphaKeyframe():cpp.Star<cpp.Void>;
 	@:native("flight_create_spine_binary_reader")
-	public static function createSpineBinaryReader(a0:cpp.Star<cpp.Void>, a1:Int):cpp.Star<cpp.Void>;
+	public static function createSpineBinaryReader(a0:cpp.RawConstPointer<cpp.UInt8>, a1:Int):cpp.Star<cpp.Void>;
 	@:native("flight_create_spine_binary_registry")
 	public static function createSpineBinaryRegistry():cpp.Star<cpp.Void>;
 	@:native("flight_create_spine_binary_value_timeline")
@@ -6374,9 +6374,9 @@ private extern class Bindings {
 	@:native("flight_create_swf_jpeg_alpha_bitmap")
 	public static function createSwfJpegAlphaBitmap(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_create_swf_jpeg_alpha_payload")
-	public static function createSwfJpegAlphaPayload(a0:Int, a1:cpp.Star<cpp.Void>, a2:Int, a3:Bool, a4:Int, a5:Int, a6:cpp.Star<cpp.Void>, a7:Int):cpp.Star<cpp.Void>;
+	public static function createSwfJpegAlphaPayload(a0:Int, a1:cpp.RawConstPointer<cpp.UInt8>, a2:Int, a3:Bool, a4:Int, a5:Int, a6:cpp.Star<cpp.Void>, a7:Int):cpp.Star<cpp.Void>;
 	@:native("flight_create_swf_lossless_bitmap")
-	public static function createSwfLosslessBitmap(a0:cpp.Star<cpp.Void>, a1:Int, a2:Bool, a3:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function createSwfLosslessBitmap(a0:cpp.RawConstPointer<cpp.UInt8>, a1:Int, a2:Bool, a3:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_create_swf_morph_shape")
 	public static function createSwfMorphShape(a0:cpp.Star<cpp.Void>, a1:Int, a2:cpp.Star<cpp.Void>, a3:cpp.Star<cpp.Void>):flight._cpp.FlightNode;
 	@:native("flight_create_swf_parse_options")
@@ -6806,7 +6806,7 @@ private extern class Bindings {
 	@:native("flight_create_udp_socket_options")
 	public static function createUdpSocketOptions(a0:cpp.ConstCharStar, a1:Int):cpp.Star<cpp.Void>;
 	@:native("flight_create_uint8_array_ref")
-	public static function createUint8ArrayRef(a0:cpp.Star<cpp.Void>, a1:Int):cpp.Star<cpp.Void>;
+	public static function createUint8ArrayRef(a0:cpp.RawConstPointer<cpp.UInt8>, a1:Int):cpp.Star<cpp.Void>;
 	@:native("flight_create_uniform_grid_spatial_backend_2d")
 	public static function createUniformGridSpatialBackend2d(a0:Float):cpp.Star<cpp.Void>;
 	@:native("flight_create_uniform_grid_spatial_backend_3d")
@@ -7145,7 +7145,7 @@ class NativeCreate {
 		#end
 		return result == null ? null : flight.nativeapi.Handles.HandleAmfArray.fromRaw(result);
 	}
-	public static inline function createAmfByteArray(a0:flight.nativeapi.Handles.Handleu8, a1:Int):flight.nativeapi.Handles.HandleAmfByteArray {
+	public static inline function createAmfByteArray(a0:flight.nativeapi.Handles.HandleUint8TConst, a1:Int):flight.nativeapi.Handles.HandleAmfByteArray {
 		#if hl
 		var result = Bindings.createAmfByteArray((a0 == null ? null : a0.raw), a1);
 		#else
@@ -7161,7 +7161,7 @@ class NativeCreate {
 		#end
 		return result == null ? null : flight.nativeapi.Handles.HandleAmfDictionary.fromRaw(result);
 	}
-	public static inline function createAmfDoubleVector(a0:flight.nativeapi.Handles.Handlef64, a1:Int, a2:Bool):flight.nativeapi.Handles.HandleAmfDoubleVector {
+	public static inline function createAmfDoubleVector(a0:flight.nativeapi.Handles.HandleDoubleConst, a1:Int, a2:Bool):flight.nativeapi.Handles.HandleAmfDoubleVector {
 		#if hl
 		var result = Bindings.createAmfDoubleVector((a0 == null ? null : a0.raw), a1, a2);
 		#else
@@ -7169,7 +7169,7 @@ class NativeCreate {
 		#end
 		return result == null ? null : flight.nativeapi.Handles.HandleAmfDoubleVector.fromRaw(result);
 	}
-	public static inline function createAmfIntVector(a0:flight.nativeapi.Handles.Handlei32, a1:Int, a2:Bool):flight.nativeapi.Handles.HandleAmfIntVector {
+	public static inline function createAmfIntVector(a0:flight.nativeapi.Handles.HandleInt32TConst, a1:Int, a2:Bool):flight.nativeapi.Handles.HandleAmfIntVector {
 		#if hl
 		var result = Bindings.createAmfIntVector((a0 == null ? null : a0.raw), a1, a2);
 		#else
@@ -7209,7 +7209,7 @@ class NativeCreate {
 		#end
 		return result == null ? null : flight.nativeapi.Handles.HandleAmfSwitch.fromRaw(result);
 	}
-	public static inline function createAmfUintVector(a0:flight.nativeapi.Handles.Handleu32, a1:Int, a2:Bool):flight.nativeapi.Handles.HandleAmfUintVector {
+	public static inline function createAmfUintVector(a0:flight.nativeapi.Handles.HandleUint32TConst, a1:Int, a2:Bool):flight.nativeapi.Handles.HandleAmfUintVector {
 		#if hl
 		var result = Bindings.createAmfUintVector((a0 == null ? null : a0.raw), a1, a2);
 		#else
@@ -7729,7 +7729,7 @@ class NativeCreate {
 		#end
 		return result == null ? null : flight.nativeapi.Handles.HandleAreaLightOptions.fromRaw(result);
 	}
-	public static inline function createArrayBufferViewFromBytes(a0:flight.nativeapi.Handles.Handleu8, a1:Int):flight.nativeapi.Handles.HandleArrayBufferView {
+	public static inline function createArrayBufferViewFromBytes(a0:flight.nativeapi.Handles.HandleUint8TConst, a1:Int):flight.nativeapi.Handles.HandleArrayBufferView {
 		#if hl
 		var result = Bindings.createArrayBufferViewFromBytes((a0 == null ? null : a0.raw), a1);
 		#else
@@ -8328,7 +8328,7 @@ class NativeCreate {
 		#end
 		return result == null ? null : flight.nativeapi.Handles.HandleBlinnPhongMaterial.fromRaw(result);
 	}
-	public static inline function createBlobFromBytes(a0:String, a1:flight.nativeapi.Handles.Handleu8, a2:Int):flight.nativeapi.Handles.Handlestd_sync_ArcOfBlob {
+	public static inline function createBlobFromBytes(a0:String, a1:flight.nativeapi.Handles.HandleUint8TConst, a2:Int):flight.nativeapi.Handles.Handlestd_sync_ArcOfBlob {
 		#if hl
 		var result = Bindings.createBlobFromBytes((a0 == null ? null : @:privateAccess a0.toUtf8()), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -8496,7 +8496,7 @@ class NativeCreate {
 		#end
 		return result == null ? null : flight.nativeapi.Handles.HandleByteChunkStream.fromRaw(result);
 	}
-	public static inline function createByteReader(a0:flight.nativeapi.Handles.Handleu8, a1:Int, a2:haxe.Int64):flight.nativeapi.Handles.HandleFfiOwnedByteReader {
+	public static inline function createByteReader(a0:flight.nativeapi.Handles.HandleUint8TConst, a1:Int, a2:haxe.Int64):flight.nativeapi.Handles.HandleFfiOwnedByteReader {
 		#if hl
 		var result = Bindings.createByteReader((a0 == null ? null : a0.raw), a1, a2);
 		#else
@@ -8760,7 +8760,7 @@ class NativeCreate {
 		#end
 		return result == null ? null : flight.nativeapi.Handles.HandleChannelMixerAdjustmentOptions.fromRaw(result);
 	}
-	public static inline function createChannelMixerColorMatrix(a0:flight.nativeapi.Handles.Handlef32, a1:flight.nativeapi.Handles.Handlef32, a2:flight.nativeapi.Handles.Handlef32):flight.nativeapi.Handles.HandleOpaque {
+	public static inline function createChannelMixerColorMatrix(a0:flight.nativeapi.Handles.HandleFloatConst, a1:flight.nativeapi.Handles.HandleFloatConst, a2:flight.nativeapi.Handles.HandleFloatConst):flight.nativeapi.Handles.HandleOpaque {
 		#if hl
 		var result = Bindings.createChannelMixerColorMatrix((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), (a2 == null ? null : a2.raw));
 		#else
@@ -8832,7 +8832,7 @@ class NativeCreate {
 		#end
 		return result == null ? null : flight.nativeapi.Handles.HandleRefOfClipRegion.fromRaw(result);
 	}
-	public static inline function createClipRegionFromContours(a0:flight.nativeapi.Handles.HandleVoidPtrConstConst, a1:flight.nativeapi.Handles.Handleusize, a2:Int, a3:Int):flight.nativeapi.Handles.HandleRefOfClipRegion {
+	public static inline function createClipRegionFromContours(a0:flight.nativeapi.Handles.HandleVoidPtrConstConst, a1:flight.nativeapi.Handles.HandleSizeTConst, a2:Int, a3:Int):flight.nativeapi.Handles.HandleRefOfClipRegion {
 		#if hl
 		var result = Bindings.createClipRegionFromContours((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2, a3);
 		#else
@@ -9392,7 +9392,7 @@ class NativeCreate {
 		#end
 		return result == null ? null : flight.nativeapi.Handles.HandleRefOfCollisionTriangleMesh3D.fromRaw(result);
 	}
-	public static inline function createColorBalanceColorMatrix(a0:flight.nativeapi.Handles.Handlef32, a1:flight.nativeapi.Handles.Handlef32, a2:flight.nativeapi.Handles.Handlef32):flight.nativeapi.Handles.HandleOpaque {
+	public static inline function createColorBalanceColorMatrix(a0:flight.nativeapi.Handles.HandleFloatConst, a1:flight.nativeapi.Handles.HandleFloatConst, a2:flight.nativeapi.Handles.HandleFloatConst):flight.nativeapi.Handles.HandleOpaque {
 		#if hl
 		var result = Bindings.createColorBalanceColorMatrix((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), (a2 == null ? null : a2.raw));
 		#else
@@ -9456,7 +9456,7 @@ class NativeCreate {
 		#end
 		return result == null ? null : flight.nativeapi.Handles.HandleColorLutCache.fromRaw(result);
 	}
-	public static inline function createColorMatrixAdjustment(a0:flight.nativeapi.Handles.Handlef32):flight.nativeapi.Handles.HandleColorMatrixAdjustment {
+	public static inline function createColorMatrixAdjustment(a0:flight.nativeapi.Handles.HandleFloatConst):flight.nativeapi.Handles.HandleColorMatrixAdjustment {
 		#if hl
 		var result = Bindings.createColorMatrixAdjustment((a0 == null ? null : a0.raw));
 		#else
@@ -11078,7 +11078,7 @@ class NativeCreate {
 		#end
 		return result == null ? null : flight.nativeapi.Handles.HandleUnknown.fromRaw(result);
 	}
-	public static inline function createFloat32ArrayRef(a0:flight.nativeapi.Handles.Handlef32, a1:Int):flight.nativeapi.Handles.HandleOpaque {
+	public static inline function createFloat32ArrayRef(a0:flight.nativeapi.Handles.HandleFloatConst, a1:Int):flight.nativeapi.Handles.HandleOpaque {
 		#if hl
 		var result = Bindings.createFloat32ArrayRef((a0 == null ? null : a0.raw), a1);
 		#else
@@ -11653,7 +11653,7 @@ class NativeCreate {
 		#end
 		return result == null ? null : flight.nativeapi.Handles.HandleRefOfAssetDescriptor.fromRaw(result);
 	}
-	public static inline function createGuardedClipRegionFromContours(a0:flight.nativeapi.Handles.HandleClipGuards, a1:flight.nativeapi.Handles.HandleVoidPtrConstConst, a2:flight.nativeapi.Handles.Handleusize, a3:Int, a4:Int):flight.nativeapi.Handles.HandleRefOfClipRegion {
+	public static inline function createGuardedClipRegionFromContours(a0:flight.nativeapi.Handles.HandleClipGuards, a1:flight.nativeapi.Handles.HandleVoidPtrConstConst, a2:flight.nativeapi.Handles.HandleSizeTConst, a3:Int, a4:Int):flight.nativeapi.Handles.HandleRefOfClipRegion {
 		#if hl
 		var result = Bindings.createGuardedClipRegionFromContours((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), (a2 == null ? null : a2.raw), a3, a4);
 		#else
@@ -12733,7 +12733,7 @@ class NativeCreate {
 		#end
 		return result == null ? null : flight.nativeapi.Handles.HandleLiftGammaGainAdjustmentOptions.fromRaw(result);
 	}
-	public static inline function createLightProbe(a0:flight.nativeapi.Handles.HandleVector3, a1:flight.nativeapi.Handles.Handlef32, a2:Int):flight.nativeapi.Handles.HandleLightProbe {
+	public static inline function createLightProbe(a0:flight.nativeapi.Handles.HandleVector3, a1:flight.nativeapi.Handles.HandleFloatConst, a2:Int):flight.nativeapi.Handles.HandleLightProbe {
 		#if hl
 		var result = Bindings.createLightProbe((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -13264,7 +13264,7 @@ class NativeCreate {
 		#end
 		return result == null ? null : flight.nativeapi.Handles.HandleMeshGeometry.fromRaw(result);
 	}
-	public static inline function createMeshGeometryFromAttributesOptions(a0:flight.nativeapi.Handles.Handlef64, a1:Int):flight.nativeapi.Handles.HandleMeshGeometryFromAttributesOptions {
+	public static inline function createMeshGeometryFromAttributesOptions(a0:flight.nativeapi.Handles.HandleDoubleConst, a1:Int):flight.nativeapi.Handles.HandleMeshGeometryFromAttributesOptions {
 		#if hl
 		var result = Bindings.createMeshGeometryFromAttributesOptions((a0 == null ? null : a0.raw), a1);
 		#else
@@ -13272,7 +13272,7 @@ class NativeCreate {
 		#end
 		return result == null ? null : flight.nativeapi.Handles.HandleMeshGeometryFromAttributesOptions.fromRaw(result);
 	}
-	public static inline function createMeshGeometryOptions(a0:flight.nativeapi.Handles.Handlef32, a1:Int, a2:flight.nativeapi.Handles.HandleRefOfVertexAttributeLayout):flight.nativeapi.Handles.HandleMeshGeometryOptions {
+	public static inline function createMeshGeometryOptions(a0:flight.nativeapi.Handles.HandleFloatConst, a1:Int, a2:flight.nativeapi.Handles.HandleRefOfVertexAttributeLayout):flight.nativeapi.Handles.HandleMeshGeometryOptions {
 		#if hl
 		var result = Bindings.createMeshGeometryOptions((a0 == null ? null : a0.raw), a1, (a2 == null ? null : a2.raw));
 		#else
@@ -15817,7 +15817,7 @@ class NativeCreate {
 		#end
 		return result == null ? null : flight.nativeapi.Handles.HandleVecOfRiveCoreObject.fromRaw(result);
 	}
-	public static inline function createRiveDocumentImportResult(a0:flight.nativeapi.Handles.HandleRiveImportRegistry, a1:flight.nativeapi.Handles.Handleu8, a2:Int, a3:flight.nativeapi.Handles.HandleFfiImportDiagnosticList):flight.nativeapi.Handles.HandleRiveDocumentImportResult {
+	public static inline function createRiveDocumentImportResult(a0:flight.nativeapi.Handles.HandleRiveImportRegistry, a1:flight.nativeapi.Handles.HandleUint8TConst, a2:Int, a3:flight.nativeapi.Handles.HandleFfiImportDiagnosticList):flight.nativeapi.Handles.HandleRiveDocumentImportResult {
 		#if hl
 		var result = Bindings.createRiveDocumentImportResult((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2, (a3 == null ? null : a3.raw));
 		#else
@@ -15889,7 +15889,7 @@ class NativeCreate {
 		#end
 		return result == null ? null : flight.nativeapi.Handles.HandleRivePathRecord.fromRaw(result);
 	}
-	public static inline function createRivePathRecordFromCommands(a0:flight.nativeapi.Handles.Handleu8, a1:Int, a2:flight.nativeapi.Handles.Handlef64, a3:Int, a4:Int, a5:Int):flight.nativeapi.Handles.HandleRivePathRecord {
+	public static inline function createRivePathRecordFromCommands(a0:flight.nativeapi.Handles.HandleUint8TConst, a1:Int, a2:flight.nativeapi.Handles.HandleDoubleConst, a3:Int, a4:Int, a5:Int):flight.nativeapi.Handles.HandleRivePathRecord {
 		#if hl
 		var result = Bindings.createRivePathRecordFromCommands((a0 == null ? null : a0.raw), a1, (a2 == null ? null : a2.raw), a3, a4, a5);
 		#else
@@ -15905,7 +15905,7 @@ class NativeCreate {
 		#end
 		return result == null ? null : flight.nativeapi.Handles.HandleFlightNode.fromRaw(result);
 	}
-	public static inline function createRiveSkin2d(a0:flight.nativeapi.Handles.HandleRiveArtboardGraph, a1:Int, a2:flight.nativeapi.Handles.Handlei32, a3:Int, a4:flight.nativeapi.Handles.HandleFfiVecHandleOfRiveWeightedPoint, a5:flight.nativeapi.Handles.HandleFfiImportDiagnosticList):flight.nativeapi.Handles.HandleSkin2D {
+	public static inline function createRiveSkin2d(a0:flight.nativeapi.Handles.HandleRiveArtboardGraph, a1:Int, a2:flight.nativeapi.Handles.HandleInt32TConst, a3:Int, a4:flight.nativeapi.Handles.HandleFfiVecHandleOfRiveWeightedPoint, a5:flight.nativeapi.Handles.HandleFfiImportDiagnosticList):flight.nativeapi.Handles.HandleSkin2D {
 		#if hl
 		var result = Bindings.createRiveSkin2d((a0 == null ? null : a0.raw), a1, (a2 == null ? null : a2.raw), a3, (a4 == null ? null : a4.raw), (a5 == null ? null : a5.raw));
 		#else
@@ -16057,7 +16057,7 @@ class NativeCreate {
 		#end
 		return result == null ? null : flight.nativeapi.Handles.HandleScene2DDocumentFetcher.fromRaw(result);
 	}
-	public static inline function createScene2dDocumentFromBytes(a0:flight.nativeapi.Handles.Handleu8, a1:Int, a2:flight.nativeapi.Handles.HandleScene2DDocumentImporterRegistry, a3:flight.nativeapi.Handles.HandleScene2DDocumentImportContext, a4:flight.nativeapi.Handles.HandleRefOfScene2DResourceFailureGuardState):flight.nativeapi.Handles.HandleRefOfScene2DDocument {
+	public static inline function createScene2dDocumentFromBytes(a0:flight.nativeapi.Handles.HandleUint8TConst, a1:Int, a2:flight.nativeapi.Handles.HandleScene2DDocumentImporterRegistry, a3:flight.nativeapi.Handles.HandleScene2DDocumentImportContext, a4:flight.nativeapi.Handles.HandleRefOfScene2DResourceFailureGuardState):flight.nativeapi.Handles.HandleRefOfScene2DDocument {
 		#if hl
 		var result = Bindings.createScene2dDocumentFromBytes((a0 == null ? null : a0.raw), a1, (a2 == null ? null : a2.raw), (a3 == null ? null : a3.raw), (a4 == null ? null : a4.raw));
 		#else
@@ -16065,7 +16065,7 @@ class NativeCreate {
 		#end
 		return result == null ? null : flight.nativeapi.Handles.HandleRefOfScene2DDocument.fromRaw(result);
 	}
-	public static inline function createScene2dDocumentFromRiveDocument(a0:flight.nativeapi.Handles.HandlePathBooleanKernel, a1:flight.nativeapi.Handles.Handleu8, a2:Int, a3:flight.nativeapi.Handles.HandleFfiImportDiagnosticList):flight.nativeapi.Handles.HandleRiveScene2DDocumentResult {
+	public static inline function createScene2dDocumentFromRiveDocument(a0:flight.nativeapi.Handles.HandlePathBooleanKernel, a1:flight.nativeapi.Handles.HandleUint8TConst, a2:Int, a3:flight.nativeapi.Handles.HandleFfiImportDiagnosticList):flight.nativeapi.Handles.HandleRiveScene2DDocumentResult {
 		#if hl
 		var result = Bindings.createScene2dDocumentFromRiveDocument((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2, (a3 == null ? null : a3.raw));
 		#else
@@ -16105,7 +16105,7 @@ class NativeCreate {
 		#end
 		return result == null ? null : flight.nativeapi.Handles.HandleLottieDocumentImportResult.fromRaw(result);
 	}
-	public static inline function createScene2dFromRiveDocument(a0:flight.nativeapi.Handles.HandlePathBooleanKernel, a1:flight.nativeapi.Handles.Handleu8, a2:Int, a3:flight.nativeapi.Handles.HandleFfiImportDiagnosticList):flight.nativeapi.Handles.HandleRiveDocumentImportResult {
+	public static inline function createScene2dFromRiveDocument(a0:flight.nativeapi.Handles.HandlePathBooleanKernel, a1:flight.nativeapi.Handles.HandleUint8TConst, a2:Int, a3:flight.nativeapi.Handles.HandleFfiImportDiagnosticList):flight.nativeapi.Handles.HandleRiveDocumentImportResult {
 		#if hl
 		var result = Bindings.createScene2dFromRiveDocument((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2, (a3 == null ? null : a3.raw));
 		#else
@@ -16241,7 +16241,7 @@ class NativeCreate {
 		#end
 		return result == null ? null : flight.nativeapi.Handles.HandleSignalOfRefOfScene3DDocumentLoadProgress.fromRaw(result);
 	}
-	public static inline function createScene3dFrom3ds(a0:flight.nativeapi.Handles.Handleu8, a1:Int, a2:flight.nativeapi.Handles.HandleFfiImportDiagnosticList, a3:flight.nativeapi.Handles.HandleThreeDsImportOptions):flight.nativeapi.Handles.HandleScene3D {
+	public static inline function createScene3dFrom3ds(a0:flight.nativeapi.Handles.HandleUint8TConst, a1:Int, a2:flight.nativeapi.Handles.HandleFfiImportDiagnosticList, a3:flight.nativeapi.Handles.HandleThreeDsImportOptions):flight.nativeapi.Handles.HandleScene3D {
 		#if hl
 		var result = Bindings.createScene3dFrom3ds((a0 == null ? null : a0.raw), a1, (a2 == null ? null : a2.raw), (a3 == null ? null : a3.raw));
 		#else
@@ -16297,7 +16297,7 @@ class NativeCreate {
 		#end
 		return result == null ? null : flight.nativeapi.Handles.HandleScene3D.fromRaw(result);
 	}
-	public static inline function createScene3dFromMd2(a0:flight.nativeapi.Handles.Handleu8, a1:Int, a2:flight.nativeapi.Handles.HandleFfiImportDiagnosticList, a3:flight.nativeapi.Handles.HandleMd2ImportOptions):flight.nativeapi.Handles.HandleScene3D {
+	public static inline function createScene3dFromMd2(a0:flight.nativeapi.Handles.HandleUint8TConst, a1:Int, a2:flight.nativeapi.Handles.HandleFfiImportDiagnosticList, a3:flight.nativeapi.Handles.HandleMd2ImportOptions):flight.nativeapi.Handles.HandleScene3D {
 		#if hl
 		var result = Bindings.createScene3dFromMd2((a0 == null ? null : a0.raw), a1, (a2 == null ? null : a2.raw), (a3 == null ? null : a3.raw));
 		#else
@@ -16886,7 +16886,7 @@ class NativeCreate {
 		#end
 		return result == null ? null : flight.nativeapi.Handles.HandleRefOfSetNodePropertyCommand.fromRaw(result);
 	}
-	public static inline function createSfntFontTable(a0:Int, a1:flight.nativeapi.Handles.Handleu8, a2:Int):flight.nativeapi.Handles.HandleSfntFontTable {
+	public static inline function createSfntFontTable(a0:Int, a1:flight.nativeapi.Handles.HandleUint8TConst, a2:Int):flight.nativeapi.Handles.HandleSfntFontTable {
 		#if hl
 		var result = Bindings.createSfntFontTable(a0, (a1 == null ? null : a1.raw), a2);
 		#else
@@ -17494,7 +17494,7 @@ class NativeCreate {
 		#end
 		return result == null ? null : flight.nativeapi.Handles.HandleRefOfSketchEffect.fromRaw(result);
 	}
-	public static inline function createSkin2d(a0:flight.nativeapi.Handles.Handleu16, a1:Int, a2:flight.nativeapi.Handles.Handlef32, a3:Int):flight.nativeapi.Handles.HandleSkin2D {
+	public static inline function createSkin2d(a0:flight.nativeapi.Handles.HandleUint16TConst, a1:Int, a2:flight.nativeapi.Handles.HandleFloatConst, a3:Int):flight.nativeapi.Handles.HandleSkin2D {
 		#if hl
 		var result = Bindings.createSkin2d((a0 == null ? null : a0.raw), a1, (a2 == null ? null : a2.raw), a3);
 		#else
@@ -17766,7 +17766,7 @@ class NativeCreate {
 		#end
 		return result == null ? null : flight.nativeapi.Handles.HandleSpineAlphaKeyframe.fromRaw(result);
 	}
-	public static inline function createSpineBinaryReader(a0:flight.nativeapi.Handles.Handleu8, a1:Int):flight.nativeapi.Handles.HandleFfiOwnedByteReader {
+	public static inline function createSpineBinaryReader(a0:flight.nativeapi.Handles.HandleUint8TConst, a1:Int):flight.nativeapi.Handles.HandleFfiOwnedByteReader {
 		#if hl
 		var result = Bindings.createSpineBinaryReader((a0 == null ? null : a0.raw), a1);
 		#else
@@ -18478,7 +18478,7 @@ class NativeCreate {
 		#end
 		return result == null ? null : flight.nativeapi.Handles.HandleRefOfBitmap.fromRaw(result);
 	}
-	public static inline function createSwfJpegAlphaPayload(a0:Int, a1:flight.nativeapi.Handles.Handleu8, a2:Int, a3:Bool, a4:Int, a5:Int, a6:flight.nativeapi.Handles.HandleRefOfEmbeddedImageResourceReference, a7:Int):flight.nativeapi.Handles.Handleswf_contract_SwfJpegAlphaPayload {
+	public static inline function createSwfJpegAlphaPayload(a0:Int, a1:flight.nativeapi.Handles.HandleUint8TConst, a2:Int, a3:Bool, a4:Int, a5:Int, a6:flight.nativeapi.Handles.HandleRefOfEmbeddedImageResourceReference, a7:Int):flight.nativeapi.Handles.Handleswf_contract_SwfJpegAlphaPayload {
 		#if hl
 		var result = Bindings.createSwfJpegAlphaPayload(a0, (a1 == null ? null : a1.raw), a2, a3, a4, a5, (a6 == null ? null : a6.raw), a7);
 		#else
@@ -18486,7 +18486,7 @@ class NativeCreate {
 		#end
 		return result == null ? null : flight.nativeapi.Handles.Handleswf_contract_SwfJpegAlphaPayload.fromRaw(result);
 	}
-	public static inline function createSwfLosslessBitmap(a0:flight.nativeapi.Handles.Handleu8, a1:Int, a2:Bool, a3:flight.nativeapi.Handles.HandleHostDecompressDeflateCapability):flight.nativeapi.Handles.HandleRefOfBitmap {
+	public static inline function createSwfLosslessBitmap(a0:flight.nativeapi.Handles.HandleUint8TConst, a1:Int, a2:Bool, a3:flight.nativeapi.Handles.HandleHostDecompressDeflateCapability):flight.nativeapi.Handles.HandleRefOfBitmap {
 		#if hl
 		var result = Bindings.createSwfLosslessBitmap((a0 == null ? null : a0.raw), a1, a2, (a3 == null ? null : a3.raw));
 		#else
@@ -20214,7 +20214,7 @@ class NativeCreate {
 		#end
 		return result == null ? null : flight.nativeapi.Handles.HandleUdpSocketOptions.fromRaw(result);
 	}
-	public static inline function createUint8ArrayRef(a0:flight.nativeapi.Handles.Handleu8, a1:Int):flight.nativeapi.Handles.HandleOpaque {
+	public static inline function createUint8ArrayRef(a0:flight.nativeapi.Handles.HandleUint8TConst, a1:Int):flight.nativeapi.Handles.HandleOpaque {
 		#if hl
 		var result = Bindings.createUint8ArrayRef((a0 == null ? null : a0.raw), a1);
 		#else

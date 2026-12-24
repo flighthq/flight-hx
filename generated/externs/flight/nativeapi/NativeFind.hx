@@ -104,7 +104,7 @@ private extern class Bindings {
 	@:native("flight_find_scene3d_skeleton_joints")
 	public static function findScene3dSkeletonJoints(a0:flight._cpp.FlightNode):cpp.Star<cpp.Void>;
 	@:native("flight_find_skeleton_2d_step_keyframe")
-	public static function findSkeleton2dStepKeyframe(a0:cpp.Star<cpp.Void>, a1:Int, a2:Float):Int;
+	public static function findSkeleton2dStepKeyframe(a0:cpp.RawConstPointer<cpp.Float64>, a1:Int, a2:Float):Int;
 	@:native("flight_find_spatial_interaction_target")
 	public static function findSpatialInteractionTarget(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Float, a3:Float, a4:Bool, a5:flight._cpp.FlightNodeArray):flight._cpp.FlightNode;
 	@:native("flight_find_timeline_label")
@@ -290,7 +290,7 @@ class NativeFind {
 		#end
 		return result == null ? null : flight.nativeapi.Handles.HandleRefOfVecOfNode3DRef.fromRaw(result);
 	}
-	public static inline function findSkeleton2dStepKeyframe(a0:flight.nativeapi.Handles.Handlef64, a1:Int, a2:Float):Int {
+	public static inline function findSkeleton2dStepKeyframe(a0:flight.nativeapi.Handles.HandleDoubleConst, a1:Int, a2:Float):Int {
 		#if hl
 		var result = Bindings.findSkeleton2dStepKeyframe((a0 == null ? null : a0.raw), a1, a2);
 		#else

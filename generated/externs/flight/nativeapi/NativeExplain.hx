@@ -194,11 +194,11 @@ private extern class Bindings {
 	public static function explainWgpuUniformEndianness():hl.Bytes;
 	#else
 	@:native("flight_explain_amf0_value_decode")
-	public static function explainAmf0ValueDecode(a0:cpp.Star<cpp.Void>, a1:Int, a2:Int):cpp.Star<cpp.Void>;
+	public static function explainAmf0ValueDecode(a0:cpp.RawConstPointer<cpp.UInt8>, a1:Int, a2:Int):cpp.Star<cpp.Void>;
 	@:native("flight_explain_amf0_value_encode")
 	public static function explainAmf0ValueEncode(a0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_explain_amf3_value_decode")
-	public static function explainAmf3ValueDecode(a0:cpp.Star<cpp.Void>, a1:Int, a2:Int):cpp.Star<cpp.Void>;
+	public static function explainAmf3ValueDecode(a0:cpp.RawConstPointer<cpp.UInt8>, a1:Int, a2:Int):cpp.Star<cpp.Void>;
 	@:native("flight_explain_amf3_value_encode")
 	public static function explainAmf3ValueEncode(a0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_explain_asset_load")
@@ -230,7 +230,7 @@ private extern class Bindings {
 	@:native("flight_explain_clip_region")
 	public static function explainClipRegion(a0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_explain_clip_region_contours")
-	public static function explainClipRegionContours(a0:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, a1:cpp.Star<cpp.Void>, a2:Int):cpp.Star<cpp.Void>;
+	public static function explainClipRegionContours(a0:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, a1:cpp.RawConstPointer<cpp.SizeT>, a2:Int):cpp.Star<cpp.Void>;
 	@:native("flight_explain_collision_test2d")
 	public static function explainCollisionTest2d(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_explain_collision_test3d")
@@ -238,7 +238,7 @@ private extern class Bindings {
 	@:native("flight_explain_command_dispatch")
 	public static function explainCommandDispatch(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_explain_deflate_decompress")
-	public static function explainDeflateDecompress(a0:cpp.Star<cpp.Void>, a1:Int, a2:Int, a3:Int):Int;
+	public static function explainDeflateDecompress(a0:cpp.RawConstPointer<cpp.UInt8>, a1:Int, a2:Int, a3:Int):Int;
 	@:native("flight_explain_entity_runtime_write")
 	public static function explainEntityRuntimeWrite(a0:Int):cpp.Star<cpp.Void>;
 	@:native("flight_explain_flight_document_refusal")
@@ -278,7 +278,7 @@ private extern class Bindings {
 	@:native("flight_explain_offset_path")
 	public static function explainOffsetPath(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Float, a3:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_explain_open_type_font")
-	public static function explainOpenTypeFont(a0:cpp.Star<cpp.Void>, a1:Int, a2:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function explainOpenTypeFont(a0:cpp.RawConstPointer<cpp.UInt8>, a1:Int, a2:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_explain_path_morph_creation")
 	public static function explainPathMorphCreation(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_explain_phong_conversion")
@@ -312,7 +312,7 @@ private extern class Bindings {
 	@:native("flight_explain_skeleton_2d_channel_interpolation")
 	public static function explainSkeleton2dChannelInterpolation(a0:cpp.Star<cpp.Void>, a1:cpp.ConstCharStar):cpp.Star<cpp.Void>;
 	@:native("flight_explain_skeleton_2d_deform_length")
-	public static function explainSkeleton2dDeformLength(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int, a3:cpp.Star<cpp.Void>, a4:Int):cpp.Star<cpp.Void>;
+	public static function explainSkeleton2dDeformLength(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Float32>, a2:Int, a3:cpp.RawConstPointer<cpp.Float32>, a4:Int):cpp.Star<cpp.Void>;
 	@:native("flight_explain_socket_send_failure")
 	public static function explainSocketSendFailure(a0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_explain_spatial_indexing_2d")
@@ -322,7 +322,7 @@ private extern class Bindings {
 	@:native("flight_explain_specular_glossiness_conversion")
 	public static function explainSpecularGlossinessConversion(a0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_explain_spine_binary_version_failure")
-	public static function explainSpineBinaryVersionFailure(a0:cpp.Star<cpp.Void>, a1:Int):cpp.Star<cpp.Void>;
+	public static function explainSpineBinaryVersionFailure(a0:cpp.RawConstPointer<cpp.UInt8>, a1:Int):cpp.Star<cpp.Void>;
 	@:native("flight_explain_spritesheet_timeline_source")
 	public static function explainSpritesheetTimelineSource(a0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_explain_statechart_transition")
@@ -342,7 +342,7 @@ private extern class Bindings {
 	@:native("flight_explain_texture_atlas_region_texture")
 	public static function explainTextureAtlasRegionTexture(a0:cpp.Star<cpp.Void>, a1:Int):cpp.Star<cpp.Void>;
 	@:native("flight_explain_texture_container_parse")
-	public static function explainTextureContainerParse(a0:cpp.Star<cpp.Void>, a1:Int):cpp.Star<cpp.Void>;
+	public static function explainTextureContainerParse(a0:cpp.RawConstPointer<cpp.UInt8>, a1:Int):cpp.Star<cpp.Void>;
 	@:native("flight_explain_tiled_layer_data")
 	public static function explainTiledLayerData(a0:cpp.ConstCharStar, a1:Int, a2:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_explain_triangle_batch")
@@ -385,7 +385,7 @@ private extern class Bindings {
 }
 
 class NativeExplain {
-	public static inline function explainAmf0ValueDecode(a0:flight.nativeapi.Handles.Handleu8, a1:Int, a2:Int):flight.nativeapi.Handles.HandleAmfDecodeExplanation {
+	public static inline function explainAmf0ValueDecode(a0:flight.nativeapi.Handles.HandleUint8TConst, a1:Int, a2:Int):flight.nativeapi.Handles.HandleAmfDecodeExplanation {
 		#if hl
 		var result = Bindings.explainAmf0ValueDecode((a0 == null ? null : a0.raw), a1, a2);
 		#else
@@ -401,7 +401,7 @@ class NativeExplain {
 		#end
 		return result == null ? null : flight.nativeapi.Handles.HandleAmfEncodeExplanation.fromRaw(result);
 	}
-	public static inline function explainAmf3ValueDecode(a0:flight.nativeapi.Handles.Handleu8, a1:Int, a2:Int):flight.nativeapi.Handles.HandleAmfDecodeExplanation {
+	public static inline function explainAmf3ValueDecode(a0:flight.nativeapi.Handles.HandleUint8TConst, a1:Int, a2:Int):flight.nativeapi.Handles.HandleAmfDecodeExplanation {
 		#if hl
 		var result = Bindings.explainAmf3ValueDecode((a0 == null ? null : a0.raw), a1, a2);
 		#else
@@ -528,7 +528,7 @@ class NativeExplain {
 		#end
 		return result == null ? null : flight.nativeapi.Handles.HandleClipRegionExplanation.fromRaw(result);
 	}
-	public static inline function explainClipRegionContours(a0:flight.nativeapi.Handles.HandleVoidPtrConstConst, a1:flight.nativeapi.Handles.Handleusize, a2:Int):flight.nativeapi.Handles.HandleClipRegionContoursExplanation {
+	public static inline function explainClipRegionContours(a0:flight.nativeapi.Handles.HandleVoidPtrConstConst, a1:flight.nativeapi.Handles.HandleSizeTConst, a2:Int):flight.nativeapi.Handles.HandleClipRegionContoursExplanation {
 		#if hl
 		var result = Bindings.explainClipRegionContours((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -560,7 +560,7 @@ class NativeExplain {
 		#end
 		return result == null ? null : flight.nativeapi.Handles.HandleCommandDispatchExplanation.fromRaw(result);
 	}
-	public static inline function explainDeflateDecompress(a0:flight.nativeapi.Handles.Handleu8, a1:Int, a2:Int, a3:Int):Int {
+	public static inline function explainDeflateDecompress(a0:flight.nativeapi.Handles.HandleUint8TConst, a1:Int, a2:Int, a3:Int):Int {
 		#if hl
 		var result = Bindings.explainDeflateDecompress((a0 == null ? null : a0.raw), a1, a2, a3);
 		#else
@@ -720,7 +720,7 @@ class NativeExplain {
 		#end
 		return result == null ? null : flight.nativeapi.Handles.HandlePathBooleanExplanation.fromRaw(result);
 	}
-	public static inline function explainOpenTypeFont(a0:flight.nativeapi.Handles.Handleu8, a1:Int, a2:flight.nativeapi.Handles.HandleHostDecompressDeflateCapability):flight.nativeapi.Handles.HandleOpenTypeFontExplanation {
+	public static inline function explainOpenTypeFont(a0:flight.nativeapi.Handles.HandleUint8TConst, a1:Int, a2:flight.nativeapi.Handles.HandleHostDecompressDeflateCapability):flight.nativeapi.Handles.HandleOpenTypeFontExplanation {
 		#if hl
 		var result = Bindings.explainOpenTypeFont((a0 == null ? null : a0.raw), a1, (a2 == null ? null : a2.raw));
 		#else
@@ -851,7 +851,7 @@ class NativeExplain {
 		#end
 		return result == null ? null : flight.nativeapi.Handles.Handleskeleton2d_contract_Skeleton2DCoercedInterpolation.fromRaw(result);
 	}
-	public static inline function explainSkeleton2dDeformLength(a0:flight.nativeapi.Handles.HandleSkin2D, a1:flight.nativeapi.Handles.Handlef32, a2:Int, a3:flight.nativeapi.Handles.Handlef32, a4:Int):flight.nativeapi.Handles.HandleSkeleton2DDeformLengthExplanation {
+	public static inline function explainSkeleton2dDeformLength(a0:flight.nativeapi.Handles.HandleSkin2D, a1:flight.nativeapi.Handles.HandleFloatConst, a2:Int, a3:flight.nativeapi.Handles.HandleFloatConst, a4:Int):flight.nativeapi.Handles.HandleSkeleton2DDeformLengthExplanation {
 		#if hl
 		var result = Bindings.explainSkeleton2dDeformLength((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2, (a3 == null ? null : a3.raw), a4);
 		#else
@@ -891,7 +891,7 @@ class NativeExplain {
 		#end
 		return result == null ? null : flight.nativeapi.Handles.HandleMaterialConversionExplanation.fromRaw(result);
 	}
-	public static inline function explainSpineBinaryVersionFailure(a0:flight.nativeapi.Handles.Handleu8, a1:Int):flight.nativeapi.Handles.HandleSpineBinaryVersionFailure {
+	public static inline function explainSpineBinaryVersionFailure(a0:flight.nativeapi.Handles.HandleUint8TConst, a1:Int):flight.nativeapi.Handles.HandleSpineBinaryVersionFailure {
 		#if hl
 		var result = Bindings.explainSpineBinaryVersionFailure((a0 == null ? null : a0.raw), a1);
 		#else
@@ -971,7 +971,7 @@ class NativeExplain {
 		#end
 		return result == null ? null : flight.nativeapi.Handles.HandleTextureAtlasRegionTextureExplanation.fromRaw(result);
 	}
-	public static inline function explainTextureContainerParse(a0:flight.nativeapi.Handles.Handleu8, a1:Int):flight.nativeapi.Handles.HandleTextureContainerParseExplanation {
+	public static inline function explainTextureContainerParse(a0:flight.nativeapi.Handles.HandleUint8TConst, a1:Int):flight.nativeapi.Handles.HandleTextureContainerParseExplanation {
 		#if hl
 		var result = Bindings.explainTextureContainerParse((a0 == null ? null : a0.raw), a1);
 		#else

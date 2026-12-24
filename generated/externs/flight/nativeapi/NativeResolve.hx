@@ -82,7 +82,7 @@ private extern class Bindings {
 	@:native("flight_resolve_image_resource_uri")
 	public static function resolveImageResourceUri(a0:cpp.ConstCharStar, a1:cpp.ConstCharStar):cpp.RawPointer<cpp.Char>;
 	@:native("flight_resolve_layout_tree")
-	public static function resolveLayoutTree(a0:cpp.Star<cpp.Void>, a1:Int, a2:cpp.Star<cpp.Void>, a3:cpp.Star<cpp.Void>, a4:cpp.Star<cpp.Void>, a5:Int, a6:Float, a7:Float):Bool;
+	public static function resolveLayoutTree(a0:cpp.Star<cpp.Void>, a1:Int, a2:cpp.Star<cpp.Void>, a3:cpp.Star<cpp.Void>, a4:cpp.RawConstPointer<cpp.Float64>, a5:Int, a6:Float, a7:Float):Bool;
 	@:native("flight_resolve_markup_hex_color")
 	public static function resolveMarkupHexColor(a0:cpp.ConstCharStar):haxe.Int64;
 	@:native("flight_resolve_modifier")
@@ -90,7 +90,7 @@ private extern class Bindings {
 	@:native("flight_resolve_one_scene3d_resource_texture")
 	public static function resolveOneScene3dResourceTexture(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:cpp.Star<cpp.Void>, a3:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, a4:cpp.Star<cpp.Void>):Void;
 	@:native("flight_resolve_path_regions")
-	public static function resolvePathRegions(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, a3:cpp.Star<cpp.Void>, a4:Int, a5:Int):Void;
+	public static function resolvePathRegions(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, a3:cpp.RawConstPointer<cpp.SizeT>, a4:Int, a5:Int):Void;
 	@:native("flight_resolve_scene2d_resources")
 	public static function resolveScene2dResources(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:cpp.Star<cpp.Void>, a3:cpp.Star<cpp.Void>):Void;
 	@:native("flight_resolve_scene3d_resources")
@@ -190,7 +190,7 @@ class NativeResolve {
 		#end
 		return result == null ? null : flight.nativeapi.Handles.HandleChar.fromRaw(result);
 	}
-	public static inline function resolveLayoutTree(a0:flight.nativeapi.Handles.Handlef32, a1:Int, a2:flight.nativeapi.Handles.HandleLayoutState, a3:flight.nativeapi.Handles.HandleLayoutTree, a4:flight.nativeapi.Handles.Handlef64, a5:Int, a6:Float, a7:Float):Bool {
+	public static inline function resolveLayoutTree(a0:flight.nativeapi.Handles.Handlef32, a1:Int, a2:flight.nativeapi.Handles.HandleLayoutState, a3:flight.nativeapi.Handles.HandleLayoutTree, a4:flight.nativeapi.Handles.HandleDoubleConst, a5:Int, a6:Float, a7:Float):Bool {
 		#if hl
 		var result = Bindings.resolveLayoutTree((a0 == null ? null : a0.raw), a1, (a2 == null ? null : a2.raw), (a3 == null ? null : a3.raw), (a4 == null ? null : a4.raw), a5, a6, a7);
 		#else
@@ -221,7 +221,7 @@ class NativeResolve {
 		Bindings.resolveOneScene3dResourceTexture((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), (a2 == null ? null : a2.raw), (a3 == null ? null : a3.raw), (a4 == null ? null : a4.raw));
 		#end
 	}
-	public static inline function resolvePathRegions(a0:flight.nativeapi.Handles.HandleRefOfPath, a1:flight.nativeapi.Handles.HandlePathBooleanKernel, a2:flight.nativeapi.Handles.HandleVoidPtrConstConst, a3:flight.nativeapi.Handles.Handleusize, a4:Int, a5:Int):Void {
+	public static inline function resolvePathRegions(a0:flight.nativeapi.Handles.HandleRefOfPath, a1:flight.nativeapi.Handles.HandlePathBooleanKernel, a2:flight.nativeapi.Handles.HandleVoidPtrConstConst, a3:flight.nativeapi.Handles.HandleSizeTConst, a4:Int, a5:Int):Void {
 		#if hl
 		Bindings.resolvePathRegions((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), (a2 == null ? null : a2.raw), (a3 == null ? null : a3.raw), a4, a5);
 		#else

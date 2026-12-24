@@ -696,7 +696,7 @@ private extern class Bindings {
 	@:native("flight_vec_i32_len")
 	public static function vecI32Len(a0:cpp.Star<cpp.Void>):Int;
 	@:native("flight_vec_i32_push")
-	public static function vecI32Push(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>):Bool;
+	public static function vecI32Push(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Int32>):Bool;
 	@:native("flight_vec_image_resource_reference_create")
 	public static function vecImageResourceReferenceCreate():cpp.Star<cpp.Void>;
 	@:native("flight_vec_image_resource_reference_free")
@@ -1136,7 +1136,7 @@ private extern class Bindings {
 	@:native("flight_vec_u32_len")
 	public static function vecU32Len(a0:cpp.Star<cpp.Void>):Int;
 	@:native("flight_vec_u32_push")
-	public static function vecU32Push(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>):Bool;
+	public static function vecU32Push(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.UInt32>):Bool;
 	@:native("flight_vec_u8_create")
 	public static function vecU8Create():cpp.Star<cpp.Void>;
 	@:native("flight_vec_u8_free")
@@ -1146,7 +1146,7 @@ private extern class Bindings {
 	@:native("flight_vec_u8_len")
 	public static function vecU8Len(a0:cpp.Star<cpp.Void>):Int;
 	@:native("flight_vec_u8_push")
-	public static function vecU8Push(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>):Bool;
+	public static function vecU8Push(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.UInt8>):Bool;
 	@:native("flight_vec_unpacked_rectangle_explanation_create")
 	public static function vecUnpackedRectangleExplanationCreate():cpp.Star<cpp.Void>;
 	@:native("flight_vec_unpacked_rectangle_explanation_free")
@@ -1166,7 +1166,7 @@ private extern class Bindings {
 	@:native("flight_vec_usize_len")
 	public static function vecUsizeLen(a0:cpp.Star<cpp.Void>):Int;
 	@:native("flight_vec_usize_push")
-	public static function vecUsizePush(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>):Bool;
+	public static function vecUsizePush(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.SizeT>):Bool;
 	@:native("flight_vec_video_resource_url_create")
 	public static function vecVideoResourceUrlCreate():cpp.Star<cpp.Void>;
 	@:native("flight_vec_video_resource_url_free")
@@ -1586,7 +1586,7 @@ class NativeVec {
 		#end
 		return result;
 	}
-	public static inline function vecI32Push(a0:flight.nativeapi.Handles.HandleFfiVecHandleOfi32, a1:flight.nativeapi.Handles.Handlei32):Bool {
+	public static inline function vecI32Push(a0:flight.nativeapi.Handles.HandleFfiVecHandleOfi32, a1:flight.nativeapi.Handles.HandleInt32TConst):Bool {
 		#if hl
 		var result = Bindings.vecI32Push((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw));
 		#else
@@ -3299,7 +3299,7 @@ class NativeVec {
 		#end
 		return result;
 	}
-	public static inline function vecU32Push(a0:flight.nativeapi.Handles.HandleFfiVecHandleOfu32, a1:flight.nativeapi.Handles.Handleu32):Bool {
+	public static inline function vecU32Push(a0:flight.nativeapi.Handles.HandleFfiVecHandleOfu32, a1:flight.nativeapi.Handles.HandleUint32TConst):Bool {
 		#if hl
 		var result = Bindings.vecU32Push((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw));
 		#else
@@ -3338,7 +3338,7 @@ class NativeVec {
 		#end
 		return result;
 	}
-	public static inline function vecU8Push(a0:flight.nativeapi.Handles.HandleFfiVecHandleOfu8, a1:flight.nativeapi.Handles.Handleu8):Bool {
+	public static inline function vecU8Push(a0:flight.nativeapi.Handles.HandleFfiVecHandleOfu8, a1:flight.nativeapi.Handles.HandleUint8TConst):Bool {
 		#if hl
 		var result = Bindings.vecU8Push((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw));
 		#else
@@ -3416,7 +3416,7 @@ class NativeVec {
 		#end
 		return result;
 	}
-	public static inline function vecUsizePush(a0:flight.nativeapi.Handles.HandleFfiVecHandleOfusize, a1:flight.nativeapi.Handles.Handleusize):Bool {
+	public static inline function vecUsizePush(a0:flight.nativeapi.Handles.HandleFfiVecHandleOfusize, a1:flight.nativeapi.Handles.HandleSizeTConst):Bool {
 		#if hl
 		var result = Bindings.vecUsizePush((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw));
 		#else

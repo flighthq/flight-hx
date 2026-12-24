@@ -102,7 +102,7 @@ private extern class Bindings {
 	@:native("flight_push_rive_core_object_list")
 	public static function pushRiveCoreObjectList(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_push_spine_binary_value_timeline_curve")
-	public static function pushSpineBinaryValueTimelineCurve(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function pushSpineBinaryValueTimelineCurve(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Float64>, a2:Int):Bool;
 	@:native("flight_push_status_bar_style_entry")
 	public static function pushStatusBarStyleEntry(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:cpp.Star<cpp.Void>, a3:cpp.Star<cpp.Void>, a4:cpp.Star<cpp.Void>, a5:cpp.Star<cpp.Void>, a6:cpp.Star<cpp.Void>):Int;
 	@:native("flight_push_texture_container_list")
@@ -284,7 +284,7 @@ class NativePush {
 		#end
 		return result;
 	}
-	public static inline function pushSpineBinaryValueTimelineCurve(a0:flight.nativeapi.Handles.HandleSpineBinaryValueTimeline, a1:flight.nativeapi.Handles.Handlef64, a2:Int):Bool {
+	public static inline function pushSpineBinaryValueTimelineCurve(a0:flight.nativeapi.Handles.HandleSpineBinaryValueTimeline, a1:flight.nativeapi.Handles.HandleDoubleConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.pushSpineBinaryValueTimelineCurve((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else

@@ -22,11 +22,11 @@ private extern class Bindings {
 	@:native("flight_particle_color_curve_from_keyframes")
 	public static function particleColorCurveFromKeyframes(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Void;
 	@:native("flight_particle_color_curve_to_keyframes")
-	public static function particleColorCurveToKeyframes(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Void;
+	public static function particleColorCurveToKeyframes(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Float32>, a2:Int):Void;
 	@:native("flight_particle_curve_from_keyframes")
 	public static function particleCurveFromKeyframes(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Void;
 	@:native("flight_particle_curve_to_keyframes")
-	public static function particleCurveToKeyframes(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Void;
+	public static function particleCurveToKeyframes(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Float32>, a2:Int):Void;
 	@:native("flight_particle_designer_format_kind")
 	public static function particleDesignerFormatKind():cpp.RawPointer<cpp.Char>;
 	@:native("flight_particle_emitter_2d_kind")
@@ -44,7 +44,7 @@ class NativeParticle {
 		Bindings.particleColorCurveFromKeyframes((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#end
 	}
-	public static inline function particleColorCurveToKeyframes(a0:flight.nativeapi.Handles.HandleFfiVecHandleOfColorKeyframe, a1:flight.nativeapi.Handles.Handlef32, a2:Int):Void {
+	public static inline function particleColorCurveToKeyframes(a0:flight.nativeapi.Handles.HandleFfiVecHandleOfColorKeyframe, a1:flight.nativeapi.Handles.HandleFloatConst, a2:Int):Void {
 		#if hl
 		Bindings.particleColorCurveToKeyframes((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -58,7 +58,7 @@ class NativeParticle {
 		Bindings.particleCurveFromKeyframes((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#end
 	}
-	public static inline function particleCurveToKeyframes(a0:flight.nativeapi.Handles.HandleFfiVecHandleOfCurveKeyframe, a1:flight.nativeapi.Handles.Handlef32, a2:Int):Void {
+	public static inline function particleCurveToKeyframes(a0:flight.nativeapi.Handles.HandleFfiVecHandleOfCurveKeyframe, a1:flight.nativeapi.Handles.HandleFloatConst, a2:Int):Void {
 		#if hl
 		Bindings.particleCurveToKeyframes((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else

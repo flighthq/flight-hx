@@ -115,7 +115,7 @@ extern class Node {
 	@:native("setNodeEnabled")
 	public static function setNodeEnabled(target:Dynamic, value:Bool):Void;
 	@:native("addNodeColorAdjustment")
-	public static function addNodeColorAdjustment(source:Dynamic, adjustment:flight._js.AdjustmentRef):Void;
+	public static function addNodeColorAdjustment(source:Dynamic, adjustment:Dynamic):Void;
 	@:native("setNodeColorAdjustmentsTint")
 	public static function setNodeColorAdjustmentsTint(source:Dynamic, tint:Int):Void;
 	@:native("createNodeOrderList")

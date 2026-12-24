@@ -54,7 +54,7 @@ private extern class Bindings {
 	@:native("flight_warm_start_angular_block__physics3_dslider_joint")
 	public static function warmStartAngularBlock_physics3DsliderJoint(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:cpp.Star<cpp.Void>):Void;
 	@:native("flight_warm_start_physics2d_contact_indices")
-	public static function warmStartPhysics2dContactIndices(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int, a3:Int, a4:Int):Void;
+	public static function warmStartPhysics2dContactIndices(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.SizeT>, a2:Int, a3:Int, a4:Int):Void;
 	@:native("flight_warm_start_physics2d_contacts")
 	public static function warmStartPhysics2dContacts(a0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_warm_start_physics_3d_contacts")
@@ -126,7 +126,7 @@ class NativeWarm {
 		Bindings.warmStartAngularBlock_physics3DsliderJoint((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), (a2 == null ? null : a2.raw));
 		#end
 	}
-	public static inline function warmStartPhysics2dContactIndices(a0:flight.nativeapi.Handles.HandlePhysics2DWorld, a1:flight.nativeapi.Handles.Handleusize, a2:Int, a3:Int, a4:Int):Void {
+	public static inline function warmStartPhysics2dContactIndices(a0:flight.nativeapi.Handles.HandlePhysics2DWorld, a1:flight.nativeapi.Handles.HandleSizeTConst, a2:Int, a3:Int, a4:Int):Void {
 		#if hl
 		Bindings.warmStartPhysics2dContactIndices((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2, a3, a4);
 		#else

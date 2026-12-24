@@ -16,7 +16,7 @@ private extern class Bindings {
 	@:native("flight_measure_text")
 	public static function measureText(a0:cpp.Star<cpp.Void>, a1:cpp.ConstCharStar, a2:cpp.Star<cpp.Void>):Single;
 	@:native("flight_measure_woff2_composite_glyph")
-	public static function measureWoff2CompositeGlyph(a0:cpp.Star<cpp.Void>, a1:Int, a2:Int):cpp.Star<cpp.Void>;
+	public static function measureWoff2CompositeGlyph(a0:cpp.RawConstPointer<cpp.UInt8>, a1:Int, a2:Int):cpp.Star<cpp.Void>;
 	#end
 }
 
@@ -37,7 +37,7 @@ class NativeMeasure {
 		#end
 		return result;
 	}
-	public static inline function measureWoff2CompositeGlyph(a0:flight.nativeapi.Handles.Handleu8, a1:Int, a2:Int):flight.nativeapi.Handles.HandleWoff2CompositeGlyphMeasure {
+	public static inline function measureWoff2CompositeGlyph(a0:flight.nativeapi.Handles.HandleUint8TConst, a1:Int, a2:Int):flight.nativeapi.Handles.HandleWoff2CompositeGlyphMeasure {
 		#if hl
 		var result = Bindings.measureWoff2CompositeGlyph((a0 == null ? null : a0.raw), a1, a2);
 		#else

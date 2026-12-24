@@ -32,7 +32,7 @@ private extern class Bindings {
 	@:native("flight_color_lut_default_size")
 	public static function colorLutDefaultSize():Int;
 	@:native("flight_color_matrix_bitmap")
-	public static function colorMatrixBitmap(a0:cpp.Star<cpp.Void>, a1:Int, a2:cpp.Star<cpp.Void>, a3:cpp.Star<cpp.Void>, a4:Int):Void;
+	public static function colorMatrixBitmap(a0:cpp.Star<cpp.Void>, a1:Int, a2:cpp.Star<cpp.Void>, a3:cpp.RawConstPointer<cpp.Float32>, a4:Int):Void;
 	@:native("flight_color_matrix_length")
 	public static function colorMatrixLength():Int;
 	@:native("flight_color_scale_bias_into_material_data_ref")
@@ -81,7 +81,7 @@ class NativeColor {
 		#end
 		return result;
 	}
-	public static inline function colorMatrixBitmap(a0:flight.nativeapi.Handles.Handleu8, a1:Int, a2:flight.nativeapi.Handles.HandleBitmapRegion, a3:flight.nativeapi.Handles.Handlef32, a4:Int):Void {
+	public static inline function colorMatrixBitmap(a0:flight.nativeapi.Handles.Handleu8, a1:Int, a2:flight.nativeapi.Handles.HandleBitmapRegion, a3:flight.nativeapi.Handles.HandleFloatConst, a4:Int):Void {
 		#if hl
 		Bindings.colorMatrixBitmap((a0 == null ? null : a0.raw), a1, (a2 == null ? null : a2.raw), (a3 == null ? null : a3.raw), a4);
 		#else

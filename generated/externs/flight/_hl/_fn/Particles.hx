@@ -18,8 +18,12 @@ extern class Particles {
 	}
 	@:hlNative("flight", "flight_lerp_hsv_in_place")
 	public static function lerpHsvInPlace(colorsOut:hl.Bytes, colorsOutLen:Int, offset:Int, birth:hl.Bytes, birthLen:Int, death:hl.Bytes, deathLen:Int, t:Single):Void;
+	@:hlNative("flight", "flight_particle_color_curve_from_keyframes")
+	public static function particleColorCurveFromKeyframes(out:hl.Bytes, keys:flight._hl.ColorKeyframeList, samples:Int):Void;
 	@:hlNative("flight", "flight_particle_color_curve_to_keyframes")
 	public static function particleColorCurveToKeyframes(out:flight._hl.ColorKeyframeList, lut:hl.Bytes, lutLen:Int):Void;
+	@:hlNative("flight", "flight_particle_curve_from_keyframes")
+	public static function particleCurveFromKeyframes(out:hl.Bytes, keys:flight._hl.CurveKeyframeList, samples:Int):Void;
 	@:hlNative("flight", "flight_particle_curve_to_keyframes")
 	public static function particleCurveToKeyframes(out:flight._hl.CurveKeyframeList, lut:hl.Bytes, lutLen:Int):Void;
 	@:hlNative("flight", "flight_sample_particle_color_curve")

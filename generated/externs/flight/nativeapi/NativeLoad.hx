@@ -116,7 +116,7 @@ private extern class Bindings {
 	@:native("flight_load_image_resource_from_blob")
 	public static function loadImageResourceFromBlob(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:cpp.Star<cpp.Void>, a3:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, a4:cpp.Star<cpp.Void>):Void;
 	@:native("flight_load_image_resource_from_bytes")
-	public static function loadImageResourceFromBytes(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int, a3:cpp.ConstCharStar, a4:cpp.Star<cpp.Void>, a5:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, a6:cpp.Star<cpp.Void>):Void;
+	public static function loadImageResourceFromBytes(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.UInt8>, a2:Int, a3:cpp.ConstCharStar, a4:cpp.Star<cpp.Void>, a5:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, a6:cpp.Star<cpp.Void>):Void;
 	@:native("flight_load_image_resource_from_url")
 	public static function loadImageResourceFromUrl(a0:cpp.Star<cpp.Void>, a1:cpp.ConstCharStar, a2:Int, a3:cpp.Star<cpp.Void>, a4:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, a5:cpp.Star<cpp.Void>):Void;
 	@:native("flight_load_scene2d_audio_resources")
@@ -156,7 +156,7 @@ private extern class Bindings {
 	@:native("flight_load_texture_atlas_from_blob")
 	public static function loadTextureAtlasFromBlob(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:cpp.Star<cpp.Void>, a3:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, a4:cpp.Star<cpp.Void>):Void;
 	@:native("flight_load_texture_atlas_from_bytes")
-	public static function loadTextureAtlasFromBytes(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int, a3:cpp.ConstCharStar, a4:cpp.Star<cpp.Void>, a5:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, a6:cpp.Star<cpp.Void>):Void;
+	public static function loadTextureAtlasFromBytes(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.UInt8>, a2:Int, a3:cpp.ConstCharStar, a4:cpp.Star<cpp.Void>, a5:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, a6:cpp.Star<cpp.Void>):Void;
 	@:native("flight_load_texture_atlas_from_url")
 	public static function loadTextureAtlasFromUrl(a0:cpp.Star<cpp.Void>, a1:cpp.ConstCharStar, a2:Int, a3:cpp.Star<cpp.Void>, a4:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, a5:cpp.Star<cpp.Void>):Void;
 	@:native("flight_load_video_resource_from_blob")
@@ -275,7 +275,7 @@ class NativeLoad {
 		Bindings.loadImageResourceFromBlob((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), (a2 == null ? null : a2.raw), (a3 == null ? null : a3.raw), (a4 == null ? null : a4.raw));
 		#end
 	}
-	public static inline function loadImageResourceFromBytes(a0:flight.nativeapi.Handles.HandleHostImageCapability, a1:flight.nativeapi.Handles.Handleu8, a2:Int, a3:String, a4:flight.nativeapi.Handles.HandleAbortSignal, a5:flight.nativeapi.Handles.CallbackLoadImageResourceFromBytesArg5, a6:flight.nativeapi.Handles.HandleOpaque):Void {
+	public static inline function loadImageResourceFromBytes(a0:flight.nativeapi.Handles.HandleHostImageCapability, a1:flight.nativeapi.Handles.HandleUint8TConst, a2:Int, a3:String, a4:flight.nativeapi.Handles.HandleAbortSignal, a5:flight.nativeapi.Handles.CallbackLoadImageResourceFromBytesArg5, a6:flight.nativeapi.Handles.HandleOpaque):Void {
 		#if hl
 		Bindings.loadImageResourceFromBytes((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2, (a3 == null ? null : @:privateAccess a3.toUtf8()), (a4 == null ? null : a4.raw), (a5 == null ? null : a5.raw), (a6 == null ? null : a6.raw));
 		#else
@@ -415,7 +415,7 @@ class NativeLoad {
 		Bindings.loadTextureAtlasFromBlob((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), (a2 == null ? null : a2.raw), (a3 == null ? null : a3.raw), (a4 == null ? null : a4.raw));
 		#end
 	}
-	public static inline function loadTextureAtlasFromBytes(a0:flight.nativeapi.Handles.HandleHostImageCapability, a1:flight.nativeapi.Handles.Handleu8, a2:Int, a3:String, a4:flight.nativeapi.Handles.HandleAbortSignal, a5:flight.nativeapi.Handles.CallbackLoadTextureAtlasFromBytesArg5, a6:flight.nativeapi.Handles.HandleOpaque):Void {
+	public static inline function loadTextureAtlasFromBytes(a0:flight.nativeapi.Handles.HandleHostImageCapability, a1:flight.nativeapi.Handles.HandleUint8TConst, a2:Int, a3:String, a4:flight.nativeapi.Handles.HandleAbortSignal, a5:flight.nativeapi.Handles.CallbackLoadTextureAtlasFromBytesArg5, a6:flight.nativeapi.Handles.HandleOpaque):Void {
 		#if hl
 		Bindings.loadTextureAtlasFromBytes((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2, (a3 == null ? null : @:privateAccess a3.toUtf8()), (a4 == null ? null : a4.raw), (a5 == null ? null : a5.raw), (a6 == null ? null : a6.raw));
 		#else

@@ -31,6 +31,11 @@ extern inline function blurSelectableRichText(manager:Dynamic):Void {
 }
 #end
 #if (js && flight_esm)
+extern inline function dispatchSelectableRichTextKeyDown(manager:Dynamic, data:InputKeyboardData, onCopy:Null<Dynamic>):Bool {
+	return flight._js._fn.Textinput.dispatchSelectableRichTextKeyDown(manager, data, onCopy);
+}
+#end
+#if (js && flight_esm)
 extern inline function dispatchSelectableRichTextPointerDown(manager:Dynamic, target:Dynamic, x:Float, y:Float, extend:Bool):Void {
 	flight._js._fn.Textinput.dispatchSelectableRichTextPointerDown(manager, target, x, y, extend);
 }
@@ -755,6 +760,11 @@ extern inline function dispatchTextInput(manager:Dynamic, text:String):Bool {
 #else
 	#error "flight.Textinput: no backend for this target."
 #end
+}
+#end
+#if (js && flight_esm)
+extern inline function dispatchTextInputKeyDown(manager:Dynamic, data:InputKeyboardData, clipboardText:Null<String>, onCopy:Null<Dynamic>):Bool {
+	return flight._js._fn.Textinput.dispatchTextInputKeyDown(manager, data, clipboardText, onCopy);
 }
 #end
 #if (js && flight_esm)

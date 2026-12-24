@@ -38,7 +38,7 @@ private extern class Bindings {
 	@:native("flight_pack_linear_to_color")
 	public static function packLinearToColor(a0:cpp.Star<cpp.Void>):Int;
 	@:native("flight_pack_obj_color")
-	public static function packObjColor(a0:cpp.Star<cpp.Void>, a1:Single):Int;
+	public static function packObjColor(a0:cpp.RawConstPointer<cpp.Float32>, a1:Single):Int;
 	@:native("flight_pack_opaque_color")
 	public static function packOpaqueColor(a0:Int):Int;
 	@:native("flight_pack_rectangles")
@@ -48,7 +48,7 @@ private extern class Bindings {
 	@:native("flight_pack_skin_influences")
 	public static function packSkinInfluences(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:cpp.Star<cpp.Void>, a3:Int):Void;
 	@:native("flight_pack_three_ds_color")
-	public static function packThreeDsColor(a0:cpp.Star<cpp.Void>, a1:Float):Int;
+	public static function packThreeDsColor(a0:cpp.RawConstPointer<cpp.Float64>, a1:Float):Int;
 	#end
 }
 
@@ -93,7 +93,7 @@ class NativePack {
 		#end
 		return result;
 	}
-	public static inline function packObjColor(a0:flight.nativeapi.Handles.Handlef32, a1:Single):Int {
+	public static inline function packObjColor(a0:flight.nativeapi.Handles.HandleFloatConst, a1:Single):Int {
 		#if hl
 		var result = Bindings.packObjColor((a0 == null ? null : a0.raw), a1);
 		#else
@@ -132,7 +132,7 @@ class NativePack {
 		Bindings.packSkinInfluences((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), (a2 == null ? null : a2.raw), a3);
 		#end
 	}
-	public static inline function packThreeDsColor(a0:flight.nativeapi.Handles.Handlef64, a1:Float):Int {
+	public static inline function packThreeDsColor(a0:flight.nativeapi.Handles.HandleDoubleConst, a1:Float):Int {
 		#if hl
 		var result = Bindings.packThreeDsColor((a0 == null ? null : a0.raw), a1);
 		#else

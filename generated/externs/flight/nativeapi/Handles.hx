@@ -22728,6 +22728,26 @@ class HandleBlob {
 }
 
 @:unreflective
+class HandleBoolConst {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):HandleBoolConst {
+		var handle = new HandleBoolConst();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.RawConstPointer<Bool>;
+	public static inline function fromRaw(value:cpp.RawConstPointer<Bool>):HandleBoolConst {
+		var handle = new HandleBoolConst();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
 class HandleBoundingSphere {
 	private inline function new() {}
 	#if hl
@@ -30717,6 +30737,26 @@ class HandleFlightWgpuVelocityWriter {
 }
 
 @:unreflective
+class HandleFloatConst {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):HandleFloatConst {
+		var handle = new HandleFloatConst();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.RawConstPointer<cpp.Float32>;
+	public static inline function fromRaw(value:cpp.RawConstPointer<cpp.Float32>):HandleFloatConst {
+		var handle = new HandleFloatConst();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
 class HandleFlowGuardState {
 	private inline function new() {}
 	#if hl
@@ -38050,6 +38090,66 @@ class HandleInstancedMeshInstanceRemoved {
 	@:noCompletion public var raw(default, null):cpp.Star<cpp.Void>;
 	public static inline function fromRaw(value:cpp.Star<cpp.Void>):HandleInstancedMeshInstanceRemoved {
 		var handle = new HandleInstancedMeshInstanceRemoved();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
+class HandleInt16TConst {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):HandleInt16TConst {
+		var handle = new HandleInt16TConst();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.RawConstPointer<cpp.Int16>;
+	public static inline function fromRaw(value:cpp.RawConstPointer<cpp.Int16>):HandleInt16TConst {
+		var handle = new HandleInt16TConst();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
+class HandleInt32TConst {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):HandleInt32TConst {
+		var handle = new HandleInt32TConst();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.RawConstPointer<cpp.Int32>;
+	public static inline function fromRaw(value:cpp.RawConstPointer<cpp.Int32>):HandleInt32TConst {
+		var handle = new HandleInt32TConst();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
+class HandleInt64TConst {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):HandleInt64TConst {
+		var handle = new HandleInt64TConst();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.RawConstPointer<cpp.Int64>;
+	public static inline function fromRaw(value:cpp.RawConstPointer<cpp.Int64>):HandleInt64TConst {
+		var handle = new HandleInt64TConst();
 		handle.raw = value;
 		return handle;
 	}
@@ -57337,6 +57437,26 @@ class HandleSizeT {
 }
 
 @:unreflective
+class HandleSizeTConst {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):HandleSizeTConst {
+		var handle = new HandleSizeTConst();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.RawConstPointer<cpp.SizeT>;
+	public static inline function fromRaw(value:cpp.RawConstPointer<cpp.SizeT>):HandleSizeTConst {
+		var handle = new HandleSizeTConst();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
 class HandleSkeleton2D {
 	private inline function new() {}
 	#if hl
@@ -64797,6 +64917,26 @@ class HandleUdpSocketOptions {
 }
 
 @:unreflective
+class HandleUint16TConst {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):HandleUint16TConst {
+		var handle = new HandleUint16TConst();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.RawConstPointer<cpp.UInt16>;
+	public static inline function fromRaw(value:cpp.RawConstPointer<cpp.UInt16>):HandleUint16TConst {
+		var handle = new HandleUint16TConst();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
 class HandleUint32T {
 	private inline function new() {}
 	#if hl
@@ -64830,6 +64970,26 @@ class HandleUint32TConst {
 	@:noCompletion public var raw(default, null):cpp.RawConstPointer<cpp.UInt32>;
 	public static inline function fromRaw(value:cpp.RawConstPointer<cpp.UInt32>):HandleUint32TConst {
 		var handle = new HandleUint32TConst();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
+class HandleUint64TConst {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):HandleUint64TConst {
+		var handle = new HandleUint64TConst();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.RawConstPointer<cpp.UInt64>;
+	public static inline function fromRaw(value:cpp.RawConstPointer<cpp.UInt64>):HandleUint64TConst {
+		var handle = new HandleUint64TConst();
 		handle.raw = value;
 		return handle;
 	}

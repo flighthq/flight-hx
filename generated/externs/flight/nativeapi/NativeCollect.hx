@@ -88,7 +88,7 @@ private extern class Bindings {
 	@:native("flight_collect_dragon_bones_section_counts_result_len")
 	public static function collectDragonBonesSectionCountsResultLen(a0:cpp.Star<cpp.Void>):Int;
 	@:native("flight_collect_glb_features")
-	public static function collectGlbFeatures(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function collectGlbFeatures(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.UInt8>, a2:Int):Bool;
 	@:native("flight_collect_gltf_features")
 	public static function collectGltfFeatures(a0:cpp.Star<cpp.Void>, a1:cpp.ConstCharStar):Bool;
 	@:native("flight_collect_import_diagnostics")
@@ -96,7 +96,7 @@ private extern class Bindings {
 	@:native("flight_collect_lottie_counts")
 	public static function collectLottieCounts(a0:cpp.Star<cpp.Void>, a1:cpp.ConstCharStar):Bool;
 	@:native("flight_collect_md2_features")
-	public static function collectMd2Features(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function collectMd2Features(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.UInt8>, a2:Int):Bool;
 	@:native("flight_collect_md5_anim_features")
 	public static function collectMd5AnimFeatures(a0:cpp.Star<cpp.Void>, a1:cpp.ConstCharStar):Void;
 	@:native("flight_collect_md5_mesh_features")
@@ -108,11 +108,11 @@ private extern class Bindings {
 	@:native("flight_collect_obj_material_models")
 	public static function collectObjMaterialModels(a0:cpp.Star<cpp.Void>, a1:cpp.ConstCharStar):Void;
 	@:native("flight_collect_rive_core_type_counts")
-	public static function collectRiveCoreTypeCounts(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int, a3:cpp.Star<cpp.Void>):Bool;
+	public static function collectRiveCoreTypeCounts(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.UInt8>, a2:Int, a3:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_collect_scene2d_requirements")
 	public static function collectScene2dRequirements(a0:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->Bool, cpp.abi.Abi>, a1:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_collect_spine_binary_section_counts")
-	public static function collectSpineBinarySectionCounts(a0:cpp.Star<cpp.Void>, a1:Int):cpp.Star<cpp.Void>;
+	public static function collectSpineBinarySectionCounts(a0:cpp.RawConstPointer<cpp.UInt8>, a1:Int):cpp.Star<cpp.Void>;
 	@:native("flight_collect_spine_binary_section_counts_result_free")
 	public static function collectSpineBinarySectionCountsResultFree(a0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_collect_spine_binary_section_counts_result_get")
@@ -132,15 +132,15 @@ private extern class Bindings {
 	@:native("flight_collect_spine_json_section_counts_result_len")
 	public static function collectSpineJsonSectionCountsResultLen(a0:cpp.Star<cpp.Void>):Int;
 	@:native("flight_collect_stl_features")
-	public static function collectStlFeatures(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function collectStlFeatures(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.UInt8>, a2:Int):Bool;
 	@:native("flight_collect_svg_counts")
 	public static function collectSvgCounts(a0:cpp.Star<cpp.Void>, a1:cpp.ConstCharStar):Bool;
 	@:native("flight_collect_swf_content_capabilities")
 	public static function collectSwfContentCapabilities(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_collect_three_ds_chunk_counts")
-	public static function collectThreeDsChunkCounts(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	public static function collectThreeDsChunkCounts(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.UInt8>, a2:Int):Bool;
 	@:native("flight_collect_three_ds_pivots")
-	public static function collectThreeDsPivots(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int, a3:Int):Void;
+	public static function collectThreeDsPivots(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.UInt8>, a2:Int, a3:Int):Void;
 	#end
 }
 
@@ -199,7 +199,7 @@ class NativeCollect {
 		#end
 		return result;
 	}
-	public static inline function collectGlbFeatures(a0:flight.nativeapi.Handles.HandleFfiVecHandleOfString, a1:flight.nativeapi.Handles.Handleu8, a2:Int):Bool {
+	public static inline function collectGlbFeatures(a0:flight.nativeapi.Handles.HandleFfiVecHandleOfString, a1:flight.nativeapi.Handles.HandleUint8TConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.collectGlbFeatures((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -231,7 +231,7 @@ class NativeCollect {
 		#end
 		return result;
 	}
-	public static inline function collectMd2Features(a0:flight.nativeapi.Handles.HandleFfiVecHandleOfString, a1:flight.nativeapi.Handles.Handleu8, a2:Int):Bool {
+	public static inline function collectMd2Features(a0:flight.nativeapi.Handles.HandleFfiVecHandleOfString, a1:flight.nativeapi.Handles.HandleUint8TConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.collectMd2Features((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -274,7 +274,7 @@ class NativeCollect {
 		Bindings.collectObjMaterialModels((a0 == null ? null : a0.raw), (cast a1 : cpp.ConstCharStar));
 		#end
 	}
-	public static inline function collectRiveCoreTypeCounts(a0:flight.nativeapi.Handles.HandleFfiU64CountMap, a1:flight.nativeapi.Handles.Handleu8, a2:Int, a3:flight.nativeapi.Handles.HandleFfiImportDiagnosticList):Bool {
+	public static inline function collectRiveCoreTypeCounts(a0:flight.nativeapi.Handles.HandleFfiU64CountMap, a1:flight.nativeapi.Handles.HandleUint8TConst, a2:Int, a3:flight.nativeapi.Handles.HandleFfiImportDiagnosticList):Bool {
 		#if hl
 		var result = Bindings.collectRiveCoreTypeCounts((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2, (a3 == null ? null : a3.raw));
 		#else
@@ -290,7 +290,7 @@ class NativeCollect {
 		#end
 		return result == null ? null : flight.nativeapi.Handles.HandleRequirementSet.fromRaw(result);
 	}
-	public static inline function collectSpineBinarySectionCounts(a0:flight.nativeapi.Handles.Handleu8, a1:Int):flight.nativeapi.Handles.HandleOpaque {
+	public static inline function collectSpineBinarySectionCounts(a0:flight.nativeapi.Handles.HandleUint8TConst, a1:Int):flight.nativeapi.Handles.HandleOpaque {
 		#if hl
 		var result = Bindings.collectSpineBinarySectionCounts((a0 == null ? null : a0.raw), a1);
 		#else
@@ -368,7 +368,7 @@ class NativeCollect {
 		#end
 		return result;
 	}
-	public static inline function collectStlFeatures(a0:flight.nativeapi.Handles.HandleStlFeatures, a1:flight.nativeapi.Handles.Handleu8, a2:Int):Bool {
+	public static inline function collectStlFeatures(a0:flight.nativeapi.Handles.HandleStlFeatures, a1:flight.nativeapi.Handles.HandleUint8TConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.collectStlFeatures((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -392,7 +392,7 @@ class NativeCollect {
 		#end
 		return result == null ? null : flight.nativeapi.Handles.Handleswf_contract_SwfContentCapabilities.fromRaw(result);
 	}
-	public static inline function collectThreeDsChunkCounts(a0:flight.nativeapi.Handles.HandleFfiVecHandleOfThreeDsChunkCount, a1:flight.nativeapi.Handles.Handleu8, a2:Int):Bool {
+	public static inline function collectThreeDsChunkCounts(a0:flight.nativeapi.Handles.HandleFfiVecHandleOfThreeDsChunkCount, a1:flight.nativeapi.Handles.HandleUint8TConst, a2:Int):Bool {
 		#if hl
 		var result = Bindings.collectThreeDsChunkCounts((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -400,7 +400,7 @@ class NativeCollect {
 		#end
 		return result;
 	}
-	public static inline function collectThreeDsPivots(a0:flight.nativeapi.Handles.HandleFfiVecHandleOfThreeDsPivotEntry, a1:flight.nativeapi.Handles.Handleu8, a2:Int, a3:Int):Void {
+	public static inline function collectThreeDsPivots(a0:flight.nativeapi.Handles.HandleFfiVecHandleOfThreeDsPivotEntry, a1:flight.nativeapi.Handles.HandleUint8TConst, a2:Int, a3:Int):Void {
 		#if hl
 		Bindings.collectThreeDsPivots((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2, a3);
 		#else

@@ -106,7 +106,7 @@ extern inline function normalizeFilePath(path:String):String {
 }
 #end
 #if (js && flight_esm)
-extern inline function watchPath(path:String, listener:FileWatchListener):FileWatchUnsubscribe {
+extern inline function watchPath(path:String, listener:Dynamic):FileWatchUnsubscribe {
 	return flight._js._fn.Filesystem.watchPath(path, listener);
 }
 #end

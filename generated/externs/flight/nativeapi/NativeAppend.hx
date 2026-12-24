@@ -206,9 +206,9 @@ private extern class Bindings {
 	@:native("flight_append_path_move_to")
 	public static function appendPathMoveTo(a0:cpp.Star<cpp.Void>, a1:Float, a2:Float):Void;
 	@:native("flight_append_path_polygon")
-	public static function appendPathPolygon(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Void;
+	public static function appendPathPolygon(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Float64>, a2:Int):Void;
 	@:native("flight_append_path_polyline")
-	public static function appendPathPolyline(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Void;
+	public static function appendPathPolyline(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Float64>, a2:Int):Void;
 	@:native("flight_append_path_quadratic_curve_to")
 	public static function appendPathQuadraticCurveTo(a0:cpp.Star<cpp.Void>, a1:Float, a2:Float, a3:Float, a4:Float):Void;
 	@:native("flight_append_path_rectangle")
@@ -240,7 +240,7 @@ private extern class Bindings {
 	@:native("flight_append_shape_begin_fill")
 	public static function appendShapeBeginFill(a0:flight._cpp.FlightNode, a1:Int):Void;
 	@:native("flight_append_shape_begin_gradient_fill")
-	public static function appendShapeBeginGradientFill(a0:flight._cpp.FlightNode, a1:Int, a2:cpp.Star<cpp.Void>, a3:Int, a4:cpp.Star<cpp.Void>, a5:Int, a6:cpp.Star<cpp.Void>, a7:Int, a8:Int, a9:Float):Void;
+	public static function appendShapeBeginGradientFill(a0:flight._cpp.FlightNode, a1:Int, a2:cpp.RawConstPointer<cpp.UInt32>, a3:Int, a4:cpp.RawConstPointer<cpp.Float64>, a5:Int, a6:cpp.Star<cpp.Void>, a7:Int, a8:Int, a9:Float):Void;
 	@:native("flight_append_shape_begin_texture_fill")
 	public static function appendShapeBeginTextureFill(a0:flight._cpp.FlightNode, a1:cpp.Star<cpp.Void>, a2:cpp.Star<cpp.Void>):Void;
 	@:native("flight_append_shape_circle")
@@ -248,7 +248,7 @@ private extern class Bindings {
 	@:native("flight_append_shape_cubic_curve_to")
 	public static function appendShapeCubicCurveTo(a0:flight._cpp.FlightNode, a1:Float, a2:Float, a3:Float, a4:Float, a5:Float, a6:Float):Void;
 	@:native("flight_append_shape_draw_triangles")
-	public static function appendShapeDrawTriangles(a0:flight._cpp.FlightNode, a1:cpp.Star<cpp.Void>, a2:Int, a3:cpp.Star<cpp.Void>, a4:Int, a5:cpp.Star<cpp.Void>, a6:Int, a7:Int):Void;
+	public static function appendShapeDrawTriangles(a0:flight._cpp.FlightNode, a1:cpp.RawConstPointer<cpp.Float64>, a2:Int, a3:cpp.RawConstPointer<cpp.Float64>, a4:Int, a5:cpp.RawConstPointer<cpp.Float64>, a6:Int, a7:Int):Void;
 	@:native("flight_append_shape_ellipse")
 	public static function appendShapeEllipse(a0:flight._cpp.FlightNode, a1:Float, a2:Float, a3:Float, a4:Float):Void;
 	@:native("flight_append_shape_elliptical_arc_to")
@@ -260,7 +260,7 @@ private extern class Bindings {
 	@:native("flight_append_shape_geometry_command")
 	public static function appendShapeGeometryCommand(a0:cpp.Star<cpp.Void>, a1:cpp.ConstCharStar, a2:cpp.Star<cpp.Void>, a3:Int):Void;
 	@:native("flight_append_shape_line_gradient_style")
-	public static function appendShapeLineGradientStyle(a0:flight._cpp.FlightNode, a1:Float, a2:Int, a3:cpp.Star<cpp.Void>, a4:Int, a5:cpp.Star<cpp.Void>, a6:Int, a7:cpp.Star<cpp.Void>, a8:Int, a9:Int, a10:Float, a11:cpp.Star<cpp.Void>):Void;
+	public static function appendShapeLineGradientStyle(a0:flight._cpp.FlightNode, a1:Float, a2:Int, a3:cpp.RawConstPointer<cpp.UInt32>, a4:Int, a5:cpp.RawConstPointer<cpp.Float64>, a6:Int, a7:cpp.Star<cpp.Void>, a8:Int, a9:Int, a10:Float, a11:cpp.Star<cpp.Void>):Void;
 	@:native("flight_append_shape_line_style")
 	public static function appendShapeLineStyle(a0:flight._cpp.FlightNode, a1:Float, a2:Int, a3:cpp.Star<cpp.Void>):Void;
 	@:native("flight_append_shape_line_texture_style")
@@ -270,11 +270,11 @@ private extern class Bindings {
 	@:native("flight_append_shape_move_to")
 	public static function appendShapeMoveTo(a0:flight._cpp.FlightNode, a1:Float, a2:Float):Void;
 	@:native("flight_append_shape_path")
-	public static function appendShapePath(a0:flight._cpp.FlightNode, a1:cpp.Star<cpp.Void>, a2:Int, a3:cpp.Star<cpp.Void>, a4:Int, a5:Int):Void;
+	public static function appendShapePath(a0:flight._cpp.FlightNode, a1:cpp.RawConstPointer<cpp.UInt8>, a2:Int, a3:cpp.RawConstPointer<cpp.Float64>, a4:Int, a5:Int):Void;
 	@:native("flight_append_shape_polygon")
-	public static function appendShapePolygon(a0:flight._cpp.FlightNode, a1:cpp.Star<cpp.Void>, a2:Int):Void;
+	public static function appendShapePolygon(a0:flight._cpp.FlightNode, a1:cpp.RawConstPointer<cpp.Float64>, a2:Int):Void;
 	@:native("flight_append_shape_polyline")
-	public static function appendShapePolyline(a0:flight._cpp.FlightNode, a1:cpp.Star<cpp.Void>, a2:Int):Void;
+	public static function appendShapePolyline(a0:flight._cpp.FlightNode, a1:cpp.RawConstPointer<cpp.Float64>, a2:Int):Void;
 	@:native("flight_append_shape_quadratic_curve_to")
 	public static function appendShapeQuadraticCurveTo(a0:flight._cpp.FlightNode, a1:Float, a2:Float, a3:Float, a4:Float):Void;
 	@:native("flight_append_shape_rectangle")
@@ -483,14 +483,14 @@ class NativeAppend {
 		Bindings.appendPathMoveTo((a0 == null ? null : a0.raw), a1, a2);
 		#end
 	}
-	public static inline function appendPathPolygon(a0:flight.nativeapi.Handles.HandleRefOfPath, a1:flight.nativeapi.Handles.Handlef64, a2:Int):Void {
+	public static inline function appendPathPolygon(a0:flight.nativeapi.Handles.HandleRefOfPath, a1:flight.nativeapi.Handles.HandleDoubleConst, a2:Int):Void {
 		#if hl
 		Bindings.appendPathPolygon((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
 		Bindings.appendPathPolygon((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#end
 	}
-	public static inline function appendPathPolyline(a0:flight.nativeapi.Handles.HandleRefOfPath, a1:flight.nativeapi.Handles.Handlef64, a2:Int):Void {
+	public static inline function appendPathPolyline(a0:flight.nativeapi.Handles.HandleRefOfPath, a1:flight.nativeapi.Handles.HandleDoubleConst, a2:Int):Void {
 		#if hl
 		Bindings.appendPathPolyline((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -614,7 +614,7 @@ class NativeAppend {
 		Bindings.appendShapeBeginFill((a0 == null ? null : a0.raw), a1);
 		#end
 	}
-	public static inline function appendShapeBeginGradientFill(a0:flight.nativeapi.Handles.HandleFlightNode, a1:Int, a2:flight.nativeapi.Handles.Handleu32, a3:Int, a4:flight.nativeapi.Handles.Handlef64, a5:Int, a6:flight.nativeapi.Handles.HandleMatrix, a7:Int, a8:Int, a9:Float):Void {
+	public static inline function appendShapeBeginGradientFill(a0:flight.nativeapi.Handles.HandleFlightNode, a1:Int, a2:flight.nativeapi.Handles.HandleUint32TConst, a3:Int, a4:flight.nativeapi.Handles.HandleDoubleConst, a5:Int, a6:flight.nativeapi.Handles.HandleMatrix, a7:Int, a8:Int, a9:Float):Void {
 		#if hl
 		Bindings.appendShapeBeginGradientFill((a0 == null ? null : a0.raw), a1, (a2 == null ? null : a2.raw), a3, (a4 == null ? null : a4.raw), a5, (a6 == null ? null : a6.raw), a7, a8, a9);
 		#else
@@ -642,7 +642,7 @@ class NativeAppend {
 		Bindings.appendShapeCubicCurveTo((a0 == null ? null : a0.raw), a1, a2, a3, a4, a5, a6);
 		#end
 	}
-	public static inline function appendShapeDrawTriangles(a0:flight.nativeapi.Handles.HandleFlightNode, a1:flight.nativeapi.Handles.Handlef64, a2:Int, a3:flight.nativeapi.Handles.Handlef64, a4:Int, a5:flight.nativeapi.Handles.Handlef64, a6:Int, a7:Int):Void {
+	public static inline function appendShapeDrawTriangles(a0:flight.nativeapi.Handles.HandleFlightNode, a1:flight.nativeapi.Handles.HandleDoubleConst, a2:Int, a3:flight.nativeapi.Handles.HandleDoubleConst, a4:Int, a5:flight.nativeapi.Handles.HandleDoubleConst, a6:Int, a7:Int):Void {
 		#if hl
 		Bindings.appendShapeDrawTriangles((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2, (a3 == null ? null : a3.raw), a4, (a5 == null ? null : a5.raw), a6, a7);
 		#else
@@ -684,7 +684,7 @@ class NativeAppend {
 		Bindings.appendShapeGeometryCommand((a0 == null ? null : a0.raw), (cast a1 : cpp.ConstCharStar), (a2 == null ? null : a2.raw), a3);
 		#end
 	}
-	public static inline function appendShapeLineGradientStyle(a0:flight.nativeapi.Handles.HandleFlightNode, a1:Float, a2:Int, a3:flight.nativeapi.Handles.Handleu32, a4:Int, a5:flight.nativeapi.Handles.Handlef64, a6:Int, a7:flight.nativeapi.Handles.HandleMatrix, a8:Int, a9:Int, a10:Float, a11:flight.nativeapi.Handles.HandleShapeLineOptions):Void {
+	public static inline function appendShapeLineGradientStyle(a0:flight.nativeapi.Handles.HandleFlightNode, a1:Float, a2:Int, a3:flight.nativeapi.Handles.HandleUint32TConst, a4:Int, a5:flight.nativeapi.Handles.HandleDoubleConst, a6:Int, a7:flight.nativeapi.Handles.HandleMatrix, a8:Int, a9:Int, a10:Float, a11:flight.nativeapi.Handles.HandleShapeLineOptions):Void {
 		#if hl
 		Bindings.appendShapeLineGradientStyle((a0 == null ? null : a0.raw), a1, a2, (a3 == null ? null : a3.raw), a4, (a5 == null ? null : a5.raw), a6, (a7 == null ? null : a7.raw), a8, a9, a10, (a11 == null ? null : a11.raw));
 		#else
@@ -719,21 +719,21 @@ class NativeAppend {
 		Bindings.appendShapeMoveTo((a0 == null ? null : a0.raw), a1, a2);
 		#end
 	}
-	public static inline function appendShapePath(a0:flight.nativeapi.Handles.HandleFlightNode, a1:flight.nativeapi.Handles.Handleu8, a2:Int, a3:flight.nativeapi.Handles.Handlef64, a4:Int, a5:Int):Void {
+	public static inline function appendShapePath(a0:flight.nativeapi.Handles.HandleFlightNode, a1:flight.nativeapi.Handles.HandleUint8TConst, a2:Int, a3:flight.nativeapi.Handles.HandleDoubleConst, a4:Int, a5:Int):Void {
 		#if hl
 		Bindings.appendShapePath((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2, (a3 == null ? null : a3.raw), a4, a5);
 		#else
 		Bindings.appendShapePath((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2, (a3 == null ? null : a3.raw), a4, a5);
 		#end
 	}
-	public static inline function appendShapePolygon(a0:flight.nativeapi.Handles.HandleFlightNode, a1:flight.nativeapi.Handles.Handlef64, a2:Int):Void {
+	public static inline function appendShapePolygon(a0:flight.nativeapi.Handles.HandleFlightNode, a1:flight.nativeapi.Handles.HandleDoubleConst, a2:Int):Void {
 		#if hl
 		Bindings.appendShapePolygon((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
 		Bindings.appendShapePolygon((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#end
 	}
-	public static inline function appendShapePolyline(a0:flight.nativeapi.Handles.HandleFlightNode, a1:flight.nativeapi.Handles.Handlef64, a2:Int):Void {
+	public static inline function appendShapePolyline(a0:flight.nativeapi.Handles.HandleFlightNode, a1:flight.nativeapi.Handles.HandleDoubleConst, a2:Int):Void {
 		#if hl
 		Bindings.appendShapePolyline((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else

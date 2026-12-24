@@ -189,7 +189,7 @@ extern inline function createScene2dDocumentImporterRegistry():Scene2DDocumentIm
 }
 #end
 #if (js && flight_esm)
-extern inline function registerScene2dDocumentImporter(registry:Scene2DDocumentImporterRegistry, kind:String, matches:Scene2DDocumentImporterMatcher, importDocument:Scene2DDocumentImporter):Void {
+extern inline function registerScene2dDocumentImporter(registry:Scene2DDocumentImporterRegistry, kind:String, matches:Dynamic, importDocument:Dynamic):Void {
 	flight._js._fn.Scene2DResources.registerScene2dDocumentImporter(registry, kind, matches, importDocument);
 }
 #end

@@ -261,7 +261,7 @@ extern inline function connectInteractionDispatchLayer(manager:InteractionManage
 }
 #end
 #if (js && flight_esm)
-extern inline function connectInteractionSignal(manager:Dynamic, target:Dynamic, name:Dynamic, slot:AnyInteractionSignalSlot, options:Null<SignalConnectOptions>):Null<SlotId> {
+extern inline function connectInteractionSignal(manager:Dynamic, target:Dynamic, name:Dynamic, slot:Dynamic, options:Null<SignalConnectOptions>):Null<SlotId> {
 	return flight._js._fn.Interaction.connectInteractionSignal(manager, target, name, slot, options);
 }
 #end

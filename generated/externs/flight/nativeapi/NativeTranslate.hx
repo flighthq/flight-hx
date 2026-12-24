@@ -36,7 +36,7 @@ private extern class Bindings {
 	@:native("flight_translate_path")
 	public static function translatePath(a0:cpp.Star<cpp.Void>, a1:Float, a2:Float, a3:cpp.Star<cpp.Void>):Void;
 	@:native("flight_translate_symmetric_tensor")
-	public static function translateSymmetricTensor(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Float, a3:Float, a4:Float, a5:Float):Void;
+	public static function translateSymmetricTensor(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Float64>, a2:Float, a3:Float, a4:Float, a5:Float):Void;
 	#end
 }
 
@@ -90,7 +90,7 @@ class NativeTranslate {
 		Bindings.translatePath((a0 == null ? null : a0.raw), a1, a2, (a3 == null ? null : a3.raw));
 		#end
 	}
-	public static inline function translateSymmetricTensor(a0:flight.nativeapi.Handles.Handlef64, a1:flight.nativeapi.Handles.Handlef64, a2:Float, a3:Float, a4:Float, a5:Float):Void {
+	public static inline function translateSymmetricTensor(a0:flight.nativeapi.Handles.Handlef64, a1:flight.nativeapi.Handles.HandleDoubleConst, a2:Float, a3:Float, a4:Float, a5:Float):Void {
 		#if hl
 		Bindings.translateSymmetricTensor((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2, a3, a4, a5);
 		#else

@@ -15,21 +15,21 @@ extern class RawR {
 	@:native("flight_read_array_buffer_view_bytes")
 	public static function readArrayBufferViewBytes(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:cpp.Star<cpp.Void>, arg3:Int):Int;
 	@:native("flight_read_awd_data_value")
-	public static function readAwdDataValue(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:Int, arg3:Int):Float;
+	public static function readAwdDataValue(arg0:cpp.RawConstPointer<cpp.UInt8>, arg1:Int, arg2:Int, arg3:Int):Float;
 	@:native("flight_read_awd_properties")
-	public static function readAwdProperties(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:Int, arg3:Int):cpp.Star<cpp.Void>;
+	public static function readAwdProperties(arg0:cpp.RawConstPointer<cpp.UInt8>, arg1:Int, arg2:Int, arg3:Int):cpp.Star<cpp.Void>;
 	@:native("flight_read_awd_property_float32")
-	public static function readAwdPropertyFloat32(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:cpp.Star<cpp.Void>, arg3:Int, arg4:Int):Float;
+	public static function readAwdPropertyFloat32(arg0:cpp.RawConstPointer<cpp.UInt8>, arg1:Int, arg2:cpp.Star<cpp.Void>, arg3:Int, arg4:Int):Float;
 	@:native("flight_read_awd_property_number")
-	public static function readAwdPropertyNumber(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:cpp.Star<cpp.Void>, arg3:Int, arg4:Int):Float;
+	public static function readAwdPropertyNumber(arg0:cpp.RawConstPointer<cpp.UInt8>, arg1:Int, arg2:cpp.Star<cpp.Void>, arg3:Int, arg4:Int):Float;
 	@:native("flight_read_awd_property_uint32")
-	public static function readAwdPropertyUint32(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:cpp.Star<cpp.Void>, arg3:Int, arg4:Int):haxe.Int64;
+	public static function readAwdPropertyUint32(arg0:cpp.RawConstPointer<cpp.UInt8>, arg1:Int, arg2:cpp.Star<cpp.Void>, arg3:Int, arg4:Int):haxe.Int64;
 	@:native("flight_read_awd_property_uint8")
-	public static function readAwdPropertyUint8(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:cpp.Star<cpp.Void>, arg3:Int, arg4:Int):haxe.Int64;
+	public static function readAwdPropertyUint8(arg0:cpp.RawConstPointer<cpp.UInt8>, arg1:Int, arg2:cpp.Star<cpp.Void>, arg3:Int, arg4:Int):haxe.Int64;
 	@:native("flight_read_awd_string")
-	public static function readAwdString(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:cpp.Star<cpp.Void>, arg3:Int, arg4:Int):cpp.Star<cpp.Void>;
+	public static function readAwdString(arg0:cpp.RawConstPointer<cpp.UInt8>, arg1:Int, arg2:cpp.RawConstPointer<cpp.UInt8>, arg3:Int, arg4:Int):cpp.Star<cpp.Void>;
 	@:native("flight_read_awd_transform")
-	public static function readAwdTransform(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:Int, arg3:Bool):cpp.Star<cpp.Void>;
+	public static function readAwdTransform(arg0:cpp.RawConstPointer<cpp.UInt8>, arg1:Int, arg2:Int, arg3:Bool):cpp.Star<cpp.Void>;
 	@:native("flight_read_binary_file")
 	public static function readBinaryFile(arg0:cpp.RawConstPointer<cpp.Void>, arg1:cpp.ConstCharStar, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, arg4:cpp.Star<cpp.Void>):Void;
 	@:native("flight_read_binary_file_range")
@@ -47,9 +47,9 @@ extern class RawR {
 	@:native("flight_read_binary_file_result_len")
 	public static function readBinaryFileResultLen(arg0:cpp.Star<cpp.Void>):Int;
 	@:native("flight_read_binary_stl_triangle_count")
-	public static function readBinaryStlTriangleCount(arg0:cpp.Star<cpp.Void>, arg1:Int):haxe.Int64;
+	public static function readBinaryStlTriangleCount(arg0:cpp.RawConstPointer<cpp.UInt8>, arg1:Int):haxe.Int64;
 	@:native("flight_read_cff_dict")
-	public static function readCffDict(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:Int, arg3:Int):cpp.Star<cpp.Void>;
+	public static function readCffDict(arg0:cpp.RawConstPointer<cpp.UInt8>, arg1:Int, arg2:Int, arg3:Int):cpp.Star<cpp.Void>;
 	@:native("flight_read_cff_dict_result_free")
 	public static function readCffDictResultFree(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_read_cff_dict_result_get")
@@ -61,7 +61,7 @@ extern class RawR {
 	@:native("flight_read_cff_dict_result_len")
 	public static function readCffDictResultLen(arg0:cpp.Star<cpp.Void>):Int;
 	@:native("flight_read_cff_fd_select")
-	public static function readCffFdSelect(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:Int, arg3:Int):cpp.Star<cpp.Void>;
+	public static function readCffFdSelect(arg0:cpp.RawConstPointer<cpp.UInt8>, arg1:Int, arg2:Int, arg3:Int):cpp.Star<cpp.Void>;
 	@:native("flight_read_cff_fd_select_result_free")
 	public static function readCffFdSelectResultFree(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_read_cff_fd_select_result_get")
@@ -69,13 +69,13 @@ extern class RawR {
 	@:native("flight_read_cff_fd_select_result_len")
 	public static function readCffFdSelectResultLen(arg0:cpp.Star<cpp.Void>):Int;
 	@:native("flight_read_cff_index")
-	public static function readCffIndex(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:Int):cpp.Star<cpp.Void>;
+	public static function readCffIndex(arg0:cpp.RawConstPointer<cpp.UInt8>, arg1:Int, arg2:Int):cpp.Star<cpp.Void>;
 	@:native("flight_read_cff_table")
-	public static function readCffTable(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function readCffTable(arg0:cpp.RawConstPointer<cpp.UInt8>, arg1:Int, arg2:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_read_chunk_end")
-	public static function readChunkEnd(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:Int, arg3:Int):haxe.Int64;
+	public static function readChunkEnd(arg0:cpp.RawConstPointer<cpp.UInt8>, arg1:Int, arg2:Int, arg3:Int):haxe.Int64;
 	@:native("flight_read_chunk_length")
-	public static function readChunkLength(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:Int):Int;
+	public static function readChunkLength(arg0:cpp.RawConstPointer<cpp.UInt8>, arg1:Int, arg2:Int):Int;
 	@:native("flight_read_clipboard")
 	public static function readClipboard(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Char>>, arg2:Int, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, arg4:cpp.Star<cpp.Void>):Void;
 	@:native("flight_read_clipboard_bookmark")
@@ -141,9 +141,9 @@ extern class RawR {
 	@:native("flight_read_joint_impulse__physics3_dslider_joint")
 	public static function readJointImpulse_physics3DsliderJoint(arg0:cpp.Star<cpp.Void>, arg1:Int):Float;
 	@:native("flight_read_null_terminated_string")
-	public static function readNullTerminatedString(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:Int, arg3:Int):cpp.RawPointer<cpp.Char>;
+	public static function readNullTerminatedString(arg0:cpp.RawConstPointer<cpp.UInt8>, arg1:Int, arg2:Int, arg3:Int):cpp.RawPointer<cpp.Char>;
 	@:native("flight_read_open_type_advances")
-	public static function readOpenTypeAdvances(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:cpp.Star<cpp.Void>, arg3:Int):cpp.Star<cpp.Void>;
+	public static function readOpenTypeAdvances(arg0:cpp.RawConstPointer<cpp.UInt8>, arg1:Int, arg2:cpp.Star<cpp.Void>, arg3:Int):cpp.Star<cpp.Void>;
 	@:native("flight_read_open_type_advances_result_free")
 	public static function readOpenTypeAdvancesResultFree(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_read_open_type_advances_result_get")
@@ -151,7 +151,7 @@ extern class RawR {
 	@:native("flight_read_open_type_advances_result_len")
 	public static function readOpenTypeAdvancesResultLen(arg0:cpp.Star<cpp.Void>):Int;
 	@:native("flight_read_open_type_codepoint_map")
-	public static function readOpenTypeCodepointMap(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function readOpenTypeCodepointMap(arg0:cpp.RawConstPointer<cpp.UInt8>, arg1:Int, arg2:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_read_open_type_codepoint_map_result_free")
 	public static function readOpenTypeCodepointMapResultFree(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_read_open_type_codepoint_map_result_get")
@@ -161,11 +161,11 @@ extern class RawR {
 	@:native("flight_read_open_type_codepoint_map_result_len")
 	public static function readOpenTypeCodepointMapResultLen(arg0:cpp.Star<cpp.Void>):Int;
 	@:native("flight_read_open_type_glyph_count")
-	public static function readOpenTypeGlyphCount(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:cpp.Star<cpp.Void>):Int;
+	public static function readOpenTypeGlyphCount(arg0:cpp.RawConstPointer<cpp.UInt8>, arg1:Int, arg2:cpp.Star<cpp.Void>):Int;
 	@:native("flight_read_open_type_glyph_outline")
-	public static function readOpenTypeGlyphOutline(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int, arg3:cpp.Star<cpp.Void>, arg4:cpp.Star<cpp.Void>, arg5:Int, arg6:Int):Bool;
+	public static function readOpenTypeGlyphOutline(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.UInt8>, arg2:Int, arg3:cpp.Star<cpp.Void>, arg4:cpp.RawConstPointer<cpp.UInt32>, arg5:Int, arg6:Int):Bool;
 	@:native("flight_read_open_type_glyph_ranges")
-	public static function readOpenTypeGlyphRanges(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:cpp.Star<cpp.Void>, arg3:Int, arg4:Int):cpp.Star<cpp.Void>;
+	public static function readOpenTypeGlyphRanges(arg0:cpp.RawConstPointer<cpp.UInt8>, arg1:Int, arg2:cpp.Star<cpp.Void>, arg3:Int, arg4:Int):cpp.Star<cpp.Void>;
 	@:native("flight_read_open_type_glyph_ranges_result_free")
 	public static function readOpenTypeGlyphRangesResultFree(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_read_open_type_glyph_ranges_result_get")
@@ -173,15 +173,15 @@ extern class RawR {
 	@:native("flight_read_open_type_glyph_ranges_result_len")
 	public static function readOpenTypeGlyphRangesResultLen(arg0:cpp.Star<cpp.Void>):Int;
 	@:native("flight_read_open_type_loca_format")
-	public static function readOpenTypeLocaFormat(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:cpp.Star<cpp.Void>):Int;
+	public static function readOpenTypeLocaFormat(arg0:cpp.RawConstPointer<cpp.UInt8>, arg1:Int, arg2:cpp.Star<cpp.Void>):Int;
 	@:native("flight_read_open_type_metrics")
-	public static function readOpenTypeMetrics(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function readOpenTypeMetrics(arg0:cpp.RawConstPointer<cpp.UInt8>, arg1:Int, arg2:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_read_sfnt_table_directory")
-	public static function readSfntTableDirectory(arg0:cpp.Star<cpp.Void>, arg1:Int):cpp.Star<cpp.Void>;
+	public static function readSfntTableDirectory(arg0:cpp.RawConstPointer<cpp.UInt8>, arg1:Int):cpp.Star<cpp.Void>;
 	@:native("flight_read_sfnt_tag")
-	public static function readSfntTag(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:Int):cpp.RawPointer<cpp.Char>;
+	public static function readSfntTag(arg0:cpp.RawConstPointer<cpp.UInt8>, arg1:Int, arg2:Int):cpp.RawPointer<cpp.Char>;
 	@:native("flight_read_shape_command_buffer")
-	public static function readShapeCommandBuffer(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int, arg3:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, arg4:Int):Bool;
+	public static function readShapeCommandBuffer(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Float64>, arg2:Int, arg3:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, arg4:Int):Bool;
 	@:native("flight_read_shell_shortcut_link")
 	public static function readShellShortcutLink(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar, arg2:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, arg3:cpp.Star<cpp.Void>):Void;
 	@:native("flight_read_spine_binary_boolean")
@@ -203,7 +203,7 @@ extern class RawR {
 	@:native("flight_read_spine_binary_varint")
 	public static function readSpineBinaryVarint(arg0:cpp.Star<cpp.Void>):Int;
 	@:native("flight_read_swf_abc_frame_scripts")
-	public static function readSwfAbcFrameScripts(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function readSwfAbcFrameScripts(arg0:cpp.RawConstPointer<cpp.UInt8>, arg1:Int, arg2:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_read_swf_abc_frame_scripts_result_free")
 	public static function readSwfAbcFrameScriptsResultFree(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_read_swf_abc_frame_scripts_result_get")
@@ -239,7 +239,7 @@ extern class RawR {
 	@:native("flight_read_wgpu_texture")
 	public static function readWgpuTexture(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int, arg3:Int, arg4:Int, arg5:Int, arg6:Int, arg7:Int, arg8:Int, arg9:cpp.Star<cpp.Void>, arg10:Int):Bool;
 	@:native("flight_read_woff2_font")
-	public static function readWoff2Font(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function readWoff2Font(arg0:cpp.RawConstPointer<cpp.UInt8>, arg1:Int, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_read_woff2_font_result_free")
 	public static function readWoff2FontResultFree(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_read_woff2_font_result_get")
@@ -249,11 +249,11 @@ extern class RawR {
 	@:native("flight_read_woff2_glyf_streams")
 	public static function readWoff2GlyfStreams(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_read_woff2_short")
-	public static function readWoff2Short(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:cpp.Star<cpp.Void>, arg3:Int):Int;
+	public static function readWoff2Short(arg0:cpp.RawConstPointer<cpp.UInt8>, arg1:Int, arg2:cpp.Star<cpp.Void>, arg3:Int):Int;
 	@:native("flight_read_woff2_table_directory")
-	public static function readWoff2TableDirectory(arg0:cpp.Star<cpp.Void>, arg1:Int):cpp.Star<cpp.Void>;
+	public static function readWoff2TableDirectory(arg0:cpp.RawConstPointer<cpp.UInt8>, arg1:Int):cpp.Star<cpp.Void>;
 	@:native("flight_read_woff_checksum_mismatches")
-	public static function readWoffChecksumMismatches(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function readWoffChecksumMismatches(arg0:cpp.RawConstPointer<cpp.UInt8>, arg1:Int, arg2:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_read_woff_checksum_mismatches_result_free")
 	public static function readWoffChecksumMismatchesResultFree(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_read_woff_checksum_mismatches_result_get")
@@ -261,7 +261,7 @@ extern class RawR {
 	@:native("flight_read_woff_checksum_mismatches_result_len")
 	public static function readWoffChecksumMismatchesResultLen(arg0:cpp.Star<cpp.Void>):Int;
 	@:native("flight_read_woff_font")
-	public static function readWoffFont(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function readWoffFont(arg0:cpp.RawConstPointer<cpp.UInt8>, arg1:Int, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_read_woff_font_result_free")
 	public static function readWoffFontResultFree(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_read_woff_font_result_get")
@@ -603,7 +603,7 @@ extern class RawR {
 	@:native("flight_resolve_one_scene3d_resource_texture")
 	public static function resolveOneScene3dResourceTexture(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, arg4:cpp.Star<cpp.Void>):Void;
 	@:native("flight_resolve_path_regions")
-	public static function resolvePathRegions(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Int):Void;
+	public static function resolvePathRegions(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, arg3:cpp.RawConstPointer<cpp.SizeT>, arg4:Int, arg5:Int):Void;
 	@:native("flight_resolve_socket_hostname")
 	public static function resolveSocketHostname(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar, arg2:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, arg3:cpp.Star<cpp.Void>):Void;
 	@:native("flight_resolve_spine_draw_ordering")
@@ -1371,7 +1371,7 @@ extern class RawR {
 	@:native("flight_ring_synthetic_glyph")
 	public static function ringSyntheticGlyph(arg0:Int, arg1:Int):cpp.Star<cpp.Void>;
 	@:native("flight_rotate_symmetric_tensor")
-	public static function rotateSymmetricTensor(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Float, arg3:Float, arg4:Float, arg5:Float):Void;
+	public static function rotateSymmetricTensor(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Float64>, arg2:Float, arg3:Float, arg4:Float, arg5:Float):Void;
 	@:native("flight_run_cff_charstring")
-	public static function runCffCharstring(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int, arg3:cpp.Star<cpp.Void>, arg4:cpp.Star<cpp.Void>, arg5:cpp.Star<cpp.Void>):Bool;
+	public static function runCffCharstring(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.UInt8>, arg2:Int, arg3:cpp.Star<cpp.Void>, arg4:cpp.Star<cpp.Void>, arg5:cpp.Star<cpp.Void>):Bool;
 }

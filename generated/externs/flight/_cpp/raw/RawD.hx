@@ -27,11 +27,11 @@ extern class RawD {
 	@:native("flight_decode_collada_morphs_result_len")
 	public static function decodeColladaMorphsResultLen(arg0:cpp.Star<cpp.Void>):Int;
 	@:native("flight_decode_image")
-	public static function decodeImage(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int, arg3:cpp.ConstCharStar, arg4:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, arg5:cpp.Star<cpp.Void>):Void;
+	public static function decodeImage(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.UInt8>, arg2:Int, arg3:cpp.ConstCharStar, arg4:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, arg5:cpp.Star<cpp.Void>):Void;
 	@:native("flight_decode_image_premultiplied")
-	public static function decodeImagePremultiplied(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int, arg3:cpp.ConstCharStar, arg4:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, arg5:cpp.Star<cpp.Void>):Void;
+	public static function decodeImagePremultiplied(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.UInt8>, arg2:Int, arg3:cpp.ConstCharStar, arg4:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, arg5:cpp.Star<cpp.Void>):Void;
 	@:native("flight_decode_swf_image")
-	public static function decodeSwfImage(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:cpp.ConstCharStar, arg3:cpp.Star<cpp.Void>, arg4:cpp.Star<cpp.Void>, arg5:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, arg6:cpp.Star<cpp.Void>):Void;
+	public static function decodeSwfImage(arg0:cpp.RawConstPointer<cpp.UInt8>, arg1:Int, arg2:cpp.ConstCharStar, arg3:cpp.Star<cpp.Void>, arg4:cpp.Star<cpp.Void>, arg5:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, arg6:cpp.Star<cpp.Void>):Void;
 	@:native("flight_decode_tiled_base64_layer")
 	public static function decodeTiledBase64Layer(arg0:cpp.ConstCharStar, arg1:Int, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_decode_tiled_base64_layer_result_free")
@@ -51,7 +51,7 @@ extern class RawD {
 	@:native("flight_decode_tiled_gid")
 	public static function decodeTiledGid(arg0:Int):cpp.Star<cpp.Void>;
 	@:native("flight_decode_woff2_triplet")
-	public static function decodeWoff2Triplet(arg0:Int, arg1:cpp.Star<cpp.Void>, arg2:Int, arg3:Int):cpp.Star<cpp.Void>;
+	public static function decodeWoff2Triplet(arg0:Int, arg1:cpp.RawConstPointer<cpp.UInt8>, arg2:Int, arg3:Int):cpp.Star<cpp.Void>;
 	@:native("flight_default_html_view_hit_test_handler")
 	public static function defaultHtmlViewHitTestHandler(arg0:flight._cpp.FlightNode, arg1:Float, arg2:Float):Bool;
 	@:native("flight_default_movie_clip_hit_test_handler")
@@ -99,9 +99,9 @@ extern class RawD {
 	@:native("flight_default_tilemap_hit_test_handler")
 	public static function defaultTilemapHitTestHandler(arg0:flight._cpp.FlightNode, arg1:Float, arg2:Float):Bool;
 	@:native("flight_deform_skeleton_2d_mesh_attachment")
-	public static function deformSkeleton2dMeshAttachment(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:cpp.Star<cpp.Void>, arg6:Int, arg7:cpp.Star<cpp.Void>):Void;
+	public static function deformSkeleton2dMeshAttachment(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:cpp.RawConstPointer<cpp.Float32>, arg6:Int, arg7:cpp.Star<cpp.Void>):Void;
 	@:native("flight_deform_skeleton_2d_path_attachment")
-	public static function deformSkeleton2dPathAttachment(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:Int, arg4:cpp.Star<cpp.Void>, arg5:Int, arg6:cpp.Star<cpp.Void>):Void;
+	public static function deformSkeleton2dPathAttachment(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:Int, arg4:cpp.RawConstPointer<cpp.Float32>, arg5:Int, arg6:cpp.Star<cpp.Void>):Void;
 	@:native("flight_describe_graph_hit")
 	public static function describeGraphHit(arg0:cpp.Star<cpp.Void>, arg1:flight._cpp.FlightNode, arg2:Float, arg3:Float, arg4:cpp.Star<cpp.Void>):Void;
 	@:native("flight_destroy_app_menu")
@@ -177,7 +177,7 @@ extern class RawD {
 	@:native("flight_detect_audio_mime_type")
 	public static function detectAudioMimeType(arg0:cpp.RawConstPointer<cpp.UInt8>, arg1:Int):cpp.RawPointer<cpp.Char>;
 	@:native("flight_detect_bitmap_font_format")
-	public static function detectBitmapFontFormat(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):cpp.RawPointer<cpp.Char>;
+	public static function detectBitmapFontFormat(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.UInt8>, arg2:Int):cpp.RawPointer<cpp.Char>;
 	@:native("flight_detect_connectivity_reachability")
 	public static function detectConnectivityReachability(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, arg4:cpp.Star<cpp.Void>):Void;
 	@:native("flight_detect_font_format")

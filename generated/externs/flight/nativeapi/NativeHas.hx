@@ -7288,7 +7288,7 @@ private extern class Bindings {
 	@:native("flight_has_window_options_y")
 	public static function hasWindowOptionsY(a0:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_has_woff2_glyph_bbox")
-	public static function hasWoff2GlyphBbox(a0:cpp.Star<cpp.Void>, a1:Int, a2:Int):Bool;
+	public static function hasWoff2GlyphBbox(a0:cpp.RawConstPointer<cpp.UInt8>, a1:Int, a2:Int):Bool;
 	#end
 }
 
@@ -21847,7 +21847,7 @@ class NativeHas {
 		#end
 		return result;
 	}
-	public static inline function hasWoff2GlyphBbox(a0:flight.nativeapi.Handles.Handleu8, a1:Int, a2:Int):Bool {
+	public static inline function hasWoff2GlyphBbox(a0:flight.nativeapi.Handles.HandleUint8TConst, a1:Int, a2:Int):Bool {
 		#if hl
 		var result = Bindings.hasWoff2GlyphBbox((a0 == null ? null : a0.raw), a1, a2);
 		#else

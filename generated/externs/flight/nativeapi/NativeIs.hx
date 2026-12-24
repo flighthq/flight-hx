@@ -442,7 +442,7 @@ private extern class Bindings {
 	@:native("flight_is_accelerator_valid")
 	public static function isAcceleratorValid(a0:cpp.ConstCharStar):Bool;
 	@:native("flight_is_affine_color_matrix")
-	public static function isAffineColorMatrix(a0:cpp.Star<cpp.Void>):Bool;
+	public static function isAffineColorMatrix(a0:cpp.RawConstPointer<cpp.Float32>):Bool;
 	@:native("flight_is_affine_matrix3")
 	public static function isAffineMatrix3(a0:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_is_affine_matrix4")
@@ -756,9 +756,9 @@ private extern class Bindings {
 	@:native("flight_is_readable_lottie")
 	public static function isReadableLottie(a0:cpp.ConstCharStar):Bool;
 	@:native("flight_is_readable_rive")
-	public static function isReadableRive(a0:cpp.Star<cpp.Void>, a1:Int):Bool;
+	public static function isReadableRive(a0:cpp.RawConstPointer<cpp.UInt8>, a1:Int):Bool;
 	@:native("flight_is_readable_spine_binary")
-	public static function isReadableSpineBinary(a0:cpp.Star<cpp.Void>, a1:Int):Bool;
+	public static function isReadableSpineBinary(a0:cpp.RawConstPointer<cpp.UInt8>, a1:Int):Bool;
 	@:native("flight_is_readable_spine_json")
 	public static function isReadableSpineJson(a0:cpp.ConstCharStar):Bool;
 	@:native("flight_is_readable_svg")
@@ -897,7 +897,7 @@ class NativeIs {
 		#end
 		return result;
 	}
-	public static inline function isAffineColorMatrix(a0:flight.nativeapi.Handles.Handlef32):Bool {
+	public static inline function isAffineColorMatrix(a0:flight.nativeapi.Handles.HandleFloatConst):Bool {
 		#if hl
 		var result = Bindings.isAffineColorMatrix((a0 == null ? null : a0.raw));
 		#else
@@ -2153,7 +2153,7 @@ class NativeIs {
 		#end
 		return result;
 	}
-	public static inline function isReadableRive(a0:flight.nativeapi.Handles.Handleu8, a1:Int):Bool {
+	public static inline function isReadableRive(a0:flight.nativeapi.Handles.HandleUint8TConst, a1:Int):Bool {
 		#if hl
 		var result = Bindings.isReadableRive((a0 == null ? null : a0.raw), a1);
 		#else
@@ -2161,7 +2161,7 @@ class NativeIs {
 		#end
 		return result;
 	}
-	public static inline function isReadableSpineBinary(a0:flight.nativeapi.Handles.Handleu8, a1:Int):Bool {
+	public static inline function isReadableSpineBinary(a0:flight.nativeapi.Handles.HandleUint8TConst, a1:Int):Bool {
 		#if hl
 		var result = Bindings.isReadableSpineBinary((a0 == null ? null : a0.raw), a1);
 		#else

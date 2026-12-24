@@ -48,7 +48,7 @@ extern class PathBoolean {
 	@:native("flight_simplify_path")
 	public static function simplifyPath(out:flight._cpp.Path, pathBooleanKernel:flight._cpp.PathBooleanKernel, path:flight._cpp.Path, options:flight._cpp.PathBooleanOptions):Void;
 	@:native("flight_union_all_paths")
-	public static function unionAllPaths(out:flight._cpp.Path, pathBooleanKernel:flight._cpp.PathBooleanKernel, paths:cpp.Star<cpp.Void>, pathsLen:Int, options:flight._cpp.PathBooleanOptions):Void;
+	public static function unionAllPaths(out:flight._cpp.Path, pathBooleanKernel:flight._cpp.PathBooleanKernel, pathsPtr:cpp.Star<cpp.Void>, pathsLen:Int, options:flight._cpp.PathBooleanOptions):Void;
 	@:native("flight_free_path_boolean_explanation")
 	public static function freePathBooleanExplanation(ptr:flight._cpp.PathBooleanExplanation):Void;
 	@:native("flight_free_path_boolean_kernel")

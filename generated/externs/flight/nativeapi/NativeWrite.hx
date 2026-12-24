@@ -286,13 +286,13 @@ private extern class Bindings {
 	@:native("flight_write_angular_row")
 	public static function writeAngularRow(a0:cpp.Star<cpp.Void>, a1:Int, a2:Int, a3:Float, a4:Float, a5:Float):Void;
 	@:native("flight_write_binary_file")
-	public static function writeBinaryFile(a0:cpp.RawConstPointer<cpp.Void>, a1:cpp.ConstCharStar, a2:cpp.Star<cpp.Void>, a3:Int, a4:cpp.Star<cpp.Void>, a5:cpp.Function<cpp.RawPointer<cpp.Void>->Bool->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, a6:cpp.Star<cpp.Void>):Void;
+	public static function writeBinaryFile(a0:cpp.RawConstPointer<cpp.Void>, a1:cpp.ConstCharStar, a2:cpp.RawConstPointer<cpp.UInt8>, a3:Int, a4:cpp.Star<cpp.Void>, a5:cpp.Function<cpp.RawPointer<cpp.Void>->Bool->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, a6:cpp.Star<cpp.Void>):Void;
 	@:native("flight_write_binary_file_chunks")
 	public static function writeBinaryFileChunks(a0:cpp.RawConstPointer<cpp.Void>, a1:cpp.ConstCharStar, a2:cpp.Star<cpp.Void>, a3:cpp.Star<cpp.Void>, a4:cpp.Function<cpp.RawPointer<cpp.Void>->Bool->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, a5:cpp.Star<cpp.Void>):Void;
 	@:native("flight_write_bitmap_pixels")
-	public static function writeBitmapPixels(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Void;
+	public static function writeBitmapPixels(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.UInt8>, a2:Int):Void;
 	@:native("flight_write_bitmap_pixels32")
-	public static function writeBitmapPixels32(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Void;
+	public static function writeBitmapPixels32(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.UInt32>, a2:Int):Void;
 	@:native("flight_write_clipboard")
 	public static function writeClipboard(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int, a3:cpp.Function<cpp.RawPointer<cpp.Void>->Bool->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, a4:cpp.Star<cpp.Void>):Void;
 	@:native("flight_write_clipboard_bookmark")
@@ -316,7 +316,7 @@ private extern class Bindings {
 	@:native("flight_write_collision_triangle_mesh_bounds3d")
 	public static function writeCollisionTriangleMeshBounds3d(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>):Void;
 	@:native("flight_write_dialog_handle_binary_file")
-	public static function writeDialogHandleBinaryFile(a0:cpp.RawConstPointer<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:cpp.Star<cpp.Void>, a3:Int, a4:cpp.Star<cpp.Void>, a5:cpp.Function<cpp.RawPointer<cpp.Void>->Bool->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, a6:cpp.Star<cpp.Void>):Void;
+	public static function writeDialogHandleBinaryFile(a0:cpp.RawConstPointer<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:cpp.RawConstPointer<cpp.UInt8>, a3:Int, a4:cpp.Star<cpp.Void>, a5:cpp.Function<cpp.RawPointer<cpp.Void>->Bool->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, a6:cpp.Star<cpp.Void>):Void;
 	@:native("flight_write_dialog_handle_text_file")
 	public static function writeDialogHandleTextFile(a0:cpp.RawConstPointer<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:cpp.ConstCharStar, a3:cpp.Star<cpp.Void>, a4:cpp.Function<cpp.RawPointer<cpp.Void>->Bool->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, a5:cpp.Star<cpp.Void>):Void;
 	@:native("flight_write_easing_samples")
@@ -332,7 +332,7 @@ private extern class Bindings {
 	@:native("flight_write_flight_document_layout_bindings_result_len")
 	public static function writeFlightDocumentLayoutBindingsResultLen(a0:cpp.Star<cpp.Void>):Int;
 	@:native("flight_write_float32_array_ref")
-	public static function writeFloat32ArrayRef(a0:cpp.Star<cpp.Void>, a1:Int, a2:cpp.Star<cpp.Void>, a3:Int):Int;
+	public static function writeFloat32ArrayRef(a0:cpp.Star<cpp.Void>, a1:Int, a2:cpp.RawConstPointer<cpp.Float32>, a3:Int):Int;
 	@:native("flight_write_joint_impulse__physics3_dball_and_socket_joint")
 	public static function writeJointImpulse_physics3DballAndSocketJoint(a0:cpp.Star<cpp.Void>, a1:Int, a2:Float):Void;
 	@:native("flight_write_joint_impulse__physics3_dcone_twist_joint")
@@ -356,7 +356,7 @@ private extern class Bindings {
 	@:native("flight_write_obb_vertices")
 	public static function writeObbVertices(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>):Void;
 	@:native("flight_write_path_boolean_contours")
-	public static function writePathBooleanContours(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, a2:cpp.Star<cpp.Void>, a3:Int):Void;
+	public static function writePathBooleanContours(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, a2:cpp.RawConstPointer<cpp.SizeT>, a3:Int):Void;
 	@:native("flight_write_physics2d_abi_apply_force_at_point_command")
 	public static function writePhysics2dAbiApplyForceAtPointCommand(a0:cpp.Star<cpp.Void>, a1:Int, a2:Float, a3:Float, a4:Float, a5:Float):Bool;
 	@:native("flight_write_physics2d_abi_apply_force_command")
@@ -542,7 +542,7 @@ private extern class Bindings {
 	@:native("flight_write_text_file")
 	public static function writeTextFile(a0:cpp.RawConstPointer<cpp.Void>, a1:cpp.ConstCharStar, a2:cpp.ConstCharStar, a3:cpp.Star<cpp.Void>, a4:cpp.Function<cpp.RawPointer<cpp.Void>->Bool->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, a5:cpp.Star<cpp.Void>):Void;
 	@:native("flight_write_uint8_array_ref")
-	public static function writeUint8ArrayRef(a0:cpp.Star<cpp.Void>, a1:Int, a2:cpp.Star<cpp.Void>, a3:Int):Int;
+	public static function writeUint8ArrayRef(a0:cpp.Star<cpp.Void>, a1:Int, a2:cpp.RawConstPointer<cpp.UInt8>, a3:Int):Int;
 	@:native("flight_write_vector2_to_float32_array")
 	public static function writeVector2ToFloat32Array(a0:cpp.Star<cpp.Void>, a1:Int, a2:Int, a3:cpp.Star<cpp.Void>):Void;
 	@:native("flight_write_vector3_to_float32_array")
@@ -550,13 +550,13 @@ private extern class Bindings {
 	@:native("flight_write_vector4_to_float32_array")
 	public static function writeVector4ToFloat32Array(a0:cpp.Star<cpp.Void>, a1:Int, a2:Int, a3:cpp.Star<cpp.Void>):Void;
 	@:native("flight_write_vertex_list_support2d")
-	public static function writeVertexListSupport2d(a0:cpp.Star<cpp.Void>, a1:Int, a2:Int, a3:Float, a4:Float, a5:cpp.Star<cpp.Void>):Void;
+	public static function writeVertexListSupport2d(a0:cpp.RawConstPointer<cpp.Float64>, a1:Int, a2:Int, a3:Float, a4:Float, a5:cpp.Star<cpp.Void>):Void;
 	@:native("flight_write_vertex_list_support3d")
-	public static function writeVertexListSupport3d(a0:cpp.Star<cpp.Void>, a1:Int, a2:Int, a3:Float, a4:Float, a5:Float, a6:cpp.Star<cpp.Void>):Void;
+	public static function writeVertexListSupport3d(a0:cpp.RawConstPointer<cpp.Float64>, a1:Int, a2:Int, a3:Float, a4:Float, a5:Float, a6:cpp.Star<cpp.Void>):Void;
 	@:native("flight_write_wgpu_buffer")
-	public static function writeWgpuBuffer(a0:cpp.Star<cpp.Void>, a1:cpp.ConstStar<flight._cpp.raw.types.FlightWgpuBuffer>, a2:haxe.Int64, a3:cpp.Star<cpp.Void>, a4:Int):Bool;
+	public static function writeWgpuBuffer(a0:cpp.Star<cpp.Void>, a1:cpp.ConstStar<flight._cpp.raw.types.FlightWgpuBuffer>, a2:haxe.Int64, a3:cpp.RawConstPointer<cpp.UInt8>, a4:Int):Bool;
 	@:native("flight_write_wgpu_texture")
-	public static function writeWgpuTexture(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int, a3:Int, a4:Int, a5:Int, a6:Int, a7:Int, a8:Int, a9:cpp.Star<cpp.Void>, a10:Int, a11:Int, a12:Int):Bool;
+	public static function writeWgpuTexture(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int, a3:Int, a4:Int, a5:Int, a6:Int, a7:Int, a8:Int, a9:cpp.RawConstPointer<cpp.UInt8>, a10:Int, a11:Int, a12:Int):Bool;
 	#end
 }
 
@@ -575,7 +575,7 @@ class NativeWrite {
 		Bindings.writeAngularRow((a0 == null ? null : a0.raw), a1, a2, a3, a4, a5);
 		#end
 	}
-	public static inline function writeBinaryFile(a0:flight.nativeapi.Handles.HandleHostFileSystemCapability, a1:String, a2:flight.nativeapi.Handles.Handleu8, a3:Int, a4:flight.nativeapi.Handles.HandleAbortSignal, a5:flight.nativeapi.Handles.CallbackWriteBinaryFileArg5, a6:flight.nativeapi.Handles.HandleOpaque):Void {
+	public static inline function writeBinaryFile(a0:flight.nativeapi.Handles.HandleHostFileSystemCapability, a1:String, a2:flight.nativeapi.Handles.HandleUint8TConst, a3:Int, a4:flight.nativeapi.Handles.HandleAbortSignal, a5:flight.nativeapi.Handles.CallbackWriteBinaryFileArg5, a6:flight.nativeapi.Handles.HandleOpaque):Void {
 		#if hl
 		Bindings.writeBinaryFile((a0 == null ? null : a0.raw), (a1 == null ? null : @:privateAccess a1.toUtf8()), (a2 == null ? null : a2.raw), a3, (a4 == null ? null : a4.raw), (a5 == null ? null : a5.raw), (a6 == null ? null : a6.raw));
 		#else
@@ -589,14 +589,14 @@ class NativeWrite {
 		Bindings.writeBinaryFileChunks((a0 == null ? null : a0.raw), (cast a1 : cpp.ConstCharStar), (a2 == null ? null : a2.raw), (a3 == null ? null : a3.raw), (a4 == null ? null : a4.raw), (a5 == null ? null : a5.raw));
 		#end
 	}
-	public static inline function writeBitmapPixels(a0:flight.nativeapi.Handles.HandleBitmapRegion, a1:flight.nativeapi.Handles.Handleu8, a2:Int):Void {
+	public static inline function writeBitmapPixels(a0:flight.nativeapi.Handles.HandleBitmapRegion, a1:flight.nativeapi.Handles.HandleUint8TConst, a2:Int):Void {
 		#if hl
 		Bindings.writeBitmapPixels((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
 		Bindings.writeBitmapPixels((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#end
 	}
-	public static inline function writeBitmapPixels32(a0:flight.nativeapi.Handles.HandleBitmapRegion, a1:flight.nativeapi.Handles.Handleu32, a2:Int):Void {
+	public static inline function writeBitmapPixels32(a0:flight.nativeapi.Handles.HandleBitmapRegion, a1:flight.nativeapi.Handles.HandleUint32TConst, a2:Int):Void {
 		#if hl
 		Bindings.writeBitmapPixels32((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -682,7 +682,7 @@ class NativeWrite {
 		Bindings.writeCollisionTriangleMeshBounds3d((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw));
 		#end
 	}
-	public static inline function writeDialogHandleBinaryFile(a0:flight.nativeapi.Handles.HandleHostFileSystemCapability, a1:flight.nativeapi.Handles.HandleRefOfFileDialogHandle, a2:flight.nativeapi.Handles.Handleu8, a3:Int, a4:flight.nativeapi.Handles.HandleAbortSignal, a5:flight.nativeapi.Handles.CallbackWriteDialogHandleBinaryFileArg5, a6:flight.nativeapi.Handles.HandleOpaque):Void {
+	public static inline function writeDialogHandleBinaryFile(a0:flight.nativeapi.Handles.HandleHostFileSystemCapability, a1:flight.nativeapi.Handles.HandleRefOfFileDialogHandle, a2:flight.nativeapi.Handles.HandleUint8TConst, a3:Int, a4:flight.nativeapi.Handles.HandleAbortSignal, a5:flight.nativeapi.Handles.CallbackWriteDialogHandleBinaryFileArg5, a6:flight.nativeapi.Handles.HandleOpaque):Void {
 		#if hl
 		Bindings.writeDialogHandleBinaryFile((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), (a2 == null ? null : a2.raw), a3, (a4 == null ? null : a4.raw), (a5 == null ? null : a5.raw), (a6 == null ? null : a6.raw));
 		#else
@@ -741,7 +741,7 @@ class NativeWrite {
 		#end
 		return result;
 	}
-	public static inline function writeFloat32ArrayRef(a0:flight.nativeapi.Handles.HandleOpaque, a1:Int, a2:flight.nativeapi.Handles.Handlef32, a3:Int):Int {
+	public static inline function writeFloat32ArrayRef(a0:flight.nativeapi.Handles.HandleOpaque, a1:Int, a2:flight.nativeapi.Handles.HandleFloatConst, a3:Int):Int {
 		#if hl
 		var result = Bindings.writeFloat32ArrayRef((a0 == null ? null : a0.raw), a1, (a2 == null ? null : a2.raw), a3);
 		#else
@@ -826,7 +826,7 @@ class NativeWrite {
 		Bindings.writeObbVertices((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw));
 		#end
 	}
-	public static inline function writePathBooleanContours(a0:flight.nativeapi.Handles.HandleRefOfPath, a1:flight.nativeapi.Handles.HandleVoidPtrConstConst, a2:flight.nativeapi.Handles.Handleusize, a3:Int):Void {
+	public static inline function writePathBooleanContours(a0:flight.nativeapi.Handles.HandleRefOfPath, a1:flight.nativeapi.Handles.HandleVoidPtrConstConst, a2:flight.nativeapi.Handles.HandleSizeTConst, a3:Int):Void {
 		#if hl
 		Bindings.writePathBooleanContours((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), (a2 == null ? null : a2.raw), a3);
 		#else
@@ -1560,7 +1560,7 @@ class NativeWrite {
 		Bindings.writeTextFile((a0 == null ? null : a0.raw), (cast a1 : cpp.ConstCharStar), (cast a2 : cpp.ConstCharStar), (a3 == null ? null : a3.raw), (a4 == null ? null : a4.raw), (a5 == null ? null : a5.raw));
 		#end
 	}
-	public static inline function writeUint8ArrayRef(a0:flight.nativeapi.Handles.HandleOpaque, a1:Int, a2:flight.nativeapi.Handles.Handleu8, a3:Int):Int {
+	public static inline function writeUint8ArrayRef(a0:flight.nativeapi.Handles.HandleOpaque, a1:Int, a2:flight.nativeapi.Handles.HandleUint8TConst, a3:Int):Int {
 		#if hl
 		var result = Bindings.writeUint8ArrayRef((a0 == null ? null : a0.raw), a1, (a2 == null ? null : a2.raw), a3);
 		#else
@@ -1589,21 +1589,21 @@ class NativeWrite {
 		Bindings.writeVector4ToFloat32Array((a0 == null ? null : a0.raw), a1, a2, (a3 == null ? null : a3.raw));
 		#end
 	}
-	public static inline function writeVertexListSupport2d(a0:flight.nativeapi.Handles.Handlef64, a1:Int, a2:Int, a3:Float, a4:Float, a5:flight.nativeapi.Handles.Handlef64):Void {
+	public static inline function writeVertexListSupport2d(a0:flight.nativeapi.Handles.HandleDoubleConst, a1:Int, a2:Int, a3:Float, a4:Float, a5:flight.nativeapi.Handles.Handlef64):Void {
 		#if hl
 		Bindings.writeVertexListSupport2d((a0 == null ? null : a0.raw), a1, a2, a3, a4, (a5 == null ? null : a5.raw));
 		#else
 		Bindings.writeVertexListSupport2d((a0 == null ? null : a0.raw), a1, a2, a3, a4, (a5 == null ? null : a5.raw));
 		#end
 	}
-	public static inline function writeVertexListSupport3d(a0:flight.nativeapi.Handles.Handlef64, a1:Int, a2:Int, a3:Float, a4:Float, a5:Float, a6:flight.nativeapi.Handles.Handlef64):Void {
+	public static inline function writeVertexListSupport3d(a0:flight.nativeapi.Handles.HandleDoubleConst, a1:Int, a2:Int, a3:Float, a4:Float, a5:Float, a6:flight.nativeapi.Handles.Handlef64):Void {
 		#if hl
 		Bindings.writeVertexListSupport3d((a0 == null ? null : a0.raw), a1, a2, a3, a4, a5, (a6 == null ? null : a6.raw));
 		#else
 		Bindings.writeVertexListSupport3d((a0 == null ? null : a0.raw), a1, a2, a3, a4, a5, (a6 == null ? null : a6.raw));
 		#end
 	}
-	public static inline function writeWgpuBuffer(a0:flight.nativeapi.Handles.HandleWgpuRenderState, a1:flight.nativeapi.Handles.HandleFlightWgpuBuffer, a2:haxe.Int64, a3:flight.nativeapi.Handles.Handleu8, a4:Int):Bool {
+	public static inline function writeWgpuBuffer(a0:flight.nativeapi.Handles.HandleWgpuRenderState, a1:flight.nativeapi.Handles.HandleFlightWgpuBuffer, a2:haxe.Int64, a3:flight.nativeapi.Handles.HandleUint8TConst, a4:Int):Bool {
 		#if hl
 		var result = Bindings.writeWgpuBuffer((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2, (a3 == null ? null : a3.raw), a4);
 		#else
@@ -1611,7 +1611,7 @@ class NativeWrite {
 		#end
 		return result;
 	}
-	public static inline function writeWgpuTexture(a0:flight.nativeapi.Handles.HandleWgpuRenderState, a1:flight.nativeapi.Handles.HandleFfiWgpuTextureHandle, a2:Int, a3:Int, a4:Int, a5:Int, a6:Int, a7:Int, a8:Int, a9:flight.nativeapi.Handles.Handleu8, a10:Int, a11:Int, a12:Int):Bool {
+	public static inline function writeWgpuTexture(a0:flight.nativeapi.Handles.HandleWgpuRenderState, a1:flight.nativeapi.Handles.HandleFfiWgpuTextureHandle, a2:Int, a3:Int, a4:Int, a5:Int, a6:Int, a7:Int, a8:Int, a9:flight.nativeapi.Handles.HandleUint8TConst, a10:Int, a11:Int, a12:Int):Bool {
 		#if hl
 		var result = Bindings.writeWgpuTexture((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2, a3, a4, a5, a6, a7, a8, (a9 == null ? null : a9.raw), a10, a11, a12);
 		#else

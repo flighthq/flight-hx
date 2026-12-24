@@ -306,7 +306,7 @@ private extern class Bindings {
 	@:native("flight_parse_aseprite_spritesheet_document")
 	public static function parseAsepriteSpritesheetDocument(a0:cpp.ConstCharStar, a1:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_parse_atf")
-	public static function parseAtf(a0:cpp.Star<cpp.Void>, a1:Int):cpp.Star<cpp.Void>;
+	public static function parseAtf(a0:cpp.RawConstPointer<cpp.UInt8>, a1:Int):cpp.Star<cpp.Void>;
 	@:native("flight_parse_atf_result_free")
 	public static function parseAtfResultFree(a0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_parse_atf_result_get")
@@ -316,7 +316,7 @@ private extern class Bindings {
 	@:native("flight_parse_awd2")
 	public static function parseAwd2(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_parse_awd2_header")
-	public static function parseAwd2Header(a0:cpp.Star<cpp.Void>, a1:Int, a2:cpp.Star<cpp.Void>, a3:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function parseAwd2Header(a0:cpp.RawConstPointer<cpp.UInt8>, a1:Int, a2:cpp.Star<cpp.Void>, a3:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_parse_backend_explanation_layer")
 	public static function parseBackendExplanationLayer(a0:cpp.ConstCharStar):Int;
 	@:native("flight_parse_backend_explanation_viability")
@@ -324,13 +324,13 @@ private extern class Bindings {
 	@:native("flight_parse_backend_operation_explanation_layer")
 	public static function parseBackendOperationExplanationLayer(a0:cpp.ConstCharStar):Int;
 	@:native("flight_parse_basis")
-	public static function parseBasis(a0:cpp.Star<cpp.Void>, a1:Int):cpp.Star<cpp.Void>;
+	public static function parseBasis(a0:cpp.RawConstPointer<cpp.UInt8>, a1:Int):cpp.Star<cpp.Void>;
 	@:native("flight_parse_bitmap_fingerprint")
 	public static function parseBitmapFingerprint(a0:cpp.ConstCharStar):cpp.Star<cpp.Void>;
 	@:native("flight_parse_bitmap_font")
-	public static function parseBitmapFont(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int, a3:cpp.ConstCharStar, a4:cpp.Star<cpp.Void>, a5:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function parseBitmapFont(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.UInt8>, a2:Int, a3:cpp.ConstCharStar, a4:cpp.Star<cpp.Void>, a5:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_parse_bitmap_font_binary")
-	public static function parseBitmapFontBinary(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int, a3:cpp.Star<cpp.Void>, a4:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function parseBitmapFontBinary(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.UInt8>, a2:Int, a3:cpp.Star<cpp.Void>, a4:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_parse_bitmap_font_fnt")
 	public static function parseBitmapFontFnt(a0:cpp.Star<cpp.Void>, a1:cpp.ConstCharStar, a2:cpp.Star<cpp.Void>, a3:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_parse_bitmap_font_json")
@@ -350,7 +350,7 @@ private extern class Bindings {
 	@:native("flight_parse_collada_with_decoders")
 	public static function parseColladaWithDecoders(a0:cpp.ConstCharStar, a1:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, a2:Int, a3:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_parse_color_chunk")
-	public static function parseColorChunk(a0:cpp.Star<cpp.Void>, a1:Int, a2:Int, a3:Int):cpp.Star<cpp.Void>;
+	public static function parseColorChunk(a0:cpp.RawConstPointer<cpp.UInt8>, a1:Int, a2:Int, a3:Int):cpp.Star<cpp.Void>;
 	@:native("flight_parse_cookie_header")
 	public static function parseCookieHeader(a0:cpp.ConstCharStar):cpp.Star<cpp.Void>;
 	@:native("flight_parse_cookie_header_result_free")
@@ -360,7 +360,7 @@ private extern class Bindings {
 	@:native("flight_parse_cookie_header_result_len")
 	public static function parseCookieHeaderResultLen(a0:cpp.Star<cpp.Void>):Int;
 	@:native("flight_parse_dds")
-	public static function parseDds(a0:cpp.Star<cpp.Void>, a1:Int):cpp.Star<cpp.Void>;
+	public static function parseDds(a0:cpp.RawConstPointer<cpp.UInt8>, a1:Int):cpp.Star<cpp.Void>;
 	@:native("flight_parse_dragon_bones_bone_transform")
 	public static function parseDragonBonesBoneTransform(a0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_parse_dragon_bones_requirements")
@@ -376,7 +376,7 @@ private extern class Bindings {
 	@:native("flight_parse_glb")
 	public static function parseGlb(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_parse_glb_requirements")
-	public static function parseGlbRequirements(a0:cpp.Star<cpp.Void>, a1:Int):cpp.Star<cpp.Void>;
+	public static function parseGlbRequirements(a0:cpp.RawConstPointer<cpp.UInt8>, a1:Int):cpp.Star<cpp.Void>;
 	@:native("flight_parse_glb_with_core_feature_handlers")
 	public static function parseGlbWithCoreFeatureHandlers(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, a2:Int, a3:cpp.Star<cpp.Void>, a4:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_parse_gltf")
@@ -386,7 +386,7 @@ private extern class Bindings {
 	@:native("flight_parse_gltf_with_core_feature_handlers")
 	public static function parseGltfWithCoreFeatureHandlers(a0:cpp.ConstCharStar, a1:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, a2:Int, a3:cpp.Star<cpp.Void>, a4:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_parse_ktx2")
-	public static function parseKtx2(a0:cpp.Star<cpp.Void>, a1:Int):cpp.Star<cpp.Void>;
+	public static function parseKtx2(a0:cpp.RawConstPointer<cpp.UInt8>, a1:Int):cpp.Star<cpp.Void>;
 	@:native("flight_parse_libgdx_atlas_spritesheet")
 	public static function parseLibgdxAtlasSpritesheet(a0:cpp.ConstCharStar, a1:cpp.Star<cpp.Void>, a2:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_parse_libgdx_particle")
@@ -398,11 +398,11 @@ private extern class Bindings {
 	@:native("flight_parse_lottie_requirements")
 	public static function parseLottieRequirements(a0:cpp.ConstCharStar):cpp.Star<cpp.Void>;
 	@:native("flight_parse_md2")
-	public static function parseMd2(a0:cpp.Star<cpp.Void>, a1:Int, a2:cpp.Star<cpp.Void>, a3:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function parseMd2(a0:cpp.RawConstPointer<cpp.UInt8>, a1:Int, a2:cpp.Star<cpp.Void>, a3:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_parse_md2_requirements")
-	public static function parseMd2Requirements(a0:cpp.Star<cpp.Void>, a1:Int):cpp.Star<cpp.Void>;
+	public static function parseMd2Requirements(a0:cpp.RawConstPointer<cpp.UInt8>, a1:Int):cpp.Star<cpp.Void>;
 	@:native("flight_parse_md2_with_section_handlers")
-	public static function parseMd2WithSectionHandlers(a0:cpp.Star<cpp.Void>, a1:Int, a2:cpp.Star<cpp.Void>, a3:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, a4:Int):cpp.Star<cpp.Void>;
+	public static function parseMd2WithSectionHandlers(a0:cpp.RawConstPointer<cpp.UInt8>, a1:Int, a2:cpp.Star<cpp.Void>, a3:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, a4:Int):cpp.Star<cpp.Void>;
 	@:native("flight_parse_md5_anim")
 	public static function parseMd5Anim(a0:cpp.ConstCharStar, a1:flight._cpp.FlightNodeArray, a2:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_parse_md5_anim_requirements")
@@ -450,9 +450,9 @@ private extern class Bindings {
 	@:native("flight_parse_registered_particle_format")
 	public static function parseRegisteredParticleFormat(a0:cpp.Star<cpp.Void>, a1:cpp.ConstCharStar, a2:cpp.ConstCharStar, a3:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_parse_rive_document")
-	public static function parseRiveDocument(a0:cpp.Star<cpp.Void>, a1:Int, a2:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function parseRiveDocument(a0:cpp.RawConstPointer<cpp.UInt8>, a1:Int, a2:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_parse_rive_requirements")
-	public static function parseRiveRequirements(a0:cpp.Star<cpp.Void>, a1:Int, a2:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function parseRiveRequirements(a0:cpp.RawConstPointer<cpp.UInt8>, a1:Int, a2:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_parse_scene_document_yaml_subset")
 	public static function parseSceneDocumentYamlSubset(a0:cpp.ConstCharStar):cpp.Star<cpp.Void>;
 	@:native("flight_parse_set_cookie_header")
@@ -462,7 +462,7 @@ private extern class Bindings {
 	@:native("flight_parse_skeleton_2d")
 	public static function parseSkeleton2d(a0:cpp.ConstCharStar, a1:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_parse_spine_binary_requirements")
-	public static function parseSpineBinaryRequirements(a0:cpp.Star<cpp.Void>, a1:Int):cpp.Star<cpp.Void>;
+	public static function parseSpineBinaryRequirements(a0:cpp.RawConstPointer<cpp.UInt8>, a1:Int):cpp.Star<cpp.Void>;
 	@:native("flight_parse_spine_color")
 	public static function parseSpineColor(a0:cpp.Star<cpp.Void>):Int;
 	@:native("flight_parse_spine_draw_order_timeline")
@@ -476,11 +476,11 @@ private extern class Bindings {
 	@:native("flight_parse_spine_skeleton")
 	public static function parseSpineSkeleton(a0:cpp.ConstCharStar, a1:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_parse_spine_skeleton_binary")
-	public static function parseSpineSkeletonBinary(a0:cpp.Star<cpp.Void>, a1:Int, a2:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function parseSpineSkeletonBinary(a0:cpp.RawConstPointer<cpp.UInt8>, a1:Int, a2:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_parse_spine_skeleton_binary_versioned")
-	public static function parseSpineSkeletonBinaryVersioned(a0:cpp.Star<cpp.Void>, a1:Int, a2:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function parseSpineSkeletonBinaryVersioned(a0:cpp.RawConstPointer<cpp.UInt8>, a1:Int, a2:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_parse_spine_skeleton_binary_with_registry")
-	public static function parseSpineSkeletonBinaryWithRegistry(a0:cpp.Star<cpp.Void>, a1:Int, a2:cpp.Star<cpp.Void>, a3:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function parseSpineSkeletonBinaryWithRegistry(a0:cpp.RawConstPointer<cpp.UInt8>, a1:Int, a2:cpp.Star<cpp.Void>, a3:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_parse_spine_skeleton_with_registry")
 	public static function parseSpineSkeletonWithRegistry(a0:cpp.ConstCharStar, a1:cpp.Star<cpp.Void>, a2:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_parse_spritesheet")
@@ -494,9 +494,9 @@ private extern class Bindings {
 	@:native("flight_parse_starling_spritesheet_document")
 	public static function parseStarlingSpritesheetDocument(a0:cpp.ConstCharStar, a1:cpp.Star<cpp.Void>, a2:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_parse_stl")
-	public static function parseStl(a0:cpp.Star<cpp.Void>, a1:Int, a2:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function parseStl(a0:cpp.RawConstPointer<cpp.UInt8>, a1:Int, a2:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_parse_stl_requirements")
-	public static function parseStlRequirements(a0:cpp.Star<cpp.Void>, a1:Int):cpp.Star<cpp.Void>;
+	public static function parseStlRequirements(a0:cpp.RawConstPointer<cpp.UInt8>, a1:Int):cpp.Star<cpp.Void>;
 	@:native("flight_parse_svg_path_data")
 	public static function parseSvgPathData(a0:cpp.ConstCharStar):cpp.Star<cpp.Void>;
 	@:native("flight_parse_svg_requirements")
@@ -524,17 +524,17 @@ private extern class Bindings {
 	@:native("flight_parse_texture_packer_spritesheet_document")
 	public static function parseTexturePackerSpritesheetDocument(a0:cpp.ConstCharStar, a1:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_parse_three_ds_camera")
-	public static function parseThreeDsCamera(a0:cpp.Star<cpp.Void>, a1:Int, a2:Int, a3:Int, a4:cpp.ConstCharStar, a5:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function parseThreeDsCamera(a0:cpp.RawConstPointer<cpp.UInt8>, a1:Int, a2:Int, a3:Int, a4:cpp.ConstCharStar, a5:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_parse_three_ds_document_with_dispatch")
-	public static function parseThreeDsDocumentWithDispatch(a0:cpp.Star<cpp.Void>, a1:Int, a2:cpp.Star<cpp.Void>, a3:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function parseThreeDsDocumentWithDispatch(a0:cpp.RawConstPointer<cpp.UInt8>, a1:Int, a2:cpp.Star<cpp.Void>, a3:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_parse_three_ds_light")
-	public static function parseThreeDsLight(a0:cpp.Star<cpp.Void>, a1:Int, a2:Int, a3:Int, a4:cpp.ConstCharStar, a5:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function parseThreeDsLight(a0:cpp.RawConstPointer<cpp.UInt8>, a1:Int, a2:Int, a3:Int, a4:cpp.ConstCharStar, a5:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_parse_three_ds_material")
-	public static function parseThreeDsMaterial(a0:cpp.Star<cpp.Void>, a1:Int, a2:Int, a3:Int):cpp.Star<cpp.Void>;
+	public static function parseThreeDsMaterial(a0:cpp.RawConstPointer<cpp.UInt8>, a1:Int, a2:Int, a3:Int):cpp.Star<cpp.Void>;
 	@:native("flight_parse_three_ds_requirements")
-	public static function parseThreeDsRequirements(a0:cpp.Star<cpp.Void>, a1:Int):cpp.Star<cpp.Void>;
+	public static function parseThreeDsRequirements(a0:cpp.RawConstPointer<cpp.UInt8>, a1:Int):cpp.Star<cpp.Void>;
 	@:native("flight_parse_three_ds_trimesh")
-	public static function parseThreeDsTrimesh(a0:cpp.Star<cpp.Void>, a1:Int, a2:Int, a3:Int, a4:cpp.ConstCharStar, a5:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function parseThreeDsTrimesh(a0:cpp.RawConstPointer<cpp.UInt8>, a1:Int, a2:Int, a3:Int, a4:cpp.ConstCharStar, a5:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_parse_tiled_color")
 	public static function parseTiledColor(a0:cpp.ConstCharStar):haxe.Int64;
 	@:native("flight_parse_tiled_tileset")
@@ -625,7 +625,7 @@ class NativeParse {
 		#end
 		return result == null ? null : flight.nativeapi.Handles.HandleAsepriteParsed.fromRaw(result);
 	}
-	public static inline function parseAtf(a0:flight.nativeapi.Handles.Handleu8, a1:Int):flight.nativeapi.Handles.HandleVecOfTextureContainer {
+	public static inline function parseAtf(a0:flight.nativeapi.Handles.HandleUint8TConst, a1:Int):flight.nativeapi.Handles.HandleVecOfTextureContainer {
 		#if hl
 		var result = Bindings.parseAtf((a0 == null ? null : a0.raw), a1);
 		#else
@@ -664,7 +664,7 @@ class NativeParse {
 		#end
 		return result == null ? null : flight.nativeapi.Handles.HandleRefOfScene3DDocument.fromRaw(result);
 	}
-	public static inline function parseAwd2Header(a0:flight.nativeapi.Handles.Handleu8, a1:Int, a2:flight.nativeapi.Handles.HandleHostDecompressDeflateCapability, a3:flight.nativeapi.Handles.HandleHostDecompressLzmaCapability):flight.nativeapi.Handles.HandleAwd2Header {
+	public static inline function parseAwd2Header(a0:flight.nativeapi.Handles.HandleUint8TConst, a1:Int, a2:flight.nativeapi.Handles.HandleHostDecompressDeflateCapability, a3:flight.nativeapi.Handles.HandleHostDecompressLzmaCapability):flight.nativeapi.Handles.HandleAwd2Header {
 		#if hl
 		var result = Bindings.parseAwd2Header((a0 == null ? null : a0.raw), a1, (a2 == null ? null : a2.raw), (a3 == null ? null : a3.raw));
 		#else
@@ -696,7 +696,7 @@ class NativeParse {
 		#end
 		return result;
 	}
-	public static inline function parseBasis(a0:flight.nativeapi.Handles.Handleu8, a1:Int):flight.nativeapi.Handles.HandleTextureContainer {
+	public static inline function parseBasis(a0:flight.nativeapi.Handles.HandleUint8TConst, a1:Int):flight.nativeapi.Handles.HandleTextureContainer {
 		#if hl
 		var result = Bindings.parseBasis((a0 == null ? null : a0.raw), a1);
 		#else
@@ -712,7 +712,7 @@ class NativeParse {
 		#end
 		return result == null ? null : flight.nativeapi.Handles.HandleBitmapFingerprint.fromRaw(result);
 	}
-	public static inline function parseBitmapFont(a0:flight.nativeapi.Handles.HandleBitmapFontFormatRegistry, a1:flight.nativeapi.Handles.Handleu8, a2:Int, a3:String, a4:flight.nativeapi.Handles.HandleBitmapFontParseOptions, a5:flight.nativeapi.Handles.HandleFfiImportDiagnosticList):flight.nativeapi.Handles.HandleRefOfBitmapFont {
+	public static inline function parseBitmapFont(a0:flight.nativeapi.Handles.HandleBitmapFontFormatRegistry, a1:flight.nativeapi.Handles.HandleUint8TConst, a2:Int, a3:String, a4:flight.nativeapi.Handles.HandleBitmapFontParseOptions, a5:flight.nativeapi.Handles.HandleFfiImportDiagnosticList):flight.nativeapi.Handles.HandleRefOfBitmapFont {
 		#if hl
 		var result = Bindings.parseBitmapFont((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2, (a3 == null ? null : @:privateAccess a3.toUtf8()), (a4 == null ? null : a4.raw), (a5 == null ? null : a5.raw));
 		#else
@@ -720,7 +720,7 @@ class NativeParse {
 		#end
 		return result == null ? null : flight.nativeapi.Handles.HandleRefOfBitmapFont.fromRaw(result);
 	}
-	public static inline function parseBitmapFontBinary(a0:flight.nativeapi.Handles.HandleBitmapFontGuardStateRef, a1:flight.nativeapi.Handles.Handleu8, a2:Int, a3:flight.nativeapi.Handles.HandleBitmapFontParseOptions, a4:flight.nativeapi.Handles.HandleFfiImportDiagnosticList):flight.nativeapi.Handles.HandleRefOfBitmapFont {
+	public static inline function parseBitmapFontBinary(a0:flight.nativeapi.Handles.HandleBitmapFontGuardStateRef, a1:flight.nativeapi.Handles.HandleUint8TConst, a2:Int, a3:flight.nativeapi.Handles.HandleBitmapFontParseOptions, a4:flight.nativeapi.Handles.HandleFfiImportDiagnosticList):flight.nativeapi.Handles.HandleRefOfBitmapFont {
 		#if hl
 		var result = Bindings.parseBitmapFontBinary((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2, (a3 == null ? null : a3.raw), (a4 == null ? null : a4.raw));
 		#else
@@ -800,7 +800,7 @@ class NativeParse {
 		#end
 		return result == null ? null : flight.nativeapi.Handles.HandleColladaParseResult.fromRaw(result);
 	}
-	public static inline function parseColorChunk(a0:flight.nativeapi.Handles.Handleu8, a1:Int, a2:Int, a3:Int):flight.nativeapi.Handles.HandleOpaque {
+	public static inline function parseColorChunk(a0:flight.nativeapi.Handles.HandleUint8TConst, a1:Int, a2:Int, a3:Int):flight.nativeapi.Handles.HandleOpaque {
 		#if hl
 		var result = Bindings.parseColorChunk((a0 == null ? null : a0.raw), a1, a2, a3);
 		#else
@@ -839,7 +839,7 @@ class NativeParse {
 		#end
 		return result;
 	}
-	public static inline function parseDds(a0:flight.nativeapi.Handles.Handleu8, a1:Int):flight.nativeapi.Handles.HandleTextureContainer {
+	public static inline function parseDds(a0:flight.nativeapi.Handles.HandleUint8TConst, a1:Int):flight.nativeapi.Handles.HandleTextureContainer {
 		#if hl
 		var result = Bindings.parseDds((a0 == null ? null : a0.raw), a1);
 		#else
@@ -903,7 +903,7 @@ class NativeParse {
 		#end
 		return result == null ? null : flight.nativeapi.Handles.HandleRefOfScene3DDocument.fromRaw(result);
 	}
-	public static inline function parseGlbRequirements(a0:flight.nativeapi.Handles.Handleu8, a1:Int):flight.nativeapi.Handles.HandleRequirementSet {
+	public static inline function parseGlbRequirements(a0:flight.nativeapi.Handles.HandleUint8TConst, a1:Int):flight.nativeapi.Handles.HandleRequirementSet {
 		#if hl
 		var result = Bindings.parseGlbRequirements((a0 == null ? null : a0.raw), a1);
 		#else
@@ -943,7 +943,7 @@ class NativeParse {
 		#end
 		return result == null ? null : flight.nativeapi.Handles.HandleRefOfScene3DDocument.fromRaw(result);
 	}
-	public static inline function parseKtx2(a0:flight.nativeapi.Handles.Handleu8, a1:Int):flight.nativeapi.Handles.HandleTextureContainer {
+	public static inline function parseKtx2(a0:flight.nativeapi.Handles.HandleUint8TConst, a1:Int):flight.nativeapi.Handles.HandleTextureContainer {
 		#if hl
 		var result = Bindings.parseKtx2((a0 == null ? null : a0.raw), a1);
 		#else
@@ -991,7 +991,7 @@ class NativeParse {
 		#end
 		return result == null ? null : flight.nativeapi.Handles.HandleRequirementSet.fromRaw(result);
 	}
-	public static inline function parseMd2(a0:flight.nativeapi.Handles.Handleu8, a1:Int, a2:flight.nativeapi.Handles.HandleFfiImportDiagnosticList, a3:flight.nativeapi.Handles.HandleMd2ImportOptions):flight.nativeapi.Handles.HandleRefOfScene3DDocument {
+	public static inline function parseMd2(a0:flight.nativeapi.Handles.HandleUint8TConst, a1:Int, a2:flight.nativeapi.Handles.HandleFfiImportDiagnosticList, a3:flight.nativeapi.Handles.HandleMd2ImportOptions):flight.nativeapi.Handles.HandleRefOfScene3DDocument {
 		#if hl
 		var result = Bindings.parseMd2((a0 == null ? null : a0.raw), a1, (a2 == null ? null : a2.raw), (a3 == null ? null : a3.raw));
 		#else
@@ -999,7 +999,7 @@ class NativeParse {
 		#end
 		return result == null ? null : flight.nativeapi.Handles.HandleRefOfScene3DDocument.fromRaw(result);
 	}
-	public static inline function parseMd2Requirements(a0:flight.nativeapi.Handles.Handleu8, a1:Int):flight.nativeapi.Handles.HandleRequirementSet {
+	public static inline function parseMd2Requirements(a0:flight.nativeapi.Handles.HandleUint8TConst, a1:Int):flight.nativeapi.Handles.HandleRequirementSet {
 		#if hl
 		var result = Bindings.parseMd2Requirements((a0 == null ? null : a0.raw), a1);
 		#else
@@ -1007,7 +1007,7 @@ class NativeParse {
 		#end
 		return result == null ? null : flight.nativeapi.Handles.HandleRequirementSet.fromRaw(result);
 	}
-	public static inline function parseMd2WithSectionHandlers(a0:flight.nativeapi.Handles.Handleu8, a1:Int, a2:flight.nativeapi.Handles.HandleFfiImportDiagnosticList, a3:flight.nativeapi.Handles.HandleVoidPtrConstConst, a4:Int):flight.nativeapi.Handles.HandleRefOfScene3DDocument {
+	public static inline function parseMd2WithSectionHandlers(a0:flight.nativeapi.Handles.HandleUint8TConst, a1:Int, a2:flight.nativeapi.Handles.HandleFfiImportDiagnosticList, a3:flight.nativeapi.Handles.HandleVoidPtrConstConst, a4:Int):flight.nativeapi.Handles.HandleRefOfScene3DDocument {
 		#if hl
 		var result = Bindings.parseMd2WithSectionHandlers((a0 == null ? null : a0.raw), a1, (a2 == null ? null : a2.raw), (a3 == null ? null : a3.raw), a4);
 		#else
@@ -1199,7 +1199,7 @@ class NativeParse {
 		#end
 		return result == null ? null : flight.nativeapi.Handles.HandleParticleConfigParseResult.fromRaw(result);
 	}
-	public static inline function parseRiveDocument(a0:flight.nativeapi.Handles.Handleu8, a1:Int, a2:flight.nativeapi.Handles.HandleFfiImportDiagnosticList):flight.nativeapi.Handles.HandleRiveDocument {
+	public static inline function parseRiveDocument(a0:flight.nativeapi.Handles.HandleUint8TConst, a1:Int, a2:flight.nativeapi.Handles.HandleFfiImportDiagnosticList):flight.nativeapi.Handles.HandleRiveDocument {
 		#if hl
 		var result = Bindings.parseRiveDocument((a0 == null ? null : a0.raw), a1, (a2 == null ? null : a2.raw));
 		#else
@@ -1207,7 +1207,7 @@ class NativeParse {
 		#end
 		return result == null ? null : flight.nativeapi.Handles.HandleRiveDocument.fromRaw(result);
 	}
-	public static inline function parseRiveRequirements(a0:flight.nativeapi.Handles.Handleu8, a1:Int, a2:flight.nativeapi.Handles.HandleFfiImportDiagnosticList):flight.nativeapi.Handles.HandleRequirementSet {
+	public static inline function parseRiveRequirements(a0:flight.nativeapi.Handles.HandleUint8TConst, a1:Int, a2:flight.nativeapi.Handles.HandleFfiImportDiagnosticList):flight.nativeapi.Handles.HandleRequirementSet {
 		#if hl
 		var result = Bindings.parseRiveRequirements((a0 == null ? null : a0.raw), a1, (a2 == null ? null : a2.raw));
 		#else
@@ -1247,7 +1247,7 @@ class NativeParse {
 		#end
 		return result == null ? null : flight.nativeapi.Handles.HandleSkeleton2DImport.fromRaw(result);
 	}
-	public static inline function parseSpineBinaryRequirements(a0:flight.nativeapi.Handles.Handleu8, a1:Int):flight.nativeapi.Handles.HandleRequirementSet {
+	public static inline function parseSpineBinaryRequirements(a0:flight.nativeapi.Handles.HandleUint8TConst, a1:Int):flight.nativeapi.Handles.HandleRequirementSet {
 		#if hl
 		var result = Bindings.parseSpineBinaryRequirements((a0 == null ? null : a0.raw), a1);
 		#else
@@ -1303,7 +1303,7 @@ class NativeParse {
 		#end
 		return result == null ? null : flight.nativeapi.Handles.HandleSkeleton2DImport.fromRaw(result);
 	}
-	public static inline function parseSpineSkeletonBinary(a0:flight.nativeapi.Handles.Handleu8, a1:Int, a2:flight.nativeapi.Handles.HandleFfiImportDiagnosticList):flight.nativeapi.Handles.HandleSkeleton2DImport {
+	public static inline function parseSpineSkeletonBinary(a0:flight.nativeapi.Handles.HandleUint8TConst, a1:Int, a2:flight.nativeapi.Handles.HandleFfiImportDiagnosticList):flight.nativeapi.Handles.HandleSkeleton2DImport {
 		#if hl
 		var result = Bindings.parseSpineSkeletonBinary((a0 == null ? null : a0.raw), a1, (a2 == null ? null : a2.raw));
 		#else
@@ -1311,7 +1311,7 @@ class NativeParse {
 		#end
 		return result == null ? null : flight.nativeapi.Handles.HandleSkeleton2DImport.fromRaw(result);
 	}
-	public static inline function parseSpineSkeletonBinaryVersioned(a0:flight.nativeapi.Handles.Handleu8, a1:Int, a2:flight.nativeapi.Handles.HandleFfiImportDiagnosticList):flight.nativeapi.Handles.HandleSkeleton2DImport {
+	public static inline function parseSpineSkeletonBinaryVersioned(a0:flight.nativeapi.Handles.HandleUint8TConst, a1:Int, a2:flight.nativeapi.Handles.HandleFfiImportDiagnosticList):flight.nativeapi.Handles.HandleSkeleton2DImport {
 		#if hl
 		var result = Bindings.parseSpineSkeletonBinaryVersioned((a0 == null ? null : a0.raw), a1, (a2 == null ? null : a2.raw));
 		#else
@@ -1319,7 +1319,7 @@ class NativeParse {
 		#end
 		return result == null ? null : flight.nativeapi.Handles.HandleSkeleton2DImport.fromRaw(result);
 	}
-	public static inline function parseSpineSkeletonBinaryWithRegistry(a0:flight.nativeapi.Handles.Handleu8, a1:Int, a2:flight.nativeapi.Handles.HandleSpineBinaryRegistry, a3:flight.nativeapi.Handles.HandleFfiImportDiagnosticList):flight.nativeapi.Handles.HandleSkeleton2DImport {
+	public static inline function parseSpineSkeletonBinaryWithRegistry(a0:flight.nativeapi.Handles.HandleUint8TConst, a1:Int, a2:flight.nativeapi.Handles.HandleSpineBinaryRegistry, a3:flight.nativeapi.Handles.HandleFfiImportDiagnosticList):flight.nativeapi.Handles.HandleSkeleton2DImport {
 		#if hl
 		var result = Bindings.parseSpineSkeletonBinaryWithRegistry((a0 == null ? null : a0.raw), a1, (a2 == null ? null : a2.raw), (a3 == null ? null : a3.raw));
 		#else
@@ -1375,7 +1375,7 @@ class NativeParse {
 		#end
 		return result == null ? null : flight.nativeapi.Handles.HandleStarlingParsed.fromRaw(result);
 	}
-	public static inline function parseStl(a0:flight.nativeapi.Handles.Handleu8, a1:Int, a2:flight.nativeapi.Handles.HandleStlImportOptions):flight.nativeapi.Handles.HandleMeshGeometry {
+	public static inline function parseStl(a0:flight.nativeapi.Handles.HandleUint8TConst, a1:Int, a2:flight.nativeapi.Handles.HandleStlImportOptions):flight.nativeapi.Handles.HandleMeshGeometry {
 		#if hl
 		var result = Bindings.parseStl((a0 == null ? null : a0.raw), a1, (a2 == null ? null : a2.raw));
 		#else
@@ -1383,7 +1383,7 @@ class NativeParse {
 		#end
 		return result == null ? null : flight.nativeapi.Handles.HandleMeshGeometry.fromRaw(result);
 	}
-	public static inline function parseStlRequirements(a0:flight.nativeapi.Handles.Handleu8, a1:Int):flight.nativeapi.Handles.HandleRequirementSet {
+	public static inline function parseStlRequirements(a0:flight.nativeapi.Handles.HandleUint8TConst, a1:Int):flight.nativeapi.Handles.HandleRequirementSet {
 		#if hl
 		var result = Bindings.parseStlRequirements((a0 == null ? null : a0.raw), a1);
 		#else
@@ -1489,7 +1489,7 @@ class NativeParse {
 		#end
 		return result == null ? null : flight.nativeapi.Handles.HandleTexturePackerParsed.fromRaw(result);
 	}
-	public static inline function parseThreeDsCamera(a0:flight.nativeapi.Handles.Handleu8, a1:Int, a2:Int, a3:Int, a4:String, a5:flight.nativeapi.Handles.HandleFfiVecHandleOfThreeDsDropTallyEntry):flight.nativeapi.Handles.HandleThreeDsCamera {
+	public static inline function parseThreeDsCamera(a0:flight.nativeapi.Handles.HandleUint8TConst, a1:Int, a2:Int, a3:Int, a4:String, a5:flight.nativeapi.Handles.HandleFfiVecHandleOfThreeDsDropTallyEntry):flight.nativeapi.Handles.HandleThreeDsCamera {
 		#if hl
 		var result = Bindings.parseThreeDsCamera((a0 == null ? null : a0.raw), a1, a2, a3, (a4 == null ? null : @:privateAccess a4.toUtf8()), (a5 == null ? null : a5.raw));
 		#else
@@ -1497,7 +1497,7 @@ class NativeParse {
 		#end
 		return result == null ? null : flight.nativeapi.Handles.HandleThreeDsCamera.fromRaw(result);
 	}
-	public static inline function parseThreeDsDocumentWithDispatch(a0:flight.nativeapi.Handles.Handleu8, a1:Int, a2:flight.nativeapi.Handles.HandleFfiImportDiagnosticList, a3:flight.nativeapi.Handles.HandleThreeDsChunkDispatch):flight.nativeapi.Handles.HandleRefOfScene3DDocument {
+	public static inline function parseThreeDsDocumentWithDispatch(a0:flight.nativeapi.Handles.HandleUint8TConst, a1:Int, a2:flight.nativeapi.Handles.HandleFfiImportDiagnosticList, a3:flight.nativeapi.Handles.HandleThreeDsChunkDispatch):flight.nativeapi.Handles.HandleRefOfScene3DDocument {
 		#if hl
 		var result = Bindings.parseThreeDsDocumentWithDispatch((a0 == null ? null : a0.raw), a1, (a2 == null ? null : a2.raw), (a3 == null ? null : a3.raw));
 		#else
@@ -1505,7 +1505,7 @@ class NativeParse {
 		#end
 		return result == null ? null : flight.nativeapi.Handles.HandleRefOfScene3DDocument.fromRaw(result);
 	}
-	public static inline function parseThreeDsLight(a0:flight.nativeapi.Handles.Handleu8, a1:Int, a2:Int, a3:Int, a4:String, a5:flight.nativeapi.Handles.HandleFfiVecHandleOfThreeDsDropTallyEntry):flight.nativeapi.Handles.HandleThreeDsLight {
+	public static inline function parseThreeDsLight(a0:flight.nativeapi.Handles.HandleUint8TConst, a1:Int, a2:Int, a3:Int, a4:String, a5:flight.nativeapi.Handles.HandleFfiVecHandleOfThreeDsDropTallyEntry):flight.nativeapi.Handles.HandleThreeDsLight {
 		#if hl
 		var result = Bindings.parseThreeDsLight((a0 == null ? null : a0.raw), a1, a2, a3, (a4 == null ? null : @:privateAccess a4.toUtf8()), (a5 == null ? null : a5.raw));
 		#else
@@ -1513,7 +1513,7 @@ class NativeParse {
 		#end
 		return result == null ? null : flight.nativeapi.Handles.HandleThreeDsLight.fromRaw(result);
 	}
-	public static inline function parseThreeDsMaterial(a0:flight.nativeapi.Handles.Handleu8, a1:Int, a2:Int, a3:Int):flight.nativeapi.Handles.HandleThreeDsMaterial {
+	public static inline function parseThreeDsMaterial(a0:flight.nativeapi.Handles.HandleUint8TConst, a1:Int, a2:Int, a3:Int):flight.nativeapi.Handles.HandleThreeDsMaterial {
 		#if hl
 		var result = Bindings.parseThreeDsMaterial((a0 == null ? null : a0.raw), a1, a2, a3);
 		#else
@@ -1521,7 +1521,7 @@ class NativeParse {
 		#end
 		return result == null ? null : flight.nativeapi.Handles.HandleThreeDsMaterial.fromRaw(result);
 	}
-	public static inline function parseThreeDsRequirements(a0:flight.nativeapi.Handles.Handleu8, a1:Int):flight.nativeapi.Handles.HandleRequirementSet {
+	public static inline function parseThreeDsRequirements(a0:flight.nativeapi.Handles.HandleUint8TConst, a1:Int):flight.nativeapi.Handles.HandleRequirementSet {
 		#if hl
 		var result = Bindings.parseThreeDsRequirements((a0 == null ? null : a0.raw), a1);
 		#else
@@ -1529,7 +1529,7 @@ class NativeParse {
 		#end
 		return result == null ? null : flight.nativeapi.Handles.HandleRequirementSet.fromRaw(result);
 	}
-	public static inline function parseThreeDsTrimesh(a0:flight.nativeapi.Handles.Handleu8, a1:Int, a2:Int, a3:Int, a4:String, a5:flight.nativeapi.Handles.HandleFfiVecHandleOfThreeDsDropTallyEntry):flight.nativeapi.Handles.HandleThreeDsMesh {
+	public static inline function parseThreeDsTrimesh(a0:flight.nativeapi.Handles.HandleUint8TConst, a1:Int, a2:Int, a3:Int, a4:String, a5:flight.nativeapi.Handles.HandleFfiVecHandleOfThreeDsDropTallyEntry):flight.nativeapi.Handles.HandleThreeDsMesh {
 		#if hl
 		var result = Bindings.parseThreeDsTrimesh((a0 == null ? null : a0.raw), a1, a2, a3, (a4 == null ? null : @:privateAccess a4.toUtf8()), (a5 == null ? null : a5.raw));
 		#else

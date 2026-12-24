@@ -43,63 +43,63 @@ extern class RawS {
 	@:native("flight_serialize_log_error_result_len")
 	public static function serializeLogErrorResultLen(arg0:cpp.Star<cpp.Void>):Int;
 	@:native("flight_set_abc_instruction_operands")
-	public static function setAbcInstructionOperands(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setAbcInstructionOperands(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Int64>, arg2:Int):Bool;
 	@:native("flight_set_accessibility_focus")
 	public static function setAccessibilityFocus(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar, arg2:cpp.RawPointer<cpp.UInt32>):Bool;
 	@:native("flight_set_accessibility_node")
 	public static function setAccessibilityNode(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.RawPointer<cpp.UInt32>):Bool;
 	@:native("flight_set_amf_double_vector_values")
-	public static function setAmfDoubleVectorValues(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setAmfDoubleVectorValues(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Float64>, arg2:Int):Bool;
 	@:native("flight_set_amf_int_vector_values")
-	public static function setAmfIntVectorValues(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setAmfIntVectorValues(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Int32>, arg2:Int):Bool;
 	@:native("flight_set_amf_uint_vector_values")
-	public static function setAmfUintVectorValues(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setAmfUintVectorValues(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.UInt32>, arg2:Int):Bool;
 	@:native("flight_set_animation_blend_tree_sample_scratch")
-	public static function setAnimationBlendTreeSampleScratch(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setAnimationBlendTreeSampleScratch(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Float64>, arg2:Int):Bool;
 	@:native("flight_set_animation_crossfade_channel_from_index")
 	public static function setAnimationCrossfadeChannelFromIndex(arg0:cpp.Star<cpp.Void>, arg1:Int):Bool;
 	@:native("flight_set_animation_crossfade_channel_to_index")
 	public static function setAnimationCrossfadeChannelToIndex(arg0:cpp.Star<cpp.Void>, arg1:Int):Bool;
 	@:native("flight_set_animation_crossfade_from_sample")
-	public static function setAnimationCrossfadeFromSample(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setAnimationCrossfadeFromSample(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Float64>, arg2:Int):Bool;
 	@:native("flight_set_animation_crossfade_to_sample")
-	public static function setAnimationCrossfadeToSample(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setAnimationCrossfadeToSample(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Float64>, arg2:Int):Bool;
 	@:native("flight_set_animation_layer_channel_indices")
-	public static function setAnimationLayerChannelIndices(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setAnimationLayerChannelIndices(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.SizeT>, arg2:Int):Bool;
 	@:native("flight_set_animation_layer_options_channel_indices")
-	public static function setAnimationLayerOptionsChannelIndices(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setAnimationLayerOptionsChannelIndices(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.SizeT>, arg2:Int):Bool;
 	@:native("flight_set_animation_layer_stack_sample_scratch")
-	public static function setAnimationLayerStackSampleScratch(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setAnimationLayerStackSampleScratch(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Float64>, arg2:Int):Bool;
 	@:native("flight_set_animation_root_motion_extractor_cycle_delta")
-	public static function setAnimationRootMotionExtractorCycleDelta(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setAnimationRootMotionExtractorCycleDelta(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Float64>, arg2:Int):Bool;
 	@:native("flight_set_animation_root_motion_extractor_from_motion")
-	public static function setAnimationRootMotionExtractorFromMotion(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setAnimationRootMotionExtractorFromMotion(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Float64>, arg2:Int):Bool;
 	@:native("flight_set_animation_root_motion_extractor_from_sample")
-	public static function setAnimationRootMotionExtractorFromSample(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setAnimationRootMotionExtractorFromSample(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Float64>, arg2:Int):Bool;
 	@:native("flight_set_animation_root_motion_extractor_power_scratch")
-	public static function setAnimationRootMotionExtractorPowerScratch(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setAnimationRootMotionExtractorPowerScratch(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Float64>, arg2:Int):Bool;
 	@:native("flight_set_animation_root_motion_extractor_start_sample")
-	public static function setAnimationRootMotionExtractorStartSample(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setAnimationRootMotionExtractorStartSample(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Float64>, arg2:Int):Bool;
 	@:native("flight_set_animation_root_motion_extractor_to_motion")
-	public static function setAnimationRootMotionExtractorToMotion(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setAnimationRootMotionExtractorToMotion(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Float64>, arg2:Int):Bool;
 	@:native("flight_set_animation_root_motion_extractor_to_sample")
-	public static function setAnimationRootMotionExtractorToSample(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setAnimationRootMotionExtractorToSample(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Float64>, arg2:Int):Bool;
 	@:native("flight_set_animation_sample_accumulator_values")
-	public static function setAnimationSampleAccumulatorValues(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setAnimationSampleAccumulatorValues(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Float64>, arg2:Int):Bool;
 	@:native("flight_set_animation_state_machine_from_sample")
-	public static function setAnimationStateMachineFromSample(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setAnimationStateMachineFromSample(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Float64>, arg2:Int):Bool;
 	@:native("flight_set_animation_state_machine_to_sample")
-	public static function setAnimationStateMachineToSample(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setAnimationStateMachineToSample(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Float64>, arg2:Int):Bool;
 	@:native("flight_set_animation_state_machine_transition_from_state_index")
 	public static function setAnimationStateMachineTransitionFromStateIndex(arg0:cpp.Star<cpp.Void>, arg1:Int):Bool;
 	@:native("flight_set_animation_state_machine_transition_to_state_index")
 	public static function setAnimationStateMachineTransitionToStateIndex(arg0:cpp.Star<cpp.Void>, arg1:Int):Bool;
 	@:native("flight_set_animation_track_times")
-	public static function setAnimationTrackTimes(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setAnimationTrackTimes(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Float64>, arg2:Int):Bool;
 	@:native("flight_set_animation_track_validation_diagnostic_index")
 	public static function setAnimationTrackValidationDiagnosticIndex(arg0:cpp.Star<cpp.Void>, arg1:Int):Bool;
 	@:native("flight_set_animation_track_values")
-	public static function setAnimationTrackValues(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setAnimationTrackValues(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Float64>, arg2:Int):Bool;
 	@:native("flight_set_app_badge_count")
 	public static function setAppBadgeCount(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:cpp.Function<cpp.RawPointer<cpp.Void>->Bool->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, arg3:cpp.Star<cpp.Void>):Void;
 	@:native("flight_set_app_dock_menu")
@@ -107,45 +107,45 @@ extern class RawS {
 	@:native("flight_set_app_menu")
 	public static function setAppMenu(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, arg2:Int):Bool;
 	@:native("flight_set_aseprite_meta_layers")
-	public static function setAsepriteMetaLayers(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Char>>, arg2:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Char>>, arg3:cpp.Star<cpp.Void>, arg4:Int):Bool;
+	public static function setAsepriteMetaLayers(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Char>>, arg2:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Char>>, arg3:cpp.RawConstPointer<cpp.Float32>, arg4:Int):Bool;
 	@:native("flight_set_awd2_block_handler_block_types")
-	public static function setAwd2BlockHandlerBlockTypes(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setAwd2BlockHandlerBlockTypes(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.UInt8>, arg2:Int):Bool;
 	@:native("flight_set_awd2_parse_state_skeleton_joint_node_indices")
-	public static function setAwd2ParseStateSkeletonJointNodeIndices(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setAwd2ParseStateSkeletonJointNodeIndices(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Int32>, arg2:Int):Bool;
 	@:native("flight_set_awd2_parsed_light_picker_light_ids")
-	public static function setAwd2ParsedLightPickerLightIds(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setAwd2ParsedLightPickerLightIds(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.UInt32>, arg2:Int):Bool;
 	@:native("flight_set_awd2_parsed_mesh_instance_material_ids")
-	public static function setAwd2ParsedMeshInstanceMaterialIds(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setAwd2ParsedMeshInstanceMaterialIds(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.UInt32>, arg2:Int):Bool;
 	@:native("flight_set_bitmap_convolution_options_matrix")
-	public static function setBitmapConvolutionOptionsMatrix(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setBitmapConvolutionOptionsMatrix(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Float32>, arg2:Int):Bool;
 	@:native("flight_set_bitmap_displacement_effect_map")
 	public static function setBitmapDisplacementEffectMap(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_set_bitmap_fingerprint_cells")
-	public static function setBitmapFingerprintCells(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setBitmapFingerprintCells(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.UInt8>, arg2:Int):Bool;
 	@:native("flight_set_bitmap_font_data_kerning")
-	public static function setBitmapFontDataKerning(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int):Bool;
+	public static function setBitmapFontDataKerning(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Float32>, arg2:cpp.RawConstPointer<cpp.UInt32>, arg3:cpp.RawConstPointer<cpp.UInt32>, arg4:Int):Bool;
 	@:native("flight_set_bitmap_font_glyph_order")
-	public static function setBitmapFontGlyphOrder(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setBitmapFontGlyphOrder(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.UInt32>, arg2:Int):Bool;
 	@:native("flight_set_bitmap_font_kerning_order")
-	public static function setBitmapFontKerningOrder(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setBitmapFontKerningOrder(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.UInt64>, arg2:Int):Bool;
 	@:native("flight_set_bitmap_font_parse_explanation_unresolved_pages")
-	public static function setBitmapFontParseExplanationUnresolvedPages(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setBitmapFontParseExplanationUnresolvedPages(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Int32>, arg2:Int):Bool;
 	@:native("flight_set_bitmap_font_parse_options_page_resolver")
 	public static function setBitmapFontParseOptionsPageResolver(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.Int32->cpp.RawConstPointer<cpp.Char>->cpp.RawPointer<cpp.Void>, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>):Bool;
 	@:native("flight_set_bitmap_histogram_alpha")
-	public static function setBitmapHistogramAlpha(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setBitmapHistogramAlpha(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.UInt32>, arg2:Int):Bool;
 	@:native("flight_set_bitmap_histogram_blue")
-	public static function setBitmapHistogramBlue(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setBitmapHistogramBlue(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.UInt32>, arg2:Int):Bool;
 	@:native("flight_set_bitmap_histogram_green")
-	public static function setBitmapHistogramGreen(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setBitmapHistogramGreen(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.UInt32>, arg2:Int):Bool;
 	@:native("flight_set_bitmap_histogram_red")
-	public static function setBitmapHistogramRed(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setBitmapHistogramRed(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.UInt32>, arg2:Int):Bool;
 	@:native("flight_set_bitmap_text_data_max_lines")
 	public static function setBitmapTextDataMaxLines(arg0:cpp.Star<cpp.Void>, arg1:Int):Bool;
 	@:native("flight_set_bitmap_text_missing_glyph_guard")
 	public static function setBitmapTextMissingGlyphGuard(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.UInt32->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>):Void;
 	@:native("flight_set_bitmap_text_missing_glyphs_missing_codepoints")
-	public static function setBitmapTextMissingGlyphsMissingCodepoints(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setBitmapTextMissingGlyphsMissingCodepoints(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.UInt32>, arg2:Int):Bool;
 	@:native("flight_set_bone2_d_parent_index")
 	public static function setBone2DParentIndex(arg0:cpp.Star<cpp.Void>, arg1:Int):Int;
 	@:native("flight_set_bone2_d_transform_mode")
@@ -153,41 +153,41 @@ extern class RawS {
 	@:native("flight_set_bounding_box_attachment2_d_point_count")
 	public static function setBoundingBoxAttachment2DPointCount(arg0:cpp.Star<cpp.Void>, arg1:Int):Int;
 	@:native("flight_set_bounding_box_attachment2_d_vertices")
-	public static function setBoundingBoxAttachment2DVertices(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setBoundingBoxAttachment2DVertices(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Float32>, arg2:Int):Bool;
 	@:native("flight_set_buffered_log_sink_options_size")
 	public static function setBufferedLogSinkOptionsSize(arg0:cpp.Star<cpp.Void>, arg1:Int):Bool;
 	@:native("flight_set_button_controller_disabled")
 	public static function setButtonControllerDisabled(arg0:cpp.Star<cpp.Void>, arg1:Bool):Void;
 	@:native("flight_set_clip_region_to_contours")
-	public static function setClipRegionToContours(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, arg2:cpp.Star<cpp.Void>, arg3:Int, arg4:Int):Void;
+	public static function setClipRegionToContours(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, arg2:cpp.RawConstPointer<cpp.SizeT>, arg3:Int, arg4:Int):Void;
 	@:native("flight_set_clipping_attachment2_d_end_slot_index")
 	public static function setClippingAttachment2DEndSlotIndex(arg0:cpp.Star<cpp.Void>, arg1:Int):Int;
 	@:native("flight_set_clipping_attachment2_d_point_count")
 	public static function setClippingAttachment2DPointCount(arg0:cpp.Star<cpp.Void>, arg1:Int):Int;
 	@:native("flight_set_clipping_attachment2_d_vertices")
-	public static function setClippingAttachment2DVertices(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setClippingAttachment2DVertices(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Float32>, arg2:Int):Bool;
 	@:native("flight_set_collada_build_context_root_node_indices")
-	public static function setColladaBuildContextRootNodeIndices(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setColladaBuildContextRootNodeIndices(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Int32>, arg2:Int):Bool;
 	@:native("flight_set_collada_decoded_animation_channel_in_tangents")
-	public static function setColladaDecodedAnimationChannelInTangents(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setColladaDecodedAnimationChannelInTangents(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Float64>, arg2:Int):Bool;
 	@:native("flight_set_collada_decoded_animation_channel_out_tangents")
-	public static function setColladaDecodedAnimationChannelOutTangents(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setColladaDecodedAnimationChannelOutTangents(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Float64>, arg2:Int):Bool;
 	@:native("flight_set_collada_decoded_animation_channel_times")
-	public static function setColladaDecodedAnimationChannelTimes(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setColladaDecodedAnimationChannelTimes(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Float64>, arg2:Int):Bool;
 	@:native("flight_set_collada_decoded_animation_channel_values")
-	public static function setColladaDecodedAnimationChannelValues(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setColladaDecodedAnimationChannelValues(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Float64>, arg2:Int):Bool;
 	@:native("flight_set_collada_decoded_morph_weights")
-	public static function setColladaDecodedMorphWeights(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setColladaDecodedMorphWeights(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Float64>, arg2:Int):Bool;
 	@:native("flight_set_collada_decoded_skin_bind_shape_matrix")
-	public static function setColladaDecodedSkinBindShapeMatrix(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setColladaDecodedSkinBindShapeMatrix(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Float64>, arg2:Int):Bool;
 	@:native("flight_set_collision_convex3_d_points")
-	public static function setCollisionConvex3DPoints(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setCollisionConvex3DPoints(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Float64>, arg2:Int):Bool;
 	@:native("flight_set_collision_heightfield3_d_heights")
-	public static function setCollisionHeightfield3DHeights(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setCollisionHeightfield3DHeights(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Float64>, arg2:Int):Bool;
 	@:native("flight_set_collision_heightfield3d_ref_value")
 	public static function setCollisionHeightfield3dRefValue(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_set_collision_polygon2_d_points")
-	public static function setCollisionPolygon2DPoints(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setCollisionPolygon2DPoints(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Float64>, arg2:Int):Bool;
 	@:native("flight_set_collision_test_explanation2_d_shape_index")
 	public static function setCollisionTestExplanation2DShapeIndex(arg0:cpp.Star<cpp.Void>, arg1:Int):Bool;
 	@:native("flight_set_collision_test_explanation3_d_shape_index")
@@ -197,31 +197,31 @@ extern class RawS {
 	@:native("flight_set_collision_test_guard3d")
 	public static function setCollisionTestGuard3d(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Void;
 	@:native("flight_set_collision_triangle_mesh3_d_indices")
-	public static function setCollisionTriangleMesh3DIndices(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setCollisionTriangleMesh3DIndices(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.SizeT>, arg2:Int):Bool;
 	@:native("flight_set_collision_triangle_mesh3_d_points")
-	public static function setCollisionTriangleMesh3DPoints(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setCollisionTriangleMesh3DPoints(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Float64>, arg2:Int):Bool;
 	@:native("flight_set_collision_triangle_mesh3d_ref_value")
 	public static function setCollisionTriangleMesh3dRefValue(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_set_color_lut_samples")
-	public static function setColorLutSamples(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setColorLutSamples(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Float32>, arg2:Int):Bool;
 	@:native("flight_set_combo_box_controller_open")
 	public static function setComboBoxControllerOpen(arg0:cpp.Star<cpp.Void>, arg1:Bool):Void;
 	@:native("flight_set_command_dispatch_explanation_missing_kind")
 	public static function setCommandDispatchExplanationMissingKind(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar):Bool;
 	@:native("flight_set_convolution_effect_matrix")
-	public static function setConvolutionEffectMatrix(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setConvolutionEffectMatrix(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Float32>, arg2:Int):Bool;
 	@:native("flight_set_cube_texture_face")
 	public static function setCubeTextureFace(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:cpp.Star<cpp.Void>):Void;
 	@:native("flight_set_custom_shader_material_texture")
 	public static function setCustomShaderMaterialTexture(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar, arg2:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_set_custom_shader_material_uniform")
-	public static function setCustomShaderMaterialUniform(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar, arg2:cpp.Star<cpp.Void>, arg3:Int):Bool;
+	public static function setCustomShaderMaterialUniform(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar, arg2:cpp.RawConstPointer<cpp.Float32>, arg3:Int):Bool;
 	@:native("flight_set_decoded_image_data")
-	public static function setDecodedImageData(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setDecodedImageData(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.UInt8>, arg2:Int):Bool;
 	@:native("flight_set_directional_light_cascade_splits")
-	public static function setDirectionalLightCascadeSplits(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setDirectionalLightCascadeSplits(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Float64>, arg2:Int):Bool;
 	@:native("flight_set_directional_light_options_cascade_splits")
-	public static function setDirectionalLightOptionsCascadeSplits(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setDirectionalLightOptionsCascadeSplits(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Float64>, arg2:Int):Bool;
 	@:native("flight_set_entity_uid")
 	public static function setEntityUid(arg0:flight._cpp.FlightNode, arg1:cpp.ConstCharStar):Bool;
 	@:native("flight_set_file_dialog_handle_operations_read_binary")
@@ -259,49 +259,49 @@ extern class RawS {
 	@:native("flight_set_gl_render_options_fragment_stroke_tessellator_mode")
 	public static function setGlRenderOptionsFragmentStrokeTessellatorMode(arg0:cpp.Star<cpp.Void>, arg1:Int):Bool;
 	@:native("flight_set_gltf_draco_mesh_attribute")
-	public static function setGltfDracoMeshAttribute(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar, arg2:cpp.Star<cpp.Void>, arg3:Int):Bool;
+	public static function setGltfDracoMeshAttribute(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar, arg2:cpp.RawConstPointer<cpp.Float32>, arg3:Int):Bool;
 	@:native("flight_set_gltf_draco_mesh_indices")
-	public static function setGltfDracoMeshIndices(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setGltfDracoMeshIndices(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.UInt32>, arg2:Int):Bool;
 	@:native("flight_set_gltf_draco_mesh_vertex_count_ref")
 	public static function setGltfDracoMeshVertexCountRef(arg0:cpp.Star<cpp.Void>, arg1:Int):Bool;
 	@:native("flight_set_gltf_import_options_draco_registry")
 	public static function setGltfImportOptionsDracoRegistry(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_set_gltf_material_emissive_factor")
-	public static function setGltfMaterialEmissiveFactor(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setGltfMaterialEmissiveFactor(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Float64>, arg2:Int):Bool;
 	@:native("flight_set_gltf_materials_pbr_specular_glossiness_diffuse_factor")
-	public static function setGltfMaterialsPbrSpecularGlossinessDiffuseFactor(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setGltfMaterialsPbrSpecularGlossinessDiffuseFactor(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Float64>, arg2:Int):Bool;
 	@:native("flight_set_gltf_materials_pbr_specular_glossiness_specular_factor")
-	public static function setGltfMaterialsPbrSpecularGlossinessSpecularFactor(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setGltfMaterialsPbrSpecularGlossinessSpecularFactor(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Float64>, arg2:Int):Bool;
 	@:native("flight_set_gltf_materials_sheen_sheen_color_factor")
-	public static function setGltfMaterialsSheenSheenColorFactor(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setGltfMaterialsSheenSheenColorFactor(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Float64>, arg2:Int):Bool;
 	@:native("flight_set_gltf_materials_specular_specular_color_factor")
-	public static function setGltfMaterialsSpecularSpecularColorFactor(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setGltfMaterialsSpecularSpecularColorFactor(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Float64>, arg2:Int):Bool;
 	@:native("flight_set_gltf_materials_volume_attenuation_color")
-	public static function setGltfMaterialsVolumeAttenuationColor(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setGltfMaterialsVolumeAttenuationColor(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Float64>, arg2:Int):Bool;
 	@:native("flight_set_gltf_mesh_weights")
-	public static function setGltfMeshWeights(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setGltfMeshWeights(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Float64>, arg2:Int):Bool;
 	@:native("flight_set_gltf_node_children")
-	public static function setGltfNodeChildren(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setGltfNodeChildren(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Float64>, arg2:Int):Bool;
 	@:native("flight_set_gltf_node_matrix")
-	public static function setGltfNodeMatrix(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setGltfNodeMatrix(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Float64>, arg2:Int):Bool;
 	@:native("flight_set_gltf_node_rotation")
-	public static function setGltfNodeRotation(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setGltfNodeRotation(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Float64>, arg2:Int):Bool;
 	@:native("flight_set_gltf_node_scale")
-	public static function setGltfNodeScale(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setGltfNodeScale(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Float64>, arg2:Int):Bool;
 	@:native("flight_set_gltf_node_translation")
-	public static function setGltfNodeTranslation(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setGltfNodeTranslation(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Float64>, arg2:Int):Bool;
 	@:native("flight_set_gltf_pbr_metallic_roughness_base_color_factor")
-	public static function setGltfPbrMetallicRoughnessBaseColorFactor(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setGltfPbrMetallicRoughnessBaseColorFactor(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Float64>, arg2:Int):Bool;
 	@:native("flight_set_gltf_punctual_light_color")
-	public static function setGltfPunctualLightColor(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setGltfPunctualLightColor(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Float64>, arg2:Int):Bool;
 	@:native("flight_set_gltf_scene3_d_nodes")
-	public static function setGltfScene3DNodes(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setGltfScene3DNodes(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Float64>, arg2:Int):Bool;
 	@:native("flight_set_gltf_skin_joints")
-	public static function setGltfSkinJoints(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setGltfSkinJoints(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Float64>, arg2:Int):Bool;
 	@:native("flight_set_gltf_texture_transform_offset")
-	public static function setGltfTextureTransformOffset(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setGltfTextureTransformOffset(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Float64>, arg2:Int):Bool;
 	@:native("flight_set_gltf_texture_transform_scale")
-	public static function setGltfTextureTransformScale(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setGltfTextureTransformScale(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Float64>, arg2:Int):Bool;
 	@:native("flight_set_glyph_atlas_options_max_area")
 	public static function setGlyphAtlasOptionsMaxArea(arg0:cpp.Star<cpp.Void>, arg1:Int):Bool;
 	@:native("flight_set_glyph_atlas_options_max_bytes")
@@ -309,19 +309,19 @@ extern class RawS {
 	@:native("flight_set_glyph_atlas_options_max_glyphs")
 	public static function setGlyphAtlasOptionsMaxGlyphs(arg0:cpp.Star<cpp.Void>, arg1:Int):Bool;
 	@:native("flight_set_gradient_bevel_effect_alphas")
-	public static function setGradientBevelEffectAlphas(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setGradientBevelEffectAlphas(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Float32>, arg2:Int):Bool;
 	@:native("flight_set_gradient_bevel_effect_colors")
-	public static function setGradientBevelEffectColors(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setGradientBevelEffectColors(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.UInt32>, arg2:Int):Bool;
 	@:native("flight_set_gradient_bevel_effect_ratios")
-	public static function setGradientBevelEffectRatios(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setGradientBevelEffectRatios(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Float32>, arg2:Int):Bool;
 	@:native("flight_set_gradient_glow_effect_alphas")
-	public static function setGradientGlowEffectAlphas(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setGradientGlowEffectAlphas(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Float32>, arg2:Int):Bool;
 	@:native("flight_set_gradient_glow_effect_colors")
-	public static function setGradientGlowEffectColors(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setGradientGlowEffectColors(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.UInt32>, arg2:Int):Bool;
 	@:native("flight_set_gradient_glow_effect_ratios")
-	public static function setGradientGlowEffectRatios(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setGradientGlowEffectRatios(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Float32>, arg2:Int):Bool;
 	@:native("flight_set_guarded_clip_region_to_contours")
-	public static function setGuardedClipRegionToContours(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Int):Void;
+	public static function setGuardedClipRegionToContours(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, arg3:cpp.RawConstPointer<cpp.SizeT>, arg4:Int, arg5:Int):Void;
 	@:native("flight_set_gui_position")
 	public static function setGuiPosition(arg0:cpp.ConstStar<flight._cpp.raw.types.FlightGuiControllerRuntime>, arg1:flight._cpp.FlightNode, arg2:Int, arg3:Float):Void;
 	@:native("flight_set_gui_scale")
@@ -357,7 +357,7 @@ extern class RawS {
 	@:native("flight_set_instanced_mesh_instance_matrix")
 	public static function setInstancedMeshInstanceMatrix(arg0:flight._cpp.FlightNode, arg1:Int, arg2:cpp.Star<cpp.Void>):Void;
 	@:native("flight_set_instanced_mesh_instance_matrix_range")
-	public static function setInstancedMeshInstanceMatrixRange(arg0:flight._cpp.FlightNode, arg1:Int, arg2:Int, arg3:cpp.Star<cpp.Void>, arg4:Int):Void;
+	public static function setInstancedMeshInstanceMatrixRange(arg0:flight._cpp.FlightNode, arg1:Int, arg2:Int, arg3:cpp.RawConstPointer<cpp.Float32>, arg4:Int):Void;
 	@:native("flight_set_instanced_mesh_instance_removed_index")
 	public static function setInstancedMeshInstanceRemovedIndex(arg0:cpp.Star<cpp.Void>, arg1:Int):Int;
 	@:native("flight_set_instanced_mesh_instance_removed_swap_source")
@@ -369,15 +369,15 @@ extern class RawS {
 	@:native("flight_set_json_ordinal_table_entry")
 	public static function setJsonOrdinalTableEntry(arg0:cpp.Star<flight._cpp.raw.types.FlightJsonOrdinalTable>, arg1:Int, arg2:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_set_libgdx_active_range_value_scaling")
-	public static function setLibgdxActiveRangeValueScaling(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setLibgdxActiveRangeValueScaling(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Float32>, arg2:Int):Bool;
 	@:native("flight_set_libgdx_active_range_value_timeline")
-	public static function setLibgdxActiveRangeValueTimeline(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setLibgdxActiveRangeValueTimeline(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Float32>, arg2:Int):Bool;
 	@:native("flight_set_libgdx_range_value_scaling")
-	public static function setLibgdxRangeValueScaling(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setLibgdxRangeValueScaling(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Float32>, arg2:Int):Bool;
 	@:native("flight_set_libgdx_range_value_timeline")
-	public static function setLibgdxRangeValueTimeline(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setLibgdxRangeValueTimeline(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Float32>, arg2:Int):Bool;
 	@:native("flight_set_libgdx_tint_timeline")
-	public static function setLibgdxTintTimeline(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setLibgdxTintTimeline(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Float32>, arg2:Int):Bool;
 	@:native("flight_set_list_controller_selected_index")
 	public static function setListControllerSelectedIndex(arg0:cpp.Star<cpp.Void>, arg1:Int):Void;
 	@:native("flight_set_list_controller_visible")
@@ -399,41 +399,41 @@ extern class RawS {
 	@:native("flight_set_log_transport_operations_write")
 	public static function setLogTransportOperationsWrite(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.SizeT->cpp.RawPointer<cpp.Void>->cpp.UInt32, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>):Bool;
 	@:native("flight_set_lottie_gradient_paint_alphas")
-	public static function setLottieGradientPaintAlphas(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setLottieGradientPaintAlphas(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Float64>, arg2:Int):Bool;
 	@:native("flight_set_lottie_gradient_paint_colors")
-	public static function setLottieGradientPaintColors(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setLottieGradientPaintColors(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.UInt32>, arg2:Int):Bool;
 	@:native("flight_set_lottie_gradient_paint_ratios")
-	public static function setLottieGradientPaintRatios(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setLottieGradientPaintRatios(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.UInt32>, arg2:Int):Bool;
 	@:native("flight_set_markup_class_style")
 	public static function setMarkupClassStyle(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar, arg2:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_set_md5_mesh_indices")
-	public static function setMd5MeshIndices(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setMd5MeshIndices(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Float64>, arg2:Int):Bool;
 	@:native("flight_set_mesh_attachment2_d_triangles")
-	public static function setMeshAttachment2DTriangles(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setMeshAttachment2DTriangles(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.UInt16>, arg2:Int):Bool;
 	@:native("flight_set_mesh_attachment2_d_uvs")
-	public static function setMeshAttachment2DUvs(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setMeshAttachment2DUvs(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Float32>, arg2:Int):Bool;
 	@:native("flight_set_mesh_attachment2_d_vertex_count")
 	public static function setMeshAttachment2DVertexCount(arg0:cpp.Star<cpp.Void>, arg1:Int):Int;
 	@:native("flight_set_mesh_attachment2_d_vertices")
-	public static function setMeshAttachment2DVertices(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setMeshAttachment2DVertices(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Float32>, arg2:Int):Bool;
 	@:native("flight_set_mesh_geometry_from_attributes_options_indices")
-	public static function setMeshGeometryFromAttributesOptionsIndices(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setMeshGeometryFromAttributesOptionsIndices(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.UInt32>, arg2:Int):Bool;
 	@:native("flight_set_mesh_geometry_from_attributes_options_normals")
-	public static function setMeshGeometryFromAttributesOptionsNormals(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setMeshGeometryFromAttributesOptionsNormals(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Float64>, arg2:Int):Bool;
 	@:native("flight_set_mesh_geometry_from_attributes_options_positions")
-	public static function setMeshGeometryFromAttributesOptionsPositions(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setMeshGeometryFromAttributesOptionsPositions(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Float64>, arg2:Int):Bool;
 	@:native("flight_set_mesh_geometry_from_attributes_options_uvs")
-	public static function setMeshGeometryFromAttributesOptionsUvs(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setMeshGeometryFromAttributesOptionsUvs(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Float32>, arg2:Int):Bool;
 	@:native("flight_set_mesh_geometry_morph_bind_pose")
 	public static function setMeshGeometryMorphBindPose(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Void;
 	@:native("flight_set_mesh_geometry_options_indices_u16")
-	public static function setMeshGeometryOptionsIndicesU16(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setMeshGeometryOptionsIndicesU16(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.UInt16>, arg2:Int):Bool;
 	@:native("flight_set_mesh_geometry_options_indices_u32")
-	public static function setMeshGeometryOptionsIndicesU32(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setMeshGeometryOptionsIndicesU32(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.UInt32>, arg2:Int):Bool;
 	@:native("flight_set_mesh_geometry_options_subsets")
-	public static function setMeshGeometryOptionsSubsets(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:Int):Bool;
+	public static function setMeshGeometryOptionsSubsets(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.UInt32>, arg2:cpp.RawConstPointer<cpp.UInt32>, arg3:Int):Bool;
 	@:native("flight_set_mesh_geometry_options_vertices")
-	public static function setMeshGeometryOptionsVertices(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setMeshGeometryOptionsVertices(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Float32>, arg2:Int):Bool;
 	@:native("flight_set_mesh_geometry_skin_bind_pose")
 	public static function setMeshGeometrySkinBindPose(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Void;
 	@:native("flight_set_mesh_geometry_subsets")
@@ -457,31 +457,31 @@ extern class RawS {
 	@:native("flight_set_mesh_geometry_vertex_weights0")
 	public static function setMeshGeometryVertexWeights0(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:Single, arg3:Single, arg4:Single, arg5:Single):Bool;
 	@:native("flight_set_mesh_geometry_vertices")
-	public static function setMeshGeometryVertices(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setMeshGeometryVertices(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Float32>, arg2:Int):Bool;
 	@:native("flight_set_mesh_morph_bind_pose_blended_positions")
-	public static function setMeshMorphBindPoseBlendedPositions(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setMeshMorphBindPoseBlendedPositions(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Float64>, arg2:Int):Bool;
 	@:native("flight_set_mesh_morph_bind_pose_positions")
-	public static function setMeshMorphBindPosePositions(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setMeshMorphBindPosePositions(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Float64>, arg2:Int):Bool;
 	@:native("flight_set_mesh_morph_target_position_deltas")
-	public static function setMeshMorphTargetPositionDeltas(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setMeshMorphTargetPositionDeltas(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Float64>, arg2:Int):Bool;
 	@:native("flight_set_mesh_morph_weights")
-	public static function setMeshMorphWeights(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setMeshMorphWeights(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Float64>, arg2:Int):Bool;
 	@:native("flight_set_mesh_skin_bind_pose_joints")
-	public static function setMeshSkinBindPoseJoints(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setMeshSkinBindPoseJoints(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Float32>, arg2:Int):Bool;
 	@:native("flight_set_mesh_skin_bind_pose_normals")
-	public static function setMeshSkinBindPoseNormals(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setMeshSkinBindPoseNormals(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Float64>, arg2:Int):Bool;
 	@:native("flight_set_mesh_skin_bind_pose_positions")
-	public static function setMeshSkinBindPosePositions(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setMeshSkinBindPosePositions(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Float64>, arg2:Int):Bool;
 	@:native("flight_set_mesh_skin_bind_pose_skinned_normals")
-	public static function setMeshSkinBindPoseSkinnedNormals(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setMeshSkinBindPoseSkinnedNormals(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Float64>, arg2:Int):Bool;
 	@:native("flight_set_mesh_skin_bind_pose_skinned_positions")
-	public static function setMeshSkinBindPoseSkinnedPositions(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setMeshSkinBindPoseSkinnedPositions(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Float64>, arg2:Int):Bool;
 	@:native("flight_set_mesh_skin_bind_pose_skinned_tangents")
-	public static function setMeshSkinBindPoseSkinnedTangents(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setMeshSkinBindPoseSkinnedTangents(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Float64>, arg2:Int):Bool;
 	@:native("flight_set_mesh_skin_bind_pose_tangents")
-	public static function setMeshSkinBindPoseTangents(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setMeshSkinBindPoseTangents(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Float64>, arg2:Int):Bool;
 	@:native("flight_set_mesh_skin_bind_pose_weights")
-	public static function setMeshSkinBindPoseWeights(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setMeshSkinBindPoseWeights(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Float32>, arg2:Int):Bool;
 	@:native("flight_set_mesh_subset_index_count")
 	public static function setMeshSubsetIndexCount(arg0:cpp.Star<cpp.Void>, arg1:Int):Int;
 	@:native("flight_set_mesh_subset_index_offset")
@@ -497,17 +497,17 @@ extern class RawS {
 	@:native("flight_set_morph_shape_commands")
 	public static function setMorphShapeCommands(arg0:flight._cpp.FlightNode, arg1:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_set_morph_shape_gradient_endpoint_colors")
-	public static function setMorphShapeGradientEndpointColors(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setMorphShapeGradientEndpointColors(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.UInt32>, arg2:Int):Bool;
 	@:native("flight_set_morph_shape_gradient_endpoint_ratios")
-	public static function setMorphShapeGradientEndpointRatios(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setMorphShapeGradientEndpointRatios(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Float64>, arg2:Int):Bool;
 	@:native("flight_set_morph_shape_gradient_paint_binding_end_colors")
-	public static function setMorphShapeGradientPaintBindingEndColors(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setMorphShapeGradientPaintBindingEndColors(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.UInt32>, arg2:Int):Bool;
 	@:native("flight_set_morph_shape_gradient_paint_binding_end_ratios")
-	public static function setMorphShapeGradientPaintBindingEndRatios(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setMorphShapeGradientPaintBindingEndRatios(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Float64>, arg2:Int):Bool;
 	@:native("flight_set_morph_shape_gradient_paint_binding_start_colors")
-	public static function setMorphShapeGradientPaintBindingStartColors(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setMorphShapeGradientPaintBindingStartColors(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.UInt32>, arg2:Int):Bool;
 	@:native("flight_set_morph_shape_gradient_paint_binding_start_ratios")
-	public static function setMorphShapeGradientPaintBindingStartRatios(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setMorphShapeGradientPaintBindingStartRatios(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Float64>, arg2:Int):Bool;
 	@:native("flight_set_morph_shape_morph")
 	public static function setMorphShapeMorph(arg0:flight._cpp.FlightNode, arg1:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_set_morph_shape_paint_bindings")
@@ -543,13 +543,13 @@ extern class RawS {
 	@:native("flight_set_node_local_matrix4")
 	public static function setNodeLocalMatrix4(arg0:flight._cpp.FlightNode, arg1:cpp.Star<cpp.Void>):Void;
 	@:native("flight_set_node_order_list_sort_keys")
-	public static function setNodeOrderListSortKeys(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setNodeOrderListSortKeys(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Float64>, arg2:Int):Bool;
 	@:native("flight_set_node_property_command_kind")
 	public static function setNodePropertyCommandKind():cpp.RawPointer<cpp.Char>;
 	@:native("flight_set_node_transform3d")
 	public static function setNodeTransform3d(arg0:flight._cpp.FlightNode, arg1:cpp.Star<cpp.Void>):Void;
 	@:native("flight_set_notification_request_vibrate")
-	public static function setNotificationRequestVibrate(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setNotificationRequestVibrate(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Float32>, arg2:Int):Bool;
 	@:native("flight_set_open_type_font_explanation_accepted")
 	public static function setOpenTypeFontExplanationAccepted(arg0:cpp.Star<cpp.Void>, arg1:Bool):Bool;
 	@:native("flight_set_open_type_font_explanation_readable_table_count")
@@ -557,103 +557,103 @@ extern class RawS {
 	@:native("flight_set_open_type_font_explanation_table_count")
 	public static function setOpenTypeFontExplanationTableCount(arg0:cpp.Star<cpp.Void>, arg1:Int):Int;
 	@:native("flight_set_particle_emitter2_d_alphas")
-	public static function setParticleEmitter2DAlphas(arg0:flight._cpp.FlightNode, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setParticleEmitter2DAlphas(arg0:flight._cpp.FlightNode, arg1:cpp.RawConstPointer<cpp.Float32>, arg2:Int):Bool;
 	@:native("flight_set_particle_emitter2_d_atlas")
 	public static function setParticleEmitter2DAtlas(arg0:flight._cpp.FlightNode, arg1:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_set_particle_emitter2_d_colors")
-	public static function setParticleEmitter2DColors(arg0:flight._cpp.FlightNode, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setParticleEmitter2DColors(arg0:flight._cpp.FlightNode, arg1:cpp.RawConstPointer<cpp.Float32>, arg2:Int):Bool;
 	@:native("flight_set_particle_emitter2_d_ids")
-	public static function setParticleEmitter2DIds(arg0:flight._cpp.FlightNode, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setParticleEmitter2DIds(arg0:flight._cpp.FlightNode, arg1:cpp.RawConstPointer<cpp.UInt16>, arg2:Int):Bool;
 	@:native("flight_set_particle_emitter2_d_particle_count")
 	public static function setParticleEmitter2DParticleCount(arg0:flight._cpp.FlightNode, arg1:Int):Bool;
 	@:native("flight_set_particle_emitter2_d_positions_z")
-	public static function setParticleEmitter2DPositionsZ(arg0:flight._cpp.FlightNode, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setParticleEmitter2DPositionsZ(arg0:flight._cpp.FlightNode, arg1:cpp.RawConstPointer<cpp.Float32>, arg2:Int):Bool;
 	@:native("flight_set_particle_emitter2_d_transforms")
-	public static function setParticleEmitter2DTransforms(arg0:flight._cpp.FlightNode, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setParticleEmitter2DTransforms(arg0:flight._cpp.FlightNode, arg1:cpp.RawConstPointer<cpp.Float32>, arg2:Int):Bool;
 	@:native("flight_set_particle_emitter2_d_velocities")
-	public static function setParticleEmitter2DVelocities(arg0:flight._cpp.FlightNode, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setParticleEmitter2DVelocities(arg0:flight._cpp.FlightNode, arg1:cpp.RawConstPointer<cpp.Float32>, arg2:Int):Bool;
 	@:native("flight_set_particle_emitter2_d_world_space")
 	public static function setParticleEmitter2DWorldSpace(arg0:flight._cpp.FlightNode, arg1:Bool):Bool;
 	@:native("flight_set_particle_emitter3_d_alphas")
-	public static function setParticleEmitter3DAlphas(arg0:flight._cpp.FlightNode, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setParticleEmitter3DAlphas(arg0:flight._cpp.FlightNode, arg1:cpp.RawConstPointer<cpp.Float32>, arg2:Int):Bool;
 	@:native("flight_set_particle_emitter3_d_atlas")
 	public static function setParticleEmitter3DAtlas(arg0:flight._cpp.FlightNode, arg1:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_set_particle_emitter3_d_colors")
-	public static function setParticleEmitter3DColors(arg0:flight._cpp.FlightNode, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setParticleEmitter3DColors(arg0:flight._cpp.FlightNode, arg1:cpp.RawConstPointer<cpp.Float32>, arg2:Int):Bool;
 	@:native("flight_set_particle_emitter3_d_ids")
-	public static function setParticleEmitter3DIds(arg0:flight._cpp.FlightNode, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setParticleEmitter3DIds(arg0:flight._cpp.FlightNode, arg1:cpp.RawConstPointer<cpp.UInt16>, arg2:Int):Bool;
 	@:native("flight_set_particle_emitter3_d_particle_count")
 	public static function setParticleEmitter3DParticleCount(arg0:flight._cpp.FlightNode, arg1:Int):Bool;
 	@:native("flight_set_particle_emitter3_d_positions_z")
-	public static function setParticleEmitter3DPositionsZ(arg0:flight._cpp.FlightNode, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setParticleEmitter3DPositionsZ(arg0:flight._cpp.FlightNode, arg1:cpp.RawConstPointer<cpp.Float32>, arg2:Int):Bool;
 	@:native("flight_set_particle_emitter3_d_transforms")
-	public static function setParticleEmitter3DTransforms(arg0:flight._cpp.FlightNode, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setParticleEmitter3DTransforms(arg0:flight._cpp.FlightNode, arg1:cpp.RawConstPointer<cpp.Float32>, arg2:Int):Bool;
 	@:native("flight_set_particle_emitter3_d_velocities")
-	public static function setParticleEmitter3DVelocities(arg0:flight._cpp.FlightNode, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setParticleEmitter3DVelocities(arg0:flight._cpp.FlightNode, arg1:cpp.RawConstPointer<cpp.Float32>, arg2:Int):Bool;
 	@:native("flight_set_particle_emitter3_d_world_space")
 	public static function setParticleEmitter3DWorldSpace(arg0:flight._cpp.FlightNode, arg1:Bool):Bool;
 	@:native("flight_set_particle_emitter_config_alpha_curve")
-	public static function setParticleEmitterConfigAlphaCurve(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setParticleEmitterConfigAlphaCurve(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Float32>, arg2:Int):Bool;
 	@:native("flight_set_particle_emitter_config_color_curve")
-	public static function setParticleEmitterConfigColorCurve(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setParticleEmitterConfigColorCurve(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Float32>, arg2:Int):Bool;
 	@:native("flight_set_particle_emitter_config_scale_curve")
-	public static function setParticleEmitterConfigScaleCurve(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setParticleEmitterConfigScaleCurve(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Float32>, arg2:Int):Bool;
 	@:native("flight_set_particle_emitter_data_alphas")
-	public static function setParticleEmitterDataAlphas(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setParticleEmitterDataAlphas(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Float32>, arg2:Int):Bool;
 	@:native("flight_set_particle_emitter_data_colors")
-	public static function setParticleEmitterDataColors(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setParticleEmitterDataColors(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Float32>, arg2:Int):Bool;
 	@:native("flight_set_particle_emitter_data_ids")
-	public static function setParticleEmitterDataIds(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setParticleEmitterDataIds(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.UInt16>, arg2:Int):Bool;
 	@:native("flight_set_particle_emitter_data_positions_z")
-	public static function setParticleEmitterDataPositionsZ(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setParticleEmitterDataPositionsZ(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Float32>, arg2:Int):Bool;
 	@:native("flight_set_particle_emitter_data_transforms")
-	public static function setParticleEmitterDataTransforms(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setParticleEmitterDataTransforms(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Float32>, arg2:Int):Bool;
 	@:native("flight_set_particle_emitter_data_velocities")
-	public static function setParticleEmitterDataVelocities(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setParticleEmitterDataVelocities(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Float32>, arg2:Int):Bool;
 	@:native("flight_set_particle_emitter_state_color_birth")
-	public static function setParticleEmitterStateColorBirth(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setParticleEmitterStateColorBirth(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Float32>, arg2:Int):Bool;
 	@:native("flight_set_particle_emitter_state_color_death")
-	public static function setParticleEmitterStateColorDeath(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setParticleEmitterStateColorDeath(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Float32>, arg2:Int):Bool;
 	@:native("flight_set_particle_emitter_state_lifetimes")
-	public static function setParticleEmitterStateLifetimes(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setParticleEmitterStateLifetimes(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Float32>, arg2:Int):Bool;
 	@:native("flight_set_particle_emitter_state_rotation_speeds")
-	public static function setParticleEmitterStateRotationSpeeds(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setParticleEmitterStateRotationSpeeds(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Float32>, arg2:Int):Bool;
 	@:native("flight_set_particle_emitter_state_scales")
-	public static function setParticleEmitterStateScales(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setParticleEmitterStateScales(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Float32>, arg2:Int):Bool;
 	@:native("flight_set_particle_emitter_state_velocities")
-	public static function setParticleEmitterStateVelocities(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setParticleEmitterStateVelocities(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Float32>, arg2:Int):Bool;
 	@:native("flight_set_particle_object_color_scale_bias")
-	public static function setParticleObjectColorScaleBias(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setParticleObjectColorScaleBias(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Float32>, arg2:Int):Bool;
 	@:native("flight_set_particle_objects_state_lifetimes")
-	public static function setParticleObjectsStateLifetimes(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setParticleObjectsStateLifetimes(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Float32>, arg2:Int):Bool;
 	@:native("flight_set_particle_objects_state_rotation_speeds")
-	public static function setParticleObjectsStateRotationSpeeds(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setParticleObjectsStateRotationSpeeds(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Float32>, arg2:Int):Bool;
 	@:native("flight_set_particle_objects_state_scales")
-	public static function setParticleObjectsStateScales(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setParticleObjectsStateScales(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Float32>, arg2:Int):Bool;
 	@:native("flight_set_particle_objects_state_velocities")
-	public static function setParticleObjectsStateVelocities(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setParticleObjectsStateVelocities(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Float32>, arg2:Int):Bool;
 	@:native("flight_set_path_attachment2_d_commands")
-	public static function setPathAttachment2DCommands(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setPathAttachment2DCommands(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.UInt8>, arg2:Int):Bool;
 	@:native("flight_set_path_attachment2_d_point_count")
 	public static function setPathAttachment2DPointCount(arg0:cpp.Star<cpp.Void>, arg1:Int):Int;
 	@:native("flight_set_path_attachment2_d_vertices")
-	public static function setPathAttachment2DVertices(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setPathAttachment2DVertices(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Float32>, arg2:Int):Bool;
 	@:native("flight_set_path_commands")
-	public static function setPathCommands(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setPathCommands(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.UInt8>, arg2:Int):Bool;
 	@:native("flight_set_path_data")
-	public static function setPathData(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setPathData(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Float64>, arg2:Int):Bool;
 	@:native("flight_set_path_mesh_indices")
-	public static function setPathMeshIndices(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setPathMeshIndices(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.UInt32>, arg2:Int):Bool;
 	@:native("flight_set_path_mesh_vertices")
-	public static function setPathMeshVertices(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setPathMeshVertices(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Float64>, arg2:Int):Bool;
 	@:native("flight_set_path_morph_commands")
-	public static function setPathMorphCommands(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setPathMorphCommands(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.UInt8>, arg2:Int):Bool;
 	@:native("flight_set_path_morph_creation_explanation_contour")
 	public static function setPathMorphCreationExplanationContour(arg0:cpp.Star<cpp.Void>, arg1:Int):Bool;
 	@:native("flight_set_path_morph_end_data")
-	public static function setPathMorphEndData(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setPathMorphEndData(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Float64>, arg2:Int):Bool;
 	@:native("flight_set_path_morph_start_data")
-	public static function setPathMorphStartData(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setPathMorphStartData(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Float64>, arg2:Int):Bool;
 	@:native("flight_set_physics2_dcollider_filter_category_bits")
 	public static function setPhysics2DcolliderFilterCategoryBits(arg0:cpp.Star<cpp.Void>, arg1:Int):Int;
 	@:native("flight_set_physics2_dcollider_filter_group_index")
@@ -661,27 +661,27 @@ extern class RawS {
 	@:native("flight_set_physics2_dcollider_filter_mask_bits")
 	public static function setPhysics2DcolliderFilterMaskBits(arg0:cpp.Star<cpp.Void>, arg1:Int):Int;
 	@:native("flight_set_physics2_dworld_solve_island_body_counts")
-	public static function setPhysics2DworldSolveIslandBodyCounts(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setPhysics2DworldSolveIslandBodyCounts(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.SizeT>, arg2:Int):Bool;
 	@:native("flight_set_physics2_dworld_solve_island_body_indices")
-	public static function setPhysics2DworldSolveIslandBodyIndices(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setPhysics2DworldSolveIslandBodyIndices(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.SizeT>, arg2:Int):Bool;
 	@:native("flight_set_physics2_dworld_solve_island_body_starts")
-	public static function setPhysics2DworldSolveIslandBodyStarts(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setPhysics2DworldSolveIslandBodyStarts(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.SizeT>, arg2:Int):Bool;
 	@:native("flight_set_physics2_dworld_solve_island_contact_counts")
-	public static function setPhysics2DworldSolveIslandContactCounts(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setPhysics2DworldSolveIslandContactCounts(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.SizeT>, arg2:Int):Bool;
 	@:native("flight_set_physics2_dworld_solve_island_contact_indices")
-	public static function setPhysics2DworldSolveIslandContactIndices(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setPhysics2DworldSolveIslandContactIndices(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.SizeT>, arg2:Int):Bool;
 	@:native("flight_set_physics2_dworld_solve_island_contact_starts")
-	public static function setPhysics2DworldSolveIslandContactStarts(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setPhysics2DworldSolveIslandContactStarts(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.SizeT>, arg2:Int):Bool;
 	@:native("flight_set_physics2_dworld_solve_island_cursors")
-	public static function setPhysics2DworldSolveIslandCursors(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setPhysics2DworldSolveIslandCursors(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.SizeT>, arg2:Int):Bool;
 	@:native("flight_set_physics2_dworld_solve_island_joint_counts")
-	public static function setPhysics2DworldSolveIslandJointCounts(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setPhysics2DworldSolveIslandJointCounts(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.SizeT>, arg2:Int):Bool;
 	@:native("flight_set_physics2_dworld_solve_island_joint_indices")
-	public static function setPhysics2DworldSolveIslandJointIndices(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setPhysics2DworldSolveIslandJointIndices(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.SizeT>, arg2:Int):Bool;
 	@:native("flight_set_physics2_dworld_solve_island_joint_starts")
-	public static function setPhysics2DworldSolveIslandJointStarts(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setPhysics2DworldSolveIslandJointStarts(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.SizeT>, arg2:Int):Bool;
 	@:native("flight_set_physics2_dworld_solve_island_roots")
-	public static function setPhysics2DworldSolveIslandRoots(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setPhysics2DworldSolveIslandRoots(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Int32>, arg2:Int):Bool;
 	@:native("flight_set_physics_2d_joint_collide_connected")
 	public static function setPhysics2dJointCollideConnected(arg0:cpp.Star<cpp.Void>, arg1:Bool):Bool;
 	@:native("flight_set_physics3_dcollider_filter_category_bits")
@@ -691,9 +691,9 @@ extern class RawS {
 	@:native("flight_set_physics3_dcollider_filter_mask_bits")
 	public static function setPhysics3DcolliderFilterMaskBits(arg0:cpp.Star<cpp.Void>, arg1:Int):Int;
 	@:native("flight_set_physics3_dgeneric6_dof_joint_lower_limit_impulses")
-	public static function setPhysics3Dgeneric6DofJointLowerLimitImpulses(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setPhysics3Dgeneric6DofJointLowerLimitImpulses(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Float64>, arg2:Int):Bool;
 	@:native("flight_set_physics3_dgeneric6_dof_joint_upper_limit_impulses")
-	public static function setPhysics3Dgeneric6DofJointUpperLimitImpulses(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setPhysics3Dgeneric6DofJointUpperLimitImpulses(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Float64>, arg2:Int):Bool;
 	@:native("flight_set_physics3_dsequential_impulse_config_options_position_iterations")
 	public static function setPhysics3DsequentialImpulseConfigOptionsPositionIterations(arg0:cpp.Star<cpp.Void>, arg1:Int):Bool;
 	@:native("flight_set_physics3_dsequential_impulse_config_options_velocity_iterations")
@@ -705,27 +705,27 @@ extern class RawS {
 	@:native("flight_set_physics3_dsolver_config_options_substeps")
 	public static function setPhysics3DsolverConfigOptionsSubsteps(arg0:cpp.Star<cpp.Void>, arg1:Int):Bool;
 	@:native("flight_set_physics3_dworld_solve_island_body_counts")
-	public static function setPhysics3DworldSolveIslandBodyCounts(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setPhysics3DworldSolveIslandBodyCounts(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.SizeT>, arg2:Int):Bool;
 	@:native("flight_set_physics3_dworld_solve_island_body_indices")
-	public static function setPhysics3DworldSolveIslandBodyIndices(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setPhysics3DworldSolveIslandBodyIndices(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.SizeT>, arg2:Int):Bool;
 	@:native("flight_set_physics3_dworld_solve_island_body_starts")
-	public static function setPhysics3DworldSolveIslandBodyStarts(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setPhysics3DworldSolveIslandBodyStarts(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.SizeT>, arg2:Int):Bool;
 	@:native("flight_set_physics3_dworld_solve_island_contact_counts")
-	public static function setPhysics3DworldSolveIslandContactCounts(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setPhysics3DworldSolveIslandContactCounts(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.SizeT>, arg2:Int):Bool;
 	@:native("flight_set_physics3_dworld_solve_island_contact_indices")
-	public static function setPhysics3DworldSolveIslandContactIndices(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setPhysics3DworldSolveIslandContactIndices(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.SizeT>, arg2:Int):Bool;
 	@:native("flight_set_physics3_dworld_solve_island_contact_starts")
-	public static function setPhysics3DworldSolveIslandContactStarts(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setPhysics3DworldSolveIslandContactStarts(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.SizeT>, arg2:Int):Bool;
 	@:native("flight_set_physics3_dworld_solve_island_cursors")
-	public static function setPhysics3DworldSolveIslandCursors(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setPhysics3DworldSolveIslandCursors(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.SizeT>, arg2:Int):Bool;
 	@:native("flight_set_physics3_dworld_solve_island_joint_counts")
-	public static function setPhysics3DworldSolveIslandJointCounts(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setPhysics3DworldSolveIslandJointCounts(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.SizeT>, arg2:Int):Bool;
 	@:native("flight_set_physics3_dworld_solve_island_joint_indices")
-	public static function setPhysics3DworldSolveIslandJointIndices(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setPhysics3DworldSolveIslandJointIndices(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.SizeT>, arg2:Int):Bool;
 	@:native("flight_set_physics3_dworld_solve_island_joint_starts")
-	public static function setPhysics3DworldSolveIslandJointStarts(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setPhysics3DworldSolveIslandJointStarts(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.SizeT>, arg2:Int):Bool;
 	@:native("flight_set_physics3_dworld_solve_island_roots")
-	public static function setPhysics3DworldSolveIslandRoots(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setPhysics3DworldSolveIslandRoots(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Int32>, arg2:Int):Bool;
 	@:native("flight_set_physics_3d_body_bullet")
 	public static function setPhysics3dBodyBullet(arg0:cpp.Star<cpp.Void>, arg1:Bool):Bool;
 	@:native("flight_set_physics_3d_body_fixed_rotation")
@@ -749,19 +749,19 @@ extern class RawS {
 	@:native("flight_set_quad_batch_atlas")
 	public static function setQuadBatchAtlas(arg0:flight._cpp.FlightNode, arg1:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_set_quad_batch_attributes")
-	public static function setQuadBatchAttributes(arg0:flight._cpp.FlightNode, arg1:cpp.ConstCharStar, arg2:Int, arg3:cpp.Star<cpp.Void>, arg4:Int):Bool;
+	public static function setQuadBatchAttributes(arg0:flight._cpp.FlightNode, arg1:cpp.ConstCharStar, arg2:Int, arg3:cpp.RawConstPointer<cpp.Float32>, arg4:Int):Bool;
 	@:native("flight_set_quad_batch_data_ids")
-	public static function setQuadBatchDataIds(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setQuadBatchDataIds(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.UInt16>, arg2:Int):Bool;
 	@:native("flight_set_quad_batch_data_transforms")
-	public static function setQuadBatchDataTransforms(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setQuadBatchDataTransforms(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Float32>, arg2:Int):Bool;
 	@:native("flight_set_quad_batch_ids")
-	public static function setQuadBatchIds(arg0:flight._cpp.FlightNode, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setQuadBatchIds(arg0:flight._cpp.FlightNode, arg1:cpp.RawConstPointer<cpp.UInt16>, arg2:Int):Bool;
 	@:native("flight_set_quad_batch_instance_count")
 	public static function setQuadBatchInstanceCount(arg0:flight._cpp.FlightNode, arg1:Int):Bool;
 	@:native("flight_set_quad_batch_material_data")
 	public static function setQuadBatchMaterialData(arg0:flight._cpp.FlightNode, arg1:cpp.ConstStar<flight._cpp.raw.types.FlightNodeMaterialDataList>):Bool;
 	@:native("flight_set_quad_batch_transforms")
-	public static function setQuadBatchTransforms(arg0:flight._cpp.FlightNode, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setQuadBatchTransforms(arg0:flight._cpp.FlightNode, arg1:cpp.RawConstPointer<cpp.Float32>, arg2:Int):Bool;
 	@:native("flight_set_radio_group_controller_selected_index")
 	public static function setRadioGroupControllerSelectedIndex(arg0:cpp.Star<cpp.Void>, arg1:Int):Void;
 	@:native("flight_set_requirement_catalog_backends")
@@ -795,13 +795,13 @@ extern class RawS {
 	@:native("flight_set_rigid_body_3d_mass_data")
 	public static function setRigidBody3dMassData(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Void;
 	@:native("flight_set_rive_artboard_graph_parent_indices")
-	public static function setRiveArtboardGraphParentIndices(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setRiveArtboardGraphParentIndices(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Int32>, arg2:Int):Bool;
 	@:native("flight_set_rive_path_record_commands")
-	public static function setRivePathRecordCommands(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setRivePathRecordCommands(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.UInt8>, arg2:Int):Bool;
 	@:native("flight_set_rive_path_record_data")
-	public static function setRivePathRecordData(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setRivePathRecordData(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Float64>, arg2:Int):Bool;
 	@:native("flight_set_rive_skeleton2_dimport_bone_indices")
-	public static function setRiveSkeleton2DimportBoneIndices(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setRiveSkeleton2DimportBoneIndices(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Int32>, arg2:Int):Bool;
 	@:native("flight_set_scale9_shape_bounds_state")
 	public static function setScale9ShapeBoundsState(arg0:flight._cpp.FlightNode, arg1:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_set_scale9_shape_commands")
@@ -815,21 +815,21 @@ extern class RawS {
 	@:native("flight_set_scene3_dappearance_state_world_appearance_revision")
 	public static function setScene3DappearanceStateWorldAppearanceRevision(arg0:cpp.Star<cpp.Void>, arg1:Int):Int;
 	@:native("flight_set_scene3_ddocument_mesh_materials")
-	public static function setScene3DdocumentMeshMaterials(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setScene3DdocumentMeshMaterials(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Int32>, arg2:Int):Bool;
 	@:native("flight_set_scene3_ddocument_node_children")
-	public static function setScene3DdocumentNodeChildren(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setScene3DdocumentNodeChildren(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Int32>, arg2:Int):Bool;
 	@:native("flight_set_scene3_ddocument_scene_root_nodes")
-	public static function setScene3DdocumentSceneRootNodes(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setScene3DdocumentSceneRootNodes(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Int32>, arg2:Int):Bool;
 	@:native("flight_set_scene3_ddocument_skin_joints")
-	public static function setScene3DdocumentSkinJoints(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setScene3DdocumentSkinJoints(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Int32>, arg2:Int):Bool;
 	@:native("flight_set_scene3_dforward_light_selection_indices")
-	public static function setScene3DforwardLightSelectionIndices(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setScene3DforwardLightSelectionIndices(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Int32>, arg2:Int):Bool;
 	@:native("flight_set_scene3_drender_proxy_instance_colors")
-	public static function setScene3DrenderProxyInstanceColors(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setScene3DrenderProxyInstanceColors(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Float32>, arg2:Int):Bool;
 	@:native("flight_set_scene3_drender_proxy_instance_count")
 	public static function setScene3DrenderProxyInstanceCount(arg0:cpp.Star<cpp.Void>, arg1:Int):Bool;
 	@:native("flight_set_scene3_drender_proxy_instance_matrices")
-	public static function setScene3DrenderProxyInstanceMatrices(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setScene3DrenderProxyInstanceMatrices(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Float32>, arg2:Int):Bool;
 	@:native("flight_set_scene_document_yaml_subset_refusal_actual")
 	public static function setSceneDocumentYamlSubsetRefusalActual(arg0:cpp.Star<cpp.Void>, arg1:haxe.Int64):Bool;
 	@:native("flight_set_scene_document_yaml_subset_refusal_column")
@@ -853,11 +853,11 @@ extern class RawS {
 	@:native("flight_set_set_cookie_secure")
 	public static function setSetCookieSecure(arg0:cpp.Star<cpp.Void>, arg1:Bool):Bool;
 	@:native("flight_set_shader_attribute_values")
-	public static function setShaderAttributeValues(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setShaderAttributeValues(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Float32>, arg2:Int):Bool;
 	@:native("flight_set_shape_bounds_state")
 	public static function setShapeBoundsState(arg0:flight._cpp.FlightNode, arg1:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_set_shape_command_numbers_values")
-	public static function setShapeCommandNumbersValues(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setShapeCommandNumbersValues(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Float64>, arg2:Int):Bool;
 	@:native("flight_set_shape_commands")
 	public static function setShapeCommands(arg0:flight._cpp.FlightNode, arg1:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_set_shape_raster_scale")
@@ -867,37 +867,37 @@ extern class RawS {
 	@:native("flight_set_signal_timeout")
 	public static function setSignalTimeout(arg0:cpp.Star<cpp.Void>, arg1:Float, arg2:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg3:cpp.Star<cpp.Void>, arg4:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>):cpp.Star<cpp.Void>;
 	@:native("flight_set_skeleton2_d_bone_matrices")
-	public static function setSkeleton2DBoneMatrices(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setSkeleton2DBoneMatrices(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Float32>, arg2:Int):Bool;
 	@:native("flight_set_skeleton2_d_inverse_bind_matrices")
-	public static function setSkeleton2DInverseBindMatrices(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setSkeleton2DInverseBindMatrices(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Float32>, arg2:Int):Bool;
 	@:native("flight_set_skeleton2_d_world_matrices")
-	public static function setSkeleton2DWorldMatrices(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setSkeleton2DWorldMatrices(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Float64>, arg2:Int):Bool;
 	@:native("flight_set_skeleton2_dclipping_attachment_slot_range_end")
 	public static function setSkeleton2DclippingAttachmentSlotRangeEnd(arg0:cpp.Star<cpp.Void>, arg1:Int):Int;
 	@:native("flight_set_skeleton2_dclipping_attachment_slot_range_start")
 	public static function setSkeleton2DclippingAttachmentSlotRangeStart(arg0:cpp.Star<cpp.Void>, arg1:Int):Int;
 	@:native("flight_set_skeleton2_ddraw_order_timeline_orderings")
-	public static function setSkeleton2DdrawOrderTimelineOrderings(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setSkeleton2DdrawOrderTimelineOrderings(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Float32>, arg2:Int):Bool;
 	@:native("flight_set_skeleton2_ddraw_order_timeline_times")
-	public static function setSkeleton2DdrawOrderTimelineTimes(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setSkeleton2DdrawOrderTimelineTimes(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Float32>, arg2:Int):Bool;
 	@:native("flight_set_skeleton2_dik_constraint_bone_indices")
-	public static function setSkeleton2DikConstraintBoneIndices(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setSkeleton2DikConstraintBoneIndices(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Int32>, arg2:Int):Bool;
 	@:native("flight_set_skeleton2_dpath_constraint_bone_indices")
-	public static function setSkeleton2DpathConstraintBoneIndices(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setSkeleton2DpathConstraintBoneIndices(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Int32>, arg2:Int):Bool;
 	@:native("flight_set_skeleton2_dslot_deform_offsets")
-	public static function setSkeleton2DslotDeformOffsets(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setSkeleton2DslotDeformOffsets(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Float32>, arg2:Int):Bool;
 	@:native("flight_set_skeleton2_dtransform_constraint_bone_indices")
-	public static function setSkeleton2DtransformConstraintBoneIndices(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setSkeleton2DtransformConstraintBoneIndices(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Int32>, arg2:Int):Bool;
 	@:native("flight_set_skeleton_2d_skin")
 	public static function setSkeleton2dSkin(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Void;
 	@:native("flight_set_skeleton_2d_slot_deform")
-	public static function setSkeleton2dSlotDeform(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:Int):cpp.Star<cpp.Void>;
+	public static function setSkeleton2dSlotDeform(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.RawConstPointer<cpp.Float32>, arg3:Int):cpp.Star<cpp.Void>;
 	@:native("flight_set_skeleton3d_bind_pose")
 	public static function setSkeleton3dBindPose(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Void;
 	@:native("flight_set_skin2_d_influence_counts")
-	public static function setSkin2DInfluenceCounts(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setSkin2DInfluenceCounts(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.UInt16>, arg2:Int):Bool;
 	@:native("flight_set_skin2_d_influences")
-	public static function setSkin2DInfluences(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setSkin2DInfluences(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Float32>, arg2:Int):Bool;
 	@:native("flight_set_slider_controller_value")
 	public static function setSliderControllerValue(arg0:cpp.Star<cpp.Void>, arg1:Float):Void;
 	@:native("flight_set_slot2_d_attachment")
@@ -915,35 +915,35 @@ extern class RawS {
 	@:native("flight_set_spatial_indexing_guard")
 	public static function setSpatialIndexingGuard(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_set_spine_binary_value_timeline_times")
-	public static function setSpineBinaryValueTimelineTimes(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setSpineBinaryValueTimelineTimes(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Float64>, arg2:Int):Bool;
 	@:native("flight_set_spine_binary_value_timeline_values")
-	public static function setSpineBinaryValueTimelineValues(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setSpineBinaryValueTimelineValues(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Float64>, arg2:Int):Bool;
 	@:native("flight_set_split_pane_controller_position")
 	public static function setSplitPaneControllerPosition(arg0:cpp.Star<cpp.Void>, arg1:Float):Void;
 	@:native("flight_set_sprite_texture")
 	public static function setSpriteTexture(arg0:flight._cpp.FlightNode, arg1:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_set_spritesheet_animation_data_frame_durations")
-	public static function setSpritesheetAnimationDataFrameDurations(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setSpritesheetAnimationDataFrameDurations(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Float64>, arg2:Int):Bool;
 	@:native("flight_set_spritesheet_animation_frame_durations")
-	public static function setSpritesheetAnimationFrameDurations(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setSpritesheetAnimationFrameDurations(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Float64>, arg2:Int):Bool;
 	@:native("flight_set_spritesheet_animation_frame_name_options_frame_durations")
-	public static function setSpritesheetAnimationFrameNameOptionsFrameDurations(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setSpritesheetAnimationFrameNameOptionsFrameDurations(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Float64>, arg2:Int):Bool;
 	@:native("flight_set_spritesheet_animation_frames")
-	public static function setSpritesheetAnimationFrames(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setSpritesheetAnimationFrames(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Float64>, arg2:Int):Bool;
 	@:native("flight_set_spritesheet_validation_diagnostic_frame_index")
 	public static function setSpritesheetValidationDiagnosticFrameIndex(arg0:cpp.Star<cpp.Void>, arg1:Int):Bool;
 	@:native("flight_set_statechart_instance_input_values")
-	public static function setStatechartInstanceInputValues(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setStatechartInstanceInputValues(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Float64>, arg2:Int):Bool;
 	@:native("flight_set_statechart_instance_region_blend")
-	public static function setStatechartInstanceRegionBlend(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setStatechartInstanceRegionBlend(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Float32>, arg2:Int):Bool;
 	@:native("flight_set_statechart_instance_region_duration")
-	public static function setStatechartInstanceRegionDuration(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setStatechartInstanceRegionDuration(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Float64>, arg2:Int):Bool;
 	@:native("flight_set_statechart_instance_region_elapsed")
-	public static function setStatechartInstanceRegionElapsed(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setStatechartInstanceRegionElapsed(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Float64>, arg2:Int):Bool;
 	@:native("flight_set_statechart_instance_region_states")
-	public static function setStatechartInstanceRegionStates(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setStatechartInstanceRegionStates(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Int32>, arg2:Int):Bool;
 	@:native("flight_set_statechart_instance_region_transitions")
-	public static function setStatechartInstanceRegionTransitions(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setStatechartInstanceRegionTransitions(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Int32>, arg2:Int):Bool;
 	@:native("flight_set_storage_items")
 	public static function setStorageItems(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Char>>, arg2:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Char>>, arg3:Int, arg4:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_set_storage_json")
@@ -953,13 +953,13 @@ extern class RawS {
 	@:native("flight_set_stroke_path_tessellation_explanation_subpath")
 	public static function setStrokePathTessellationExplanationSubpath(arg0:cpp.Star<cpp.Void>, arg1:Int):Bool;
 	@:native("flight_set_stroke_style_dash")
-	public static function setStrokeStyleDash(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setStrokeStyleDash(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Float64>, arg2:Int):Bool;
 	@:native("flight_set_synthetic_cid_options_fd_select")
-	public static function setSyntheticCidOptionsFdSelect(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setSyntheticCidOptionsFdSelect(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Float32>, arg2:Int):Bool;
 	@:native("flight_set_synthetic_font_options_advances")
-	public static function setSyntheticFontOptionsAdvances(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setSyntheticFontOptionsAdvances(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Float32>, arg2:Int):Bool;
 	@:native("flight_set_synthetic_glyph_end_points")
-	public static function setSyntheticGlyphEndPoints(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setSyntheticGlyphEndPoints(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Float32>, arg2:Int):Bool;
 	@:native("flight_set_synthetic_glyph_point_on_curve")
 	public static function setSyntheticGlyphPointOnCurve(arg0:cpp.Star<cpp.Void>, arg1:Bool):Bool;
 	@:native("flight_set_synthetic_glyph_point_x")
@@ -975,9 +975,9 @@ extern class RawS {
 	@:native("flight_set_text_format_range_start")
 	public static function setTextFormatRangeStart(arg0:cpp.Star<cpp.Void>, arg1:Int):Int;
 	@:native("flight_set_text_format_tab_stops")
-	public static function setTextFormatTabStops(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setTextFormatTabStops(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Float32>, arg2:Int):Bool;
 	@:native("flight_set_text_format_variations")
-	public static function setTextFormatVariations(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Char>>, arg2:cpp.Star<cpp.Void>, arg3:Int):Bool;
+	public static function setTextFormatVariations(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Char>>, arg2:cpp.RawConstPointer<cpp.Float32>, arg3:Int):Bool;
 	@:native("flight_set_text_input_options_history_limit")
 	public static function setTextInputOptionsHistoryLimit(arg0:cpp.Star<cpp.Void>, arg1:Int):Bool;
 	@:native("flight_set_text_label_antialiasing")
@@ -997,37 +997,37 @@ extern class RawS {
 	@:native("flight_set_text_label_text_format")
 	public static function setTextLabelTextFormat(arg0:flight._cpp.FlightNode, arg1:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_set_text_layout_group_positions")
-	public static function setTextLayoutGroupPositions(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setTextLayoutGroupPositions(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Float32>, arg2:Int):Bool;
 	@:native("flight_set_text_layout_measure_provider")
 	public static function setTextLayoutMeasureProvider(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Void;
 	@:native("flight_set_text_layout_result_line_ascents")
-	public static function setTextLayoutResultLineAscents(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setTextLayoutResultLineAscents(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Float32>, arg2:Int):Bool;
 	@:native("flight_set_text_layout_result_line_descents")
-	public static function setTextLayoutResultLineDescents(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setTextLayoutResultLineDescents(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Float32>, arg2:Int):Bool;
 	@:native("flight_set_text_layout_result_line_heights")
-	public static function setTextLayoutResultLineHeights(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setTextLayoutResultLineHeights(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Float32>, arg2:Int):Bool;
 	@:native("flight_set_text_layout_result_line_leadings")
-	public static function setTextLayoutResultLineLeadings(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setTextLayoutResultLineLeadings(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Float32>, arg2:Int):Bool;
 	@:native("flight_set_text_layout_result_line_widths")
-	public static function setTextLayoutResultLineWidths(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setTextLayoutResultLineWidths(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Float32>, arg2:Int):Bool;
 	@:native("flight_set_text_shaper_options_variations")
-	public static function setTextShaperOptionsVariations(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Char>>, arg2:cpp.Star<cpp.Void>, arg3:Int):Bool;
+	public static function setTextShaperOptionsVariations(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Char>>, arg2:cpp.RawConstPointer<cpp.Float32>, arg3:Int):Bool;
 	@:native("flight_set_texture_resolution_explanation_kind")
 	public static function setTextureResolutionExplanationKind(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar):Bool;
 	@:native("flight_set_texture_source__texture")
 	public static function setTextureSource_texture(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Void;
 	@:native("flight_set_three_ds_chunk_handler_chunk_ids")
-	public static function setThreeDsChunkHandlerChunkIds(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setThreeDsChunkHandlerChunkIds(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.UInt16>, arg2:Int):Bool;
 	@:native("flight_set_tiled_tile_layer_data_data")
-	public static function setTiledTileLayerDataData(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setTiledTileLayerDataData(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.UInt32>, arg2:Int):Bool;
 	@:native("flight_set_tiled_tileset_tile_animation")
-	public static function setTiledTilesetTileAnimation(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:Int):Bool;
+	public static function setTiledTilesetTileAnimation(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Int32>, arg2:cpp.RawConstPointer<cpp.Int32>, arg3:Int):Bool;
 	@:native("flight_set_tilemap_atlas")
 	public static function setTilemapAtlas(arg0:flight._cpp.FlightNode, arg1:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_set_tilemap_columns")
 	public static function setTilemapColumns(arg0:flight._cpp.FlightNode, arg1:Int):Bool;
 	@:native("flight_set_tilemap_data_tiles")
-	public static function setTilemapDataTiles(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setTilemapDataTiles(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Int16>, arg2:Int):Bool;
 	@:native("flight_set_tilemap_material_data")
 	public static function setTilemapMaterialData(arg0:flight._cpp.FlightNode, arg1:cpp.ConstStar<flight._cpp.raw.types.FlightNodeMaterialDataList>):Bool;
 	@:native("flight_set_tilemap_rows")
@@ -1037,7 +1037,7 @@ extern class RawS {
 	@:native("flight_set_tilemap_tile_width")
 	public static function setTilemapTileWidth(arg0:flight._cpp.FlightNode, arg1:Float):Bool;
 	@:native("flight_set_timeline_source_options_labels")
-	public static function setTimelineSourceOptionsLabels(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Char>>, arg3:Int):Bool;
+	public static function setTimelineSourceOptionsLabels(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Int32>, arg2:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Char>>, arg3:Int):Bool;
 	@:native("flight_set_timer_tween_progress")
 	public static function setTimerTweenProgress(arg0:cpp.Star<cpp.Void>, arg1:Single):Void;
 	@:native("flight_set_toggle_controller_checked")
@@ -1069,29 +1069,29 @@ extern class RawS {
 	@:native("flight_set_tree_view_controller_selected_item")
 	public static function setTreeViewControllerSelectedItem(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Void;
 	@:native("flight_set_triangle_batch_attributes")
-	public static function setTriangleBatchAttributes(arg0:flight._cpp.FlightNode, arg1:cpp.ConstCharStar, arg2:Int, arg3:cpp.Star<cpp.Void>, arg4:Int):Bool;
+	public static function setTriangleBatchAttributes(arg0:flight._cpp.FlightNode, arg1:cpp.ConstCharStar, arg2:Int, arg3:cpp.RawConstPointer<cpp.Float32>, arg4:Int):Bool;
 	@:native("flight_set_triangle_batch_color_range")
-	public static function setTriangleBatchColorRange(arg0:flight._cpp.FlightNode, arg1:Int, arg2:cpp.Star<cpp.Void>, arg3:Int):Void;
+	public static function setTriangleBatchColorRange(arg0:flight._cpp.FlightNode, arg1:Int, arg2:cpp.RawConstPointer<cpp.UInt32>, arg3:Int):Void;
 	@:native("flight_set_triangle_batch_colors")
-	public static function setTriangleBatchColors(arg0:flight._cpp.FlightNode, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setTriangleBatchColors(arg0:flight._cpp.FlightNode, arg1:cpp.RawConstPointer<cpp.UInt32>, arg2:Int):Bool;
 	@:native("flight_set_triangle_batch_culling")
 	public static function setTriangleBatchCulling(arg0:flight._cpp.FlightNode, arg1:Int):Bool;
 	@:native("flight_set_triangle_batch_index_count")
 	public static function setTriangleBatchIndexCount(arg0:flight._cpp.FlightNode, arg1:Int):Bool;
 	@:native("flight_set_triangle_batch_index_range")
-	public static function setTriangleBatchIndexRange(arg0:flight._cpp.FlightNode, arg1:Int, arg2:cpp.Star<cpp.Void>, arg3:Int):Void;
+	public static function setTriangleBatchIndexRange(arg0:flight._cpp.FlightNode, arg1:Int, arg2:cpp.RawConstPointer<cpp.UInt32>, arg3:Int):Void;
 	@:native("flight_set_triangle_batch_indices")
-	public static function setTriangleBatchIndices(arg0:flight._cpp.FlightNode, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setTriangleBatchIndices(arg0:flight._cpp.FlightNode, arg1:cpp.RawConstPointer<cpp.UInt32>, arg2:Int):Bool;
 	@:native("flight_set_triangle_batch_position_range")
-	public static function setTriangleBatchPositionRange(arg0:flight._cpp.FlightNode, arg1:Int, arg2:cpp.Star<cpp.Void>, arg3:Int):Void;
+	public static function setTriangleBatchPositionRange(arg0:flight._cpp.FlightNode, arg1:Int, arg2:cpp.RawConstPointer<cpp.Float64>, arg3:Int):Void;
 	@:native("flight_set_triangle_batch_positions")
-	public static function setTriangleBatchPositions(arg0:flight._cpp.FlightNode, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setTriangleBatchPositions(arg0:flight._cpp.FlightNode, arg1:cpp.RawConstPointer<cpp.Float32>, arg2:Int):Bool;
 	@:native("flight_set_triangle_batch_texture")
 	public static function setTriangleBatchTexture(arg0:flight._cpp.FlightNode, arg1:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_set_triangle_batch_uv_range")
-	public static function setTriangleBatchUvRange(arg0:flight._cpp.FlightNode, arg1:Int, arg2:cpp.Star<cpp.Void>, arg3:Int):Void;
+	public static function setTriangleBatchUvRange(arg0:flight._cpp.FlightNode, arg1:Int, arg2:cpp.RawConstPointer<cpp.Float64>, arg3:Int):Void;
 	@:native("flight_set_triangle_batch_uvs")
-	public static function setTriangleBatchUvs(arg0:flight._cpp.FlightNode, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setTriangleBatchUvs(arg0:flight._cpp.FlightNode, arg1:cpp.RawConstPointer<cpp.Float32>, arg2:Int):Bool;
 	@:native("flight_set_triangle_batch_version")
 	public static function setTriangleBatchVersion(arg0:flight._cpp.FlightNode, arg1:Int):Bool;
 	@:native("flight_set_triangle_batch_vertex_count")
@@ -1109,15 +1109,15 @@ extern class RawS {
 	@:native("flight_set_wgpu_buffer_binding_record_size")
 	public static function setWgpuBufferBindingRecordSize(arg0:cpp.Star<cpp.Void>, arg1:haxe.Int64):Bool;
 	@:native("flight_set_wgpu_buffer_write_record_data")
-	public static function setWgpuBufferWriteRecordData(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setWgpuBufferWriteRecordData(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.UInt8>, arg2:Int):Bool;
 	@:native("flight_set_wgpu_color_adjustment_flush_f32_data")
-	public static function setWgpuColorAdjustmentFlushF32Data(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setWgpuColorAdjustmentFlushF32Data(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Float32>, arg2:Int):Bool;
 	@:native("flight_set_wgpu_color_adjustment_flush_u32_data")
-	public static function setWgpuColorAdjustmentFlushU32Data(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setWgpuColorAdjustmentFlushU32Data(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.UInt32>, arg2:Int):Bool;
 	@:native("flight_set_wgpu_color_scale_bias_values_values")
-	public static function setWgpuColorScaleBiasValuesValues(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setWgpuColorScaleBiasValuesValues(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Float32>, arg2:Int):Bool;
 	@:native("flight_set_wgpu_effect_application_explanation_unresolved_indexes")
-	public static function setWgpuEffectApplicationExplanationUnresolvedIndexes(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setWgpuEffectApplicationExplanationUnresolvedIndexes(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.SizeT>, arg2:Int):Bool;
 	@:native("flight_set_wgpu_effect_application_guard")
 	public static function setWgpuEffectApplicationGuard(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Void;
 	@:native("flight_set_wgpu_effect_state_sample_count_guard")
@@ -1157,15 +1157,15 @@ extern class RawS {
 	@:native("flight_set_wgpu_sampler_descriptor_max_anisotropy")
 	public static function setWgpuSamplerDescriptorMaxAnisotropy(arg0:cpp.Star<flight._cpp.raw.types.FlightWgpuSamplerDescriptor>, arg1:Int):Bool;
 	@:native("flight_set_wgpu_set_bind_group_record_offsets")
-	public static function setWgpuSetBindGroupRecordOffsets(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setWgpuSetBindGroupRecordOffsets(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.UInt32>, arg2:Int):Bool;
 	@:native("flight_set_wgpu_shape_mesh_buffers_index_capacities")
-	public static function setWgpuShapeMeshBuffersIndexCapacities(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setWgpuShapeMeshBuffersIndexCapacities(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.UInt64>, arg2:Int):Bool;
 	@:native("flight_set_wgpu_shape_mesh_buffers_vertex_capacities")
-	public static function setWgpuShapeMeshBuffersVertexCapacities(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setWgpuShapeMeshBuffersVertexCapacities(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.UInt64>, arg2:Int):Bool;
 	@:native("flight_set_wgpu_shape_mesh_indices")
-	public static function setWgpuShapeMeshIndices(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setWgpuShapeMeshIndices(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.UInt16>, arg2:Int):Bool;
 	@:native("flight_set_wgpu_shape_mesh_vertices")
-	public static function setWgpuShapeMeshVertices(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setWgpuShapeMeshVertices(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Float32>, arg2:Int):Bool;
 	@:native("flight_set_wgpu_texture_descriptor_depth_or_array_layers")
 	public static function setWgpuTextureDescriptorDepthOrArrayLayers(arg0:cpp.Star<cpp.Void>, arg1:Int):Bool;
 	@:native("flight_set_wgpu_texture_descriptor_dimension")
@@ -1175,7 +1175,7 @@ extern class RawS {
 	@:native("flight_set_wgpu_texture_descriptor_mip_level_count")
 	public static function setWgpuTextureDescriptorMipLevelCount(arg0:cpp.Star<cpp.Void>, arg1:Int):Bool;
 	@:native("flight_set_wgpu_texture_write_record_data")
-	public static function setWgpuTextureWriteRecordData(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function setWgpuTextureWriteRecordData(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.UInt8>, arg2:Int):Bool;
 	@:native("flight_set_window_controller_position")
 	public static function setWindowControllerPosition(arg0:cpp.Star<cpp.Void>, arg1:Float, arg2:Float):Void;
 	@:native("flight_set_window_controller_size")
@@ -1251,7 +1251,7 @@ extern class RawS {
 	@:native("flight_show_warning_dialog")
 	public static function showWarningDialog(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, arg3:cpp.Star<cpp.Void>):Void;
 	@:native("flight_shuffle_numbers")
-	public static function shuffleNumbers(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.Float64, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int):Void;
+	public static function shuffleNumbers(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.Float64, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.RawConstPointer<cpp.Float64>, arg4:Int):Void;
 	@:native("flight_shuffle_numbers_in_place")
 	public static function shuffleNumbersInPlace(arg0:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.Float64, cpp.abi.Abi>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:Int):Void;
 	@:native("flight_skin_2d_into_ref")
@@ -1259,13 +1259,13 @@ extern class RawS {
 	@:native("flight_skin_mesh_geometry")
 	public static function skinMeshGeometry(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>):Void;
 	@:native("flight_skin_skeleton_2d_attachment_points")
-	public static function skinSkeleton2dAttachmentPoints(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:cpp.Star<cpp.Void>, arg6:Int, arg7:cpp.Star<cpp.Void>, arg8:Int, arg9:cpp.ConstCharStar, arg10:cpp.Star<cpp.Void>):Void;
+	public static function skinSkeleton2dAttachmentPoints(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:cpp.Star<cpp.Void>, arg3:cpp.RawConstPointer<cpp.Float32>, arg4:Int, arg5:cpp.Star<cpp.Void>, arg6:Int, arg7:cpp.RawConstPointer<cpp.Float32>, arg8:Int, arg9:cpp.ConstCharStar, arg10:cpp.Star<cpp.Void>):Void;
 	@:native("flight_skin_tangents")
-	public static function skinTangents(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:cpp.Star<cpp.Void>, arg3:Int, arg4:cpp.Star<cpp.Void>, arg5:Int, arg6:cpp.Star<cpp.Void>, arg7:Int, arg8:cpp.Star<cpp.Void>, arg9:Int):Void;
+	public static function skinTangents(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:cpp.RawConstPointer<cpp.Float64>, arg3:Int, arg4:cpp.RawConstPointer<cpp.Float32>, arg5:Int, arg6:cpp.RawConstPointer<cpp.Float32>, arg7:Int, arg8:cpp.RawConstPointer<cpp.Float32>, arg9:Int):Void;
 	@:native("flight_skin_vertices")
-	public static function skinVertices(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:cpp.Star<cpp.Void>, arg3:Int, arg4:cpp.Star<cpp.Void>, arg5:Int, arg6:cpp.Star<cpp.Void>, arg7:Int, arg8:cpp.Star<cpp.Void>, arg9:Int, arg10:cpp.Star<cpp.Void>, arg11:Int, arg12:cpp.Star<cpp.Void>, arg13:Int, arg14:cpp.Star<cpp.Void>, arg15:Int):Void;
+	public static function skinVertices(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:cpp.Star<cpp.Void>, arg3:Int, arg4:cpp.RawConstPointer<cpp.Float64>, arg5:Int, arg6:cpp.RawConstPointer<cpp.Float64>, arg7:Int, arg8:cpp.RawConstPointer<cpp.Float32>, arg9:Int, arg10:cpp.RawConstPointer<cpp.Float32>, arg11:Int, arg12:cpp.RawConstPointer<cpp.Float32>, arg13:Int, arg14:cpp.RawConstPointer<cpp.Float32>, arg15:Int):Void;
 	@:native("flight_skip_awd_attr_list")
-	public static function skipAwdAttrList(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:Int, arg3:Int):Int;
+	public static function skipAwdAttrList(arg0:cpp.RawConstPointer<cpp.UInt8>, arg1:Int, arg2:Int, arg3:Int):Int;
 	@:native("flight_skip_crumb_dragon_bones_group")
 	public static function skipCrumbDragonBonesGroup(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.ConstCharStar):Void;
 	@:native("flight_skip_crumb_spine_timeline_group")
@@ -1305,55 +1305,55 @@ extern class RawS {
 	@:native("flight_snap_gui_value")
 	public static function snapGuiValue(arg0:Float, arg1:Float, arg2:Float):Float;
 	@:native("flight_solve_angular_block__physics3_dball_and_socket_joint")
-	public static function solveAngularBlock_physics3DballAndSocketJoint(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Int, arg6:Int):Void;
+	public static function solveAngularBlock_physics3DballAndSocketJoint(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.RawConstPointer<cpp.Float64>, arg4:Int, arg5:Int, arg6:Int):Void;
 	@:native("flight_solve_angular_block__physics3_dcone_twist_joint")
-	public static function solveAngularBlock_physics3DconeTwistJoint(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Int, arg6:Int):Void;
+	public static function solveAngularBlock_physics3DconeTwistJoint(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.RawConstPointer<cpp.Float64>, arg4:Int, arg5:Int, arg6:Int):Void;
 	@:native("flight_solve_angular_block__physics3_ddistance_joint")
-	public static function solveAngularBlock_physics3DdistanceJoint(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Int, arg6:Int):Void;
+	public static function solveAngularBlock_physics3DdistanceJoint(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.RawConstPointer<cpp.Float64>, arg4:Int, arg5:Int, arg6:Int):Void;
 	@:native("flight_solve_angular_block__physics3_dfixed_joint")
-	public static function solveAngularBlock_physics3DfixedJoint(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Int, arg6:Int):Void;
+	public static function solveAngularBlock_physics3DfixedJoint(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.RawConstPointer<cpp.Float64>, arg4:Int, arg5:Int, arg6:Int):Void;
 	@:native("flight_solve_angular_block__physics3_dgeneric6_dof_joint")
-	public static function solveAngularBlock_physics3Dgeneric6DofJoint(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Int, arg6:Int):Void;
+	public static function solveAngularBlock_physics3Dgeneric6DofJoint(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.RawConstPointer<cpp.Float64>, arg4:Int, arg5:Int, arg6:Int):Void;
 	@:native("flight_solve_angular_block__physics3_dhinge_joint")
-	public static function solveAngularBlock_physics3DhingeJoint(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Int, arg6:Int):Void;
+	public static function solveAngularBlock_physics3DhingeJoint(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.RawConstPointer<cpp.Float64>, arg4:Int, arg5:Int, arg6:Int):Void;
 	@:native("flight_solve_angular_block__physics3_dslider_joint")
-	public static function solveAngularBlock_physics3DsliderJoint(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Int, arg6:Int):Void;
+	public static function solveAngularBlock_physics3DsliderJoint(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.RawConstPointer<cpp.Float64>, arg4:Int, arg5:Int, arg6:Int):Void;
 	@:native("flight_solve_equality_row__physics3_dball_and_socket_joint")
-	public static function solveEqualityRow_physics3DballAndSocketJoint(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:Int, arg4:cpp.Star<cpp.Void>, arg5:Int, arg6:Int, arg7:Float, arg8:Float, arg9:Float):Void;
+	public static function solveEqualityRow_physics3DballAndSocketJoint(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:Int, arg4:cpp.RawConstPointer<cpp.Float64>, arg5:Int, arg6:Int, arg7:Float, arg8:Float, arg9:Float):Void;
 	@:native("flight_solve_equality_row__physics3_dcone_twist_joint")
-	public static function solveEqualityRow_physics3DconeTwistJoint(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:Int, arg4:cpp.Star<cpp.Void>, arg5:Int, arg6:Int, arg7:Float, arg8:Float, arg9:Float):Void;
+	public static function solveEqualityRow_physics3DconeTwistJoint(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:Int, arg4:cpp.RawConstPointer<cpp.Float64>, arg5:Int, arg6:Int, arg7:Float, arg8:Float, arg9:Float):Void;
 	@:native("flight_solve_equality_row__physics3_ddistance_joint")
-	public static function solveEqualityRow_physics3DdistanceJoint(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:Int, arg4:cpp.Star<cpp.Void>, arg5:Int, arg6:Int, arg7:Float, arg8:Float, arg9:Float):Void;
+	public static function solveEqualityRow_physics3DdistanceJoint(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:Int, arg4:cpp.RawConstPointer<cpp.Float64>, arg5:Int, arg6:Int, arg7:Float, arg8:Float, arg9:Float):Void;
 	@:native("flight_solve_equality_row__physics3_dfixed_joint")
-	public static function solveEqualityRow_physics3DfixedJoint(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:Int, arg4:cpp.Star<cpp.Void>, arg5:Int, arg6:Int, arg7:Float, arg8:Float, arg9:Float):Void;
+	public static function solveEqualityRow_physics3DfixedJoint(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:Int, arg4:cpp.RawConstPointer<cpp.Float64>, arg5:Int, arg6:Int, arg7:Float, arg8:Float, arg9:Float):Void;
 	@:native("flight_solve_equality_row__physics3_dgeneric6_dof_joint")
-	public static function solveEqualityRow_physics3Dgeneric6DofJoint(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:Int, arg4:cpp.Star<cpp.Void>, arg5:Int, arg6:Int, arg7:Float, arg8:Float, arg9:Float):Void;
+	public static function solveEqualityRow_physics3Dgeneric6DofJoint(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:Int, arg4:cpp.RawConstPointer<cpp.Float64>, arg5:Int, arg6:Int, arg7:Float, arg8:Float, arg9:Float):Void;
 	@:native("flight_solve_equality_row__physics3_dhinge_joint")
-	public static function solveEqualityRow_physics3DhingeJoint(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:Int, arg4:cpp.Star<cpp.Void>, arg5:Int, arg6:Int, arg7:Float, arg8:Float, arg9:Float):Void;
+	public static function solveEqualityRow_physics3DhingeJoint(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:Int, arg4:cpp.RawConstPointer<cpp.Float64>, arg5:Int, arg6:Int, arg7:Float, arg8:Float, arg9:Float):Void;
 	@:native("flight_solve_equality_row__physics3_dslider_joint")
-	public static function solveEqualityRow_physics3DsliderJoint(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:Int, arg4:cpp.Star<cpp.Void>, arg5:Int, arg6:Int, arg7:Float, arg8:Float, arg9:Float):Void;
+	public static function solveEqualityRow_physics3DsliderJoint(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:Int, arg4:cpp.RawConstPointer<cpp.Float64>, arg5:Int, arg6:Int, arg7:Float, arg8:Float, arg9:Float):Void;
 	@:native("flight_solve_lower_limit_row")
 	public static function solveLowerLimitRow(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:Int, arg4:Int, arg5:Float, arg6:Float, arg7:Float, arg8:Int, arg9:Float):Void;
 	@:native("flight_solve_motor_row")
-	public static function solveMotorRow(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:Int, arg4:Int, arg5:Float, arg6:Float, arg7:Float, arg8:Float):Float;
+	public static function solveMotorRow(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.RawConstPointer<cpp.Float64>, arg3:Int, arg4:Int, arg5:Float, arg6:Float, arg7:Float, arg8:Float):Float;
 	@:native("flight_solve_physics_3d_contact_positions")
 	public static function solvePhysics3dContactPositions(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Float;
 	@:native("flight_solve_physics_3d_contact_velocities")
 	public static function solvePhysics3dContactVelocities(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_solve_point_block__physics3_dball_and_socket_joint")
-	public static function solvePointBlock_physics3DballAndSocketJoint(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int):Void;
+	public static function solvePointBlock_physics3DballAndSocketJoint(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.RawConstPointer<cpp.Float64>, arg4:Int):Void;
 	@:native("flight_solve_point_block__physics3_dcone_twist_joint")
-	public static function solvePointBlock_physics3DconeTwistJoint(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int):Void;
+	public static function solvePointBlock_physics3DconeTwistJoint(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.RawConstPointer<cpp.Float64>, arg4:Int):Void;
 	@:native("flight_solve_point_block__physics3_ddistance_joint")
-	public static function solvePointBlock_physics3DdistanceJoint(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int):Void;
+	public static function solvePointBlock_physics3DdistanceJoint(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.RawConstPointer<cpp.Float64>, arg4:Int):Void;
 	@:native("flight_solve_point_block__physics3_dfixed_joint")
-	public static function solvePointBlock_physics3DfixedJoint(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int):Void;
+	public static function solvePointBlock_physics3DfixedJoint(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.RawConstPointer<cpp.Float64>, arg4:Int):Void;
 	@:native("flight_solve_point_block__physics3_dgeneric6_dof_joint")
-	public static function solvePointBlock_physics3Dgeneric6DofJoint(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int):Void;
+	public static function solvePointBlock_physics3Dgeneric6DofJoint(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.RawConstPointer<cpp.Float64>, arg4:Int):Void;
 	@:native("flight_solve_point_block__physics3_dhinge_joint")
-	public static function solvePointBlock_physics3DhingeJoint(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int):Void;
+	public static function solvePointBlock_physics3DhingeJoint(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.RawConstPointer<cpp.Float64>, arg4:Int):Void;
 	@:native("flight_solve_point_block__physics3_dslider_joint")
-	public static function solvePointBlock_physics3DsliderJoint(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int):Void;
+	public static function solvePointBlock_physics3DsliderJoint(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.RawConstPointer<cpp.Float64>, arg4:Int):Void;
 	@:native("flight_solve_upper_limit_row")
 	public static function solveUpperLimitRow(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:Int, arg4:Int, arg5:Float, arg6:Float, arg7:Float, arg8:Int, arg9:Float):Void;
 	@:native("flight_spawn_shell_process")

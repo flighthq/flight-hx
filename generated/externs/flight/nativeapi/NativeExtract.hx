@@ -20,7 +20,7 @@ private extern class Bindings {
 	@:native("flight_extract_bitmap_pixels32")
 	public static function extractBitmapPixels32(a0:cpp.Star<cpp.Void>, a1:Int, a2:cpp.Star<cpp.Void>):Void;
 	@:native("flight_extract_glb_json_chunk")
-	public static function extractGlbJsonChunk(a0:cpp.Star<cpp.Void>, a1:Int):cpp.RawPointer<cpp.Char>;
+	public static function extractGlbJsonChunk(a0:cpp.RawConstPointer<cpp.UInt8>, a1:Int):cpp.RawPointer<cpp.Char>;
 	#end
 }
 
@@ -47,7 +47,7 @@ class NativeExtract {
 		Bindings.extractBitmapPixels32((a0 == null ? null : a0.raw), a1, (a2 == null ? null : a2.raw));
 		#end
 	}
-	public static inline function extractGlbJsonChunk(a0:flight.nativeapi.Handles.Handleu8, a1:Int):flight.nativeapi.Handles.HandleChar {
+	public static inline function extractGlbJsonChunk(a0:flight.nativeapi.Handles.HandleUint8TConst, a1:Int):flight.nativeapi.Handles.HandleChar {
 		#if hl
 		var result = Bindings.extractGlbJsonChunk((a0 == null ? null : a0.raw), a1);
 		#else

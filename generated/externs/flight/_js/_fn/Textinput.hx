@@ -6,6 +6,8 @@ extern class Textinput {
 	public static function createSelectableRichTextManager():Dynamic;
 	@:native("blurSelectableRichText")
 	public static function blurSelectableRichText(manager:Dynamic):Void;
+	@:native("dispatchSelectableRichTextKeyDown")
+	public static function dispatchSelectableRichTextKeyDown(manager:Dynamic, data:flight._js.InputKeyboardData, onCopy:Null<Dynamic>):Bool;
 	@:native("dispatchSelectableRichTextPointerDown")
 	public static function dispatchSelectableRichTextPointerDown(manager:Dynamic, target:Dynamic, x:Float, y:Float, extend:Bool):Void;
 	@:native("dispatchSelectableRichTextPointerMove")
@@ -100,6 +102,8 @@ extern class Textinput {
 	public static function connectInputToTextInput(input:flight._js.TextInputSource, manager:Dynamic):flight._js.TextInputDisposer;
 	@:native("dispatchTextInput")
 	public static function dispatchTextInput(manager:Dynamic, text:String):Bool;
+	@:native("dispatchTextInputKeyDown")
+	public static function dispatchTextInputKeyDown(manager:Dynamic, data:flight._js.InputKeyboardData, clipboardText:Null<String>, onCopy:Null<Dynamic>):Bool;
 	@:native("dispatchTextInputPointerDown")
 	public static function dispatchTextInputPointerDown(manager:Dynamic, target:Dynamic, x:Float, y:Float, extend:Bool, clickCount:Int):Void;
 	@:native("dispatchTextInputPointerMove")

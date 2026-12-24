@@ -107,7 +107,7 @@ extern class Input {
 	@:native("advanceInputKeyRepeatTimer")
 	public static function advanceInputKeyRepeatTimer(timer:Dynamic, nowMs:Float):Void;
 	@:native("startInputKeyRepeatTimer")
-	public static function startInputKeyRepeatTimer(timer:Dynamic, callback_:flight._js.InputRepeatCallback, nowMs:Float):Void;
+	public static function startInputKeyRepeatTimer(timer:Dynamic, callback_:Dynamic, nowMs:Float):Void;
 	@:native("stopInputKeyRepeatTimer")
 	public static function stopInputKeyRepeatTimer(timer:Dynamic):Void;
 	/** Native allocation release is unnecessary on JavaScript. */

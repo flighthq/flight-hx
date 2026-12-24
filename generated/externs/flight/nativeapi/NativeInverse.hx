@@ -44,7 +44,7 @@ private extern class Bindings {
 	@:native("flight_inverse_quaternion")
 	public static function inverseQuaternion(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>):Void;
 	@:native("flight_inverse_symmetric_tensor")
-	public static function inverseSymmetricTensor(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>):Bool;
+	public static function inverseSymmetricTensor(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Float64>):Bool;
 	#end
 }
 
@@ -116,7 +116,7 @@ class NativeInverse {
 		Bindings.inverseQuaternion((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw));
 		#end
 	}
-	public static inline function inverseSymmetricTensor(a0:flight.nativeapi.Handles.Handlef64, a1:flight.nativeapi.Handles.Handlef64):Bool {
+	public static inline function inverseSymmetricTensor(a0:flight.nativeapi.Handles.Handlef64, a1:flight.nativeapi.Handles.HandleDoubleConst):Bool {
 		#if hl
 		var result = Bindings.inverseSymmetricTensor((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw));
 		#else

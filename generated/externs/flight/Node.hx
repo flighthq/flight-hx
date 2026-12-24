@@ -831,11 +831,11 @@ extern inline function setNodeEnabled(target:flight.FlightNode, value:Bool):Bool
 }
 #end
 #if (js && flight_esm)
-extern inline function addNodeColorAdjustment(source:Dynamic, adjustment:AdjustmentRef):Void {
+extern inline function addNodeColorAdjustment(source:Dynamic, adjustment:Dynamic):Void {
 	flight._js._fn.Node.addNodeColorAdjustment(source, adjustment);
 }
 #else
-extern inline function addNodeColorAdjustment(source:flight.FlightNode, adjustment:AdjustmentRef):Void {
+extern inline function addNodeColorAdjustment(source:flight.FlightNode, adjustment:Dynamic):Void {
 #if hl
 	flight._hl._fn.Node.addNodeColorAdjustment(source, adjustment);
 #elseif cpp

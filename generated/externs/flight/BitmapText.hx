@@ -309,6 +309,11 @@ extern inline function refreshBitmapTextGlyphLayout(bitmapText:flight.FlightNode
 }
 #end
 #if (js && flight_esm)
+extern inline function setBitmapTextMissingGlyphGuard(guardState:BitmapTextGuardState, guard:Null<Dynamic>):Void {
+	flight._js._fn.BitmapText.setBitmapTextMissingGlyphGuard(guardState, guard);
+}
+#end
+#if (js && flight_esm)
 extern inline function updateBitmapText(bitmapText:BitmapText, guardState:BitmapTextGuardState):Void {
 	flight._js._fn.BitmapText.updateBitmapText(bitmapText, guardState);
 }

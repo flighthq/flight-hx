@@ -5,7 +5,7 @@ extern class GlyphAtlas {
 	@:native("disableGlyphAtlasGuards")
 	public static function disableGlyphAtlasGuards(atlas:Dynamic):Void;
 	@:native("enableGlyphAtlasGuards")
-	public static function enableGlyphAtlasGuards(atlas:Dynamic, logState:Dynamic, clock:flight._js.GlyphAtlasClock):Void;
+	public static function enableGlyphAtlasGuards(atlas:Dynamic, logState:Dynamic, clock:Dynamic):Void;
 	@:native("explainGlyphAtlasEntry")
 	public static function explainGlyphAtlasEntry(atlas:Dynamic, codepoint:Int):flight._js.GlyphAtlasEntryExplanation;
 	@:native("createGlyphAtlas")

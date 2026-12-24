@@ -73,7 +73,7 @@ extern class RawT {
 	@:native("flight_translate_mesh_geometry")
 	public static function translateMeshGeometry(arg0:cpp.Star<cpp.Void>, arg1:Float, arg2:Float, arg3:Float):Void;
 	@:native("flight_translate_symmetric_tensor")
-	public static function translateSymmetricTensor(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Float, arg3:Float, arg4:Float, arg5:Float):Void;
+	public static function translateSymmetricTensor(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Float64>, arg2:Float, arg3:Float, arg4:Float, arg5:Float):Void;
 	@:native("flight_transmission_volume_pbr_extension_into_ref")
 	public static function transmissionVolumePbrExtensionIntoRef(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 }

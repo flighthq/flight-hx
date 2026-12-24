@@ -5,19 +5,19 @@ extern class RawA {
 	@:native("flight_abandon_audio_resource_fetch")
 	public static function abandonAudioResourceFetch(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_accumulate_physics_3d_joint_row_reaction__physics3_dball_and_socket_joint")
-	public static function accumulatePhysics3dJointRowReaction_physics3DballAndSocketJoint(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:Int, arg4:Int, arg5:Float):Void;
+	public static function accumulatePhysics3dJointRowReaction_physics3DballAndSocketJoint(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.RawConstPointer<cpp.Float64>, arg3:Int, arg4:Int, arg5:Float):Void;
 	@:native("flight_accumulate_physics_3d_joint_row_reaction__physics3_dcone_twist_joint")
-	public static function accumulatePhysics3dJointRowReaction_physics3DconeTwistJoint(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:Int, arg4:Int, arg5:Float):Void;
+	public static function accumulatePhysics3dJointRowReaction_physics3DconeTwistJoint(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.RawConstPointer<cpp.Float64>, arg3:Int, arg4:Int, arg5:Float):Void;
 	@:native("flight_accumulate_physics_3d_joint_row_reaction__physics3_ddistance_joint")
-	public static function accumulatePhysics3dJointRowReaction_physics3DdistanceJoint(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:Int, arg4:Int, arg5:Float):Void;
+	public static function accumulatePhysics3dJointRowReaction_physics3DdistanceJoint(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.RawConstPointer<cpp.Float64>, arg3:Int, arg4:Int, arg5:Float):Void;
 	@:native("flight_accumulate_physics_3d_joint_row_reaction__physics3_dfixed_joint")
-	public static function accumulatePhysics3dJointRowReaction_physics3DfixedJoint(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:Int, arg4:Int, arg5:Float):Void;
+	public static function accumulatePhysics3dJointRowReaction_physics3DfixedJoint(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.RawConstPointer<cpp.Float64>, arg3:Int, arg4:Int, arg5:Float):Void;
 	@:native("flight_accumulate_physics_3d_joint_row_reaction__physics3_dgeneric6_dof_joint")
-	public static function accumulatePhysics3dJointRowReaction_physics3Dgeneric6DofJoint(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:Int, arg4:Int, arg5:Float):Void;
+	public static function accumulatePhysics3dJointRowReaction_physics3Dgeneric6DofJoint(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.RawConstPointer<cpp.Float64>, arg3:Int, arg4:Int, arg5:Float):Void;
 	@:native("flight_accumulate_physics_3d_joint_row_reaction__physics3_dhinge_joint")
-	public static function accumulatePhysics3dJointRowReaction_physics3DhingeJoint(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:Int, arg4:Int, arg5:Float):Void;
+	public static function accumulatePhysics3dJointRowReaction_physics3DhingeJoint(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.RawConstPointer<cpp.Float64>, arg3:Int, arg4:Int, arg5:Float):Void;
 	@:native("flight_accumulate_physics_3d_joint_row_reaction__physics3_dslider_joint")
-	public static function accumulatePhysics3dJointRowReaction_physics3DsliderJoint(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:Int, arg4:Int, arg5:Float):Void;
+	public static function accumulatePhysics3dJointRowReaction_physics3DsliderJoint(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.RawConstPointer<cpp.Float64>, arg3:Int, arg4:Int, arg5:Float):Void;
 	@:native("flight_acquire_asset_bytes")
 	public static function acquireAssetBytes(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar):cpp.Star<flight._cpp.raw.types.FlightAssetByteAcquisition>;
 	@:native("flight_acquire_path_mesh")
@@ -115,7 +115,7 @@ extern class RawA {
 	@:native("flight_append_shape_begin_fill")
 	public static function appendShapeBeginFill(arg0:flight._cpp.FlightNode, arg1:Int):Void;
 	@:native("flight_append_shape_begin_gradient_fill")
-	public static function appendShapeBeginGradientFill(arg0:flight._cpp.FlightNode, arg1:Int, arg2:cpp.Star<cpp.Void>, arg3:Int, arg4:cpp.Star<cpp.Void>, arg5:Int, arg6:cpp.Star<cpp.Void>, arg7:Int, arg8:Int, arg9:Float):Void;
+	public static function appendShapeBeginGradientFill(arg0:flight._cpp.FlightNode, arg1:Int, arg2:cpp.RawConstPointer<cpp.UInt32>, arg3:Int, arg4:cpp.RawConstPointer<cpp.Float64>, arg5:Int, arg6:cpp.Star<cpp.Void>, arg7:Int, arg8:Int, arg9:Float):Void;
 	@:native("flight_append_shape_begin_texture_fill")
 	public static function appendShapeBeginTextureFill(arg0:flight._cpp.FlightNode, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>):Void;
 	@:native("flight_append_shape_circle")
@@ -123,7 +123,7 @@ extern class RawA {
 	@:native("flight_append_shape_cubic_curve_to")
 	public static function appendShapeCubicCurveTo(arg0:flight._cpp.FlightNode, arg1:Float, arg2:Float, arg3:Float, arg4:Float, arg5:Float, arg6:Float):Void;
 	@:native("flight_append_shape_draw_triangles")
-	public static function appendShapeDrawTriangles(arg0:flight._cpp.FlightNode, arg1:cpp.Star<cpp.Void>, arg2:Int, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:cpp.Star<cpp.Void>, arg6:Int, arg7:Int):Void;
+	public static function appendShapeDrawTriangles(arg0:flight._cpp.FlightNode, arg1:cpp.RawConstPointer<cpp.Float64>, arg2:Int, arg3:cpp.RawConstPointer<cpp.Float64>, arg4:Int, arg5:cpp.RawConstPointer<cpp.Float64>, arg6:Int, arg7:Int):Void;
 	@:native("flight_append_shape_ellipse")
 	public static function appendShapeEllipse(arg0:flight._cpp.FlightNode, arg1:Float, arg2:Float, arg3:Float, arg4:Float):Void;
 	@:native("flight_append_shape_elliptical_arc_to")
@@ -135,7 +135,7 @@ extern class RawA {
 	@:native("flight_append_shape_geometry_command")
 	public static function appendShapeGeometryCommand(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar, arg2:cpp.Star<cpp.Void>, arg3:Int):Void;
 	@:native("flight_append_shape_line_gradient_style")
-	public static function appendShapeLineGradientStyle(arg0:flight._cpp.FlightNode, arg1:Float, arg2:Int, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:cpp.Star<cpp.Void>, arg6:Int, arg7:cpp.Star<cpp.Void>, arg8:Int, arg9:Int, arg10:Float, arg11:cpp.Star<cpp.Void>):Void;
+	public static function appendShapeLineGradientStyle(arg0:flight._cpp.FlightNode, arg1:Float, arg2:Int, arg3:cpp.RawConstPointer<cpp.UInt32>, arg4:Int, arg5:cpp.RawConstPointer<cpp.Float64>, arg6:Int, arg7:cpp.Star<cpp.Void>, arg8:Int, arg9:Int, arg10:Float, arg11:cpp.Star<cpp.Void>):Void;
 	@:native("flight_append_shape_line_style")
 	public static function appendShapeLineStyle(arg0:flight._cpp.FlightNode, arg1:Float, arg2:Int, arg3:cpp.Star<cpp.Void>):Void;
 	@:native("flight_append_shape_line_texture_style")
@@ -145,11 +145,11 @@ extern class RawA {
 	@:native("flight_append_shape_move_to")
 	public static function appendShapeMoveTo(arg0:flight._cpp.FlightNode, arg1:Float, arg2:Float):Void;
 	@:native("flight_append_shape_path")
-	public static function appendShapePath(arg0:flight._cpp.FlightNode, arg1:cpp.Star<cpp.Void>, arg2:Int, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:Int):Void;
+	public static function appendShapePath(arg0:flight._cpp.FlightNode, arg1:cpp.RawConstPointer<cpp.UInt8>, arg2:Int, arg3:cpp.RawConstPointer<cpp.Float64>, arg4:Int, arg5:Int):Void;
 	@:native("flight_append_shape_polygon")
-	public static function appendShapePolygon(arg0:flight._cpp.FlightNode, arg1:cpp.Star<cpp.Void>, arg2:Int):Void;
+	public static function appendShapePolygon(arg0:flight._cpp.FlightNode, arg1:cpp.RawConstPointer<cpp.Float64>, arg2:Int):Void;
 	@:native("flight_append_shape_polyline")
-	public static function appendShapePolyline(arg0:flight._cpp.FlightNode, arg1:cpp.Star<cpp.Void>, arg2:Int):Void;
+	public static function appendShapePolyline(arg0:flight._cpp.FlightNode, arg1:cpp.RawConstPointer<cpp.Float64>, arg2:Int):Void;
 	@:native("flight_append_shape_quadratic_curve_to")
 	public static function appendShapeQuadraticCurveTo(arg0:flight._cpp.FlightNode, arg1:Float, arg2:Float, arg3:Float, arg4:Float):Void;
 	@:native("flight_append_shape_rectangle")
@@ -197,7 +197,7 @@ extern class RawA {
 	@:native("flight_apply_particle_collisions")
 	public static function applyParticleCollisions(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:cpp.Star<cpp.Void>, arg3:Int, arg4:Int, arg5:cpp.Star<cpp.Void>, arg6:cpp.Star<cpp.Void>):Void;
 	@:native("flight_apply_particle_forces")
-	public static function applyParticleForces(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:cpp.Star<cpp.Void>, arg3:Int, arg4:Int, arg5:cpp.Star<cpp.Void>, arg6:cpp.Star<cpp.Void>, arg7:Single):Void;
+	public static function applyParticleForces(arg0:cpp.RawConstPointer<cpp.Float32>, arg1:Int, arg2:cpp.RawConstPointer<cpp.Float32>, arg3:Int, arg4:Int, arg5:cpp.Star<cpp.Void>, arg6:cpp.Star<cpp.Void>, arg7:Single):Void;
 	@:native("flight_apply_particle_object_collisions")
 	public static function applyParticleObjectCollisions(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>):Void;
 	@:native("flight_apply_particle_object_forces")
@@ -221,9 +221,9 @@ extern class RawA {
 	@:native("flight_apply_physics_3d_torque")
 	public static function applyPhysics3dTorque(arg0:cpp.Star<cpp.Void>, arg1:Float, arg2:Float, arg3:Float):Bool;
 	@:native("flight_apply_row")
-	public static function applyRow(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:Int, arg4:Int, arg5:Float):Void;
+	public static function applyRow(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.RawConstPointer<cpp.Float64>, arg3:Int, arg4:Int, arg5:Float):Void;
 	@:native("flight_apply_symmetric_tensor")
-	public static function applySymmetricTensor(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Float, arg3:Float, arg4:Float):Void;
+	public static function applySymmetricTensor(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Float64>, arg2:Float, arg3:Float, arg4:Float):Void;
 	@:native("flight_apply_tilemap_import_options")
 	public static function applyTilemapImportOptions(arg0:cpp.Star<flight._cpp.raw.types.FlightTilemapRegistry>, arg1:cpp.Star<flight._cpp.raw.types.FlightTilesetRegistry>, arg2:cpp.Star<cpp.Void>):Void;
 	@:native("flight_are_asset_guards_enabled")
@@ -297,7 +297,7 @@ extern class RawA {
 	@:native("flight_awd_data_type_byte_size")
 	public static function awdDataTypeByteSize(arg0:Int):Int;
 	@:native("flight_awd_transform_to_matrix4")
-	public static function awdTransformToMatrix4(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Void;
+	public static function awdTransformToMatrix4(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Float64>, arg2:Int):Void;
 	@:native("flight_awd_transform_to_transform3d")
-	public static function awdTransformToTransform3d(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Void;
+	public static function awdTransformToTransform3d(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Float64>, arg2:Int):Void;
 }

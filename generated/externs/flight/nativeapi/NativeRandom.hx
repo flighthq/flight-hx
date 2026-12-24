@@ -56,7 +56,7 @@ private extern class Bindings {
 	@:native("flight_random_sign")
 	public static function randomSign(a0:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.Float64, cpp.abi.Abi>, a1:cpp.Star<cpp.Void>):Float;
 	@:native("flight_random_weighted")
-	public static function randomWeighted(a0:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.Float64, cpp.abi.Abi>, a1:cpp.Star<cpp.Void>, a2:cpp.Star<cpp.Void>, a3:Int):Int;
+	public static function randomWeighted(a0:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.Float64, cpp.abi.Abi>, a1:cpp.Star<cpp.Void>, a2:cpp.RawConstPointer<cpp.Float64>, a3:Int):Int;
 	#end
 }
 
@@ -158,7 +158,7 @@ class NativeRandom {
 		#end
 		return result;
 	}
-	public static inline function randomWeighted(a0:flight.nativeapi.Handles.CallbackRandomWeightedArg0, a1:flight.nativeapi.Handles.HandleOpaque, a2:flight.nativeapi.Handles.Handlef64, a3:Int):Int {
+	public static inline function randomWeighted(a0:flight.nativeapi.Handles.CallbackRandomWeightedArg0, a1:flight.nativeapi.Handles.HandleOpaque, a2:flight.nativeapi.Handles.HandleDoubleConst, a3:Int):Int {
 		#if hl
 		var result = Bindings.randomWeighted((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), (a2 == null ? null : a2.raw), a3);
 		#else

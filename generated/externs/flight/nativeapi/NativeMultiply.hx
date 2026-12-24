@@ -26,7 +26,7 @@ private extern class Bindings {
 	@:native("flight_multiply_bitmap_alpha")
 	public static function multiplyBitmapAlpha(a0:cpp.Star<cpp.Void>, a1:Single):Void;
 	@:native("flight_multiply_color_matrix")
-	public static function multiplyColorMatrix(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:cpp.Star<cpp.Void>):Void;
+	public static function multiplyColorMatrix(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Float32>, a2:cpp.RawConstPointer<cpp.Float32>):Void;
 	@:native("flight_multiply_matrix")
 	public static function multiplyMatrix(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:cpp.Star<cpp.Void>):Void;
 	@:native("flight_multiply_matrix3")
@@ -52,7 +52,7 @@ class NativeMultiply {
 		Bindings.multiplyBitmapAlpha((a0 == null ? null : a0.raw), a1);
 		#end
 	}
-	public static inline function multiplyColorMatrix(a0:flight.nativeapi.Handles.Handlef32, a1:flight.nativeapi.Handles.Handlef32, a2:flight.nativeapi.Handles.Handlef32):Void {
+	public static inline function multiplyColorMatrix(a0:flight.nativeapi.Handles.Handlef32, a1:flight.nativeapi.Handles.HandleFloatConst, a2:flight.nativeapi.Handles.HandleFloatConst):Void {
 		#if hl
 		Bindings.multiplyColorMatrix((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), (a2 == null ? null : a2.raw));
 		#else

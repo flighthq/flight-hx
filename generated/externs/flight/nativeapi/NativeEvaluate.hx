@@ -22,7 +22,7 @@ private extern class Bindings {
 	@:native("flight_evaluate_easing_function")
 	public static function evaluateEasingFunction(a0:cpp.Star<cpp.Void>, a1:Single):Single;
 	@:native("flight_evaluate_light_probe_sh")
-	public static function evaluateLightProbeSh(a0:cpp.Star<cpp.Void>, a1:Int, a2:cpp.Star<cpp.Void>, a3:cpp.Star<cpp.Void>, a4:Int):Void;
+	public static function evaluateLightProbeSh(a0:cpp.Star<cpp.Void>, a1:Int, a2:cpp.Star<cpp.Void>, a3:cpp.RawConstPointer<cpp.Float32>, a4:Int):Void;
 	@:native("flight_evaluate_physics_3d_joint_breakage")
 	public static function evaluatePhysics3dJointBreakage(a0:cpp.Star<cpp.Void>, a1:Float):Void;
 	#end
@@ -53,7 +53,7 @@ class NativeEvaluate {
 		#end
 		return result;
 	}
-	public static inline function evaluateLightProbeSh(a0:flight.nativeapi.Handles.Handlef32, a1:Int, a2:flight.nativeapi.Handles.HandleVector3, a3:flight.nativeapi.Handles.Handlef32, a4:Int):Void {
+	public static inline function evaluateLightProbeSh(a0:flight.nativeapi.Handles.Handlef32, a1:Int, a2:flight.nativeapi.Handles.HandleVector3, a3:flight.nativeapi.Handles.HandleFloatConst, a4:Int):Void {
 		#if hl
 		Bindings.evaluateLightProbeSh((a0 == null ? null : a0.raw), a1, (a2 == null ? null : a2.raw), (a3 == null ? null : a3.raw), a4);
 		#else

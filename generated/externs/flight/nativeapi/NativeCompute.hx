@@ -296,11 +296,11 @@ private extern class Bindings {
 	@:native("flight_compute_mesh_geometry_flat_normals")
 	public static function computeMeshGeometryFlatNormals(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>):Void;
 	@:native("flight_compute_mesh_geometry_normals")
-	public static function computeMeshGeometryNormals(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:cpp.Star<cpp.Void>, a3:Int):Void;
+	public static function computeMeshGeometryNormals(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:cpp.RawConstPointer<cpp.UInt32>, a3:Int):Void;
 	@:native("flight_compute_mesh_geometry_position_groups")
 	public static function computeMeshGeometryPositionGroups(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>):Void;
 	@:native("flight_compute_mesh_geometry_tangents")
-	public static function computeMeshGeometryTangents(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:cpp.Star<cpp.Void>, a3:Int):Void;
+	public static function computeMeshGeometryTangents(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:cpp.RawConstPointer<cpp.UInt32>, a3:Int):Void;
 	@:native("flight_compute_mesh_geometry_wireframe_indices")
 	public static function computeMeshGeometryWireframeIndices(a0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_compute_native_text_local_bounds_rectangle")
@@ -374,7 +374,7 @@ private extern class Bindings {
 	@:native("flight_compute_separable_blur_pass_count")
 	public static function computeSeparableBlurPassCount(a0:Single):Single;
 	@:native("flight_compute_sfnt_table_checksum")
-	public static function computeSfntTableChecksum(a0:cpp.Star<cpp.Void>, a1:Int, a2:Int):Int;
+	public static function computeSfntTableChecksum(a0:cpp.RawConstPointer<cpp.UInt8>, a1:Int, a2:Int):Int;
 	@:native("flight_compute_shape_bounds_rectangle")
 	public static function computeShapeBoundsRectangle(a0:cpp.Star<cpp.Void>, a1:flight._cpp.FlightNode, a2:Int):Bool;
 	@:native("flight_compute_shape_local_bounds_rectangle")
@@ -386,9 +386,9 @@ private extern class Bindings {
 	@:native("flight_compute_skeleton_2d_bone_world_transform")
 	public static function computeSkeleton2dBoneWorldTransform(a0:cpp.Star<cpp.Void>, a1:Int):Void;
 	@:native("flight_compute_skeleton_2d_bounding_box_attachment_vertices")
-	public static function computeSkeleton2dBoundingBoxAttachmentVertices(a0:cpp.Star<cpp.Void>, a1:Int, a2:cpp.Star<cpp.Void>, a3:cpp.Star<cpp.Void>, a4:Int, a5:cpp.Star<cpp.Void>, a6:Int, a7:cpp.Star<cpp.Void>):Void;
+	public static function computeSkeleton2dBoundingBoxAttachmentVertices(a0:cpp.Star<cpp.Void>, a1:Int, a2:cpp.Star<cpp.Void>, a3:cpp.Star<cpp.Void>, a4:Int, a5:cpp.RawConstPointer<cpp.Float32>, a6:Int, a7:cpp.Star<cpp.Void>):Void;
 	@:native("flight_compute_skeleton_2d_clipping_attachment_vertices")
-	public static function computeSkeleton2dClippingAttachmentVertices(a0:cpp.Star<cpp.Void>, a1:Int, a2:cpp.Star<cpp.Void>, a3:cpp.Star<cpp.Void>, a4:Int, a5:cpp.Star<cpp.Void>, a6:Int, a7:cpp.Star<cpp.Void>):Void;
+	public static function computeSkeleton2dClippingAttachmentVertices(a0:cpp.Star<cpp.Void>, a1:Int, a2:cpp.Star<cpp.Void>, a3:cpp.Star<cpp.Void>, a4:Int, a5:cpp.RawConstPointer<cpp.Float32>, a6:Int, a7:cpp.Star<cpp.Void>):Void;
 	@:native("flight_compute_skeleton_2d_point_attachment_position")
 	public static function computeSkeleton2dPointAttachmentPosition(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:cpp.Star<cpp.Void>, a3:Int):Void;
 	@:native("flight_compute_skeleton_2d_point_attachment_rotation")
@@ -719,7 +719,7 @@ class NativeCompute {
 		Bindings.computeMeshGeometryFlatNormals((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw));
 		#end
 	}
-	public static inline function computeMeshGeometryNormals(a0:flight.nativeapi.Handles.HandleMeshGeometry, a1:flight.nativeapi.Handles.HandleMeshGeometry, a2:flight.nativeapi.Handles.Handleu32, a3:Int):Void {
+	public static inline function computeMeshGeometryNormals(a0:flight.nativeapi.Handles.HandleMeshGeometry, a1:flight.nativeapi.Handles.HandleMeshGeometry, a2:flight.nativeapi.Handles.HandleUint32TConst, a3:Int):Void {
 		#if hl
 		Bindings.computeMeshGeometryNormals((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), (a2 == null ? null : a2.raw), a3);
 		#else
@@ -733,7 +733,7 @@ class NativeCompute {
 		Bindings.computeMeshGeometryPositionGroups((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw));
 		#end
 	}
-	public static inline function computeMeshGeometryTangents(a0:flight.nativeapi.Handles.HandleMeshGeometry, a1:flight.nativeapi.Handles.HandleMeshGeometry, a2:flight.nativeapi.Handles.Handleu32, a3:Int):Void {
+	public static inline function computeMeshGeometryTangents(a0:flight.nativeapi.Handles.HandleMeshGeometry, a1:flight.nativeapi.Handles.HandleMeshGeometry, a2:flight.nativeapi.Handles.HandleUint32TConst, a3:Int):Void {
 		#if hl
 		Bindings.computeMeshGeometryTangents((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), (a2 == null ? null : a2.raw), a3);
 		#else
@@ -1005,7 +1005,7 @@ class NativeCompute {
 		#end
 		return result;
 	}
-	public static inline function computeSfntTableChecksum(a0:flight.nativeapi.Handles.Handleu8, a1:Int, a2:Int):Int {
+	public static inline function computeSfntTableChecksum(a0:flight.nativeapi.Handles.HandleUint8TConst, a1:Int, a2:Int):Int {
 		#if hl
 		var result = Bindings.computeSfntTableChecksum((a0 == null ? null : a0.raw), a1, a2);
 		#else
@@ -1049,14 +1049,14 @@ class NativeCompute {
 		Bindings.computeSkeleton2dBoneWorldTransform((a0 == null ? null : a0.raw), a1);
 		#end
 	}
-	public static inline function computeSkeleton2dBoundingBoxAttachmentVertices(a0:flight.nativeapi.Handles.Handlef32, a1:Int, a2:flight.nativeapi.Handles.Handleskeleton2d_contract_BoundingBoxAttachment2D, a3:flight.nativeapi.Handles.HandleSkeleton2D, a4:Int, a5:flight.nativeapi.Handles.Handlef32, a6:Int, a7:flight.nativeapi.Handles.Handleskeleton2d_contract_Skeleton2DGuardState):Void {
+	public static inline function computeSkeleton2dBoundingBoxAttachmentVertices(a0:flight.nativeapi.Handles.Handlef32, a1:Int, a2:flight.nativeapi.Handles.Handleskeleton2d_contract_BoundingBoxAttachment2D, a3:flight.nativeapi.Handles.HandleSkeleton2D, a4:Int, a5:flight.nativeapi.Handles.HandleFloatConst, a6:Int, a7:flight.nativeapi.Handles.Handleskeleton2d_contract_Skeleton2DGuardState):Void {
 		#if hl
 		Bindings.computeSkeleton2dBoundingBoxAttachmentVertices((a0 == null ? null : a0.raw), a1, (a2 == null ? null : a2.raw), (a3 == null ? null : a3.raw), a4, (a5 == null ? null : a5.raw), a6, (a7 == null ? null : a7.raw));
 		#else
 		Bindings.computeSkeleton2dBoundingBoxAttachmentVertices((a0 == null ? null : a0.raw), a1, (a2 == null ? null : a2.raw), (a3 == null ? null : a3.raw), a4, (a5 == null ? null : a5.raw), a6, (a7 == null ? null : a7.raw));
 		#end
 	}
-	public static inline function computeSkeleton2dClippingAttachmentVertices(a0:flight.nativeapi.Handles.Handlef32, a1:Int, a2:flight.nativeapi.Handles.Handleskeleton2d_contract_ClippingAttachment2D, a3:flight.nativeapi.Handles.HandleSkeleton2D, a4:Int, a5:flight.nativeapi.Handles.Handlef32, a6:Int, a7:flight.nativeapi.Handles.Handleskeleton2d_contract_Skeleton2DGuardState):Void {
+	public static inline function computeSkeleton2dClippingAttachmentVertices(a0:flight.nativeapi.Handles.Handlef32, a1:Int, a2:flight.nativeapi.Handles.Handleskeleton2d_contract_ClippingAttachment2D, a3:flight.nativeapi.Handles.HandleSkeleton2D, a4:Int, a5:flight.nativeapi.Handles.HandleFloatConst, a6:Int, a7:flight.nativeapi.Handles.Handleskeleton2d_contract_Skeleton2DGuardState):Void {
 		#if hl
 		Bindings.computeSkeleton2dClippingAttachmentVertices((a0 == null ? null : a0.raw), a1, (a2 == null ? null : a2.raw), (a3 == null ? null : a3.raw), a4, (a5 == null ? null : a5.raw), a6, (a7 == null ? null : a7.raw));
 		#else

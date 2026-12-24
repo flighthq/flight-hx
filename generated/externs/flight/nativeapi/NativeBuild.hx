@@ -90,7 +90,7 @@ private extern class Bindings {
 	@:native("flight_build_bitmap_contrast_color_matrix")
 	public static function buildBitmapContrastColorMatrix(a0:cpp.Star<cpp.Void>, a1:Single):Void;
 	@:native("flight_build_bitmap_gradient_ramp")
-	public static function buildBitmapGradientRamp(a0:cpp.Star<cpp.Void>, a1:Int, a2:cpp.Star<cpp.Void>, a3:Int, a4:cpp.Star<cpp.Void>, a5:Int, a6:cpp.Star<cpp.Void>, a7:Int):Void;
+	public static function buildBitmapGradientRamp(a0:cpp.Star<cpp.Void>, a1:Int, a2:cpp.RawConstPointer<cpp.UInt32>, a3:Int, a4:cpp.RawConstPointer<cpp.Float32>, a5:Int, a6:cpp.RawConstPointer<cpp.Float32>, a7:Int):Void;
 	@:native("flight_build_bitmap_grayscale_color_matrix")
 	public static function buildBitmapGrayscaleColorMatrix(a0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_build_bitmap_hue_rotation_color_matrix")
@@ -183,7 +183,7 @@ class NativeBuild {
 		Bindings.buildBitmapContrastColorMatrix((a0 == null ? null : a0.raw), a1);
 		#end
 	}
-	public static inline function buildBitmapGradientRamp(a0:flight.nativeapi.Handles.Handleu8, a1:Int, a2:flight.nativeapi.Handles.Handleu32, a3:Int, a4:flight.nativeapi.Handles.Handlef32, a5:Int, a6:flight.nativeapi.Handles.Handlef32, a7:Int):Void {
+	public static inline function buildBitmapGradientRamp(a0:flight.nativeapi.Handles.Handleu8, a1:Int, a2:flight.nativeapi.Handles.HandleUint32TConst, a3:Int, a4:flight.nativeapi.Handles.HandleFloatConst, a5:Int, a6:flight.nativeapi.Handles.HandleFloatConst, a7:Int):Void {
 		#if hl
 		Bindings.buildBitmapGradientRamp((a0 == null ? null : a0.raw), a1, (a2 == null ? null : a2.raw), a3, (a4 == null ? null : a4.raw), a5, (a6 == null ? null : a6.raw), a7);
 		#else

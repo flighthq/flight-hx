@@ -814,7 +814,7 @@ extern inline function advanceInputKeyRepeatTimer(timer:Dynamic, nowMs:Float):Vo
 }
 #end
 #if (js && flight_esm)
-extern inline function startInputKeyRepeatTimer(timer:Dynamic, callback_:InputRepeatCallback, nowMs:Float):Void {
+extern inline function startInputKeyRepeatTimer(timer:Dynamic, callback_:Dynamic, nowMs:Float):Void {
 	flight._js._fn.Input.startInputKeyRepeatTimer(timer, callback_, nowMs);
 }
 #end

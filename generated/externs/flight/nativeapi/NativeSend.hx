@@ -14,7 +14,7 @@ private extern class Bindings {
 	public static function sendUdpDatagram(a0:hl.Bytes, a1:hl.Bytes, a2:Int, a3:hl.Bytes):Bool;
 	#else
 	@:native("flight_send_midi_message")
-	public static function sendMidiMessage(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int, a3:Float):cpp.Star<cpp.Void>;
+	public static function sendMidiMessage(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.UInt8>, a2:Int, a3:Float):cpp.Star<cpp.Void>;
 	@:native("flight_send_net_request")
 	public static function sendNetRequest(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:cpp.Star<cpp.Void>, a3:cpp.Star<cpp.Void>, a4:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, a5:cpp.Star<cpp.Void>):Void;
 	@:native("flight_send_socket_message")
@@ -25,7 +25,7 @@ private extern class Bindings {
 }
 
 class NativeSend {
-	public static inline function sendMidiMessage(a0:flight.nativeapi.Handles.HandleRefOfMidiOutputPort, a1:flight.nativeapi.Handles.Handleu8, a2:Int, a3:Float):flight.nativeapi.Handles.HandleMidiMessageSendOutcome {
+	public static inline function sendMidiMessage(a0:flight.nativeapi.Handles.HandleRefOfMidiOutputPort, a1:flight.nativeapi.Handles.HandleUint8TConst, a2:Int, a3:Float):flight.nativeapi.Handles.HandleMidiMessageSendOutcome {
 		#if hl
 		var result = Bindings.sendMidiMessage((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2, a3);
 		#else

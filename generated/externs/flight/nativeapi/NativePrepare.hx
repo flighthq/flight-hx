@@ -40,7 +40,7 @@ private extern class Bindings {
 	public static function prepareWgpuScene3dRender(a0:hl.Bytes, a1:flight._hl.FlightNode, a2:hl.Bytes, a3:hl.Bytes, a4:Float):hl.Bytes;
 	#else
 	@:native("flight_prepare_angular_block")
-	public static function prepareAngularBlock(a0:cpp.Star<cpp.Void>, a1:Int, a2:Int, a3:Int, a4:cpp.Star<cpp.Void>, a5:cpp.Star<cpp.Void>, a6:cpp.Star<cpp.Void>, a7:cpp.Star<cpp.Void>, a8:Float):Void;
+	public static function prepareAngularBlock(a0:cpp.Star<cpp.Void>, a1:Int, a2:Int, a3:Int, a4:cpp.Star<cpp.Void>, a5:cpp.Star<cpp.Void>, a6:cpp.RawConstPointer<cpp.Float64>, a7:cpp.RawConstPointer<cpp.Float64>, a8:Float):Void;
 	@:native("flight_prepare_element_for_input")
 	public static function prepareElementForInput(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>):Void;
 	@:native("flight_prepare_haptics")
@@ -77,7 +77,7 @@ private extern class Bindings {
 }
 
 class NativePrepare {
-	public static inline function prepareAngularBlock(a0:flight.nativeapi.Handles.Handlef64, a1:Int, a2:Int, a3:Int, a4:flight.nativeapi.Handles.HandleRefOfRigidBody3D, a5:flight.nativeapi.Handles.HandleRefOfRigidBody3D, a6:flight.nativeapi.Handles.Handlef64, a7:flight.nativeapi.Handles.Handlef64, a8:Float):Void {
+	public static inline function prepareAngularBlock(a0:flight.nativeapi.Handles.Handlef64, a1:Int, a2:Int, a3:Int, a4:flight.nativeapi.Handles.HandleRefOfRigidBody3D, a5:flight.nativeapi.Handles.HandleRefOfRigidBody3D, a6:flight.nativeapi.Handles.HandleDoubleConst, a7:flight.nativeapi.Handles.HandleDoubleConst, a8:Float):Void {
 		#if hl
 		Bindings.prepareAngularBlock((a0 == null ? null : a0.raw), a1, a2, a3, (a4 == null ? null : a4.raw), (a5 == null ? null : a5.raw), (a6 == null ? null : a6.raw), (a7 == null ? null : a7.raw), a8);
 		#else

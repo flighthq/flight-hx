@@ -24,9 +24,9 @@ private extern class Bindings {
 	public static function decompressLzmaResultLen(a0:hl.Bytes):Int;
 	#else
 	@:native("flight_decompress_deflate")
-	public static function decompressDeflate(a0:cpp.Star<cpp.Void>, a1:Int, a2:Int, a3:Int):cpp.Star<cpp.Void>;
+	public static function decompressDeflate(a0:cpp.RawConstPointer<cpp.UInt8>, a1:Int, a2:Int, a3:Int):cpp.Star<cpp.Void>;
 	@:native("flight_decompress_deflate_member")
-	public static function decompressDeflateMember(a0:cpp.Star<cpp.Void>, a1:Int, a2:Int, a3:Int):cpp.Star<cpp.Void>;
+	public static function decompressDeflateMember(a0:cpp.RawConstPointer<cpp.UInt8>, a1:Int, a2:Int, a3:Int):cpp.Star<cpp.Void>;
 	@:native("flight_decompress_deflate_result_free")
 	public static function decompressDeflateResultFree(a0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_decompress_deflate_result_get")
@@ -34,7 +34,7 @@ private extern class Bindings {
 	@:native("flight_decompress_deflate_result_len")
 	public static function decompressDeflateResultLen(a0:cpp.Star<cpp.Void>):Int;
 	@:native("flight_decompress_lzma")
-	public static function decompressLzma(a0:cpp.Star<cpp.Void>, a1:Int, a2:Int, a3:Int):cpp.Star<cpp.Void>;
+	public static function decompressLzma(a0:cpp.RawConstPointer<cpp.UInt8>, a1:Int, a2:Int, a3:Int):cpp.Star<cpp.Void>;
 	@:native("flight_decompress_lzma_result_free")
 	public static function decompressLzmaResultFree(a0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_decompress_lzma_result_get")
@@ -45,7 +45,7 @@ private extern class Bindings {
 }
 
 class NativeDecompress {
-	public static inline function decompressDeflate(a0:flight.nativeapi.Handles.Handleu8, a1:Int, a2:Int, a3:Int):flight.nativeapi.Handles.HandleOpaque {
+	public static inline function decompressDeflate(a0:flight.nativeapi.Handles.HandleUint8TConst, a1:Int, a2:Int, a3:Int):flight.nativeapi.Handles.HandleOpaque {
 		#if hl
 		var result = Bindings.decompressDeflate((a0 == null ? null : a0.raw), a1, a2, a3);
 		#else
@@ -53,7 +53,7 @@ class NativeDecompress {
 		#end
 		return result == null ? null : flight.nativeapi.Handles.HandleOpaque.fromRaw(result);
 	}
-	public static inline function decompressDeflateMember(a0:flight.nativeapi.Handles.Handleu8, a1:Int, a2:Int, a3:Int):flight.nativeapi.Handles.HandleDeflateDecodeResult {
+	public static inline function decompressDeflateMember(a0:flight.nativeapi.Handles.HandleUint8TConst, a1:Int, a2:Int, a3:Int):flight.nativeapi.Handles.HandleDeflateDecodeResult {
 		#if hl
 		var result = Bindings.decompressDeflateMember((a0 == null ? null : a0.raw), a1, a2, a3);
 		#else
@@ -84,7 +84,7 @@ class NativeDecompress {
 		#end
 		return result;
 	}
-	public static inline function decompressLzma(a0:flight.nativeapi.Handles.Handleu8, a1:Int, a2:Int, a3:Int):flight.nativeapi.Handles.HandleOpaque {
+	public static inline function decompressLzma(a0:flight.nativeapi.Handles.HandleUint8TConst, a1:Int, a2:Int, a3:Int):flight.nativeapi.Handles.HandleOpaque {
 		#if hl
 		var result = Bindings.decompressLzma((a0 == null ? null : a0.raw), a1, a2, a3);
 		#else

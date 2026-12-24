@@ -57,7 +57,7 @@ extern class RawI {
 	@:native("flight_invalidate_triangle_batch")
 	public static function invalidateTriangleBatch(arg0:flight._cpp.FlightNode):Void;
 	@:native("flight_inverse_symmetric_tensor")
-	public static function inverseSymmetricTensor(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Bool;
+	public static function inverseSymmetricTensor(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Float64>):Bool;
 	@:native("flight_iridescence_pbr_extension_into_ref")
 	public static function iridescencePbrExtensionIntoRef(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_is_billboard")
@@ -123,7 +123,7 @@ extern class RawI {
 	@:native("flight_is_readable_dragon_bones")
 	public static function isReadableDragonBones(arg0:cpp.ConstCharStar):Bool;
 	@:native("flight_is_readable_spine_binary")
-	public static function isReadableSpineBinary(arg0:cpp.Star<cpp.Void>, arg1:Int):Bool;
+	public static function isReadableSpineBinary(arg0:cpp.RawConstPointer<cpp.UInt8>, arg1:Int):Bool;
 	@:native("flight_is_readable_spine_json")
 	public static function isReadableSpineJson(arg0:cpp.ConstCharStar):Bool;
 	@:native("flight_is_rigid_body_3d_pair_awake")

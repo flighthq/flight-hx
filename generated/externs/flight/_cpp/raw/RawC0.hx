@@ -789,7 +789,7 @@ extern class RawC0 {
 	@:native("flight_collect_dragon_bones_section_counts_result_len")
 	public static function collectDragonBonesSectionCountsResultLen(arg0:cpp.Star<cpp.Void>):Int;
 	@:native("flight_collect_glb_features")
-	public static function collectGlbFeatures(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function collectGlbFeatures(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.UInt8>, arg2:Int):Bool;
 	@:native("flight_collect_gltf_features")
 	public static function collectGltfFeatures(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar):Bool;
 	@:native("flight_collect_import_diagnostics")
@@ -797,7 +797,7 @@ extern class RawC0 {
 	@:native("flight_collect_lottie_counts")
 	public static function collectLottieCounts(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar):Bool;
 	@:native("flight_collect_md2_features")
-	public static function collectMd2Features(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function collectMd2Features(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.UInt8>, arg2:Int):Bool;
 	@:native("flight_collect_md5_anim_features")
 	public static function collectMd5AnimFeatures(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar):Void;
 	@:native("flight_collect_md5_mesh_features")
@@ -809,9 +809,9 @@ extern class RawC0 {
 	@:native("flight_collect_obj_material_models")
 	public static function collectObjMaterialModels(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar):Void;
 	@:native("flight_collect_rive_core_type_counts")
-	public static function collectRiveCoreTypeCounts(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int, arg3:cpp.Star<cpp.Void>):Bool;
+	public static function collectRiveCoreTypeCounts(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.UInt8>, arg2:Int, arg3:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_collect_spine_binary_section_counts")
-	public static function collectSpineBinarySectionCounts(arg0:cpp.Star<cpp.Void>, arg1:Int):cpp.Star<cpp.Void>;
+	public static function collectSpineBinarySectionCounts(arg0:cpp.RawConstPointer<cpp.UInt8>, arg1:Int):cpp.Star<cpp.Void>;
 	@:native("flight_collect_spine_binary_section_counts_result_free")
 	public static function collectSpineBinarySectionCountsResultFree(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_collect_spine_binary_section_counts_result_get")
@@ -831,15 +831,15 @@ extern class RawC0 {
 	@:native("flight_collect_spine_json_section_counts_result_len")
 	public static function collectSpineJsonSectionCountsResultLen(arg0:cpp.Star<cpp.Void>):Int;
 	@:native("flight_collect_stl_features")
-	public static function collectStlFeatures(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function collectStlFeatures(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.UInt8>, arg2:Int):Bool;
 	@:native("flight_collect_svg_counts")
 	public static function collectSvgCounts(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar):Bool;
 	@:native("flight_collect_swf_content_capabilities")
 	public static function collectSwfContentCapabilities(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_collect_three_ds_chunk_counts")
-	public static function collectThreeDsChunkCounts(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function collectThreeDsChunkCounts(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.UInt8>, arg2:Int):Bool;
 	@:native("flight_collect_three_ds_pivots")
-	public static function collectThreeDsPivots(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int, arg3:Int):Void;
+	public static function collectThreeDsPivots(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.UInt8>, arg2:Int, arg3:Int):Void;
 	@:native("flight_collide_physics_3d_collider_shapes")
 	public static function collidePhysics3dColliderShapes(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_color_scale_bias_into_material_data_ref")
@@ -851,11 +851,11 @@ extern class RawC0 {
 	@:native("flight_compact_mesh_geometry_vertices")
 	public static function compactMeshGeometryVertices(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_complete_asset_byte_load")
-	public static function completeAssetByteLoad(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function completeAssetByteLoad(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.UInt8>, arg2:Int):Bool;
 	@:native("flight_complete_audio_resource_fetch")
 	public static function completeAudioResourceFetch(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_complete_file_dialog_read_binary")
-	public static function completeFileDialogReadBinary(arg0:cpp.Star<cpp.Void>, arg1:Bool, arg2:cpp.Star<cpp.Void>, arg3:Int):Bool;
+	public static function completeFileDialogReadBinary(arg0:cpp.Star<cpp.Void>, arg1:Bool, arg2:cpp.RawConstPointer<cpp.UInt8>, arg3:Int):Bool;
 	@:native("flight_complete_file_dialog_read_text")
 	public static function completeFileDialogReadText(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar):Bool;
 	@:native("flight_complete_file_dialog_write")
@@ -867,7 +867,7 @@ extern class RawC0 {
 	@:native("flight_complete_node_2d_tween")
 	public static function completeNode2dTween(arg0:cpp.ConstStar<flight._cpp.raw.types.FlightNode2DTween>):Void;
 	@:native("flight_complete_scene2d_document_fetch")
-	public static function completeScene2dDocumentFetch(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Bool;
+	public static function completeScene2dDocumentFetch(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.UInt8>, arg2:Int):Bool;
 	@:native("flight_complete_timer_tween")
 	public static function completeTimerTween(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_composite_command_kind")
@@ -883,11 +883,11 @@ extern class RawC0 {
 	@:native("flight_compute_mesh_geometry_flat_normals")
 	public static function computeMeshGeometryFlatNormals(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Void;
 	@:native("flight_compute_mesh_geometry_normals")
-	public static function computeMeshGeometryNormals(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:Int):Void;
+	public static function computeMeshGeometryNormals(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.RawConstPointer<cpp.UInt32>, arg3:Int):Void;
 	@:native("flight_compute_mesh_geometry_position_groups")
 	public static function computeMeshGeometryPositionGroups(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Void;
 	@:native("flight_compute_mesh_geometry_tangents")
-	public static function computeMeshGeometryTangents(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:Int):Void;
+	public static function computeMeshGeometryTangents(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.RawConstPointer<cpp.UInt32>, arg3:Int):Void;
 	@:native("flight_compute_mesh_geometry_wireframe_indices")
 	public static function computeMeshGeometryWireframeIndices(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_compute_physics_3d_box_mass_data")
@@ -905,11 +905,11 @@ extern class RawC0 {
 	@:native("flight_compute_physics_3d_sphere_mass_data")
 	public static function computePhysics3dSphereMassData(arg0:Float, arg1:Float, arg2:cpp.Star<cpp.Void>):Void;
 	@:native("flight_compute_sfnt_table_checksum")
-	public static function computeSfntTableChecksum(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:Int):Int;
+	public static function computeSfntTableChecksum(arg0:cpp.RawConstPointer<cpp.UInt8>, arg1:Int, arg2:Int):Int;
 	@:native("flight_compute_skeleton_2d_bounding_box_attachment_vertices")
-	public static function computeSkeleton2dBoundingBoxAttachmentVertices(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:cpp.Star<cpp.Void>, arg6:Int, arg7:cpp.Star<cpp.Void>):Void;
+	public static function computeSkeleton2dBoundingBoxAttachmentVertices(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:cpp.RawConstPointer<cpp.Float32>, arg6:Int, arg7:cpp.Star<cpp.Void>):Void;
 	@:native("flight_compute_skeleton_2d_clipping_attachment_vertices")
-	public static function computeSkeleton2dClippingAttachmentVertices(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:cpp.Star<cpp.Void>, arg6:Int, arg7:cpp.Star<cpp.Void>):Void;
+	public static function computeSkeleton2dClippingAttachmentVertices(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:cpp.RawConstPointer<cpp.Float32>, arg6:Int, arg7:cpp.Star<cpp.Void>):Void;
 	@:native("flight_compute_skeleton_2d_point_attachment_position")
 	public static function computeSkeleton2dPointAttachmentPosition(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:Int):Void;
 	@:native("flight_compute_skeleton_2d_point_attachment_rotation")
@@ -1487,13 +1487,13 @@ extern class RawC0 {
 	@:native("flight_create_amf_array")
 	public static function createAmfArray():cpp.Star<cpp.Void>;
 	@:native("flight_create_amf_byte_array")
-	public static function createAmfByteArray(arg0:cpp.Star<cpp.Void>, arg1:Int):cpp.Star<cpp.Void>;
+	public static function createAmfByteArray(arg0:cpp.RawConstPointer<cpp.UInt8>, arg1:Int):cpp.Star<cpp.Void>;
 	@:native("flight_create_amf_dictionary")
 	public static function createAmfDictionary(arg0:Bool):cpp.Star<cpp.Void>;
 	@:native("flight_create_amf_double_vector")
-	public static function createAmfDoubleVector(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:Bool):cpp.Star<cpp.Void>;
+	public static function createAmfDoubleVector(arg0:cpp.RawConstPointer<cpp.Float64>, arg1:Int, arg2:Bool):cpp.Star<cpp.Void>;
 	@:native("flight_create_amf_int_vector")
-	public static function createAmfIntVector(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:Bool):cpp.Star<cpp.Void>;
+	public static function createAmfIntVector(arg0:cpp.RawConstPointer<cpp.Int32>, arg1:Int, arg2:Bool):cpp.Star<cpp.Void>;
 	@:native("flight_create_amf_object")
 	public static function createAmfObject(arg0:cpp.ConstCharStar, arg1:Bool):cpp.Star<cpp.Void>;
 	@:native("flight_create_amf_object_vector")
@@ -1503,7 +1503,7 @@ extern class RawC0 {
 	@:native("flight_create_amf_switch")
 	public static function createAmfSwitch(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_create_amf_uint_vector")
-	public static function createAmfUintVector(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:Bool):cpp.Star<cpp.Void>;
+	public static function createAmfUintVector(arg0:cpp.RawConstPointer<cpp.UInt32>, arg1:Int, arg2:Bool):cpp.Star<cpp.Void>;
 	@:native("flight_create_amf_value_from_array")
 	public static function createAmfValueFromArray(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_create_amf_value_from_boolean")
@@ -1589,7 +1589,7 @@ extern class RawC0 {
 	@:native("flight_create_area_light_options")
 	public static function createAreaLightOptions():cpp.Star<cpp.Void>;
 	@:native("flight_create_array_buffer_view_from_bytes")
-	public static function createArrayBufferViewFromBytes(arg0:cpp.Star<cpp.Void>, arg1:Int):cpp.Star<cpp.Void>;
+	public static function createArrayBufferViewFromBytes(arg0:cpp.RawConstPointer<cpp.UInt8>, arg1:Int):cpp.Star<cpp.Void>;
 	@:native("flight_create_aseprite_document_from_array")
 	public static function createAsepriteDocumentFromArray(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_create_aseprite_document_from_hash")
@@ -1673,7 +1673,7 @@ extern class RawC0 {
 	@:native("flight_create_bitmap_text_options")
 	public static function createBitmapTextOptions():cpp.Star<cpp.Void>;
 	@:native("flight_create_blob_from_bytes")
-	public static function createBlobFromBytes(arg0:cpp.ConstCharStar, arg1:cpp.Star<cpp.Void>, arg2:Int):cpp.Star<cpp.Void>;
+	public static function createBlobFromBytes(arg0:cpp.ConstCharStar, arg1:cpp.RawConstPointer<cpp.UInt8>, arg2:Int):cpp.Star<cpp.Void>;
 	@:native("flight_create_bold_markup_class_styles")
 	public static function createBoldMarkupClassStyles():cpp.Star<cpp.Void>;
 	@:native("flight_create_bone_2d")
@@ -1741,7 +1741,7 @@ extern class RawC0 {
 	@:native("flight_create_clip_guards")
 	public static function createClipGuards(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.Float64, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>):cpp.Star<cpp.Void>;
 	@:native("flight_create_clip_region_from_contours")
-	public static function createClipRegionFromContours(arg0:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, arg1:cpp.Star<cpp.Void>, arg2:Int, arg3:Int):cpp.Star<cpp.Void>;
+	public static function createClipRegionFromContours(arg0:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, arg1:cpp.RawConstPointer<cpp.SizeT>, arg2:Int, arg3:Int):cpp.Star<cpp.Void>;
 	@:native("flight_create_clipboard_write_item")
 	public static function createClipboardWriteItem():cpp.Star<cpp.Void>;
 	@:native("flight_create_clipboard_write_item_list")
@@ -2155,7 +2155,7 @@ extern class RawC0 {
 	@:native("flight_create_flight_error_unknown")
 	public static function createFlightErrorUnknown(arg0:Int, arg1:cpp.ConstCharStar):cpp.Star<cpp.Void>;
 	@:native("flight_create_float32_array_ref")
-	public static function createFloat32ArrayRef(arg0:cpp.Star<cpp.Void>, arg1:Int):cpp.Star<cpp.Void>;
+	public static function createFloat32ArrayRef(arg0:cpp.RawConstPointer<cpp.Float32>, arg1:Int):cpp.Star<cpp.Void>;
 	@:native("flight_create_fly_camera_controller_options")
 	public static function createFlyCameraControllerOptions():cpp.Star<cpp.Void>;
 	@:native("flight_create_focus_event_data_signal")
@@ -2247,7 +2247,7 @@ extern class RawC0 {
 	@:native("flight_create_grouped_asset_descriptor")
 	public static function createGroupedAssetDescriptor(arg0:cpp.ConstCharStar, arg1:cpp.ConstCharStar, arg2:cpp.ConstCharStar, arg3:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Char>>, arg4:Int):cpp.Star<cpp.Void>;
 	@:native("flight_create_guarded_clip_region_from_contours")
-	public static function createGuardedClipRegionFromContours(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, arg2:cpp.Star<cpp.Void>, arg3:Int, arg4:Int):cpp.Star<cpp.Void>;
+	public static function createGuardedClipRegionFromContours(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, arg2:cpp.RawConstPointer<cpp.SizeT>, arg3:Int, arg4:Int):cpp.Star<cpp.Void>;
 	@:native("flight_create_guarded_sampler_entity")
 	public static function createGuardedSamplerEntity(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_create_gui_controller")
@@ -2541,9 +2541,9 @@ extern class RawC0 {
 	@:native("flight_create_mesh_geometry_from_attributes")
 	public static function createMeshGeometryFromAttributes(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_create_mesh_geometry_from_attributes_options")
-	public static function createMeshGeometryFromAttributesOptions(arg0:cpp.Star<cpp.Void>, arg1:Int):cpp.Star<cpp.Void>;
+	public static function createMeshGeometryFromAttributesOptions(arg0:cpp.RawConstPointer<cpp.Float64>, arg1:Int):cpp.Star<cpp.Void>;
 	@:native("flight_create_mesh_geometry_options")
-	public static function createMeshGeometryOptions(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function createMeshGeometryOptions(arg0:cpp.RawConstPointer<cpp.Float32>, arg1:Int, arg2:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_create_mesh_geometry_ref")
 	public static function createMeshGeometryRef(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_create_mesh_materials")
@@ -2959,7 +2959,7 @@ extern class RawC0 {
 	@:native("flight_create_rive_core_object_list")
 	public static function createRiveCoreObjectList():cpp.Star<cpp.Void>;
 	@:native("flight_create_rive_document_import_result")
-	public static function createRiveDocumentImportResult(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int, arg3:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function createRiveDocumentImportResult(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.UInt8>, arg2:Int, arg3:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_create_rive_import_options")
 	public static function createRiveImportOptions():cpp.Star<cpp.Void>;
 	@:native("flight_create_rive_object_graph")
@@ -2971,11 +2971,11 @@ extern class RawC0 {
 	@:native("flight_create_rive_path_record")
 	public static function createRivePathRecord(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_create_rive_path_record_from_commands")
-	public static function createRivePathRecordFromCommands(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:cpp.Star<cpp.Void>, arg3:Int, arg4:Int, arg5:Int):cpp.Star<cpp.Void>;
+	public static function createRivePathRecordFromCommands(arg0:cpp.RawConstPointer<cpp.UInt8>, arg1:Int, arg2:cpp.RawConstPointer<cpp.Float64>, arg3:Int, arg4:Int, arg5:Int):cpp.Star<cpp.Void>;
 	@:native("flight_create_rive_rich_text")
 	public static function createRiveRichText(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Char>>, arg3:Int, arg4:cpp.Star<cpp.Void>):flight._cpp.FlightNode;
 	@:native("flight_create_rive_skin_2d")
-	public static function createRiveSkin2d(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:cpp.Star<cpp.Void>, arg3:Int, arg4:cpp.Star<cpp.Void>, arg5:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function createRiveSkin2d(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:cpp.RawConstPointer<cpp.Int32>, arg3:Int, arg4:cpp.Star<cpp.Void>, arg5:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_create_rive_weighted_point")
 	public static function createRiveWeightedPoint(arg0:Int, arg1:Int, arg2:Float, arg3:Float):cpp.Star<cpp.Void>;
 	@:native("flight_create_rotation_rate_reading_signal")
@@ -2995,7 +2995,7 @@ extern class RawC0 {
 	@:native("flight_create_scene2d_document_fetcher")
 	public static function createScene2dDocumentFetcher(arg0:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.SizeT->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>):cpp.Star<cpp.Void>;
 	@:native("flight_create_scene2d_document_from_rive_document")
-	public static function createScene2dDocumentFromRiveDocument(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int, arg3:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function createScene2dDocumentFromRiveDocument(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.UInt8>, arg2:Int, arg3:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_create_scene_2d_document_import_context")
 	public static function createScene2dDocumentImportContext():cpp.Star<cpp.Void>;
 	@:native("flight_create_scene_2d_document_load_options")

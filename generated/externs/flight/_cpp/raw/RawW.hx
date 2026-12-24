@@ -171,7 +171,7 @@ extern class RawW {
 	@:native("flight_write_angular_row")
 	public static function writeAngularRow(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:Int, arg3:Float, arg4:Float, arg5:Float):Void;
 	@:native("flight_write_binary_file")
-	public static function writeBinaryFile(arg0:cpp.RawConstPointer<cpp.Void>, arg1:cpp.ConstCharStar, arg2:cpp.Star<cpp.Void>, arg3:Int, arg4:cpp.Star<cpp.Void>, arg5:cpp.Function<cpp.RawPointer<cpp.Void>->Bool->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, arg6:cpp.Star<cpp.Void>):Void;
+	public static function writeBinaryFile(arg0:cpp.RawConstPointer<cpp.Void>, arg1:cpp.ConstCharStar, arg2:cpp.RawConstPointer<cpp.UInt8>, arg3:Int, arg4:cpp.Star<cpp.Void>, arg5:cpp.Function<cpp.RawPointer<cpp.Void>->Bool->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, arg6:cpp.Star<cpp.Void>):Void;
 	@:native("flight_write_binary_file_chunks")
 	public static function writeBinaryFileChunks(arg0:cpp.RawConstPointer<cpp.Void>, arg1:cpp.ConstCharStar, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:cpp.Function<cpp.RawPointer<cpp.Void>->Bool->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, arg5:cpp.Star<cpp.Void>):Void;
 	@:native("flight_write_clipboard")
@@ -189,7 +189,7 @@ extern class RawW {
 	@:native("flight_write_clipboard_text")
 	public static function writeClipboardText(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar, arg2:cpp.Function<cpp.RawPointer<cpp.Void>->Bool->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, arg3:cpp.Star<cpp.Void>):Void;
 	@:native("flight_write_dialog_handle_binary_file")
-	public static function writeDialogHandleBinaryFile(arg0:cpp.RawConstPointer<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:Int, arg4:cpp.Star<cpp.Void>, arg5:cpp.Function<cpp.RawPointer<cpp.Void>->Bool->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, arg6:cpp.Star<cpp.Void>):Void;
+	public static function writeDialogHandleBinaryFile(arg0:cpp.RawConstPointer<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.RawConstPointer<cpp.UInt8>, arg3:Int, arg4:cpp.Star<cpp.Void>, arg5:cpp.Function<cpp.RawPointer<cpp.Void>->Bool->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, arg6:cpp.Star<cpp.Void>):Void;
 	@:native("flight_write_dialog_handle_text_file")
 	public static function writeDialogHandleTextFile(arg0:cpp.RawConstPointer<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.ConstCharStar, arg3:cpp.Star<cpp.Void>, arg4:cpp.Function<cpp.RawPointer<cpp.Void>->Bool->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, arg5:cpp.Star<cpp.Void>):Void;
 	@:native("flight_write_file_atomic")
@@ -203,7 +203,7 @@ extern class RawW {
 	@:native("flight_write_flight_document_layout_bindings_result_len")
 	public static function writeFlightDocumentLayoutBindingsResultLen(arg0:cpp.Star<cpp.Void>):Int;
 	@:native("flight_write_float32_array_ref")
-	public static function writeFloat32ArrayRef(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:cpp.Star<cpp.Void>, arg3:Int):Int;
+	public static function writeFloat32ArrayRef(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:cpp.RawConstPointer<cpp.Float32>, arg3:Int):Int;
 	@:native("flight_write_joint_impulse__physics3_dball_and_socket_joint")
 	public static function writeJointImpulse_physics3DballAndSocketJoint(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:Float):Void;
 	@:native("flight_write_joint_impulse__physics3_dcone_twist_joint")
@@ -219,7 +219,7 @@ extern class RawW {
 	@:native("flight_write_joint_impulse__physics3_dslider_joint")
 	public static function writeJointImpulse_physics3DsliderJoint(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:Float):Void;
 	@:native("flight_write_path_boolean_contours")
-	public static function writePathBooleanContours(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, arg2:cpp.Star<cpp.Void>, arg3:Int):Void;
+	public static function writePathBooleanContours(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, arg2:cpp.RawConstPointer<cpp.SizeT>, arg3:Int):Void;
 	@:native("flight_write_physics_3d_collider_bounds")
 	public static function writePhysics3dColliderBounds(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Void;
 	@:native("flight_write_physics_3d_debug_geometry")
@@ -297,9 +297,9 @@ extern class RawW {
 	@:native("flight_write_text_file")
 	public static function writeTextFile(arg0:cpp.RawConstPointer<cpp.Void>, arg1:cpp.ConstCharStar, arg2:cpp.ConstCharStar, arg3:cpp.Star<cpp.Void>, arg4:cpp.Function<cpp.RawPointer<cpp.Void>->Bool->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, arg5:cpp.Star<cpp.Void>):Void;
 	@:native("flight_write_uint8_array_ref")
-	public static function writeUint8ArrayRef(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:cpp.Star<cpp.Void>, arg3:Int):Int;
+	public static function writeUint8ArrayRef(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:cpp.RawConstPointer<cpp.UInt8>, arg3:Int):Int;
 	@:native("flight_write_wgpu_buffer")
-	public static function writeWgpuBuffer(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstStar<flight._cpp.raw.types.FlightWgpuBuffer>, arg2:haxe.Int64, arg3:cpp.Star<cpp.Void>, arg4:Int):Bool;
+	public static function writeWgpuBuffer(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstStar<flight._cpp.raw.types.FlightWgpuBuffer>, arg2:haxe.Int64, arg3:cpp.RawConstPointer<cpp.UInt8>, arg4:Int):Bool;
 	@:native("flight_write_wgpu_texture")
-	public static function writeWgpuTexture(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int, arg3:Int, arg4:Int, arg5:Int, arg6:Int, arg7:Int, arg8:Int, arg9:cpp.Star<cpp.Void>, arg10:Int, arg11:Int, arg12:Int):Bool;
+	public static function writeWgpuTexture(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int, arg3:Int, arg4:Int, arg5:Int, arg6:Int, arg7:Int, arg8:Int, arg9:cpp.RawConstPointer<cpp.UInt8>, arg10:Int, arg11:Int, arg12:Int):Bool;
 }

@@ -124,17 +124,17 @@ private extern class Bindings {
 	@:native("flight_apply_bitmap_color_scale_bias")
 	public static function applyBitmapColorScaleBias(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:cpp.Star<cpp.Void>):Void;
 	@:native("flight_apply_bitmap_curve")
-	public static function applyBitmapCurve(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:cpp.Star<cpp.Void>, a3:Int, a4:cpp.Star<cpp.Void>, a5:Int, a6:cpp.Star<cpp.Void>, a7:Int, a8:cpp.Star<cpp.Void>, a9:Int):Void;
+	public static function applyBitmapCurve(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:cpp.RawConstPointer<cpp.UInt8>, a3:Int, a4:cpp.RawConstPointer<cpp.UInt8>, a5:Int, a6:cpp.RawConstPointer<cpp.UInt8>, a7:Int, a8:cpp.RawConstPointer<cpp.UInt8>, a9:Int):Void;
 	@:native("flight_apply_bitmap_font_import_options")
 	public static function applyBitmapFontImportOptions(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>):Void;
 	@:native("flight_apply_bitmap_levels")
 	public static function applyBitmapLevels(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Single, a3:Single, a4:Single):Void;
 	@:native("flight_apply_bitmap_palette_map")
-	public static function applyBitmapPaletteMap(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:cpp.Star<cpp.Void>, a3:Int, a4:cpp.Star<cpp.Void>, a5:Int, a6:cpp.Star<cpp.Void>, a7:Int, a8:cpp.Star<cpp.Void>, a9:Int):Void;
+	public static function applyBitmapPaletteMap(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:cpp.RawConstPointer<cpp.UInt8>, a3:Int, a4:cpp.RawConstPointer<cpp.UInt8>, a5:Int, a6:cpp.RawConstPointer<cpp.UInt8>, a7:Int, a8:cpp.RawConstPointer<cpp.UInt8>, a9:Int):Void;
 	@:native("flight_apply_bitmap_threshold")
 	public static function applyBitmapThreshold(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int, a3:Int, a4:Int, a5:Int, a6:Bool):Int;
 	@:native("flight_apply_color_matrix_to_color")
-	public static function applyColorMatrixToColor(a0:cpp.Star<cpp.Void>, a1:Int):Int;
+	public static function applyColorMatrixToColor(a0:cpp.RawConstPointer<cpp.Float32>, a1:Int):Int;
 	@:native("flight_apply_convolution_effect_large_kernel_to_wgpu")
 	public static function applyConvolutionEffectLargeKernelToWgpu(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:cpp.Star<cpp.Void>, a3:cpp.Star<cpp.Void>):Void;
 	@:native("flight_apply_gamepad_axis_dead_zone")
@@ -144,7 +144,7 @@ private extern class Bindings {
 	@:native("flight_apply_light_exposure")
 	public static function applyLightExposure(a0:Float, a1:Float):Float;
 	@:native("flight_apply_morph_shape_animation_sample")
-	public static function applyMorphShapeAnimationSample(a0:cpp.Star<cpp.Void>, a1:Int, a2:cpp.Star<cpp.Void>):Bool;
+	public static function applyMorphShapeAnimationSample(a0:cpp.RawConstPointer<cpp.Float64>, a1:Int, a2:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_apply_node_2d_tween")
 	public static function applyNode2dTween(a0:cpp.Star<cpp.Void>, a1:flight._cpp.FlightNode, a2:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Char>>, a3:cpp.RawConstPointer<cpp.Float64>, a4:Int):Bool;
 	@:native("flight_apply_node_interactive_states")
@@ -156,7 +156,7 @@ private extern class Bindings {
 	@:native("flight_apply_particle_collisions")
 	public static function applyParticleCollisions(a0:cpp.Star<cpp.Void>, a1:Int, a2:cpp.Star<cpp.Void>, a3:Int, a4:Int, a5:cpp.Star<cpp.Void>, a6:cpp.Star<cpp.Void>):Void;
 	@:native("flight_apply_particle_forces")
-	public static function applyParticleForces(a0:cpp.Star<cpp.Void>, a1:Int, a2:cpp.Star<cpp.Void>, a3:Int, a4:Int, a5:cpp.Star<cpp.Void>, a6:cpp.Star<cpp.Void>, a7:Single):Void;
+	public static function applyParticleForces(a0:cpp.RawConstPointer<cpp.Float32>, a1:Int, a2:cpp.RawConstPointer<cpp.Float32>, a3:Int, a4:Int, a5:cpp.Star<cpp.Void>, a6:cpp.Star<cpp.Void>, a7:Single):Void;
 	@:native("flight_apply_particle_import_options")
 	public static function applyParticleImportOptions(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>):Void;
 	@:native("flight_apply_particle_object_collisions")
@@ -200,11 +200,11 @@ private extern class Bindings {
 	@:native("flight_apply_rive_import_options")
 	public static function applyRiveImportOptions(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:cpp.Star<cpp.Void>):Void;
 	@:native("flight_apply_row")
-	public static function applyRow(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:cpp.Star<cpp.Void>, a3:Int, a4:Int, a5:Float):Void;
+	public static function applyRow(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:cpp.RawConstPointer<cpp.Float64>, a3:Int, a4:Int, a5:Float):Void;
 	@:native("flight_apply_spritesheet_import_options")
 	public static function applySpritesheetImportOptions(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>):Void;
 	@:native("flight_apply_symmetric_tensor")
-	public static function applySymmetricTensor(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Float, a3:Float, a4:Float):Void;
+	public static function applySymmetricTensor(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Float64>, a2:Float, a3:Float, a4:Float):Void;
 	@:native("flight_apply_text_input_restriction")
 	public static function applyTextInputRestriction(a0:flight._cpp.FlightNode, a1:cpp.ConstCharStar, a2:Int):cpp.RawPointer<cpp.Char>;
 	@:native("flight_apply_texture_atlas_import_options")
@@ -266,7 +266,7 @@ class NativeApply {
 		Bindings.applyBitmapColorScaleBias((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), (a2 == null ? null : a2.raw));
 		#end
 	}
-	public static inline function applyBitmapCurve(a0:flight.nativeapi.Handles.HandleBitmapRegion, a1:flight.nativeapi.Handles.HandleBitmapRegion, a2:flight.nativeapi.Handles.Handleu8, a3:Int, a4:flight.nativeapi.Handles.Handleu8, a5:Int, a6:flight.nativeapi.Handles.Handleu8, a7:Int, a8:flight.nativeapi.Handles.Handleu8, a9:Int):Void {
+	public static inline function applyBitmapCurve(a0:flight.nativeapi.Handles.HandleBitmapRegion, a1:flight.nativeapi.Handles.HandleBitmapRegion, a2:flight.nativeapi.Handles.HandleUint8TConst, a3:Int, a4:flight.nativeapi.Handles.HandleUint8TConst, a5:Int, a6:flight.nativeapi.Handles.HandleUint8TConst, a7:Int, a8:flight.nativeapi.Handles.HandleUint8TConst, a9:Int):Void {
 		#if hl
 		Bindings.applyBitmapCurve((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), (a2 == null ? null : a2.raw), a3, (a4 == null ? null : a4.raw), a5, (a6 == null ? null : a6.raw), a7, (a8 == null ? null : a8.raw), a9);
 		#else
@@ -287,7 +287,7 @@ class NativeApply {
 		Bindings.applyBitmapLevels((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2, a3, a4);
 		#end
 	}
-	public static inline function applyBitmapPaletteMap(a0:flight.nativeapi.Handles.HandleBitmapRegion, a1:flight.nativeapi.Handles.HandleBitmapRegion, a2:flight.nativeapi.Handles.Handleu8, a3:Int, a4:flight.nativeapi.Handles.Handleu8, a5:Int, a6:flight.nativeapi.Handles.Handleu8, a7:Int, a8:flight.nativeapi.Handles.Handleu8, a9:Int):Void {
+	public static inline function applyBitmapPaletteMap(a0:flight.nativeapi.Handles.HandleBitmapRegion, a1:flight.nativeapi.Handles.HandleBitmapRegion, a2:flight.nativeapi.Handles.HandleUint8TConst, a3:Int, a4:flight.nativeapi.Handles.HandleUint8TConst, a5:Int, a6:flight.nativeapi.Handles.HandleUint8TConst, a7:Int, a8:flight.nativeapi.Handles.HandleUint8TConst, a9:Int):Void {
 		#if hl
 		Bindings.applyBitmapPaletteMap((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), (a2 == null ? null : a2.raw), a3, (a4 == null ? null : a4.raw), a5, (a6 == null ? null : a6.raw), a7, (a8 == null ? null : a8.raw), a9);
 		#else
@@ -302,7 +302,7 @@ class NativeApply {
 		#end
 		return result;
 	}
-	public static inline function applyColorMatrixToColor(a0:flight.nativeapi.Handles.Handlef32, a1:Int):Int {
+	public static inline function applyColorMatrixToColor(a0:flight.nativeapi.Handles.HandleFloatConst, a1:Int):Int {
 		#if hl
 		var result = Bindings.applyColorMatrixToColor((a0 == null ? null : a0.raw), a1);
 		#else
@@ -340,7 +340,7 @@ class NativeApply {
 		#end
 		return result;
 	}
-	public static inline function applyMorphShapeAnimationSample(a0:flight.nativeapi.Handles.Handlef64, a1:Int, a2:flight.nativeapi.Handles.HandleAnimationChannel):Bool {
+	public static inline function applyMorphShapeAnimationSample(a0:flight.nativeapi.Handles.HandleDoubleConst, a1:Int, a2:flight.nativeapi.Handles.HandleAnimationChannel):Bool {
 		#if hl
 		var result = Bindings.applyMorphShapeAnimationSample((a0 == null ? null : a0.raw), a1, (a2 == null ? null : a2.raw));
 		#else
@@ -385,7 +385,7 @@ class NativeApply {
 		Bindings.applyParticleCollisions((a0 == null ? null : a0.raw), a1, (a2 == null ? null : a2.raw), a3, a4, (a5 == null ? null : a5.raw), (a6 == null ? null : a6.raw));
 		#end
 	}
-	public static inline function applyParticleForces(a0:flight.nativeapi.Handles.Handlef32, a1:Int, a2:flight.nativeapi.Handles.Handlef32, a3:Int, a4:Int, a5:flight.nativeapi.Handles.HandleParticleEmitterState, a6:flight.nativeapi.Handles.HandleFfiVecHandleOfParticleForce, a7:Single):Void {
+	public static inline function applyParticleForces(a0:flight.nativeapi.Handles.HandleFloatConst, a1:Int, a2:flight.nativeapi.Handles.HandleFloatConst, a3:Int, a4:Int, a5:flight.nativeapi.Handles.HandleParticleEmitterState, a6:flight.nativeapi.Handles.HandleFfiVecHandleOfParticleForce, a7:Single):Void {
 		#if hl
 		Bindings.applyParticleForces((a0 == null ? null : a0.raw), a1, (a2 == null ? null : a2.raw), a3, a4, (a5 == null ? null : a5.raw), (a6 == null ? null : a6.raw), a7);
 		#else
@@ -571,7 +571,7 @@ class NativeApply {
 		Bindings.applyRiveImportOptions((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), (a2 == null ? null : a2.raw));
 		#end
 	}
-	public static inline function applyRow(a0:flight.nativeapi.Handles.HandleRefOfRigidBody3D, a1:flight.nativeapi.Handles.HandleRefOfRigidBody3D, a2:flight.nativeapi.Handles.Handlef64, a3:Int, a4:Int, a5:Float):Void {
+	public static inline function applyRow(a0:flight.nativeapi.Handles.HandleRefOfRigidBody3D, a1:flight.nativeapi.Handles.HandleRefOfRigidBody3D, a2:flight.nativeapi.Handles.HandleDoubleConst, a3:Int, a4:Int, a5:Float):Void {
 		#if hl
 		Bindings.applyRow((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), (a2 == null ? null : a2.raw), a3, a4, a5);
 		#else
@@ -585,7 +585,7 @@ class NativeApply {
 		Bindings.applySpritesheetImportOptions((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw));
 		#end
 	}
-	public static inline function applySymmetricTensor(a0:flight.nativeapi.Handles.Handlef64, a1:flight.nativeapi.Handles.Handlef64, a2:Float, a3:Float, a4:Float):Void {
+	public static inline function applySymmetricTensor(a0:flight.nativeapi.Handles.Handlef64, a1:flight.nativeapi.Handles.HandleDoubleConst, a2:Float, a3:Float, a4:Float):Void {
 		#if hl
 		Bindings.applySymmetricTensor((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2, a3, a4);
 		#else

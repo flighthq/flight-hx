@@ -91,7 +91,7 @@ extern class RawV {
 	@:native("flight_vec_i32_len")
 	public static function vecI32Len(arg0:cpp.Star<cpp.Void>):Int;
 	@:native("flight_vec_i32_push")
-	public static function vecI32Push(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Bool;
+	public static function vecI32Push(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Int32>):Bool;
 	@:native("flight_vec_image_resource_reference_create")
 	public static function vecImageResourceReferenceCreate():cpp.Star<cpp.Void>;
 	@:native("flight_vec_image_resource_reference_free")
@@ -511,7 +511,7 @@ extern class RawV {
 	@:native("flight_vec_u32_len")
 	public static function vecU32Len(arg0:cpp.Star<cpp.Void>):Int;
 	@:native("flight_vec_u32_push")
-	public static function vecU32Push(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Bool;
+	public static function vecU32Push(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.UInt32>):Bool;
 	@:native("flight_vec_u8_create")
 	public static function vecU8Create():cpp.Star<cpp.Void>;
 	@:native("flight_vec_u8_free")
@@ -521,7 +521,7 @@ extern class RawV {
 	@:native("flight_vec_u8_len")
 	public static function vecU8Len(arg0:cpp.Star<cpp.Void>):Int;
 	@:native("flight_vec_u8_push")
-	public static function vecU8Push(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Bool;
+	public static function vecU8Push(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.UInt8>):Bool;
 	@:native("flight_vec_unpacked_rectangle_explanation_create")
 	public static function vecUnpackedRectangleExplanationCreate():cpp.Star<cpp.Void>;
 	@:native("flight_vec_unpacked_rectangle_explanation_free")
@@ -541,7 +541,7 @@ extern class RawV {
 	@:native("flight_vec_usize_len")
 	public static function vecUsizeLen(arg0:cpp.Star<cpp.Void>):Int;
 	@:native("flight_vec_usize_push")
-	public static function vecUsizePush(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Bool;
+	public static function vecUsizePush(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.SizeT>):Bool;
 	@:native("flight_vertex_displace_wgpu_modifier_snippet")
 	public static function vertexDisplaceWgpuModifierSnippet():cpp.Star<cpp.Void>;
 	@:native("flight_video_channel_outcome_free")

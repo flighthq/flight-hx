@@ -14,7 +14,7 @@ private extern class Bindings {
 	public static function compositePremultipliedBitmapRegion(a0:hl.Bytes, a1:hl.Bytes, a2:Bool):Void;
 	#else
 	@:native("flight_composite_bitmap_pixels")
-	public static function compositeBitmapPixels(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int, a3:Int):Void;
+	public static function compositeBitmapPixels(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.UInt8>, a2:Int, a3:Int):Void;
 	@:native("flight_composite_bitmap_region")
 	public static function compositeBitmapRegion(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Void;
 	@:native("flight_composite_command_kind")
@@ -25,7 +25,7 @@ private extern class Bindings {
 }
 
 class NativeComposite {
-	public static inline function compositeBitmapPixels(a0:flight.nativeapi.Handles.HandleBitmapRegion, a1:flight.nativeapi.Handles.Handleu8, a2:Int, a3:Int):Void {
+	public static inline function compositeBitmapPixels(a0:flight.nativeapi.Handles.HandleBitmapRegion, a1:flight.nativeapi.Handles.HandleUint8TConst, a2:Int, a3:Int):Void {
 		#if hl
 		Bindings.compositeBitmapPixels((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2, a3);
 		#else

@@ -20,13 +20,13 @@ private extern class Bindings {
 	public static function fillTilemapTiles(a0:flight._hl.FlightNode, a1:Int):Void;
 	#else
 	@:native("flight_fill_bitmap_linear_gradient")
-	public static function fillBitmapLinearGradient(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int, a3:Single, a4:Single, a5:Single, a6:Single, a7:Int):Void;
+	public static function fillBitmapLinearGradient(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.UInt8>, a2:Int, a3:Single, a4:Single, a5:Single, a6:Single, a7:Int):Void;
 	@:native("flight_fill_bitmap_noise")
 	public static function fillBitmapNoise(a0:cpp.Star<cpp.Void>, a1:Int, a2:Int, a3:Int, a4:Bool):Void;
 	@:native("flight_fill_bitmap_perlin_noise")
 	public static function fillBitmapPerlinNoise(a0:cpp.Star<cpp.Void>, a1:Float, a2:Float, a3:Int, a4:Int, a5:Bool, a6:Bool, a7:Int):Void;
 	@:native("flight_fill_bitmap_radial_gradient")
-	public static function fillBitmapRadialGradient(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int, a3:Single, a4:Single, a5:Single, a6:Single, a7:Single, a8:Int):Void;
+	public static function fillBitmapRadialGradient(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.UInt8>, a2:Int, a3:Single, a4:Single, a5:Single, a6:Single, a7:Single, a8:Int):Void;
 	@:native("flight_fill_bitmap_rectangle")
 	public static function fillBitmapRectangle(a0:cpp.Star<cpp.Void>, a1:Int):Void;
 	@:native("flight_fill_bitmap_turbulence")
@@ -37,7 +37,7 @@ private extern class Bindings {
 }
 
 class NativeFill {
-	public static inline function fillBitmapLinearGradient(a0:flight.nativeapi.Handles.HandleBitmapRegion, a1:flight.nativeapi.Handles.Handleu8, a2:Int, a3:Single, a4:Single, a5:Single, a6:Single, a7:Int):Void {
+	public static inline function fillBitmapLinearGradient(a0:flight.nativeapi.Handles.HandleBitmapRegion, a1:flight.nativeapi.Handles.HandleUint8TConst, a2:Int, a3:Single, a4:Single, a5:Single, a6:Single, a7:Int):Void {
 		#if hl
 		Bindings.fillBitmapLinearGradient((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2, a3, a4, a5, a6, a7);
 		#else
@@ -58,7 +58,7 @@ class NativeFill {
 		Bindings.fillBitmapPerlinNoise((a0 == null ? null : a0.raw), a1, a2, a3, a4, a5, a6, a7);
 		#end
 	}
-	public static inline function fillBitmapRadialGradient(a0:flight.nativeapi.Handles.HandleBitmapRegion, a1:flight.nativeapi.Handles.Handleu8, a2:Int, a3:Single, a4:Single, a5:Single, a6:Single, a7:Single, a8:Int):Void {
+	public static inline function fillBitmapRadialGradient(a0:flight.nativeapi.Handles.HandleBitmapRegion, a1:flight.nativeapi.Handles.HandleUint8TConst, a2:Int, a3:Single, a4:Single, a5:Single, a6:Single, a7:Single, a8:Int):Void {
 		#if hl
 		Bindings.fillBitmapRadialGradient((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2, a3, a4, a5, a6, a7, a8);
 		#else

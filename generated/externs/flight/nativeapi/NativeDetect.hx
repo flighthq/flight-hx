@@ -34,7 +34,7 @@ private extern class Bindings {
 	@:native("flight_detect_audio_mime_type")
 	public static function detectAudioMimeType(a0:cpp.RawConstPointer<cpp.UInt8>, a1:Int):cpp.RawPointer<cpp.Char>;
 	@:native("flight_detect_bitmap_font_format")
-	public static function detectBitmapFontFormat(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):cpp.RawPointer<cpp.Char>;
+	public static function detectBitmapFontFormat(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.UInt8>, a2:Int):cpp.RawPointer<cpp.Char>;
 	@:native("flight_detect_connectivity_reachability")
 	public static function detectConnectivityReachability(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:cpp.Star<cpp.Void>, a3:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, a4:cpp.Star<cpp.Void>):Void;
 	@:native("flight_detect_endianness")
@@ -42,7 +42,7 @@ private extern class Bindings {
 	@:native("flight_detect_font_format")
 	public static function detectFontFormat(a0:cpp.RawConstPointer<cpp.UInt8>, a1:Int):cpp.RawPointer<cpp.Char>;
 	@:native("flight_detect_image_mime_type")
-	public static function detectImageMimeType(a0:cpp.Star<cpp.Void>, a1:Int):cpp.RawPointer<cpp.Char>;
+	public static function detectImageMimeType(a0:cpp.RawConstPointer<cpp.UInt8>, a1:Int):cpp.RawPointer<cpp.Char>;
 	@:native("flight_detect_particle_format")
 	public static function detectParticleFormat(a0:cpp.Star<cpp.Void>, a1:cpp.ConstCharStar):cpp.Star<cpp.Void>;
 	@:native("flight_detect_registered_particle_format")
@@ -52,7 +52,7 @@ private extern class Bindings {
 	@:native("flight_detect_texture_atlas_format")
 	public static function detectTextureAtlasFormat(a0:cpp.Star<cpp.Void>, a1:cpp.ConstCharStar):cpp.RawPointer<cpp.Char>;
 	@:native("flight_detect_texture_container")
-	public static function detectTextureContainer(a0:cpp.Star<cpp.Void>, a1:Int):Int;
+	public static function detectTextureContainer(a0:cpp.RawConstPointer<cpp.UInt8>, a1:Int):Int;
 	@:native("flight_detect_tilemap_format")
 	public static function detectTilemapFormat(a0:cpp.ConstStar<flight._cpp.raw.types.FlightTilemapRegistry>, a1:cpp.ConstStar<flight._cpp.raw.types.FlightTilesetRegistry>, a2:cpp.ConstCharStar):cpp.RawPointer<cpp.Char>;
 	@:native("flight_detect_video_mime_type")
@@ -69,7 +69,7 @@ class NativeDetect {
 		#end
 		return result == null ? null : flight.nativeapi.Handles.HandleChar.fromRaw(result);
 	}
-	public static inline function detectBitmapFontFormat(a0:flight.nativeapi.Handles.HandleBitmapFontFormatRegistry, a1:flight.nativeapi.Handles.Handleu8, a2:Int):flight.nativeapi.Handles.HandleChar {
+	public static inline function detectBitmapFontFormat(a0:flight.nativeapi.Handles.HandleBitmapFontFormatRegistry, a1:flight.nativeapi.Handles.HandleUint8TConst, a2:Int):flight.nativeapi.Handles.HandleChar {
 		#if hl
 		var result = Bindings.detectBitmapFontFormat((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
@@ -100,7 +100,7 @@ class NativeDetect {
 		#end
 		return result == null ? null : flight.nativeapi.Handles.HandleChar.fromRaw(result);
 	}
-	public static inline function detectImageMimeType(a0:flight.nativeapi.Handles.Handleu8, a1:Int):flight.nativeapi.Handles.HandleChar {
+	public static inline function detectImageMimeType(a0:flight.nativeapi.Handles.HandleUint8TConst, a1:Int):flight.nativeapi.Handles.HandleChar {
 		#if hl
 		var result = Bindings.detectImageMimeType((a0 == null ? null : a0.raw), a1);
 		#else
@@ -140,7 +140,7 @@ class NativeDetect {
 		#end
 		return result == null ? null : flight.nativeapi.Handles.HandleChar.fromRaw(result);
 	}
-	public static inline function detectTextureContainer(a0:flight.nativeapi.Handles.Handleu8, a1:Int):Int {
+	public static inline function detectTextureContainer(a0:flight.nativeapi.Handles.HandleUint8TConst, a1:Int):Int {
 		#if hl
 		var result = Bindings.detectTextureContainer((a0 == null ? null : a0.raw), a1);
 		#else

@@ -7,8 +7,12 @@ extern class Particles {
 	public static function lerpHsvDirect(out:cpp.Star<cpp.Void>, outLen:Int, offset:Int, r0:Single, g0:Single, b0:Single, r1:Single, g1:Single, b1:Single, t:Single):Void;
 	@:native("flight_lerp_hsv_in_place")
 	public static function lerpHsvInPlace(colorsOut:cpp.Star<cpp.Void>, colorsOutLen:Int, offset:Int, birth:cpp.Star<cpp.Void>, birthLen:Int, death:cpp.Star<cpp.Void>, deathLen:Int, t:Single):Void;
+	@:native("flight_particle_color_curve_from_keyframes")
+	public static function particleColorCurveFromKeyframes(out:cpp.Star<cpp.Void>, keys:flight._cpp.ColorKeyframeList, samples:Int):Void;
 	@:native("flight_particle_color_curve_to_keyframes")
 	public static function particleColorCurveToKeyframes(out:flight._cpp.ColorKeyframeList, lut:cpp.Star<cpp.Void>, lutLen:Int):Void;
+	@:native("flight_particle_curve_from_keyframes")
+	public static function particleCurveFromKeyframes(out:cpp.Star<cpp.Void>, keys:flight._cpp.CurveKeyframeList, samples:Int):Void;
 	@:native("flight_particle_curve_to_keyframes")
 	public static function particleCurveToKeyframes(out:flight._cpp.CurveKeyframeList, lut:cpp.Star<cpp.Void>, lutLen:Int):Void;
 	@:native("flight_sample_particle_color_curve")

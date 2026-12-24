@@ -1,0 +1,15 @@
+AnimationBlendTreeInput.weight:set
+AnimationLayer.weight:set
+AudioBus.gain:set
+AudioBus.muted:set
+AudioBus.pan:set
+AudioMixer.master_gain:set
+AudioMixer.master_muted:set
+Clock.scale:set
+MotionPath.distance:set
+TextureContainerLevel.byte_length:get
+VideoChannel.current_time:get
+VideoChannel.current_time:set
+VideoChannel.gain:set
+VideoChannel.muted:set
+VideoChannel.playback_rate:set

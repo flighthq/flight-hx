@@ -8,12 +8,12 @@ private extern class Bindings {
 	public static function variance(a0:hl.Bytes, a1:Int):Float;
 	#else
 	@:native("flight_variance")
-	public static function variance(a0:cpp.Star<cpp.Void>, a1:Int):Float;
+	public static function variance(a0:cpp.RawConstPointer<cpp.Float64>, a1:Int):Float;
 	#end
 }
 
 class NativeVariance {
-	public static inline function variance(a0:flight.nativeapi.Handles.Handlef64, a1:Int):Float {
+	public static inline function variance(a0:flight.nativeapi.Handles.HandleDoubleConst, a1:Int):Float {
 		#if hl
 		var result = Bindings.variance((a0 == null ? null : a0.raw), a1);
 		#else

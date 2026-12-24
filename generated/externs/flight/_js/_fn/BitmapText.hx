@@ -40,6 +40,8 @@ extern class BitmapText {
 	public static function explainBitmapTextMissingGlyphs(glyphSource:Dynamic, text:String):flight._js.BitmapTextMissingGlyphs;
 	@:native("refreshBitmapTextGlyphLayout")
 	public static function refreshBitmapTextGlyphLayout(bitmapText:flight._js.BitmapText, guardState:flight._js.BitmapTextGuardState):Bool;
+	@:native("setBitmapTextMissingGlyphGuard")
+	public static function setBitmapTextMissingGlyphGuard(guardState:flight._js.BitmapTextGuardState, guard:Null<Dynamic>):Void;
 	@:native("updateBitmapText")
 	public static function updateBitmapText(bitmapText:flight._js.BitmapText, guardState:flight._js.BitmapTextGuardState):Void;
 	/** Native allocation release is unnecessary on JavaScript. */

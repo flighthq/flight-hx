@@ -1351,9 +1351,9 @@ extern class RawG1 {
 	@:native("flight_get_row_length")
 	public static function getRowLength():Int;
 	@:native("flight_get_row_mass")
-	public static function getRowMass(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:Int, arg4:Int):Float;
+	public static function getRowMass(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.RawConstPointer<cpp.Float64>, arg3:Int, arg4:Int):Float;
 	@:native("flight_get_row_velocity")
-	public static function getRowVelocity(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:Int, arg4:Int):Float;
+	public static function getRowVelocity(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.RawConstPointer<cpp.Float64>, arg3:Int, arg4:Int):Float;
 	@:native("flight_get_sampler_entity_id")
 	public static function getSamplerEntityId(arg0:cpp.Star<cpp.Void>):haxe.Int64;
 	@:native("flight_get_sampler_kind")
@@ -1961,7 +1961,7 @@ extern class RawG1 {
 	@:native("flight_get_spine_binary_value_timeline_values")
 	public static function getSpineBinaryValueTimelineValues(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int, arg3:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_get_spine_binary_version")
-	public static function getSpineBinaryVersion(arg0:cpp.Star<cpp.Void>, arg1:Int):cpp.RawPointer<cpp.Char>;
+	public static function getSpineBinaryVersion(arg0:cpp.RawConstPointer<cpp.UInt8>, arg1:Int):cpp.RawPointer<cpp.Char>;
 	@:native("flight_get_spine_default_skin_name")
 	public static function getSpineDefaultSkinName():cpp.RawPointer<cpp.Char>;
 	@:native("flight_get_spine_json_animations_section_reader")

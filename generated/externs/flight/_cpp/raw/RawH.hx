@@ -443,7 +443,7 @@ extern class RawH {
 	@:native("flight_has_wgpu_saved_pass_state_render_target")
 	public static function hasWgpuSavedPassStateRenderTarget(arg0:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_has_woff2_glyph_bbox")
-	public static function hasWoff2GlyphBbox(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:Int):Bool;
+	public static function hasWoff2GlyphBbox(arg0:cpp.RawConstPointer<cpp.UInt8>, arg1:Int, arg2:Int):Bool;
 	@:native("flight_hide_soft_keyboard")
 	public static function hideSoftKeyboard(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.UInt32->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>):Void;
 	@:native("flight_hide_tooltip_controller")

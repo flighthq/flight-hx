@@ -7,7 +7,7 @@ extern class RawC1 {
 	@:native("flight_create_scene2d_from_lottie_document_with_registry")
 	public static function createScene2dFromLottieDocumentWithRegistry(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_create_scene2d_from_rive_document")
-	public static function createScene2dFromRiveDocument(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int, arg3:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function createScene2dFromRiveDocument(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.UInt8>, arg2:Int, arg3:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_create_scene2d_from_svg_document")
 	public static function createScene2dFromSvgDocument(arg0:cpp.ConstCharStar, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>):flight._cpp.FlightNode;
 	@:native("flight_create_scene2d_from_svg_document_with_registry")
@@ -49,7 +49,7 @@ extern class RawC1 {
 	@:native("flight_create_scene_3d_forward_light_selection_explanation")
 	public static function createScene3dForwardLightSelectionExplanation():cpp.Star<cpp.Void>;
 	@:native("flight_create_scene3d_from_3ds")
-	public static function createScene3dFrom3ds(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function createScene3dFrom3ds(arg0:cpp.RawConstPointer<cpp.UInt8>, arg1:Int, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_create_scene3d_from_awd2")
 	public static function createScene3dFromAwd2(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_create_scene3d_from_document")
@@ -63,7 +63,7 @@ extern class RawC1 {
 	@:native("flight_create_scene3d_from_gltf_with_core_feature_handlers")
 	public static function createScene3dFromGltfWithCoreFeatureHandlers(arg0:cpp.ConstCharStar, arg1:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, arg2:Int, arg3:cpp.Star<cpp.Void>, arg4:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_create_scene3d_from_md2")
-	public static function createScene3dFromMd2(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function createScene3dFromMd2(arg0:cpp.RawConstPointer<cpp.UInt8>, arg1:Int, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_create_scene3d_from_md5_mesh")
 	public static function createScene3dFromMd5Mesh(arg0:cpp.ConstCharStar, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_create_scene3d_from_obj")
@@ -157,7 +157,7 @@ extern class RawC1 {
 	@:native("flight_create_set_node_property_command_batch")
 	public static function createSetNodePropertyCommandBatch(arg0:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, arg1:Int, arg2:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_create_sfnt_font_table")
-	public static function createSfntFontTable(arg0:Int, arg1:cpp.Star<cpp.Void>, arg2:Int):cpp.Star<cpp.Void>;
+	public static function createSfntFontTable(arg0:Int, arg1:cpp.RawConstPointer<cpp.UInt8>, arg2:Int):cpp.Star<cpp.Void>;
 	@:native("flight_create_sfnt_glyph_bounds")
 	public static function createSfntGlyphBounds(arg0:Single, arg1:Single, arg2:Single, arg3:Single):cpp.Star<cpp.Void>;
 	@:native("flight_create_shaded_material_options")
@@ -275,7 +275,7 @@ extern class RawC1 {
 	@:native("flight_create_skeleton3d")
 	public static function createSkeleton3d(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_create_skin_2d")
-	public static function createSkin2d(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:cpp.Star<cpp.Void>, arg3:Int):cpp.Star<cpp.Void>;
+	public static function createSkin2d(arg0:cpp.RawConstPointer<cpp.UInt16>, arg1:Int, arg2:cpp.RawConstPointer<cpp.Float32>, arg3:Int):cpp.Star<cpp.Void>;
 	@:native("flight_create_skin_influence")
 	public static function createSkinInfluence(arg0:Float, arg1:Float):cpp.Star<cpp.Void>;
 	@:native("flight_create_slider_controller")
@@ -325,7 +325,7 @@ extern class RawC1 {
 	@:native("flight_create_spine_alpha_keyframe")
 	public static function createSpineAlphaKeyframe():cpp.Star<cpp.Void>;
 	@:native("flight_create_spine_binary_reader")
-	public static function createSpineBinaryReader(arg0:cpp.Star<cpp.Void>, arg1:Int):cpp.Star<cpp.Void>;
+	public static function createSpineBinaryReader(arg0:cpp.RawConstPointer<cpp.UInt8>, arg1:Int):cpp.Star<cpp.Void>;
 	@:native("flight_create_spine_binary_registry")
 	public static function createSpineBinaryRegistry():cpp.Star<cpp.Void>;
 	@:native("flight_create_spine_binary_value_timeline")
@@ -431,9 +431,9 @@ extern class RawC1 {
 	@:native("flight_create_swf_jpeg_alpha_bitmap")
 	public static function createSwfJpegAlphaBitmap(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_create_swf_jpeg_alpha_payload")
-	public static function createSwfJpegAlphaPayload(arg0:Int, arg1:cpp.Star<cpp.Void>, arg2:Int, arg3:Bool, arg4:Int, arg5:Int, arg6:cpp.Star<cpp.Void>, arg7:Int):cpp.Star<cpp.Void>;
+	public static function createSwfJpegAlphaPayload(arg0:Int, arg1:cpp.RawConstPointer<cpp.UInt8>, arg2:Int, arg3:Bool, arg4:Int, arg5:Int, arg6:cpp.Star<cpp.Void>, arg7:Int):cpp.Star<cpp.Void>;
 	@:native("flight_create_swf_lossless_bitmap")
-	public static function createSwfLosslessBitmap(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:Bool, arg3:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function createSwfLosslessBitmap(arg0:cpp.RawConstPointer<cpp.UInt8>, arg1:Int, arg2:Bool, arg3:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_create_swf_morph_shape")
 	public static function createSwfMorphShape(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>):flight._cpp.FlightNode;
 	@:native("flight_create_swf_parse_options")
@@ -791,7 +791,7 @@ extern class RawC1 {
 	@:native("flight_create_udp_datagram_signal")
 	public static function createUdpDatagramSignal():cpp.Star<cpp.Void>;
 	@:native("flight_create_uint8_array_ref")
-	public static function createUint8ArrayRef(arg0:cpp.Star<cpp.Void>, arg1:Int):cpp.Star<cpp.Void>;
+	public static function createUint8ArrayRef(arg0:cpp.RawConstPointer<cpp.UInt8>, arg1:Int):cpp.Star<cpp.Void>;
 	@:native("flight_create_uniform_grid_spatial_backend_2d")
 	public static function createUniformGridSpatialBackend2d(arg0:Float):cpp.Star<cpp.Void>;
 	@:native("flight_create_uniform_grid_spatial_backend_3d")

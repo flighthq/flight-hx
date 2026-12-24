@@ -14,7 +14,7 @@ private extern class Bindings {
 	public static function standardWgpuBlendRealizations():hl.Bytes;
 	#else
 	@:native("flight_standard_deviation")
-	public static function standardDeviation(a0:cpp.Star<cpp.Void>, a1:Int):Float;
+	public static function standardDeviation(a0:cpp.RawConstPointer<cpp.Float64>, a1:Int):Float;
 	@:native("flight_standard_material_kind")
 	public static function standardMaterialKind():cpp.RawPointer<cpp.Char>;
 	@:native("flight_standard_pbr_material_kind")
@@ -25,7 +25,7 @@ private extern class Bindings {
 }
 
 class NativeStandard {
-	public static inline function standardDeviation(a0:flight.nativeapi.Handles.Handlef64, a1:Int):Float {
+	public static inline function standardDeviation(a0:flight.nativeapi.Handles.HandleDoubleConst, a1:Int):Float {
 		#if hl
 		var result = Bindings.standardDeviation((a0 == null ? null : a0.raw), a1);
 		#else

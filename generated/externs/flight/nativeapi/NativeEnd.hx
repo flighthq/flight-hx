@@ -42,9 +42,9 @@ private extern class Bindings {
 	@:native("flight_end_marquee_selection")
 	public static function endMarqueeSelection(a0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_end_wgpu_effect_pass")
-	public static function endWgpuEffectPass(a0:cpp.Star<flight._cpp.raw.types.FlightWgpuRenderPassHandle>, a1:cpp.Star<cpp.Void>, a2:cpp.Star<cpp.Void>, a3:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, a4:Int):Bool;
+	public static function endWgpuEffectPass(a0:cpp.Star<flight._cpp.raw.types.FlightWgpuRenderPassHandle>, a1:cpp.Star<cpp.Void>, a2:cpp.RawConstPointer<cpp.UInt32>, a3:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, a4:Int):Bool;
 	@:native("flight_end_wgpu_effect_pass_to_target")
-	public static function endWgpuEffectPassToTarget(a0:cpp.Star<flight._cpp.raw.types.FlightWgpuRenderPassHandle>, a1:cpp.Star<cpp.Void>, a2:cpp.Star<cpp.Void>, a3:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, a4:Int, a5:cpp.Star<cpp.Void>):Bool;
+	public static function endWgpuEffectPassToTarget(a0:cpp.Star<flight._cpp.raw.types.FlightWgpuRenderPassHandle>, a1:cpp.Star<cpp.Void>, a2:cpp.RawConstPointer<cpp.UInt32>, a3:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, a4:Int, a5:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_end_wgpu_render_pass")
 	public static function endWgpuRenderPass(a0:cpp.Star<flight._cpp.raw.types.FlightWgpuRenderPassHandle>):Bool;
 	@:native("flight_end_wgpu_screen_render_target_frame")
@@ -107,7 +107,7 @@ class NativeEnd {
 		#end
 		return result == null ? null : flight.nativeapi.Handles.HandleRectangle.fromRaw(result);
 	}
-	public static inline function endWgpuEffectPass(a0:flight.nativeapi.Handles.HandleFlightWgpuRenderPassHandle, a1:flight.nativeapi.Handles.HandleWgpuEffectState, a2:flight.nativeapi.Handles.Handleu32, a3:flight.nativeapi.Handles.HandleVoidPtrConstConst, a4:Int):Bool {
+	public static inline function endWgpuEffectPass(a0:flight.nativeapi.Handles.HandleFlightWgpuRenderPassHandle, a1:flight.nativeapi.Handles.HandleWgpuEffectState, a2:flight.nativeapi.Handles.HandleUint32TConst, a3:flight.nativeapi.Handles.HandleVoidPtrConstConst, a4:Int):Bool {
 		#if hl
 		var result = Bindings.endWgpuEffectPass((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), (a2 == null ? null : a2.raw), (a3 == null ? null : a3.raw), a4);
 		#else
@@ -115,7 +115,7 @@ class NativeEnd {
 		#end
 		return result;
 	}
-	public static inline function endWgpuEffectPassToTarget(a0:flight.nativeapi.Handles.HandleFlightWgpuRenderPassHandle, a1:flight.nativeapi.Handles.HandleWgpuEffectState, a2:flight.nativeapi.Handles.Handleu32, a3:flight.nativeapi.Handles.HandleVoidPtrConstConst, a4:Int, a5:flight.nativeapi.Handles.HandleWgpuTextureRenderTarget):Bool {
+	public static inline function endWgpuEffectPassToTarget(a0:flight.nativeapi.Handles.HandleFlightWgpuRenderPassHandle, a1:flight.nativeapi.Handles.HandleWgpuEffectState, a2:flight.nativeapi.Handles.HandleUint32TConst, a3:flight.nativeapi.Handles.HandleVoidPtrConstConst, a4:Int, a5:flight.nativeapi.Handles.HandleWgpuTextureRenderTarget):Bool {
 		#if hl
 		var result = Bindings.endWgpuEffectPassToTarget((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), (a2 == null ? null : a2.raw), (a3 == null ? null : a3.raw), a4, (a5 == null ? null : a5.raw));
 		#else

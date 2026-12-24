@@ -16,9 +16,9 @@ private extern class Bindings {
 	public static function concatTilesetFormatKindMap(a0:hl.Abstract<"FlightTilesetRegistry">, a1:hl.Abstract<"FlightTilesetRegistry">):hl.Abstract<"FlightTilesetRegistry">;
 	#else
 	@:native("flight_concat_bitmap_color_matrix")
-	public static function concatBitmapColorMatrix(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:cpp.Star<cpp.Void>):Void;
+	public static function concatBitmapColorMatrix(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Float32>, a2:cpp.RawConstPointer<cpp.Float32>):Void;
 	@:native("flight_concat_color_matrix")
-	public static function concatColorMatrix(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>):Void;
+	public static function concatColorMatrix(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Float32>):Void;
 	@:native("flight_concat_color_scale_bias")
 	public static function concatColorScaleBias(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:cpp.Star<cpp.Void>):Void;
 	@:native("flight_concat_tilemap_format_kind_map")
@@ -29,14 +29,14 @@ private extern class Bindings {
 }
 
 class NativeConcat {
-	public static inline function concatBitmapColorMatrix(a0:flight.nativeapi.Handles.Handlef32, a1:flight.nativeapi.Handles.Handlef32, a2:flight.nativeapi.Handles.Handlef32):Void {
+	public static inline function concatBitmapColorMatrix(a0:flight.nativeapi.Handles.Handlef32, a1:flight.nativeapi.Handles.HandleFloatConst, a2:flight.nativeapi.Handles.HandleFloatConst):Void {
 		#if hl
 		Bindings.concatBitmapColorMatrix((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), (a2 == null ? null : a2.raw));
 		#else
 		Bindings.concatBitmapColorMatrix((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), (a2 == null ? null : a2.raw));
 		#end
 	}
-	public static inline function concatColorMatrix(a0:flight.nativeapi.Handles.Handlef32, a1:flight.nativeapi.Handles.Handlef32):Void {
+	public static inline function concatColorMatrix(a0:flight.nativeapi.Handles.Handlef32, a1:flight.nativeapi.Handles.HandleFloatConst):Void {
 		#if hl
 		Bindings.concatColorMatrix((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw));
 		#else

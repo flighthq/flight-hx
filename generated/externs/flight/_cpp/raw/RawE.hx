@@ -539,7 +539,7 @@ extern class RawE {
 	@:native("flight_encode_image_result_len")
 	public static function encodeImageResultLen(arg0:cpp.Star<cpp.Void>):Int;
 	@:native("flight_encode_sfnt_composite_glyph")
-	public static function encodeSfntCompositeGlyph(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:cpp.Star<cpp.Void>, arg3:Int, arg4:cpp.Star<cpp.Void>, arg5:Bool):cpp.Star<cpp.Void>;
+	public static function encodeSfntCompositeGlyph(arg0:cpp.RawConstPointer<cpp.UInt8>, arg1:Int, arg2:cpp.RawConstPointer<cpp.UInt8>, arg3:Int, arg4:cpp.Star<cpp.Void>, arg5:Bool):cpp.Star<cpp.Void>;
 	@:native("flight_encode_sfnt_composite_glyph_result_free")
 	public static function encodeSfntCompositeGlyphResultFree(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_encode_sfnt_composite_glyph_result_get")
@@ -555,7 +555,7 @@ extern class RawE {
 	@:native("flight_encode_sfnt_loca_result_len")
 	public static function encodeSfntLocaResultLen(arg0:cpp.Star<cpp.Void>):Int;
 	@:native("flight_encode_sfnt_simple_glyph")
-	public static function encodeSfntSimpleGlyph(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:Int, arg5:cpp.Star<cpp.Void>, arg6:Int, arg7:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function encodeSfntSimpleGlyph(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.RawConstPointer<Bool>, arg4:Int, arg5:cpp.RawConstPointer<cpp.UInt8>, arg6:Int, arg7:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_encode_sfnt_simple_glyph_result_free")
 	public static function encodeSfntSimpleGlyphResultFree(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_encode_sfnt_simple_glyph_result_get")
@@ -571,9 +571,9 @@ extern class RawE {
 	@:native("flight_encode_synthetic_cff_result_len")
 	public static function encodeSyntheticCffResultLen(arg0:cpp.Star<cpp.Void>):Int;
 	@:native("flight_encode_synthetic_woff")
-	public static function encodeSyntheticWoff(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:Int):cpp.Star<cpp.Void>;
+	public static function encodeSyntheticWoff(arg0:cpp.RawConstPointer<cpp.UInt8>, arg1:Int, arg2:Int):cpp.Star<cpp.Void>;
 	@:native("flight_encode_synthetic_woff2")
-	public static function encodeSyntheticWoff2(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:cpp.Star<cpp.Void>, arg3:Int):cpp.Star<cpp.Void>;
+	public static function encodeSyntheticWoff2(arg0:cpp.RawConstPointer<cpp.UInt8>, arg1:Int, arg2:cpp.Star<cpp.Void>, arg3:Int):cpp.Star<cpp.Void>;
 	@:native("flight_encode_synthetic_woff2_result_free")
 	public static function encodeSyntheticWoff2ResultFree(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_encode_synthetic_woff2_result_get")
@@ -591,9 +591,9 @@ extern class RawE {
 	@:native("flight_end_log_timer")
 	public static function endLogTimer(arg0:cpp.Star<cpp.Void>, arg1:Float, arg2:cpp.Star<cpp.Void>):Float;
 	@:native("flight_end_wgpu_effect_pass")
-	public static function endWgpuEffectPass(arg0:cpp.Star<flight._cpp.raw.types.FlightWgpuRenderPassHandle>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, arg4:Int):Bool;
+	public static function endWgpuEffectPass(arg0:cpp.Star<flight._cpp.raw.types.FlightWgpuRenderPassHandle>, arg1:cpp.Star<cpp.Void>, arg2:cpp.RawConstPointer<cpp.UInt32>, arg3:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, arg4:Int):Bool;
 	@:native("flight_end_wgpu_effect_pass_to_target")
-	public static function endWgpuEffectPassToTarget(arg0:cpp.Star<flight._cpp.raw.types.FlightWgpuRenderPassHandle>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, arg4:Int, arg5:cpp.Star<cpp.Void>):Bool;
+	public static function endWgpuEffectPassToTarget(arg0:cpp.Star<flight._cpp.raw.types.FlightWgpuRenderPassHandle>, arg1:cpp.Star<cpp.Void>, arg2:cpp.RawConstPointer<cpp.UInt32>, arg3:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, arg4:Int, arg5:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_end_wgpu_render_pass")
 	public static function endWgpuRenderPass(arg0:cpp.Star<flight._cpp.raw.types.FlightWgpuRenderPassHandle>):Bool;
 	@:native("flight_end_wgpu_screen_render_target_frame")
@@ -643,7 +643,7 @@ extern class RawE {
 	@:native("flight_explain_bitmap_readback")
 	public static function explainBitmapReadback(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int, arg3:Int):cpp.Star<cpp.Void>;
 	@:native("flight_explain_clip_region_contours")
-	public static function explainClipRegionContours(arg0:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, arg1:cpp.Star<cpp.Void>, arg2:Int):cpp.Star<cpp.Void>;
+	public static function explainClipRegionContours(arg0:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, arg1:cpp.RawConstPointer<cpp.SizeT>, arg2:Int):cpp.Star<cpp.Void>;
 	@:native("flight_explain_collision_test2d")
 	public static function explainCollisionTest2d(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_explain_collision_test3d")
@@ -663,7 +663,7 @@ extern class RawE {
 	@:native("flight_explain_net_response")
 	public static function explainNetResponse(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_explain_open_type_font")
-	public static function explainOpenTypeFont(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function explainOpenTypeFont(arg0:cpp.RawConstPointer<cpp.UInt8>, arg1:Int, arg2:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_explain_physics_3d_collision")
 	public static function explainPhysics3dCollision(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>):Void;
 	@:native("flight_explain_physics_3d_joints")
@@ -675,7 +675,7 @@ extern class RawE {
 	@:native("flight_explain_shape_tessellation")
 	public static function explainShapeTessellation(arg0:cpp.Star<cpp.Void>, arg1:Int):cpp.Star<cpp.Void>;
 	@:native("flight_explain_spine_binary_version_failure")
-	public static function explainSpineBinaryVersionFailure(arg0:cpp.Star<cpp.Void>, arg1:Int):cpp.Star<cpp.Void>;
+	public static function explainSpineBinaryVersionFailure(arg0:cpp.RawConstPointer<cpp.UInt8>, arg1:Int):cpp.Star<cpp.Void>;
 	@:native("flight_explain_text_markup")
 	public static function explainTextMarkup(arg0:cpp.ConstCharStar, arg1:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_explain_tiled_layer_data")
@@ -709,5 +709,5 @@ extern class RawE {
 	@:native("flight_external_obj_texture")
 	public static function externalObjTexture(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar, arg2:Int):cpp.Star<cpp.Void>;
 	@:native("flight_extract_glb_json_chunk")
-	public static function extractGlbJsonChunk(arg0:cpp.Star<cpp.Void>, arg1:Int):cpp.RawPointer<cpp.Char>;
+	public static function extractGlbJsonChunk(arg0:cpp.RawConstPointer<cpp.UInt8>, arg1:Int):cpp.RawPointer<cpp.Char>;
 }

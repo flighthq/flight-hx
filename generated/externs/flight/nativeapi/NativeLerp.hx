@@ -32,7 +32,7 @@ private extern class Bindings {
 	@:native("flight_lerp_hsv_direct")
 	public static function lerpHsvDirect(a0:cpp.Star<cpp.Void>, a1:Int, a2:Int, a3:Single, a4:Single, a5:Single, a6:Single, a7:Single, a8:Single, a9:Single):Void;
 	@:native("flight_lerp_hsv_in_place")
-	public static function lerpHsvInPlace(a0:cpp.Star<cpp.Void>, a1:Int, a2:Int, a3:cpp.Star<cpp.Void>, a4:Int, a5:cpp.Star<cpp.Void>, a6:Int, a7:Single):Void;
+	public static function lerpHsvInPlace(a0:cpp.Star<cpp.Void>, a1:Int, a2:Int, a3:cpp.RawConstPointer<cpp.Float32>, a4:Int, a5:cpp.RawConstPointer<cpp.Float32>, a6:Int, a7:Single):Void;
 	@:native("flight_lerp_linear_color")
 	public static function lerpLinearColor(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:cpp.Star<cpp.Void>, a3:Single):Void;
 	@:native("flight_lerp_velocity")
@@ -88,7 +88,7 @@ class NativeLerp {
 		Bindings.lerpHsvDirect((a0 == null ? null : a0.raw), a1, a2, a3, a4, a5, a6, a7, a8, a9);
 		#end
 	}
-	public static inline function lerpHsvInPlace(a0:flight.nativeapi.Handles.Handlef32, a1:Int, a2:Int, a3:flight.nativeapi.Handles.Handlef32, a4:Int, a5:flight.nativeapi.Handles.Handlef32, a6:Int, a7:Single):Void {
+	public static inline function lerpHsvInPlace(a0:flight.nativeapi.Handles.Handlef32, a1:Int, a2:Int, a3:flight.nativeapi.Handles.HandleFloatConst, a4:Int, a5:flight.nativeapi.Handles.HandleFloatConst, a6:Int, a7:Single):Void {
 		#if hl
 		Bindings.lerpHsvInPlace((a0 == null ? null : a0.raw), a1, a2, (a3 == null ? null : a3.raw), a4, (a5 == null ? null : a5.raw), a6, a7);
 		#else

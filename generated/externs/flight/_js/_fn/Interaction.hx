@@ -39,7 +39,7 @@ extern class Interaction {
 	@:native("connectInteractionDispatchLayer")
 	public static function connectInteractionDispatchLayer(manager:flight._js.InteractionManager, layer:flight._js.InteractionDispatchLayer, options:flight._js.InteractionDispatchLayerOptions):Void;
 	@:native("connectInteractionSignal")
-	public static function connectInteractionSignal(manager:Dynamic, target:Dynamic, name:Dynamic, slot:flight._js.AnyInteractionSignalSlot, options:Null<flight._js.SignalConnectOptions>):Null<flight._js.SlotId>;
+	public static function connectInteractionSignal(manager:Dynamic, target:Dynamic, name:Dynamic, slot:Dynamic, options:Null<flight._js.SignalConnectOptions>):Null<flight._js.SlotId>;
 	@:native("disconnectInteractionSignal")
 	public static function disconnectInteractionSignal(manager:Dynamic, target:Dynamic, name:Dynamic, id:flight._js.SlotId):Void;
 	@:native("dispatchInteractionContextMenu")
