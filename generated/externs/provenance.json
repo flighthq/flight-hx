@@ -2,7 +2,7 @@
   "schema": "flight-hx-rust-externs/1",
   "source": {
     "repository": "https://github.com/flighthq/flight",
-    "commit": "d3f6ae64448130d0ea0fd71187376c127b6f5fd6",
+    "commit": "5b2a561c5ce5b31dd3b176a5ab6b5e246d9cf603",
     "patches": [
       {
         "path": "patches/flight/0026-hxcpp-typed-pointer-params.patch",
@@ -37412,7 +37412,7 @@
     },
     {
       "path": "flight/_js/_fn/HostWeb.hx",
-      "sha256": "590561d1f7ca9da2e2b62937cd6925bffedf44c09f17020ed0ef8d665bfb897d"
+      "sha256": "9e370626af8a30590b9f60e671d85cfa0f200285b6dbea069dd10a15bb580e16"
     },
     {
       "path": "flight/_js/_fn/Image.hx",
@@ -37980,7 +37980,7 @@
     },
     {
       "path": "flight/esm/HostCapacitor.hx",
-      "sha256": "a2180600f216d6c3a75ce3b3c6cb29b9a24f536c8ee70b0df1e2f0b488a4809f"
+      "sha256": "214f9535ce83e841131595ed23547dea736352ae5f470b868ec94cf8c60780ed"
     },
     {
       "path": "flight/esm/HostElectron.hx",
@@ -37992,7 +37992,7 @@
     },
     {
       "path": "flight/esm/HostWeb.hx",
-      "sha256": "bbcdf693d672afc2730e259bf975afb54bc90b95a4b5d3035f92b9ffea8b77f3"
+      "sha256": "c44bdd83c41e3973489aa1c438eda447bc1399bf220935a7a4156cd2b1d7ba0e"
     },
     {
       "path": "flight/esm/Image.hx",
@@ -38612,7 +38612,7 @@
     },
     {
       "path": "flight/esm/exports.json",
-      "sha256": "3c25789b31b06117ed0c0d12a093e4b52b3a0de66a4d6475d480cad83fdc10fc"
+      "sha256": "52b44a15d955fcd99090f5c92b4e6658b93a61e2e294ae03522f534c8ceeb421"
     },
     {
       "path": "flight/esm/filesystem/Contract.hx",
@@ -38660,7 +38660,7 @@
     },
     {
       "path": "flight/esm/host_capacitor/Contract.hx",
-      "sha256": "62063adba7df197a9352ef23136bb2ffb3f30232c53d79d6756a1586e732189f"
+      "sha256": "0a41df3ae62eb310086442e5adbd8ca3f94bea8764f690df7a7dfc17a19e2683"
     },
     {
       "path": "flight/esm/host_electron/Contract.hx",
@@ -38672,7 +38672,7 @@
     },
     {
       "path": "flight/esm/host_web/Contract.hx",
-      "sha256": "cc4b98a37889a7845fbe67eec5e1a8dd950c9bba8e0f15c7bb99a5547d9be8ad"
+      "sha256": "c325e2774228e915f3d3080fbfee4a746991c6ca80191c766843d8a84462bda6"
     },
     {
       "path": "flight/esm/image/Contract.hx",
@@ -40104,7 +40104,7 @@
     },
     {
       "path": "flight/esm/types/host_capacitor/Types.hx",
-      "sha256": "f984b61ddffb4ca5ef18d49bd6e45cea381ecddb770c320669f526b0be03e308"
+      "sha256": "1e4c015f0d1f65061c7ccfec5d4857ef4ce83266c41f92449e57899896d28417"
     },
     {
       "path": "flight/esm/types/host_capacitor_contract/Types.hx",
@@ -40112,11 +40112,11 @@
     },
     {
       "path": "flight/esm/types/host_contract/Types.hx",
-      "sha256": "3358a69b503a24d8201c8bdc7b2a806b10a6e9965a4133ff7d44bcf5e1926b84"
+      "sha256": "05b5993089a9b42b50961818fc6318533e16f83470550ac39a2cea98eb83b2f3"
     },
     {
       "path": "flight/esm/types/host_electron/Types.hx",
-      "sha256": "2d7e9b3159e71bbe091cb787c21124c00ae75f64227146687ff2f8a351f5c2a4"
+      "sha256": "fecb909b50d5cfb927e850398cff17eb5ecd5b2e23f671967522f325206a91c3"
     },
     {
       "path": "flight/esm/types/host_electron_contract/Types.hx",
@@ -40124,7 +40124,7 @@
     },
     {
       "path": "flight/esm/types/host_web/Types.hx",
-      "sha256": "fb63247535d86e1a767ee63aef7edc086de789a90d1fa6f8232d596e634fc2ed"
+      "sha256": "80482d1e4be399e99afa83d15bfaf54ab1fb88185cbc38225193a506f0ba653b"
     },
     {
       "path": "flight/esm/types/host_web_contract/Types.hx",
@@ -40624,7 +40624,7 @@
     },
     {
       "path": "flight/esm/types/sdk/Types.hx",
-      "sha256": "3c72de3dc8d6f29bd9b5dc88e25dadcdf29947c4822ac2ee2ee282fcde0151c2"
+      "sha256": "fdd3016384c2d37e9a7974465db0ed96c02b020e15a174832aea5106ace2ca55"
     },
     {
       "path": "flight/esm/types/sdk_abc/Types.hx",
@@ -41360,7 +41360,7 @@
     },
     {
       "path": "flight/esm/types/texture_contract/Types.hx",
-      "sha256": "b8021e2505880fae79f9cd4e5105c0057e261c1a1fc8f5a2937366ecf4b28599"
+      "sha256": "87cb4730e525e38a363374d9625ff423672efbdf55ad5e8cd2f2780d0032af25"
     },
     {
       "path": "flight/esm/types/texture_formats/Types.hx",

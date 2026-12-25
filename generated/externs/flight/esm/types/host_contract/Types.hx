@@ -53,7 +53,7 @@ typedef HostGlyphCapabilities = { ?rasterizer:Null<flight.esm.types.font.Types.H
 
 typedef HostImageCapabilities = { ?loader:Null<flight.esm.types.image_contract.Types.HostImageCapability> };
 
-typedef HostImageSource = Dynamic;
+typedef HostImageSource = flight.esm.types.texture_contract.Types.HostImageSource;
 
 typedef HostMidiCapabilities = { ?access:Null<flight.esm.types.midi_contract.Types.HostMidiAccessCapability>, ?permission:Null<flight.esm.types.midi_contract.Types.HostMidiPermissionCapability> };
 

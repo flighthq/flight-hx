@@ -11,6 +11,8 @@ typedef CreateTextureOptions = Dynamic;
 
 typedef CubeTexture = { colorSpace:flight.esm.types.texture_contract.Types.TextureColorSpace, sampler:flight.esm.types.texture_contract.Types.Sampler, version:Float, flipX:Bool, flipY:Bool, uvOffset:flight.esm.types.geometry.Types.Vector2, uvRotation:Float, uvScale:flight.esm.types.geometry.Types.Vector2, dimension:String, sources:flight.esm.types.texture_contract.Types.TextureSourceCubeFaces };
 
+typedef HostImageSource = Dynamic;
+
 typedef PixelFormat = String;
 
 typedef Sampler = { anisotropy:Float, magFilter:flight.esm.types.texture_contract.Types.TextureFilter, minFilter:flight.esm.types.texture_contract.Types.TextureFilter, mipmaps:Bool, wrapU:flight.esm.types.texture_contract.Types.TextureWrap, wrapV:flight.esm.types.texture_contract.Types.TextureWrap };

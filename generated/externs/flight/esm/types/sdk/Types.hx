@@ -1989,7 +1989,7 @@ typedef HostImageEncodeFormatCapability = flight.esm.types.image_codec_contract.
 
 typedef HostImageOpenDialogCapability = flight.esm.types.dialog_contract.Types.HostImageOpenDialogCapability;
 
-typedef HostImageSource = flight.esm.types.host_contract.Types.HostImageSource;
+typedef HostImageSource = flight.esm.types.texture_contract.Types.HostImageSource;
 
 typedef HostInputCapabilities = flight.esm.types.input.Types.HostInputCapabilities;
 

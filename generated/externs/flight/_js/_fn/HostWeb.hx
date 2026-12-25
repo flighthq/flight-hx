@@ -157,7 +157,7 @@ extern class HostWeb {
 	@:native("webHostCanvasGroup")
 	public static final webHostCanvasGroup:{ var context:flight._js.HostCanvasCapability; };
 	@:native("webHostClipboard")
-	public static final webHostClipboard:{ var change:flight._js.WebClipboardChangeProvider; var formats:flight._js.HostClipboardFormatsCapability; var image:flight._js.HostClipboardImageCapability; var text:flight._js.HostClipboardTextCapability; };
+	public static final webHostClipboard:{ var change:{ var subscribe:(callback_:(() -> Void)) -> (() -> Void); }; var formats:flight._js.HostClipboardFormatsCapability; var image:flight._js.HostClipboardImageCapability; var text:flight._js.HostClipboardTextCapability; };
 	@:native("webHostClipboardChange")
 	public static final webHostClipboardChange:flight._js.WebClipboardChangeProvider;
 	@:native("webHostClipboardFormats")
