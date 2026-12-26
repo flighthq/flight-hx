@@ -110,8 +110,50 @@ extern class RawD {
 	public static function destroyAudioDevice(arg0:hl.Bytes, arg1:hl.Bytes):Void;
 	@:hlNative("flight", "flight_destroy_canvas_host_surface")
 	public static function destroyCanvasHostSurface(arg0:hl.Bytes, arg1:hl.Bytes):Void;
+	@:hlNative("flight", "flight_destroy_canvas_render_state")
+	public static function destroyCanvasRenderState(arg0:hl.Bytes, arg1:hl.Bytes):Void;
+	@:hlNative("flight", "flight_destroy_canvas_render_texture_pool")
+	public static function destroyCanvasRenderTexturePool(arg0:hl.Bytes, arg1:hl.Bytes):Void;
+	@:hlNative("flight", "flight_destroy_canvas_render_texture__texture")
+	public static function destroyCanvasRenderTexture_texture(arg0:hl.Bytes, arg1:hl.Bytes):Void;
+	@:hlNative("flight", "flight_destroy_canvas_surface_owned")
+	public static function destroyCanvasSurfaceOwned(arg0:hl.Bytes, arg1:hl.Bytes):Void;
+	@:hlNative("flight", "flight_destroy_canvas_texture_render_target")
+	public static function destroyCanvasTextureRenderTarget(arg0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_destroy_canvas_texture_resolvers")
+	public static function destroyCanvasTextureResolvers(arg0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_destroy_canvas_view")
+	public static function destroyCanvasView(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes):Void;
 	@:hlNative("flight", "flight_destroy_file_log_sink")
 	public static function destroyFileLogSink(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes, arg3:hl.Bytes):Void;
+	@:hlNative("flight", "flight_destroy_gl_cube_render_target")
+	public static function destroyGlCubeRenderTarget(arg0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_destroy_gl_custom_buffer")
+	public static function destroyGlCustomBuffer(arg0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_destroy_gl_custom_render_pipeline")
+	public static function destroyGlCustomRenderPipeline(arg0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_destroy_gl_custom_sampler")
+	public static function destroyGlCustomSampler(arg0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_destroy_gl_custom_shader_program")
+	public static function destroyGlCustomShaderProgram(arg0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_destroy_gl_custom_texture")
+	public static function destroyGlCustomTexture(arg0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_destroy_gl_custom_texture_view")
+	public static function destroyGlCustomTextureView(arg0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_destroy_gl_effect_state")
+	public static function destroyGlEffectState(arg0:hl.Bytes, arg1:hl.Bytes):Void;
+	@:hlNative("flight", "flight_destroy_gl_render_state")
+	public static function destroyGlRenderState(arg0:hl.Bytes, arg1:hl.Bytes):Void;
+	@:hlNative("flight", "flight_destroy_gl_render_texture_pool")
+	public static function destroyGlRenderTexturePool(arg0:hl.Bytes, arg1:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_destroy_gl_render_texture__texture2_d")
+	public static function destroyGlRenderTexture_texture2D(arg0:hl.Bytes, arg1:hl.Bytes):Void;
+	@:hlNative("flight", "flight_destroy_gl_render_view_resources")
+	public static function destroyGlRenderViewResources(arg0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_destroy_gl_surface")
+	public static function destroyGlSurface(arg0:hl.Bytes, arg1:hl.Bytes):Void;
+	@:hlNative("flight", "flight_destroy_gl_texture_render_target")
+	public static function destroyGlTextureRenderTarget(arg0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_destroy_import_diagnostic_list")
 	public static function destroyImportDiagnosticList(arg0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_destroy_mesh_geometry_gl_data")
@@ -148,6 +190,8 @@ extern class RawD {
 	public static function destroyWgpuScreenRenderTarget(arg0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_destroy_wgpu_screen_render_target_ref")
 	public static function destroyWgpuScreenRenderTargetRef(arg0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_destroy_wgpu_surface")
+	public static function destroyWgpuSurface(arg0:hl.Bytes, arg1:hl.Bytes):Void;
 	@:hlNative("flight", "flight_destroy_wgpu_texture_render_target")
 	public static function destroyWgpuTextureRenderTarget(arg0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_destroy_wgpu_texture_render_target_ref")
@@ -174,6 +218,8 @@ extern class RawD {
 	public static function detachNotificationReplySubscription(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes):Void;
 	@:hlNative("flight", "flight_detach_share_signals")
 	public static function detachShareSignals(arg0:hl.Bytes, arg1:hl.Bytes):Void;
+	@:hlNative("flight", "flight_detach_window_render_context")
+	public static function detachWindowRenderContext(arg0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_detect_audio_mime_type")
 	public static function detectAudioMimeType(arg0:hl.Bytes, arg1:Int):hl.Bytes;
 	@:hlNative("flight", "flight_detect_bitmap_font_format")
@@ -190,6 +236,10 @@ extern class RawD {
 	public static function directoryExists(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes, arg3:hl.Bytes):Void;
 	@:hlNative("flight", "flight_disable_asset_guards")
 	public static function disableAssetGuards(arg0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_disable_gl_effect_guards")
+	public static function disableGlEffectGuards(arg0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_disable_gl_scene_render_guards")
+	public static function disableGlSceneRenderGuards(arg0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_disable_net_guards")
 	public static function disableNetGuards(arg0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_disable_physics_3d_guards")
@@ -228,10 +278,16 @@ extern class RawD {
 	public static function disposeAssetLibrary(arg0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_dispose_button_controller")
 	public static function disposeButtonController(arg0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_dispose_canvas_screen_render_target")
+	public static function disposeCanvasScreenRenderTarget(arg0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_dispose_combo_box_controller")
 	public static function disposeComboBoxController(arg0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_dispose_external_gl_texture")
+	public static function disposeExternalGlTexture(arg0:hl.Bytes, arg1:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_dispose_external_wgpu_texture__texture")
 	public static function disposeExternalWgpuTexture_texture(arg0:hl.Bytes, arg1:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_dispose_gl_scene_2d_render")
+	public static function disposeGlScene2dRender(arg0:hl.Bytes, arg1:hl.Bytes, arg2:flight._hl.FlightNode):Void;
 	@:hlNative("flight", "flight_dispose_global_shortcut")
 	public static function disposeGlobalShortcut(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes, arg3:hl.Bytes):Void;
 	@:hlNative("flight", "flight_dispose_gui_controller")
@@ -308,4 +364,16 @@ extern class RawD {
 	public static function dragonBonesFrames(arg0:hl.Bytes, arg1:hl.Bytes):hl.Abstract<"FlightDragonBonesFrames">;
 	@:hlNative("flight", "flight_dragon_bones_interpolation")
 	public static function dragonBonesInterpolation(arg0:hl.Bytes, arg1:Int, arg2:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_draw_canvas_rich_text_into_pixels")
+	public static function drawCanvasRichTextIntoPixels(arg0:hl.Bytes, arg1:Int, arg2:Int, arg3:Int, arg4:hl.Bytes, arg5:flight._hl.FlightNode):Bool;
+	@:hlNative("flight", "flight_draw_wgpu_custom")
+	public static function drawWgpuCustom(arg0:hl.Abstract<"FlightWgpuCustomDrawHandle">, arg1:Int, arg2:Int, arg3:Int, arg4:Int):Bool;
+	@:hlNative("flight", "flight_draw_wgpu_custom_batch")
+	public static function drawWgpuCustomBatch(arg0:hl.Abstract<"FlightWgpuCustomDrawHandle">, arg1:hl.Bytes, arg2:Int, arg3:hl.Bytes, arg4:Int):Bool;
+	@:hlNative("flight", "flight_draw_wgpu_custom_indexed")
+	public static function drawWgpuCustomIndexed(arg0:hl.Abstract<"FlightWgpuCustomDrawHandle">, arg1:Int, arg2:Int, arg3:Int, arg4:Int, arg5:Int):Bool;
+	@:hlNative("flight", "flight_draw_wgpu_custom_indexed_batch")
+	public static function drawWgpuCustomIndexedBatch(arg0:hl.Abstract<"FlightWgpuCustomDrawHandle">, arg1:hl.Bytes, arg2:Int, arg3:hl.Bytes, arg4:Int):Bool;
+	@:hlNative("flight", "flight_draw_wgpu_custom_triangles")
+	public static function drawWgpuCustomTriangles(arg0:hl.Abstract<"FlightWgpuCustomDrawHandle">, arg1:hl.Bytes, arg2:Int):Bool;
 }

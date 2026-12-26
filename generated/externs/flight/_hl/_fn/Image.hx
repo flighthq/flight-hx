@@ -9,6 +9,8 @@ extern class Image {
 	public static function isImageResourceEmpty(resource:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_create_image_resource_from_bitmap")
 	public static function createImageResourceFromBitmap(hostImage:flight._hl.HostImageCapability, bitmap:flight._hl.Bitmap):hl.Bytes;
+	@:hlNative("flight", "flight_capture_bitmap_from_image_resource")
+	public static function captureBitmapFromImageResource(hostBitmapReadback:flight._hl.HostBitmapReadbackCapability, resource:hl.Bytes):flight._hl.Bitmap;
 	@:hlNative("flight", "flight_is_image_url_same_origin")
 	public static function isImageUrlSameOrigin(url:hl.Bytes, context:flight._hl.ImageUrlOriginContext):Bool;
 	@:hlNative("flight", "flight_create_external_image_resource_reference")

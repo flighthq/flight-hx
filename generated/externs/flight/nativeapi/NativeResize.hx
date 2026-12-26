@@ -6,6 +6,12 @@ private extern class Bindings {
 	#if hl
 	@:hlNative("flight", "flight_resize_bitmap")
 	public static function resizeBitmap(a0:hl.Bytes, a1:hl.Bytes, a2:Int, a3:Int, a4:Bool):Void;
+	@:hlNative("flight", "flight_resize_canvas_texture_render_target")
+	public static function resizeCanvasTextureRenderTarget(a0:hl.Bytes, a1:Float, a2:Float):Void;
+	@:hlNative("flight", "flight_resize_canvas_view")
+	public static function resizeCanvasView(a0:hl.Bytes, a1:hl.Bytes, a2:Float, a3:Float, a4:Float):Void;
+	@:hlNative("flight", "flight_resize_gl_render_view_resources")
+	public static function resizeGlRenderViewResources(a0:hl.Bytes, a1:Float, a2:Float):Bool;
 	@:hlNative("flight", "flight_resize_quad_batch")
 	public static function resizeQuadBatch(a0:flight._hl.FlightNode, a1:Int):Void;
 	@:hlNative("flight", "flight_resize_surface")
@@ -21,6 +27,12 @@ private extern class Bindings {
 	#else
 	@:native("flight_resize_bitmap")
 	public static function resizeBitmap(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int, a3:Int, a4:Bool):Void;
+	@:native("flight_resize_canvas_texture_render_target")
+	public static function resizeCanvasTextureRenderTarget(a0:cpp.Star<cpp.Void>, a1:Float, a2:Float):Void;
+	@:native("flight_resize_canvas_view")
+	public static function resizeCanvasView(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Float, a3:Float, a4:Float):Void;
+	@:native("flight_resize_gl_render_view_resources")
+	public static function resizeGlRenderViewResources(a0:cpp.Star<cpp.Void>, a1:Float, a2:Float):Bool;
 	@:native("flight_resize_quad_batch")
 	public static function resizeQuadBatch(a0:flight._cpp.FlightNode, a1:Int):Void;
 	@:native("flight_resize_surface")
@@ -43,6 +55,28 @@ class NativeResize {
 		#else
 		Bindings.resizeBitmap((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2, a3, a4);
 		#end
+	}
+	public static inline function resizeCanvasTextureRenderTarget(a0:flight.nativeapi.Handles.HandleRefOfCanvasRenderTarget, a1:Float, a2:Float):Void {
+		#if hl
+		Bindings.resizeCanvasTextureRenderTarget((a0 == null ? null : a0.raw), a1, a2);
+		#else
+		Bindings.resizeCanvasTextureRenderTarget((a0 == null ? null : a0.raw), a1, a2);
+		#end
+	}
+	public static inline function resizeCanvasView(a0:flight.nativeapi.Handles.HandleCanvasView, a1:flight.nativeapi.Handles.HandleHostSurfaceResizeCapability, a2:Float, a3:Float, a4:Float):Void {
+		#if hl
+		Bindings.resizeCanvasView((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2, a3, a4);
+		#else
+		Bindings.resizeCanvasView((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2, a3, a4);
+		#end
+	}
+	public static inline function resizeGlRenderViewResources(a0:flight.nativeapi.Handles.HandleGlRenderViewResources, a1:Float, a2:Float):Bool {
+		#if hl
+		var result = Bindings.resizeGlRenderViewResources((a0 == null ? null : a0.raw), a1, a2);
+		#else
+		var result = Bindings.resizeGlRenderViewResources((a0 == null ? null : a0.raw), a1, a2);
+		#end
+		return result;
 	}
 	public static inline function resizeQuadBatch(a0:flight.nativeapi.Handles.HandleFlightNode, a1:Int):Void {
 		#if hl

@@ -40,6 +40,8 @@ private extern class Bindings {
 	public static function registerBuiltInCollisionSupports2d(a0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_register_built_in_collision_supports3d")
 	public static function registerBuiltInCollisionSupports3d(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_register_built_in_gl_modifier_snippets")
+	public static function registerBuiltInGlModifierSnippets(a0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_register_built_in_modifiers")
 	public static function registerBuiltInModifiers(a0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_register_built_in_particle_formats")
@@ -50,6 +52,20 @@ private extern class Bindings {
 	public static function registerBuiltInPhysics3dJointSolvers(a0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_register_built_in_wgpu_modifier_snippets")
 	public static function registerBuiltInWgpuModifierSnippets(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_register_canvas_host")
+	public static function registerCanvasHost(a0:hl.Bytes, a1:hl.Bytes):Void;
+	@:hlNative("flight", "flight_register_canvas_image_texture_resolver")
+	public static function registerCanvasImageTextureResolver(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_register_canvas_quad_material_renderer")
+	public static function registerCanvasQuadMaterialRenderer(a0:hl.Bytes, a1:hl.Bytes, a2:hl.Bytes):Void;
+	@:hlNative("flight", "flight_register_canvas_render_preset")
+	public static function registerCanvasRenderPreset(a0:hl.Bytes, a1:hl.Bytes):Void;
+	@:hlNative("flight", "flight_register_canvas_render_texture_resolver")
+	public static function registerCanvasRenderTextureResolver(a0:hl.Bytes, a1:hl.Bytes):Void;
+	@:hlNative("flight", "flight_register_canvas_scene2d_render_preset")
+	public static function registerCanvasScene2dRenderPreset(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_register_canvas_texture_resolver")
+	public static function registerCanvasTextureResolver(a0:hl.Bytes, a1:hl.Bytes, a2:hl.Bytes):Void;
 	@:hlNative("flight", "flight_register_collision_face_query3d")
 	public static function registerCollisionFaceQuery3d(a0:hl.Bytes, a1:hl.Bytes, a2:hl.Bytes):Void;
 	@:hlNative("flight", "flight_register_collision_pair_test2d")
@@ -82,8 +98,242 @@ private extern class Bindings {
 	public static function registerDragonBonesTimelineHandlers(a0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_register_flex_layout_resolver")
 	public static function registerFlexLayoutResolver(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_register_gl_anisotropy_pbr_extension")
+	public static function registerGlAnisotropyPbrExtension(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_register_gl_bevel_effect")
+	public static function registerGlBevelEffect(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_register_gl_bevel_effect_padding_resolver")
+	public static function registerGlBevelEffectPaddingResolver(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_register_gl_bitmap_displacement_effect")
+	public static function registerGlBitmapDisplacementEffect(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_register_gl_bitmap_displacement_effect_padding_resolver")
+	public static function registerGlBitmapDisplacementEffectPaddingResolver(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_register_gl_bitmap_texture_resolver")
+	public static function registerGlBitmapTextureResolver(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_register_gl_blend_effect")
+	public static function registerGlBlendEffect(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_register_gl_blend_effect_backdrop")
+	public static function registerGlBlendEffectBackdrop(a0:hl.Bytes, a1:hl.Bytes, a2:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_register_gl_blend_mode")
+	public static function registerGlBlendMode(a0:hl.Bytes, a1:hl.Bytes, a2:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_register_gl_blinn_phong_material")
+	public static function registerGlBlinnPhongMaterial(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_register_gl_bloom_effect")
+	public static function registerGlBloomEffect(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_register_gl_bloom_effect_padding_resolver")
+	public static function registerGlBloomEffectPaddingResolver(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_register_gl_blur_effect")
+	public static function registerGlBlurEffect(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_register_gl_blur_effect_padding_resolver")
+	public static function registerGlBlurEffectPaddingResolver(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_register_gl_bokeh_depth_of_field_effect")
+	public static function registerGlBokehDepthOfFieldEffect(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_register_gl_bokeh_depth_of_field_effect_padding_resolver")
+	public static function registerGlBokehDepthOfFieldEffectPaddingResolver(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_register_gl_camera_motion_blur_effect")
+	public static function registerGlCameraMotionBlurEffect(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_register_gl_canvas_shape_commands")
+	public static function registerGlCanvasShapeCommands(a0:hl.Bytes, a1:hl.Bytes, a2:Int):Void;
+	@:hlNative("flight", "flight_register_gl_chromatic_aberration_effect")
+	public static function registerGlChromaticAberrationEffect(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_register_gl_clearcoat_pbr_extension")
+	public static function registerGlClearcoatPbrExtension(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_register_gl_color_adjustment_material_feature")
+	public static function registerGlColorAdjustmentMaterialFeature(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_register_gl_composite_effect")
+	public static function registerGlCompositeEffect(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_register_gl_compressed_image_texture_resolver")
+	public static function registerGlCompressedImageTextureResolver(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_register_gl_compressed_texture_decoder")
+	public static function registerGlCompressedTextureDecoder(a0:hl.Bytes, a1:hl.Bytes):Void;
+	@:hlNative("flight", "flight_register_gl_compressed_texture_upload")
+	public static function registerGlCompressedTextureUpload(a0:hl.Bytes, a1:Bool):Void;
+	@:hlNative("flight", "flight_register_gl_contact_shadows_effect")
+	public static function registerGlContactShadowsEffect(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_register_gl_contact_shadows_effect_padding_resolver")
+	public static function registerGlContactShadowsEffectPaddingResolver(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_register_gl_convolution_effect")
+	public static function registerGlConvolutionEffect(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_register_gl_convolution_effect_padding_resolver")
+	public static function registerGlConvolutionEffectPaddingResolver(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_register_gl_crt_effect")
+	public static function registerGlCrtEffect(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_register_gl_custom_batch_shader")
+	public static function registerGlCustomBatchShader(a0:hl.Bytes, a1:hl.Bytes, a2:hl.Bytes, a3:hl.Bytes):Void;
+	@:hlNative("flight", "flight_register_gl_custom_material_shader")
+	public static function registerGlCustomMaterialShader(a0:hl.Bytes, a1:hl.Bytes, a2:hl.Bytes):Void;
+	@:hlNative("flight", "flight_register_gl_custom_node_renderer")
+	public static function registerGlCustomNodeRenderer(a0:hl.Bytes, a1:hl.Bytes, a2:hl.Bytes, a3:hl.Bytes, a4:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_register_gl_custom_shader_effect")
+	public static function registerGlCustomShaderEffect(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_register_gl_custom_shader_material")
+	public static function registerGlCustomShaderMaterial(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_register_gl_custom_shader_source")
+	public static function registerGlCustomShaderSource(a0:hl.Bytes, a1:hl.Bytes, a2:hl.Bytes):Void;
+	@:hlNative("flight", "flight_register_gl_depth_material")
+	public static function registerGlDepthMaterial(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_register_gl_directional_blur_effect")
+	public static function registerGlDirectionalBlurEffect(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_register_gl_directional_blur_effect_padding_resolver")
+	public static function registerGlDirectionalBlurEffectPaddingResolver(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_register_gl_displacement_effect")
+	public static function registerGlDisplacementEffect(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_register_gl_displacement_effect_padding_resolver")
+	public static function registerGlDisplacementEffectPaddingResolver(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_register_gl_dither_effect")
+	public static function registerGlDitherEffect(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_register_gl_drop_shadow_effect")
+	public static function registerGlDropShadowEffect(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_register_gl_drop_shadow_effect_padding_resolver")
+	public static function registerGlDropShadowEffectPaddingResolver(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_register_gl_effect")
+	public static function registerGlEffect(a0:hl.Bytes, a1:hl.Bytes, a2:hl.Abstract<"FlightBuiltinGlEffectRunner">, a3:hl.Abstract<"FlightBuiltinGlEffectResolver">):Void;
+	@:hlNative("flight", "flight_register_gl_effect_padding_resolver")
+	public static function registerGlEffectPaddingResolver(a0:hl.Bytes, a1:hl.Bytes, a2:hl.Bytes):Void;
+	@:hlNative("flight", "flight_register_gl_emissive_material")
+	public static function registerGlEmissiveMaterial(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_register_gl_extended_pbr_material")
+	public static function registerGlExtendedPbrMaterial(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_register_gl_film_grain_effect")
+	public static function registerGlFilmGrainEffect(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_register_gl_fxaa_effect")
+	public static function registerGlFxaaEffect(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_register_gl_glitch_effect")
+	public static function registerGlGlitchEffect(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_register_gl_glitch_effect_padding_resolver")
+	public static function registerGlGlitchEffectPaddingResolver(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_register_gl_god_rays_effect")
+	public static function registerGlGodRaysEffect(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_register_gl_gradient_bevel_effect")
+	public static function registerGlGradientBevelEffect(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_register_gl_gradient_bevel_effect_padding_resolver")
+	public static function registerGlGradientBevelEffectPaddingResolver(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_register_gl_gradient_glow_effect")
+	public static function registerGlGradientGlowEffect(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_register_gl_gradient_glow_effect_padding_resolver")
+	public static function registerGlGradientGlowEffectPaddingResolver(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_register_gl_halftone_effect")
+	public static function registerGlHalftoneEffect(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_register_gl_image_texture_resolver")
+	public static function registerGlImageTextureResolver(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_register_gl_inner_glow_effect")
+	public static function registerGlInnerGlowEffect(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_register_gl_inner_glow_effect_padding_resolver")
+	public static function registerGlInnerGlowEffectPaddingResolver(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_register_gl_inner_shadow_effect")
+	public static function registerGlInnerShadowEffect(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_register_gl_inner_shadow_effect_padding_resolver")
+	public static function registerGlInnerShadowEffectPaddingResolver(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_register_gl_iridescence_pbr_extension")
+	public static function registerGlIridescencePbrExtension(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_register_gl_kuwahara_effect")
+	public static function registerGlKuwaharaEffect(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_register_gl_lambert_material")
+	public static function registerGlLambertMaterial(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_register_gl_lens_dirt_effect")
+	public static function registerGlLensDirtEffect(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_register_gl_lens_distortion_effect")
+	public static function registerGlLensDistortionEffect(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_register_gl_lens_flare_effect")
+	public static function registerGlLensFlareEffect(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_register_gl_matcap_material")
+	public static function registerGlMatcapMaterial(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_register_gl_median_effect")
+	public static function registerGlMedianEffect(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_register_gl_median_effect_padding_resolver")
+	public static function registerGlMedianEffectPaddingResolver(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_register_gl_mesh_material_renderer")
+	public static function registerGlMeshMaterialRenderer(a0:hl.Bytes, a1:hl.Bytes, a2:hl.Bytes):Void;
+	@:hlNative("flight", "flight_register_gl_mesh_skinning")
+	public static function registerGlMeshSkinning(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_register_gl_modifier_snippet")
+	public static function registerGlModifierSnippet(a0:hl.Bytes, a1:hl.Bytes):Void;
+	@:hlNative("flight", "flight_register_gl_motion_blur_effect")
+	public static function registerGlMotionBlurEffect(a0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_register_gl_node_renderer")
 	public static function registerGlNodeRenderer(a0:hl.Bytes, a1:hl.Bytes, a2:hl.Abstract<"FlightBuiltinGlNodeRenderer">):Void;
+	@:hlNative("flight", "flight_register_gl_node_renderers")
+	public static function registerGlNodeRenderers(a0:hl.Bytes, a1:hl.Bytes, a2:hl.Bytes, a3:Int):Void;
+	@:hlNative("flight", "flight_register_gl_normal_material")
+	public static function registerGlNormalMaterial(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_register_gl_outer_glow_effect")
+	public static function registerGlOuterGlowEffect(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_register_gl_outer_glow_effect_padding_resolver")
+	public static function registerGlOuterGlowEffectPaddingResolver(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_register_gl_outline_effect")
+	public static function registerGlOutlineEffect(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_register_gl_outline_effect_padding_resolver")
+	public static function registerGlOutlineEffectPaddingResolver(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_register_gl_particle_emitter3d_pass")
+	public static function registerGlParticleEmitter3dPass(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_register_gl_pbr_extension")
+	public static function registerGlPbrExtension(a0:hl.Bytes, a1:hl.Bytes, a2:hl.Bytes):Void;
+	@:hlNative("flight", "flight_register_gl_phong_material")
+	public static function registerGlPhongMaterial(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_register_gl_pixelate_effect")
+	public static function registerGlPixelateEffect(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_register_gl_posterize_effect")
+	public static function registerGlPosterizeEffect(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_register_gl_quad_material_renderer")
+	public static function registerGlQuadMaterialRenderer(a0:hl.Bytes, a1:hl.Bytes, a2:hl.Abstract<"FlightBuiltinGlQuadMaterialRenderer">):Void;
+	@:hlNative("flight", "flight_register_gl_radial_blur_effect")
+	public static function registerGlRadialBlurEffect(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_register_gl_render_cache_node_renderer")
+	public static function registerGlRenderCacheNodeRenderer(a0:hl.Bytes, a1:hl.Abstract<"FlightBuiltinGlNodeRenderer">):Void;
+	@:hlNative("flight", "flight_register_gl_render_texture_resolver")
+	public static function registerGlRenderTextureResolver(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_register_gl_scanlines_effect")
+	public static function registerGlScanlinesEffect(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_register_gl_screen_space_fog_effect")
+	public static function registerGlScreenSpaceFogEffect(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_register_gl_shaded_material")
+	public static function registerGlShadedMaterial(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_register_gl_shape_rasterizer")
+	public static function registerGlShapeRasterizer(a0:hl.Bytes, a1:hl.Abstract<"FlightGlShapeRasterizer">):Void;
+	@:hlNative("flight", "flight_register_gl_sharpen_effect")
+	public static function registerGlSharpenEffect(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_register_gl_sheen_pbr_extension")
+	public static function registerGlSheenPbrExtension(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_register_gl_sketch_effect")
+	public static function registerGlSketchEffect(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_register_gl_smaa_effect")
+	public static function registerGlSmaaEffect(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_register_gl_specular_glossiness_pbr_material")
+	public static function registerGlSpecularGlossinessPbrMaterial(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_register_gl_specular_pbr_extension")
+	public static function registerGlSpecularPbrExtension(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_register_gl_ssao_effect")
+	public static function registerGlSsaoEffect(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_register_gl_standard_material")
+	public static function registerGlStandardMaterial(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_register_gl_standard_pbr_material")
+	public static function registerGlStandardPbrMaterial(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_register_gl_texture_resolver")
+	public static function registerGlTextureResolver(a0:hl.Bytes, a1:hl.Bytes, a2:hl.Bytes):Void;
+	@:hlNative("flight", "flight_register_gl_tilt_shift_effect")
+	public static function registerGlTiltShiftEffect(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_register_gl_tilt_shift_effect_padding_resolver")
+	public static function registerGlTiltShiftEffectPaddingResolver(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_register_gl_tone_map_effect")
+	public static function registerGlToneMapEffect(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_register_gl_toon_material")
+	public static function registerGlToonMaterial(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_register_gl_transmission_volume_pbr_extension")
+	public static function registerGlTransmissionVolumePbrExtension(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_register_gl_unlit_material")
+	public static function registerGlUnlitMaterial(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_register_gl_velocity_writer")
+	public static function registerGlVelocityWriter(a0:hl.Bytes, a1:hl.Bytes, a2:hl.Abstract<"FlightGlVelocityWriter">):Void;
+	@:hlNative("flight", "flight_register_gl_vertex_color_material")
+	public static function registerGlVertexColorMaterial(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_register_gl_vignette_effect")
+	public static function registerGlVignetteEffect(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_register_gl_white_balance_effect")
+	public static function registerGlWhiteBalanceEffect(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_register_gl_wireframe_material")
+	public static function registerGlWireframeMaterial(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_register_gl_wrapped_diffuse_pbr_extension")
+	public static function registerGlWrappedDiffusePbrExtension(a0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_register_gltf_animation_handlers")
 	public static function registerGltfAnimationHandlers(a0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_register_gltf_camera_handlers")
@@ -178,6 +428,8 @@ private extern class Bindings {
 	public static function registerScale9ShapePaintCommands(a0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_register_scene2d_document_importer")
 	public static function registerScene2dDocumentImporter(a0:hl.Bytes, a1:hl.Bytes, a2:hl.Bytes, a3:hl.Bytes, a4:hl.Bytes, a5:hl.Bytes, a6:hl.Bytes, a7:hl.Bytes):Void;
+	@:hlNative("flight", "flight_register_sdl_service_audio_effect_processor")
+	public static function registerSdlServiceAudioEffectProcessor(a0:hl.Bytes, a1:hl.Bytes, a2:Int, a3:hl.Bytes, a4:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_register_shape_bounds_command")
 	public static function registerShapeBoundsCommand(a0:hl.Bytes, a1:hl.Bytes):Void;
 	@:hlNative("flight", "flight_register_shape_draw_triangles")
@@ -226,8 +478,14 @@ private extern class Bindings {
 	public static function registerSpriteHitTest(a0:hl.Bytes, a1:hl.Bytes, a2:hl.Bytes):Void;
 	@:hlNative("flight", "flight_register_spritesheet_format")
 	public static function registerSpritesheetFormat(a0:hl.Bytes, a1:hl.Bytes, a2:hl.Bytes):Void;
+	@:hlNative("flight", "flight_register_standard_gl_canvas_shape_commands")
+	public static function registerStandardGlCanvasShapeCommands(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_register_standard_gl_texture_resolvers")
+	public static function registerStandardGlTextureResolvers(a0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_register_standard_markup_tags")
 	public static function registerStandardMarkupTags(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_register_standard_wgpu_canvas_shape_commands")
+	public static function registerStandardWgpuCanvasShapeCommands(a0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_register_standard_wgpu_texture_resolvers")
 	public static function registerStandardWgpuTextureResolvers(a0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_register_svg_clip_handler")
@@ -284,6 +542,8 @@ private extern class Bindings {
 	public static function registerWgpuBokehDepthOfFieldEffectPaddingResolver(a0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_register_wgpu_camera_motion_blur_effect")
 	public static function registerWgpuCameraMotionBlurEffect(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_register_wgpu_canvas_shape_commands")
+	public static function registerWgpuCanvasShapeCommands(a0:hl.Bytes, a1:hl.Bytes, a2:Int):Void;
 	@:hlNative("flight", "flight_register_wgpu_chromatic_aberration_effect")
 	public static function registerWgpuChromaticAberrationEffect(a0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_register_wgpu_color_adjustment_material_feature")
@@ -312,8 +572,14 @@ private extern class Bindings {
 	public static function registerWgpuCustomBatchShader(a0:hl.Bytes, a1:hl.Bytes, a2:hl.Bytes, a3:hl.Bytes):Void;
 	@:hlNative("flight", "flight_register_wgpu_custom_material_shader")
 	public static function registerWgpuCustomMaterialShader(a0:hl.Bytes, a1:hl.Bytes, a2:hl.Bytes):Void;
+	@:hlNative("flight", "flight_register_wgpu_custom_node_renderer")
+	public static function registerWgpuCustomNodeRenderer(a0:hl.Bytes, a1:hl.Bytes, a2:hl.Bytes, a3:hl.Bytes, a4:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_register_wgpu_custom_shader_effect")
 	public static function registerWgpuCustomShaderEffect(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_register_wgpu_custom_shader_gl_source")
+	public static function registerWgpuCustomShaderGlSource(a0:hl.Bytes, a1:hl.Bytes, a2:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_register_wgpu_custom_shader_glsl_source")
+	public static function registerWgpuCustomShaderGlslSource(a0:hl.Bytes, a1:hl.Bytes, a2:hl.Bytes, a3:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_register_wgpu_custom_shader_material")
 	public static function registerWgpuCustomShaderMaterial(a0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_register_wgpu_custom_shader_source")
@@ -513,6 +779,8 @@ private extern class Bindings {
 	public static function registerBuiltInCollisionSupports2d(a0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_register_built_in_collision_supports3d")
 	public static function registerBuiltInCollisionSupports3d(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_register_built_in_gl_modifier_snippets")
+	public static function registerBuiltInGlModifierSnippets(a0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_register_built_in_modifiers")
 	public static function registerBuiltInModifiers(a0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_register_built_in_particle_formats")
@@ -523,6 +791,20 @@ private extern class Bindings {
 	public static function registerBuiltInPhysics3dJointSolvers(a0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_register_built_in_wgpu_modifier_snippets")
 	public static function registerBuiltInWgpuModifierSnippets(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_register_canvas_host")
+	public static function registerCanvasHost(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>):Void;
+	@:native("flight_register_canvas_image_texture_resolver")
+	public static function registerCanvasImageTextureResolver(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_register_canvas_quad_material_renderer")
+	public static function registerCanvasQuadMaterialRenderer(a0:cpp.Star<cpp.Void>, a1:cpp.ConstCharStar, a2:cpp.Star<cpp.Void>):Void;
+	@:native("flight_register_canvas_render_preset")
+	public static function registerCanvasRenderPreset(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>):Void;
+	@:native("flight_register_canvas_render_texture_resolver")
+	public static function registerCanvasRenderTextureResolver(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>):Void;
+	@:native("flight_register_canvas_scene2d_render_preset")
+	public static function registerCanvasScene2dRenderPreset(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_register_canvas_texture_resolver")
+	public static function registerCanvasTextureResolver(a0:cpp.Star<cpp.Void>, a1:cpp.ConstCharStar, a2:cpp.Star<cpp.Void>):Void;
 	@:native("flight_register_collision_face_query3d")
 	public static function registerCollisionFaceQuery3d(a0:cpp.Star<cpp.Void>, a1:cpp.ConstCharStar, a2:cpp.Star<cpp.Void>):Void;
 	@:native("flight_register_collision_pair_test2d")
@@ -555,8 +837,242 @@ private extern class Bindings {
 	public static function registerDragonBonesTimelineHandlers(a0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_register_flex_layout_resolver")
 	public static function registerFlexLayoutResolver(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_register_gl_anisotropy_pbr_extension")
+	public static function registerGlAnisotropyPbrExtension(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_register_gl_bevel_effect")
+	public static function registerGlBevelEffect(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_register_gl_bevel_effect_padding_resolver")
+	public static function registerGlBevelEffectPaddingResolver(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_register_gl_bitmap_displacement_effect")
+	public static function registerGlBitmapDisplacementEffect(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_register_gl_bitmap_displacement_effect_padding_resolver")
+	public static function registerGlBitmapDisplacementEffectPaddingResolver(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_register_gl_bitmap_texture_resolver")
+	public static function registerGlBitmapTextureResolver(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_register_gl_blend_effect")
+	public static function registerGlBlendEffect(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_register_gl_blend_effect_backdrop")
+	public static function registerGlBlendEffectBackdrop(a0:cpp.Star<cpp.Void>, a1:cpp.ConstCharStar, a2:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_register_gl_blend_mode")
+	public static function registerGlBlendMode(a0:cpp.Star<cpp.Void>, a1:cpp.ConstCharStar, a2:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_register_gl_blinn_phong_material")
+	public static function registerGlBlinnPhongMaterial(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_register_gl_bloom_effect")
+	public static function registerGlBloomEffect(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_register_gl_bloom_effect_padding_resolver")
+	public static function registerGlBloomEffectPaddingResolver(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_register_gl_blur_effect")
+	public static function registerGlBlurEffect(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_register_gl_blur_effect_padding_resolver")
+	public static function registerGlBlurEffectPaddingResolver(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_register_gl_bokeh_depth_of_field_effect")
+	public static function registerGlBokehDepthOfFieldEffect(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_register_gl_bokeh_depth_of_field_effect_padding_resolver")
+	public static function registerGlBokehDepthOfFieldEffectPaddingResolver(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_register_gl_camera_motion_blur_effect")
+	public static function registerGlCameraMotionBlurEffect(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_register_gl_canvas_shape_commands")
+	public static function registerGlCanvasShapeCommands(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Void;
+	@:native("flight_register_gl_chromatic_aberration_effect")
+	public static function registerGlChromaticAberrationEffect(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_register_gl_clearcoat_pbr_extension")
+	public static function registerGlClearcoatPbrExtension(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_register_gl_color_adjustment_material_feature")
+	public static function registerGlColorAdjustmentMaterialFeature(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_register_gl_composite_effect")
+	public static function registerGlCompositeEffect(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_register_gl_compressed_image_texture_resolver")
+	public static function registerGlCompressedImageTextureResolver(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_register_gl_compressed_texture_decoder")
+	public static function registerGlCompressedTextureDecoder(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>):Void;
+	@:native("flight_register_gl_compressed_texture_upload")
+	public static function registerGlCompressedTextureUpload(a0:cpp.Star<cpp.Void>, a1:Bool):Void;
+	@:native("flight_register_gl_contact_shadows_effect")
+	public static function registerGlContactShadowsEffect(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_register_gl_contact_shadows_effect_padding_resolver")
+	public static function registerGlContactShadowsEffectPaddingResolver(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_register_gl_convolution_effect")
+	public static function registerGlConvolutionEffect(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_register_gl_convolution_effect_padding_resolver")
+	public static function registerGlConvolutionEffectPaddingResolver(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_register_gl_crt_effect")
+	public static function registerGlCrtEffect(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_register_gl_custom_batch_shader")
+	public static function registerGlCustomBatchShader(a0:cpp.Star<cpp.Void>, a1:cpp.ConstCharStar, a2:cpp.ConstCharStar, a3:cpp.ConstCharStar):Void;
+	@:native("flight_register_gl_custom_material_shader")
+	public static function registerGlCustomMaterialShader(a0:cpp.Star<cpp.Void>, a1:cpp.ConstCharStar, a2:cpp.Star<cpp.Void>):Void;
+	@:native("flight_register_gl_custom_node_renderer")
+	public static function registerGlCustomNodeRenderer(a0:cpp.Star<cpp.Void>, a1:cpp.ConstCharStar, a2:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, a3:cpp.Star<cpp.Void>, a4:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>):Bool;
+	@:native("flight_register_gl_custom_shader_effect")
+	public static function registerGlCustomShaderEffect(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_register_gl_custom_shader_material")
+	public static function registerGlCustomShaderMaterial(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_register_gl_custom_shader_source")
+	public static function registerGlCustomShaderSource(a0:cpp.Star<cpp.Void>, a1:cpp.ConstCharStar, a2:cpp.ConstCharStar):Void;
+	@:native("flight_register_gl_depth_material")
+	public static function registerGlDepthMaterial(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_register_gl_directional_blur_effect")
+	public static function registerGlDirectionalBlurEffect(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_register_gl_directional_blur_effect_padding_resolver")
+	public static function registerGlDirectionalBlurEffectPaddingResolver(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_register_gl_displacement_effect")
+	public static function registerGlDisplacementEffect(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_register_gl_displacement_effect_padding_resolver")
+	public static function registerGlDisplacementEffectPaddingResolver(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_register_gl_dither_effect")
+	public static function registerGlDitherEffect(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_register_gl_drop_shadow_effect")
+	public static function registerGlDropShadowEffect(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_register_gl_drop_shadow_effect_padding_resolver")
+	public static function registerGlDropShadowEffectPaddingResolver(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_register_gl_effect")
+	public static function registerGlEffect(a0:cpp.Star<cpp.Void>, a1:cpp.ConstCharStar, a2:cpp.ConstStar<flight._cpp.raw.types.FlightBuiltinGlEffectRunner>, a3:cpp.ConstStar<flight._cpp.raw.types.FlightBuiltinGlEffectResolver>):Void;
+	@:native("flight_register_gl_effect_padding_resolver")
+	public static function registerGlEffectPaddingResolver(a0:cpp.Star<cpp.Void>, a1:cpp.ConstCharStar, a2:cpp.Star<cpp.Void>):Void;
+	@:native("flight_register_gl_emissive_material")
+	public static function registerGlEmissiveMaterial(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_register_gl_extended_pbr_material")
+	public static function registerGlExtendedPbrMaterial(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_register_gl_film_grain_effect")
+	public static function registerGlFilmGrainEffect(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_register_gl_fxaa_effect")
+	public static function registerGlFxaaEffect(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_register_gl_glitch_effect")
+	public static function registerGlGlitchEffect(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_register_gl_glitch_effect_padding_resolver")
+	public static function registerGlGlitchEffectPaddingResolver(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_register_gl_god_rays_effect")
+	public static function registerGlGodRaysEffect(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_register_gl_gradient_bevel_effect")
+	public static function registerGlGradientBevelEffect(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_register_gl_gradient_bevel_effect_padding_resolver")
+	public static function registerGlGradientBevelEffectPaddingResolver(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_register_gl_gradient_glow_effect")
+	public static function registerGlGradientGlowEffect(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_register_gl_gradient_glow_effect_padding_resolver")
+	public static function registerGlGradientGlowEffectPaddingResolver(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_register_gl_halftone_effect")
+	public static function registerGlHalftoneEffect(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_register_gl_image_texture_resolver")
+	public static function registerGlImageTextureResolver(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_register_gl_inner_glow_effect")
+	public static function registerGlInnerGlowEffect(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_register_gl_inner_glow_effect_padding_resolver")
+	public static function registerGlInnerGlowEffectPaddingResolver(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_register_gl_inner_shadow_effect")
+	public static function registerGlInnerShadowEffect(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_register_gl_inner_shadow_effect_padding_resolver")
+	public static function registerGlInnerShadowEffectPaddingResolver(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_register_gl_iridescence_pbr_extension")
+	public static function registerGlIridescencePbrExtension(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_register_gl_kuwahara_effect")
+	public static function registerGlKuwaharaEffect(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_register_gl_lambert_material")
+	public static function registerGlLambertMaterial(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_register_gl_lens_dirt_effect")
+	public static function registerGlLensDirtEffect(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_register_gl_lens_distortion_effect")
+	public static function registerGlLensDistortionEffect(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_register_gl_lens_flare_effect")
+	public static function registerGlLensFlareEffect(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_register_gl_matcap_material")
+	public static function registerGlMatcapMaterial(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_register_gl_median_effect")
+	public static function registerGlMedianEffect(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_register_gl_median_effect_padding_resolver")
+	public static function registerGlMedianEffectPaddingResolver(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_register_gl_mesh_material_renderer")
+	public static function registerGlMeshMaterialRenderer(a0:cpp.Star<cpp.Void>, a1:cpp.ConstCharStar, a2:cpp.Star<cpp.Void>):Void;
+	@:native("flight_register_gl_mesh_skinning")
+	public static function registerGlMeshSkinning(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_register_gl_modifier_snippet")
+	public static function registerGlModifierSnippet(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>):Void;
+	@:native("flight_register_gl_motion_blur_effect")
+	public static function registerGlMotionBlurEffect(a0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_register_gl_node_renderer")
 	public static function registerGlNodeRenderer(a0:cpp.Star<cpp.Void>, a1:cpp.ConstCharStar, a2:cpp.ConstStar<flight._cpp.raw.types.FlightBuiltinGlNodeRenderer>):Void;
+	@:native("flight_register_gl_node_renderers")
+	public static function registerGlNodeRenderers(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Char>>, a2:cpp.RawConstPointer<cpp.ConstStar<flight._cpp.raw.types.FlightBuiltinGlNodeRenderer>>, a3:Int):Void;
+	@:native("flight_register_gl_normal_material")
+	public static function registerGlNormalMaterial(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_register_gl_outer_glow_effect")
+	public static function registerGlOuterGlowEffect(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_register_gl_outer_glow_effect_padding_resolver")
+	public static function registerGlOuterGlowEffectPaddingResolver(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_register_gl_outline_effect")
+	public static function registerGlOutlineEffect(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_register_gl_outline_effect_padding_resolver")
+	public static function registerGlOutlineEffectPaddingResolver(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_register_gl_particle_emitter3d_pass")
+	public static function registerGlParticleEmitter3dPass(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_register_gl_pbr_extension")
+	public static function registerGlPbrExtension(a0:cpp.Star<cpp.Void>, a1:cpp.ConstCharStar, a2:cpp.Star<cpp.Void>):Void;
+	@:native("flight_register_gl_phong_material")
+	public static function registerGlPhongMaterial(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_register_gl_pixelate_effect")
+	public static function registerGlPixelateEffect(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_register_gl_posterize_effect")
+	public static function registerGlPosterizeEffect(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_register_gl_quad_material_renderer")
+	public static function registerGlQuadMaterialRenderer(a0:cpp.Star<cpp.Void>, a1:cpp.ConstCharStar, a2:cpp.ConstStar<flight._cpp.raw.types.FlightBuiltinGlQuadMaterialRenderer>):Void;
+	@:native("flight_register_gl_radial_blur_effect")
+	public static function registerGlRadialBlurEffect(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_register_gl_render_cache_node_renderer")
+	public static function registerGlRenderCacheNodeRenderer(a0:cpp.Star<cpp.Void>, a1:cpp.ConstStar<flight._cpp.raw.types.FlightBuiltinGlNodeRenderer>):Void;
+	@:native("flight_register_gl_render_texture_resolver")
+	public static function registerGlRenderTextureResolver(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_register_gl_scanlines_effect")
+	public static function registerGlScanlinesEffect(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_register_gl_screen_space_fog_effect")
+	public static function registerGlScreenSpaceFogEffect(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_register_gl_shaded_material")
+	public static function registerGlShadedMaterial(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_register_gl_shape_rasterizer")
+	public static function registerGlShapeRasterizer(a0:cpp.Star<cpp.Void>, a1:cpp.ConstStar<flight._cpp.raw.types.FlightGlShapeRasterizer>):Void;
+	@:native("flight_register_gl_sharpen_effect")
+	public static function registerGlSharpenEffect(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_register_gl_sheen_pbr_extension")
+	public static function registerGlSheenPbrExtension(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_register_gl_sketch_effect")
+	public static function registerGlSketchEffect(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_register_gl_smaa_effect")
+	public static function registerGlSmaaEffect(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_register_gl_specular_glossiness_pbr_material")
+	public static function registerGlSpecularGlossinessPbrMaterial(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_register_gl_specular_pbr_extension")
+	public static function registerGlSpecularPbrExtension(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_register_gl_ssao_effect")
+	public static function registerGlSsaoEffect(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_register_gl_standard_material")
+	public static function registerGlStandardMaterial(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_register_gl_standard_pbr_material")
+	public static function registerGlStandardPbrMaterial(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_register_gl_texture_resolver")
+	public static function registerGlTextureResolver(a0:cpp.Star<cpp.Void>, a1:cpp.ConstCharStar, a2:cpp.Star<cpp.Void>):Void;
+	@:native("flight_register_gl_tilt_shift_effect")
+	public static function registerGlTiltShiftEffect(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_register_gl_tilt_shift_effect_padding_resolver")
+	public static function registerGlTiltShiftEffectPaddingResolver(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_register_gl_tone_map_effect")
+	public static function registerGlToneMapEffect(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_register_gl_toon_material")
+	public static function registerGlToonMaterial(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_register_gl_transmission_volume_pbr_extension")
+	public static function registerGlTransmissionVolumePbrExtension(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_register_gl_unlit_material")
+	public static function registerGlUnlitMaterial(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_register_gl_velocity_writer")
+	public static function registerGlVelocityWriter(a0:cpp.Star<cpp.Void>, a1:cpp.ConstCharStar, a2:cpp.ConstStar<flight._cpp.raw.types.FlightGlVelocityWriter>):Void;
+	@:native("flight_register_gl_vertex_color_material")
+	public static function registerGlVertexColorMaterial(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_register_gl_vignette_effect")
+	public static function registerGlVignetteEffect(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_register_gl_white_balance_effect")
+	public static function registerGlWhiteBalanceEffect(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_register_gl_wireframe_material")
+	public static function registerGlWireframeMaterial(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_register_gl_wrapped_diffuse_pbr_extension")
+	public static function registerGlWrappedDiffusePbrExtension(a0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_register_gltf_animation_handlers")
 	public static function registerGltfAnimationHandlers(a0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_register_gltf_camera_handlers")
@@ -651,6 +1167,8 @@ private extern class Bindings {
 	public static function registerScale9ShapePaintCommands(a0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_register_scene2d_document_importer")
 	public static function registerScene2dDocumentImporter(a0:cpp.Star<cpp.Void>, a1:cpp.ConstCharStar, a2:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.SizeT->cpp.RawPointer<cpp.Void>->Bool, cpp.abi.Abi>, a3:cpp.Star<cpp.Void>, a4:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, a5:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.SizeT->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>, cpp.abi.Abi>, a6:cpp.Star<cpp.Void>, a7:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>):Void;
+	@:native("flight_register_sdl_service_audio_effect_processor")
+	public static function registerSdlServiceAudioEffectProcessor(a0:cpp.Star<flight._cpp.raw.types.FlightSdlServiceHost>, a1:cpp.ConstCharStar, a2:Int, a3:cpp.Function<cpp.RawPointer<cpp.Float32>->cpp.SizeT->cpp.RawPointer<cpp.Float32>->cpp.SizeT->cpp.Float32->Void, cpp.abi.Abi>, a4:cpp.Function<cpp.RawConstPointer<cpp.Float32>->cpp.SizeT->cpp.RawPointer<cpp.Float32>->cpp.SizeT->cpp.Float32->Void, cpp.abi.Abi>):Bool;
 	@:native("flight_register_shape_bounds_command")
 	public static function registerShapeBoundsCommand(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>):Void;
 	@:native("flight_register_shape_draw_triangles")
@@ -699,8 +1217,14 @@ private extern class Bindings {
 	public static function registerSpriteHitTest(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:cpp.Star<cpp.Void>):Void;
 	@:native("flight_register_spritesheet_format")
 	public static function registerSpritesheetFormat(a0:cpp.Star<cpp.Void>, a1:cpp.ConstCharStar, a2:cpp.Star<cpp.Void>):Void;
+	@:native("flight_register_standard_gl_canvas_shape_commands")
+	public static function registerStandardGlCanvasShapeCommands(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_register_standard_gl_texture_resolvers")
+	public static function registerStandardGlTextureResolvers(a0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_register_standard_markup_tags")
 	public static function registerStandardMarkupTags(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_register_standard_wgpu_canvas_shape_commands")
+	public static function registerStandardWgpuCanvasShapeCommands(a0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_register_standard_wgpu_texture_resolvers")
 	public static function registerStandardWgpuTextureResolvers(a0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_register_svg_clip_handler")
@@ -757,6 +1281,8 @@ private extern class Bindings {
 	public static function registerWgpuBokehDepthOfFieldEffectPaddingResolver(a0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_register_wgpu_camera_motion_blur_effect")
 	public static function registerWgpuCameraMotionBlurEffect(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_register_wgpu_canvas_shape_commands")
+	public static function registerWgpuCanvasShapeCommands(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Void;
 	@:native("flight_register_wgpu_chromatic_aberration_effect")
 	public static function registerWgpuChromaticAberrationEffect(a0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_register_wgpu_color_adjustment_material_feature")
@@ -785,8 +1311,14 @@ private extern class Bindings {
 	public static function registerWgpuCustomBatchShader(a0:cpp.Star<cpp.Void>, a1:cpp.ConstCharStar, a2:cpp.ConstCharStar, a3:cpp.ConstCharStar):Void;
 	@:native("flight_register_wgpu_custom_material_shader")
 	public static function registerWgpuCustomMaterialShader(a0:cpp.Star<cpp.Void>, a1:cpp.ConstCharStar, a2:cpp.ConstCharStar):Void;
+	@:native("flight_register_wgpu_custom_node_renderer")
+	public static function registerWgpuCustomNodeRenderer(a0:cpp.Star<cpp.Void>, a1:cpp.ConstCharStar, a2:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<flight._cpp.raw.types.FlightWgpuCustomDrawHandle>->Void, cpp.abi.Abi>, a3:cpp.Star<cpp.Void>, a4:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>):Bool;
 	@:native("flight_register_wgpu_custom_shader_effect")
 	public static function registerWgpuCustomShaderEffect(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_register_wgpu_custom_shader_gl_source")
+	public static function registerWgpuCustomShaderGlSource(a0:cpp.Star<cpp.Void>, a1:cpp.ConstCharStar, a2:cpp.ConstCharStar):Bool;
+	@:native("flight_register_wgpu_custom_shader_glsl_source")
+	public static function registerWgpuCustomShaderGlslSource(a0:cpp.Star<cpp.Void>, a1:cpp.ConstCharStar, a2:cpp.ConstCharStar, a3:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_register_wgpu_custom_shader_material")
 	public static function registerWgpuCustomShaderMaterial(a0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_register_wgpu_custom_shader_source")
@@ -1080,6 +1612,13 @@ class NativeRegister {
 		Bindings.registerBuiltInCollisionSupports3d((a0 == null ? null : a0.raw));
 		#end
 	}
+	public static inline function registerBuiltInGlModifierSnippets(a0:flight.nativeapi.Handles.HandleGlRenderState):Void {
+		#if hl
+		Bindings.registerBuiltInGlModifierSnippets((a0 == null ? null : a0.raw));
+		#else
+		Bindings.registerBuiltInGlModifierSnippets((a0 == null ? null : a0.raw));
+		#end
+	}
 	public static inline function registerBuiltInModifiers(a0:flight.nativeapi.Handles.HandleModifierRegistry):Void {
 		#if hl
 		Bindings.registerBuiltInModifiers((a0 == null ? null : a0.raw));
@@ -1113,6 +1652,55 @@ class NativeRegister {
 		Bindings.registerBuiltInWgpuModifierSnippets((a0 == null ? null : a0.raw));
 		#else
 		Bindings.registerBuiltInWgpuModifierSnippets((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function registerCanvasHost(a0:flight.nativeapi.Handles.HandleCanvasRenderState, a1:flight.nativeapi.Handles.HandleHostCanvasCapability):Void {
+		#if hl
+		Bindings.registerCanvasHost((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw));
+		#else
+		Bindings.registerCanvasHost((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw));
+		#end
+	}
+	public static inline function registerCanvasImageTextureResolver(a0:flight.nativeapi.Handles.HandleCanvasTextureResolvers):Void {
+		#if hl
+		Bindings.registerCanvasImageTextureResolver((a0 == null ? null : a0.raw));
+		#else
+		Bindings.registerCanvasImageTextureResolver((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function registerCanvasQuadMaterialRenderer(a0:flight.nativeapi.Handles.HandleCanvasRenderState, a1:String, a2:flight.nativeapi.Handles.HandleCanvasQuadMaterialRenderer):Void {
+		#if hl
+		Bindings.registerCanvasQuadMaterialRenderer((a0 == null ? null : a0.raw), (a1 == null ? null : @:privateAccess a1.toUtf8()), (a2 == null ? null : a2.raw));
+		#else
+		Bindings.registerCanvasQuadMaterialRenderer((a0 == null ? null : a0.raw), (cast a1 : cpp.ConstCharStar), (a2 == null ? null : a2.raw));
+		#end
+	}
+	public static inline function registerCanvasRenderPreset(a0:flight.nativeapi.Handles.HandleCanvasRenderState, a1:flight.nativeapi.Handles.HandleCanvasRenderStateOptions):Void {
+		#if hl
+		Bindings.registerCanvasRenderPreset((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw));
+		#else
+		Bindings.registerCanvasRenderPreset((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw));
+		#end
+	}
+	public static inline function registerCanvasRenderTextureResolver(a0:flight.nativeapi.Handles.HandleCanvasTextureResolvers, a1:flight.nativeapi.Handles.HandleCanvasRenderState):Void {
+		#if hl
+		Bindings.registerCanvasRenderTextureResolver((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw));
+		#else
+		Bindings.registerCanvasRenderTextureResolver((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw));
+		#end
+	}
+	public static inline function registerCanvasScene2dRenderPreset(a0:flight.nativeapi.Handles.HandleCanvasRenderState):Void {
+		#if hl
+		Bindings.registerCanvasScene2dRenderPreset((a0 == null ? null : a0.raw));
+		#else
+		Bindings.registerCanvasScene2dRenderPreset((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function registerCanvasTextureResolver(a0:flight.nativeapi.Handles.HandleCanvasTextureResolvers, a1:String, a2:flight.nativeapi.Handles.HandleCanvasTextureResolver):Void {
+		#if hl
+		Bindings.registerCanvasTextureResolver((a0 == null ? null : a0.raw), (a1 == null ? null : @:privateAccess a1.toUtf8()), (a2 == null ? null : a2.raw));
+		#else
+		Bindings.registerCanvasTextureResolver((a0 == null ? null : a0.raw), (cast a1 : cpp.ConstCharStar), (a2 == null ? null : a2.raw));
 		#end
 	}
 	public static inline function registerCollisionFaceQuery3d(a0:flight.nativeapi.Handles.HandleCollisionRegistry3D, a1:String, a2:flight.nativeapi.Handles.HandleCollisionFaceQuery3D):Void {
@@ -1227,11 +1815,833 @@ class NativeRegister {
 		Bindings.registerFlexLayoutResolver((a0 == null ? null : a0.raw));
 		#end
 	}
+	public static inline function registerGlAnisotropyPbrExtension(a0:flight.nativeapi.Handles.HandleGlRenderState):Void {
+		#if hl
+		Bindings.registerGlAnisotropyPbrExtension((a0 == null ? null : a0.raw));
+		#else
+		Bindings.registerGlAnisotropyPbrExtension((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function registerGlBevelEffect(a0:flight.nativeapi.Handles.HandleGlRenderState):Void {
+		#if hl
+		Bindings.registerGlBevelEffect((a0 == null ? null : a0.raw));
+		#else
+		Bindings.registerGlBevelEffect((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function registerGlBevelEffectPaddingResolver(a0:flight.nativeapi.Handles.HandleGlRenderState):Void {
+		#if hl
+		Bindings.registerGlBevelEffectPaddingResolver((a0 == null ? null : a0.raw));
+		#else
+		Bindings.registerGlBevelEffectPaddingResolver((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function registerGlBitmapDisplacementEffect(a0:flight.nativeapi.Handles.HandleGlRenderState):Void {
+		#if hl
+		Bindings.registerGlBitmapDisplacementEffect((a0 == null ? null : a0.raw));
+		#else
+		Bindings.registerGlBitmapDisplacementEffect((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function registerGlBitmapDisplacementEffectPaddingResolver(a0:flight.nativeapi.Handles.HandleGlRenderState):Void {
+		#if hl
+		Bindings.registerGlBitmapDisplacementEffectPaddingResolver((a0 == null ? null : a0.raw));
+		#else
+		Bindings.registerGlBitmapDisplacementEffectPaddingResolver((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function registerGlBitmapTextureResolver(a0:flight.nativeapi.Handles.HandleGlRenderState):Void {
+		#if hl
+		Bindings.registerGlBitmapTextureResolver((a0 == null ? null : a0.raw));
+		#else
+		Bindings.registerGlBitmapTextureResolver((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function registerGlBlendEffect(a0:flight.nativeapi.Handles.HandleGlRenderState):Void {
+		#if hl
+		Bindings.registerGlBlendEffect((a0 == null ? null : a0.raw));
+		#else
+		Bindings.registerGlBlendEffect((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function registerGlBlendEffectBackdrop(a0:flight.nativeapi.Handles.HandleGlRenderState, a1:String, a2:flight.nativeapi.Handles.HandleFfiGlTextureHandle):Bool {
+		#if hl
+		var result = Bindings.registerGlBlendEffectBackdrop((a0 == null ? null : a0.raw), (a1 == null ? null : @:privateAccess a1.toUtf8()), (a2 == null ? null : a2.raw));
+		#else
+		var result = Bindings.registerGlBlendEffectBackdrop((a0 == null ? null : a0.raw), (cast a1 : cpp.ConstCharStar), (a2 == null ? null : a2.raw));
+		#end
+		return result;
+	}
+	public static inline function registerGlBlendMode(a0:flight.nativeapi.Handles.HandleGlRenderState, a1:String, a2:flight.nativeapi.Handles.HandleGlBlendRealization):Bool {
+		#if hl
+		var result = Bindings.registerGlBlendMode((a0 == null ? null : a0.raw), (a1 == null ? null : @:privateAccess a1.toUtf8()), (a2 == null ? null : a2.raw));
+		#else
+		var result = Bindings.registerGlBlendMode((a0 == null ? null : a0.raw), (cast a1 : cpp.ConstCharStar), (a2 == null ? null : a2.raw));
+		#end
+		return result;
+	}
+	public static inline function registerGlBlinnPhongMaterial(a0:flight.nativeapi.Handles.HandleGlRenderState):Void {
+		#if hl
+		Bindings.registerGlBlinnPhongMaterial((a0 == null ? null : a0.raw));
+		#else
+		Bindings.registerGlBlinnPhongMaterial((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function registerGlBloomEffect(a0:flight.nativeapi.Handles.HandleGlRenderState):Void {
+		#if hl
+		Bindings.registerGlBloomEffect((a0 == null ? null : a0.raw));
+		#else
+		Bindings.registerGlBloomEffect((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function registerGlBloomEffectPaddingResolver(a0:flight.nativeapi.Handles.HandleGlRenderState):Void {
+		#if hl
+		Bindings.registerGlBloomEffectPaddingResolver((a0 == null ? null : a0.raw));
+		#else
+		Bindings.registerGlBloomEffectPaddingResolver((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function registerGlBlurEffect(a0:flight.nativeapi.Handles.HandleGlRenderState):Void {
+		#if hl
+		Bindings.registerGlBlurEffect((a0 == null ? null : a0.raw));
+		#else
+		Bindings.registerGlBlurEffect((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function registerGlBlurEffectPaddingResolver(a0:flight.nativeapi.Handles.HandleGlRenderState):Void {
+		#if hl
+		Bindings.registerGlBlurEffectPaddingResolver((a0 == null ? null : a0.raw));
+		#else
+		Bindings.registerGlBlurEffectPaddingResolver((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function registerGlBokehDepthOfFieldEffect(a0:flight.nativeapi.Handles.HandleGlRenderState):Void {
+		#if hl
+		Bindings.registerGlBokehDepthOfFieldEffect((a0 == null ? null : a0.raw));
+		#else
+		Bindings.registerGlBokehDepthOfFieldEffect((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function registerGlBokehDepthOfFieldEffectPaddingResolver(a0:flight.nativeapi.Handles.HandleGlRenderState):Void {
+		#if hl
+		Bindings.registerGlBokehDepthOfFieldEffectPaddingResolver((a0 == null ? null : a0.raw));
+		#else
+		Bindings.registerGlBokehDepthOfFieldEffectPaddingResolver((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function registerGlCameraMotionBlurEffect(a0:flight.nativeapi.Handles.HandleGlRenderState):Void {
+		#if hl
+		Bindings.registerGlCameraMotionBlurEffect((a0 == null ? null : a0.raw));
+		#else
+		Bindings.registerGlCameraMotionBlurEffect((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function registerGlCanvasShapeCommands(a0:flight.nativeapi.Handles.HandleGlRenderState, a1:flight.nativeapi.Handles.HandleCanvasShapeCommand, a2:Int):Void {
+		#if hl
+		Bindings.registerGlCanvasShapeCommands((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
+		#else
+		Bindings.registerGlCanvasShapeCommands((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
+		#end
+	}
+	public static inline function registerGlChromaticAberrationEffect(a0:flight.nativeapi.Handles.HandleGlRenderState):Void {
+		#if hl
+		Bindings.registerGlChromaticAberrationEffect((a0 == null ? null : a0.raw));
+		#else
+		Bindings.registerGlChromaticAberrationEffect((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function registerGlClearcoatPbrExtension(a0:flight.nativeapi.Handles.HandleGlRenderState):Void {
+		#if hl
+		Bindings.registerGlClearcoatPbrExtension((a0 == null ? null : a0.raw));
+		#else
+		Bindings.registerGlClearcoatPbrExtension((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function registerGlColorAdjustmentMaterialFeature(a0:flight.nativeapi.Handles.HandleGlRenderState):Void {
+		#if hl
+		Bindings.registerGlColorAdjustmentMaterialFeature((a0 == null ? null : a0.raw));
+		#else
+		Bindings.registerGlColorAdjustmentMaterialFeature((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function registerGlCompositeEffect(a0:flight.nativeapi.Handles.HandleGlRenderState):Void {
+		#if hl
+		Bindings.registerGlCompositeEffect((a0 == null ? null : a0.raw));
+		#else
+		Bindings.registerGlCompositeEffect((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function registerGlCompressedImageTextureResolver(a0:flight.nativeapi.Handles.HandleGlRenderState):Void {
+		#if hl
+		Bindings.registerGlCompressedImageTextureResolver((a0 == null ? null : a0.raw));
+		#else
+		Bindings.registerGlCompressedImageTextureResolver((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function registerGlCompressedTextureDecoder(a0:flight.nativeapi.Handles.HandleGlRenderState, a1:flight.nativeapi.Handles.HandleGlCompressedTextureDecoder):Void {
+		#if hl
+		Bindings.registerGlCompressedTextureDecoder((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw));
+		#else
+		Bindings.registerGlCompressedTextureDecoder((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw));
+		#end
+	}
+	public static inline function registerGlCompressedTextureUpload(a0:flight.nativeapi.Handles.HandleGlRenderState, a1:Bool):Void {
+		#if hl
+		Bindings.registerGlCompressedTextureUpload((a0 == null ? null : a0.raw), a1);
+		#else
+		Bindings.registerGlCompressedTextureUpload((a0 == null ? null : a0.raw), a1);
+		#end
+	}
+	public static inline function registerGlContactShadowsEffect(a0:flight.nativeapi.Handles.HandleGlRenderState):Void {
+		#if hl
+		Bindings.registerGlContactShadowsEffect((a0 == null ? null : a0.raw));
+		#else
+		Bindings.registerGlContactShadowsEffect((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function registerGlContactShadowsEffectPaddingResolver(a0:flight.nativeapi.Handles.HandleGlRenderState):Void {
+		#if hl
+		Bindings.registerGlContactShadowsEffectPaddingResolver((a0 == null ? null : a0.raw));
+		#else
+		Bindings.registerGlContactShadowsEffectPaddingResolver((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function registerGlConvolutionEffect(a0:flight.nativeapi.Handles.HandleGlRenderState):Void {
+		#if hl
+		Bindings.registerGlConvolutionEffect((a0 == null ? null : a0.raw));
+		#else
+		Bindings.registerGlConvolutionEffect((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function registerGlConvolutionEffectPaddingResolver(a0:flight.nativeapi.Handles.HandleGlRenderState):Void {
+		#if hl
+		Bindings.registerGlConvolutionEffectPaddingResolver((a0 == null ? null : a0.raw));
+		#else
+		Bindings.registerGlConvolutionEffectPaddingResolver((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function registerGlCrtEffect(a0:flight.nativeapi.Handles.HandleGlRenderState):Void {
+		#if hl
+		Bindings.registerGlCrtEffect((a0 == null ? null : a0.raw));
+		#else
+		Bindings.registerGlCrtEffect((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function registerGlCustomBatchShader(a0:flight.nativeapi.Handles.HandleGlRenderState, a1:String, a2:String, a3:String):Void {
+		#if hl
+		Bindings.registerGlCustomBatchShader((a0 == null ? null : a0.raw), (a1 == null ? null : @:privateAccess a1.toUtf8()), (a2 == null ? null : @:privateAccess a2.toUtf8()), (a3 == null ? null : @:privateAccess a3.toUtf8()));
+		#else
+		Bindings.registerGlCustomBatchShader((a0 == null ? null : a0.raw), (cast a1 : cpp.ConstCharStar), (cast a2 : cpp.ConstCharStar), (cast a3 : cpp.ConstCharStar));
+		#end
+	}
+	public static inline function registerGlCustomMaterialShader(a0:flight.nativeapi.Handles.HandleGlRenderState, a1:String, a2:flight.nativeapi.Handles.HandleGlCustomMaterialShaderSource):Void {
+		#if hl
+		Bindings.registerGlCustomMaterialShader((a0 == null ? null : a0.raw), (a1 == null ? null : @:privateAccess a1.toUtf8()), (a2 == null ? null : a2.raw));
+		#else
+		Bindings.registerGlCustomMaterialShader((a0 == null ? null : a0.raw), (cast a1 : cpp.ConstCharStar), (a2 == null ? null : a2.raw));
+		#end
+	}
+	public static inline function registerGlCustomNodeRenderer(a0:flight.nativeapi.Handles.HandleGlRenderState, a1:String, a2:flight.nativeapi.Handles.CallbackRegisterGlCustomNodeRendererArg2, a3:flight.nativeapi.Handles.HandleOpaque, a4:flight.nativeapi.Handles.CallbackRegisterGlCustomNodeRendererArg4):Bool {
+		#if hl
+		var result = Bindings.registerGlCustomNodeRenderer((a0 == null ? null : a0.raw), (a1 == null ? null : @:privateAccess a1.toUtf8()), (a2 == null ? null : a2.raw), (a3 == null ? null : a3.raw), (a4 == null ? null : a4.raw));
+		#else
+		var result = Bindings.registerGlCustomNodeRenderer((a0 == null ? null : a0.raw), (cast a1 : cpp.ConstCharStar), (a2 == null ? null : a2.raw), (a3 == null ? null : a3.raw), (a4 == null ? null : a4.raw));
+		#end
+		return result;
+	}
+	public static inline function registerGlCustomShaderEffect(a0:flight.nativeapi.Handles.HandleGlRenderState):Void {
+		#if hl
+		Bindings.registerGlCustomShaderEffect((a0 == null ? null : a0.raw));
+		#else
+		Bindings.registerGlCustomShaderEffect((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function registerGlCustomShaderMaterial(a0:flight.nativeapi.Handles.HandleGlRenderState):Void {
+		#if hl
+		Bindings.registerGlCustomShaderMaterial((a0 == null ? null : a0.raw));
+		#else
+		Bindings.registerGlCustomShaderMaterial((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function registerGlCustomShaderSource(a0:flight.nativeapi.Handles.HandleGlRenderState, a1:String, a2:String):Void {
+		#if hl
+		Bindings.registerGlCustomShaderSource((a0 == null ? null : a0.raw), (a1 == null ? null : @:privateAccess a1.toUtf8()), (a2 == null ? null : @:privateAccess a2.toUtf8()));
+		#else
+		Bindings.registerGlCustomShaderSource((a0 == null ? null : a0.raw), (cast a1 : cpp.ConstCharStar), (cast a2 : cpp.ConstCharStar));
+		#end
+	}
+	public static inline function registerGlDepthMaterial(a0:flight.nativeapi.Handles.HandleGlRenderState):Void {
+		#if hl
+		Bindings.registerGlDepthMaterial((a0 == null ? null : a0.raw));
+		#else
+		Bindings.registerGlDepthMaterial((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function registerGlDirectionalBlurEffect(a0:flight.nativeapi.Handles.HandleGlRenderState):Void {
+		#if hl
+		Bindings.registerGlDirectionalBlurEffect((a0 == null ? null : a0.raw));
+		#else
+		Bindings.registerGlDirectionalBlurEffect((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function registerGlDirectionalBlurEffectPaddingResolver(a0:flight.nativeapi.Handles.HandleGlRenderState):Void {
+		#if hl
+		Bindings.registerGlDirectionalBlurEffectPaddingResolver((a0 == null ? null : a0.raw));
+		#else
+		Bindings.registerGlDirectionalBlurEffectPaddingResolver((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function registerGlDisplacementEffect(a0:flight.nativeapi.Handles.HandleGlRenderState):Void {
+		#if hl
+		Bindings.registerGlDisplacementEffect((a0 == null ? null : a0.raw));
+		#else
+		Bindings.registerGlDisplacementEffect((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function registerGlDisplacementEffectPaddingResolver(a0:flight.nativeapi.Handles.HandleGlRenderState):Void {
+		#if hl
+		Bindings.registerGlDisplacementEffectPaddingResolver((a0 == null ? null : a0.raw));
+		#else
+		Bindings.registerGlDisplacementEffectPaddingResolver((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function registerGlDitherEffect(a0:flight.nativeapi.Handles.HandleGlRenderState):Void {
+		#if hl
+		Bindings.registerGlDitherEffect((a0 == null ? null : a0.raw));
+		#else
+		Bindings.registerGlDitherEffect((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function registerGlDropShadowEffect(a0:flight.nativeapi.Handles.HandleGlRenderState):Void {
+		#if hl
+		Bindings.registerGlDropShadowEffect((a0 == null ? null : a0.raw));
+		#else
+		Bindings.registerGlDropShadowEffect((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function registerGlDropShadowEffectPaddingResolver(a0:flight.nativeapi.Handles.HandleGlRenderState):Void {
+		#if hl
+		Bindings.registerGlDropShadowEffectPaddingResolver((a0 == null ? null : a0.raw));
+		#else
+		Bindings.registerGlDropShadowEffectPaddingResolver((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function registerGlEffect(a0:flight.nativeapi.Handles.HandleGlRenderState, a1:String, a2:flight.nativeapi.Handles.HandleFlightBuiltinGlEffectRunner, a3:flight.nativeapi.Handles.HandleFlightBuiltinGlEffectResolver):Void {
+		#if hl
+		Bindings.registerGlEffect((a0 == null ? null : a0.raw), (a1 == null ? null : @:privateAccess a1.toUtf8()), (a2 == null ? null : a2.raw), (a3 == null ? null : a3.raw));
+		#else
+		Bindings.registerGlEffect((a0 == null ? null : a0.raw), (cast a1 : cpp.ConstCharStar), (a2 == null ? null : a2.raw), (a3 == null ? null : a3.raw));
+		#end
+	}
+	public static inline function registerGlEffectPaddingResolver(a0:flight.nativeapi.Handles.HandleGlRenderState, a1:String, a2:flight.nativeapi.Handles.HandleEffectPaddingResolver):Void {
+		#if hl
+		Bindings.registerGlEffectPaddingResolver((a0 == null ? null : a0.raw), (a1 == null ? null : @:privateAccess a1.toUtf8()), (a2 == null ? null : a2.raw));
+		#else
+		Bindings.registerGlEffectPaddingResolver((a0 == null ? null : a0.raw), (cast a1 : cpp.ConstCharStar), (a2 == null ? null : a2.raw));
+		#end
+	}
+	public static inline function registerGlEmissiveMaterial(a0:flight.nativeapi.Handles.HandleGlRenderState):Void {
+		#if hl
+		Bindings.registerGlEmissiveMaterial((a0 == null ? null : a0.raw));
+		#else
+		Bindings.registerGlEmissiveMaterial((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function registerGlExtendedPbrMaterial(a0:flight.nativeapi.Handles.HandleGlRenderState):Void {
+		#if hl
+		Bindings.registerGlExtendedPbrMaterial((a0 == null ? null : a0.raw));
+		#else
+		Bindings.registerGlExtendedPbrMaterial((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function registerGlFilmGrainEffect(a0:flight.nativeapi.Handles.HandleGlRenderState):Void {
+		#if hl
+		Bindings.registerGlFilmGrainEffect((a0 == null ? null : a0.raw));
+		#else
+		Bindings.registerGlFilmGrainEffect((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function registerGlFxaaEffect(a0:flight.nativeapi.Handles.HandleGlRenderState):Void {
+		#if hl
+		Bindings.registerGlFxaaEffect((a0 == null ? null : a0.raw));
+		#else
+		Bindings.registerGlFxaaEffect((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function registerGlGlitchEffect(a0:flight.nativeapi.Handles.HandleGlRenderState):Void {
+		#if hl
+		Bindings.registerGlGlitchEffect((a0 == null ? null : a0.raw));
+		#else
+		Bindings.registerGlGlitchEffect((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function registerGlGlitchEffectPaddingResolver(a0:flight.nativeapi.Handles.HandleGlRenderState):Void {
+		#if hl
+		Bindings.registerGlGlitchEffectPaddingResolver((a0 == null ? null : a0.raw));
+		#else
+		Bindings.registerGlGlitchEffectPaddingResolver((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function registerGlGodRaysEffect(a0:flight.nativeapi.Handles.HandleGlRenderState):Void {
+		#if hl
+		Bindings.registerGlGodRaysEffect((a0 == null ? null : a0.raw));
+		#else
+		Bindings.registerGlGodRaysEffect((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function registerGlGradientBevelEffect(a0:flight.nativeapi.Handles.HandleGlRenderState):Void {
+		#if hl
+		Bindings.registerGlGradientBevelEffect((a0 == null ? null : a0.raw));
+		#else
+		Bindings.registerGlGradientBevelEffect((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function registerGlGradientBevelEffectPaddingResolver(a0:flight.nativeapi.Handles.HandleGlRenderState):Void {
+		#if hl
+		Bindings.registerGlGradientBevelEffectPaddingResolver((a0 == null ? null : a0.raw));
+		#else
+		Bindings.registerGlGradientBevelEffectPaddingResolver((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function registerGlGradientGlowEffect(a0:flight.nativeapi.Handles.HandleGlRenderState):Void {
+		#if hl
+		Bindings.registerGlGradientGlowEffect((a0 == null ? null : a0.raw));
+		#else
+		Bindings.registerGlGradientGlowEffect((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function registerGlGradientGlowEffectPaddingResolver(a0:flight.nativeapi.Handles.HandleGlRenderState):Void {
+		#if hl
+		Bindings.registerGlGradientGlowEffectPaddingResolver((a0 == null ? null : a0.raw));
+		#else
+		Bindings.registerGlGradientGlowEffectPaddingResolver((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function registerGlHalftoneEffect(a0:flight.nativeapi.Handles.HandleGlRenderState):Void {
+		#if hl
+		Bindings.registerGlHalftoneEffect((a0 == null ? null : a0.raw));
+		#else
+		Bindings.registerGlHalftoneEffect((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function registerGlImageTextureResolver(a0:flight.nativeapi.Handles.HandleGlRenderState):Void {
+		#if hl
+		Bindings.registerGlImageTextureResolver((a0 == null ? null : a0.raw));
+		#else
+		Bindings.registerGlImageTextureResolver((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function registerGlInnerGlowEffect(a0:flight.nativeapi.Handles.HandleGlRenderState):Void {
+		#if hl
+		Bindings.registerGlInnerGlowEffect((a0 == null ? null : a0.raw));
+		#else
+		Bindings.registerGlInnerGlowEffect((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function registerGlInnerGlowEffectPaddingResolver(a0:flight.nativeapi.Handles.HandleGlRenderState):Void {
+		#if hl
+		Bindings.registerGlInnerGlowEffectPaddingResolver((a0 == null ? null : a0.raw));
+		#else
+		Bindings.registerGlInnerGlowEffectPaddingResolver((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function registerGlInnerShadowEffect(a0:flight.nativeapi.Handles.HandleGlRenderState):Void {
+		#if hl
+		Bindings.registerGlInnerShadowEffect((a0 == null ? null : a0.raw));
+		#else
+		Bindings.registerGlInnerShadowEffect((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function registerGlInnerShadowEffectPaddingResolver(a0:flight.nativeapi.Handles.HandleGlRenderState):Void {
+		#if hl
+		Bindings.registerGlInnerShadowEffectPaddingResolver((a0 == null ? null : a0.raw));
+		#else
+		Bindings.registerGlInnerShadowEffectPaddingResolver((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function registerGlIridescencePbrExtension(a0:flight.nativeapi.Handles.HandleGlRenderState):Void {
+		#if hl
+		Bindings.registerGlIridescencePbrExtension((a0 == null ? null : a0.raw));
+		#else
+		Bindings.registerGlIridescencePbrExtension((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function registerGlKuwaharaEffect(a0:flight.nativeapi.Handles.HandleGlRenderState):Void {
+		#if hl
+		Bindings.registerGlKuwaharaEffect((a0 == null ? null : a0.raw));
+		#else
+		Bindings.registerGlKuwaharaEffect((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function registerGlLambertMaterial(a0:flight.nativeapi.Handles.HandleGlRenderState):Void {
+		#if hl
+		Bindings.registerGlLambertMaterial((a0 == null ? null : a0.raw));
+		#else
+		Bindings.registerGlLambertMaterial((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function registerGlLensDirtEffect(a0:flight.nativeapi.Handles.HandleGlRenderState):Void {
+		#if hl
+		Bindings.registerGlLensDirtEffect((a0 == null ? null : a0.raw));
+		#else
+		Bindings.registerGlLensDirtEffect((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function registerGlLensDistortionEffect(a0:flight.nativeapi.Handles.HandleGlRenderState):Void {
+		#if hl
+		Bindings.registerGlLensDistortionEffect((a0 == null ? null : a0.raw));
+		#else
+		Bindings.registerGlLensDistortionEffect((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function registerGlLensFlareEffect(a0:flight.nativeapi.Handles.HandleGlRenderState):Void {
+		#if hl
+		Bindings.registerGlLensFlareEffect((a0 == null ? null : a0.raw));
+		#else
+		Bindings.registerGlLensFlareEffect((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function registerGlMatcapMaterial(a0:flight.nativeapi.Handles.HandleGlRenderState):Void {
+		#if hl
+		Bindings.registerGlMatcapMaterial((a0 == null ? null : a0.raw));
+		#else
+		Bindings.registerGlMatcapMaterial((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function registerGlMedianEffect(a0:flight.nativeapi.Handles.HandleGlRenderState):Void {
+		#if hl
+		Bindings.registerGlMedianEffect((a0 == null ? null : a0.raw));
+		#else
+		Bindings.registerGlMedianEffect((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function registerGlMedianEffectPaddingResolver(a0:flight.nativeapi.Handles.HandleGlRenderState):Void {
+		#if hl
+		Bindings.registerGlMedianEffectPaddingResolver((a0 == null ? null : a0.raw));
+		#else
+		Bindings.registerGlMedianEffectPaddingResolver((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function registerGlMeshMaterialRenderer(a0:flight.nativeapi.Handles.HandleGlRenderState, a1:String, a2:flight.nativeapi.Handles.HandleGlMeshMaterialRenderer):Void {
+		#if hl
+		Bindings.registerGlMeshMaterialRenderer((a0 == null ? null : a0.raw), (a1 == null ? null : @:privateAccess a1.toUtf8()), (a2 == null ? null : a2.raw));
+		#else
+		Bindings.registerGlMeshMaterialRenderer((a0 == null ? null : a0.raw), (cast a1 : cpp.ConstCharStar), (a2 == null ? null : a2.raw));
+		#end
+	}
+	public static inline function registerGlMeshSkinning(a0:flight.nativeapi.Handles.HandleGlRenderState):Void {
+		#if hl
+		Bindings.registerGlMeshSkinning((a0 == null ? null : a0.raw));
+		#else
+		Bindings.registerGlMeshSkinning((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function registerGlModifierSnippet(a0:flight.nativeapi.Handles.HandleGlRenderState, a1:flight.nativeapi.Handles.HandleGlModifierSnippet):Void {
+		#if hl
+		Bindings.registerGlModifierSnippet((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw));
+		#else
+		Bindings.registerGlModifierSnippet((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw));
+		#end
+	}
+	public static inline function registerGlMotionBlurEffect(a0:flight.nativeapi.Handles.HandleGlRenderState):Void {
+		#if hl
+		Bindings.registerGlMotionBlurEffect((a0 == null ? null : a0.raw));
+		#else
+		Bindings.registerGlMotionBlurEffect((a0 == null ? null : a0.raw));
+		#end
+	}
 	public static inline function registerGlNodeRenderer(a0:flight.nativeapi.Handles.HandleGlRenderState, a1:String, a2:flight.nativeapi.Handles.HandleFlightBuiltinGlNodeRenderer):Void {
 		#if hl
 		Bindings.registerGlNodeRenderer((a0 == null ? null : a0.raw), (a1 == null ? null : @:privateAccess a1.toUtf8()), (a2 == null ? null : a2.raw));
 		#else
 		Bindings.registerGlNodeRenderer((a0 == null ? null : a0.raw), (cast a1 : cpp.ConstCharStar), (a2 == null ? null : a2.raw));
+		#end
+	}
+	public static inline function registerGlNodeRenderers(a0:flight.nativeapi.Handles.HandleGlRenderState, a1:flight.nativeapi.Handles.HandleCharPtrConstConst, a2:flight.nativeapi.Handles.HandleFlightBuiltinGlNodeRendererPtrConst, a3:Int):Void {
+		#if hl
+		Bindings.registerGlNodeRenderers((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), (a2 == null ? null : a2.raw), a3);
+		#else
+		Bindings.registerGlNodeRenderers((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), (a2 == null ? null : a2.raw), a3);
+		#end
+	}
+	public static inline function registerGlNormalMaterial(a0:flight.nativeapi.Handles.HandleGlRenderState):Void {
+		#if hl
+		Bindings.registerGlNormalMaterial((a0 == null ? null : a0.raw));
+		#else
+		Bindings.registerGlNormalMaterial((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function registerGlOuterGlowEffect(a0:flight.nativeapi.Handles.HandleGlRenderState):Void {
+		#if hl
+		Bindings.registerGlOuterGlowEffect((a0 == null ? null : a0.raw));
+		#else
+		Bindings.registerGlOuterGlowEffect((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function registerGlOuterGlowEffectPaddingResolver(a0:flight.nativeapi.Handles.HandleGlRenderState):Void {
+		#if hl
+		Bindings.registerGlOuterGlowEffectPaddingResolver((a0 == null ? null : a0.raw));
+		#else
+		Bindings.registerGlOuterGlowEffectPaddingResolver((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function registerGlOutlineEffect(a0:flight.nativeapi.Handles.HandleGlRenderState):Void {
+		#if hl
+		Bindings.registerGlOutlineEffect((a0 == null ? null : a0.raw));
+		#else
+		Bindings.registerGlOutlineEffect((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function registerGlOutlineEffectPaddingResolver(a0:flight.nativeapi.Handles.HandleGlRenderState):Void {
+		#if hl
+		Bindings.registerGlOutlineEffectPaddingResolver((a0 == null ? null : a0.raw));
+		#else
+		Bindings.registerGlOutlineEffectPaddingResolver((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function registerGlParticleEmitter3dPass(a0:flight.nativeapi.Handles.HandleGlRenderState):Void {
+		#if hl
+		Bindings.registerGlParticleEmitter3dPass((a0 == null ? null : a0.raw));
+		#else
+		Bindings.registerGlParticleEmitter3dPass((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function registerGlPbrExtension(a0:flight.nativeapi.Handles.HandleGlRenderState, a1:String, a2:flight.nativeapi.Handles.HandleGlPbrExtensionRegistration):Void {
+		#if hl
+		Bindings.registerGlPbrExtension((a0 == null ? null : a0.raw), (a1 == null ? null : @:privateAccess a1.toUtf8()), (a2 == null ? null : a2.raw));
+		#else
+		Bindings.registerGlPbrExtension((a0 == null ? null : a0.raw), (cast a1 : cpp.ConstCharStar), (a2 == null ? null : a2.raw));
+		#end
+	}
+	public static inline function registerGlPhongMaterial(a0:flight.nativeapi.Handles.HandleGlRenderState):Void {
+		#if hl
+		Bindings.registerGlPhongMaterial((a0 == null ? null : a0.raw));
+		#else
+		Bindings.registerGlPhongMaterial((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function registerGlPixelateEffect(a0:flight.nativeapi.Handles.HandleGlRenderState):Void {
+		#if hl
+		Bindings.registerGlPixelateEffect((a0 == null ? null : a0.raw));
+		#else
+		Bindings.registerGlPixelateEffect((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function registerGlPosterizeEffect(a0:flight.nativeapi.Handles.HandleGlRenderState):Void {
+		#if hl
+		Bindings.registerGlPosterizeEffect((a0 == null ? null : a0.raw));
+		#else
+		Bindings.registerGlPosterizeEffect((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function registerGlQuadMaterialRenderer(a0:flight.nativeapi.Handles.HandleGlRenderState, a1:String, a2:flight.nativeapi.Handles.HandleFlightBuiltinGlQuadMaterialRenderer):Void {
+		#if hl
+		Bindings.registerGlQuadMaterialRenderer((a0 == null ? null : a0.raw), (a1 == null ? null : @:privateAccess a1.toUtf8()), (a2 == null ? null : a2.raw));
+		#else
+		Bindings.registerGlQuadMaterialRenderer((a0 == null ? null : a0.raw), (cast a1 : cpp.ConstCharStar), (a2 == null ? null : a2.raw));
+		#end
+	}
+	public static inline function registerGlRadialBlurEffect(a0:flight.nativeapi.Handles.HandleGlRenderState):Void {
+		#if hl
+		Bindings.registerGlRadialBlurEffect((a0 == null ? null : a0.raw));
+		#else
+		Bindings.registerGlRadialBlurEffect((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function registerGlRenderCacheNodeRenderer(a0:flight.nativeapi.Handles.HandleGlRenderState, a1:flight.nativeapi.Handles.HandleFlightBuiltinGlNodeRenderer):Void {
+		#if hl
+		Bindings.registerGlRenderCacheNodeRenderer((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw));
+		#else
+		Bindings.registerGlRenderCacheNodeRenderer((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw));
+		#end
+	}
+	public static inline function registerGlRenderTextureResolver(a0:flight.nativeapi.Handles.HandleGlRenderState):Void {
+		#if hl
+		Bindings.registerGlRenderTextureResolver((a0 == null ? null : a0.raw));
+		#else
+		Bindings.registerGlRenderTextureResolver((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function registerGlScanlinesEffect(a0:flight.nativeapi.Handles.HandleGlRenderState):Void {
+		#if hl
+		Bindings.registerGlScanlinesEffect((a0 == null ? null : a0.raw));
+		#else
+		Bindings.registerGlScanlinesEffect((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function registerGlScreenSpaceFogEffect(a0:flight.nativeapi.Handles.HandleGlRenderState):Void {
+		#if hl
+		Bindings.registerGlScreenSpaceFogEffect((a0 == null ? null : a0.raw));
+		#else
+		Bindings.registerGlScreenSpaceFogEffect((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function registerGlShadedMaterial(a0:flight.nativeapi.Handles.HandleGlRenderState):Void {
+		#if hl
+		Bindings.registerGlShadedMaterial((a0 == null ? null : a0.raw));
+		#else
+		Bindings.registerGlShadedMaterial((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function registerGlShapeRasterizer(a0:flight.nativeapi.Handles.HandleGlRenderState, a1:flight.nativeapi.Handles.HandleFlightGlShapeRasterizer):Void {
+		#if hl
+		Bindings.registerGlShapeRasterizer((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw));
+		#else
+		Bindings.registerGlShapeRasterizer((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw));
+		#end
+	}
+	public static inline function registerGlSharpenEffect(a0:flight.nativeapi.Handles.HandleGlRenderState):Void {
+		#if hl
+		Bindings.registerGlSharpenEffect((a0 == null ? null : a0.raw));
+		#else
+		Bindings.registerGlSharpenEffect((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function registerGlSheenPbrExtension(a0:flight.nativeapi.Handles.HandleGlRenderState):Void {
+		#if hl
+		Bindings.registerGlSheenPbrExtension((a0 == null ? null : a0.raw));
+		#else
+		Bindings.registerGlSheenPbrExtension((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function registerGlSketchEffect(a0:flight.nativeapi.Handles.HandleGlRenderState):Void {
+		#if hl
+		Bindings.registerGlSketchEffect((a0 == null ? null : a0.raw));
+		#else
+		Bindings.registerGlSketchEffect((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function registerGlSmaaEffect(a0:flight.nativeapi.Handles.HandleGlRenderState):Void {
+		#if hl
+		Bindings.registerGlSmaaEffect((a0 == null ? null : a0.raw));
+		#else
+		Bindings.registerGlSmaaEffect((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function registerGlSpecularGlossinessPbrMaterial(a0:flight.nativeapi.Handles.HandleGlRenderState):Void {
+		#if hl
+		Bindings.registerGlSpecularGlossinessPbrMaterial((a0 == null ? null : a0.raw));
+		#else
+		Bindings.registerGlSpecularGlossinessPbrMaterial((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function registerGlSpecularPbrExtension(a0:flight.nativeapi.Handles.HandleGlRenderState):Void {
+		#if hl
+		Bindings.registerGlSpecularPbrExtension((a0 == null ? null : a0.raw));
+		#else
+		Bindings.registerGlSpecularPbrExtension((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function registerGlSsaoEffect(a0:flight.nativeapi.Handles.HandleGlRenderState):Void {
+		#if hl
+		Bindings.registerGlSsaoEffect((a0 == null ? null : a0.raw));
+		#else
+		Bindings.registerGlSsaoEffect((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function registerGlStandardMaterial(a0:flight.nativeapi.Handles.HandleGlRenderState):Void {
+		#if hl
+		Bindings.registerGlStandardMaterial((a0 == null ? null : a0.raw));
+		#else
+		Bindings.registerGlStandardMaterial((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function registerGlStandardPbrMaterial(a0:flight.nativeapi.Handles.HandleGlRenderState):Void {
+		#if hl
+		Bindings.registerGlStandardPbrMaterial((a0 == null ? null : a0.raw));
+		#else
+		Bindings.registerGlStandardPbrMaterial((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function registerGlTextureResolver(a0:flight.nativeapi.Handles.HandleGlRenderState, a1:String, a2:flight.nativeapi.Handles.HandleGlTextureResolver):Void {
+		#if hl
+		Bindings.registerGlTextureResolver((a0 == null ? null : a0.raw), (a1 == null ? null : @:privateAccess a1.toUtf8()), (a2 == null ? null : a2.raw));
+		#else
+		Bindings.registerGlTextureResolver((a0 == null ? null : a0.raw), (cast a1 : cpp.ConstCharStar), (a2 == null ? null : a2.raw));
+		#end
+	}
+	public static inline function registerGlTiltShiftEffect(a0:flight.nativeapi.Handles.HandleGlRenderState):Void {
+		#if hl
+		Bindings.registerGlTiltShiftEffect((a0 == null ? null : a0.raw));
+		#else
+		Bindings.registerGlTiltShiftEffect((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function registerGlTiltShiftEffectPaddingResolver(a0:flight.nativeapi.Handles.HandleGlRenderState):Void {
+		#if hl
+		Bindings.registerGlTiltShiftEffectPaddingResolver((a0 == null ? null : a0.raw));
+		#else
+		Bindings.registerGlTiltShiftEffectPaddingResolver((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function registerGlToneMapEffect(a0:flight.nativeapi.Handles.HandleGlRenderState):Void {
+		#if hl
+		Bindings.registerGlToneMapEffect((a0 == null ? null : a0.raw));
+		#else
+		Bindings.registerGlToneMapEffect((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function registerGlToonMaterial(a0:flight.nativeapi.Handles.HandleGlRenderState):Void {
+		#if hl
+		Bindings.registerGlToonMaterial((a0 == null ? null : a0.raw));
+		#else
+		Bindings.registerGlToonMaterial((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function registerGlTransmissionVolumePbrExtension(a0:flight.nativeapi.Handles.HandleGlRenderState):Void {
+		#if hl
+		Bindings.registerGlTransmissionVolumePbrExtension((a0 == null ? null : a0.raw));
+		#else
+		Bindings.registerGlTransmissionVolumePbrExtension((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function registerGlUnlitMaterial(a0:flight.nativeapi.Handles.HandleGlRenderState):Void {
+		#if hl
+		Bindings.registerGlUnlitMaterial((a0 == null ? null : a0.raw));
+		#else
+		Bindings.registerGlUnlitMaterial((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function registerGlVelocityWriter(a0:flight.nativeapi.Handles.HandleGlRenderState, a1:String, a2:flight.nativeapi.Handles.HandleFlightGlVelocityWriter):Void {
+		#if hl
+		Bindings.registerGlVelocityWriter((a0 == null ? null : a0.raw), (a1 == null ? null : @:privateAccess a1.toUtf8()), (a2 == null ? null : a2.raw));
+		#else
+		Bindings.registerGlVelocityWriter((a0 == null ? null : a0.raw), (cast a1 : cpp.ConstCharStar), (a2 == null ? null : a2.raw));
+		#end
+	}
+	public static inline function registerGlVertexColorMaterial(a0:flight.nativeapi.Handles.HandleGlRenderState):Void {
+		#if hl
+		Bindings.registerGlVertexColorMaterial((a0 == null ? null : a0.raw));
+		#else
+		Bindings.registerGlVertexColorMaterial((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function registerGlVignetteEffect(a0:flight.nativeapi.Handles.HandleGlRenderState):Void {
+		#if hl
+		Bindings.registerGlVignetteEffect((a0 == null ? null : a0.raw));
+		#else
+		Bindings.registerGlVignetteEffect((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function registerGlWhiteBalanceEffect(a0:flight.nativeapi.Handles.HandleGlRenderState):Void {
+		#if hl
+		Bindings.registerGlWhiteBalanceEffect((a0 == null ? null : a0.raw));
+		#else
+		Bindings.registerGlWhiteBalanceEffect((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function registerGlWireframeMaterial(a0:flight.nativeapi.Handles.HandleGlRenderState):Void {
+		#if hl
+		Bindings.registerGlWireframeMaterial((a0 == null ? null : a0.raw));
+		#else
+		Bindings.registerGlWireframeMaterial((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function registerGlWrappedDiffusePbrExtension(a0:flight.nativeapi.Handles.HandleGlRenderState):Void {
+		#if hl
+		Bindings.registerGlWrappedDiffusePbrExtension((a0 == null ? null : a0.raw));
+		#else
+		Bindings.registerGlWrappedDiffusePbrExtension((a0 == null ? null : a0.raw));
 		#end
 	}
 	public static inline function registerGltfAnimationHandlers(a0:flight.nativeapi.Handles.HandleFfiVecRefHandleOfGltfCoreFeatureHandler):Void {
@@ -1565,6 +2975,14 @@ class NativeRegister {
 		Bindings.registerScene2dDocumentImporter((a0 == null ? null : a0.raw), (cast a1 : cpp.ConstCharStar), (a2 == null ? null : a2.raw), (a3 == null ? null : a3.raw), (a4 == null ? null : a4.raw), (a5 == null ? null : a5.raw), (a6 == null ? null : a6.raw), (a7 == null ? null : a7.raw));
 		#end
 	}
+	public static inline function registerSdlServiceAudioEffectProcessor(a0:flight.nativeapi.Handles.HandleFlightSdlServiceHost, a1:String, a2:Int, a3:flight.nativeapi.Handles.CallbackRegisterSdlServiceAudioEffectProcessorArg3, a4:flight.nativeapi.Handles.CallbackRegisterSdlServiceAudioEffectProcessorArg4):Bool {
+		#if hl
+		var result = Bindings.registerSdlServiceAudioEffectProcessor((a0 == null ? null : a0.raw), (a1 == null ? null : @:privateAccess a1.toUtf8()), a2, (a3 == null ? null : a3.raw), (a4 == null ? null : a4.raw));
+		#else
+		var result = Bindings.registerSdlServiceAudioEffectProcessor((a0 == null ? null : a0.raw), (cast a1 : cpp.ConstCharStar), a2, (a3 == null ? null : a3.raw), (a4 == null ? null : a4.raw));
+		#end
+		return result;
+	}
 	public static inline function registerShapeBoundsCommand(a0:flight.nativeapi.Handles.HandleRefOfShapeBoundsState, a1:flight.nativeapi.Handles.HandleShapeBoundsCommand):Void {
 		#if hl
 		Bindings.registerShapeBoundsCommand((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw));
@@ -1733,11 +3151,32 @@ class NativeRegister {
 		Bindings.registerSpritesheetFormat((a0 == null ? null : a0.raw), (cast a1 : cpp.ConstCharStar), (a2 == null ? null : a2.raw));
 		#end
 	}
+	public static inline function registerStandardGlCanvasShapeCommands(a0:flight.nativeapi.Handles.HandleGlRenderState):Void {
+		#if hl
+		Bindings.registerStandardGlCanvasShapeCommands((a0 == null ? null : a0.raw));
+		#else
+		Bindings.registerStandardGlCanvasShapeCommands((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function registerStandardGlTextureResolvers(a0:flight.nativeapi.Handles.HandleGlRenderState):Void {
+		#if hl
+		Bindings.registerStandardGlTextureResolvers((a0 == null ? null : a0.raw));
+		#else
+		Bindings.registerStandardGlTextureResolvers((a0 == null ? null : a0.raw));
+		#end
+	}
 	public static inline function registerStandardMarkupTags(a0:flight.nativeapi.Handles.Handletext_markup_contract_MarkupTagRegistry):Void {
 		#if hl
 		Bindings.registerStandardMarkupTags((a0 == null ? null : a0.raw));
 		#else
 		Bindings.registerStandardMarkupTags((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function registerStandardWgpuCanvasShapeCommands(a0:flight.nativeapi.Handles.HandleWgpuRenderState):Void {
+		#if hl
+		Bindings.registerStandardWgpuCanvasShapeCommands((a0 == null ? null : a0.raw));
+		#else
+		Bindings.registerStandardWgpuCanvasShapeCommands((a0 == null ? null : a0.raw));
 		#end
 	}
 	public static inline function registerStandardWgpuTextureResolvers(a0:flight.nativeapi.Handles.HandleWgpuRenderState):Void {
@@ -1936,6 +3375,13 @@ class NativeRegister {
 		Bindings.registerWgpuCameraMotionBlurEffect((a0 == null ? null : a0.raw));
 		#end
 	}
+	public static inline function registerWgpuCanvasShapeCommands(a0:flight.nativeapi.Handles.HandleWgpuRenderState, a1:flight.nativeapi.Handles.HandleCanvasShapeCommand, a2:Int):Void {
+		#if hl
+		Bindings.registerWgpuCanvasShapeCommands((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
+		#else
+		Bindings.registerWgpuCanvasShapeCommands((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
+		#end
+	}
 	public static inline function registerWgpuChromaticAberrationEffect(a0:flight.nativeapi.Handles.HandleWgpuRenderState):Void {
 		#if hl
 		Bindings.registerWgpuChromaticAberrationEffect((a0 == null ? null : a0.raw));
@@ -2034,12 +3480,36 @@ class NativeRegister {
 		Bindings.registerWgpuCustomMaterialShader((a0 == null ? null : a0.raw), (cast a1 : cpp.ConstCharStar), (cast a2 : cpp.ConstCharStar));
 		#end
 	}
+	public static inline function registerWgpuCustomNodeRenderer(a0:flight.nativeapi.Handles.HandleWgpuRenderState, a1:String, a2:flight.nativeapi.Handles.CallbackRegisterWgpuCustomNodeRendererArg2, a3:flight.nativeapi.Handles.HandleOpaque, a4:flight.nativeapi.Handles.CallbackRegisterWgpuCustomNodeRendererArg4):Bool {
+		#if hl
+		var result = Bindings.registerWgpuCustomNodeRenderer((a0 == null ? null : a0.raw), (a1 == null ? null : @:privateAccess a1.toUtf8()), (a2 == null ? null : a2.raw), (a3 == null ? null : a3.raw), (a4 == null ? null : a4.raw));
+		#else
+		var result = Bindings.registerWgpuCustomNodeRenderer((a0 == null ? null : a0.raw), (cast a1 : cpp.ConstCharStar), (a2 == null ? null : a2.raw), (a3 == null ? null : a3.raw), (a4 == null ? null : a4.raw));
+		#end
+		return result;
+	}
 	public static inline function registerWgpuCustomShaderEffect(a0:flight.nativeapi.Handles.HandleWgpuRenderState):Void {
 		#if hl
 		Bindings.registerWgpuCustomShaderEffect((a0 == null ? null : a0.raw));
 		#else
 		Bindings.registerWgpuCustomShaderEffect((a0 == null ? null : a0.raw));
 		#end
+	}
+	public static inline function registerWgpuCustomShaderGlSource(a0:flight.nativeapi.Handles.HandleWgpuRenderState, a1:String, a2:String):Bool {
+		#if hl
+		var result = Bindings.registerWgpuCustomShaderGlSource((a0 == null ? null : a0.raw), (a1 == null ? null : @:privateAccess a1.toUtf8()), (a2 == null ? null : @:privateAccess a2.toUtf8()));
+		#else
+		var result = Bindings.registerWgpuCustomShaderGlSource((a0 == null ? null : a0.raw), (cast a1 : cpp.ConstCharStar), (cast a2 : cpp.ConstCharStar));
+		#end
+		return result;
+	}
+	public static inline function registerWgpuCustomShaderGlslSource(a0:flight.nativeapi.Handles.HandleWgpuRenderState, a1:String, a2:String, a3:flight.nativeapi.Handles.HandleWgpuCustomShaderEffectBindings):Bool {
+		#if hl
+		var result = Bindings.registerWgpuCustomShaderGlslSource((a0 == null ? null : a0.raw), (a1 == null ? null : @:privateAccess a1.toUtf8()), (a2 == null ? null : @:privateAccess a2.toUtf8()), (a3 == null ? null : a3.raw));
+		#else
+		var result = Bindings.registerWgpuCustomShaderGlslSource((a0 == null ? null : a0.raw), (cast a1 : cpp.ConstCharStar), (cast a2 : cpp.ConstCharStar), (a3 == null ? null : a3.raw));
+		#end
+		return result;
 	}
 	public static inline function registerWgpuCustomShaderMaterial(a0:flight.nativeapi.Handles.HandleWgpuRenderState):Void {
 		#if hl

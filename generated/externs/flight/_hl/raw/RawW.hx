@@ -148,6 +148,12 @@ extern class RawW {
 	public static function whenFontsReady(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes):Void;
 	@:hlNative("flight", "flight_with_flight_document_resource_schema")
 	public static function withFlightDocumentResourceSchema(arg0:hl.Bytes, arg1:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_with_gl_custom_draw")
+	public static function withGlCustomDraw(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_with_gl_render_state")
+	public static function withGlRenderState(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_with_gl_render_textures")
+	public static function withGlRenderTextures(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes, arg3:hl.Bytes, arg4:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_with_json_kind_map_entry")
 	public static function withJsonKindMapEntry(arg0:hl.Abstract<"FlightJsonKindMap">, arg1:hl.Bytes, arg2:hl.Bytes):hl.Abstract<"FlightJsonKindMap">;
 	@:hlNative("flight", "flight_with_wgpu_frame_borrow")
@@ -204,6 +210,10 @@ extern class RawW {
 	public static function writeFlightDocumentLayoutBindingsResultLen(arg0:hl.Bytes):Int;
 	@:hlNative("flight", "flight_write_float32_array_ref")
 	public static function writeFloat32ArrayRef(arg0:hl.Bytes, arg1:Int, arg2:hl.Bytes, arg3:Int):Int;
+	@:hlNative("flight", "flight_write_gl_custom_buffer")
+	public static function writeGlCustomBuffer(arg0:hl.Bytes, arg1:hl.Bytes, arg2:haxe.Int64, arg3:hl.Bytes, arg4:Int):Bool;
+	@:hlNative("flight", "flight_write_gl_custom_texture")
+	public static function writeGlCustomTexture(arg0:hl.Bytes, arg1:hl.Bytes, arg2:Int, arg3:hl.Bytes, arg4:hl.Bytes, arg5:hl.Bytes, arg6:Int):Bool;
 	@:hlNative("flight", "flight_write_joint_impulse__physics3_dball_and_socket_joint")
 	public static function writeJointImpulse_physics3DballAndSocketJoint(arg0:hl.Bytes, arg1:Int, arg2:Float):Void;
 	@:hlNative("flight", "flight_write_joint_impulse__physics3_dcone_twist_joint")

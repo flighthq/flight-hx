@@ -210,6 +210,8 @@ extern class RawU {
 	public static function updateSpatialObject2d(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_update_spatial_object_3d")
 	public static function updateSpatialObject3d(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_use_gl_render_cache")
+	public static function useGlRenderCache(arg0:cpp.Star<cpp.Void>, arg1:flight._cpp.FlightNode, arg2:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_use_wgpu_render_cache")
 	public static function useWgpuRenderCache(arg0:cpp.Star<cpp.Void>, arg1:flight._cpp.FlightNode, arg2:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 }

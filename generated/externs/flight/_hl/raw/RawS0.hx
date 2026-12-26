@@ -612,6 +612,46 @@ extern class RawS0 {
 	public static function setCameraShakeTranslationAmplitude(arg0:hl.Bytes, arg1:Float):Float;
 	@:hlNative("flight", "flight_set_camera_shake_trauma")
 	public static function setCameraShakeTrauma(arg0:hl.Bytes, arg1:Float):Float;
+	@:hlNative("flight", "flight_set_canvas_material_state_composite")
+	public static function setCanvasMaterialStateComposite(arg0:hl.Bytes, arg1:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_set_canvas_material_state_filter")
+	public static function setCanvasMaterialStateFilter(arg0:hl.Bytes, arg1:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_set_canvas_render_pass_viewport_height")
+	public static function setCanvasRenderPassViewportHeight(arg0:hl.Bytes, arg1:Int):Int;
+	@:hlNative("flight", "flight_set_canvas_render_pass_viewport_width")
+	public static function setCanvasRenderPassViewportWidth(arg0:hl.Bytes, arg1:Int):Int;
+	@:hlNative("flight", "flight_set_canvas_render_state_options_image_smoothing_enabled")
+	public static function setCanvasRenderStateOptionsImageSmoothingEnabled(arg0:hl.Bytes, arg1:Bool):Bool;
+	@:hlNative("flight", "flight_set_canvas_render_state_options_image_smoothing_quality")
+	public static function setCanvasRenderStateOptionsImageSmoothingQuality(arg0:hl.Bytes, arg1:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_set_canvas_render_state_options_pixel_ratio")
+	public static function setCanvasRenderStateOptionsPixelRatio(arg0:hl.Bytes, arg1:Float):Bool;
+	@:hlNative("flight", "flight_set_canvas_render_state_options_round_pixels")
+	public static function setCanvasRenderStateOptionsRoundPixels(arg0:hl.Bytes, arg1:Bool):Bool;
+	@:hlNative("flight", "flight_set_canvas_render_target_color_attachments")
+	public static function setCanvasRenderTargetColorAttachments(arg0:hl.Bytes, arg1:Int):Int;
+	@:hlNative("flight", "flight_set_canvas_render_target_height")
+	public static function setCanvasRenderTargetHeight(arg0:hl.Bytes, arg1:Int):Int;
+	@:hlNative("flight", "flight_set_canvas_render_target_width")
+	public static function setCanvasRenderTargetWidth(arg0:hl.Bytes, arg1:Int):Int;
+	@:hlNative("flight", "flight_set_canvas_render_texture_explanation_height")
+	public static function setCanvasRenderTextureExplanationHeight(arg0:hl.Bytes, arg1:Int):Int;
+	@:hlNative("flight", "flight_set_canvas_render_texture_explanation_width")
+	public static function setCanvasRenderTextureExplanationWidth(arg0:hl.Bytes, arg1:Int):Int;
+	@:hlNative("flight", "flight_set_canvas_render_texture_pool_destroyed")
+	public static function setCanvasRenderTexturePoolDestroyed(arg0:hl.Bytes, arg1:Bool):Bool;
+	@:hlNative("flight", "flight_set_canvas_render_texture_pool_owner")
+	public static function setCanvasRenderTexturePoolOwner(arg0:hl.Bytes, arg1:haxe.Int64):Bool;
+	@:hlNative("flight", "flight_set_canvas_shape_draw_state_allow_smoothing")
+	public static function setCanvasShapeDrawStateAllowSmoothing(arg0:hl.Bytes, arg1:Bool):Bool;
+	@:hlNative("flight", "flight_set_canvas_shape_draw_state_has_current_point")
+	public static function setCanvasShapeDrawStateHasCurrentPoint(arg0:hl.Bytes, arg1:Bool):Bool;
+	@:hlNative("flight", "flight_set_canvas_shape_draw_state_has_fill")
+	public static function setCanvasShapeDrawStateHasFill(arg0:hl.Bytes, arg1:Bool):Bool;
+	@:hlNative("flight", "flight_set_canvas_shape_draw_state_has_pending_path")
+	public static function setCanvasShapeDrawStateHasPendingPath(arg0:hl.Bytes, arg1:Bool):Bool;
+	@:hlNative("flight", "flight_set_canvas_shape_draw_state_has_stroke")
+	public static function setCanvasShapeDrawStateHasStroke(arg0:hl.Bytes, arg1:Bool):Bool;
 	@:hlNative("flight", "flight_set_canvas_text_metrics_actual_bounding_box_ascent")
 	public static function setCanvasTextMetricsActualBoundingBoxAscent(arg0:hl.Bytes, arg1:Single):Single;
 	@:hlNative("flight", "flight_set_canvas_text_metrics_actual_bounding_box_descent")
@@ -1406,8 +1446,252 @@ extern class RawS0 {
 	public static function setGizmoSmartGuideResultDeltaX(arg0:hl.Bytes, arg1:Float):Float;
 	@:hlNative("flight", "flight_set_gizmo_smart_guide_result_delta_y")
 	public static function setGizmoSmartGuideResultDeltaY(arg0:hl.Bytes, arg1:Float):Float;
+	@:hlNative("flight", "flight_set_gl_blend_signature_dst")
+	public static function setGlBlendSignatureDst(arg0:hl.Bytes, arg1:Int):Int;
+	@:hlNative("flight", "flight_set_gl_blend_signature_equation")
+	public static function setGlBlendSignatureEquation(arg0:hl.Bytes, arg1:Int):Int;
+	@:hlNative("flight", "flight_set_gl_blend_signature_src")
+	public static function setGlBlendSignatureSrc(arg0:hl.Bytes, arg1:Int):Int;
+	@:hlNative("flight", "flight_set_gl_capabilities_max_anisotropy")
+	public static function setGlCapabilitiesMaxAnisotropy(arg0:hl.Bytes, arg1:Single):Single;
+	@:hlNative("flight", "flight_set_gl_capabilities_max_color_attachments")
+	public static function setGlCapabilitiesMaxColorAttachments(arg0:hl.Bytes, arg1:Int):Int;
+	@:hlNative("flight", "flight_set_gl_capabilities_max_draw_buffers")
+	public static function setGlCapabilitiesMaxDrawBuffers(arg0:hl.Bytes, arg1:Int):Int;
+	@:hlNative("flight", "flight_set_gl_capabilities_max_renderbuffer_size")
+	public static function setGlCapabilitiesMaxRenderbufferSize(arg0:hl.Bytes, arg1:Int):Int;
+	@:hlNative("flight", "flight_set_gl_capabilities_max_samples")
+	public static function setGlCapabilitiesMaxSamples(arg0:hl.Bytes, arg1:Int):Int;
+	@:hlNative("flight", "flight_set_gl_capabilities_max_texture_size")
+	public static function setGlCapabilitiesMaxTextureSize(arg0:hl.Bytes, arg1:Int):Int;
+	@:hlNative("flight", "flight_set_gl_capabilities_max_texture_units")
+	public static function setGlCapabilitiesMaxTextureUnits(arg0:hl.Bytes, arg1:Int):Int;
+	@:hlNative("flight", "flight_set_gl_capabilities_supports_color_buffer_float")
+	public static function setGlCapabilitiesSupportsColorBufferFloat(arg0:hl.Bytes, arg1:Bool):Bool;
+	@:hlNative("flight", "flight_set_gl_capabilities_supports_float_linear")
+	public static function setGlCapabilitiesSupportsFloatLinear(arg0:hl.Bytes, arg1:Bool):Bool;
+	@:hlNative("flight", "flight_set_gl_capabilities_supports_srgb")
+	public static function setGlCapabilitiesSupportsSrgb(arg0:hl.Bytes, arg1:Bool):Bool;
+	@:hlNative("flight", "flight_set_gl_color_scale_bias_instanced_shader_loc_corner")
+	public static function setGlColorScaleBiasInstancedShaderLocCorner(arg0:hl.Bytes, arg1:Int):Int;
+	@:hlNative("flight", "flight_set_gl_compressed_texture_support_astc")
+	public static function setGlCompressedTextureSupportAstc(arg0:hl.Bytes, arg1:Bool):Bool;
+	@:hlNative("flight", "flight_set_gl_compressed_texture_support_bptc")
+	public static function setGlCompressedTextureSupportBptc(arg0:hl.Bytes, arg1:Bool):Bool;
+	@:hlNative("flight", "flight_set_gl_compressed_texture_support_etc")
+	public static function setGlCompressedTextureSupportEtc(arg0:hl.Bytes, arg1:Bool):Bool;
+	@:hlNative("flight", "flight_set_gl_compressed_texture_support_pvrtc")
+	public static function setGlCompressedTextureSupportPvrtc(arg0:hl.Bytes, arg1:Bool):Bool;
+	@:hlNative("flight", "flight_set_gl_compressed_texture_support_rgtc")
+	public static function setGlCompressedTextureSupportRgtc(arg0:hl.Bytes, arg1:Bool):Bool;
+	@:hlNative("flight", "flight_set_gl_compressed_texture_support_s3tc")
+	public static function setGlCompressedTextureSupportS3tc(arg0:hl.Bytes, arg1:Bool):Bool;
+	@:hlNative("flight", "flight_set_gl_cube_render_target_destroyed")
+	public static function setGlCubeRenderTargetDestroyed(arg0:hl.Bytes, arg1:Bool):Bool;
+	@:hlNative("flight", "flight_set_gl_cube_render_target_options_depth")
+	public static function setGlCubeRenderTargetOptionsDepth(arg0:hl.Bytes, arg1:Bool):Bool;
+	@:hlNative("flight", "flight_set_gl_cube_render_target_size")
+	public static function setGlCubeRenderTargetSize(arg0:hl.Bytes, arg1:Int):Int;
+	@:hlNative("flight", "flight_set_gl_custom_render_pipeline_blend")
+	public static function setGlCustomRenderPipelineBlend(arg0:hl.Bytes, arg1:Int, arg2:Int, arg3:Int, arg4:Int, arg5:Int, arg6:Int):Bool;
+	@:hlNative("flight", "flight_set_gl_custom_render_pipeline_color_write_mask")
+	public static function setGlCustomRenderPipelineColorWriteMask(arg0:hl.Bytes, arg1:Int):Bool;
+	@:hlNative("flight", "flight_set_gl_custom_render_pipeline_depth")
+	public static function setGlCustomRenderPipelineDepth(arg0:hl.Bytes, arg1:Bool, arg2:Int):Bool;
+	@:hlNative("flight", "flight_set_gl_custom_render_pipeline_primitive")
+	public static function setGlCustomRenderPipelinePrimitive(arg0:hl.Bytes, arg1:Int, arg2:Int, arg3:Int):Bool;
+	@:hlNative("flight", "flight_set_gl_custom_render_pipeline_stencil_face")
+	public static function setGlCustomRenderPipelineStencilFace(arg0:hl.Bytes, arg1:Int, arg2:Int, arg3:Int, arg4:Int, arg5:Int):Bool;
+	@:hlNative("flight", "flight_set_gl_custom_render_pipeline_stencil_masks")
+	public static function setGlCustomRenderPipelineStencilMasks(arg0:hl.Bytes, arg1:Int, arg2:Int):Bool;
+	@:hlNative("flight", "flight_set_gl_custom_sampler_descriptor_address_modes")
+	public static function setGlCustomSamplerDescriptorAddressModes(arg0:hl.Bytes, arg1:Int, arg2:Int, arg3:Int):Bool;
+	@:hlNative("flight", "flight_set_gl_custom_sampler_descriptor_filters")
+	public static function setGlCustomSamplerDescriptorFilters(arg0:hl.Bytes, arg1:Int, arg2:Int, arg3:Int):Bool;
+	@:hlNative("flight", "flight_set_gl_custom_sampler_descriptor_lod_bias")
+	public static function setGlCustomSamplerDescriptorLodBias(arg0:hl.Bytes, arg1:Single):Bool;
+	@:hlNative("flight", "flight_set_gl_custom_sampler_descriptor_lod_clamps")
+	public static function setGlCustomSamplerDescriptorLodClamps(arg0:hl.Bytes, arg1:Single, arg2:Single):Bool;
+	@:hlNative("flight", "flight_set_gl_custom_sampler_descriptor_lod_max_clamp")
+	public static function setGlCustomSamplerDescriptorLodMaxClamp(arg0:hl.Bytes, arg1:Single):Single;
+	@:hlNative("flight", "flight_set_gl_custom_sampler_descriptor_lod_min_clamp")
+	public static function setGlCustomSamplerDescriptorLodMinClamp(arg0:hl.Bytes, arg1:Single):Single;
+	@:hlNative("flight", "flight_set_gl_custom_sampler_descriptor_max_anisotropy")
+	public static function setGlCustomSamplerDescriptorMaxAnisotropy(arg0:hl.Bytes, arg1:Int):Bool;
+	@:hlNative("flight", "flight_set_gl_custom_shader_source_guard")
+	public static function setGlCustomShaderSourceGuard(arg0:hl.Bytes, arg1:hl.Bytes):Void;
+	@:hlNative("flight", "flight_set_gl_custom_texture_descriptor_depth_or_array_layers")
+	public static function setGlCustomTextureDescriptorDepthOrArrayLayers(arg0:hl.Bytes, arg1:Int):Int;
+	@:hlNative("flight", "flight_set_gl_custom_texture_descriptor_height")
+	public static function setGlCustomTextureDescriptorHeight(arg0:hl.Bytes, arg1:Int):Int;
+	@:hlNative("flight", "flight_set_gl_custom_texture_descriptor_mip_level_count")
+	public static function setGlCustomTextureDescriptorMipLevelCount(arg0:hl.Bytes, arg1:Int):Int;
+	@:hlNative("flight", "flight_set_gl_custom_texture_descriptor_width")
+	public static function setGlCustomTextureDescriptorWidth(arg0:hl.Bytes, arg1:Int):Int;
+	@:hlNative("flight", "flight_set_gl_effect_application_explanation_registered_count")
+	public static function setGlEffectApplicationExplanationRegisteredCount(arg0:hl.Bytes, arg1:Int):Int;
+	@:hlNative("flight", "flight_set_gl_effect_application_explanation_requested_count")
+	public static function setGlEffectApplicationExplanationRequestedCount(arg0:hl.Bytes, arg1:Int):Int;
+	@:hlNative("flight", "flight_set_gl_effect_application_explanation_unresolved_indexes")
+	public static function setGlEffectApplicationExplanationUnresolvedIndexes(arg0:hl.Bytes, arg1:hl.Bytes, arg2:Int):Bool;
+	@:hlNative("flight", "flight_set_gl_effect_application_guard")
+	public static function setGlEffectApplicationGuard(arg0:hl.Bytes, arg1:hl.Bytes):Void;
+	@:hlNative("flight", "flight_set_gl_effect_state_skip_guard")
+	public static function setGlEffectStateSkipGuard(arg0:hl.Bytes, arg1:hl.Bytes):Void;
+	@:hlNative("flight", "flight_set_gl_environment_capture_options_far")
+	public static function setGlEnvironmentCaptureOptionsFar(arg0:hl.Bytes, arg1:Float):Bool;
+	@:hlNative("flight", "flight_set_gl_environment_capture_options_near")
+	public static function setGlEnvironmentCaptureOptionsNear(arg0:hl.Bytes, arg1:Float):Bool;
+	@:hlNative("flight", "flight_set_gl_fullscreen_program_loc_position")
+	public static function setGlFullscreenProgramLocPosition(arg0:hl.Bytes, arg1:Int):Int;
+	@:hlNative("flight", "flight_set_gl_fullscreen_program_loc_tex_coord")
+	public static function setGlFullscreenProgramLocTexCoord(arg0:hl.Bytes, arg1:Int):Int;
+	@:hlNative("flight", "flight_set_gl_gaussian_blur_options_blur_x")
+	public static function setGlGaussianBlurOptionsBlurX(arg0:hl.Bytes, arg1:Single):Bool;
+	@:hlNative("flight", "flight_set_gl_gaussian_blur_options_blur_y")
+	public static function setGlGaussianBlurOptionsBlurY(arg0:hl.Bytes, arg1:Single):Bool;
+	@:hlNative("flight", "flight_set_gl_image_source_token_height")
+	public static function setGlImageSourceTokenHeight(arg0:hl.Bytes, arg1:Int):Int;
+	@:hlNative("flight", "flight_set_gl_image_source_token_ready")
+	public static function setGlImageSourceTokenReady(arg0:hl.Bytes, arg1:Bool):Bool;
+	@:hlNative("flight", "flight_set_gl_image_source_token_width")
+	public static function setGlImageSourceTokenWidth(arg0:hl.Bytes, arg1:Int):Int;
+	@:hlNative("flight", "flight_set_gl_particle_shader_loc_color")
+	public static function setGlParticleShaderLocColor(arg0:hl.Bytes, arg1:Int):Int;
+	@:hlNative("flight", "flight_set_gl_particle_shader_loc_corner")
+	public static function setGlParticleShaderLocCorner(arg0:hl.Bytes, arg1:Int):Int;
+	@:hlNative("flight", "flight_set_gl_particle_shader_loc_cos_scale")
+	public static function setGlParticleShaderLocCosScale(arg0:hl.Bytes, arg1:Int):Int;
+	@:hlNative("flight", "flight_set_gl_particle_shader_loc_pos")
+	public static function setGlParticleShaderLocPos(arg0:hl.Bytes, arg1:Int):Int;
+	@:hlNative("flight", "flight_set_gl_particle_shader_loc_sin_scale")
+	public static function setGlParticleShaderLocSinScale(arg0:hl.Bytes, arg1:Int):Int;
+	@:hlNative("flight", "flight_set_gl_particle_shader_loc_size")
+	public static function setGlParticleShaderLocSize(arg0:hl.Bytes, arg1:Int):Int;
+	@:hlNative("flight", "flight_set_gl_particle_shader_loc_uv_rect")
+	public static function setGlParticleShaderLocUvRect(arg0:hl.Bytes, arg1:Int):Int;
+	@:hlNative("flight", "flight_set_gl_pbr_extension_shader_contribution_samples_transmission_scene_color")
+	public static function setGlPbrExtensionShaderContributionSamplesTransmissionSceneColor(arg0:hl.Bytes, arg1:Bool):Bool;
+	@:hlNative("flight", "flight_set_gl_pbr_extension_shader_contribution_texture_count")
+	public static function setGlPbrExtensionShaderContributionTextureCount(arg0:hl.Bytes, arg1:Int):Int;
+	@:hlNative("flight", "flight_set_gl_pbr_transmission_scene_color")
+	public static function setGlPbrTransmissionSceneColor(arg0:hl.Bytes, arg1:hl.Bytes):Void;
+	@:hlNative("flight", "flight_set_gl_pbr_transmission_scene_color_height")
+	public static function setGlPbrTransmissionSceneColorHeight(arg0:hl.Bytes, arg1:Int):Int;
+	@:hlNative("flight", "flight_set_gl_pbr_transmission_scene_color_mip_level_count")
+	public static function setGlPbrTransmissionSceneColorMipLevelCount(arg0:hl.Bytes, arg1:Int):Int;
+	@:hlNative("flight", "flight_set_gl_pbr_transmission_scene_color_width")
+	public static function setGlPbrTransmissionSceneColorWidth(arg0:hl.Bytes, arg1:Int):Int;
+	@:hlNative("flight", "flight_set_gl_quad_batch_shader_loc_alpha")
+	public static function setGlQuadBatchShaderLocAlpha(arg0:hl.Bytes, arg1:Int):Int;
+	@:hlNative("flight", "flight_set_gl_quad_batch_shader_loc_corner")
+	public static function setGlQuadBatchShaderLocCorner(arg0:hl.Bytes, arg1:Int):Int;
+	@:hlNative("flight", "flight_set_gl_quad_batch_shader_loc_mat_ab")
+	public static function setGlQuadBatchShaderLocMatAb(arg0:hl.Bytes, arg1:Int):Int;
+	@:hlNative("flight", "flight_set_gl_quad_batch_shader_loc_mat_cd")
+	public static function setGlQuadBatchShaderLocMatCd(arg0:hl.Bytes, arg1:Int):Int;
+	@:hlNative("flight", "flight_set_gl_quad_batch_shader_loc_mat_txty")
+	public static function setGlQuadBatchShaderLocMatTxty(arg0:hl.Bytes, arg1:Int):Int;
+	@:hlNative("flight", "flight_set_gl_quad_batch_shader_loc_uv_axis_v")
+	public static function setGlQuadBatchShaderLocUvAxisV(arg0:hl.Bytes, arg1:Int):Int;
+	@:hlNative("flight", "flight_set_gl_quad_batch_shader_loc_uv_origin_axis_u")
+	public static function setGlQuadBatchShaderLocUvOriginAxisU(arg0:hl.Bytes, arg1:Int):Int;
 	@:hlNative("flight", "flight_set_gl_render_options_fragment_stroke_tessellator_mode")
 	public static function setGlRenderOptionsFragmentStrokeTessellatorMode(arg0:hl.Bytes, arg1:Int):Bool;
+	@:hlNative("flight", "flight_set_gl_render_pass_handle_owner_id")
+	public static function setGlRenderPassHandleOwnerId(arg0:hl.Bytes, arg1:haxe.Int64):haxe.Int64;
+	@:hlNative("flight", "flight_set_gl_render_state_options_hosts")
+	public static function setGlRenderStateOptionsHosts(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_set_gl_render_stats_draw_calls")
+	public static function setGlRenderStatsDrawCalls(arg0:hl.Bytes, arg1:Int):Int;
+	@:hlNative("flight", "flight_set_gl_render_stats_framebuffer_binds")
+	public static function setGlRenderStatsFramebufferBinds(arg0:hl.Bytes, arg1:Int):Int;
+	@:hlNative("flight", "flight_set_gl_render_stats_program_switches")
+	public static function setGlRenderStatsProgramSwitches(arg0:hl.Bytes, arg1:Int):Int;
+	@:hlNative("flight", "flight_set_gl_render_stats_texture_binds")
+	public static function setGlRenderStatsTextureBinds(arg0:hl.Bytes, arg1:Int):Int;
+	@:hlNative("flight", "flight_set_gl_render_stats_triangles")
+	public static function setGlRenderStatsTriangles(arg0:hl.Bytes, arg1:Int):Int;
+	@:hlNative("flight", "flight_set_gl_render_stats_uniform_uploads")
+	public static function setGlRenderStatsUniformUploads(arg0:hl.Bytes, arg1:Int):Int;
+	@:hlNative("flight", "flight_set_gl_render_target_snapshot_caller_stencil")
+	public static function setGlRenderTargetSnapshotCallerStencil(arg0:hl.Bytes, arg1:Bool):Bool;
+	@:hlNative("flight", "flight_set_gl_render_target_snapshot_color_attachments")
+	public static function setGlRenderTargetSnapshotColorAttachments(arg0:hl.Bytes, arg1:Int):Int;
+	@:hlNative("flight", "flight_set_gl_render_target_snapshot_height")
+	public static function setGlRenderTargetSnapshotHeight(arg0:hl.Bytes, arg1:Int):Int;
+	@:hlNative("flight", "flight_set_gl_render_target_snapshot_id")
+	public static function setGlRenderTargetSnapshotId(arg0:hl.Bytes, arg1:haxe.Int64):haxe.Int64;
+	@:hlNative("flight", "flight_set_gl_render_target_snapshot_sample_count")
+	public static function setGlRenderTargetSnapshotSampleCount(arg0:hl.Bytes, arg1:Int):Int;
+	@:hlNative("flight", "flight_set_gl_render_target_snapshot_width")
+	public static function setGlRenderTargetSnapshotWidth(arg0:hl.Bytes, arg1:Int):Int;
+	@:hlNative("flight", "flight_set_gl_render_texture_explanation_height")
+	public static function setGlRenderTextureExplanationHeight(arg0:hl.Bytes, arg1:Int):Int;
+	@:hlNative("flight", "flight_set_gl_render_texture_explanation_width")
+	public static function setGlRenderTextureExplanationWidth(arg0:hl.Bytes, arg1:Int):Int;
+	@:hlNative("flight", "flight_set_gl_render_texture_pool_context_id")
+	public static function setGlRenderTexturePoolContextId(arg0:hl.Bytes, arg1:Int):Bool;
+	@:hlNative("flight", "flight_set_gl_render_texture_pool_destroyed")
+	public static function setGlRenderTexturePoolDestroyed(arg0:hl.Bytes, arg1:Bool):Bool;
+	@:hlNative("flight", "flight_set_gl_scene3_dforward_light_list_mesh_count")
+	public static function setGlScene3DforwardLightListMeshCount(arg0:hl.Bytes, arg1:Int):Int;
+	@:hlNative("flight", "flight_set_gl_scene3d_time")
+	public static function setGlScene3dTime(arg0:hl.Bytes, arg1:Single):Void;
+	@:hlNative("flight", "flight_set_gl_scissor_rect_height")
+	public static function setGlScissorRectHeight(arg0:hl.Bytes, arg1:Int):Int;
+	@:hlNative("flight", "flight_set_gl_scissor_rect_width")
+	public static function setGlScissorRectWidth(arg0:hl.Bytes, arg1:Int):Int;
+	@:hlNative("flight", "flight_set_gl_scissor_rect_x")
+	public static function setGlScissorRectX(arg0:hl.Bytes, arg1:Int):Int;
+	@:hlNative("flight", "flight_set_gl_scissor_rect_y")
+	public static function setGlScissorRectY(arg0:hl.Bytes, arg1:Int):Int;
+	@:hlNative("flight", "flight_set_gl_screen_render_target_height")
+	public static function setGlScreenRenderTargetHeight(arg0:hl.Bytes, arg1:Int):Int;
+	@:hlNative("flight", "flight_set_gl_screen_render_target_width")
+	public static function setGlScreenRenderTargetWidth(arg0:hl.Bytes, arg1:Int):Int;
+	@:hlNative("flight", "flight_set_gl_shader_locations_loc_position")
+	public static function setGlShaderLocationsLocPosition(arg0:hl.Bytes, arg1:Int):Int;
+	@:hlNative("flight", "flight_set_gl_shader_locations_loc_tex_coord")
+	public static function setGlShaderLocationsLocTexCoord(arg0:hl.Bytes, arg1:Int):Int;
+	@:hlNative("flight", "flight_set_gl_shape_mesh_alpha")
+	public static function setGlShapeMeshAlpha(arg0:hl.Bytes, arg1:Single):Single;
+	@:hlNative("flight", "flight_set_gl_shape_mesh_binding_position_location")
+	public static function setGlShapeMeshBindingPositionLocation(arg0:hl.Bytes, arg1:Int):Int;
+	@:hlNative("flight", "flight_set_gl_shape_mesh_color")
+	public static function setGlShapeMeshColor(arg0:hl.Bytes, arg1:Int):Int;
+	@:hlNative("flight", "flight_set_gl_shape_mesh_color_scale_bias_shader_position_location")
+	public static function setGlShapeMeshColorScaleBiasShaderPositionLocation(arg0:hl.Bytes, arg1:Int):Int;
+	@:hlNative("flight", "flight_set_gl_shape_mesh_indices")
+	public static function setGlShapeMeshIndices(arg0:hl.Bytes, arg1:hl.Bytes, arg2:Int):Bool;
+	@:hlNative("flight", "flight_set_gl_shape_mesh_vertices")
+	public static function setGlShapeMeshVertices(arg0:hl.Bytes, arg1:hl.Bytes, arg2:Int):Bool;
+	@:hlNative("flight", "flight_set_gl_shape_renderer_data_last_content_id")
+	public static function setGlShapeRendererDataLastContentId(arg0:hl.Bytes, arg1:haxe.Int64):haxe.Int64;
+	@:hlNative("flight", "flight_set_gl_shape_renderer_data_mesh_version")
+	public static function setGlShapeRendererDataMeshVersion(arg0:hl.Bytes, arg1:haxe.Int64):haxe.Int64;
+	@:hlNative("flight", "flight_set_gl_skin_palette_texture_destroyed")
+	public static function setGlSkinPaletteTextureDestroyed(arg0:hl.Bytes, arg1:Bool):Bool;
+	@:hlNative("flight", "flight_set_gl_skin_palette_texture_joint_capacity")
+	public static function setGlSkinPaletteTextureJointCapacity(arg0:hl.Bytes, arg1:Int):Int;
+	@:hlNative("flight", "flight_set_gl_texture_cache_entry_straight_alpha")
+	public static function setGlTextureCacheEntryStraightAlpha(arg0:hl.Bytes, arg1:Bool):Bool;
+	@:hlNative("flight", "flight_set_gl_texture_cache_entry_version")
+	public static function setGlTextureCacheEntryVersion(arg0:hl.Bytes, arg1:Int):Int;
+	@:hlNative("flight", "flight_set_gl_texture_descriptor_anisotropy")
+	public static function setGlTextureDescriptorAnisotropy(arg0:hl.Bytes, arg1:Single):Bool;
+	@:hlNative("flight", "flight_set_gl_texture_descriptor_mipmaps")
+	public static function setGlTextureDescriptorMipmaps(arg0:hl.Bytes, arg1:Bool):Bool;
+	@:hlNative("flight", "flight_set_gl_texture_descriptor_premultiply_alpha")
+	public static function setGlTextureDescriptorPremultiplyAlpha(arg0:hl.Bytes, arg1:Bool):Bool;
+	@:hlNative("flight", "flight_set_gl_texture_realization_straight_alpha")
+	public static function setGlTextureRealizationStraightAlpha(arg0:hl.Bytes, arg1:Bool):Bool;
+	@:hlNative("flight", "flight_set_gl_texture_render_target_caller_owned")
+	public static function setGlTextureRenderTargetCallerOwned(arg0:hl.Bytes, arg1:Bool):Bool;
+	@:hlNative("flight", "flight_set_gl_texture_render_target_destroyed")
+	public static function setGlTextureRenderTargetDestroyed(arg0:hl.Bytes, arg1:Bool):Bool;
+	@:hlNative("flight", "flight_set_gl_uniform_color_scale_bias_shader_loc_corner")
+	public static function setGlUniformColorScaleBiasShaderLocCorner(arg0:hl.Bytes, arg1:Int):Int;
 	@:hlNative("flight", "flight_set_gltf_accessor_count")
 	public static function setGltfAccessorCount(arg0:hl.Bytes, arg1:Float):Float;
 	@:hlNative("flight", "flight_set_gltf_accessor_data_count")
@@ -2070,6 +2354,8 @@ extern class RawS0 {
 	public static function setMeshGeometrySkinBindPose(arg0:hl.Bytes, arg1:hl.Bytes):Void;
 	@:hlNative("flight", "flight_set_mesh_geometry_subsets")
 	public static function setMeshGeometrySubsets(arg0:hl.Bytes, arg1:hl.Bytes, arg2:Int):Void;
+	@:hlNative("flight", "flight_set_mesh_geometry_uv_set_explanation_samples_at_origin")
+	public static function setMeshGeometryUvSetExplanationSamplesAtOrigin(arg0:hl.Bytes, arg1:Bool):Bool;
 	@:hlNative("flight", "flight_set_mesh_geometry_version")
 	public static function setMeshGeometryVersion(arg0:hl.Bytes, arg1:Int):Int;
 	@:hlNative("flight", "flight_set_mesh_geometry_vertex_color0")
@@ -2220,6 +2506,10 @@ extern class RawS0 {
 	public static function setNativeTextDataWidth(arg0:hl.Bytes, arg1:Float):Float;
 	@:hlNative("flight", "flight_set_native_text_text")
 	public static function setNativeTextText(arg0:flight._hl.FlightNode, arg1:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_set_native_window_drop_listener")
+	public static function setNativeWindowDropListener(arg0:hl.Abstract<"FlightNativeWindow">, arg1:hl.Bytes, arg2:hl.Bytes, arg3:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_set_native_window_theme_listener")
+	public static function setNativeWindowThemeListener(arg0:hl.Abstract<"FlightNativeWindow">, arg1:hl.Bytes, arg2:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_set_net_progress_loaded")
 	public static function setNetProgressLoaded(arg0:hl.Bytes, arg1:Int):Int;
 	@:hlNative("flight", "flight_set_net_progress_total")
@@ -2712,294 +3002,4 @@ extern class RawS0 {
 	public static function setPhysics2DabiBodyBufferCount(arg0:hl.Bytes, arg1:Int):Int;
 	@:hlNative("flight", "flight_set_physics2_dabi_body_buffer_required_count")
 	public static function setPhysics2DabiBodyBufferRequiredCount(arg0:hl.Bytes, arg1:Int):Int;
-	@:hlNative("flight", "flight_set_physics2_dabi_capabilities")
-	public static function setPhysics2DabiCapabilities(arg0:hl.Bytes, arg1:Int):Int;
-	@:hlNative("flight", "flight_set_physics2_dabi_command_buffer_byte_length")
-	public static function setPhysics2DabiCommandBufferByteLength(arg0:hl.Bytes, arg1:Int):Int;
-	@:hlNative("flight", "flight_set_physics2_dabi_command_buffer_command_count")
-	public static function setPhysics2DabiCommandBufferCommandCount(arg0:hl.Bytes, arg1:Int):Int;
-	@:hlNative("flight", "flight_set_physics2_dabi_contact_buffer_count")
-	public static function setPhysics2DabiContactBufferCount(arg0:hl.Bytes, arg1:Int):Int;
-	@:hlNative("flight", "flight_set_physics2_dabi_contact_buffer_point_count")
-	public static function setPhysics2DabiContactBufferPointCount(arg0:hl.Bytes, arg1:Int):Int;
-	@:hlNative("flight", "flight_set_physics2_dabi_contact_buffer_required_count")
-	public static function setPhysics2DabiContactBufferRequiredCount(arg0:hl.Bytes, arg1:Int):Int;
-	@:hlNative("flight", "flight_set_physics2_dabi_contact_buffer_required_point_count")
-	public static function setPhysics2DabiContactBufferRequiredPointCount(arg0:hl.Bytes, arg1:Int):Int;
-	@:hlNative("flight", "flight_set_physics2_dabi_execution_result_byte_offset")
-	public static function setPhysics2DabiExecutionResultByteOffset(arg0:hl.Bytes, arg1:Int):Int;
-	@:hlNative("flight", "flight_set_physics2_dabi_execution_result_command_index")
-	public static function setPhysics2DabiExecutionResultCommandIndex(arg0:hl.Bytes, arg1:Int):Int;
-	@:hlNative("flight", "flight_set_physics2_dabi_execution_result_command_kind")
-	public static function setPhysics2DabiExecutionResultCommandKind(arg0:hl.Bytes, arg1:Int):Int;
-	@:hlNative("flight", "flight_set_physics2_dabi_joint_buffer_count")
-	public static function setPhysics2DabiJointBufferCount(arg0:hl.Bytes, arg1:Int):Int;
-	@:hlNative("flight", "flight_set_physics2_dabi_joint_buffer_required_count")
-	public static function setPhysics2DabiJointBufferRequiredCount(arg0:hl.Bytes, arg1:Int):Int;
-	@:hlNative("flight", "flight_set_physics2_dabi_query_buffer_count")
-	public static function setPhysics2DabiQueryBufferCount(arg0:hl.Bytes, arg1:Int):Int;
-	@:hlNative("flight", "flight_set_physics2_dabi_query_buffer_required_count")
-	public static function setPhysics2DabiQueryBufferRequiredCount(arg0:hl.Bytes, arg1:Int):Int;
-	@:hlNative("flight", "flight_set_physics2_dabi_version")
-	public static function setPhysics2DabiVersion(arg0:hl.Bytes, arg1:Int):Int;
-	@:hlNative("flight", "flight_set_physics2_dbroken_joint_force_x")
-	public static function setPhysics2DbrokenJointForceX(arg0:hl.Bytes, arg1:Float):Float;
-	@:hlNative("flight", "flight_set_physics2_dbroken_joint_force_y")
-	public static function setPhysics2DbrokenJointForceY(arg0:hl.Bytes, arg1:Float):Float;
-	@:hlNative("flight", "flight_set_physics2_dbroken_joint_torque")
-	public static function setPhysics2DbrokenJointTorque(arg0:hl.Bytes, arg1:Float):Float;
-	@:hlNative("flight", "flight_set_physics2_dcollider_filter_category_bits")
-	public static function setPhysics2DcolliderFilterCategoryBits(arg0:hl.Bytes, arg1:Int):Int;
-	@:hlNative("flight", "flight_set_physics2_dcollider_filter_group_index")
-	public static function setPhysics2DcolliderFilterGroupIndex(arg0:hl.Bytes, arg1:Int):Int;
-	@:hlNative("flight", "flight_set_physics2_dcollider_filter_mask_bits")
-	public static function setPhysics2DcolliderFilterMaskBits(arg0:hl.Bytes, arg1:Int):Int;
-	@:hlNative("flight", "flight_set_physics2_dcollision_filter_category_bits")
-	public static function setPhysics2DcollisionFilterCategoryBits(arg0:hl.Bytes, arg1:Int):Int;
-	@:hlNative("flight", "flight_set_physics2_dcollision_filter_group_index")
-	public static function setPhysics2DcollisionFilterGroupIndex(arg0:hl.Bytes, arg1:Int):Int;
-	@:hlNative("flight", "flight_set_physics2_dcollision_filter_mask_bits")
-	public static function setPhysics2DcollisionFilterMaskBits(arg0:hl.Bytes, arg1:Int):Int;
-	@:hlNative("flight", "flight_set_physics2_dcontact_body_a")
-	public static function setPhysics2DcontactBodyA(arg0:hl.Bytes, arg1:Int):Int;
-	@:hlNative("flight", "flight_set_physics2_dcontact_body_b")
-	public static function setPhysics2DcontactBodyB(arg0:hl.Bytes, arg1:Int):Int;
-	@:hlNative("flight", "flight_set_physics2_dcontact_collider_a")
-	public static function setPhysics2DcontactColliderA(arg0:hl.Bytes, arg1:Int):Int;
-	@:hlNative("flight", "flight_set_physics2_dcontact_collider_b")
-	public static function setPhysics2DcontactColliderB(arg0:hl.Bytes, arg1:Int):Int;
-	@:hlNative("flight", "flight_set_physics2_dcontact_enabled")
-	public static function setPhysics2DcontactEnabled(arg0:hl.Bytes, arg1:Bool):Bool;
-	@:hlNative("flight", "flight_set_physics2_dcontact_friction")
-	public static function setPhysics2DcontactFriction(arg0:hl.Bytes, arg1:Float):Float;
-	@:hlNative("flight", "flight_set_physics2_dcontact_normal_x")
-	public static function setPhysics2DcontactNormalX(arg0:hl.Bytes, arg1:Float):Float;
-	@:hlNative("flight", "flight_set_physics2_dcontact_normal_y")
-	public static function setPhysics2DcontactNormalY(arg0:hl.Bytes, arg1:Float):Float;
-	@:hlNative("flight", "flight_set_physics2_dcontact_point_bias")
-	public static function setPhysics2DcontactPointBias(arg0:hl.Bytes, arg1:Float):Float;
-	@:hlNative("flight", "flight_set_physics2_dcontact_point_count")
-	public static function setPhysics2DcontactPointCount(arg0:hl.Bytes, arg1:Int):Int;
-	@:hlNative("flight", "flight_set_physics2_dcontact_point_depth")
-	public static function setPhysics2DcontactPointDepth(arg0:hl.Bytes, arg1:Float):Float;
-	@:hlNative("flight", "flight_set_physics2_dcontact_point_feature_id")
-	public static function setPhysics2DcontactPointFeatureId(arg0:hl.Bytes, arg1:haxe.Int64):haxe.Int64;
-	@:hlNative("flight", "flight_set_physics2_dcontact_point_normal_impulse")
-	public static function setPhysics2DcontactPointNormalImpulse(arg0:hl.Bytes, arg1:Float):Float;
-	@:hlNative("flight", "flight_set_physics2_dcontact_point_normal_mass")
-	public static function setPhysics2DcontactPointNormalMass(arg0:hl.Bytes, arg1:Float):Float;
-	@:hlNative("flight", "flight_set_physics2_dcontact_point_r_ax")
-	public static function setPhysics2DcontactPointRAx(arg0:hl.Bytes, arg1:Float):Float;
-	@:hlNative("flight", "flight_set_physics2_dcontact_point_r_ay")
-	public static function setPhysics2DcontactPointRAy(arg0:hl.Bytes, arg1:Float):Float;
-	@:hlNative("flight", "flight_set_physics2_dcontact_point_r_bx")
-	public static function setPhysics2DcontactPointRBx(arg0:hl.Bytes, arg1:Float):Float;
-	@:hlNative("flight", "flight_set_physics2_dcontact_point_r_by")
-	public static function setPhysics2DcontactPointRBy(arg0:hl.Bytes, arg1:Float):Float;
-	@:hlNative("flight", "flight_set_physics2_dcontact_point_tangent_impulse")
-	public static function setPhysics2DcontactPointTangentImpulse(arg0:hl.Bytes, arg1:Float):Float;
-	@:hlNative("flight", "flight_set_physics2_dcontact_point_tangent_mass")
-	public static function setPhysics2DcontactPointTangentMass(arg0:hl.Bytes, arg1:Float):Float;
-	@:hlNative("flight", "flight_set_physics2_dcontact_point_x")
-	public static function setPhysics2DcontactPointX(arg0:hl.Bytes, arg1:Float):Float;
-	@:hlNative("flight", "flight_set_physics2_dcontact_point_y")
-	public static function setPhysics2DcontactPointY(arg0:hl.Bytes, arg1:Float):Float;
-	@:hlNative("flight", "flight_set_physics2_dcontact_restitution")
-	public static function setPhysics2DcontactRestitution(arg0:hl.Bytes, arg1:Float):Float;
-	@:hlNative("flight", "flight_set_physics2_dcontact_sensor")
-	public static function setPhysics2DcontactSensor(arg0:hl.Bytes, arg1:Bool):Bool;
-	@:hlNative("flight", "flight_set_physics2_dcontact_touching")
-	public static function setPhysics2DcontactTouching(arg0:hl.Bytes, arg1:Bool):Bool;
-	@:hlNative("flight", "flight_set_physics2_ddebug_circle_body_a")
-	public static function setPhysics2DdebugCircleBodyA(arg0:hl.Bytes, arg1:Int):Int;
-	@:hlNative("flight", "flight_set_physics2_ddebug_circle_body_b")
-	public static function setPhysics2DdebugCircleBodyB(arg0:hl.Bytes, arg1:Int):Int;
-	@:hlNative("flight", "flight_set_physics2_ddebug_circle_radius")
-	public static function setPhysics2DdebugCircleRadius(arg0:hl.Bytes, arg1:Float):Float;
-	@:hlNative("flight", "flight_set_physics2_ddebug_circle_x")
-	public static function setPhysics2DdebugCircleX(arg0:hl.Bytes, arg1:Float):Float;
-	@:hlNative("flight", "flight_set_physics2_ddebug_circle_y")
-	public static function setPhysics2DdebugCircleY(arg0:hl.Bytes, arg1:Float):Float;
-	@:hlNative("flight", "flight_set_physics2_ddebug_geometry_circle_count")
-	public static function setPhysics2DdebugGeometryCircleCount(arg0:hl.Bytes, arg1:Int):Int;
-	@:hlNative("flight", "flight_set_physics2_ddebug_geometry_line_count")
-	public static function setPhysics2DdebugGeometryLineCount(arg0:hl.Bytes, arg1:Int):Int;
-	@:hlNative("flight", "flight_set_physics2_ddebug_line_body_a")
-	public static function setPhysics2DdebugLineBodyA(arg0:hl.Bytes, arg1:Int):Int;
-	@:hlNative("flight", "flight_set_physics2_ddebug_line_body_b")
-	public static function setPhysics2DdebugLineBodyB(arg0:hl.Bytes, arg1:Int):Int;
-	@:hlNative("flight", "flight_set_physics2_ddebug_line_x0")
-	public static function setPhysics2DdebugLineX0(arg0:hl.Bytes, arg1:Float):Float;
-	@:hlNative("flight", "flight_set_physics2_ddebug_line_x1")
-	public static function setPhysics2DdebugLineX1(arg0:hl.Bytes, arg1:Float):Float;
-	@:hlNative("flight", "flight_set_physics2_ddebug_line_y0")
-	public static function setPhysics2DdebugLineY0(arg0:hl.Bytes, arg1:Float):Float;
-	@:hlNative("flight", "flight_set_physics2_ddebug_line_y1")
-	public static function setPhysics2DdebugLineY1(arg0:hl.Bytes, arg1:Float):Float;
-	@:hlNative("flight", "flight_set_physics2_ddistance_joint_options_length")
-	public static function setPhysics2DdistanceJointOptionsLength(arg0:hl.Bytes, arg1:Float):Float;
-	@:hlNative("flight", "flight_set_physics2_dgear_joint_options_constant")
-	public static function setPhysics2DgearJointOptionsConstant(arg0:hl.Bytes, arg1:Float):Float;
-	@:hlNative("flight", "flight_set_physics2_dguard_state_enabled")
-	public static function setPhysics2DguardStateEnabled(arg0:hl.Bytes, arg1:Bool):Bool;
-	@:hlNative("flight", "flight_set_physics2_djoint_options_body_a")
-	public static function setPhysics2DjointOptionsBodyA(arg0:hl.Bytes, arg1:Int):Int;
-	@:hlNative("flight", "flight_set_physics2_djoint_options_body_b")
-	public static function setPhysics2DjointOptionsBodyB(arg0:hl.Bytes, arg1:Int):Int;
-	@:hlNative("flight", "flight_set_physics2_djoint_reaction_force_x")
-	public static function setPhysics2DjointReactionForceX(arg0:hl.Bytes, arg1:Float):Float;
-	@:hlNative("flight", "flight_set_physics2_djoint_reaction_force_y")
-	public static function setPhysics2DjointReactionForceY(arg0:hl.Bytes, arg1:Float):Float;
-	@:hlNative("flight", "flight_set_physics2_djoint_reaction_torque")
-	public static function setPhysics2DjointReactionTorque(arg0:hl.Bytes, arg1:Float):Float;
-	@:hlNative("flight", "flight_set_physics2_djoint_resolution_body_a")
-	public static function setPhysics2DjointResolutionBodyA(arg0:hl.Bytes, arg1:Int):Int;
-	@:hlNative("flight", "flight_set_physics2_djoint_resolution_body_a_found")
-	public static function setPhysics2DjointResolutionBodyAFound(arg0:hl.Bytes, arg1:Bool):Bool;
-	@:hlNative("flight", "flight_set_physics2_djoint_resolution_body_a_used")
-	public static function setPhysics2DjointResolutionBodyAUsed(arg0:hl.Bytes, arg1:Bool):Bool;
-	@:hlNative("flight", "flight_set_physics2_djoint_resolution_body_b")
-	public static function setPhysics2DjointResolutionBodyB(arg0:hl.Bytes, arg1:Int):Int;
-	@:hlNative("flight", "flight_set_physics2_djoint_resolution_body_b_found")
-	public static function setPhysics2DjointResolutionBodyBFound(arg0:hl.Bytes, arg1:Bool):Bool;
-	@:hlNative("flight", "flight_set_physics2_djoint_resolution_explanation_ready_count")
-	public static function setPhysics2DjointResolutionExplanationReadyCount(arg0:hl.Bytes, arg1:Int):Int;
-	@:hlNative("flight", "flight_set_physics2_djoint_resolution_joint_index")
-	public static function setPhysics2DjointResolutionJointIndex(arg0:hl.Bytes, arg1:Int):Int;
-	@:hlNative("flight", "flight_set_physics2_djoint_resolution_solver_registered")
-	public static function setPhysics2DjointResolutionSolverRegistered(arg0:hl.Bytes, arg1:Bool):Bool;
-	@:hlNative("flight", "flight_set_physics2_dmass_data_center_x")
-	public static function setPhysics2DmassDataCenterX(arg0:hl.Bytes, arg1:Float):Float;
-	@:hlNative("flight", "flight_set_physics2_dmass_data_center_y")
-	public static function setPhysics2DmassDataCenterY(arg0:hl.Bytes, arg1:Float):Float;
-	@:hlNative("flight", "flight_set_physics2_dmass_data_inertia")
-	public static function setPhysics2DmassDataInertia(arg0:hl.Bytes, arg1:Float):Float;
-	@:hlNative("flight", "flight_set_physics2_dmass_data_mass")
-	public static function setPhysics2DmassDataMass(arg0:hl.Bytes, arg1:Float):Float;
-	@:hlNative("flight", "flight_set_physics2_dmaterial_density")
-	public static function setPhysics2DmaterialDensity(arg0:hl.Bytes, arg1:Float):Float;
-	@:hlNative("flight", "flight_set_physics2_dmaterial_friction")
-	public static function setPhysics2DmaterialFriction(arg0:hl.Bytes, arg1:Float):Float;
-	@:hlNative("flight", "flight_set_physics2_dmaterial_restitution")
-	public static function setPhysics2DmaterialRestitution(arg0:hl.Bytes, arg1:Float):Float;
-	@:hlNative("flight", "flight_set_physics2_dmouse_joint_options_body")
-	public static function setPhysics2DmouseJointOptionsBody(arg0:hl.Bytes, arg1:Int):Int;
-	@:hlNative("flight", "flight_set_physics2_dmouse_joint_options_max_force")
-	public static function setPhysics2DmouseJointOptionsMaxForce(arg0:hl.Bytes, arg1:Float):Float;
-	@:hlNative("flight", "flight_set_physics2_dmouse_joint_options_target_x")
-	public static function setPhysics2DmouseJointOptionsTargetX(arg0:hl.Bytes, arg1:Float):Float;
-	@:hlNative("flight", "flight_set_physics2_dmouse_joint_options_target_y")
-	public static function setPhysics2DmouseJointOptionsTargetY(arg0:hl.Bytes, arg1:Float):Float;
-	@:hlNative("flight", "flight_set_physics2_dpulley_joint_options_constant")
-	public static function setPhysics2DpulleyJointOptionsConstant(arg0:hl.Bytes, arg1:Float):Float;
-	@:hlNative("flight", "flight_set_physics2_dpulley_joint_options_ground_anchor_ax")
-	public static function setPhysics2DpulleyJointOptionsGroundAnchorAx(arg0:hl.Bytes, arg1:Float):Float;
-	@:hlNative("flight", "flight_set_physics2_dpulley_joint_options_ground_anchor_ay")
-	public static function setPhysics2DpulleyJointOptionsGroundAnchorAy(arg0:hl.Bytes, arg1:Float):Float;
-	@:hlNative("flight", "flight_set_physics2_dpulley_joint_options_ground_anchor_bx")
-	public static function setPhysics2DpulleyJointOptionsGroundAnchorBx(arg0:hl.Bytes, arg1:Float):Float;
-	@:hlNative("flight", "flight_set_physics2_dpulley_joint_options_ground_anchor_by")
-	public static function setPhysics2DpulleyJointOptionsGroundAnchorBy(arg0:hl.Bytes, arg1:Float):Float;
-	@:hlNative("flight", "flight_set_physics2_dquery_filter_category_bits")
-	public static function setPhysics2DqueryFilterCategoryBits(arg0:hl.Bytes, arg1:Int):Int;
-	@:hlNative("flight", "flight_set_physics2_dquery_filter_include_dynamic")
-	public static function setPhysics2DqueryFilterIncludeDynamic(arg0:hl.Bytes, arg1:Bool):Bool;
-	@:hlNative("flight", "flight_set_physics2_dquery_filter_include_kinematic")
-	public static function setPhysics2DqueryFilterIncludeKinematic(arg0:hl.Bytes, arg1:Bool):Bool;
-	@:hlNative("flight", "flight_set_physics2_dquery_filter_include_sensors")
-	public static function setPhysics2DqueryFilterIncludeSensors(arg0:hl.Bytes, arg1:Bool):Bool;
-	@:hlNative("flight", "flight_set_physics2_dquery_filter_include_static")
-	public static function setPhysics2DqueryFilterIncludeStatic(arg0:hl.Bytes, arg1:Bool):Bool;
-	@:hlNative("flight", "flight_set_physics2_dquery_filter_mask_bits")
-	public static function setPhysics2DqueryFilterMaskBits(arg0:hl.Bytes, arg1:Int):Int;
-	@:hlNative("flight", "flight_set_physics2_dquery_hit_collider_index")
-	public static function setPhysics2DqueryHitColliderIndex(arg0:hl.Bytes, arg1:Int):Int;
-	@:hlNative("flight", "flight_set_physics2_dquery_result_hit_count")
-	public static function setPhysics2DqueryResultHitCount(arg0:hl.Bytes, arg1:Int):Int;
-	@:hlNative("flight", "flight_set_physics2_dray_hit_collider_index")
-	public static function setPhysics2DrayHitColliderIndex(arg0:hl.Bytes, arg1:Int):Int;
-	@:hlNative("flight", "flight_set_physics2_dray_hit_fraction")
-	public static function setPhysics2DrayHitFraction(arg0:hl.Bytes, arg1:Float):Float;
-	@:hlNative("flight", "flight_set_physics2_dray_hit_normal_x")
-	public static function setPhysics2DrayHitNormalX(arg0:hl.Bytes, arg1:Float):Float;
-	@:hlNative("flight", "flight_set_physics2_dray_hit_normal_y")
-	public static function setPhysics2DrayHitNormalY(arg0:hl.Bytes, arg1:Float):Float;
-	@:hlNative("flight", "flight_set_physics2_dray_hit_x")
-	public static function setPhysics2DrayHitX(arg0:hl.Bytes, arg1:Float):Float;
-	@:hlNative("flight", "flight_set_physics2_dray_hit_y")
-	public static function setPhysics2DrayHitY(arg0:hl.Bytes, arg1:Float):Float;
-	@:hlNative("flight", "flight_set_physics2_dray_result_hit_count")
-	public static function setPhysics2DrayResultHitCount(arg0:hl.Bytes, arg1:Int):Int;
-	@:hlNative("flight", "flight_set_physics2_drope_joint_options_max_length")
-	public static function setPhysics2DropeJointOptionsMaxLength(arg0:hl.Bytes, arg1:Float):Float;
-	@:hlNative("flight", "flight_set_physics2_dshape_cast_result_collider_index")
-	public static function setPhysics2DshapeCastResultColliderIndex(arg0:hl.Bytes, arg1:Int):Int;
-	@:hlNative("flight", "flight_set_physics2_dshape_cast_result_fraction")
-	public static function setPhysics2DshapeCastResultFraction(arg0:hl.Bytes, arg1:Float):Float;
-	@:hlNative("flight", "flight_set_physics2_dshape_cast_result_hit")
-	public static function setPhysics2DshapeCastResultHit(arg0:hl.Bytes, arg1:Bool):Bool;
-	@:hlNative("flight", "flight_set_physics2_dshape_cast_result_normal_x")
-	public static function setPhysics2DshapeCastResultNormalX(arg0:hl.Bytes, arg1:Float):Float;
-	@:hlNative("flight", "flight_set_physics2_dshape_cast_result_normal_y")
-	public static function setPhysics2DshapeCastResultNormalY(arg0:hl.Bytes, arg1:Float):Float;
-	@:hlNative("flight", "flight_set_physics2_dshape_cast_result_x")
-	public static function setPhysics2DshapeCastResultX(arg0:hl.Bytes, arg1:Float):Float;
-	@:hlNative("flight", "flight_set_physics2_dshape_cast_result_y")
-	public static function setPhysics2DshapeCastResultY(arg0:hl.Bytes, arg1:Float):Float;
-	@:hlNative("flight", "flight_set_physics2_dsolver_config_allow_sleeping")
-	public static function setPhysics2DsolverConfigAllowSleeping(arg0:hl.Bytes, arg1:Bool):Bool;
-	@:hlNative("flight", "flight_set_physics2_dsolver_config_continuous_collision")
-	public static function setPhysics2DsolverConfigContinuousCollision(arg0:hl.Bytes, arg1:Bool):Bool;
-	@:hlNative("flight", "flight_set_physics2_dsolver_config_max_ccd_rotation_substeps")
-	public static function setPhysics2DsolverConfigMaxCcdRotationSubsteps(arg0:hl.Bytes, arg1:Int):Int;
-	@:hlNative("flight", "flight_set_physics2_dsolver_config_max_ccd_substeps")
-	public static function setPhysics2DsolverConfigMaxCcdSubsteps(arg0:hl.Bytes, arg1:Int):Int;
-	@:hlNative("flight", "flight_set_physics2_dsolver_config_penetration_slop")
-	public static function setPhysics2DsolverConfigPenetrationSlop(arg0:hl.Bytes, arg1:Float):Float;
-	@:hlNative("flight", "flight_set_physics2_dsolver_config_position_correction")
-	public static function setPhysics2DsolverConfigPositionCorrection(arg0:hl.Bytes, arg1:Float):Float;
-	@:hlNative("flight", "flight_set_physics2_dsolver_config_position_iterations")
-	public static function setPhysics2DsolverConfigPositionIterations(arg0:hl.Bytes, arg1:Int):Int;
-	@:hlNative("flight", "flight_set_physics2_dsolver_config_restitution_threshold")
-	public static function setPhysics2DsolverConfigRestitutionThreshold(arg0:hl.Bytes, arg1:Float):Float;
-	@:hlNative("flight", "flight_set_physics2_dsolver_config_sleep_angular_threshold")
-	public static function setPhysics2DsolverConfigSleepAngularThreshold(arg0:hl.Bytes, arg1:Float):Float;
-	@:hlNative("flight", "flight_set_physics2_dsolver_config_sleep_linear_threshold")
-	public static function setPhysics2DsolverConfigSleepLinearThreshold(arg0:hl.Bytes, arg1:Float):Float;
-	@:hlNative("flight", "flight_set_physics2_dsolver_config_time_to_sleep")
-	public static function setPhysics2DsolverConfigTimeToSleep(arg0:hl.Bytes, arg1:Float):Float;
-	@:hlNative("flight", "flight_set_physics2_dsolver_config_velocity_iterations")
-	public static function setPhysics2DsolverConfigVelocityIterations(arg0:hl.Bytes, arg1:Int):Int;
-	@:hlNative("flight", "flight_set_physics2_dsolver_config_warm_starting")
-	public static function setPhysics2DsolverConfigWarmStarting(arg0:hl.Bytes, arg1:Bool):Bool;
-	@:hlNative("flight", "flight_set_physics2_dstep_explanation_body_state_valid")
-	public static function setPhysics2DstepExplanationBodyStateValid(arg0:hl.Bytes, arg1:Bool):Bool;
-	@:hlNative("flight", "flight_set_physics2_dstep_explanation_contact_state_valid")
-	public static function setPhysics2DstepExplanationContactStateValid(arg0:hl.Bytes, arg1:Bool):Bool;
-	@:hlNative("flight", "flight_set_physics2_dstep_explanation_gravity_valid")
-	public static function setPhysics2DstepExplanationGravityValid(arg0:hl.Bytes, arg1:Bool):Bool;
-	@:hlNative("flight", "flight_set_physics2_dstep_explanation_joint_state_valid")
-	public static function setPhysics2DstepExplanationJointStateValid(arg0:hl.Bytes, arg1:Bool):Bool;
-	@:hlNative("flight", "flight_set_physics2_dstep_explanation_position_iterations_valid")
-	public static function setPhysics2DstepExplanationPositionIterationsValid(arg0:hl.Bytes, arg1:Bool):Bool;
-	@:hlNative("flight", "flight_set_physics2_dstep_explanation_previous_timestep_valid")
-	public static function setPhysics2DstepExplanationPreviousTimestepValid(arg0:hl.Bytes, arg1:Bool):Bool;
-	@:hlNative("flight", "flight_set_physics2_dstep_explanation_solver_config_valid")
-	public static function setPhysics2DstepExplanationSolverConfigValid(arg0:hl.Bytes, arg1:Bool):Bool;
-	@:hlNative("flight", "flight_set_physics2_dstep_explanation_timestep_valid")
-	public static function setPhysics2DstepExplanationTimestepValid(arg0:hl.Bytes, arg1:Bool):Bool;
-	@:hlNative("flight", "flight_set_physics2_dstep_explanation_velocity_iterations_valid")
-	public static function setPhysics2DstepExplanationVelocityIterationsValid(arg0:hl.Bytes, arg1:Bool):Bool;
-	@:hlNative("flight", "flight_set_physics2_dworld_gravity_x")
-	public static function setPhysics2DworldGravityX(arg0:hl.Bytes, arg1:Float):Float;
-	@:hlNative("flight", "flight_set_physics2_dworld_gravity_y")
-	public static function setPhysics2DworldGravityY(arg0:hl.Bytes, arg1:Float):Float;
-	@:hlNative("flight", "flight_set_physics2_dworld_next_body_index")
-	public static function setPhysics2DworldNextBodyIndex(arg0:hl.Bytes, arg1:Int):Int;
-	@:hlNative("flight", "flight_set_physics2_dworld_previous_timestep")
-	public static function setPhysics2DworldPreviousTimestep(arg0:hl.Bytes, arg1:Float):Float;
-	@:hlNative("flight", "flight_set_physics2_dworld_solve_island_body_counts")
-	public static function setPhysics2DworldSolveIslandBodyCounts(arg0:hl.Bytes, arg1:hl.Bytes, arg2:Int):Bool;
-	@:hlNative("flight", "flight_set_physics2_dworld_solve_island_body_indices")
-	public static function setPhysics2DworldSolveIslandBodyIndices(arg0:hl.Bytes, arg1:hl.Bytes, arg2:Int):Bool;
 }

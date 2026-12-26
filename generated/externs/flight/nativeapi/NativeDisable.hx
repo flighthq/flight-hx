@@ -26,6 +26,10 @@ private extern class Bindings {
 	public static function disableFlowGuards(a0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_disable_geometry_pool_guards")
 	public static function disableGeometryPoolGuards():Void;
+	@:hlNative("flight", "flight_disable_gl_effect_guards")
+	public static function disableGlEffectGuards(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_disable_gl_scene_render_guards")
+	public static function disableGlSceneRenderGuards(a0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_disable_glyph_atlas_guards")
 	public static function disableGlyphAtlasGuards(a0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_disable_interaction_guards")
@@ -111,6 +115,10 @@ private extern class Bindings {
 	public static function disableFlowGuards(a0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_disable_geometry_pool_guards")
 	public static function disableGeometryPoolGuards():Void;
+	@:native("flight_disable_gl_effect_guards")
+	public static function disableGlEffectGuards(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_disable_gl_scene_render_guards")
+	public static function disableGlSceneRenderGuards(a0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_disable_glyph_atlas_guards")
 	public static function disableGlyphAtlasGuards(a0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_disable_interaction_guards")
@@ -252,6 +260,20 @@ class NativeDisable {
 		Bindings.disableGeometryPoolGuards();
 		#else
 		Bindings.disableGeometryPoolGuards();
+		#end
+	}
+	public static inline function disableGlEffectGuards(a0:flight.nativeapi.Handles.HandleGlRenderState):Void {
+		#if hl
+		Bindings.disableGlEffectGuards((a0 == null ? null : a0.raw));
+		#else
+		Bindings.disableGlEffectGuards((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function disableGlSceneRenderGuards(a0:flight.nativeapi.Handles.HandleGlRenderState):Void {
+		#if hl
+		Bindings.disableGlSceneRenderGuards((a0 == null ? null : a0.raw));
+		#else
+		Bindings.disableGlSceneRenderGuards((a0 == null ? null : a0.raw));
 		#end
 	}
 	public static inline function disableGlyphAtlasGuards(a0:flight.nativeapi.Handles.HandleRefOfGlyphAtlas):Void {

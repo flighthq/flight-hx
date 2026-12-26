@@ -14,6 +14,10 @@ private extern class Bindings {
 	public static function explainAmf3ValueEncode(a0:hl.Bytes):hl.Bytes;
 	@:hlNative("flight", "flight_explain_asset_load")
 	public static function explainAssetLoad(a0:hl.Bytes, a1:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_explain_audio_codecs_host_decode")
+	public static function explainAudioCodecsHostDecode(a0:hl.Bytes, a1:hl.Bytes, a2:Int, a3:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_explain_audio_codecs_host_options")
+	public static function explainAudioCodecsHostOptions(a0:hl.Bytes):hl.Bytes;
 	@:hlNative("flight", "flight_explain_audio_device_effect")
 	public static function explainAudioDeviceEffect(a0:hl.Bytes, a1:hl.Bytes):Int;
 	@:hlNative("flight", "flight_explain_audio_mixer_effect")
@@ -34,8 +38,14 @@ private extern class Bindings {
 	public static function explainBitmapReadback(a0:hl.Bytes, a1:hl.Bytes, a2:Int, a3:Int):hl.Bytes;
 	@:hlNative("flight", "flight_explain_bitmap_text_missing_glyphs")
 	public static function explainBitmapTextMissingGlyphs(a0:hl.Bytes, a1:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_explain_caller_gl_context_failure")
+	public static function explainCallerGlContextFailure():hl.Bytes;
 	@:hlNative("flight", "flight_explain_camera_3d_view")
 	public static function explainCamera3dView(a0:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_explain_canvas_render_texture__texture")
+	public static function explainCanvasRenderTexture_texture(a0:hl.Bytes, a1:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_explain_canvas_scene2d_text_raster")
+	public static function explainCanvasScene2dTextRaster(a0:hl.Bytes, a1:hl.Bytes, a2:hl.Bytes, a3:Int):Void;
 	@:hlNative("flight", "flight_explain_canvas_text_raster")
 	public static function explainCanvasTextRaster(a0:hl.Bytes, a1:hl.Bytes, a2:hl.Bytes):Void;
 	@:hlNative("flight", "flight_explain_clip_region")
@@ -66,12 +76,62 @@ private extern class Bindings {
 	public static function explainFlightDocumentSceneTokenSubstitution(a0:hl.Bytes, a1:hl.Bytes):hl.Bytes;
 	@:hlNative("flight", "flight_explain_flight_document_text")
 	public static function explainFlightDocumentText(a0:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_explain_gl_custom_sampler_lod_bias")
+	public static function explainGlCustomSamplerLodBias(a0:Single):hl.Bytes;
+	@:hlNative("flight", "flight_explain_gl_custom_shader_batch")
+	public static function explainGlCustomShaderBatch(a0:hl.Bytes, a1:hl.Bytes, a2:flight._hl.FlightNode):hl.Bytes;
+	@:hlNative("flight", "flight_explain_gl_custom_shader_program")
+	public static function explainGlCustomShaderProgram(a0:hl.Bytes, a1:hl.Bytes, a2:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_explain_gl_custom_texture")
+	public static function explainGlCustomTexture(a0:hl.Bytes, a1:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_explain_gl_effect_application")
+	public static function explainGlEffectApplication(a0:hl.Bytes, a1:hl.Bytes, a2:Int, a3:Bool, a4:Int):hl.Bytes;
+	@:hlNative("flight", "flight_explain_gl_effect_padding")
+	public static function explainGlEffectPadding(a0:hl.Bytes, a1:hl.Bytes, a2:hl.Bytes, a3:Int):Void;
+	@:hlNative("flight", "flight_explain_gl_mesh_geometry_uv_sets")
+	public static function explainGlMeshGeometryUvSets(a0:hl.Bytes, a1:hl.Bytes, a2:Int):hl.Bytes;
+	@:hlNative("flight", "flight_explain_gl_pbr_extensions")
+	public static function explainGlPbrExtensions(a0:hl.Bytes, a1:hl.Bytes, a2:Int):hl.Bytes;
+	@:hlNative("flight", "flight_explain_gl_pbr_extensions_result_free")
+	public static function explainGlPbrExtensionsResultFree(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_explain_gl_pbr_extensions_result_get")
+	public static function explainGlPbrExtensionsResultGet(a0:hl.Bytes, a1:Int):hl.Bytes;
+	@:hlNative("flight", "flight_explain_gl_pbr_extensions_result_len")
+	public static function explainGlPbrExtensionsResultLen(a0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_explain_gl_render_registries_misses")
+	public static function explainGlRenderRegistriesMisses(a0:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_explain_gl_render_texture__texture2_d")
+	public static function explainGlRenderTexture_texture2D(a0:hl.Bytes, a1:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_explain_gl_scene2d_coverage")
+	public static function explainGlScene2dCoverage(a0:hl.Bytes, a1:hl.Bytes, a2:hl.Bytes, a3:hl.Bytes):Void;
+	@:hlNative("flight", "flight_explain_gl_scene3d_coverage")
+	public static function explainGlScene3dCoverage(a0:hl.Bytes, a1:hl.Bytes, a2:hl.Bytes, a3:hl.Bytes):Void;
+	@:hlNative("flight", "flight_explain_gl_scene3d_forward_light_selection")
+	public static function explainGlScene3dForwardLightSelection(a0:hl.Bytes, a1:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_explain_gl_scene_2d_pipeline_coverage")
+	public static function explainGlScene2dPipelineCoverage(a0:hl.Bytes, a1:flight._hl.FlightNode):hl.Bytes;
+	@:hlNative("flight", "flight_explain_gl_texture_render_target")
+	public static function explainGlTextureRenderTarget(a0:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_explain_gl_texture_resolution__texture")
+	public static function explainGlTextureResolution_texture(a0:hl.Bytes, a1:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_explain_gl_vector_clip")
+	public static function explainGlVectorClip(a0:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_explain_glsl_to_wgsl")
+	public static function explainGlslToWgsl(a0:hl.Bytes, a1:Int):hl.Bytes;
 	@:hlNative("flight", "flight_explain_glyph_atlas_entry")
 	public static function explainGlyphAtlasEntry(a0:hl.Bytes, a1:Int):hl.Bytes;
+	@:hlNative("flight", "flight_explain_headless_host")
+	public static function explainHeadlessHost(a0:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_explain_headless_screen_render_target_read_back")
+	public static function explainHeadlessScreenRenderTargetReadBack(a0:hl.Bytes, a1:haxe.Int64):hl.Bytes;
 	@:hlNative("flight", "flight_explain_host_capability_slot")
 	public static function explainHostCapabilitySlot(a0:hl.Bytes, a1:hl.Bytes, a2:hl.Bytes, a3:Bool, a4:hl.Bytes, a5:hl.Bytes, a6:hl.Bytes):hl.Bytes;
 	@:hlNative("flight", "flight_explain_host_print_capability")
 	public static function explainHostPrintCapability(a0:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_explain_image_codecs_host_decode")
+	public static function explainImageCodecsHostDecode(a0:hl.Bytes, a1:hl.Bytes, a2:Int, a3:hl.Bytes, a4:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_explain_image_codecs_host_encode")
+	public static function explainImageCodecsHostEncode(a0:hl.Bytes, a1:hl.Bytes, a2:hl.Bytes, a3:hl.Bytes):hl.Bytes;
 	@:hlNative("flight", "flight_explain_image_resource_reference_resolution")
 	public static function explainImageResourceReferenceResolution(a0:hl.Bytes):hl.Bytes;
 	@:hlNative("flight", "flight_explain_interaction_hit_eligibility")
@@ -82,6 +142,10 @@ private extern class Bindings {
 	public static function explainLifecycleOperation(a0:hl.Bytes, a1:Int):hl.Bytes;
 	@:hlNative("flight", "flight_explain_morph_shape_gradient_endpoints")
 	public static function explainMorphShapeGradientEndpoints(a0:hl.Bytes, a1:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_explain_native_window_feature")
+	public static function explainNativeWindowFeature(a0:hl.Abstract<"FlightNativeWindow">, a1:Int):hl.Bytes;
+	@:hlNative("flight", "flight_explain_net_host_response")
+	public static function explainNetHostResponse(a0:hl.Bytes):hl.Bytes;
 	@:hlNative("flight", "flight_explain_net_response")
 	public static function explainNetResponse(a0:hl.Bytes):hl.Bytes;
 	@:hlNative("flight", "flight_explain_node_interactive_state_binding")
@@ -112,6 +176,14 @@ private extern class Bindings {
 	public static function explainScene2dResourceCoverage(a0:hl.Bytes, a1:hl.Bytes):Void;
 	@:hlNative("flight", "flight_explain_scene3d_resource_coverage")
 	public static function explainScene3dResourceCoverage(a0:hl.Bytes, a1:hl.Bytes, a2:hl.Bytes, a3:hl.Bytes):Void;
+	@:hlNative("flight", "flight_explain_sdl_host_failure")
+	public static function explainSdlHostFailure():hl.Bytes;
+	@:hlNative("flight", "flight_explain_sdl_host_gl_reset_detection")
+	public static function explainSdlHostGlResetDetection(a0:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_explain_sdl_pump_status")
+	public static function explainSdlPumpStatus(a0:Int, a1:Int):hl.Bytes;
+	@:hlNative("flight", "flight_explain_sdl_service_failure")
+	public static function explainSdlServiceFailure():hl.Bytes;
 	@:hlNative("flight", "flight_explain_shape_bounds")
 	public static function explainShapeBounds(a0:flight._hl.FlightNode, a1:Int):hl.Bytes;
 	@:hlNative("flight", "flight_explain_shape_svg")
@@ -142,6 +214,14 @@ private extern class Bindings {
 	public static function explainStrokePathTessellation(a0:hl.Bytes, a1:hl.Bytes, a2:Float):hl.Bytes;
 	@:hlNative("flight", "flight_explain_svg_path_data")
 	public static function explainSvgPathData(a0:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_explain_text_host_discover")
+	public static function explainTextHostDiscover(a0:hl.Bytes, a1:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_explain_text_host_load")
+	public static function explainTextHostLoad(a0:hl.Bytes, a1:hl.Bytes, a2:hl.Bytes, a3:Int, a4:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_explain_text_host_metrics")
+	public static function explainTextHostMetrics(a0:hl.Bytes, a1:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_explain_text_host_shape")
+	public static function explainTextHostShape(a0:hl.Bytes, a1:hl.Bytes, a2:hl.Bytes, a3:hl.Bytes):hl.Bytes;
 	@:hlNative("flight", "flight_explain_text_label_content")
 	public static function explainTextLabelContent(a0:flight._hl.FlightNode):hl.Bytes;
 	@:hlNative("flight", "flight_explain_text_markup")
@@ -166,6 +246,10 @@ private extern class Bindings {
 	public static function explainWgpuBlendMode(a0:hl.Bytes, a1:hl.Bytes):hl.Bytes;
 	@:hlNative("flight", "flight_explain_wgpu_custom_shader_batch")
 	public static function explainWgpuCustomShaderBatch(a0:hl.Bytes, a1:hl.Bytes, a2:flight._hl.FlightNode):hl.Bytes;
+	@:hlNative("flight", "flight_explain_wgpu_custom_shader_gl_source")
+	public static function explainWgpuCustomShaderGlSource(a0:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_explain_wgpu_device_handle")
+	public static function explainWgpuDeviceHandle(a0:hl.Bytes):hl.Bytes;
 	@:hlNative("flight", "flight_explain_wgpu_effect_application")
 	public static function explainWgpuEffectApplication(a0:hl.Bytes, a1:hl.Bytes, a2:hl.Bytes, a3:hl.Bytes, a4:Int):hl.Bytes;
 	@:hlNative("flight", "flight_explain_wgpu_effect_padding")
@@ -203,6 +287,10 @@ private extern class Bindings {
 	public static function explainAmf3ValueEncode(a0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_explain_asset_load")
 	public static function explainAssetLoad(a0:cpp.Star<cpp.Void>, a1:cpp.ConstCharStar):cpp.Star<cpp.Void>;
+	@:native("flight_explain_audio_codecs_host_decode")
+	public static function explainAudioCodecsHostDecode(a0:cpp.Star<flight._cpp.raw.types.FlightAudioCodecsHost>, a1:cpp.RawConstPointer<cpp.UInt8>, a2:Int, a3:cpp.ConstCharStar):cpp.Star<cpp.Void>;
+	@:native("flight_explain_audio_codecs_host_options")
+	public static function explainAudioCodecsHostOptions(a0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_explain_audio_device_effect")
 	public static function explainAudioDeviceEffect(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>):Int;
 	@:native("flight_explain_audio_mixer_effect")
@@ -223,8 +311,14 @@ private extern class Bindings {
 	public static function explainBitmapReadback(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int, a3:Int):cpp.Star<cpp.Void>;
 	@:native("flight_explain_bitmap_text_missing_glyphs")
 	public static function explainBitmapTextMissingGlyphs(a0:cpp.Star<cpp.Void>, a1:cpp.ConstCharStar):cpp.Star<cpp.Void>;
+	@:native("flight_explain_caller_gl_context_failure")
+	public static function explainCallerGlContextFailure():cpp.RawPointer<cpp.Char>;
 	@:native("flight_explain_camera_3d_view")
 	public static function explainCamera3dView(a0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	@:native("flight_explain_canvas_render_texture__texture")
+	public static function explainCanvasRenderTexture_texture(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	@:native("flight_explain_canvas_scene2d_text_raster")
+	public static function explainCanvasScene2dTextRaster(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:cpp.Star<cpp.Void>, a3:Int):Void;
 	@:native("flight_explain_canvas_text_raster")
 	public static function explainCanvasTextRaster(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:cpp.Star<cpp.Void>):Void;
 	@:native("flight_explain_clip_region")
@@ -255,12 +349,62 @@ private extern class Bindings {
 	public static function explainFlightDocumentSceneTokenSubstitution(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_explain_flight_document_text")
 	public static function explainFlightDocumentText(a0:cpp.ConstCharStar):cpp.Star<cpp.Void>;
+	@:native("flight_explain_gl_custom_sampler_lod_bias")
+	public static function explainGlCustomSamplerLodBias(a0:Single):cpp.RawPointer<cpp.Char>;
+	@:native("flight_explain_gl_custom_shader_batch")
+	public static function explainGlCustomShaderBatch(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:flight._cpp.FlightNode):cpp.Star<cpp.Void>;
+	@:native("flight_explain_gl_custom_shader_program")
+	public static function explainGlCustomShaderProgram(a0:cpp.Star<cpp.Void>, a1:cpp.ConstCharStar, a2:cpp.ConstCharStar):cpp.RawPointer<cpp.Char>;
+	@:native("flight_explain_gl_custom_texture")
+	public static function explainGlCustomTexture(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	@:native("flight_explain_gl_effect_application")
+	public static function explainGlEffectApplication(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, a2:Int, a3:Bool, a4:Int):cpp.Star<cpp.Void>;
+	@:native("flight_explain_gl_effect_padding")
+	public static function explainGlEffectPadding(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, a3:Int):Void;
+	@:native("flight_explain_gl_mesh_geometry_uv_sets")
+	public static function explainGlMeshGeometryUvSets(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.UInt32>, a2:Int):cpp.Star<cpp.Void>;
+	@:native("flight_explain_gl_pbr_extensions")
+	public static function explainGlPbrExtensions(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, a2:Int):cpp.Star<cpp.Void>;
+	@:native("flight_explain_gl_pbr_extensions_result_free")
+	public static function explainGlPbrExtensionsResultFree(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_explain_gl_pbr_extensions_result_get")
+	public static function explainGlPbrExtensionsResultGet(a0:cpp.Star<cpp.Void>, a1:Int):cpp.Star<cpp.Void>;
+	@:native("flight_explain_gl_pbr_extensions_result_len")
+	public static function explainGlPbrExtensionsResultLen(a0:cpp.Star<cpp.Void>):Int;
+	@:native("flight_explain_gl_render_registries_misses")
+	public static function explainGlRenderRegistriesMisses(a0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	@:native("flight_explain_gl_render_texture__texture2_d")
+	public static function explainGlRenderTexture_texture2D(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	@:native("flight_explain_gl_scene2d_coverage")
+	public static function explainGlScene2dCoverage(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:cpp.Star<cpp.Void>, a3:cpp.Star<cpp.Void>):Void;
+	@:native("flight_explain_gl_scene3d_coverage")
+	public static function explainGlScene3dCoverage(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:cpp.Star<cpp.Void>, a3:cpp.Star<cpp.Void>):Void;
+	@:native("flight_explain_gl_scene3d_forward_light_selection")
+	public static function explainGlScene3dForwardLightSelection(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	@:native("flight_explain_gl_scene_2d_pipeline_coverage")
+	public static function explainGlScene2dPipelineCoverage(a0:cpp.Star<cpp.Void>, a1:flight._cpp.FlightNode):cpp.Star<cpp.Void>;
+	@:native("flight_explain_gl_texture_render_target")
+	public static function explainGlTextureRenderTarget(a0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	@:native("flight_explain_gl_texture_resolution__texture")
+	public static function explainGlTextureResolution_texture(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	@:native("flight_explain_gl_vector_clip")
+	public static function explainGlVectorClip(a0:cpp.Star<cpp.Void>):cpp.RawPointer<cpp.Char>;
+	@:native("flight_explain_glsl_to_wgsl")
+	public static function explainGlslToWgsl(a0:cpp.ConstCharStar, a1:Int):cpp.RawPointer<cpp.Char>;
 	@:native("flight_explain_glyph_atlas_entry")
 	public static function explainGlyphAtlasEntry(a0:cpp.Star<cpp.Void>, a1:Int):cpp.Star<cpp.Void>;
+	@:native("flight_explain_headless_host")
+	public static function explainHeadlessHost(a0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	@:native("flight_explain_headless_screen_render_target_read_back")
+	public static function explainHeadlessScreenRenderTargetReadBack(a0:cpp.Star<cpp.Void>, a1:haxe.Int64):cpp.Star<cpp.Void>;
 	@:native("flight_explain_host_capability_slot")
 	public static function explainHostCapabilitySlot(a0:cpp.ConstCharStar, a1:cpp.ConstCharStar, a2:cpp.ConstCharStar, a3:Bool, a4:cpp.ConstCharStar, a5:cpp.ConstCharStar, a6:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_explain_host_print_capability")
 	public static function explainHostPrintCapability(a0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	@:native("flight_explain_image_codecs_host_decode")
+	public static function explainImageCodecsHostDecode(a0:cpp.Star<flight._cpp.raw.types.FlightImageCodecsHost>, a1:cpp.RawConstPointer<cpp.UInt8>, a2:Int, a3:cpp.ConstCharStar, a4:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	@:native("flight_explain_image_codecs_host_encode")
+	public static function explainImageCodecsHostEncode(a0:cpp.Star<flight._cpp.raw.types.FlightImageCodecsHost>, a1:cpp.Star<cpp.Void>, a2:cpp.ConstCharStar, a3:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_explain_image_resource_reference_resolution")
 	public static function explainImageResourceReferenceResolution(a0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_explain_interaction_hit_eligibility")
@@ -271,6 +415,10 @@ private extern class Bindings {
 	public static function explainLifecycleOperation(a0:cpp.Star<cpp.Void>, a1:Int):cpp.Star<cpp.Void>;
 	@:native("flight_explain_morph_shape_gradient_endpoints")
 	public static function explainMorphShapeGradientEndpoints(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	@:native("flight_explain_native_window_feature")
+	public static function explainNativeWindowFeature(a0:cpp.ConstStar<flight._cpp.raw.types.FlightNativeWindow>, a1:Int):cpp.RawPointer<cpp.Char>;
+	@:native("flight_explain_net_host_response")
+	public static function explainNetHostResponse(a0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_explain_net_response")
 	public static function explainNetResponse(a0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_explain_node_interactive_state_binding")
@@ -301,6 +449,14 @@ private extern class Bindings {
 	public static function explainScene2dResourceCoverage(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>):Void;
 	@:native("flight_explain_scene3d_resource_coverage")
 	public static function explainScene3dResourceCoverage(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:cpp.Star<cpp.Void>, a3:cpp.Star<cpp.Void>):Void;
+	@:native("flight_explain_sdl_host_failure")
+	public static function explainSdlHostFailure():cpp.RawPointer<cpp.Char>;
+	@:native("flight_explain_sdl_host_gl_reset_detection")
+	public static function explainSdlHostGlResetDetection(a0:cpp.Star<flight._cpp.raw.types.FlightGlContext>):cpp.RawPointer<cpp.Char>;
+	@:native("flight_explain_sdl_pump_status")
+	public static function explainSdlPumpStatus(a0:Int, a1:Int):cpp.RawPointer<cpp.Char>;
+	@:native("flight_explain_sdl_service_failure")
+	public static function explainSdlServiceFailure():cpp.RawPointer<cpp.Char>;
 	@:native("flight_explain_shape_bounds")
 	public static function explainShapeBounds(a0:flight._cpp.FlightNode, a1:Int):cpp.Star<cpp.Void>;
 	@:native("flight_explain_shape_svg")
@@ -331,6 +487,14 @@ private extern class Bindings {
 	public static function explainStrokePathTessellation(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Float):cpp.Star<cpp.Void>;
 	@:native("flight_explain_svg_path_data")
 	public static function explainSvgPathData(a0:cpp.ConstCharStar):cpp.Star<cpp.Void>;
+	@:native("flight_explain_text_host_discover")
+	public static function explainTextHostDiscover(a0:cpp.Star<flight._cpp.raw.types.FlightTextHost>, a1:cpp.ConstCharStar):cpp.Star<cpp.Void>;
+	@:native("flight_explain_text_host_load")
+	public static function explainTextHostLoad(a0:cpp.Star<flight._cpp.raw.types.FlightTextHost>, a1:cpp.ConstCharStar, a2:cpp.RawConstPointer<cpp.UInt8>, a3:Int, a4:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	@:native("flight_explain_text_host_metrics")
+	public static function explainTextHostMetrics(a0:cpp.Star<flight._cpp.raw.types.FlightTextHost>, a1:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	@:native("flight_explain_text_host_shape")
+	public static function explainTextHostShape(a0:cpp.Star<flight._cpp.raw.types.FlightTextHost>, a1:cpp.ConstCharStar, a2:cpp.Star<cpp.Void>, a3:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_explain_text_label_content")
 	public static function explainTextLabelContent(a0:flight._cpp.FlightNode):cpp.Star<cpp.Void>;
 	@:native("flight_explain_text_markup")
@@ -355,6 +519,10 @@ private extern class Bindings {
 	public static function explainWgpuBlendMode(a0:cpp.Star<cpp.Void>, a1:cpp.ConstCharStar):cpp.RawPointer<cpp.Char>;
 	@:native("flight_explain_wgpu_custom_shader_batch")
 	public static function explainWgpuCustomShaderBatch(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:flight._cpp.FlightNode):cpp.Star<cpp.Void>;
+	@:native("flight_explain_wgpu_custom_shader_gl_source")
+	public static function explainWgpuCustomShaderGlSource(a0:cpp.ConstCharStar):cpp.RawPointer<cpp.Char>;
+	@:native("flight_explain_wgpu_device_handle")
+	public static function explainWgpuDeviceHandle(a0:cpp.Star<cpp.Void>):cpp.RawPointer<cpp.Char>;
 	@:native("flight_explain_wgpu_effect_application")
 	public static function explainWgpuEffectApplication(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:cpp.Star<cpp.Void>, a3:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, a4:Int):cpp.Star<cpp.Void>;
 	@:native("flight_explain_wgpu_effect_padding")
@@ -424,6 +592,22 @@ class NativeExplain {
 		var result = Bindings.explainAssetLoad((a0 == null ? null : a0.raw), (cast a1 : cpp.ConstCharStar));
 		#end
 		return result == null ? null : flight.nativeapi.Handles.HandleAssetLoadExplanation.fromRaw(result);
+	}
+	public static inline function explainAudioCodecsHostDecode(a0:flight.nativeapi.Handles.HandleFlightAudioCodecsHost, a1:flight.nativeapi.Handles.HandleUint8TConst, a2:Int, a3:String):flight.nativeapi.Handles.Handleflight_host_audio_codecs_AudioCodecsHostDecodeExplanation {
+		#if hl
+		var result = Bindings.explainAudioCodecsHostDecode((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2, (a3 == null ? null : @:privateAccess a3.toUtf8()));
+		#else
+		var result = Bindings.explainAudioCodecsHostDecode((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2, (cast a3 : cpp.ConstCharStar));
+		#end
+		return result == null ? null : flight.nativeapi.Handles.Handleflight_host_audio_codecs_AudioCodecsHostDecodeExplanation.fromRaw(result);
+	}
+	public static inline function explainAudioCodecsHostOptions(a0:flight.nativeapi.Handles.Handleflight_host_audio_codecs_AudioCodecsHostOptions):flight.nativeapi.Handles.Handleflight_host_audio_codecs_AudioCodecsHostOptionsExplanation {
+		#if hl
+		var result = Bindings.explainAudioCodecsHostOptions((a0 == null ? null : a0.raw));
+		#else
+		var result = Bindings.explainAudioCodecsHostOptions((a0 == null ? null : a0.raw));
+		#end
+		return result == null ? null : flight.nativeapi.Handles.Handleflight_host_audio_codecs_AudioCodecsHostOptionsExplanation.fromRaw(result);
 	}
 	public static inline function explainAudioDeviceEffect(a0:flight.nativeapi.Handles.HandleHostAudioDeviceCapability, a1:flight.nativeapi.Handles.HandleAudioEffectRef):Int {
 		#if hl
@@ -505,6 +689,14 @@ class NativeExplain {
 		#end
 		return result == null ? null : flight.nativeapi.Handles.HandleBitmapTextMissingGlyphs.fromRaw(result);
 	}
+	public static inline function explainCallerGlContextFailure():flight.nativeapi.Handles.HandleChar {
+		#if hl
+		var result = Bindings.explainCallerGlContextFailure();
+		#else
+		var result = Bindings.explainCallerGlContextFailure();
+		#end
+		return result == null ? null : flight.nativeapi.Handles.HandleChar.fromRaw(result);
+	}
 	public static inline function explainCamera3dView(a0:flight.nativeapi.Handles.HandleCamera3D):flight.nativeapi.Handles.HandleCamera3DViewExplanation {
 		#if hl
 		var result = Bindings.explainCamera3dView((a0 == null ? null : a0.raw));
@@ -512,6 +704,21 @@ class NativeExplain {
 		var result = Bindings.explainCamera3dView((a0 == null ? null : a0.raw));
 		#end
 		return result == null ? null : flight.nativeapi.Handles.HandleCamera3DViewExplanation.fromRaw(result);
+	}
+	public static inline function explainCanvasRenderTexture_texture(a0:flight.nativeapi.Handles.HandleCanvasRenderState, a1:flight.nativeapi.Handles.HandleRefOfTexture):flight.nativeapi.Handles.HandleCanvasRenderTextureExplanation {
+		#if hl
+		var result = Bindings.explainCanvasRenderTexture_texture((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw));
+		#else
+		var result = Bindings.explainCanvasRenderTexture_texture((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw));
+		#end
+		return result == null ? null : flight.nativeapi.Handles.HandleCanvasRenderTextureExplanation.fromRaw(result);
+	}
+	public static inline function explainCanvasScene2dTextRaster(a0:flight.nativeapi.Handles.HandleCanvasTextRasterExplanation, a1:flight.nativeapi.Handles.HandleCanvasRenderState, a2:flight.nativeapi.Handles.HandleCanvasTextRaster, a3:Int):Void {
+		#if hl
+		Bindings.explainCanvasScene2dTextRaster((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), (a2 == null ? null : a2.raw), a3);
+		#else
+		Bindings.explainCanvasScene2dTextRaster((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), (a2 == null ? null : a2.raw), a3);
+		#end
 	}
 	public static inline function explainCanvasTextRaster(a0:flight.nativeapi.Handles.HandleCanvasTextRasterExplanation, a1:flight.nativeapi.Handles.HandleHostCanvasCapability, a2:flight.nativeapi.Handles.HandleCanvasTextRaster):Void {
 		#if hl
@@ -632,6 +839,170 @@ class NativeExplain {
 		#end
 		return result == null ? null : flight.nativeapi.Handles.HandleFlightDocumentRefusalExplanation.fromRaw(result);
 	}
+	public static inline function explainGlCustomSamplerLodBias(a0:Single):flight.nativeapi.Handles.HandleChar {
+		#if hl
+		var result = Bindings.explainGlCustomSamplerLodBias(a0);
+		#else
+		var result = Bindings.explainGlCustomSamplerLodBias(a0);
+		#end
+		return result == null ? null : flight.nativeapi.Handles.HandleChar.fromRaw(result);
+	}
+	public static inline function explainGlCustomShaderBatch(a0:flight.nativeapi.Handles.HandleGlRenderState, a1:flight.nativeapi.Handles.HandleCustomShaderMaterial, a2:flight.nativeapi.Handles.HandleFlightNode):flight.nativeapi.Handles.HandleGlCustomShaderBatchExplanation {
+		#if hl
+		var result = Bindings.explainGlCustomShaderBatch((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), (a2 == null ? null : a2.raw));
+		#else
+		var result = Bindings.explainGlCustomShaderBatch((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), (a2 == null ? null : a2.raw));
+		#end
+		return result == null ? null : flight.nativeapi.Handles.HandleGlCustomShaderBatchExplanation.fromRaw(result);
+	}
+	public static inline function explainGlCustomShaderProgram(a0:flight.nativeapi.Handles.HandleGlRenderState, a1:String, a2:String):flight.nativeapi.Handles.HandleChar {
+		#if hl
+		var result = Bindings.explainGlCustomShaderProgram((a0 == null ? null : a0.raw), (a1 == null ? null : @:privateAccess a1.toUtf8()), (a2 == null ? null : @:privateAccess a2.toUtf8()));
+		#else
+		var result = Bindings.explainGlCustomShaderProgram((a0 == null ? null : a0.raw), (cast a1 : cpp.ConstCharStar), (cast a2 : cpp.ConstCharStar));
+		#end
+		return result == null ? null : flight.nativeapi.Handles.HandleChar.fromRaw(result);
+	}
+	public static inline function explainGlCustomTexture(a0:flight.nativeapi.Handles.HandleGlRenderState, a1:flight.nativeapi.Handles.HandleGlCustomTextureDescriptor):flight.nativeapi.Handles.HandleGlCustomTextureExplanation {
+		#if hl
+		var result = Bindings.explainGlCustomTexture((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw));
+		#else
+		var result = Bindings.explainGlCustomTexture((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw));
+		#end
+		return result == null ? null : flight.nativeapi.Handles.HandleGlCustomTextureExplanation.fromRaw(result);
+	}
+	public static inline function explainGlEffectApplication(a0:flight.nativeapi.Handles.HandleGlRenderState, a1:flight.nativeapi.Handles.HandleVoidPtrConstConst, a2:Int, a3:Bool, a4:Int):flight.nativeapi.Handles.HandleGlEffectApplicationExplanation {
+		#if hl
+		var result = Bindings.explainGlEffectApplication((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2, a3, a4);
+		#else
+		var result = Bindings.explainGlEffectApplication((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2, a3, a4);
+		#end
+		return result == null ? null : flight.nativeapi.Handles.HandleGlEffectApplicationExplanation.fromRaw(result);
+	}
+	public static inline function explainGlEffectPadding(a0:flight.nativeapi.Handles.HandleEffectPaddingExplanation, a1:flight.nativeapi.Handles.HandleGlRenderState, a2:flight.nativeapi.Handles.HandleVoidPtrConstConst, a3:Int):Void {
+		#if hl
+		Bindings.explainGlEffectPadding((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), (a2 == null ? null : a2.raw), a3);
+		#else
+		Bindings.explainGlEffectPadding((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), (a2 == null ? null : a2.raw), a3);
+		#end
+	}
+	public static inline function explainGlMeshGeometryUvSets(a0:flight.nativeapi.Handles.HandleMeshGeometry, a1:flight.nativeapi.Handles.HandleUint32TConst, a2:Int):flight.nativeapi.Handles.HandleMeshGeometryUvSetExplanation {
+		#if hl
+		var result = Bindings.explainGlMeshGeometryUvSets((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
+		#else
+		var result = Bindings.explainGlMeshGeometryUvSets((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
+		#end
+		return result == null ? null : flight.nativeapi.Handles.HandleMeshGeometryUvSetExplanation.fromRaw(result);
+	}
+	public static inline function explainGlPbrExtensions(a0:flight.nativeapi.Handles.HandleGlRenderState, a1:flight.nativeapi.Handles.HandleVoidPtrConstConst, a2:Int):flight.nativeapi.Handles.HandleVecOfGlPbrExtensionIssue {
+		#if hl
+		var result = Bindings.explainGlPbrExtensions((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
+		#else
+		var result = Bindings.explainGlPbrExtensions((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
+		#end
+		return result == null ? null : flight.nativeapi.Handles.HandleVecOfGlPbrExtensionIssue.fromRaw(result);
+	}
+	public static inline function explainGlPbrExtensionsResultFree(a0:flight.nativeapi.Handles.HandleVecOfGlPbrExtensionIssue):Void {
+		#if hl
+		Bindings.explainGlPbrExtensionsResultFree((a0 == null ? null : a0.raw));
+		#else
+		Bindings.explainGlPbrExtensionsResultFree((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function explainGlPbrExtensionsResultGet(a0:flight.nativeapi.Handles.HandleVecOfGlPbrExtensionIssue, a1:Int):flight.nativeapi.Handles.HandleGlPbrExtensionIssue {
+		#if hl
+		var result = Bindings.explainGlPbrExtensionsResultGet((a0 == null ? null : a0.raw), a1);
+		#else
+		var result = Bindings.explainGlPbrExtensionsResultGet((a0 == null ? null : a0.raw), a1);
+		#end
+		return result == null ? null : flight.nativeapi.Handles.HandleGlPbrExtensionIssue.fromRaw(result);
+	}
+	public static inline function explainGlPbrExtensionsResultLen(a0:flight.nativeapi.Handles.HandleVecOfGlPbrExtensionIssue):Int {
+		#if hl
+		var result = Bindings.explainGlPbrExtensionsResultLen((a0 == null ? null : a0.raw));
+		#else
+		var result = Bindings.explainGlPbrExtensionsResultLen((a0 == null ? null : a0.raw));
+		#end
+		return result;
+	}
+	public static inline function explainGlRenderRegistriesMisses(a0:flight.nativeapi.Handles.HandleGlRenderState):flight.nativeapi.Handles.HandleRenderRegistriesMissExplanation {
+		#if hl
+		var result = Bindings.explainGlRenderRegistriesMisses((a0 == null ? null : a0.raw));
+		#else
+		var result = Bindings.explainGlRenderRegistriesMisses((a0 == null ? null : a0.raw));
+		#end
+		return result == null ? null : flight.nativeapi.Handles.HandleRenderRegistriesMissExplanation.fromRaw(result);
+	}
+	public static inline function explainGlRenderTexture_texture2D(a0:flight.nativeapi.Handles.HandleGlRenderState, a1:flight.nativeapi.Handles.HandleRefOfTexture2D):flight.nativeapi.Handles.HandleGlRenderTextureExplanation {
+		#if hl
+		var result = Bindings.explainGlRenderTexture_texture2D((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw));
+		#else
+		var result = Bindings.explainGlRenderTexture_texture2D((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw));
+		#end
+		return result == null ? null : flight.nativeapi.Handles.HandleGlRenderTextureExplanation.fromRaw(result);
+	}
+	public static inline function explainGlScene2dCoverage(a0:flight.nativeapi.Handles.HandleFfiVecHandleOfSceneCoverageEntry, a1:flight.nativeapi.Handles.HandleGlRenderState, a2:flight.nativeapi.Handles.HandleScene2DKindUsage, a3:flight.nativeapi.Handles.HandleSceneCoverageCatalog):Void {
+		#if hl
+		Bindings.explainGlScene2dCoverage((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), (a2 == null ? null : a2.raw), (a3 == null ? null : a3.raw));
+		#else
+		Bindings.explainGlScene2dCoverage((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), (a2 == null ? null : a2.raw), (a3 == null ? null : a3.raw));
+		#end
+	}
+	public static inline function explainGlScene3dCoverage(a0:flight.nativeapi.Handles.HandleFfiVecHandleOfSceneCoverageEntry, a1:flight.nativeapi.Handles.HandleGlRenderState, a2:flight.nativeapi.Handles.HandleScene3DKindUsage, a3:flight.nativeapi.Handles.HandleSceneCoverageCatalog):Void {
+		#if hl
+		Bindings.explainGlScene3dCoverage((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), (a2 == null ? null : a2.raw), (a3 == null ? null : a3.raw));
+		#else
+		Bindings.explainGlScene3dCoverage((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), (a2 == null ? null : a2.raw), (a3 == null ? null : a3.raw));
+		#end
+	}
+	public static inline function explainGlScene3dForwardLightSelection(a0:flight.nativeapi.Handles.HandleScene3DLights, a1:flight.nativeapi.Handles.HandleGlScene3DForwardLightList):flight.nativeapi.Handles.HandleScene3DForwardLightSelectionExplanation {
+		#if hl
+		var result = Bindings.explainGlScene3dForwardLightSelection((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw));
+		#else
+		var result = Bindings.explainGlScene3dForwardLightSelection((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw));
+		#end
+		return result == null ? null : flight.nativeapi.Handles.HandleScene3DForwardLightSelectionExplanation.fromRaw(result);
+	}
+	public static inline function explainGlScene2dPipelineCoverage(a0:flight.nativeapi.Handles.HandleGlRenderState, a1:flight.nativeapi.Handles.HandleFlightNode):flight.nativeapi.Handles.HandleScene2DPipelineCoverageExplanation {
+		#if hl
+		var result = Bindings.explainGlScene2dPipelineCoverage((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw));
+		#else
+		var result = Bindings.explainGlScene2dPipelineCoverage((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw));
+		#end
+		return result == null ? null : flight.nativeapi.Handles.HandleScene2DPipelineCoverageExplanation.fromRaw(result);
+	}
+	public static inline function explainGlTextureRenderTarget(a0:flight.nativeapi.Handles.HandleGlTextureRenderTarget):flight.nativeapi.Handles.HandleRenderTargetExplanation {
+		#if hl
+		var result = Bindings.explainGlTextureRenderTarget((a0 == null ? null : a0.raw));
+		#else
+		var result = Bindings.explainGlTextureRenderTarget((a0 == null ? null : a0.raw));
+		#end
+		return result == null ? null : flight.nativeapi.Handles.HandleRenderTargetExplanation.fromRaw(result);
+	}
+	public static inline function explainGlTextureResolution_texture(a0:flight.nativeapi.Handles.HandleGlRenderState, a1:flight.nativeapi.Handles.HandleRefOfTexture):flight.nativeapi.Handles.HandleTextureResolutionExplanation {
+		#if hl
+		var result = Bindings.explainGlTextureResolution_texture((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw));
+		#else
+		var result = Bindings.explainGlTextureResolution_texture((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw));
+		#end
+		return result == null ? null : flight.nativeapi.Handles.HandleTextureResolutionExplanation.fromRaw(result);
+	}
+	public static inline function explainGlVectorClip(a0:flight.nativeapi.Handles.HandleGlRenderState):flight.nativeapi.Handles.HandleChar {
+		#if hl
+		var result = Bindings.explainGlVectorClip((a0 == null ? null : a0.raw));
+		#else
+		var result = Bindings.explainGlVectorClip((a0 == null ? null : a0.raw));
+		#end
+		return result == null ? null : flight.nativeapi.Handles.HandleChar.fromRaw(result);
+	}
+	public static inline function explainGlslToWgsl(a0:String, a1:Int):flight.nativeapi.Handles.HandleChar {
+		#if hl
+		var result = Bindings.explainGlslToWgsl((a0 == null ? null : @:privateAccess a0.toUtf8()), a1);
+		#else
+		var result = Bindings.explainGlslToWgsl((cast a0 : cpp.ConstCharStar), a1);
+		#end
+		return result == null ? null : flight.nativeapi.Handles.HandleChar.fromRaw(result);
+	}
 	public static inline function explainGlyphAtlasEntry(a0:flight.nativeapi.Handles.HandleRefOfGlyphAtlas, a1:Int):flight.nativeapi.Handles.HandleGlyphAtlasEntryExplanation {
 		#if hl
 		var result = Bindings.explainGlyphAtlasEntry((a0 == null ? null : a0.raw), a1);
@@ -639,6 +1010,22 @@ class NativeExplain {
 		var result = Bindings.explainGlyphAtlasEntry((a0 == null ? null : a0.raw), a1);
 		#end
 		return result == null ? null : flight.nativeapi.Handles.HandleGlyphAtlasEntryExplanation.fromRaw(result);
+	}
+	public static inline function explainHeadlessHost(a0:flight.nativeapi.Handles.Handleflight_host_headless_HeadlessHostOptions):flight.nativeapi.Handles.Handleflight_host_headless_HeadlessHostExplanation {
+		#if hl
+		var result = Bindings.explainHeadlessHost((a0 == null ? null : a0.raw));
+		#else
+		var result = Bindings.explainHeadlessHost((a0 == null ? null : a0.raw));
+		#end
+		return result == null ? null : flight.nativeapi.Handles.Handleflight_host_headless_HeadlessHostExplanation.fromRaw(result);
+	}
+	public static inline function explainHeadlessScreenRenderTargetReadBack(a0:flight.nativeapi.Handles.HandleWgpuRenderTarget, a1:haxe.Int64):flight.nativeapi.Handles.Handleflight_host_headless_HeadlessReadBackExplanation {
+		#if hl
+		var result = Bindings.explainHeadlessScreenRenderTargetReadBack((a0 == null ? null : a0.raw), a1);
+		#else
+		var result = Bindings.explainHeadlessScreenRenderTargetReadBack((a0 == null ? null : a0.raw), a1);
+		#end
+		return result == null ? null : flight.nativeapi.Handles.Handleflight_host_headless_HeadlessReadBackExplanation.fromRaw(result);
 	}
 	public static inline function explainHostCapabilitySlot(a0:String, a1:String, a2:String, a3:Bool, a4:String, a5:String, a6:flight.nativeapi.Handles.HandleVecOfHostCapabilityBackend):flight.nativeapi.Handles.HandleHostCapabilityExplanation {
 		#if hl
@@ -655,6 +1042,22 @@ class NativeExplain {
 		var result = Bindings.explainHostPrintCapability((a0 == null ? null : a0.raw));
 		#end
 		return result == null ? null : flight.nativeapi.Handles.HandleHostCapabilityExplanation.fromRaw(result);
+	}
+	public static inline function explainImageCodecsHostDecode(a0:flight.nativeapi.Handles.HandleFlightImageCodecsHost, a1:flight.nativeapi.Handles.HandleUint8TConst, a2:Int, a3:String, a4:flight.nativeapi.Handles.HandleImageDecodeOptions):flight.nativeapi.Handles.Handleflight_host_image_codecs_ImageCodecsHostOperationExplanation {
+		#if hl
+		var result = Bindings.explainImageCodecsHostDecode((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2, (a3 == null ? null : @:privateAccess a3.toUtf8()), (a4 == null ? null : a4.raw));
+		#else
+		var result = Bindings.explainImageCodecsHostDecode((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2, (cast a3 : cpp.ConstCharStar), (a4 == null ? null : a4.raw));
+		#end
+		return result == null ? null : flight.nativeapi.Handles.Handleflight_host_image_codecs_ImageCodecsHostOperationExplanation.fromRaw(result);
+	}
+	public static inline function explainImageCodecsHostEncode(a0:flight.nativeapi.Handles.HandleFlightImageCodecsHost, a1:flight.nativeapi.Handles.HandleDecodedImage, a2:String, a3:flight.nativeapi.Handles.HandleImageEncodeOptions):flight.nativeapi.Handles.Handleflight_host_image_codecs_ImageCodecsHostOperationExplanation {
+		#if hl
+		var result = Bindings.explainImageCodecsHostEncode((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), (a2 == null ? null : @:privateAccess a2.toUtf8()), (a3 == null ? null : a3.raw));
+		#else
+		var result = Bindings.explainImageCodecsHostEncode((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), (cast a2 : cpp.ConstCharStar), (a3 == null ? null : a3.raw));
+		#end
+		return result == null ? null : flight.nativeapi.Handles.Handleflight_host_image_codecs_ImageCodecsHostOperationExplanation.fromRaw(result);
 	}
 	public static inline function explainImageResourceReferenceResolution(a0:flight.nativeapi.Handles.HandleImageResourceReference):flight.nativeapi.Handles.HandleImageResourceReferenceResolutionExplanation {
 		#if hl
@@ -695,6 +1098,22 @@ class NativeExplain {
 		var result = Bindings.explainMorphShapeGradientEndpoints((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw));
 		#end
 		return result == null ? null : flight.nativeapi.Handles.HandleMorphShapeGradientEndpointExplanation.fromRaw(result);
+	}
+	public static inline function explainNativeWindowFeature(a0:flight.nativeapi.Handles.HandleFlightNativeWindow, a1:Int):flight.nativeapi.Handles.HandleChar {
+		#if hl
+		var result = Bindings.explainNativeWindowFeature((a0 == null ? null : a0.raw), a1);
+		#else
+		var result = Bindings.explainNativeWindowFeature((a0 == null ? null : a0.raw), a1);
+		#end
+		return result == null ? null : flight.nativeapi.Handles.HandleChar.fromRaw(result);
+	}
+	public static inline function explainNetHostResponse(a0:flight.nativeapi.Handles.HandleRefOfNetResponse):flight.nativeapi.Handles.Handleflight_host_net_NetHostResponseExplanation {
+		#if hl
+		var result = Bindings.explainNetHostResponse((a0 == null ? null : a0.raw));
+		#else
+		var result = Bindings.explainNetHostResponse((a0 == null ? null : a0.raw));
+		#end
+		return result == null ? null : flight.nativeapi.Handles.Handleflight_host_net_NetHostResponseExplanation.fromRaw(result);
 	}
 	public static inline function explainNetResponse(a0:flight.nativeapi.Handles.HandleRefOfNetResponse):flight.nativeapi.Handles.HandleNetResponseExplanation {
 		#if hl
@@ -810,6 +1229,38 @@ class NativeExplain {
 		#else
 		Bindings.explainScene3dResourceCoverage((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), (a2 == null ? null : a2.raw), (a3 == null ? null : a3.raw));
 		#end
+	}
+	public static inline function explainSdlHostFailure():flight.nativeapi.Handles.HandleChar {
+		#if hl
+		var result = Bindings.explainSdlHostFailure();
+		#else
+		var result = Bindings.explainSdlHostFailure();
+		#end
+		return result == null ? null : flight.nativeapi.Handles.HandleChar.fromRaw(result);
+	}
+	public static inline function explainSdlHostGlResetDetection(a0:flight.nativeapi.Handles.HandleFlightGlContext):flight.nativeapi.Handles.HandleChar {
+		#if hl
+		var result = Bindings.explainSdlHostGlResetDetection((a0 == null ? null : a0.raw));
+		#else
+		var result = Bindings.explainSdlHostGlResetDetection((a0 == null ? null : a0.raw));
+		#end
+		return result == null ? null : flight.nativeapi.Handles.HandleChar.fromRaw(result);
+	}
+	public static inline function explainSdlPumpStatus(a0:Int, a1:Int):flight.nativeapi.Handles.HandleChar {
+		#if hl
+		var result = Bindings.explainSdlPumpStatus(a0, a1);
+		#else
+		var result = Bindings.explainSdlPumpStatus(a0, a1);
+		#end
+		return result == null ? null : flight.nativeapi.Handles.HandleChar.fromRaw(result);
+	}
+	public static inline function explainSdlServiceFailure():flight.nativeapi.Handles.HandleChar {
+		#if hl
+		var result = Bindings.explainSdlServiceFailure();
+		#else
+		var result = Bindings.explainSdlServiceFailure();
+		#end
+		return result == null ? null : flight.nativeapi.Handles.HandleChar.fromRaw(result);
 	}
 	public static inline function explainShapeBounds(a0:flight.nativeapi.Handles.HandleFlightNode, a1:Int):flight.nativeapi.Handles.HandleShapeBoundsExplanation {
 		#if hl
@@ -931,6 +1382,38 @@ class NativeExplain {
 		#end
 		return result == null ? null : flight.nativeapi.Handles.HandleSvgPathDataExplanation.fromRaw(result);
 	}
+	public static inline function explainTextHostDiscover(a0:flight.nativeapi.Handles.HandleFlightTextHost, a1:String):flight.nativeapi.Handles.Handleflight_host_text_TextHostOperationExplanation {
+		#if hl
+		var result = Bindings.explainTextHostDiscover((a0 == null ? null : a0.raw), (a1 == null ? null : @:privateAccess a1.toUtf8()));
+		#else
+		var result = Bindings.explainTextHostDiscover((a0 == null ? null : a0.raw), (cast a1 : cpp.ConstCharStar));
+		#end
+		return result == null ? null : flight.nativeapi.Handles.Handleflight_host_text_TextHostOperationExplanation.fromRaw(result);
+	}
+	public static inline function explainTextHostLoad(a0:flight.nativeapi.Handles.HandleFlightTextHost, a1:String, a2:flight.nativeapi.Handles.HandleUint8TConst, a3:Int, a4:flight.nativeapi.Handles.Handleflight_host_text_TextHostFaceOptions):flight.nativeapi.Handles.Handleflight_host_text_TextHostOperationExplanation {
+		#if hl
+		var result = Bindings.explainTextHostLoad((a0 == null ? null : a0.raw), (a1 == null ? null : @:privateAccess a1.toUtf8()), (a2 == null ? null : a2.raw), a3, (a4 == null ? null : a4.raw));
+		#else
+		var result = Bindings.explainTextHostLoad((a0 == null ? null : a0.raw), (cast a1 : cpp.ConstCharStar), (a2 == null ? null : a2.raw), a3, (a4 == null ? null : a4.raw));
+		#end
+		return result == null ? null : flight.nativeapi.Handles.Handleflight_host_text_TextHostOperationExplanation.fromRaw(result);
+	}
+	public static inline function explainTextHostMetrics(a0:flight.nativeapi.Handles.HandleFlightTextHost, a1:flight.nativeapi.Handles.HandleOpaque):flight.nativeapi.Handles.Handleflight_host_text_TextHostOperationExplanation {
+		#if hl
+		var result = Bindings.explainTextHostMetrics((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw));
+		#else
+		var result = Bindings.explainTextHostMetrics((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw));
+		#end
+		return result == null ? null : flight.nativeapi.Handles.Handleflight_host_text_TextHostOperationExplanation.fromRaw(result);
+	}
+	public static inline function explainTextHostShape(a0:flight.nativeapi.Handles.HandleFlightTextHost, a1:String, a2:flight.nativeapi.Handles.HandleOpaque, a3:flight.nativeapi.Handles.HandleTextShaperOptions):flight.nativeapi.Handles.Handleflight_host_text_TextHostOperationExplanation {
+		#if hl
+		var result = Bindings.explainTextHostShape((a0 == null ? null : a0.raw), (a1 == null ? null : @:privateAccess a1.toUtf8()), (a2 == null ? null : a2.raw), (a3 == null ? null : a3.raw));
+		#else
+		var result = Bindings.explainTextHostShape((a0 == null ? null : a0.raw), (cast a1 : cpp.ConstCharStar), (a2 == null ? null : a2.raw), (a3 == null ? null : a3.raw));
+		#end
+		return result == null ? null : flight.nativeapi.Handles.Handleflight_host_text_TextHostOperationExplanation.fromRaw(result);
+	}
 	public static inline function explainTextLabelContent(a0:flight.nativeapi.Handles.HandleFlightNode):flight.nativeapi.Handles.HandleTextLabelContentExplanation {
 		#if hl
 		var result = Bindings.explainTextLabelContent((a0 == null ? null : a0.raw));
@@ -1025,6 +1508,22 @@ class NativeExplain {
 		var result = Bindings.explainWgpuCustomShaderBatch((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), (a2 == null ? null : a2.raw));
 		#end
 		return result == null ? null : flight.nativeapi.Handles.HandleWgpuCustomShaderBatchExplanation.fromRaw(result);
+	}
+	public static inline function explainWgpuCustomShaderGlSource(a0:String):flight.nativeapi.Handles.HandleChar {
+		#if hl
+		var result = Bindings.explainWgpuCustomShaderGlSource((a0 == null ? null : @:privateAccess a0.toUtf8()));
+		#else
+		var result = Bindings.explainWgpuCustomShaderGlSource((cast a0 : cpp.ConstCharStar));
+		#end
+		return result == null ? null : flight.nativeapi.Handles.HandleChar.fromRaw(result);
+	}
+	public static inline function explainWgpuDeviceHandle(a0:flight.nativeapi.Handles.HandleWgpuDevice):flight.nativeapi.Handles.HandleChar {
+		#if hl
+		var result = Bindings.explainWgpuDeviceHandle((a0 == null ? null : a0.raw));
+		#else
+		var result = Bindings.explainWgpuDeviceHandle((a0 == null ? null : a0.raw));
+		#end
+		return result == null ? null : flight.nativeapi.Handles.HandleChar.fromRaw(result);
 	}
 	public static inline function explainWgpuEffectApplication(a0:flight.nativeapi.Handles.HandleWgpuRenderState, a1:flight.nativeapi.Handles.HandleRefOfTexture2D, a2:flight.nativeapi.Handles.HandleRefOfTexture2D, a3:flight.nativeapi.Handles.HandleVoidPtrConstConst, a4:Int):flight.nativeapi.Handles.HandleWgpuEffectApplicationExplanation {
 		#if hl

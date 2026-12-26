@@ -12,6 +12,8 @@ private extern class Bindings {
 	public static function mergeBitmapChannels(a0:hl.Bytes, a1:hl.Bytes, a2:hl.Bytes, a3:hl.Bytes, a4:hl.Bytes):Void;
 	@:hlNative("flight", "flight_merge_bounding_sphere")
 	public static function mergeBoundingSphere(a0:hl.Bytes, a1:hl.Bytes, a2:hl.Bytes):Void;
+	@:hlNative("flight", "flight_merge_gl_render_options")
+	public static function mergeGlRenderOptions(a0:hl.Bytes, a1:Int):hl.Bytes;
 	@:hlNative("flight", "flight_merge_mesh_geometries")
 	public static function mergeMeshGeometries(a0:hl.Bytes, a1:Int):hl.Bytes;
 	@:hlNative("flight", "flight_merge_rectangle")
@@ -33,6 +35,8 @@ private extern class Bindings {
 	public static function mergeBitmapChannels(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:cpp.Star<cpp.Void>, a3:cpp.Star<cpp.Void>, a4:cpp.Star<cpp.Void>):Void;
 	@:native("flight_merge_bounding_sphere")
 	public static function mergeBoundingSphere(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:cpp.Star<cpp.Void>):Void;
+	@:native("flight_merge_gl_render_options")
+	public static function mergeGlRenderOptions(a0:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, a1:Int):cpp.Star<cpp.Void>;
 	@:native("flight_merge_mesh_geometries")
 	public static function mergeMeshGeometries(a0:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, a1:Int):cpp.Star<cpp.Void>;
 	@:native("flight_merge_rectangle")
@@ -76,6 +80,14 @@ class NativeMerge {
 		#else
 		Bindings.mergeBoundingSphere((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), (a2 == null ? null : a2.raw));
 		#end
+	}
+	public static inline function mergeGlRenderOptions(a0:flight.nativeapi.Handles.HandleVoidPtrConstConst, a1:Int):flight.nativeapi.Handles.HandleRenderStateOptionsOfGlRenderState {
+		#if hl
+		var result = Bindings.mergeGlRenderOptions((a0 == null ? null : a0.raw), a1);
+		#else
+		var result = Bindings.mergeGlRenderOptions((a0 == null ? null : a0.raw), a1);
+		#end
+		return result == null ? null : flight.nativeapi.Handles.HandleRenderStateOptionsOfGlRenderState.fromRaw(result);
 	}
 	public static inline function mergeMeshGeometries(a0:flight.nativeapi.Handles.HandleVoidPtrConstConst, a1:Int):flight.nativeapi.Handles.HandleMeshGeometry {
 		#if hl

@@ -2,6 +2,8 @@ package flight._hl.raw;
 
 // Raw externs generated from the native surface for C functions no typed extern binds.
 extern class RawG0 {
+	@:hlNative("flight", "flight_generate_gl_custom_texture_mipmaps")
+	public static function generateGlCustomTextureMipmaps(arg0:hl.Bytes, arg1:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_generate_wgpu_texture_mipmaps")
 	public static function generateWgpuTextureMipmaps(arg0:hl.Bytes, arg1:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_get_abc_file_major_version")
@@ -582,6 +584,8 @@ extern class RawG0 {
 	public static function getAnchorLayoutKind():hl.Bytes;
 	@:hlNative("flight", "flight_get_anchor_layout_resolver")
 	public static function getAnchorLayoutResolver():hl.Abstract<"FlightLayoutResolver">;
+	@:hlNative("flight", "flight_get_animated_normal_gl_modifier_snippet")
+	public static function getAnimatedNormalGlModifierSnippet():hl.Bytes;
 	@:hlNative("flight", "flight_get_animated_normal_modifier_definition")
 	public static function getAnimatedNormalModifierDefinition():hl.Bytes;
 	@:hlNative("flight", "flight_get_animated_normal_modifier_kind")
@@ -776,6 +780,8 @@ extern class RawG0 {
 	public static function getAnisotropyPbrExtensionAnisotropyStrength(arg0:hl.Bytes):Single;
 	@:hlNative("flight", "flight_get_anisotropy_pbr_extension_kind")
 	public static function getAnisotropyPbrExtensionKind():hl.Bytes;
+	@:hlNative("flight", "flight_get_anisotropy_pbr_gl_extension")
+	public static function getAnisotropyPbrGlExtension():hl.Bytes;
 	@:hlNative("flight", "flight_get_app_events_on_activate")
 	public static function getAppEventsOnActivate(arg0:hl.Bytes):hl.Bytes;
 	@:hlNative("flight", "flight_get_app_events_on_all_windows_closed")
@@ -1824,8 +1830,52 @@ extern class RawG0 {
 	public static function getCanonicalMeshGeometryLayout():hl.Bytes;
 	@:hlNative("flight", "flight_get_canonical_skinned_mesh_geometry_layout")
 	public static function getCanonicalSkinnedMeshGeometryLayout():hl.Bytes;
+	@:hlNative("flight", "flight_get_canvas_host")
+	public static function getCanvasHost(arg0:hl.Bytes):hl.Bytes;
 	@:hlNative("flight", "flight_get_canvas_host_surface")
 	public static function getCanvasHostSurface(arg0:hl.Bytes, arg1:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_get_canvas_material_state_composite")
+	public static function getCanvasMaterialStateComposite(arg0:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_get_canvas_material_state_filter")
+	public static function getCanvasMaterialStateFilter(arg0:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_get_canvas_quad_material_renderer")
+	public static function getCanvasQuadMaterialRenderer(arg0:hl.Bytes, arg1:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_get_canvas_render_pass_viewport_height")
+	public static function getCanvasRenderPassViewportHeight(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_canvas_render_pass_viewport_width")
+	public static function getCanvasRenderPassViewportWidth(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_canvas_render_state_options_image_smoothing_enabled")
+	public static function getCanvasRenderStateOptionsImageSmoothingEnabled(arg0:hl.Bytes, arg1:hl.Ref<Bool>):Bool;
+	@:hlNative("flight", "flight_get_canvas_render_state_options_image_smoothing_quality")
+	public static function getCanvasRenderStateOptionsImageSmoothingQuality(arg0:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_get_canvas_render_state_options_pixel_ratio")
+	public static function getCanvasRenderStateOptionsPixelRatio(arg0:hl.Bytes, arg1:hl.Ref<Float>):Bool;
+	@:hlNative("flight", "flight_get_canvas_render_state_options_round_pixels")
+	public static function getCanvasRenderStateOptionsRoundPixels(arg0:hl.Bytes, arg1:hl.Ref<Bool>):Bool;
+	@:hlNative("flight", "flight_get_canvas_render_target_color_attachments")
+	public static function getCanvasRenderTargetColorAttachments(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_canvas_render_target_height")
+	public static function getCanvasRenderTargetHeight(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_canvas_render_target_width")
+	public static function getCanvasRenderTargetWidth(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_canvas_render_texture_explanation_height")
+	public static function getCanvasRenderTextureExplanationHeight(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_canvas_render_texture_explanation_width")
+	public static function getCanvasRenderTextureExplanationWidth(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_canvas_render_texture_pool_destroyed")
+	public static function getCanvasRenderTexturePoolDestroyed(arg0:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_get_canvas_render_texture_pool_owner")
+	public static function getCanvasRenderTexturePoolOwner(arg0:hl.Bytes, arg1:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_get_canvas_shape_draw_state_allow_smoothing")
+	public static function getCanvasShapeDrawStateAllowSmoothing(arg0:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_get_canvas_shape_draw_state_has_current_point")
+	public static function getCanvasShapeDrawStateHasCurrentPoint(arg0:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_get_canvas_shape_draw_state_has_fill")
+	public static function getCanvasShapeDrawStateHasFill(arg0:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_get_canvas_shape_draw_state_has_pending_path")
+	public static function getCanvasShapeDrawStateHasPendingPath(arg0:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_get_canvas_shape_draw_state_has_stroke")
+	public static function getCanvasShapeDrawStateHasStroke(arg0:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_get_canvas_text_metrics_actual_bounding_box_ascent")
 	public static function getCanvasTextMetricsActualBoundingBoxAscent(arg0:hl.Bytes):Single;
 	@:hlNative("flight", "flight_get_canvas_text_metrics_actual_bounding_box_descent")
@@ -1930,6 +1980,8 @@ extern class RawG0 {
 	public static function getClearcoatPbrExtensionClearcoatRoughness(arg0:hl.Bytes):Single;
 	@:hlNative("flight", "flight_get_clearcoat_pbr_extension_kind")
 	public static function getClearcoatPbrExtensionKind():hl.Bytes;
+	@:hlNative("flight", "flight_get_clearcoat_pbr_gl_extension")
+	public static function getClearcoatPbrGlExtension():hl.Bytes;
 	@:hlNative("flight", "flight_get_clip_region_contours_explanation_contour_index")
 	public static function getClipRegionContoursExplanationContourIndex(arg0:hl.Bytes):Int;
 	@:hlNative("flight", "flight_get_clip_region_contours_explanation_coordinate_count")
@@ -2740,6 +2792,8 @@ extern class RawG0 {
 	public static function getDirectoryOpenDialogResultVariant(arg0:hl.Bytes):Int;
 	@:hlNative("flight", "flight_get_display_object_kind")
 	public static function getDisplayObjectKind():hl.Bytes;
+	@:hlNative("flight", "flight_get_dissolve_gl_modifier_snippet")
+	public static function getDissolveGlModifierSnippet():hl.Bytes;
 	@:hlNative("flight", "flight_get_dissolve_modifier_definition")
 	public static function getDissolveModifierDefinition():hl.Bytes;
 	@:hlNative("flight", "flight_get_dissolve_modifier_kind")
@@ -2844,6 +2898,8 @@ extern class RawG0 {
 	public static function getEffectPaddingRight(arg0:hl.Bytes):Float;
 	@:hlNative("flight", "flight_get_effect_padding_top")
 	public static function getEffectPaddingTop(arg0:hl.Bytes):Float;
+	@:hlNative("flight", "flight_get_emissive_gl_modifier_snippet")
+	public static function getEmissiveGlModifierSnippet():hl.Bytes;
 	@:hlNative("flight", "flight_get_emissive_material_emissive")
 	public static function getEmissiveMaterialEmissive(arg0:hl.Bytes):Int;
 	@:hlNative("flight", "flight_get_emissive_material_emissive_strength")
@@ -2876,6 +2932,8 @@ extern class RawG0 {
 	public static function getEntityRuntimeWriteSlotRuntimeSlot():Int;
 	@:hlNative("flight", "flight_get_entity_uid")
 	public static function getEntityUid(arg0:flight._hl.FlightNode):hl.Bytes;
+	@:hlNative("flight", "flight_get_env_reflect_gl_modifier_snippet")
+	public static function getEnvReflectGlModifierSnippet():hl.Bytes;
 	@:hlNative("flight", "flight_get_env_reflect_modifier_definition")
 	public static function getEnvReflectModifierDefinition():hl.Bytes;
 	@:hlNative("flight", "flight_get_env_reflect_modifier_kind")
@@ -2944,62 +3002,4 @@ extern class RawG0 {
 	public static function getFileStatIsDirectory(arg0:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_get_file_stat_is_symlink")
 	public static function getFileStatIsSymlink(arg0:hl.Bytes):Bool;
-	@:hlNative("flight", "flight_get_file_stat_modified_time")
-	public static function getFileStatModifiedTime(arg0:hl.Bytes):Float;
-	@:hlNative("flight", "flight_get_file_stat_size")
-	public static function getFileStatSize(arg0:hl.Bytes):Int;
-	@:hlNative("flight", "flight_get_file_system_usage")
-	public static function getFileSystemUsage(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes):Void;
-	@:hlNative("flight", "flight_get_file_system_usage_quota_bytes")
-	public static function getFileSystemUsageQuotaBytes(arg0:hl.Bytes):Int;
-	@:hlNative("flight", "flight_get_file_system_usage_used_bytes")
-	public static function getFileSystemUsageUsedBytes(arg0:hl.Bytes):Int;
-	@:hlNative("flight", "flight_get_flex_layout_item_style_align_self_kind")
-	public static function getFlexLayoutItemStyleAlignSelfKind(arg0:hl.Bytes):haxe.Int64;
-	@:hlNative("flight", "flight_get_flex_layout_item_style_basis_kind")
-	public static function getFlexLayoutItemStyleBasisKind(arg0:hl.Bytes):haxe.Int64;
-	@:hlNative("flight", "flight_get_flex_layout_kind")
-	public static function getFlexLayoutKind():hl.Bytes;
-	@:hlNative("flight", "flight_get_flex_layout_resolver")
-	public static function getFlexLayoutResolver():hl.Abstract<"FlightLayoutResolver">;
-	@:hlNative("flight", "flight_get_flight_document_default_scene")
-	public static function getFlightDocumentDefaultScene(arg0:hl.Bytes):haxe.Int64;
-	@:hlNative("flight", "flight_get_flight_document_field_schema_default_value_kind")
-	public static function getFlightDocumentFieldSchemaDefaultValueKind(arg0:hl.Bytes):haxe.Int64;
-	@:hlNative("flight", "flight_get_flight_document_field_schema_default_value_string")
-	public static function getFlightDocumentFieldSchemaDefaultValueString(arg0:hl.Bytes):hl.Bytes;
-	@:hlNative("flight", "flight_get_flight_document_field_schema_list_data")
-	public static function getFlightDocumentFieldSchemaListData(arg0:hl.Bytes):hl.Bytes;
-	@:hlNative("flight", "flight_get_flight_document_field_schema_list_length")
-	public static function getFlightDocumentFieldSchemaListLength(arg0:hl.Bytes):Int;
-	@:hlNative("flight", "flight_get_flight_document_field_schema_required")
-	public static function getFlightDocumentFieldSchemaRequired(arg0:hl.Bytes):Bool;
-	@:hlNative("flight", "flight_get_flight_document_interactive_state_binding_list_data")
-	public static function getFlightDocumentInteractiveStateBindingListData(arg0:hl.Bytes):hl.Bytes;
-	@:hlNative("flight", "flight_get_flight_document_interactive_state_binding_list_length")
-	public static function getFlightDocumentInteractiveStateBindingListLength(arg0:hl.Bytes):Int;
-	@:hlNative("flight", "flight_get_flight_document_interactive_state_extensions_at")
-	public static function getFlightDocumentInteractiveStateExtensionsAt(arg0:hl.Bytes, arg1:Int):hl.Bytes;
-	@:hlNative("flight", "flight_get_flight_document_interactive_state_extensions_at_mut")
-	public static function getFlightDocumentInteractiveStateExtensionsAtMut(arg0:hl.Bytes, arg1:Int):hl.Bytes;
-	@:hlNative("flight", "flight_get_flight_document_interactive_state_extensions_len")
-	public static function getFlightDocumentInteractiveStateExtensionsLen(arg0:hl.Bytes):Int;
-	@:hlNative("flight", "flight_get_flight_document_layout_binding_list_data")
-	public static function getFlightDocumentLayoutBindingListData(arg0:hl.Bytes):hl.Bytes;
-	@:hlNative("flight", "flight_get_flight_document_layout_binding_list_length")
-	public static function getFlightDocumentLayoutBindingListLength(arg0:hl.Bytes):Int;
-	@:hlNative("flight", "flight_get_flight_document_layout_descriptor_list_data")
-	public static function getFlightDocumentLayoutDescriptorListData(arg0:hl.Bytes):hl.Bytes;
-	@:hlNative("flight", "flight_get_flight_document_layout_descriptor_list_length")
-	public static function getFlightDocumentLayoutDescriptorListLength(arg0:hl.Bytes):Int;
-	@:hlNative("flight", "flight_get_flight_document_layout_node_parent_index")
-	public static function getFlightDocumentLayoutNodeParentIndex(arg0:hl.Bytes):haxe.Int64;
-	@:hlNative("flight", "flight_get_flight_document_node_children_at")
-	public static function getFlightDocumentNodeChildrenAt(arg0:hl.Bytes, arg1:Int):hl.Bytes;
-	@:hlNative("flight", "flight_get_flight_document_node_children_at_mut")
-	public static function getFlightDocumentNodeChildrenAtMut(arg0:hl.Bytes, arg1:Int):hl.Bytes;
-	@:hlNative("flight", "flight_get_flight_document_node_children_len")
-	public static function getFlightDocumentNodeChildrenLen(arg0:hl.Bytes):Int;
-	@:hlNative("flight", "flight_get_flight_document_refusal_explanation_actual")
-	public static function getFlightDocumentRefusalExplanationActual(arg0:hl.Bytes, arg1:hl.Bytes):Bool;
 }

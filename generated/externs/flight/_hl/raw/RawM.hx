@@ -16,6 +16,8 @@ extern class RawM {
 	public static function measureWoff2CompositeGlyph(arg0:hl.Bytes, arg1:Int, arg2:Int):hl.Bytes;
 	@:hlNative("flight", "flight_merge_awd2_parse_options")
 	public static function mergeAwd2ParseOptions(arg0:hl.Bytes, arg1:hl.Bytes, arg2:Int):Void;
+	@:hlNative("flight", "flight_merge_gl_render_options")
+	public static function mergeGlRenderOptions(arg0:hl.Bytes, arg1:Int):hl.Bytes;
 	@:hlNative("flight", "flight_merge_mesh_geometries")
 	public static function mergeMeshGeometries(arg0:hl.Bytes, arg1:Int):hl.Bytes;
 	@:hlNative("flight", "flight_merge_swf_parse_options")

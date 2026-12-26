@@ -14,6 +14,8 @@ private extern class Bindings {
 	public static function invalidateCollisionTriangleMesh3d(a0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_invalidate_content")
 	public static function invalidateContent(a0:flight._hl.FlightNode):Void;
+	@:hlNative("flight", "flight_invalidate_gl_effect_cache")
+	public static function invalidateGlEffectCache(a0:hl.Bytes, a1:flight._hl.FlightNode, a2:hl.Bytes):Void;
 	@:hlNative("flight", "flight_invalidate_image_resource")
 	public static function invalidateImageResource(a0:hl.Bytes, a1:hl.Bytes):Void;
 	@:hlNative("flight", "flight_invalidate_instanced_mesh")
@@ -63,6 +65,8 @@ private extern class Bindings {
 	public static function invalidateCollisionTriangleMesh3d(a0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_invalidate_content")
 	public static function invalidateContent(a0:flight._cpp.FlightNode):Void;
+	@:native("flight_invalidate_gl_effect_cache")
+	public static function invalidateGlEffectCache(a0:cpp.Star<cpp.Void>, a1:flight._cpp.FlightNode, a2:cpp.Star<cpp.Void>):Void;
 	@:native("flight_invalidate_image_resource")
 	public static function invalidateImageResource(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>):Void;
 	@:native("flight_invalidate_instanced_mesh")
@@ -138,6 +142,13 @@ class NativeInvalidate {
 		Bindings.invalidateContent((a0 == null ? null : a0.raw));
 		#else
 		Bindings.invalidateContent((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function invalidateGlEffectCache(a0:flight.nativeapi.Handles.HandleGlRenderState, a1:flight.nativeapi.Handles.HandleFlightNode, a2:flight.nativeapi.Handles.HandleRefOfRenderCache):Void {
+		#if hl
+		Bindings.invalidateGlEffectCache((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), (a2 == null ? null : a2.raw));
+		#else
+		Bindings.invalidateGlEffectCache((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), (a2 == null ? null : a2.raw));
 		#end
 	}
 	public static inline function invalidateImageResource(a0:flight.nativeapi.Handles.HandleRefOfImageResource, a1:flight.nativeapi.Handles.HandleImageResolverState):Void {

@@ -156,6 +156,10 @@ private extern class Bindings {
 	public static function retainGizmoSignalsOnTransformEnd(a0:hl.Bytes):hl.Bytes;
 	@:hlNative("flight", "flight_retain_gizmo_signals_on_translate")
 	public static function retainGizmoSignalsOnTranslate(a0:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_retain_gl_context_loss_signals_on_gl_context_lost")
+	public static function retainGlContextLossSignalsOnGlContextLost(a0:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_retain_gl_context_loss_signals_on_gl_context_restored")
+	public static function retainGlContextLossSignalsOnGlContextRestored(a0:hl.Bytes):hl.Bytes;
 	@:hlNative("flight", "flight_retain_global_shortcut_on_trigger")
 	public static function retainGlobalShortcutOnTrigger(a0:hl.Bytes):hl.Bytes;
 	@:hlNative("flight", "flight_retain_gltf_scene3_ddocument_load_options_progress")
@@ -865,6 +869,10 @@ private extern class Bindings {
 	public static function retainGizmoSignalsOnTransformEnd(a0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_retain_gizmo_signals_on_translate")
 	public static function retainGizmoSignalsOnTranslate(a0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	@:native("flight_retain_gl_context_loss_signals_on_gl_context_lost")
+	public static function retainGlContextLossSignalsOnGlContextLost(a0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	@:native("flight_retain_gl_context_loss_signals_on_gl_context_restored")
+	public static function retainGlContextLossSignalsOnGlContextRestored(a0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_retain_global_shortcut_on_trigger")
 	public static function retainGlobalShortcutOnTrigger(a0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_retain_gltf_scene3_ddocument_load_options_progress")
@@ -2030,6 +2038,22 @@ class NativeRetain {
 		var result = Bindings.retainGizmoSignalsOnTranslate((a0 == null ? null : a0.raw));
 		#else
 		var result = Bindings.retainGizmoSignalsOnTranslate((a0 == null ? null : a0.raw));
+		#end
+		return result == null ? null : flight.nativeapi.Handles.HandleOpaque.fromRaw(result);
+	}
+	public static inline function retainGlContextLossSignalsOnGlContextLost(a0:flight.nativeapi.Handles.HandleGlContextLossSignals):flight.nativeapi.Handles.HandleOpaque {
+		#if hl
+		var result = Bindings.retainGlContextLossSignalsOnGlContextLost((a0 == null ? null : a0.raw));
+		#else
+		var result = Bindings.retainGlContextLossSignalsOnGlContextLost((a0 == null ? null : a0.raw));
+		#end
+		return result == null ? null : flight.nativeapi.Handles.HandleOpaque.fromRaw(result);
+	}
+	public static inline function retainGlContextLossSignalsOnGlContextRestored(a0:flight.nativeapi.Handles.HandleGlContextLossSignals):flight.nativeapi.Handles.HandleOpaque {
+		#if hl
+		var result = Bindings.retainGlContextLossSignalsOnGlContextRestored((a0 == null ? null : a0.raw));
+		#else
+		var result = Bindings.retainGlContextLossSignalsOnGlContextRestored((a0 == null ? null : a0.raw));
 		#end
 		return result == null ? null : flight.nativeapi.Handles.HandleOpaque.fromRaw(result);
 	}

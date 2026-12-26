@@ -72,6 +72,8 @@ private extern class Bindings {
 	public static function attachScreenPermissionChange(a0:hl.Bytes, a1:hl.Bytes):Void;
 	@:hlNative("flight", "flight_attach_screen_signals")
 	public static function attachScreenSignals(a0:hl.Bytes, a1:hl.Bytes):Void;
+	@:hlNative("flight", "flight_attach_sdl_host_pointer_input")
+	public static function attachSdlHostPointerInput(a0:hl.Bytes, a1:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_attach_sensors")
 	public static function attachSensors(a0:hl.Bytes, a1:hl.Bytes):Void;
 	@:hlNative("flight", "flight_attach_share_signals")
@@ -104,6 +106,8 @@ private extern class Bindings {
 	public static function attachWindowMove(a0:hl.Bytes, a1:hl.Bytes):Void;
 	@:hlNative("flight", "flight_attach_window_orientation")
 	public static function attachWindowOrientation(a0:hl.Bytes, a1:hl.Bytes):Void;
+	@:hlNative("flight", "flight_attach_window_render_context")
+	public static function attachWindowRenderContext(a0:hl.Bytes, a1:hl.Bytes, a2:hl.Bytes):Void;
 	@:hlNative("flight", "flight_attach_window_render_state")
 	public static function attachWindowRenderState(a0:hl.Bytes, a1:hl.Bytes, a2:hl.Bytes):Void;
 	@:hlNative("flight", "flight_attach_window_resize")
@@ -181,6 +185,8 @@ private extern class Bindings {
 	public static function attachScreenPermissionChange(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>):Void;
 	@:native("flight_attach_screen_signals")
 	public static function attachScreenSignals(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>):Void;
+	@:native("flight_attach_sdl_host_pointer_input")
+	public static function attachSdlHostPointerInput(a0:cpp.Star<flight._cpp.raw.types.FlightGlContext>, a1:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_attach_sensors")
 	public static function attachSensors(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>):Void;
 	@:native("flight_attach_share_signals")
@@ -213,6 +219,8 @@ private extern class Bindings {
 	public static function attachWindowMove(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>):Void;
 	@:native("flight_attach_window_orientation")
 	public static function attachWindowOrientation(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>):Void;
+	@:native("flight_attach_window_render_context")
+	public static function attachWindowRenderContext(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:cpp.Star<cpp.Void>):Void;
 	@:native("flight_attach_window_render_state")
 	public static function attachWindowRenderState(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:cpp.Star<cpp.Void>):Void;
 	@:native("flight_attach_window_resize")
@@ -467,6 +475,14 @@ class NativeAttach {
 		Bindings.attachScreenSignals((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw));
 		#end
 	}
+	public static inline function attachSdlHostPointerInput(a0:flight.nativeapi.Handles.HandleFlightGlContext, a1:flight.nativeapi.Handles.HandleRefOfInputManager):Bool {
+		#if hl
+		var result = Bindings.attachSdlHostPointerInput((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw));
+		#else
+		var result = Bindings.attachSdlHostPointerInput((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw));
+		#end
+		return result;
+	}
 	public static inline function attachSensors(a0:flight.nativeapi.Handles.HandleHostSensorsCapability, a1:flight.nativeapi.Handles.HandleSensors):Void {
 		#if hl
 		Bindings.attachSensors((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw));
@@ -579,6 +595,13 @@ class NativeAttach {
 		Bindings.attachWindowOrientation((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw));
 		#else
 		Bindings.attachWindowOrientation((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw));
+		#end
+	}
+	public static inline function attachWindowRenderContext(a0:flight.nativeapi.Handles.HandleHostGlCapability, a1:flight.nativeapi.Handles.HandleRefOfAppWindow, a2:flight.nativeapi.Handles.HandleSurfaceRef):Void {
+		#if hl
+		Bindings.attachWindowRenderContext((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), (a2 == null ? null : a2.raw));
+		#else
+		Bindings.attachWindowRenderContext((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), (a2 == null ? null : a2.raw));
 		#end
 	}
 	public static inline function attachWindowRenderState(a0:flight.nativeapi.Handles.HandleHostSurfaceResizeCapability, a1:flight.nativeapi.Handles.HandleRefOfAppWindow, a2:flight.nativeapi.Handles.HandleSurfaceRef):Void {

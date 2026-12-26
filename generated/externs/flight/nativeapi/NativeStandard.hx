@@ -6,6 +6,10 @@ private extern class Bindings {
 	#if hl
 	@:hlNative("flight", "flight_standard_deviation")
 	public static function standardDeviation(a0:hl.Bytes, a1:Int):Float;
+	@:hlNative("flight", "flight_standard_gl_blend_realizations")
+	public static function standardGlBlendRealizations():hl.Bytes;
+	@:hlNative("flight", "flight_standard_gl_texture_resolvers")
+	public static function standardGlTextureResolvers():hl.Bytes;
 	@:hlNative("flight", "flight_standard_material_kind")
 	public static function standardMaterialKind():hl.Bytes;
 	@:hlNative("flight", "flight_standard_pbr_material_kind")
@@ -15,6 +19,10 @@ private extern class Bindings {
 	#else
 	@:native("flight_standard_deviation")
 	public static function standardDeviation(a0:cpp.RawConstPointer<cpp.Float64>, a1:Int):Float;
+	@:native("flight_standard_gl_blend_realizations")
+	public static function standardGlBlendRealizations():cpp.Star<cpp.Void>;
+	@:native("flight_standard_gl_texture_resolvers")
+	public static function standardGlTextureResolvers():cpp.Star<cpp.Void>;
 	@:native("flight_standard_material_kind")
 	public static function standardMaterialKind():cpp.RawPointer<cpp.Char>;
 	@:native("flight_standard_pbr_material_kind")
@@ -32,6 +40,22 @@ class NativeStandard {
 		var result = Bindings.standardDeviation((a0 == null ? null : a0.raw), a1);
 		#end
 		return result;
+	}
+	public static inline function standardGlBlendRealizations():flight.nativeapi.Handles.HandleKindMapOfGlBlendRealization {
+		#if hl
+		var result = Bindings.standardGlBlendRealizations();
+		#else
+		var result = Bindings.standardGlBlendRealizations();
+		#end
+		return result == null ? null : flight.nativeapi.Handles.HandleKindMapOfGlBlendRealization.fromRaw(result);
+	}
+	public static inline function standardGlTextureResolvers():flight.nativeapi.Handles.HandleKindMapOfGlTextureResolver {
+		#if hl
+		var result = Bindings.standardGlTextureResolvers();
+		#else
+		var result = Bindings.standardGlTextureResolvers();
+		#end
+		return result == null ? null : flight.nativeapi.Handles.HandleKindMapOfGlTextureResolver.fromRaw(result);
 	}
 	public static inline function standardMaterialKind():flight.nativeapi.Handles.HandleChar {
 		#if hl

@@ -2,6 +2,446 @@ package flight._hl.raw;
 
 // Raw externs generated from the native surface for C functions no typed extern binds.
 extern class RawG3 {
+	@:hlNative("flight", "flight_get_state_ref_name")
+	public static function getStateRefName(arg0:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_get_state_ref_variant")
+	public static function getStateRefVariant(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_statechart_comparison_equal")
+	public static function getStatechartComparisonEqual():Int;
+	@:hlNative("flight", "flight_get_statechart_comparison_greater_than")
+	public static function getStatechartComparisonGreaterThan():Int;
+	@:hlNative("flight", "flight_get_statechart_comparison_greater_than_or_equal")
+	public static function getStatechartComparisonGreaterThanOrEqual():Int;
+	@:hlNative("flight", "flight_get_statechart_comparison_less_than")
+	public static function getStatechartComparisonLessThan():Int;
+	@:hlNative("flight", "flight_get_statechart_comparison_less_than_or_equal")
+	public static function getStatechartComparisonLessThanOrEqual():Int;
+	@:hlNative("flight", "flight_get_statechart_comparison_not_equal")
+	public static function getStatechartComparisonNotEqual():Int;
+	@:hlNative("flight", "flight_get_statechart_condition_input_index")
+	public static function getStatechartConditionInputIndex(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_statechart_condition_value")
+	public static function getStatechartConditionValue(arg0:hl.Bytes):Float;
+	@:hlNative("flight", "flight_get_statechart_input_initial_value")
+	public static function getStatechartInputInitialValue(arg0:hl.Bytes):Float;
+	@:hlNative("flight", "flight_get_statechart_input_kind_boolean")
+	public static function getStatechartInputKindBoolean():Int;
+	@:hlNative("flight", "flight_get_statechart_input_kind_number")
+	public static function getStatechartInputKindNumber():Int;
+	@:hlNative("flight", "flight_get_statechart_input_kind_trigger")
+	public static function getStatechartInputKindTrigger():Int;
+	@:hlNative("flight", "flight_get_statechart_instance_input_values")
+	public static function getStatechartInstanceInputValues(arg0:hl.Bytes, arg1:hl.Bytes, arg2:Int, arg3:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_get_statechart_instance_region_blend")
+	public static function getStatechartInstanceRegionBlend(arg0:hl.Bytes, arg1:hl.Bytes, arg2:Int, arg3:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_get_statechart_instance_region_duration")
+	public static function getStatechartInstanceRegionDuration(arg0:hl.Bytes, arg1:hl.Bytes, arg2:Int, arg3:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_get_statechart_instance_region_elapsed")
+	public static function getStatechartInstanceRegionElapsed(arg0:hl.Bytes, arg1:hl.Bytes, arg2:Int, arg3:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_get_statechart_instance_region_states")
+	public static function getStatechartInstanceRegionStates(arg0:hl.Bytes, arg1:hl.Bytes, arg2:Int, arg3:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_get_statechart_instance_region_transitions")
+	public static function getStatechartInstanceRegionTransitions(arg0:hl.Bytes, arg1:hl.Bytes, arg2:Int, arg3:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_get_statechart_region_initial_state_index")
+	public static function getStatechartRegionInitialStateIndex(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_statechart_region_states_at")
+	public static function getStatechartRegionStatesAt(arg0:hl.Bytes, arg1:Int):hl.Bytes;
+	@:hlNative("flight", "flight_get_statechart_region_states_at_mut")
+	public static function getStatechartRegionStatesAtMut(arg0:hl.Bytes, arg1:Int):hl.Bytes;
+	@:hlNative("flight", "flight_get_statechart_region_states_len")
+	public static function getStatechartRegionStatesLen(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_statechart_state_transitions_at")
+	public static function getStatechartStateTransitionsAt(arg0:hl.Bytes, arg1:Int):hl.Bytes;
+	@:hlNative("flight", "flight_get_statechart_state_transitions_at_mut")
+	public static function getStatechartStateTransitionsAtMut(arg0:hl.Bytes, arg1:Int):hl.Bytes;
+	@:hlNative("flight", "flight_get_statechart_state_transitions_len")
+	public static function getStatechartStateTransitionsLen(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_statechart_transition_conditions_at")
+	public static function getStatechartTransitionConditionsAt(arg0:hl.Bytes, arg1:Int):hl.Bytes;
+	@:hlNative("flight", "flight_get_statechart_transition_conditions_at_mut")
+	public static function getStatechartTransitionConditionsAtMut(arg0:hl.Bytes, arg1:Int):hl.Bytes;
+	@:hlNative("flight", "flight_get_statechart_transition_conditions_len")
+	public static function getStatechartTransitionConditionsLen(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_statechart_transition_duration_ms")
+	public static function getStatechartTransitionDurationMs(arg0:hl.Bytes):Float;
+	@:hlNative("flight", "flight_get_statechart_transition_exit_time_ratio")
+	public static function getStatechartTransitionExitTimeRatio(arg0:hl.Bytes):Float;
+	@:hlNative("flight", "flight_get_statechart_transition_explanation_blend")
+	public static function getStatechartTransitionExplanationBlend(arg0:hl.Bytes):Single;
+	@:hlNative("flight", "flight_get_statechart_transition_explanation_condition_index")
+	public static function getStatechartTransitionExplanationConditionIndex(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_statechart_transition_explanation_region_index")
+	public static function getStatechartTransitionExplanationRegionIndex(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_statechart_transition_explanation_source_state_index")
+	public static function getStatechartTransitionExplanationSourceStateIndex(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_statechart_transition_explanation_target_state_index")
+	public static function getStatechartTransitionExplanationTargetStateIndex(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_statechart_transition_explanation_transition_index")
+	public static function getStatechartTransitionExplanationTransitionIndex(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_statechart_transition_status_conditions_unmet")
+	public static function getStatechartTransitionStatusConditionsUnmet():Int;
+	@:hlNative("flight", "flight_get_statechart_transition_status_exit_time_pending")
+	public static function getStatechartTransitionStatusExitTimePending():Int;
+	@:hlNative("flight", "flight_get_statechart_transition_status_invalid_region")
+	public static function getStatechartTransitionStatusInvalidRegion():Int;
+	@:hlNative("flight", "flight_get_statechart_transition_status_missing_region_duration")
+	public static function getStatechartTransitionStatusMissingRegionDuration():Int;
+	@:hlNative("flight", "flight_get_statechart_transition_status_no_transitions")
+	public static function getStatechartTransitionStatusNoTransitions():Int;
+	@:hlNative("flight", "flight_get_statechart_transition_status_ready")
+	public static function getStatechartTransitionStatusReady():Int;
+	@:hlNative("flight", "flight_get_statechart_transition_status_transitioning")
+	public static function getStatechartTransitionStatusTransitioning():Int;
+	@:hlNative("flight", "flight_get_statechart_transition_target_state_index")
+	public static function getStatechartTransitionTargetStateIndex(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_statechartatomicstatekind")
+	public static function getStatechartatomicstatekind():hl.Bytes;
+	@:hlNative("flight", "flight_get_statechartnestedstatekind")
+	public static function getStatechartnestedstatekind():hl.Bytes;
+	@:hlNative("flight", "flight_get_status_bar_info_color")
+	public static function getStatusBarInfoColor(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_status_bar_info_height")
+	public static function getStatusBarInfoHeight(arg0:hl.Bytes):Single;
+	@:hlNative("flight", "flight_get_status_bar_info_overlays_content")
+	public static function getStatusBarInfoOverlaysContent(arg0:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_get_status_bar_info_signal_slot_count")
+	public static function getStatusBarInfoSignalSlotCount(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_status_bar_info_visible")
+	public static function getStatusBarInfoVisible(arg0:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_get_status_bar_on_change")
+	public static function getStatusBarOnChange(arg0:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_get_stl_features_triangle_count")
+	public static function getStlFeaturesTriangleCount(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_stl_full_import_options")
+	public static function getStlFullImportOptions():hl.Bytes;
+	@:hlNative("flight", "flight_get_stl_mesh_feature")
+	public static function getStlMeshFeature():hl.Bytes;
+	@:hlNative("flight", "flight_get_stl_requirement_key_namespace")
+	public static function getStlRequirementKeyNamespace():hl.Bytes;
+	@:hlNative("flight", "flight_get_storage_batch_mutation_ok_completed")
+	public static function getStorageBatchMutationOkCompleted(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_storage_change_signal_slot_count")
+	public static function getStorageChangeSignalSlotCount(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_storage_json")
+	public static function getStorageJson(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes, arg3:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_storage_json_or")
+	public static function getStorageJsonOr(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes, arg3:hl.Bytes, arg4:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_storage_migration_checkpoint_failed_failed_version")
+	public static function getStorageMigrationCheckpointFailedFailedVersion(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_storage_migration_checkpoint_failed_version")
+	public static function getStorageMigrationCheckpointFailedVersion(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_storage_migration_ok_version")
+	public static function getStorageMigrationOkVersion(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_storage_migration_version")
+	public static function getStorageMigrationVersion(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_storage_persistence")
+	public static function getStoragePersistence(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes):Void;
+	@:hlNative("flight", "flight_get_storage_set_items_result_completed")
+	public static function getStorageSetItemsResultCompleted(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_storage_set_items_result_failed_key")
+	public static function getStorageSetItemsResultFailedKey(arg0:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_get_storage_set_items_result_reason")
+	public static function getStorageSetItemsResultReason(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_storage_signals_on_change")
+	public static function getStorageSignalsOnChange(arg0:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_get_string_count_map_key")
+	public static function getStringCountMapKey(arg0:hl.Bytes, arg1:Int):hl.Bytes;
+	@:hlNative("flight", "flight_get_string_count_map_length")
+	public static function getStringCountMapLength(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_string_count_map_value")
+	public static function getStringCountMapValue(arg0:hl.Bytes, arg1:hl.Bytes):haxe.Int64;
+	@:hlNative("flight", "flight_get_string_signal_slot_count")
+	public static function getStringSignalSlotCount(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_string_unknown_signal_slot_count")
+	public static function getStringUnknownSignalSlotCount(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_string_unknown_usize_signal_slot_count")
+	public static function getStringUnknownUsizeSignalSlotCount(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_string_usize_f64_signal_slot_count")
+	public static function getStringUsizeF64SignalSlotCount(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_stroke_path_tessellation_explanation_subpath")
+	public static function getStrokePathTessellationExplanationSubpath(arg0:hl.Bytes, arg1:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_get_stroke_path_tessellation_explanation_supported")
+	public static function getStrokePathTessellationExplanationSupported(arg0:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_get_stroke_path_tessellation_issue_invalid_path")
+	public static function getStrokePathTessellationIssueInvalidPath():Int;
+	@:hlNative("flight", "flight_get_stroke_path_tessellation_issue_invalid_style")
+	public static function getStrokePathTessellationIssueInvalidStyle():Int;
+	@:hlNative("flight", "flight_get_stroke_path_tessellation_issue_none")
+	public static function getStrokePathTessellationIssueNone():Int;
+	@:hlNative("flight", "flight_get_stroke_path_tessellation_issue_reversing_join")
+	public static function getStrokePathTessellationIssueReversingJoin():Int;
+	@:hlNative("flight", "flight_get_stroke_path_tessellation_issue_self_intersecting_centerline")
+	public static function getStrokePathTessellationIssueSelfIntersectingCenterline():Int;
+	@:hlNative("flight", "flight_get_stroke_path_tessellation_issue_self_intersecting_outline")
+	public static function getStrokePathTessellationIssueSelfIntersectingOutline():Int;
+	@:hlNative("flight", "flight_get_stroke_style_dash")
+	public static function getStrokeStyleDash(arg0:hl.Bytes, arg1:hl.Bytes, arg2:Int, arg3:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_get_surface_fit_height")
+	public static function getSurfaceFitHeight(arg0:hl.Bytes):Single;
+	@:hlNative("flight", "flight_get_surface_fit_scale")
+	public static function getSurfaceFitScale(arg0:hl.Bytes):Single;
+	@:hlNative("flight", "flight_get_surface_fit_width")
+	public static function getSurfaceFitWidth(arg0:hl.Bytes):Single;
+	@:hlNative("flight", "flight_get_surface_fit_x")
+	public static function getSurfaceFitX(arg0:hl.Bytes):Single;
+	@:hlNative("flight", "flight_get_surface_fit_y")
+	public static function getSurfaceFitY(arg0:hl.Bytes):Single;
+	@:hlNative("flight", "flight_get_svg_all_clip_handlers_at")
+	public static function getSvgAllClipHandlersAt(arg0:Int):hl.Bytes;
+	@:hlNative("flight", "flight_get_svg_all_clip_handlers_len")
+	public static function getSvgAllClipHandlersLen():Int;
+	@:hlNative("flight", "flight_get_svg_all_element_handlers_at")
+	public static function getSvgAllElementHandlersAt(arg0:Int):hl.Bytes;
+	@:hlNative("flight", "flight_get_svg_all_element_handlers_len")
+	public static function getSvgAllElementHandlersLen():Int;
+	@:hlNative("flight", "flight_get_svg_clip_handler_entry_handle")
+	public static function getSvgClipHandlerEntryHandle(arg0:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_get_svg_clip_kind_key_at")
+	public static function getSvgClipKindKeyAt(arg0:Int):hl.Bytes;
+	@:hlNative("flight", "flight_get_svg_clip_kind_len")
+	public static function getSvgClipKindLen():Int;
+	@:hlNative("flight", "flight_get_svg_clip_kind_value_at")
+	public static function getSvgClipKindValueAt(arg0:Int):hl.Bytes;
+	@:hlNative("flight", "flight_get_svg_color_alpha")
+	public static function getSvgColorAlpha(arg0:hl.Bytes):Float;
+	@:hlNative("flight", "flight_get_svg_color_rgb")
+	public static function getSvgColorRgb(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_svg_css_rule_order")
+	public static function getSvgCssRuleOrder(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_svg_css_rule_specificity")
+	public static function getSvgCssRuleSpecificity(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_svg_document_import_options_clip_handlers_at")
+	public static function getSvgDocumentImportOptionsClipHandlersAt(arg0:hl.Bytes, arg1:Int):hl.Bytes;
+	@:hlNative("flight", "flight_get_svg_document_import_options_clip_handlers_at_mut")
+	public static function getSvgDocumentImportOptionsClipHandlersAtMut(arg0:hl.Bytes, arg1:Int):hl.Bytes;
+	@:hlNative("flight", "flight_get_svg_document_import_options_clip_handlers_len")
+	public static function getSvgDocumentImportOptionsClipHandlersLen(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_svg_document_import_options_element_handlers_at")
+	public static function getSvgDocumentImportOptionsElementHandlersAt(arg0:hl.Bytes, arg1:Int):hl.Bytes;
+	@:hlNative("flight", "flight_get_svg_document_import_options_element_handlers_at_mut")
+	public static function getSvgDocumentImportOptionsElementHandlersAtMut(arg0:hl.Bytes, arg1:Int):hl.Bytes;
+	@:hlNative("flight", "flight_get_svg_document_import_options_element_handlers_len")
+	public static function getSvgDocumentImportOptionsElementHandlersLen(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_svg_element_handler_entry_handle")
+	public static function getSvgElementHandlerEntryHandle(arg0:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_get_svg_element_kind_key_at")
+	public static function getSvgElementKindKeyAt(arg0:Int):hl.Bytes;
+	@:hlNative("flight", "flight_get_svg_element_kind_len")
+	public static function getSvgElementKindLen():Int;
+	@:hlNative("flight", "flight_get_svg_element_kind_value_at")
+	public static function getSvgElementKindValueAt(arg0:Int):hl.Bytes;
+	@:hlNative("flight", "flight_get_svg_gradient_cx")
+	public static function getSvgGradientCx(arg0:hl.Bytes):Float;
+	@:hlNative("flight", "flight_get_svg_gradient_cy")
+	public static function getSvgGradientCy(arg0:hl.Bytes):Float;
+	@:hlNative("flight", "flight_get_svg_gradient_fx")
+	public static function getSvgGradientFx(arg0:hl.Bytes):Float;
+	@:hlNative("flight", "flight_get_svg_gradient_fy")
+	public static function getSvgGradientFy(arg0:hl.Bytes):Float;
+	@:hlNative("flight", "flight_get_svg_gradient_radius")
+	public static function getSvgGradientRadius(arg0:hl.Bytes):Float;
+	@:hlNative("flight", "flight_get_svg_gradient_stop_offset")
+	public static function getSvgGradientStopOffset(arg0:hl.Bytes):Float;
+	@:hlNative("flight", "flight_get_svg_gradient_x1")
+	public static function getSvgGradientX1(arg0:hl.Bytes):Float;
+	@:hlNative("flight", "flight_get_svg_gradient_x2")
+	public static function getSvgGradientX2(arg0:hl.Bytes):Float;
+	@:hlNative("flight", "flight_get_svg_gradient_y1")
+	public static function getSvgGradientY1(arg0:hl.Bytes):Float;
+	@:hlNative("flight", "flight_get_svg_gradient_y2")
+	public static function getSvgGradientY2(arg0:hl.Bytes):Float;
+	@:hlNative("flight", "flight_get_svg_path_data_explanation_position")
+	public static function getSvgPathDataExplanationPosition(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_svg_registry_clip_handlers_at")
+	public static function getSvgRegistryClipHandlersAt(arg0:hl.Bytes, arg1:Int):hl.Bytes;
+	@:hlNative("flight", "flight_get_svg_registry_clip_handlers_at_mut")
+	public static function getSvgRegistryClipHandlersAtMut(arg0:hl.Bytes, arg1:Int):hl.Bytes;
+	@:hlNative("flight", "flight_get_svg_registry_clip_handlers_len")
+	public static function getSvgRegistryClipHandlersLen(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_svg_registry_element_handlers_at")
+	public static function getSvgRegistryElementHandlersAt(arg0:hl.Bytes, arg1:Int):hl.Bytes;
+	@:hlNative("flight", "flight_get_svg_registry_element_handlers_at_mut")
+	public static function getSvgRegistryElementHandlersAtMut(arg0:hl.Bytes, arg1:Int):hl.Bytes;
+	@:hlNative("flight", "flight_get_svg_registry_element_handlers_len")
+	public static function getSvgRegistryElementHandlersLen(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_svg_requirement_key_namespace")
+	public static function getSvgRequirementKeyNamespace():hl.Bytes;
+	@:hlNative("flight", "flight_get_svg_style_fill_opacity")
+	public static function getSvgStyleFillOpacity(arg0:hl.Bytes):Float;
+	@:hlNative("flight", "flight_get_svg_style_font_size")
+	public static function getSvgStyleFontSize(arg0:hl.Bytes):Float;
+	@:hlNative("flight", "flight_get_svg_style_opacity")
+	public static function getSvgStyleOpacity(arg0:hl.Bytes):Float;
+	@:hlNative("flight", "flight_get_svg_style_stroke_dashoffset")
+	public static function getSvgStyleStrokeDashoffset(arg0:hl.Bytes):Float;
+	@:hlNative("flight", "flight_get_svg_style_stroke_miterlimit")
+	public static function getSvgStyleStrokeMiterlimit(arg0:hl.Bytes):Float;
+	@:hlNative("flight", "flight_get_svg_style_stroke_opacity")
+	public static function getSvgStyleStrokeOpacity(arg0:hl.Bytes):Float;
+	@:hlNative("flight", "flight_get_svg_style_stroke_width")
+	public static function getSvgStyleStrokeWidth(arg0:hl.Bytes):Float;
+	@:hlNative("flight", "flight_get_svg_viewport_height")
+	public static function getSvgViewportHeight(arg0:hl.Bytes):Float;
+	@:hlNative("flight", "flight_get_svg_viewport_width")
+	public static function getSvgViewportWidth(arg0:hl.Bytes):Float;
+	@:hlNative("flight", "flight_get_svg_viewport_x")
+	public static function getSvgViewportX(arg0:hl.Bytes):Float;
+	@:hlNative("flight", "flight_get_svg_viewport_y")
+	public static function getSvgViewportY(arg0:hl.Bytes):Float;
+	@:hlNative("flight", "flight_get_swf_all_tag_handlers_at")
+	public static function getSwfAllTagHandlersAt(arg0:Int):hl.Bytes;
+	@:hlNative("flight", "flight_get_swf_all_tag_handlers_len")
+	public static function getSwfAllTagHandlersLen():Int;
+	@:hlNative("flight", "flight_get_swf_bitmap_tag_family_at")
+	public static function getSwfBitmapTagFamilyAt(arg0:Int):hl.Bytes;
+	@:hlNative("flight", "flight_get_swf_bitmap_tag_family_len")
+	public static function getSwfBitmapTagFamilyLen():Int;
+	@:hlNative("flight", "flight_get_swf_control_handler")
+	public static function getSwfControlHandler():hl.Bytes;
+	@:hlNative("flight", "flight_get_swf_control_tag_family_at")
+	public static function getSwfControlTagFamilyAt(arg0:Int):hl.Bytes;
+	@:hlNative("flight", "flight_get_swf_control_tag_family_len")
+	public static function getSwfControlTagFamilyLen():Int;
+	@:hlNative("flight", "flight_get_swf_define_morph_shape_handler")
+	public static function getSwfDefineMorphShapeHandler():hl.Bytes;
+	@:hlNative("flight", "flight_get_swf_define_shape_handler")
+	public static function getSwfDefineShapeHandler():hl.Bytes;
+	@:hlNative("flight", "flight_get_swf_edit_text_handler")
+	public static function getSwfEditTextHandler():hl.Bytes;
+	@:hlNative("flight", "flight_get_swf_font_handler")
+	public static function getSwfFontHandler():hl.Bytes;
+	@:hlNative("flight", "flight_get_swf_font_tag_family_at")
+	public static function getSwfFontTagFamilyAt(arg0:Int):hl.Bytes;
+	@:hlNative("flight", "flight_get_swf_font_tag_family_len")
+	public static function getSwfFontTagFamilyLen():Int;
+	@:hlNative("flight", "flight_get_swf_jpeg_bitmap_handler")
+	public static function getSwfJpegBitmapHandler():hl.Bytes;
+	@:hlNative("flight", "flight_get_swf_lossless_alpha_mime_type")
+	public static function getSwfLosslessAlphaMimeType():hl.Bytes;
+	@:hlNative("flight", "flight_get_swf_lossless_bitmap_handler")
+	public static function getSwfLosslessBitmapHandler():hl.Bytes;
+	@:hlNative("flight", "flight_get_swf_lossless_mime_type")
+	public static function getSwfLosslessMimeType():hl.Bytes;
+	@:hlNative("flight", "flight_get_swf_non_content_tags_at")
+	public static function getSwfNonContentTagsAt(arg0:Int, arg1:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_get_swf_non_content_tags_len")
+	public static function getSwfNonContentTagsLen():Int;
+	@:hlNative("flight", "flight_get_swf_place_object3_handler")
+	public static function getSwfPlaceObject3Handler():hl.Bytes;
+	@:hlNative("flight", "flight_get_swf_place_object_handler")
+	public static function getSwfPlaceObjectHandler():hl.Bytes;
+	@:hlNative("flight", "flight_get_swf_placement_tag_family_at")
+	public static function getSwfPlacementTagFamilyAt(arg0:Int):hl.Bytes;
+	@:hlNative("flight", "flight_get_swf_placement_tag_family_len")
+	public static function getSwfPlacementTagFamilyLen():Int;
+	@:hlNative("flight", "flight_get_swf_script_handler")
+	public static function getSwfScriptHandler():hl.Bytes;
+	@:hlNative("flight", "flight_get_swf_script_tag_family_at")
+	public static function getSwfScriptTagFamilyAt(arg0:Int):hl.Bytes;
+	@:hlNative("flight", "flight_get_swf_script_tag_family_len")
+	public static function getSwfScriptTagFamilyLen():Int;
+	@:hlNative("flight", "flight_get_swf_shape_tag_family_at")
+	public static function getSwfShapeTagFamilyAt(arg0:Int):hl.Bytes;
+	@:hlNative("flight", "flight_get_swf_shape_tag_family_len")
+	public static function getSwfShapeTagFamilyLen():Int;
+	@:hlNative("flight", "flight_get_swf_sound_handler")
+	public static function getSwfSoundHandler():hl.Bytes;
+	@:hlNative("flight", "flight_get_swf_sound_tag_family_at")
+	public static function getSwfSoundTagFamilyAt(arg0:Int):hl.Bytes;
+	@:hlNative("flight", "flight_get_swf_sound_tag_family_len")
+	public static function getSwfSoundTagFamilyLen():Int;
+	@:hlNative("flight", "flight_get_swf_sprite_handler")
+	public static function getSwfSpriteHandler():hl.Bytes;
+	@:hlNative("flight", "flight_get_swf_sprite_tag_family_at")
+	public static function getSwfSpriteTagFamilyAt(arg0:Int):hl.Bytes;
+	@:hlNative("flight", "flight_get_swf_sprite_tag_family_len")
+	public static function getSwfSpriteTagFamilyLen():Int;
+	@:hlNative("flight", "flight_get_swf_static_text_handler")
+	public static function getSwfStaticTextHandler():hl.Bytes;
+	@:hlNative("flight", "flight_get_swf_tag_names_key_at")
+	public static function getSwfTagNamesKeyAt(arg0:Int, arg1:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_get_swf_tag_names_len")
+	public static function getSwfTagNamesLen():Int;
+	@:hlNative("flight", "flight_get_swf_tag_names_value_at")
+	public static function getSwfTagNamesValueAt(arg0:Int):hl.Bytes;
+	@:hlNative("flight", "flight_get_swf_text_tag_family_at")
+	public static function getSwfTextTagFamilyAt(arg0:Int):hl.Bytes;
+	@:hlNative("flight", "flight_get_swf_text_tag_family_len")
+	public static function getSwfTextTagFamilyLen():Int;
+	@:hlNative("flight", "flight_get_swf_video_handler")
+	public static function getSwfVideoHandler():hl.Bytes;
+	@:hlNative("flight", "flight_get_swf_video_tag_family_at")
+	public static function getSwfVideoTagFamilyAt(arg0:Int):hl.Bytes;
+	@:hlNative("flight", "flight_get_swf_video_tag_family_len")
+	public static function getSwfVideoTagFamilyLen():Int;
+	@:hlNative("flight", "flight_get_synthetic_cid_options_fd_select")
+	public static function getSyntheticCidOptionsFdSelect(arg0:hl.Bytes, arg1:hl.Bytes, arg2:Int, arg3:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_get_synthetic_font_options_advances")
+	public static function getSyntheticFontOptionsAdvances(arg0:hl.Bytes, arg1:hl.Bytes, arg2:Int, arg3:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_get_synthetic_font_options_glyphs_at")
+	public static function getSyntheticFontOptionsGlyphsAt(arg0:hl.Bytes, arg1:Int):hl.Bytes;
+	@:hlNative("flight", "flight_get_synthetic_font_options_glyphs_at_mut")
+	public static function getSyntheticFontOptionsGlyphsAtMut(arg0:hl.Bytes, arg1:Int):hl.Bytes;
+	@:hlNative("flight", "flight_get_synthetic_font_options_glyphs_len")
+	public static function getSyntheticFontOptionsGlyphsLen(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_synthetic_glyph_end_points")
+	public static function getSyntheticGlyphEndPoints(arg0:hl.Bytes, arg1:hl.Bytes, arg2:Int, arg3:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_get_synthetic_glyph_point_on_curve")
+	public static function getSyntheticGlyphPointOnCurve(arg0:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_get_synthetic_glyph_point_x")
+	public static function getSyntheticGlyphPointX(arg0:hl.Bytes):Single;
+	@:hlNative("flight", "flight_get_synthetic_glyph_point_y")
+	public static function getSyntheticGlyphPointY(arg0:hl.Bytes):Single;
+	@:hlNative("flight", "flight_get_synthetic_glyph_points_at")
+	public static function getSyntheticGlyphPointsAt(arg0:hl.Bytes, arg1:Int):hl.Bytes;
+	@:hlNative("flight", "flight_get_synthetic_glyph_points_at_mut")
+	public static function getSyntheticGlyphPointsAtMut(arg0:hl.Bytes, arg1:Int):hl.Bytes;
+	@:hlNative("flight", "flight_get_synthetic_glyph_points_len")
+	public static function getSyntheticGlyphPointsLen(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_tab_bar_controller_selected_index")
+	public static function getTabBarControllerSelectedIndex(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_tab_bar_controller_signals")
+	public static function getTabBarControllerSignals(arg0:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_get_tau")
+	public static function getTau():Float;
+	@:hlNative("flight", "flight_get_tcp_socket_accepted_signal_slot_count")
+	public static function getTcpSocketAcceptedSignalSlotCount(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_tcp_socket_connection_on_tcp_socket_connection_close")
+	public static function getTcpSocketConnectionOnTcpSocketConnectionClose(arg0:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_get_tcp_socket_listener_on_tcp_socket_accepted")
+	public static function getTcpSocketListenerOnTcpSocketAccepted(arg0:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_get_tcp_socket_listener_on_tcp_socket_listener_close")
+	public static function getTcpSocketListenerOnTcpSocketListenerClose(arg0:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_get_tcp_socket_options_port")
+	public static function getTcpSocketOptionsPort(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_tensor_xx")
+	public static function getTensorXx():Int;
+	@:hlNative("flight", "flight_get_tensor_xy")
+	public static function getTensorXy():Int;
+	@:hlNative("flight", "flight_get_tensor_xz")
+	public static function getTensorXz():Int;
+	@:hlNative("flight", "flight_get_tensor_yy")
+	public static function getTensorYy():Int;
+	@:hlNative("flight", "flight_get_tensor_yz")
+	public static function getTensorYz():Int;
+	@:hlNative("flight", "flight_get_tensor_zz")
+	public static function getTensorZz():Int;
+	@:hlNative("flight", "flight_get_test_texture_resource")
+	public static function getTestTextureResource(arg0:hl.Bytes, arg1:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_get_text_bounds_gutter")
+	public static function getTextBoundsGutter():Single;
+	@:hlNative("flight", "flight_get_text_bounds_spec_height")
+	public static function getTextBoundsSpecHeight(arg0:hl.Bytes):Single;
+	@:hlNative("flight", "flight_get_text_bounds_spec_width")
+	public static function getTextBoundsSpecWidth(arg0:hl.Bytes):Single;
+	@:hlNative("flight", "flight_get_text_direction_left_to_right")
+	public static function getTextDirectionLeftToRight():Int;
+	@:hlNative("flight", "flight_get_text_direction_right_to_left")
+	public static function getTextDirectionRightToLeft():Int;
+	@:hlNative("flight", "flight_get_text_direction_top_to_bottom")
+	public static function getTextDirectionTopToBottom():Int;
+	@:hlNative("flight", "flight_get_text_feature_capitals")
+	public static function getTextFeatureCapitals():hl.Bytes;
 	@:hlNative("flight", "flight_get_text_feature_contextual_alternates")
 	public static function getTextFeatureContextualAlternates():hl.Bytes;
 	@:hlNative("flight", "flight_get_text_feature_discretionary_ligatures")
@@ -808,6 +1248,8 @@ extern class RawG3 {
 	public static function getTlsSocketOptionsPort(arg0:hl.Bytes):Int;
 	@:hlNative("flight", "flight_get_toggle_controller_signals")
 	public static function getToggleControllerSignals(arg0:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_get_toon_gl_modifier_snippet")
+	public static function getToonGlModifierSnippet():hl.Bytes;
 	@:hlNative("flight", "flight_get_toon_material_base_color")
 	public static function getToonMaterialBaseColor(arg0:hl.Bytes):Int;
 	@:hlNative("flight", "flight_get_toon_material_kind")
@@ -866,6 +1308,8 @@ extern class RawG3 {
 	public static function getTransmissionVolumePbrExtensionThickness(arg0:hl.Bytes):Single;
 	@:hlNative("flight", "flight_get_transmission_volume_pbr_extension_transmission")
 	public static function getTransmissionVolumePbrExtensionTransmission(arg0:hl.Bytes):Single;
+	@:hlNative("flight", "flight_get_transmission_volume_pbr_gl_extension")
+	public static function getTransmissionVolumePbrGlExtension():hl.Bytes;
 	@:hlNative("flight", "flight_get_tray_animation_start_result_image_update_failed")
 	public static function getTrayAnimationStartResultImageUpdateFailed(arg0:hl.Bytes):hl.Bytes;
 	@:hlNative("flight", "flight_get_tray_animation_start_result_invalid_icon")
@@ -1240,6 +1684,8 @@ extern class RawG3 {
 	public static function getVertexColorMaterialKind():hl.Bytes;
 	@:hlNative("flight", "flight_get_vertex_color_material_tint")
 	public static function getVertexColorMaterialTint(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_vertex_displace_gl_modifier_snippet")
+	public static function getVertexDisplaceGlModifierSnippet():hl.Bytes;
 	@:hlNative("flight", "flight_get_vertex_displace_modifier_definition")
 	public static function getVertexDisplaceModifierDefinition():hl.Bytes;
 	@:hlNative("flight", "flight_get_vertex_displace_modifier_kind")
@@ -1380,6 +1826,8 @@ extern class RawG3 {
 	public static function getWgpuCustomShaderEffectUniformBindingByteStride(arg0:hl.Bytes):Int;
 	@:hlNative("flight", "flight_get_wgpu_custom_shader_effect_uniform_binding_value_count")
 	public static function getWgpuCustomShaderEffectUniformBindingValueCount(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_wgpu_custom_shader_gl_bindings")
+	public static function getWgpuCustomShaderGlBindings(arg0:hl.Bytes):hl.Bytes;
 	@:hlNative("flight", "flight_get_wgpu_custom_shader_mesh_material_renderer")
 	public static function getWgpuCustomShaderMeshMaterialRenderer():hl.Abstract<"FlightBuiltinWgpuMeshMaterialRenderer">;
 	@:hlNative("flight", "flight_get_wgpu_custom_shader_quad_batch_renderer")
@@ -1388,6 +1836,180 @@ extern class RawG3 {
 	public static function getWgpuCustomShaderTriangleBatchRenderer():hl.Abstract<"FlightBuiltinWgpuNodeRenderer">;
 	@:hlNative("flight", "flight_get_wgpu_depth_mesh_material_renderer")
 	public static function getWgpuDepthMeshMaterialRenderer():hl.Abstract<"FlightBuiltinWgpuMeshMaterialRenderer">;
+	@:hlNative("flight", "flight_get_wgpu_device_downlevel_flags")
+	public static function getWgpuDeviceDownlevelFlags(arg0:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_get_wgpu_device_downlevel_flags_anisotropic_filtering")
+	public static function getWgpuDeviceDownlevelFlagsAnisotropicFiltering(arg0:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_get_wgpu_device_downlevel_flags_base_vertex")
+	public static function getWgpuDeviceDownlevelFlagsBaseVertex(arg0:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_get_wgpu_device_downlevel_flags_buffer_bindings_not_16_byte_aligned")
+	public static function getWgpuDeviceDownlevelFlagsBufferBindingsNot16ByteAligned(arg0:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_get_wgpu_device_downlevel_flags_comparison_samplers")
+	public static function getWgpuDeviceDownlevelFlagsComparisonSamplers(arg0:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_get_wgpu_device_downlevel_flags_compute_shaders")
+	public static function getWgpuDeviceDownlevelFlagsComputeShaders(arg0:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_get_wgpu_device_downlevel_flags_cube_array_textures")
+	public static function getWgpuDeviceDownlevelFlagsCubeArrayTextures(arg0:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_get_wgpu_device_downlevel_flags_depth_bias_clamp")
+	public static function getWgpuDeviceDownlevelFlagsDepthBiasClamp(arg0:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_get_wgpu_device_downlevel_flags_depth_texture_and_buffer_copies")
+	public static function getWgpuDeviceDownlevelFlagsDepthTextureAndBufferCopies(arg0:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_get_wgpu_device_downlevel_flags_fragment_storage")
+	public static function getWgpuDeviceDownlevelFlagsFragmentStorage(arg0:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_get_wgpu_device_downlevel_flags_fragment_writable_storage")
+	public static function getWgpuDeviceDownlevelFlagsFragmentWritableStorage(arg0:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_get_wgpu_device_downlevel_flags_full_draw_index_uint32")
+	public static function getWgpuDeviceDownlevelFlagsFullDrawIndexUint32(arg0:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_get_wgpu_device_downlevel_flags_independent_blend")
+	public static function getWgpuDeviceDownlevelFlagsIndependentBlend(arg0:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_get_wgpu_device_downlevel_flags_indirect_execution")
+	public static function getWgpuDeviceDownlevelFlagsIndirectExecution(arg0:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_get_wgpu_device_downlevel_flags_msl2_1")
+	public static function getWgpuDeviceDownlevelFlagsMsl21(arg0:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_get_wgpu_device_downlevel_flags_multisampled_shading")
+	public static function getWgpuDeviceDownlevelFlagsMultisampledShading(arg0:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_get_wgpu_device_downlevel_flags_non_power_of_two_mipmapped_textures")
+	public static function getWgpuDeviceDownlevelFlagsNonPowerOfTwoMipmappedTextures(arg0:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_get_wgpu_device_downlevel_flags_nonblocking_query_resolve")
+	public static function getWgpuDeviceDownlevelFlagsNonblockingQueryResolve(arg0:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_get_wgpu_device_downlevel_flags_read_only_depth_stencil")
+	public static function getWgpuDeviceDownlevelFlagsReadOnlyDepthStencil(arg0:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_get_wgpu_device_downlevel_flags_shader_f16_in_f32")
+	public static function getWgpuDeviceDownlevelFlagsShaderF16InF32(arg0:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_get_wgpu_device_downlevel_flags_shader_model")
+	public static function getWgpuDeviceDownlevelFlagsShaderModel(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_wgpu_device_downlevel_flags_surface_view_formats")
+	public static function getWgpuDeviceDownlevelFlagsSurfaceViewFormats(arg0:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_get_wgpu_device_downlevel_flags_texture_compression")
+	public static function getWgpuDeviceDownlevelFlagsTextureCompression(arg0:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_get_wgpu_device_downlevel_flags_unrestricted_external_texture_copies")
+	public static function getWgpuDeviceDownlevelFlagsUnrestrictedExternalTextureCopies(arg0:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_get_wgpu_device_downlevel_flags_unrestricted_index_buffer")
+	public static function getWgpuDeviceDownlevelFlagsUnrestrictedIndexBuffer(arg0:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_get_wgpu_device_downlevel_flags_vertex_storage")
+	public static function getWgpuDeviceDownlevelFlagsVertexStorage(arg0:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_get_wgpu_device_downlevel_flags_view_formats")
+	public static function getWgpuDeviceDownlevelFlagsViewFormats(arg0:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_get_wgpu_device_downlevel_flags_webgpu_compliant")
+	public static function getWgpuDeviceDownlevelFlagsWebgpuCompliant(arg0:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_get_wgpu_device_downlevel_flags_webgpu_texture_format_support")
+	public static function getWgpuDeviceDownlevelFlagsWebgpuTextureFormatSupport(arg0:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_get_wgpu_device_limits")
+	public static function getWgpuDeviceLimits(arg0:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_get_wgpu_device_limits_max_acceleration_structures_per_shader_stage")
+	public static function getWgpuDeviceLimitsMaxAccelerationStructuresPerShaderStage(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_wgpu_device_limits_max_bind_groups")
+	public static function getWgpuDeviceLimitsMaxBindGroups(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_wgpu_device_limits_max_bind_groups_plus_vertex_buffers")
+	public static function getWgpuDeviceLimitsMaxBindGroupsPlusVertexBuffers(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_wgpu_device_limits_max_binding_array_acceleration_structure_elements_per_shader_stage")
+	public static function getWgpuDeviceLimitsMaxBindingArrayAccelerationStructureElementsPerShaderStage(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_wgpu_device_limits_max_binding_array_elements_per_shader_stage")
+	public static function getWgpuDeviceLimitsMaxBindingArrayElementsPerShaderStage(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_wgpu_device_limits_max_binding_array_sampler_elements_per_shader_stage")
+	public static function getWgpuDeviceLimitsMaxBindingArraySamplerElementsPerShaderStage(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_wgpu_device_limits_max_bindings_per_bind_group")
+	public static function getWgpuDeviceLimitsMaxBindingsPerBindGroup(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_wgpu_device_limits_max_blas_geometry_count")
+	public static function getWgpuDeviceLimitsMaxBlasGeometryCount(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_wgpu_device_limits_max_blas_primitive_count")
+	public static function getWgpuDeviceLimitsMaxBlasPrimitiveCount(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_wgpu_device_limits_max_buffer_size")
+	public static function getWgpuDeviceLimitsMaxBufferSize(arg0:hl.Bytes):haxe.Int64;
+	@:hlNative("flight", "flight_get_wgpu_device_limits_max_buffers_and_acceleration_structures_per_shader_stage")
+	public static function getWgpuDeviceLimitsMaxBuffersAndAccelerationStructuresPerShaderStage(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_wgpu_device_limits_max_color_attachment_bytes_per_sample")
+	public static function getWgpuDeviceLimitsMaxColorAttachmentBytesPerSample(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_wgpu_device_limits_max_color_attachments")
+	public static function getWgpuDeviceLimitsMaxColorAttachments(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_wgpu_device_limits_max_compute_invocations_per_workgroup")
+	public static function getWgpuDeviceLimitsMaxComputeInvocationsPerWorkgroup(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_wgpu_device_limits_max_compute_workgroup_size_x")
+	public static function getWgpuDeviceLimitsMaxComputeWorkgroupSizeX(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_wgpu_device_limits_max_compute_workgroup_size_y")
+	public static function getWgpuDeviceLimitsMaxComputeWorkgroupSizeY(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_wgpu_device_limits_max_compute_workgroup_size_z")
+	public static function getWgpuDeviceLimitsMaxComputeWorkgroupSizeZ(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_wgpu_device_limits_max_compute_workgroup_storage_size")
+	public static function getWgpuDeviceLimitsMaxComputeWorkgroupStorageSize(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_wgpu_device_limits_max_compute_workgroups_per_dimension")
+	public static function getWgpuDeviceLimitsMaxComputeWorkgroupsPerDimension(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_wgpu_device_limits_max_dynamic_storage_buffers_per_pipeline_layout")
+	public static function getWgpuDeviceLimitsMaxDynamicStorageBuffersPerPipelineLayout(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_wgpu_device_limits_max_dynamic_uniform_buffers_per_pipeline_layout")
+	public static function getWgpuDeviceLimitsMaxDynamicUniformBuffersPerPipelineLayout(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_wgpu_device_limits_max_immediate_size")
+	public static function getWgpuDeviceLimitsMaxImmediateSize(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_wgpu_device_limits_max_inter_stage_shader_variables")
+	public static function getWgpuDeviceLimitsMaxInterStageShaderVariables(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_wgpu_device_limits_max_mesh_invocations_per_dimension")
+	public static function getWgpuDeviceLimitsMaxMeshInvocationsPerDimension(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_wgpu_device_limits_max_mesh_invocations_per_workgroup")
+	public static function getWgpuDeviceLimitsMaxMeshInvocationsPerWorkgroup(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_wgpu_device_limits_max_mesh_multiview_view_count")
+	public static function getWgpuDeviceLimitsMaxMeshMultiviewViewCount(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_wgpu_device_limits_max_mesh_output_layers")
+	public static function getWgpuDeviceLimitsMaxMeshOutputLayers(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_wgpu_device_limits_max_mesh_output_primitives")
+	public static function getWgpuDeviceLimitsMaxMeshOutputPrimitives(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_wgpu_device_limits_max_mesh_output_vertices")
+	public static function getWgpuDeviceLimitsMaxMeshOutputVertices(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_wgpu_device_limits_max_mesh_workgroup_total_count")
+	public static function getWgpuDeviceLimitsMaxMeshWorkgroupTotalCount(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_wgpu_device_limits_max_mesh_workgroups_per_dimension")
+	public static function getWgpuDeviceLimitsMaxMeshWorkgroupsPerDimension(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_wgpu_device_limits_max_multiview_view_count")
+	public static function getWgpuDeviceLimitsMaxMultiviewViewCount(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_wgpu_device_limits_max_non_sampler_bindings")
+	public static function getWgpuDeviceLimitsMaxNonSamplerBindings(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_wgpu_device_limits_max_ray_dispatch_count")
+	public static function getWgpuDeviceLimitsMaxRayDispatchCount(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_wgpu_device_limits_max_ray_recursion_depth")
+	public static function getWgpuDeviceLimitsMaxRayRecursionDepth(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_wgpu_device_limits_max_sampled_textures_per_shader_stage")
+	public static function getWgpuDeviceLimitsMaxSampledTexturesPerShaderStage(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_wgpu_device_limits_max_samplers_per_shader_stage")
+	public static function getWgpuDeviceLimitsMaxSamplersPerShaderStage(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_wgpu_device_limits_max_storage_buffer_binding_size")
+	public static function getWgpuDeviceLimitsMaxStorageBufferBindingSize(arg0:hl.Bytes):haxe.Int64;
+	@:hlNative("flight", "flight_get_wgpu_device_limits_max_storage_buffers_per_shader_stage")
+	public static function getWgpuDeviceLimitsMaxStorageBuffersPerShaderStage(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_wgpu_device_limits_max_storage_textures_per_shader_stage")
+	public static function getWgpuDeviceLimitsMaxStorageTexturesPerShaderStage(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_wgpu_device_limits_max_task_invocations_per_dimension")
+	public static function getWgpuDeviceLimitsMaxTaskInvocationsPerDimension(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_wgpu_device_limits_max_task_invocations_per_workgroup")
+	public static function getWgpuDeviceLimitsMaxTaskInvocationsPerWorkgroup(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_wgpu_device_limits_max_task_payload_size")
+	public static function getWgpuDeviceLimitsMaxTaskPayloadSize(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_wgpu_device_limits_max_task_workgroup_total_count")
+	public static function getWgpuDeviceLimitsMaxTaskWorkgroupTotalCount(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_wgpu_device_limits_max_task_workgroups_per_dimension")
+	public static function getWgpuDeviceLimitsMaxTaskWorkgroupsPerDimension(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_wgpu_device_limits_max_texture_array_layers")
+	public static function getWgpuDeviceLimitsMaxTextureArrayLayers(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_wgpu_device_limits_max_texture_dimension_1d")
+	public static function getWgpuDeviceLimitsMaxTextureDimension1d(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_wgpu_device_limits_max_texture_dimension_2d")
+	public static function getWgpuDeviceLimitsMaxTextureDimension2d(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_wgpu_device_limits_max_texture_dimension_3d")
+	public static function getWgpuDeviceLimitsMaxTextureDimension3d(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_wgpu_device_limits_max_tlas_instance_count")
+	public static function getWgpuDeviceLimitsMaxTlasInstanceCount(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_wgpu_device_limits_max_uniform_buffer_binding_size")
+	public static function getWgpuDeviceLimitsMaxUniformBufferBindingSize(arg0:hl.Bytes):haxe.Int64;
+	@:hlNative("flight", "flight_get_wgpu_device_limits_max_uniform_buffers_per_shader_stage")
+	public static function getWgpuDeviceLimitsMaxUniformBuffersPerShaderStage(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_wgpu_device_limits_max_vertex_attributes")
+	public static function getWgpuDeviceLimitsMaxVertexAttributes(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_wgpu_device_limits_max_vertex_buffer_array_stride")
+	public static function getWgpuDeviceLimitsMaxVertexBufferArrayStride(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_wgpu_device_limits_max_vertex_buffers")
+	public static function getWgpuDeviceLimitsMaxVertexBuffers(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_wgpu_device_limits_min_storage_buffer_offset_alignment")
+	public static function getWgpuDeviceLimitsMinStorageBufferOffsetAlignment(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_get_wgpu_device_limits_min_uniform_buffer_offset_alignment")
+	public static function getWgpuDeviceLimitsMinUniformBufferOffsetAlignment(arg0:hl.Bytes):Int;
 	@:hlNative("flight", "flight_get_wgpu_device_loss")
 	public static function getWgpuDeviceLoss(arg0:hl.Bytes):hl.Bytes;
 	@:hlNative("flight", "flight_get_wgpu_device_lost_info_signal_slot_count")
@@ -1740,6 +2362,8 @@ extern class RawG3 {
 	public static function getWrappedDiffusePbrExtensionWrappedDiffuseColor(arg0:hl.Bytes):Int;
 	@:hlNative("flight", "flight_get_wrapped_diffuse_pbr_extension_wrapped_diffuse_strength")
 	public static function getWrappedDiffusePbrExtensionWrappedDiffuseStrength(arg0:hl.Bytes):Single;
+	@:hlNative("flight", "flight_get_wrapped_diffuse_pbr_gl_extension")
+	public static function getWrappedDiffusePbrGlExtension():hl.Bytes;
 	@:hlNative("flight", "flight_get_xml_element_children_by_name")
 	public static function getXmlElementChildrenByName(arg0:hl.Bytes, arg1:hl.Bytes):hl.Bytes;
 	@:hlNative("flight", "flight_get_xml_element_children_by_name_result_free")
@@ -1748,4 +2372,14 @@ extern class RawG3 {
 	public static function getXmlElementChildrenByNameResultGet(arg0:hl.Bytes, arg1:Int):hl.Bytes;
 	@:hlNative("flight", "flight_get_xml_element_children_by_name_result_len")
 	public static function getXmlElementChildrenByNameResultLen(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_gl_node2d_velocity_writer")
+	public static function glNode2dVelocityWriter():hl.Abstract<"FlightGlVelocityWriter">;
+	@:hlNative("flight", "flight_gl_particle_emitter2d_velocity_writer")
+	public static function glParticleEmitter2dVelocityWriter():hl.Abstract<"FlightGlVelocityWriter">;
+	@:hlNative("flight", "flight_gl_render_infrastructure")
+	public static function glRenderInfrastructure():hl.Bytes;
+	@:hlNative("flight", "flight_gl_scene2d_render_preset")
+	public static function glScene2dRenderPreset():hl.Bytes;
+	@:hlNative("flight", "flight_gl_scene3d_render_preset")
+	public static function glScene3dRenderPreset():hl.Bytes;
 }

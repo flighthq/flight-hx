@@ -2,6 +2,120 @@ package flight._hl.raw;
 
 // Raw externs generated from the native surface for C functions no typed extern binds.
 extern class RawC1 {
+	@:hlNative("flight", "flight_create_ref_notification_string_signal")
+	public static function createRefNotificationStringSignal():hl.Bytes;
+	@:hlNative("flight", "flight_create_ref_notification_string_string_signal")
+	public static function createRefNotificationStringStringSignal():hl.Bytes;
+	@:hlNative("flight", "flight_create_ref_tree_view_controller_item_bool_signal")
+	public static function createRefTreeViewControllerItemBoolSignal():hl.Bytes;
+	@:hlNative("flight", "flight_create_region_attachment_2d")
+	public static function createRegionAttachment2d():hl.Bytes;
+	@:hlNative("flight", "flight_create_relative_time_format_options")
+	public static function createRelativeTimeFormatOptions():hl.Bytes;
+	@:hlNative("flight", "flight_create_render_cache")
+	public static function createRenderCache():hl.Bytes;
+	@:hlNative("flight", "flight_create_render_cache_refresh_options")
+	public static function createRenderCacheRefreshOptions():hl.Bytes;
+	@:hlNative("flight", "flight_create_render_registry_table_kind_signal")
+	public static function createRenderRegistryTableKindSignal():hl.Bytes;
+	@:hlNative("flight", "flight_create_render_target")
+	public static function createRenderTarget():hl.Bytes;
+	@:hlNative("flight", "flight_create_render_target_clear_color")
+	public static function createRenderTargetClearColor(arg0:Single, arg1:Single, arg2:Single, arg3:Single):hl.Bytes;
+	@:hlNative("flight", "flight_create_render_target_descriptor")
+	public static function createRenderTargetDescriptor():hl.Bytes;
+	@:hlNative("flight", "flight_create_render_target_size")
+	public static function createRenderTargetSize():hl.Bytes;
+	@:hlNative("flight", "flight_create_render_texture")
+	public static function createRenderTexture(arg0:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_create_replace_text_input_options")
+	public static function createReplaceTextInputOptions():hl.Bytes;
+	@:hlNative("flight", "flight_create_requirement_catalog_entry")
+	public static function createRequirementCatalogEntry(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes, arg3:hl.Bytes, arg4:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_create_requirement_catalog_entry_list")
+	public static function createRequirementCatalogEntryList():hl.Bytes;
+	@:hlNative("flight", "flight_create_requirement_list")
+	public static function createRequirementList():hl.Bytes;
+	@:hlNative("flight", "flight_create_requirement_set")
+	public static function createRequirementSet(arg0:hl.Bytes, arg1:Int, arg2:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_create_resolve_scene_3d_resources_options")
+	public static function createResolveScene3dResourcesOptions():hl.Bytes;
+	@:hlNative("flight", "flight_create_resource_load_bytes")
+	public static function createResourceLoadBytes():hl.Bytes;
+	@:hlNative("flight", "flight_create_resource_load_counts")
+	public static function createResourceLoadCounts():hl.Bytes;
+	@:hlNative("flight", "flight_create_resource_load_reports_signal")
+	public static function createResourceLoadReportsSignal():hl.Bytes;
+	@:hlNative("flight", "flight_create_resource_loader")
+	public static function createResourceLoader(arg0:hl.Bytes, arg1:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_create_resource_loader_context")
+	public static function createResourceLoaderContext(arg0:hl.Bytes, arg1:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_create_resource_loader_options")
+	public static function createResourceLoaderOptions():hl.Bytes;
+	@:hlNative("flight", "flight_create_rich_text")
+	public static function createRichText(arg0:hl.Bytes):flight._hl.FlightNode;
+	@:hlNative("flight", "flight_create_rigid_body_3d")
+	public static function createRigidBody3d():hl.Bytes;
+	@:hlNative("flight", "flight_create_rim_modifier_options")
+	public static function createRimModifierOptions(arg0:Int):hl.Bytes;
+	@:hlNative("flight", "flight_create_ring_mesh_geometry")
+	public static function createRingMeshGeometry(arg0:Float, arg1:Float, arg2:Int):hl.Bytes;
+	@:hlNative("flight", "flight_create_rive_animation_clips")
+	public static function createRiveAnimationClips(arg0:hl.Bytes, arg1:Int, arg2:hl.Bytes, arg3:flight._hl.FlightNodePointerArray, arg4:Int, arg5:hl.Bytes, arg6:hl.Bytes, arg7:hl.Bytes, arg8:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_create_rive_animation_clips_result_free")
+	public static function createRiveAnimationClipsResultFree(arg0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_create_rive_animation_clips_result_get")
+	public static function createRiveAnimationClipsResultGet(arg0:hl.Bytes, arg1:Int):hl.Bytes;
+	@:hlNative("flight", "flight_create_rive_animation_clips_result_len")
+	public static function createRiveAnimationClipsResultLen(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_create_rive_artboard_graph")
+	public static function createRiveArtboardGraph():hl.Bytes;
+	@:hlNative("flight", "flight_create_rive_core_object_list")
+	public static function createRiveCoreObjectList():hl.Bytes;
+	@:hlNative("flight", "flight_create_rive_document_import_result")
+	public static function createRiveDocumentImportResult(arg0:hl.Bytes, arg1:hl.Bytes, arg2:Int, arg3:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_create_rive_import_options")
+	public static function createRiveImportOptions():hl.Bytes;
+	@:hlNative("flight", "flight_create_rive_object_graph")
+	public static function createRiveObjectGraph(arg0:hl.Bytes, arg1:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_create_rive_object_range")
+	public static function createRiveObjectRange(arg0:Int, arg1:Int):hl.Bytes;
+	@:hlNative("flight", "flight_create_rive_path")
+	public static function createRivePath(arg0:hl.Bytes, arg1:hl.Bytes, arg2:Int, arg3:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_create_rive_path_record")
+	public static function createRivePathRecord(arg0:hl.Bytes, arg1:Int, arg2:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_create_rive_path_record_from_commands")
+	public static function createRivePathRecordFromCommands(arg0:hl.Bytes, arg1:Int, arg2:hl.Bytes, arg3:Int, arg4:Int, arg5:Int):hl.Bytes;
+	@:hlNative("flight", "flight_create_rive_rich_text")
+	public static function createRiveRichText(arg0:hl.Bytes, arg1:Int, arg2:hl.Bytes, arg3:Int, arg4:hl.Bytes):flight._hl.FlightNode;
+	@:hlNative("flight", "flight_create_rive_skin_2d")
+	public static function createRiveSkin2d(arg0:hl.Bytes, arg1:Int, arg2:hl.Bytes, arg3:Int, arg4:hl.Bytes, arg5:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_create_rive_weighted_point")
+	public static function createRiveWeightedPoint(arg0:Int, arg1:Int, arg2:Float, arg3:Float):hl.Bytes;
+	@:hlNative("flight", "flight_create_rotation_rate_reading_signal")
+	public static function createRotationRateReadingSignal():hl.Bytes;
+	@:hlNative("flight", "flight_create_safe_area_insets")
+	public static function createSafeAreaInsets():hl.Bytes;
+	@:hlNative("flight", "flight_create_sampled_log_sink")
+	public static function createSampledLogSink(arg0:hl.Bytes, arg1:Int):hl.Bytes;
+	@:hlNative("flight", "flight_create_save_file_dialog_options")
+	public static function createSaveFileDialogOptions():hl.Bytes;
+	@:hlNative("flight", "flight_create_scale_9_shape_paint_explanation")
+	public static function createScale9ShapePaintExplanation():hl.Bytes;
+	@:hlNative("flight", "flight_create_scene2d_audio_resource_load_progress_signal")
+	public static function createScene2dAudioResourceLoadProgressSignal():hl.Bytes;
+	@:hlNative("flight", "flight_create_scene2d_document_fetch_progress_signal")
+	public static function createScene2dDocumentFetchProgressSignal():hl.Bytes;
+	@:hlNative("flight", "flight_create_scene2d_document_fetcher")
+	public static function createScene2dDocumentFetcher(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_create_scene2d_document_from_rive_document")
+	public static function createScene2dDocumentFromRiveDocument(arg0:hl.Bytes, arg1:hl.Bytes, arg2:Int, arg3:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_create_scene_2d_document_import_context")
+	public static function createScene2dDocumentImportContext():hl.Bytes;
+	@:hlNative("flight", "flight_create_scene_2d_document_load_options")
+	public static function createScene2dDocumentLoadOptions():hl.Bytes;
+	@:hlNative("flight", "flight_create_scene2d_fit_context")
+	public static function createScene2dFitContext(arg0:flight._hl.FlightNode, arg1:Int, arg2:Int):hl.Bytes;
 	@:hlNative("flight", "flight_create_scene2d_from_lottie_document")
 	public static function createScene2dFromLottieDocument(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes):hl.Bytes;
 	@:hlNative("flight", "flight_create_scene2d_from_lottie_document_with_registry")
@@ -882,10 +996,14 @@ extern class RawC1 {
 	public static function createWgpuBlendRealization(arg0:Int, arg1:Int, arg2:Int, arg3:Int, arg4:Int, arg5:Int):hl.Bytes;
 	@:hlNative("flight", "flight_create_wgpu_buffer")
 	public static function createWgpuBuffer(arg0:hl.Bytes, arg1:haxe.Int64, arg2:Int):hl.Abstract<"FlightWgpuBuffer">;
+	@:hlNative("flight", "flight_create_wgpu_canvas_shape_rasterizer")
+	public static function createWgpuCanvasShapeRasterizer(arg0:hl.Bytes):hl.Bytes;
 	@:hlNative("flight", "flight_create_wgpu_color_lut_texture_cache")
 	public static function createWgpuColorLutTextureCache():hl.Bytes;
 	@:hlNative("flight", "flight_create_wgpu_compressed_texture_support")
 	public static function createWgpuCompressedTextureSupport():hl.Bytes;
+	@:hlNative("flight", "flight_create_wgpu_custom_draw_render_pipeline")
+	public static function createWgpuCustomDrawRenderPipeline(arg0:hl.Abstract<"FlightWgpuCustomDrawHandle">, arg1:hl.Abstract<"FlightWgpuRenderPipelineDescriptor">):hl.Abstract<"FlightWgpuRenderPipeline">;
 	@:hlNative("flight", "flight_create_wgpu_custom_render_target")
 	public static function createWgpuCustomRenderTarget(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes, arg3:hl.Bytes):hl.Abstract<"FlightWgpuCustomRenderTarget">;
 	@:hlNative("flight", "flight_create_wgpu_device_lost_info_signal")
@@ -942,6 +1060,10 @@ extern class RawC1 {
 	public static function createWgpuShapeRasterizer(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes):hl.Abstract<"FlightWgpuShapeRasterizer">;
 	@:hlNative("flight", "flight_create_wgpu_shape_renderer_data")
 	public static function createWgpuShapeRendererData():hl.Bytes;
+	@:hlNative("flight", "flight_create_wgpu_surface")
+	public static function createWgpuSurface(arg0:hl.Bytes, arg1:hl.Bytes, arg2:Float, arg3:Float, arg4:hl.Bytes, arg5:hl.Bytes, arg6:hl.Bytes):Void;
+	@:hlNative("flight", "flight_create_wgpu_surface_from_native_handle")
+	public static function createWgpuSurfaceFromNativeHandle(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes, arg3:hl.Bytes, arg4:hl.Bytes):Void;
 	@:hlNative("flight", "flight_create_wgpu_texture")
 	public static function createWgpuTexture(arg0:hl.Bytes, arg1:hl.Bytes):hl.Bytes;
 	@:hlNative("flight", "flight_create_wgpu_texture_descriptor")

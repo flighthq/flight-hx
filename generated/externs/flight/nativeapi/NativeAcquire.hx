@@ -6,6 +6,10 @@ private extern class Bindings {
 	#if hl
 	@:hlNative("flight", "flight_acquire_asset_bytes")
 	public static function acquireAssetBytes(a0:hl.Bytes, a1:hl.Bytes):hl.Abstract<"FlightAssetByteAcquisition">;
+	@:hlNative("flight", "flight_acquire_canvas_render_texture")
+	public static function acquireCanvasRenderTexture(a0:hl.Bytes, a1:hl.Bytes, a2:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_acquire_canvas_surface")
+	public static function acquireCanvasSurface(a0:hl.Bytes, a1:Float, a2:Float):hl.Bytes;
 	@:hlNative("flight", "flight_acquire_clip_region")
 	public static function acquireClipRegion():hl.Bytes;
 	@:hlNative("flight", "flight_acquire_empty_rectangle")
@@ -16,6 +20,8 @@ private extern class Bindings {
 	public static function acquireEmptyVector3():hl.Bytes;
 	@:hlNative("flight", "flight_acquire_empty_vector4")
 	public static function acquireEmptyVector4():hl.Bytes;
+	@:hlNative("flight", "flight_acquire_gl_render_texture")
+	public static function acquireGlRenderTexture(a0:hl.Bytes, a1:hl.Bytes, a2:hl.Bytes):hl.Bytes;
 	@:hlNative("flight", "flight_acquire_identity_matrix")
 	public static function acquireIdentityMatrix():hl.Bytes;
 	@:hlNative("flight", "flight_acquire_identity_matrix3")
@@ -55,6 +61,10 @@ private extern class Bindings {
 	#else
 	@:native("flight_acquire_asset_bytes")
 	public static function acquireAssetBytes(a0:cpp.Star<cpp.Void>, a1:cpp.ConstCharStar):cpp.Star<flight._cpp.raw.types.FlightAssetByteAcquisition>;
+	@:native("flight_acquire_canvas_render_texture")
+	public static function acquireCanvasRenderTexture(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	@:native("flight_acquire_canvas_surface")
+	public static function acquireCanvasSurface(a0:cpp.Star<cpp.Void>, a1:Float, a2:Float):cpp.Star<cpp.Void>;
 	@:native("flight_acquire_clip_region")
 	public static function acquireClipRegion():cpp.Star<cpp.Void>;
 	@:native("flight_acquire_empty_rectangle")
@@ -65,6 +75,8 @@ private extern class Bindings {
 	public static function acquireEmptyVector3():cpp.Star<cpp.Void>;
 	@:native("flight_acquire_empty_vector4")
 	public static function acquireEmptyVector4():cpp.Star<cpp.Void>;
+	@:native("flight_acquire_gl_render_texture")
+	public static function acquireGlRenderTexture(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_acquire_identity_matrix")
 	public static function acquireIdentityMatrix():cpp.Star<cpp.Void>;
 	@:native("flight_acquire_identity_matrix3")
@@ -113,6 +125,22 @@ class NativeAcquire {
 		#end
 		return result == null ? null : flight.nativeapi.Handles.HandleFlightAssetByteAcquisition.fromRaw(result);
 	}
+	public static inline function acquireCanvasRenderTexture(a0:flight.nativeapi.Handles.HandleCanvasRenderState, a1:flight.nativeapi.Handles.HandleCanvasRenderTexturePool, a2:flight.nativeapi.Handles.HandleRenderTargetDescriptor):flight.nativeapi.Handles.HandleRefOfTexture2D {
+		#if hl
+		var result = Bindings.acquireCanvasRenderTexture((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), (a2 == null ? null : a2.raw));
+		#else
+		var result = Bindings.acquireCanvasRenderTexture((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), (a2 == null ? null : a2.raw));
+		#end
+		return result == null ? null : flight.nativeapi.Handles.HandleRefOfTexture2D.fromRaw(result);
+	}
+	public static inline function acquireCanvasSurface(a0:flight.nativeapi.Handles.HandleHostCanvasCapability, a1:Float, a2:Float):flight.nativeapi.Handles.HandleRefOfCanvasSurface {
+		#if hl
+		var result = Bindings.acquireCanvasSurface((a0 == null ? null : a0.raw), a1, a2);
+		#else
+		var result = Bindings.acquireCanvasSurface((a0 == null ? null : a0.raw), a1, a2);
+		#end
+		return result == null ? null : flight.nativeapi.Handles.HandleRefOfCanvasSurface.fromRaw(result);
+	}
 	public static inline function acquireClipRegion():flight.nativeapi.Handles.HandleRefOfClipRegion {
 		#if hl
 		var result = Bindings.acquireClipRegion();
@@ -152,6 +180,14 @@ class NativeAcquire {
 		var result = Bindings.acquireEmptyVector4();
 		#end
 		return result == null ? null : flight.nativeapi.Handles.HandleVector4.fromRaw(result);
+	}
+	public static inline function acquireGlRenderTexture(a0:flight.nativeapi.Handles.HandleGlRenderState, a1:flight.nativeapi.Handles.HandleGlRenderTexturePool, a2:flight.nativeapi.Handles.HandleRenderTargetDescriptor):flight.nativeapi.Handles.HandleRefOfTexture2D {
+		#if hl
+		var result = Bindings.acquireGlRenderTexture((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), (a2 == null ? null : a2.raw));
+		#else
+		var result = Bindings.acquireGlRenderTexture((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), (a2 == null ? null : a2.raw));
+		#end
+		return result == null ? null : flight.nativeapi.Handles.HandleRefOfTexture2D.fromRaw(result);
 	}
 	public static inline function acquireIdentityMatrix():flight.nativeapi.Handles.HandleMatrix {
 		#if hl

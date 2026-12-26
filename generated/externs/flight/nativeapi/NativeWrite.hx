@@ -56,6 +56,10 @@ private extern class Bindings {
 	public static function writeFlightDocumentLayoutBindingsResultLen(a0:hl.Bytes):Int;
 	@:hlNative("flight", "flight_write_float32_array_ref")
 	public static function writeFloat32ArrayRef(a0:hl.Bytes, a1:Int, a2:hl.Bytes, a3:Int):Int;
+	@:hlNative("flight", "flight_write_gl_custom_buffer")
+	public static function writeGlCustomBuffer(a0:hl.Bytes, a1:hl.Bytes, a2:haxe.Int64, a3:hl.Bytes, a4:Int):Bool;
+	@:hlNative("flight", "flight_write_gl_custom_texture")
+	public static function writeGlCustomTexture(a0:hl.Bytes, a1:hl.Bytes, a2:Int, a3:hl.Bytes, a4:hl.Bytes, a5:hl.Bytes, a6:Int):Bool;
 	@:hlNative("flight", "flight_write_joint_impulse__physics3_dball_and_socket_joint")
 	public static function writeJointImpulse_physics3DballAndSocketJoint(a0:hl.Bytes, a1:Int, a2:Float):Void;
 	@:hlNative("flight", "flight_write_joint_impulse__physics3_dcone_twist_joint")
@@ -76,6 +80,8 @@ private extern class Bindings {
 	public static function writeMatrix4ToFloat32Array(a0:hl.Bytes, a1:Int, a2:Int, a3:hl.Bytes):Void;
 	@:hlNative("flight", "flight_write_matrix_to_float32_array")
 	public static function writeMatrixToFloat32Array(a0:hl.Bytes, a1:Int, a2:Int, a3:hl.Bytes):Void;
+	@:hlNative("flight", "flight_write_native_shell_process_stdin")
+	public static function writeNativeShellProcessStdin(a0:hl.Abstract<"FlightNativeShellProcess">, a1:hl.Bytes, a2:Int):Int;
 	@:hlNative("flight", "flight_write_obb_vertices")
 	public static function writeObbVertices(a0:hl.Bytes, a1:hl.Bytes):Void;
 	@:hlNative("flight", "flight_write_path_boolean_contours")
@@ -262,6 +268,8 @@ private extern class Bindings {
 	public static function writeShapeGeometryCommandEnd(a0:hl.Bytes, a1:Float, a2:Float, a3:hl.Bytes, a4:hl.Bytes, a5:Int):Bool;
 	@:hlNative("flight", "flight_write_shell_shortcut_link")
 	public static function writeShellShortcutLink(a0:hl.Bytes, a1:hl.Bytes, a2:hl.Bytes, a3:Int, a4:hl.Bytes, a5:hl.Bytes):Void;
+	@:hlNative("flight", "flight_write_tcp_socket")
+	public static function writeTcpSocket(a0:hl.Bytes, a1:hl.Bytes, a2:Int):Int;
 	@:hlNative("flight", "flight_write_text_file")
 	public static function writeTextFile(a0:hl.Bytes, a1:hl.Bytes, a2:hl.Bytes, a3:hl.Bytes, a4:hl.Bytes, a5:hl.Bytes):Void;
 	@:hlNative("flight", "flight_write_uint8_array_ref")
@@ -333,6 +341,10 @@ private extern class Bindings {
 	public static function writeFlightDocumentLayoutBindingsResultLen(a0:cpp.Star<cpp.Void>):Int;
 	@:native("flight_write_float32_array_ref")
 	public static function writeFloat32ArrayRef(a0:cpp.Star<cpp.Void>, a1:Int, a2:cpp.RawConstPointer<cpp.Float32>, a3:Int):Int;
+	@:native("flight_write_gl_custom_buffer")
+	public static function writeGlCustomBuffer(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:haxe.Int64, a3:cpp.RawConstPointer<cpp.UInt8>, a4:Int):Bool;
+	@:native("flight_write_gl_custom_texture")
+	public static function writeGlCustomTexture(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int, a3:cpp.RawConstPointer<cpp.UInt32>, a4:cpp.RawConstPointer<cpp.UInt32>, a5:cpp.RawConstPointer<cpp.UInt8>, a6:Int):Bool;
 	@:native("flight_write_joint_impulse__physics3_dball_and_socket_joint")
 	public static function writeJointImpulse_physics3DballAndSocketJoint(a0:cpp.Star<cpp.Void>, a1:Int, a2:Float):Void;
 	@:native("flight_write_joint_impulse__physics3_dcone_twist_joint")
@@ -353,6 +365,8 @@ private extern class Bindings {
 	public static function writeMatrix4ToFloat32Array(a0:cpp.Star<cpp.Void>, a1:Int, a2:Int, a3:cpp.Star<cpp.Void>):Void;
 	@:native("flight_write_matrix_to_float32_array")
 	public static function writeMatrixToFloat32Array(a0:cpp.Star<cpp.Void>, a1:Int, a2:Int, a3:cpp.Star<cpp.Void>):Void;
+	@:native("flight_write_native_shell_process_stdin")
+	public static function writeNativeShellProcessStdin(a0:cpp.ConstStar<flight._cpp.raw.types.FlightNativeShellProcess>, a1:cpp.Star<cpp.Void>, a2:Int):Int;
 	@:native("flight_write_obb_vertices")
 	public static function writeObbVertices(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>):Void;
 	@:native("flight_write_path_boolean_contours")
@@ -539,6 +553,8 @@ private extern class Bindings {
 	public static function writeShapeGeometryCommandEnd(a0:cpp.Star<cpp.Void>, a1:Float, a2:Float, a3:cpp.ConstCharStar, a4:cpp.Star<cpp.Void>, a5:Int):Bool;
 	@:native("flight_write_shell_shortcut_link")
 	public static function writeShellShortcutLink(a0:cpp.Star<cpp.Void>, a1:cpp.ConstCharStar, a2:cpp.Star<cpp.Void>, a3:Int, a4:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, a5:cpp.Star<cpp.Void>):Void;
+	@:native("flight_write_tcp_socket")
+	public static function writeTcpSocket(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.UInt8>, a2:Int):Int;
 	@:native("flight_write_text_file")
 	public static function writeTextFile(a0:cpp.RawConstPointer<cpp.Void>, a1:cpp.ConstCharStar, a2:cpp.ConstCharStar, a3:cpp.Star<cpp.Void>, a4:cpp.Function<cpp.RawPointer<cpp.Void>->Bool->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, a5:cpp.Star<cpp.Void>):Void;
 	@:native("flight_write_uint8_array_ref")
@@ -749,6 +765,22 @@ class NativeWrite {
 		#end
 		return result;
 	}
+	public static inline function writeGlCustomBuffer(a0:flight.nativeapi.Handles.HandleGlRenderState, a1:flight.nativeapi.Handles.HandleGlCustomBuffer, a2:haxe.Int64, a3:flight.nativeapi.Handles.HandleUint8TConst, a4:Int):Bool {
+		#if hl
+		var result = Bindings.writeGlCustomBuffer((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2, (a3 == null ? null : a3.raw), a4);
+		#else
+		var result = Bindings.writeGlCustomBuffer((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2, (a3 == null ? null : a3.raw), a4);
+		#end
+		return result;
+	}
+	public static inline function writeGlCustomTexture(a0:flight.nativeapi.Handles.HandleGlRenderState, a1:flight.nativeapi.Handles.HandleGlCustomTexture, a2:Int, a3:flight.nativeapi.Handles.HandleUint32TConst, a4:flight.nativeapi.Handles.HandleUint32TConst, a5:flight.nativeapi.Handles.HandleUint8TConst, a6:Int):Bool {
+		#if hl
+		var result = Bindings.writeGlCustomTexture((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2, (a3 == null ? null : a3.raw), (a4 == null ? null : a4.raw), (a5 == null ? null : a5.raw), a6);
+		#else
+		var result = Bindings.writeGlCustomTexture((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2, (a3 == null ? null : a3.raw), (a4 == null ? null : a4.raw), (a5 == null ? null : a5.raw), a6);
+		#end
+		return result;
+	}
 	public static inline function writeJointImpulse_physics3DballAndSocketJoint(a0:flight.nativeapi.Handles.HandleRefOfPhysics3DBallAndSocketJoint, a1:Int, a2:Float):Void {
 		#if hl
 		Bindings.writeJointImpulse_physics3DballAndSocketJoint((a0 == null ? null : a0.raw), a1, a2);
@@ -818,6 +850,14 @@ class NativeWrite {
 		#else
 		Bindings.writeMatrixToFloat32Array((a0 == null ? null : a0.raw), a1, a2, (a3 == null ? null : a3.raw));
 		#end
+	}
+	public static inline function writeNativeShellProcessStdin(a0:flight.nativeapi.Handles.HandleFlightNativeShellProcess, a1:flight.nativeapi.Handles.HandleOpaque, a2:Int):Int {
+		#if hl
+		var result = Bindings.writeNativeShellProcessStdin((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
+		#else
+		var result = Bindings.writeNativeShellProcessStdin((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
+		#end
+		return result;
 	}
 	public static inline function writeObbVertices(a0:flight.nativeapi.Handles.HandleCollisionObb2D, a1:flight.nativeapi.Handles.Handlef64):Void {
 		#if hl
@@ -1552,6 +1592,14 @@ class NativeWrite {
 		#else
 		Bindings.writeShellShortcutLink((a0 == null ? null : a0.raw), (cast a1 : cpp.ConstCharStar), (a2 == null ? null : a2.raw), a3, (a4 == null ? null : a4.raw), (a5 == null ? null : a5.raw));
 		#end
+	}
+	public static inline function writeTcpSocket(a0:flight.nativeapi.Handles.HandleTcpSocketConnection, a1:flight.nativeapi.Handles.HandleUint8TConst, a2:Int):Int {
+		#if hl
+		var result = Bindings.writeTcpSocket((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
+		#else
+		var result = Bindings.writeTcpSocket((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
+		#end
+		return result;
 	}
 	public static inline function writeTextFile(a0:flight.nativeapi.Handles.HandleHostFileSystemCapability, a1:String, a2:String, a3:flight.nativeapi.Handles.HandleAbortSignal, a4:flight.nativeapi.Handles.CallbackWriteTextFileArg4, a5:flight.nativeapi.Handles.HandleOpaque):Void {
 		#if hl

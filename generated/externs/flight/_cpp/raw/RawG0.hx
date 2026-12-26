@@ -2,6 +2,8 @@ package flight._cpp.raw;
 
 // Raw externs generated from the native surface for C functions no typed extern binds.
 extern class RawG0 {
+	@:native("flight_generate_gl_custom_texture_mipmaps")
+	public static function generateGlCustomTextureMipmaps(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_generate_wgpu_texture_mipmaps")
 	public static function generateWgpuTextureMipmaps(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_get_abc_instruction_operands")
@@ -544,6 +546,8 @@ extern class RawG0 {
 	public static function getAnchorLayoutKind():cpp.RawPointer<cpp.Char>;
 	@:native("flight_get_anchor_layout_resolver")
 	public static function getAnchorLayoutResolver():cpp.Star<flight._cpp.raw.types.FlightLayoutResolver>;
+	@:native("flight_get_animated_normal_gl_modifier_snippet")
+	public static function getAnimatedNormalGlModifierSnippet():cpp.Star<cpp.Void>;
 	@:native("flight_get_animated_normal_modifier_definition")
 	public static function getAnimatedNormalModifierDefinition():cpp.Star<cpp.Void>;
 	@:native("flight_get_animated_normal_modifier_kind")
@@ -680,6 +684,8 @@ extern class RawG0 {
 	public static function getAnimationTrackValues(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int, arg3:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_get_anisotropy_pbr_extension_kind")
 	public static function getAnisotropyPbrExtensionKind():cpp.RawPointer<cpp.Char>;
+	@:native("flight_get_anisotropy_pbr_gl_extension")
+	public static function getAnisotropyPbrGlExtension():cpp.Star<cpp.Void>;
 	@:native("flight_get_app_events_on_activate")
 	public static function getAppEventsOnActivate(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_get_app_events_on_all_windows_closed")
@@ -1366,8 +1372,52 @@ extern class RawG0 {
 	public static function getCanonicalMeshGeometryLayout():cpp.Star<cpp.Void>;
 	@:native("flight_get_canonical_skinned_mesh_geometry_layout")
 	public static function getCanonicalSkinnedMeshGeometryLayout():cpp.Star<cpp.Void>;
+	@:native("flight_get_canvas_host")
+	public static function getCanvasHost(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_get_canvas_host_surface")
 	public static function getCanvasHostSurface(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	@:native("flight_get_canvas_material_state_composite")
+	public static function getCanvasMaterialStateComposite(arg0:cpp.Star<cpp.Void>):cpp.RawPointer<cpp.Char>;
+	@:native("flight_get_canvas_material_state_filter")
+	public static function getCanvasMaterialStateFilter(arg0:cpp.Star<cpp.Void>):cpp.RawPointer<cpp.Char>;
+	@:native("flight_get_canvas_quad_material_renderer")
+	public static function getCanvasQuadMaterialRenderer(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar):cpp.Star<cpp.Void>;
+	@:native("flight_get_canvas_render_pass_viewport_height")
+	public static function getCanvasRenderPassViewportHeight(arg0:cpp.Star<cpp.Void>):Int;
+	@:native("flight_get_canvas_render_pass_viewport_width")
+	public static function getCanvasRenderPassViewportWidth(arg0:cpp.Star<cpp.Void>):Int;
+	@:native("flight_get_canvas_render_state_options_image_smoothing_enabled")
+	public static function getCanvasRenderStateOptionsImageSmoothingEnabled(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawPointer<Bool>):Bool;
+	@:native("flight_get_canvas_render_state_options_image_smoothing_quality")
+	public static function getCanvasRenderStateOptionsImageSmoothingQuality(arg0:cpp.Star<cpp.Void>):cpp.RawPointer<cpp.Char>;
+	@:native("flight_get_canvas_render_state_options_pixel_ratio")
+	public static function getCanvasRenderStateOptionsPixelRatio(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawPointer<cpp.Float64>):Bool;
+	@:native("flight_get_canvas_render_state_options_round_pixels")
+	public static function getCanvasRenderStateOptionsRoundPixels(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawPointer<Bool>):Bool;
+	@:native("flight_get_canvas_render_target_color_attachments")
+	public static function getCanvasRenderTargetColorAttachments(arg0:cpp.Star<cpp.Void>):Int;
+	@:native("flight_get_canvas_render_target_height")
+	public static function getCanvasRenderTargetHeight(arg0:cpp.Star<cpp.Void>):Int;
+	@:native("flight_get_canvas_render_target_width")
+	public static function getCanvasRenderTargetWidth(arg0:cpp.Star<cpp.Void>):Int;
+	@:native("flight_get_canvas_render_texture_explanation_height")
+	public static function getCanvasRenderTextureExplanationHeight(arg0:cpp.Star<cpp.Void>):Int;
+	@:native("flight_get_canvas_render_texture_explanation_width")
+	public static function getCanvasRenderTextureExplanationWidth(arg0:cpp.Star<cpp.Void>):Int;
+	@:native("flight_get_canvas_render_texture_pool_destroyed")
+	public static function getCanvasRenderTexturePoolDestroyed(arg0:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_get_canvas_render_texture_pool_owner")
+	public static function getCanvasRenderTexturePoolOwner(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_get_canvas_shape_draw_state_allow_smoothing")
+	public static function getCanvasShapeDrawStateAllowSmoothing(arg0:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_get_canvas_shape_draw_state_has_current_point")
+	public static function getCanvasShapeDrawStateHasCurrentPoint(arg0:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_get_canvas_shape_draw_state_has_fill")
+	public static function getCanvasShapeDrawStateHasFill(arg0:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_get_canvas_shape_draw_state_has_pending_path")
+	public static function getCanvasShapeDrawStateHasPendingPath(arg0:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_get_canvas_shape_draw_state_has_stroke")
+	public static function getCanvasShapeDrawStateHasStroke(arg0:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_get_capability_slot_backend_list_length")
 	public static function getCapabilitySlotBackendListLength(arg0:cpp.Star<cpp.Void>):Int;
 	@:native("flight_get_capture_parity_tolerance")
@@ -1410,6 +1460,8 @@ extern class RawG0 {
 	public static function getCircleKappa():Float;
 	@:native("flight_get_clearcoat_pbr_extension_kind")
 	public static function getClearcoatPbrExtensionKind():cpp.RawPointer<cpp.Char>;
+	@:native("flight_get_clearcoat_pbr_gl_extension")
+	public static function getClearcoatPbrGlExtension():cpp.Star<cpp.Void>;
 	@:native("flight_get_clip_region_contours_reason_odd_coordinate_count")
 	public static function getClipRegionContoursReasonOddCoordinateCount():Int;
 	@:native("flight_get_clip_region_contours_reason_too_few_points")
@@ -1716,6 +1768,8 @@ extern class RawG0 {
 	public static function getDirectoryOpenDialogResultVariant(arg0:cpp.Star<cpp.Void>):Int;
 	@:native("flight_get_display_object_kind")
 	public static function getDisplayObjectKind():cpp.RawPointer<cpp.Char>;
+	@:native("flight_get_dissolve_gl_modifier_snippet")
+	public static function getDissolveGlModifierSnippet():cpp.Star<cpp.Void>;
 	@:native("flight_get_dissolve_modifier_definition")
 	public static function getDissolveModifierDefinition():cpp.Star<cpp.Void>;
 	@:native("flight_get_dissolve_modifier_kind")
@@ -1806,6 +1860,8 @@ extern class RawG0 {
 	public static function getEffectKindsResultGet(arg0:cpp.Star<cpp.Void>, arg1:Int):cpp.RawPointer<cpp.Char>;
 	@:native("flight_get_effect_kinds_result_len")
 	public static function getEffectKindsResultLen(arg0:cpp.Star<cpp.Void>):Int;
+	@:native("flight_get_emissive_gl_modifier_snippet")
+	public static function getEmissiveGlModifierSnippet():cpp.Star<cpp.Void>;
 	@:native("flight_get_emissive_material_kind")
 	public static function getEmissiveMaterialKind():cpp.RawPointer<cpp.Char>;
 	@:native("flight_get_emissive_modifier_definition")
@@ -1832,6 +1888,8 @@ extern class RawG0 {
 	public static function getEntityRuntimeWriteSlotRuntimeSlot():Int;
 	@:native("flight_get_entity_uid")
 	public static function getEntityUid(arg0:flight._cpp.FlightNode):cpp.RawPointer<cpp.Char>;
+	@:native("flight_get_env_reflect_gl_modifier_snippet")
+	public static function getEnvReflectGlModifierSnippet():cpp.Star<cpp.Void>;
 	@:native("flight_get_env_reflect_modifier_definition")
 	public static function getEnvReflectModifierDefinition():cpp.Star<cpp.Void>;
 	@:native("flight_get_env_reflect_modifier_kind")
@@ -2150,6 +2208,8 @@ extern class RawG0 {
 	public static function getFocusEventDataSignalSlotCount(arg0:cpp.Star<cpp.Void>):Int;
 	@:native("flight_get_focus_navigation_input_on_key_down")
 	public static function getFocusNavigationInputOnKeyDown(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	@:native("flight_get_fog_gl_modifier_snippet")
+	public static function getFogGlModifierSnippet():cpp.Star<cpp.Void>;
 	@:native("flight_get_fog_modifier_definition")
 	public static function getFogModifierDefinition():cpp.Star<cpp.Void>;
 	@:native("flight_get_fog_modifier_kind")
@@ -2256,74 +2316,416 @@ extern class RawG0 {
 	public static function getGizmoSignalsOnTransformBegin(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_get_gizmo_signals_on_transform_end")
 	public static function getGizmoSignalsOnTransformEnd(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	@:native("flight_get_gl_bevel_effect_runner")
+	public static function getGlBevelEffectRunner():cpp.ConstStar<flight._cpp.raw.types.FlightBuiltinGlEffectRunner>;
+	@:native("flight_get_gl_bitmap_displacement_effect_runner")
+	public static function getGlBitmapDisplacementEffectRunner():cpp.ConstStar<flight._cpp.raw.types.FlightBuiltinGlEffectRunner>;
 	@:native("flight_get_gl_bitmap_text_renderer")
 	public static function getGlBitmapTextRenderer():cpp.ConstStar<flight._cpp.raw.types.FlightBuiltinGlNodeRenderer>;
+	@:native("flight_get_gl_blend_effect_runner")
+	public static function getGlBlendEffectRunner():cpp.ConstStar<flight._cpp.raw.types.FlightBuiltinGlEffectRunner>;
+	@:native("flight_get_gl_blend_signature_dst")
+	public static function getGlBlendSignatureDst(arg0:cpp.Star<cpp.Void>):Int;
+	@:native("flight_get_gl_blend_signature_equation")
+	public static function getGlBlendSignatureEquation(arg0:cpp.Star<cpp.Void>):Int;
+	@:native("flight_get_gl_blend_signature_src")
+	public static function getGlBlendSignatureSrc(arg0:cpp.Star<cpp.Void>):Int;
 	@:native("flight_get_gl_blinn_phong_mesh_material_renderer")
 	public static function getGlBlinnPhongMeshMaterialRenderer():cpp.ConstStar<flight._cpp.raw.types.FlightBuiltinGlMeshMaterialRenderer>;
+	@:native("flight_get_gl_bloom_effect_runner")
+	public static function getGlBloomEffectRunner():cpp.ConstStar<flight._cpp.raw.types.FlightBuiltinGlEffectRunner>;
+	@:native("flight_get_gl_blur_effect_runner")
+	public static function getGlBlurEffectRunner():cpp.ConstStar<flight._cpp.raw.types.FlightBuiltinGlEffectRunner>;
+	@:native("flight_get_gl_bokeh_depth_of_field_effect_runner")
+	public static function getGlBokehDepthOfFieldEffectRunner():cpp.ConstStar<flight._cpp.raw.types.FlightBuiltinGlEffectRunner>;
+	@:native("flight_get_gl_camera_motion_blur_effect_runner")
+	public static function getGlCameraMotionBlurEffectRunner():cpp.ConstStar<flight._cpp.raw.types.FlightBuiltinGlEffectRunner>;
+	@:native("flight_get_gl_capabilities_max_anisotropy")
+	public static function getGlCapabilitiesMaxAnisotropy(arg0:cpp.Star<cpp.Void>):Single;
+	@:native("flight_get_gl_capabilities_max_color_attachments")
+	public static function getGlCapabilitiesMaxColorAttachments(arg0:cpp.Star<cpp.Void>):Int;
+	@:native("flight_get_gl_capabilities_max_draw_buffers")
+	public static function getGlCapabilitiesMaxDrawBuffers(arg0:cpp.Star<cpp.Void>):Int;
+	@:native("flight_get_gl_capabilities_max_renderbuffer_size")
+	public static function getGlCapabilitiesMaxRenderbufferSize(arg0:cpp.Star<cpp.Void>):Int;
+	@:native("flight_get_gl_capabilities_max_samples")
+	public static function getGlCapabilitiesMaxSamples(arg0:cpp.Star<cpp.Void>):Int;
+	@:native("flight_get_gl_capabilities_max_texture_size")
+	public static function getGlCapabilitiesMaxTextureSize(arg0:cpp.Star<cpp.Void>):Int;
+	@:native("flight_get_gl_capabilities_max_texture_units")
+	public static function getGlCapabilitiesMaxTextureUnits(arg0:cpp.Star<cpp.Void>):Int;
+	@:native("flight_get_gl_capabilities_supports_color_buffer_float")
+	public static function getGlCapabilitiesSupportsColorBufferFloat(arg0:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_get_gl_capabilities_supports_float_linear")
+	public static function getGlCapabilitiesSupportsFloatLinear(arg0:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_get_gl_capabilities_supports_srgb")
+	public static function getGlCapabilitiesSupportsSrgb(arg0:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_get_gl_chromatic_aberration_effect_runner")
+	public static function getGlChromaticAberrationEffectRunner():cpp.ConstStar<flight._cpp.raw.types.FlightBuiltinGlEffectRunner>;
+	@:native("flight_get_gl_color_scale_bias_instanced_shader_loc_corner")
+	public static function getGlColorScaleBiasInstancedShaderLocCorner(arg0:cpp.Star<cpp.Void>):Int;
+	@:native("flight_get_gl_composite_effect_runner")
+	public static function getGlCompositeEffectRunner():cpp.ConstStar<flight._cpp.raw.types.FlightBuiltinGlEffectRunner>;
+	@:native("flight_get_gl_compressed_texture_support_astc")
+	public static function getGlCompressedTextureSupportAstc(arg0:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_get_gl_compressed_texture_support_bptc")
+	public static function getGlCompressedTextureSupportBptc(arg0:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_get_gl_compressed_texture_support_etc")
+	public static function getGlCompressedTextureSupportEtc(arg0:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_get_gl_compressed_texture_support_pvrtc")
+	public static function getGlCompressedTextureSupportPvrtc(arg0:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_get_gl_compressed_texture_support_rgtc")
+	public static function getGlCompressedTextureSupportRgtc(arg0:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_get_gl_compressed_texture_support_s3tc")
+	public static function getGlCompressedTextureSupportS3tc(arg0:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_get_gl_contact_shadows_effect_runner")
+	public static function getGlContactShadowsEffectRunner():cpp.ConstStar<flight._cpp.raw.types.FlightBuiltinGlEffectRunner>;
+	@:native("flight_get_gl_context_loss_signals_on_gl_context_lost")
+	public static function getGlContextLossSignalsOnGlContextLost(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	@:native("flight_get_gl_context_loss_signals_on_gl_context_restored")
+	public static function getGlContextLossSignalsOnGlContextRestored(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	@:native("flight_get_gl_convolution_effect_runner")
+	public static function getGlConvolutionEffectRunner():cpp.ConstStar<flight._cpp.raw.types.FlightBuiltinGlEffectRunner>;
+	@:native("flight_get_gl_crt_effect_runner")
+	public static function getGlCrtEffectRunner():cpp.ConstStar<flight._cpp.raw.types.FlightBuiltinGlEffectRunner>;
+	@:native("flight_get_gl_cube_render_target_destroyed")
+	public static function getGlCubeRenderTargetDestroyed(arg0:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_get_gl_cube_render_target_options_depth")
+	public static function getGlCubeRenderTargetOptionsDepth(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawPointer<Bool>):Bool;
+	@:native("flight_get_gl_cube_render_target_size")
+	public static function getGlCubeRenderTargetSize(arg0:cpp.Star<cpp.Void>):Int;
+	@:native("flight_get_gl_custom_buffer_usage_key_at")
+	public static function getGlCustomBufferUsageKeyAt(arg0:Int):cpp.RawPointer<cpp.Char>;
+	@:native("flight_get_gl_custom_buffer_usage_len")
+	public static function getGlCustomBufferUsageLen():Int;
+	@:native("flight_get_gl_custom_buffer_usage_value_at")
+	public static function getGlCustomBufferUsageValueAt(arg0:Int, arg1:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_get_gl_custom_color_write_key_at")
+	public static function getGlCustomColorWriteKeyAt(arg0:Int):cpp.RawPointer<cpp.Char>;
+	@:native("flight_get_gl_custom_color_write_len")
+	public static function getGlCustomColorWriteLen():Int;
+	@:native("flight_get_gl_custom_color_write_value_at")
+	public static function getGlCustomColorWriteValueAt(arg0:Int, arg1:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_get_gl_custom_material_shader_source")
+	public static function getGlCustomMaterialShaderSource(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar):cpp.Star<cpp.Void>;
+	@:native("flight_get_gl_custom_sampler_descriptor_lod_max_clamp")
+	public static function getGlCustomSamplerDescriptorLodMaxClamp(arg0:cpp.Star<cpp.Void>):Single;
+	@:native("flight_get_gl_custom_sampler_descriptor_lod_min_clamp")
+	public static function getGlCustomSamplerDescriptorLodMinClamp(arg0:cpp.Star<cpp.Void>):Single;
+	@:native("flight_get_gl_custom_sampler_descriptor_max_anisotropy")
+	public static function getGlCustomSamplerDescriptorMaxAnisotropy(arg0:cpp.Star<cpp.Void>):Int;
+	@:native("flight_get_gl_custom_shader_effect_runner")
+	public static function getGlCustomShaderEffectRunner():cpp.ConstStar<flight._cpp.raw.types.FlightBuiltinGlEffectRunner>;
 	@:native("flight_get_gl_custom_shader_mesh_material_renderer")
 	public static function getGlCustomShaderMeshMaterialRenderer():cpp.ConstStar<flight._cpp.raw.types.FlightBuiltinGlMeshMaterialRenderer>;
 	@:native("flight_get_gl_custom_shader_quad_batch_renderer")
 	public static function getGlCustomShaderQuadBatchRenderer():cpp.ConstStar<flight._cpp.raw.types.FlightBuiltinGlNodeRenderer>;
+	@:native("flight_get_gl_custom_shader_source")
+	public static function getGlCustomShaderSource(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar):cpp.RawPointer<cpp.Char>;
 	@:native("flight_get_gl_custom_shader_triangle_batch_renderer")
 	public static function getGlCustomShaderTriangleBatchRenderer():cpp.ConstStar<flight._cpp.raw.types.FlightBuiltinGlNodeRenderer>;
+	@:native("flight_get_gl_custom_texture_descriptor")
+	public static function getGlCustomTextureDescriptor(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	@:native("flight_get_gl_custom_texture_descriptor_depth_or_array_layers")
+	public static function getGlCustomTextureDescriptorDepthOrArrayLayers(arg0:cpp.Star<cpp.Void>):Int;
+	@:native("flight_get_gl_custom_texture_descriptor_height")
+	public static function getGlCustomTextureDescriptorHeight(arg0:cpp.Star<cpp.Void>):Int;
+	@:native("flight_get_gl_custom_texture_descriptor_mip_level_count")
+	public static function getGlCustomTextureDescriptorMipLevelCount(arg0:cpp.Star<cpp.Void>):Int;
+	@:native("flight_get_gl_custom_texture_descriptor_width")
+	public static function getGlCustomTextureDescriptorWidth(arg0:cpp.Star<cpp.Void>):Int;
+	@:native("flight_get_gl_custom_texture_sample_count")
+	public static function getGlCustomTextureSampleCount(arg0:cpp.Star<cpp.Void>):Int;
 	@:native("flight_get_gl_depth_mesh_material_renderer")
 	public static function getGlDepthMeshMaterialRenderer():cpp.ConstStar<flight._cpp.raw.types.FlightBuiltinGlMeshMaterialRenderer>;
+	@:native("flight_get_gl_directional_blur_effect_runner")
+	public static function getGlDirectionalBlurEffectRunner():cpp.ConstStar<flight._cpp.raw.types.FlightBuiltinGlEffectRunner>;
+	@:native("flight_get_gl_displacement_effect_runner")
+	public static function getGlDisplacementEffectRunner():cpp.ConstStar<flight._cpp.raw.types.FlightBuiltinGlEffectRunner>;
+	@:native("flight_get_gl_dither_effect_runner")
+	public static function getGlDitherEffectRunner():cpp.ConstStar<flight._cpp.raw.types.FlightBuiltinGlEffectRunner>;
+	@:native("flight_get_gl_drop_shadow_effect_runner")
+	public static function getGlDropShadowEffectRunner():cpp.ConstStar<flight._cpp.raw.types.FlightBuiltinGlEffectRunner>;
+	@:native("flight_get_gl_effect_application_explanation_registered_count")
+	public static function getGlEffectApplicationExplanationRegisteredCount(arg0:cpp.Star<cpp.Void>):Int;
+	@:native("flight_get_gl_effect_application_explanation_requested_count")
+	public static function getGlEffectApplicationExplanationRequestedCount(arg0:cpp.Star<cpp.Void>):Int;
+	@:native("flight_get_gl_effect_application_explanation_unresolved_indexes")
+	public static function getGlEffectApplicationExplanationUnresolvedIndexes(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int, arg3:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_get_gl_effect_runner")
+	public static function getGlEffectRunner(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar):cpp.Star<flight._cpp.raw.types.FlightGlEffectRunner>;
 	@:native("flight_get_gl_emissive_mesh_material_renderer")
 	public static function getGlEmissiveMeshMaterialRenderer():cpp.ConstStar<flight._cpp.raw.types.FlightBuiltinGlMeshMaterialRenderer>;
+	@:native("flight_get_gl_environment_capture_options_far")
+	public static function getGlEnvironmentCaptureOptionsFar(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawPointer<cpp.Float64>):Bool;
+	@:native("flight_get_gl_environment_capture_options_near")
+	public static function getGlEnvironmentCaptureOptionsNear(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawPointer<cpp.Float64>):Bool;
 	@:native("flight_get_gl_extended_pbr_mesh_material_renderer")
 	public static function getGlExtendedPbrMeshMaterialRenderer():cpp.ConstStar<flight._cpp.raw.types.FlightBuiltinGlMeshMaterialRenderer>;
+	@:native("flight_get_gl_film_grain_effect_runner")
+	public static function getGlFilmGrainEffectRunner():cpp.ConstStar<flight._cpp.raw.types.FlightBuiltinGlEffectRunner>;
+	@:native("flight_get_gl_fullscreen_program_loc_position")
+	public static function getGlFullscreenProgramLocPosition(arg0:cpp.Star<cpp.Void>):Int;
+	@:native("flight_get_gl_fullscreen_program_loc_tex_coord")
+	public static function getGlFullscreenProgramLocTexCoord(arg0:cpp.Star<cpp.Void>):Int;
+	@:native("flight_get_gl_fxaa_effect_runner")
+	public static function getGlFxaaEffectRunner():cpp.ConstStar<flight._cpp.raw.types.FlightBuiltinGlEffectRunner>;
+	@:native("flight_get_gl_gaussian_blur_options_blur_x")
+	public static function getGlGaussianBlurOptionsBlurX(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawPointer<cpp.Float32>):Bool;
+	@:native("flight_get_gl_gaussian_blur_options_blur_y")
+	public static function getGlGaussianBlurOptionsBlurY(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawPointer<cpp.Float32>):Bool;
+	@:native("flight_get_gl_glitch_effect_runner")
+	public static function getGlGlitchEffectRunner():cpp.ConstStar<flight._cpp.raw.types.FlightBuiltinGlEffectRunner>;
+	@:native("flight_get_gl_god_rays_effect_runner")
+	public static function getGlGodRaysEffectRunner():cpp.ConstStar<flight._cpp.raw.types.FlightBuiltinGlEffectRunner>;
+	@:native("flight_get_gl_gradient_bevel_effect_runner")
+	public static function getGlGradientBevelEffectRunner():cpp.ConstStar<flight._cpp.raw.types.FlightBuiltinGlEffectRunner>;
+	@:native("flight_get_gl_gradient_glow_effect_runner")
+	public static function getGlGradientGlowEffectRunner():cpp.ConstStar<flight._cpp.raw.types.FlightBuiltinGlEffectRunner>;
+	@:native("flight_get_gl_halftone_effect_runner")
+	public static function getGlHalftoneEffectRunner():cpp.ConstStar<flight._cpp.raw.types.FlightBuiltinGlEffectRunner>;
+	@:native("flight_get_gl_image_source_token_height")
+	public static function getGlImageSourceTokenHeight(arg0:cpp.Star<cpp.Void>):Int;
+	@:native("flight_get_gl_image_source_token_ready")
+	public static function getGlImageSourceTokenReady(arg0:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_get_gl_image_source_token_width")
+	public static function getGlImageSourceTokenWidth(arg0:cpp.Star<cpp.Void>):Int;
+	@:native("flight_get_gl_inner_glow_effect_runner")
+	public static function getGlInnerGlowEffectRunner():cpp.ConstStar<flight._cpp.raw.types.FlightBuiltinGlEffectRunner>;
+	@:native("flight_get_gl_inner_shadow_effect_runner")
+	public static function getGlInnerShadowEffectRunner():cpp.ConstStar<flight._cpp.raw.types.FlightBuiltinGlEffectRunner>;
+	@:native("flight_get_gl_kuwahara_effect_runner")
+	public static function getGlKuwaharaEffectRunner():cpp.ConstStar<flight._cpp.raw.types.FlightBuiltinGlEffectRunner>;
 	@:native("flight_get_gl_lambert_mesh_material_renderer")
 	public static function getGlLambertMeshMaterialRenderer():cpp.ConstStar<flight._cpp.raw.types.FlightBuiltinGlMeshMaterialRenderer>;
+	@:native("flight_get_gl_lens_dirt_effect_runner")
+	public static function getGlLensDirtEffectRunner():cpp.ConstStar<flight._cpp.raw.types.FlightBuiltinGlEffectRunner>;
+	@:native("flight_get_gl_lens_distortion_effect_runner")
+	public static function getGlLensDistortionEffectRunner():cpp.ConstStar<flight._cpp.raw.types.FlightBuiltinGlEffectRunner>;
+	@:native("flight_get_gl_lens_flare_effect_runner")
+	public static function getGlLensFlareEffectRunner():cpp.ConstStar<flight._cpp.raw.types.FlightBuiltinGlEffectRunner>;
 	@:native("flight_get_gl_matcap_mesh_material_renderer")
 	public static function getGlMatcapMeshMaterialRenderer():cpp.ConstStar<flight._cpp.raw.types.FlightBuiltinGlMeshMaterialRenderer>;
+	@:native("flight_get_gl_median_effect_runner")
+	public static function getGlMedianEffectRunner():cpp.ConstStar<flight._cpp.raw.types.FlightBuiltinGlEffectRunner>;
+	@:native("flight_get_gl_mesh_material_renderer")
+	public static function getGlMeshMaterialRenderer(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar):cpp.Star<cpp.Void>;
 	@:native("flight_get_gl_mesh_shape_renderer")
 	public static function getGlMeshShapeRenderer():cpp.ConstStar<flight._cpp.raw.types.FlightBuiltinGlNodeRenderer>;
 	@:native("flight_get_gl_morph_shape_renderer")
 	public static function getGlMorphShapeRenderer():cpp.ConstStar<flight._cpp.raw.types.FlightBuiltinGlNodeRenderer>;
+	@:native("flight_get_gl_motion_blur_effect_runner")
+	public static function getGlMotionBlurEffectRunner():cpp.ConstStar<flight._cpp.raw.types.FlightBuiltinGlEffectRunner>;
 	@:native("flight_get_gl_normal_mesh_material_renderer")
 	public static function getGlNormalMeshMaterialRenderer():cpp.ConstStar<flight._cpp.raw.types.FlightBuiltinGlMeshMaterialRenderer>;
+	@:native("flight_get_gl_outer_glow_effect_runner")
+	public static function getGlOuterGlowEffectRunner():cpp.ConstStar<flight._cpp.raw.types.FlightBuiltinGlEffectRunner>;
+	@:native("flight_get_gl_outline_effect_runner")
+	public static function getGlOutlineEffectRunner():cpp.ConstStar<flight._cpp.raw.types.FlightBuiltinGlEffectRunner>;
 	@:native("flight_get_gl_particle_emitter2d_renderer")
 	public static function getGlParticleEmitter2dRenderer():cpp.ConstStar<flight._cpp.raw.types.FlightBuiltinGlNodeRenderer>;
+	@:native("flight_get_gl_particle_shader_loc_color")
+	public static function getGlParticleShaderLocColor(arg0:cpp.Star<cpp.Void>):Int;
+	@:native("flight_get_gl_particle_shader_loc_corner")
+	public static function getGlParticleShaderLocCorner(arg0:cpp.Star<cpp.Void>):Int;
+	@:native("flight_get_gl_particle_shader_loc_cos_scale")
+	public static function getGlParticleShaderLocCosScale(arg0:cpp.Star<cpp.Void>):Int;
+	@:native("flight_get_gl_particle_shader_loc_pos")
+	public static function getGlParticleShaderLocPos(arg0:cpp.Star<cpp.Void>):Int;
+	@:native("flight_get_gl_particle_shader_loc_sin_scale")
+	public static function getGlParticleShaderLocSinScale(arg0:cpp.Star<cpp.Void>):Int;
+	@:native("flight_get_gl_particle_shader_loc_size")
+	public static function getGlParticleShaderLocSize(arg0:cpp.Star<cpp.Void>):Int;
+	@:native("flight_get_gl_particle_shader_loc_uv_rect")
+	public static function getGlParticleShaderLocUvRect(arg0:cpp.Star<cpp.Void>):Int;
+	@:native("flight_get_gl_pbr_extension_registration")
+	public static function getGlPbrExtensionRegistration(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar):cpp.Star<cpp.Void>;
+	@:native("flight_get_gl_pbr_extension_shader_contribution_samples_transmission_scene_color")
+	public static function getGlPbrExtensionShaderContributionSamplesTransmissionSceneColor(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawPointer<Bool>):Bool;
+	@:native("flight_get_gl_pbr_extension_shader_contribution_texture_count")
+	public static function getGlPbrExtensionShaderContributionTextureCount(arg0:cpp.Star<cpp.Void>):Int;
+	@:native("flight_get_gl_pbr_transmission_scene_color_height")
+	public static function getGlPbrTransmissionSceneColorHeight(arg0:cpp.Star<cpp.Void>):Int;
+	@:native("flight_get_gl_pbr_transmission_scene_color_mip_level_count")
+	public static function getGlPbrTransmissionSceneColorMipLevelCount(arg0:cpp.Star<cpp.Void>):Int;
+	@:native("flight_get_gl_pbr_transmission_scene_color_width")
+	public static function getGlPbrTransmissionSceneColorWidth(arg0:cpp.Star<cpp.Void>):Int;
 	@:native("flight_get_gl_phong_mesh_material_renderer")
 	public static function getGlPhongMeshMaterialRenderer():cpp.ConstStar<flight._cpp.raw.types.FlightBuiltinGlMeshMaterialRenderer>;
+	@:native("flight_get_gl_pixelate_effect_runner")
+	public static function getGlPixelateEffectRunner():cpp.ConstStar<flight._cpp.raw.types.FlightBuiltinGlEffectRunner>;
+	@:native("flight_get_gl_posterize_effect_runner")
+	public static function getGlPosterizeEffectRunner():cpp.ConstStar<flight._cpp.raw.types.FlightBuiltinGlEffectRunner>;
 	@:native("flight_get_gl_quad_batch_renderer")
 	public static function getGlQuadBatchRenderer():cpp.ConstStar<flight._cpp.raw.types.FlightBuiltinGlNodeRenderer>;
+	@:native("flight_get_gl_quad_batch_shader_loc_alpha")
+	public static function getGlQuadBatchShaderLocAlpha(arg0:cpp.Star<cpp.Void>):Int;
+	@:native("flight_get_gl_quad_batch_shader_loc_corner")
+	public static function getGlQuadBatchShaderLocCorner(arg0:cpp.Star<cpp.Void>):Int;
+	@:native("flight_get_gl_quad_batch_shader_loc_mat_ab")
+	public static function getGlQuadBatchShaderLocMatAb(arg0:cpp.Star<cpp.Void>):Int;
+	@:native("flight_get_gl_quad_batch_shader_loc_mat_cd")
+	public static function getGlQuadBatchShaderLocMatCd(arg0:cpp.Star<cpp.Void>):Int;
+	@:native("flight_get_gl_quad_batch_shader_loc_mat_txty")
+	public static function getGlQuadBatchShaderLocMatTxty(arg0:cpp.Star<cpp.Void>):Int;
+	@:native("flight_get_gl_quad_batch_shader_loc_uv_axis_v")
+	public static function getGlQuadBatchShaderLocUvAxisV(arg0:cpp.Star<cpp.Void>):Int;
+	@:native("flight_get_gl_quad_batch_shader_loc_uv_origin_axis_u")
+	public static function getGlQuadBatchShaderLocUvOriginAxisU(arg0:cpp.Star<cpp.Void>):Int;
+	@:native("flight_get_gl_radial_blur_effect_runner")
+	public static function getGlRadialBlurEffectRunner():cpp.ConstStar<flight._cpp.raw.types.FlightBuiltinGlEffectRunner>;
 	@:native("flight_get_gl_raster_shape_renderer")
 	public static function getGlRasterShapeRenderer():cpp.ConstStar<flight._cpp.raw.types.FlightBuiltinGlNodeRenderer>;
 	@:native("flight_get_gl_render_cache_renderer")
 	public static function getGlRenderCacheRenderer():cpp.ConstStar<flight._cpp.raw.types.FlightBuiltinGlNodeRenderer>;
 	@:native("flight_get_gl_render_options_fragment_stroke_tessellator_mode")
 	public static function getGlRenderOptionsFragmentStrokeTessellatorMode(arg0:cpp.Star<cpp.Void>):Int;
+	@:native("flight_get_gl_render_pass_handle_owner_id")
+	public static function getGlRenderPassHandleOwnerId(arg0:cpp.Star<cpp.Void>):haxe.Int64;
+	@:native("flight_get_gl_render_stats_draw_calls")
+	public static function getGlRenderStatsDrawCalls(arg0:cpp.Star<cpp.Void>):Int;
+	@:native("flight_get_gl_render_stats_framebuffer_binds")
+	public static function getGlRenderStatsFramebufferBinds(arg0:cpp.Star<cpp.Void>):Int;
+	@:native("flight_get_gl_render_stats_program_switches")
+	public static function getGlRenderStatsProgramSwitches(arg0:cpp.Star<cpp.Void>):Int;
+	@:native("flight_get_gl_render_stats_texture_binds")
+	public static function getGlRenderStatsTextureBinds(arg0:cpp.Star<cpp.Void>):Int;
+	@:native("flight_get_gl_render_stats_triangles")
+	public static function getGlRenderStatsTriangles(arg0:cpp.Star<cpp.Void>):Int;
+	@:native("flight_get_gl_render_stats_uniform_uploads")
+	public static function getGlRenderStatsUniformUploads(arg0:cpp.Star<cpp.Void>):Int;
+	@:native("flight_get_gl_render_target_snapshot_caller_stencil")
+	public static function getGlRenderTargetSnapshotCallerStencil(arg0:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_get_gl_render_target_snapshot_color_attachments")
+	public static function getGlRenderTargetSnapshotColorAttachments(arg0:cpp.Star<cpp.Void>):Int;
+	@:native("flight_get_gl_render_target_snapshot_height")
+	public static function getGlRenderTargetSnapshotHeight(arg0:cpp.Star<cpp.Void>):Int;
+	@:native("flight_get_gl_render_target_snapshot_id")
+	public static function getGlRenderTargetSnapshotId(arg0:cpp.Star<cpp.Void>):haxe.Int64;
+	@:native("flight_get_gl_render_target_snapshot_sample_count")
+	public static function getGlRenderTargetSnapshotSampleCount(arg0:cpp.Star<cpp.Void>):Int;
+	@:native("flight_get_gl_render_target_snapshot_width")
+	public static function getGlRenderTargetSnapshotWidth(arg0:cpp.Star<cpp.Void>):Int;
+	@:native("flight_get_gl_render_texture_explanation_height")
+	public static function getGlRenderTextureExplanationHeight(arg0:cpp.Star<cpp.Void>):Int;
+	@:native("flight_get_gl_render_texture_explanation_width")
+	public static function getGlRenderTextureExplanationWidth(arg0:cpp.Star<cpp.Void>):Int;
+	@:native("flight_get_gl_render_texture_pool_context_id")
+	public static function getGlRenderTexturePoolContextId(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_get_gl_render_texture_pool_destroyed")
+	public static function getGlRenderTexturePoolDestroyed(arg0:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_get_gl_rich_text_renderer")
 	public static function getGlRichTextRenderer():cpp.ConstStar<flight._cpp.raw.types.FlightBuiltinGlNodeRenderer>;
 	@:native("flight_get_gl_scale9_shape_renderer")
 	public static function getGlScale9ShapeRenderer():cpp.ConstStar<flight._cpp.raw.types.FlightBuiltinGlNodeRenderer>;
 	@:native("flight_get_gl_scale9_sprite_renderer")
 	public static function getGlScale9SpriteRenderer():cpp.ConstStar<flight._cpp.raw.types.FlightBuiltinGlNodeRenderer>;
+	@:native("flight_get_gl_scanlines_effect_runner")
+	public static function getGlScanlinesEffectRunner():cpp.ConstStar<flight._cpp.raw.types.FlightBuiltinGlEffectRunner>;
 	@:native("flight_get_gl_scene2d_renderer")
 	public static function getGlScene2dRenderer():cpp.ConstStar<flight._cpp.raw.types.FlightBuiltinGlNodeRenderer>;
+	@:native("flight_get_gl_scene3_dforward_light_list_mesh_count")
+	public static function getGlScene3DforwardLightListMeshCount(arg0:cpp.Star<cpp.Void>):Int;
+	@:native("flight_get_gl_scene3_dforward_light_list_mesh_point_count")
+	public static function getGlScene3DforwardLightListMeshPointCount(arg0:cpp.Star<cpp.Void>, arg1:Int):Int;
+	@:native("flight_get_gl_scene3d_time")
+	public static function getGlScene3dTime(arg0:cpp.Star<cpp.Void>):Single;
+	@:native("flight_get_gl_scissor_rect_height")
+	public static function getGlScissorRectHeight(arg0:cpp.Star<cpp.Void>):Int;
+	@:native("flight_get_gl_scissor_rect_width")
+	public static function getGlScissorRectWidth(arg0:cpp.Star<cpp.Void>):Int;
+	@:native("flight_get_gl_scissor_rect_x")
+	public static function getGlScissorRectX(arg0:cpp.Star<cpp.Void>):Int;
+	@:native("flight_get_gl_scissor_rect_y")
+	public static function getGlScissorRectY(arg0:cpp.Star<cpp.Void>):Int;
+	@:native("flight_get_gl_screen_render_target_height")
+	public static function getGlScreenRenderTargetHeight(arg0:cpp.Star<cpp.Void>):Int;
+	@:native("flight_get_gl_screen_render_target_width")
+	public static function getGlScreenRenderTargetWidth(arg0:cpp.Star<cpp.Void>):Int;
+	@:native("flight_get_gl_screen_space_fog_effect_runner")
+	public static function getGlScreenSpaceFogEffectRunner():cpp.ConstStar<flight._cpp.raw.types.FlightBuiltinGlEffectRunner>;
 	@:native("flight_get_gl_shaded_mesh_material_renderer")
 	public static function getGlShadedMeshMaterialRenderer():cpp.ConstStar<flight._cpp.raw.types.FlightBuiltinGlMeshMaterialRenderer>;
+	@:native("flight_get_gl_shader_locations_loc_position")
+	public static function getGlShaderLocationsLocPosition(arg0:cpp.Star<cpp.Void>):Int;
+	@:native("flight_get_gl_shader_locations_loc_tex_coord")
+	public static function getGlShaderLocationsLocTexCoord(arg0:cpp.Star<cpp.Void>):Int;
+	@:native("flight_get_gl_shape_mesh_alpha")
+	public static function getGlShapeMeshAlpha(arg0:cpp.Star<cpp.Void>):Single;
+	@:native("flight_get_gl_shape_mesh_binding_position_location")
+	public static function getGlShapeMeshBindingPositionLocation(arg0:cpp.Star<cpp.Void>):Int;
+	@:native("flight_get_gl_shape_mesh_color")
+	public static function getGlShapeMeshColor(arg0:cpp.Star<cpp.Void>):Int;
+	@:native("flight_get_gl_shape_mesh_color_scale_bias_shader_position_location")
+	public static function getGlShapeMeshColorScaleBiasShaderPositionLocation(arg0:cpp.Star<cpp.Void>):Int;
+	@:native("flight_get_gl_shape_mesh_indices")
+	public static function getGlShapeMeshIndices(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int, arg3:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_get_gl_shape_mesh_vertices")
+	public static function getGlShapeMeshVertices(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int, arg3:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_get_gl_shape_rasterizer")
+	public static function getGlShapeRasterizer(arg0:cpp.Star<cpp.Void>):cpp.Star<flight._cpp.raw.types.FlightGlShapeRasterizer>;
 	@:native("flight_get_gl_shape_renderer")
 	public static function getGlShapeRenderer():cpp.ConstStar<flight._cpp.raw.types.FlightBuiltinGlNodeRenderer>;
+	@:native("flight_get_gl_shape_renderer_data_last_content_id")
+	public static function getGlShapeRendererDataLastContentId(arg0:cpp.Star<cpp.Void>):haxe.Int64;
+	@:native("flight_get_gl_shape_renderer_data_mesh_version")
+	public static function getGlShapeRendererDataMeshVersion(arg0:cpp.Star<cpp.Void>):haxe.Int64;
+	@:native("flight_get_gl_sharpen_effect_runner")
+	public static function getGlSharpenEffectRunner():cpp.ConstStar<flight._cpp.raw.types.FlightBuiltinGlEffectRunner>;
+	@:native("flight_get_gl_sketch_effect_runner")
+	public static function getGlSketchEffectRunner():cpp.ConstStar<flight._cpp.raw.types.FlightBuiltinGlEffectRunner>;
+	@:native("flight_get_gl_skin_palette_texture_destroyed")
+	public static function getGlSkinPaletteTextureDestroyed(arg0:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_get_gl_skin_palette_texture_joint_capacity")
+	public static function getGlSkinPaletteTextureJointCapacity(arg0:cpp.Star<cpp.Void>):Int;
+	@:native("flight_get_gl_smaa_effect_runner")
+	public static function getGlSmaaEffectRunner():cpp.ConstStar<flight._cpp.raw.types.FlightBuiltinGlEffectRunner>;
 	@:native("flight_get_gl_specular_glossiness_pbr_mesh_material_renderer")
 	public static function getGlSpecularGlossinessPbrMeshMaterialRenderer():cpp.ConstStar<flight._cpp.raw.types.FlightBuiltinGlMeshMaterialRenderer>;
 	@:native("flight_get_gl_sprite_renderer")
 	public static function getGlSpriteRenderer():cpp.ConstStar<flight._cpp.raw.types.FlightBuiltinGlNodeRenderer>;
+	@:native("flight_get_gl_ssao_effect_runner")
+	public static function getGlSsaoEffectRunner():cpp.ConstStar<flight._cpp.raw.types.FlightBuiltinGlEffectRunner>;
 	@:native("flight_get_gl_standard_pbr_mesh_material_renderer")
 	public static function getGlStandardPbrMeshMaterialRenderer():cpp.ConstStar<flight._cpp.raw.types.FlightBuiltinGlMeshMaterialRenderer>;
 	@:native("flight_get_gl_text_label_renderer")
 	public static function getGlTextLabelRenderer():cpp.ConstStar<flight._cpp.raw.types.FlightBuiltinGlNodeRenderer>;
+	@:native("flight_get_gl_texture_cache_entry_straight_alpha")
+	public static function getGlTextureCacheEntryStraightAlpha(arg0:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_get_gl_texture_cache_entry_version")
+	public static function getGlTextureCacheEntryVersion(arg0:cpp.Star<cpp.Void>):Int;
+	@:native("flight_get_gl_texture_descriptor_anisotropy")
+	public static function getGlTextureDescriptorAnisotropy(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawPointer<cpp.Float32>):Bool;
+	@:native("flight_get_gl_texture_descriptor_mipmaps")
+	public static function getGlTextureDescriptorMipmaps(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawPointer<Bool>):Bool;
+	@:native("flight_get_gl_texture_descriptor_premultiply_alpha")
+	public static function getGlTextureDescriptorPremultiplyAlpha(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawPointer<Bool>):Bool;
+	@:native("flight_get_gl_texture_realization_straight_alpha")
+	public static function getGlTextureRealizationStraightAlpha(arg0:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_get_gl_texture_render_target_caller_owned")
+	public static function getGlTextureRenderTargetCallerOwned(arg0:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_get_gl_texture_render_target_destroyed")
+	public static function getGlTextureRenderTargetDestroyed(arg0:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_get_gl_tilemap_renderer")
 	public static function getGlTilemapRenderer():cpp.ConstStar<flight._cpp.raw.types.FlightBuiltinGlNodeRenderer>;
+	@:native("flight_get_gl_tilt_shift_effect_runner")
+	public static function getGlTiltShiftEffectRunner():cpp.ConstStar<flight._cpp.raw.types.FlightBuiltinGlEffectRunner>;
+	@:native("flight_get_gl_tone_map_effect_runner")
+	public static function getGlToneMapEffectRunner():cpp.ConstStar<flight._cpp.raw.types.FlightBuiltinGlEffectRunner>;
 	@:native("flight_get_gl_toon_mesh_material_renderer")
 	public static function getGlToonMeshMaterialRenderer():cpp.ConstStar<flight._cpp.raw.types.FlightBuiltinGlMeshMaterialRenderer>;
 	@:native("flight_get_gl_triangle_batch_renderer")
 	public static function getGlTriangleBatchRenderer():cpp.ConstStar<flight._cpp.raw.types.FlightBuiltinGlNodeRenderer>;
+	@:native("flight_get_gl_uniform_color_scale_bias_shader_loc_corner")
+	public static function getGlUniformColorScaleBiasShaderLocCorner(arg0:cpp.Star<cpp.Void>):Int;
 	@:native("flight_get_gl_unlit_mesh_material_renderer")
 	public static function getGlUnlitMeshMaterialRenderer():cpp.ConstStar<flight._cpp.raw.types.FlightBuiltinGlMeshMaterialRenderer>;
 	@:native("flight_get_gl_vertex_color_mesh_material_renderer")
 	public static function getGlVertexColorMeshMaterialRenderer():cpp.ConstStar<flight._cpp.raw.types.FlightBuiltinGlMeshMaterialRenderer>;
+	@:native("flight_get_gl_vignette_effect_runner")
+	public static function getGlVignetteEffectRunner():cpp.ConstStar<flight._cpp.raw.types.FlightBuiltinGlEffectRunner>;
+	@:native("flight_get_gl_white_balance_effect_runner")
+	public static function getGlWhiteBalanceEffectRunner():cpp.ConstStar<flight._cpp.raw.types.FlightBuiltinGlEffectRunner>;
 	@:native("flight_get_gl_wireframe_mesh_material_renderer")
 	public static function getGlWireframeMeshMaterialRenderer():cpp.ConstStar<flight._cpp.raw.types.FlightBuiltinGlMeshMaterialRenderer>;
 	@:native("flight_get_global_shortcut_query_outcome_not_registered")
@@ -2336,6 +2738,12 @@ extern class RawG0 {
 	public static function getGlobalShortcutQueryOutcomeUnparseable(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_get_global_shortcut_query_outcome_variant")
 	public static function getGlobalShortcutQueryOutcomeVariant(arg0:cpp.Star<cpp.Void>):Int;
+	@:native("flight_get_glsl_shader_stage_compute")
+	public static function getGlslShaderStageCompute():Int;
+	@:native("flight_get_glsl_shader_stage_fragment")
+	public static function getGlslShaderStageFragment():Int;
+	@:native("flight_get_glsl_shader_stage_vertex")
+	public static function getGlslShaderStageVertex():Int;
 	@:native("flight_get_gltf_draco_attribute_id")
 	public static function getGltfDracoAttributeId(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar, arg2:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_get_gltf_draco_attribute_id_count")
@@ -2470,6 +2878,8 @@ extern class RawG0 {
 	public static function getHostCapabilityExplanationBackendsAtMut(arg0:cpp.Star<cpp.Void>, arg1:Int):cpp.Star<cpp.Void>;
 	@:native("flight_get_host_capability_explanation_backends_len")
 	public static function getHostCapabilityExplanationBackendsLen(arg0:cpp.Star<cpp.Void>):Int;
+	@:native("flight_get_host_text_shaper_capability_measure_text")
+	public static function getHostTextShaperCapabilityMeasureText(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_get_html_view_height")
 	public static function getHtmlViewHeight(arg0:flight._cpp.FlightNode):Float;
 	@:native("flight_get_html_view_kind")
@@ -2592,414 +3002,4 @@ extern class RawG0 {
 	public static function getInputSignalsOnTextInput(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_get_input_signals_on_wheel")
 	public static function getInputSignalsOnWheel(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
-	@:native("flight_get_input_text_data_signal_slot_count")
-	public static function getInputTextDataSignalSlotCount(arg0:cpp.Star<cpp.Void>):Int;
-	@:native("flight_get_instanced_mesh_capacity")
-	public static function getInstancedMeshCapacity(arg0:flight._cpp.FlightNode):Int;
-	@:native("flight_get_instanced_mesh_instance_color")
-	public static function getInstancedMeshInstanceColor(arg0:flight._cpp.FlightNode, arg1:Int):Float;
-	@:native("flight_get_instanced_mesh_instance_count")
-	public static function getInstancedMeshInstanceCount(arg0:cpp.Star<cpp.Void>):Int;
-	@:native("flight_get_instanced_mesh_instance_matrix")
-	public static function getInstancedMeshInstanceMatrix(arg0:cpp.Star<cpp.Void>, arg1:flight._cpp.FlightNode, arg2:Int):Bool;
-	@:native("flight_get_instanced_mesh_instance_removed_index")
-	public static function getInstancedMeshInstanceRemovedIndex(arg0:cpp.Star<cpp.Void>):Int;
-	@:native("flight_get_instanced_mesh_instance_removed_signal_slot_count")
-	public static function getInstancedMeshInstanceRemovedSignalSlotCount(arg0:cpp.Star<cpp.Void>):Int;
-	@:native("flight_get_instanced_mesh_instance_removed_swap_source")
-	public static function getInstancedMeshInstanceRemovedSwapSource(arg0:cpp.Star<cpp.Void>):Int;
-	@:native("flight_get_instanced_mesh_kind")
-	public static function getInstancedMeshKind():cpp.RawPointer<cpp.Char>;
-	@:native("flight_get_instanced_mesh_signals")
-	public static function getInstancedMeshSignals(arg0:flight._cpp.FlightNode):cpp.Star<cpp.Void>;
-	@:native("flight_get_instanced_mesh_version")
-	public static function getInstancedMeshVersion(arg0:cpp.Star<cpp.Void>):Int;
-	@:native("flight_get_iridescence_pbr_extension_kind")
-	public static function getIridescencePbrExtensionKind():cpp.RawPointer<cpp.Char>;
-	@:native("flight_get_item_style_anchor")
-	public static function getItemStyleAnchor(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
-	@:native("flight_get_item_style_flex")
-	public static function getItemStyleFlex(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
-	@:native("flight_get_item_style_grid")
-	public static function getItemStyleGrid(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
-	@:native("flight_get_item_style_variant")
-	public static function getItemStyleVariant(arg0:cpp.Star<cpp.Void>):Int;
-	@:native("flight_get_joint_solve_state__physics3_dball_and_socket_joint")
-	public static function getJointSolveState_physics3DballAndSocketJoint(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
-	@:native("flight_get_joint_solve_state__physics3_dcone_twist_joint")
-	public static function getJointSolveState_physics3DconeTwistJoint(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
-	@:native("flight_get_joint_solve_state__physics3_ddistance_joint")
-	public static function getJointSolveState_physics3DdistanceJoint(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
-	@:native("flight_get_joint_solve_state__physics3_dfixed_joint")
-	public static function getJointSolveState_physics3DfixedJoint(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
-	@:native("flight_get_joint_solve_state__physics3_dgeneric6_dof_joint")
-	public static function getJointSolveState_physics3Dgeneric6DofJoint(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
-	@:native("flight_get_joint_solve_state__physics3_dhinge_joint")
-	public static function getJointSolveState_physics3DhingeJoint(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
-	@:native("flight_get_joint_solve_state__physics3_dslider_joint")
-	public static function getJointSolveState_physics3DsliderJoint(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
-	@:native("flight_get_json_kind_map_entry")
-	public static function getJsonKindMapEntry(arg0:cpp.ConstStar<flight._cpp.raw.types.FlightJsonKindMap>, arg1:cpp.ConstCharStar):cpp.Star<cpp.Void>;
-	@:native("flight_get_json_kind_map_key_at")
-	public static function getJsonKindMapKeyAt(arg0:cpp.ConstStar<flight._cpp.raw.types.FlightJsonKindMap>, arg1:Int):cpp.RawPointer<cpp.Char>;
-	@:native("flight_get_json_ordinal_table_entry")
-	public static function getJsonOrdinalTableEntry(arg0:cpp.ConstStar<flight._cpp.raw.types.FlightJsonOrdinalTable>, arg1:Int):cpp.Star<cpp.Void>;
-	@:native("flight_get_json_record_list_data")
-	public static function getJsonRecordListData(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
-	@:native("flight_get_json_record_list_length")
-	public static function getJsonRecordListLength(arg0:cpp.Star<cpp.Void>):Int;
-	@:native("flight_get_json_value_text")
-	public static function getJsonValueText(arg0:cpp.Star<cpp.Void>):cpp.RawPointer<cpp.Char>;
-	@:native("flight_get_keyboard_event_data_signal_slot_count")
-	public static function getKeyboardEventDataSignalSlotCount(arg0:cpp.Star<cpp.Void>):Int;
-	@:native("flight_get_lambert_material_kind")
-	public static function getLambertMaterialKind():cpp.RawPointer<cpp.Char>;
-	@:native("flight_get_layout_resolution_failure_kind_intrinsic_sizes_too_small")
-	public static function getLayoutResolutionFailureKindIntrinsicSizesTooSmall():Int;
-	@:native("flight_get_layout_resolution_failure_kind_invalid_container_style")
-	public static function getLayoutResolutionFailureKindInvalidContainerStyle():Int;
-	@:native("flight_get_layout_resolution_failure_kind_invalid_hierarchy")
-	public static function getLayoutResolutionFailureKindInvalidHierarchy():Int;
-	@:native("flight_get_layout_resolution_failure_kind_invalid_item_style")
-	public static function getLayoutResolutionFailureKindInvalidItemStyle():Int;
-	@:native("flight_get_layout_resolution_failure_kind_output_too_small")
-	public static function getLayoutResolutionFailureKindOutputTooSmall():Int;
-	@:native("flight_get_layout_resolution_failure_kind_unregistered_kind")
-	public static function getLayoutResolutionFailureKindUnregisteredKind():Int;
-	@:native("flight_get_layout_tree_nodes_at")
-	public static function getLayoutTreeNodesAt(arg0:cpp.Star<cpp.Void>, arg1:Int):cpp.Star<cpp.Void>;
-	@:native("flight_get_layout_tree_nodes_at_mut")
-	public static function getLayoutTreeNodesAtMut(arg0:cpp.Star<cpp.Void>, arg1:Int):cpp.Star<cpp.Void>;
-	@:native("flight_get_layout_tree_nodes_len")
-	public static function getLayoutTreeNodesLen(arg0:cpp.Star<cpp.Void>):Int;
-	@:native("flight_get_libgdx_active_range_value_scaling")
-	public static function getLibgdxActiveRangeValueScaling(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int, arg3:cpp.Star<cpp.Void>):Bool;
-	@:native("flight_get_libgdx_active_range_value_timeline")
-	public static function getLibgdxActiveRangeValueTimeline(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int, arg3:cpp.Star<cpp.Void>):Bool;
-	@:native("flight_get_libgdx_parse_result_diagnostics_at_mut")
-	public static function getLibgdxParseResultDiagnosticsAtMut(arg0:cpp.Star<cpp.Void>, arg1:Int):cpp.Star<cpp.Void>;
-	@:native("flight_get_libgdx_particle_format_kind")
-	public static function getLibgdxParticleFormatKind():cpp.RawPointer<cpp.Char>;
-	@:native("flight_get_libgdx_range_value_scaling")
-	public static function getLibgdxRangeValueScaling(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int, arg3:cpp.Star<cpp.Void>):Bool;
-	@:native("flight_get_libgdx_range_value_timeline")
-	public static function getLibgdxRangeValueTimeline(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int, arg3:cpp.Star<cpp.Void>):Bool;
-	@:native("flight_get_libgdx_tint_timeline")
-	public static function getLibgdxTintTimeline(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int, arg3:cpp.Star<cpp.Void>):Bool;
-	@:native("flight_get_light_probe_sh_floats")
-	public static function getLightProbeShFloats():Int;
-	@:native("flight_get_list_controller_selected_index")
-	public static function getListControllerSelectedIndex(arg0:cpp.Star<cpp.Void>):Int;
-	@:native("flight_get_list_controller_signals")
-	public static function getListControllerSignals(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
-	@:native("flight_get_load_options_progress")
-	public static function getLoadOptionsProgress(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
-	@:native("flight_get_load_progress_signal_slot_count")
-	public static function getLoadProgressSignalSlotCount(arg0:cpp.Star<cpp.Void>):Int;
-	@:native("flight_get_load_scene2_daudio_resources_options_progress")
-	public static function getLoadScene2DaudioResourcesOptionsProgress(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
-	@:native("flight_get_load_scene2_dimage_resources_options_fetch")
-	public static function getLoadScene2DimageResourcesOptionsFetch(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
-	@:native("flight_get_load_scene2_dimage_resources_options_progress")
-	public static function getLoadScene2DimageResourcesOptionsProgress(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
-	@:native("flight_get_load_scene3_dresources_options_progress")
-	public static function getLoadScene3DresourcesOptionsProgress(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
-	@:native("flight_get_locale_input_list")
-	public static function getLocaleInputList(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
-	@:native("flight_get_locale_input_single")
-	public static function getLocaleInputSingle(arg0:cpp.Star<cpp.Void>):cpp.RawPointer<cpp.Char>;
-	@:native("flight_get_locale_input_variant")
-	public static function getLocaleInputVariant(arg0:cpp.Star<cpp.Void>):Int;
-	@:native("flight_get_lod_mesh_kind")
-	public static function getLodMeshKind():cpp.RawPointer<cpp.Char>;
-	@:native("flight_get_log_channel_level")
-	public static function getLogChannelLevel(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar):cpp.Star<cpp.Void>;
-	@:native("flight_get_log_console_level")
-	public static function getLogConsoleLevel(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
-	@:native("flight_get_log_data_message")
-	public static function getLogDataMessage(arg0:cpp.Star<cpp.Void>):cpp.RawPointer<cpp.Char>;
-	@:native("flight_get_log_data_or_provider_data")
-	public static function getLogDataOrProviderData(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
-	@:native("flight_get_log_data_or_provider_variant")
-	public static function getLogDataOrProviderVariant(arg0:cpp.Star<cpp.Void>):Int;
-	@:native("flight_get_log_data_record_key")
-	public static function getLogDataRecordKey(arg0:cpp.Star<cpp.Void>, arg1:Int):cpp.RawPointer<cpp.Char>;
-	@:native("flight_get_log_data_record_length")
-	public static function getLogDataRecordLength(arg0:cpp.Star<cpp.Void>):Int;
-	@:native("flight_get_log_data_record_value")
-	public static function getLogDataRecordValue(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar):cpp.Star<cpp.Void>;
-	@:native("flight_get_log_data_variant")
-	public static function getLogDataVariant(arg0:cpp.Star<cpp.Void>):Int;
-	@:native("flight_get_log_entry_level")
-	public static function getLogEntryLevel(arg0:cpp.Star<cpp.Void>):Int;
-	@:native("flight_get_log_entry_signal_slot_count")
-	public static function getLogEntrySignalSlotCount(arg0:cpp.Star<cpp.Void>):Int;
-	@:native("flight_get_log_level")
-	public static function getLogLevel(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
-	@:native("flight_get_log_level_debug")
-	public static function getLogLevelDebug():Int;
-	@:native("flight_get_log_level_error")
-	public static function getLogLevelError():Int;
-	@:native("flight_get_log_level_info")
-	public static function getLogLevelInfo():Int;
-	@:native("flight_get_log_level_name")
-	public static function getLogLevelName(arg0:cpp.Star<cpp.Void>):cpp.RawPointer<cpp.Char>;
-	@:native("flight_get_log_level_none")
-	public static function getLogLevelNone():Int;
-	@:native("flight_get_log_level_verbose")
-	public static function getLogLevelVerbose():Int;
-	@:native("flight_get_log_level_warn")
-	public static function getLogLevelWarn():Int;
-	@:native("flight_get_log_signals_on_log_entry")
-	public static function getLogSignalsOnLogEntry(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
-	@:native("flight_get_log_signals_on_log_error")
-	public static function getLogSignalsOnLogError(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
-	@:native("flight_get_log_signals_sink")
-	public static function getLogSignalsSink(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
-	@:native("flight_get_log_sink_list_length")
-	public static function getLogSinkListLength(arg0:cpp.Star<cpp.Void>):Int;
-	@:native("flight_get_log_value_bool")
-	public static function getLogValueBool(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawPointer<Bool>):Bool;
-	@:native("flight_get_log_value_number")
-	public static function getLogValueNumber(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawPointer<cpp.Float64>):Bool;
-	@:native("flight_get_log_value_str")
-	public static function getLogValueStr(arg0:cpp.Star<cpp.Void>):cpp.RawPointer<cpp.Char>;
-	@:native("flight_get_log_value_variant")
-	public static function getLogValueVariant(arg0:cpp.Star<cpp.Void>):Int;
-	@:native("flight_get_lottie_all_layer_handlers_at")
-	public static function getLottieAllLayerHandlersAt(arg0:Int):cpp.Star<cpp.Void>;
-	@:native("flight_get_lottie_all_layer_handlers_len")
-	public static function getLottieAllLayerHandlersLen():Int;
-	@:native("flight_get_lottie_all_mask_handlers_at")
-	public static function getLottieAllMaskHandlersAt(arg0:Int):cpp.Star<cpp.Void>;
-	@:native("flight_get_lottie_all_mask_handlers_len")
-	public static function getLottieAllMaskHandlersLen():Int;
-	@:native("flight_get_lottie_all_shape_item_handlers_at")
-	public static function getLottieAllShapeItemHandlersAt(arg0:Int):cpp.Star<cpp.Void>;
-	@:native("flight_get_lottie_all_shape_item_handlers_len")
-	public static function getLottieAllShapeItemHandlersLen():Int;
-	@:native("flight_get_lottie_document_import_options_layer_handlers_at")
-	public static function getLottieDocumentImportOptionsLayerHandlersAt(arg0:cpp.Star<cpp.Void>, arg1:Int):cpp.Star<cpp.Void>;
-	@:native("flight_get_lottie_document_import_options_layer_handlers_at_mut")
-	public static function getLottieDocumentImportOptionsLayerHandlersAtMut(arg0:cpp.Star<cpp.Void>, arg1:Int):cpp.Star<cpp.Void>;
-	@:native("flight_get_lottie_document_import_options_layer_handlers_len")
-	public static function getLottieDocumentImportOptionsLayerHandlersLen(arg0:cpp.Star<cpp.Void>):Int;
-	@:native("flight_get_lottie_document_import_options_mask_handlers_at")
-	public static function getLottieDocumentImportOptionsMaskHandlersAt(arg0:cpp.Star<cpp.Void>, arg1:Int):cpp.Star<cpp.Void>;
-	@:native("flight_get_lottie_document_import_options_mask_handlers_at_mut")
-	public static function getLottieDocumentImportOptionsMaskHandlersAtMut(arg0:cpp.Star<cpp.Void>, arg1:Int):cpp.Star<cpp.Void>;
-	@:native("flight_get_lottie_document_import_options_mask_handlers_len")
-	public static function getLottieDocumentImportOptionsMaskHandlersLen(arg0:cpp.Star<cpp.Void>):Int;
-	@:native("flight_get_lottie_document_import_options_shape_item_handlers_at")
-	public static function getLottieDocumentImportOptionsShapeItemHandlersAt(arg0:cpp.Star<cpp.Void>, arg1:Int):cpp.Star<cpp.Void>;
-	@:native("flight_get_lottie_document_import_options_shape_item_handlers_at_mut")
-	public static function getLottieDocumentImportOptionsShapeItemHandlersAtMut(arg0:cpp.Star<cpp.Void>, arg1:Int):cpp.Star<cpp.Void>;
-	@:native("flight_get_lottie_document_import_options_shape_item_handlers_len")
-	public static function getLottieDocumentImportOptionsShapeItemHandlersLen(arg0:cpp.Star<cpp.Void>):Int;
-	@:native("flight_get_lottie_document_import_result_advanced_blends_at")
-	public static function getLottieDocumentImportResultAdvancedBlendsAt(arg0:cpp.Star<cpp.Void>, arg1:Int):cpp.Star<cpp.Void>;
-	@:native("flight_get_lottie_document_import_result_advanced_blends_at_mut")
-	public static function getLottieDocumentImportResultAdvancedBlendsAtMut(arg0:cpp.Star<cpp.Void>, arg1:Int):cpp.Star<cpp.Void>;
-	@:native("flight_get_lottie_document_import_result_advanced_blends_len")
-	public static function getLottieDocumentImportResultAdvancedBlendsLen(arg0:cpp.Star<cpp.Void>):Int;
-	@:native("flight_get_lottie_gradient_paint_alphas")
-	public static function getLottieGradientPaintAlphas(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int, arg3:cpp.Star<cpp.Void>):Bool;
-	@:native("flight_get_lottie_gradient_paint_colors")
-	public static function getLottieGradientPaintColors(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int, arg3:cpp.Star<cpp.Void>):Bool;
-	@:native("flight_get_lottie_gradient_paint_ratios")
-	public static function getLottieGradientPaintRatios(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int, arg3:cpp.Star<cpp.Void>):Bool;
-	@:native("flight_get_lottie_layer_handler_entry_handle")
-	public static function getLottieLayerHandlerEntryHandle(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
-	@:native("flight_get_lottie_layer_kind_key_at")
-	public static function getLottieLayerKindKeyAt(arg0:Int):cpp.RawPointer<cpp.Char>;
-	@:native("flight_get_lottie_layer_kind_len")
-	public static function getLottieLayerKindLen():Int;
-	@:native("flight_get_lottie_layer_kind_value_at")
-	public static function getLottieLayerKindValueAt(arg0:Int, arg1:cpp.Star<cpp.Void>):Bool;
-	@:native("flight_get_lottie_mask_handler_entry_handle")
-	public static function getLottieMaskHandlerEntryHandle(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
-	@:native("flight_get_lottie_mask_kind_key_at")
-	public static function getLottieMaskKindKeyAt(arg0:Int):cpp.RawPointer<cpp.Char>;
-	@:native("flight_get_lottie_mask_kind_len")
-	public static function getLottieMaskKindLen():Int;
-	@:native("flight_get_lottie_mask_kind_value_at")
-	public static function getLottieMaskKindValueAt(arg0:Int):cpp.RawPointer<cpp.Char>;
-	@:native("flight_get_lottie_registry_layer_handlers_at")
-	public static function getLottieRegistryLayerHandlersAt(arg0:cpp.Star<cpp.Void>, arg1:Int):cpp.Star<cpp.Void>;
-	@:native("flight_get_lottie_registry_layer_handlers_at_mut")
-	public static function getLottieRegistryLayerHandlersAtMut(arg0:cpp.Star<cpp.Void>, arg1:Int):cpp.Star<cpp.Void>;
-	@:native("flight_get_lottie_registry_layer_handlers_len")
-	public static function getLottieRegistryLayerHandlersLen(arg0:cpp.Star<cpp.Void>):Int;
-	@:native("flight_get_lottie_registry_mask_handlers_at")
-	public static function getLottieRegistryMaskHandlersAt(arg0:cpp.Star<cpp.Void>, arg1:Int):cpp.Star<cpp.Void>;
-	@:native("flight_get_lottie_registry_mask_handlers_at_mut")
-	public static function getLottieRegistryMaskHandlersAtMut(arg0:cpp.Star<cpp.Void>, arg1:Int):cpp.Star<cpp.Void>;
-	@:native("flight_get_lottie_registry_mask_handlers_len")
-	public static function getLottieRegistryMaskHandlersLen(arg0:cpp.Star<cpp.Void>):Int;
-	@:native("flight_get_lottie_registry_shape_item_handlers_at")
-	public static function getLottieRegistryShapeItemHandlersAt(arg0:cpp.Star<cpp.Void>, arg1:Int):cpp.Star<cpp.Void>;
-	@:native("flight_get_lottie_registry_shape_item_handlers_at_mut")
-	public static function getLottieRegistryShapeItemHandlersAtMut(arg0:cpp.Star<cpp.Void>, arg1:Int):cpp.Star<cpp.Void>;
-	@:native("flight_get_lottie_registry_shape_item_handlers_len")
-	public static function getLottieRegistryShapeItemHandlersLen(arg0:cpp.Star<cpp.Void>):Int;
-	@:native("flight_get_lottie_requirement_key_namespace")
-	public static function getLottieRequirementKeyNamespace():cpp.RawPointer<cpp.Char>;
-	@:native("flight_get_lottie_shape_item_handler_entry_handle")
-	public static function getLottieShapeItemHandlerEntryHandle(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
-	@:native("flight_get_lottie_shape_item_kind_key_at")
-	public static function getLottieShapeItemKindKeyAt(arg0:Int):cpp.RawPointer<cpp.Char>;
-	@:native("flight_get_lottie_shape_item_kind_len")
-	public static function getLottieShapeItemKindLen():Int;
-	@:native("flight_get_lottie_shape_item_kind_value_at")
-	public static function getLottieShapeItemKindValueAt(arg0:Int):cpp.RawPointer<cpp.Char>;
-	@:native("flight_get_lumen_light_unit")
-	public static function getLumenLightUnit():Int;
-	@:native("flight_get_lux_light_unit")
-	public static function getLuxLightUnit():Int;
-	@:native("flight_get_martinez_path_boolean_kernel")
-	public static function getMartinezPathBooleanKernel():cpp.Star<cpp.Void>;
-	@:native("flight_get_matcap_material_kind")
-	public static function getMatcapMaterialKind():cpp.RawPointer<cpp.Char>;
-	@:native("flight_get_material_data_color_scale_bias")
-	public static function getMaterialDataColorScaleBias(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
-	@:native("flight_get_material_of_kind__material3_dfields")
-	public static function getMaterialOfKind_material3Dfields(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar):cpp.Star<cpp.Void>;
-	@:native("flight_get_material_of_kind__material_fields")
-	public static function getMaterialOfKind_materialFields(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar):cpp.Star<cpp.Void>;
-	@:native("flight_get_material_of_kind__shaded_material")
-	public static function getMaterialOfKind_shadedMaterial(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar):cpp.Star<cpp.Void>;
-	@:native("flight_get_material_of_kind__standard_material")
-	public static function getMaterialOfKind_standardMaterial(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar):cpp.Star<cpp.Void>;
-	@:native("flight_get_matrix_identity")
-	public static function getMatrixIdentity():cpp.Star<cpp.Void>;
-	@:native("flight_get_max_collision_contact_points_3d")
-	public static function getMaxCollisionContactPoints3d():Int;
-	@:native("flight_get_max_convolution_effect_wgpu_large_kernel_size")
-	public static function getMaxConvolutionEffectWgpuLargeKernelSize():Int;
-	@:native("flight_get_max_directional_shadow_pcf_radius")
-	public static function getMaxDirectionalShadowPcfRadius():Int;
-	@:native("flight_get_max_forward_lights")
-	public static function getMaxForwardLights():Int;
-	@:native("flight_get_max_indexed_cells_per_object")
-	public static function getMaxIndexedCellsPerObject():Int;
-	@:native("flight_get_max_skin_influences")
-	public static function getMaxSkinInfluences():Int;
-	@:native("flight_get_md2_all_section_handlers_at")
-	public static function getMd2AllSectionHandlersAt(arg0:Int):cpp.Star<cpp.Void>;
-	@:native("flight_get_md2_all_section_handlers_len")
-	public static function getMd2AllSectionHandlersLen():Int;
-	@:native("flight_get_md2_animation_family_at")
-	public static function getMd2AnimationFamilyAt(arg0:Int):cpp.Star<cpp.Void>;
-	@:native("flight_get_md2_animation_family_len")
-	public static function getMd2AnimationFamilyLen():Int;
-	@:native("flight_get_md2_animation_handler")
-	public static function getMd2AnimationHandler():cpp.Star<cpp.Void>;
-	@:native("flight_get_md2_anorms_at")
-	public static function getMd2AnormsAt(arg0:Int, arg1:cpp.Star<cpp.Void>):Bool;
-	@:native("flight_get_md2_anorms_len")
-	public static function getMd2AnormsLen():Int;
-	@:native("flight_get_md2_compressed_vertex_size")
-	public static function getMd2CompressedVertexSize():Int;
-	@:native("flight_get_md2_feature_names_at")
-	public static function getMd2FeatureNamesAt(arg0:Int):cpp.RawPointer<cpp.Char>;
-	@:native("flight_get_md2_feature_names_len")
-	public static function getMd2FeatureNamesLen():Int;
-	@:native("flight_get_md2_feature_scene_requirements_at")
-	public static function getMd2FeatureSceneRequirementsAt(arg0:Int):cpp.Star<cpp.Void>;
-	@:native("flight_get_md2_feature_scene_requirements_len")
-	public static function getMd2FeatureSceneRequirementsLen():Int;
-	@:native("flight_get_md2_frame_fps")
-	public static function getMd2FrameFps():Float;
-	@:native("flight_get_md2_frame_header_size")
-	public static function getMd2FrameHeaderSize():Int;
-	@:native("flight_get_md2_frame_name_size")
-	public static function getMd2FrameNameSize():Int;
-	@:native("flight_get_md2_header_size")
-	public static function getMd2HeaderSize():Int;
-	@:native("flight_get_md2_magic")
-	public static function getMd2Magic():Int;
-	@:native("flight_get_md2_requirement_key_namespace")
-	public static function getMd2RequirementKeyNamespace():cpp.RawPointer<cpp.Char>;
-	@:native("flight_get_md2_skin_family_at")
-	public static function getMd2SkinFamilyAt(arg0:Int):cpp.Star<cpp.Void>;
-	@:native("flight_get_md2_skin_family_len")
-	public static function getMd2SkinFamilyLen():Int;
-	@:native("flight_get_md2_skin_handler")
-	public static function getMd2SkinHandler():cpp.Star<cpp.Void>;
-	@:native("flight_get_md2_skin_size")
-	public static function getMd2SkinSize():Int;
-	@:native("flight_get_md2_texcoord_size")
-	public static function getMd2TexcoordSize():Int;
-	@:native("flight_get_md2_triangle_size")
-	public static function getMd2TriangleSize():Int;
-	@:native("flight_get_md2_version")
-	public static function getMd2Version():Int;
-	@:native("flight_get_md5_all_section_handlers_at")
-	public static function getMd5AllSectionHandlersAt(arg0:Int):cpp.Star<cpp.Void>;
-	@:native("flight_get_md5_all_section_handlers_len")
-	public static function getMd5AllSectionHandlersLen():Int;
-	@:native("flight_get_md5_anim_feature_names_at")
-	public static function getMd5AnimFeatureNamesAt(arg0:Int):cpp.RawPointer<cpp.Char>;
-	@:native("flight_get_md5_anim_feature_names_len")
-	public static function getMd5AnimFeatureNamesLen():Int;
-	@:native("flight_get_md5_drop_tally_entry_value")
-	public static function getMd5DropTallyEntryValue(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
-	@:native("flight_get_md5_material_family_at")
-	public static function getMd5MaterialFamilyAt(arg0:Int):cpp.Star<cpp.Void>;
-	@:native("flight_get_md5_material_family_len")
-	public static function getMd5MaterialFamilyLen():Int;
-	@:native("flight_get_md5_material_handler")
-	public static function getMd5MaterialHandler():cpp.Star<cpp.Void>;
-	@:native("flight_get_md5_mesh_feature_names_at")
-	public static function getMd5MeshFeatureNamesAt(arg0:Int):cpp.RawPointer<cpp.Char>;
-	@:native("flight_get_md5_mesh_feature_names_len")
-	public static function getMd5MeshFeatureNamesLen():Int;
-	@:native("flight_get_md5_mesh_feature_scene_requirements_at")
-	public static function getMd5MeshFeatureSceneRequirementsAt(arg0:Int):cpp.Star<cpp.Void>;
-	@:native("flight_get_md5_mesh_feature_scene_requirements_len")
-	public static function getMd5MeshFeatureSceneRequirementsLen():Int;
-	@:native("flight_get_md5_mesh_indices")
-	public static function getMd5MeshIndices(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int, arg3:cpp.Star<cpp.Void>):Bool;
-	@:native("flight_get_md5_requirement_key_namespace")
-	public static function getMd5RequirementKeyNamespace():cpp.RawPointer<cpp.Char>;
-	@:native("flight_get_md5_skeleton_family_at")
-	public static function getMd5SkeletonFamilyAt(arg0:Int):cpp.Star<cpp.Void>;
-	@:native("flight_get_md5_skeleton_family_len")
-	public static function getMd5SkeletonFamilyLen():Int;
-	@:native("flight_get_md5_skeleton_handler")
-	public static function getMd5SkeletonHandler():cpp.Star<cpp.Void>;
-	@:native("flight_get_media_session_action_details_signal_slot_count")
-	public static function getMediaSessionActionDetailsSignalSlotCount(arg0:cpp.Star<cpp.Void>):Int;
-	@:native("flight_get_media_session_action_signal_on_action")
-	public static function getMediaSessionActionSignalOnAction(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
-	@:native("flight_get_media_session_metadata_artwork_at")
-	public static function getMediaSessionMetadataArtworkAt(arg0:cpp.Star<cpp.Void>, arg1:Int):cpp.Star<cpp.Void>;
-	@:native("flight_get_media_session_metadata_artwork_at_mut")
-	public static function getMediaSessionMetadataArtworkAtMut(arg0:cpp.Star<cpp.Void>, arg1:Int):cpp.Star<cpp.Void>;
-	@:native("flight_get_media_session_metadata_artwork_len")
-	public static function getMediaSessionMetadataArtworkLen(arg0:cpp.Star<cpp.Void>):Int;
-	@:native("flight_get_memory_log_sink_entries")
-	public static function getMemoryLogSinkEntries(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Void;
-	@:native("flight_get_memory_log_sink_sink")
-	public static function getMemoryLogSinkSink(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
-	@:native("flight_get_mesh_attachment2_d_triangles")
-	public static function getMeshAttachment2DTriangles(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int, arg3:cpp.Star<cpp.Void>):Bool;
-	@:native("flight_get_mesh_attachment2_d_uvs")
-	public static function getMeshAttachment2DUvs(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int, arg3:cpp.Star<cpp.Void>):Bool;
-	@:native("flight_get_mesh_attachment2_d_vertex_count")
-	public static function getMeshAttachment2DVertexCount(arg0:cpp.Star<cpp.Void>):Int;
-	@:native("flight_get_mesh_attachment2_d_vertices")
-	public static function getMeshAttachment2DVertices(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int, arg3:cpp.Star<cpp.Void>):Bool;
-	@:native("flight_get_mesh_attachment_2d_kind")
-	public static function getMeshAttachment2dKind():cpp.RawPointer<cpp.Char>;
-	@:native("flight_get_mesh_deformer")
-	public static function getMeshDeformer(arg0:flight._cpp.FlightNode):Int;
-	@:native("flight_get_mesh_deformer_morph")
-	public static function getMeshDeformerMorph():Int;
-	@:native("flight_get_mesh_deformer_none")
-	public static function getMeshDeformerNone():Int;
-	@:native("flight_get_mesh_deformer_skeletal")
-	public static function getMeshDeformerSkeletal():Int;
-	@:native("flight_get_mesh_geometry_from_attributes_options_indices_kind")
-	public static function getMeshGeometryFromAttributesOptionsIndicesKind(arg0:cpp.Star<cpp.Void>):haxe.Int64;
 }

@@ -142,6 +142,10 @@ private extern class Bindings {
 	public static function readFrameBases(a0:hl.Bytes, a1:hl.Bytes, a2:hl.Bytes, a3:hl.Bytes, a4:hl.Bytes):Void;
 	@:hlNative("flight", "flight_read_frame_rotations")
 	public static function readFrameRotations(a0:hl.Bytes, a1:hl.Bytes, a2:hl.Bytes, a3:hl.Bytes, a4:hl.Bytes):Void;
+	@:hlNative("flight", "flight_read_gl_custom_texture")
+	public static function readGlCustomTexture(a0:hl.Bytes, a1:hl.Bytes, a2:Int, a3:Int, a4:Int, a5:Int, a6:Int, a7:Int, a8:Int, a9:hl.Bytes, a10:Int):Bool;
+	@:hlNative("flight", "flight_read_gl_render_target_pixels")
+	public static function readGlRenderTargetPixels(a0:hl.Bytes, a1:hl.Bytes, a2:Int, a3:Int, a4:Int, a5:Int, a6:hl.Bytes, a7:Int):Bool;
 	@:hlNative("flight", "flight_read_interactive_state_binding_metadata")
 	public static function readInteractiveStateBindingMetadata(a0:flight._hl.FlightNode, a1:hl.Bytes, a2:hl.Bytes, a3:hl.Bytes):hl.Bytes;
 	@:hlNative("flight", "flight_read_joint_impulse__physics3_dball_and_socket_joint")
@@ -158,6 +162,12 @@ private extern class Bindings {
 	public static function readJointImpulse_physics3DhingeJoint(a0:hl.Bytes, a1:Int):Float;
 	@:hlNative("flight", "flight_read_joint_impulse__physics3_dslider_joint")
 	public static function readJointImpulse_physics3DsliderJoint(a0:hl.Bytes, a1:Int):Float;
+	@:hlNative("flight", "flight_read_native_canvas_surface_pixels")
+	public static function readNativeCanvasSurfacePixels(a0:hl.Bytes, a1:hl.Bytes, a2:hl.Bytes, a3:Int, a4:hl.Bytes, a5:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_read_native_shell_process_stderr")
+	public static function readNativeShellProcessStderr(a0:hl.Abstract<"FlightNativeShellProcess">, a1:hl.Bytes, a2:Int):Int;
+	@:hlNative("flight", "flight_read_native_shell_process_stdout")
+	public static function readNativeShellProcessStdout(a0:hl.Abstract<"FlightNativeShellProcess">, a1:hl.Bytes, a2:Int):Int;
 	@:hlNative("flight", "flight_read_null_terminated_string")
 	public static function readNullTerminatedString(a0:hl.Bytes, a1:Int, a2:Int, a3:Int):hl.Bytes;
 	@:hlNative("flight", "flight_read_open_type_advances")
@@ -206,6 +216,10 @@ private extern class Bindings {
 	public static function readPhysics3dAbiContacts(a0:hl.Bytes, a1:hl.Bytes, a2:Int, a3:Int):Bool;
 	@:hlNative("flight", "flight_read_physics3d_abi_joints")
 	public static function readPhysics3dAbiJoints(a0:hl.Bytes, a1:hl.Bytes, a2:Int):Bool;
+	@:hlNative("flight", "flight_read_sdl_host_canvas_surface_pixels")
+	public static function readSdlHostCanvasSurfacePixels(a0:hl.Bytes, a1:hl.Bytes, a2:hl.Bytes, a3:Int, a4:hl.Bytes, a5:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_read_sdl_host_gl_pixels")
+	public static function readSdlHostGlPixels(a0:hl.Bytes, a1:Int, a2:Int, a3:Int, a4:Int, a5:hl.Bytes, a6:Int):Bool;
 	@:hlNative("flight", "flight_read_sfnt_table_directory")
 	public static function readSfntTableDirectory(a0:hl.Bytes, a1:Int):hl.Bytes;
 	@:hlNative("flight", "flight_read_sfnt_tag")
@@ -262,6 +276,8 @@ private extern class Bindings {
 	public static function readSwfFrameActions(a0:hl.Bytes):hl.Bytes;
 	@:hlNative("flight", "flight_read_swf_morph_shape_paths")
 	public static function readSwfMorphShapePaths(a0:hl.Bytes, a1:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_read_tcp_socket")
+	public static function readTcpSocket(a0:hl.Bytes, a1:hl.Bytes, a2:Int):Int;
 	@:hlNative("flight", "flight_read_text_file")
 	public static function readTextFile(a0:hl.Bytes, a1:hl.Bytes, a2:hl.Bytes, a3:hl.Bytes, a4:hl.Bytes):Void;
 	@:hlNative("flight", "flight_read_texture_atlas_scale")
@@ -270,6 +286,8 @@ private extern class Bindings {
 	public static function readUint8ArrayRef(a0:hl.Bytes, a1:Int, a2:hl.Bytes, a3:Int):Int;
 	@:hlNative("flight", "flight_read_wgpu_texture")
 	public static function readWgpuTexture(a0:hl.Bytes, a1:hl.Bytes, a2:Int, a3:Int, a4:Int, a5:Int, a6:Int, a7:Int, a8:Int, a9:hl.Bytes, a10:Int):Bool;
+	@:hlNative("flight", "flight_read_winit_host_presented_frame")
+	public static function readWinitHostPresentedFrame(a0:hl.Bytes, a1:Int):hl.Bytes;
 	@:hlNative("flight", "flight_read_woff2_font")
 	public static function readWoff2Font(a0:hl.Bytes, a1:Int, a2:hl.Bytes, a3:hl.Bytes):hl.Bytes;
 	@:hlNative("flight", "flight_read_woff2_font_result_free")
@@ -439,6 +457,10 @@ private extern class Bindings {
 	public static function readFrameBases(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:cpp.Star<cpp.Void>, a3:cpp.Star<cpp.Void>, a4:cpp.Star<cpp.Void>):Void;
 	@:native("flight_read_frame_rotations")
 	public static function readFrameRotations(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:cpp.Star<cpp.Void>, a3:cpp.Star<cpp.Void>, a4:cpp.Star<cpp.Void>):Void;
+	@:native("flight_read_gl_custom_texture")
+	public static function readGlCustomTexture(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int, a3:Int, a4:Int, a5:Int, a6:Int, a7:Int, a8:Int, a9:cpp.Star<cpp.Void>, a10:Int):Bool;
+	@:native("flight_read_gl_render_target_pixels")
+	public static function readGlRenderTargetPixels(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int, a3:Int, a4:Int, a5:Int, a6:cpp.Star<cpp.Void>, a7:Int):Bool;
 	@:native("flight_read_interactive_state_binding_metadata")
 	public static function readInteractiveStateBindingMetadata(a0:flight._cpp.FlightNode, a1:cpp.Star<cpp.Void>, a2:cpp.Star<cpp.Void>, a3:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_read_joint_impulse__physics3_dball_and_socket_joint")
@@ -455,6 +477,12 @@ private extern class Bindings {
 	public static function readJointImpulse_physics3DhingeJoint(a0:cpp.Star<cpp.Void>, a1:Int):Float;
 	@:native("flight_read_joint_impulse__physics3_dslider_joint")
 	public static function readJointImpulse_physics3DsliderJoint(a0:cpp.Star<cpp.Void>, a1:Int):Float;
+	@:native("flight_read_native_canvas_surface_pixels")
+	public static function readNativeCanvasSurfacePixels(a0:cpp.Star<flight._cpp.raw.types.FlightNativeCanvasHost>, a1:cpp.Star<cpp.Void>, a2:cpp.Star<cpp.Void>, a3:Int, a4:cpp.RawPointer<cpp.UInt32>, a5:cpp.RawPointer<cpp.UInt32>):Bool;
+	@:native("flight_read_native_shell_process_stderr")
+	public static function readNativeShellProcessStderr(a0:cpp.ConstStar<flight._cpp.raw.types.FlightNativeShellProcess>, a1:cpp.Star<cpp.Void>, a2:Int):Int;
+	@:native("flight_read_native_shell_process_stdout")
+	public static function readNativeShellProcessStdout(a0:cpp.ConstStar<flight._cpp.raw.types.FlightNativeShellProcess>, a1:cpp.Star<cpp.Void>, a2:Int):Int;
 	@:native("flight_read_null_terminated_string")
 	public static function readNullTerminatedString(a0:cpp.RawConstPointer<cpp.UInt8>, a1:Int, a2:Int, a3:Int):cpp.RawPointer<cpp.Char>;
 	@:native("flight_read_open_type_advances")
@@ -503,6 +531,10 @@ private extern class Bindings {
 	public static function readPhysics3dAbiContacts(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int, a3:Int):Bool;
 	@:native("flight_read_physics3d_abi_joints")
 	public static function readPhysics3dAbiJoints(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Bool;
+	@:native("flight_read_sdl_host_canvas_surface_pixels")
+	public static function readSdlHostCanvasSurfacePixels(a0:cpp.Star<flight._cpp.raw.types.FlightGlContext>, a1:cpp.Star<cpp.Void>, a2:cpp.Star<cpp.Void>, a3:Int, a4:cpp.RawPointer<cpp.UInt32>, a5:cpp.RawPointer<cpp.UInt32>):Bool;
+	@:native("flight_read_sdl_host_gl_pixels")
+	public static function readSdlHostGlPixels(a0:cpp.Star<flight._cpp.raw.types.FlightGlContext>, a1:Int, a2:Int, a3:Int, a4:Int, a5:cpp.Star<cpp.Void>, a6:Int):Bool;
 	@:native("flight_read_sfnt_table_directory")
 	public static function readSfntTableDirectory(a0:cpp.RawConstPointer<cpp.UInt8>, a1:Int):cpp.Star<cpp.Void>;
 	@:native("flight_read_sfnt_tag")
@@ -559,6 +591,8 @@ private extern class Bindings {
 	public static function readSwfFrameActions(a0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_read_swf_morph_shape_paths")
 	public static function readSwfMorphShapePaths(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	@:native("flight_read_tcp_socket")
+	public static function readTcpSocket(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int):Int;
 	@:native("flight_read_text_file")
 	public static function readTextFile(a0:cpp.RawConstPointer<cpp.Void>, a1:cpp.ConstCharStar, a2:cpp.Star<cpp.Void>, a3:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, a4:cpp.Star<cpp.Void>):Void;
 	@:native("flight_read_texture_atlas_scale")
@@ -567,6 +601,8 @@ private extern class Bindings {
 	public static function readUint8ArrayRef(a0:cpp.Star<cpp.Void>, a1:Int, a2:cpp.Star<cpp.Void>, a3:Int):Int;
 	@:native("flight_read_wgpu_texture")
 	public static function readWgpuTexture(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int, a3:Int, a4:Int, a5:Int, a6:Int, a7:Int, a8:Int, a9:cpp.Star<cpp.Void>, a10:Int):Bool;
+	@:native("flight_read_winit_host_presented_frame")
+	public static function readWinitHostPresentedFrame(a0:cpp.Star<flight._cpp.raw.types.FlightWinitHost>, a1:Int):cpp.Star<cpp.Void>;
 	@:native("flight_read_woff2_font")
 	public static function readWoff2Font(a0:cpp.RawConstPointer<cpp.UInt8>, a1:Int, a2:cpp.Star<cpp.Void>, a3:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_read_woff2_font_result_free")
@@ -1129,6 +1165,22 @@ class NativeRead {
 		Bindings.readFrameRotations((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), (a2 == null ? null : a2.raw), (a3 == null ? null : a3.raw), (a4 == null ? null : a4.raw));
 		#end
 	}
+	public static inline function readGlCustomTexture(a0:flight.nativeapi.Handles.HandleGlRenderState, a1:flight.nativeapi.Handles.HandleGlCustomTexture, a2:Int, a3:Int, a4:Int, a5:Int, a6:Int, a7:Int, a8:Int, a9:flight.nativeapi.Handles.Handleu8, a10:Int):Bool {
+		#if hl
+		var result = Bindings.readGlCustomTexture((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2, a3, a4, a5, a6, a7, a8, (a9 == null ? null : a9.raw), a10);
+		#else
+		var result = Bindings.readGlCustomTexture((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2, a3, a4, a5, a6, a7, a8, (a9 == null ? null : a9.raw), a10);
+		#end
+		return result;
+	}
+	public static inline function readGlRenderTargetPixels(a0:flight.nativeapi.Handles.HandleGlRenderState, a1:flight.nativeapi.Handles.HandleGlTextureRenderTarget, a2:Int, a3:Int, a4:Int, a5:Int, a6:flight.nativeapi.Handles.Handleu8, a7:Int):Bool {
+		#if hl
+		var result = Bindings.readGlRenderTargetPixels((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2, a3, a4, a5, (a6 == null ? null : a6.raw), a7);
+		#else
+		var result = Bindings.readGlRenderTargetPixels((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2, a3, a4, a5, (a6 == null ? null : a6.raw), a7);
+		#end
+		return result;
+	}
 	public static inline function readInteractiveStateBindingMetadata(a0:flight.nativeapi.Handles.HandleFlightNode, a1:flight.nativeapi.Handles.HandleFlightDocumentInteractiveStateBindingLookup, a2:flight.nativeapi.Handles.Handlestd_collections_HashSetOfString, a3:flight.nativeapi.Handles.HandleFlightDocumentSchemaRegistry):flight.nativeapi.Handles.HandleFlightDocumentInteractiveStateMetadata {
 		#if hl
 		var result = Bindings.readInteractiveStateBindingMetadata((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), (a2 == null ? null : a2.raw), (a3 == null ? null : a3.raw));
@@ -1190,6 +1242,30 @@ class NativeRead {
 		var result = Bindings.readJointImpulse_physics3DsliderJoint((a0 == null ? null : a0.raw), a1);
 		#else
 		var result = Bindings.readJointImpulse_physics3DsliderJoint((a0 == null ? null : a0.raw), a1);
+		#end
+		return result;
+	}
+	public static inline function readNativeCanvasSurfacePixels(a0:flight.nativeapi.Handles.HandleFlightNativeCanvasHost, a1:flight.nativeapi.Handles.HandleOpaque, a2:flight.nativeapi.Handles.Handleu8, a3:Int, a4:flight.nativeapi.Handles.HandleUint32T, a5:flight.nativeapi.Handles.HandleUint32T):Bool {
+		#if hl
+		var result = Bindings.readNativeCanvasSurfacePixels((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), (a2 == null ? null : a2.raw), a3, (a4 == null ? null : a4.raw), (a5 == null ? null : a5.raw));
+		#else
+		var result = Bindings.readNativeCanvasSurfacePixels((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), (a2 == null ? null : a2.raw), a3, (a4 == null ? null : a4.raw), (a5 == null ? null : a5.raw));
+		#end
+		return result;
+	}
+	public static inline function readNativeShellProcessStderr(a0:flight.nativeapi.Handles.HandleFlightNativeShellProcess, a1:flight.nativeapi.Handles.Handleu8, a2:Int):Int {
+		#if hl
+		var result = Bindings.readNativeShellProcessStderr((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
+		#else
+		var result = Bindings.readNativeShellProcessStderr((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
+		#end
+		return result;
+	}
+	public static inline function readNativeShellProcessStdout(a0:flight.nativeapi.Handles.HandleFlightNativeShellProcess, a1:flight.nativeapi.Handles.Handleu8, a2:Int):Int {
+		#if hl
+		var result = Bindings.readNativeShellProcessStdout((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
+		#else
+		var result = Bindings.readNativeShellProcessStdout((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#end
 		return result;
 	}
@@ -1379,6 +1455,22 @@ class NativeRead {
 		var result = Bindings.readPhysics3dAbiJoints((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
 		#else
 		var result = Bindings.readPhysics3dAbiJoints((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
+		#end
+		return result;
+	}
+	public static inline function readSdlHostCanvasSurfacePixels(a0:flight.nativeapi.Handles.HandleFlightGlContext, a1:flight.nativeapi.Handles.HandleOpaque, a2:flight.nativeapi.Handles.Handleu8, a3:Int, a4:flight.nativeapi.Handles.HandleUint32T, a5:flight.nativeapi.Handles.HandleUint32T):Bool {
+		#if hl
+		var result = Bindings.readSdlHostCanvasSurfacePixels((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), (a2 == null ? null : a2.raw), a3, (a4 == null ? null : a4.raw), (a5 == null ? null : a5.raw));
+		#else
+		var result = Bindings.readSdlHostCanvasSurfacePixels((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), (a2 == null ? null : a2.raw), a3, (a4 == null ? null : a4.raw), (a5 == null ? null : a5.raw));
+		#end
+		return result;
+	}
+	public static inline function readSdlHostGlPixels(a0:flight.nativeapi.Handles.HandleFlightGlContext, a1:Int, a2:Int, a3:Int, a4:Int, a5:flight.nativeapi.Handles.Handleu8, a6:Int):Bool {
+		#if hl
+		var result = Bindings.readSdlHostGlPixels((a0 == null ? null : a0.raw), a1, a2, a3, a4, (a5 == null ? null : a5.raw), a6);
+		#else
+		var result = Bindings.readSdlHostGlPixels((a0 == null ? null : a0.raw), a1, a2, a3, a4, (a5 == null ? null : a5.raw), a6);
 		#end
 		return result;
 	}
@@ -1603,6 +1695,14 @@ class NativeRead {
 		#end
 		return result == null ? null : flight.nativeapi.Handles.Handleswf_contract_SwfMorphShapePaths.fromRaw(result);
 	}
+	public static inline function readTcpSocket(a0:flight.nativeapi.Handles.HandleTcpSocketConnection, a1:flight.nativeapi.Handles.Handleu8, a2:Int):Int {
+		#if hl
+		var result = Bindings.readTcpSocket((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
+		#else
+		var result = Bindings.readTcpSocket((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
+		#end
+		return result;
+	}
 	public static inline function readTextFile(a0:flight.nativeapi.Handles.HandleHostFileSystemCapability, a1:String, a2:flight.nativeapi.Handles.HandleAbortSignal, a3:flight.nativeapi.Handles.CallbackReadTextFileArg3, a4:flight.nativeapi.Handles.HandleOpaque):Void {
 		#if hl
 		Bindings.readTextFile((a0 == null ? null : a0.raw), (a1 == null ? null : @:privateAccess a1.toUtf8()), (a2 == null ? null : a2.raw), (a3 == null ? null : a3.raw), (a4 == null ? null : a4.raw));
@@ -1633,6 +1733,14 @@ class NativeRead {
 		var result = Bindings.readWgpuTexture((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2, a3, a4, a5, a6, a7, a8, (a9 == null ? null : a9.raw), a10);
 		#end
 		return result;
+	}
+	public static inline function readWinitHostPresentedFrame(a0:flight.nativeapi.Handles.HandleFlightWinitHost, a1:Int):flight.nativeapi.Handles.HandleRefOfBitmap {
+		#if hl
+		var result = Bindings.readWinitHostPresentedFrame((a0 == null ? null : a0.raw), a1);
+		#else
+		var result = Bindings.readWinitHostPresentedFrame((a0 == null ? null : a0.raw), a1);
+		#end
+		return result == null ? null : flight.nativeapi.Handles.HandleRefOfBitmap.fromRaw(result);
 	}
 	public static inline function readWoff2Font(a0:flight.nativeapi.Handles.HandleUint8TConst, a1:Int, a2:flight.nativeapi.Handles.HandleDecompressor, a3:flight.nativeapi.Handles.HandleWoff2TransformReverser):flight.nativeapi.Handles.HandleOpaque {
 		#if hl

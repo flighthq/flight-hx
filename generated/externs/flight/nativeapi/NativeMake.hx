@@ -12,6 +12,8 @@ private extern class Bindings {
 	public static function makePowerBatteryHealth():hl.Bytes;
 	@:hlNative("flight", "flight_make_power_status")
 	public static function makePowerStatus():hl.Bytes;
+	@:hlNative("flight", "flight_make_sdl_host_gl_context_current")
+	public static function makeSdlHostGlContextCurrent(a0:hl.Bytes):Bool;
 	#else
 	@:native("flight_make_directory")
 	public static function makeDirectory(a0:cpp.RawConstPointer<cpp.Void>, a1:cpp.ConstCharStar, a2:cpp.Function<cpp.RawPointer<cpp.Void>->Bool->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, a3:cpp.Star<cpp.Void>):Void;
@@ -21,6 +23,8 @@ private extern class Bindings {
 	public static function makePowerBatteryHealth():cpp.Star<cpp.Void>;
 	@:native("flight_make_power_status")
 	public static function makePowerStatus():cpp.Star<cpp.Void>;
+	@:native("flight_make_sdl_host_gl_context_current")
+	public static function makeSdlHostGlContextCurrent(a0:cpp.Star<flight._cpp.raw.types.FlightGlContext>):Bool;
 	#end
 }
 
@@ -55,6 +59,14 @@ class NativeMake {
 		var result = Bindings.makePowerStatus();
 		#end
 		return result == null ? null : flight.nativeapi.Handles.HandlePowerStatus.fromRaw(result);
+	}
+	public static inline function makeSdlHostGlContextCurrent(a0:flight.nativeapi.Handles.HandleFlightGlContext):Bool {
+		#if hl
+		var result = Bindings.makeSdlHostGlContextCurrent((a0 == null ? null : a0.raw));
+		#else
+		var result = Bindings.makeSdlHostGlContextCurrent((a0 == null ? null : a0.raw));
+		#end
+		return result;
 	}
 }
 #end

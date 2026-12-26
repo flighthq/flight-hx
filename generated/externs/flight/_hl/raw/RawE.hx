@@ -396,6 +396,16 @@ extern class RawE {
 	public static function enableBitmapTextGuards(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes, arg3:hl.Bytes, arg4:hl.Bytes):Void;
 	@:hlNative("flight", "flight_enable_camera_guards")
 	public static function enableCameraGuards(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes, arg3:hl.Bytes, arg4:hl.Bytes):Void;
+	@:hlNative("flight", "flight_enable_canvas_blend_mode")
+	public static function enableCanvasBlendMode(arg0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_enable_canvas_clip")
+	public static function enableCanvasClip(arg0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_enable_canvas_render_cache")
+	public static function enableCanvasRenderCache(arg0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_enable_canvas_text_input")
+	public static function enableCanvasTextInput(arg0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_enable_canvas_texture_resolver_guards")
+	public static function enableCanvasTextureResolverGuards(arg0:hl.Bytes, arg1:hl.Bytes):Void;
 	@:hlNative("flight", "flight_enable_clock_signals")
 	public static function enableClockSignals(arg0:hl.Bytes):hl.Bytes;
 	@:hlNative("flight", "flight_enable_collision_guards")
@@ -408,6 +418,48 @@ extern class RawE {
 	public static function enableFlowGuards(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes, arg3:hl.Bytes, arg4:hl.Bytes):Void;
 	@:hlNative("flight", "flight_enable_geometry_pool_guards")
 	public static function enableGeometryPoolGuards(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes, arg3:hl.Bytes):Void;
+	@:hlNative("flight", "flight_enable_gl_blend_mode_support")
+	public static function enableGlBlendModeSupport(arg0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_enable_gl_clip_support")
+	public static function enableGlClipSupport(arg0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_enable_gl_color_adjustment_guards")
+	public static function enableGlColorAdjustmentGuards(arg0:hl.Bytes, arg1:hl.Bytes):Void;
+	@:hlNative("flight", "flight_enable_gl_color_adjustments")
+	public static function enableGlColorAdjustments(arg0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_enable_gl_custom_shader_batch_guards")
+	public static function enableGlCustomShaderBatchGuards(arg0:hl.Bytes, arg1:hl.Bytes):Void;
+	@:hlNative("flight", "flight_enable_gl_effect_guards")
+	public static function enableGlEffectGuards(arg0:hl.Bytes, arg1:hl.Bytes):Void;
+	@:hlNative("flight", "flight_enable_gl_flight_diagnostics")
+	public static function enableGlFlightDiagnostics(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes):Void;
+	@:hlNative("flight", "flight_enable_gl_pbr_extension_guards")
+	public static function enableGlPbrExtensionGuards(arg0:hl.Bytes, arg1:hl.Bytes):Void;
+	@:hlNative("flight", "flight_enable_gl_render_cache")
+	public static function enableGlRenderCache(arg0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_enable_gl_render_registries_guards")
+	public static function enableGlRenderRegistriesGuards(arg0:hl.Bytes, arg1:hl.Bytes):Void;
+	@:hlNative("flight", "flight_enable_gl_render_registry_signals")
+	public static function enableGlRenderRegistrySignals(arg0:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_enable_gl_render_state_guards")
+	public static function enableGlRenderStateGuards(arg0:hl.Bytes, arg1:hl.Bytes):Void;
+	@:hlNative("flight", "flight_enable_gl_render_texture_guards")
+	public static function enableGlRenderTextureGuards(arg0:hl.Bytes, arg1:hl.Bytes):Void;
+	@:hlNative("flight", "flight_enable_gl_scene3d_color_space_guards")
+	public static function enableGlScene3dColorSpaceGuards(arg0:hl.Bytes, arg1:hl.Bytes):Void;
+	@:hlNative("flight", "flight_enable_gl_scene3d_custom_shader_guards")
+	public static function enableGlScene3dCustomShaderGuards(arg0:hl.Bytes, arg1:hl.Bytes):Void;
+	@:hlNative("flight", "flight_enable_gl_scene3d_deform_guards")
+	public static function enableGlScene3dDeformGuards(arg0:hl.Bytes, arg1:hl.Bytes):Void;
+	@:hlNative("flight", "flight_enable_gl_scene3d_forward_light_selection_guards")
+	public static function enableGlScene3dForwardLightSelectionGuards(arg0:hl.Bytes, arg1:hl.Bytes):Void;
+	@:hlNative("flight", "flight_enable_gl_scene_render_guards")
+	public static function enableGlSceneRenderGuards(arg0:hl.Bytes, arg1:hl.Bytes):Void;
+	@:hlNative("flight", "flight_enable_gl_stroke_path_tessellation")
+	public static function enableGlStrokePathTessellation(arg0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_enable_gl_text_input")
+	public static function enableGlTextInput(arg0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_enable_gl_texture_resolver_guards")
+	public static function enableGlTextureResolverGuards(arg0:hl.Bytes, arg1:hl.Bytes):Void;
 	@:hlNative("flight", "flight_enable_gltf_scene3_ddocument_load_options_progress")
 	public static function enableGltfScene3DdocumentLoadOptionsProgress(arg0:hl.Bytes):hl.Bytes;
 	@:hlNative("flight", "flight_enable_glyph_atlas_guards")
@@ -586,10 +638,16 @@ extern class RawE {
 	public static function encodeSyntheticWoffResultGet(arg0:hl.Bytes, arg1:Int):hl.Bytes;
 	@:hlNative("flight", "flight_encode_synthetic_woff_result_len")
 	public static function encodeSyntheticWoffResultLen(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_end_canvas_render_pass")
+	public static function endCanvasRenderPass(arg0:hl.Bytes, arg1:hl.Bytes):Void;
 	@:hlNative("flight", "flight_end_log_group")
 	public static function endLogGroup(arg0:hl.Bytes, arg1:Float, arg2:hl.Bytes):Void;
 	@:hlNative("flight", "flight_end_log_timer")
 	public static function endLogTimer(arg0:hl.Bytes, arg1:Float, arg2:hl.Bytes):Float;
+	@:hlNative("flight", "flight_end_wgpu_custom_draw")
+	public static function endWgpuCustomDraw(arg0:hl.Abstract<"FlightWgpuCustomDrawHandle">):Bool;
+	@:hlNative("flight", "flight_end_wgpu_custom_render_target_draw")
+	public static function endWgpuCustomRenderTargetDraw(arg0:hl.Bytes, arg1:hl.Abstract<"FlightWgpuCustomDrawHandle">):Bool;
 	@:hlNative("flight", "flight_end_wgpu_effect_pass")
 	public static function endWgpuEffectPass(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes, arg3:hl.Bytes, arg4:Int):Bool;
 	@:hlNative("flight", "flight_end_wgpu_effect_pass_to_target")
@@ -642,6 +700,10 @@ extern class RawE {
 	public static function explainBidiClassKernel(arg0:hl.Bytes):hl.Bytes;
 	@:hlNative("flight", "flight_explain_bitmap_readback")
 	public static function explainBitmapReadback(arg0:hl.Bytes, arg1:hl.Bytes, arg2:Int, arg3:Int):hl.Bytes;
+	@:hlNative("flight", "flight_explain_canvas_render_texture__texture")
+	public static function explainCanvasRenderTexture_texture(arg0:hl.Bytes, arg1:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_explain_canvas_scene2d_text_raster")
+	public static function explainCanvasScene2dTextRaster(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes, arg3:Int):Void;
 	@:hlNative("flight", "flight_explain_clip_region_contours")
 	public static function explainClipRegionContours(arg0:hl.Bytes, arg1:hl.Bytes, arg2:Int):hl.Bytes;
 	@:hlNative("flight", "flight_explain_collision_test2d")
@@ -658,6 +720,46 @@ extern class RawE {
 	public static function explainFlightDocumentScene3dRefusalFromText(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes):hl.Bytes;
 	@:hlNative("flight", "flight_explain_flight_document_text")
 	public static function explainFlightDocumentText(arg0:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_explain_gl_custom_sampler_lod_bias")
+	public static function explainGlCustomSamplerLodBias(arg0:Single):hl.Bytes;
+	@:hlNative("flight", "flight_explain_gl_custom_shader_batch")
+	public static function explainGlCustomShaderBatch(arg0:hl.Bytes, arg1:hl.Bytes, arg2:flight._hl.FlightNode):hl.Bytes;
+	@:hlNative("flight", "flight_explain_gl_custom_shader_program")
+	public static function explainGlCustomShaderProgram(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_explain_gl_custom_texture")
+	public static function explainGlCustomTexture(arg0:hl.Bytes, arg1:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_explain_gl_effect_application")
+	public static function explainGlEffectApplication(arg0:hl.Bytes, arg1:hl.Bytes, arg2:Int, arg3:Bool, arg4:Int):hl.Bytes;
+	@:hlNative("flight", "flight_explain_gl_effect_padding")
+	public static function explainGlEffectPadding(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes, arg3:Int):Void;
+	@:hlNative("flight", "flight_explain_gl_mesh_geometry_uv_sets")
+	public static function explainGlMeshGeometryUvSets(arg0:hl.Bytes, arg1:hl.Bytes, arg2:Int):hl.Bytes;
+	@:hlNative("flight", "flight_explain_gl_pbr_extensions")
+	public static function explainGlPbrExtensions(arg0:hl.Bytes, arg1:hl.Bytes, arg2:Int):hl.Bytes;
+	@:hlNative("flight", "flight_explain_gl_pbr_extensions_result_free")
+	public static function explainGlPbrExtensionsResultFree(arg0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_explain_gl_pbr_extensions_result_get")
+	public static function explainGlPbrExtensionsResultGet(arg0:hl.Bytes, arg1:Int):hl.Bytes;
+	@:hlNative("flight", "flight_explain_gl_pbr_extensions_result_len")
+	public static function explainGlPbrExtensionsResultLen(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_explain_gl_render_registries_misses")
+	public static function explainGlRenderRegistriesMisses(arg0:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_explain_gl_render_texture__texture2_d")
+	public static function explainGlRenderTexture_texture2D(arg0:hl.Bytes, arg1:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_explain_gl_scene2d_coverage")
+	public static function explainGlScene2dCoverage(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes, arg3:hl.Bytes):Void;
+	@:hlNative("flight", "flight_explain_gl_scene_2d_pipeline_coverage")
+	public static function explainGlScene2dPipelineCoverage(arg0:hl.Bytes, arg1:flight._hl.FlightNode):hl.Bytes;
+	@:hlNative("flight", "flight_explain_gl_scene3d_coverage")
+	public static function explainGlScene3dCoverage(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes, arg3:hl.Bytes):Void;
+	@:hlNative("flight", "flight_explain_gl_scene3d_forward_light_selection")
+	public static function explainGlScene3dForwardLightSelection(arg0:hl.Bytes, arg1:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_explain_gl_texture_render_target")
+	public static function explainGlTextureRenderTarget(arg0:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_explain_gl_texture_resolution__texture")
+	public static function explainGlTextureResolution_texture(arg0:hl.Bytes, arg1:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_explain_gl_vector_clip")
+	public static function explainGlVectorClip(arg0:hl.Bytes):hl.Bytes;
 	@:hlNative("flight", "flight_explain_host_print_capability")
 	public static function explainHostPrintCapability(arg0:hl.Bytes):hl.Bytes;
 	@:hlNative("flight", "flight_explain_net_response")
@@ -686,6 +788,10 @@ extern class RawE {
 	public static function explainUnpackedRectangles(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes):Void;
 	@:hlNative("flight", "flight_explain_wgpu_blend_mode")
 	public static function explainWgpuBlendMode(arg0:hl.Bytes, arg1:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_explain_wgpu_custom_shader_gl_source")
+	public static function explainWgpuCustomShaderGlSource(arg0:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_explain_wgpu_device_handle")
+	public static function explainWgpuDeviceHandle(arg0:hl.Bytes):hl.Bytes;
 	@:hlNative("flight", "flight_explain_wgpu_effect_padding")
 	public static function explainWgpuEffectPadding(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes, arg3:Int):Void;
 	@:hlNative("flight", "flight_explain_wgpu_immediate_data")

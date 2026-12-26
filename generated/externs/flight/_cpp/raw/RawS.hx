@@ -158,6 +158,46 @@ extern class RawS {
 	public static function setBufferedLogSinkOptionsSize(arg0:cpp.Star<cpp.Void>, arg1:Int):Bool;
 	@:native("flight_set_button_controller_disabled")
 	public static function setButtonControllerDisabled(arg0:cpp.Star<cpp.Void>, arg1:Bool):Void;
+	@:native("flight_set_canvas_material_state_composite")
+	public static function setCanvasMaterialStateComposite(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar):Bool;
+	@:native("flight_set_canvas_material_state_filter")
+	public static function setCanvasMaterialStateFilter(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar):Bool;
+	@:native("flight_set_canvas_render_pass_viewport_height")
+	public static function setCanvasRenderPassViewportHeight(arg0:cpp.Star<cpp.Void>, arg1:Int):Int;
+	@:native("flight_set_canvas_render_pass_viewport_width")
+	public static function setCanvasRenderPassViewportWidth(arg0:cpp.Star<cpp.Void>, arg1:Int):Int;
+	@:native("flight_set_canvas_render_state_options_image_smoothing_enabled")
+	public static function setCanvasRenderStateOptionsImageSmoothingEnabled(arg0:cpp.Star<cpp.Void>, arg1:Bool):Bool;
+	@:native("flight_set_canvas_render_state_options_image_smoothing_quality")
+	public static function setCanvasRenderStateOptionsImageSmoothingQuality(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar):Bool;
+	@:native("flight_set_canvas_render_state_options_pixel_ratio")
+	public static function setCanvasRenderStateOptionsPixelRatio(arg0:cpp.Star<cpp.Void>, arg1:Float):Bool;
+	@:native("flight_set_canvas_render_state_options_round_pixels")
+	public static function setCanvasRenderStateOptionsRoundPixels(arg0:cpp.Star<cpp.Void>, arg1:Bool):Bool;
+	@:native("flight_set_canvas_render_target_color_attachments")
+	public static function setCanvasRenderTargetColorAttachments(arg0:cpp.Star<cpp.Void>, arg1:Int):Int;
+	@:native("flight_set_canvas_render_target_height")
+	public static function setCanvasRenderTargetHeight(arg0:cpp.Star<cpp.Void>, arg1:Int):Int;
+	@:native("flight_set_canvas_render_target_width")
+	public static function setCanvasRenderTargetWidth(arg0:cpp.Star<cpp.Void>, arg1:Int):Int;
+	@:native("flight_set_canvas_render_texture_explanation_height")
+	public static function setCanvasRenderTextureExplanationHeight(arg0:cpp.Star<cpp.Void>, arg1:Int):Int;
+	@:native("flight_set_canvas_render_texture_explanation_width")
+	public static function setCanvasRenderTextureExplanationWidth(arg0:cpp.Star<cpp.Void>, arg1:Int):Int;
+	@:native("flight_set_canvas_render_texture_pool_destroyed")
+	public static function setCanvasRenderTexturePoolDestroyed(arg0:cpp.Star<cpp.Void>, arg1:Bool):Bool;
+	@:native("flight_set_canvas_render_texture_pool_owner")
+	public static function setCanvasRenderTexturePoolOwner(arg0:cpp.Star<cpp.Void>, arg1:haxe.Int64):Bool;
+	@:native("flight_set_canvas_shape_draw_state_allow_smoothing")
+	public static function setCanvasShapeDrawStateAllowSmoothing(arg0:cpp.Star<cpp.Void>, arg1:Bool):Bool;
+	@:native("flight_set_canvas_shape_draw_state_has_current_point")
+	public static function setCanvasShapeDrawStateHasCurrentPoint(arg0:cpp.Star<cpp.Void>, arg1:Bool):Bool;
+	@:native("flight_set_canvas_shape_draw_state_has_fill")
+	public static function setCanvasShapeDrawStateHasFill(arg0:cpp.Star<cpp.Void>, arg1:Bool):Bool;
+	@:native("flight_set_canvas_shape_draw_state_has_pending_path")
+	public static function setCanvasShapeDrawStateHasPendingPath(arg0:cpp.Star<cpp.Void>, arg1:Bool):Bool;
+	@:native("flight_set_canvas_shape_draw_state_has_stroke")
+	public static function setCanvasShapeDrawStateHasStroke(arg0:cpp.Star<cpp.Void>, arg1:Bool):Bool;
 	@:native("flight_set_clip_region_to_contours")
 	public static function setClipRegionToContours(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, arg2:cpp.RawConstPointer<cpp.SizeT>, arg3:Int, arg4:Int):Void;
 	@:native("flight_set_clipping_attachment2_d_end_slot_index")
@@ -256,8 +296,252 @@ extern class RawS {
 	public static function setFlightDocumentRefusalExplanationOffset(arg0:cpp.Star<cpp.Void>, arg1:Int):Bool;
 	@:native("flight_set_font_variation_value")
 	public static function setFontVariationValue(arg0:cpp.Star<cpp.Void>, arg1:Single):Single;
+	@:native("flight_set_gl_blend_signature_dst")
+	public static function setGlBlendSignatureDst(arg0:cpp.Star<cpp.Void>, arg1:Int):Int;
+	@:native("flight_set_gl_blend_signature_equation")
+	public static function setGlBlendSignatureEquation(arg0:cpp.Star<cpp.Void>, arg1:Int):Int;
+	@:native("flight_set_gl_blend_signature_src")
+	public static function setGlBlendSignatureSrc(arg0:cpp.Star<cpp.Void>, arg1:Int):Int;
+	@:native("flight_set_gl_capabilities_max_anisotropy")
+	public static function setGlCapabilitiesMaxAnisotropy(arg0:cpp.Star<cpp.Void>, arg1:Single):Single;
+	@:native("flight_set_gl_capabilities_max_color_attachments")
+	public static function setGlCapabilitiesMaxColorAttachments(arg0:cpp.Star<cpp.Void>, arg1:Int):Int;
+	@:native("flight_set_gl_capabilities_max_draw_buffers")
+	public static function setGlCapabilitiesMaxDrawBuffers(arg0:cpp.Star<cpp.Void>, arg1:Int):Int;
+	@:native("flight_set_gl_capabilities_max_renderbuffer_size")
+	public static function setGlCapabilitiesMaxRenderbufferSize(arg0:cpp.Star<cpp.Void>, arg1:Int):Int;
+	@:native("flight_set_gl_capabilities_max_samples")
+	public static function setGlCapabilitiesMaxSamples(arg0:cpp.Star<cpp.Void>, arg1:Int):Int;
+	@:native("flight_set_gl_capabilities_max_texture_size")
+	public static function setGlCapabilitiesMaxTextureSize(arg0:cpp.Star<cpp.Void>, arg1:Int):Int;
+	@:native("flight_set_gl_capabilities_max_texture_units")
+	public static function setGlCapabilitiesMaxTextureUnits(arg0:cpp.Star<cpp.Void>, arg1:Int):Int;
+	@:native("flight_set_gl_capabilities_supports_color_buffer_float")
+	public static function setGlCapabilitiesSupportsColorBufferFloat(arg0:cpp.Star<cpp.Void>, arg1:Bool):Bool;
+	@:native("flight_set_gl_capabilities_supports_float_linear")
+	public static function setGlCapabilitiesSupportsFloatLinear(arg0:cpp.Star<cpp.Void>, arg1:Bool):Bool;
+	@:native("flight_set_gl_capabilities_supports_srgb")
+	public static function setGlCapabilitiesSupportsSrgb(arg0:cpp.Star<cpp.Void>, arg1:Bool):Bool;
+	@:native("flight_set_gl_color_scale_bias_instanced_shader_loc_corner")
+	public static function setGlColorScaleBiasInstancedShaderLocCorner(arg0:cpp.Star<cpp.Void>, arg1:Int):Int;
+	@:native("flight_set_gl_compressed_texture_support_astc")
+	public static function setGlCompressedTextureSupportAstc(arg0:cpp.Star<cpp.Void>, arg1:Bool):Bool;
+	@:native("flight_set_gl_compressed_texture_support_bptc")
+	public static function setGlCompressedTextureSupportBptc(arg0:cpp.Star<cpp.Void>, arg1:Bool):Bool;
+	@:native("flight_set_gl_compressed_texture_support_etc")
+	public static function setGlCompressedTextureSupportEtc(arg0:cpp.Star<cpp.Void>, arg1:Bool):Bool;
+	@:native("flight_set_gl_compressed_texture_support_pvrtc")
+	public static function setGlCompressedTextureSupportPvrtc(arg0:cpp.Star<cpp.Void>, arg1:Bool):Bool;
+	@:native("flight_set_gl_compressed_texture_support_rgtc")
+	public static function setGlCompressedTextureSupportRgtc(arg0:cpp.Star<cpp.Void>, arg1:Bool):Bool;
+	@:native("flight_set_gl_compressed_texture_support_s3tc")
+	public static function setGlCompressedTextureSupportS3tc(arg0:cpp.Star<cpp.Void>, arg1:Bool):Bool;
+	@:native("flight_set_gl_cube_render_target_destroyed")
+	public static function setGlCubeRenderTargetDestroyed(arg0:cpp.Star<cpp.Void>, arg1:Bool):Bool;
+	@:native("flight_set_gl_cube_render_target_options_depth")
+	public static function setGlCubeRenderTargetOptionsDepth(arg0:cpp.Star<cpp.Void>, arg1:Bool):Bool;
+	@:native("flight_set_gl_cube_render_target_size")
+	public static function setGlCubeRenderTargetSize(arg0:cpp.Star<cpp.Void>, arg1:Int):Int;
+	@:native("flight_set_gl_custom_render_pipeline_blend")
+	public static function setGlCustomRenderPipelineBlend(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:Int, arg3:Int, arg4:Int, arg5:Int, arg6:Int):Bool;
+	@:native("flight_set_gl_custom_render_pipeline_color_write_mask")
+	public static function setGlCustomRenderPipelineColorWriteMask(arg0:cpp.Star<cpp.Void>, arg1:Int):Bool;
+	@:native("flight_set_gl_custom_render_pipeline_depth")
+	public static function setGlCustomRenderPipelineDepth(arg0:cpp.Star<cpp.Void>, arg1:Bool, arg2:Int):Bool;
+	@:native("flight_set_gl_custom_render_pipeline_primitive")
+	public static function setGlCustomRenderPipelinePrimitive(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:Int, arg3:Int):Bool;
+	@:native("flight_set_gl_custom_render_pipeline_stencil_face")
+	public static function setGlCustomRenderPipelineStencilFace(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:Int, arg3:Int, arg4:Int, arg5:Int):Bool;
+	@:native("flight_set_gl_custom_render_pipeline_stencil_masks")
+	public static function setGlCustomRenderPipelineStencilMasks(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:Int):Bool;
+	@:native("flight_set_gl_custom_sampler_descriptor_address_modes")
+	public static function setGlCustomSamplerDescriptorAddressModes(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:Int, arg3:Int):Bool;
+	@:native("flight_set_gl_custom_sampler_descriptor_filters")
+	public static function setGlCustomSamplerDescriptorFilters(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:Int, arg3:Int):Bool;
+	@:native("flight_set_gl_custom_sampler_descriptor_lod_bias")
+	public static function setGlCustomSamplerDescriptorLodBias(arg0:cpp.Star<cpp.Void>, arg1:Single):Bool;
+	@:native("flight_set_gl_custom_sampler_descriptor_lod_clamps")
+	public static function setGlCustomSamplerDescriptorLodClamps(arg0:cpp.Star<cpp.Void>, arg1:Single, arg2:Single):Bool;
+	@:native("flight_set_gl_custom_sampler_descriptor_lod_max_clamp")
+	public static function setGlCustomSamplerDescriptorLodMaxClamp(arg0:cpp.Star<cpp.Void>, arg1:Single):Single;
+	@:native("flight_set_gl_custom_sampler_descriptor_lod_min_clamp")
+	public static function setGlCustomSamplerDescriptorLodMinClamp(arg0:cpp.Star<cpp.Void>, arg1:Single):Single;
+	@:native("flight_set_gl_custom_sampler_descriptor_max_anisotropy")
+	public static function setGlCustomSamplerDescriptorMaxAnisotropy(arg0:cpp.Star<cpp.Void>, arg1:Int):Bool;
+	@:native("flight_set_gl_custom_shader_source_guard")
+	public static function setGlCustomShaderSourceGuard(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Void;
+	@:native("flight_set_gl_custom_texture_descriptor_depth_or_array_layers")
+	public static function setGlCustomTextureDescriptorDepthOrArrayLayers(arg0:cpp.Star<cpp.Void>, arg1:Int):Int;
+	@:native("flight_set_gl_custom_texture_descriptor_height")
+	public static function setGlCustomTextureDescriptorHeight(arg0:cpp.Star<cpp.Void>, arg1:Int):Int;
+	@:native("flight_set_gl_custom_texture_descriptor_mip_level_count")
+	public static function setGlCustomTextureDescriptorMipLevelCount(arg0:cpp.Star<cpp.Void>, arg1:Int):Int;
+	@:native("flight_set_gl_custom_texture_descriptor_width")
+	public static function setGlCustomTextureDescriptorWidth(arg0:cpp.Star<cpp.Void>, arg1:Int):Int;
+	@:native("flight_set_gl_effect_application_explanation_registered_count")
+	public static function setGlEffectApplicationExplanationRegisteredCount(arg0:cpp.Star<cpp.Void>, arg1:Int):Int;
+	@:native("flight_set_gl_effect_application_explanation_requested_count")
+	public static function setGlEffectApplicationExplanationRequestedCount(arg0:cpp.Star<cpp.Void>, arg1:Int):Int;
+	@:native("flight_set_gl_effect_application_explanation_unresolved_indexes")
+	public static function setGlEffectApplicationExplanationUnresolvedIndexes(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.SizeT>, arg2:Int):Bool;
+	@:native("flight_set_gl_effect_application_guard")
+	public static function setGlEffectApplicationGuard(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Void;
+	@:native("flight_set_gl_effect_state_skip_guard")
+	public static function setGlEffectStateSkipGuard(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Void;
+	@:native("flight_set_gl_environment_capture_options_far")
+	public static function setGlEnvironmentCaptureOptionsFar(arg0:cpp.Star<cpp.Void>, arg1:Float):Bool;
+	@:native("flight_set_gl_environment_capture_options_near")
+	public static function setGlEnvironmentCaptureOptionsNear(arg0:cpp.Star<cpp.Void>, arg1:Float):Bool;
+	@:native("flight_set_gl_fullscreen_program_loc_position")
+	public static function setGlFullscreenProgramLocPosition(arg0:cpp.Star<cpp.Void>, arg1:Int):Int;
+	@:native("flight_set_gl_fullscreen_program_loc_tex_coord")
+	public static function setGlFullscreenProgramLocTexCoord(arg0:cpp.Star<cpp.Void>, arg1:Int):Int;
+	@:native("flight_set_gl_gaussian_blur_options_blur_x")
+	public static function setGlGaussianBlurOptionsBlurX(arg0:cpp.Star<cpp.Void>, arg1:Single):Bool;
+	@:native("flight_set_gl_gaussian_blur_options_blur_y")
+	public static function setGlGaussianBlurOptionsBlurY(arg0:cpp.Star<cpp.Void>, arg1:Single):Bool;
+	@:native("flight_set_gl_image_source_token_height")
+	public static function setGlImageSourceTokenHeight(arg0:cpp.Star<cpp.Void>, arg1:Int):Int;
+	@:native("flight_set_gl_image_source_token_ready")
+	public static function setGlImageSourceTokenReady(arg0:cpp.Star<cpp.Void>, arg1:Bool):Bool;
+	@:native("flight_set_gl_image_source_token_width")
+	public static function setGlImageSourceTokenWidth(arg0:cpp.Star<cpp.Void>, arg1:Int):Int;
+	@:native("flight_set_gl_particle_shader_loc_color")
+	public static function setGlParticleShaderLocColor(arg0:cpp.Star<cpp.Void>, arg1:Int):Int;
+	@:native("flight_set_gl_particle_shader_loc_corner")
+	public static function setGlParticleShaderLocCorner(arg0:cpp.Star<cpp.Void>, arg1:Int):Int;
+	@:native("flight_set_gl_particle_shader_loc_cos_scale")
+	public static function setGlParticleShaderLocCosScale(arg0:cpp.Star<cpp.Void>, arg1:Int):Int;
+	@:native("flight_set_gl_particle_shader_loc_pos")
+	public static function setGlParticleShaderLocPos(arg0:cpp.Star<cpp.Void>, arg1:Int):Int;
+	@:native("flight_set_gl_particle_shader_loc_sin_scale")
+	public static function setGlParticleShaderLocSinScale(arg0:cpp.Star<cpp.Void>, arg1:Int):Int;
+	@:native("flight_set_gl_particle_shader_loc_size")
+	public static function setGlParticleShaderLocSize(arg0:cpp.Star<cpp.Void>, arg1:Int):Int;
+	@:native("flight_set_gl_particle_shader_loc_uv_rect")
+	public static function setGlParticleShaderLocUvRect(arg0:cpp.Star<cpp.Void>, arg1:Int):Int;
+	@:native("flight_set_gl_pbr_extension_shader_contribution_samples_transmission_scene_color")
+	public static function setGlPbrExtensionShaderContributionSamplesTransmissionSceneColor(arg0:cpp.Star<cpp.Void>, arg1:Bool):Bool;
+	@:native("flight_set_gl_pbr_extension_shader_contribution_texture_count")
+	public static function setGlPbrExtensionShaderContributionTextureCount(arg0:cpp.Star<cpp.Void>, arg1:Int):Int;
+	@:native("flight_set_gl_pbr_transmission_scene_color")
+	public static function setGlPbrTransmissionSceneColor(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Void;
+	@:native("flight_set_gl_pbr_transmission_scene_color_height")
+	public static function setGlPbrTransmissionSceneColorHeight(arg0:cpp.Star<cpp.Void>, arg1:Int):Int;
+	@:native("flight_set_gl_pbr_transmission_scene_color_mip_level_count")
+	public static function setGlPbrTransmissionSceneColorMipLevelCount(arg0:cpp.Star<cpp.Void>, arg1:Int):Int;
+	@:native("flight_set_gl_pbr_transmission_scene_color_width")
+	public static function setGlPbrTransmissionSceneColorWidth(arg0:cpp.Star<cpp.Void>, arg1:Int):Int;
+	@:native("flight_set_gl_quad_batch_shader_loc_alpha")
+	public static function setGlQuadBatchShaderLocAlpha(arg0:cpp.Star<cpp.Void>, arg1:Int):Int;
+	@:native("flight_set_gl_quad_batch_shader_loc_corner")
+	public static function setGlQuadBatchShaderLocCorner(arg0:cpp.Star<cpp.Void>, arg1:Int):Int;
+	@:native("flight_set_gl_quad_batch_shader_loc_mat_ab")
+	public static function setGlQuadBatchShaderLocMatAb(arg0:cpp.Star<cpp.Void>, arg1:Int):Int;
+	@:native("flight_set_gl_quad_batch_shader_loc_mat_cd")
+	public static function setGlQuadBatchShaderLocMatCd(arg0:cpp.Star<cpp.Void>, arg1:Int):Int;
+	@:native("flight_set_gl_quad_batch_shader_loc_mat_txty")
+	public static function setGlQuadBatchShaderLocMatTxty(arg0:cpp.Star<cpp.Void>, arg1:Int):Int;
+	@:native("flight_set_gl_quad_batch_shader_loc_uv_axis_v")
+	public static function setGlQuadBatchShaderLocUvAxisV(arg0:cpp.Star<cpp.Void>, arg1:Int):Int;
+	@:native("flight_set_gl_quad_batch_shader_loc_uv_origin_axis_u")
+	public static function setGlQuadBatchShaderLocUvOriginAxisU(arg0:cpp.Star<cpp.Void>, arg1:Int):Int;
 	@:native("flight_set_gl_render_options_fragment_stroke_tessellator_mode")
 	public static function setGlRenderOptionsFragmentStrokeTessellatorMode(arg0:cpp.Star<cpp.Void>, arg1:Int):Bool;
+	@:native("flight_set_gl_render_pass_handle_owner_id")
+	public static function setGlRenderPassHandleOwnerId(arg0:cpp.Star<cpp.Void>, arg1:haxe.Int64):haxe.Int64;
+	@:native("flight_set_gl_render_state_options_hosts")
+	public static function setGlRenderStateOptionsHosts(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_set_gl_render_stats_draw_calls")
+	public static function setGlRenderStatsDrawCalls(arg0:cpp.Star<cpp.Void>, arg1:Int):Int;
+	@:native("flight_set_gl_render_stats_framebuffer_binds")
+	public static function setGlRenderStatsFramebufferBinds(arg0:cpp.Star<cpp.Void>, arg1:Int):Int;
+	@:native("flight_set_gl_render_stats_program_switches")
+	public static function setGlRenderStatsProgramSwitches(arg0:cpp.Star<cpp.Void>, arg1:Int):Int;
+	@:native("flight_set_gl_render_stats_texture_binds")
+	public static function setGlRenderStatsTextureBinds(arg0:cpp.Star<cpp.Void>, arg1:Int):Int;
+	@:native("flight_set_gl_render_stats_triangles")
+	public static function setGlRenderStatsTriangles(arg0:cpp.Star<cpp.Void>, arg1:Int):Int;
+	@:native("flight_set_gl_render_stats_uniform_uploads")
+	public static function setGlRenderStatsUniformUploads(arg0:cpp.Star<cpp.Void>, arg1:Int):Int;
+	@:native("flight_set_gl_render_target_snapshot_caller_stencil")
+	public static function setGlRenderTargetSnapshotCallerStencil(arg0:cpp.Star<cpp.Void>, arg1:Bool):Bool;
+	@:native("flight_set_gl_render_target_snapshot_color_attachments")
+	public static function setGlRenderTargetSnapshotColorAttachments(arg0:cpp.Star<cpp.Void>, arg1:Int):Int;
+	@:native("flight_set_gl_render_target_snapshot_height")
+	public static function setGlRenderTargetSnapshotHeight(arg0:cpp.Star<cpp.Void>, arg1:Int):Int;
+	@:native("flight_set_gl_render_target_snapshot_id")
+	public static function setGlRenderTargetSnapshotId(arg0:cpp.Star<cpp.Void>, arg1:haxe.Int64):haxe.Int64;
+	@:native("flight_set_gl_render_target_snapshot_sample_count")
+	public static function setGlRenderTargetSnapshotSampleCount(arg0:cpp.Star<cpp.Void>, arg1:Int):Int;
+	@:native("flight_set_gl_render_target_snapshot_width")
+	public static function setGlRenderTargetSnapshotWidth(arg0:cpp.Star<cpp.Void>, arg1:Int):Int;
+	@:native("flight_set_gl_render_texture_explanation_height")
+	public static function setGlRenderTextureExplanationHeight(arg0:cpp.Star<cpp.Void>, arg1:Int):Int;
+	@:native("flight_set_gl_render_texture_explanation_width")
+	public static function setGlRenderTextureExplanationWidth(arg0:cpp.Star<cpp.Void>, arg1:Int):Int;
+	@:native("flight_set_gl_render_texture_pool_context_id")
+	public static function setGlRenderTexturePoolContextId(arg0:cpp.Star<cpp.Void>, arg1:Int):Bool;
+	@:native("flight_set_gl_render_texture_pool_destroyed")
+	public static function setGlRenderTexturePoolDestroyed(arg0:cpp.Star<cpp.Void>, arg1:Bool):Bool;
+	@:native("flight_set_gl_scene3_dforward_light_list_mesh_count")
+	public static function setGlScene3DforwardLightListMeshCount(arg0:cpp.Star<cpp.Void>, arg1:Int):Int;
+	@:native("flight_set_gl_scene3d_time")
+	public static function setGlScene3dTime(arg0:cpp.Star<cpp.Void>, arg1:Single):Void;
+	@:native("flight_set_gl_scissor_rect_height")
+	public static function setGlScissorRectHeight(arg0:cpp.Star<cpp.Void>, arg1:Int):Int;
+	@:native("flight_set_gl_scissor_rect_width")
+	public static function setGlScissorRectWidth(arg0:cpp.Star<cpp.Void>, arg1:Int):Int;
+	@:native("flight_set_gl_scissor_rect_x")
+	public static function setGlScissorRectX(arg0:cpp.Star<cpp.Void>, arg1:Int):Int;
+	@:native("flight_set_gl_scissor_rect_y")
+	public static function setGlScissorRectY(arg0:cpp.Star<cpp.Void>, arg1:Int):Int;
+	@:native("flight_set_gl_screen_render_target_height")
+	public static function setGlScreenRenderTargetHeight(arg0:cpp.Star<cpp.Void>, arg1:Int):Int;
+	@:native("flight_set_gl_screen_render_target_width")
+	public static function setGlScreenRenderTargetWidth(arg0:cpp.Star<cpp.Void>, arg1:Int):Int;
+	@:native("flight_set_gl_shader_locations_loc_position")
+	public static function setGlShaderLocationsLocPosition(arg0:cpp.Star<cpp.Void>, arg1:Int):Int;
+	@:native("flight_set_gl_shader_locations_loc_tex_coord")
+	public static function setGlShaderLocationsLocTexCoord(arg0:cpp.Star<cpp.Void>, arg1:Int):Int;
+	@:native("flight_set_gl_shape_mesh_alpha")
+	public static function setGlShapeMeshAlpha(arg0:cpp.Star<cpp.Void>, arg1:Single):Single;
+	@:native("flight_set_gl_shape_mesh_binding_position_location")
+	public static function setGlShapeMeshBindingPositionLocation(arg0:cpp.Star<cpp.Void>, arg1:Int):Int;
+	@:native("flight_set_gl_shape_mesh_color")
+	public static function setGlShapeMeshColor(arg0:cpp.Star<cpp.Void>, arg1:Int):Int;
+	@:native("flight_set_gl_shape_mesh_color_scale_bias_shader_position_location")
+	public static function setGlShapeMeshColorScaleBiasShaderPositionLocation(arg0:cpp.Star<cpp.Void>, arg1:Int):Int;
+	@:native("flight_set_gl_shape_mesh_indices")
+	public static function setGlShapeMeshIndices(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.UInt16>, arg2:Int):Bool;
+	@:native("flight_set_gl_shape_mesh_vertices")
+	public static function setGlShapeMeshVertices(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Float32>, arg2:Int):Bool;
+	@:native("flight_set_gl_shape_renderer_data_last_content_id")
+	public static function setGlShapeRendererDataLastContentId(arg0:cpp.Star<cpp.Void>, arg1:haxe.Int64):haxe.Int64;
+	@:native("flight_set_gl_shape_renderer_data_mesh_version")
+	public static function setGlShapeRendererDataMeshVersion(arg0:cpp.Star<cpp.Void>, arg1:haxe.Int64):haxe.Int64;
+	@:native("flight_set_gl_skin_palette_texture_destroyed")
+	public static function setGlSkinPaletteTextureDestroyed(arg0:cpp.Star<cpp.Void>, arg1:Bool):Bool;
+	@:native("flight_set_gl_skin_palette_texture_joint_capacity")
+	public static function setGlSkinPaletteTextureJointCapacity(arg0:cpp.Star<cpp.Void>, arg1:Int):Int;
+	@:native("flight_set_gl_texture_cache_entry_straight_alpha")
+	public static function setGlTextureCacheEntryStraightAlpha(arg0:cpp.Star<cpp.Void>, arg1:Bool):Bool;
+	@:native("flight_set_gl_texture_cache_entry_version")
+	public static function setGlTextureCacheEntryVersion(arg0:cpp.Star<cpp.Void>, arg1:Int):Int;
+	@:native("flight_set_gl_texture_descriptor_anisotropy")
+	public static function setGlTextureDescriptorAnisotropy(arg0:cpp.Star<cpp.Void>, arg1:Single):Bool;
+	@:native("flight_set_gl_texture_descriptor_mipmaps")
+	public static function setGlTextureDescriptorMipmaps(arg0:cpp.Star<cpp.Void>, arg1:Bool):Bool;
+	@:native("flight_set_gl_texture_descriptor_premultiply_alpha")
+	public static function setGlTextureDescriptorPremultiplyAlpha(arg0:cpp.Star<cpp.Void>, arg1:Bool):Bool;
+	@:native("flight_set_gl_texture_realization_straight_alpha")
+	public static function setGlTextureRealizationStraightAlpha(arg0:cpp.Star<cpp.Void>, arg1:Bool):Bool;
+	@:native("flight_set_gl_texture_render_target_caller_owned")
+	public static function setGlTextureRenderTargetCallerOwned(arg0:cpp.Star<cpp.Void>, arg1:Bool):Bool;
+	@:native("flight_set_gl_texture_render_target_destroyed")
+	public static function setGlTextureRenderTargetDestroyed(arg0:cpp.Star<cpp.Void>, arg1:Bool):Bool;
+	@:native("flight_set_gl_uniform_color_scale_bias_shader_loc_corner")
+	public static function setGlUniformColorScaleBiasShaderLocCorner(arg0:cpp.Star<cpp.Void>, arg1:Int):Int;
 	@:native("flight_set_gltf_draco_mesh_attribute")
 	public static function setGltfDracoMeshAttribute(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar, arg2:cpp.RawConstPointer<cpp.Float32>, arg3:Int):Bool;
 	@:native("flight_set_gltf_draco_mesh_indices")
@@ -438,6 +722,8 @@ extern class RawS {
 	public static function setMeshGeometrySkinBindPose(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Void;
 	@:native("flight_set_mesh_geometry_subsets")
 	public static function setMeshGeometrySubsets(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Void;
+	@:native("flight_set_mesh_geometry_uv_set_explanation_samples_at_origin")
+	public static function setMeshGeometryUvSetExplanationSamplesAtOrigin(arg0:cpp.Star<cpp.Void>, arg1:Bool):Bool;
 	@:native("flight_set_mesh_geometry_version")
 	public static function setMeshGeometryVersion(arg0:cpp.Star<cpp.Void>, arg1:Int):Int;
 	@:native("flight_set_mesh_geometry_vertex_color0")
@@ -520,6 +806,10 @@ extern class RawS {
 	public static function setMovieClipTimeline(arg0:flight._cpp.FlightNode, arg1:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_set_native_text_text")
 	public static function setNativeTextText(arg0:flight._cpp.FlightNode, arg1:cpp.ConstCharStar):Bool;
+	@:native("flight_set_native_window_drop_listener")
+	public static function setNativeWindowDropListener(arg0:flight._cpp.NativeWindow, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.UInt64->cpp.UInt32->cpp.RawConstPointer<cpp.Char>->cpp.SizeT->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>):Bool;
+	@:native("flight_set_native_window_theme_listener")
+	public static function setNativeWindowThemeListener(arg0:flight._cpp.NativeWindow, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.UInt32->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_set_net_request_method")
 	public static function setNetRequestMethod(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar):Bool;
 	@:native("flight_set_node2d_blend_mode_key")
@@ -1116,6 +1406,24 @@ extern class RawS {
 	public static function setWgpuColorAdjustmentFlushU32Data(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.UInt32>, arg2:Int):Bool;
 	@:native("flight_set_wgpu_color_scale_bias_values_values")
 	public static function setWgpuColorScaleBiasValuesValues(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Float32>, arg2:Int):Bool;
+	@:native("flight_set_wgpu_custom_draw_bind_group")
+	public static function setWgpuCustomDrawBindGroup(arg0:cpp.Star<flight._cpp.raw.types.FlightWgpuCustomDrawHandle>, arg1:Int, arg2:cpp.ConstStar<flight._cpp.raw.types.FlightWgpuBindGroup>, arg3:cpp.RawConstPointer<cpp.UInt32>, arg4:Int):Bool;
+	@:native("flight_set_wgpu_custom_draw_blend_constant")
+	public static function setWgpuCustomDrawBlendConstant(arg0:cpp.Star<flight._cpp.raw.types.FlightWgpuCustomDrawHandle>, arg1:Float, arg2:Float, arg3:Float, arg4:Float):Bool;
+	@:native("flight_set_wgpu_custom_draw_immediates")
+	public static function setWgpuCustomDrawImmediates(arg0:cpp.Star<flight._cpp.raw.types.FlightWgpuCustomDrawHandle>, arg1:Int, arg2:cpp.RawConstPointer<cpp.UInt8>, arg3:Int):Bool;
+	@:native("flight_set_wgpu_custom_draw_index_buffer")
+	public static function setWgpuCustomDrawIndexBuffer(arg0:cpp.Star<flight._cpp.raw.types.FlightWgpuCustomDrawHandle>, arg1:cpp.ConstStar<flight._cpp.raw.types.FlightWgpuBuffer>, arg2:Int, arg3:haxe.Int64):Bool;
+	@:native("flight_set_wgpu_custom_draw_pipeline")
+	public static function setWgpuCustomDrawPipeline(arg0:cpp.Star<flight._cpp.raw.types.FlightWgpuCustomDrawHandle>, arg1:cpp.ConstStar<flight._cpp.raw.types.FlightWgpuRenderPipeline>):Bool;
+	@:native("flight_set_wgpu_custom_draw_scissor_rect")
+	public static function setWgpuCustomDrawScissorRect(arg0:cpp.Star<flight._cpp.raw.types.FlightWgpuCustomDrawHandle>, arg1:Int, arg2:Int, arg3:Int, arg4:Int):Bool;
+	@:native("flight_set_wgpu_custom_draw_stencil_reference")
+	public static function setWgpuCustomDrawStencilReference(arg0:cpp.Star<flight._cpp.raw.types.FlightWgpuCustomDrawHandle>, arg1:Int):Bool;
+	@:native("flight_set_wgpu_custom_draw_vertex_buffer")
+	public static function setWgpuCustomDrawVertexBuffer(arg0:cpp.Star<flight._cpp.raw.types.FlightWgpuCustomDrawHandle>, arg1:Int, arg2:cpp.ConstStar<flight._cpp.raw.types.FlightWgpuBuffer>, arg3:haxe.Int64):Bool;
+	@:native("flight_set_wgpu_custom_draw_viewport")
+	public static function setWgpuCustomDrawViewport(arg0:cpp.Star<flight._cpp.raw.types.FlightWgpuCustomDrawHandle>, arg1:Single, arg2:Single, arg3:Single, arg4:Single, arg5:Single, arg6:Single):Bool;
 	@:native("flight_set_wgpu_effect_application_explanation_unresolved_indexes")
 	public static function setWgpuEffectApplicationExplanationUnresolvedIndexes(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.SizeT>, arg2:Int):Bool;
 	@:native("flight_set_wgpu_effect_application_guard")
@@ -1146,6 +1454,8 @@ extern class RawS {
 	public static function setWgpuRenderPipelineStencilMasks(arg0:cpp.Star<flight._cpp.raw.types.FlightWgpuRenderPipelineDescriptor>, arg1:Int, arg2:Int):Bool;
 	@:native("flight_set_wgpu_render_state_options_format")
 	public static function setWgpuRenderStateOptionsFormat(arg0:cpp.Star<cpp.Void>, arg1:Int):Bool;
+	@:native("flight_set_wgpu_render_state_options_hosts")
+	public static function setWgpuRenderStateOptionsHosts(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_set_wgpu_sampler_descriptor_address_modes")
 	public static function setWgpuSamplerDescriptorAddressModes(arg0:cpp.Star<flight._cpp.raw.types.FlightWgpuSamplerDescriptor>, arg1:Int, arg2:Int, arg3:Int):Bool;
 	@:native("flight_set_wgpu_sampler_descriptor_filters")
@@ -1374,6 +1684,10 @@ extern class RawS {
 	public static function spritesheetAllFormats(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_square_synthetic_glyph")
 	public static function squareSyntheticGlyph(arg0:Single):cpp.Star<cpp.Void>;
+	@:native("flight_standard_gl_blend_realizations")
+	public static function standardGlBlendRealizations():cpp.Star<cpp.Void>;
+	@:native("flight_standard_gl_texture_resolvers")
+	public static function standardGlTextureResolvers():cpp.Star<cpp.Void>;
 	@:native("flight_standard_wgpu_blend_realizations")
 	public static function standardWgpuBlendRealizations():cpp.Star<cpp.Void>;
 	@:native("flight_start_input_key_repeat_timer")

@@ -4,6 +4,18 @@
 #include <stdbool.h>
 #include <stdint.h>
 #include <stddef.h>
+#if defined(FLIGHT_HOST_SDL) && !defined(FLIGHT_GL)
+#define FLIGHT_GL
+#endif
+#if defined(FLIGHT_HOST_WINIT) && !defined(FLIGHT_HOST_CANVAS)
+#define FLIGHT_HOST_CANVAS
+#endif
+#if defined(FLIGHT_HOST_WINIT) && !defined(FLIGHT_HOST_TEXT)
+#define FLIGHT_HOST_TEXT
+#endif
+#if (defined(FLIGHT_HOST_SDL) || defined(FLIGHT_HOST_WINIT)) && !defined(FLIGHT_NATIVE_LOOP)
+#define FLIGHT_NATIVE_LOOP
+#endif
 typedef struct FlightNode FlightNode;
 typedef struct FlightNodeArray FlightNodeArray;
 typedef struct FlightSignalPayloadRef FlightSignalPayloadRef;
@@ -29,8 +41,13 @@ typedef struct FlightBuiltinWgpuMeshMaterialRenderer FlightBuiltinWgpuMeshMateri
 typedef struct FlightBuiltinWgpuNodeRenderer FlightBuiltinWgpuNodeRenderer;
 typedef struct FlightBuiltinWgpuQuadMaterialRenderer FlightBuiltinWgpuQuadMaterialRenderer;
 typedef struct FlightBuiltinWgpuRenderPreset FlightBuiltinWgpuRenderPreset;
+typedef struct FlightGlEffectRunner FlightGlEffectRunner;
+typedef struct FlightBuiltinGlEffectRunner FlightBuiltinGlEffectRunner;
+typedef struct FlightBuiltinGlEffectResolver FlightBuiltinGlEffectResolver;
 typedef struct FlightDragonBonesSectionHandler FlightDragonBonesSectionHandler;
 typedef struct FlightDragonBonesTimelineHandler FlightDragonBonesTimelineHandler;
+typedef struct FlightGlShapeRasterizer FlightGlShapeRasterizer;
+typedef struct FlightGlVelocityWriter FlightGlVelocityWriter;
 typedef struct FlightLayoutResolver FlightLayoutResolver;
 typedef struct FlightNodeInteractionState FlightNodeInteractionState;
 typedef struct FlightNodeInteractionStateRef FlightNodeInteractionStateRef;
@@ -41,6 +58,9 @@ typedef struct FlightWgpuEffectRunner FlightWgpuEffectRunner;
 typedef struct FlightWgpuShapeRasterizer FlightWgpuShapeRasterizer;
 typedef struct FlightWgpuVelocityWriter FlightWgpuVelocityWriter;
 typedef struct FlightAssetByteAcquisition FlightAssetByteAcquisition;
+typedef struct FlightNativeWindow FlightNativeWindow;
+typedef struct FlightNativeWake FlightNativeWake;
+typedef struct FlightUnixIpcTarget FlightUnixIpcTarget;
 typedef struct FlightEntityBinding FlightEntityBinding;
 typedef struct FlightGuiController FlightGuiController;
 typedef struct FlightGuiControllerRuntime FlightGuiControllerRuntime;
@@ -56,6 +76,7 @@ typedef struct FlightNode2DTweenList FlightNode2DTweenList;
 typedef struct FlightTweenColor FlightTweenColor;
 typedef struct FlightI32ResourceLoad FlightI32ResourceLoad;
 typedef struct FlightDragonBonesFrames FlightDragonBonesFrames;
+typedef struct FlightWgpuCustomDrawHandle FlightWgpuCustomDrawHandle;
 typedef struct FlightWgpuBindGroup FlightWgpuBindGroup;
 typedef struct FlightWgpuBindGroupDescriptor FlightWgpuBindGroupDescriptor;
 typedef struct FlightWgpuBindGroupLayout FlightWgpuBindGroupLayout;
@@ -899,25 +920,32 @@ void flight_clear_app_recent_documents(void * arg0);
 void flight_detach_app_events(void * arg0);
 void flight_dispose_app_events(void * arg0);
 void flight_focus_app(void * arg0);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 /* Caller owns the return value; call flight_free_string when done. */
 char * flight_get_app_directory_path(void * arg0, uint32_t arg1);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 /* Caller owns the return value; call flight_free_string when done. */
 char * flight_get_app_executable_path(void * arg0);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 /* Caller owns the return value; call flight_free_string when done. */
 char * flight_get_app_locale(void * arg0);
 /* Caller owns the return value; call flight_free_app_login_item when done. */
 void * flight_get_app_login_item(void * arg0);
 /* Caller owns the return value; call flight_free_string when done. */
 char * flight_get_app_name(void * arg0);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 /* Caller owns the return value; call flight_free_string when done. */
 char * flight_get_app_path(void * arg0);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 void flight_get_app_preferred_system_languages(void * arg0, void * arg1);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 /* Caller owns the return value; call flight_free_string when done. */
 char * flight_get_app_system_locale(void * arg0);
 /* Caller owns the return value; call flight_free_string when done. */
 char * flight_get_app_version(void * arg0);
 bool flight_has_app_single_instance_lock(void * arg0);
 void flight_hide_app(void * arg0);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 bool flight_is_app_hidden(void * arg0);
 void flight_quit_app(void * arg0);
 void flight_relaunch_app(void * arg0);
@@ -949,6 +977,7 @@ void flight_pause_app_loop(void * arg0);
 void flight_register_app_loop_window(void * arg0, void * arg1);
 void flight_resume_app_loop(void * arg0);
 void flight_set_app_loop_main_window(void * arg0, void * arg1);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 void flight_start_app_loop(void * arg0, void * arg1, void * arg2, void * arg3);
 void flight_step_app_loop(void * arg0, double arg1, void * arg2);
 void flight_stop_app_loop(void * arg0);
@@ -959,21 +988,33 @@ void * flight_create_app_pointer_lock_state(void);
 void * flight_create_app_window(void);
 /* Caller owns the return value; call flight_free_window_bounds when done. */
 void * flight_create_window_bounds(void);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 bool flight_attach_window(void * arg0, void * arg1, void * arg2, void * arg3, uint32_t arg4);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 void flight_attach_window_close(void * arg0, void * arg1);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 void flight_attach_window_drop_file(void * arg0, void * arg1, void * arg2);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 void flight_attach_window_expose(void * arg0, void * arg1);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 void flight_attach_window_focus(void * arg0, void * arg1, void * arg2);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 void flight_attach_window_fullscreen(void * arg0, void * arg1);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 void flight_attach_window_move(void * arg0, void * arg1);
 void flight_attach_window_orientation(void * arg0, void * arg1);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 void flight_attach_window_resize(void * arg0, void * arg1, void * arg2);
 void flight_dispatch_window_focus(void * arg0, void * arg1);
 void flight_dispatch_window_resize(void * arg0, void * arg1);
 void flight_dispatch_window_scale(void * arg0, void * arg1);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 void flight_attach_window_state(void * arg0, void * arg1);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 void flight_attach_window_visibility(void * arg0, void * arg1);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 void flight_center_window(void * arg0, void * arg1);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 bool flight_close_window(void * arg0, void * arg1);
 void flight_compute_window_device_transform(void * arg0, void * arg1);
 void flight_detach_window_close(void * arg0);
@@ -987,47 +1028,79 @@ void flight_detach_window_resize(void * arg0);
 void flight_detach_window_state(void * arg0);
 void flight_detach_window_visibility(void * arg0);
 void flight_dispose_app_window(void * arg0);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 /* On successful completion, caller owns the callback value; call flight_free_input_pointer_lock_exit_outcome when done. */
 void flight_exit_app_input_pointer_lock(void * arg0, void * arg1, void (*arg2)(void *, void *, char *), void * arg3);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 void flight_exit_app_window_fullscreen(void * arg0, void (*arg1)(void *, bool, char *), void * arg2);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 void flight_flash_window_frame(void * arg0, void * arg1);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 void flight_focus_window(void * arg0, void * arg1);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 void flight_get_window_bounds(void * arg0, void * arg1, void * arg2);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 double flight_get_window_screen_id(void * arg0, void * arg1);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 int32_t flight_get_window_focus_state(void * arg0, void * arg1);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 int32_t flight_get_window_fullscreen_state(void * arg0, void * arg1);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 int32_t flight_get_window_maximized_state(void * arg0, void * arg1);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 int32_t flight_get_window_minimized_state(void * arg0, void * arg1);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 void flight_hide_window(void * arg0, void * arg1);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 /* On successful completion, caller owns the callback value; call flight_free_input_pointer_lock_request_outcome when done. */
 void flight_lock_app_input_pointer(void * arg0, void * arg1, void * arg2, void (*arg3)(void *, void *, char *), void * arg4);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 void flight_maximize_window(void * arg0, void * arg1);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 void flight_minimize_window(void * arg0, void * arg1);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 bool flight_open_window(void * arg0, void * arg1, void * arg2, void * arg3);
 void flight_prepare_element_for_input(void * arg0, void * arg1);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 void flight_request_app_window_fullscreen(void * arg0, void * arg1, void (*arg2)(void *, bool, char *), void * arg3);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 void flight_request_window_attention(void * arg0, void * arg1, bool arg2);
 bool flight_request_window_close(void * arg0);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 void flight_restore_window(void * arg0, void * arg1);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 void flight_set_window_always_on_top(void * arg0, void * arg1, bool arg2);
 void flight_set_window_content_protection(void * arg0, void * arg1, bool arg2);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 bool flight_set_window_exclusive_fullscreen(void * arg0, void * arg1, double arg2, void * arg3);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 void flight_set_window_frame(void * arg0, void * arg1, bool arg2);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 void flight_set_window_fullscreen(void * arg0, void * arg1, bool arg2);
 void flight_set_window_has_shadow(void * arg0, void * arg1, bool arg2);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 void flight_set_window_icon(void * arg0, void * arg1, const char * arg2);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 bool flight_set_window_icon_pixels(void * arg0, void * arg1, uint32_t arg2, uint32_t arg3, const uint8_t * arg4, size_t arg5);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 void flight_set_window_maximum_size(void * arg0, void * arg1, float arg2, float arg3);
 void flight_set_window_menu_bar_visible(void * arg0, void * arg1, bool arg2);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 void flight_set_window_minimum_size(void * arg0, void * arg1, float arg2, float arg3);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 void flight_set_window_opacity(void * arg0, void * arg1, float arg2);
 void flight_set_window_parent(void * arg0, void * arg1, void * arg2);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 void flight_set_window_position(void * arg0, void * arg1, float arg2, float arg3);
 void flight_set_window_progress(void * arg0, void * arg1, float arg2);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 void flight_set_window_resizable(void * arg0, void * arg1, bool arg2);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 void flight_set_window_size(void * arg0, void * arg1, float arg2, float arg3);
 void flight_set_window_skip_taskbar(void * arg0, void * arg1, bool arg2);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 void flight_set_window_title(void * arg0, void * arg1, const char * arg2);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 void flight_show_window(void * arg0, void * arg1);
 double flight_get_app_loop_delta_time(void * arg0);
 double flight_set_app_loop_delta_time(void * arg0, double arg1);
@@ -1283,9 +1356,12 @@ size_t flight_set_asset_load_progress_total(void * arg0, size_t arg1);
 /* Caller owns the return value; call flight_free_audio_buffer_ref when done. */
 void * flight_create_audio_buffer(size_t arg0, size_t arg1, float arg2);
 void flight_copy_to_audio_buffer_channel(void * arg0, const float * arg1, size_t arg2, size_t arg3);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 /* Borrowed return; do not free; valid while the audio_decode input handle remains alive. */
 void * flight_get_audio_decode_slot(void * arg0, const char * arg1);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 bool flight_has_audio_decode_slot(void * arg0, const char * arg1);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 bool flight_can_play_audio_type(void * arg0, const char * arg1);
 /* Caller owns the return value; call flight_free_string when done. */
 char * flight_detect_audio_mime_type(const uint8_t * arg0, size_t arg1);
@@ -1310,16 +1386,22 @@ bool flight_has_audio_resource_buffer(void * arg0);
 bool flight_is_audio_resource_empty(void * arg0);
 /* Caller owns the return value; call flight_free_audio_resource_ref when done. */
 void * flight_create_audio_resource_from_samples(const void * const * arg0, size_t arg1, float arg2);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 /* On successful completion, caller owns the callback value; call flight_free_audio_resource_ref when done. */
 void flight_load_audio_resource_from_base64(void * arg0, const char * arg1, const char * arg2, void * arg3, void * arg4, void (*arg5)(void *, void *, char *), void * arg6);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 /* On successful completion, caller owns the callback value; call flight_free_audio_resource_ref when done. */
 void flight_load_audio_resource_from_blob(void * arg0, void * arg1, void * arg2, void * arg3, void (*arg4)(void *, void *, char *), void * arg5);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 /* On successful completion, caller owns the callback value; call flight_free_audio_resource_ref when done. */
 void flight_load_audio_resource_from_bytes(void * arg0, void * arg1, const char * arg2, void * arg3, void * arg4, void (*arg5)(void *, void *, char *), void * arg6);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 /* On successful completion, caller owns the callback value; call flight_free_audio_resource_ref when done. */
 void flight_load_audio_resource_from_url(void * arg0, void * arg1, const char * arg2, void * arg3, void * arg4, void * arg5, void (*arg6)(void *, void *, char *), void * arg7);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 /* On successful completion, caller owns the callback value; call flight_free_audio_resource_ref when done. */
 void flight_load_audio_resource_from_urls(void * arg0, void * arg1, void * arg2, const void * const * arg3, size_t arg4, void * arg5, void * arg6, void * arg7, void (*arg8)(void *, void *, char *), void * arg9);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 /* Caller owns the return value; call flight_free_string when done. */
 char * flight_select_audio_resource_url(void * arg0, const void * const * arg1, size_t arg2, void * arg3);
 /* Caller owns the return value; call flight_free_audio_resource_failure_ref when done. */
@@ -1333,6 +1415,7 @@ void * flight_explain_audio_resource_reference_resolution(void * arg0);
 /* Caller owns the return value; call flight_free_audio_resource_reference when done. */
 void * flight_find_audio_resource_reference_by_name(const void * const * arg0, size_t arg1, const char * arg2);
 bool flight_reset_failed_audio_resource_reference(void * arg0);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 /* On successful completion, caller owns the callback value; call flight_free_audio_resource_ref when done. */
 void flight_resolve_audio_resource_reference(void * arg0, void * arg1, void * arg2, void * arg3, void * arg4, void (*arg5)(void *, void *, char *), void * arg6);
 int64_t flight_audio_resource_failure_kind(const char * arg0);
@@ -1643,6 +1726,7 @@ void flight_flip_bitmap_vertical(void * arg0, void * arg1);
 void flight_convert_bitmap_pixel_order(void * arg0, size_t arg1, const uint8_t * arg2, size_t arg3, size_t arg4, uint32_t arg5, uint32_t arg6);
 void flight_premultiply_bitmap_pixels(void * arg0, size_t arg1, const uint8_t * arg2, size_t arg3, size_t arg4);
 void flight_unpremultiply_bitmap_pixels(void * arg0, size_t arg1, const uint8_t * arg2, size_t arg3, size_t arg4);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 /* Caller owns the return value; call flight_free_bitmap_ref when done. */
 void * flight_create_bitmap_from_image_source(void * arg0, void * arg1, uint32_t arg2, uint32_t arg3);
 /* Caller owns the return value; call flight_free_bitmap_gradient_bevel_options when done. */
@@ -1730,6 +1814,7 @@ void flight_scroll_bitmap(void * arg0, int32_t arg1, int32_t arg2);
 void flight_warp_bitmap(void * arg0, void * arg1, const double * arg2, uint32_t arg3, uint32_t arg4);
 /* An input may be the same object as out: the call reads its value as it was before the call and writes out as for distinct objects. NULL out or input is refused without writing anything. */
 void flight_warp_bitmap_quad(void * arg0, void * arg1, const double * arg2, uint32_t arg3, uint32_t arg4);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 /* Caller owns the return value; call flight_free_bitmap_readback_explanation when done. */
 void * flight_explain_bitmap_readback(void * arg0, void * arg1, uint32_t arg2, uint32_t arg3);
 /* Returns the format discriminant; 0 for a NULL handle. */
@@ -2819,6 +2904,7 @@ size_t flight_set_clip_region_contours_explanation_coordinate_count(void * arg0,
 uint32_t flight_get_clip_region_contours_explanation_reason(void * arg0);
 /* Stores a valid reason discriminant and returns true; a NULL handle or a value that names no variant returns false and changes nothing. */
 bool flight_set_clip_region_contours_explanation_reason(void * arg0, uint32_t arg1);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 void flight_clear_clipboard(void * arg0, void (*arg1)(void *, bool, char *), void * arg2);
 /* On successful completion, caller owns the callback value; call flight_vec_string_free when done. */
 void flight_get_clipboard_formats(void * arg0, void (*arg1)(void *, void *, char *), void * arg2);
@@ -2827,6 +2913,7 @@ void flight_has_clipboard_format(void * arg0, const char * arg1, void (*arg2)(vo
 void flight_has_clipboard_html(void * arg0, void (*arg1)(void *, bool, char *), void * arg2);
 void flight_has_clipboard_image(void * arg0, void (*arg1)(void *, bool, char *), void * arg2);
 void flight_has_clipboard_rtf(void * arg0, void (*arg1)(void *, bool, char *), void * arg2);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 void flight_has_clipboard_text(void * arg0, void (*arg1)(void *, bool, char *), void * arg2);
 /* On successful completion, caller owns the callback value; call flight_free_string_record when done. */
 void flight_read_clipboard(void * arg0, const char * const * arg1, size_t arg2, void (*arg3)(void *, void *, char *), void * arg4);
@@ -2840,6 +2927,7 @@ void flight_read_clipboard_html(void * arg0, void (*arg1)(void *, char *, char *
 void flight_read_clipboard_image(void * arg0, void (*arg1)(void *, char *, char *), void * arg2);
 /* On successful completion, caller owns the callback value; call flight_free_string when done. */
 void flight_read_clipboard_rtf(void * arg0, void (*arg1)(void *, char *, char *), void * arg2);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 /* On successful completion, caller owns the callback value; call flight_free_string when done. */
 void flight_read_clipboard_text(void * arg0, void (*arg1)(void *, char *, char *), void * arg2);
 void flight_write_clipboard(void * arg0, void * arg1, size_t arg2, void (*arg3)(void *, bool, char *), void * arg4);
@@ -2848,9 +2936,11 @@ void flight_write_clipboard_format(void * arg0, const char * arg1, const char * 
 void flight_write_clipboard_html(void * arg0, const char * arg1, void (*arg2)(void *, bool, char *), void * arg3);
 void flight_write_clipboard_image(void * arg0, const char * arg1, void (*arg2)(void *, bool, char *), void * arg3);
 void flight_write_clipboard_rtf(void * arg0, const char * arg1, void (*arg2)(void *, bool, char *), void * arg3);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 void flight_write_clipboard_text(void * arg0, const char * arg1, void (*arg2)(void *, bool, char *), void * arg3);
 /* Caller owns the return value; call flight_free_clipboard_watch when done. */
 void * flight_create_clipboard_watch(void);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 void flight_attach_clipboard_watch(void * arg0, void * arg1);
 void flight_detach_clipboard_watch(void * arg0);
 void flight_dispose_clipboard_watch(void * arg0);
@@ -3836,17 +3926,23 @@ float flight_set_device_display_metrics_pixel_ratio(void * arg0, float arg1);
 void * flight_create_message_dialog_options(void);
 /* Caller owns the return value; call flight_free_prompt_dialog_options when done. */
 void * flight_create_prompt_dialog_options(void);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 void flight_show_confirm_dialog(void * arg0, void * arg1, void (*arg2)(void *, bool, char *), void * arg3);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 /* On successful completion, caller owns the callback value; call flight_free_message_dialog_result when done. */
 void flight_show_error_box(void * arg0, const char * arg1, const char * arg2, void * arg3, void (*arg4)(void *, void *, char *), void * arg5);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 /* On successful completion, caller owns the callback value; call flight_free_message_dialog_result when done. */
 void flight_show_error_dialog(void * arg0, void * arg1, void (*arg2)(void *, void *, char *), void * arg3);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 /* On successful completion, caller owns the callback value; call flight_free_message_dialog_result when done. */
 void flight_show_info_dialog(void * arg0, void * arg1, void (*arg2)(void *, void *, char *), void * arg3);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 /* On successful completion, caller owns the callback value; call flight_free_message_dialog_result when done. */
 void flight_show_message_dialog(void * arg0, void * arg1, void (*arg2)(void *, void *, char *), void * arg3);
 /* On successful completion, caller owns the callback value; call flight_free_string when done. */
 void flight_show_prompt_dialog(void * arg0, void * arg1, void (*arg2)(void *, char *, char *), void * arg3);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 /* On successful completion, caller owns the callback value; call flight_free_message_dialog_result when done. */
 void flight_show_warning_dialog(void * arg0, void * arg1, void (*arg2)(void *, void *, char *), void * arg3);
 /* Caller owns the return value; call flight_free_file_dialog_handle_ref when done. */
@@ -3857,12 +3953,54 @@ void * flight_create_open_file_dialog_options(void);
 void * flight_create_save_file_dialog_options(void);
 /* Caller owns the return value; call flight_free_file_dialog_handle_operations when done. */
 void * flight_get_file_dialog_handle_operations(void * arg0);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 /* On successful completion, caller owns the callback value; call flight_free_directory_open_dialog_result when done. */
 void flight_show_open_directory_dialog(void * arg0, void * arg1, void (*arg2)(void *, void *, char *), void * arg3);
+/* Start a picker. NULL means refused. Pump the host while polling. Free the live request once with flight_free_open_directory_dialog_request, even if abandoned. */
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
+/* Caller owns the return value; call flight_free_open_directory_dialog_request when done. */
+void * flight_request_open_directory_dialog(void * arg0, void * arg1);
+/* Poll a live request on its owner thread. -1 NULL, 0 pending, 1 result, 2 error, 3 taken. Ready states persist until taken. */
+int32_t flight_poll_open_directory_dialog(void * arg0);
+/* Take a ready result once, otherwise NULL. Release with flight_free_directory_open_dialog_result. */
+/* Caller owns the return value; call flight_free_directory_open_dialog_result when done. */
+void * flight_take_open_directory_dialog_result(void * arg0);
+/* Take a ready error once, otherwise NULL. Release with flight_free_string. */
+/* Caller owns the return value; call flight_free_string when done. */
+char * flight_take_open_directory_dialog_error(void * arg0);
+void flight_free_open_directory_dialog_request(void * arg0);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 /* On successful completion, caller owns the callback value; call flight_free_file_open_dialog_result when done. */
 void flight_show_open_file_dialog(void * arg0, void * arg1, void (*arg2)(void *, void *, char *), void * arg3);
+/* Start a picker. NULL means refused. Pump the host while polling. Free the live request once with flight_free_open_file_dialog_request, even if abandoned. */
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
+/* Caller owns the return value; call flight_free_open_file_dialog_request when done. */
+void * flight_request_open_file_dialog(void * arg0, void * arg1);
+/* Poll a live request on its owner thread. -1 NULL, 0 pending, 1 result, 2 error, 3 taken. Ready states persist until taken. */
+int32_t flight_poll_open_file_dialog(void * arg0);
+/* Take a ready result once, otherwise NULL. Release with flight_free_file_open_dialog_result. */
+/* Caller owns the return value; call flight_free_file_open_dialog_result when done. */
+void * flight_take_open_file_dialog_result(void * arg0);
+/* Take a ready error once, otherwise NULL. Release with flight_free_string. */
+/* Caller owns the return value; call flight_free_string when done. */
+char * flight_take_open_file_dialog_error(void * arg0);
+void flight_free_open_file_dialog_request(void * arg0);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 /* On successful completion, caller owns the callback value; call flight_free_file_save_dialog_result when done. */
 void flight_show_save_file_dialog(void * arg0, void * arg1, void (*arg2)(void *, void *, char *), void * arg3);
+/* Start a picker. NULL means refused. Pump the host while polling. Free the live request once with flight_free_save_file_dialog_request, even if abandoned. */
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
+/* Caller owns the return value; call flight_free_save_file_dialog_request when done. */
+void * flight_request_save_file_dialog(void * arg0, void * arg1);
+/* Poll a live request on its owner thread. -1 NULL, 0 pending, 1 result, 2 error, 3 taken. Ready states persist until taken. */
+int32_t flight_poll_save_file_dialog(void * arg0);
+/* Take a ready result once, otherwise NULL. Release with flight_free_file_save_dialog_result. */
+/* Caller owns the return value; call flight_free_file_save_dialog_result when done. */
+void * flight_take_save_file_dialog_result(void * arg0);
+/* Take a ready error once, otherwise NULL. Release with flight_free_string. */
+/* Caller owns the return value; call flight_free_string when done. */
+char * flight_take_save_file_dialog_error(void * arg0);
+void flight_free_save_file_dialog_request(void * arg0);
 /* On successful completion, caller owns the callback value; call flight_free_photo_capture_dialog_result when done. */
 void flight_show_capture_photo_dialog(void * arg0, void * arg1, void (*arg2)(void *, void *, char *), void * arg3);
 /* On successful completion, caller owns the callback value; call flight_free_video_capture_dialog_result when done. */
@@ -5138,6 +5276,172 @@ bool flight_has_white_balance_effect_tint(void * arg0);
 bool flight_clear_white_balance_effect_tint(void * arg0);
 bool flight_get_white_balance_effect_tint(void * arg0, float * arg1);
 bool flight_set_white_balance_effect_tint(void * arg0, float arg1);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+bool flight_are_gl_effect_guards_enabled(void * arg0);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+void flight_disable_gl_effect_guards(void * arg0);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+void flight_enable_gl_effect_guards(void * arg0, void * arg1 /* cloned; caller retains its handle */);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+void flight_register_gl_bevel_effect(void * arg0);
+/* Borrows effect through its caller-owned EffectRef handle for this synchronous query; state and effect remain caller-owned. Returns false for a NULL effect handle or an unavailable state. The backend-specific result may depend on registries and texture resources installed on that exact state. */
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+bool flight_is_gl_bitmap_displacement_effect_resolvable(void * arg0, void * arg1);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+void flight_register_gl_bitmap_displacement_effect(void * arg0);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+void flight_register_gl_blend_effect(void * arg0);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+void flight_register_gl_bloom_effect(void * arg0);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+int32_t flight_apply_blur_effect_to_gl_render_textures(void * arg0, void * arg1, void * arg2, void * arg3, void * arg4);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+int32_t flight_apply_gaussian_blur_to_gl_render_textures(void * arg0, void * arg1, void * arg2, void * arg3, void * arg4);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+void flight_register_gl_blur_effect(void * arg0);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+void flight_register_gl_bokeh_depth_of_field_effect(void * arg0);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+void flight_register_gl_camera_motion_blur_effect(void * arg0);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+void flight_register_gl_chromatic_aberration_effect(void * arg0);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+void flight_register_gl_composite_effect(void * arg0);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+void flight_register_gl_contact_shadows_effect(void * arg0);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+void flight_register_gl_convolution_effect(void * arg0);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+void flight_register_gl_crt_effect(void * arg0);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+/* Caller owns the return value; call flight_free_string when done. */
+char * flight_get_gl_custom_shader_source(void * arg0, const char * arg1);
+/* Borrows effect through its caller-owned EffectRef handle for this synchronous query; state and effect remain caller-owned. Returns false for a NULL effect handle or an unavailable state. The backend-specific result may depend on registries and texture resources installed on that exact state. */
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+bool flight_is_gl_custom_shader_effect_resolvable(void * arg0, void * arg1);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+void flight_register_gl_custom_shader_effect(void * arg0);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+void flight_register_gl_custom_shader_source(void * arg0, const char * arg1, const char * arg2);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+void flight_set_gl_custom_shader_source_guard(void * arg0, void * arg1 /* cloned; caller retains its handle */);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+void flight_register_gl_directional_blur_effect(void * arg0);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+void flight_register_gl_displacement_effect(void * arg0);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+void flight_register_gl_dither_effect(void * arg0);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+void flight_register_gl_drop_shadow_effect(void * arg0);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+/* Caller owns the return value; call flight_free_render_cache when done. */
+void * flight_bake_gl_effect_cache(void * arg0, void * arg1, void * arg2, void * arg3, const FlightNode * arg4, const void * const * arg5, size_t arg6, void * arg7);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+void flight_invalidate_gl_effect_cache(void * arg0, const FlightNode * arg1, void * arg2);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+/* Caller owns the return value; call flight_free_gl_effect_runner when done. */
+FlightGlEffectRunner * flight_get_gl_effect_runner(void * arg0, const char * arg1);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+bool flight_has_gl_effect_runner(void * arg0, const char * arg1);
+/* Borrows effect through its caller-owned EffectRef handle for this synchronous query; state and effect remain caller-owned. Returns false for a NULL effect handle or an unavailable state. The backend-specific result may depend on registries and texture resources installed on that exact state. */
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+bool flight_is_gl_effect_resolvable(void * arg0, void * arg1);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+void flight_register_gl_effect(void * arg0, const char * arg1, const FlightBuiltinGlEffectRunner * arg2, const FlightBuiltinGlEffectResolver * arg3);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+/* Caller owns the return value; call flight_free_gl_effect_state when done. */
+void * flight_create_gl_effect_state(void * arg0, void * arg1);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+void flight_destroy_gl_effect_state(void * arg0, void * arg1);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+void flight_set_gl_effect_state_skip_guard(void * arg0, void * arg1 /* cloned; caller retains its handle */);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+void flight_register_gl_film_grain_effect(void * arg0);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+void flight_register_gl_fxaa_effect(void * arg0);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+void flight_register_gl_glitch_effect(void * arg0);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+void flight_register_gl_god_rays_effect(void * arg0);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+void flight_register_gl_gradient_bevel_effect(void * arg0);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+void flight_register_gl_gradient_glow_effect(void * arg0);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+void flight_register_gl_halftone_effect(void * arg0);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+void flight_register_gl_inner_glow_effect(void * arg0);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+void flight_register_gl_inner_shadow_effect(void * arg0);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+void flight_register_gl_kuwahara_effect(void * arg0);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+void flight_register_gl_lens_dirt_effect(void * arg0);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+void flight_register_gl_lens_distortion_effect(void * arg0);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+void flight_register_gl_lens_flare_effect(void * arg0);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+void flight_register_gl_median_effect(void * arg0);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+void flight_register_gl_motion_blur_effect(void * arg0);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+void flight_register_gl_outer_glow_effect(void * arg0);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+void flight_register_gl_outline_effect(void * arg0);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+void flight_register_gl_pixelate_effect(void * arg0);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+void flight_register_gl_posterize_effect(void * arg0);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+void flight_register_gl_radial_blur_effect(void * arg0);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+int32_t flight_apply_gl_effects_to_render_texture(void * arg0, void * arg1, void * arg2, void * arg3, void * arg4, const void * const * arg5, size_t arg6);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+/* Caller owns the return value; call flight_free_gl_effect_application_explanation when done. */
+void * flight_explain_gl_effect_application(void * arg0, const void * const * arg1, size_t arg2, bool arg3, int32_t arg4);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+void flight_set_gl_effect_application_guard(void * arg0, void * arg1 /* cloned; caller retains its handle */);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+void flight_register_gl_scanlines_effect(void * arg0);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+void flight_register_gl_screen_space_fog_effect(void * arg0);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+void flight_register_gl_sharpen_effect(void * arg0);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+void flight_register_gl_sketch_effect(void * arg0);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+void flight_register_gl_smaa_effect(void * arg0);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+void flight_register_gl_ssao_effect(void * arg0);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+void flight_register_gl_tilt_shift_effect(void * arg0);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+void flight_register_gl_tone_map_effect(void * arg0);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+void flight_register_gl_vignette_effect(void * arg0);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+void flight_register_gl_white_balance_effect(void * arg0);
+size_t flight_get_gl_effect_application_explanation_registered_count(void * arg0);
+size_t flight_set_gl_effect_application_explanation_registered_count(void * arg0, size_t arg1);
+size_t flight_get_gl_effect_application_explanation_requested_count(void * arg0);
+size_t flight_set_gl_effect_application_explanation_requested_count(void * arg0, size_t arg1);
+/* Returns the status discriminant; 0 for a NULL handle. */
+uint32_t flight_get_gl_effect_application_explanation_status(void * arg0);
+/* Stores a valid status discriminant and returns true; a NULL handle or a value that names no variant returns false and changes nothing. */
+bool flight_set_gl_effect_application_explanation_status(void * arg0, uint32_t arg1);
+/* Reports the unresolved_indexes length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_gl_effect_application_explanation_unresolved_indexes(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces unresolved_indexes with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_gl_effect_application_explanation_unresolved_indexes(void * arg0, const size_t * arg1, size_t arg2);
+bool flight_has_gl_gaussian_blur_options_blur_x(void * arg0);
+bool flight_clear_gl_gaussian_blur_options_blur_x(void * arg0);
+bool flight_get_gl_gaussian_blur_options_blur_x(void * arg0, float * arg1);
+bool flight_set_gl_gaussian_blur_options_blur_x(void * arg0, float arg1);
+bool flight_has_gl_gaussian_blur_options_blur_y(void * arg0);
+bool flight_clear_gl_gaussian_blur_options_blur_y(void * arg0);
+bool flight_get_gl_gaussian_blur_options_blur_y(void * arg0, float * arg1);
+bool flight_set_gl_gaussian_blur_options_blur_y(void * arg0, float arg1);
 /* Returns without touching state, with its failure value where it returns one, when state is NULL, another call on any thread holds state, or an open render pass handle borrows state. */
 bool flight_are_wgpu_effect_guards_enabled(void * arg0);
 /* Returns without touching state, with its failure value where it returns one, when state is NULL, another call on any thread holds state, or an open render pass handle borrows state. */
@@ -5470,11 +5774,17 @@ uint32_t flight_get_entity_runtime_write_explanation_slot(void * arg0);
 /* Stores a valid slot discriminant and returns true; a NULL handle or a value that names no variant returns false and changes nothing. */
 bool flight_set_entity_runtime_write_explanation_slot(void * arg0, uint32_t arg1);
 void flight_create_file_symlink(const char * arg0, const char * arg1, void (*arg2)(void *, bool, char *), void * arg3);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 void flight_append_text_file(const void * arg0, const char * arg1, const char * arg2, void * arg3, void (*arg4)(void *, bool, char *), void * arg5);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 void flight_can_access_file(const void * arg0, const char * arg1, uint32_t arg2, void (*arg3)(void *, bool, char *), void * arg4);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 void flight_copy_file(const void * arg0, const char * arg1, const char * arg2, void (*arg3)(void *, bool, char *), void * arg4);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 void flight_directory_exists(const void * arg0, const char * arg1, void (*arg2)(void *, bool, char *), void * arg3);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 void flight_file_exists(const void * arg0, const char * arg1, void (*arg2)(void *, bool, char *), void * arg3);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 /* On successful completion, caller owns the callback value; call flight_find_files_result_free when done. */
 void flight_find_files(const void * arg0, const char * arg1, const char * arg2, void * arg3, void (*arg4)(void *, void *, char *), void * arg5);
 size_t flight_find_files_result_len(void * arg0);
@@ -5493,44 +5803,54 @@ void flight_get_file_permissions(const char * arg0, void (*arg1)(void *, void *,
 void flight_get_file_real_path(const char * arg0, void (*arg1)(void *, char *, char *), void * arg2);
 /* Caller owns the return value; call flight_free_string when done. */
 char * flight_get_file_system_path(uint32_t arg0);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 /* On successful completion, caller owns the callback value; call flight_free_file_system_usage when done. */
 void flight_get_file_system_usage(const void * arg0, void (*arg1)(void *, void *, char *), void * arg2);
 bool flight_is_absolute_file_path(const char * arg0);
 /* Caller owns the return value; call flight_free_string when done. */
 char * flight_join_file_path(const char * const * arg0, size_t arg1);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 void flight_make_directory(const void * arg0, const char * arg1, void (*arg2)(void *, bool, char *), void * arg3);
 /* Caller owns the return value; call flight_free_string when done. */
 char * flight_normalize_file_path(const char * arg0);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 /* On successful completion, caller owns the callback value; call flight_free_readable_stream when done. */
 void flight_open_file_read_stream(const void * arg0, const char * arg1, void * arg2, void (*arg3)(void *, void *, char *), void * arg4);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 /* On successful completion, caller owns the callback value; call flight_free_writable_stream when done. */
 void flight_open_file_write_stream(const void * arg0, const char * arg1, void * arg2, void (*arg3)(void *, void *, char *), void * arg4);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 /* On successful completion, caller owns the callback value; call flight_read_binary_file_result_free when done. */
 void flight_read_binary_file(const void * arg0, const char * arg1, void * arg2, void (*arg3)(void *, void *, char *), void * arg4);
 size_t flight_read_binary_file_result_len(void * arg0);
 /* Borrowed return; do not free; valid while the flight_read_binary_file result handle remains alive. */
 void * flight_read_binary_file_result_get(void * arg0, size_t arg1);
 void flight_read_binary_file_result_free(void * arg0);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 /* On successful completion, caller owns the callback value; call flight_read_binary_file_range_result_free when done. */
 void flight_read_binary_file_range(const void * arg0, const char * arg1, size_t arg2, size_t arg3, void * arg4, void (*arg5)(void *, void *, char *), void * arg6);
 size_t flight_read_binary_file_range_result_len(void * arg0);
 /* Borrowed return; do not free; valid while the flight_read_binary_file_range result handle remains alive. */
 void * flight_read_binary_file_range_result_get(void * arg0, size_t arg1);
 void flight_read_binary_file_range_result_free(void * arg0);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 /* On successful completion, caller owns the callback value; call flight_read_dialog_handle_binary_file_result_free when done. */
 void flight_read_dialog_handle_binary_file(const void * arg0, void * arg1, void * arg2, void (*arg3)(void *, void *, char *), void * arg4);
 size_t flight_read_dialog_handle_binary_file_result_len(void * arg0);
 /* Borrowed return; do not free; valid while the flight_read_dialog_handle_binary_file result handle remains alive. */
 void * flight_read_dialog_handle_binary_file_result_get(void * arg0, size_t arg1);
 void flight_read_dialog_handle_binary_file_result_free(void * arg0);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 /* On successful completion, caller owns the callback value; call flight_free_string when done. */
 void flight_read_dialog_handle_text_file(const void * arg0, void * arg1, void * arg2, void (*arg3)(void *, char *, char *), void * arg4);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 /* On successful completion, caller owns the callback value; call flight_read_directory_result_free when done. */
 void flight_read_directory(const void * arg0, const char * arg1, void * arg2, void (*arg3)(void *, void *, char *), void * arg4);
 size_t flight_read_directory_result_len(void * arg0);
 /* Borrowed return; do not free; valid while the flight_read_directory result handle remains alive. */
 void * flight_read_directory_result_get(void * arg0, size_t arg1);
 void flight_read_directory_result_free(void * arg0);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 /* On successful completion, caller owns the callback value; call flight_read_directory_recursive_result_free when done. */
 void flight_read_directory_recursive(const void * arg0, const char * arg1, void * arg2, void (*arg3)(void *, void *, char *), void * arg4);
 size_t flight_read_directory_recursive_result_len(void * arg0);
@@ -5539,22 +5859,33 @@ void * flight_read_directory_recursive_result_get(void * arg0, size_t arg1);
 void flight_read_directory_recursive_result_free(void * arg0);
 /* On successful completion, caller owns the callback value; call flight_free_string when done. */
 void flight_read_file_symlink(const char * arg0, void (*arg1)(void *, char *, char *), void * arg2);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 /* On successful completion, caller owns the callback value; call flight_free_string when done. */
 void flight_read_text_file(const void * arg0, const char * arg1, void * arg2, void (*arg3)(void *, char *, char *), void * arg4);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 void flight_remove_directory(const void * arg0, const char * arg1, int32_t arg2, void (*arg3)(void *, bool, char *), void * arg4);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 void flight_remove_file(const void * arg0, const char * arg1, void (*arg2)(void *, bool, char *), void * arg3);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 void flight_rename_file(const void * arg0, const char * arg1, const char * arg2, void (*arg3)(void *, bool, char *), void * arg4);
 void flight_set_file_permissions(const char * arg0, void * arg1, void (*arg2)(void *, bool, char *), void * arg3);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 /* On successful completion, caller owns the callback value; call flight_free_file_stat when done. */
 void flight_stat_file(const void * arg0, const char * arg1, void (*arg2)(void *, void *, char *), void * arg3);
 /* Caller owns the return value; call flight_free_file_watch_unsubscribe when done. */
 void * flight_watch_path(const char * arg0, void (*arg1)(void *, void *), void * arg2, void (*arg3)(void *));
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 void flight_write_binary_file(const void * arg0, const char * arg1, const uint8_t * arg2, size_t arg3, void * arg4, void (*arg5)(void *, bool, char *), void * arg6);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 void flight_write_binary_file_chunks(const void * arg0, const char * arg1, void * arg2 /* ownership transferred; do not use or free after call */, void * arg3, void (*arg4)(void *, bool, char *), void * arg5);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 void flight_write_dialog_handle_binary_file(const void * arg0, void * arg1, const uint8_t * arg2, size_t arg3, void * arg4, void (*arg5)(void *, bool, char *), void * arg6);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 void flight_write_dialog_handle_text_file(const void * arg0, void * arg1, const char * arg2, void * arg3, void (*arg4)(void *, bool, char *), void * arg5);
 /* data_kind tag: 0 means bytes; 1 means UTF-8 text; all other tags are invalid. */
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 void flight_write_file_atomic(const void * arg0, const char * arg1, uint32_t arg2, const uint8_t * arg3, size_t arg4, void * arg5, void (*arg6)(void *, bool, char *), void * arg7);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 void flight_write_text_file(const void * arg0, const char * arg1, const char * arg2, void * arg3, void (*arg4)(void *, bool, char *), void * arg5);
 /* Returns an owned copy of the name text, or NULL for a NULL handle. */
 /* Caller owns the return value; call flight_free_string when done. */
@@ -5637,6 +5968,22 @@ bool flight_get_flow_guard_state_enabled(void * arg0);
 bool flight_set_flow_guard_state_enabled(void * arg0, bool arg1);
 uint32_t flight_get_flow_guard_state_transition_depth(void * arg0);
 uint32_t flight_set_flow_guard_state_transition_depth(void * arg0, uint32_t arg1);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
+/* On successful completion, caller owns the callback value; call flight_free_font_face_arc when done. */
+void flight__load_font_face_from_bytes(void * arg0, const char * arg1, void * arg2, void (*arg3)(void *, void *, char *), void * arg4);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
+/* On successful completion, caller owns the callback value; call flight_free_font_face_arc when done. */
+void flight__load_font_face_from_url(void * arg0, const char * arg1, const char * arg2, void (*arg3)(void *, void *, char *), void * arg4);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
+/* On successful completion, caller owns the callback value; call flight_free_font_face_arc when done. */
+void flight__load_font_face_from_urls(void * arg0, const char * arg1, void * arg2, size_t arg3, void (*arg4)(void *, void *, char *), void * arg5);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
+/* On successful completion, caller owns the callback value; call flight__load_font_faces_from_name_result_free when done. */
+void flight__load_font_faces_from_name(void * arg0, const char * arg1, void (*arg2)(void *, void *, char *), void * arg3);
+size_t flight__load_font_faces_from_name_result_len(void * arg0);
+/* Borrowed return; do not free; valid while the flight__load_font_faces_from_name result handle remains alive. */
+void * flight__load_font_faces_from_name_result_get(void * arg0, size_t arg1);
+void flight__load_font_faces_from_name_result_free(void * arg0);
 /* Caller owns the return value; call flight_free_string when done. */
 char * flight_detect_font_format(const uint8_t * arg0, size_t arg1);
 /* Caller owns the return value; call flight_free_string when done. */
@@ -5645,27 +5992,35 @@ char * flight_infer_font_format_from_url(const char * arg0);
 void * flight_create_font_resource(void);
 void flight_initialize_font_resource(void * arg0);
 /* out is a record the caller owns, such as one from its flight_create_* constructor; the call lends it to the operation and never frees it. A call refused before it starts (a NULL or invalid argument) completes with complete_fn(complete_ctx, NULL, error) without touching out. Once started, complete_fn runs exactly once with out itself as its value: written, with a NULL error, when the operation fulfils; as the operation left it, with an error, when it rejects, panics or is dropped before it settles (a host that discards a pending operation). error is a caller-owned string released with flight_free_string. Do not use or free out until complete_fn runs. A NULL complete_fn starts nothing and leaves out untouched. A dropped completion runs on whichever thread releases the operation, which may be inside host teardown, so complete_fn should not call back into that host; an operation its host keeps pending forever never completes. */
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 /* On successful completion, caller owns the callback value; call flight_free_font_resource when done. */
 void flight_load_font_resource_from_bytes(void * arg0, void * arg1, void * arg2, void (*arg3)(void *, void *, char *), void * arg4);
 /* out is a record the caller owns, such as one from its flight_create_* constructor; the call lends it to the operation and never frees it. A call refused before it starts (a NULL or invalid argument) completes with complete_fn(complete_ctx, NULL, error) without touching out. Once started, complete_fn runs exactly once with out itself as its value: written, with a NULL error, when the operation fulfils; as the operation left it, with an error, when it rejects, panics or is dropped before it settles (a host that discards a pending operation). error is a caller-owned string released with flight_free_string. Do not use or free out until complete_fn runs. A NULL complete_fn starts nothing and leaves out untouched. A dropped completion runs on whichever thread releases the operation, which may be inside host teardown, so complete_fn should not call back into that host; an operation its host keeps pending forever never completes. */
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 /* On successful completion, caller owns the callback value; call flight_free_font_resource when done. */
 void flight_load_font_resource_from_name(void * arg0, void * arg1, void (*arg2)(void *, void *, char *), void * arg3);
 /* out is a record the caller owns, such as one from its flight_create_* constructor; the call lends it to the operation and never frees it. A call refused before it starts (a NULL or invalid argument) completes with complete_fn(complete_ctx, NULL, error) without touching out. Once started, complete_fn runs exactly once with out itself as its value: written, with a NULL error, when the operation fulfils; as the operation left it, with an error, when it rejects, panics or is dropped before it settles (a host that discards a pending operation). error is a caller-owned string released with flight_free_string. Do not use or free out until complete_fn runs. A NULL complete_fn starts nothing and leaves out untouched. A dropped completion runs on whichever thread releases the operation, which may be inside host teardown, so complete_fn should not call back into that host; an operation its host keeps pending forever never completes. */
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 /* On successful completion, caller owns the callback value; call flight_free_font_resource when done. */
 void flight_load_font_resource_from_url(void * arg0, void * arg1, const char * arg2, void (*arg3)(void *, void *, char *), void * arg4);
 /* out is a record the caller owns, such as one from its flight_create_* constructor; the call lends it to the operation and never frees it. A call refused before it starts (a NULL or invalid argument) completes with complete_fn(complete_ctx, NULL, error) without touching out. Once started, complete_fn runs exactly once with out itself as its value: written, with a NULL error, when the operation fulfils; as the operation left it, with an error, when it rejects, panics or is dropped before it settles (a host that discards a pending operation). error is a caller-owned string released with flight_free_string. Do not use or free out until complete_fn runs. A NULL complete_fn starts nothing and leaves out untouched. A dropped completion runs on whichever thread releases the operation, which may be inside host teardown, so complete_fn should not call back into that host; an operation its host keeps pending forever never completes. */
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 /* On successful completion, caller owns the callback value; call flight_free_font_resource when done. */
 void flight_load_font_resource_from_urls(void * arg0, void * arg1, void * arg2, size_t arg3, void (*arg4)(void *, void *, char *), void * arg5);
 /* out is a record the caller owns, such as one from its flight_create_* constructor; the call lends it to the operation and never frees it. A call refused before it starts (a NULL or invalid argument) completes with complete_fn(complete_ctx, NULL, error) without touching out. Once started, complete_fn runs exactly once with out itself as its value: written, with a NULL error, when the operation fulfils; as the operation left it, with an error, when it rejects, panics or is dropped before it settles (a host that discards a pending operation). error is a caller-owned string released with flight_free_string. Do not use or free out until complete_fn runs. A NULL complete_fn starts nothing and leaves out untouched. A dropped completion runs on whichever thread releases the operation, which may be inside host teardown, so complete_fn should not call back into that host; an operation its host keeps pending forever never completes. */
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 /* On successful completion, caller owns the callback value; call flight_free_font_resource when done. */
 void flight_load_font_resource_from_url_with_fetch(void * arg0, void * arg1, void * arg2, const char * arg3, void (*arg4)(void *, void *, char *), void * arg5);
 /* out is a record the caller owns, such as one from its flight_create_* constructor; the call lends it to the operation and never frees it. A call refused before it starts (a NULL or invalid argument) completes with complete_fn(complete_ctx, NULL, error) without touching out. Once started, complete_fn runs exactly once with out itself as its value: written, with a NULL error, when the operation fulfils; as the operation left it, with an error, when it rejects, panics or is dropped before it settles (a host that discards a pending operation). error is a caller-owned string released with flight_free_string. Do not use or free out until complete_fn runs. A NULL complete_fn starts nothing and leaves out untouched. A dropped completion runs on whichever thread releases the operation, which may be inside host teardown, so complete_fn should not call back into that host; an operation its host keeps pending forever never completes. */
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 /* On successful completion, caller owns the callback value; call flight_free_font_resource when done. */
 void flight_load_font_resource_from_urls_with_fetch(void * arg0, void * arg1, void * arg2, void * arg3, size_t arg4, void (*arg5)(void *, void *, char *), void * arg6);
 /* Caller owns the return value; call flight_free_string when done. */
 char * flight_get_font_shorthand(const char * arg0, const char * arg1);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 bool flight_is_font_loaded(void * arg0, const char * arg1, const char * arg2);
 /* complete_fn runs exactly once: complete_fn(complete_ctx, true, NULL) when the operation fulfils, or complete_fn(complete_ctx, false, error) when it rejects, refuses an argument, panics or is dropped before it settles (a host that discards a pending operation), where error is a caller-owned string released with flight_free_string. A NULL complete_fn starts nothing. A dropped completion runs on whichever thread releases the operation, which may be inside host teardown, so complete_fn should not call back into that host; an operation its host keeps pending forever never completes. */
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 void flight_when_fonts_ready(void * arg0, void (*arg1)(void *, bool, char *), void * arg2);
 void flight_initialize_hinted_glyph_rasterizer_backend_from_glyph_outline_source(void * arg0, void * arg1 /* cloned; caller retains its handle */);
 /* Caller owns the return value; call flight_free_host_glyph_rasterizer_capability when done. */
@@ -6829,6 +7184,18 @@ double flight_get_gizmo_create_options_viewport_height(void * arg0);
 double flight_set_gizmo_create_options_viewport_height(void * arg0, double arg1);
 double flight_get_gizmo_create_options_viewport_width(void * arg0);
 double flight_set_gizmo_create_options_viewport_width(void * arg0, double arg1);
+/* Caller owns the return value; call flight_free_string when done. */
+char * flight_explain_glsl_to_wgsl(const char * arg0, uint32_t arg1);
+/* Returns without touching state, with its failure value where it returns one, when state is NULL, another call on any thread holds state, or an open render pass handle borrows state. */
+bool flight_register_wgpu_custom_shader_glsl_source(void * arg0, const char * arg1, const char * arg2, void * arg3);
+/* Caller owns the return value; call flight_free_string when done. */
+char * flight_translate_glsl_to_wgsl(const char * arg0, uint32_t arg1);
+/* Caller owns the return value; call flight_free_string when done. */
+char * flight_explain_wgpu_custom_shader_gl_source(const char * arg0);
+/* Caller owns the return value; call flight_free_wgpu_custom_shader_effect_bindings when done. */
+void * flight_get_wgpu_custom_shader_gl_bindings(const char * arg0);
+/* Returns without touching state, with its failure value where it returns one, when state is NULL, another call on any thread holds state, or an open render pass handle borrows state. */
+bool flight_register_wgpu_custom_shader_gl_source(void * arg0, const char * arg1, const char * arg2);
 void flight_disable_glyph_atlas_guards(void * arg0);
 void flight_enable_glyph_atlas_guards(void * arg0, void * arg1, double (*arg2)(void *), void * arg3, void (*arg4)(void *));
 /* Caller owns the return value; call flight_free_glyph_atlas_entry_explanation when done. */
@@ -7469,21 +7836,31 @@ float flight_get_canvas_text_metrics_width(void * arg0);
 float flight_set_canvas_text_metrics_width(void * arg0, float arg1);
 /* Caller owns the return value; call flight_free_compressed_image_resource_ref when done. */
 void * flight_create_compressed_image_resource(void * arg0 /* cloned; caller retains its handle */);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 /* Caller owns the return value; call flight_free_image_resource_ref when done. */
 void * flight_create_image_resource(void * arg0 /* cloned; caller retains its handle */, void * arg1);
 /* Caller owns the return value; call flight_free_image_resource_ref when done. */
 void * flight_clone_image_resource(void * arg0);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 void flight_invalidate_image_resource(void * arg0, void * arg1);
 bool flight_is_image_resource_empty(void * arg0);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 /* Caller owns the return value; call flight_free_image_resource_ref when done. */
 void * flight_create_image_resource_from_bitmap(void * arg0, void * arg1);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
+/* Caller owns the return value; call flight_free_bitmap_ref when done. */
+void * flight_capture_bitmap_from_image_resource(void * arg0, void * arg1);
 bool flight_is_image_url_same_origin(const char * arg0, void * arg1);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 /* On successful completion, caller owns the callback value; call flight_free_image_resource_ref when done. */
 void flight_load_image_resource_from_base64(void * arg0, const char * arg1, const char * arg2, void * arg3, void (*arg4)(void *, void *, char *), void * arg5);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 /* On successful completion, caller owns the callback value; call flight_free_image_resource_ref when done. */
 void flight_load_image_resource_from_blob(void * arg0, void * arg1, void * arg2, void (*arg3)(void *, void *, char *), void * arg4);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 /* On successful completion, caller owns the callback value; call flight_free_image_resource_ref when done. */
 void flight_load_image_resource_from_bytes(void * arg0, const uint8_t * arg1, size_t arg2, const char * arg3, void * arg4, void (*arg5)(void *, void *, char *), void * arg6);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 /* On successful completion, caller owns the callback value; call flight_free_image_resource_ref when done. */
 void flight_load_image_resource_from_url(void * arg0, const char * arg1, int32_t arg2, void * arg3, void (*arg4)(void *, void *, char *), void * arg5);
 /* Caller owns the return value; call flight_free_embedded_image_resource_reference_ref when done. */
@@ -7495,6 +7872,7 @@ void * flight_create_image_resource_failure(void * arg0);
 /* Caller owns the return value; call flight_free_image_resource_reference_resolution_explanation when done. */
 void * flight_explain_image_resource_reference_resolution(void * arg0);
 bool flight_reset_failed_image_resource_reference(void * arg0);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 /* On successful completion, caller owns the callback value; call flight_free_texture_source_ref when done. */
 void flight_resolve_image_resource_reference(void * arg0, void * arg1, void * arg2, void * arg3, void * arg4, void * arg5, void (*arg6)(void *, void *, char *), void * arg7);
 /* Caller owns the return value; call flight_free_image_resolver_state when done. */
@@ -7576,14 +7954,17 @@ bool flight_set_image_url_origin_context_href(void * arg0, const char * arg1);
 char * flight_get_image_url_origin_context_origin(void * arg0);
 /* Copies the borrowed UTF-8 text into origin and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
 bool flight_set_image_url_origin_context_origin(void * arg0, const char * arg1);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 /* On successful completion, caller owns the callback value; call flight_free_decoded_image when done. */
 void flight_decode_image(void * arg0, const uint8_t * arg1, size_t arg2, const char * arg3, void (*arg4)(void *, void *, char *), void * arg5);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 /* On successful completion, caller owns the callback value; call flight_free_decoded_image when done. */
 void flight_decode_image_premultiplied(void * arg0, const uint8_t * arg1, size_t arg2, const char * arg3, void (*arg4)(void *, void *, char *), void * arg5);
 /* Caller owns the return value; call flight_free_decoded_image when done. */
 void * flight_create_decoded_image(void);
 /* Caller owns the return value; call flight_free_string when done. */
 char * flight_detect_image_mime_type(const uint8_t * arg0, size_t arg1);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 /* On successful completion, caller owns the callback value; call flight_encode_image_result_free when done. */
 void flight_encode_image(void * arg0, void * arg1, const char * arg2, void * arg3, void (*arg4)(void *, void *, char *), void * arg5);
 size_t flight_encode_image_result_len(void * arg0);
@@ -7630,17 +8011,29 @@ bool flight_set_import_diagnostic_severity(void * arg0, uint32_t arg1);
 int64_t flight_gamepad_axis_kind(const char * arg0);
 int64_t flight_gamepad_button_kind(const char * arg0);
 int64_t flight_gamepad_mapping(const char * arg0);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 void flight_attach_gamepad_input(void * arg0, void * arg1, void * arg2, void * arg3);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 void flight_attach_keyboard_input(void * arg0, void * arg1, void * arg2, void * arg3);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 void flight_attach_pointer_input(void * arg0, void * arg1, void * arg2, void * arg3);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 void flight_attach_relative_pointer_input(void * arg0, void * arg1, void * arg2, void * arg3);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 void flight_attach_text_input(void * arg0, void * arg1, void * arg2, void * arg3);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 void flight_attach_wheel_input(void * arg0, void * arg1, void * arg2, void * arg3);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 void flight_detach_gamepad_input(void * arg0, void * arg1);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 void flight_detach_keyboard_input(void * arg0, void * arg1);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 void flight_detach_pointer_input(void * arg0, void * arg1);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 void flight_detach_relative_pointer_input(void * arg0, void * arg1);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 void flight_detach_text_input(void * arg0, void * arg1);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 void flight_detach_wheel_input(void * arg0, void * arg1);
 void flight_dispatch_input_gamepad_axis_move(void * arg0, void * arg1);
 void flight_dispatch_input_gamepad_button_down(void * arg0, void * arg1);
@@ -7659,9 +8052,13 @@ void flight_dispatch_input_pointer_up(void * arg0, void * arg1);
 void flight_dispatch_input_text_edit(void * arg0, void * arg1);
 void flight_dispatch_input_text_input(void * arg0, void * arg1);
 void flight_dispatch_input_wheel(void * arg0, void * arg1);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 bool flight_play_input_gamepad_rumble(void * arg0, int32_t arg1, void * arg2);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 bool flight_reset_input_gamepad_rumble(void * arg0, int32_t arg1);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 bool flight_set_input_cursor_position(void * arg0, void * arg1, double arg2, double arg3);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 bool flight_set_input_text_candidate_rectangle(void * arg0, void * arg1, void * arg2);
 float flight_apply_gamepad_axis_dead_zone(float arg0, float arg1);
 void flight_apply_gamepad_stick_dead_zone(void * arg0, float arg1, float arg2, float arg3);
@@ -8633,16 +9030,24 @@ char * flight_get_layout_state_last_failure_resolver_kind(void * arg0);
 bool flight_set_layout_state_last_failure_resolver_kind(void * arg0, const char * arg1);
 /* Caller owns the return value; call flight_free_app_lifecycle when done. */
 void * flight_create_app_lifecycle(void);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 void flight_attach_app_lifecycle(void * arg0, void * arg1);
 void flight_detach_app_lifecycle(void * arg0);
 void flight_dispose_app_lifecycle(void * arg0);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 /* Caller owns the return value; call flight_free_backend_operation_explanation when done. */
 void * flight_explain_lifecycle_operation(void * arg0, uint32_t arg1);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 uint32_t flight_get_app_launch_kind(void * arg0);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 uint32_t flight_get_app_lifecycle_state(void * arg0);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 bool flight_has_lifecycle_operation(void * arg0, uint32_t arg1);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 bool flight_is_app_active(void * arg0);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 bool flight_is_app_background(void * arg0);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 bool flight_is_app_inactive(void * arg0);
 bool flight_request_app_back(void * arg0);
 /* Caller owns the return value; call flight_free_ambient_light when done. */
@@ -9212,8 +9617,10 @@ size_t flight_get_scene3_dlight_block_spot_count(void * arg0);
 size_t flight_set_scene3_dlight_block_spot_count(void * arg0, size_t arg1);
 uint32_t flight_get_scene3_dlight_block_version(void * arg0);
 uint32_t flight_set_scene3_dlight_block_version(void * arg0, uint32_t arg1);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 /* On successful completion, caller owns the callback value; call flight_free_array_buffer_view when done. */
 void flight_load_bytes(void * arg0, const char * arg1, void * arg2, void * arg3, void (*arg4)(void *, void *, char *), void * arg5);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 /* On successful completion, caller owns the callback value; call flight_free_string when done. */
 void flight_load_text(void * arg0, const char * arg1, void * arg2, void * arg3, void (*arg4)(void *, char *, char *), void * arg5);
 /* Caller owns the return value; call flight_free_resource_loader_ref when done. */
@@ -10090,6 +10497,7 @@ double flight_variance(const double * arg0, size_t arg1);
 double flight_weighted_average(const double * arg0, size_t arg1, const double * arg2, size_t arg3);
 void flight_clear_audio_channel_loop_region(void * arg0);
 void flight_destroy_audio_channel(void * arg0);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 void flight_fade_audio_channel_gain(void * arg0, void * arg1, float arg2, float arg3);
 float flight_get_audio_channel_current_time(void * arg0);
 float flight_get_audio_channel_duration(void * arg0);
@@ -10101,10 +10509,12 @@ void * flight_get_audio_channel_effects_result_get(void * arg0, size_t arg1);
 void flight_get_audio_channel_effects_result_free(void * arg0);
 /* Caller owns the return value; call flight_free_audio_source_handle when done. */
 void * flight_get_audio_channel_source_handle(void * arg0);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 bool flight_has_audio_channel_fade(void * arg0);
 bool flight_is_audio_channel_muted(void * arg0);
 bool flight_is_audio_channel_playing(void * arg0);
 void flight_pause_audio_channel(void * arg0);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 /* Caller owns the return value; call flight_free_audio_channel_ref when done. */
 void * flight_play_audio_resource(void * arg0, void * arg1, void * arg2, void * arg3);
 void flight_resume_audio_channel(void * arg0);
@@ -10116,17 +10526,26 @@ bool flight_set_audio_channel_muted(void * arg0, bool arg1);
 float flight_set_audio_channel_pan(void * arg0, float arg1);
 float flight_set_audio_channel_playback_rate(void * arg0, float arg1);
 void flight_stop_audio_channel(void * arg0);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 uint32_t flight_explain_audio_device_effect(void * arg0, void * arg1);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 void flight_resume_audio_device(void * arg0, void * arg1);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 bool flight_suspend_audio_device(void * arg0, void * arg1);
 /* Caller owns the return value; call flight_free_audio_bus_ref when done. */
 void * flight_create_audio_bus(void);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 /* Caller owns the return value; call flight_free_audio_mixer_ref when done. */
 void * flight_create_audio_mixer(void * arg0, void * arg1, void * arg2);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 void flight_add_audio_bus_to_mixer(void * arg0, void * arg1, void * arg2);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 void flight_destroy_audio_mixer(void * arg0, void * arg1);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 uint32_t flight_explain_audio_mixer_effect(void * arg0, void * arg1);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 uint32_t flight_explain_audio_mixer_spatial(void * arg0);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 void flight_fade_audio_bus_gain(void * arg0, void * arg1, void * arg2, float arg3, float arg4);
 /* Caller owns the return value; call flight_get_audio_bus_effects_result_free when done. */
 void * flight_get_audio_bus_effects(void * arg0);
@@ -10137,24 +10556,40 @@ void flight_get_audio_bus_effects_result_free(void * arg0);
 void flight_get_audio_mixer_active_channels(void * arg0, void * arg1);
 void flight_pause_all_audio_mixer_channels(void * arg0);
 void flight_resume_all_audio_mixer_channels(void * arg0);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 bool flight_route_audio_bus_to_mixer_bus(void * arg0, void * arg1, void * arg2, void * arg3);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 void flight_route_audio_channel_to_mixer_bus(void * arg0, void * arg1, void * arg2, void * arg3);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 void flight_route_audio_stream_to_mixer_bus(void * arg0, void * arg1, void * arg2, void * arg3);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 bool flight_set_audio_bus_effects(void * arg0, void * arg1, const void * const * arg2, size_t arg3);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 float flight_set_audio_bus_gain(void * arg0, void * arg1, void * arg2, float arg3);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 bool flight_set_audio_bus_muted(void * arg0, void * arg1, void * arg2, bool arg3);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 float flight_set_audio_bus_pan(void * arg0, void * arg1, void * arg2, float arg3);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 bool flight_set_audio_bus_send(void * arg0, void * arg1, void * arg2, void * arg3, float arg4);
 void flight_set_audio_channel_emitter(void * arg0, void * arg1, void * arg2);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 bool flight_set_audio_channel_send(void * arg0, void * arg1, void * arg2, void * arg3, float arg4);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 float flight_set_audio_mixer_master_gain(void * arg0, void * arg1, float arg2);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 bool flight_set_audio_mixer_master_muted(void * arg0, void * arg1, bool arg2);
 void flight_set_audio_stream_emitter(void * arg0, void * arg1, void * arg2);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 bool flight_set_audio_stream_send(void * arg0, void * arg1, void * arg2, void * arg3, float arg4);
 void flight_stop_all_audio_mixer_channels(void * arg0);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 bool flight_unroute_audio_bus_from_mixer_bus(void * arg0, void * arg1, void * arg2);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 void flight_unroute_audio_channel_from_mixer_bus(void * arg0, void * arg1, void * arg2);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 void flight_unroute_audio_stream_from_mixer_bus(void * arg0, void * arg1, void * arg2);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 bool flight_update_audio_mixer(void * arg0, void * arg1, void * arg2);
 /* Caller owns the return value; call flight_free_audio_emitter_ref when done. */
 void * flight_create_audio_emitter(void);
@@ -10175,6 +10610,7 @@ size_t flight_get_audio_stream_position(void * arg0);
 void * flight_get_audio_stream_source_handle(void * arg0);
 bool flight_is_audio_stream_playing(void * arg0);
 void flight_pause_audio_stream(void * arg0);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 bool flight_play_audio_stream(void * arg0, void * arg1, void * arg2, void * arg3);
 bool flight_queue_audio_stream_samples(void * arg0, const float * arg1, size_t arg2);
 void flight_resume_audio_stream(void * arg0);
@@ -10195,21 +10631,33 @@ void * flight_enable_video_channel_signals(void * arg0);
 void * flight_get_audio_channel_signals(void * arg0);
 /* Caller owns the return value; call flight_free_media_channel_signals_ref when done. */
 void * flight_get_video_channel_signals(void * arg0);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 void flight_destroy_video_channel(void * arg0, void * arg1);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 float flight_get_video_channel_current_time(void * arg0, void * arg1);
 float flight_get_video_channel_duration(void * arg0);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 float flight_get_video_channel_height(void * arg0, void * arg1);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 float flight_get_video_channel_width(void * arg0, void * arg1);
 bool flight_is_video_channel_muted(void * arg0);
 bool flight_is_video_channel_playing(void * arg0);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 void flight_pause_video_channel(void * arg0, void * arg1);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 /* Caller owns the return value; call flight_free_video_channel_ref when done. */
 void * flight_play_video_resource(void * arg0, void * arg1, void * arg2, void * arg3, void * arg4);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 void flight_resume_video_channel(void * arg0, void * arg1, void * arg2);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 float flight_set_video_channel_current_time(void * arg0, void * arg1, float arg2);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 float flight_set_video_channel_gain(void * arg0, void * arg1, float arg2);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 bool flight_set_video_channel_muted(void * arg0, void * arg1, bool arg2);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 float flight_set_video_channel_playback_rate(void * arg0, void * arg1, float arg2);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 void flight_stop_video_channel(void * arg0, void * arg1);
 /* Caller owns the return value; call flight_free_video_channel_runtime_state_ref when done. */
 void * flight_create_video_channel_runtime_state(void);
@@ -11005,6 +11453,7 @@ void flight_disable_net_guards(void * arg0);
 void flight_enable_net_guards(void * arg0, void * arg1, double (*arg2)(void *), void * arg3, void (*arg4)(void *));
 /* Caller owns the return value; call flight_free_net_response_explanation when done. */
 void * flight_explain_net_response(void * arg0);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 /* On successful completion, caller owns the callback value; call flight_free_net_response_ref when done. */
 void flight_send_net_request(void * arg0, void * arg1, void * arg2, void * arg3, void (*arg4)(void *, void *, char *), void * arg5);
 /* Caller owns the return value; call flight_free_string when done. */
@@ -15721,19 +16170,30 @@ bool flight_set_scene3_dpick_options_max_distance(void * arg0, double arg1);
 void * flight_create_platform_info(void);
 int32_t flight_compare_platform_versions(const char * arg0, const char * arg1);
 /* A refused argument (NULL, or a handle that names nothing live) returns PlatformEngine Unknown (3), the enum's declared default. */
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 uint32_t flight_get_platform_engine(void * arg0);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 void flight_get_platform_info(void * arg0, void * arg1);
 /* A refused argument (NULL, or a handle that names nothing live) returns PlatformKind Unknown (3), the enum's declared default. */
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 uint32_t flight_get_platform_kind(void * arg0);
 /* A refused argument (NULL, or a handle that names nothing live) returns PlatformName Unknown (6), the enum's declared default. */
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 uint32_t flight_get_platform_name(void * arg0);
 /* A refused argument (NULL, or a handle that names nothing live) returns PlatformRuntime Unknown (5), the enum's declared default. */
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 uint32_t flight_get_platform_runtime(void * arg0);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 bool flight_is_platform_desktop(void * arg0);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 bool flight_is_platform_mobile(void * arg0);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 bool flight_is_platform_native(void * arg0);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 bool flight_is_platform_touch(void * arg0);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 bool flight_is_platform_version_at_least(void * arg0, const char * arg1);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 bool flight_is_platform_web(void * arg0);
 /* Returns the name discriminant; 0 for a NULL handle. */
 uint32_t flight_get_platform_info_name(void * arg0);
@@ -15798,6 +16258,7 @@ bool flight_set_platform_info_distro_version(void * arg0, const char * arg1);
 void * flight_create_power(void);
 /* Caller owns the return value; call flight_free_power_context when done. */
 void * flight_create_power_context(void);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 /* On successful completion, caller owns the callback value; call flight_free_power_keep_awake_acquire_result when done. */
 void flight_acquire_power_keep_awake(void * arg0, int32_t arg1, void (*arg2)(void *, void *, char *), void * arg3);
 void flight_attach_power(void * arg0, void * arg1, void * arg2, void * arg3, void * arg4, void * arg5, void * arg6, float arg7);
@@ -15813,11 +16274,13 @@ void * flight_get_power_status(void * arg0, void * arg1);
 uint32_t flight_get_power_system_idle_state(void * arg0, float arg1);
 float flight_get_power_system_idle_time(void * arg0);
 uint32_t flight_get_power_thermal_state(void * arg0);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 bool flight_is_power_keep_awake_active(void * arg0);
 /* Caller owns the return value; call flight_free_power_battery_health when done. */
 void * flight_make_power_battery_health(void);
 /* Caller owns the return value; call flight_free_power_status when done. */
 void * flight_make_power_status(void);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 /* On successful completion, caller owns the callback value; call flight_free_power_keep_awake_release_result when done. */
 void flight_release_power_keep_awake(void * arg0, void (*arg1)(void *, void *, char *), void * arg2);
 void flight_set_power_idle_polling_interval_ms(void * arg0, float arg1);
@@ -15861,64 +16324,94 @@ uint32_t flight_get_power_status_thermal_state(void * arg0);
 bool flight_set_power_status_thermal_state(void * arg0, uint32_t arg1);
 /* Caller owns the return value; call flight_free_storage_signals when done. */
 void * flight_create_storage_signals(void);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 bool flight_attach_storage(void * arg0, void * arg1);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 /* Caller owns the return value; call flight_free_storage_clear_result when done. */
 void * flight_clear_storage(void * arg0, void * arg1);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 /* Caller owns the return value; call flight_free_storage_clear_namespace_result when done. */
 void * flight_clear_storage_namespace(void * arg0, void * arg1, void * arg2);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 void flight_destroy_storage(void * arg0);
 void flight_detach_storage(void * arg0);
 void flight_dispose_storage(void * arg0);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 /* Caller owns the return value; call flight_free_storage_byte_size_result when done. */
 void * flight_get_namespaced_storage_byte_size(void * arg0, void * arg1);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 /* Caller owns the return value; call flight_free_storage_entries_result when done. */
 void * flight_get_namespaced_storage_entries(void * arg0, void * arg1);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 /* Caller owns the return value; call flight_free_storage_get_item_result when done. */
 void * flight_get_namespaced_storage_item(void * arg0, void * arg1, const char * arg2);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 /* Caller owns the return value; call flight_free_storage_presence_result when done. */
 void * flight_get_namespaced_storage_item_presence(void * arg0, void * arg1, const char * arg2);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 /* Caller owns the return value; call flight_free_storage_keys_result when done. */
 void * flight_get_namespaced_storage_keys(void * arg0, void * arg1);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 /* Caller owns the return value; call flight_free_storage_boolean_result when done. */
 void * flight_get_storage_boolean(void * arg0, const char * arg1);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 /* Caller owns the return value; call flight_free_storage_boolean_or_result when done. */
 void * flight_get_storage_boolean_or(void * arg0, const char * arg1, bool arg2);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 /* Caller owns the return value; call flight_free_storage_byte_size_result when done. */
 void * flight_get_storage_byte_size(void * arg0);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 /* Caller owns the return value; call flight_free_storage_entries_result when done. */
 void * flight_get_storage_entries(void * arg0);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 /* Caller owns the return value; call flight_free_storage_get_item_result when done. */
 void * flight_get_storage_item(void * arg0, const char * arg1);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 /* Caller owns the return value; call flight_free_storage_item_count_result when done. */
 void * flight_get_storage_item_count(void * arg0);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 /* Caller owns the return value; call flight_free_storage_item_or_result when done. */
 void * flight_get_storage_item_or(void * arg0, const char * arg1, const char * arg2);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 /* Caller owns the return value; call flight_free_storage_presence_result when done. */
 void * flight_get_storage_item_presence(void * arg0, const char * arg1);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 /* Caller owns the return value; call flight_free_storage_items_result when done. */
 void * flight_get_storage_items(void * arg0, const char * const * arg1, size_t arg2);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 /* Caller owns the return value; call flight_free_storage_keys_result when done. */
 void * flight_get_storage_keys(void * arg0);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 /* Caller owns the return value; call flight_free_storage_number_result when done. */
 void * flight_get_storage_number(void * arg0, const char * arg1);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 /* Caller owns the return value; call flight_free_storage_number_or_result when done. */
 void * flight_get_storage_number_or(void * arg0, const char * arg1, double arg2);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 /* Caller owns the return value; call flight_free_storage_migration_outcome when done. */
 void * flight_migrate_storage(void * arg0, void * arg1, const void * const * arg2, size_t arg3, void * arg4);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 /* Caller owns the return value; call flight_free_storage_remove_item_result when done. */
 void * flight_remove_namespaced_storage_item(void * arg0, void * arg1, const char * arg2, void * arg3);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 /* Caller owns the return value; call flight_free_storage_remove_item_result when done. */
 void * flight_remove_storage_item(void * arg0, const char * arg1, void * arg2);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 /* Caller owns the return value; call flight_free_storage_remove_items_result when done. */
 void * flight_remove_storage_items(void * arg0, const char * const * arg1, size_t arg2, void * arg3);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 /* Caller owns the return value; call flight_free_storage_set_item_result when done. */
 void * flight_set_namespaced_storage_item(void * arg0, void * arg1, const char * arg2, const char * arg3, void * arg4);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 /* Caller owns the return value; call flight_free_storage_set_item_result when done. */
 void * flight_set_storage_boolean(void * arg0, const char * arg1, bool arg2, void * arg3);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 /* Caller owns the return value; call flight_free_storage_set_item_result when done. */
 void * flight_set_storage_item(void * arg0, const char * arg1, const char * arg2, void * arg3);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 /* Caller owns the return value; call flight_free_storage_set_items_result when done. */
 void * flight_set_storage_items(void * arg0, const char * const * arg1, const char * const * arg2, size_t arg3, void * arg4);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 /* Caller owns the return value; call flight_free_storage_set_item_result when done. */
 void * flight_set_storage_number(void * arg0, const char * arg1, double arg2, void * arg3);
 /* On successful completion, caller owns the callback value; call flight_free_storage_persistence_outcome when done. */
@@ -16156,6 +16649,7 @@ bool flight_set_reg_exp_source(void * arg0, const char * arg1);
 /* Creates an empty caller-owned canvas-host routing table as an opaque creator-thread token. The table records only host-issued capabilities that successfully create a surface. Release an empty table with flight_free_canvas_host_surfaces; NULL is returned only when the registry sequence is exhausted. */
 /* Caller owns the return value; call flight_free_canvas_host_surfaces when done. */
 void * flight_create_canvas_host_surfaces(void);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 /* Creates a canvas surface through the borrowed host-issued capability and records that exact capability in surfaces. surfaces must be a live creator-thread token. NULL, forged, stale, other-family, foreign-thread or reentrant tables, a NULL capability, host refusal or a contained panic return NULL without adding an entry. Release the returned handle with flight_free_canvas_surface_ref after routing its teardown through flight_destroy_canvas_host_surface. */
 /* Caller owns the return value; call flight_free_canvas_surface_ref when done. */
 void * flight_create_canvas_host_surface(void * arg0, void * arg1, double arg2, double arg3);
@@ -16436,6 +16930,536 @@ bool flight_set_texture_resolution_explanation_kind(void * arg0, const char * ar
 uint32_t flight_get_texture_resolution_explanation_status(void * arg0);
 /* Stores a valid status discriminant and returns true; a NULL handle or a value that names no variant returns false and changes nothing. */
 bool flight_set_texture_resolution_explanation_status(void * arg0, uint32_t arg1);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+void flight_enable_gl_render_state_guards(void * arg0, void * arg1 /* cloned; caller retains its handle */);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+void flight_enable_gl_render_texture_guards(void * arg0, void * arg1 /* cloned; caller retains its handle */);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+void flight_enable_gl_texture_resolver_guards(void * arg0, void * arg1 /* cloned; caller retains its handle */);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+/* Caller owns the return value; call flight_free_texture_resolution_explanation when done. */
+void * flight_explain_gl_texture_resolution__texture(void * arg0, void * arg1);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+void flight_register_gl_compressed_texture_decoder(void * arg0, void * arg1);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+void flight_register_gl_compressed_texture_upload(void * arg0, bool arg1);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+void flight_destroy_gl_cube_render_target(void * arg0);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+/* Caller owns the return value; call flight_free_gl_custom_texture when done. */
+void * flight_create_gl_attachment_texture(void * arg0, uint32_t arg1, uint32_t arg2, uint32_t arg3, uint32_t arg4);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+/* Caller owns the return value; call flight_free_gl_custom_buffer when done. */
+void * flight_create_gl_custom_buffer(void * arg0, uint64_t arg1, uint32_t arg2);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+/* Caller owns the return value; call flight_free_gl_custom_render_pipeline when done. */
+void * flight_create_gl_custom_render_pipeline(void * arg0, void * arg1);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+/* Caller owns the return value; call flight_free_gl_custom_render_pipeline_descriptor when done. */
+void * flight_create_gl_custom_render_pipeline_descriptor(void * arg0);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+/* Caller owns the return value; call flight_free_gl_texture_render_target when done. */
+void * flight_create_gl_custom_render_target(void * arg0, void * arg1, void * arg2, void * arg3);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+/* Caller owns the return value; call flight_free_gl_custom_sampler when done. */
+void * flight_create_gl_custom_sampler(void * arg0, void * arg1);
+/* Caller owns the return value; call flight_free_gl_custom_sampler_descriptor when done. */
+void * flight_create_gl_custom_sampler_descriptor(uint32_t arg0, uint32_t arg1);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+/* Caller owns the return value; call flight_free_gl_custom_shader_program when done. */
+void * flight_create_gl_custom_shader_program(void * arg0, const char * arg1, const char * arg2);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+/* Caller owns the return value; call flight_free_gl_custom_texture when done. */
+void * flight_create_gl_custom_texture(void * arg0, void * arg1);
+/* Caller owns the return value; call flight_free_gl_custom_texture_descriptor when done. */
+void * flight_create_gl_custom_texture_descriptor(uint32_t arg0, uint32_t arg1, uint32_t arg2, uint32_t arg3, uint32_t arg4, uint32_t arg5);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+/* Caller owns the return value; call flight_free_gl_custom_texture_view when done. */
+void * flight_create_gl_custom_texture_view(void * arg0, uint32_t arg1, uint32_t arg2);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+bool flight_append_gl_custom_render_pipeline_texture_unit(void * arg0, const char * arg1, uint32_t arg2);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+bool flight_append_gl_custom_render_pipeline_uniform_block(void * arg0, const char * arg1, uint32_t arg2);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+bool flight_append_gl_custom_render_pipeline_vertex_attribute(void * arg0, uint32_t arg1, uint64_t arg2, uint32_t arg3);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+bool flight_append_gl_custom_render_pipeline_vertex_buffer(void * arg0, uint64_t arg1, uint32_t arg2);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+bool flight_copy_gl_custom_texture_to_texture(void * arg0, void * arg1, uint32_t arg2, uint32_t arg3, uint32_t arg4, uint32_t arg5, void * arg6, uint32_t arg7, uint32_t arg8, uint32_t arg9, uint32_t arg10, uint32_t arg11, uint32_t arg12, uint32_t arg13);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+void flight_destroy_gl_custom_buffer(void * arg0 /* ownership transferred; do not use or free after call */);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+void flight_destroy_gl_custom_render_pipeline(void * arg0 /* ownership transferred; do not use or free after call */);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+void flight_destroy_gl_custom_sampler(void * arg0 /* ownership transferred; do not use or free after call */);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+void flight_destroy_gl_custom_shader_program(void * arg0 /* ownership transferred; do not use or free after call */);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+void flight_destroy_gl_custom_texture(void * arg0 /* ownership transferred; do not use or free after call */);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+void flight_destroy_gl_custom_texture_view(void * arg0 /* ownership transferred; do not use or free after call */);
+/* Caller owns the return value; call flight_free_string when done. */
+char * flight_explain_gl_custom_sampler_lod_bias(float arg0);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+/* Caller owns the return value; call flight_free_string when done. */
+char * flight_explain_gl_custom_shader_program(void * arg0, const char * arg1, const char * arg2);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+/* Caller owns the return value; call flight_free_gl_custom_texture_explanation when done. */
+void * flight_explain_gl_custom_texture(void * arg0, void * arg1);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+bool flight_generate_gl_custom_texture_mipmaps(void * arg0, void * arg1);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+/* Caller owns the return value; call flight_free_gl_custom_texture_descriptor when done. */
+void * flight_get_gl_custom_texture_descriptor(void * arg0);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+uint32_t flight_get_gl_custom_texture_sample_count(void * arg0);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+bool flight_read_gl_custom_texture(void * arg0, void * arg1, uint32_t arg2, uint32_t arg3, uint32_t arg4, uint32_t arg5, uint32_t arg6, uint32_t arg7, uint32_t arg8, void * arg9, size_t arg10);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+bool flight_set_gl_custom_render_pipeline_blend(void * arg0, uint32_t arg1, uint32_t arg2, uint32_t arg3, uint32_t arg4, uint32_t arg5, uint32_t arg6);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+bool flight_set_gl_custom_render_pipeline_color_write_mask(void * arg0, uint32_t arg1);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+bool flight_set_gl_custom_render_pipeline_depth(void * arg0, bool arg1, uint32_t arg2);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+bool flight_set_gl_custom_render_pipeline_primitive(void * arg0, uint32_t arg1, uint32_t arg2, uint32_t arg3);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+bool flight_set_gl_custom_render_pipeline_stencil_face(void * arg0, uint32_t arg1, uint32_t arg2, uint32_t arg3, uint32_t arg4, uint32_t arg5);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+bool flight_set_gl_custom_render_pipeline_stencil_masks(void * arg0, uint32_t arg1, uint32_t arg2);
+bool flight_set_gl_custom_sampler_descriptor_address_modes(void * arg0, uint32_t arg1, uint32_t arg2, uint32_t arg3);
+bool flight_set_gl_custom_sampler_descriptor_filters(void * arg0, uint32_t arg1, uint32_t arg2, uint32_t arg3);
+bool flight_set_gl_custom_sampler_descriptor_lod_bias(void * arg0, float arg1);
+bool flight_set_gl_custom_sampler_descriptor_lod_clamps(void * arg0, float arg1, float arg2);
+bool flight_set_gl_custom_sampler_descriptor_max_anisotropy(void * arg0, uint16_t arg1);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+bool flight_write_gl_custom_buffer(void * arg0, void * arg1, uint64_t arg2, const uint8_t * arg3, size_t arg4);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+bool flight_write_gl_custom_texture(void * arg0, void * arg1, uint32_t arg2, const uint32_t * arg3, const uint32_t * arg4, const uint8_t * arg5, size_t arg6);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+void flight_enable_gl_blend_mode_support(void * arg0);
+/* Caller owns the return value; call flight_free_gl_blend_realization_kind_map when done. */
+void * flight_standard_gl_blend_realizations(void);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+bool flight_dispose_external_gl_texture(void * arg0, void * arg1);
+/* Caller owns the return value; call flight_free_gl_render_registries when done. */
+void * flight_build_gl_render_registries(void * arg0);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+void flight_destroy_gl_render_state(void * arg0, void * arg1);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+void flight_pop_gl_render_state(void * arg0);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+void flight_push_gl_render_state(void * arg0);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+/* Caller owns the return value; call flight_free_gl_texture_render_target when done. */
+void * flight_create_gl_texture_render_target(void * arg0, void * arg1, int32_t arg2);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+void flight_destroy_gl_texture_render_target(void * arg0);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+/* Caller owns the return value; call flight_free_render_target_explanation when done. */
+void * flight_explain_gl_texture_render_target(void * arg0);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+bool flight_is_gl_render_target_format_supported(void * arg0, uint32_t arg1);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+bool flight_clear_gl_render_texture(void * arg0, void * arg1);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+void flight_destroy_gl_render_texture__texture2_d(void * arg0, void * arg1);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+/* Caller owns the return value; call flight_free_gl_render_texture_explanation when done. */
+void * flight_explain_gl_render_texture__texture2_d(void * arg0, void * arg1);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+/* Caller owns the return value; call flight_free_texture2_d_ref when done. */
+void * flight_acquire_gl_render_texture(void * arg0, void * arg1, void * arg2);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+bool flight_destroy_gl_render_texture_pool(void * arg0, void * arg1);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+bool flight_release_gl_render_texture(void * arg0, void * arg1, void * arg2);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+void flight_destroy_gl_render_view_resources(void * arg0);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+bool flight_resize_gl_render_view_resources(void * arg0, double arg1, double arg2);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
+/* Caller owns the return value; call flight_free_gl_surface_ref when done. */
+void * flight_create_gl_surface(void * arg0, void * arg1, double arg2, double arg3, void * arg4);
+/* The handle parameter is a borrowed SurfaceRef carrier. The wrapper resolves a live host token, reads and clones its private NativeSurfaceHandle for this call, and never exposes the native handle or its ownership to C. */
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
+/* Caller owns the return value; call flight_free_gl_surface_ref when done. */
+void * flight_create_gl_surface_from_native_handle(void * arg0, void * arg1, void * arg2);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
+void flight_destroy_gl_surface(void * arg0, void * arg1);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+void flight_register_gl_bitmap_texture_resolver(void * arg0);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+void flight_register_gl_compressed_image_texture_resolver(void * arg0);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+void flight_register_gl_image_texture_resolver(void * arg0);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+void flight_register_gl_render_texture_resolver(void * arg0);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+void flight_register_gl_texture_resolver(void * arg0, const char * arg1, void * arg2);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+void flight_register_standard_gl_texture_resolvers(void * arg0);
+/* Caller owns the return value; call flight_free_gl_texture_resolver_kind_map when done. */
+void * flight_standard_gl_texture_resolvers(void);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
+void flight_attach_window_render_context(void * arg0, void * arg1, void * arg2);
+void flight_detach_window_render_context(void * arg0);
+/* Returns the dimension discriminant; 0 for a NULL handle. */
+uint32_t flight_get_gl_custom_texture_descriptor_dimension(void * arg0);
+/* Stores a valid dimension discriminant and returns true; a NULL handle or a value that names no variant returns false and changes nothing. */
+bool flight_set_gl_custom_texture_descriptor_dimension(void * arg0, uint32_t arg1);
+/* Returns the format discriminant; 0 for a NULL handle. */
+uint32_t flight_get_gl_custom_texture_descriptor_format(void * arg0);
+/* Stores a valid format discriminant and returns true; a NULL handle or a value that names no variant returns false and changes nothing. */
+bool flight_set_gl_custom_texture_descriptor_format(void * arg0, uint32_t arg1);
+uint32_t flight_get_gl_custom_texture_descriptor_width(void * arg0);
+uint32_t flight_set_gl_custom_texture_descriptor_width(void * arg0, uint32_t arg1);
+uint32_t flight_get_gl_custom_texture_descriptor_height(void * arg0);
+uint32_t flight_set_gl_custom_texture_descriptor_height(void * arg0, uint32_t arg1);
+uint32_t flight_get_gl_custom_texture_descriptor_depth_or_array_layers(void * arg0);
+uint32_t flight_set_gl_custom_texture_descriptor_depth_or_array_layers(void * arg0, uint32_t arg1);
+uint32_t flight_get_gl_custom_texture_descriptor_mip_level_count(void * arg0);
+uint32_t flight_set_gl_custom_texture_descriptor_mip_level_count(void * arg0, uint32_t arg1);
+/* Returns the missing_compression discriminant; 0 for a NULL handle. */
+uint32_t flight_get_gl_custom_texture_explanation_missing_compression(void * arg0);
+/* Stores a valid missing_compression discriminant and returns true; a NULL handle or a value that names no variant returns false and changes nothing. */
+bool flight_set_gl_custom_texture_explanation_missing_compression(void * arg0, uint32_t arg1);
+/* Returns the status discriminant; 0 for a NULL handle. */
+uint32_t flight_get_gl_custom_texture_explanation_status(void * arg0);
+/* Stores a valid status discriminant and returns true; a NULL handle or a value that names no variant returns false and changes nothing. */
+bool flight_set_gl_custom_texture_explanation_status(void * arg0, uint32_t arg1);
+/* Returns the mag_filter discriminant; 0 for a NULL handle. */
+uint32_t flight_get_gl_custom_sampler_descriptor_mag_filter(void * arg0);
+/* Stores a valid mag_filter discriminant and returns true; a NULL handle or a value that names no variant returns false and changes nothing. */
+bool flight_set_gl_custom_sampler_descriptor_mag_filter(void * arg0, uint32_t arg1);
+/* Returns the min_filter discriminant; 0 for a NULL handle. */
+uint32_t flight_get_gl_custom_sampler_descriptor_min_filter(void * arg0);
+/* Stores a valid min_filter discriminant and returns true; a NULL handle or a value that names no variant returns false and changes nothing. */
+bool flight_set_gl_custom_sampler_descriptor_min_filter(void * arg0, uint32_t arg1);
+/* Returns the mipmap_filter discriminant; 0 for a NULL handle. */
+uint32_t flight_get_gl_custom_sampler_descriptor_mipmap_filter(void * arg0);
+/* Stores a valid mipmap_filter discriminant and returns true; a NULL handle or a value that names no variant returns false and changes nothing. */
+bool flight_set_gl_custom_sampler_descriptor_mipmap_filter(void * arg0, uint32_t arg1);
+/* Returns the address_mode_u discriminant; 0 for a NULL handle. */
+uint32_t flight_get_gl_custom_sampler_descriptor_address_mode_u(void * arg0);
+/* Stores a valid address_mode_u discriminant and returns true; a NULL handle or a value that names no variant returns false and changes nothing. */
+bool flight_set_gl_custom_sampler_descriptor_address_mode_u(void * arg0, uint32_t arg1);
+/* Returns the address_mode_v discriminant; 0 for a NULL handle. */
+uint32_t flight_get_gl_custom_sampler_descriptor_address_mode_v(void * arg0);
+/* Stores a valid address_mode_v discriminant and returns true; a NULL handle or a value that names no variant returns false and changes nothing. */
+bool flight_set_gl_custom_sampler_descriptor_address_mode_v(void * arg0, uint32_t arg1);
+/* Returns the address_mode_w discriminant; 0 for a NULL handle. */
+uint32_t flight_get_gl_custom_sampler_descriptor_address_mode_w(void * arg0);
+/* Stores a valid address_mode_w discriminant and returns true; a NULL handle or a value that names no variant returns false and changes nothing. */
+bool flight_set_gl_custom_sampler_descriptor_address_mode_w(void * arg0, uint32_t arg1);
+uint16_t flight_get_gl_custom_sampler_descriptor_max_anisotropy(void * arg0);
+float flight_get_gl_custom_sampler_descriptor_lod_min_clamp(void * arg0);
+float flight_set_gl_custom_sampler_descriptor_lod_min_clamp(void * arg0, float arg1);
+float flight_get_gl_custom_sampler_descriptor_lod_max_clamp(void * arg0);
+float flight_set_gl_custom_sampler_descriptor_lod_max_clamp(void * arg0, float arg1);
+uint32_t flight_get_gl_image_source_token_height(void * arg0);
+uint32_t flight_set_gl_image_source_token_height(void * arg0, uint32_t arg1);
+bool flight_get_gl_image_source_token_ready(void * arg0);
+bool flight_set_gl_image_source_token_ready(void * arg0, bool arg1);
+uint32_t flight_get_gl_image_source_token_width(void * arg0);
+uint32_t flight_set_gl_image_source_token_width(void * arg0, uint32_t arg1);
+uint32_t flight_get_gl_capabilities_max_texture_size(void * arg0);
+uint32_t flight_set_gl_capabilities_max_texture_size(void * arg0, uint32_t arg1);
+uint32_t flight_get_gl_capabilities_max_texture_units(void * arg0);
+uint32_t flight_set_gl_capabilities_max_texture_units(void * arg0, uint32_t arg1);
+uint32_t flight_get_gl_capabilities_max_samples(void * arg0);
+uint32_t flight_set_gl_capabilities_max_samples(void * arg0, uint32_t arg1);
+uint32_t flight_get_gl_capabilities_max_draw_buffers(void * arg0);
+uint32_t flight_set_gl_capabilities_max_draw_buffers(void * arg0, uint32_t arg1);
+uint32_t flight_get_gl_capabilities_max_color_attachments(void * arg0);
+uint32_t flight_set_gl_capabilities_max_color_attachments(void * arg0, uint32_t arg1);
+uint32_t flight_get_gl_capabilities_max_renderbuffer_size(void * arg0);
+uint32_t flight_set_gl_capabilities_max_renderbuffer_size(void * arg0, uint32_t arg1);
+bool flight_get_gl_capabilities_supports_color_buffer_float(void * arg0);
+bool flight_set_gl_capabilities_supports_color_buffer_float(void * arg0, bool arg1);
+bool flight_get_gl_capabilities_supports_float_linear(void * arg0);
+bool flight_set_gl_capabilities_supports_float_linear(void * arg0, bool arg1);
+bool flight_get_gl_capabilities_supports_srgb(void * arg0);
+bool flight_set_gl_capabilities_supports_srgb(void * arg0, bool arg1);
+float flight_get_gl_capabilities_max_anisotropy(void * arg0);
+float flight_set_gl_capabilities_max_anisotropy(void * arg0, float arg1);
+bool flight_has_gl_texture_descriptor_wrap_s(void * arg0);
+bool flight_clear_gl_texture_descriptor_wrap_s(void * arg0);
+bool flight_get_gl_texture_descriptor_wrap_s(void * arg0, uint32_t * arg1);
+bool flight_set_gl_texture_descriptor_wrap_s(void * arg0, uint32_t arg1);
+bool flight_has_gl_texture_descriptor_wrap_t(void * arg0);
+bool flight_clear_gl_texture_descriptor_wrap_t(void * arg0);
+bool flight_get_gl_texture_descriptor_wrap_t(void * arg0, uint32_t * arg1);
+bool flight_set_gl_texture_descriptor_wrap_t(void * arg0, uint32_t arg1);
+bool flight_has_gl_texture_descriptor_min_filter(void * arg0);
+bool flight_clear_gl_texture_descriptor_min_filter(void * arg0);
+bool flight_get_gl_texture_descriptor_min_filter(void * arg0, uint32_t * arg1);
+bool flight_set_gl_texture_descriptor_min_filter(void * arg0, uint32_t arg1);
+bool flight_has_gl_texture_descriptor_mag_filter(void * arg0);
+bool flight_clear_gl_texture_descriptor_mag_filter(void * arg0);
+bool flight_get_gl_texture_descriptor_mag_filter(void * arg0, uint32_t * arg1);
+bool flight_set_gl_texture_descriptor_mag_filter(void * arg0, uint32_t arg1);
+bool flight_has_gl_texture_descriptor_mipmaps(void * arg0);
+bool flight_clear_gl_texture_descriptor_mipmaps(void * arg0);
+bool flight_get_gl_texture_descriptor_mipmaps(void * arg0, bool * arg1);
+bool flight_set_gl_texture_descriptor_mipmaps(void * arg0, bool arg1);
+bool flight_has_gl_texture_descriptor_anisotropy(void * arg0);
+bool flight_clear_gl_texture_descriptor_anisotropy(void * arg0);
+bool flight_get_gl_texture_descriptor_anisotropy(void * arg0, float * arg1);
+bool flight_set_gl_texture_descriptor_anisotropy(void * arg0, float arg1);
+bool flight_has_gl_texture_descriptor_premultiply_alpha(void * arg0);
+bool flight_clear_gl_texture_descriptor_premultiply_alpha(void * arg0);
+bool flight_get_gl_texture_descriptor_premultiply_alpha(void * arg0, bool * arg1);
+bool flight_set_gl_texture_descriptor_premultiply_alpha(void * arg0, bool arg1);
+bool flight_has_gl_texture_descriptor_format(void * arg0);
+bool flight_clear_gl_texture_descriptor_format(void * arg0);
+bool flight_get_gl_texture_descriptor_format(void * arg0, uint32_t * arg1);
+bool flight_set_gl_texture_descriptor_format(void * arg0, uint32_t arg1);
+bool flight_get_gl_compressed_texture_support_astc(void * arg0);
+bool flight_set_gl_compressed_texture_support_astc(void * arg0, bool arg1);
+bool flight_get_gl_compressed_texture_support_bptc(void * arg0);
+bool flight_set_gl_compressed_texture_support_bptc(void * arg0, bool arg1);
+bool flight_get_gl_compressed_texture_support_etc(void * arg0);
+bool flight_set_gl_compressed_texture_support_etc(void * arg0, bool arg1);
+bool flight_get_gl_compressed_texture_support_pvrtc(void * arg0);
+bool flight_set_gl_compressed_texture_support_pvrtc(void * arg0, bool arg1);
+bool flight_get_gl_compressed_texture_support_rgtc(void * arg0);
+bool flight_set_gl_compressed_texture_support_rgtc(void * arg0, bool arg1);
+bool flight_get_gl_compressed_texture_support_s3tc(void * arg0);
+bool flight_set_gl_compressed_texture_support_s3tc(void * arg0, bool arg1);
+/* Reports the vertices length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_gl_shape_mesh_vertices(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces vertices with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_gl_shape_mesh_vertices(void * arg0, const float * arg1, size_t arg2);
+/* Reports the indices length through len and copies at most capacity elements into out; either may be NULL. Returns false only for a NULL handle. */
+bool flight_get_gl_shape_mesh_indices(void * arg0, void * arg1, size_t arg2, void * arg3);
+/* Replaces indices with a copy of len elements and returns true; a NULL handle, or NULL values with a nonzero len, returns false and changes nothing. */
+bool flight_set_gl_shape_mesh_indices(void * arg0, const uint16_t * arg1, size_t arg2);
+uint32_t flight_get_gl_shape_mesh_color(void * arg0);
+uint32_t flight_set_gl_shape_mesh_color(void * arg0, uint32_t arg1);
+float flight_get_gl_shape_mesh_alpha(void * arg0);
+float flight_set_gl_shape_mesh_alpha(void * arg0, float arg1);
+uint32_t flight_get_gl_quad_batch_shader_loc_corner(void * arg0);
+uint32_t flight_set_gl_quad_batch_shader_loc_corner(void * arg0, uint32_t arg1);
+uint32_t flight_get_gl_quad_batch_shader_loc_mat_ab(void * arg0);
+uint32_t flight_set_gl_quad_batch_shader_loc_mat_ab(void * arg0, uint32_t arg1);
+uint32_t flight_get_gl_quad_batch_shader_loc_mat_cd(void * arg0);
+uint32_t flight_set_gl_quad_batch_shader_loc_mat_cd(void * arg0, uint32_t arg1);
+uint32_t flight_get_gl_quad_batch_shader_loc_mat_txty(void * arg0);
+uint32_t flight_set_gl_quad_batch_shader_loc_mat_txty(void * arg0, uint32_t arg1);
+uint32_t flight_get_gl_quad_batch_shader_loc_uv_origin_axis_u(void * arg0);
+uint32_t flight_set_gl_quad_batch_shader_loc_uv_origin_axis_u(void * arg0, uint32_t arg1);
+uint32_t flight_get_gl_quad_batch_shader_loc_uv_axis_v(void * arg0);
+uint32_t flight_set_gl_quad_batch_shader_loc_uv_axis_v(void * arg0, uint32_t arg1);
+uint32_t flight_get_gl_quad_batch_shader_loc_alpha(void * arg0);
+uint32_t flight_set_gl_quad_batch_shader_loc_alpha(void * arg0, uint32_t arg1);
+uint32_t flight_get_gl_particle_shader_loc_corner(void * arg0);
+uint32_t flight_set_gl_particle_shader_loc_corner(void * arg0, uint32_t arg1);
+uint32_t flight_get_gl_particle_shader_loc_pos(void * arg0);
+uint32_t flight_set_gl_particle_shader_loc_pos(void * arg0, uint32_t arg1);
+uint32_t flight_get_gl_particle_shader_loc_cos_scale(void * arg0);
+uint32_t flight_set_gl_particle_shader_loc_cos_scale(void * arg0, uint32_t arg1);
+uint32_t flight_get_gl_particle_shader_loc_sin_scale(void * arg0);
+uint32_t flight_set_gl_particle_shader_loc_sin_scale(void * arg0, uint32_t arg1);
+uint32_t flight_get_gl_particle_shader_loc_color(void * arg0);
+uint32_t flight_set_gl_particle_shader_loc_color(void * arg0, uint32_t arg1);
+uint32_t flight_get_gl_particle_shader_loc_uv_rect(void * arg0);
+uint32_t flight_set_gl_particle_shader_loc_uv_rect(void * arg0, uint32_t arg1);
+uint32_t flight_get_gl_particle_shader_loc_size(void * arg0);
+uint32_t flight_set_gl_particle_shader_loc_size(void * arg0, uint32_t arg1);
+uint32_t flight_get_gl_color_scale_bias_instanced_shader_loc_corner(void * arg0);
+uint32_t flight_set_gl_color_scale_bias_instanced_shader_loc_corner(void * arg0, uint32_t arg1);
+uint32_t flight_get_gl_uniform_color_scale_bias_shader_loc_corner(void * arg0);
+uint32_t flight_set_gl_uniform_color_scale_bias_shader_loc_corner(void * arg0, uint32_t arg1);
+uint32_t flight_get_gl_shape_mesh_color_scale_bias_shader_position_location(void * arg0);
+uint32_t flight_set_gl_shape_mesh_color_scale_bias_shader_position_location(void * arg0, uint32_t arg1);
+uint32_t flight_get_gl_shape_mesh_binding_position_location(void * arg0);
+uint32_t flight_set_gl_shape_mesh_binding_position_location(void * arg0, uint32_t arg1);
+/* Returns the src discriminant; 0 for a NULL handle. */
+uint32_t flight_get_gl_blend_realization_src(void * arg0);
+/* Stores a valid src discriminant and returns true; a NULL handle or a value that names no variant returns false and changes nothing. */
+bool flight_set_gl_blend_realization_src(void * arg0, uint32_t arg1);
+/* Returns the dst discriminant; 0 for a NULL handle. */
+uint32_t flight_get_gl_blend_realization_dst(void * arg0);
+/* Stores a valid dst discriminant and returns true; a NULL handle or a value that names no variant returns false and changes nothing. */
+bool flight_set_gl_blend_realization_dst(void * arg0, uint32_t arg1);
+bool flight_has_gl_blend_realization_equation(void * arg0);
+bool flight_clear_gl_blend_realization_equation(void * arg0);
+bool flight_get_gl_blend_realization_equation(void * arg0, uint32_t * arg1);
+bool flight_set_gl_blend_realization_equation(void * arg0, uint32_t arg1);
+uint32_t flight_get_gl_blend_signature_dst(void * arg0);
+uint32_t flight_set_gl_blend_signature_dst(void * arg0, uint32_t arg1);
+uint32_t flight_get_gl_blend_signature_equation(void * arg0);
+uint32_t flight_set_gl_blend_signature_equation(void * arg0, uint32_t arg1);
+uint32_t flight_get_gl_blend_signature_src(void * arg0);
+uint32_t flight_set_gl_blend_signature_src(void * arg0, uint32_t arg1);
+uint32_t flight_get_gl_shader_locations_loc_position(void * arg0);
+uint32_t flight_set_gl_shader_locations_loc_position(void * arg0, uint32_t arg1);
+uint32_t flight_get_gl_shader_locations_loc_tex_coord(void * arg0);
+uint32_t flight_set_gl_shader_locations_loc_tex_coord(void * arg0, uint32_t arg1);
+uint32_t flight_get_gl_fullscreen_program_loc_position(void * arg0);
+uint32_t flight_set_gl_fullscreen_program_loc_position(void * arg0, uint32_t arg1);
+uint32_t flight_get_gl_fullscreen_program_loc_tex_coord(void * arg0);
+uint32_t flight_set_gl_fullscreen_program_loc_tex_coord(void * arg0, uint32_t arg1);
+bool flight_get_gl_texture_realization_straight_alpha(void * arg0);
+bool flight_set_gl_texture_realization_straight_alpha(void * arg0, bool arg1);
+/* Returns an owned copy of the apply_surface text, or NULL for a NULL handle. */
+/* Caller owns the return value; call flight_free_string when done. */
+char * flight_get_gl_pbr_extension_shader_contribution_apply_surface(void * arg0);
+/* Copies the borrowed UTF-8 text into apply_surface and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_gl_pbr_extension_shader_contribution_apply_surface(void * arg0, const char * arg1);
+/* Returns an owned copy of the contribute_ibl text, or NULL for a NULL handle. */
+/* Caller owns the return value; call flight_free_string when done. */
+char * flight_get_gl_pbr_extension_shader_contribution_contribute_ibl(void * arg0);
+/* Copies the borrowed UTF-8 text into contribute_ibl and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_gl_pbr_extension_shader_contribution_contribute_ibl(void * arg0, const char * arg1);
+/* Returns an owned copy of the contribute_punctual text, or NULL for a NULL handle. */
+/* Caller owns the return value; call flight_free_string when done. */
+char * flight_get_gl_pbr_extension_shader_contribution_contribute_punctual(void * arg0);
+/* Copies the borrowed UTF-8 text into contribute_punctual and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_gl_pbr_extension_shader_contribution_contribute_punctual(void * arg0, const char * arg1);
+/* Returns an owned copy of the finalize text, or NULL for a NULL handle. */
+/* Caller owns the return value; call flight_free_string when done. */
+char * flight_get_gl_pbr_extension_shader_contribution_finalize(void * arg0);
+/* Copies the borrowed UTF-8 text into finalize and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_gl_pbr_extension_shader_contribution_finalize(void * arg0, const char * arg1);
+/* Returns an owned copy of the fragment_declarations text, or NULL for a NULL handle. */
+/* Caller owns the return value; call flight_free_string when done. */
+char * flight_get_gl_pbr_extension_shader_contribution_fragment_declarations(void * arg0);
+/* Copies the borrowed UTF-8 text into fragment_declarations and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_gl_pbr_extension_shader_contribution_fragment_declarations(void * arg0, const char * arg1);
+/* Returns an owned copy of the fragment_functions text, or NULL for a NULL handle. */
+/* Caller owns the return value; call flight_free_string when done. */
+char * flight_get_gl_pbr_extension_shader_contribution_fragment_functions(void * arg0);
+/* Copies the borrowed UTF-8 text into fragment_functions and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_gl_pbr_extension_shader_contribution_fragment_functions(void * arg0, const char * arg1);
+/* Returns an owned copy of the key text, or NULL for a NULL handle. */
+/* Caller owns the return value; call flight_free_string when done. */
+char * flight_get_gl_pbr_extension_shader_contribution_key(void * arg0);
+/* Copies the borrowed UTF-8 text into key and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_gl_pbr_extension_shader_contribution_key(void * arg0, const char * arg1);
+bool flight_has_gl_pbr_extension_shader_contribution_samples_transmission_scene_color(void * arg0);
+bool flight_clear_gl_pbr_extension_shader_contribution_samples_transmission_scene_color(void * arg0);
+bool flight_get_gl_pbr_extension_shader_contribution_samples_transmission_scene_color(void * arg0, bool * arg1);
+bool flight_set_gl_pbr_extension_shader_contribution_samples_transmission_scene_color(void * arg0, bool arg1);
+uint32_t flight_get_gl_pbr_extension_shader_contribution_texture_count(void * arg0);
+uint32_t flight_set_gl_pbr_extension_shader_contribution_texture_count(void * arg0, uint32_t arg1);
+/* Returns an owned copy of the fragment text, or NULL for a NULL handle. */
+/* Caller owns the return value; call flight_free_string when done. */
+char * flight_get_gl_custom_material_shader_source_fragment(void * arg0);
+/* Copies the borrowed UTF-8 text into fragment and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_gl_custom_material_shader_source_fragment(void * arg0, const char * arg1);
+/* Returns an owned copy of the vertex text, or NULL for a NULL handle. */
+/* Caller owns the return value; call flight_free_string when done. */
+char * flight_get_gl_custom_material_shader_source_vertex(void * arg0);
+/* Copies the borrowed UTF-8 text into vertex and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_gl_custom_material_shader_source_vertex(void * arg0, const char * arg1);
+int32_t flight_get_gl_scissor_rect_height(void * arg0);
+int32_t flight_set_gl_scissor_rect_height(void * arg0, int32_t arg1);
+int32_t flight_get_gl_scissor_rect_width(void * arg0);
+int32_t flight_set_gl_scissor_rect_width(void * arg0, int32_t arg1);
+int32_t flight_get_gl_scissor_rect_x(void * arg0);
+int32_t flight_set_gl_scissor_rect_x(void * arg0, int32_t arg1);
+int32_t flight_get_gl_scissor_rect_y(void * arg0);
+int32_t flight_set_gl_scissor_rect_y(void * arg0, int32_t arg1);
+uint32_t flight_get_gl_render_stats_draw_calls(void * arg0);
+uint32_t flight_set_gl_render_stats_draw_calls(void * arg0, uint32_t arg1);
+uint32_t flight_get_gl_render_stats_triangles(void * arg0);
+uint32_t flight_set_gl_render_stats_triangles(void * arg0, uint32_t arg1);
+uint32_t flight_get_gl_render_stats_texture_binds(void * arg0);
+uint32_t flight_set_gl_render_stats_texture_binds(void * arg0, uint32_t arg1);
+uint32_t flight_get_gl_render_stats_program_switches(void * arg0);
+uint32_t flight_set_gl_render_stats_program_switches(void * arg0, uint32_t arg1);
+uint32_t flight_get_gl_render_stats_framebuffer_binds(void * arg0);
+uint32_t flight_set_gl_render_stats_framebuffer_binds(void * arg0, uint32_t arg1);
+uint32_t flight_get_gl_render_stats_uniform_uploads(void * arg0);
+uint32_t flight_set_gl_render_stats_uniform_uploads(void * arg0, uint32_t arg1);
+uint32_t flight_get_gl_texture_cache_entry_version(void * arg0);
+uint32_t flight_set_gl_texture_cache_entry_version(void * arg0, uint32_t arg1);
+bool flight_get_gl_texture_cache_entry_straight_alpha(void * arg0);
+bool flight_set_gl_texture_cache_entry_straight_alpha(void * arg0, bool arg1);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+uint32_t flight_get_gl_screen_render_target_width(void * arg0);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+uint32_t flight_set_gl_screen_render_target_width(void * arg0, uint32_t arg1);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+uint32_t flight_get_gl_screen_render_target_height(void * arg0);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+uint32_t flight_set_gl_screen_render_target_height(void * arg0, uint32_t arg1);
+/* Returns the color_space discriminant; 0 for a NULL handle. */
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+uint32_t flight_get_gl_screen_render_target_color_space(void * arg0);
+/* Stores a valid color_space discriminant and returns true; a NULL handle or a value that names no variant returns false and changes nothing. */
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+bool flight_set_gl_screen_render_target_color_space(void * arg0, uint32_t arg1);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+bool flight_get_gl_texture_render_target_destroyed(void * arg0);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+bool flight_set_gl_texture_render_target_destroyed(void * arg0, bool arg1);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+bool flight_get_gl_texture_render_target_caller_owned(void * arg0);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+bool flight_set_gl_texture_render_target_caller_owned(void * arg0, bool arg1);
+/* Returns the color_space discriminant; 0 for a NULL handle. */
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+uint32_t flight_get_gl_cube_render_target_color_space(void * arg0);
+/* Stores a valid color_space discriminant and returns true; a NULL handle or a value that names no variant returns false and changes nothing. */
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+bool flight_set_gl_cube_render_target_color_space(void * arg0, uint32_t arg1);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+uint32_t flight_get_gl_cube_render_target_size(void * arg0);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+uint32_t flight_set_gl_cube_render_target_size(void * arg0, uint32_t arg1);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+bool flight_get_gl_cube_render_target_destroyed(void * arg0);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+bool flight_set_gl_cube_render_target_destroyed(void * arg0, bool arg1);
+bool flight_has_gl_cube_render_target_options_depth(void * arg0);
+bool flight_clear_gl_cube_render_target_options_depth(void * arg0);
+bool flight_get_gl_cube_render_target_options_depth(void * arg0, bool * arg1);
+bool flight_set_gl_cube_render_target_options_depth(void * arg0, bool arg1);
+size_t flight_get_gl_skin_palette_texture_joint_capacity(void * arg0);
+size_t flight_set_gl_skin_palette_texture_joint_capacity(void * arg0, size_t arg1);
+bool flight_get_gl_skin_palette_texture_destroyed(void * arg0);
+bool flight_set_gl_skin_palette_texture_destroyed(void * arg0, bool arg1);
+uint32_t flight_get_gl_render_texture_explanation_height(void * arg0);
+uint32_t flight_set_gl_render_texture_explanation_height(void * arg0, uint32_t arg1);
+/* Returns the status discriminant; 0 for a NULL handle. */
+uint32_t flight_get_gl_render_texture_explanation_status(void * arg0);
+/* Stores a valid status discriminant and returns true; a NULL handle or a value that names no variant returns false and changes nothing. */
+bool flight_set_gl_render_texture_explanation_status(void * arg0, uint32_t arg1);
+uint32_t flight_get_gl_render_texture_explanation_width(void * arg0);
+uint32_t flight_set_gl_render_texture_explanation_width(void * arg0, uint32_t arg1);
+/* Returns the status discriminant; 0 for a NULL handle. */
+uint32_t flight_get_gl_render_texture_entry_status(void * arg0);
+/* Stores a valid status discriminant and returns true; a NULL handle or a value that names no variant returns false and changes nothing. */
+bool flight_set_gl_render_texture_entry_status(void * arg0, uint32_t arg1);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+bool flight_has_gl_render_texture_pool_context_id(void * arg0);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+bool flight_clear_gl_render_texture_pool_context_id(void * arg0);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+bool flight_get_gl_render_texture_pool_context_id(void * arg0, void * arg1);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+bool flight_set_gl_render_texture_pool_context_id(void * arg0, size_t arg1);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+bool flight_get_gl_render_texture_pool_destroyed(void * arg0);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+bool flight_set_gl_render_texture_pool_destroyed(void * arg0, bool arg1);
+bool flight_get_gl_render_target_snapshot_caller_stencil(void * arg0);
+bool flight_set_gl_render_target_snapshot_caller_stencil(void * arg0, bool arg1);
+uint32_t flight_get_gl_render_target_snapshot_color_attachments(void * arg0);
+uint32_t flight_set_gl_render_target_snapshot_color_attachments(void * arg0, uint32_t arg1);
+uint32_t flight_get_gl_render_target_snapshot_height(void * arg0);
+uint32_t flight_set_gl_render_target_snapshot_height(void * arg0, uint32_t arg1);
+uint64_t flight_get_gl_render_target_snapshot_id(void * arg0);
+uint64_t flight_set_gl_render_target_snapshot_id(void * arg0, uint64_t arg1);
+uint32_t flight_get_gl_render_target_snapshot_sample_count(void * arg0);
+uint32_t flight_set_gl_render_target_snapshot_sample_count(void * arg0, uint32_t arg1);
+uint32_t flight_get_gl_render_target_snapshot_width(void * arg0);
+uint32_t flight_set_gl_render_target_snapshot_width(void * arg0, uint32_t arg1);
+uint64_t flight_get_gl_render_pass_handle_owner_id(void * arg0);
+uint64_t flight_set_gl_render_pass_handle_owner_id(void * arg0, uint64_t arg1);
 /* Returns without touching state, with its failure value where it returns one, when state is NULL, another call on any thread holds state, or an open render pass handle borrows state. */
 void flight_enable_wgpu_texture_resolver_guards(void * arg0, void * arg1 /* cloned; caller retains its handle */);
 /* Returns without touching state, with its failure value where it returns one, when state is NULL, another call on any thread holds state, or an open render pass handle borrows state. */
@@ -16543,6 +17567,12 @@ bool flight_set_wgpu_texture_descriptor_mip_level_count(void * arg0, uint32_t ar
 bool flight_write_wgpu_buffer(void * arg0, const FlightWgpuBuffer * arg1, uint64_t arg2, const uint8_t * arg3, size_t arg4);
 /* Returns without touching state, with its failure value where it returns one, when state is NULL, another call on any thread holds state, or an open render pass handle borrows state. */
 bool flight_write_wgpu_texture(void * arg0, void * arg1, uint32_t arg2, uint32_t arg3, uint32_t arg4, uint32_t arg5, uint32_t arg6, uint32_t arg7, uint32_t arg8, const uint8_t * arg9, size_t arg10, uint32_t arg11, uint32_t arg12);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
+/* Caller owns the return value; call flight_free_wgpu_device_limits when done. */
+void * flight_get_wgpu_device_limits(void * arg0);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
+/* Caller owns the return value; call flight_free_wgpu_device_downlevel_flags when done. */
+void * flight_get_wgpu_device_downlevel_flags(void * arg0);
 /* Returns without touching state, with its failure value where it returns one, when state is NULL, another call on any thread holds state, or an open render pass handle borrows state. */
 void flight_dispose_wgpu_device_signals(void * arg0);
 /* Returns without touching state, with its failure value where it returns one, when state is NULL, another call on any thread holds state, or an open render pass handle borrows state. */
@@ -16583,13 +17613,16 @@ void * flight_resolve_wgpu_quad_material_renderer__shaded_material(void * arg0, 
 /* Returns without touching state, with its failure value where it returns one, when state is NULL, another call on any thread holds state, or an open render pass handle borrows state. */
 /* Caller owns the return value; call flight_free_wgpu_quad_material_renderer when done. */
 void * flight_resolve_wgpu_quad_material_renderer__standard_material(void * arg0, void * arg1);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 /* On successful completion, caller owns the callback value; call flight_free_wgpu_host_acquisition when done. */
 void flight_create_wgpu_acquisition(void * arg0, void * arg1, void * arg2, void (*arg3)(void *, void *, char *), void * arg4);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 /* Caller owns the return value; call flight_free_wgpu_device_state when done. */
 void * flight_create_wgpu_device_state(void * arg0);
 /* Returns without touching state, with its failure value where it returns one, when state is NULL, another call on any thread holds state, or an open render pass handle borrows state. */
 /* Caller owns the return value; call flight_free_wgpu_offscreen_render_state_result when done. */
 void * flight_create_wgpu_offscreen_render_state(void * arg0);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 /* Caller owns the return value; call flight_free_wgpu_render_state when done. */
 void * flight_create_wgpu_render_state(void * arg0, void * arg1);
 /* Caller owns the return value; call flight_free_wgpu_render_registries when done. */
@@ -16597,6 +17630,7 @@ void * flight_build_wgpu_render_registries(void * arg0);
 /* Returns without touching state, with its failure value where it returns one, when state is NULL, another call on any thread holds state, or an open render pass handle borrows state. */
 /* Teardown completes even after a contained draw panic or device loss: a resource lock a panic poisoned is recovered, and a Rust panic inside the teardown is contained. Teardown runs once; a state it already tore down is left as it is, and the state is still freed by its own free function. */
 void flight_destroy_wgpu_render_state(void * arg0, void * arg1);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 void flight_release_wgpu_acquisition(void * arg0, void * arg1);
 /* Returns without touching state, with its failure value where it returns one, when state is NULL, another call on any thread holds state, or an open render pass handle borrows state. */
 void flight_destroy_wgpu_render_texture(void * arg0, void * arg1);
@@ -16621,11 +17655,21 @@ void flight_enable_wgpu_screen_render_target_antialias(void * arg0);
 /* On successful completion, caller owns the callback value; call flight_free_bitmap_ref when done. */
 void flight_create_bitmap_from_wgpu_screen_render_target(void * arg0, int64_t arg1, void (*arg2)(void *, void *, char *), void * arg3);
 void flight_enable_wgpu_screen_render_target_capture(void * arg0);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 /* Caller owns the return value; call flight_free_wgpu_screen_render_target when done. */
 void * flight_create_wgpu_screen_render_target(void * arg0, void * arg1, void * arg2, void * arg3);
 void flight_destroy_wgpu_screen_render_target(void * arg0);
 void flight_end_wgpu_screen_render_target_frame(void * arg0);
 void flight_sync_wgpu_screen_render_target_extent(void * arg0);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
+/* On successful completion, caller owns the callback value; call flight_free_wgpu_surface_ref when done. */
+void flight_create_wgpu_surface(void * arg0, void * arg1, double arg2, double arg3, void * arg4, void (*arg5)(void *, void *, char *), void * arg6);
+/* The handle parameter is a borrowed SurfaceRef carrier. The wrapper resolves a live host token, reads and clones its private NativeSurfaceHandle for this call, and never exposes the native handle or its ownership to C. */
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
+/* On successful completion, caller owns the callback value; call flight_free_wgpu_surface_ref when done. */
+void flight_create_wgpu_surface_from_native_handle(void * arg0, void * arg1, void * arg2, void (*arg3)(void *, void *, char *), void * arg4);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
+void flight_destroy_wgpu_surface(void * arg0, void * arg1);
 void flight_destroy_wgpu_texture_render_target(void * arg0);
 /* Returns without touching state, with its failure value where it returns one, when state is NULL, another call on any thread holds state, or an open render pass handle borrows state. */
 void flight_resize_wgpu_texture_render_target(void * arg0, void * arg1, double arg2, double arg3, int64_t arg4);
@@ -17001,6 +18045,176 @@ uint32_t flight_get_wgpu_draw_indexed_record_instance_count(void * arg0);
 uint32_t flight_set_wgpu_draw_indexed_record_instance_count(void * arg0, uint32_t arg1);
 uint32_t flight_get_wgpu_set_vertex_buffer_record_slot(void * arg0);
 uint32_t flight_set_wgpu_set_vertex_buffer_record_slot(void * arg0, uint32_t arg1);
+/* Reads a live WgpuDeviceLimits snapshot. Null, stale and wrong-kind handles return zero or false. */
+uint32_t flight_get_wgpu_device_limits_max_texture_dimension_1d(void * arg0);
+/* Reads a live WgpuDeviceLimits snapshot. Null, stale and wrong-kind handles return zero or false. */
+uint32_t flight_get_wgpu_device_limits_max_texture_dimension_2d(void * arg0);
+/* Reads a live WgpuDeviceLimits snapshot. Null, stale and wrong-kind handles return zero or false. */
+uint32_t flight_get_wgpu_device_limits_max_texture_dimension_3d(void * arg0);
+/* Reads a live WgpuDeviceLimits snapshot. Null, stale and wrong-kind handles return zero or false. */
+uint32_t flight_get_wgpu_device_limits_max_texture_array_layers(void * arg0);
+/* Reads a live WgpuDeviceLimits snapshot. Null, stale and wrong-kind handles return zero or false. */
+uint32_t flight_get_wgpu_device_limits_max_bind_groups(void * arg0);
+/* Reads a live WgpuDeviceLimits snapshot. Null, stale and wrong-kind handles return zero or false. */
+uint32_t flight_get_wgpu_device_limits_max_bind_groups_plus_vertex_buffers(void * arg0);
+/* Reads a live WgpuDeviceLimits snapshot. Null, stale and wrong-kind handles return zero or false. */
+uint32_t flight_get_wgpu_device_limits_max_bindings_per_bind_group(void * arg0);
+/* Reads a live WgpuDeviceLimits snapshot. Null, stale and wrong-kind handles return zero or false. */
+uint32_t flight_get_wgpu_device_limits_max_dynamic_uniform_buffers_per_pipeline_layout(void * arg0);
+/* Reads a live WgpuDeviceLimits snapshot. Null, stale and wrong-kind handles return zero or false. */
+uint32_t flight_get_wgpu_device_limits_max_dynamic_storage_buffers_per_pipeline_layout(void * arg0);
+/* Reads a live WgpuDeviceLimits snapshot. Null, stale and wrong-kind handles return zero or false. */
+uint32_t flight_get_wgpu_device_limits_max_sampled_textures_per_shader_stage(void * arg0);
+/* Reads a live WgpuDeviceLimits snapshot. Null, stale and wrong-kind handles return zero or false. */
+uint32_t flight_get_wgpu_device_limits_max_samplers_per_shader_stage(void * arg0);
+/* Reads a live WgpuDeviceLimits snapshot. Null, stale and wrong-kind handles return zero or false. */
+uint32_t flight_get_wgpu_device_limits_max_storage_buffers_per_shader_stage(void * arg0);
+/* Reads a live WgpuDeviceLimits snapshot. Null, stale and wrong-kind handles return zero or false. */
+uint32_t flight_get_wgpu_device_limits_max_storage_textures_per_shader_stage(void * arg0);
+/* Reads a live WgpuDeviceLimits snapshot. Null, stale and wrong-kind handles return zero or false. */
+uint32_t flight_get_wgpu_device_limits_max_uniform_buffers_per_shader_stage(void * arg0);
+/* Reads a live WgpuDeviceLimits snapshot. Null, stale and wrong-kind handles return zero or false. */
+uint32_t flight_get_wgpu_device_limits_max_binding_array_elements_per_shader_stage(void * arg0);
+/* Reads a live WgpuDeviceLimits snapshot. Null, stale and wrong-kind handles return zero or false. */
+uint32_t flight_get_wgpu_device_limits_max_binding_array_acceleration_structure_elements_per_shader_stage(void * arg0);
+/* Reads a live WgpuDeviceLimits snapshot. Null, stale and wrong-kind handles return zero or false. */
+uint32_t flight_get_wgpu_device_limits_max_binding_array_sampler_elements_per_shader_stage(void * arg0);
+/* Reads a live WgpuDeviceLimits snapshot. Null, stale and wrong-kind handles return zero or false. */
+uint64_t flight_get_wgpu_device_limits_max_uniform_buffer_binding_size(void * arg0);
+/* Reads a live WgpuDeviceLimits snapshot. Null, stale and wrong-kind handles return zero or false. */
+uint64_t flight_get_wgpu_device_limits_max_storage_buffer_binding_size(void * arg0);
+/* Reads a live WgpuDeviceLimits snapshot. Null, stale and wrong-kind handles return zero or false. */
+uint32_t flight_get_wgpu_device_limits_max_vertex_buffers(void * arg0);
+/* Reads a live WgpuDeviceLimits snapshot. Null, stale and wrong-kind handles return zero or false. */
+uint64_t flight_get_wgpu_device_limits_max_buffer_size(void * arg0);
+/* Reads a live WgpuDeviceLimits snapshot. Null, stale and wrong-kind handles return zero or false. */
+uint32_t flight_get_wgpu_device_limits_max_vertex_attributes(void * arg0);
+/* Reads a live WgpuDeviceLimits snapshot. Null, stale and wrong-kind handles return zero or false. */
+uint32_t flight_get_wgpu_device_limits_max_vertex_buffer_array_stride(void * arg0);
+/* Reads a live WgpuDeviceLimits snapshot. Null, stale and wrong-kind handles return zero or false. */
+uint32_t flight_get_wgpu_device_limits_max_inter_stage_shader_variables(void * arg0);
+/* Reads a live WgpuDeviceLimits snapshot. Null, stale and wrong-kind handles return zero or false. */
+uint32_t flight_get_wgpu_device_limits_min_uniform_buffer_offset_alignment(void * arg0);
+/* Reads a live WgpuDeviceLimits snapshot. Null, stale and wrong-kind handles return zero or false. */
+uint32_t flight_get_wgpu_device_limits_min_storage_buffer_offset_alignment(void * arg0);
+/* Reads a live WgpuDeviceLimits snapshot. Null, stale and wrong-kind handles return zero or false. */
+uint32_t flight_get_wgpu_device_limits_max_color_attachments(void * arg0);
+/* Reads a live WgpuDeviceLimits snapshot. Null, stale and wrong-kind handles return zero or false. */
+uint32_t flight_get_wgpu_device_limits_max_color_attachment_bytes_per_sample(void * arg0);
+/* Reads a live WgpuDeviceLimits snapshot. Null, stale and wrong-kind handles return zero or false. */
+uint32_t flight_get_wgpu_device_limits_max_compute_workgroup_storage_size(void * arg0);
+/* Reads a live WgpuDeviceLimits snapshot. Null, stale and wrong-kind handles return zero or false. */
+uint32_t flight_get_wgpu_device_limits_max_compute_invocations_per_workgroup(void * arg0);
+/* Reads a live WgpuDeviceLimits snapshot. Null, stale and wrong-kind handles return zero or false. */
+uint32_t flight_get_wgpu_device_limits_max_compute_workgroup_size_x(void * arg0);
+/* Reads a live WgpuDeviceLimits snapshot. Null, stale and wrong-kind handles return zero or false. */
+uint32_t flight_get_wgpu_device_limits_max_compute_workgroup_size_y(void * arg0);
+/* Reads a live WgpuDeviceLimits snapshot. Null, stale and wrong-kind handles return zero or false. */
+uint32_t flight_get_wgpu_device_limits_max_compute_workgroup_size_z(void * arg0);
+/* Reads a live WgpuDeviceLimits snapshot. Null, stale and wrong-kind handles return zero or false. */
+uint32_t flight_get_wgpu_device_limits_max_compute_workgroups_per_dimension(void * arg0);
+/* Reads a live WgpuDeviceLimits snapshot. Null, stale and wrong-kind handles return zero or false. */
+uint32_t flight_get_wgpu_device_limits_max_immediate_size(void * arg0);
+/* Reads a live WgpuDeviceLimits snapshot. Null, stale and wrong-kind handles return zero or false. */
+uint32_t flight_get_wgpu_device_limits_max_non_sampler_bindings(void * arg0);
+/* Reads a live WgpuDeviceLimits snapshot. Null, stale and wrong-kind handles return zero or false. */
+uint32_t flight_get_wgpu_device_limits_max_task_workgroup_total_count(void * arg0);
+/* Reads a live WgpuDeviceLimits snapshot. Null, stale and wrong-kind handles return zero or false. */
+uint32_t flight_get_wgpu_device_limits_max_task_workgroups_per_dimension(void * arg0);
+/* Reads a live WgpuDeviceLimits snapshot. Null, stale and wrong-kind handles return zero or false. */
+uint32_t flight_get_wgpu_device_limits_max_mesh_workgroup_total_count(void * arg0);
+/* Reads a live WgpuDeviceLimits snapshot. Null, stale and wrong-kind handles return zero or false. */
+uint32_t flight_get_wgpu_device_limits_max_mesh_workgroups_per_dimension(void * arg0);
+/* Reads a live WgpuDeviceLimits snapshot. Null, stale and wrong-kind handles return zero or false. */
+uint32_t flight_get_wgpu_device_limits_max_task_invocations_per_workgroup(void * arg0);
+/* Reads a live WgpuDeviceLimits snapshot. Null, stale and wrong-kind handles return zero or false. */
+uint32_t flight_get_wgpu_device_limits_max_task_invocations_per_dimension(void * arg0);
+/* Reads a live WgpuDeviceLimits snapshot. Null, stale and wrong-kind handles return zero or false. */
+uint32_t flight_get_wgpu_device_limits_max_mesh_invocations_per_workgroup(void * arg0);
+/* Reads a live WgpuDeviceLimits snapshot. Null, stale and wrong-kind handles return zero or false. */
+uint32_t flight_get_wgpu_device_limits_max_mesh_invocations_per_dimension(void * arg0);
+/* Reads a live WgpuDeviceLimits snapshot. Null, stale and wrong-kind handles return zero or false. */
+uint32_t flight_get_wgpu_device_limits_max_task_payload_size(void * arg0);
+/* Reads a live WgpuDeviceLimits snapshot. Null, stale and wrong-kind handles return zero or false. */
+uint32_t flight_get_wgpu_device_limits_max_mesh_output_vertices(void * arg0);
+/* Reads a live WgpuDeviceLimits snapshot. Null, stale and wrong-kind handles return zero or false. */
+uint32_t flight_get_wgpu_device_limits_max_mesh_output_primitives(void * arg0);
+/* Reads a live WgpuDeviceLimits snapshot. Null, stale and wrong-kind handles return zero or false. */
+uint32_t flight_get_wgpu_device_limits_max_mesh_output_layers(void * arg0);
+/* Reads a live WgpuDeviceLimits snapshot. Null, stale and wrong-kind handles return zero or false. */
+uint32_t flight_get_wgpu_device_limits_max_mesh_multiview_view_count(void * arg0);
+/* Reads a live WgpuDeviceLimits snapshot. Null, stale and wrong-kind handles return zero or false. */
+uint32_t flight_get_wgpu_device_limits_max_blas_primitive_count(void * arg0);
+/* Reads a live WgpuDeviceLimits snapshot. Null, stale and wrong-kind handles return zero or false. */
+uint32_t flight_get_wgpu_device_limits_max_blas_geometry_count(void * arg0);
+/* Reads a live WgpuDeviceLimits snapshot. Null, stale and wrong-kind handles return zero or false. */
+uint32_t flight_get_wgpu_device_limits_max_tlas_instance_count(void * arg0);
+/* Reads a live WgpuDeviceLimits snapshot. Null, stale and wrong-kind handles return zero or false. */
+uint32_t flight_get_wgpu_device_limits_max_acceleration_structures_per_shader_stage(void * arg0);
+/* Reads a live WgpuDeviceLimits snapshot. Null, stale and wrong-kind handles return zero or false. */
+uint32_t flight_get_wgpu_device_limits_max_buffers_and_acceleration_structures_per_shader_stage(void * arg0);
+/* Reads a live WgpuDeviceLimits snapshot. Null, stale and wrong-kind handles return zero or false. */
+uint32_t flight_get_wgpu_device_limits_max_multiview_view_count(void * arg0);
+/* Reads a live WgpuDeviceLimits snapshot. Null, stale and wrong-kind handles return zero or false. */
+uint32_t flight_get_wgpu_device_limits_max_ray_dispatch_count(void * arg0);
+/* Reads a live WgpuDeviceLimits snapshot. Null, stale and wrong-kind handles return zero or false. */
+uint32_t flight_get_wgpu_device_limits_max_ray_recursion_depth(void * arg0);
+/* Reads a live WgpuDeviceDownlevelFlags snapshot. Null, stale and wrong-kind handles return zero or false. */
+bool flight_get_wgpu_device_downlevel_flags_webgpu_compliant(void * arg0);
+/* Reads a live WgpuDeviceDownlevelFlags snapshot. Null, stale and wrong-kind handles return zero or false. */
+uint32_t flight_get_wgpu_device_downlevel_flags_shader_model(void * arg0);
+/* Reads a live WgpuDeviceDownlevelFlags snapshot. Null, stale and wrong-kind handles return zero or false. */
+bool flight_get_wgpu_device_downlevel_flags_compute_shaders(void * arg0);
+/* Reads a live WgpuDeviceDownlevelFlags snapshot. Null, stale and wrong-kind handles return zero or false. */
+bool flight_get_wgpu_device_downlevel_flags_fragment_writable_storage(void * arg0);
+/* Reads a live WgpuDeviceDownlevelFlags snapshot. Null, stale and wrong-kind handles return zero or false. */
+bool flight_get_wgpu_device_downlevel_flags_indirect_execution(void * arg0);
+/* Reads a live WgpuDeviceDownlevelFlags snapshot. Null, stale and wrong-kind handles return zero or false. */
+bool flight_get_wgpu_device_downlevel_flags_base_vertex(void * arg0);
+/* Reads a live WgpuDeviceDownlevelFlags snapshot. Null, stale and wrong-kind handles return zero or false. */
+bool flight_get_wgpu_device_downlevel_flags_read_only_depth_stencil(void * arg0);
+/* Reads a live WgpuDeviceDownlevelFlags snapshot. Null, stale and wrong-kind handles return zero or false. */
+bool flight_get_wgpu_device_downlevel_flags_non_power_of_two_mipmapped_textures(void * arg0);
+/* Reads a live WgpuDeviceDownlevelFlags snapshot. Null, stale and wrong-kind handles return zero or false. */
+bool flight_get_wgpu_device_downlevel_flags_cube_array_textures(void * arg0);
+/* Reads a live WgpuDeviceDownlevelFlags snapshot. Null, stale and wrong-kind handles return zero or false. */
+bool flight_get_wgpu_device_downlevel_flags_comparison_samplers(void * arg0);
+/* Reads a live WgpuDeviceDownlevelFlags snapshot. Null, stale and wrong-kind handles return zero or false. */
+bool flight_get_wgpu_device_downlevel_flags_independent_blend(void * arg0);
+/* Reads a live WgpuDeviceDownlevelFlags snapshot. Null, stale and wrong-kind handles return zero or false. */
+bool flight_get_wgpu_device_downlevel_flags_vertex_storage(void * arg0);
+/* Reads a live WgpuDeviceDownlevelFlags snapshot. Null, stale and wrong-kind handles return zero or false. */
+bool flight_get_wgpu_device_downlevel_flags_anisotropic_filtering(void * arg0);
+/* Reads a live WgpuDeviceDownlevelFlags snapshot. Null, stale and wrong-kind handles return zero or false. */
+bool flight_get_wgpu_device_downlevel_flags_fragment_storage(void * arg0);
+/* Reads a live WgpuDeviceDownlevelFlags snapshot. Null, stale and wrong-kind handles return zero or false. */
+bool flight_get_wgpu_device_downlevel_flags_multisampled_shading(void * arg0);
+/* Reads a live WgpuDeviceDownlevelFlags snapshot. Null, stale and wrong-kind handles return zero or false. */
+bool flight_get_wgpu_device_downlevel_flags_depth_texture_and_buffer_copies(void * arg0);
+/* Reads a live WgpuDeviceDownlevelFlags snapshot. Null, stale and wrong-kind handles return zero or false. */
+bool flight_get_wgpu_device_downlevel_flags_webgpu_texture_format_support(void * arg0);
+/* Reads a live WgpuDeviceDownlevelFlags snapshot. Null, stale and wrong-kind handles return zero or false. */
+bool flight_get_wgpu_device_downlevel_flags_buffer_bindings_not_16_byte_aligned(void * arg0);
+/* Reads a live WgpuDeviceDownlevelFlags snapshot. Null, stale and wrong-kind handles return zero or false. */
+bool flight_get_wgpu_device_downlevel_flags_unrestricted_index_buffer(void * arg0);
+/* Reads a live WgpuDeviceDownlevelFlags snapshot. Null, stale and wrong-kind handles return zero or false. */
+bool flight_get_wgpu_device_downlevel_flags_full_draw_index_uint32(void * arg0);
+/* Reads a live WgpuDeviceDownlevelFlags snapshot. Null, stale and wrong-kind handles return zero or false. */
+bool flight_get_wgpu_device_downlevel_flags_depth_bias_clamp(void * arg0);
+/* Reads a live WgpuDeviceDownlevelFlags snapshot. Null, stale and wrong-kind handles return zero or false. */
+bool flight_get_wgpu_device_downlevel_flags_view_formats(void * arg0);
+/* Reads a live WgpuDeviceDownlevelFlags snapshot. Null, stale and wrong-kind handles return zero or false. */
+bool flight_get_wgpu_device_downlevel_flags_unrestricted_external_texture_copies(void * arg0);
+/* Reads a live WgpuDeviceDownlevelFlags snapshot. Null, stale and wrong-kind handles return zero or false. */
+bool flight_get_wgpu_device_downlevel_flags_surface_view_formats(void * arg0);
+/* Reads a live WgpuDeviceDownlevelFlags snapshot. Null, stale and wrong-kind handles return zero or false. */
+bool flight_get_wgpu_device_downlevel_flags_nonblocking_query_resolve(void * arg0);
+/* Reads a live WgpuDeviceDownlevelFlags snapshot. Null, stale and wrong-kind handles return zero or false. */
+bool flight_get_wgpu_device_downlevel_flags_shader_f16_in_f32(void * arg0);
+/* Reads a live WgpuDeviceDownlevelFlags snapshot. Null, stale and wrong-kind handles return zero or false. */
+bool flight_get_wgpu_device_downlevel_flags_msl2_1(void * arg0);
+/* Reads a live WgpuDeviceDownlevelFlags snapshot. Null, stale and wrong-kind handles return zero or false. */
+bool flight_get_wgpu_device_downlevel_flags_texture_compression(void * arg0);
 bool flight_has_wgpu_texture_render_target_descriptor_color_space(void * arg0);
 bool flight_clear_wgpu_texture_render_target_descriptor_color_space(void * arg0);
 bool flight_get_wgpu_texture_render_target_descriptor_color_space(void * arg0, uint32_t * arg1);
@@ -17540,6 +18754,174 @@ bool flight_set_scene2_dslot_reference_required(void * arg0, bool arg1);
 uint32_t flight_get_node2_danimation_target_path(void * arg0);
 /* Stores a valid path discriminant and returns true; a NULL handle or a value that names no variant returns false and changes nothing. */
 bool flight_set_node2_danimation_target_path(void * arg0, uint32_t arg1);
+/* Caller owns the return value; call flight_free_canvas_render_state when done. */
+void * flight_create_canvas_cache_state(void * arg0);
+void flight_enable_canvas_render_cache(void * arg0);
+bool flight_refresh_canvas_render_cache(void * arg0, void * arg1, void * arg2, void * arg3, const FlightNode * arg4, void * arg5);
+void flight_enable_canvas_clip(void * arg0);
+/* Caller owns the return value; call flight_free_canvas_shape_command when done. */
+void * flight_canvas_draw_triangles(void);
+void flight_register_canvas_image_texture_resolver(void * arg0);
+void flight_apply_canvas_blend_mode(void * arg0, const char * arg1);
+void flight_enable_canvas_blend_mode(void * arg0);
+void flight_render_canvas_scene2d(void * arg0, void * arg1, void * arg2, const FlightNode * arg3, void * arg4);
+/* Caller owns the return value; call flight_free_canvas_quad_material_renderer when done. */
+void * flight_get_canvas_quad_material_renderer(void * arg0, const char * arg1);
+void flight_register_canvas_quad_material_renderer(void * arg0, const char * arg1, void * arg2);
+/* Caller owns the return value; call flight_free_canvas_render_pass when done. */
+void * flight_begin_canvas_render_pass(void * arg0, void * arg1, void * arg2);
+void flight_end_canvas_render_pass(void * arg0, void * arg1 /* ownership transferred; do not use or free after call */);
+/* Caller owns the return value; call flight_free_canvas_render_state when done. */
+void * flight_create_canvas_render_state(void * arg0);
+void flight_destroy_canvas_render_state(void * arg0, void * arg1);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
+/* Caller owns the return value; call flight_free_canvas_surface_ref when done. */
+void * flight_acquire_canvas_surface(void * arg0, double arg1, double arg2);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
+void flight_destroy_canvas_surface_owned(void * arg0, void * arg1);
+/* Borrowed return; do not free; valid while the state input handle remains alive. */
+void * flight_get_canvas_host(void * arg0);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
+void flight_register_canvas_host(void * arg0, void * arg1 /* ownership transferred; do not use or free after call */);
+/* Caller owns the return value; call flight_free_canvas_render_target_ref when done. */
+void * flight_create_canvas_screen_render_target(void * arg0);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
+/* Caller owns the return value; call flight_free_canvas_render_target_ref when done. */
+void * flight_create_canvas_texture_render_target(void * arg0, double arg1, double arg2);
+void flight_destroy_canvas_texture_render_target(void * arg0);
+void flight_dispose_canvas_screen_render_target(void * arg0);
+bool flight_is_canvas_screen_render_target(void * arg0);
+void flight_resize_canvas_texture_render_target(void * arg0, double arg1, double arg2);
+void flight_destroy_canvas_render_texture__texture(void * arg0, void * arg1);
+/* Caller owns the return value; call flight_free_canvas_render_texture_explanation when done. */
+void * flight_explain_canvas_render_texture__texture(void * arg0, void * arg1);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
+/* Caller owns the return value; call flight_free_canvas_render_texture_pool when done. */
+void * flight_create_canvas_render_texture_pool(void * arg0);
+/* Caller owns the return value; call flight_free_texture2_d_ref when done. */
+void * flight_acquire_canvas_render_texture(void * arg0, void * arg1, void * arg2);
+void flight_destroy_canvas_render_texture_pool(void * arg0, void * arg1);
+void flight_release_canvas_render_texture(void * arg0, void * arg1, void * arg2);
+void flight_register_canvas_render_texture_resolver(void * arg0, void * arg1);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
+bool flight_draw_canvas_rich_text_into_pixels(void * arg0, size_t arg1, uint32_t arg2, uint32_t arg3, void * arg4, const FlightNode * arg5);
+void flight_enable_canvas_text_input(void * arg0);
+void flight_explain_canvas_scene2d_text_raster(void * arg0, void * arg1, void * arg2, uint32_t arg3);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
+/* Caller owns the return value; call flight_free_canvas_texture_resolvers_arc when done. */
+void * flight_create_canvas_texture_resolvers(void * arg0 /* ownership transferred; do not use or free after call */);
+bool flight_are_canvas_texture_resolver_guards_enabled(void * arg0);
+void flight_destroy_canvas_texture_resolvers(void * arg0);
+void flight_enable_canvas_texture_resolver_guards(void * arg0, void * arg1 /* cloned; caller retains its handle */);
+void flight_register_canvas_texture_resolver(void * arg0, const char * arg1, void * arg2 /* cloned; caller retains its handle */);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
+/* Caller owns the return value; call flight_free_canvas_view when done. */
+void * flight_create_canvas_view(void * arg0, double arg1, double arg2, double arg3, void * arg4 /* ownership transferred; do not use or free after call */);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
+void flight_destroy_canvas_view(void * arg0, void * arg1, void * arg2);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
+void flight_resize_canvas_view(void * arg0, void * arg1, double arg2, double arg3, double arg4);
+/* Caller owns the return value; call flight_free_canvas_render_state_options when done. */
+void * flight_canvas_render_infrastructure(void);
+/* Caller owns the return value; call flight_free_canvas_render_state_options when done. */
+void * flight_canvas_scene2d_render_preset(void);
+void flight_register_canvas_render_preset(void * arg0, void * arg1);
+void flight_register_canvas_scene2d_render_preset(void * arg0);
+/* Returns an owned copy of the key text, or NULL for a NULL handle. */
+/* Caller owns the return value; call flight_free_string when done. */
+char * flight_get_canvas_shape_command_key(void * arg0);
+/* Copies the borrowed UTF-8 text into key and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_canvas_shape_command_key(void * arg0, const char * arg1);
+bool flight_has_canvas_material_state_composite(void * arg0);
+bool flight_clear_canvas_material_state_composite(void * arg0);
+/* Caller owns the return value; call flight_free_string when done. */
+char * flight_get_canvas_material_state_composite(void * arg0);
+bool flight_set_canvas_material_state_composite(void * arg0, const char * arg1);
+bool flight_has_canvas_material_state_filter(void * arg0);
+bool flight_clear_canvas_material_state_filter(void * arg0);
+/* Caller owns the return value; call flight_free_string when done. */
+char * flight_get_canvas_material_state_filter(void * arg0);
+bool flight_set_canvas_material_state_filter(void * arg0, const char * arg1);
+bool flight_get_canvas_shape_draw_state_allow_smoothing(void * arg0);
+bool flight_set_canvas_shape_draw_state_allow_smoothing(void * arg0, bool arg1);
+double flight_get_canvas_shape_draw_state_bitmap_h(void * arg0);
+double flight_set_canvas_shape_draw_state_bitmap_h(void * arg0, double arg1);
+double flight_get_canvas_shape_draw_state_bitmap_w(void * arg0);
+double flight_set_canvas_shape_draw_state_bitmap_w(void * arg0, double arg1);
+double flight_get_canvas_shape_draw_state_current_x(void * arg0);
+double flight_set_canvas_shape_draw_state_current_x(void * arg0, double arg1);
+double flight_get_canvas_shape_draw_state_current_y(void * arg0);
+double flight_set_canvas_shape_draw_state_current_y(void * arg0, double arg1);
+bool flight_get_canvas_shape_draw_state_has_current_point(void * arg0);
+bool flight_set_canvas_shape_draw_state_has_current_point(void * arg0, bool arg1);
+bool flight_get_canvas_shape_draw_state_has_fill(void * arg0);
+bool flight_set_canvas_shape_draw_state_has_fill(void * arg0, bool arg1);
+bool flight_get_canvas_shape_draw_state_has_pending_path(void * arg0);
+bool flight_set_canvas_shape_draw_state_has_pending_path(void * arg0, bool arg1);
+bool flight_get_canvas_shape_draw_state_has_stroke(void * arg0);
+bool flight_set_canvas_shape_draw_state_has_stroke(void * arg0, bool arg1);
+/* Returns the line_scale_mode discriminant; 0 for a NULL handle. */
+uint32_t flight_get_canvas_shape_draw_state_line_scale_mode(void * arg0);
+/* Stores a valid line_scale_mode discriminant and returns true; a NULL handle or a value that names no variant returns false and changes nothing. */
+bool flight_set_canvas_shape_draw_state_line_scale_mode(void * arg0, uint32_t arg1);
+double flight_get_canvas_shape_draw_state_stroke_width(void * arg0);
+double flight_set_canvas_shape_draw_state_stroke_width(void * arg0, double arg1);
+double flight_get_canvas_shape_draw_state_subpath_start_x(void * arg0);
+double flight_set_canvas_shape_draw_state_subpath_start_x(void * arg0, double arg1);
+double flight_get_canvas_shape_draw_state_subpath_start_y(void * arg0);
+double flight_set_canvas_shape_draw_state_subpath_start_y(void * arg0, double arg1);
+/* Returns an owned copy of the winding_rule text, or NULL for a NULL handle. */
+/* Caller owns the return value; call flight_free_string when done. */
+char * flight_get_canvas_shape_draw_state_winding_rule(void * arg0);
+/* Copies the borrowed UTF-8 text into winding_rule and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
+bool flight_set_canvas_shape_draw_state_winding_rule(void * arg0, const char * arg1);
+uint32_t flight_get_canvas_render_pass_viewport_height(void * arg0);
+uint32_t flight_set_canvas_render_pass_viewport_height(void * arg0, uint32_t arg1);
+uint32_t flight_get_canvas_render_pass_viewport_width(void * arg0);
+uint32_t flight_set_canvas_render_pass_viewport_width(void * arg0, uint32_t arg1);
+bool flight_has_canvas_render_state_options_image_smoothing_enabled(void * arg0);
+bool flight_clear_canvas_render_state_options_image_smoothing_enabled(void * arg0);
+bool flight_get_canvas_render_state_options_image_smoothing_enabled(void * arg0, bool * arg1);
+bool flight_set_canvas_render_state_options_image_smoothing_enabled(void * arg0, bool arg1);
+bool flight_has_canvas_render_state_options_image_smoothing_quality(void * arg0);
+bool flight_clear_canvas_render_state_options_image_smoothing_quality(void * arg0);
+/* Caller owns the return value; call flight_free_string when done. */
+char * flight_get_canvas_render_state_options_image_smoothing_quality(void * arg0);
+bool flight_set_canvas_render_state_options_image_smoothing_quality(void * arg0, const char * arg1);
+bool flight_has_canvas_render_state_options_pixel_ratio(void * arg0);
+bool flight_clear_canvas_render_state_options_pixel_ratio(void * arg0);
+bool flight_get_canvas_render_state_options_pixel_ratio(void * arg0, double * arg1);
+bool flight_set_canvas_render_state_options_pixel_ratio(void * arg0, double arg1);
+bool flight_has_canvas_render_state_options_round_pixels(void * arg0);
+bool flight_clear_canvas_render_state_options_round_pixels(void * arg0);
+bool flight_get_canvas_render_state_options_round_pixels(void * arg0, bool * arg1);
+bool flight_set_canvas_render_state_options_round_pixels(void * arg0, bool arg1);
+bool flight_has_canvas_render_state_options_scene_graph_sync_policy(void * arg0);
+bool flight_clear_canvas_render_state_options_scene_graph_sync_policy(void * arg0);
+bool flight_get_canvas_render_state_options_scene_graph_sync_policy(void * arg0, uint32_t * arg1);
+bool flight_set_canvas_render_state_options_scene_graph_sync_policy(void * arg0, uint32_t arg1);
+uint32_t flight_get_canvas_render_target_color_attachments(void * arg0);
+uint32_t flight_set_canvas_render_target_color_attachments(void * arg0, uint32_t arg1);
+uint32_t flight_get_canvas_render_target_height(void * arg0);
+uint32_t flight_set_canvas_render_target_height(void * arg0, uint32_t arg1);
+uint32_t flight_get_canvas_render_target_width(void * arg0);
+uint32_t flight_set_canvas_render_target_width(void * arg0, uint32_t arg1);
+uint32_t flight_get_canvas_render_texture_explanation_height(void * arg0);
+uint32_t flight_set_canvas_render_texture_explanation_height(void * arg0, uint32_t arg1);
+uint32_t flight_get_canvas_render_texture_explanation_width(void * arg0);
+uint32_t flight_set_canvas_render_texture_explanation_width(void * arg0, uint32_t arg1);
+bool flight_get_canvas_render_texture_pool_destroyed(void * arg0);
+bool flight_set_canvas_render_texture_pool_destroyed(void * arg0, bool arg1);
+bool flight_has_canvas_render_texture_pool_owner(void * arg0);
+bool flight_clear_canvas_render_texture_pool_owner(void * arg0);
+bool flight_get_canvas_render_texture_pool_owner(void * arg0, void * arg1);
+bool flight_set_canvas_render_texture_pool_owner(void * arg0, uint64_t arg1);
+double flight_get_canvas_view_height(void * arg0);
+double flight_set_canvas_view_height(void * arg0, double arg1);
+double flight_get_canvas_view_pixel_ratio(void * arg0);
+double flight_set_canvas_view_pixel_ratio(void * arg0, double arg1);
+double flight_get_canvas_view_width(void * arg0);
+double flight_set_canvas_view_width(void * arg0, double arg1);
 bool flight_collect_lottie_counts(void * arg0, const char * arg1);
 void flight_get_lottie_feature_names(void * arg0);
 /* Caller owns the return value; call flight_free_lottie_document_import_result when done. */
@@ -18044,6 +19426,107 @@ bool flight_has_svg_viewport_options_y(void * arg0);
 bool flight_clear_svg_viewport_options_y(void * arg0);
 bool flight_get_svg_viewport_options_y(void * arg0, double * arg1);
 bool flight_set_svg_viewport_options_y(void * arg0, double arg1);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+bool flight_are_gl_color_adjustment_guards_enabled(void * arg0);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+void flight_enable_gl_color_adjustment_guards(void * arg0, void * arg1 /* cloned; caller retains its handle */);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+bool flight_are_gl_custom_shader_batch_guards_enabled(void * arg0);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+void flight_enable_gl_custom_shader_batch_guards(void * arg0, void * arg1 /* cloned; caller retains its handle */);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+void flight_enable_gl_stroke_path_tessellation(void * arg0);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+void flight_explain_gl_scene2d_coverage(void * arg0, void * arg1, void * arg2, void * arg3);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+bool flight_has_gl_scene2d_coverage(void * arg0, void * arg1);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+/* Caller owns the return value; call flight_free_gl_render_state when done. */
+void * flight_create_gl_cache_state(void * arg0, void * arg1);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+void flight_enable_gl_render_cache(void * arg0);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+bool flight_refresh_gl_render_cache(void * arg0, void * arg1, void * arg2, void * arg3, const FlightNode * arg4, void * arg5);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+void flight_enable_gl_clip_support(void * arg0);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+/* Caller owns the return value; call flight_free_string when done. */
+char * flight_explain_gl_vector_clip(void * arg0);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+void flight_register_gl_color_adjustment_material_feature(void * arg0);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+/* Caller owns the return value; call flight_free_gl_custom_shader_batch_explanation when done. */
+void * flight_explain_gl_custom_shader_batch(void * arg0, void * arg1, const FlightNode * arg2);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+void flight_register_gl_custom_batch_shader(void * arg0, const char * arg1, const char * arg2, const char * arg3);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+void flight_render_gl_scene2d(void * arg0, void * arg1, void * arg2, const FlightNode * arg3, void * arg4);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+/* Caller owns the return value; call flight_free_gl_shape_rasterizer when done. */
+FlightGlShapeRasterizer * flight_get_gl_shape_rasterizer(void * arg0);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+void flight_register_gl_shape_rasterizer(void * arg0, const FlightGlShapeRasterizer * arg1 /* cloned; caller retains its handle */);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+void flight_register_gl_standard_material(void * arg0);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+void flight_enable_gl_text_input(void * arg0);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+/* Caller owns the return value; call flight_free_gl_texture_render_target when done. */
+void * flight_create_gl_velocity_target(void * arg0, double arg1, double arg2);
+/* Returns a new owned GlVelocityWriter holding the SDK function gl_node2d_velocity_writer as a value, for any function that takes a GlVelocityWriter. Release it with flight_free_gl_velocity_writer. */
+/* Caller owns the return value; call flight_free_gl_velocity_writer when done. */
+FlightGlVelocityWriter * flight_gl_node2d_velocity_writer(void);
+/* Returns a new owned GlVelocityWriter holding the SDK function gl_particle_emitter2d_velocity_writer as a value, for any function that takes a GlVelocityWriter. Release it with flight_free_gl_velocity_writer. */
+/* Caller owns the return value; call flight_free_gl_velocity_writer when done. */
+FlightGlVelocityWriter * flight_gl_particle_emitter2d_velocity_writer(void);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+void flight_register_gl_velocity_writer(void * arg0, const char * arg1, const FlightGlVelocityWriter * arg2);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+void flight_render_gl_velocity(void * arg0, const FlightNode * arg1, void * arg2, void * arg3);
+/* Caller owns the return value; call flight_free_gl_render_state_options when done. */
+void * flight_gl_render_infrastructure(void);
+/* Caller owns the return value; call flight_free_gl_render_state_options when done. */
+void * flight_gl_scene2d_render_preset(void);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+double flight_get_gl_shape_renderer_data_alloc_h(void * arg0);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+double flight_set_gl_shape_renderer_data_alloc_h(void * arg0, double arg1);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+double flight_get_gl_shape_renderer_data_alloc_w(void * arg0);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+double flight_set_gl_shape_renderer_data_alloc_w(void * arg0, double arg1);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+int64_t flight_get_gl_shape_renderer_data_last_content_id(void * arg0);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+int64_t flight_set_gl_shape_renderer_data_last_content_id(void * arg0, int64_t arg1);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+double flight_get_gl_shape_renderer_data_last_h(void * arg0);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+double flight_set_gl_shape_renderer_data_last_h(void * arg0, double arg1);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+double flight_get_gl_shape_renderer_data_last_pixel_ratio_x(void * arg0);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+double flight_set_gl_shape_renderer_data_last_pixel_ratio_x(void * arg0, double arg1);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+double flight_get_gl_shape_renderer_data_last_pixel_ratio_y(void * arg0);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+double flight_set_gl_shape_renderer_data_last_pixel_ratio_y(void * arg0, double arg1);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+double flight_get_gl_shape_renderer_data_last_w(void * arg0);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+double flight_set_gl_shape_renderer_data_last_w(void * arg0, double arg1);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+double flight_get_gl_shape_renderer_data_max_texture_size(void * arg0);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+double flight_set_gl_shape_renderer_data_max_texture_size(void * arg0, double arg1);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+int64_t flight_get_gl_shape_renderer_data_mesh_version(void * arg0);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+int64_t flight_set_gl_shape_renderer_data_mesh_version(void * arg0, int64_t arg1);
+/* Returns the status discriminant; 0 for a NULL handle. */
+uint32_t flight_get_gl_custom_shader_batch_explanation_status(void * arg0);
+/* Stores a valid status discriminant and returns true; a NULL handle or a value that names no variant returns false and changes nothing. */
+bool flight_set_gl_custom_shader_batch_explanation_status(void * arg0, uint32_t arg1);
 void flight_register_lottie_scene2d_document_importer(void * arg0);
 void flight_register_rive_scene2d_document_importer(void * arg0, void * arg1);
 void flight_register_svg_scene2d_document_importer(void * arg0);
@@ -18054,6 +19537,7 @@ void flight_disable_scene2d_resource_failure_guards(void * arg0);
 void flight_enable_scene2d_resource_failure_guards(void * arg0, void * arg1, double (*arg2)(void *), void * arg3, void (*arg4)(void *));
 /* On successful completion, caller owns the callback value; call flight_free_scene2_daudio_resources when done. */
 void flight_load_scene2d_audio_resources(void * arg0, void * arg1, void * arg2, void (*arg3)(void *, void *, char *), void * arg4);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 /* On successful completion, caller owns the callback value; call flight_free_scene2_dimage_resources when done. */
 void flight_load_scene2d_image_resources(void * arg0, void * arg1, void * arg2, void * arg3, void * arg4, void (*arg5)(void *, void *, char *), void * arg6);
 void flight_resolve_scene2d_resources(void * arg0, void * arg1, void * arg2, void * arg3);
@@ -19941,6 +21425,173 @@ bool flight_set_three_ds_material_entry_key(void * arg0, const char * arg1);
 char * flight_get_three_ds_pivot_entry_key(void * arg0);
 /* Copies the borrowed UTF-8 text into key and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
 bool flight_set_three_ds_pivot_entry_key(void * arg0, const char * arg1);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+void flight_register_gl_anisotropy_pbr_extension(void * arg0);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+void flight_register_gl_clearcoat_pbr_extension(void * arg0);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+bool flight_are_gl_pbr_extension_guards_enabled(void * arg0);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+void flight_enable_gl_pbr_extension_guards(void * arg0, void * arg1 /* cloned; caller retains its handle */);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+bool flight_are_gl_scene3d_color_space_guards_enabled(void * arg0);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+void flight_enable_gl_scene3d_color_space_guards(void * arg0, void * arg1 /* cloned; caller retains its handle */);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+bool flight_are_gl_scene3d_custom_shader_guards_enabled(void * arg0);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+void flight_enable_gl_scene3d_custom_shader_guards(void * arg0, void * arg1 /* cloned; caller retains its handle */);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+bool flight_are_gl_scene3d_deform_guards_enabled(void * arg0);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+void flight_enable_gl_scene3d_deform_guards(void * arg0, void * arg1 /* cloned; caller retains its handle */);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+bool flight_are_gl_scene3d_forward_light_selection_guards_enabled(void * arg0);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+void flight_enable_gl_scene3d_forward_light_selection_guards(void * arg0, void * arg1 /* cloned; caller retains its handle */);
+/* Caller owns the return value; call flight_free_mesh_geometry_uv_set_explanation when done. */
+void * flight_explain_gl_mesh_geometry_uv_sets(void * arg0, const uint32_t * arg1, size_t arg2);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+void flight_explain_gl_scene3d_coverage(void * arg0, void * arg1, void * arg2, void * arg3);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+bool flight_has_gl_scene3d_coverage(void * arg0, void * arg1);
+/* Caller owns the return value; call flight_free_scene3_dforward_light_selection_explanation when done. */
+void * flight_explain_gl_scene3d_forward_light_selection(void * arg0, void * arg1);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+void flight_register_gl_blinn_phong_material(void * arg0);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+/* Borrowed return; do not free; valid while the state input handle remains alive. */
+void * flight_get_gl_custom_material_shader_source(void * arg0, const char * arg1);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+void flight_register_gl_custom_material_shader(void * arg0, const char * arg1, void * arg2);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+void flight_register_gl_custom_shader_material(void * arg0);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+void flight_register_gl_depth_material(void * arg0);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+void flight_register_gl_emissive_material(void * arg0);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+void flight_render_gl_environment_capture(void * arg0, void * arg1, const FlightNode * arg2, void * arg3, void * arg4, void * arg5);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+void flight_bake_gl_environment_capture_ibl(void * arg0, void * arg1, double arg2);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+void flight_bake_gl_environment_ibl(void * arg0, void * arg1);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+void flight_render_gl_environment_skybox(void * arg0, void * arg1, void * arg2, double arg3);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+void flight_register_gl_extended_pbr_material(void * arg0);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+void flight_register_gl_lambert_material(void * arg0);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+void flight_register_gl_matcap_material(void * arg0);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+/* Borrowed return; do not free; valid while the process remains alive. */
+void * flight_get_gl_mesh_material_renderer(void * arg0, const char * arg1);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+void flight_register_gl_mesh_material_renderer(void * arg0, const char * arg1, void * arg2);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+/* Borrowed return; do not free; valid while the process remains alive. */
+void * flight_resolve_gl_mesh_material_renderer__material2_dfields(void * arg0, void * arg1);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+/* Borrowed return; do not free; valid while the process remains alive. */
+void * flight_resolve_gl_mesh_material_renderer__material3_dfields(void * arg0, void * arg1);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+/* Borrowed return; do not free; valid while the process remains alive. */
+void * flight_resolve_gl_mesh_material_renderer__material_fields(void * arg0, void * arg1);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+/* Borrowed return; do not free; valid while the process remains alive. */
+void * flight_resolve_gl_mesh_material_renderer__shaded_material(void * arg0, void * arg1);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+/* Borrowed return; do not free; valid while the process remains alive. */
+void * flight_resolve_gl_mesh_material_renderer__standard_material(void * arg0, void * arg1);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+void flight_register_gl_mesh_skinning(void * arg0);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+void flight_register_gl_normal_material(void * arg0);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+void flight_register_gl_particle_emitter3d_pass(void * arg0);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+/* Caller owns the return value; call flight_explain_gl_pbr_extensions_result_free when done. */
+void * flight_explain_gl_pbr_extensions(void * arg0, const void * const * arg1, size_t arg2);
+size_t flight_explain_gl_pbr_extensions_result_len(void * arg0);
+/* Borrowed return; do not free; valid while the flight_explain_gl_pbr_extensions result handle remains alive. */
+void * flight_explain_gl_pbr_extensions_result_get(void * arg0, size_t arg1);
+void flight_explain_gl_pbr_extensions_result_free(void * arg0);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+/* Borrowed return; do not free; valid while the process remains alive. */
+void * flight_get_gl_pbr_extension_registration(void * arg0, const char * arg1);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+void flight_register_gl_pbr_extension(void * arg0, const char * arg1, void * arg2);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+void flight_set_gl_pbr_transmission_scene_color(void * arg0, void * arg1);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+void flight_register_gl_phong_material(void * arg0);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+float flight_get_gl_scene3d_time(void * arg0);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+void flight_set_gl_scene3d_time(void * arg0, float arg1);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+void flight_register_built_in_gl_modifier_snippets(void * arg0);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+void flight_register_gl_shaded_material(void * arg0);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+void flight_register_gl_modifier_snippet(void * arg0, void * arg1);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+/* Borrowed return; do not free; valid while the process remains alive. */
+void * flight_resolve_gl_modifier_snippet(void * arg0, const char * arg1);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+void flight_render_gl_scene3d_shadow_map(void * arg0, const FlightNode * arg1, void * arg2, void * arg3);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+void flight_register_gl_specular_glossiness_pbr_material(void * arg0);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+void flight_register_gl_toon_material(void * arg0);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+void flight_register_gl_unlit_material(void * arg0);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+void flight_register_gl_vertex_color_material(void * arg0);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+void flight_register_gl_wireframe_material(void * arg0);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+void flight_register_gl_iridescence_pbr_extension(void * arg0);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+void flight_prepare_gl_scene3d_forward_lights(void * arg0, void * arg1, void * arg2, void * arg3);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+void flight_present_gl_scene3d(void * arg0, void * arg1, const FlightNode * arg2, void * arg3, void * arg4);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+void flight_register_gl_standard_pbr_material(void * arg0);
+/* Caller owns the return value; call flight_free_gl_render_state_options when done. */
+void * flight_gl_scene3d_render_preset(void);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+void flight_register_gl_sheen_pbr_extension(void * arg0);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+void flight_register_gl_specular_pbr_extension(void * arg0);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+void flight_register_gl_transmission_volume_pbr_extension(void * arg0);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+void flight_register_gl_wrapped_diffuse_pbr_extension(void * arg0);
+uint32_t flight_get_gl_pbr_transmission_scene_color_height(void * arg0);
+uint32_t flight_set_gl_pbr_transmission_scene_color_height(void * arg0, uint32_t arg1);
+uint32_t flight_get_gl_pbr_transmission_scene_color_mip_level_count(void * arg0);
+uint32_t flight_set_gl_pbr_transmission_scene_color_mip_level_count(void * arg0, uint32_t arg1);
+uint32_t flight_get_gl_pbr_transmission_scene_color_width(void * arg0);
+uint32_t flight_set_gl_pbr_transmission_scene_color_width(void * arg0, uint32_t arg1);
+size_t flight_get_gl_scene3_dforward_light_list_mesh_count(void * arg0);
+size_t flight_set_gl_scene3_dforward_light_list_mesh_count(void * arg0, size_t arg1);
+bool flight_has_gl_environment_capture_options_far(void * arg0);
+bool flight_clear_gl_environment_capture_options_far(void * arg0);
+bool flight_get_gl_environment_capture_options_far(void * arg0, double * arg1);
+bool flight_set_gl_environment_capture_options_far(void * arg0, double arg1);
+bool flight_has_gl_environment_capture_options_near(void * arg0);
+bool flight_clear_gl_environment_capture_options_near(void * arg0);
+bool flight_get_gl_environment_capture_options_near(void * arg0, double * arg1);
+bool flight_set_gl_environment_capture_options_near(void * arg0, double arg1);
+/* Returns the code discriminant; 0 for a NULL handle. */
+uint32_t flight_get_gl_pbr_extension_issue_code(void * arg0);
+/* Stores a valid code discriminant and returns true; a NULL handle or a value that names no variant returns false and changes nothing. */
+bool flight_set_gl_pbr_extension_issue_code(void * arg0, uint32_t arg1);
+bool flight_get_mesh_geometry_uv_set_explanation_samples_at_origin(void * arg0);
+bool flight_set_mesh_geometry_uv_set_explanation_samples_at_origin(void * arg0, bool arg1);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 /* On successful completion, caller owns the callback value; call flight_free_scene3_ddocument_ref when done. */
 void flight_load_scene3d_document_from_awd2_url(void * arg0, const char * arg1, void * arg2, void * arg3, void * arg4, void (*arg5)(void *, void *, char *), void * arg6);
 bool flight_are_scene3d_resource_failure_guards_enabled(void * arg0);
@@ -19950,14 +21601,19 @@ void flight_disable_scene3d_resource_failure_guards(void * arg0);
 void * flight_enable_scene3d_resource_failure_guards(void * arg0, void * arg1, double (*arg2)(void *), void * arg3, void (*arg4)(void *));
 void flight_explain_scene3d_resource_coverage(void * arg0, void * arg1, void * arg2, void * arg3);
 void flight_get_scene3d_resource_textures(void * arg0, void * arg1);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 /* On successful completion, caller owns the callback value; call flight_free_scene3_ddocument_ref when done. */
 void flight_load_scene3d_document_from_glb_url_with_core_feature_handlers(void * arg0, const char * arg1, const void * const * arg2, size_t arg3, void * arg4, void * arg5, void (*arg6)(void *, void *, char *), void * arg7);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 /* On successful completion, caller owns the callback value; call flight_free_scene3_ddocument_ref when done. */
 void flight_load_scene3d_document_from_gltf_url_with_core_feature_handlers(void * arg0, const char * arg1, const void * const * arg2, size_t arg3, void * arg4, void * arg5, void (*arg6)(void *, void *, char *), void * arg7);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 /* On successful completion, caller owns the callback value; call flight_free_scene3_ddocument_ref when done. */
 void flight_load_scene3d_document_from_glb_url(void * arg0, const char * arg1, void * arg2, void * arg3, void (*arg4)(void *, void *, char *), void * arg5);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 /* On successful completion, caller owns the callback value; call flight_free_scene3_ddocument_ref when done. */
 void flight_load_scene3d_document_from_gltf_url(void * arg0, const char * arg1, void * arg2, void * arg3, void (*arg4)(void *, void *, char *), void * arg5);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 /* Caller owns the return value; call flight_free_image_resource_fetch when done. */
 void * flight_create_web_image_resource_fetch(void * arg0);
 /* Caller owns the return value; call flight_free_string when done. */
@@ -19966,10 +21622,13 @@ char * flight_resolve_image_resource_uri(const char * arg0, const char * arg1);
 void flight_load_scene3d_resources(void * arg0, void * arg1, void * arg2, void (*arg3)(void *, bool, char *), void * arg4);
 /* complete_fn runs exactly once: complete_fn(complete_ctx, true, NULL) when the operation fulfils, or complete_fn(complete_ctx, false, error) when it rejects, refuses an argument, panics or is dropped before it settles (a host that discards a pending operation), where error is a caller-owned string released with flight_free_string. A NULL complete_fn starts nothing. A dropped completion runs on whichever thread releases the operation, which may be inside host teardown, so complete_fn should not call back into that host; an operation its host keeps pending forever never completes. */
 void flight_wait_for_scene3d_resource_resolver(void * arg0, void (*arg1)(void *, bool, char *), void * arg2);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 /* On successful completion, caller owns the callback value; call flight_free_scene3_ddocument_ref when done. */
 void flight_load_scene3d_document_from_md2_url(void * arg0, const char * arg1, void * arg2, void * arg3, void (*arg4)(void *, void *, char *), void * arg5);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 /* On successful completion, caller owns the callback value; call flight_free_scene3_ddocument_ref when done. */
 void flight_load_scene3d_document_from_md5_mesh_url(void * arg0, const char * arg1, void * arg2, void * arg3, void (*arg4)(void *, void *, char *), void * arg5);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 /* On successful completion, caller owns the callback value; call flight_free_scene3_ddocument_ref when done. */
 void flight_load_scene3d_document_from_obj_url(void * arg0, const char * arg1, void * arg2, void * arg3, void * arg4, void (*arg5)(void *, void *, char *), void * arg6);
 /* On successful completion, caller owns the callback value; call flight_free_texture_source_ref when done. */
@@ -19982,18 +21641,23 @@ void * flight_update_scene3d_resource_streaming(void * arg0, void * arg1, void *
 void * flight_reveal_scene3d_resources_on_resolve(void * arg0, void * arg1, void * arg2, void * arg3);
 /* Caller owns the return value; call flight_free_string when done. */
 char * flight_get_scene3d_document_base_path_from_url(const char * arg0);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 /* On successful completion, caller owns the callback value; call flight_free_array_buffer_view when done. */
 void flight_load_scene3d_document_bytes_from_url(void * arg0, const char * arg1, void * arg2, void * arg3, void (*arg4)(void *, void *, char *), void * arg5);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 /* On successful completion, caller owns the callback value; call flight_free_string when done. */
 void flight_load_scene3d_document_text_from_url(void * arg0, const char * arg1, void * arg2, void * arg3, void (*arg4)(void *, char *, char *), void * arg5);
 void flight_set_scene3d_document_resource_base_path_from_url(void * arg0, const char * arg1);
 size_t flight_retry_failed_scene3d_resources(void * arg0, void * arg1, void * arg2);
 /* Caller owns the return value; call flight_free_scene3_d_ref when done. */
 void * flight_create_scene3d_resource_streaming_scene(void * arg0, int32_t arg1);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 /* Caller owns the return value; call flight_free_scene3_dresource_resolver_context when done. */
 void * flight_create_scene3d_resource_resolver_context(void * arg0, void * arg1);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 /* Caller owns the return value; call flight_free_scene3_dresource_resolver_ref when done. */
 void * flight_create_built_in_scene3d_resource_resolver(void * arg0, void * arg1, void * arg2);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 /* Caller owns the return value; call flight_free_scene3_dresource_resolver_ref when done. */
 void * flight_create_scene3d_resource_resolver(void * arg0, void * arg1, void * arg2);
 void flight_dispose_scene3d_resource_resolver(void * arg0);
@@ -20001,6 +21665,7 @@ void flight_dispose_scene3d_resource_resolver(void * arg0);
 void * flight_enable_scene3d_resource_signals(void * arg0);
 /* Caller owns the return value; call flight_free_scene3_dresource_signals_ref when done. */
 void * flight_get_scene3d_resource_signals(void * arg0);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 /* On successful completion, caller owns the callback value; call flight_free_scene3_ddocument_ref when done. */
 void flight_load_scene3d_document_from_3ds_url(void * arg0, const char * arg1, void * arg2, void * arg3, void (*arg4)(void *, void *, char *), void * arg5);
 bool flight_has_scene3_dresource_resolver_options_max_concurrent(void * arg0);
@@ -20149,20 +21814,29 @@ void flight_dip_to_screen_point(void * arg0, void * arg1, void * arg2);
 void flight_dip_to_screen_rect(void * arg0, void * arg1, void * arg2);
 void flight_dispose_screen_permission_change(void * arg0);
 void flight_dispose_screen_signals(void * arg0);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 void flight_get_primary_screen(void * arg0, void * arg1);
 void flight_get_screen_bounds(void * arg0, void * arg1);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 bool flight_get_screen_by_id(void * arg0, void * arg1, void * arg2, double arg3);
 /* Caller owns the return value; call flight_free_screen_mode when done. */
 void * flight_get_screen_closest_display_mode(void * arg0, double arg1, double arg2, double arg3);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 void flight_get_screen_containing_rect(void * arg0, void * arg1, void * arg2, void * arg3);
 void flight_get_screen_current_mode(void * arg0, void * arg1);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 void flight_get_screen_cursor_position(void * arg0, void * arg1);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 void flight_get_screen_cursor_screen(void * arg0, void * arg1, void * arg2);
 void flight_get_screen_detail_permission(void * arg0, void (*arg1)(void *, uint32_t, char *), void * arg2);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 bool flight_get_screen_display_modes(void * arg0, void * arg1, double arg2);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 void flight_get_screen_nearest_point(void * arg0, void * arg1, void * arg2, void * arg3);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 void flight_get_screen_nearest_rect(void * arg0, void * arg1, void * arg2, void * arg3);
 void flight_get_screen_work_area(void * arg0, void * arg1);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 void flight_get_screens(void * arg0, void * arg1);
 void flight_request_screen_details(void * arg0, void (*arg1)(void *, bool, char *), void * arg2);
 /* An input may be the same object as out: the call reads its value as it was before the call and writes out as for distinct objects. NULL out or input is refused without writing anything. */
@@ -21144,6 +22818,7 @@ size_t flight_move_shell_items_to_trash_result_len(void * arg0);
 /* Borrowed return; do not free; valid while the flight_move_shell_items_to_trash result handle remains alive. */
 void * flight_move_shell_items_to_trash_result_get(void * arg0, size_t arg1);
 void flight_move_shell_items_to_trash_result_free(void * arg0);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 /* On successful completion, caller owns the callback value; call flight_free_shell_external_outcome when done. */
 void flight_open_shell_external_url(void * arg0, const char * arg1, void * arg2, void (*arg3)(void *, void *, char *), void * arg4);
 /* On successful completion, caller owns the callback value; call flight_free_shell_path_open_outcome when done. */
@@ -22917,25 +24592,33 @@ bool flight_set_abort_error_name(void * arg0, const char * arg1);
 char * flight_get_abort_error_message(void * arg0);
 /* Copies the borrowed UTF-8 text into message and returns true; a NULL handle, NULL text or invalid UTF-8 returns false and changes nothing. */
 bool flight_set_abort_error_message(void * arg0, const char * arg1);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 /* Caller owns the return value; call flight_free_canvas_surface_ref when done. */
 void * flight_create_canvas_surface(void * arg0, void * arg1, double arg2, double arg3, void * arg4);
 /* The handle parameter is a borrowed CanvasSurface carrier. The wrapper clones its private NativeSurfaceHandle for the new surface; the caller retains the source surface and must keep its host-owned drawable alive while either surface is used. NULL is refused. */
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 /* Caller owns the return value; call flight_free_canvas_surface_ref when done. */
 void * flight_create_canvas_surface_from_native_handle(void * arg0, void * arg1, void * arg2);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 void flight_destroy_canvas_surface(void * arg0, void * arg1);
 /* Caller owns the return value; call flight_free_canvas_text_raster when done. */
 void * flight_create_canvas_text_raster(void);
 /* Caller owns the return value; call flight_free_canvas_text_raster_explanation when done. */
 void * flight_create_canvas_text_raster_explanation(void);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 void flight_explain_canvas_text_raster(void * arg0, void * arg1, void * arg2);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 bool flight_set_canvas_text_raster(void * arg0, void * arg1, void * arg2);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 void flight_resize_surface(void * arg0, void * arg1, float arg2, float arg3);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 void flight_set_surface_display_size(void * arg0, void * arg1, float arg2, float arg3);
 /* Caller owns the return value; call flight_free_surface_fit when done. */
 void * flight_create_surface_fit(void);
 void flight_compute_surface_fit(void * arg0, float arg1, float arg2, float arg3, float arg4, uint32_t arg5);
 /* Caller owns the return value; call flight_free_wgpu_host_acquisition when done. */
 void * flight_create_wgpu_host_acquisition(void);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 void flight_attach_window_render_state(void * arg0, void * arg1, void * arg2);
 void flight_detach_window_render_state(void * arg0);
 bool flight_has_canvas_rendering_context2_dsettings_alpha(void * arg0);
@@ -23834,6 +25517,7 @@ float flight_text_layout_gutter(void);
 void * flight_create_text_layout_group(void * arg0 /* cloned; caller retains its handle */);
 /* Caller owns the return value; call flight_free_text_layout_measure_state when done. */
 void * flight_create_text_layout_measure_state(void);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 /* Caller owns the return value; call flight_free_text_measure_function when done. */
 void * flight_get_text_layout_measure_provider(void * arg0, void * arg1);
 void flight_set_text_layout_measure_provider(void * arg0, void * arg1 /* cloned; caller retains its handle */);
@@ -24027,20 +25711,25 @@ bool flight_get_text_segmenter_explanation_intl_segmenter_available(void * arg0)
 bool flight_set_text_segmenter_explanation_intl_segmenter_available(void * arg0, bool arg1);
 void flight_disable_text_shaper_guards(void * arg0);
 void flight_enable_text_shaper_guards(void * arg0, void * arg1, double (*arg2)(void *), void * arg3, void (*arg4)(void *));
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 /* Caller owns the return value; call flight_free_backend_operation_explanation when done. */
 void * flight_explain_text_shaper_operation(void * arg0, uint32_t arg1);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 bool flight_has_text_shaper_operation(void * arg0, uint32_t arg1);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 float flight_measure_text(void * arg0, const char * arg1, void * arg2);
 /* Caller owns the return value; call flight_free_text_shaper_cache when done. */
 void * flight_create_text_shaper_cache(void);
 void flight_clear_text_shaper_cache(void * arg0);
 void flight_dispose_text_shaper_cache(void * arg0);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 /* Caller owns the return value; call flight_free_shaped_run_ref when done. */
 void * flight_shape_text_run_cached(void * arg0, void * arg1, const char * arg2, void * arg3, void * arg4);
 void flight_get_caret_positions_for_run(void * arg0, void * arg1);
 int32_t flight_get_cluster_for_index(void * arg0, int32_t arg1);
 bool flight_get_index_range_for_cluster(void * arg0, int32_t arg1, int32_t arg2, int32_t * arg3, int32_t * arg4);
 void flight_itemize_text(void * arg0, const char * arg1, void * arg2, void * arg3);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 /* Caller owns the return value; call flight_shape_text_runs_result_free when done. */
 void * flight_shape_text_runs(void * arg0, const char * arg1, void * arg2, void * arg3);
 size_t flight_shape_text_runs_result_len(void * arg0);
@@ -24055,22 +25744,33 @@ void flight_release_shaped_run(void * arg0, void * arg1);
 /* Caller owns the return value; call flight_free_shaped_run_ref when done. */
 void * flight_create_shaped_run(void);
 void flight_clear_shaped_run(void * arg0);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 int32_t flight_get_code_point_for_glyph(void * arg0, int32_t arg1, void * arg2);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 /* Caller owns the return value; call flight_free_font_metrics when done. */
 void * flight_get_font_metrics(void * arg0, void * arg1);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 bool flight_get_font_metrics_into(void * arg0, void * arg1, void * arg2);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 float flight_get_font_unit_scale(void * arg0, void * arg1);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 /* Caller owns the return value; call flight_free_glyph_extents when done. */
 void * flight_get_glyph_extents(void * arg0, int32_t arg1, void * arg2);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 size_t flight_get_glyph_extents_batch(void * arg0, void * arg1, const int32_t * arg2, size_t arg3, void * arg4);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 bool flight_get_glyph_extents_into(void * arg0, void * arg1, int32_t arg2, void * arg3);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 int32_t flight_get_glyph_index_for_code_point(void * arg0, int32_t arg1, void * arg2);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 /* Caller owns the return value; call flight_free_string when done. */
 char * flight_get_glyph_name(void * arg0, int32_t arg1, void * arg2);
 bool flight_get_shaped_run_glyph_into(void * arg0, void * arg1, size_t arg2);
 bool flight_set_shaped_run_glyph_position(void * arg0, size_t arg1, float arg2, float arg3, float arg4, float arg5);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 /* Caller owns the return value; call flight_free_shaped_run_ref when done. */
 void * flight_shape_text_run(void * arg0, const char * arg1, void * arg2, void * arg3);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 bool flight_shape_text_run_into(void * arg0, void * arg1, const char * arg2, void * arg3, void * arg4);
 /* Caller owns the return value; call flight_free_text_shaper_signals_state when done. */
 void * flight_create_text_shaper_signals_state(void);
@@ -24382,12 +26082,16 @@ void flight_dispose_texture_atlas(void * arg0);
 size_t flight_get_texture_atlas_byte_size(void * arg0);
 /* Caller owns the return value; call flight_free_texture_atlas_ref when done. */
 void * flight_create_texture_atlas_from_image_resource(void * arg0);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 /* On successful completion, caller owns the callback value; call flight_free_texture_atlas_ref when done. */
 void flight_load_texture_atlas_from_base64(void * arg0, const char * arg1, const char * arg2, void * arg3, void (*arg4)(void *, void *, char *), void * arg5);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 /* On successful completion, caller owns the callback value; call flight_free_texture_atlas_ref when done. */
 void flight_load_texture_atlas_from_blob(void * arg0, void * arg1, void * arg2, void (*arg3)(void *, void *, char *), void * arg4);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 /* On successful completion, caller owns the callback value; call flight_free_texture_atlas_ref when done. */
 void flight_load_texture_atlas_from_bytes(void * arg0, const uint8_t * arg1, size_t arg2, const char * arg3, void * arg4, void (*arg5)(void *, void *, char *), void * arg6);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 /* On successful completion, caller owns the callback value; call flight_free_texture_atlas_ref when done. */
 void flight_load_texture_atlas_from_url(void * arg0, const char * arg1, int32_t arg2, void * arg3, void (*arg4)(void *, void *, char *), void * arg5);
 /* Caller owns the return value; call flight_free_grid_slice_options when done. */
@@ -25731,42 +27435,60 @@ int32_t flight_get_velocity_sample_explicit_frame_id(void * arg0);
 int32_t flight_set_velocity_sample_explicit_frame_id(void * arg0, int32_t arg1);
 int32_t flight_get_velocity_field_frame_id(void * arg0);
 int32_t flight_set_velocity_field_frame_id(void * arg0, int32_t arg1);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 bool flight_can_play_video_type(void * arg0, const char * arg1);
 /* Caller owns the return value; call flight_free_string when done. */
 char * flight_detect_video_mime_type(const uint8_t * arg0, size_t arg1);
 /* Caller owns the return value; call flight_free_string when done. */
 char * flight_infer_video_mime_type(const char * arg0);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 /* Borrowed return; do not free; valid while the sources input handle remains alive, and the sources Vec handle is not pushed to or passed to a consumer that writes it. */
 void * flight_select_video_resource_url(void * arg0, void * arg1);
 /* Caller owns the return value; call flight_free_video_resource when done. */
 void * flight_create_video_resource(void);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 void flight_destroy_video_resource(void * arg0, void * arg1);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 void flight_dispose_video_resource(void * arg0, void * arg1);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 double flight_get_video_resource_duration(void * arg0, void * arg1);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 float flight_get_video_resource_height(void * arg0, void * arg1);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 float flight_get_video_resource_width(void * arg0, void * arg1);
 bool flight_has_video_resource_element(void * arg0);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 bool flight_is_video_resource_empty(void * arg0, void * arg1);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 bool flight_is_video_resource_ready(void * arg0, void * arg1);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 /* On successful completion, caller owns the callback value; call flight_free_video_resource when done. */
 void flight_load_video_resource_from_blob(void * arg0, void * arg1, void * arg2, void * arg3, void (*arg4)(void *, void *, char *), void * arg5);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 /* On successful completion, caller owns the callback value; call flight_free_video_resource when done. */
 void flight_load_video_resource_from_url(void * arg0, const char * arg1, void * arg2, void * arg3, void (*arg4)(void *, void *, char *), void * arg5);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 /* On successful completion, caller owns the callback value; call flight_free_video_resource when done. */
 void flight_load_video_resource_from_urls(void * arg0, void * arg1, void * arg2, void * arg3, void (*arg4)(void *, void *, char *), void * arg5);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 /* Caller owns the return value; call flight_free_texture2_d_ref when done. */
 void * flight_create_video_texture(void * arg0, void * arg1, void * arg2);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 uint32_t flight_advance_video_texture__texture(void * arg0, void * arg1);
 /* Caller owns the return value; call flight_free_texture_ref when done. */
 void * flight_clone_video_texture__texture(void * arg0);
 void flight_copy_video_texture__texture__texture(void * arg0, void * arg1);
 void flight_destroy_video_texture(void * arg0);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 float flight_get_video_texture_height__texture(void * arg0, void * arg1);
 void flight_get_video_texture_inverse_uv_matrix__texture(void * arg0, void * arg1);
 void flight_get_video_texture_uv_matrix__texture(void * arg0, void * arg1);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 float flight_get_video_texture_width__texture(void * arg0, void * arg1);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 bool flight_is_video_texture_frame_ready__texture(void * arg0, void * arg1);
 void flight_reset_video_texture_frame__texture(void * arg0);
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 void flight_set_video_texture_source__texture2_d(void * arg0, void * arg1, void * arg2);
 bool flight_has_video_play_options_current_time(void * arg0);
 bool flight_clear_video_play_options_current_time(void * arg0);
@@ -25860,6 +27582,7 @@ bool flight_set_xml_element_text(void * arg0, const char * arg1);
 bool flight_prepare_wgpu_scene_2d_render(void * arg0, void * arg1, const FlightNode * arg2);
 /* Binds a built-in node renderer to kind on state, so nodes of that kind, a standard one or the caller's own, draw with it; registering the renderer a kind already holds changes nothing. A renderer handle that is NULL, of another backend or family, stale or forged, a NULL kind, or a kind that is not valid UTF-8, is refused without being read, and state is left unchanged. The empty kind is a valid kind of its own. */
 /* A NULL state is refused before anything is read. Any other state must be a live GlRenderState the caller owns; GL states are owned pointers, not registry handles, so a forged or freed state pointer cannot be detected. */
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
 void flight_register_gl_node_renderer(void * arg0, const char * arg1, const FlightBuiltinGlNodeRenderer * arg2);
 /* Binds a built-in node renderer to kind on state, so nodes of that kind, a standard one or the caller's own, draw with it; registering the renderer a kind already holds changes nothing. A renderer handle that is NULL, of another backend or family, stale or forged, a NULL kind, or a kind that is not valid UTF-8, is refused without being read, and state is left unchanged. The empty kind is a valid kind of its own. */
 /* Returns without touching state, with its failure value where it returns one, when state is NULL, another call on any thread holds state, or an open render pass handle borrows state. */
@@ -25897,83 +27620,166 @@ void * flight_parse_dragon_bones_bone_transform(void * arg0);
 uint32_t flight_parse_spine_color(void * arg0);
 void flight_skip_crumb_dragon_bones_group(void * arg0, void * arg1, const char * arg2);
 void flight_skip_crumb_spine_timeline_group(void * arg0, void * arg1, const char * arg2);
+bool flight_prepare_canvas_scene_2d_render(void * arg0, void * arg1, const FlightNode * arg2);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+void flight_enable_gl_flight_diagnostics(void * arg0, void * arg1, void * arg2);
 /* Returns without touching state, with its failure value where it returns one, when state is NULL, another call on any thread holds state, or an open render pass handle borrows state. */
 void flight_enable_wgpu_flight_diagnostics(void * arg0, void * arg1, void * arg2);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+void flight_register_gl_bevel_effect_padding_resolver(void * arg0);
 /* Returns without touching state, with its failure value where it returns one, when state is NULL, another call on any thread holds state, or an open render pass handle borrows state. */
 void flight_register_wgpu_bevel_effect_padding_resolver(void * arg0);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+void flight_register_gl_bitmap_displacement_effect_padding_resolver(void * arg0);
 /* Returns without touching state, with its failure value where it returns one, when state is NULL, another call on any thread holds state, or an open render pass handle borrows state. */
 void flight_register_wgpu_bitmap_displacement_effect_padding_resolver(void * arg0);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+void flight_register_gl_bloom_effect_padding_resolver(void * arg0);
 /* Returns without touching state, with its failure value where it returns one, when state is NULL, another call on any thread holds state, or an open render pass handle borrows state. */
 void flight_register_wgpu_bloom_effect_padding_resolver(void * arg0);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+void flight_register_gl_blur_effect_padding_resolver(void * arg0);
 /* Returns without touching state, with its failure value where it returns one, when state is NULL, another call on any thread holds state, or an open render pass handle borrows state. */
 void flight_register_wgpu_blur_effect_padding_resolver(void * arg0);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+void flight_register_gl_bokeh_depth_of_field_effect_padding_resolver(void * arg0);
 /* Returns without touching state, with its failure value where it returns one, when state is NULL, another call on any thread holds state, or an open render pass handle borrows state. */
 void flight_register_wgpu_bokeh_depth_of_field_effect_padding_resolver(void * arg0);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+void flight_register_gl_contact_shadows_effect_padding_resolver(void * arg0);
 /* Returns without touching state, with its failure value where it returns one, when state is NULL, another call on any thread holds state, or an open render pass handle borrows state. */
 void flight_register_wgpu_contact_shadows_effect_padding_resolver(void * arg0);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+void flight_register_gl_convolution_effect_padding_resolver(void * arg0);
 /* Returns without touching state, with its failure value where it returns one, when state is NULL, another call on any thread holds state, or an open render pass handle borrows state. */
 void flight_register_wgpu_convolution_effect_padding_resolver(void * arg0);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+void flight_register_gl_directional_blur_effect_padding_resolver(void * arg0);
 /* Returns without touching state, with its failure value where it returns one, when state is NULL, another call on any thread holds state, or an open render pass handle borrows state. */
 void flight_register_wgpu_directional_blur_effect_padding_resolver(void * arg0);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+void flight_register_gl_displacement_effect_padding_resolver(void * arg0);
 /* Returns without touching state, with its failure value where it returns one, when state is NULL, another call on any thread holds state, or an open render pass handle borrows state. */
 void flight_register_wgpu_displacement_effect_padding_resolver(void * arg0);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+void flight_register_gl_drop_shadow_effect_padding_resolver(void * arg0);
 /* Returns without touching state, with its failure value where it returns one, when state is NULL, another call on any thread holds state, or an open render pass handle borrows state. */
 void flight_register_wgpu_drop_shadow_effect_padding_resolver(void * arg0);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+bool flight_compute_gl_effect_capture_geometry(void * arg0, void * arg1, const FlightNode * arg2, const void * const * arg3, size_t arg4);
 /* Returns without touching state, with its failure value where it returns one, when state is NULL, another call on any thread holds state, or an open render pass handle borrows state. */
 bool flight_compute_wgpu_effect_capture_geometry(void * arg0, void * arg1, const FlightNode * arg2, const void * const * arg3, size_t arg4);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+void flight_compute_gl_effect_padding(void * arg0, void * arg1, const void * const * arg2, size_t arg3);
 /* Returns without touching state, with its failure value where it returns one, when state is NULL, another call on any thread holds state, or an open render pass handle borrows state. */
 void flight_compute_wgpu_effect_padding(void * arg0, void * arg1, const void * const * arg2, size_t arg3);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+void flight_explain_gl_effect_padding(void * arg0, void * arg1, const void * const * arg2, size_t arg3);
 /* Returns without touching state, with its failure value where it returns one, when state is NULL, another call on any thread holds state, or an open render pass handle borrows state. */
 void flight_explain_wgpu_effect_padding(void * arg0, void * arg1, const void * const * arg2, size_t arg3);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+void flight_register_gl_effect_padding_resolver(void * arg0, const char * arg1, void * arg2);
 /* Returns without touching state, with its failure value where it returns one, when state is NULL, another call on any thread holds state, or an open render pass handle borrows state. */
 void flight_register_wgpu_effect_padding_resolver(void * arg0, const char * arg1, void * arg2);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+void flight_register_gl_glitch_effect_padding_resolver(void * arg0);
 /* Returns without touching state, with its failure value where it returns one, when state is NULL, another call on any thread holds state, or an open render pass handle borrows state. */
 void flight_register_wgpu_glitch_effect_padding_resolver(void * arg0);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+void flight_register_gl_gradient_bevel_effect_padding_resolver(void * arg0);
 /* Returns without touching state, with its failure value where it returns one, when state is NULL, another call on any thread holds state, or an open render pass handle borrows state. */
 void flight_register_wgpu_gradient_bevel_effect_padding_resolver(void * arg0);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+void flight_register_gl_gradient_glow_effect_padding_resolver(void * arg0);
 /* Returns without touching state, with its failure value where it returns one, when state is NULL, another call on any thread holds state, or an open render pass handle borrows state. */
 void flight_register_wgpu_gradient_glow_effect_padding_resolver(void * arg0);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+void flight_register_gl_inner_glow_effect_padding_resolver(void * arg0);
 /* Returns without touching state, with its failure value where it returns one, when state is NULL, another call on any thread holds state, or an open render pass handle borrows state. */
 void flight_register_wgpu_inner_glow_effect_padding_resolver(void * arg0);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+void flight_register_gl_inner_shadow_effect_padding_resolver(void * arg0);
 /* Returns without touching state, with its failure value where it returns one, when state is NULL, another call on any thread holds state, or an open render pass handle borrows state. */
 void flight_register_wgpu_inner_shadow_effect_padding_resolver(void * arg0);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+void flight_register_gl_median_effect_padding_resolver(void * arg0);
 /* Returns without touching state, with its failure value where it returns one, when state is NULL, another call on any thread holds state, or an open render pass handle borrows state. */
 void flight_register_wgpu_median_effect_padding_resolver(void * arg0);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+void flight_register_gl_outer_glow_effect_padding_resolver(void * arg0);
 /* Returns without touching state, with its failure value where it returns one, when state is NULL, another call on any thread holds state, or an open render pass handle borrows state. */
 void flight_register_wgpu_outer_glow_effect_padding_resolver(void * arg0);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+void flight_register_gl_outline_effect_padding_resolver(void * arg0);
 /* Returns without touching state, with its failure value where it returns one, when state is NULL, another call on any thread holds state, or an open render pass handle borrows state. */
 void flight_register_wgpu_outline_effect_padding_resolver(void * arg0);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+void flight_register_gl_tilt_shift_effect_padding_resolver(void * arg0);
 /* Returns without touching state, with its failure value where it returns one, when state is NULL, another call on any thread holds state, or an open render pass handle borrows state. */
 void flight_register_wgpu_tilt_shift_effect_padding_resolver(void * arg0);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+bool flight_are_gl_color_adjustments_enabled(void * arg0);
 /* Returns without touching state, with its failure value where it returns one, when state is NULL, another call on any thread holds state, or an open render pass handle borrows state. */
 bool flight_are_wgpu_color_adjustments_enabled(void * arg0);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+void flight_enable_gl_color_adjustments(void * arg0);
 /* Returns without touching state, with its failure value where it returns one, when state is NULL, another call on any thread holds state, or an open render pass handle borrows state. */
 void flight_enable_wgpu_color_adjustments(void * arg0);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+void flight_disable_gl_scene_render_guards(void * arg0);
 /* Returns without touching state, with its failure value where it returns one, when state is NULL, another call on any thread holds state, or an open render pass handle borrows state. */
 void flight_disable_wgpu_scene_render_guards(void * arg0);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+void flight_enable_gl_scene_render_guards(void * arg0, void * arg1 /* cloned; caller retains its handle */);
 /* Returns without touching state, with its failure value where it returns one, when state is NULL, another call on any thread holds state, or an open render pass handle borrows state. */
 void flight_enable_wgpu_scene_render_guards(void * arg0, void * arg1 /* cloned; caller retains its handle */);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+/* Caller owns the return value; call flight_free_scene2_dpipeline_coverage_explanation when done. */
+void * flight_explain_gl_scene_2d_pipeline_coverage(void * arg0, const FlightNode * arg1);
 /* Returns without touching state, with its failure value where it returns one, when state is NULL, another call on any thread holds state, or an open render pass handle borrows state. */
 /* Caller owns the return value; call flight_free_scene2_dpipeline_coverage_explanation when done. */
 void * flight_explain_wgpu_scene_2d_pipeline_coverage(void * arg0, const FlightNode * arg1);
+/* Caller owns the return value; call flight_free_gl_render_state_render_state_options when done. */
+void * flight_merge_gl_render_options(const void * const * arg0, size_t arg1);
 /* Caller owns the return value; call flight_free_wgpu_render_state_render_state_options when done. */
 void * flight_merge_wgpu_render_options(const void * const * arg0, size_t arg1);
 /* Binds a built-in node renderer to the render-cache kind on state; registering a renderer when that kind is already bound changes nothing. The renderer remains a borrowed static owned by the SDK. A renderer handle that is NULL, of another backend or family, stale or forged is refused without being read, and state is left unchanged. */
+/* A NULL state is refused before anything is read. Any other state must be a live GlRenderState the caller owns; GL states are owned pointers, not registry handles, so a forged or freed state pointer cannot be detected. */
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+void flight_register_gl_render_cache_node_renderer(void * arg0, const FlightBuiltinGlNodeRenderer * arg1);
+/* Binds a built-in node renderer to the render-cache kind on state; registering a renderer when that kind is already bound changes nothing. The renderer remains a borrowed static owned by the SDK. A renderer handle that is NULL, of another backend or family, stale or forged is refused without being read, and state is left unchanged. */
 /* Returns without touching state, with its failure value where it returns one, when state is NULL, another call on any thread holds state, or an open render pass handle borrows state. */
 void flight_register_wgpu_render_cache_node_renderer(void * arg0, const FlightBuiltinWgpuNodeRenderer * arg1);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+/* Caller owns the return value; call flight_free_gl_render_state_render_proxy_adapter_ref when done. */
+void * flight_use_gl_render_cache(void * arg0, const FlightNode * arg1, void * arg2 /* cloned; caller retains its handle */);
 /* Returns without touching state, with its failure value where it returns one, when state is NULL, another call on any thread holds state, or an open render pass handle borrows state. */
 /* Caller owns the return value; call flight_free_wgpu_render_state_render_proxy_adapter_ref when done. */
 void * flight_use_wgpu_render_cache(void * arg0, const FlightNode * arg1, void * arg2 /* cloned; caller retains its handle */);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+void flight_dispose_gl_scene_2d_render(void * arg0, void * arg1, const FlightNode * arg2);
 /* Returns without touching state, with its failure value where it returns one, when state is NULL, another call on any thread holds state, or an open render pass handle borrows state. */
 void flight_dispose_wgpu_scene_2d_render(void * arg0, void * arg1, const FlightNode * arg2);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+void flight_enable_gl_render_registries_guards(void * arg0, void * arg1 /* cloned; caller retains its handle */);
 /* Returns without touching state, with its failure value where it returns one, when state is NULL, another call on any thread holds state, or an open render pass handle borrows state. */
 void flight_enable_wgpu_render_registries_guards(void * arg0, void * arg1 /* cloned; caller retains its handle */);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+/* Caller owns the return value; call flight_free_render_registries_miss_explanation when done. */
+void * flight_explain_gl_render_registries_misses(void * arg0);
 /* Returns without touching state, with its failure value where it returns one, when state is NULL, another call on any thread holds state, or an open render pass handle borrows state. */
 /* Caller owns the return value; call flight_free_render_registries_miss_explanation when done. */
 void * flight_explain_wgpu_render_registries_misses(void * arg0);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+/* Caller owns the return value; call flight_free_render_registry_signals when done. */
+void * flight_enable_gl_render_registry_signals(void * arg0);
 /* Returns without touching state, with its failure value where it returns one, when state is NULL, another call on any thread holds state, or an open render pass handle borrows state. */
 /* Caller owns the return value; call flight_free_render_registry_signals when done. */
 void * flight_enable_wgpu_render_registry_signals(void * arg0);
+/* Binds each built-in node renderer to the kind at the same index on state, in order, exactly as the single registrar does for one pair. The batch is all or nothing: every kind and renderer is checked first, and if any renderer handle is NULL, of another backend or family, stale or forged, or any kind is NULL or not valid UTF-8, nothing is registered and state is left unchanged. A count of zero registers nothing; the arrays may be NULL only then. */
+/* A NULL state is refused before anything is read. Any other state must be a live GlRenderState the caller owns; GL states are owned pointers, not registry handles, so a forged or freed state pointer cannot be detected. */
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+void flight_register_gl_node_renderers(void * arg0, const char * const * arg1, const FlightBuiltinGlNodeRenderer * const * arg2, size_t arg3);
 /* Binds each built-in node renderer to the kind at the same index on state, in order, exactly as the single registrar does for one pair. The batch is all or nothing: every kind and renderer is checked first, and if any renderer handle is NULL, of another backend or family, stale or forged, or any kind is NULL or not valid UTF-8, nothing is registered and state is left unchanged. A count of zero registers nothing; the arrays may be NULL only then. */
 /* Returns without touching state, with its failure value where it returns one, when state is NULL, another call on any thread holds state, or an open render pass handle borrows state. */
 void flight_register_wgpu_node_renderers(void * arg0, const char * const * arg1, const FlightBuiltinWgpuNodeRenderer * const * arg2, size_t arg3);
@@ -25983,9 +27789,20 @@ void * flight_get_scene3_drender_list_lights(void * arg0);
 /* Returns a copy of the snapshot's view-projection matrix, or NULL for a NULL list. */
 /* Caller owns the return value; call flight_free_matrix4 when done. */
 void * flight_get_scene3_drender_list_view_projection(void * arg0);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+/* Caller owns the return value; call flight_free_scene3_drender_list when done. */
+void * flight_prepare_gl_scene_3d_render(void * arg0, const FlightNode * arg1, void * arg2, void * arg3, double arg4);
 /* Returns without touching state, with its failure value where it returns one, when state is NULL, another call on any thread holds state, or an open render pass handle borrows state. */
 /* Caller owns the return value; call flight_free_scene3_drender_list when done. */
 void * flight_prepare_wgpu_scene_3d_render(void * arg0, const FlightNode * arg1, void * arg2, void * arg3, double arg4);
+/* Caller owns the return value; call flight_free_gl_render_state_shape_rasterizer when done. */
+void * flight_create_gl_canvas_shape_rasterizer(void * arg0 /* cloned; caller retains its handle */);
+/* Caller owns the return value; call flight_free_wgpu_render_state_shape_rasterizer when done. */
+void * flight_create_wgpu_canvas_shape_rasterizer(void * arg0 /* cloned; caller retains its handle */);
+/* GL render states, targets, passes and the other GL objects are handles the SDL GL host section lends, never pointers: each is resolved against this thread's host registry before use, and a NULL, forged, stale, other-family, other-thread or destroyed handle, or one whose host's GL context is not current, returns the failure value without being read or reaching GL. A state and a pass passed together must be the state and its open pass. */
+void flight_register_gl_canvas_shape_commands(void * arg0, void * arg1, size_t arg2);
+/* Returns without touching state, with its failure value where it returns one, when state is NULL, another call on any thread holds state, or an open render pass handle borrows state. */
+void flight_register_wgpu_canvas_shape_commands(void * arg0, void * arg1, size_t arg2);
 void flight_add_physics_3d_joint_physics_3d_ball_and_socket_joint(void * arg0, void * arg1);
 void flight_add_physics_3d_joint_physics_3d_cone_twist_joint(void * arg0, void * arg1);
 void flight_add_physics_3d_joint_physics_3d_distance_joint(void * arg0, void * arg1);
@@ -26184,12 +28001,15 @@ void * flight_get_json_kind_map_entry(const FlightJsonKindMap * arg0, const char
 char * flight_get_json_kind_map_key_at(const FlightJsonKindMap * arg0, size_t arg1);
 void flight_free_json_kind_map(FlightJsonKindMap * arg0);
 /* Returns 1 for a successful read, 2 for a storage-read failure, or 0 for invalid arguments. On success the optional value out pointer receives owned JSON, or NULL for an absent key. A stored JSON null is an owned value. A failure writes its StorageReadFailureReason to the optional reason out pointer. */
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 /* Caller owns each handle written to the output; call flight_free_json_value for each when done. */
 uint32_t flight_get_storage_json(void * arg0, const char * arg1, void * * arg2, void * arg3);
 /* Reads JSON or uses the supplied fallback. Returns 1 for a stored value or a missing-key fallback, 2 for a parse-failure fallback, 3 for a provider failure, or 0 for invalid arguments. The optional value out pointer receives owned JSON or NULL when the provider fails. Only a provider failure writes the optional StorageGetItemFailureReason out pointer. */
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 /* Caller owns each handle written to the output; call flight_free_json_value for each when done. */
 uint32_t flight_get_storage_json_or(void * arg0, const char * arg1, void * arg2, void * * arg3, void * arg4);
 /* Serializes the borrowed JSON value through the preferences provider. Returns 1 for success, 2 for a write failure or 0 for invalid arguments. A write failure writes the optional StorageWriteFailureReason out pointer. NULL signals omits change notifications. */
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 uint32_t flight_set_storage_json(void * arg0, const char * arg1, void * arg2, void * arg3, void * arg4);
 void flight_clear_shape_commands(const FlightNode * arg0);
 /* A node input that is the same node as out is refused without writing anything. */
@@ -26221,6 +28041,9 @@ void flight_append_shape_tangent_arc_to(const FlightNode * arg0, double arg1, do
 /* Caller owns the return value; call flight_free_wgpu_scene_2d_render_proxies when done. */
 void * flight_create_wgpu_scene_2d_render_proxies(void);
 void flight_free_wgpu_scene_2d_render_proxies(void * arg0);
+/* Caller owns the return value; call flight_free_canvas_scene_2d_render_proxies when done. */
+void * flight_create_canvas_scene_2d_render_proxies(void);
+void flight_free_canvas_scene_2d_render_proxies(void * arg0);
 /* Returns a new AudioEffectRef handle sharing the AudioCompressorEffect the handle names; the caller keeps and still frees its own handle. NULL returns NULL. */
 /* Caller owns the return value; call flight_free_audio_effect_ref when done. */
 void * flight_upcast_audio_compressor_effect(void * arg0);
@@ -27348,6 +29171,14 @@ void * flight_get_pixi_parse_result_diagnostics_at(void * arg0, size_t arg1);
 /* Lends the diagnostics element at index for writing with its own accessors. NULL or an index past the end returns NULL. */
 /* Borrowed return; do not free; valid while the record remains alive and no call takes it mutably. */
 void * flight_get_pixi_parse_result_diagnostics_at_mut(void * arg0, size_t arg1);
+/* Returns the number of misses elements of the record; NULL returns 0. */
+size_t flight_get_render_registries_miss_explanation_misses_len(void * arg0);
+/* Lends the misses element at index, for reading with its own accessors. NULL or an index past the end returns NULL. */
+/* Borrowed return; do not free; valid while the record remains alive and no call takes it mutably. */
+void * flight_get_render_registries_miss_explanation_misses_at(void * arg0, size_t arg1);
+/* Lends the misses element at index for writing with its own accessors. NULL or an index past the end returns NULL. */
+/* Borrowed return; do not free; valid while the record remains alive and no call takes it mutably. */
+void * flight_get_render_registries_miss_explanation_misses_at_mut(void * arg0, size_t arg1);
 /* Returns the number of dispositions elements of the record; NULL returns 0. */
 size_t flight_get_requirement_catalog_dispositions_len(void * arg0);
 /* Lends the dispositions element at index, for reading with its own accessors. NULL or an index past the end returns NULL. */
@@ -27561,6 +29392,22 @@ size_t flight_get_scene3_dformat_feature_requirements_requirements_len(void * ar
 /* Lends the requirements element at index, for reading with its own accessors. NULL or an index past the end returns NULL. */
 /* Borrowed return; do not free; valid while the record remains alive and no call takes it mutably. */
 void * flight_get_scene3_dformat_feature_requirements_requirements_at(void * arg0, size_t arg1);
+/* Returns the number of resolved elements of the record; NULL returns 0. */
+size_t flight_get_scene3_dresources_resolved_len(void * arg0);
+/* Lends the resolved element at index, for reading with its own accessors. NULL or an index past the end returns NULL. */
+/* Borrowed return; do not free; valid while the record remains alive and no call takes it mutably. */
+void * flight_get_scene3_dresources_resolved_at(void * arg0, size_t arg1);
+/* Lends the resolved element at index for writing with its own accessors. NULL or an index past the end returns NULL. */
+/* Borrowed return; do not free; valid while the record remains alive and no call takes it mutably. */
+void * flight_get_scene3_dresources_resolved_at_mut(void * arg0, size_t arg1);
+/* Returns the number of unresolved elements of the record; NULL returns 0. */
+size_t flight_get_scene3_dresources_unresolved_len(void * arg0);
+/* Lends the unresolved element at index, for reading with its own accessors. NULL or an index past the end returns NULL. */
+/* Borrowed return; do not free; valid while the record remains alive and no call takes it mutably. */
+void * flight_get_scene3_dresources_unresolved_at(void * arg0, size_t arg1);
+/* Lends the unresolved element at index for writing with its own accessors. NULL or an index past the end returns NULL. */
+/* Borrowed return; do not free; valid while the record remains alive and no call takes it mutably. */
+void * flight_get_scene3_dresources_unresolved_at_mut(void * arg0, size_t arg1);
 /* Returns the number of animations elements of the record; NULL returns 0. */
 size_t flight_get_skeleton2_dimport_animations_len(void * arg0);
 /* Lends the animations element at index, for reading with its own accessors. NULL or an index past the end returns NULL. */
@@ -28386,6 +30233,10 @@ bool flight_has_particle_emitter_config_options_emitter_shape(void * arg0);
 bool flight_clear_particle_emitter_config_options_emitter_shape(void * arg0);
 bool flight_get_particle_emitter_config_options_emitter_shape(void * arg0, uint32_t * arg1);
 bool flight_set_particle_emitter_config_options_emitter_shape(void * arg0, uint32_t arg1);
+/* Returns the registry discriminant; 0 for a NULL handle. */
+uint32_t flight_get_render_registries_miss_registry(void * arg0);
+/* Stores a valid registry discriminant and returns true; a NULL handle or a value that names no variant returns false and changes nothing. */
+bool flight_set_render_registries_miss_registry(void * arg0, uint32_t arg1);
 /* Returns the facet discriminant; 0 for a NULL handle. */
 uint32_t flight_get_scene_coverage_entry_facet(void * arg0);
 /* Returns the registry discriminant; 0 for a NULL handle. */
@@ -28437,10 +30288,15 @@ bool flight_has_load_scene2_dimage_resources_options_fetch(void * arg0);
 bool flight_clear_load_scene2_dimage_resources_options_fetch(void * arg0);
 /* Caller owns the return value; call flight_free_image_resource_fetch when done. */
 void * flight_get_load_scene2_dimage_resources_options_fetch(void * arg0);
+bool flight_set_load_scene2_dimage_resources_options_fetch(void * arg0, void * arg1);
+/* Returns an owned copy of the fetch handler value, or NULL for a NULL handle. */
+/* Caller owns the return value; call flight_free_image_resource_fetch when done. */
+void * flight_get_scene3_dresource_resolver_fetch(void * arg0);
 bool flight_has_scene3_dresource_resolver_options_fetch(void * arg0);
 bool flight_clear_scene3_dresource_resolver_options_fetch(void * arg0);
 /* Caller owns the return value; call flight_free_image_resource_fetch when done. */
 void * flight_get_scene3_dresource_resolver_options_fetch(void * arg0);
+bool flight_set_scene3_dresource_resolver_options_fetch(void * arg0, void * arg1);
 bool flight_has_shape_bounds_command_fill_bounds(void * arg0);
 bool flight_clear_shape_bounds_command_fill_bounds(void * arg0);
 /* Caller owns the return value; call flight_free_shape_bounds_command_handler when done. */
@@ -28476,6 +30332,10 @@ void * flight_get_text_layout_params_measure(void * arg0);
 uint32_t flight_get_text_segmenter_explanation_backend(void * arg0);
 /* Stores a valid backend discriminant and returns true; a NULL handle or a value that names no variant returns false and changes nothing. */
 bool flight_set_text_segmenter_explanation_backend(void * arg0, uint32_t arg1);
+/* Returns an owned copy of the measure_text handler value, or NULL for a NULL handle. */
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
+/* Caller owns the return value; call flight_free_text_measure_function when done. */
+void * flight_get_host_text_shaper_capability_measure_text(void * arg0);
 /* Resizes target to the device extent of the logical size at device_pixel_ratio when that extent changed, then writes the extent and ratio to viewport and the ratio to state, and returns true. state, target and viewport stay caller-owned and are borrowed together for this call only; no view outlives it. Returns false without writing for NULL arguments or a state another call holds. A Rust panic inside the backend resize, such as an extent over the device limit, is contained and returns false. */
 /* Returns without touching state, with its failure value where it returns one, when state is NULL, another call on any thread holds state, or an open render pass handle borrows state. */
 bool flight_resize_wgpu_texture_render_view(void * arg0, void * arg1, void * arg2, double arg3, double arg4, double arg5);
@@ -28695,6 +30555,153 @@ const FlightBuiltinWgpuMeshMaterialRenderer * flight_get_wgpu_wireframe_mesh_mat
 /* Registers a built-in wgpu render preset's node renderers and registry tables on state, overlaying the tables the state already holds. A preset handle that is NULL, of another family or backend, stale or forged is refused without being read, and state is left unchanged. */
 /* Returns without touching state, with its failure value where it returns one, when state is NULL, another call on any thread holds state, or an open render pass handle borrows state. */
 void flight_register_wgpu_render_preset(void * arg0, const FlightBuiltinWgpuRenderPreset * arg1);
+/* Borrows the built-in GL effect runner for BevelEffect. The SDK owns the function for the process lifetime; C never calls or frees it, and only the GL effect registrar accepts it. */
+/* Borrowed return; do not free; valid while the process remains alive. */
+const FlightBuiltinGlEffectRunner * flight_get_gl_bevel_effect_runner(void);
+/* Borrows the built-in GL effect runner for BitmapDisplacementEffect. The SDK owns the function for the process lifetime; C never calls or frees it, and only the GL effect registrar accepts it. */
+/* Borrowed return; do not free; valid while the process remains alive. */
+const FlightBuiltinGlEffectRunner * flight_get_gl_bitmap_displacement_effect_runner(void);
+/* Borrows the built-in GL effect resolver is_gl_bitmap_displacement_effect_resolvable. The SDK owns the function for the process lifetime; C never calls or frees it, and only the GL effect registrar accepts it. */
+/* Borrowed return; do not free; valid while the process remains alive. */
+const FlightBuiltinGlEffectResolver * flight_get_is_gl_bitmap_displacement_effect_resolvable(void);
+/* Borrows the built-in GL effect runner for BlendEffect. The SDK owns the function for the process lifetime; C never calls or frees it, and only the GL effect registrar accepts it. */
+/* Borrowed return; do not free; valid while the process remains alive. */
+const FlightBuiltinGlEffectRunner * flight_get_gl_blend_effect_runner(void);
+/* Borrows the built-in GL effect runner for BloomEffect. The SDK owns the function for the process lifetime; C never calls or frees it, and only the GL effect registrar accepts it. */
+/* Borrowed return; do not free; valid while the process remains alive. */
+const FlightBuiltinGlEffectRunner * flight_get_gl_bloom_effect_runner(void);
+/* Borrows the built-in GL effect runner for BlurEffect. The SDK owns the function for the process lifetime; C never calls or frees it, and only the GL effect registrar accepts it. */
+/* Borrowed return; do not free; valid while the process remains alive. */
+const FlightBuiltinGlEffectRunner * flight_get_gl_blur_effect_runner(void);
+/* Borrows the built-in GL effect runner for BokehDepthOfFieldEffect. The SDK owns the function for the process lifetime; C never calls or frees it, and only the GL effect registrar accepts it. */
+/* Borrowed return; do not free; valid while the process remains alive. */
+const FlightBuiltinGlEffectRunner * flight_get_gl_bokeh_depth_of_field_effect_runner(void);
+/* Borrows the built-in GL effect runner for CameraMotionBlurEffect. The SDK owns the function for the process lifetime; C never calls or frees it, and only the GL effect registrar accepts it. */
+/* Borrowed return; do not free; valid while the process remains alive. */
+const FlightBuiltinGlEffectRunner * flight_get_gl_camera_motion_blur_effect_runner(void);
+/* Borrows the built-in GL effect runner for ChromaticAberrationEffect. The SDK owns the function for the process lifetime; C never calls or frees it, and only the GL effect registrar accepts it. */
+/* Borrowed return; do not free; valid while the process remains alive. */
+const FlightBuiltinGlEffectRunner * flight_get_gl_chromatic_aberration_effect_runner(void);
+/* Borrows the built-in GL effect runner for CompositeEffect. The SDK owns the function for the process lifetime; C never calls or frees it, and only the GL effect registrar accepts it. */
+/* Borrowed return; do not free; valid while the process remains alive. */
+const FlightBuiltinGlEffectRunner * flight_get_gl_composite_effect_runner(void);
+/* Borrows the built-in GL effect runner for ContactShadowsEffect. The SDK owns the function for the process lifetime; C never calls or frees it, and only the GL effect registrar accepts it. */
+/* Borrowed return; do not free; valid while the process remains alive. */
+const FlightBuiltinGlEffectRunner * flight_get_gl_contact_shadows_effect_runner(void);
+/* Borrows the built-in GL effect runner for ConvolutionEffect. The SDK owns the function for the process lifetime; C never calls or frees it, and only the GL effect registrar accepts it. */
+/* Borrowed return; do not free; valid while the process remains alive. */
+const FlightBuiltinGlEffectRunner * flight_get_gl_convolution_effect_runner(void);
+/* Borrows the built-in GL effect runner for CrtEffect. The SDK owns the function for the process lifetime; C never calls or frees it, and only the GL effect registrar accepts it. */
+/* Borrowed return; do not free; valid while the process remains alive. */
+const FlightBuiltinGlEffectRunner * flight_get_gl_crt_effect_runner(void);
+/* Borrows the built-in GL effect runner for CustomShaderEffect. The SDK owns the function for the process lifetime; C never calls or frees it, and only the GL effect registrar accepts it. */
+/* Borrowed return; do not free; valid while the process remains alive. */
+const FlightBuiltinGlEffectRunner * flight_get_gl_custom_shader_effect_runner(void);
+/* Borrows the built-in GL effect resolver is_gl_custom_shader_effect_resolvable. The SDK owns the function for the process lifetime; C never calls or frees it, and only the GL effect registrar accepts it. */
+/* Borrowed return; do not free; valid while the process remains alive. */
+const FlightBuiltinGlEffectResolver * flight_get_is_gl_custom_shader_effect_resolvable(void);
+/* Borrows the built-in GL effect runner for DirectionalBlurEffect. The SDK owns the function for the process lifetime; C never calls or frees it, and only the GL effect registrar accepts it. */
+/* Borrowed return; do not free; valid while the process remains alive. */
+const FlightBuiltinGlEffectRunner * flight_get_gl_directional_blur_effect_runner(void);
+/* Borrows the built-in GL effect runner for DisplacementEffect. The SDK owns the function for the process lifetime; C never calls or frees it, and only the GL effect registrar accepts it. */
+/* Borrowed return; do not free; valid while the process remains alive. */
+const FlightBuiltinGlEffectRunner * flight_get_gl_displacement_effect_runner(void);
+/* Borrows the built-in GL effect runner for DitherEffect. The SDK owns the function for the process lifetime; C never calls or frees it, and only the GL effect registrar accepts it. */
+/* Borrowed return; do not free; valid while the process remains alive. */
+const FlightBuiltinGlEffectRunner * flight_get_gl_dither_effect_runner(void);
+/* Borrows the built-in GL effect runner for DropShadowEffect. The SDK owns the function for the process lifetime; C never calls or frees it, and only the GL effect registrar accepts it. */
+/* Borrowed return; do not free; valid while the process remains alive. */
+const FlightBuiltinGlEffectRunner * flight_get_gl_drop_shadow_effect_runner(void);
+/* Borrows the built-in GL effect runner for FilmGrainEffect. The SDK owns the function for the process lifetime; C never calls or frees it, and only the GL effect registrar accepts it. */
+/* Borrowed return; do not free; valid while the process remains alive. */
+const FlightBuiltinGlEffectRunner * flight_get_gl_film_grain_effect_runner(void);
+/* Borrows the built-in GL effect runner for FxaaEffect. The SDK owns the function for the process lifetime; C never calls or frees it, and only the GL effect registrar accepts it. */
+/* Borrowed return; do not free; valid while the process remains alive. */
+const FlightBuiltinGlEffectRunner * flight_get_gl_fxaa_effect_runner(void);
+/* Borrows the built-in GL effect runner for GlitchEffect. The SDK owns the function for the process lifetime; C never calls or frees it, and only the GL effect registrar accepts it. */
+/* Borrowed return; do not free; valid while the process remains alive. */
+const FlightBuiltinGlEffectRunner * flight_get_gl_glitch_effect_runner(void);
+/* Borrows the built-in GL effect runner for GodRaysEffect. The SDK owns the function for the process lifetime; C never calls or frees it, and only the GL effect registrar accepts it. */
+/* Borrowed return; do not free; valid while the process remains alive. */
+const FlightBuiltinGlEffectRunner * flight_get_gl_god_rays_effect_runner(void);
+/* Borrows the built-in GL effect runner for GradientBevelEffect. The SDK owns the function for the process lifetime; C never calls or frees it, and only the GL effect registrar accepts it. */
+/* Borrowed return; do not free; valid while the process remains alive. */
+const FlightBuiltinGlEffectRunner * flight_get_gl_gradient_bevel_effect_runner(void);
+/* Borrows the built-in GL effect runner for GradientGlowEffect. The SDK owns the function for the process lifetime; C never calls or frees it, and only the GL effect registrar accepts it. */
+/* Borrowed return; do not free; valid while the process remains alive. */
+const FlightBuiltinGlEffectRunner * flight_get_gl_gradient_glow_effect_runner(void);
+/* Borrows the built-in GL effect runner for HalftoneEffect. The SDK owns the function for the process lifetime; C never calls or frees it, and only the GL effect registrar accepts it. */
+/* Borrowed return; do not free; valid while the process remains alive. */
+const FlightBuiltinGlEffectRunner * flight_get_gl_halftone_effect_runner(void);
+/* Borrows the built-in GL effect runner for InnerGlowEffect. The SDK owns the function for the process lifetime; C never calls or frees it, and only the GL effect registrar accepts it. */
+/* Borrowed return; do not free; valid while the process remains alive. */
+const FlightBuiltinGlEffectRunner * flight_get_gl_inner_glow_effect_runner(void);
+/* Borrows the built-in GL effect runner for InnerShadowEffect. The SDK owns the function for the process lifetime; C never calls or frees it, and only the GL effect registrar accepts it. */
+/* Borrowed return; do not free; valid while the process remains alive. */
+const FlightBuiltinGlEffectRunner * flight_get_gl_inner_shadow_effect_runner(void);
+/* Borrows the built-in GL effect runner for KuwaharaEffect. The SDK owns the function for the process lifetime; C never calls or frees it, and only the GL effect registrar accepts it. */
+/* Borrowed return; do not free; valid while the process remains alive. */
+const FlightBuiltinGlEffectRunner * flight_get_gl_kuwahara_effect_runner(void);
+/* Borrows the built-in GL effect runner for LensDirtEffect. The SDK owns the function for the process lifetime; C never calls or frees it, and only the GL effect registrar accepts it. */
+/* Borrowed return; do not free; valid while the process remains alive. */
+const FlightBuiltinGlEffectRunner * flight_get_gl_lens_dirt_effect_runner(void);
+/* Borrows the built-in GL effect runner for LensDistortionEffect. The SDK owns the function for the process lifetime; C never calls or frees it, and only the GL effect registrar accepts it. */
+/* Borrowed return; do not free; valid while the process remains alive. */
+const FlightBuiltinGlEffectRunner * flight_get_gl_lens_distortion_effect_runner(void);
+/* Borrows the built-in GL effect runner for LensFlareEffect. The SDK owns the function for the process lifetime; C never calls or frees it, and only the GL effect registrar accepts it. */
+/* Borrowed return; do not free; valid while the process remains alive. */
+const FlightBuiltinGlEffectRunner * flight_get_gl_lens_flare_effect_runner(void);
+/* Borrows the built-in GL effect runner for MedianEffect. The SDK owns the function for the process lifetime; C never calls or frees it, and only the GL effect registrar accepts it. */
+/* Borrowed return; do not free; valid while the process remains alive. */
+const FlightBuiltinGlEffectRunner * flight_get_gl_median_effect_runner(void);
+/* Borrows the built-in GL effect runner for MotionBlurEffect. The SDK owns the function for the process lifetime; C never calls or frees it, and only the GL effect registrar accepts it. */
+/* Borrowed return; do not free; valid while the process remains alive. */
+const FlightBuiltinGlEffectRunner * flight_get_gl_motion_blur_effect_runner(void);
+/* Borrows the built-in GL effect runner for OuterGlowEffect. The SDK owns the function for the process lifetime; C never calls or frees it, and only the GL effect registrar accepts it. */
+/* Borrowed return; do not free; valid while the process remains alive. */
+const FlightBuiltinGlEffectRunner * flight_get_gl_outer_glow_effect_runner(void);
+/* Borrows the built-in GL effect runner for OutlineEffect. The SDK owns the function for the process lifetime; C never calls or frees it, and only the GL effect registrar accepts it. */
+/* Borrowed return; do not free; valid while the process remains alive. */
+const FlightBuiltinGlEffectRunner * flight_get_gl_outline_effect_runner(void);
+/* Borrows the built-in GL effect runner for PixelateEffect. The SDK owns the function for the process lifetime; C never calls or frees it, and only the GL effect registrar accepts it. */
+/* Borrowed return; do not free; valid while the process remains alive. */
+const FlightBuiltinGlEffectRunner * flight_get_gl_pixelate_effect_runner(void);
+/* Borrows the built-in GL effect runner for PosterizeEffect. The SDK owns the function for the process lifetime; C never calls or frees it, and only the GL effect registrar accepts it. */
+/* Borrowed return; do not free; valid while the process remains alive. */
+const FlightBuiltinGlEffectRunner * flight_get_gl_posterize_effect_runner(void);
+/* Borrows the built-in GL effect runner for RadialBlurEffect. The SDK owns the function for the process lifetime; C never calls or frees it, and only the GL effect registrar accepts it. */
+/* Borrowed return; do not free; valid while the process remains alive. */
+const FlightBuiltinGlEffectRunner * flight_get_gl_radial_blur_effect_runner(void);
+/* Borrows the built-in GL effect runner for ScanlinesEffect. The SDK owns the function for the process lifetime; C never calls or frees it, and only the GL effect registrar accepts it. */
+/* Borrowed return; do not free; valid while the process remains alive. */
+const FlightBuiltinGlEffectRunner * flight_get_gl_scanlines_effect_runner(void);
+/* Borrows the built-in GL effect runner for ScreenSpaceFogEffect. The SDK owns the function for the process lifetime; C never calls or frees it, and only the GL effect registrar accepts it. */
+/* Borrowed return; do not free; valid while the process remains alive. */
+const FlightBuiltinGlEffectRunner * flight_get_gl_screen_space_fog_effect_runner(void);
+/* Borrows the built-in GL effect runner for SharpenEffect. The SDK owns the function for the process lifetime; C never calls or frees it, and only the GL effect registrar accepts it. */
+/* Borrowed return; do not free; valid while the process remains alive. */
+const FlightBuiltinGlEffectRunner * flight_get_gl_sharpen_effect_runner(void);
+/* Borrows the built-in GL effect runner for SketchEffect. The SDK owns the function for the process lifetime; C never calls or frees it, and only the GL effect registrar accepts it. */
+/* Borrowed return; do not free; valid while the process remains alive. */
+const FlightBuiltinGlEffectRunner * flight_get_gl_sketch_effect_runner(void);
+/* Borrows the built-in GL effect runner for SmaaEffect. The SDK owns the function for the process lifetime; C never calls or frees it, and only the GL effect registrar accepts it. */
+/* Borrowed return; do not free; valid while the process remains alive. */
+const FlightBuiltinGlEffectRunner * flight_get_gl_smaa_effect_runner(void);
+/* Borrows the built-in GL effect runner for SsaoEffect. The SDK owns the function for the process lifetime; C never calls or frees it, and only the GL effect registrar accepts it. */
+/* Borrowed return; do not free; valid while the process remains alive. */
+const FlightBuiltinGlEffectRunner * flight_get_gl_ssao_effect_runner(void);
+/* Borrows the built-in GL effect runner for TiltShiftEffect. The SDK owns the function for the process lifetime; C never calls or frees it, and only the GL effect registrar accepts it. */
+/* Borrowed return; do not free; valid while the process remains alive. */
+const FlightBuiltinGlEffectRunner * flight_get_gl_tilt_shift_effect_runner(void);
+/* Borrows the built-in GL effect runner for ToneMapEffect. The SDK owns the function for the process lifetime; C never calls or frees it, and only the GL effect registrar accepts it. */
+/* Borrowed return; do not free; valid while the process remains alive. */
+const FlightBuiltinGlEffectRunner * flight_get_gl_tone_map_effect_runner(void);
+/* Borrows the built-in GL effect runner for VignetteEffect. The SDK owns the function for the process lifetime; C never calls or frees it, and only the GL effect registrar accepts it. */
+/* Borrowed return; do not free; valid while the process remains alive. */
+const FlightBuiltinGlEffectRunner * flight_get_gl_vignette_effect_runner(void);
+/* Borrows the built-in GL effect runner for WhiteBalanceEffect. The SDK owns the function for the process lifetime; C never calls or frees it, and only the GL effect registrar accepts it. */
+/* Borrowed return; do not free; valid while the process remains alive. */
+const FlightBuiltinGlEffectRunner * flight_get_gl_white_balance_effect_runner(void);
 /* Creates an unbound MidiAccess carrier. Provider-dependent operations report operation-failed. Live MIDI access still comes only from an accepted host request outcome. */
 /* Caller owns the return value; call flight_free_midi_access_ref when done. */
 void * flight_create_midi_access(void);
@@ -28715,6 +30722,7 @@ void * flight_create_text_format(void);
 /* Caller owns the return value; call flight_free_xml_element_ref when done. */
 void * flight_create_xml_element(void);
 /* Opens a render pass on state into target and returns an owned opaque pass handle; release it with flight_free_wgpu_render_pass_handle. NULL state or target, a pass already open on state, or a state another call holds returns NULL without changing state; NULL clear loads every aspect. target and clear are borrowed for this call only. The handle is a registry token, never a pointer to memory, and holds the open bracket, never the state. Until the pass is ended or freed, state must stay alive at the same address, and nothing may read, mutate, submit, replace, destroy, move or free it except through this handle. Calls may come from any thread: each call on a state claims the state for its duration, and a call that finds the state claimed returns its failure value at once instead of waiting. A Rust panic inside the SDK begin is contained and returns NULL; the state may then keep a partially opened pass, which refuses later begins. A non-local jump or foreign exception must not cross any call. */
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 /* Caller owns the return value; call flight_free_wgpu_render_pass_handle when done. */
 FlightWgpuRenderPassHandle * flight_begin_wgpu_render_pass(void * arg0, void * arg1, void * arg2);
 /* Ends the open pass, restoring the state and submitting the frame the pass opened, and returns true. The handle becomes an ended tombstone that still needs exactly one flight_free_wgpu_render_pass_handle. Returns false and changes nothing for NULL, an unknown, freed, ended or stale handle, a state another call holds, or a pass opened natively above this one; an absent or replaced original pass marks the handle stale and is never ended. A Rust panic inside the SDK end is contained: the call returns false and the handle becomes stale. */
@@ -28739,6 +30747,8 @@ void flight_free_wgpu_texture_view(FlightWgpuTextureView * arg0);
 void flight_free_wgpu_bind_group_layout(FlightWgpuBindGroupLayout * arg0);
 /* Releases a bind group handle. Work already recorded or built from it keeps its own reference. NULL, an unknown, freed or other-kind handle is a no-op. */
 void flight_free_wgpu_bind_group(FlightWgpuBindGroup * arg0);
+/* Releases a render pipeline built for one custom draw target shape handle. Work already recorded or built from it keeps its own reference. NULL, an unknown, freed or other-kind handle is a no-op. */
+void flight_free_wgpu_render_pipeline(FlightWgpuRenderPipeline * arg0);
 /* Releases a bind group layout descriptor handle. Work already recorded or built from it keeps its own reference. NULL, an unknown, freed or other-kind handle is a no-op. */
 void flight_free_wgpu_bind_group_layout_descriptor(FlightWgpuBindGroupLayoutDescriptor * arg0);
 /* Releases a bind group descriptor handle. Work already recorded or built from it keeps its own reference. NULL, an unknown, freed or other-kind handle is a no-op. */
@@ -28751,6 +30761,51 @@ void flight_free_wgpu_render_pipeline_descriptor(FlightWgpuRenderPipelineDescrip
 void flight_free_wgpu_sampler_descriptor(FlightWgpuSamplerDescriptor * arg0);
 /* Releases a texture descriptor handle. Work already recorded or built from it keeps its own reference. NULL, an unknown, freed or other-kind handle is a no-op. */
 void flight_free_wgpu_texture_descriptor(void * arg0);
+/* Registers a callback under a copied node kind for the active WGPU scene draw order. At the node's draw position Flight flushes its pending geometry and passes callback_fn(callback_ctx, draw) a recorder token valid only on the callback thread until it returns. The recorded draws are encoded in order in the same pass. Draw and release callbacks must return normally and must leave the enclosing call's borrowed arguments alive and untouched. WGPU state and render pass entry is refused during either callback. Each accepted registration owns one separately releasable hold on callback_ctx until its last registration snapshot or in-flight draw drops it, then calls release_fn once if provided. Sharing a context among registrations requires one hold per registration. Release runs on the thread that drops the last holder. Invalid inputs leave ownership with the caller. If Rust panics after accepting the context, release_fn can still run even though the call reports failure. */
+bool flight_register_wgpu_custom_node_renderer(void * arg0, const char * arg1, void (*arg2)(void *, FlightWgpuCustomDrawHandle *), void * arg3, void (*arg4)(void *));
+/* Opens an explicit custom draw on an open render pass and returns an owned draw token; release it with flight_free_wgpu_custom_draw. Flight flushes the pass's pending geometry first. The token records commands from any thread; they are encoded into the pass, in order and under the pass's active stencil clip, by flight_end_wgpu_custom_draw, which then restores Flight's viewport, scissor, stencil reference and blend constant. While the token is open it holds the pass: the pass's draws, end and free are refused until the token is ended or freed, and a second draw on the same pass is refused. NULL, an unknown, freed, ended or stale pass, a pass whose state another call holds, a pass opened natively above it, a call from inside a custom draw callback, and a contained Rust panic return NULL. */
+/* Caller owns the return value; call flight_free_wgpu_custom_draw when done. */
+FlightWgpuCustomDrawHandle * flight_begin_wgpu_custom_draw(FlightWgpuRenderPassHandle * arg0);
+/* Encodes an explicit custom draw's recorded commands into its pass, restores Flight's viewport, scissor, stencil reference and blend constant, releases the pass, and returns true. The token becomes an ended tombstone that still needs exactly one flight_free_wgpu_custom_draw. Returns false and keeps the token open, its commands kept, when another call holds the pass's state or a pass opened natively is above it, so the end can be retried. Returns false and makes the token stale, its commands discarded, when the pass is gone, ended or replaced, or a Rust panic is contained while encoding. NULL, a callback token, and an unknown, freed, ended or stale token return false. */
+bool flight_end_wgpu_custom_draw(FlightWgpuCustomDrawHandle * arg0);
+/* Releases an explicit custom draw token. An open token's recorded commands are discarded without being encoded, and its hold on the pass is released, so a pass a forgotten draw holds can still be ended. NULL, a callback token, an unknown or already released token, and a token whose end is in progress on another thread are no-ops. */
+void flight_free_wgpu_custom_draw(FlightWgpuCustomDrawHandle * arg0);
+/* Appends a triangle-list draw to a custom draw token: one a custom node callback lends, on its callback thread only, or an open explicit one. Copies and validates the UTF-8 WGSL and builds a pipeline compatible with the pass's attachments and its active stencil clip. WGSL supplies vs_main and fs_main, computes vertices from vertex_index, and uses no external bindings or vertex buffers. vertex_count is a positive multiple of three. Returns false for invalid WGSL, a mismatched pipeline, or a forged, expired, ended, wrong-thread or NULL token. The compiled draw is encoded when the callback returns or the explicit draw ends. */
+bool flight_draw_wgpu_custom_triangles(FlightWgpuCustomDrawHandle * arg0, const char * arg1, uint32_t arg2);
+/* Opens a custom draw into a caller-owned target and returns an owned draw token; release it with flight_free_wgpu_custom_draw. The token records commands from any thread through the custom draw command functions, checked against target's formats, extent and sample count; flight_end_wgpu_custom_render_target_draw opens the target's own pass with clear's values, encodes them and submits them. The draw holds no Flight pass and no state claim between calls. NULL state or target, a target made for another state's device, another call holding state, an open render pass on state, a call from inside a custom draw callback, and a contained Rust panic return NULL. clear may be NULL to load every aspect. */
+/* Caller owns the return value; call flight_free_wgpu_custom_draw when done. */
+FlightWgpuCustomDrawHandle * flight_begin_wgpu_custom_render_target_draw(void * arg0, const FlightWgpuCustomRenderTarget * arg1, void * arg2);
+/* Opens a caller-owned target draw's pass on state with its clear values, encodes the recorded commands, submits them on state's queue ahead of Flight's open frame, and returns true. The token becomes an ended tombstone that still needs exactly one flight_free_wgpu_custom_draw. Returns false and keeps the token open, its commands kept, when state is NULL, is not the state the draw was opened on, another call holds it, or a render pass is open on it, so the end can be retried. Returns false and makes the token stale when the device reports a validation error for the submission or a Rust panic is contained. NULL, a token opened on a render pass or lent to a callback, and an unknown, freed, ended or stale token return false. */
+bool flight_end_wgpu_custom_render_target_draw(void * arg0, FlightWgpuCustomDrawHandle * arg1);
+/* Creates a render pipeline from descriptor for draw's target and returns an owned registry token. The pipeline matches draw's color and depth-stencil formats and sample count, and tests the stencil against the clip draw sits inside when it is clipped; it can be set on any custom draw whose target and clip state match. The module, layouts and draw must share one device; entry points must exist. draw may be a callback token on its thread or an open explicit token. NULL, forged, expired, wrong-thread or ended draw, NULL descriptor, a freed or foreign module or layout, invalid entry points or vertex layout, a device validation error or a contained panic returns NULL. */
+/* Caller owns the return value; call flight_free_wgpu_render_pipeline when done. */
+FlightWgpuRenderPipeline * flight_create_wgpu_custom_draw_render_pipeline(FlightWgpuCustomDrawHandle * arg0, const FlightWgpuRenderPipelineDescriptor * arg1);
+/* Records a non-indexed draw of vertex_count vertices from first_vertex and instance_count instances from first_instance into a custom draw token and returns true. A pipeline must be set, a bind group of the matching layout set at every index the pipeline's layout uses, and a vertex buffer bound at every slot it reads, large enough for the vertices or instances it steps through. A NULL, forged, expired, wrong-thread or ended token, or a draw those checks refuse, returns false and records nothing. */
+bool flight_draw_wgpu_custom(FlightWgpuCustomDrawHandle * arg0, uint32_t arg1, uint32_t arg2, uint32_t arg3, uint32_t arg4);
+/* Records a batch of range_count non-indexed draws into a custom draw token and returns true. ranges holds four uint32 values per draw: vertex_count, instance_count, first_vertex, first_instance. The bound state is checked once and every draw as flight_draw_wgpu_custom checks it; one refused draw refuses the whole batch. dynamic_offsets is NULL with offset_count 0, or holds for every draw one offset per dynamic binding of the bound bind groups, in group then binding order: before each draw those groups are rebound at its offsets, each aligned and keeping its binding inside its buffer, and they stay at the last draw's offsets. An empty batch returns true. A NULL, forged, expired, wrong-thread or ended token, a NULL array with a non-zero count, or a batch those checks refuse, returns false and records nothing. */
+bool flight_draw_wgpu_custom_batch(FlightWgpuCustomDrawHandle * arg0, const uint32_t * arg1, size_t arg2, const uint32_t * arg3, size_t arg4);
+/* Records an indexed draw of index_count indices from first_index, offset by base_vertex, and instance_count instances from first_instance into a custom draw token and returns true. Besides the pipeline, bind group and vertex buffer checks of flight_draw_wgpu_custom, an index buffer must be bound that holds every index read. A NULL, forged, expired, wrong-thread or ended token, or a draw those checks refuse, returns false and records nothing. */
+bool flight_draw_wgpu_custom_indexed(FlightWgpuCustomDrawHandle * arg0, uint32_t arg1, uint32_t arg2, uint32_t arg3, int32_t arg4, uint32_t arg5);
+/* Records a batch of range_count indexed draws into a custom draw token and returns true. ranges holds five uint32 values per draw: index_count, instance_count, first_index, base_vertex (the bits of an int32), first_instance. The bound state is checked once and every draw as flight_draw_wgpu_custom_indexed checks it: the index range against the bound index buffer's size, since its contents are not known, so base_vertex passes through. One refused draw refuses the whole batch. dynamic_offsets follows flight_draw_wgpu_custom_batch. An empty batch returns true. A NULL, forged, expired, wrong-thread or ended token, a NULL array with a non-zero count, or a batch those checks refuse, returns false and records nothing. */
+bool flight_draw_wgpu_custom_indexed_batch(FlightWgpuCustomDrawHandle * arg0, const uint32_t * arg1, size_t arg2, const uint32_t * arg3, size_t arg4);
+/* Records group at index with its dynamic offsets into a custom draw token and returns true. group must come from the draw's device; offsets holds one aligned offset per dynamic binding, in binding order, that keeps each binding inside its buffer. Its layout is matched against the pipeline at draw time. A NULL, forged, expired, wrong-thread or ended token, a NULL, freed or foreign group, a wrong offset count, an unaligned or out-of-range offset, or an index past the device's bind group limit returns false and records nothing. */
+bool flight_set_wgpu_custom_draw_bind_group(FlightWgpuCustomDrawHandle * arg0, uint32_t arg1, const FlightWgpuBindGroup * arg2, const uint32_t * arg3, size_t arg4);
+/* Copies byte_count bytes from data into the current pipeline immediate range at offset for subsequent draws. Setting a pipeline zeroes its range. Invalid tokens, NULL data, empty, unaligned or out-of-range writes and missing pipelines return false without recording. */
+bool flight_set_wgpu_custom_draw_immediates(FlightWgpuCustomDrawHandle * arg0, uint32_t arg1, const uint8_t * arg2, size_t arg3);
+/* Records buffer from offset as the index buffer of a custom draw token and returns true. format is 0 Uint16 or 1 Uint32. buffer must come from the draw's device with index usage, and offset must be aligned to the index size and inside the buffer. A NULL, forged, expired, wrong-thread or ended token, a NULL, freed, foreign or non-index buffer, an unknown format or a bad offset returns false and records nothing. */
+bool flight_set_wgpu_custom_draw_index_buffer(FlightWgpuCustomDrawHandle * arg0, const FlightWgpuBuffer * arg1, int32_t arg2, uint64_t arg3);
+/* Records pipeline as the pipeline of a custom draw token and returns true. pipeline must come from the draw's device and have been created for a target with the draw's formats, sample count and clip state. A NULL, forged, expired, wrong-thread or ended token or a NULL, freed, foreign or mismatched pipeline returns false and records nothing. */
+bool flight_set_wgpu_custom_draw_pipeline(FlightWgpuCustomDrawHandle * arg0, const FlightWgpuRenderPipeline * arg1);
+/* Records the blend constant that blend factors 11 (constant) and 12 (one minus constant) read for later draws of a custom draw token and returns true. Flight restores its own blend constant when the draw ends. A NULL, forged, expired, wrong-thread or ended token or a non-finite channel returns false and records nothing. */
+bool flight_set_wgpu_custom_draw_blend_constant(FlightWgpuCustomDrawHandle * arg0, double arg1, double arg2, double arg3, double arg4);
+/* Records a scissor rectangle in physical pixels for later draws of a custom draw token and returns true. It must lie inside the draw's target extent and replaces the scissor of the clip the draw sits inside; the clip's stencil test still applies. Flight restores its own scissor when the draw ends. A NULL, forged, expired, wrong-thread or ended token or a rectangle outside the extent returns false and records nothing. */
+bool flight_set_wgpu_custom_draw_scissor_rect(FlightWgpuCustomDrawHandle * arg0, uint32_t arg1, uint32_t arg2, uint32_t arg3, uint32_t arg4);
+/* Records the stencil reference a caller stencil test compares and replaces with for the draw's later draws and returns true. Only a caller-owned target owns its stencil reference; inside Flight's pass the reference is the clip's. A NULL, forged, expired, wrong-thread or ended token, or a draw inside Flight's pass, returns false and records nothing. */
+bool flight_set_wgpu_custom_draw_stencil_reference(FlightWgpuCustomDrawHandle * arg0, uint32_t arg1);
+/* Records buffer from offset at vertex buffer slot into a custom draw token and returns true. buffer must come from the draw's device with vertex usage, offset must be a multiple of 4 inside the buffer, and slot must be under the device's vertex buffer limit. A NULL, forged, expired, wrong-thread or ended token or a NULL, freed, foreign or non-vertex buffer, a bad offset or slot returns false and records nothing. */
+bool flight_set_wgpu_custom_draw_vertex_buffer(FlightWgpuCustomDrawHandle * arg0, uint32_t arg1, const FlightWgpuBuffer * arg2, uint64_t arg3);
+/* Records a viewport in physical pixels with a depth range for later draws of a custom draw token and returns true. The rectangle must have a positive size inside the draw's target extent, and 0 <= min_depth <= max_depth <= 1. Flight restores its own viewport when the draw ends. A NULL, forged, expired, wrong-thread or ended token or an out-of-range viewport returns false and records nothing. */
+bool flight_set_wgpu_custom_draw_viewport(FlightWgpuCustomDrawHandle * arg0, float arg1, float arg2, float arg3, float arg4, float arg5, float arg6);
 /* Returns the AmfDecodeFailureReason.None discriminant. */
 uint32_t flight_get_amf_decode_failure_reason_none(void);
 /* Returns the AmfDecodeFailureReason.Externalizable discriminant. */
@@ -29067,6 +31122,12 @@ uint32_t flight_get_gamepad_mapping_standard(void);
 uint32_t flight_get_gamepad_mapping_raw(void);
 /* Returns the GamepadMapping.Unspecified discriminant. */
 uint32_t flight_get_gamepad_mapping_unspecified(void);
+/* Returns the GlslShaderStage.Compute discriminant. */
+uint32_t flight_get_glsl_shader_stage_compute(void);
+/* Returns the GlslShaderStage.Fragment discriminant. */
+uint32_t flight_get_glsl_shader_stage_fragment(void);
+/* Returns the GlslShaderStage.Vertex discriminant. */
+uint32_t flight_get_glsl_shader_stage_vertex(void);
 /* Returns the ImageResourceFailureKind.Error discriminant. */
 uint32_t flight_get_image_resource_failure_kind_error(void);
 /* Returns the ImageResourceFailureKind.Unavailable discriminant. */
@@ -29681,6 +31742,9 @@ uint8_t flight_get_text_segment_granularity_sentence(void);
 uint8_t flight_get_text_segmenter_kind_custom(void);
 /* Returns the TextSegmenterKind.WebIntl discriminant. */
 uint8_t flight_get_text_segmenter_kind_web_intl(void);
+/* Checks a borrowed device without dereferencing a caller pointer. Returns available, null-device, expected-host-device or invalid-device-loan (wrong kind, expired or wrong thread). */
+/* Caller owns the return value; call flight_free_string when done. */
+char * flight_explain_wgpu_device_handle(void * arg0);
 /* Caller owns the return value; call flight_vec_ref_app_window_free when done. */
 void * flight_vec_ref_app_window_create(void);
 size_t flight_vec_ref_app_window_len(void * arg0);
@@ -29764,6 +31828,13 @@ void flight_vec_ref_tray_icon_free(void * arg0);
 /* Creates a caller-owned WGPU shape rasterizer. Each real backend raster dispatch calls callback_fn(callback_ctx, command_count); its packed RGBA return fills the backend-owned raster surface, already clipped to the shape's local bounds. command_count is the exact non-empty ShapeCommandToken stream length. Calls run synchronously on the rendering thread and may overlap, so callback_fn and callback_ctx must be thread-safe. NULL callback_fn returns NULL without calling release_fn. Otherwise release_fn(callback_ctx) runs exactly once, on whichever thread drops the final caller- or state-owned clone, after no callback can run again. */
 /* Caller owns the return value; call flight_free_wgpu_shape_rasterizer when done. */
 FlightWgpuShapeRasterizer * flight_create_wgpu_shape_rasterizer(uint32_t (*arg0)(void *, size_t), void * arg1, void (*arg2)(void *));
+/* Creates a caller-owned GL shape rasterizer. Each real backend raster dispatch calls callback_fn(callback_ctx, command_count); its packed RGBA return fills the backend-owned raster surface, already clipped to the shape's local bounds. command_count is the exact non-empty ShapeCommandToken stream length. Calls run synchronously on the rendering thread and may overlap, so callback_fn and callback_ctx must be thread-safe. NULL callback_fn returns NULL without calling release_fn. Otherwise release_fn(callback_ctx) runs exactly once, on whichever thread drops the final caller- or state-owned clone, after no callback can run again. */
+/* Caller owns the return value; call flight_free_gl_shape_rasterizer when done. */
+FlightGlShapeRasterizer * flight_create_gl_shape_rasterizer(uint32_t (*arg0)(void *, size_t), void * arg1, void (*arg2)(void *));
+/* Clones live SDL canvas and WGPU image host capabilities into WGPU render-state options. The caller retains both capability loans and their owners; the options and any state created from them keep independent shared clones. Returns false without changing options for NULL, stale, forged or foreign capability loans. */
+bool flight_set_wgpu_render_state_options_hosts(void * arg0, void * arg1, void * arg2);
+/* Clones live SDL canvas and WGPU image host capabilities into GL render-state options. The caller retains both capability loans and their owners; the options and any state created from them keep independent shared clones. Returns false without changing options for NULL, stale, forged or foreign capability loans. */
+bool flight_set_gl_render_state_options_hosts(void * arg0, void * arg1, void * arg2);
 /* Returns an owned clone of one AudioChannel from a live tagged active-channel vector, or NULL for a NULL handle, a wrong handle type, or an out-of-range index. The vector remains caller-owned. Release a non-NULL result with flight_free_audio_channel_ref. */
 /* Caller owns the return value; call flight_free_audio_channel_ref when done. */
 void * flight_vec_ref_audio_channel_clone(void * arg0, size_t arg1);
@@ -30455,6 +32526,13 @@ void flight_free_stl_features(void * arg0);
 /* Caller owns the return value; call flight_free_skin_influence when done. */
 void * flight_create_skin_influence(double arg0, double arg1);
 void flight_free_skin_influence(void * arg0);
+/* Clones one caller-owned PointLight value into the Scene3DLights point-light collection. Both input handles remain caller-owned; NULL returns false without changing either handle. */
+bool flight_append_scene3_dlights_point_light(void * arg0, void * arg1);
+/* Creates a caller-owned default GlScene3DForwardLightList output for prepareGlScene3DForwardLights. */
+/* Caller owns the return value; call flight_free_gl_scene3_dforward_light_list when done. */
+void * flight_create_gl_scene_3d_forward_light_list(void);
+/* Returns the selected point-light count for one prepared visible mesh. NULL or an out-of-range mesh index returns zero. */
+size_t flight_get_gl_scene3_dforward_light_list_mesh_point_count(void * arg0, size_t arg1);
 /* Transfers one caller-owned MeshGeometry value into a caller-owned shared reference. NULL returns NULL without taking ownership. On success the input value is consumed and must not be freed separately. */
 /* Caller owns the return value; call flight_free_mesh_geometry_ref when done. */
 void * flight_create_mesh_geometry_ref(void * arg0 /* ownership transferred on success */);
@@ -31572,6 +33650,7 @@ void flight_free_wgpu_texture_handle(void * arg0);
 /* Caller owns the return value; call flight_free_wgpu_texture_render_target when done. */
 void * flight_create_wgpu_texture_render_target(void * arg0, double arg1, double arg2, int32_t arg3, int32_t arg4, int32_t arg5);
 /* Clears one live render-texture lease to transparent through a real WGPU render pass, making it ready for sampling. device must be a live host-lent token for state's exact device, pool must be live and bound to that device, and render_texture must be one of its outstanding leases. Every input is borrowed and retains its generated pointer contract. NULL, stale or wrong-device device tokens, destroyed or foreign pools, non-leases, claimed or open-pass state, and contained panics return false. */
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 bool flight_clear_wgpu_render_texture(void * arg0, void * arg1, void * arg2, void * arg3);
 /* Renders synchronously into render_texture and calls callback_fn(callback_ctx, pass) exactly once with a scoped render-pass token. callback_fn may pass the token to flight_render_wgpu_scene2d, flight_render_wgpu_scene3d and flight_render_wgpu_environment_skybox synchronously on the callback thread. It must not send, share or retain the token, access or free state or render_texture outside the token, or return before every call through the token returns. The token is borrowed for the callback only: end and free refuse it, nested effect passes refuse it, and every use after callback_fn returns fails. state, render_texture, callback_ctx and clear remain caller-owned; callback_ctx may be NULL. NULL required inputs, a claimed or open-pass state, token exhaustion, a callback contract violation detected on return, or a contained Rust panic returns false. A non-local jump or foreign exception must not cross callback_fn. */
 bool flight_render_into_wgpu_render_texture(void * arg0, void * arg1, void (*arg2)(void *, FlightWgpuRenderPassHandle *), void * arg3, void * arg4);
@@ -31604,9 +33683,11 @@ void * flight_bitmap_as_texture_source(void * arg0);
 void * flight_create_accessibility_node_handle(const char * arg0, const char * arg1);
 void flight_free_accessibility_node_handle(void * arg0);
 /* Asks the host audio-device capability to create a device at sample_rate and returns its owned provider-issued handle. NULL host returns NULL. The numeric identity is opaque to C; pass it only to audio APIs. Before releasing it, destroy the provider device with flight_destroy_audio_device. */
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 /* Caller owns the return value; call flight_free_audio_device_handle when done. */
 void * flight_create_audio_device_handle(void * arg0, float arg1);
 /* Destroys the provider device named by a borrowed AudioDeviceHandle. NULL host or handle is a no-op. The caller retains the handle and must separately release it with flight_free_audio_device_handle. */
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 void flight_destroy_audio_device(void * arg0, void * arg1);
 /* Releases a non-NULL owned AudioDeviceHandle wrapper after its provider device has been destroyed. NULL is a no-op. */
 void flight_free_audio_device_handle(void * arg0);
@@ -33827,6 +35908,12 @@ void * flight_retain_render_cache_adapter_signals_on_prepare(void * arg0);
 /* Retains the RenderRegistrySignals.on_registry_miss signal with the owner's exact emit and slot cells. NULL owner returns NULL. The returned handle is independent of the owner and must be released with flight_free_render_registry_table_kind_signal. */
 /* Caller owns the return value; call flight_free_render_registry_table_kind_signal when done. */
 void * flight_retain_render_registry_signals_on_registry_miss(void * arg0);
+/* Retains the GlContextLossSignals.on_gl_context_lost signal with the owner's exact emit and slot cells. NULL owner returns NULL. The returned handle is independent of the owner and must be released with flight_free_unit_signal. */
+/* Caller owns the return value; call flight_free_unit_signal when done. */
+void * flight_retain_gl_context_loss_signals_on_gl_context_lost(void * arg0);
+/* Retains the GlContextLossSignals.on_gl_context_restored signal with the owner's exact emit and slot cells. NULL owner returns NULL. The returned handle is independent of the owner and must be released with flight_free_unit_signal. */
+/* Caller owns the return value; call flight_free_unit_signal when done. */
+void * flight_retain_gl_context_loss_signals_on_gl_context_restored(void * arg0);
 /* Retains the WgpuDeviceSignals.on_device_lost signal with the owner's exact emit and slot cells. NULL owner returns NULL. The returned handle is independent of the owner and must be released with flight_free_wgpu_device_lost_info_signal. */
 /* Caller owns the return value; call flight_free_wgpu_device_lost_info_signal when done. */
 void * flight_retain_wgpu_device_signals_on_device_lost(void * arg0);
@@ -34523,6 +36610,12 @@ void * flight_connect_quad_batch_signals_on_instance_appended(void * arg0, void 
 /* Returns a borrowed pointer to the RenderCacheAdapterSignals.on_prepare signal for the flight_connect_*_signal wrappers; it is valid while the owner is alive and the field is not reassigned, and the caller never frees it. NULL owner returns NULL. */
 /* Borrowed return; do not free; valid while the RenderCacheAdapterSignals owner remains alive and its on_prepare field is not reassigned. */
 void * flight_get_render_cache_adapter_signals_on_prepare(void * arg0);
+/* Returns a borrowed pointer to the GlContextLossSignals.on_gl_context_lost signal for the flight_connect_*_signal wrappers; it is valid while the owner is alive and the field is not reassigned, and the caller never frees it. NULL owner returns NULL. */
+/* Borrowed return; do not free; valid while the GlContextLossSignals owner remains alive and its on_gl_context_lost field is not reassigned. */
+void * flight_get_gl_context_loss_signals_on_gl_context_lost(void * arg0);
+/* Returns a borrowed pointer to the GlContextLossSignals.on_gl_context_restored signal for the flight_connect_*_signal wrappers; it is valid while the owner is alive and the field is not reassigned, and the caller never frees it. NULL owner returns NULL. */
+/* Borrowed return; do not free; valid while the GlContextLossSignals owner remains alive and its on_gl_context_restored field is not reassigned. */
+void * flight_get_gl_context_loss_signals_on_gl_context_restored(void * arg0);
 /* Connects callback_fn to the Scene2DSignals.on_fullscreen_changed signal of a shared Scene2DSignals handle, which is read-locked only while the connection is made. NULL owner returns NULL without calling release_fn. Callback, release and teardown follow flight_connect_unit_signal; dropping the last Scene2DSignals handle drops the signal and releases the context once. */
 /* Caller owns the return value; call flight_free_signal_connection when done. */
 void * flight_connect_scene2_dsignals_on_fullscreen_changed(void * arg0, void (*arg1)(void *), void * arg2, void (*arg3)(void *), int32_t arg4, bool arg5, void * arg6);
@@ -36119,9 +38212,15 @@ void * flight_create_geolocation_request_options(void);
 /* Creates a GizmoSmartGuideResult with every field at its default (every optional field absent), the value a TypeScript caller writes as an empty literal; fill it field by field. */
 /* Caller owns the return value; call flight_free_gizmo_smart_guide_result when done. */
 void * flight_create_gizmo_smart_guide_result(void);
+/* Creates a GlBlendRealization at its own default; fill it field by field. */
+/* Caller owns the return value; call flight_free_gl_blend_realization when done. */
+void * flight_create_gl_blend_realization(void);
 /* Creates a GlContextOptions with every field at its default (every optional field absent), the value a TypeScript caller writes as an empty literal; fill it field by field. */
 /* Caller owns the return value; call flight_free_gl_context_options when done. */
 void * flight_create_gl_context_options(void);
+/* Creates a GlRenderRegistries at its own default; fill it field by field. */
+/* Caller owns the return value; call flight_free_gl_render_registries when done. */
+void * flight_create_gl_render_registries(void);
 /* Creates a GltfScene3DDocumentLoadOptions with every field at its default (every optional field absent), the value a TypeScript caller writes as an empty literal; fill it field by field. */
 /* Caller owns the return value; call flight_free_gltf_scene3_ddocument_load_options when done. */
 void * flight_create_gltf_scene_3d_document_load_options(void);
@@ -36929,6 +39028,9 @@ void * flight_create_window_scale_data(void);
 /* Creates a BitmapResizeOptions at its own default; fill it field by field. */
 /* Caller owns the return value; call flight_free_bitmap_resize_options when done. */
 void * flight_create_bitmap_resize_options(void);
+/* Creates a GlRenderStateOptions at its own default; fill it field by field. */
+/* Caller owns the return value; call flight_free_gl_render_state_options when done. */
+void * flight_create_gl_render_state_options(void);
 /* Creates a InteractionManagerOptions at its own default; fill it field by field. */
 /* Caller owns the return value; call flight_free_interaction_manager_options when done. */
 void * flight_create_interaction_manager_options(void);
@@ -36977,6 +39079,15 @@ void * flight_create_fog_modifier_options(uint32_t arg0);
 /* Creates a GizmoCreateOptions from its required fields with every optional field absent. Handle fields are borrowed: the options keep their own shared handle, so the caller keeps and still frees its handles. Value fields are copied. A NULL handle or value, or a NULL or invalid UTF-8 string, returns NULL. */
 /* Caller owns the return value; call flight_free_gizmo_create_options when done. */
 void * flight_create_gizmo_create_options(void * arg0, void * arg1, void * arg2, void * arg3, double arg4, double arg5);
+/* Creates a GlCubeRenderTargetOptions from its required fields with every optional field absent. Handle fields are borrowed: the options keep their own shared handle, so the caller keeps and still frees its handles. Value fields are copied. A NULL handle or value, or a NULL or invalid UTF-8 string, returns NULL. */
+/* Caller owns the return value; call flight_free_gl_cube_render_target_options when done. */
+void * flight_create_gl_cube_render_target_options(void);
+/* Creates a GlEnvironmentCaptureOptions from its required fields with every optional field absent. Handle fields are borrowed: the options keep their own shared handle, so the caller keeps and still frees its handles. Value fields are copied. A NULL handle or value, or a NULL or invalid UTF-8 string, returns NULL. */
+/* Caller owns the return value; call flight_free_gl_environment_capture_options when done. */
+void * flight_create_gl_environment_capture_options(void);
+/* Creates a GlGaussianBlurOptions from its required fields with every optional field absent. Handle fields are borrowed: the options keep their own shared handle, so the caller keeps and still frees its handles. Value fields are copied. A NULL handle or value, or a NULL or invalid UTF-8 string, returns NULL. */
+/* Caller owns the return value; call flight_free_gl_gaussian_blur_options when done. */
+void * flight_create_gl_gaussian_blur_options(void);
 /* Creates a GlassExtendedPbrMaterialOptions from its required fields with every optional field absent. Handle fields are borrowed: the options keep their own shared handle, so the caller keeps and still frees its handles. Value fields are copied. A NULL handle or value, or a NULL or invalid UTF-8 string, returns NULL. */
 /* Caller owns the return value; call flight_free_glass_extended_pbr_material_options when done. */
 void * flight_create_glass_extended_pbr_material_options(void);
@@ -37014,6 +39125,7 @@ void * flight_create_perspective_projection_options(double arg0);
 /* Caller owns the return value; call flight_free_rate_limited_log_sink_options when done. */
 void * flight_create_rate_limited_log_sink_options(bool arg0, size_t arg1, double arg2);
 /* Creates a ResourceLoaderContext from its required fields with every optional field absent. Handle fields are borrowed: the options keep their own shared handle, so the caller keeps and still frees its handles. Value fields are copied. A NULL handle or value, or a NULL or invalid UTF-8 string, returns NULL. */
+/* With a host section built in, a registry token must name a carrier of the expected kind lent by a live host. A stale token, a token of another kind or a token used outside its host's thread contract returns the failure value before the carrier is read. WGPU devices and host-only capabilities require live host tokens. Canvas capabilities also support SDK-owned values. Use flight_explain_wgpu_device_handle to check a device. Mixed raw and lent inputs reject known live Flight boxes of another type before access. Unregistered SDK pointers still require the declared type and lifetime. */
 /* Caller owns the return value; call flight_free_resource_loader_context when done. */
 void * flight_create_resource_loader_context(void * arg0, void * arg1);
 /* Creates a RimModifierOptions from its required fields with every optional field absent. Handle fields are borrowed: the options keep their own shared handle, so the caller keeps and still frees its handles. Value fields are copied. A NULL handle or value, or a NULL or invalid UTF-8 string, returns NULL. */
@@ -37725,6 +39837,20 @@ char * flight_get_external_texture_source_kind(void);
 /* Returns an owned copy of the RENDER_TARGET_TEXTURE_SOURCE_KIND constant text; call flight_free_string when done. */
 /* Caller owns the return value; call flight_free_string when done. */
 char * flight_get_render_target_texture_source_kind(void);
+/* Returns the number of elements of the GL_CUSTOM_BUFFER_USAGE list. */
+size_t flight_get_gl_custom_buffer_usage_len(void);
+/* Returns an owned copy of the key of the GL_CUSTOM_BUFFER_USAGE entry at index, freed with flight_free_string. An index past the end returns NULL. */
+/* Caller owns the return value; call flight_free_string when done. */
+char * flight_get_gl_custom_buffer_usage_key_at(size_t arg0);
+/* Writes the value of the GL_CUSTOM_BUFFER_USAGE entry at index through out and returns true. An index past the end, or NULL out, returns false and writes nothing. */
+bool flight_get_gl_custom_buffer_usage_value_at(size_t arg0, void * arg1);
+/* Returns the number of elements of the GL_CUSTOM_COLOR_WRITE list. */
+size_t flight_get_gl_custom_color_write_len(void);
+/* Returns an owned copy of the key of the GL_CUSTOM_COLOR_WRITE entry at index, freed with flight_free_string. An index past the end returns NULL. */
+/* Caller owns the return value; call flight_free_string when done. */
+char * flight_get_gl_custom_color_write_key_at(size_t arg0);
+/* Writes the value of the GL_CUSTOM_COLOR_WRITE entry at index through out and returns true. An index past the end, or NULL out, returns false and writes nothing. */
+bool flight_get_gl_custom_color_write_value_at(size_t arg0, void * arg1);
 /* Returns the number of elements of the WGPU_BUFFER_USAGE list. */
 size_t flight_get_wgpu_buffer_usage_len(void);
 /* Returns an owned copy of the key of the WGPU_BUFFER_USAGE entry at index, freed with flight_free_string. An index past the end returns NULL. */
@@ -38476,6 +40602,51 @@ size_t flight_get_three_ds_mesh_family_len(void);
 /* Returns a new handle sharing the THREE_DS_MESH_FAMILY element at index; the caller frees it with flight_free_three_ds_chunk_handler_ref. An index past the end returns NULL. */
 /* Caller owns the return value; call flight_free_three_ds_chunk_handler_ref when done. */
 void * flight_get_three_ds_mesh_family_at(size_t arg0);
+/* Borrows the ANISOTROPY_PBR_GL_EXTENSION value, which lives as long as the process. C never frees it. */
+/* Borrowed return; do not free; valid while the process remains alive. */
+void * flight_get_anisotropy_pbr_gl_extension(void);
+/* Borrows the CLEARCOAT_PBR_GL_EXTENSION value, which lives as long as the process. C never frees it. */
+/* Borrowed return; do not free; valid while the process remains alive. */
+void * flight_get_clearcoat_pbr_gl_extension(void);
+/* Borrows the ANIMATED_NORMAL_GL_MODIFIER_SNIPPET value, which lives as long as the process. C never frees it. */
+/* Borrowed return; do not free; valid while the process remains alive. */
+void * flight_get_animated_normal_gl_modifier_snippet(void);
+/* Borrows the EMISSIVE_GL_MODIFIER_SNIPPET value, which lives as long as the process. C never frees it. */
+/* Borrowed return; do not free; valid while the process remains alive. */
+void * flight_get_emissive_gl_modifier_snippet(void);
+/* Borrows the RIM_GL_MODIFIER_SNIPPET value, which lives as long as the process. C never frees it. */
+/* Borrowed return; do not free; valid while the process remains alive. */
+void * flight_get_rim_gl_modifier_snippet(void);
+/* Borrows the DISSOLVE_GL_MODIFIER_SNIPPET value, which lives as long as the process. C never frees it. */
+/* Borrowed return; do not free; valid while the process remains alive. */
+void * flight_get_dissolve_gl_modifier_snippet(void);
+/* Borrows the ENV_REFLECT_GL_MODIFIER_SNIPPET value, which lives as long as the process. C never frees it. */
+/* Borrowed return; do not free; valid while the process remains alive. */
+void * flight_get_env_reflect_gl_modifier_snippet(void);
+/* Borrows the FOG_GL_MODIFIER_SNIPPET value, which lives as long as the process. C never frees it. */
+/* Borrowed return; do not free; valid while the process remains alive. */
+void * flight_get_fog_gl_modifier_snippet(void);
+/* Borrows the TOON_GL_MODIFIER_SNIPPET value, which lives as long as the process. C never frees it. */
+/* Borrowed return; do not free; valid while the process remains alive. */
+void * flight_get_toon_gl_modifier_snippet(void);
+/* Borrows the VERTEX_DISPLACE_GL_MODIFIER_SNIPPET value, which lives as long as the process. C never frees it. */
+/* Borrowed return; do not free; valid while the process remains alive. */
+void * flight_get_vertex_displace_gl_modifier_snippet(void);
+/* Borrows the IRIDESCENCE_PBR_GL_EXTENSION value, which lives as long as the process. C never frees it. */
+/* Borrowed return; do not free; valid while the process remains alive. */
+void * flight_get_iridescence_pbr_gl_extension(void);
+/* Borrows the SHEEN_PBR_GL_EXTENSION value, which lives as long as the process. C never frees it. */
+/* Borrowed return; do not free; valid while the process remains alive. */
+void * flight_get_sheen_pbr_gl_extension(void);
+/* Borrows the SPECULAR_PBR_GL_EXTENSION value, which lives as long as the process. C never frees it. */
+/* Borrowed return; do not free; valid while the process remains alive. */
+void * flight_get_specular_pbr_gl_extension(void);
+/* Borrows the TRANSMISSION_VOLUME_PBR_GL_EXTENSION value, which lives as long as the process. C never frees it. */
+/* Borrowed return; do not free; valid while the process remains alive. */
+void * flight_get_transmission_volume_pbr_gl_extension(void);
+/* Borrows the WRAPPED_DIFFUSE_PBR_GL_EXTENSION value, which lives as long as the process. C never frees it. */
+/* Borrowed return; do not free; valid while the process remains alive. */
+void * flight_get_wrapped_diffuse_pbr_gl_extension(void);
 /* Borrows the ANIMATED_NORMAL_WGPU_MODIFIER_SNIPPET value, which lives as long as the process. C never frees it. */
 /* Borrowed return; do not free; valid while the process remains alive. */
 void * flight_get_animated_normal_wgpu_modifier_snippet(void);
@@ -39349,11 +41520,19 @@ void flight_free_camera_shake_offset(void * arg0);
 void flight_free_camera_shake_options(void * arg0);
 /* Releases an empty canvas-host routing table on its creator thread. NULL, forged, stale, other-family, foreign-thread or reentrant tokens, and a table that still owns surface routes, are ignored; destroy every routed surface and retry. */
 void flight_free_canvas_host_surfaces(void * arg0);
+void flight_free_canvas_quad_material_renderer(void * arg0);
+void flight_free_canvas_render_pass(void * arg0);
+void flight_free_canvas_render_state(void * arg0);
+void flight_free_canvas_render_state_options(void * arg0);
+void flight_free_canvas_render_texture_explanation(void * arg0);
+void flight_free_canvas_render_texture_pool(void * arg0);
 void flight_free_canvas_rendering_context2_dsettings(void * arg0);
+void flight_free_canvas_shape_command(void * arg0);
 void flight_free_canvas_text_metrics(void * arg0);
 void flight_free_canvas_text_raster(void * arg0);
 void flight_free_canvas_text_raster_explanation(void * arg0);
 void flight_free_canvas_transform(void * arg0);
+void flight_free_canvas_view(void * arg0);
 void flight_free_capsule(void * arg0);
 void flight_free_capture_baseline(void * arg0);
 void flight_free_capture_baseline_provenance(void * arg0);
@@ -39549,7 +41728,43 @@ void flight_free_gizmo_node2_dfeatures(void * arg0);
 void flight_free_gizmo_signals(void * arg0);
 void flight_free_gizmo_smart_guide_result(void * arg0);
 void flight_free_gizmo_state(void * arg0);
+void flight_free_gl_blend_realization(void * arg0);
 void flight_free_gl_context_options(void * arg0);
+void flight_free_gl_cube_render_target_options(void * arg0);
+/* Releases this GL object through the GL context owner that lent it, on that owner's thread with its exact native GL context current. NULL, forged, stale, other-family and other-thread handles are ignored. */
+void flight_free_gl_custom_buffer(void * arg0);
+/* Releases this GL object through the GL context owner that lent it, on that owner's thread with its exact native GL context current. NULL, forged, stale, other-family and other-thread handles are ignored. */
+void flight_free_gl_custom_render_pipeline(void * arg0);
+/* Releases this GL object through the GL context owner that lent it, on that owner's thread with its exact native GL context current. NULL, forged, stale, other-family and other-thread handles are ignored. */
+void flight_free_gl_custom_render_pipeline_descriptor(void * arg0);
+/* Releases this GL object through the GL context owner that lent it, on that owner's thread with its exact native GL context current. NULL, forged, stale, other-family and other-thread handles are ignored. */
+void flight_free_gl_custom_sampler(void * arg0);
+void flight_free_gl_custom_sampler_descriptor(void * arg0);
+void flight_free_gl_custom_shader_batch_explanation(void * arg0);
+/* Releases this GL object through the GL context owner that lent it, on that owner's thread with its exact native GL context current. NULL, forged, stale, other-family and other-thread handles are ignored. */
+void flight_free_gl_custom_shader_program(void * arg0);
+/* Releases this GL object through the GL context owner that lent it, on that owner's thread with its exact native GL context current. NULL, forged, stale, other-family and other-thread handles are ignored. */
+void flight_free_gl_custom_texture(void * arg0);
+void flight_free_gl_custom_texture_descriptor(void * arg0);
+void flight_free_gl_custom_texture_explanation(void * arg0);
+/* Releases this GL object through the GL context owner that lent it, on that owner's thread with its exact native GL context current. NULL, forged, stale, other-family and other-thread handles are ignored. */
+void flight_free_gl_custom_texture_view(void * arg0);
+void flight_free_gl_effect_application_explanation(void * arg0);
+void flight_free_gl_effect_runner(FlightGlEffectRunner * arg0);
+/* Releases this GL object through the GL context owner that lent it, on that owner's thread with its exact native GL context current. NULL, forged, stale, other-family and other-thread handles are ignored. */
+void flight_free_gl_effect_state(void * arg0);
+void flight_free_gl_environment_capture_options(void * arg0);
+void flight_free_gl_gaussian_blur_options(void * arg0);
+void flight_free_gl_render_registries(void * arg0);
+/* Releases this GL object through the GL context owner that lent it, on that owner's thread with its exact native GL context current. NULL, forged, stale, other-family and other-thread handles are ignored. */
+void flight_free_gl_render_state(void * arg0);
+void flight_free_gl_render_state_options(void * arg0);
+void flight_free_gl_render_texture_explanation(void * arg0);
+void flight_free_gl_scene3_dforward_light_list(void * arg0);
+void flight_free_gl_shape_rasterizer(FlightGlShapeRasterizer * arg0);
+/* Releases this GL object through the GL context owner that lent it, on that owner's thread with its exact native GL context current. NULL, forged, stale, other-family and other-thread handles are ignored. */
+void flight_free_gl_texture_render_target(void * arg0);
+void flight_free_gl_velocity_writer(FlightGlVelocityWriter * arg0);
 void flight_free_glass_extended_pbr_material_options(void * arg0);
 void flight_free_global_shortcut_attach_outcome(void * arg0);
 void flight_free_global_shortcut_detach_outcome(void * arg0);
@@ -39595,6 +41810,7 @@ void flight_free_has_transform3_doptions(void * arg0);
 void flight_free_hemisphere_light(void * arg0);
 void flight_free_hemisphere_light_options(void * arg0);
 void flight_free_hit_area(void * arg0);
+/* Releases one owned carrier. NULL and a registry token a host lent are ignored: the lending host retires its own carriers. */
 void flight_free_host_canvas_capability(void * arg0);
 void flight_free_host_capability_explanation(void * arg0);
 void flight_free_host_glyph_rasterizer_capability(void * arg0);
@@ -39605,6 +41821,7 @@ void flight_free_hue_saturation_adjustment_options(void * arg0);
 void flight_free_image_decode_options(void * arg0);
 void flight_free_image_encode_options(void * arg0);
 void flight_free_image_open_dialog_result(void * arg0);
+/* Releases one owned carrier. NULL and a registry token a host lent are ignored: the lending host retires its own carriers. */
 void flight_free_image_resolver_state(void * arg0);
 void flight_free_image_resource_fetch(void * arg0);
 void flight_free_image_resource_reference(void * arg0);
@@ -39633,6 +41850,8 @@ void flight_free_ipc_unsubscribe(void * arg0);
 void flight_free_iridescence_pbr_extension(void * arg0);
 void flight_free_item_style(void * arg0);
 void flight_free_json_record(void * arg0);
+void flight_free_gl_blend_realization_kind_map(void * arg0);
+void flight_free_gl_texture_resolver_kind_map(void * arg0);
 void flight_free_tilemap_format_entry_kind_map(FlightTilemapRegistry * arg0);
 void flight_free_tileset_format_entry_kind_map(FlightTilesetRegistry * arg0);
 void flight_free_wgpu_blend_realization_kind_map(void * arg0);
@@ -39714,6 +41933,7 @@ void flight_free_menu_signals_state(void * arg0);
 void flight_free_mesh_geometry(void * arg0);
 void flight_free_mesh_geometry_from_attributes_options(void * arg0);
 void flight_free_mesh_geometry_options(void * arg0);
+void flight_free_mesh_geometry_uv_set_explanation(void * arg0);
 void flight_free_mesh_morph_bind_pose(void * arg0);
 void flight_free_mesh_skin_bind_pose(void * arg0);
 void flight_free_mesh_triangle_vertex_indices(void * arg0);
@@ -39962,6 +42182,7 @@ void flight_free_button_controller_signals_ref(void * arg0);
 void flight_free_camera2_d_ref(void * arg0);
 void flight_free_camera_guard_state_ref(void * arg0);
 void flight_free_camera_motion_blur_effect_ref(void * arg0);
+void flight_free_canvas_render_target_ref(void * arg0);
 void flight_free_canvas_surface_ref(void * arg0);
 void flight_free_chromatic_aberration_effect_ref(void * arg0);
 void flight_free_clip_region_ref(void * arg0);
@@ -39998,6 +42219,7 @@ void flight_free_focus_manager_ref(void * arg0);
 void flight_free_fog_modifier_ref(void * arg0);
 void flight_free_fullscreen_target_handle_ref(void * arg0);
 void flight_free_fxaa_effect_ref(void * arg0);
+void flight_free_gl_surface_ref(void * arg0);
 void flight_free_glitch_effect_ref(void * arg0);
 void flight_free_global_shortcut_ref(void * arg0);
 void flight_free_glyph_atlas_ref(void * arg0);
@@ -40086,6 +42308,7 @@ void flight_free_raw_projection_ref(void * arg0);
 void flight_free_text_format_record_ref(void * arg0);
 void flight_free_remove_node_child_command_ref(void * arg0);
 void flight_free_render_cache_ref(void * arg0);
+void flight_free_gl_render_state_render_proxy_adapter_ref(void * arg0);
 void flight_free_wgpu_render_state_render_proxy_adapter_ref(void * arg0);
 void flight_free_reorder_node_child_command_ref(void * arg0);
 void flight_free_resource_loader_ref(void * arg0);
@@ -40159,6 +42382,7 @@ void flight_free_vertex_displace_modifier_ref(void * arg0);
 void flight_free_video_channel_ref(void * arg0);
 void flight_free_vignette_effect_ref(void * arg0);
 void flight_free_volumetric_light_effect_ref(void * arg0);
+void flight_free_wgpu_surface_ref(void * arg0);
 void flight_free_wgpu_texture_entry_ref(void * arg0);
 void flight_free_white_balance_effect_ref(void * arg0);
 void flight_free_window_controller_signals_ref(void * arg0);
@@ -40170,9 +42394,11 @@ void flight_free_render_cache(void * arg0);
 void flight_free_render_cache_refresh_options(void * arg0);
 void flight_free_render_registries_miss_explanation(void * arg0);
 void flight_free_render_registry_signals(void * arg0);
+void flight_free_gl_render_state_render_state_options(void * arg0);
 void flight_free_wgpu_render_state_render_state_options(void * arg0);
 void flight_free_render_target(void * arg0);
 void flight_free_render_target_descriptor(void * arg0);
+void flight_free_render_target_explanation(void * arg0);
 void flight_free_render_target_size(void * arg0);
 void flight_free_replace_text_input_options(void * arg0);
 void flight_free_requirement_catalog(void * arg0);
@@ -40261,6 +42487,8 @@ void flight_free_shape_command_numbers(void * arg0);
 void flight_free_shape_command_token(void * arg0);
 void flight_free_shape_data(void * arg0);
 void flight_free_shape_line_options(void * arg0);
+void flight_free_gl_render_state_shape_rasterizer(void * arg0);
+void flight_free_wgpu_render_state_shape_rasterizer(void * arg0);
 void flight_free_shape_run_options(void * arg0);
 void flight_free_shape_scale9_grid(void * arg0);
 void flight_free_shape_scale9_mapper(void * arg0);
@@ -40605,6 +42833,10 @@ void flight_free_wgpu_custom_material_shader_source(void * arg0);
 void flight_free_wgpu_custom_shader_batch_explanation(void * arg0);
 void flight_free_wgpu_custom_shader_effect_bindings(void * arg0);
 void flight_free_wgpu_custom_texture_explanation(void * arg0);
+/* Releases one live snapshot of this type. Null, stale and wrong-kind handles are ignored. */
+void flight_free_wgpu_device_downlevel_flags(void * arg0);
+/* Releases one live snapshot of this type. Null, stale and wrong-kind handles are ignored. */
+void flight_free_wgpu_device_limits(void * arg0);
 void flight_free_wgpu_device_lost_info(void * arg0);
 void flight_free_wgpu_device_signals(void * arg0);
 void flight_free_wgpu_device_state(void * arg0);
@@ -40683,6 +42915,8 @@ void flight_free_bidi_class_kernel(void * arg0);
 void flight_free_bidi_class_kernel_explanation(void * arg0);
 void flight_free_text_layout_measure_state(void * arg0);
 void flight_free_bitmap_font_format_entry_arc(void * arg0);
+void flight_free_canvas_texture_resolvers_arc(void * arg0);
+void flight_free_font_face_arc(void * arg0);
 void flight_free_glyph_outline_source_arc(void * arg0);
 void flight_free_spritesheet_format_entry_arc(void * arg0);
 void flight_free_texture_atlas_format_entry_arc(void * arg0);
@@ -40706,6 +42940,1436 @@ void flight_free_selection_state(void * arg0);
 void flight_free_toon_modifier(void * arg0);
 /* Releases one VertexDisplaceModifier handle; the same release as flight_free_vertex_displace_modifier_ref. VertexDisplaceModifier crosses as one shared handle, so a binary built against a header from before that change must be rebuilt. */
 void flight_free_vertex_displace_modifier(void * arg0);
+#ifdef FLIGHT_HOST_AUDIO_CODECS
+typedef struct FlightAudioCodecsHost FlightAudioCodecsHost;
+/* Creates a native WAV and Ogg Vorbis decode host (options NULL takes flight_create_audio_codecs_host_options defaults) and returns an owned opaque host; release it with flight_dispose_audio_codecs_host. options is borrowed for this call only. Returns NULL when options are out of range (flight_explain_audio_codecs_host_options says which), when the handle sequence is exhausted, or when the host panics. The handle is a registry token, never a pointer to memory: a disposed, unknown, forged or other-family handle makes every host call fail closed. Audio codecs host calls may come from any thread: one registry lock serializes them. */
+/* Caller owns the return value; call flight_dispose_audio_codecs_host when done. */
+FlightAudioCodecsHost * flight_create_audio_codecs_host(void * arg0);
+/* Returns owned default audio codecs host options: 32 channels, 64 Mi decoded samples and 256 MiB of encoded input. Set fields with the flight_set_audio_codecs_host_options_* accessors. */
+/* Caller owns the return value; call flight_free_audio_codecs_host_options when done. */
+void * flight_create_audio_codecs_host_options(void);
+/* Disposes the host now and releases its handle. Its lent handles stop resolving first, so a decode group or codec capability used afterwards makes its consumer return its failure value; a closure a call already holds fails closed, and a decode in progress stops at its next packet or sample block. The host owns no native resource. NULL, a disposed, unknown or foreign handle is a no-op, so disposing twice is safe. A Rust panic inside the host is contained. */
+void flight_dispose_audio_codecs_host(FlightAudioCodecsHost * arg0);
+/* Re-runs the bounded decode of len bytes as mime_type (UTF-8), without an abort signal, and returns an owned explanation: Ready when the decode produces a buffer, or why the decode group's slot would fail. Nothing is retained. Returns NULL for a disposed, unknown or foreign host, NULL bytes with a nonzero len, NULL or invalid UTF-8 mime_type, or a contained panic. */
+/* Caller owns the return value; call flight_free_audio_codecs_host_decode_explanation when done. */
+void * flight_explain_audio_codecs_host_decode(FlightAudioCodecsHost * arg0, const uint8_t * arg1, size_t arg2, const char * arg3);
+/* Explains whether flight_create_audio_codecs_host accepts options and returns an owned explanation: Valid, or which limit is out of range. options is borrowed for this call only. Returns NULL for NULL or a contained panic. */
+/* Caller owns the return value; call flight_free_audio_codecs_host_options_explanation when done. */
+void * flight_explain_audio_codecs_host_options(void * arg0);
+/* Releases an owned audio codecs host decode explanation. NULL is a no-op. */
+void flight_free_audio_codecs_host_decode_explanation(void * arg0);
+/* Releases owned audio codecs host options. NULL is a no-op. */
+void flight_free_audio_codecs_host_options(void * arg0);
+/* Releases an owned audio codecs host options explanation. NULL is a no-op. */
+void flight_free_audio_codecs_host_options_explanation(void * arg0);
+/* Lends the host's codec capability: the HostAudioCodecCapability flight_can_play_audio_type and flight_select_audio_resource_url take. Every call on a live host returns the same handle. The handle is a registry token, never a pointer: consumers resolve it to the capability the live host still holds, and after flight_dispose_audio_codecs_host, or for a forged, stale or other-family handle, they return their failure value. Returns NULL for a disposed, unknown or foreign host. */
+/* Borrowed return; do not free; valid while the host is not disposed; flight_dispose_audio_codecs_host releases it. */
+void * flight_get_audio_codecs_host_codec_capability(FlightAudioCodecsHost * arg0);
+/* Lends the host's decode capability group: the HostAudioDecodeCapabilities flight_load_audio_resource_from_bytes and every other audio decode consumer take, with its WAV and Ogg slots filled. Every call on a live host returns the same handle. The handle is a registry token, never a pointer: consumers resolve it to the group the live host still holds, and after flight_dispose_audio_codecs_host, or for a forged, stale or other-family handle, they return their failure value without decoding. Returns NULL for a disposed, unknown or foreign host. */
+/* Borrowed return; do not free; valid while the host is not disposed; flight_dispose_audio_codecs_host releases it. */
+void * flight_get_audio_codecs_host_decode_capabilities(FlightAudioCodecsHost * arg0);
+/* Returns an owned copy of the decode explanation message (empty for Ready), or NULL for NULL. */
+/* Caller owns the return value; call flight_free_string when done. */
+char * flight_get_audio_codecs_host_decode_explanation_message(void * arg0);
+/* Returns why the explained decode would fail: 0 Ready, 1 Disposed, 2 Aborted, 3 UnsupportedMimeType, 4 FormatUnavailable, 5 EmptyInput, 6 InputTooLarge, 7 MalformedInput, 8 TruncatedInput, 9 UnsupportedEncoding, 10 UnsupportedChannelCount, 11 UnsupportedSampleRate, 12 NoAudioFrames, 13 ResourceLimitExceeded; 4294967295 for NULL. */
+uint32_t flight_get_audio_codecs_host_decode_explanation_reason(void * arg0);
+/* Returns an owned copy of the options explanation message (empty for Valid), or NULL for NULL. */
+/* Caller owns the return value; call flight_free_string when done. */
+char * flight_get_audio_codecs_host_options_explanation_message(void * arg0);
+/* Returns why the explained options are rejected: 0 Valid, 1 MaxChannelsOutOfRange, 2 MaxDecodedSamplesZero, 3 MaxEncodedBytesZero; 4294967295 for NULL. */
+uint32_t flight_get_audio_codecs_host_options_explanation_reason(void * arg0);
+/* Returns the most channels a decoded buffer may carry, or 0 for NULL. */
+size_t flight_get_audio_codecs_host_options_max_channels(void * arg0);
+/* Returns the most decoded samples (frames times channels) one decode may produce, or 0 for NULL. */
+size_t flight_get_audio_codecs_host_options_max_decoded_samples(void * arg0);
+/* Returns the most encoded bytes one decode accepts, or 0 for NULL. */
+size_t flight_get_audio_codecs_host_options_max_encoded_bytes(void * arg0);
+/* Returns whether host no longer names a live host: true after flight_dispose_audio_codecs_host, and for NULL, unknown or foreign handles. */
+bool flight_is_audio_codecs_host_disposed(FlightAudioCodecsHost * arg0);
+/* Sets the most channels a decoded buffer may carry (1 to 32 is accepted at creation) and returns the value set; NULL returns 0 and sets nothing. */
+size_t flight_set_audio_codecs_host_options_max_channels(void * arg0, size_t arg1);
+/* Sets the most decoded samples one decode may produce and returns the value set; NULL returns 0 and sets nothing. */
+size_t flight_set_audio_codecs_host_options_max_decoded_samples(void * arg0, size_t arg1);
+/* Sets the most encoded bytes one decode accepts and returns the value set; NULL returns 0 and sets nothing. */
+size_t flight_set_audio_codecs_host_options_max_encoded_bytes(void * arg0, size_t arg1);
+#endif /* FLIGHT_HOST_AUDIO_CODECS */
+#ifndef FLIGHT_NATIVE_WINDOW_DESCRIPTOR_V1
+#define FLIGHT_NATIVE_WINDOW_DESCRIPTOR_V1 1
+/* FlightNativeWindowDescriptor v1 uses only scalar fields. Set struct_size
+to sizeof(FlightNativeWindowDescriptor); larger future records are accepted and trailing bytes
+are ignored. Handed to Flight, the caller keeps the tagged native objects live on the
+creating thread through surface suspension or context destruction; lent by Flight, the values are
+borrowed from a Flight window. Android uses a borrowed ANativeWindow pointer in window, all other payload fields zero. */
+#define FLIGHT_NATIVE_WINDOW_XLIB 1u
+#define FLIGHT_NATIVE_WINDOW_XCB 2u
+#define FLIGHT_NATIVE_WINDOW_WAYLAND 3u
+#define FLIGHT_NATIVE_WINDOW_ANDROID 4u
+#define FLIGHT_NATIVE_WINDOW_WIN32 5u
+#define FLIGHT_NATIVE_WINDOW_APPKIT 6u
+typedef struct FlightNativeWindowDescriptor {
+uint32_t struct_size;
+uint32_t kind; /* one FLIGHT_NATIVE_WINDOW_* tag */
+uintptr_t display; /* optional Xlib Display/XCB connection; required wl_display */
+uintptr_t window; /* Xlib Window, XCB xcb_window_t, or wl_surface pointer bits */
+uintptr_t auxiliary; /* reserved in v1; must be zero */
+int32_t screen; /* X11 screen; zero for Wayland */
+uint32_t visual_id; /* optional Xlib/XCB visual; zero when unspecified */
+} FlightNativeWindowDescriptor;
+#endif
+#ifdef FLIGHT_CALLER_WGPU
+typedef struct FlightCallerWgpuContext FlightCallerWgpuContext;
+#define FLIGHT_CALLER_WGPU_POWER_NONE 0u
+#define FLIGHT_CALLER_WGPU_POWER_LOW 1u
+#define FLIGHT_CALLER_WGPU_POWER_HIGH 2u
+typedef struct FlightCallerWgpuOptions {
+uint32_t struct_size; /* sizeof(FlightCallerWgpuOptions) or a larger future size */
+uint32_t width; /* nonzero physical pixels */
+uint32_t height; /* nonzero physical pixels */
+uint32_t power_preference; /* one FLIGHT_CALLER_WGPU_POWER_* value */
+} FlightCallerWgpuOptions;
+/* Creates a Flight WGPU presentation owner from a caller-owned Linux or Android native window. descriptor and options are copied synchronously and accept their v1 struct_size or any larger value, ignoring trailing bytes. V1 accepts Xlib (nonzero Window; Display may be NULL; screen and visual_id copied), XCB (nonzero 32-bit window; connection may be NULL; screen and visual_id copied), Wayland (non-NULL wl_display and wl_surface), or Android (non-NULL ANativeWindow, all other payload fields zero). The caller must call on the platform window's owning thread and keep every referenced native object live on that same thread until successful suspension or destruction. Flight owns its WGPU instance, surface, adapter, device and queue; it never owns, pumps, resizes or destroys the native window. Rendering through Flight's surface API may present. On failure returns NULL and, when out_error is non-NULL, writes an owned diagnostic released with flight_free_string. On success writes NULL to out_error. */
+/* Caller owns the return value; call flight_free_caller_wgpu_context when done. */
+FlightCallerWgpuContext * flight_create_caller_wgpu_context(const FlightNativeWindowDescriptor * arg0, const FlightCallerWgpuOptions * arg1, char * * arg2);
+/* On the creating thread, drop the presentation surface before releasing the native window. Keeps the device, queue and borrowed carriers live. Repeated suspension succeeds. Returns false for an invalid context, wrong thread or open frame. Finish and submit frames before suspension. */
+bool flight_suspend_caller_wgpu_surface(FlightCallerWgpuContext * arg0);
+/* On the creating thread, bind a replacement native window to a suspended context using its existing device and render target. Supply positive physical dimensions and keep the descriptor's native objects alive until the next successful suspension or destruction. Returns false for invalid arguments, a still-bound context or an incompatible surface. A failed replacement leaves a suspended context available for retry. */
+bool flight_rebind_caller_wgpu_surface(FlightCallerWgpuContext * arg0, const FlightNativeWindowDescriptor * arg1, uint32_t arg2, uint32_t arg3);
+/* Destroys a caller-WGPU owner on its creating thread without touching the caller's native window. Returns false for NULL, another handle family, a wrong-thread call, or while a presentation frame is open. After true, the context and every carrier borrowed from it are invalid C handles and must not be used again. */
+bool flight_destroy_caller_wgpu_context(FlightCallerWgpuContext * arg0);
+/* Releases a caller-WGPU owner by calling flight_destroy_caller_wgpu_context. NULL is accepted. An open presentation frame keeps the owner live; end or discard it and call the checked destroy function. */
+void flight_free_caller_wgpu_context(FlightCallerWgpuContext * arg0);
+/* Performs one nonblocking caller-driven WGPU poll on the creating thread, then polls Flight's queued device-loss tasks once. Starts no thread. Returns false for a refused context. */
+bool flight_poll_caller_wgpu_context(FlightCallerWgpuContext * arg0);
+/* Lends the caller-WGPU HostWgpuCapability on the creating thread. Its create/acquire/attach operations address only this context's one presentation surface. Returns NULL for a refused context. */
+/* Borrowed return; do not free; valid while the caller-WGPU context remains live. */
+void * flight_get_caller_wgpu_capability(FlightCallerWgpuContext * arg0);
+/* Lends the caller-WGPU device/queue carrier on the creating thread. Returns NULL for a refused context. */
+/* Borrowed return; do not free; valid while the caller-WGPU context remains live. */
+void * flight_get_caller_wgpu_device(FlightCallerWgpuContext * arg0);
+/* Lends the canonical screen render target of a caller-WGPU context, built on first call with the context's own surface format and an alpha mode its surface offers (opaque when available), on the creating thread. Every later call on the live context returns the same target; pass it to flight_begin_wgpu_render_pass to draw and present to the caller's window. The context owns the target and releases it when destroyed. Returns NULL for a refused context or a surface that cannot present. */
+/* Borrowed return; do not free; valid while the caller-WGPU context remains live. */
+void * flight_create_caller_wgpu_render_target(FlightCallerWgpuContext * arg0);
+/* Lends the canonical Flight presentation surface on the creating thread. It identifies the caller's native window but never owns or mutates that window. Returns NULL for a refused context. */
+/* Borrowed return; do not free; valid while the caller-WGPU context remains live. */
+void * flight_get_caller_wgpu_surface(FlightCallerWgpuContext * arg0);
+/* Lends the caller-WGPU backing-store resize capability on the creating thread. flight_resize_surface reconfigures only Flight's WGPU presentation surface to the supplied nonzero physical size; it never resizes the caller's native window. Returns NULL for a refused context. */
+/* Borrowed return; do not free; valid while the caller-WGPU context remains live. */
+void * flight_get_caller_wgpu_surface_resize_capability(FlightCallerWgpuContext * arg0);
+#endif /* FLIGHT_CALLER_WGPU */
+#ifdef FLIGHT_HOST_CANVAS_GL
+typedef struct FlightGlCanvasImageHost FlightGlCanvasImageHost;
+/* Creates a GL canvas image host and returns an owned opaque host; release it with flight_destroy_gl_canvas_image_host. canvas is a native canvas host's lent capability (flight_get_native_canvas_host_capability) and images is a WGPU image host's lent capability (flight_get_wgpu_image_host_capability). The host's own lent capability (flight_get_gl_canvas_image_host_capability) makes bitmap and URL images through images, and makes an image of any surface canvas created as a live GL external image of that surface: a GL renderer drawing rich text or a canvas-rasterized shape uploads the surface's current pixels on its context thread. Bitmap images from images are WGPU sources, which a GL renderer does not upload. Both capabilities are cloned; the caller keeps its handles and their owners. Returns NULL for a NULL, destroyed, unknown or foreign capability, a contained panic, or an exhausted handle sequence. */
+/* Caller owns the return value; call flight_destroy_gl_canvas_image_host when done. */
+FlightGlCanvasImageHost * flight_create_gl_canvas_image_host(void * arg0, void * arg1);
+/* Destroys a GL canvas image host: its lent capability stops resolving, then every callback a state or options already cloned fails closed. Images it already issued keep reading their surfaces. NULL, an already destroyed, unknown or foreign handle is ignored. */
+void flight_destroy_gl_canvas_image_host(FlightGlCanvasImageHost * arg0);
+/* Lends the host's image capability for flight_set_gl_render_state_options_canvas_image_host and the other image consumers. Returns NULL for a destroyed, unknown or foreign host. */
+/* Borrowed return; do not free; valid while the host is not destroyed; flight_destroy_gl_canvas_image_host retires it. */
+void * flight_get_gl_canvas_image_host_capability(FlightGlCanvasImageHost * arg0);
+/* Whether host was destroyed: true for a destroyed, unknown or foreign handle, false for a live host. */
+bool flight_is_gl_canvas_image_host_destroyed(FlightGlCanvasImageHost * arg0);
+/* Sets the canvas host and image host a GL render state created from these options draws offscreen canvas content through, and returns true: canvas is a native canvas host's lent capability, images a GL canvas image host's lent capability (flight_get_gl_canvas_image_host_capability). Rich text and canvas-rasterized shapes then draw into canvas surfaces and upload through images. The options keep their own clones and the caller keeps its handles. Returns false without writing for NULL options or a NULL, destroyed, unknown or foreign capability. */
+bool flight_set_gl_render_state_options_canvas_image_host(void * arg0, void * arg1, void * arg2);
+/* Registers the standard canvas shape commands (beginFill, beginGradientFill, cubicCurveTo, drawCircle, drawEllipse, drawPath, drawRectangle, drawRoundedRectangle, endFill, lineGradientStyle, lineStyle, lineTo, moveTo and quadraticCurveTo) on a GL render state, replacing any registered under the same keys, so the shape rasterizer from flight_create_gl_canvas_shape_rasterizer replays every command a shape records. The state is a handle the SDL GL host lent: a NULL, forged, stale, other-thread or destroyed handle, or one whose host's GL context is not current, is ignored. */
+void flight_register_standard_gl_canvas_shape_commands(void * arg0);
+#endif /* FLIGHT_HOST_CANVAS_GL */
+#ifdef FLIGHT_HOST_CANVAS
+typedef struct FlightNativeCanvasHost FlightNativeCanvasHost;
+/* Creates a native software Canvas 2D host and returns an owned opaque host; release it with flight_destroy_native_canvas_host. Its lent capability creates offscreen canvas surfaces (flight_create_canvas_host_surface) that draw the full Canvas 2D contract in software; this host is created without a glyph rasterizer, so text on its surfaces draws and measures nothing (flight_create_native_canvas_host_with_text_host, built with FLIGHT_HOST_TEXT, draws text). Creation holds no OS resource; it returns NULL only when the handle sequence is exhausted. The handle is a registry token, never a pointer to memory: a destroyed, unknown, forged or other-family handle makes every host call fail closed. */
+/* Caller owns the return value; call flight_destroy_native_canvas_host when done. */
+FlightNativeCanvasHost * flight_create_native_canvas_host(void);
+/* Destroys a native canvas host and retires its lent capability, after which consumers given that capability refuse it and its surfaces read nothing through flight_read_native_canvas_surface_pixels. NULL, an already destroyed, unknown or foreign handle is ignored. */
+void flight_destroy_native_canvas_host(FlightNativeCanvasHost * arg0);
+/* Lends the host's Canvas 2D capability for flight_create_canvas_host_surface and the other canvas consumers. Returns NULL for a destroyed, unknown or foreign host. */
+/* Borrowed return; do not free; valid while the host is not destroyed; flight_destroy_native_canvas_host retires it. */
+void * flight_get_native_canvas_host_capability(FlightNativeCanvasHost * arg0);
+/* Copies a live canvas surface this host created into out as tightly packed straight-alpha RGBA8 rows, top row first, writes its device extent to width and height, and returns true. Returns false without writing for a destroyed, unknown or foreign host, a NULL pointer, a surface another host created or one already destroyed, or out_len short of width * height * 4. The surface is the handle flight_create_canvas_host_surface returned and stays owned by the caller. A Rust panic is contained and returns false. */
+bool flight_read_native_canvas_surface_pixels(FlightNativeCanvasHost * arg0, void * arg1, void * arg2, size_t arg3, uint32_t * arg4, uint32_t * arg5);
+/* Sets the canvas host a canvas render state created from these options draws offscreen surfaces and textures through, or clears it for NULL, and returns true. The capability is a live host's lent capability or an owned one; the options keep their own clone and the caller keeps its handle. Returns false without writing for NULL options or a destroyed, unknown or foreign lent capability. */
+bool flight_set_canvas_render_state_options_canvas_host(void * arg0, void * arg1);
+/* Registers the standard canvas shape commands (beginFill, beginGradientFill, cubicCurveTo, drawCircle, drawEllipse, drawPath, drawRectangle, drawRoundedRectangle, endFill, lineGradientStyle, lineStyle, lineTo, moveTo and quadraticCurveTo) on a WGPU render state, replacing any registered under the same keys, so the shape rasterizer from flight_create_wgpu_canvas_shape_rasterizer replays every command a shape records. Returns without touching state when state is NULL, another call on any thread holds state, or an open render pass handle borrows state. */
+void flight_register_standard_wgpu_canvas_shape_commands(void * arg0);
+/* Creates a native software Canvas 2D host whose surfaces draw and measure text through the glyph rasterizer of a live text host (FLIGHT_HOST_TEXT), and returns an owned opaque host; release it with flight_destroy_native_canvas_host. text_host is a FlightTextHost. Text draws in the faces loaded into that text host, by family name. The canvas host keeps the rasterizer, not the text host: once the text host is disposed, text on these surfaces draws and measures nothing. Returns NULL for a NULL, disposed, unknown or foreign text host, a contained panic, or an exhausted handle sequence. */
+/* Caller owns the return value; call flight_destroy_native_canvas_host when done. */
+FlightNativeCanvasHost * flight_create_native_canvas_host_with_text_host(void * arg0);
+#endif /* FLIGHT_HOST_CANVAS */
+#ifdef FLIGHT_HOST_CANVAS_WGPU
+typedef struct FlightWgpuCanvasImageHost FlightWgpuCanvasImageHost;
+/* Creates a WGPU canvas image host and returns an owned opaque host; release it with flight_destroy_wgpu_canvas_image_host. canvas is a native canvas host's lent capability (flight_get_native_canvas_host_capability) and images is a WGPU image host's lent capability (flight_get_wgpu_image_host_capability). The host's own lent capability (flight_get_wgpu_canvas_image_host_capability) makes bitmap and URL images through images, and makes an image of any surface canvas created as a live WGPU external image of that surface: a renderer drawing rich text or a canvas-rasterized shape uploads the surface's current pixels. Both capabilities are cloned; the caller keeps its handles and their owners. Returns NULL for a NULL, destroyed, unknown or foreign capability, a contained panic, or an exhausted handle sequence. */
+/* Caller owns the return value; call flight_destroy_wgpu_canvas_image_host when done. */
+FlightWgpuCanvasImageHost * flight_create_wgpu_canvas_image_host(void * arg0, void * arg1);
+/* Destroys a WGPU canvas image host: its lent capability stops resolving, then every callback a state or options already cloned fails closed. Images it already issued keep reading their surfaces. NULL, an already destroyed, unknown or foreign handle is ignored. */
+void flight_destroy_wgpu_canvas_image_host(FlightWgpuCanvasImageHost * arg0);
+/* Lends the host's image capability for flight_set_wgpu_render_state_options_canvas_image_host and the other image consumers. Returns NULL for a destroyed, unknown or foreign host. */
+/* Borrowed return; do not free; valid while the host is not destroyed; flight_destroy_wgpu_canvas_image_host retires it. */
+void * flight_get_wgpu_canvas_image_host_capability(FlightWgpuCanvasImageHost * arg0);
+/* Whether host was destroyed: true for a destroyed, unknown or foreign handle, false for a live host. */
+bool flight_is_wgpu_canvas_image_host_destroyed(FlightWgpuCanvasImageHost * arg0);
+/* Sets the canvas host and image host a WGPU render state created from these options draws offscreen canvas content through, and returns true: canvas is a native canvas host's lent capability, images a WGPU canvas image host's lent capability (flight_get_wgpu_canvas_image_host_capability). Rich text and canvas-rasterized shapes then draw into canvas surfaces and upload through images. The options keep their own clones and the caller keeps its handles. Returns false without writing for NULL options or a NULL, destroyed, unknown or foreign capability. */
+bool flight_set_wgpu_render_state_options_canvas_image_host(void * arg0, void * arg1, void * arg2);
+#endif /* FLIGHT_HOST_CANVAS_WGPU */
+#ifdef FLIGHT_GL
+typedef struct FlightGlContext FlightGlContext;
+/* Creates Flight's directly owned GL context state over the native GL context the caller has already made current on this thread. No process-global or thread-local owner registry is used. get_proc_address is invoked synchronously during this call only with a borrowed NUL-terminated entry-point name and caller-owned user_data; it must return ABI-correct pointers that remain valid for the native context lifetime. The returned owner is confined to this thread. Keep the same native context current for every operation through it and for flight_destroy_caller_gl_context. Flight creates and owns its context state and one vertex array, but never owns, presents or destroys the caller's native context. Returns NULL for a NULL loader, a refused GL context, or a contained Rust panic; flight_explain_caller_gl_context_failure returns the last failure on this thread. The callback must return normally and no foreign exception may cross the call. */
+/* Caller owns the return value; call flight_destroy_caller_gl_context when done. */
+FlightGlContext * flight_create_caller_gl_context(void * (*arg0)(const char *, void *), void * arg1);
+/* Destroys a caller GL context owner and every Flight GL object lent through it, exactly once. The caller must make the same native context current on this thread first. Open passes end, render states are destroyed, objects are released newest first and Flight's vertex array is deleted; the caller's native context is neither presented nor destroyed. NULL, SDL-owned and other-thread handles are ignored. After return, the direct context owner is an invalid C handle and must not be used again. No foreign exception may cross the call. */
+void flight_destroy_caller_gl_context(FlightGlContext * arg0);
+/* Returns an owned description of the last caller GL context creation failure on this thread, or NULL when none was recorded. The result is independent of the native context and must be released with flight_free_string. */
+/* Caller owns the return value; call flight_free_string when done. */
+char * flight_explain_caller_gl_context_failure(void);
+/* Registers realization (copied; build one with flight_create_gl_blend_realization and set its src, dst and equation) as the GL fixed-function blend for the blend mode named by blend_mode (borrowed UTF-8), replacing any earlier one. A node or material that names that blend mode then draws with it. Returns false for a refused state, NULL or invalid UTF-8 blend_mode, or NULL realization. GL context owner calls must come from the thread that created the host. A Rust panic is contained and returns false. */
+bool flight_register_gl_blend_mode(void * arg0, const char * arg1, void * arg2);
+/* Returns the index of the first canonical TextureContainerFormat candidate supported for native compressed upload by state's live GL context, or SIZE_MAX when none is supported. Candidates are borrowed UTF-8 strings. A refused state, NULL candidates, NULL or invalid UTF-8 entries and unknown formats do not reach GL; invalid entries are skipped. GL context calls must come from the thread that created the context owner, with that exact native context current. A Rust panic is contained and returns SIZE_MAX. */
+size_t flight_select_gl_compressed_texture_format(void * arg0, const char * const * arg1, size_t arg2);
+/* Creates and binds one temporary GL texture, then dispatches state's registered compressed-texture uploader for resource in linear or sRGB space. Returns true only when an uploader is registered, it accepts the resource, and GL reports no upload error. The active texture unit and its 2D binding are restored and the temporary texture is deleted before return. A refused state or NULL resource returns false without reaching GL. The resource is borrowed for this call only. GL context calls must come from the thread that created the context owner, with that exact native context current. A Rust panic is contained and returns false. */
+bool flight_upload_gl_compressed_image(void * arg0, void * arg1, bool arg2);
+/* Looks up kind in state's GL effect registry and synchronously invokes that runner with the borrowed source, distinct destination and EffectRef. The backend owns a fresh intermediate-target pool for the call and destroys every pooled GL target before returning. Returns true only when both targets belong to state's live GL context owner, no render pass is open, the runner completes, and GL reports no error. The call does not clear either caller target and retains no argument. NULL, invalid UTF-8, missing registration, aliased targets, refused or cross-host handles and a contained panic return false without dispatch. GL context calls must come from the thread that created the context owner, with that exact native context current. */
+bool flight_apply_registered_gl_effect(void * arg0, const char * arg1, void * arg2, void * arg3, void * arg4);
+/* Looks up kind in state's GL effect registry and synchronously invokes that runner with the borrowed source, distinct destination, EffectRef and optional scene depth and velocity textures. Each non-NULL attachment must belong to state's live GL context owner, remain live for the call and not be destination's color texture. The backend owns a fresh intermediate-target pool for the call and destroys every pooled GL target before returning. Returns true only when the targets and attachments are valid, no render pass is open, the runner completes, and GL reports no error. The call does not clear either caller target and retains no argument. NULL required arguments, invalid UTF-8, missing registration, aliased targets, refused or cross-host handles and a contained panic return false without dispatch. GL context calls must come from the thread that created the context owner, with that exact native context current. */
+bool flight_apply_registered_gl_effect_with_attachments(void * arg0, const char * arg1, void * arg2, void * arg3, void * arg4, void * arg5, void * arg6);
+/* Binds the built-in GL 2D quad material renderer renderer to the material kind kind on state, replacing any renderer the kind had. A refused state, a NULL or non-UTF-8 kind, or a renderer that is not a built-in GL quad material renderer leaves state unchanged. GL context calls must come from the thread that created the context owner, with that exact native context current; on any other thread every handle is refused. A Rust panic is contained and returns the failure value. */
+void flight_register_gl_quad_material_renderer(void * arg0, const char * arg1, const FlightBuiltinGlQuadMaterialRenderer * arg2);
+/* Returns the built-in GL 2D quad material renderer bound to the material kind kind on state, borrowed, or NULL when the kind is unbound, bound to a renderer that is not a built-in, the kind is NULL or not UTF-8, or the state is refused. GL context calls must come from the thread that created the context owner, with that exact native context current; on any other thread every handle is refused. A Rust panic is contained and returns the failure value. */
+/* Borrowed return; do not free; valid while the process remains alive. */
+const FlightBuiltinGlQuadMaterialRenderer * flight_get_gl_quad_material_renderer(void * arg0, const char * arg1);
+/* Returns the built-in GL 2D quad material renderer state draws the material fields material with, borrowed: the renderer bound to its kind, or the state's default when material is NULL. NULL when that renderer is not a built-in or the state is refused. GL context calls must come from the thread that created the context owner, with that exact native context current; on any other thread every handle is refused. A Rust panic is contained and returns the failure value. */
+/* Borrowed return; do not free; valid while the process remains alive. */
+const FlightBuiltinGlQuadMaterialRenderer * flight_resolve_gl_quad_material_renderer__material_fields(void * arg0, void * arg1);
+/* Returns the built-in GL 2D quad material renderer state draws the shaded material material with, borrowed: the renderer bound to its kind, or the state's default when material is NULL. NULL when that renderer is not a built-in or the state is refused. GL context calls must come from the thread that created the context owner, with that exact native context current; on any other thread every handle is refused. A Rust panic is contained and returns the failure value. */
+/* Borrowed return; do not free; valid while the process remains alive. */
+const FlightBuiltinGlQuadMaterialRenderer * flight_resolve_gl_quad_material_renderer__shaded_material(void * arg0, void * arg1);
+/* Returns the built-in GL 2D quad material renderer state draws the standard material material with, borrowed: the renderer bound to its kind, or the state's default when material is NULL. NULL when that renderer is not a built-in or the state is refused. GL context calls must come from the thread that created the context owner, with that exact native context current; on any other thread every handle is refused. A Rust panic is contained and returns the failure value. */
+/* Borrowed return; do not free; valid while the process remains alive. */
+const FlightBuiltinGlQuadMaterialRenderer * flight_resolve_gl_quad_material_renderer__standard_material(void * arg0, void * arg1);
+/* Renders the 3D scene under source with camera and lights into pass, the open pass of state, optionally drawing to target, a screen or texture render target handle (NULL draws to the pass's own target). The forward light list is computed for the call; C passes none. Does nothing for a refused state, pass or target, a pass that is not the state's open pass, or a NULL source, camera or lights. GL context calls must come from the thread that created the context owner, with that exact native context current; on any other thread every handle is refused. A Rust panic is contained and returns the failure value. */
+void flight_render_gl_scene3d(void * arg0, void * arg1, void * arg2, const FlightNode * arg3, void * arg4, void * arg5);
+/* Creates a GL render state over the host's GL context and lends it as a handle. options configures it and is only read (NULL takes the defaults): pass the owned options from flight_gl_scene2d_render_preset or flight_gl_scene3d_render_preset and free them with flight_free_gl_render_state_options when done. Returns NULL for a refused host. GL context calls must come from the thread that created the context owner, with that exact native context current; on any other thread every handle is refused. A Rust panic is contained and returns the failure value. */
+/* Caller owns the return value; call flight_free_gl_render_state when done. */
+void * flight_create_gl_render_state(FlightGlContext * arg0, void * arg1);
+/* Flushes the innermost active Flight pass on this GL state and calls callback_fn(callback_ctx) on its current context. Flight restores tracked GL state and invalidates the binding cache on return. The callback may draw using its own GL resources. It must preserve Flight-owned resource objects and restore any GL state outside Flight's tracked bracket. GL owner operations are refused during the loan. The callback is synchronous and cannot unwind or jump across the call. Outside the state's active pass, with an invalid state or callback, or on a contained Rust panic, returns false. Otherwise returns the callback result. */
+bool flight_with_gl_custom_draw(void * arg0, bool (*arg1)(void *), void * arg2);
+/* Opens an explicit custom draw on the active pass of this GL render state and returns an owned draw token; release it with flight_free_gl_custom_draw. Flight flushes the pass's queued draws first. Commands on the token are checked as they are recorded, against the context's limits and the pass target's extent, and are drawn in order when flight_end_gl_custom_draw replays them into the same pass, inside Flight's saved and restored GL state. Outside an active pass, with an invalid state, inside a custom draw callback or on a contained Rust panic, returns NULL. */
+/* Caller owns the return value; call flight_free_gl_custom_draw when done. */
+void * flight_begin_gl_custom_draw(void * arg0);
+/* Records a non-indexed draw of vertex_count vertices from first_vertex and instance_count instances from first_instance and returns true. A pipeline must be recorded, and a vertex buffer at every slot it declares that holds every vertex or instance it reads. A NULL, forged, stale, other-thread or ended token, or a draw those checks refuse, returns false and records nothing. */
+bool flight_draw_gl_custom(void * arg0, uint32_t arg1, uint32_t arg2, uint32_t arg3, uint32_t arg4);
+/* Records a batch of range_count non-indexed draws and returns true. ranges holds four uint32 values per draw: vertex_count, instance_count, first_vertex, first_instance. The bound state is checked once and every draw as flight_draw_gl_custom checks it; one refused draw refuses the whole batch. dynamic_offsets is NULL with offset_count 0, or holds one offset per recorded uniform buffer (ascending binding order) for every draw, added to that buffer's offset before the draw, which keeps it aligned and inside the buffer. An empty batch returns true. A NULL, forged, stale, other-thread or ended token, a NULL array with a non-zero count, or a batch those checks refuse, returns false and records nothing. */
+bool flight_draw_gl_custom_batch(void * arg0, const uint32_t * arg1, size_t arg2, const uint32_t * arg3, size_t arg4);
+/* Records an indexed draw of index_count indices from first_index, each offset by base_vertex, and instance_count instances from first_instance and returns true. Besides the checks of flight_draw_gl_custom, an index buffer must be recorded that holds every index read, and every vertex an index selects must lie inside the vertex buffers; the indices are checked again against the buffer's contents when the draw ends. A NULL, forged, stale, other-thread or ended token, or a draw those checks refuse, returns false and records nothing. */
+bool flight_draw_gl_custom_indexed(void * arg0, uint32_t arg1, uint32_t arg2, uint32_t arg3, int32_t arg4, uint32_t arg5);
+/* Records a batch of range_count indexed draws and returns true. ranges holds five uint32 values per draw: index_count, instance_count, first_index, base_vertex (the bits of an int32), first_instance. The bound state is checked once and every draw as flight_draw_gl_custom_indexed checks it, including the vertices its indices select; one refused draw refuses the whole batch, and the indices are checked again when the draw ends. dynamic_offsets follows flight_draw_gl_custom_batch. An empty batch returns true. A NULL, forged, stale, other-thread or ended token, a NULL array with a non-zero count, or a batch those checks refuse, returns false and records nothing. */
+bool flight_draw_gl_custom_indexed_batch(void * arg0, const uint32_t * arg1, size_t arg2, const uint32_t * arg3, size_t arg4);
+/* Replays the commands recorded on a custom draw token into a custom draw on the pass it was opened on, then restores Flight's GL state, and returns whether every command was drawn. The token stays owned and accepts no more commands. A command whose buffer was rewritten so its check now fails is skipped. A NULL, forged, stale, other-thread or already ended token, a state whose pass has ended or changed, or a contained Rust panic returns false and draws nothing more. */
+bool flight_end_gl_custom_draw(void * arg0);
+/* Releases a custom draw token without drawing what it recorded. NULL, forged, stale and other-thread tokens are ignored. */
+void flight_free_gl_custom_draw(void * arg0);
+/* Records the colour the constant blend factors read for later draws and returns true. Flight sets no blend constant of its own and resets it to zero when the draw ends. A NULL, forged, stale, other-thread or ended token or a non-finite channel returns false and records nothing. */
+bool flight_set_gl_custom_draw_blend_constant(void * arg0, float arg1, float arg2, float arg3, float arg4);
+/* Records buffer from offset as the index buffer of later indexed draws and returns true. format is 0 Uint16 or 1 Uint32. buffer needs index usage and offset is aligned to the index size inside it. A NULL, forged, stale, other-thread or ended token, a NULL or released buffer, an unknown format or a bad offset returns false and records nothing. */
+bool flight_set_gl_custom_draw_index_buffer(void * arg0, void * arg1, uint32_t arg2, uint64_t arg3);
+/* Records pipeline's program and fixed-function state for later draws and returns true. A NULL, forged, stale, other-thread or ended token, or a NULL or released pipeline, returns false and records nothing. */
+bool flight_set_gl_custom_draw_pipeline(void * arg0, void * arg1);
+/* Records a scissor rectangle in physical pixels from the target's top-left corner for later draws and returns true. It must lie inside the pass target and replaces the scissor of the clip the draw sits inside; Flight restores its own scissor when the draw ends. A NULL, forged, stale, other-thread or ended token or a rectangle outside the target returns false and records nothing. */
+bool flight_set_gl_custom_draw_scissor_rect(void * arg0, uint32_t arg1, uint32_t arg2, uint32_t arg3, uint32_t arg4);
+/* Records the stencil reference later draws compare against and replace with, and returns true. Only a draw on a caller-owned target with a stencil attachment and no active clip takes one; in Flight's own pass the reference is the clip's. A NULL, forged, stale, other-thread or ended token, a draw that takes no reference, or a reference above 255 returns false and records nothing. */
+bool flight_set_gl_custom_draw_stencil_reference(void * arg0, uint32_t arg1);
+/* Records view sampled through sampler at texture unit unit for later draws and returns true. unit is under the context's combined texture unit limit. A NULL, forged, stale, other-thread or ended token, a NULL or released view or sampler, or a unit past the limit returns false and records nothing. */
+bool flight_set_gl_custom_draw_texture(void * arg0, uint32_t arg1, void * arg2, void * arg3);
+/* Records size bytes of buffer from offset at uniform block binding binding for later draws and returns true. buffer needs uniform usage, offset is a multiple of the context's uniform buffer offset alignment and the range lies inside buffer. A NULL, forged, stale, other-thread or ended token, a NULL or released buffer, or a range or binding those checks refuse returns false and records nothing. */
+bool flight_set_gl_custom_draw_uniform_buffer(void * arg0, uint32_t arg1, void * arg2, uint64_t arg3, uint64_t arg4);
+/* Records buffer from offset at vertex buffer slot for later draws and returns true. buffer needs vertex usage, offset is a multiple of 4 inside it, and slot is under the context's vertex attribute limit. A NULL, forged, stale, other-thread or ended token, a NULL or released buffer, or a bad slot or offset returns false and records nothing. */
+bool flight_set_gl_custom_draw_vertex_buffer(void * arg0, uint32_t arg1, void * arg2, uint64_t arg3);
+/* Records a viewport in physical pixels from the target's top-left corner, with a depth range, for later draws and returns true. The size is positive and finite and 0 <= min_depth <= max_depth <= 1; Flight restores its own viewport and depth range when the draw ends. A NULL, forged, stale, other-thread or ended token or an out-of-range viewport returns false and records nothing. */
+bool flight_set_gl_custom_draw_viewport(void * arg0, float arg1, float arg2, float arg3, float arg4, float arg5, float arg6);
+/* Binds a draw callback to a copied node kind in this GL render state. The scene calls callback_fn(callback_ctx) at the node's draw position in the active pass, after flushing queued geometry. The callback may issue GL commands on the current context using its own resources. It must preserve Flight-owned objects and restore state outside Flight's tracked GL bindings. Each accepted registration owns one separately releasable hold on callback_ctx until its last registration snapshot or in-flight draw drops it, then calls release_fn once if provided. Sharing a context among registrations requires one hold per registration. Invalid inputs leave ownership with the caller. If Rust panics after accepting the context, release_fn can still run even though the call reports failure. Draw and release callbacks run on the GL owner's creator thread, with GL owner reentry refused. Callbacks must return normally. Registration fails for a NULL callback, invalid kind or state, an open pass, or a contained Rust panic. */
+bool flight_register_gl_custom_node_renderer(void * arg0, const char * arg1, void (*arg2)(void *), void * arg3, void (*arg4)(void *));
+/* Saves state's tracked GL bindings and capabilities, calls callback_fn(callback_ctx) synchronously exactly once, then restores the saved state even when callback_fn returns false. callback_fn may issue raw GL commands on the current context, but while it runs Flight refuses every GL owner operation, including host, state, target and pass operations; SDL window operations outside the GL owner are not part of this bracket. callback_fn must not call a non-local jump or let a foreign exception cross the callback boundary. callback_ctx remains caller-owned and may be NULL. Returns callback_fn's value after restoration, or false for a NULL callback, refused state, nested callback, or contained Rust panic. The callback runs only on the GL owner's creator thread with its context current. */
+bool flight_with_gl_render_state(void * arg0, bool (*arg1)(void *), void * arg2);
+/* Creates an empty owned descriptor list for flight_with_gl_render_textures. Append borrowed descriptors in lease order, then release the list with flight_free_gl_render_texture_descriptor_list. */
+/* Caller owns the return value; call flight_free_gl_render_texture_descriptor_list when done. */
+void * flight_create_gl_render_texture_descriptor_list(void);
+/* Appends a copy of descriptor to an owned GL render-texture descriptor list and returns true. NULL inputs return false without changing the list. */
+bool flight_append_gl_render_texture_descriptor_list(void * arg0, void * arg1);
+/* Releases an owned GL render-texture descriptor list. NULL is ignored. */
+void flight_free_gl_render_texture_descriptor_list(void * arg0);
+/* Releases an owned GL render-texture lease list delivered to a flight_with_gl_render_textures callback. The Texture2D refs the list holds are shared clones only; freeing the list never changes the pool lease. NULL is ignored. */
+void flight_free_gl_render_texture_lease_list(void * arg0);
+/* Returns a fresh owned clone of the Texture2D ref at index, released with flight_free_texture2_d_ref, or NULL for a NULL list or out-of-range index. The clone describes a live pool lease only until the flight_with_gl_render_textures callback returns. */
+/* Caller owns the return value; call flight_free_texture2_d_ref when done. */
+void * flight_get_gl_render_texture_lease_list_item(void * arg0, size_t arg1);
+/* Returns the number of Texture2D refs in an owned GL render-texture lease list, or zero for NULL. */
+size_t flight_get_gl_render_texture_lease_list_len(void * arg0);
+/* Leases one GL render texture per entry in the borrowed descriptor list, calls complete_fn(callback_ctx, lease_list) synchronously exactly once, then releases every lease before returning even when complete_fn returns false. lease_list is an owned list transferred to complete_fn and released with flight_free_gl_render_texture_lease_list; its item getter returns fresh owned Ref<Texture2D> clones. Items describe live leases only during the callback; retaining an item keeps its allocation alive but not its pool lease. While complete_fn runs Flight refuses every GL owner operation, including state, pool, host, nested bracket and GL render operations; generic non-GL Texture2D operations remain available through item clones. descriptors and callback_ctx remain caller-owned; callback_ctx may be NULL. NULL required inputs, foreign state and pool handles, a state with an open pass, nested callback, an SDK lease error or a contained Rust panic returns false. A non-local jump or foreign exception must not cross complete_fn. */
+/* On successful completion, caller owns the callback value; call flight_free_gl_render_texture_lease_list when done. */
+bool flight_with_gl_render_textures(void * arg0, void * arg1, void * arg2, bool (*arg3)(void *, void *), void * arg4);
+/* Renders synchronously into render_texture and calls callback_fn(callback_ctx, pass) exactly once with a callback-scoped GL pass token. callback_fn may pass state and the token together to GL draw wrappers synchronously on this thread. It must not retain the token, access or free state or render_texture outside a draw through the exact pair, or return before every call through the token returns. State-only operations, end, free, nested passes and every use after callback_fn returns are refused. state, render_texture, callback_ctx and clear remain caller-owned; callback_ctx may be NULL. NULL or refused inputs, a state with an open pass, token exhaustion, a callback contract violation detected on return, an SDK render error or a contained Rust panic returns false. A non-local jump or foreign exception must not cross callback_fn. */
+bool flight_render_into_gl_render_texture(void * arg0, void * arg1, void (*arg2)(void *, void *), void * arg3, void * arg4);
+/* Creates a cube render target of the given positive finite size from a live GL render state. Options are borrowed for the call, with NULL taking the defaults. The returned target belongs to the same host as the state. Call flight_free_gl_cube_render_target to release it. The host's GL context must be current on its creator thread. Returns NULL for refused inputs, an allocation error, or a contained panic. */
+/* Caller owns the return value; call flight_free_gl_cube_render_target when done. */
+void * flight_create_gl_cube_render_target(void * arg0, float arg1, void * arg2);
+/* Releases the cube render target through its GL context owner on the creator thread with the context current. NULL, stale, wrong-family and wrong-thread handles are ignored. */
+void flight_free_gl_cube_render_target(void * arg0);
+/* Begins the selected cube face as state's only open pass and returns its owned pass token. state and target must belong to the same live GL context owner; face is 0 through 5. End it with flight_end_gl_cube_render_face or free it to restore the saved cube-face GL state. Refused, cross-host, already-open, invalid and contained-panic inputs return NULL. */
+/* Caller owns the return value; call flight_free_gl_render_pass when done. */
+void * flight_begin_gl_cube_render_face(void * arg0, void * arg1, int32_t arg2);
+/* Ends pass only when it is state's open cube-face child pass, restoring every saved cube-face GL state component. The ended pass remains an owned tombstone released with flight_free_gl_render_pass. Refused, wrong-kind, already-ended and contained-panic inputs return false. */
+bool flight_end_gl_cube_render_face(void * arg0, void * arg1);
+/* Begins pipeline's effect scene as state's only open pass and returns its owned pass token. state and pipeline must belong to the same live GL context owner. clear is optional; color_space is -1 for the default, 0 Linear or 1 Srgb. End it with flight_end_gl_effect_pass or free it to abort the application while closing the scene pass. Refused, cross-host, already-open, invalid and contained-panic inputs return NULL. */
+/* Caller owns the return value; call flight_free_gl_render_pass when done. */
+void * flight_begin_gl_effect_pass(void * arg0, void * arg1, void * arg2, int32_t arg3);
+/* Ends state's open effect child pass, applies its copied operation handles and presents the result. operation kind 0 names an AdjustmentRef and kind 1 an EffectRef; handles are borrowed and cloned. pipeline must be the exact live host token passed to begin. The ended pass remains an owned tombstone released with flight_free_gl_render_pass. Invalid arrays, wrong-kind, foreign, stale and contained-panic inputs return false. */
+bool flight_end_gl_effect_pass(void * arg0, void * arg1, void * arg2, const uint32_t * arg3, const void * const * arg4, size_t arg5);
+/* Ends the effect pass as flight_end_gl_effect_pass and presents to a borrowed live texture target from the same device. A NULL target returns false without ending the pass. */
+bool flight_end_gl_effect_pass_to_target(void * arg0, void * arg1, void * arg2, const uint32_t * arg3, const void * const * arg4, size_t arg5, void * arg6);
+/* Returns a borrowed native texture token for the cube target's environment capture. The target owns the GL texture and must remain live until the token is released; freeing the target first makes the token stale. The token belongs to the target's GL context owner and is refused on another host or thread, or without its context current. */
+/* Caller owns the return value; call flight_free_gl_texture_handle when done. */
+void * flight_get_gl_environment_capture_texture(void * arg0);
+/* Returns a borrowed native texture token for a texture render target's primary color attachment. The target owns the GL texture and must remain live until the token is released; freeing the target first makes the token stale. The token belongs to the target's GL context owner and is refused on another host or thread, or without its context current. */
+/* Caller owns the return value; call flight_free_gl_texture_handle when done. */
+void * flight_get_gl_texture_render_target_texture(void * arg0);
+/* Resolves a canonical shared Texture through state and returns its borrowed native GL name as a host-bound token. texture is borrowed and remains caller-owned. The state owns the realization, so it must remain live until the token is released. premultiply below zero and working_color_space -1 mean absent; color space 0 is Linear and 1 is Srgb. Invalid inputs, stale handles and contained panics return NULL. */
+/* Caller owns the return value; call flight_free_gl_texture_handle when done. */
+void * flight_resolve_gl_texture(void * arg0, void * arg1, int32_t arg2, int32_t arg3);
+/* Wraps a borrowed native GL texture token as a caller-owned shared Texture2D. state and texture must belong to the same live GL context owner. The texture token's owner must outlive the external texture's use; dispose it with flight_dispose_external_gl_texture before releasing that owner. options is borrowed and required. Refused or stale inputs and contained panics return NULL. */
+/* Caller owns the return value; call flight_free_texture2_d_ref when done. */
+void * flight_create_external_gl_texture(void * arg0, void * arg1, void * arg2);
+/* Registers texture under backdrop_key for the GL blend effect. state and texture must belong to the same live GL context owner, and the texture token's owner must outlive every effect use. The key is copied. Returns false for NULL, invalid UTF-8, foreign, stale or refused inputs and for contained panics. */
+bool flight_register_gl_blend_effect_backdrop(void * arg0, const char * arg1, void * arg2);
+/* Sets pipeline's borrowed velocity texture, or clears it when texture is NULL. A non-NULL token must belong to the pipeline's GL context owner and its owner must outlive every effect use. Returns false for foreign, stale or refused inputs and for contained panics. */
+bool flight_set_gl_effect_velocity_texture(void * arg0, void * arg1);
+/* Releases a borrowed native GL texture token without deleting the GL texture its live owner holds. NULL, stale, wrong-family and wrong-thread handles are ignored. */
+void flight_free_gl_texture_handle(void * arg0);
+/* Creates the render target for the host window's default framebuffer, width by height device pixels, and lends it as a handle. Returns NULL for a refused host. GL context calls must come from the thread that created the context owner, with that exact native context current; on any other thread every handle is refused. A Rust panic is contained and returns the failure value. */
+/* Caller owns the return value; call flight_free_gl_screen_render_target when done. */
+void * flight_create_gl_screen_render_target(FlightGlContext * arg0, uint32_t arg1, uint32_t arg2);
+/* Creates a render view over the host's GL context: a render state configured by options and its target, width by height logical pixels at device_pixel_ratio, lent as a handle. options, when not NULL, is owned options from flight_gl_scene2d_render_preset or flight_gl_scene3d_render_preset that this call consumes whatever it returns; target is only read. NULL takes the defaults. Returns NULL for a refused host or when the view cannot be created. GL context calls must come from the thread that created the context owner, with that exact native context current; on any other thread every handle is refused. A Rust panic is contained and returns the failure value. */
+/* Caller owns the return value; call flight_free_gl_render_view_resources when done. */
+void * flight_create_gl_render_view_resources(FlightGlContext * arg0, double arg1, double arg2, double arg3, void * arg4 /* ownership transferred; do not use or free after call */, void * arg5);
+/* Creates an empty GL render texture pool lent through the host as a handle; it binds to the host's GL context when first used. Returns NULL for a refused host. GL context calls must come from the thread that created the context owner, with that exact native context current; on any other thread every handle is refused. A Rust panic is contained and returns the failure value. */
+/* Caller owns the return value; call flight_free_gl_render_texture_pool when done. */
+void * flight_create_gl_render_texture_pool(FlightGlContext * arg0);
+/* Releases a pass from flight_begin_gl_render_pass through its host. An open pass is ended first, exactly once, through the same end flight_end_gl_render_pass runs; a pass whose end GL refuses stays open and is not freed. NULL and refused handles are ignored. GL context calls must come from the thread that created the context owner, with that exact native context current; on any other thread every handle is refused. A Rust panic is contained and returns the failure value. */
+void flight_free_gl_render_pass(void * arg0);
+/* Releases a pool from flight_create_gl_render_texture_pool through its host. NULL and refused handles are ignored. GL context calls must come from the thread that created the context owner, with that exact native context current; on any other thread every handle is refused. A Rust panic is contained and returns the failure value. */
+void flight_free_gl_render_texture_pool(void * arg0);
+/* Releases a render view from flight_create_gl_render_view_resources through its host. NULL and refused handles are ignored. GL context calls must come from the thread that created the context owner, with that exact native context current; on any other thread every handle is refused. A Rust panic is contained and returns the failure value. */
+void flight_free_gl_render_view_resources(void * arg0);
+/* Releases a screen render target from flight_create_gl_screen_render_target through its host. NULL and refused handles are ignored. GL context calls must come from the thread that created the context owner, with that exact native context current; on any other thread every handle is refused. A Rust panic is contained and returns the failure value. */
+void flight_free_gl_screen_render_target(void * arg0);
+/* Creates the empty scene 2D render proxies a GL render state prepares and renders through, lent through the host as a handle. Returns NULL for a refused host. GL context calls must come from the thread that created the context owner, with that exact native context current; on any other thread every handle is refused. A Rust panic is contained and returns the failure value. */
+/* Caller owns the return value; call flight_free_gl_scene_2d_render_proxies when done. */
+void * flight_create_gl_scene_2d_render_proxies(FlightGlContext * arg0);
+/* Releases proxies from flight_create_gl_scene_2d_render_proxies. NULL and refused handles are ignored. GL context calls must come from the thread that created the context owner, with that exact native context current; on any other thread every handle is refused. A Rust panic is contained and returns the failure value. */
+void flight_free_gl_scene_2d_render_proxies(void * arg0);
+/* Propagates transforms, alpha, visibility and blend modes from source into the proxies a GL render state renders, and creates renderer data for newly seen nodes. Returns false for a refused state or proxies, or a NULL source. GL context calls must come from the thread that created the context owner, with that exact native context current; on any other thread every handle is refused. A Rust panic is contained and returns the failure value. */
+bool flight_prepare_gl_scene_2d_render(void * arg0, void * arg1, const FlightNode * arg2);
+/* Begins a render pass of state into target, a screen or texture render target handle, clearing it with clear when clear is not NULL. Returns the open pass as a handle, or NULL for a refused state or target, when the state already has a pass open, or when GL refuses the target. End it with flight_end_gl_render_pass before beginning another on the same state; freeing an open pass ends it. GL context calls must come from the thread that created the context owner, with that exact native context current; on any other thread every handle is refused. A Rust panic is contained and returns the failure value. */
+/* Caller owns the return value; call flight_free_gl_render_pass when done. */
+void * flight_begin_gl_render_pass(void * arg0, void * arg1, void * arg2);
+/* Returns the open pass of state, borrowed: the same handle flight_begin_gl_render_pass returned for it, never a second one. NULL when the state has no pass open or is refused. Do not free it through this call; it is freed, or ends, as that handle. GL context calls must come from the thread that created the context owner, with that exact native context current; on any other thread every handle is refused. A Rust panic is contained and returns the failure value. */
+/* Borrowed return; do not free; valid while the pass is ended and freed. */
+void * flight_get_gl_current_render_pass(void * arg0);
+/* Ends pass, the open pass of state, restoring the GL state it saved; the pass stops being the state's open pass only once the end succeeds. Returns false for a refused state or pass, a pass that is not the state's open pass, an already ended pass, or an end GL refused, which leaves the pass open. The pass handle stays valid until freed. GL context calls must come from the thread that created the context owner, with that exact native context current; on any other thread every handle is refused. A Rust panic is contained and returns the failure value. */
+bool flight_end_gl_render_pass(void * arg0, void * arg1);
+/* Clears target, a screen or texture render target handle, to clear. Returns false for a refused target or a NULL clear. GL context calls must come from the thread that created the context owner, with that exact native context current; on any other thread every handle is refused. A Rust panic is contained and returns the failure value. */
+bool flight_clear_gl_render_target(void * arg0, void * arg1);
+/* Clears target's attachments, including depth and stencil, to clear. Returns false for a refused target or a NULL clear. GL context calls must come from the thread that created the context owner, with that exact native context current; on any other thread every handle is refused. A Rust panic is contained and returns the failure value. */
+bool flight_clear_gl_render_target_attachments(void * arg0, void * arg1);
+/* Draws the texture render target target into destination, a screen or texture render target handle, or into the bound framebuffer when destination is NULL, converting linear color to sRGB. Returns false for a refused state, target or destination, or when GL fails. GL context calls must come from the thread that created the context owner, with that exact native context current; on any other thread every handle is refused. A Rust panic is contained and returns the failure value. */
+bool flight_present_gl_render_target(void * arg0, void * arg1, void * arg2);
+/* Reads the width by height rectangle at x, y of the texture render target target into out as tightly packed RGBA8 rows, out_len bytes long. Returns false for a refused state or target, a NULL out, an out_len short of width * height * 4, or when GL fails. GL context calls must come from the thread that created the context owner, with that exact native context current; on any other thread every handle is refused. A Rust panic is contained and returns the failure value. */
+bool flight_read_gl_render_target_pixels(void * arg0, void * arg1, int32_t arg2, int32_t arg3, int32_t arg4, int32_t arg5, void * arg6, size_t arg7);
+#endif /* FLIGHT_GL */
+#ifdef FLIGHT_HOST_HEADLESS
+typedef struct FlightHeadlessHost FlightHeadlessHost;
+/* Reads the last frame submitted to target back to an owned RGBA bitmap through the SDK's screen-target capture, blocking until it settles; a negative timeout_ms waits without limit, and one longer than 4294967295 milliseconds waits that long. Returns NULL for NULL, for a target no live headless host lent (a destroyed host's targets included), when no frame was captured, or when the read-back fails or outlives timeout_ms; flight_explain_headless_screen_render_target_read_back says which. Headless host calls may come from any thread: one registry lock serializes them, and read-back blocks only its caller. A Rust panic inside the host is contained and returns the call's failure value. */
+/* Caller owns the return value; call flight_free_bitmap_ref when done. */
+void * flight_create_bitmap_from_headless_screen_render_target(void * arg0, int64_t arg1);
+/* Opens a real wgpu device on the adapter options choose (NULL takes flight_create_headless_host_options defaults) and returns an owned opaque host; release it with flight_destroy_headless_host. Returns NULL when no acceptable adapter exists or the device request fails; flight_explain_headless_host says which. options is borrowed for this call only. The handle is a registry token, never a pointer to memory, and no registry ever reissues one: a destroyed, unknown, forged or other-family handle, a render pass handle included, makes every host call fail closed. Headless host calls may come from any thread: one registry lock serializes them, and read-back blocks only its caller. A Rust panic inside the host is contained and returns the call's failure value. */
+/* Caller owns the return value; call flight_destroy_headless_host when done. */
+FlightHeadlessHost * flight_create_headless_host(void * arg0);
+/* Returns owned default headless host options: every platform backend, no power preference, and a software adapter accepted when no hardware adapter exists. Set fields with the flight_set_headless_host_options_* accessors. */
+/* Caller owns the return value; call flight_free_headless_host_options when done. */
+void * flight_create_headless_host_options(void);
+/* Creates a width x height RGBA render target with capture read-back enabled, the SDK's own screen render target over a new headless surface, and lends it: the returned target is what flight_begin_wgpu_render_pass draws into and flight_create_bitmap_from_headless_screen_render_target reads back. Every lent handle is a registry token, never a pointer: the SDK functions that take it resolve it to the carrier the live host still holds, and after flight_destroy_headless_host, or for a forged, stale or other-family handle, they return their failure value without reading it. Returns NULL for a destroyed, unknown or foreign host. Headless host calls may come from any thread: one registry lock serializes them, and read-back blocks only its caller. A Rust panic inside the host is contained and returns the call's failure value. */
+/* Borrowed return; do not free; valid while the host is not destroyed; flight_destroy_headless_host frees it. */
+void * flight_create_headless_host_render_target(FlightHeadlessHost * arg0, uint32_t arg1, uint32_t arg2);
+/* Creates a windowless width x height surface (an empty extent is one pixel) and lends it: the returned SurfaceRef is the drawable the SDK's surface and screen-target functions take; its frames are never shown. Every lent handle is a registry token, never a pointer: the SDK functions that take it resolve it to the carrier the live host still holds, and after flight_destroy_headless_host, or for a forged, stale or other-family handle, they return their failure value without reading it. Returns NULL for a destroyed, unknown or foreign host. Headless host calls may come from any thread: one registry lock serializes them, and read-back blocks only its caller. A Rust panic inside the host is contained and returns the call's failure value. */
+/* Borrowed return; do not free; valid while the host is not destroyed; flight_destroy_headless_host frees it. */
+void * flight_create_headless_host_surface(FlightHeadlessHost * arg0, uint32_t arg1, uint32_t arg2);
+/* Destroys the host now. Every handle it lent stops resolving before anything is released, so a lent device, capability, surface or target used afterwards makes its consumer return its failure value. Each surface and render target it lent is released: a target no open pass or in-flight call holds has its GPU textures freed at once, and one still held is freed by its last holder. The host then releases its share of the device, which is never destroyed under a dependent: render states, passes and targets built over it keep the device alive, finish or fail through their own calls, and are destroyed normally; the device is torn down when the last of them is freed. NULL, a destroyed, unknown or foreign handle is a no-op, so destroying twice is safe. Headless host calls may come from any thread: one registry lock serializes them, and read-back blocks only its caller. A Rust panic inside the host is contained and returns the call's failure value. */
+void flight_destroy_headless_host(FlightHeadlessHost * arg0);
+/* Re-runs the adapter choice and device request flight_create_headless_host would make for options (NULL takes the defaults) and returns an owned explanation: Ready with the adapter creation would open, or why creation returns NULL. The probe device is dropped before returning. Returns NULL only when the host panics. Headless host calls may come from any thread: one registry lock serializes them, and read-back blocks only its caller. A Rust panic inside the host is contained and returns the call's failure value. */
+/* Caller owns the return value; call flight_free_headless_host_explanation when done. */
+void * flight_explain_headless_host(void * arg0);
+/* Explains why flight_create_bitmap_from_headless_screen_render_target would return NULL for target and timeout_ms, re-running the same read-back, and returns an owned explanation. Returns NULL for NULL or for a target no live headless host lent. Headless host calls may come from any thread: one registry lock serializes them, and read-back blocks only its caller. A Rust panic inside the host is contained and returns the call's failure value. */
+/* Caller owns the return value; call flight_free_headless_read_back_explanation when done. */
+void * flight_explain_headless_screen_render_target_read_back(void * arg0, int64_t arg1);
+/* Releases an owned headless host explanation. NULL is a no-op. */
+void flight_free_headless_host_explanation(void * arg0);
+/* Releases owned headless host options. NULL is a no-op. */
+void flight_free_headless_host_options(void * arg0);
+/* Releases an owned headless read-back explanation. NULL is a no-op. */
+void flight_free_headless_read_back_explanation(void * arg0);
+/* Returns an owned copy of the backend name of the adapter the host opened (vulkan, metal or dx12), or NULL for a destroyed, unknown or foreign host. Headless host calls may come from any thread: one registry lock serializes them, and read-back blocks only its caller. A Rust panic inside the host is contained and returns the call's failure value. */
+/* Caller owns the return value; call flight_free_string when done. */
+char * flight_get_headless_host_adapter_backend(FlightHeadlessHost * arg0);
+/* Returns an owned copy of the name the driver reports for the adapter the host opened, or NULL for a destroyed, unknown or foreign host. Headless host calls may come from any thread: one registry lock serializes them, and read-back blocks only its caller. A Rust panic inside the host is contained and returns the call's failure value. */
+/* Caller owns the return value; call flight_free_string when done. */
+char * flight_get_headless_host_adapter_name(FlightHeadlessHost * arg0);
+/* Returns an owned copy of the backend of the adapter the explained creation chose (empty when none was chosen), or NULL for NULL. */
+/* Caller owns the return value; call flight_free_string when done. */
+char * flight_get_headless_host_explanation_adapter_backend(void * arg0);
+/* Returns an owned copy of the name of the adapter the explained creation chose (empty when none was chosen), or NULL for NULL. */
+/* Caller owns the return value; call flight_free_string when done. */
+char * flight_get_headless_host_explanation_adapter_name(void * arg0);
+/* Returns an owned copy of the platform's own words for a failed device request (empty otherwise), or NULL for NULL. */
+/* Caller owns the return value; call flight_free_string when done. */
+char * flight_get_headless_host_explanation_message(void * arg0);
+/* Returns why the explained creation would fail: 0 Ready, 1 NoAdapter, 2 SoftwareAdapterRejected, 3 DeviceRequestFailed; NULL returns NoAdapter. */
+uint32_t flight_get_headless_host_explanation_reason(void * arg0);
+/* Returns whether the options allow a DirectX 12 adapter. */
+bool flight_get_headless_host_options_allow_dx12(void * arg0);
+/* Returns whether the options allow a Metal adapter. */
+bool flight_get_headless_host_options_allow_metal(void * arg0);
+/* Returns whether the options accept a CPU (software) adapter such as Mesa lavapipe when no hardware adapter is available. */
+bool flight_get_headless_host_options_allow_software_adapter(void * arg0);
+/* Returns whether the options allow a Vulkan adapter. */
+bool flight_get_headless_host_options_allow_vulkan(void * arg0);
+/* Returns the hardware adapter preference: 0 None, 1 LowPower, 2 HighPerformance. */
+uint32_t flight_get_headless_host_options_power_preference(void * arg0);
+/* Lends the host's wgpu capability: acquisition resolves at once with the host's own device, and surface attachment configures a surface from flight_create_headless_host_surface. Every lent handle is a registry token, never a pointer: the SDK functions that take it resolve it to the carrier the live host still holds, and after flight_destroy_headless_host, or for a forged, stale or other-family handle, they return their failure value without reading it. Returns NULL for a destroyed, unknown or foreign host. Headless host calls may come from any thread: one registry lock serializes them, and read-back blocks only its caller. A Rust panic inside the host is contained and returns the call's failure value. */
+/* Borrowed return; do not free; valid while the host is not destroyed. */
+void * flight_get_headless_host_wgpu_capability(FlightHeadlessHost * arg0);
+/* Lends the host's device, the carrier the SDK's render-state and screen-target functions take. Every lent handle is a registry token, never a pointer: the SDK functions that take it resolve it to the carrier the live host still holds, and after flight_destroy_headless_host, or for a forged, stale or other-family handle, they return their failure value without reading it. Returns NULL for a destroyed, unknown or foreign host. Headless host calls may come from any thread: one registry lock serializes them, and read-back blocks only its caller. A Rust panic inside the host is contained and returns the call's failure value. */
+/* Borrowed return; do not free; valid while the host is not destroyed. */
+void * flight_get_headless_host_wgpu_device(FlightHeadlessHost * arg0);
+/* Returns an owned copy of the SDK's own words for a failed map (empty otherwise), or NULL for NULL. */
+/* Caller owns the return value; call flight_free_string when done. */
+char * flight_get_headless_read_back_explanation_message(void * arg0);
+/* Returns why the explained read-back would fail: 0 Ready, 1 CaptureNotEnabled, 2 NoCapturedFrame, 3 MapFailed; NULL returns CaptureNotEnabled. */
+uint32_t flight_get_headless_read_back_explanation_reason(void * arg0);
+/* Returns whether host no longer names a live host: true after flight_destroy_headless_host, and for NULL, unknown or foreign handles. Headless host calls may come from any thread: one registry lock serializes them, and read-back blocks only its caller. A Rust panic inside the host is contained and returns the call's failure value. */
+bool flight_is_headless_host_destroyed(FlightHeadlessHost * arg0);
+/* Returns whether the host opened a CPU (software) adapter, whose rasterization may differ from hardware within a pixel comparison's tolerance; false for a destroyed, unknown or foreign host. Headless host calls may come from any thread: one registry lock serializes them, and read-back blocks only its caller. A Rust panic inside the host is contained and returns the call's failure value. */
+bool flight_is_headless_host_software_adapter(FlightHeadlessHost * arg0);
+/* Sets whether the options allow a DirectX 12 adapter and returns the value set. */
+bool flight_set_headless_host_options_allow_dx12(void * arg0, bool arg1);
+/* Sets whether the options allow a Metal adapter and returns the value set. */
+bool flight_set_headless_host_options_allow_metal(void * arg0, bool arg1);
+/* Sets whether the options accept a CPU (software) adapter and returns the value set. */
+bool flight_set_headless_host_options_allow_software_adapter(void * arg0, bool arg1);
+/* Sets whether the options allow a Vulkan adapter and returns the value set. */
+bool flight_set_headless_host_options_allow_vulkan(void * arg0, bool arg1);
+/* Sets the hardware adapter preference (0 None, 1 LowPower, 2 HighPerformance) and returns the preference the options now hold; any other value leaves it unchanged. */
+uint32_t flight_set_headless_host_options_power_preference(void * arg0, uint32_t arg1);
+#endif /* FLIGHT_HOST_HEADLESS */
+#ifdef FLIGHT_NATIVE_LOOP
+typedef struct FlightNativeEventLoop FlightNativeEventLoop;
+/* Requests pointer lock (true) or release (false) on this window and returns true when the request is accepted; poll then collects its outcome. On the window's creator thread SDL and winit apply the change in the call, so the outcome is ready to poll at once; from another thread it settles on a later pump. Returns false and requests nothing for an invalid or wrong-thread window, or while an earlier outcome is still unread. */
+bool flight_request_native_window_pointer_lock(const FlightNativeWindow * arg0, bool arg1);
+/* Polls without blocking and consumes a completed outcome once: 0 success, 1 unavailable, 2 denied, 3 failed, 4 target missing. Returns -1 while the request is still pending (only for a request made off the creator thread and not yet pumped), and -2 for an invalid window or when no request is outstanding. */
+int32_t flight_poll_native_window_pointer_lock(const FlightNativeWindow * arg0);
+/* True from an accepted lock or release request until poll collects its outcome, including an outcome that settled in the request call. Never polls or consumes the outcome. False for an invalid or wrong-thread window, and when no request is outstanding. */
+bool flight_is_native_window_pointer_lock_pending(const FlightNativeWindow * arg0);
+/* Requests exit of this window on its creator thread. The next pump records its exit without stopping sibling windows. Returns false for an invalid or busy window. */
+bool flight_request_native_window_exit(FlightNativeWindow * arg0);
+/* Pumps every open window in a directly owned native event loop once on its creator thread without blocking, routing each native event to the window it names. Native callbacks and portable input dispatch run synchronously during this call; rendering and presentation remain caller driven after it returns. A window whose close is accepted stops being pumped and reports false from flight_is_native_window_open; destroy it while the loop's other windows keep running. Returns 0 to continue, 1 when exit was requested or every live window has exited, and 2 for NULL, wrong-thread, destroyed or reentrant calls or backend failure. On 1, writes the last exiting window's code (0 for a requested exit) to optional out_exit_code. */
+uint32_t flight_pump_native_event_loop(FlightNativeEventLoop * arg0, int32_t * arg1);
+/* Waits at most timeout_ms for the first event and then pumps every open window once. Zero polls. Returns the same status as flight_pump_native_event_loop. */
+uint32_t flight_pump_native_event_loop_timeout(FlightNativeEventLoop * arg0, uint32_t arg1, int32_t * arg2);
+/* Requests that the next caller-driven native-loop pump report exit. Starts no thread and destroys neither windows nor the loop. Returns false for NULL, wrong-thread or destroyed handles. */
+bool flight_request_native_event_loop_exit(FlightNativeEventLoop * arg0);
+/* Destroys one native window on its creator thread, invalidating its directly held borrowed carriers and leaving a tombstone in its parent loop. Returns false without changing the window during event dispatch, for NULL, wrong-thread or already-destroyed handles, or while an SDL WGPU frame is open. A backend teardown failure returns false after consuming the window. After a completed teardown the pointer is an invalid C handle and must not be reused. */
+bool flight_destroy_native_window(FlightNativeWindow * arg0);
+/* Calls flight_destroy_native_window. NULL is accepted. A refused destroy leaves the live window owned by the caller, which must retry after dispatch or frame completion. */
+void flight_free_native_window(FlightNativeWindow * arg0);
+/* Destroys a direct native event-loop owner on its creator thread only when no dispatch is active and every child window has been destroyed. Returns false for NULL, wrong-thread or destroyed handles, dispatch reentrancy, or any live window. After true, the event-loop pointer and every window pointer previously owned by it follow ordinary invalid C handle rules and must not be used again. */
+bool flight_destroy_native_event_loop(FlightNativeEventLoop * arg0);
+/* Calls flight_destroy_native_event_loop. NULL is accepted. A refused destroy leaves the loop owned by the caller, which must destroy live windows or return from dispatch before retrying. */
+void flight_free_native_event_loop(FlightNativeEventLoop * arg0);
+/* Borrowed return; do not free; valid while the native window remains live. */
+void * flight_get_native_window_app_loop_capability(const FlightNativeWindow * arg0);
+/* Borrowed return; do not free; valid while the native window remains live. */
+void * flight_get_native_window_input_ingress_capability(const FlightNativeWindow * arg0);
+/* Borrowed return; do not free; valid while the native window remains live. */
+void * flight_get_native_window_input_source(const FlightNativeWindow * arg0);
+/* Borrowed return; do not free; valid while the native window remains live. */
+void * flight_get_native_window_gl_capability(const FlightNativeWindow * arg0);
+/* Borrowed return; do not free; valid while the native window remains live. */
+void * flight_get_native_window_wgpu_capability(const FlightNativeWindow * arg0);
+/* Borrowed return; do not free; valid while the native window remains live. */
+void * flight_get_native_window_wgpu_device(const FlightNativeWindow * arg0);
+/* Accepts a native window or the identity lent by flight_get_sdl_host_native_window or flight_get_winit_host_native_window. Lends its platform handles as a v1 FlightNativeWindowDescriptor: kind 1 Xlib (display is the Display pointer, window the Window id, plus screen and visual_id), 2 XCB (display is the xcb_connection_t pointer, window the xcb_window_t), 3 Wayland (display is the wl_display pointer, window the wl_surface pointer), 4 Android (ANativeWindow), 5 Win32 (HWND) or 6 AppKit (NSView). The last three use window alone. Pointer-width values are copied losslessly into uintptr_t fields. out->struct_size must be at least the v1 size; only the v1 fields after struct_size are written and trailing bytes are left alone. The values are borrowed: Flight keeps owning the window, the caller must not destroy, release or retain them, uses them only on the window's creating thread, and they become invalid on surface loss or window destruction. Caller-WGPU import is limited to its supported descriptor kinds. Returns false and writes nothing for NULL out, a too-small struct_size, a NULL, destroyed, wrong-thread or foreign window, or a platform with no v1 tag. */
+bool flight_get_native_window_descriptor(const FlightNativeWindow * arg0, FlightNativeWindowDescriptor * arg1);
+/* Borrowed return; do not free; valid while the native window remains live. */
+void * flight_get_native_window_surface(const FlightNativeWindow * arg0);
+/* Lends the canonical WGPU screen render target of a native window, built from the window's own WGPU capability, device and surface on first call. Every later call on the live window returns the same target token; pass it to flight_begin_wgpu_render_pass to draw and present to the window. A target made with flight_create_wgpu_screen_render_target is a different type and is not a render target. Returns NULL for NULL, destroyed, wrong-thread or GL-only windows. The window destroys the target's GPU storage when it is destroyed. */
+/* Borrowed return; do not free; valid while the native window remains live. */
+void * flight_create_native_window_render_target(const FlightNativeWindow * arg0);
+/* Borrowed return; do not free; valid while the native window remains live. */
+void * flight_get_native_window_surface_resize_capability(const FlightNativeWindow * arg0);
+/* Borrowed return; do not free; valid while the native window remains live. */
+void * flight_get_native_window_surface_display_capability(const FlightNativeWindow * arg0);
+/* Borrowed return; do not free; valid while the native window remains live. */
+void * flight_get_native_window_attach_capability(const FlightNativeWindow * arg0);
+/* Borrowed return; do not free; valid while the native window remains live. */
+void * flight_get_native_window_capabilities(const FlightNativeWindow * arg0);
+/* Borrowed return; do not free; valid while the native window remains live. */
+void * flight_get_native_window_handle(const FlightNativeWindow * arg0);
+/* Reports whether a native window is still open on its creator thread: false once its close was accepted during a loop pump, and for NULL, wrong-thread or destroyed handles. A closed window is no longer pumped; destroy it while the loop's other windows keep running. */
+bool flight_is_native_window_open(const FlightNativeWindow * arg0);
+/* Returns the owned stage identifier (options, event-loop, sdl, video, event-pump, gamepad, thread, window, gl-context, raw-handle, surface, adapter, device, run-loop, carriers or panic) for the most recent native window creation attempt on this loop. NULL before an attempt, after success or for an invalid or wrong-thread loop. Free with flight_free_string. */
+/* Caller owns the return value; call flight_free_string when done. */
+char * flight_get_native_window_creation_failure_stage(FlightNativeEventLoop * arg0);
+/* Returns the owned backend message without the diagnostic prefix, empty for local validation failures for the most recent native window creation attempt on this loop. NULL before an attempt, after success or for an invalid or wrong-thread loop. Free with flight_free_string. */
+/* Caller owns the return value; call flight_free_string when done. */
+char * flight_get_native_window_creation_failure_platform_message(FlightNativeEventLoop * arg0);
+/* True for a live native window configured for per-pixel transparency. False for opaque, unavailable or wrong-thread windows. */
+bool flight_is_native_window_transparent(const FlightNativeWindow * arg0);
+/* Create on the creator thread from a native window or the identity lent by flight_get_sdl_host_native_window or flight_get_winit_host_native_window. The wake handle does not keep the loop alive. */
+/* Caller owns the return value; call flight_free_native_wake when done. */
+FlightNativeWake * flight_create_native_window_wake(const FlightNativeWindow * arg0);
+/* Any thread may wake the current or next wait. Returns false once the loop is gone. Keep the wake handle live throughout the call. */
+bool flight_wake_native_event_loop(const FlightNativeWake * arg0);
+/* Release the wake handle once, after all calls using it have finished. NULL is ignored. */
+void flight_free_native_wake(FlightNativeWake * arg0);
+/* True for a supported window feature on the creator thread. Codes are 1 display scale, 2 move, 3 resize, 4 RGBA cursor, 5 not-allowed cursor, 6 theme, 7 stacking, 8 keyboard grab, 9 pointer rectangle, 10 native handles, 11 fullscreen, 12 file drops, 13 text drops, 14 Flight presentation. Accepts native windows and lent host window identities. */
+bool flight_supports_native_window_feature(const FlightNativeWindow * arg0, uint32_t arg1);
+/* NULL when supported, otherwise an owned diagnostic for the feature code used by flight_supports_native_window_feature. Release with flight_free_string. */
+/* Caller owns the return value; call flight_free_string when done. */
+char * flight_explain_native_window_feature(const FlightNativeWindow * arg0, uint32_t arg1);
+/* Copies physical dimensions and display scale together. Requires all three output pointers. False leaves outputs unchanged. */
+bool flight_get_native_window_metrics(const FlightNativeWindow * arg0, uint32_t * arg1, uint32_t * arg2, double * arg3);
+/* Hands a primary-button drag to the window manager. Use 8 to move or 0 through 7 for resize edges clockwise from the northwest corner. */
+bool flight_begin_native_window_drag(const FlightNativeWindow * arg0, uint32_t arg1);
+/* Copies tightly packed RGBA8 pixels with a top-left pixel hot spot. The byte count must equal width times height times four. */
+bool flight_set_native_window_pixel_cursor(const FlightNativeWindow * arg0, const uint8_t * arg1, size_t arg2, uint16_t arg3, uint16_t arg4, uint16_t arg5, uint16_t arg6);
+/* Selects the system not-allowed cursor. */
+bool flight_set_native_window_not_allowed_cursor(const FlightNativeWindow * arg0);
+/* Returns 1 for light, 2 for dark or 0 when unavailable. */
+uint32_t flight_get_native_window_theme(const FlightNativeWindow * arg0);
+/* Replaces the creator-thread theme callback. NULL removes it. The caller keeps context live through replacement, removal or window destruction. Reports 1 for light and 2 for dark. */
+bool flight_set_native_window_theme_listener(const FlightNativeWindow * arg0, void (*arg1)(void *, uint32_t), void * arg2);
+/* Replaces the creator-thread drop listener. NULL removes it. If supplied, release runs once on replacement, removal, window destruction or immediate refusal. A NULL callback releases its incoming context immediately. Callback arguments are context, nonzero drop ID, part (1 begin, 2 file, 3 text, 4 complete), borrowed UTF-8 bytes (no terminator required) and byte count. Begin and complete carry NULL and zero. SDL preserves platform order and broadcasts windowless drops. Winit sends one file part per ID and cannot receive text. */
+bool flight_set_native_window_drop_listener(const FlightNativeWindow * arg0, void (*arg1)(void *, uint64_t, uint32_t, const char *, size_t), void * arg2, void (*arg3)(void *));
+/* Requests stacking without activation. Use 0 for back with NULL sibling, 1 for above sibling, 2 for below sibling. */
+bool flight_stack_native_window(const FlightNativeWindow * arg0, const FlightNativeWindow * arg1, uint32_t arg2);
+/* Requests or releases keyboard grab for this window. */
+bool flight_set_native_window_keyboard_grab(const FlightNativeWindow * arg0, bool arg1);
+/* Confines the pointer to a nonempty client rectangle. Disable to release. */
+bool flight_set_native_window_pointer_rectangle(const FlightNativeWindow * arg0, bool arg1, int32_t arg2, int32_t arg3, uint32_t arg4, uint32_t arg5);
+/* Applies fullscreen on the creator thread and reports whether the new state is observable. */
+bool flight_set_native_window_fullscreen(const FlightNativeWindow * arg0, bool arg1);
+/* Returns 1 for fullscreen, 0 for windowed or -1 when unavailable. */
+int32_t flight_get_native_window_fullscreen(const FlightNativeWindow * arg0);
+#endif /* FLIGHT_NATIVE_LOOP */
+#ifdef FLIGHT_HOST_IMAGE_CODECS
+typedef struct FlightImageCodecsHost FlightImageCodecsHost;
+/* Creates a native PNG and JPEG codec host (options NULL takes flight_create_image_codecs_host_options defaults) and returns an owned opaque host; release it with flight_destroy_image_codecs_host. options is borrowed for this call only. Creation performs no native or process-global initialization; it returns NULL only when the handle sequence is exhausted or the host panics. The handle is a registry token, never a pointer to memory: a destroyed, unknown, forged or other-family handle makes every host call fail closed. Image codecs host calls may come from any thread: one registry lock serializes them, and a decode or encode runs on the calling thread and completes its callback before it returns. */
+/* Caller owns the return value; call flight_destroy_image_codecs_host when done. */
+FlightImageCodecsHost * flight_create_image_codecs_host(void * arg0);
+/* Returns owned default image codecs host options: 64 MiB encoded input and output, 16384 pixels per dimension and 64 million decoded pixels. Set fields with the flight_set_image_codecs_host_options_* accessors. */
+/* Caller owns the return value; call flight_free_image_codecs_host_options when done. */
+void * flight_create_image_codecs_host_options(void);
+/* Destroys the host now. Its handles stop resolving first, so a lent decode or encode group used afterwards makes its consumer return its failure value; a codec closure a call already holds fails closed. NULL, a destroyed, unknown or foreign handle is a no-op, so destroying twice is safe. A Rust panic inside the host is contained. */
+void flight_destroy_image_codecs_host(FlightImageCodecsHost * arg0);
+/* Re-runs the bounded decode of len bytes as mime_type (UTF-8) with options (NULL for none) and returns an owned explanation: Ready when the decode succeeds, or why flight_decode_image on this host's decode group would fail. Nothing is retained. Returns NULL for a destroyed, unknown or foreign host, NULL bytes with a nonzero len, NULL or invalid UTF-8 mime_type, or a contained panic. */
+/* Caller owns the return value; call flight_free_image_codecs_host_operation_explanation when done. */
+void * flight_explain_image_codecs_host_decode(FlightImageCodecsHost * arg0, const uint8_t * arg1, size_t arg2, const char * arg3, void * arg4);
+/* Re-runs the bounded encode of image as mime_type (UTF-8) with options (NULL for none) and returns an owned explanation: Ready when the encode succeeds, or why flight_encode_image on this host's encode group would fail. image is borrowed for this call only and nothing is retained. Returns NULL for a destroyed, unknown or foreign host, NULL image, NULL or invalid UTF-8 mime_type, or a contained panic. */
+/* Caller owns the return value; call flight_free_image_codecs_host_operation_explanation when done. */
+void * flight_explain_image_codecs_host_encode(FlightImageCodecsHost * arg0, void * arg1, const char * arg2, void * arg3);
+/* Releases an owned image codecs host operation explanation. NULL is a no-op. */
+void flight_free_image_codecs_host_operation_explanation(void * arg0);
+/* Releases owned image codecs host options. NULL is a no-op. */
+void flight_free_image_codecs_host_options(void * arg0);
+/* Lends the host's decode capability group: the HostImageDecodeCapabilities flight_decode_image, flight_decode_image_premultiplied and every other image decode consumer take, with its PNG and JPEG slots filled. Every call on a live host returns the same handle. The handle is a registry token, never a pointer: consumers resolve it to the group the live host still holds, and after flight_destroy_image_codecs_host, or for a forged, stale or other-family handle, they return their failure value without decoding. Returns NULL for a destroyed, unknown or foreign host. */
+/* Borrowed return; do not free; valid while the host is not destroyed; flight_destroy_image_codecs_host frees it. */
+void * flight_get_image_codecs_host_decode_capabilities(FlightImageCodecsHost * arg0);
+/* Lends the host's encode capability group: the HostImageEncodeCapabilities flight_encode_image takes, with its PNG and JPEG slots filled. Every call on a live host returns the same handle. The handle is a registry token, never a pointer: consumers resolve it to the group the live host still holds, and after flight_destroy_image_codecs_host, or for a forged, stale or other-family handle, they return their failure value without encoding. Returns NULL for a destroyed, unknown or foreign host. */
+/* Borrowed return; do not free; valid while the host is not destroyed; flight_destroy_image_codecs_host frees it. */
+void * flight_get_image_codecs_host_encode_capabilities(FlightImageCodecsHost * arg0);
+/* Returns an owned copy of the explanation message (empty for Ready), or NULL for NULL. */
+/* Caller owns the return value; call flight_free_string when done. */
+char * flight_get_image_codecs_host_operation_explanation_message(void * arg0);
+/* Returns why the explained operation would fail: 0 Ready, 1 Destroyed, 2 UnsupportedMimeType, 3 FormatUnavailable, 4 MalformedInput, 5 InputTooLarge, 6 InvalidQuality, 7 InvalidDimensions, 8 PixelLengthMismatch, 9 ResourceLimitExceeded, 10 UnsupportedPixelFormat, 11 EncodeFailed, 12 OutputTooLarge; 4294967295 for NULL. */
+uint32_t flight_get_image_codecs_host_operation_explanation_reason(void * arg0);
+/* Returns the encoded input and output byte limit, or 0 for NULL. */
+size_t flight_get_image_codecs_host_options_max_encoded_bytes(void * arg0);
+/* Returns the decoded height limit in pixels, or 0 for NULL. */
+size_t flight_get_image_codecs_host_options_max_height(void * arg0);
+/* Returns the decoded pixel count limit, or 0 for NULL. */
+size_t flight_get_image_codecs_host_options_max_pixels(void * arg0);
+/* Returns the decoded width limit in pixels, or 0 for NULL. */
+size_t flight_get_image_codecs_host_options_max_width(void * arg0);
+/* Returns whether host no longer names a live host: true after flight_destroy_image_codecs_host, and for NULL, unknown or foreign handles. */
+bool flight_is_image_codecs_host_destroyed(FlightImageCodecsHost * arg0);
+/* Sets the encoded input and output byte limit and returns the value set; NULL returns 0 and sets nothing. */
+size_t flight_set_image_codecs_host_options_max_encoded_bytes(void * arg0, size_t arg1);
+/* Sets the decoded height limit in pixels and returns the value set; NULL returns 0 and sets nothing. */
+size_t flight_set_image_codecs_host_options_max_height(void * arg0, size_t arg1);
+/* Sets the decoded pixel count limit and returns the value set; NULL returns 0 and sets nothing. */
+size_t flight_set_image_codecs_host_options_max_pixels(void * arg0, size_t arg1);
+/* Sets the decoded width limit in pixels and returns the value set; NULL returns 0 and sets nothing. */
+size_t flight_set_image_codecs_host_options_max_width(void * arg0, size_t arg1);
+#endif /* FLIGHT_HOST_IMAGE_CODECS */
+#ifdef FLIGHT_HOST_IMAGE_WGPU
+typedef struct FlightWgpuImageHost FlightWgpuImageHost;
+/* Creates a WGPU-only native image host with its own provider identity and resolver state. The owner reuses bounded native HTTP and PNG/JPEG owners with their defaults, exposes no GL payload and no surface bridge, and returns an owned opaque registry token. Returns NULL only when token minting is exhausted or construction panics. */
+/* Caller owns the return value; call flight_destroy_wgpu_image_host when done. */
+FlightWgpuImageHost * flight_create_wgpu_image_host(void);
+/* Destroys the image owner now. Its capability and resolver loan tokens stop resolving first, then retained capability callbacks are invalidated before the nested HTTP and codec owners shut down. Completed immutable image resources remain usable. NULL, stale, forged and foreign handles are no-ops, so repeated destroy is safe. */
+void flight_destroy_wgpu_image_host(FlightWgpuImageHost * arg0);
+/* Lends the live owner's HostImageCapability. Every call returns the same registry token. Consumers clone the carrier for one call; after host destruction, or for NULL, stale, forged and foreign handles, the token resolves to no carrier and the consumer fails closed. */
+/* Borrowed return; do not free; valid while the host is not destroyed; flight_destroy_wgpu_image_host frees it. */
+void * flight_get_wgpu_image_host_capability(FlightWgpuImageHost * arg0);
+/* Lends the live owner's HostBitmapReadbackCapability. The loan accepts only exact immutable source identities completed by this owner. Consumers clone the carrier for one call; after host destruction, or for NULL, stale, forged and foreign handles, the token resolves to no carrier and the consumer fails closed. */
+/* Borrowed return; do not free; valid while the host is not destroyed; flight_destroy_wgpu_image_host frees it. */
+void * flight_get_wgpu_image_host_bitmap_readback_capability(FlightWgpuImageHost * arg0);
+/* Clones the exact HostImageSource carried by an ImageResource completed by this live owner. A resource from another owner, NULL, stale, forged and foreign handles are refused with NULL. The owned source clone remains valid after the host is destroyed. */
+/* Caller owns the return value; call flight_free_wgpu_image_host_source when done. */
+void * flight_get_wgpu_image_host_source(FlightWgpuImageHost * arg0, void * arg1);
+/* Releases one caller-owned WGPU image HostImageSource clone. NULL is a no-op. */
+void flight_free_wgpu_image_host_source(void * arg0);
+/* Lends the live owner's matching ImageResolverState. Every call returns the same registry token. Consumers clone the state for one call; after host destruction, or for NULL, stale, forged and foreign handles, the token resolves to no state and the consumer fails closed. */
+/* Borrowed return; do not free; valid while the host is not destroyed; flight_destroy_wgpu_image_host frees it. */
+void * flight_get_wgpu_image_host_resolver_state(FlightWgpuImageHost * arg0);
+/* Returns whether host no longer names a live WGPU image owner: true after destroy and for NULL, stale, forged or foreign handles. */
+bool flight_is_wgpu_image_host_destroyed(FlightWgpuImageHost * arg0);
+#endif /* FLIGHT_HOST_IMAGE_WGPU */
+#ifdef FLIGHT_HOST_IPC_UNIX
+typedef struct FlightUnixIpcHost FlightUnixIpcHost;
+typedef struct FlightUnixIpcMessageSubscription FlightUnixIpcMessageSubscription;
+typedef struct FlightUnixIpcInvokeRegistration FlightUnixIpcInvokeRegistration;
+typedef struct FlightUnixIpcInvokeCompletion FlightUnixIpcInvokeCompletion;
+/* Creates a Unix IPC provider with no endpoints. The caller owns the returned token. NULL means no handle could be allocated. */
+/* Caller owns the return value; call flight_free_unix_ipc_host when done. */
+FlightUnixIpcHost * flight_create_unix_ipc_host(void);
+/* Revokes the provider and closes its endpoint duplicates. Its target tokens still need to be freed. Returns false for NULL, stale, forged, or other-family tokens. */
+bool flight_destroy_unix_ipc_host(FlightUnixIpcHost * arg0);
+/* Releases the owned host token and closes its endpoint duplicates. Its target tokens still need to be freed. NULL, stale and unknown host tokens are ignored. */
+void flight_free_unix_ipc_host(FlightUnixIpcHost * arg0);
+/* Duplicates an already-connected Unix stream socket with close-on-exec and returns its provider-bound target token. Attach each stream once. The caller keeps ownership of descriptor on success and failure. The original descriptor may be closed immediately. While this target is live, reserve writes for the provider and reserve reads as well if polling the target. Invalid inputs return NULL. */
+/* Caller owns the return value; call flight_free_unix_ipc_target when done. */
+FlightUnixIpcTarget * flight_duplicate_unix_ipc_target(FlightUnixIpcHost * arg0, int32_t arg1);
+/* Like flight_duplicate_unix_ipc_target, with invoke v1 enabled. Both endpoints must agree on this mode out of band before sending tagged frames. Ordinary message frames are accepted as usual. Close retained original descriptors when the peer must see EOF on provider teardown. */
+/* Caller owns the return value; call flight_free_unix_ipc_target when done. */
+FlightUnixIpcTarget * flight_duplicate_unix_ipc_invoke_target(FlightUnixIpcHost * arg0, int32_t arg1);
+/* Registers the responder for one channel on this host, replacing its earlier registration. The endpoint pump calls callback_fn(callback_ctx, arguments, completion). The JSON argument array is borrowed for that call. Settle the owned completion during the callback or later, or free it to report an error. Later polls send the reply. Free the returned registration to unregister it. A release_fn receives the context once the registration and any handler call using it have finished. NULL return leaves the context caller-owned. */
+/* Caller owns the return value; call flight_free_unix_ipc_invoke_registration when done. */
+FlightUnixIpcInvokeRegistration * flight_on_unix_ipc_invoke(FlightUnixIpcHost * arg0, const char * arg1, void (*arg2)(void *, void *, FlightUnixIpcInvokeCompletion *), void * arg3, void (*arg4)(void *));
+/* Unregisters the original handler and releases its token. Requests the handler already accepted may still complete. A replaced, NULL or stale registration cannot unregister another handler. */
+void flight_free_unix_ipc_invoke_registration(FlightUnixIpcInvokeRegistration * arg0);
+/* Consumes a live handler completion and resolves it with a copy of value. NULL value resolves to JSON null. Returns false for a stale, invalid or disconnected completion. */
+bool flight_complete_unix_ipc_invoke(FlightUnixIpcInvokeCompletion * arg0, void * arg1);
+/* Consumes a live handler completion and rejects it with a Flight error class name and UTF-8 message. Returns false for malformed inputs or an invalid, stale or disconnected completion. */
+bool flight_reject_unix_ipc_invoke(FlightUnixIpcInvokeCompletion * arg0, const char * arg1, const char * arg2);
+/* Abandons a handler completion, causing its request to reject on the next pump. NULL and stale tokens are ignored. */
+void flight_free_unix_ipc_invoke_completion(FlightUnixIpcInvokeCompletion * arg0);
+/* Invokes one UTF-8 channel on an opted-in endpoint. NULL arguments means an empty array. Pump the local and remote endpoints to progress. complete_fn receives an owned non-NULL JSON value on success, including a JSON null result, or an owned error string on failure. Free these with flight_free_json_value and flight_free_string. The callback runs once, including on refusal or disconnect, and complete_ctx must stay valid until then. NULL complete_fn sends nothing. */
+/* On successful completion, caller owns the callback value; call flight_free_json_value when done. */
+void flight_invoke_unix_ipc(const FlightUnixIpcTarget * arg0, const char * arg1, void * arg2, void (*arg3)(void *, void *, char *), void * arg4);
+/* Registers callback_fn(callback_ctx, arguments) for every message on the UTF-8 channel from a target of this host. Poll the target to dispatch. The callback borrows the ordered JSON array during that call and must not retain or free it. A NULL result leaves the context caller-owned. On acceptance, optional release_fn receives the context exactly once after unregister or host destruction and after any callback already selected for delivery has finished. Release can run on the polling, unregistering or destroying thread. */
+/* Caller owns the return value; call flight_free_unix_ipc_message_subscription when done. */
+FlightUnixIpcMessageSubscription * flight_on_unix_ipc_message(FlightUnixIpcHost * arg0, const char * arg1, void (*arg2)(void *, void *), void * arg3, void (*arg4)(void *));
+/* Like flight_on_unix_ipc_message, for the next matching message only. The provider unregisters before invoking callback_fn and releases its context after delivery. The caller still owns the returned subscription token and must free it. Free the token before delivery to cancel. */
+/* Caller owns the return value; call flight_free_unix_ipc_message_subscription when done. */
+FlightUnixIpcMessageSubscription * flight_once_unix_ipc_message(FlightUnixIpcHost * arg0, const char * arg1, void (*arg2)(void *, void *), void * arg3, void (*arg4)(void *));
+/* Pumps at most one newline-delimited JSON frame from the selected live target issued by host. Returns 1 for a complete frame or a reply sent by an opted-in target, 0 for no progress or a busy host or target, and -1 for an invalid endpoint, EOF or a receive error. Drive opted-in targets while waiting for handlers even without socket readability. Writes follow the socket's blocking mode. Malformed frames, replayed requests and frames over 1 MiB retire the provider's duplicate. Callbacks may unregister, send or close the host or target. */
+int32_t flight_poll_unix_ipc_message(FlightUnixIpcHost * arg0, const FlightUnixIpcTarget * arg1);
+/* Unregisters this listener and releases its owned token. NULL, stale and other-family tokens are ignored. A callback already selected for delivery retains its context until it finishes. */
+void flight_free_unix_ipc_message_subscription(FlightUnixIpcMessageSubscription * arg0);
+/* Closes the target's duplicate and makes later sends fail. The caller still owns the token. Returns false for a closed or invalid target. */
+bool flight_close_unix_ipc_target(const FlightUnixIpcTarget * arg0);
+/* Closes the target and releases its caller-owned token. NULL, stale and unknown tokens are ignored. */
+void flight_free_unix_ipc_target(FlightUnixIpcTarget * arg0);
+/* Sends one ordinary UTF-8 channel and JSON argument array through the sender bound to this endpoint when it was attached. NULL arguments sends an empty array. Invalid inputs and closed endpoints are ignored. The send follows the socket's configured blocking mode and has no completion or delivery status. */
+void flight_send_unix_ipc_message(const FlightUnixIpcTarget * arg0, const char * arg1, void * arg2);
+/* Writes one newline-delimited JSON [channel, arguments] frame to the live target issued by this provider. The UTF-8 channel and JSON array are borrowed; NULL arguments means an empty array. Invalid arguments, foreign or closed targets, and write failures return false. A write failure retires the duplicate. */
+bool flight_send_unix_ipc_message_to(FlightUnixIpcHost * arg0, const FlightUnixIpcTarget * arg1, const char * arg2, void * arg3);
+#endif /* FLIGHT_HOST_IPC_UNIX */
+#ifdef FLIGHT_HOST_NET
+typedef struct FlightNetHost FlightNetHost;
+/* Creates a native HTTP host with its own connection pool (options NULL takes flight_create_net_host_options defaults) and returns an owned opaque host; release it with flight_destroy_net_host. options is borrowed for this call only. Creation opens no connection; it returns NULL only when the handle sequence is exhausted or the host panics. The handle is a registry token, never a pointer to memory: a destroyed, unknown, forged or other-family handle makes every host call fail closed. Net host calls may come from any thread: one registry lock serializes them, and each request runs on its own worker thread, where its completion callback runs. */
+/* Caller owns the return value; call flight_destroy_net_host when done. */
+FlightNetHost * flight_create_net_host(void * arg0);
+/* Creates an owned font URL fetch capability for flight_load_font_resource_from_url_with_fetch and flight_load_font_resource_from_urls_with_fetch: each URL is fetched with one GET through the host's HTTP pool, and a transport failure or non-2xx status rejects that source so the next one is tried. Release it with flight_free_net_host_font_url_fetch_capability. The capability shares the host's shutdown, so after flight_destroy_net_host every fetch through it rejects without touching the network. Returns NULL for a destroyed, unknown or foreign host. */
+/* Caller owns the return value; call flight_free_net_host_font_url_fetch_capability when done. */
+void * flight_create_net_host_font_url_fetch_capability(FlightNetHost * arg0);
+/* Creates an owned reachability capability for flight_detect_connectivity_reachability that probes through the host's HTTP pool: a HEAD request, reachable on a 2xx status with its latency in milliseconds; an abort, transport failure, or expired or invalid timeout reports reachable false with latency -1. Release it with flight_free_net_host_reachability_capability. The capability shares the host's shutdown, so after flight_destroy_net_host a probe through it resolves as unreachable without touching the network. Returns NULL for a destroyed, unknown or foreign host. */
+/* Caller owns the return value; call flight_free_net_host_reachability_capability when done. */
+void * flight_create_net_host_reachability_capability(FlightNetHost * arg0);
+/* Creates an owned HTTP capability that uses jar on every request and redirect. The capability retains the jar and shares the host connection pool. NULL arguments or an unknown host yield NULL. Release the capability with flight_free_net_host_cookie_capability. */
+/* Caller owns the return value; call flight_free_net_host_cookie_capability when done. */
+void * flight_create_net_host_cookie_capability(FlightNetHost * arg0, void * arg1);
+/* Releases a cookie HTTP capability. Requests already started retain their own access to the jar and to the live host. NULL, unknown, and host-lent capabilities are ignored. */
+void flight_free_net_host_cookie_capability(void * arg0);
+/* Creates an owned UDP datagram capability. Release it with flight_free_net_host_socket_datagram_capability. Returns NULL for an unknown or closed net host. The capability refuses new binds when the host closes, and active sockets end receive delivery and report close. */
+/* Caller owns the return value; call flight_free_net_host_socket_datagram_capability when done. */
+void * flight_create_net_host_socket_datagram_capability(FlightNetHost * arg0);
+/* Creates an owned socket hostname resolution capability for flight_resolve_socket_hostname. Release it with flight_free_net_host_socket_resolution_capability. Returns NULL for a destroyed, unknown or foreign host. A lookup whose host closes before it finishes returns an error. */
+/* Caller owns the return value; call flight_free_net_host_socket_resolution_capability when done. */
+void * flight_create_net_host_socket_resolution_capability(FlightNetHost * arg0);
+/* Creates an owned TCP listener capability sharing this net host's shutdown. Returns NULL for an unknown or closed host. Release it with flight_free_net_host_socket_listener_capability. */
+/* Caller owns the return value; call flight_free_net_host_socket_listener_capability when done. */
+void * flight_create_net_host_socket_listener_capability(FlightNetHost * arg0);
+/* Creates an owned TCP client capability sharing this net host's shutdown. Returns NULL for an unknown or closed host. Release it with flight_free_net_host_socket_tcp_capability. */
+/* Caller owns the return value; call flight_free_net_host_socket_tcp_capability when done. */
+void * flight_create_net_host_socket_tcp_capability(FlightNetHost * arg0);
+/* Creates an owned TLS client capability sharing this net host's shutdown. Connections verify the given server name and trust roots. Returns NULL for a closed, unknown or TLS-disabled host. Release it with flight_free_net_host_socket_tls_capability. */
+/* Caller owns the return value; call flight_free_net_host_socket_tls_capability when done. */
+void * flight_create_net_host_socket_tls_capability(FlightNetHost * arg0);
+/* Returns owned default net host options: 10 idle keep-alive connections and 20 redirects, the Fetch standard's limit. Set fields with the flight_set_net_host_options_* accessors. */
+/* Caller owns the return value; call flight_free_net_host_options when done. */
+void * flight_create_net_host_options(void);
+/* Destroys the host now. Its handles stop resolving first, so the lent capability used afterwards makes its consumer return its failure value without touching the network. The host's connection pool is then shut down: a request in flight resolves promptly as `host destroyed`. NULL, a destroyed, unknown or foreign handle is a no-op, so destroying twice is safe. A Rust panic inside the host is contained. */
+void flight_destroy_net_host(FlightNetHost * arg0);
+/* Explains a response a net host answered with a transport failure (status 0) and returns an owned explanation, or NULL for NULL, for a response with a nonzero status, or for a status text no net host writes. response is a NetResponse handle, as flight_send_net_request completes with, and is borrowed for this call only. */
+/* Caller owns the return value; call flight_free_net_host_response_explanation when done. */
+void * flight_explain_net_host_response(void * arg0);
+/* Releases owned net host options. NULL is a no-op. */
+void flight_free_net_host_options(void * arg0);
+/* Releases an owned font URL fetch capability. A load already started keeps its own copy and still completes. NULL is a no-op. */
+void flight_free_net_host_font_url_fetch_capability(void * arg0);
+/* Releases an owned reachability capability. A probe already started keeps its own copy and still completes. NULL is a no-op. */
+void flight_free_net_host_reachability_capability(void * arg0);
+/* Releases an owned UDP datagram capability. Bound sockets retain their host shutdown state independently. NULL is a no-op. */
+void flight_free_net_host_socket_datagram_capability(void * arg0);
+/* Releases an owned hostname resolution capability. A lookup already started retains a copy until completion. NULL is a no-op. */
+void flight_free_net_host_socket_resolution_capability(void * arg0);
+/* Releases an owned TCP listener capability. Existing connections retain their host shutdown state independently. NULL is a no-op. */
+void flight_free_net_host_socket_listener_capability(void * arg0);
+/* Releases an owned TCP client capability. Existing connections retain their host shutdown state independently. NULL is a no-op. */
+void flight_free_net_host_socket_tcp_capability(void * arg0);
+/* Releases an owned TLS client capability. A started connection retains its host shutdown state independently. NULL is a no-op. */
+void flight_free_net_host_socket_tls_capability(void * arg0);
+/* Releases an owned net host response explanation. NULL is a no-op. */
+void flight_free_net_host_response_explanation(void * arg0);
+/* Lends the host's HTTP capability: the HostNetCapability flight_send_net_request, flight_load_bytes, flight_load_text and every other net consumer take. Every call on a live host returns the same handle. The handle is a registry token, never a pointer: consumers resolve it to the capability the live host still holds, and after flight_destroy_net_host, or for a forged, stale or other-family handle, they return their failure value without sending. Returns NULL for a destroyed, unknown or foreign host. */
+/* Borrowed return; do not free; valid while the host is not destroyed; flight_destroy_net_host frees it. */
+void * flight_get_net_host_capability(FlightNetHost * arg0);
+/* Returns the idle keep-alive connections the options keep, or 0 for NULL. */
+uint32_t flight_get_net_host_options_max_idle_connections(void * arg0);
+/* Returns the redirects a follow request takes before it fails as `too many redirects`, or 0 for NULL. */
+uint32_t flight_get_net_host_options_redirect_limit(void * arg0);
+/* Returns why the explained response failed: 0 Aborted, 1 Timeout, 2 HostDestroyed, 3 InvalidRequest, 4 UnsupportedScheme, 5 HostNotFound, 6 ConnectionFailed, 7 RedirectRejected, 8 TooManyRedirects, 9 TlsFailure, 10 ProtocolError, 11 NetworkError; 4294967295 for NULL. */
+uint32_t flight_get_net_host_response_explanation_reason(void * arg0);
+/* Returns an owned copy of the URL of the explained response, or NULL for NULL. */
+/* Caller owns the return value; call flight_free_string when done. */
+char * flight_get_net_host_response_explanation_url(void * arg0);
+/* Returns an owned copy of the canonical status text a net host writes for reason (the discriminants flight_get_net_host_response_explanation_reason returns), or NULL for any other value. */
+/* Caller owns the return value; call flight_free_string when done. */
+char * flight_get_net_host_response_status_text(uint32_t arg0);
+/* Returns whether host no longer names a live host: true after flight_destroy_net_host, and for NULL, unknown or foreign handles. */
+bool flight_is_net_host_destroyed(FlightNetHost * arg0);
+/* Sets the idle keep-alive connections the options keep and returns the value set; NULL returns 0 and sets nothing. */
+uint32_t flight_set_net_host_options_max_idle_connections(void * arg0, uint32_t arg1);
+/* Sets the redirects a follow request takes before it fails as `too many redirects` (0 fails on the first redirect) and returns the value set; NULL returns 0 and sets nothing. */
+uint32_t flight_set_net_host_options_redirect_limit(void * arg0, uint32_t arg1);
+/* Performs a blocking read from a caller-owned TCP or TLS connection into capacity bytes at out. Returns bytes read, zero at end of stream and SIZE_MAX on error or invalid inputs. The connection and buffer must remain live and exclusive for the call. Serialize calls on the same connection. A zero-length read returns zero. */
+size_t flight_read_tcp_socket(void * arg0, void * arg1, size_t arg2);
+/* Performs a blocking write from length bytes at data into a caller-owned TCP or TLS connection. Returns bytes written, which may be fewer than requested, or SIZE_MAX on error or invalid inputs. The connection and buffer must remain live for the call. Serialize calls on the same connection. */
+size_t flight_write_tcp_socket(void * arg0, const uint8_t * arg1, size_t arg2);
+#endif /* FLIGHT_HOST_NET */
+#ifdef FLIGHT_HOST_PLATFORM_NATIVE
+typedef struct FlightNativePlatformHost FlightNativePlatformHost;
+/* Creates a native platform identity host and returns an owned opaque host; release it with flight_destroy_native_platform_host. Its capability reports the compile-time target (the OS name and kind, architecture, pointer width, byte order and the native runtime) and what the running OS reports (on Linux, the kernel release and build and the os-release distribution). A target Flight has no platform name for, and any field the OS does not report, reads as unknown. Creation reads nothing; it returns NULL only when the handle sequence is exhausted. The handle is a registry token, never a pointer to memory: a destroyed, unknown, forged or other-family handle makes every host call fail closed. */
+/* Caller owns the return value; call flight_destroy_native_platform_host when done. */
+FlightNativePlatformHost * flight_create_native_platform_host(void);
+/* Destroys a native platform host and retires its lent capability, after which the platform readers given that capability refuse with unknown. NULL, an already destroyed, unknown or foreign handle is ignored. */
+void flight_destroy_native_platform_host(FlightNativePlatformHost * arg0);
+/* Lends the host's platform capability for the platform readers (flight_get_platform_name, flight_get_platform_kind, flight_get_platform_info and the rest). Returns NULL for a destroyed, unknown or foreign host. */
+/* Borrowed return; do not free; valid while the host is not destroyed; flight_destroy_native_platform_host retires it. */
+void * flight_get_native_platform_host_capability(FlightNativePlatformHost * arg0);
+#endif /* FLIGHT_HOST_PLATFORM_NATIVE */
+#ifdef FLIGHT_HOST_SHELL
+typedef struct FlightNativeShellHost FlightNativeShellHost;
+typedef struct FlightNativeShellProcessCapability FlightNativeShellProcessCapability;
+typedef struct FlightNativeShellProcess FlightNativeShellProcess;
+/* Creates a std-only native shell process host. The host fills only the optional process capability; web hosts remain absent. Returns NULL only when registry tokens are exhausted. */
+/* Caller owns the return value; call flight_destroy_native_shell_host when done. */
+FlightNativeShellHost * flight_create_native_shell_host(void);
+/* Destroys a native shell host and retires its lent process capability. Processes already spawned from it remain independently owned and live. NULL, stale, forged, and foreign tokens are ignored. */
+void flight_destroy_native_shell_host(FlightNativeShellHost * arg0);
+/* Lends the host's process capability. The stable token remains valid until the host is destroyed. Invalid hosts return NULL. */
+/* Borrowed return; do not free; valid while the host is not destroyed; flight_destroy_native_shell_host retires it. */
+const FlightNativeShellProcessCapability * flight_get_native_shell_host_process_capability(FlightNativeShellHost * arg0);
+/* Spawns an argument-vector child with piped stdin, stdout, and stderr. Environment key/value entries overlay the ambient environment and cwd may be NULL. Arrays are borrowed for this call. A refusal returns NULL and writes an owned reason through optional out_error. Release it with flight_free_string. Success clears out_error. */
+/* Caller owns the return value; call flight_free_native_shell_process when done. */
+FlightNativeShellProcess * flight_spawn_native_shell_process(const FlightNativeShellProcessCapability * arg0, const char * arg1, const char * const * arg2, size_t arg3, const char * arg4, const char * const * arg5, const char * const * arg6, size_t arg7, char * * arg8);
+/* Writes at most length bytes to a process's piped stdin and returns the accepted count. Returns zero for zero bytes, closed stdin, invalid handles, malformed buffers, or write failure. */
+size_t flight_write_native_shell_process_stdin(const FlightNativeShellProcess * arg0, void * arg1, size_t arg2);
+/* Flushes and closes a process's piped stdin. Returns true only for the first successful close of a live process stdin. */
+bool flight_close_native_shell_process_stdin(const FlightNativeShellProcess * arg0);
+/* Blocks until stdout yields bytes or EOF and returns the count copied into the caller's buffer. Zero is EOF or refusal. */
+size_t flight_read_native_shell_process_stdout(const FlightNativeShellProcess * arg0, void * arg1, size_t arg2);
+/* Blocks until stderr yields bytes or EOF and returns the count copied into the caller's buffer. Zero is EOF or refusal. */
+size_t flight_read_native_shell_process_stderr(const FlightNativeShellProcess * arg0, void * arg1, size_t arg2);
+/* Requests process termination. Repeated requests are harmless. Returns false only for an invalid, freed, or foreign process token. */
+bool flight_terminate_native_shell_process(const FlightNativeShellProcess * arg0);
+/* Blocks for process exit. On success has_code distinguishes a numeric exit code, and signal receives an owned literal signal name or NULL; free a non-NULL signal with flight_free_string. Returns false for invalid process or output pointers. */
+/* Caller owns each handle written to the output; call flight_free_string for each when done. */
+bool flight_wait_native_shell_process_exit(const FlightNativeShellProcess * arg0, int32_t * arg1, bool * arg2, char * * arg3);
+/* Releases an owned process token and its pipe handles. It does not implicitly terminate a live child. NULL, stale, forged, and foreign tokens are ignored. */
+void flight_free_native_shell_process(FlightNativeShellProcess * arg0);
+#endif /* FLIGHT_HOST_SHELL */
+#ifdef FLIGHT_HOST_SDL
+typedef struct FlightGlContext FlightGlContext;
+typedef FlightGlContext FlightSdlGlHost;
+/* Returns owned SDL host options selecting the GL backend: a window of title, width and height logical pixels, shown when visible. A NULL or non-UTF-8 title takes an empty title. SDL GL host calls must come from the thread that created the host, with its GL context current there (flight_make_sdl_host_gl_context_current); on any other thread every handle is refused. A Rust panic is contained and returns the failure value. */
+/* Caller owns the return value; call flight_free_sdl_host_options when done. */
+void * flight_create_sdl_host_options(const char * arg0, double arg1, double arg2, bool arg3);
+/* Frees options from flight_create_sdl_host_options. NULL is ignored. SDL GL host calls must come from the thread that created the host, with its GL context current there (flight_make_sdl_host_gl_context_current); on any other thread every handle is refused. A Rust panic is contained and returns the failure value. */
+void flight_free_sdl_host_options(void * arg0);
+/* Requests or disables an 8-bit stencil buffer on owned SDL GL host options before flight_create_sdl_host consumes them. This is the C configuration path required by GL vector clipping. Returns false for NULL options or options selecting WGPU, which always uses its own depth-stencil attachment. */
+bool flight_set_sdl_host_options_stencil(void * arg0, bool arg1);
+/* Creates the process's SDL host on the calling thread with the selected GL, WGPU or no-renderer backend. GL creation makes its context current and initializes Flight drawing. Returns an opaque host handle, or NULL when SDL, its window or the backend fails or another SDL host is live; flight_explain_sdl_host_failure says why. NULL options take an 800x600 visible window. SDL GL host calls must come from the thread that created the host, with its GL context current there (flight_make_sdl_host_gl_context_current); on any other thread every handle is refused. A Rust panic is contained and returns the failure value. */
+/* Caller owns the return value; call flight_destroy_sdl_host when done. */
+FlightGlContext * flight_create_sdl_host(void * arg0);
+/* Creates an SDL host exactly as flight_create_sdl_host does, as one window of a caller-owned SDL native event loop from flight_create_sdl_native_event_loop. Every window of that loop shares one SDL context and event queue, and each host receives only its own window events. The host pumps and exits only its own window, so one window can close and be destroyed while the others keep running; the caller destroys every window, then the loop. Returns NULL for a NULL, busy, wrong-thread or non-SDL loop, or when SDL, its window or the backend fails; flight_explain_sdl_host_failure says why. NULL options take an 800x600 visible window. SDL GL host calls must come from the thread that created the host, with its GL context current there (flight_make_sdl_host_gl_context_current); on any other thread every handle is refused. A Rust panic is contained and returns the failure value. */
+/* Caller owns the return value; call flight_destroy_sdl_host when done. */
+FlightGlContext * flight_create_sdl_host_on_native_event_loop(FlightNativeEventLoop * arg0, void * arg1);
+/* Destroys the host and every GL object lent through it, exactly once: open passes end, render states are destroyed and GL objects are released newest first with the context current, then the vertex array, the GL context and the window close. Teardown is refused while a pump or run callback is active, or while a WGPU frame is open. Return from the callback or end the frame and retry. Every handle the host lent is stale after successful teardown. NULL and a forged, stale or already destroyed host are ignored; a failure SDL reports while closing is recorded for flight_explain_sdl_host_failure. SDL GL host calls must come from the thread that created the host, with its GL context current there (flight_make_sdl_host_gl_context_current); on any other thread every handle is refused. A Rust panic is contained and returns the failure value. */
+void flight_destroy_sdl_host(FlightGlContext * arg0);
+/* Returns an owned description of the last SDL host failure on this thread, or NULL when none occurred. SDL GL host calls must come from the thread that created the host, with its GL context current there (flight_make_sdl_host_gl_context_current); on any other thread every handle is refused. A Rust panic is contained and returns the failure value. */
+/* Caller owns the return value; call flight_free_string when done. */
+char * flight_explain_sdl_host_failure(void);
+/* Drains pending SDL events once. Returns 0 to continue, 1 when the window asked to exit (writing the exit code to exit_code when it is not NULL), and -1 for a refused host or an SDL failure (flight_explain_sdl_host_failure says why). SDL GL host calls must come from the thread that created the host, with its GL context current there (flight_make_sdl_host_gl_context_current); on any other thread every handle is refused. A Rust panic is contained and returns the failure value. */
+int32_t flight_pump_sdl_host(FlightGlContext * arg0, int32_t * arg1);
+/* Wait up to timeout_ms for the first event, then pump as flight_pump_sdl_host. Zero polls. A native wake interrupts the wait. */
+int32_t flight_pump_sdl_host_timeout(FlightGlContext * arg0, uint32_t arg1, int32_t * arg2);
+/* Attaches the host's normalized SDL pointer ingress to manager without exposing the host-owned ingress capability or input-source records to C. manager must be a live handle returned by flight_create_input_manager. Returns false for a refused host, a NULL manager or a contained panic; otherwise the manager receives pointer events drained by flight_pump_sdl_host until flight_detach_sdl_host_pointer_input. manager is borrowed for the call and retains its own attachment. Detach before destroying the SDL host, then free the manager. SDL GL host calls must come from the thread that created the host, with its GL context current there (flight_make_sdl_host_gl_context_current); on any other thread every handle is refused. */
+bool flight_attach_sdl_host_pointer_input(FlightGlContext * arg0, void * arg1);
+/* Detaches the host's pointer ingress from manager using the same host-owned source identity flight_attach_sdl_host_pointer_input attached. manager must be the live handle passed to attach. Call detach before destroying the SDL host, then free the manager. Returns false for a refused host, a NULL manager or a contained panic; otherwise the attachment is absent when the call returns. manager is borrowed for the call. SDL GL host calls must come from the thread that created the host, with its GL context current there (flight_make_sdl_host_gl_context_current); on any other thread every handle is refused. */
+bool flight_detach_sdl_host_pointer_input(FlightGlContext * arg0, void * arg1);
+/* Returns an owned description of a pump status from flight_pump_sdl_host: 0 continue, 1 exit with exit_code. Any other status returns NULL. SDL GL host calls must come from the thread that created the host, with its GL context current there (flight_make_sdl_host_gl_context_current); on any other thread every handle is refused. A Rust panic is contained and returns the failure value. */
+/* Caller owns the return value; call flight_free_string when done. */
+char * flight_explain_sdl_pump_status(int32_t arg0, int32_t arg1);
+/* Makes the host's GL context current on the calling thread. Returns false for a refused host or when SDL fails. SDL GL host calls must come from the thread that created the host, with its GL context current there (flight_make_sdl_host_gl_context_current); on any other thread every handle is refused. A Rust panic is contained and returns the failure value. */
+bool flight_make_sdl_host_gl_context_current(FlightGlContext * arg0);
+/* Forces loss of the SDL GL context for tests on the creator thread. Releases the old context and reports loss once until flight_restore_sdl_host_gl_context succeeds. Returns false for a refused host or a panic. */
+bool flight_force_sdl_host_gl_context_loss(FlightGlContext * arg0);
+/* Replaces the host's GL context with a new one on the same window, created with the window's original GL options, and makes it current. Use it after the context is lost; on a live context it replaces that one too. Every GL subscriber hears lost before the old context goes and restored only once the new one is current. Everything made through the old context is invalid afterwards: GL objects, render states and any context token acquired before the call; rebuild them on restored. Returns false for a refused host or when SDL cannot make the new context (flight_explain_sdl_host_failure says why); the host then stays lost and the call may be repeated. SDL GL host calls must come from the thread that created the host. A Rust panic is contained and returns the failure value. */
+bool flight_restore_sdl_host_gl_context(FlightGlContext * arg0);
+/* Describes GL reset polling without consuming a reset. Returns NULL for a refused host. SDL GL host calls must come from the thread that created the host, with its GL context current there (flight_make_sdl_host_gl_context_current); on any other thread every handle is refused. A Rust panic is contained and returns the failure value. */
+/* Caller owns the return value; call flight_free_string when done. */
+char * flight_explain_sdl_host_gl_reset_detection(FlightGlContext * arg0);
+/* Returns whether the host's GL context is current on the calling thread. False for a refused host. SDL GL host calls must come from the thread that created the host, with its GL context current there (flight_make_sdl_host_gl_context_current); on any other thread every handle is refused. A Rust panic is contained and returns the failure value. */
+bool flight_is_sdl_host_gl_context_current(FlightGlContext * arg0);
+/* Swaps the host window's GL buffers, showing what was drawn to its screen target. Returns false for a refused host or when SDL fails. SDL GL host calls must come from the thread that created the host, with its GL context current there (flight_make_sdl_host_gl_context_current); on any other thread every handle is refused. A Rust panic is contained and returns the failure value. */
+bool flight_present_sdl_host_gl(FlightGlContext * arg0);
+/* Reads the width by height rectangle at x, y of the host window's default framebuffer, bottom-up as GL stores it, into out as tightly packed RGBA8 rows, out_len bytes long. Read after drawing to the host's screen render target and before flight_present_sdl_host_gl. Returns false for a refused host, a NULL out, a negative size, an out_len short of width * height * 4, or when GL reports an error. SDL GL host calls must come from the thread that created the host, with its GL context current there (flight_make_sdl_host_gl_context_current); on any other thread every handle is refused. A Rust panic is contained and returns the failure value. */
+bool flight_read_sdl_host_gl_pixels(FlightGlContext * arg0, int32_t arg1, int32_t arg2, int32_t arg3, int32_t arg4, void * arg5, size_t arg6);
+/* Copies a live Canvas surface created by this SDL host into out as tightly packed straight-alpha RGBA8 rows, top row first, writes its device extent to width and height, and returns true. Returns false without writing dimensions for a refused host, NULL pointer, foreign or destroyed surface, or out_len short of width * height * 4. The surface may be either the owned host surface or an alias from flight_create_canvas_surface_from_native_handle; destroying the owned host surface invalidates both. SDL GL host calls must come from the thread that created the host, with its GL context current there (flight_make_sdl_host_gl_context_current); on any other thread every handle is refused. A Rust panic is contained and returns the failure value. */
+bool flight_read_sdl_host_canvas_surface_pixels(FlightGlContext * arg0, void * arg1, void * arg2, size_t arg3, uint32_t * arg4, uint32_t * arg5);
+/* Creates a directly owned SDL event-loop handle on the calling thread without a window, callback, hidden thread or ambient registry. Create an SDL native window through it, pump it explicitly, destroy every child window, then destroy the loop. Returns NULL only when the aligned owner cannot be represented. */
+/* Caller owns the return value; call flight_free_native_event_loop when done. */
+FlightNativeEventLoop * flight_create_sdl_native_event_loop(void);
+/* Creates one SDL GL window as a direct child of an SDL native event loop from borrowed GL host options. NULL options select an 800x600 visible GL window. WGPU options are refused. The loop and window remain creator-thread confined; Flight starts no thread and presentation remains explicit through the lent GL capability and surface. On failure returns NULL and writes an owned diagnostic through optional out_error; release it with flight_free_string. */
+/* Caller owns the return value; call flight_free_native_window when done. */
+FlightNativeWindow * flight_create_sdl_native_gl_window(FlightNativeEventLoop * arg0, void * arg1, char * * arg2);
+/* Creates one SDL WGPU window as a direct child of an SDL native event loop. Title is borrowed UTF-8; NULL or invalid UTF-8 selects an empty title. Dimensions are finite positive logical pixels. The loop and window remain creator-thread confined. Flight owns the SDL window and WGPU presentation state, starts no thread and presents only through the existing Flight surface/render-target APIs. On failure returns NULL and writes an owned diagnostic through optional out_error; release it with flight_free_string. */
+/* Caller owns the return value; call flight_free_native_window when done. */
+FlightNativeWindow * flight_create_sdl_native_wgpu_window(FlightNativeEventLoop * arg0, const char * arg1, double arg2, double arg3, bool arg4, char * * arg5);
+/* The transparent flag requests per-pixel alpha. Creates one SDL WGPU window as a direct child of an SDL native event loop. Title is borrowed UTF-8; NULL or invalid UTF-8 selects an empty title. Dimensions are finite positive logical pixels. The loop and window remain creator-thread confined. Flight owns the SDL window and WGPU presentation state, starts no thread and presents only through the existing Flight surface/render-target APIs. On failure returns NULL and writes an owned diagnostic through optional out_error; release it with flight_free_string. */
+/* Caller owns the return value; call flight_free_native_window when done. */
+FlightNativeWindow * flight_create_sdl_native_wgpu_window_with_transparency(FlightNativeEventLoop * arg0, const char * arg1, double arg2, double arg3, bool arg4, bool arg5, char * * arg6);
+/* Returns owned options selecting the WGPU backend for an SDL window of the given logical size. Title is borrowed UTF-8. NULL or invalid UTF-8 selects an empty title. */
+/* Caller owns the return value; call flight_free_sdl_host_options when done. */
+void * flight_create_sdl_host_wgpu_options(const char * arg0, double arg1, double arg2, bool arg3);
+/* Lends one canonical WGPU render target for the SDL window. Returns NULL for GL, a stale or foreign-thread host, or failed creation. End every open frame before destroying the host. */
+/* Borrowed return; do not free; valid while the SDL window host remains live. */
+void * flight_create_sdl_host_render_target(FlightGlContext * arg0);
+/* Lends the HostAppLoopCapability from the SDL window host on its creator thread. Returns NULL for an unavailable capability or a refused host. */
+/* Borrowed return; do not free; valid while the SDL window host remains live. */
+void * flight_get_sdl_host_app_loop_capability(FlightGlContext * arg0);
+/* Lends the HostAppLocaleCapability snapshot from the SDL window host on its creator thread. Returns NULL for a refused host. */
+/* Borrowed return; do not free; valid while the SDL window host remains live. */
+void * flight_get_sdl_host_app_locale_capability(FlightGlContext * arg0);
+/* Returns an owned UTF-8 preferred locale by zero-based preference order. Stop at NULL, also returned for an invalid, stale or wrong-thread host. */
+/* Caller owns the return value; call flight_free_string when done. */
+char * flight_get_sdl_host_preferred_locale(FlightGlContext * arg0, uint32_t arg1);
+/* Requests pointer lock (true) or release (false) for the host window and returns true when the request is accepted; poll then collects its outcome. On the host's creator thread the change is applied in the call, so the outcome is ready to poll at once; from another thread it settles on a later pump. Returns false and requests nothing for an invalid, stale or wrong-thread host, or while an earlier outcome is still unread. */
+bool flight_request_sdl_host_pointer_lock(FlightGlContext * arg0, bool arg1);
+/* Polls without blocking and consumes a completed outcome once: 0 success, 1 unavailable, 2 denied, 3 failed, 4 target missing. Returns -1 while the request is still pending (only for a request made off the creator thread and not yet pumped), and -2 for an invalid host or when no request is outstanding. */
+int32_t flight_poll_sdl_host_pointer_lock(FlightGlContext * arg0);
+/* True from an accepted lock or release request until poll collects its outcome, including an outcome that settled in the request call. Never polls or consumes the outcome. False for an invalid or wrong-thread host, and when no request is outstanding. */
+bool flight_is_sdl_host_pointer_lock_pending(FlightGlContext * arg0);
+/* Lends the HostAppPathCapability snapshot from the SDL window host on its creator thread. Returns NULL for a refused host. */
+/* Borrowed return; do not free; valid while the SDL window host remains live. */
+void * flight_get_sdl_host_app_path_capability(FlightGlContext * arg0);
+/* Lends the SDL window host's HostPowerCapabilities on its creator thread. A refused host returns NULL. */
+/* Borrowed return; do not free; valid while the SDL window host remains live. */
+void * flight_get_sdl_host_power_capabilities(FlightGlContext * arg0);
+/* Lends the SDL window host's HostPowerKeepAwakeCapability on its creator thread. Returns NULL when the video driver has no display inhibition or the host is refused. */
+/* Borrowed return; do not free; valid while the SDL window host remains live. */
+void * flight_get_sdl_host_power_keep_awake_capability(FlightGlContext * arg0);
+/* Changes display sleep inhibition through the borrowed SDL keep-awake capability on the window's creator thread. True means the requested state took effect or was already set. Returns false for an invalid, stale or wrong-thread capability, or if the native change failed. */
+bool flight_set_sdl_host_display_keep_awake(void * arg0, bool arg1);
+/* Queues the native window cursor from a borrowed UTF-8 CSS cursor name. NULL restores the platform default, `none` hides the cursor and an unknown name uses the default. The creator thread applies the cursor during flight_pump_sdl_host. Returns false for invalid UTF-8 or a stale, forged or foreign-thread host. */
+bool flight_set_sdl_host_cursor(FlightGlContext * arg0, const char * arg1);
+/* Lends the HostCanvasCapability from the SDL window host on its creator thread. Returns NULL for a stale, forged or foreign-thread host. */
+/* Borrowed return; do not free; valid while the SDL window host remains live. */
+void * flight_get_sdl_host_canvas_capability(FlightGlContext * arg0);
+/* Lends the HostInputDropFileCapability from the SDL window host on its creator thread. It accepts only the host input target returned by flight_get_sdl_host_pointer_lock_target. Returns NULL for a refused host. */
+/* Borrowed return; do not free; valid while the SDL window host remains live. */
+void * flight_get_sdl_host_input_drop_file_capability(FlightGlContext * arg0);
+/* Lends the HostInputFocusCapability from the SDL window host on its creator thread. It accepts only the host input target returned by flight_get_sdl_host_pointer_lock_target. Returns NULL for a refused host. */
+/* Borrowed return; do not free; valid while the SDL window host remains live. */
+void * flight_get_sdl_host_input_focus_capability(FlightGlContext * arg0);
+/* Lends gamepad rumble on the SDL window creator thread. Play and reset queue commands for the next pump and refuse disconnected slots or expired loans. Returns NULL for an unavailable capability or refused host. */
+/* Borrowed return; do not free; valid while the SDL window host remains live. */
+void * flight_get_sdl_host_gamepad_rumble_capability(FlightGlContext * arg0);
+/* Lends the HostInputIngressCapability from the SDL window host on its creator thread. Returns NULL for an unavailable capability or a refused host. */
+/* Borrowed return; do not free; valid while the SDL window host remains live. */
+void * flight_get_sdl_host_input_ingress_capability(FlightGlContext * arg0);
+/* Lends the HostElementFullscreenCapability from the SDL window host on its creator thread. It accepts only the target from flight_get_sdl_host_fullscreen_target; any other target settles false. A request settles once flight_pump_sdl_host applies it, true when the window reached the requested state. Returns NULL for a refused host. */
+/* Borrowed return; do not free; valid while the SDL window host remains live. */
+void * flight_get_sdl_host_element_fullscreen_capability(FlightGlContext * arg0);
+/* Returns a fresh owned share of the FullscreenTargetHandle naming the SDL host window, the one target its element fullscreen capability accepts. Returns NULL for a refused host. */
+/* Caller owns the return value; call flight_free_fullscreen_target_handle_ref when done. */
+void * flight_get_sdl_host_fullscreen_target(FlightGlContext * arg0);
+/* Lends the HostInputPointerLockCapability from the SDL window host on its creator thread, backed by SDL relative mouse mode on the host window. It accepts only the target from flight_get_sdl_host_pointer_lock_target; any other target reports target-not-found. A request or exit settles once flight_pump_sdl_host applies it. Returns NULL for a refused host. */
+/* Borrowed return; do not free; valid while the SDL window host remains live. */
+void * flight_get_sdl_host_input_pointer_lock_capability(FlightGlContext * arg0);
+/* Returns a fresh owned share of the InputTargetHandle naming the SDL host window, the one target its pointer-lock capability accepts. Returns NULL for a refused host. */
+/* Caller owns the return value; call flight_free_input_target_handle_ref when done. */
+void * flight_get_sdl_host_pointer_lock_target(FlightGlContext * arg0);
+/* Returns a fresh owned share of the WindowResizeTargetHandle naming the SDL host window's content box, for flight_attach_window_resize with the host's geometry capability. Returns NULL for a refused host. */
+/* Caller owns the return value; call flight_free_window_resize_target_handle_ref when done. */
+void * flight_get_sdl_host_window_resize_target(FlightGlContext * arg0);
+/* Lends the SDL window host's own NativeWindowHandle on its creator thread, as an opaque identity for flight_get_native_window_descriptor or flight_attach_window with the host's attach capability. It names the window; it is not a platform window pointer. Returns NULL for a refused host. */
+/* Borrowed return; do not free; valid while the SDL window host remains live. */
+void * flight_get_sdl_host_native_window(FlightGlContext * arg0);
+/* Lends the InputIngressSource from the SDL window host on its creator thread. Returns NULL for an unavailable capability or a refused host. */
+/* Borrowed return; do not free; valid while the SDL window host remains live. */
+void * flight_get_sdl_host_input_source(FlightGlContext * arg0);
+/* Lends the HostInputCursorPositionCapability from the SDL window host on its creator thread. It accepts only the InputIngressSource returned by flight_get_sdl_host_input_source; finite window-relative logical coordinates are queued until flight_pump_sdl_host applies them. Returns NULL for a refused host. */
+/* Borrowed return; do not free; valid while the SDL window host remains live. */
+void * flight_get_sdl_host_input_cursor_position_capability(FlightGlContext * arg0);
+/* Lends the HostInputTextInputCapability from the SDL window host on its creator thread. It accepts only the InputIngressSource returned by flight_get_sdl_host_input_source; valid candidate rectangles are queued until flight_pump_sdl_host applies them. Returns NULL for a refused host. */
+/* Borrowed return; do not free; valid while the SDL window host remains live. */
+void * flight_get_sdl_host_input_text_input_capability(FlightGlContext * arg0);
+/* Lends the HostLifecycleCapability from the SDL window host on its creator thread. Returns NULL for an unavailable capability or a refused host. */
+/* Borrowed return; do not free; valid while the SDL window host remains live. */
+void * flight_get_sdl_host_lifecycle_capability(FlightGlContext * arg0);
+/* Lends the HostShellExternalCapability backed by SDL's native system URL handler. Pass it to flight_open_shell_external_url with an explicit scheme policy. Returns NULL for a refused host. */
+/* Borrowed return; do not free; valid while the SDL window host remains live. */
+void * flight_get_sdl_host_shell_external_capability(FlightGlContext * arg0);
+/* Lends the HostGlCapability from the SDL window host on its creator thread. Returns NULL for a WGPU, stale or foreign-thread host. */
+/* Borrowed return; do not free; valid while the SDL window host remains live. */
+void * flight_get_sdl_host_gl_capability(FlightGlContext * arg0);
+/* Lends the HostWgpuCapability from the SDL window host on its creator thread. Returns NULL for an unavailable capability or a refused host. */
+/* Borrowed return; do not free; valid while the SDL window host remains live. */
+void * flight_get_sdl_host_wgpu_capability(FlightGlContext * arg0);
+/* Lends the WgpuDevice from the SDL window host on its creator thread. Returns NULL for an unavailable capability or a refused host. */
+/* Borrowed return; do not free; valid while the SDL window host remains live. */
+void * flight_get_sdl_host_wgpu_device(FlightGlContext * arg0);
+/* Lends the SurfaceRef from the SDL window host on its creator thread. Returns NULL for an unavailable capability or a refused host. */
+/* Borrowed return; do not free; valid while the SDL window host remains live. */
+void * flight_create_sdl_host_surface(FlightGlContext * arg0);
+/* Pumps the SDL window on its creator thread and invokes frame with elapsed milliseconds until it returns false or SDL exits. The callback may draw or query capabilities, but cannot recursively pump, run or destroy the host. Returns false for NULL, refused or busy hosts, NULL callbacks, and SDL failures. */
+bool flight_run_sdl_host(FlightGlContext * arg0, bool (*arg1)(void *, double), void * arg2);
+/* Lends the HostWindowAppearanceCapability from the SDL window host on its creator thread. Returns NULL for an unavailable capability or a refused host. */
+/* Borrowed return; do not free; valid while the SDL window host remains live. */
+void * flight_get_sdl_host_window_appearance_capability(FlightGlContext * arg0);
+/* Lends the HostWindowAttachCapability from the SDL window host on its creator thread. It attaches an app window only to this host's own window, the NativeWindowHandle from flight_get_sdl_host_native_window; any other handle returns false. One app window holds the attachment at a time. Closing it through the window lifecycle capability detaches it: a host-owned window stays open, a Flight-owned window closes. Adopting a native window created outside this host is not supported. Returns NULL for a refused host. */
+/* Borrowed return; do not free; valid while the SDL window host remains live. */
+void * flight_get_sdl_host_window_attach_capability(FlightGlContext * arg0);
+/* Lends the HostWindowAttentionCapability from the SDL window host on its creator thread. It flashes the native window until focused, briefly flashes its frame, or cancels an outstanding request on the next pump. Returns NULL for a refused host. */
+/* Borrowed return; do not free; valid while the SDL window host remains live. */
+void * flight_get_sdl_host_window_attention_capability(FlightGlContext * arg0);
+/* Lends the HostWindowFocusCapability from the SDL window host on its creator thread. Returns NULL for an unavailable capability or a refused host. */
+/* Borrowed return; do not free; valid while the SDL window host remains live. */
+void * flight_get_sdl_host_window_focus_capability(FlightGlContext * arg0);
+/* Lends the HostWindowFullscreenCapability from the SDL window host on its creator thread. Returns NULL for an unavailable capability or a refused host. */
+/* Borrowed return; do not free; valid while the SDL window host remains live. */
+void * flight_get_sdl_host_window_fullscreen_capability(FlightGlContext * arg0);
+/* Lends the HostWindowGeometryCapability from the SDL window host on its creator thread. Returns NULL for an unavailable capability or a refused host. */
+/* Borrowed return; do not free; valid while the SDL window host remains live. */
+void * flight_get_sdl_host_window_geometry_capability(FlightGlContext * arg0);
+/* Lends the HostWindowLifecycleCapability from the SDL window host on its creator thread. Returns NULL for an unavailable capability or a refused host. */
+/* Borrowed return; do not free; valid while the SDL window host remains live. */
+void * flight_get_sdl_host_window_lifecycle_capability(FlightGlContext * arg0);
+/* Lends the HostWindowSizeConstraintsCapability from the SDL window host on its creator thread. Returns NULL for an unavailable capability or a refused host. */
+/* Borrowed return; do not free; valid while the SDL window host remains live. */
+void * flight_get_sdl_host_window_size_constraints_capability(FlightGlContext * arg0);
+/* Lends the HostWindowStateCapability from the SDL window host on its creator thread. Returns NULL for an unavailable capability or a refused host. */
+/* Borrowed return; do not free; valid while the SDL window host remains live. */
+void * flight_get_sdl_host_window_state_capability(FlightGlContext * arg0);
+/* Lends the HostWindowVisibilityCapability from the SDL window host on its creator thread. Returns NULL for an unavailable capability or a refused host. */
+/* Borrowed return; do not free; valid while the SDL window host remains live. */
+void * flight_get_sdl_host_window_visibility_capability(FlightGlContext * arg0);
+/* Lends the HostWindowZOrderCapability from the SDL window host on its creator thread. Returns NULL for an unavailable capability or a refused host. */
+/* Borrowed return; do not free; valid while the SDL window host remains live. */
+void * flight_get_sdl_host_window_z_order_capability(FlightGlContext * arg0);
+/* Lends the HostWindowCapabilities from the SDL window host on its creator thread. Returns NULL for an unavailable capability or a refused host. */
+/* Borrowed return; do not free; valid while the SDL window host remains live. */
+void * flight_get_sdl_host_window_capabilities(FlightGlContext * arg0);
+/* Lends the HostScreenDisplayModeCapability from the SDL window host on its creator thread. It enumerates the native exclusive-fullscreen modes for the requested ScreenInfo id. Returns NULL for an unavailable capability or a refused host. */
+/* Borrowed return; do not free; valid while the SDL window host remains live. */
+void * flight_get_sdl_host_screen_display_mode_capability(FlightGlContext * arg0);
+/* Lends the HostScreenQueryCapability from the SDL window host on its creator thread. Returns NULL for an unavailable capability or a refused host. */
+/* Borrowed return; do not free; valid while the SDL window host remains live. */
+void * flight_get_sdl_host_screen_query_capability(FlightGlContext * arg0);
+/* Preferred locale in zero-based preference order. Stop at NULL. No event loop or window is required. Free the owned UTF-8 result with flight_free_string. */
+/* Caller owns the return value; call flight_free_string when done. */
+char * flight_get_sdl_preferred_locale(uint32_t arg0);
+/* Standard user folder, 0 home, 1 desktop, 2 documents, 3 downloads, 4 music, 5 pictures, 6 public share, 7 saved games, 8 screenshots, 9 templates, 10 videos. NULL for invalid or unavailable folders. No event loop or window is required. Free the owned UTF-8 result with flight_free_string. */
+/* Caller owns the return value; call flight_free_string when done. */
+char * flight_get_sdl_user_folder(uint32_t arg0);
+/* Requests per-pixel transparency for windows created with these borrowed SDL options. Returns false for NULL. */
+bool flight_set_sdl_host_options_transparent(void * arg0, bool arg1);
+/* True for a live host configured for per-pixel transparency. False for opaque, unavailable or wrong-thread hosts. */
+bool flight_is_sdl_host_transparent(FlightGlContext * arg0);
+/* Select 0 GL, 1 WGPU or 2 none (caller presents). Unknown values leave the options unchanged. */
+bool flight_set_sdl_host_options_render_backend(void * arg0, uint32_t arg1);
+/* Creates a window on an existing SDL loop with borrowed host options, including backend 2 for caller presentation. */
+/* Caller owns the return value; call flight_free_native_window when done. */
+FlightNativeWindow * flight_create_sdl_native_window_from_options(FlightNativeEventLoop * arg0, void * arg1, char * * arg2);
+#endif /* FLIGHT_HOST_SDL */
+#ifdef FLIGHT_HOST_SDL_SERVICES
+typedef struct FlightSdlServiceHost FlightSdlServiceHost;
+/* Creates an independent SDL service owner on the native main thread. The caller supplies an absolute storage root and a preferences namespace as borrowed UTF-8 strings. Returns NULL on refusal. */
+/* Caller owns the return value; call flight_free_sdl_service_host when done. */
+FlightSdlServiceHost * flight_create_sdl_service_host(const char * arg0, const char * arg1);
+/* Invalidates all lent tokens and releases the SDL service owner on its creator thread. Returns false for a stale, wrong-thread or currently pumping owner. */
+bool flight_destroy_sdl_service_host(FlightSdlServiceHost * arg0);
+/* Releases an owned SDL service host on its creator thread. Use flight_destroy_sdl_service_host to check whether teardown succeeded. */
+void flight_free_sdl_service_host(FlightSdlServiceHost * arg0);
+/* Pumps pending SDL service work on the creator thread. Returns false for a stale, wrong-thread or reentrant call. */
+bool flight_pump_sdl_service_host(FlightSdlServiceHost * arg0);
+/* Lends the stable audio device capability token. Returns NULL if the host or capability is unavailable. */
+/* Borrowed return; do not free; valid while the SDL service host remains live on its creator thread. */
+void * flight_get_sdl_service_host_audio_device(FlightSdlServiceHost * arg0);
+/* Lends the stable audio mixer capability token. Returns NULL if the host or capability is unavailable. */
+/* Borrowed return; do not free; valid while the SDL service host remains live on its creator thread. */
+void * flight_get_sdl_service_host_audio_mixer(FlightSdlServiceHost * arg0);
+/* Lends the stable audio stream capability token. Returns NULL if the host or capability is unavailable. */
+/* Borrowed return; do not free; valid while the SDL service host remains live on its creator thread. */
+void * flight_get_sdl_service_host_audio_stream(FlightSdlServiceHost * arg0);
+/* Lends the stable clipboard change capability token. Returns NULL if the host or capability is unavailable. */
+/* Borrowed return; do not free; valid while the SDL service host remains live on its creator thread. */
+void * flight_get_sdl_service_host_clipboard_change(FlightSdlServiceHost * arg0);
+/* Lends the stable clipboard text capability token. Returns NULL if the host or capability is unavailable. */
+/* Borrowed return; do not free; valid while the SDL service host remains live on its creator thread. */
+void * flight_get_sdl_service_host_clipboard_text(FlightSdlServiceHost * arg0);
+/* Lends the stable directory open dialog capability token. Returns NULL if the host or capability is unavailable. */
+/* Borrowed return; do not free; valid while the SDL service host remains live on its creator thread. */
+void * flight_get_sdl_service_host_directory_open_dialog(FlightSdlServiceHost * arg0);
+/* Lends the stable file open dialog capability token. Returns NULL if the host or capability is unavailable. */
+/* Borrowed return; do not free; valid while the SDL service host remains live on its creator thread. */
+void * flight_get_sdl_service_host_file_open_dialog(FlightSdlServiceHost * arg0);
+/* Lends the stable file save dialog capability token. Returns NULL if the host or capability is unavailable. */
+/* Borrowed return; do not free; valid while the SDL service host remains live on its creator thread. */
+void * flight_get_sdl_service_host_file_save_dialog(FlightSdlServiceHost * arg0);
+/* Lends the stable file system capability token. Returns NULL if the host or capability is unavailable. */
+/* Borrowed return; do not free; valid while the SDL service host remains live on its creator thread. */
+const void * flight_get_sdl_service_host_file_system(FlightSdlServiceHost * arg0);
+/* Enables raw physical input alongside normalized mapped devices on subsequent pumps. Returns false for a refused service host. */
+bool flight_set_sdl_service_host_gamepad_raw_mapped(FlightSdlServiceHost * arg0, bool arg1);
+/* Returns a new copy of the last Rust SDL service failure on this thread or NULL if none. Successful calls and rejected C handles leave the last failure unchanged. */
+/* Caller owns the return value; call flight_free_string when done. */
+char * flight_explain_sdl_service_failure(void);
+/* Returns 0 for pending, 1 for ready, -1 for invalid device or refused host, or -2 for failed. On failure flight_explain_sdl_service_failure includes the device error. The caller retains the device handle. */
+int32_t flight_get_sdl_service_audio_device_status(FlightSdlServiceHost * arg0, void * arg1);
+/* Renders frame_count stereo frames through the service mixer, advancing playback. Returns an owned capture independent of the device and host, or NULL on a refused handle, unrepresentable sample count or service failure. The caller retains the device. */
+/* Caller owns the return value; call flight_free_sdl_service_audio_capture when done. */
+void * flight_capture_sdl_service_audio(FlightSdlServiceHost * arg0, void * arg1, size_t arg2);
+/* Returns the number of interleaved stereo samples (two per frame) or zero for NULL. */
+size_t flight_get_sdl_service_audio_capture_length(void * arg0);
+/* Returns sample index in interleaved left/right order or zero for NULL or out of range. */
+float flight_get_sdl_service_audio_capture_sample(void * arg0, size_t arg1);
+/* Releases an owned stereo capture exactly once. NULL is a no-op. */
+void flight_free_sdl_service_audio_capture(void * arg0);
+/* Returns the SDL instance id for this connection or -1 for an unavailable value or slot. */
+int64_t flight_get_sdl_service_host_gamepad_instance_id(FlightSdlServiceHost * arg0, int32_t arg1);
+/* Returns the physical axis count or -1 for an unavailable value or slot. */
+int64_t flight_get_sdl_service_host_gamepad_axis_count(FlightSdlServiceHost * arg0, int32_t arg1);
+/* Returns the physical button count before hat expansion or -1 for an unavailable value or slot. */
+int64_t flight_get_sdl_service_host_gamepad_button_count(FlightSdlServiceHost * arg0, int32_t arg1);
+/* Returns the physical hat count or -1 for an unavailable value or slot. */
+int64_t flight_get_sdl_service_host_gamepad_hat_count(FlightSdlServiceHost * arg0, int32_t arg1);
+/* Returns the owned model GUID without a serial. Identical devices can share it. Returns NULL for a refused host or missing slot. */
+/* Caller owns the return value; call flight_free_string when done. */
+char * flight_get_sdl_service_host_gamepad_model_id(FlightSdlServiceHost * arg0, int32_t arg1);
+/* Returns the number of remaps and optional physical events in the last pump. Returns zero for a refused host. */
+size_t flight_get_sdl_service_host_gamepad_event_count(FlightSdlServiceHost * arg0);
+/* Reads the last pump event kind (0 remap, 1 raw axis, 2 raw button, 3 raw hat) without consuming it. Returns -1 for an invalid host or position. */
+int32_t flight_get_sdl_service_host_gamepad_event_kind(FlightSdlServiceHost * arg0, size_t arg1);
+/* Reads the last pump event gamepad slot without consuming it. Returns -1 for an invalid host or position. */
+int32_t flight_get_sdl_service_host_gamepad_event_slot(FlightSdlServiceHost * arg0, size_t arg1);
+/* Reads the last pump event connection instance id without consuming it. Returns -1 for an invalid host or position. */
+int64_t flight_get_sdl_service_host_gamepad_event_instance_id(FlightSdlServiceHost * arg0, size_t arg1);
+/* Reads the last pump event physical control index without consuming it. Returns -1 for an invalid host or position. */
+int32_t flight_get_sdl_service_host_gamepad_event_index(FlightSdlServiceHost * arg0, size_t arg1);
+/* Reads the last pump event signed axis sample, button state or hat mask without consuming it. Returns INT32_MIN for an invalid host or position. */
+int32_t flight_get_sdl_service_host_gamepad_event_value(FlightSdlServiceHost * arg0, size_t arg1);
+/* Reads the last pump event timestamp in milliseconds without consuming it. Returns NaN for an invalid host or position. */
+double flight_get_sdl_service_host_gamepad_event_time_stamp(FlightSdlServiceHost * arg0, size_t arg1);
+/* Lends the stable gamepad-only input ingress capability token. Pump the service host on its creator thread once per frame. Returns NULL if the host or capability is unavailable. */
+/* Borrowed return; do not free; valid while the SDL service host remains live on its creator thread. */
+void * flight_get_sdl_service_host_gamepad_input_ingress(FlightSdlServiceHost * arg0);
+/* Lends the stable gamepad rumble capability token, accepted by flight_play_input_gamepad_rumble and flight_reset_input_gamepad_rumble. Requests run on the next flight_pump_sdl_service_host. Returns NULL if the host or capability is unavailable. */
+/* Borrowed return; do not free; valid while the SDL service host remains live on its creator thread. */
+void * flight_get_sdl_service_host_gamepad_rumble(FlightSdlServiceHost * arg0);
+/* Lends the stable input source accepted by the SDL service host gamepad ingress. Returns NULL if the host or source is unavailable. */
+/* Borrowed return; do not free; valid while the SDL service host remains live on its creator thread. */
+void * flight_get_sdl_service_host_gamepad_input_source(FlightSdlServiceHost * arg0);
+/* Lends the stable message dialog capability token. Returns NULL if the host or capability is unavailable. */
+/* Borrowed return; do not free; valid while the SDL service host remains live on its creator thread. */
+void * flight_get_sdl_service_host_message_dialog(FlightSdlServiceHost * arg0);
+/* Lends the stable windowless display keep-awake capability token, accepted by flight_acquire_power_keep_awake, flight_release_power_keep_awake and flight_is_power_keep_awake_active. Calls on the creator thread settle at once; calls from other threads settle on the next flight_pump_sdl_service_host. The screen saver returns only once every SDL owner's hold, window host included, is released. Returns NULL if the host is unavailable or SDL video is unavailable. */
+/* Borrowed return; do not free; valid while the SDL service host remains live on its creator thread. */
+void * flight_get_sdl_service_host_power_keep_awake(FlightSdlServiceHost * arg0);
+/* Lends the stable preferences capability token. Returns NULL if the host or capability is unavailable. */
+/* Borrowed return; do not free; valid while the SDL service host remains live on its creator thread. */
+void * flight_get_sdl_service_host_preferences(FlightSdlServiceHost * arg0);
+/* Lends the stable preferences change capability token. Returns NULL if the host or capability is unavailable. */
+/* Borrowed return; do not free; valid while the SDL service host remains live on its creator thread. */
+void * flight_get_sdl_service_host_preferences_change(FlightSdlServiceHost * arg0);
+/* Lends the stable spawn capability token. Spawned work runs only on the host's creator thread inside flight_pump_sdl_service_host. Returns NULL if the host or capability is unavailable. */
+/* Borrowed return; do not free; valid while the SDL service host remains live on its creator thread. */
+void * flight_get_sdl_service_host_spawn(FlightSdlServiceHost * arg0);
+/* Lends the stable timer capability token. Returns NULL if the host or capability is unavailable. */
+/* Borrowed return; do not free; valid while the SDL service host remains live on its creator thread. */
+void * flight_get_sdl_service_host_timer(FlightSdlServiceHost * arg0);
+/* Queries this service's mixer on its creator thread. False for an absent kind, invalid UTF-8 or unavailable service. */
+bool flight_is_sdl_service_audio_effect_registered(FlightSdlServiceHost * arg0, const char * arg1);
+/* Installs a native processor for future chains. NULL process_fn removes it. Optional update_fn runs at creation and each matching set with parameter floats, count, persistent scratch, scratch count and sample rate. Filter order is type/frequency/gain/q, delay damping/time/feedback/left/mix/right, reverb damping/decay/mix/pre-delay, compressor attack/knee/ratio/release/threshold, other descriptors empty. Each instance receives interleaved stereo floats, frame count, its own persistent zero-initialized scratch floats, scratch count (at most 1048576), and sample rate. Borrow pointers only for this call. Run in place without allocation, blocking or reentry. Keep callback code loaded through service destruction, including after replacement or removal. */
+bool flight_register_sdl_service_audio_effect_processor(FlightSdlServiceHost * arg0, const char * arg1, size_t arg2, void (*arg3)(float *, size_t, float *, size_t, float), void (*arg4)(const float *, size_t, float *, size_t, float));
+/* Restores the named built-in processor for new chains or removes its registration when disabled. Refuses unknown kinds. Existing chains retain their own processors. */
+bool flight_set_sdl_service_audio_builtin_enabled(FlightSdlServiceHost * arg0, const char * arg1, bool arg2);
+/* Preferred locale in zero-based preference order. Stop at NULL. No event loop or window is required. Free the owned UTF-8 result with flight_free_string. */
+/* Caller owns the return value; call flight_free_string when done. */
+char * flight_get_sdl_service_preferred_locale(uint32_t arg0);
+/* Standard user folder, 0 home, 1 desktop, 2 documents, 3 downloads, 4 music, 5 pictures, 6 public share, 7 saved games, 8 screenshots, 9 templates, 10 videos. NULL for invalid or unavailable folders. No event loop or window is required. Free the owned UTF-8 result with flight_free_string. */
+/* Caller owns the return value; call flight_free_string when done. */
+char * flight_get_sdl_service_user_folder(uint32_t arg0);
+#endif /* FLIGHT_HOST_SDL_SERVICES */
+#ifdef FLIGHT_HOST_TEXT
+typedef struct FlightTextHost FlightTextHost;
+/* Creates a native text host: OpenType and WOFF font loading from bytes, system font discovery, shaping, metrics and glyph rasterizing (options NULL takes flight_create_text_host_options defaults), and returns an owned opaque host; release it with flight_dispose_text_host. options is borrowed for this call only. Returns NULL only when the handle sequence is exhausted or the host panics. The handle is a registry token, never a pointer to memory: a disposed, unknown, forged or other-family handle makes every host call fail closed. Text host calls may come from any thread: one registry lock serializes them. */
+/* Caller owns the return value; call flight_dispose_text_host when done. */
+FlightTextHost * flight_create_text_host(void * arg0);
+/* Creates a caller-owned shared TextLayoutContext whose host text shaper is this live text host's: text labels and rich text created with it (flight_create_text_label, flight_create_rich_text) measure with the host and take each line's ascent and descent from the loaded font's own metrics rather than an approximation from the size. Release it with flight_free_text_layout_context_ref. The context keeps the shaper, not the host: once the host is disposed, layout through the context measures nothing. Returns NULL for a NULL, disposed, unknown or foreign host, or a contained panic. */
+/* Caller owns the return value; call flight_free_text_layout_context_ref when done. */
+void * flight_create_text_layout_context_with_text_host(FlightTextHost * arg0);
+/* Returns owned default face options: face 0 of a collection. Set the face with flight_set_text_host_face_options_face_index. */
+/* Caller owns the return value; call flight_free_text_host_face_options when done. */
+void * flight_create_text_host_face_options(void);
+/* Returns owned default text host options: bounded limits and the platform's system font directories. Set limits with the flight_set_text_host_options_* accessors; the discovery directories are not settable from C, and byte loading does not depend on them. */
+/* Caller owns the return value; call flight_free_text_host_options when done. */
+void * flight_create_text_host_options(void);
+/* Finds family (UTF-8) among the system fonts and loads it into the host, so the lent shaper can shape it by that family name; returns whether a face was loaded. Returns false for a disposed, unknown or foreign host, NULL or invalid UTF-8 family, a font that is not found, or a contained panic; flight_explain_text_host_discover says why. Text host calls may come from any thread: one registry lock serializes them. */
+bool flight_discover_system_font_with_text_host(FlightTextHost * arg0, const char * arg1);
+/* Disposes the host now and releases its handle. Its lent handles stop resolving first, so a shaper or loader used afterwards makes its consumer return its failure value; a closure a call already holds fails closed. NULL, a disposed, unknown or foreign handle is a no-op, so disposing twice is safe. A Rust panic inside the host is contained. */
+void flight_dispose_text_host(FlightTextHost * arg0);
+/* Explains why flight_discover_system_font_with_text_host would fail for family (UTF-8), or Ready, and returns an owned explanation. Returns NULL for a disposed, unknown or foreign host, invalid arguments, or a contained panic. */
+/* Caller owns the return value; call flight_free_text_host_operation_explanation when done. */
+void * flight_explain_text_host_discover(FlightTextHost * arg0, const char * arg1);
+/* Explains why flight_load_font_bytes_with_text_host would fail for the same arguments, or Ready, and returns an owned explanation. Nothing is loaded. Returns NULL for a disposed, unknown or foreign host, invalid arguments, or a contained panic. */
+/* Caller owns the return value; call flight_free_text_host_operation_explanation when done. */
+void * flight_explain_text_host_load(FlightTextHost * arg0, const char * arg1, const uint8_t * arg2, size_t arg3, void * arg4);
+/* Explains why the lent shaper cannot measure format (a TextFormat handle), or Ready, and returns an owned explanation. Returns NULL for a disposed, unknown or foreign host, invalid arguments, or a contained panic. */
+/* Caller owns the return value; call flight_free_text_host_operation_explanation when done. */
+void * flight_explain_text_host_metrics(FlightTextHost * arg0, void * arg1);
+/* Explains why the lent shaper cannot shape text (UTF-8) in format (a TextFormat handle) with options (NULL for none), or Ready, and returns an owned explanation. Returns NULL for a disposed, unknown or foreign host, invalid arguments, or a contained panic. */
+/* Caller owns the return value; call flight_free_text_host_operation_explanation when done. */
+void * flight_explain_text_host_shape(FlightTextHost * arg0, const char * arg1, void * arg2, void * arg3);
+/* Releases the owned value. NULL is a no-op. */
+void flight_free_text_host_face_options(void * arg0);
+/* Releases the owned value. NULL is a no-op. */
+void flight_free_text_host_operation_explanation(void * arg0);
+/* Releases the owned value. NULL is a no-op. */
+void flight_free_text_host_options(void * arg0);
+/* Returns the face index the options select in a collection, or 0 for NULL. */
+uint32_t flight_get_text_host_face_options_face_index(void * arg0);
+/* Lends the loader slot of the host's font capability group: the HostFontLoadingCapability flight_is_font_loaded and the other font-loading consumers take. Every call on a live host returns the same handle. The handle is a registry token, never a pointer: consumers resolve it to the capability the live host still holds, and after flight_dispose_text_host, or for a forged, stale or other-family handle, they return their failure value. Returns NULL for a disposed, unknown or foreign host. */
+/* Borrowed return; do not free; valid while the host is not disposed; flight_dispose_text_host releases it. */
+void * flight_get_text_host_font_capabilities(FlightTextHost * arg0);
+/* Returns an owned copy of the explanation message (empty for Ready), or NULL for NULL. */
+/* Caller owns the return value; call flight_free_string when done. */
+char * flight_get_text_host_operation_explanation_message(void * arg0);
+/* Returns why the explained operation would fail: 0 Ready, 1 Disposed, 2 EmptyInput, 3 InputTooLarge, 4 MalformedFont, 5 UnsupportedFont, 6 FaceIndexOutOfRange, 7 FaceLimitExceeded, 8 FontFamilyNotLoaded, 9 DiscoveryUnavailable, 10 FontNotFound, 11 InvalidCodePoint, 12 GlyphNotFound, 13 InvalidSize, 14 ResourceLimitExceeded, 15 UnsupportedDirection, 16 InvalidFeature, 17 BackendPanicked; 4294967295 for NULL. */
+uint32_t flight_get_text_host_operation_explanation_reason(void * arg0);
+/* Returns the most cmap groups one face may declare, or 0 for NULL. */
+size_t flight_get_text_host_options_max_cmap_groups(void * arg0);
+/* Returns the most cmap lookups one operation may make, or 0 for NULL. */
+size_t flight_get_text_host_options_max_cmap_operations(void * arg0);
+/* Returns the most font files system discovery reads, or 0 for NULL. */
+size_t flight_get_text_host_options_max_discovery_files(void * arg0);
+/* Returns the most faces the host holds, or 0 for NULL. */
+size_t flight_get_text_host_options_max_faces(void * arg0);
+/* Returns the most bytes one font may have, or 0 for NULL. */
+size_t flight_get_text_host_options_max_font_bytes(void * arg0);
+/* Returns the largest font size an operation accepts, or 0 for NULL. */
+float flight_get_text_host_options_max_font_size(void * arg0);
+/* Returns the most pixels one rasterized glyph may have, or 0 for NULL. */
+size_t flight_get_text_host_options_max_glyph_pixels(void * arg0);
+/* Returns the most decoded bytes one WOFF font may expand to, or 0 for NULL. */
+size_t flight_get_text_host_options_max_woff_decoded_bytes(void * arg0);
+/* Returns the most tables one WOFF font may declare, or 0 for NULL. */
+size_t flight_get_text_host_options_max_woff_tables(void * arg0);
+/* Lends the shaper slot of the host's shaper capability group: the HostTextShaperCapability flight_shape_text_run, flight_measure_text, flight_get_font_metrics and the other shaping consumers take, over every face the host has loaded. Every call on a live host returns the same handle. The handle is a registry token, never a pointer: consumers resolve it to the capability the live host still holds, and after flight_dispose_text_host, or for a forged, stale or other-family handle, they return their failure value. Returns NULL for a disposed, unknown or foreign host. */
+/* Borrowed return; do not free; valid while the host is not disposed; flight_dispose_text_host releases it. */
+void * flight_get_text_host_shaper_capabilities(FlightTextHost * arg0);
+/* Returns the glyph index the loaded face format (a TextFormat handle) selects maps code_point to, the face the lent shaper and font metrics read; feed it to flight_get_glyph_outline_with_text_host. Returns -1 when no loaded face matches, the face has no glyph for code_point, or for a disposed, unknown or foreign host, a NULL or stale format, or a contained panic. */
+int32_t flight_get_glyph_index_for_code_point_with_text_host(FlightTextHost * arg0, void * arg1, uint32_t arg2);
+/* Returns the horizontal advance of glyph glyph_index in the face format (a TextFormat handle) selects, in font units; scale by the format size over the face units per em from flight_get_font_metrics. Returns -1 when no loaded face matches, the index is past the face's glyphs, or for a disposed, unknown or foreign host, a NULL or stale format, or a contained panic. */
+float flight_get_glyph_outline_advance_with_text_host(FlightTextHost * arg0, void * arg1, int32_t arg2);
+/* Replaces the commands and data of out (a Path handle from flight_create_path) with the outline of glyph glyph_index in the face format (a TextFormat handle) selects, in font units with y down, and returns true; a glyph without contours, such as a space, leaves out empty and returns true. Read it with flight_get_path_commands and flight_get_path_data. Returns false, with out unchanged, when no loaded face matches, the index is past the face's glyphs, or for a disposed, unknown or foreign host, a NULL out, a NULL or stale format, or a contained panic. */
+bool flight_get_glyph_outline_with_text_host(FlightTextHost * arg0, void * arg1, void * arg2, int32_t arg3);
+/* Returns whether host no longer names a live host: true after flight_dispose_text_host, and for NULL, unknown or foreign handles. */
+bool flight_is_text_host_disposed(FlightTextHost * arg0);
+/* Parses len bytes of an OpenType, TrueType, collection or WOFF font and loads the face options select (NULL for face 0) into the host under family (UTF-8), so the lent shaper shapes it by that family name; returns whether the face was loaded. The bytes are copied. Returns false for a disposed, unknown or foreign host, NULL bytes with a nonzero len, NULL or invalid UTF-8 family, an invalid or unsupported font, an exceeded limit, or a contained panic; flight_explain_text_host_load says why. Text host calls may come from any thread: one registry lock serializes them. */
+bool flight_load_font_bytes_with_text_host(FlightTextHost * arg0, const char * arg1, const uint8_t * arg2, size_t arg3, void * arg4);
+/* Sets the face index the options select in a collection and returns the value set; NULL returns 0 and sets nothing. */
+uint32_t flight_set_text_host_face_options_face_index(void * arg0, uint32_t arg1);
+/* Sets the most cmap groups one face may declare and returns the value set; NULL returns 0 and sets nothing. */
+size_t flight_set_text_host_options_max_cmap_groups(void * arg0, size_t arg1);
+/* Sets the most cmap lookups one operation may make and returns the value set; NULL returns 0 and sets nothing. */
+size_t flight_set_text_host_options_max_cmap_operations(void * arg0, size_t arg1);
+/* Sets the most font files system discovery reads and returns the value set; NULL returns 0 and sets nothing. */
+size_t flight_set_text_host_options_max_discovery_files(void * arg0, size_t arg1);
+/* Sets the most faces the host holds and returns the value set; NULL returns 0 and sets nothing. */
+size_t flight_set_text_host_options_max_faces(void * arg0, size_t arg1);
+/* Sets the most bytes one font may have and returns the value set; NULL returns 0 and sets nothing. */
+size_t flight_set_text_host_options_max_font_bytes(void * arg0, size_t arg1);
+/* Sets the largest font size an operation accepts and returns the value set; NULL returns 0 and sets nothing. */
+float flight_set_text_host_options_max_font_size(void * arg0, float arg1);
+/* Sets the most pixels one rasterized glyph may have and returns the value set; NULL returns 0 and sets nothing. */
+size_t flight_set_text_host_options_max_glyph_pixels(void * arg0, size_t arg1);
+/* Sets the most decoded bytes one WOFF font may expand to and returns the value set; NULL returns 0 and sets nothing. */
+size_t flight_set_text_host_options_max_woff_decoded_bytes(void * arg0, size_t arg1);
+/* Sets the most tables one WOFF font may declare and returns the value set; NULL returns 0 and sets nothing. */
+size_t flight_set_text_host_options_max_woff_tables(void * arg0, size_t arg1);
+#endif /* FLIGHT_HOST_TEXT */
+#ifdef FLIGHT_HOST_VIDEO_GL
+typedef struct FlightGlVideoHost FlightGlVideoHost;
+/* Creates a bounded GL native Y4M video owner with independent provider identity, native HTTP transport, host-owned Blob object URLs and video-only codec owner. WGPU textures, audio and streaming codecs remain unsupported. Returns an owned opaque registry token, or NULL only when token minting is exhausted or construction panics. */
+/* Caller owns the return value; call flight_destroy_gl_video_host when done. */
+FlightGlVideoHost * flight_create_gl_video_host(void);
+/* Creates a GL video owner like flight_create_gl_video_host whose stream registry also holds what each of count stream codec registrations adds, run once each, in order, at creation. A registration comes from a provider section, such as flight_create_media_foundation_video_stream_codec_registration (FLIGHT_HOST_MEDIA_FOUNDATION), which decodes H.264 and H.265; a later registration replaces an earlier or built-in entry with the same codec key. registrations and each entry are borrowed for this call only and stay the caller's to free; a NULL entry is skipped, and NULL registrations is accepted only with count 0. Returns an owned opaque registry token, or NULL for NULL registrations with a nonzero count, exhausted token minting, or a construction panic. */
+/* Caller owns the return value; call flight_destroy_gl_video_host when done. */
+FlightGlVideoHost * flight_create_gl_video_host_with_stream_codecs(const void * const * arg0, size_t arg1);
+/* Copies at most the owner's encoded-byte limit into a readable video/x-yuv4mpeg Blob. The returned handle is ordinary Arc<Blob> ownership accepted by flight_load_video_resource_from_blob; the owner retains a separate clone only while an object URL is live. NULL bytes are accepted only with length zero. NULL, stale, forged or destroyed owners, invalid UTF-8 MIME types and oversized inputs return NULL. */
+/* Caller owns the return value; call flight_free_gl_video_blob when done. */
+void * flight_create_gl_video_blob_from_bytes(FlightGlVideoHost * arg0, const char * arg1, const uint8_t * arg2, size_t arg3);
+/* Releases one caller-owned GL video Blob handle. NULL is a no-op. A live host object URL, if any, keeps its own Arc clone until resource revocation or host shutdown. */
+void flight_free_gl_video_blob(void * arg0);
+/* Destroys the video owner now. Its capability loan stops resolving first, then retained callbacks fail closed, every live decoded session is released exactly once, and the nested HTTP and codec owners shut down. NULL, stale, forged and foreign handles are no-ops, so repeated destroy is safe. */
+void flight_destroy_gl_video_host(FlightGlVideoHost * arg0);
+/* Lends the live owner's HostVideoCapability. Every call returns the same registry token. Consumers clone the carrier for one call; after host destruction, or for NULL, stale, forged and foreign handles, the token resolves to no carrier and the consumer fails closed. */
+/* Borrowed return; do not free; valid while the host is not destroyed; flight_destroy_gl_video_host frees it. */
+void * flight_get_gl_video_host_capability(FlightGlVideoHost * arg0);
+/* Returns whether host no longer names a live GL video owner: true after destroy and for NULL, stale, forged or foreign handles. */
+bool flight_is_gl_video_host_destroyed(FlightGlVideoHost * arg0);
+/* Selects the current time of one live VideoResource element owned by this GL video host. A NULL or disposed resource, a non-finite value, or a NULL, stale, forged, destroyed or foreign owner returns false and changes nothing. */
+bool flight_set_gl_video_host_current_time(FlightGlVideoHost * arg0, void * arg1, double arg2);
+#endif /* FLIGHT_HOST_VIDEO_GL */
+#ifdef FLIGHT_HOST_VIDEO_WGPU
+typedef struct FlightWgpuVideoHost FlightWgpuVideoHost;
+/* Creates a bounded WGPU-only native Y4M video owner with independent provider identity, native HTTP transport, host-owned Blob object URLs and video-only codec owner. GL textures, audio and streaming codecs remain unsupported. Returns an owned opaque registry token, or NULL only when token minting is exhausted or construction panics. */
+/* Caller owns the return value; call flight_destroy_wgpu_video_host when done. */
+FlightWgpuVideoHost * flight_create_wgpu_video_host(void);
+/* Creates a WGPU video owner like flight_create_wgpu_video_host whose stream registry also holds what each of count stream codec registrations adds, run once each, in order, at creation. A registration comes from a provider section, such as flight_create_media_foundation_video_stream_codec_registration (FLIGHT_HOST_MEDIA_FOUNDATION), which decodes H.264 and H.265; a later registration replaces an earlier or built-in entry with the same codec key. registrations and each entry are borrowed for this call only and stay the caller's to free; a NULL entry is skipped, and NULL registrations is accepted only with count 0. Returns an owned opaque registry token, or NULL for NULL registrations with a nonzero count, exhausted token minting, or a construction panic. */
+/* Caller owns the return value; call flight_destroy_wgpu_video_host when done. */
+FlightWgpuVideoHost * flight_create_wgpu_video_host_with_stream_codecs(const void * const * arg0, size_t arg1);
+/* Copies at most the owner's encoded-byte limit into a readable video/x-yuv4mpeg Blob. The returned handle is ordinary Arc<Blob> ownership accepted by flight_load_video_resource_from_blob; the owner retains a separate clone only while an object URL is live. NULL bytes are accepted only with length zero. NULL, stale, forged or destroyed owners, invalid UTF-8 MIME types and oversized inputs return NULL. */
+/* Caller owns the return value; call flight_free_wgpu_video_blob when done. */
+void * flight_create_wgpu_video_blob_from_bytes(FlightWgpuVideoHost * arg0, const char * arg1, const uint8_t * arg2, size_t arg3);
+/* Releases one caller-owned WGPU video Blob handle. NULL is a no-op. A live host object URL, if any, keeps its own Arc clone until resource revocation or host shutdown. */
+void flight_free_wgpu_video_blob(void * arg0);
+/* Destroys the video owner now. Its capability loan stops resolving first, then retained callbacks fail closed, every live decoded session is released exactly once, and the nested HTTP and codec owners shut down. NULL, stale, forged and foreign handles are no-ops, so repeated destroy is safe. */
+void flight_destroy_wgpu_video_host(FlightWgpuVideoHost * arg0);
+/* Lends the live owner's HostVideoCapability. Every call returns the same registry token. Consumers clone the carrier for one call; after host destruction, or for NULL, stale, forged and foreign handles, the token resolves to no carrier and the consumer fails closed. */
+/* Borrowed return; do not free; valid while the host is not destroyed; flight_destroy_wgpu_video_host frees it. */
+void * flight_get_wgpu_video_host_capability(FlightWgpuVideoHost * arg0);
+/* Returns whether host no longer names a live WGPU video owner: true after destroy and for NULL, stale, forged or foreign handles. */
+bool flight_is_wgpu_video_host_destroyed(FlightWgpuVideoHost * arg0);
+#endif /* FLIGHT_HOST_VIDEO_WGPU */
+#ifdef FLIGHT_HOST_WINIT
+typedef struct FlightWinitHost FlightWinitHost;
+/* Creates a directly owned winit event-loop handle on the OS main thread without a window, callback, hidden thread or ambient registry. Create any number of winit native windows on it; they share winit's one event loop and each receives only its own window events. Pump explicitly, destroy every window, then destroy the loop. Returns NULL only when the aligned owner cannot be represented. Winit refuses a second event loop for the life of the process, so the first window fails once another owner has claimed it. */
+/* Caller owns the return value; call flight_free_native_event_loop when done. */
+FlightNativeEventLoop * flight_create_winit_native_event_loop(void);
+/* Creates one winit WGPU window as a direct child of a winit native event loop on the OS main thread. title is borrowed UTF-8 and NULL selects Flight. Dimensions are nonzero logical pixels. power_preference is 0 none, 1 low power or 2 high performance. Flight owns the native window and WGPU presentation state, starts no thread and presents only through existing Flight surface/render-target APIs. On failure returns NULL and writes an owned diagnostic through optional out_error; release it with flight_free_string. */
+/* Caller owns the return value; call flight_free_native_window when done. */
+FlightNativeWindow * flight_create_winit_native_window(FlightNativeEventLoop * arg0, const char * arg1, uint32_t arg2, uint32_t arg3, bool arg4, uint32_t arg5, char * * arg6);
+/* The transparent flag requests per-pixel alpha. Creates one winit WGPU window as a direct child of a winit native event loop on the OS main thread. title is borrowed UTF-8 and NULL selects Flight. Dimensions are nonzero logical pixels. power_preference is 0 none, 1 low power or 2 high performance. Flight owns the native window and WGPU presentation state, starts no thread and presents only through existing Flight surface/render-target APIs. On failure returns NULL and writes an owned diagnostic through optional out_error; release it with flight_free_string. */
+/* Caller owns the return value; call flight_free_native_window when done. */
+FlightNativeWindow * flight_create_winit_native_window_with_transparency(FlightNativeEventLoop * arg0, const char * arg1, uint32_t arg2, uint32_t arg3, bool arg4, bool arg5, uint32_t arg6, char * * arg7);
+/* Creates a native wgpu window on the OS main thread. title is borrowed UTF-8 and NULL selects Flight. Dimensions are nonzero logical pixels. power_preference is a WinitHostPowerPreference: 0 none, 1 low power, 2 high performance; it is a hint, and flight_get_winit_host_adapter_name reports the adapter chosen. Returns NULL on invalid options or unavailable window or adapter. This is an opaque creator-thread token. Winit supports one event loop per process. */
+/* Caller owns the return value; call flight_free_winit_host when done. */
+FlightWinitHost * flight_create_winit_host(const char * arg0, uint32_t arg1, uint32_t arg2, bool arg3, uint32_t arg4);
+/* The transparent flag requests per-pixel alpha. Creates a native wgpu window on the OS main thread. title is borrowed UTF-8 and NULL selects Flight. Dimensions are nonzero logical pixels. power_preference is a WinitHostPowerPreference: 0 none, 1 low power, 2 high performance; it is a hint, and flight_get_winit_host_adapter_name reports the adapter chosen. Returns NULL on invalid options or unavailable window or adapter. This is an opaque creator-thread token. Winit supports one event loop per process. */
+/* Caller owns the return value; call flight_free_winit_host when done. */
+FlightWinitHost * flight_create_winit_host_with_transparency(const char * arg0, uint32_t arg1, uint32_t arg2, bool arg3, bool arg4, uint32_t arg5);
+/* Lends one canonical screen render target for the host window. Use it with begin, end and submit to present. Returns NULL if the host is stale or belongs to another thread. Every call on the live host returns the same target token. */
+/* Borrowed return; do not free; valid while the host is not destroyed; flight_destroy_winit_host releases it. */
+void * flight_create_winit_host_render_target(FlightWinitHost * arg0);
+/* Lends the canonical window surface. Returns NULL on invalid, stale or wrong-thread host. */
+/* Borrowed return; do not free; valid while the host is not destroyed; flight_destroy_winit_host releases it. */
+void * flight_create_winit_host_surface(FlightWinitHost * arg0);
+/* Releases the native window and invalidates every lent token before teardown. The device survives while dependent render states or frames hold it. Returns false for an invalid, stale or wrong-thread host, or during a pump callback. After a callback returns the creator can retry. A panic during teardown returns false and the released token stays stale. */
+bool flight_destroy_winit_host(FlightWinitHost * arg0);
+/* Releases the owned window host on its creator thread outside a pump callback. Use flight_destroy_winit_host to check whether teardown succeeded. */
+void flight_free_winit_host(FlightWinitHost * arg0);
+/* Borrowed return; do not free; valid while the host is not destroyed; flight_destroy_winit_host releases it. */
+void * flight_get_winit_host_app_loop_capability(FlightWinitHost * arg0);
+/* Lends the HostAppLocaleCapability snapshot captured when the native host was created. Returns NULL for an invalid, stale or wrong-thread host. */
+/* Borrowed return; do not free; valid while the host is not destroyed; flight_destroy_winit_host releases it. */
+void * flight_get_winit_host_app_locale_capability(FlightWinitHost * arg0);
+/* Returns an owned UTF-8 preferred locale by zero-based preference order. Stop at NULL, also returned for an invalid, stale or wrong-thread host. */
+/* Caller owns the return value; call flight_free_string when done. */
+char * flight_get_winit_host_preferred_locale(FlightWinitHost * arg0, uint32_t arg1);
+/* Lends the host window identity on its creator thread for flight_get_native_window_descriptor. Returns NULL for a refused host. */
+/* Borrowed return; do not free; valid while the winit host remains live. */
+void * flight_get_winit_host_native_window(FlightWinitHost * arg0);
+/* Requests pointer lock (true) or release (false) for the host window and returns true when the request is accepted; poll then collects its outcome. On the host's creator thread the change is applied in the call, so the outcome is ready to poll at once; from another thread it settles on a later pump. Returns false and requests nothing for an invalid, stale or wrong-thread host, or while an earlier outcome is still unread. */
+bool flight_request_winit_host_pointer_lock(FlightWinitHost * arg0, bool arg1);
+/* Polls without blocking and consumes a completed outcome once: 0 success, 1 unavailable, 2 denied, 3 failed, 4 target missing. Returns -1 while the request is still pending (only for a request made off the creator thread and not yet pumped), and -2 for an invalid host or when no request is outstanding. */
+int32_t flight_poll_winit_host_pointer_lock(FlightWinitHost * arg0);
+/* True from an accepted lock or release request until poll collects its outcome, including an outcome that settled in the request call. Never polls or consumes the outcome. False for an invalid or wrong-thread host, and when no request is outstanding. */
+bool flight_is_winit_host_pointer_lock_pending(FlightWinitHost * arg0);
+/* Lends the winit host message dialog on its creator thread. A stale or invalid host returns NULL. */
+/* Borrowed return; do not free; valid while the host remains live. */
+void * flight_get_winit_host_message_dialog(FlightWinitHost * arg0);
+/* Lends the HostAppPathCapability snapshot captured when the native host was created. Returns NULL for an invalid, stale or wrong-thread host. */
+/* Borrowed return; do not free; valid while the host is not destroyed; flight_destroy_winit_host releases it. */
+void * flight_get_winit_host_app_path_capability(FlightWinitHost * arg0);
+/* Sets the native window cursor from a borrowed UTF-8 CSS cursor name. NULL restores the platform default, `none` hides the cursor and an unknown name uses the default. Returns false for invalid UTF-8 or an invalid, stale or wrong-thread host. */
+bool flight_set_winit_host_cursor(FlightWinitHost * arg0, const char * arg1);
+/* Lends the HostElementFullscreenCapability for the winit host window on its creator thread. It accepts only the target from flight_get_winit_host_fullscreen_target and reports deduplicated native fullscreen transitions. Returns NULL for an invalid, stale or wrong-thread host. */
+/* Borrowed return; do not free; valid while the host is not destroyed; flight_destroy_winit_host releases it. */
+void * flight_get_winit_host_element_fullscreen_capability(FlightWinitHost * arg0);
+/* Returns a fresh owned share of the FullscreenTargetHandle naming the winit host window, the one target its element fullscreen capability accepts. Returns NULL for an invalid, stale or wrong-thread host. */
+/* Caller owns the return value; call flight_free_fullscreen_target_handle_ref when done. */
+void * flight_get_winit_host_fullscreen_target(FlightWinitHost * arg0);
+/* Borrowed return; do not free; valid while the host is not destroyed; flight_destroy_winit_host releases it. */
+void * flight_get_winit_host_input_ingress_capability(FlightWinitHost * arg0);
+/* Borrowed return; do not free; valid while the host is not destroyed; flight_destroy_winit_host releases it. */
+void * flight_get_winit_host_input_source(FlightWinitHost * arg0);
+/* Borrowed return; do not free; valid while the host is not destroyed; flight_destroy_winit_host releases it. */
+void * flight_get_winit_host_lifecycle_capability(FlightWinitHost * arg0);
+/* Lends the winit window host's HostPowerCapabilities on its creator thread. Returns NULL for an invalid, stale or wrong-thread host. */
+/* Borrowed return; do not free; valid while the host is not destroyed; flight_destroy_winit_host releases it. */
+void * flight_get_winit_host_power_capabilities(FlightWinitHost * arg0);
+/* Lends the winit window host's HostPowerKeepAwakeCapability on its creator thread. Returns NULL when display inhibition is unavailable or the host is invalid, stale or on another thread. */
+/* Borrowed return; do not free; valid while the host is not destroyed; flight_destroy_winit_host releases it. */
+void * flight_get_winit_host_power_keep_awake_capability(FlightWinitHost * arg0);
+/* Changes display sleep inhibition through the borrowed Winit keep-awake capability on the window's creator thread. True means the requested state took effect or was already set. Returns false for an invalid, stale or wrong-thread capability, or if the native change failed. */
+bool flight_set_winit_host_display_keep_awake(void * arg0, bool arg1);
+/* Lends the HostShellExternalCapability backed by the native system URL handler. Pass it to flight_open_shell_external_url with an explicit scheme policy. Returns NULL for an invalid, stale or wrong-thread host. */
+/* Borrowed return; do not free; valid while the host is not destroyed; flight_destroy_winit_host releases it. */
+void * flight_get_winit_host_shell_external_capability(FlightWinitHost * arg0);
+/* Borrowed return; do not free; valid while the host is not destroyed; flight_destroy_winit_host releases it. */
+void * flight_get_winit_host_wgpu_capability(FlightWinitHost * arg0);
+/* Borrowed return; do not free; valid while the host is not destroyed; flight_destroy_winit_host releases it. */
+void * flight_get_winit_host_wgpu_device(FlightWinitHost * arg0);
+/* Pumps one native event turn without blocking. Returns 0 to continue, 1 on exit, or 2 for an unavailable, stale, wrong-thread or reentrant call. On exit, writes the exit code to the optional writable out_exit_code. Dispatches input and app-frame callbacks on the creator thread. */
+uint32_t flight_pump_winit_host(FlightWinitHost * arg0, int32_t * arg1);
+/* Wait up to timeout_ms for the first event, then pump as flight_pump_winit_host. Zero polls. A native wake interrupts the wait. */
+uint32_t flight_pump_winit_host_timeout(FlightWinitHost * arg0, uint32_t arg1, int32_t * arg2);
+/* Runs the blocking OS event loop on the host's creator thread. Calls frame_fn with the borrowed frame_ctx and a monotonic millisecond timestamp only during this call. Return false from frame_fn to exit. Returns false for a missing callback, invalid host, unavailable loop, reentry or native failure. Host ownership stays with the caller. Call flight_free_winit_host after the run returns. */
+bool flight_run_winit_host(FlightWinitHost * arg0, bool (*arg1)(void *, double), void * arg2);
+/* Lends the HostInputDropFileCapability for the winit host window on its creator thread. It accepts only the target from flight_get_winit_host_input_target and reports each dropped file as its absolute path; any other target subscribes to nothing. Returns NULL for an invalid, stale or wrong-thread host. */
+/* Borrowed return; do not free; valid while the host is not destroyed; flight_destroy_winit_host releases it. */
+void * flight_get_winit_host_input_drop_file_capability(FlightWinitHost * arg0);
+/* Lends the HostInputFocusCapability for the winit host window on its creator thread. It accepts only the target from flight_get_winit_host_input_target and reports native focus gained and lost; any other target subscribes to nothing. Returns NULL for an invalid, stale or wrong-thread host. */
+/* Borrowed return; do not free; valid while the host is not destroyed; flight_destroy_winit_host releases it. */
+void * flight_get_winit_host_input_focus_capability(FlightWinitHost * arg0);
+/* Lends the HostInputPointerLockCapability for the winit host window on its creator thread. It accepts only the target from flight_get_winit_host_input_target; any other target reports target-not-found. A lock grabs the cursor in place where the platform allows, otherwise confines it to the window, and hides it; raw motion arrives through the relative pointer ingress. A request settles at once. Returns NULL for an invalid, stale or wrong-thread host. */
+/* Borrowed return; do not free; valid while the host is not destroyed; flight_destroy_winit_host releases it. */
+void * flight_get_winit_host_input_pointer_lock_capability(FlightWinitHost * arg0);
+/* Returns a fresh owned share of the InputTargetHandle naming the winit host window, the one target its drop-file, focus and pointer-lock capabilities accept. Returns NULL for an invalid, stale or wrong-thread host. */
+/* Caller owns the return value; call flight_free_input_target_handle_ref when done. */
+void * flight_get_winit_host_input_target(FlightWinitHost * arg0);
+/* Lends the HostWindowAppearanceCapability for the winit host window on its creator thread; it sets the title. Returns NULL for an invalid, stale or wrong-thread host. */
+/* Borrowed return; do not free; valid while the host is not destroyed; flight_destroy_winit_host releases it. */
+void * flight_get_winit_host_window_appearance_capability(FlightWinitHost * arg0);
+/* Lends the HostWindowAttentionCapability for the winit host window on its creator thread: a critical taskbar or dock notice while attention is true, cleared when false. Returns NULL for an invalid, stale or wrong-thread host. */
+/* Borrowed return; do not free; valid while the host is not destroyed; flight_destroy_winit_host releases it. */
+void * flight_get_winit_host_window_attention_capability(FlightWinitHost * arg0);
+/* Lends the HostWindowCapabilities group for the winit host window on its creator thread; absent slots are capabilities winit cannot provide. Returns NULL for an invalid, stale or wrong-thread host. */
+/* Borrowed return; do not free; valid while the host is not destroyed; flight_destroy_winit_host releases it. */
+void * flight_get_winit_host_window_capabilities(FlightWinitHost * arg0);
+/* Lends the HostWindowFocusCapability for the winit host window on its creator thread. Returns NULL for an invalid, stale or wrong-thread host. */
+/* Borrowed return; do not free; valid while the host is not destroyed; flight_destroy_winit_host releases it. */
+void * flight_get_winit_host_window_focus_capability(FlightWinitHost * arg0);
+/* Lends the HostWindowFullscreenCapability for the winit host window on its creator thread; fullscreen is borderless on the current monitor. Returns NULL for an invalid, stale or wrong-thread host. */
+/* Borrowed return; do not free; valid while the host is not destroyed; flight_destroy_winit_host releases it. */
+void * flight_get_winit_host_window_fullscreen_capability(FlightWinitHost * arg0);
+/* Lends the HostWindowGeometryCapability for the winit host window on its creator thread, with move and resize notifications. Returns NULL for an invalid, stale or wrong-thread host. */
+/* Borrowed return; do not free; valid while the host is not destroyed; flight_destroy_winit_host releases it. */
+void * flight_get_winit_host_window_geometry_capability(FlightWinitHost * arg0);
+/* Lends the HostWindowLifecycleCapability for the winit host window on its creator thread, with close requests. Returns NULL for an invalid, stale or wrong-thread host. */
+/* Borrowed return; do not free; valid while the host is not destroyed; flight_destroy_winit_host releases it. */
+void * flight_get_winit_host_window_lifecycle_capability(FlightWinitHost * arg0);
+/* Lends the HostWindowSizeConstraintsCapability for the winit host window on its creator thread. Returns NULL for an invalid, stale or wrong-thread host. */
+/* Borrowed return; do not free; valid while the host is not destroyed; flight_destroy_winit_host releases it. */
+void * flight_get_winit_host_window_size_constraints_capability(FlightWinitHost * arg0);
+/* Lends the HostWindowStateCapability for the winit host window on its creator thread. Returns NULL for an invalid, stale or wrong-thread host. */
+/* Borrowed return; do not free; valid while the host is not destroyed; flight_destroy_winit_host releases it. */
+void * flight_get_winit_host_window_state_capability(FlightWinitHost * arg0);
+/* Lends the HostWindowVisibilityCapability for the winit host window on its creator thread. Visibility notifications report the window shown and not occluded, once per change. Returns NULL for an invalid, stale or wrong-thread host. */
+/* Borrowed return; do not free; valid while the host is not destroyed; flight_destroy_winit_host releases it. */
+void * flight_get_winit_host_window_visibility_capability(FlightWinitHost * arg0);
+/* Lends the HostWindowZOrderCapability for the winit host window on its creator thread. Returns NULL for an invalid, stale or wrong-thread host. */
+/* Borrowed return; do not free; valid while the host is not destroyed; flight_destroy_winit_host releases it. */
+void * flight_get_winit_host_window_z_order_capability(FlightWinitHost * arg0);
+/* Lends the HostInputCursorPositionCapability for the winit host on its creator thread. It accepts only the source from flight_get_winit_host_input_source and moves the cursor to a logical position relative to the window content area; another source, a non-finite position, or a platform that refuses the move (Wayland while the pointer is not locked) returns false. Returns NULL for an invalid, stale or wrong-thread host. */
+/* Borrowed return; do not free; valid while the host is not destroyed; flight_destroy_winit_host releases it. */
+void * flight_get_winit_host_input_cursor_position_capability(FlightWinitHost * arg0);
+/* Lends the HostInputTextInputCapability for the winit host on its creator thread. It accepts only the source from flight_get_winit_host_input_source and places the IME candidate window beside the given logical rectangle; any other source returns false. Returns NULL for an invalid, stale or wrong-thread host. */
+/* Borrowed return; do not free; valid while the host is not destroyed; flight_destroy_winit_host releases it. */
+void * flight_get_winit_host_input_text_input_capability(FlightWinitHost * arg0);
+/* Lends the HostScreenDisplayModeCapability for the winit host on its creator thread. It lists the video modes, in physical pixels, of the monitor whose screen id the host's screen query reports. Returns NULL for an invalid, stale or wrong-thread host. */
+/* Borrowed return; do not free; valid while the host is not destroyed; flight_destroy_winit_host releases it. */
+void * flight_get_winit_host_screen_display_mode_capability(FlightWinitHost * arg0);
+/* Returns an owned copy of the backend name of the adapter the host chose (vulkan, metal, dx12 or gl), released with flight_free_string. Returns NULL for an invalid, stale or wrong-thread host. */
+/* Caller owns the return value; call flight_free_string when done. */
+char * flight_get_winit_host_adapter_backend(FlightWinitHost * arg0);
+/* Returns an owned copy of the configured surface alpha mode (opaque, inherit, auto, premultiplied or postmultiplied), released with flight_free_string. Returns NULL for an invalid, stale or wrong-thread host. */
+/* Caller owns the return value; call flight_free_string when done. */
+char * flight_get_winit_host_surface_alpha_mode(FlightWinitHost * arg0);
+/* Returns an owned copy of the name the driver reports for the adapter the host chose, released with flight_free_string. Returns NULL for an invalid, stale or wrong-thread host. */
+/* Caller owns the return value; call flight_free_string when done. */
+char * flight_get_winit_host_adapter_name(FlightWinitHost * arg0);
+/* Whether the adapter the host chose is a CPU (software) adapter such as Mesa llvmpipe. Returns false for an invalid, stale or wrong-thread host. */
+bool flight_is_winit_host_software_adapter(FlightWinitHost * arg0);
+/* Arms readback of presented frames on the creator thread: from the next present on, each presented frame is also copied for flight_read_winit_host_presented_frame. Returns false for an invalid, stale or wrong-thread host. */
+bool flight_enable_winit_host_presented_frame_capture(FlightWinitHost * arg0);
+/* Enables caller copies from the screen target across resizes without enabling presented-frame capture. Call between frames on the creator thread. Returns false for invalid, stale or wrong-thread hosts or surfaces without COPY_SRC. */
+bool flight_enable_winit_host_screen_copy(FlightWinitHost * arg0);
+/* Reads back the last frame presented since flight_enable_winit_host_presented_frame_capture as an RGBA Bitmap on the creator thread. timeout_ms bounds the map; 0 waits indefinitely. Returns NULL when capture is off, nothing has been presented since, the map fails or times out, or for an invalid, stale or wrong-thread host. */
+/* Caller owns the return value; call flight_free_bitmap_ref when done. */
+void * flight_read_winit_host_presented_frame(FlightWinitHost * arg0, uint32_t arg1);
+/* Preferred locale in zero-based preference order. Stop at NULL. No event loop or window is required. Free the owned UTF-8 result with flight_free_string. */
+/* Caller owns the return value; call flight_free_string when done. */
+char * flight_get_winit_preferred_locale(uint32_t arg0);
+/* True for a live host configured for per-pixel transparency. False for opaque, unavailable or wrong-thread hosts. */
+bool flight_is_winit_host_transparent(FlightWinitHost * arg0);
+/* Creates WGPU host options with logical pixel dimensions. NULL title selects Flight. */
+/* Caller owns the return value; call flight_free_winit_host_options when done. */
+void * flight_create_winit_host_options(const char * arg0, double arg1, double arg2, bool arg3);
+/* Free owned winit options. NULL is ignored. */
+void flight_free_winit_host_options(void * arg0);
+/* Select 1 WGPU or 2 none (caller presents). GL and unknown values leave the options unchanged. */
+bool flight_set_winit_host_options_render_backend(void * arg0, uint32_t arg1);
+/* Creates a winit window on the given event loop from borrowed options. Backend 2 creates no device or presentation surface. */
+/* Caller owns the return value; call flight_free_native_window when done. */
+FlightNativeWindow * flight_create_winit_native_window_from_options(FlightNativeEventLoop * arg0, void * arg1, char * * arg2);
+/* Creates a winit host from borrowed options on the main thread. Backend 2 leaves all drawing to the caller. */
+/* Caller owns the return value; call flight_free_winit_host when done. */
+FlightWinitHost * flight_create_winit_host_from_options(void * arg0);
+/* Explicitly requests a device for offscreen rendering. Reuses the host device if present. Does not create a surface or enable presentation. */
+/* Borrowed return; do not free; valid while the winit host remains live. */
+void * flight_request_winit_host_offscreen_device(FlightWinitHost * arg0);
+#endif /* FLIGHT_HOST_WINIT */
 /* Creates an empty caller-owned AnimationBlendTreeInput list. Append copies with flight_push_animation_blend_tree_input_list, pass flight_get_animation_blend_tree_input_list_data with flight_get_animation_blend_tree_input_list_length as a consumer's AnimationBlendTreeInput array, and release it with flight_free_animation_blend_tree_input_list. */
 /* Caller owns the return value; call flight_free_animation_blend_tree_input_list when done. */
 void * flight_create_animation_blend_tree_input_list(void);

@@ -110,8 +110,50 @@ extern class RawD {
 	public static function destroyAudioDevice(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Void;
 	@:native("flight_destroy_canvas_host_surface")
 	public static function destroyCanvasHostSurface(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Void;
+	@:native("flight_destroy_canvas_render_state")
+	public static function destroyCanvasRenderState(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Void;
+	@:native("flight_destroy_canvas_render_texture_pool")
+	public static function destroyCanvasRenderTexturePool(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Void;
+	@:native("flight_destroy_canvas_render_texture__texture")
+	public static function destroyCanvasRenderTexture_texture(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Void;
+	@:native("flight_destroy_canvas_surface_owned")
+	public static function destroyCanvasSurfaceOwned(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Void;
+	@:native("flight_destroy_canvas_texture_render_target")
+	public static function destroyCanvasTextureRenderTarget(arg0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_destroy_canvas_texture_resolvers")
+	public static function destroyCanvasTextureResolvers(arg0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_destroy_canvas_view")
+	public static function destroyCanvasView(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>):Void;
 	@:native("flight_destroy_file_log_sink")
 	public static function destroyFileLogSink(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, arg3:cpp.Star<cpp.Void>):Void;
+	@:native("flight_destroy_gl_cube_render_target")
+	public static function destroyGlCubeRenderTarget(arg0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_destroy_gl_custom_buffer")
+	public static function destroyGlCustomBuffer(arg0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_destroy_gl_custom_render_pipeline")
+	public static function destroyGlCustomRenderPipeline(arg0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_destroy_gl_custom_sampler")
+	public static function destroyGlCustomSampler(arg0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_destroy_gl_custom_shader_program")
+	public static function destroyGlCustomShaderProgram(arg0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_destroy_gl_custom_texture")
+	public static function destroyGlCustomTexture(arg0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_destroy_gl_custom_texture_view")
+	public static function destroyGlCustomTextureView(arg0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_destroy_gl_effect_state")
+	public static function destroyGlEffectState(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Void;
+	@:native("flight_destroy_gl_render_state")
+	public static function destroyGlRenderState(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Void;
+	@:native("flight_destroy_gl_render_texture_pool")
+	public static function destroyGlRenderTexturePool(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_destroy_gl_render_texture__texture2_d")
+	public static function destroyGlRenderTexture_texture2D(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Void;
+	@:native("flight_destroy_gl_render_view_resources")
+	public static function destroyGlRenderViewResources(arg0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_destroy_gl_surface")
+	public static function destroyGlSurface(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Void;
+	@:native("flight_destroy_gl_texture_render_target")
+	public static function destroyGlTextureRenderTarget(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_destroy_import_diagnostic_list")
 	public static function destroyImportDiagnosticList(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_destroy_mesh_geometry_gl_data")
@@ -148,6 +190,8 @@ extern class RawD {
 	public static function destroyWgpuScreenRenderTarget(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_destroy_wgpu_screen_render_target_ref")
 	public static function destroyWgpuScreenRenderTargetRef(arg0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_destroy_wgpu_surface")
+	public static function destroyWgpuSurface(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Void;
 	@:native("flight_destroy_wgpu_texture_render_target")
 	public static function destroyWgpuTextureRenderTarget(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_destroy_wgpu_texture_render_target_ref")
@@ -174,6 +218,8 @@ extern class RawD {
 	public static function detachNotificationReplySubscription(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>):Void;
 	@:native("flight_detach_share_signals")
 	public static function detachShareSignals(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Void;
+	@:native("flight_detach_window_render_context")
+	public static function detachWindowRenderContext(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_detect_audio_mime_type")
 	public static function detectAudioMimeType(arg0:cpp.RawConstPointer<cpp.UInt8>, arg1:Int):cpp.RawPointer<cpp.Char>;
 	@:native("flight_detect_bitmap_font_format")
@@ -190,6 +236,10 @@ extern class RawD {
 	public static function directoryExists(arg0:cpp.RawConstPointer<cpp.Void>, arg1:cpp.ConstCharStar, arg2:cpp.Function<cpp.RawPointer<cpp.Void>->Bool->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, arg3:cpp.Star<cpp.Void>):Void;
 	@:native("flight_disable_asset_guards")
 	public static function disableAssetGuards(arg0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_disable_gl_effect_guards")
+	public static function disableGlEffectGuards(arg0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_disable_gl_scene_render_guards")
+	public static function disableGlSceneRenderGuards(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_disable_net_guards")
 	public static function disableNetGuards(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_disable_physics_3d_guards")
@@ -228,10 +278,16 @@ extern class RawD {
 	public static function disposeAssetLibrary(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_dispose_button_controller")
 	public static function disposeButtonController(arg0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_dispose_canvas_screen_render_target")
+	public static function disposeCanvasScreenRenderTarget(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_dispose_combo_box_controller")
 	public static function disposeComboBoxController(arg0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_dispose_external_gl_texture")
+	public static function disposeExternalGlTexture(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_dispose_external_wgpu_texture__texture")
 	public static function disposeExternalWgpuTexture_texture(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_dispose_gl_scene_2d_render")
+	public static function disposeGlScene2dRender(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:flight._cpp.FlightNode):Void;
 	@:native("flight_dispose_global_shortcut")
 	public static function disposeGlobalShortcut(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, arg3:cpp.Star<cpp.Void>):Void;
 	@:native("flight_dispose_gui_controller")
@@ -308,4 +364,16 @@ extern class RawD {
 	public static function dragonBonesFrames(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):cpp.Star<flight._cpp.raw.types.FlightDragonBonesFrames>;
 	@:native("flight_dragon_bones_interpolation")
 	public static function dragonBonesInterpolation(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	@:native("flight_draw_canvas_rich_text_into_pixels")
+	public static function drawCanvasRichTextIntoPixels(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:Int, arg3:Int, arg4:cpp.Star<cpp.Void>, arg5:flight._cpp.FlightNode):Bool;
+	@:native("flight_draw_wgpu_custom")
+	public static function drawWgpuCustom(arg0:cpp.Star<flight._cpp.raw.types.FlightWgpuCustomDrawHandle>, arg1:Int, arg2:Int, arg3:Int, arg4:Int):Bool;
+	@:native("flight_draw_wgpu_custom_batch")
+	public static function drawWgpuCustomBatch(arg0:cpp.Star<flight._cpp.raw.types.FlightWgpuCustomDrawHandle>, arg1:cpp.RawConstPointer<cpp.UInt32>, arg2:Int, arg3:cpp.RawConstPointer<cpp.UInt32>, arg4:Int):Bool;
+	@:native("flight_draw_wgpu_custom_indexed")
+	public static function drawWgpuCustomIndexed(arg0:cpp.Star<flight._cpp.raw.types.FlightWgpuCustomDrawHandle>, arg1:Int, arg2:Int, arg3:Int, arg4:Int, arg5:Int):Bool;
+	@:native("flight_draw_wgpu_custom_indexed_batch")
+	public static function drawWgpuCustomIndexedBatch(arg0:cpp.Star<flight._cpp.raw.types.FlightWgpuCustomDrawHandle>, arg1:cpp.RawConstPointer<cpp.UInt32>, arg2:Int, arg3:cpp.RawConstPointer<cpp.UInt32>, arg4:Int):Bool;
+	@:native("flight_draw_wgpu_custom_triangles")
+	public static function drawWgpuCustomTriangles(arg0:cpp.Star<flight._cpp.raw.types.FlightWgpuCustomDrawHandle>, arg1:cpp.ConstCharStar, arg2:Int):Bool;
 }

@@ -36,6 +36,8 @@ private extern class Bindings {
 	public static function isAudioChannelMuted(a0:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_is_audio_channel_playing")
 	public static function isAudioChannelPlaying(a0:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_is_audio_codecs_host_disposed")
+	public static function isAudioCodecsHostDisposed(a0:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_is_audio_resource_empty")
 	public static function isAudioResourceEmpty(a0:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_is_audio_stream_playing")
@@ -54,6 +56,8 @@ private extern class Bindings {
 	public static function isBuiltInModifierSlot(a0:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_is_button_controller_disabled")
 	public static function isButtonControllerDisabled(a0:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_is_canvas_screen_render_target")
+	public static function isCanvasScreenRenderTarget(a0:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_is_capsule_intersecting_aabb")
 	public static function isCapsuleIntersectingAabb(a0:hl.Bytes, a1:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_is_capsule_intersecting_capsule")
@@ -154,10 +158,28 @@ private extern class Bindings {
 	public static function isFrustumIntersectingSphere(a0:hl.Bytes, a1:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_is_geolocation_available")
 	public static function isGeolocationAvailable(a0:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_is_gl_bitmap_displacement_effect_resolvable")
+	public static function isGlBitmapDisplacementEffectResolvable(a0:hl.Bytes, a1:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_is_gl_canvas_image_host_destroyed")
+	public static function isGlCanvasImageHostDestroyed(a0:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_is_gl_custom_shader_effect_resolvable")
+	public static function isGlCustomShaderEffectResolvable(a0:hl.Bytes, a1:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_is_gl_effect_resolvable")
+	public static function isGlEffectResolvable(a0:hl.Bytes, a1:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_is_gl_render_target_format_supported")
+	public static function isGlRenderTargetFormatSupported(a0:hl.Bytes, a1:Int):Bool;
+	@:hlNative("flight", "flight_is_gl_video_host_destroyed")
+	public static function isGlVideoHostDestroyed(a0:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_is_haptics_supported")
 	public static function isHapticsSupported(a0:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_is_headless_host_destroyed")
+	public static function isHeadlessHostDestroyed(a0:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_is_headless_host_software_adapter")
+	public static function isHeadlessHostSoftwareAdapter(a0:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_is_identity_color_scale_bias")
 	public static function isIdentityColorScaleBias(a0:hl.Bytes, a1:Bool):Bool;
+	@:hlNative("flight", "flight_is_image_codecs_host_destroyed")
+	public static function isImageCodecsHostDestroyed(a0:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_is_image_resource_empty")
 	public static function isImageResourceEmpty(a0:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_is_image_url_same_origin")
@@ -196,6 +218,14 @@ private extern class Bindings {
 	public static function isMotionPathAtEnd(a0:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_is_movie_clip_playing")
 	public static function isMovieClipPlaying(a0:flight._hl.FlightNode):Bool;
+	@:hlNative("flight", "flight_is_native_window_open")
+	public static function isNativeWindowOpen(a0:hl.Abstract<"FlightNativeWindow">):Bool;
+	@:hlNative("flight", "flight_is_native_window_pointer_lock_pending")
+	public static function isNativeWindowPointerLockPending(a0:hl.Abstract<"FlightNativeWindow">):Bool;
+	@:hlNative("flight", "flight_is_native_window_transparent")
+	public static function isNativeWindowTransparent(a0:hl.Abstract<"FlightNativeWindow">):Bool;
+	@:hlNative("flight", "flight_is_net_host_destroyed")
+	public static function isNetHostDestroyed(a0:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_is_node2d")
 	public static function isNode2d(a0:flight._hl.FlightNode):Bool;
 	@:hlNative("flight", "flight_is_node3d")
@@ -344,6 +374,14 @@ private extern class Bindings {
 	public static function isRiveCoreTypeDerivedFrom(a0:Int, a1:Int):Bool;
 	@:hlNative("flight", "flight_is_scene3d_hit_front_facing")
 	public static function isScene3dHitFrontFacing(a0:hl.Bytes, a1:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_is_sdl_host_gl_context_current")
+	public static function isSdlHostGlContextCurrent(a0:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_is_sdl_host_pointer_lock_pending")
+	public static function isSdlHostPointerLockPending(a0:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_is_sdl_host_transparent")
+	public static function isSdlHostTransparent(a0:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_is_sdl_service_audio_effect_registered")
+	public static function isSdlServiceAudioEffectRegistered(a0:hl.Bytes, a1:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_is_sensors_supported")
 	public static function isSensorsSupported(a0:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_is_shape_empty")
@@ -370,6 +408,8 @@ private extern class Bindings {
 	public static function isSpringSettled(a0:hl.Bytes, a1:Float, a2:Float, a3:Float):Bool;
 	@:hlNative("flight", "flight_is_storage_set_items_result_ok")
 	public static function isStorageSetItemsResultOk(a0:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_is_text_host_disposed")
+	public static function isTextHostDisposed(a0:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_is_text_layout_truncated")
 	public static function isTextLayoutTruncated(a0:hl.Bytes, a1:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_is_texture_ready__texture")
@@ -424,12 +464,24 @@ private extern class Bindings {
 	public static function isWgpuBitmapDisplacementEffectResolvable(a0:hl.Bytes, a1:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_is_wgpu_blend_mode_supported")
 	public static function isWgpuBlendModeSupported(a0:hl.Bytes, a1:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_is_wgpu_canvas_image_host_destroyed")
+	public static function isWgpuCanvasImageHostDestroyed(a0:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_is_wgpu_device_lost")
 	public static function isWgpuDeviceLost(a0:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_is_wgpu_effect_resolvable")
 	public static function isWgpuEffectResolvable(a0:hl.Bytes, a1:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_is_wgpu_image_host_destroyed")
+	public static function isWgpuImageHostDestroyed(a0:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_is_wgpu_render_texture_ready")
 	public static function isWgpuRenderTextureReady(a0:hl.Bytes, a1:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_is_wgpu_video_host_destroyed")
+	public static function isWgpuVideoHostDestroyed(a0:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_is_winit_host_pointer_lock_pending")
+	public static function isWinitHostPointerLockPending(a0:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_is_winit_host_software_adapter")
+	public static function isWinitHostSoftwareAdapter(a0:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_is_winit_host_transparent")
+	public static function isWinitHostTransparent(a0:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_is_woff2_point_on_curve")
 	public static function isWoff2PointOnCurve(a0:Int):Bool;
 	#else
@@ -465,6 +517,8 @@ private extern class Bindings {
 	public static function isAudioChannelMuted(a0:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_is_audio_channel_playing")
 	public static function isAudioChannelPlaying(a0:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_is_audio_codecs_host_disposed")
+	public static function isAudioCodecsHostDisposed(a0:cpp.Star<flight._cpp.raw.types.FlightAudioCodecsHost>):Bool;
 	@:native("flight_is_audio_resource_empty")
 	public static function isAudioResourceEmpty(a0:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_is_audio_stream_playing")
@@ -483,6 +537,8 @@ private extern class Bindings {
 	public static function isBuiltInModifierSlot(a0:cpp.ConstCharStar):Bool;
 	@:native("flight_is_button_controller_disabled")
 	public static function isButtonControllerDisabled(a0:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_is_canvas_screen_render_target")
+	public static function isCanvasScreenRenderTarget(a0:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_is_capsule_intersecting_aabb")
 	public static function isCapsuleIntersectingAabb(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_is_capsule_intersecting_capsule")
@@ -583,10 +639,28 @@ private extern class Bindings {
 	public static function isFrustumIntersectingSphere(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_is_geolocation_available")
 	public static function isGeolocationAvailable(a0:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_is_gl_bitmap_displacement_effect_resolvable")
+	public static function isGlBitmapDisplacementEffectResolvable(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_is_gl_canvas_image_host_destroyed")
+	public static function isGlCanvasImageHostDestroyed(a0:cpp.Star<flight._cpp.raw.types.FlightGlCanvasImageHost>):Bool;
+	@:native("flight_is_gl_custom_shader_effect_resolvable")
+	public static function isGlCustomShaderEffectResolvable(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_is_gl_effect_resolvable")
+	public static function isGlEffectResolvable(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_is_gl_render_target_format_supported")
+	public static function isGlRenderTargetFormatSupported(a0:cpp.Star<cpp.Void>, a1:Int):Bool;
+	@:native("flight_is_gl_video_host_destroyed")
+	public static function isGlVideoHostDestroyed(a0:cpp.Star<flight._cpp.raw.types.FlightGlVideoHost>):Bool;
 	@:native("flight_is_haptics_supported")
 	public static function isHapticsSupported(a0:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_is_headless_host_destroyed")
+	public static function isHeadlessHostDestroyed(a0:cpp.Star<flight._cpp.raw.types.FlightHeadlessHost>):Bool;
+	@:native("flight_is_headless_host_software_adapter")
+	public static function isHeadlessHostSoftwareAdapter(a0:cpp.Star<flight._cpp.raw.types.FlightHeadlessHost>):Bool;
 	@:native("flight_is_identity_color_scale_bias")
 	public static function isIdentityColorScaleBias(a0:cpp.Star<cpp.Void>, a1:Bool):Bool;
+	@:native("flight_is_image_codecs_host_destroyed")
+	public static function isImageCodecsHostDestroyed(a0:cpp.Star<flight._cpp.raw.types.FlightImageCodecsHost>):Bool;
 	@:native("flight_is_image_resource_empty")
 	public static function isImageResourceEmpty(a0:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_is_image_url_same_origin")
@@ -625,6 +699,14 @@ private extern class Bindings {
 	public static function isMotionPathAtEnd(a0:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_is_movie_clip_playing")
 	public static function isMovieClipPlaying(a0:flight._cpp.FlightNode):Bool;
+	@:native("flight_is_native_window_open")
+	public static function isNativeWindowOpen(a0:cpp.ConstStar<flight._cpp.raw.types.FlightNativeWindow>):Bool;
+	@:native("flight_is_native_window_pointer_lock_pending")
+	public static function isNativeWindowPointerLockPending(a0:cpp.ConstStar<flight._cpp.raw.types.FlightNativeWindow>):Bool;
+	@:native("flight_is_native_window_transparent")
+	public static function isNativeWindowTransparent(a0:cpp.ConstStar<flight._cpp.raw.types.FlightNativeWindow>):Bool;
+	@:native("flight_is_net_host_destroyed")
+	public static function isNetHostDestroyed(a0:cpp.Star<flight._cpp.raw.types.FlightNetHost>):Bool;
 	@:native("flight_is_node2d")
 	public static function isNode2d(a0:flight._cpp.FlightNode):Bool;
 	@:native("flight_is_node3d")
@@ -773,6 +855,14 @@ private extern class Bindings {
 	public static function isRiveCoreTypeDerivedFrom(a0:Int, a1:Int):Bool;
 	@:native("flight_is_scene3d_hit_front_facing")
 	public static function isScene3dHitFrontFacing(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_is_sdl_host_gl_context_current")
+	public static function isSdlHostGlContextCurrent(a0:cpp.Star<flight._cpp.raw.types.FlightGlContext>):Bool;
+	@:native("flight_is_sdl_host_pointer_lock_pending")
+	public static function isSdlHostPointerLockPending(a0:cpp.Star<flight._cpp.raw.types.FlightGlContext>):Bool;
+	@:native("flight_is_sdl_host_transparent")
+	public static function isSdlHostTransparent(a0:cpp.Star<flight._cpp.raw.types.FlightGlContext>):Bool;
+	@:native("flight_is_sdl_service_audio_effect_registered")
+	public static function isSdlServiceAudioEffectRegistered(a0:cpp.Star<flight._cpp.raw.types.FlightSdlServiceHost>, a1:cpp.ConstCharStar):Bool;
 	@:native("flight_is_sensors_supported")
 	public static function isSensorsSupported(a0:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_is_shape_empty")
@@ -799,6 +889,8 @@ private extern class Bindings {
 	public static function isSpringSettled(a0:cpp.Star<cpp.Void>, a1:Float, a2:Float, a3:Float):Bool;
 	@:native("flight_is_storage_set_items_result_ok")
 	public static function isStorageSetItemsResultOk(a0:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_is_text_host_disposed")
+	public static function isTextHostDisposed(a0:cpp.Star<flight._cpp.raw.types.FlightTextHost>):Bool;
 	@:native("flight_is_text_layout_truncated")
 	public static function isTextLayoutTruncated(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_is_texture_ready__texture")
@@ -853,12 +945,24 @@ private extern class Bindings {
 	public static function isWgpuBitmapDisplacementEffectResolvable(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_is_wgpu_blend_mode_supported")
 	public static function isWgpuBlendModeSupported(a0:cpp.Star<cpp.Void>, a1:cpp.ConstCharStar):Bool;
+	@:native("flight_is_wgpu_canvas_image_host_destroyed")
+	public static function isWgpuCanvasImageHostDestroyed(a0:cpp.Star<flight._cpp.raw.types.FlightWgpuCanvasImageHost>):Bool;
 	@:native("flight_is_wgpu_device_lost")
 	public static function isWgpuDeviceLost(a0:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_is_wgpu_effect_resolvable")
 	public static function isWgpuEffectResolvable(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_is_wgpu_image_host_destroyed")
+	public static function isWgpuImageHostDestroyed(a0:cpp.Star<flight._cpp.raw.types.FlightWgpuImageHost>):Bool;
 	@:native("flight_is_wgpu_render_texture_ready")
 	public static function isWgpuRenderTextureReady(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_is_wgpu_video_host_destroyed")
+	public static function isWgpuVideoHostDestroyed(a0:cpp.Star<flight._cpp.raw.types.FlightWgpuVideoHost>):Bool;
+	@:native("flight_is_winit_host_pointer_lock_pending")
+	public static function isWinitHostPointerLockPending(a0:cpp.Star<flight._cpp.raw.types.FlightWinitHost>):Bool;
+	@:native("flight_is_winit_host_software_adapter")
+	public static function isWinitHostSoftwareAdapter(a0:cpp.Star<flight._cpp.raw.types.FlightWinitHost>):Bool;
+	@:native("flight_is_winit_host_transparent")
+	public static function isWinitHostTransparent(a0:cpp.Star<flight._cpp.raw.types.FlightWinitHost>):Bool;
 	@:native("flight_is_woff2_point_on_curve")
 	public static function isWoff2PointOnCurve(a0:Int):Bool;
 	#end
@@ -993,6 +1097,14 @@ class NativeIs {
 		#end
 		return result;
 	}
+	public static inline function isAudioCodecsHostDisposed(a0:flight.nativeapi.Handles.HandleFlightAudioCodecsHost):Bool {
+		#if hl
+		var result = Bindings.isAudioCodecsHostDisposed((a0 == null ? null : a0.raw));
+		#else
+		var result = Bindings.isAudioCodecsHostDisposed((a0 == null ? null : a0.raw));
+		#end
+		return result;
+	}
 	public static inline function isAudioResourceEmpty(a0:flight.nativeapi.Handles.HandleRefOfAudioResource):Bool {
 		#if hl
 		var result = Bindings.isAudioResourceEmpty((a0 == null ? null : a0.raw));
@@ -1062,6 +1174,14 @@ class NativeIs {
 		var result = Bindings.isButtonControllerDisabled((a0 == null ? null : a0.raw));
 		#else
 		var result = Bindings.isButtonControllerDisabled((a0 == null ? null : a0.raw));
+		#end
+		return result;
+	}
+	public static inline function isCanvasScreenRenderTarget(a0:flight.nativeapi.Handles.HandleRefOfCanvasRenderTarget):Bool {
+		#if hl
+		var result = Bindings.isCanvasScreenRenderTarget((a0 == null ? null : a0.raw));
+		#else
+		var result = Bindings.isCanvasScreenRenderTarget((a0 == null ? null : a0.raw));
 		#end
 		return result;
 	}
@@ -1465,6 +1585,54 @@ class NativeIs {
 		#end
 		return result;
 	}
+	public static inline function isGlBitmapDisplacementEffectResolvable(a0:flight.nativeapi.Handles.HandleGlRenderState, a1:flight.nativeapi.Handles.HandleEffectRef):Bool {
+		#if hl
+		var result = Bindings.isGlBitmapDisplacementEffectResolvable((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw));
+		#else
+		var result = Bindings.isGlBitmapDisplacementEffectResolvable((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw));
+		#end
+		return result;
+	}
+	public static inline function isGlCanvasImageHostDestroyed(a0:flight.nativeapi.Handles.HandleFlightGlCanvasImageHost):Bool {
+		#if hl
+		var result = Bindings.isGlCanvasImageHostDestroyed((a0 == null ? null : a0.raw));
+		#else
+		var result = Bindings.isGlCanvasImageHostDestroyed((a0 == null ? null : a0.raw));
+		#end
+		return result;
+	}
+	public static inline function isGlCustomShaderEffectResolvable(a0:flight.nativeapi.Handles.HandleGlRenderState, a1:flight.nativeapi.Handles.HandleEffectRef):Bool {
+		#if hl
+		var result = Bindings.isGlCustomShaderEffectResolvable((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw));
+		#else
+		var result = Bindings.isGlCustomShaderEffectResolvable((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw));
+		#end
+		return result;
+	}
+	public static inline function isGlEffectResolvable(a0:flight.nativeapi.Handles.HandleGlRenderState, a1:flight.nativeapi.Handles.HandleEffectRef):Bool {
+		#if hl
+		var result = Bindings.isGlEffectResolvable((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw));
+		#else
+		var result = Bindings.isGlEffectResolvable((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw));
+		#end
+		return result;
+	}
+	public static inline function isGlRenderTargetFormatSupported(a0:flight.nativeapi.Handles.HandleGlRenderState, a1:Int):Bool {
+		#if hl
+		var result = Bindings.isGlRenderTargetFormatSupported((a0 == null ? null : a0.raw), a1);
+		#else
+		var result = Bindings.isGlRenderTargetFormatSupported((a0 == null ? null : a0.raw), a1);
+		#end
+		return result;
+	}
+	public static inline function isGlVideoHostDestroyed(a0:flight.nativeapi.Handles.HandleFlightGlVideoHost):Bool {
+		#if hl
+		var result = Bindings.isGlVideoHostDestroyed((a0 == null ? null : a0.raw));
+		#else
+		var result = Bindings.isGlVideoHostDestroyed((a0 == null ? null : a0.raw));
+		#end
+		return result;
+	}
 	public static inline function isHapticsSupported(a0:flight.nativeapi.Handles.HandleHostHapticsCapability):Bool {
 		#if hl
 		var result = Bindings.isHapticsSupported((a0 == null ? null : a0.raw));
@@ -1473,11 +1641,35 @@ class NativeIs {
 		#end
 		return result;
 	}
+	public static inline function isHeadlessHostDestroyed(a0:flight.nativeapi.Handles.HandleFlightHeadlessHost):Bool {
+		#if hl
+		var result = Bindings.isHeadlessHostDestroyed((a0 == null ? null : a0.raw));
+		#else
+		var result = Bindings.isHeadlessHostDestroyed((a0 == null ? null : a0.raw));
+		#end
+		return result;
+	}
+	public static inline function isHeadlessHostSoftwareAdapter(a0:flight.nativeapi.Handles.HandleFlightHeadlessHost):Bool {
+		#if hl
+		var result = Bindings.isHeadlessHostSoftwareAdapter((a0 == null ? null : a0.raw));
+		#else
+		var result = Bindings.isHeadlessHostSoftwareAdapter((a0 == null ? null : a0.raw));
+		#end
+		return result;
+	}
 	public static inline function isIdentityColorScaleBias(a0:flight.nativeapi.Handles.HandleColorScaleBias, a1:Bool):Bool {
 		#if hl
 		var result = Bindings.isIdentityColorScaleBias((a0 == null ? null : a0.raw), a1);
 		#else
 		var result = Bindings.isIdentityColorScaleBias((a0 == null ? null : a0.raw), a1);
+		#end
+		return result;
+	}
+	public static inline function isImageCodecsHostDestroyed(a0:flight.nativeapi.Handles.HandleFlightImageCodecsHost):Bool {
+		#if hl
+		var result = Bindings.isImageCodecsHostDestroyed((a0 == null ? null : a0.raw));
+		#else
+		var result = Bindings.isImageCodecsHostDestroyed((a0 == null ? null : a0.raw));
 		#end
 		return result;
 	}
@@ -1630,6 +1822,38 @@ class NativeIs {
 		var result = Bindings.isMovieClipPlaying((a0 == null ? null : a0.raw));
 		#else
 		var result = Bindings.isMovieClipPlaying((a0 == null ? null : a0.raw));
+		#end
+		return result;
+	}
+	public static inline function isNativeWindowOpen(a0:flight.nativeapi.Handles.HandleFlightNativeWindow):Bool {
+		#if hl
+		var result = Bindings.isNativeWindowOpen((a0 == null ? null : a0.raw));
+		#else
+		var result = Bindings.isNativeWindowOpen((a0 == null ? null : a0.raw));
+		#end
+		return result;
+	}
+	public static inline function isNativeWindowPointerLockPending(a0:flight.nativeapi.Handles.HandleFlightNativeWindow):Bool {
+		#if hl
+		var result = Bindings.isNativeWindowPointerLockPending((a0 == null ? null : a0.raw));
+		#else
+		var result = Bindings.isNativeWindowPointerLockPending((a0 == null ? null : a0.raw));
+		#end
+		return result;
+	}
+	public static inline function isNativeWindowTransparent(a0:flight.nativeapi.Handles.HandleFlightNativeWindow):Bool {
+		#if hl
+		var result = Bindings.isNativeWindowTransparent((a0 == null ? null : a0.raw));
+		#else
+		var result = Bindings.isNativeWindowTransparent((a0 == null ? null : a0.raw));
+		#end
+		return result;
+	}
+	public static inline function isNetHostDestroyed(a0:flight.nativeapi.Handles.HandleFlightNetHost):Bool {
+		#if hl
+		var result = Bindings.isNetHostDestroyed((a0 == null ? null : a0.raw));
+		#else
+		var result = Bindings.isNetHostDestroyed((a0 == null ? null : a0.raw));
 		#end
 		return result;
 	}
@@ -2225,6 +2449,38 @@ class NativeIs {
 		#end
 		return result;
 	}
+	public static inline function isSdlHostGlContextCurrent(a0:flight.nativeapi.Handles.HandleFlightGlContext):Bool {
+		#if hl
+		var result = Bindings.isSdlHostGlContextCurrent((a0 == null ? null : a0.raw));
+		#else
+		var result = Bindings.isSdlHostGlContextCurrent((a0 == null ? null : a0.raw));
+		#end
+		return result;
+	}
+	public static inline function isSdlHostPointerLockPending(a0:flight.nativeapi.Handles.HandleFlightGlContext):Bool {
+		#if hl
+		var result = Bindings.isSdlHostPointerLockPending((a0 == null ? null : a0.raw));
+		#else
+		var result = Bindings.isSdlHostPointerLockPending((a0 == null ? null : a0.raw));
+		#end
+		return result;
+	}
+	public static inline function isSdlHostTransparent(a0:flight.nativeapi.Handles.HandleFlightGlContext):Bool {
+		#if hl
+		var result = Bindings.isSdlHostTransparent((a0 == null ? null : a0.raw));
+		#else
+		var result = Bindings.isSdlHostTransparent((a0 == null ? null : a0.raw));
+		#end
+		return result;
+	}
+	public static inline function isSdlServiceAudioEffectRegistered(a0:flight.nativeapi.Handles.HandleFlightSdlServiceHost, a1:String):Bool {
+		#if hl
+		var result = Bindings.isSdlServiceAudioEffectRegistered((a0 == null ? null : a0.raw), (a1 == null ? null : @:privateAccess a1.toUtf8()));
+		#else
+		var result = Bindings.isSdlServiceAudioEffectRegistered((a0 == null ? null : a0.raw), (cast a1 : cpp.ConstCharStar));
+		#end
+		return result;
+	}
 	public static inline function isSensorsSupported(a0:flight.nativeapi.Handles.HandleHostSensorsCapability):Bool {
 		#if hl
 		var result = Bindings.isSensorsSupported((a0 == null ? null : a0.raw));
@@ -2326,6 +2582,14 @@ class NativeIs {
 		var result = Bindings.isStorageSetItemsResultOk((a0 == null ? null : a0.raw));
 		#else
 		var result = Bindings.isStorageSetItemsResultOk((a0 == null ? null : a0.raw));
+		#end
+		return result;
+	}
+	public static inline function isTextHostDisposed(a0:flight.nativeapi.Handles.HandleFlightTextHost):Bool {
+		#if hl
+		var result = Bindings.isTextHostDisposed((a0 == null ? null : a0.raw));
+		#else
+		var result = Bindings.isTextHostDisposed((a0 == null ? null : a0.raw));
 		#end
 		return result;
 	}
@@ -2545,6 +2809,14 @@ class NativeIs {
 		#end
 		return result;
 	}
+	public static inline function isWgpuCanvasImageHostDestroyed(a0:flight.nativeapi.Handles.HandleFlightWgpuCanvasImageHost):Bool {
+		#if hl
+		var result = Bindings.isWgpuCanvasImageHostDestroyed((a0 == null ? null : a0.raw));
+		#else
+		var result = Bindings.isWgpuCanvasImageHostDestroyed((a0 == null ? null : a0.raw));
+		#end
+		return result;
+	}
 	public static inline function isWgpuDeviceLost(a0:flight.nativeapi.Handles.HandleWgpuRenderState):Bool {
 		#if hl
 		var result = Bindings.isWgpuDeviceLost((a0 == null ? null : a0.raw));
@@ -2561,11 +2833,51 @@ class NativeIs {
 		#end
 		return result;
 	}
+	public static inline function isWgpuImageHostDestroyed(a0:flight.nativeapi.Handles.HandleFlightWgpuImageHost):Bool {
+		#if hl
+		var result = Bindings.isWgpuImageHostDestroyed((a0 == null ? null : a0.raw));
+		#else
+		var result = Bindings.isWgpuImageHostDestroyed((a0 == null ? null : a0.raw));
+		#end
+		return result;
+	}
 	public static inline function isWgpuRenderTextureReady(a0:flight.nativeapi.Handles.HandleWgpuRenderState, a1:flight.nativeapi.Handles.HandleRefOfTexture2D):Bool {
 		#if hl
 		var result = Bindings.isWgpuRenderTextureReady((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw));
 		#else
 		var result = Bindings.isWgpuRenderTextureReady((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw));
+		#end
+		return result;
+	}
+	public static inline function isWgpuVideoHostDestroyed(a0:flight.nativeapi.Handles.HandleFlightWgpuVideoHost):Bool {
+		#if hl
+		var result = Bindings.isWgpuVideoHostDestroyed((a0 == null ? null : a0.raw));
+		#else
+		var result = Bindings.isWgpuVideoHostDestroyed((a0 == null ? null : a0.raw));
+		#end
+		return result;
+	}
+	public static inline function isWinitHostPointerLockPending(a0:flight.nativeapi.Handles.HandleFlightWinitHost):Bool {
+		#if hl
+		var result = Bindings.isWinitHostPointerLockPending((a0 == null ? null : a0.raw));
+		#else
+		var result = Bindings.isWinitHostPointerLockPending((a0 == null ? null : a0.raw));
+		#end
+		return result;
+	}
+	public static inline function isWinitHostSoftwareAdapter(a0:flight.nativeapi.Handles.HandleFlightWinitHost):Bool {
+		#if hl
+		var result = Bindings.isWinitHostSoftwareAdapter((a0 == null ? null : a0.raw));
+		#else
+		var result = Bindings.isWinitHostSoftwareAdapter((a0 == null ? null : a0.raw));
+		#end
+		return result;
+	}
+	public static inline function isWinitHostTransparent(a0:flight.nativeapi.Handles.HandleFlightWinitHost):Bool {
+		#if hl
+		var result = Bindings.isWinitHostTransparent((a0 == null ? null : a0.raw));
+		#else
+		var result = Bindings.isWinitHostTransparent((a0 == null ? null : a0.raw));
 		#end
 		return result;
 	}

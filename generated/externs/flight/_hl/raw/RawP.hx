@@ -248,10 +248,24 @@ extern class RawP {
 	public static function pollAssetByteAcquisition(arg0:hl.Abstract<"FlightAssetByteAcquisition">, arg1:hl.Bytes):Int;
 	@:hlNative("flight", "flight_poll_i32_resource_load")
 	public static function pollI32ResourceLoad(arg0:hl.Abstract<"FlightI32ResourceLoad">, arg1:hl.Bytes):Int;
+	@:hlNative("flight", "flight_poll_open_directory_dialog")
+	public static function pollOpenDirectoryDialog(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_poll_open_file_dialog")
+	public static function pollOpenFileDialog(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_poll_save_file_dialog")
+	public static function pollSaveFileDialog(arg0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_pop_gl_render_state")
+	public static function popGlRenderState(arg0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_popup_tray_context_menu")
 	public static function popupTrayContextMenu(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes, arg3:hl.Bytes, arg4:hl.Bytes):Void;
 	@:hlNative("flight", "flight_prepare_angular_block")
 	public static function prepareAngularBlock(arg0:hl.Bytes, arg1:Int, arg2:Int, arg3:Int, arg4:hl.Bytes, arg5:hl.Bytes, arg6:hl.Bytes, arg7:hl.Bytes, arg8:Float):Void;
+	@:hlNative("flight", "flight_prepare_canvas_scene_2d_render")
+	public static function prepareCanvasScene2dRender(arg0:hl.Bytes, arg1:hl.Bytes, arg2:flight._hl.FlightNode):Bool;
+	@:hlNative("flight", "flight_prepare_gl_scene3d_forward_lights")
+	public static function prepareGlScene3dForwardLights(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes, arg3:hl.Bytes):Void;
+	@:hlNative("flight", "flight_prepare_gl_scene_3d_render")
+	public static function prepareGlScene3dRender(arg0:hl.Bytes, arg1:flight._hl.FlightNode, arg2:hl.Bytes, arg3:hl.Bytes, arg4:Float):hl.Bytes;
 	@:hlNative("flight", "flight_prepare_mesh_skinning")
 	public static function prepareMeshSkinning(arg0:flight._hl.FlightNode):Void;
 	@:hlNative("flight", "flight_prepare_physics_3d_contact_constraints")
@@ -278,6 +292,8 @@ extern class RawP {
 	public static function prepareWgpuScene2dRender(arg0:hl.Bytes, arg1:hl.Bytes, arg2:flight._hl.FlightNode):Bool;
 	@:hlNative("flight", "flight_prepare_wgpu_scene_3d_render")
 	public static function prepareWgpuScene3dRender(arg0:hl.Bytes, arg1:flight._hl.FlightNode, arg2:hl.Bytes, arg3:hl.Bytes, arg4:Float):hl.Bytes;
+	@:hlNative("flight", "flight_present_gl_scene3d")
+	public static function presentGlScene3d(arg0:hl.Bytes, arg1:hl.Bytes, arg2:flight._hl.FlightNode, arg3:hl.Bytes, arg4:hl.Bytes):Void;
 	@:hlNative("flight", "flight_prompt_for_geolocation_access")
 	public static function promptForGeolocationAccess(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes):Void;
 	@:hlNative("flight", "flight_publish_bounding_box_attachment_2d")
@@ -360,6 +376,8 @@ extern class RawP {
 	public static function pushFlightDocumentLayoutDescriptorList(arg0:hl.Bytes, arg1:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_push_font_url_list")
 	public static function pushFontUrlList(arg0:hl.Bytes, arg1:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_push_gl_render_state")
+	public static function pushGlRenderState(arg0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_push_json_record_list")
 	public static function pushJsonRecordList(arg0:hl.Bytes, arg1:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_push_log_sink_list")

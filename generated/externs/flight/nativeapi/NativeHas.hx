@@ -508,6 +508,22 @@ private extern class Bindings {
 	public static function hasCameraShakeOptionsRotationAmplitude(a0:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_has_camera_shake_options_translation_amplitude")
 	public static function hasCameraShakeOptionsTranslationAmplitude(a0:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_has_canvas_material_state_composite")
+	public static function hasCanvasMaterialStateComposite(a0:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_has_canvas_material_state_filter")
+	public static function hasCanvasMaterialStateFilter(a0:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_has_canvas_render_state_options_image_smoothing_enabled")
+	public static function hasCanvasRenderStateOptionsImageSmoothingEnabled(a0:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_has_canvas_render_state_options_image_smoothing_quality")
+	public static function hasCanvasRenderStateOptionsImageSmoothingQuality(a0:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_has_canvas_render_state_options_pixel_ratio")
+	public static function hasCanvasRenderStateOptionsPixelRatio(a0:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_has_canvas_render_state_options_round_pixels")
+	public static function hasCanvasRenderStateOptionsRoundPixels(a0:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_has_canvas_render_state_options_scene_graph_sync_policy")
+	public static function hasCanvasRenderStateOptionsSceneGraphSyncPolicy(a0:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_has_canvas_render_texture_pool_owner")
+	public static function hasCanvasRenderTexturePoolOwner(a0:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_has_canvas_rendering_context2_dsettings_alpha")
 	public static function hasCanvasRenderingContext2DsettingsAlpha(a0:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_has_canvas_rendering_context2_dsettings_color_space")
@@ -1008,10 +1024,48 @@ private extern class Bindings {
 	public static function hasGizmoSmartGuideResultGuideX(a0:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_has_gizmo_smart_guide_result_guide_y")
 	public static function hasGizmoSmartGuideResultGuideY(a0:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_has_gl_blend_realization_equation")
+	public static function hasGlBlendRealizationEquation(a0:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_has_gl_context_options_antialias")
 	public static function hasGlContextOptionsAntialias(a0:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_has_gl_context_options_power_preference")
 	public static function hasGlContextOptionsPowerPreference(a0:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_has_gl_cube_render_target_options_depth")
+	public static function hasGlCubeRenderTargetOptionsDepth(a0:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_has_gl_effect_runner")
+	public static function hasGlEffectRunner(a0:hl.Bytes, a1:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_has_gl_environment_capture_options_far")
+	public static function hasGlEnvironmentCaptureOptionsFar(a0:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_has_gl_environment_capture_options_near")
+	public static function hasGlEnvironmentCaptureOptionsNear(a0:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_has_gl_gaussian_blur_options_blur_x")
+	public static function hasGlGaussianBlurOptionsBlurX(a0:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_has_gl_gaussian_blur_options_blur_y")
+	public static function hasGlGaussianBlurOptionsBlurY(a0:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_has_gl_pbr_extension_shader_contribution_samples_transmission_scene_color")
+	public static function hasGlPbrExtensionShaderContributionSamplesTransmissionSceneColor(a0:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_has_gl_render_texture_pool_context_id")
+	public static function hasGlRenderTexturePoolContextId(a0:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_has_gl_scene2d_coverage")
+	public static function hasGlScene2dCoverage(a0:hl.Bytes, a1:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_has_gl_scene3d_coverage")
+	public static function hasGlScene3dCoverage(a0:hl.Bytes, a1:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_has_gl_texture_descriptor_anisotropy")
+	public static function hasGlTextureDescriptorAnisotropy(a0:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_has_gl_texture_descriptor_format")
+	public static function hasGlTextureDescriptorFormat(a0:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_has_gl_texture_descriptor_mag_filter")
+	public static function hasGlTextureDescriptorMagFilter(a0:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_has_gl_texture_descriptor_min_filter")
+	public static function hasGlTextureDescriptorMinFilter(a0:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_has_gl_texture_descriptor_mipmaps")
+	public static function hasGlTextureDescriptorMipmaps(a0:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_has_gl_texture_descriptor_premultiply_alpha")
+	public static function hasGlTextureDescriptorPremultiplyAlpha(a0:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_has_gl_texture_descriptor_wrap_s")
+	public static function hasGlTextureDescriptorWrapS(a0:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_has_gl_texture_descriptor_wrap_t")
+	public static function hasGlTextureDescriptorWrapT(a0:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_has_glass_extended_pbr_material_options_alpha_cutoff")
 	public static function hasGlassExtendedPbrMaterialOptionsAlphaCutoff(a0:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_has_glass_extended_pbr_material_options_alpha_mode")
@@ -4151,6 +4205,22 @@ private extern class Bindings {
 	public static function hasCameraShakeOptionsRotationAmplitude(a0:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_has_camera_shake_options_translation_amplitude")
 	public static function hasCameraShakeOptionsTranslationAmplitude(a0:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_has_canvas_material_state_composite")
+	public static function hasCanvasMaterialStateComposite(a0:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_has_canvas_material_state_filter")
+	public static function hasCanvasMaterialStateFilter(a0:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_has_canvas_render_state_options_image_smoothing_enabled")
+	public static function hasCanvasRenderStateOptionsImageSmoothingEnabled(a0:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_has_canvas_render_state_options_image_smoothing_quality")
+	public static function hasCanvasRenderStateOptionsImageSmoothingQuality(a0:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_has_canvas_render_state_options_pixel_ratio")
+	public static function hasCanvasRenderStateOptionsPixelRatio(a0:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_has_canvas_render_state_options_round_pixels")
+	public static function hasCanvasRenderStateOptionsRoundPixels(a0:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_has_canvas_render_state_options_scene_graph_sync_policy")
+	public static function hasCanvasRenderStateOptionsSceneGraphSyncPolicy(a0:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_has_canvas_render_texture_pool_owner")
+	public static function hasCanvasRenderTexturePoolOwner(a0:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_has_canvas_rendering_context2_dsettings_alpha")
 	public static function hasCanvasRenderingContext2DsettingsAlpha(a0:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_has_canvas_rendering_context2_dsettings_color_space")
@@ -4651,10 +4721,48 @@ private extern class Bindings {
 	public static function hasGizmoSmartGuideResultGuideX(a0:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_has_gizmo_smart_guide_result_guide_y")
 	public static function hasGizmoSmartGuideResultGuideY(a0:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_has_gl_blend_realization_equation")
+	public static function hasGlBlendRealizationEquation(a0:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_has_gl_context_options_antialias")
 	public static function hasGlContextOptionsAntialias(a0:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_has_gl_context_options_power_preference")
 	public static function hasGlContextOptionsPowerPreference(a0:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_has_gl_cube_render_target_options_depth")
+	public static function hasGlCubeRenderTargetOptionsDepth(a0:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_has_gl_effect_runner")
+	public static function hasGlEffectRunner(a0:cpp.Star<cpp.Void>, a1:cpp.ConstCharStar):Bool;
+	@:native("flight_has_gl_environment_capture_options_far")
+	public static function hasGlEnvironmentCaptureOptionsFar(a0:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_has_gl_environment_capture_options_near")
+	public static function hasGlEnvironmentCaptureOptionsNear(a0:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_has_gl_gaussian_blur_options_blur_x")
+	public static function hasGlGaussianBlurOptionsBlurX(a0:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_has_gl_gaussian_blur_options_blur_y")
+	public static function hasGlGaussianBlurOptionsBlurY(a0:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_has_gl_pbr_extension_shader_contribution_samples_transmission_scene_color")
+	public static function hasGlPbrExtensionShaderContributionSamplesTransmissionSceneColor(a0:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_has_gl_render_texture_pool_context_id")
+	public static function hasGlRenderTexturePoolContextId(a0:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_has_gl_scene2d_coverage")
+	public static function hasGlScene2dCoverage(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_has_gl_scene3d_coverage")
+	public static function hasGlScene3dCoverage(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_has_gl_texture_descriptor_anisotropy")
+	public static function hasGlTextureDescriptorAnisotropy(a0:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_has_gl_texture_descriptor_format")
+	public static function hasGlTextureDescriptorFormat(a0:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_has_gl_texture_descriptor_mag_filter")
+	public static function hasGlTextureDescriptorMagFilter(a0:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_has_gl_texture_descriptor_min_filter")
+	public static function hasGlTextureDescriptorMinFilter(a0:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_has_gl_texture_descriptor_mipmaps")
+	public static function hasGlTextureDescriptorMipmaps(a0:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_has_gl_texture_descriptor_premultiply_alpha")
+	public static function hasGlTextureDescriptorPremultiplyAlpha(a0:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_has_gl_texture_descriptor_wrap_s")
+	public static function hasGlTextureDescriptorWrapS(a0:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_has_gl_texture_descriptor_wrap_t")
+	public static function hasGlTextureDescriptorWrapT(a0:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_has_glass_extended_pbr_material_options_alpha_cutoff")
 	public static function hasGlassExtendedPbrMaterialOptionsAlphaCutoff(a0:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_has_glass_extended_pbr_material_options_alpha_mode")
@@ -9309,6 +9417,70 @@ class NativeHas {
 		#end
 		return result;
 	}
+	public static inline function hasCanvasMaterialStateComposite(a0:flight.nativeapi.Handles.HandleCanvasMaterialState):Bool {
+		#if hl
+		var result = Bindings.hasCanvasMaterialStateComposite((a0 == null ? null : a0.raw));
+		#else
+		var result = Bindings.hasCanvasMaterialStateComposite((a0 == null ? null : a0.raw));
+		#end
+		return result;
+	}
+	public static inline function hasCanvasMaterialStateFilter(a0:flight.nativeapi.Handles.HandleCanvasMaterialState):Bool {
+		#if hl
+		var result = Bindings.hasCanvasMaterialStateFilter((a0 == null ? null : a0.raw));
+		#else
+		var result = Bindings.hasCanvasMaterialStateFilter((a0 == null ? null : a0.raw));
+		#end
+		return result;
+	}
+	public static inline function hasCanvasRenderStateOptionsImageSmoothingEnabled(a0:flight.nativeapi.Handles.HandleCanvasRenderStateOptions):Bool {
+		#if hl
+		var result = Bindings.hasCanvasRenderStateOptionsImageSmoothingEnabled((a0 == null ? null : a0.raw));
+		#else
+		var result = Bindings.hasCanvasRenderStateOptionsImageSmoothingEnabled((a0 == null ? null : a0.raw));
+		#end
+		return result;
+	}
+	public static inline function hasCanvasRenderStateOptionsImageSmoothingQuality(a0:flight.nativeapi.Handles.HandleCanvasRenderStateOptions):Bool {
+		#if hl
+		var result = Bindings.hasCanvasRenderStateOptionsImageSmoothingQuality((a0 == null ? null : a0.raw));
+		#else
+		var result = Bindings.hasCanvasRenderStateOptionsImageSmoothingQuality((a0 == null ? null : a0.raw));
+		#end
+		return result;
+	}
+	public static inline function hasCanvasRenderStateOptionsPixelRatio(a0:flight.nativeapi.Handles.HandleCanvasRenderStateOptions):Bool {
+		#if hl
+		var result = Bindings.hasCanvasRenderStateOptionsPixelRatio((a0 == null ? null : a0.raw));
+		#else
+		var result = Bindings.hasCanvasRenderStateOptionsPixelRatio((a0 == null ? null : a0.raw));
+		#end
+		return result;
+	}
+	public static inline function hasCanvasRenderStateOptionsRoundPixels(a0:flight.nativeapi.Handles.HandleCanvasRenderStateOptions):Bool {
+		#if hl
+		var result = Bindings.hasCanvasRenderStateOptionsRoundPixels((a0 == null ? null : a0.raw));
+		#else
+		var result = Bindings.hasCanvasRenderStateOptionsRoundPixels((a0 == null ? null : a0.raw));
+		#end
+		return result;
+	}
+	public static inline function hasCanvasRenderStateOptionsSceneGraphSyncPolicy(a0:flight.nativeapi.Handles.HandleCanvasRenderStateOptions):Bool {
+		#if hl
+		var result = Bindings.hasCanvasRenderStateOptionsSceneGraphSyncPolicy((a0 == null ? null : a0.raw));
+		#else
+		var result = Bindings.hasCanvasRenderStateOptionsSceneGraphSyncPolicy((a0 == null ? null : a0.raw));
+		#end
+		return result;
+	}
+	public static inline function hasCanvasRenderTexturePoolOwner(a0:flight.nativeapi.Handles.HandleCanvasRenderTexturePool):Bool {
+		#if hl
+		var result = Bindings.hasCanvasRenderTexturePoolOwner((a0 == null ? null : a0.raw));
+		#else
+		var result = Bindings.hasCanvasRenderTexturePoolOwner((a0 == null ? null : a0.raw));
+		#end
+		return result;
+	}
 	public static inline function hasCanvasRenderingContext2DsettingsAlpha(a0:flight.nativeapi.Handles.HandleCanvasRenderingContext2DSettings):Bool {
 		#if hl
 		var result = Bindings.hasCanvasRenderingContext2DsettingsAlpha((a0 == null ? null : a0.raw));
@@ -11303,6 +11475,14 @@ class NativeHas {
 		#end
 		return result;
 	}
+	public static inline function hasGlBlendRealizationEquation(a0:flight.nativeapi.Handles.HandleGlBlendRealization):Bool {
+		#if hl
+		var result = Bindings.hasGlBlendRealizationEquation((a0 == null ? null : a0.raw));
+		#else
+		var result = Bindings.hasGlBlendRealizationEquation((a0 == null ? null : a0.raw));
+		#end
+		return result;
+	}
 	public static inline function hasGlContextOptionsAntialias(a0:flight.nativeapi.Handles.HandleGlContextOptions):Bool {
 		#if hl
 		var result = Bindings.hasGlContextOptionsAntialias((a0 == null ? null : a0.raw));
@@ -11316,6 +11496,150 @@ class NativeHas {
 		var result = Bindings.hasGlContextOptionsPowerPreference((a0 == null ? null : a0.raw));
 		#else
 		var result = Bindings.hasGlContextOptionsPowerPreference((a0 == null ? null : a0.raw));
+		#end
+		return result;
+	}
+	public static inline function hasGlCubeRenderTargetOptionsDepth(a0:flight.nativeapi.Handles.HandleGlCubeRenderTargetOptions):Bool {
+		#if hl
+		var result = Bindings.hasGlCubeRenderTargetOptionsDepth((a0 == null ? null : a0.raw));
+		#else
+		var result = Bindings.hasGlCubeRenderTargetOptionsDepth((a0 == null ? null : a0.raw));
+		#end
+		return result;
+	}
+	public static inline function hasGlEffectRunner(a0:flight.nativeapi.Handles.HandleGlRenderState, a1:String):Bool {
+		#if hl
+		var result = Bindings.hasGlEffectRunner((a0 == null ? null : a0.raw), (a1 == null ? null : @:privateAccess a1.toUtf8()));
+		#else
+		var result = Bindings.hasGlEffectRunner((a0 == null ? null : a0.raw), (cast a1 : cpp.ConstCharStar));
+		#end
+		return result;
+	}
+	public static inline function hasGlEnvironmentCaptureOptionsFar(a0:flight.nativeapi.Handles.HandleGlEnvironmentCaptureOptions):Bool {
+		#if hl
+		var result = Bindings.hasGlEnvironmentCaptureOptionsFar((a0 == null ? null : a0.raw));
+		#else
+		var result = Bindings.hasGlEnvironmentCaptureOptionsFar((a0 == null ? null : a0.raw));
+		#end
+		return result;
+	}
+	public static inline function hasGlEnvironmentCaptureOptionsNear(a0:flight.nativeapi.Handles.HandleGlEnvironmentCaptureOptions):Bool {
+		#if hl
+		var result = Bindings.hasGlEnvironmentCaptureOptionsNear((a0 == null ? null : a0.raw));
+		#else
+		var result = Bindings.hasGlEnvironmentCaptureOptionsNear((a0 == null ? null : a0.raw));
+		#end
+		return result;
+	}
+	public static inline function hasGlGaussianBlurOptionsBlurX(a0:flight.nativeapi.Handles.HandleGlGaussianBlurOptions):Bool {
+		#if hl
+		var result = Bindings.hasGlGaussianBlurOptionsBlurX((a0 == null ? null : a0.raw));
+		#else
+		var result = Bindings.hasGlGaussianBlurOptionsBlurX((a0 == null ? null : a0.raw));
+		#end
+		return result;
+	}
+	public static inline function hasGlGaussianBlurOptionsBlurY(a0:flight.nativeapi.Handles.HandleGlGaussianBlurOptions):Bool {
+		#if hl
+		var result = Bindings.hasGlGaussianBlurOptionsBlurY((a0 == null ? null : a0.raw));
+		#else
+		var result = Bindings.hasGlGaussianBlurOptionsBlurY((a0 == null ? null : a0.raw));
+		#end
+		return result;
+	}
+	public static inline function hasGlPbrExtensionShaderContributionSamplesTransmissionSceneColor(a0:flight.nativeapi.Handles.HandleGlPbrExtensionShaderContribution):Bool {
+		#if hl
+		var result = Bindings.hasGlPbrExtensionShaderContributionSamplesTransmissionSceneColor((a0 == null ? null : a0.raw));
+		#else
+		var result = Bindings.hasGlPbrExtensionShaderContributionSamplesTransmissionSceneColor((a0 == null ? null : a0.raw));
+		#end
+		return result;
+	}
+	public static inline function hasGlRenderTexturePoolContextId(a0:flight.nativeapi.Handles.HandleGlRenderTexturePool):Bool {
+		#if hl
+		var result = Bindings.hasGlRenderTexturePoolContextId((a0 == null ? null : a0.raw));
+		#else
+		var result = Bindings.hasGlRenderTexturePoolContextId((a0 == null ? null : a0.raw));
+		#end
+		return result;
+	}
+	public static inline function hasGlScene2dCoverage(a0:flight.nativeapi.Handles.HandleGlRenderState, a1:flight.nativeapi.Handles.HandleScene2DKindUsage):Bool {
+		#if hl
+		var result = Bindings.hasGlScene2dCoverage((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw));
+		#else
+		var result = Bindings.hasGlScene2dCoverage((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw));
+		#end
+		return result;
+	}
+	public static inline function hasGlScene3dCoverage(a0:flight.nativeapi.Handles.HandleGlRenderState, a1:flight.nativeapi.Handles.HandleScene3DKindUsage):Bool {
+		#if hl
+		var result = Bindings.hasGlScene3dCoverage((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw));
+		#else
+		var result = Bindings.hasGlScene3dCoverage((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw));
+		#end
+		return result;
+	}
+	public static inline function hasGlTextureDescriptorAnisotropy(a0:flight.nativeapi.Handles.HandleGlTextureDescriptor):Bool {
+		#if hl
+		var result = Bindings.hasGlTextureDescriptorAnisotropy((a0 == null ? null : a0.raw));
+		#else
+		var result = Bindings.hasGlTextureDescriptorAnisotropy((a0 == null ? null : a0.raw));
+		#end
+		return result;
+	}
+	public static inline function hasGlTextureDescriptorFormat(a0:flight.nativeapi.Handles.HandleGlTextureDescriptor):Bool {
+		#if hl
+		var result = Bindings.hasGlTextureDescriptorFormat((a0 == null ? null : a0.raw));
+		#else
+		var result = Bindings.hasGlTextureDescriptorFormat((a0 == null ? null : a0.raw));
+		#end
+		return result;
+	}
+	public static inline function hasGlTextureDescriptorMagFilter(a0:flight.nativeapi.Handles.HandleGlTextureDescriptor):Bool {
+		#if hl
+		var result = Bindings.hasGlTextureDescriptorMagFilter((a0 == null ? null : a0.raw));
+		#else
+		var result = Bindings.hasGlTextureDescriptorMagFilter((a0 == null ? null : a0.raw));
+		#end
+		return result;
+	}
+	public static inline function hasGlTextureDescriptorMinFilter(a0:flight.nativeapi.Handles.HandleGlTextureDescriptor):Bool {
+		#if hl
+		var result = Bindings.hasGlTextureDescriptorMinFilter((a0 == null ? null : a0.raw));
+		#else
+		var result = Bindings.hasGlTextureDescriptorMinFilter((a0 == null ? null : a0.raw));
+		#end
+		return result;
+	}
+	public static inline function hasGlTextureDescriptorMipmaps(a0:flight.nativeapi.Handles.HandleGlTextureDescriptor):Bool {
+		#if hl
+		var result = Bindings.hasGlTextureDescriptorMipmaps((a0 == null ? null : a0.raw));
+		#else
+		var result = Bindings.hasGlTextureDescriptorMipmaps((a0 == null ? null : a0.raw));
+		#end
+		return result;
+	}
+	public static inline function hasGlTextureDescriptorPremultiplyAlpha(a0:flight.nativeapi.Handles.HandleGlTextureDescriptor):Bool {
+		#if hl
+		var result = Bindings.hasGlTextureDescriptorPremultiplyAlpha((a0 == null ? null : a0.raw));
+		#else
+		var result = Bindings.hasGlTextureDescriptorPremultiplyAlpha((a0 == null ? null : a0.raw));
+		#end
+		return result;
+	}
+	public static inline function hasGlTextureDescriptorWrapS(a0:flight.nativeapi.Handles.HandleGlTextureDescriptor):Bool {
+		#if hl
+		var result = Bindings.hasGlTextureDescriptorWrapS((a0 == null ? null : a0.raw));
+		#else
+		var result = Bindings.hasGlTextureDescriptorWrapS((a0 == null ? null : a0.raw));
+		#end
+		return result;
+	}
+	public static inline function hasGlTextureDescriptorWrapT(a0:flight.nativeapi.Handles.HandleGlTextureDescriptor):Bool {
+		#if hl
+		var result = Bindings.hasGlTextureDescriptorWrapT((a0 == null ? null : a0.raw));
+		#else
+		var result = Bindings.hasGlTextureDescriptorWrapT((a0 == null ? null : a0.raw));
 		#end
 		return result;
 	}

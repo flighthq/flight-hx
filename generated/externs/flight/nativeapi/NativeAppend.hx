@@ -6,6 +6,16 @@ private extern class Bindings {
 	#if hl
 	@:hlNative("flight", "flight_append_collada_materials")
 	public static function appendColladaMaterials(a0:hl.Bytes, a1:hl.Bytes, a2:hl.Bytes, a3:hl.Bytes, a4:hl.Bytes, a5:hl.Bytes):Void;
+	@:hlNative("flight", "flight_append_gl_custom_render_pipeline_texture_unit")
+	public static function appendGlCustomRenderPipelineTextureUnit(a0:hl.Bytes, a1:hl.Bytes, a2:Int):Bool;
+	@:hlNative("flight", "flight_append_gl_custom_render_pipeline_uniform_block")
+	public static function appendGlCustomRenderPipelineUniformBlock(a0:hl.Bytes, a1:hl.Bytes, a2:Int):Bool;
+	@:hlNative("flight", "flight_append_gl_custom_render_pipeline_vertex_attribute")
+	public static function appendGlCustomRenderPipelineVertexAttribute(a0:hl.Bytes, a1:Int, a2:haxe.Int64, a3:Int):Bool;
+	@:hlNative("flight", "flight_append_gl_custom_render_pipeline_vertex_buffer")
+	public static function appendGlCustomRenderPipelineVertexBuffer(a0:hl.Bytes, a1:haxe.Int64, a2:Int):Bool;
+	@:hlNative("flight", "flight_append_gl_render_texture_descriptor_list")
+	public static function appendGlRenderTextureDescriptorList(a0:hl.Bytes, a1:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_append_import_diagnostic")
 	public static function appendImportDiagnostic(a0:hl.Bytes, a1:Int, a2:hl.Bytes, a3:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_append_instanced_mesh_instance")
@@ -76,6 +86,8 @@ private extern class Bindings {
 	public static function appendRotationMatrix4(a0:hl.Bytes, a1:hl.Bytes, a2:Float, a3:hl.Bytes, a4:hl.Bytes):Void;
 	@:hlNative("flight", "flight_append_scale_matrix4")
 	public static function appendScaleMatrix4(a0:hl.Bytes, a1:hl.Bytes, a2:Float, a3:Float, a4:Float):Void;
+	@:hlNative("flight", "flight_append_scene3_dlights_point_light")
+	public static function appendScene3DlightsPointLight(a0:hl.Bytes, a1:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_append_scene_coverage_catalog_registration")
 	public static function appendSceneCoverageCatalogRegistration(a0:hl.Bytes, a1:hl.Bytes, a2:Int, a3:hl.Bytes, a4:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_append_shape_arc")
@@ -163,6 +175,16 @@ private extern class Bindings {
 	#else
 	@:native("flight_append_collada_materials")
 	public static function appendColladaMaterials(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:cpp.Star<cpp.Void>, a3:cpp.Star<cpp.Void>, a4:cpp.ConstCharStar, a5:cpp.Star<cpp.Void>):Void;
+	@:native("flight_append_gl_custom_render_pipeline_texture_unit")
+	public static function appendGlCustomRenderPipelineTextureUnit(a0:cpp.Star<cpp.Void>, a1:cpp.ConstCharStar, a2:Int):Bool;
+	@:native("flight_append_gl_custom_render_pipeline_uniform_block")
+	public static function appendGlCustomRenderPipelineUniformBlock(a0:cpp.Star<cpp.Void>, a1:cpp.ConstCharStar, a2:Int):Bool;
+	@:native("flight_append_gl_custom_render_pipeline_vertex_attribute")
+	public static function appendGlCustomRenderPipelineVertexAttribute(a0:cpp.Star<cpp.Void>, a1:Int, a2:haxe.Int64, a3:Int):Bool;
+	@:native("flight_append_gl_custom_render_pipeline_vertex_buffer")
+	public static function appendGlCustomRenderPipelineVertexBuffer(a0:cpp.Star<cpp.Void>, a1:haxe.Int64, a2:Int):Bool;
+	@:native("flight_append_gl_render_texture_descriptor_list")
+	public static function appendGlRenderTextureDescriptorList(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_append_import_diagnostic")
 	public static function appendImportDiagnostic(a0:cpp.Star<cpp.Void>, a1:Int, a2:cpp.ConstCharStar, a3:cpp.ConstCharStar):Bool;
 	@:native("flight_append_instanced_mesh_instance")
@@ -233,6 +255,8 @@ private extern class Bindings {
 	public static function appendRotationMatrix4(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Float, a3:cpp.Star<cpp.Void>, a4:cpp.Star<cpp.Void>):Void;
 	@:native("flight_append_scale_matrix4")
 	public static function appendScaleMatrix4(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Float, a3:Float, a4:Float):Void;
+	@:native("flight_append_scene3_dlights_point_light")
+	public static function appendScene3DlightsPointLight(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_append_scene_coverage_catalog_registration")
 	public static function appendSceneCoverageCatalogRegistration(a0:cpp.Star<cpp.Void>, a1:cpp.ConstCharStar, a2:Int, a3:cpp.ConstCharStar, a4:cpp.ConstCharStar):Bool;
 	@:native("flight_append_shape_arc")
@@ -327,6 +351,46 @@ class NativeAppend {
 		#else
 		Bindings.appendColladaMaterials((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), (a2 == null ? null : a2.raw), (a3 == null ? null : a3.raw), (cast a4 : cpp.ConstCharStar), (a5 == null ? null : a5.raw));
 		#end
+	}
+	public static inline function appendGlCustomRenderPipelineTextureUnit(a0:flight.nativeapi.Handles.HandleGlCustomRenderPipelineDescriptor, a1:String, a2:Int):Bool {
+		#if hl
+		var result = Bindings.appendGlCustomRenderPipelineTextureUnit((a0 == null ? null : a0.raw), (a1 == null ? null : @:privateAccess a1.toUtf8()), a2);
+		#else
+		var result = Bindings.appendGlCustomRenderPipelineTextureUnit((a0 == null ? null : a0.raw), (cast a1 : cpp.ConstCharStar), a2);
+		#end
+		return result;
+	}
+	public static inline function appendGlCustomRenderPipelineUniformBlock(a0:flight.nativeapi.Handles.HandleGlCustomRenderPipelineDescriptor, a1:String, a2:Int):Bool {
+		#if hl
+		var result = Bindings.appendGlCustomRenderPipelineUniformBlock((a0 == null ? null : a0.raw), (a1 == null ? null : @:privateAccess a1.toUtf8()), a2);
+		#else
+		var result = Bindings.appendGlCustomRenderPipelineUniformBlock((a0 == null ? null : a0.raw), (cast a1 : cpp.ConstCharStar), a2);
+		#end
+		return result;
+	}
+	public static inline function appendGlCustomRenderPipelineVertexAttribute(a0:flight.nativeapi.Handles.HandleGlCustomRenderPipelineDescriptor, a1:Int, a2:haxe.Int64, a3:Int):Bool {
+		#if hl
+		var result = Bindings.appendGlCustomRenderPipelineVertexAttribute((a0 == null ? null : a0.raw), a1, a2, a3);
+		#else
+		var result = Bindings.appendGlCustomRenderPipelineVertexAttribute((a0 == null ? null : a0.raw), a1, a2, a3);
+		#end
+		return result;
+	}
+	public static inline function appendGlCustomRenderPipelineVertexBuffer(a0:flight.nativeapi.Handles.HandleGlCustomRenderPipelineDescriptor, a1:haxe.Int64, a2:Int):Bool {
+		#if hl
+		var result = Bindings.appendGlCustomRenderPipelineVertexBuffer((a0 == null ? null : a0.raw), a1, a2);
+		#else
+		var result = Bindings.appendGlCustomRenderPipelineVertexBuffer((a0 == null ? null : a0.raw), a1, a2);
+		#end
+		return result;
+	}
+	public static inline function appendGlRenderTextureDescriptorList(a0:flight.nativeapi.Handles.HandleFfiGlRenderTextureDescriptorList, a1:flight.nativeapi.Handles.HandleRenderTargetDescriptor):Bool {
+		#if hl
+		var result = Bindings.appendGlRenderTextureDescriptorList((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw));
+		#else
+		var result = Bindings.appendGlRenderTextureDescriptorList((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw));
+		#end
+		return result;
 	}
 	public static inline function appendImportDiagnostic(a0:flight.nativeapi.Handles.HandleFfiImportDiagnosticList, a1:Int, a2:String, a3:String):Bool {
 		#if hl
@@ -591,6 +655,14 @@ class NativeAppend {
 		#else
 		Bindings.appendScaleMatrix4((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2, a3, a4);
 		#end
+	}
+	public static inline function appendScene3DlightsPointLight(a0:flight.nativeapi.Handles.HandleScene3DLights, a1:flight.nativeapi.Handles.HandlePointLight):Bool {
+		#if hl
+		var result = Bindings.appendScene3DlightsPointLight((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw));
+		#else
+		var result = Bindings.appendScene3DlightsPointLight((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw));
+		#end
+		return result;
 	}
 	public static inline function appendSceneCoverageCatalogRegistration(a0:flight.nativeapi.Handles.HandleSceneCoverageCatalog, a1:String, a2:Int, a3:String, a4:String):Bool {
 		#if hl

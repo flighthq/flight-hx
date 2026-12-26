@@ -36,6 +36,8 @@ private extern class Bindings {
 	public static function pushFlowState(a0:hl.Bytes, a1:hl.Bytes, a2:hl.Bytes):Void;
 	@:hlNative("flight", "flight_push_font_url_list")
 	public static function pushFontUrlList(a0:hl.Bytes, a1:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_push_gl_render_state")
+	public static function pushGlRenderState(a0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_push_json_record_list")
 	public static function pushJsonRecordList(a0:hl.Bytes, a1:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_push_log_sink_list")
@@ -91,6 +93,8 @@ private extern class Bindings {
 	public static function pushFlowState(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:cpp.Star<cpp.Void>):Void;
 	@:native("flight_push_font_url_list")
 	public static function pushFontUrlList(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_push_gl_render_state")
+	public static function pushGlRenderState(a0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_push_json_record_list")
 	public static function pushJsonRecordList(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_push_log_sink_list")
@@ -243,6 +247,13 @@ class NativePush {
 		var result = Bindings.pushFontUrlList((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw));
 		#end
 		return result;
+	}
+	public static inline function pushGlRenderState(a0:flight.nativeapi.Handles.HandleGlRenderState):Void {
+		#if hl
+		Bindings.pushGlRenderState((a0 == null ? null : a0.raw));
+		#else
+		Bindings.pushGlRenderState((a0 == null ? null : a0.raw));
+		#end
 	}
 	public static inline function pushJsonRecordList(a0:flight.nativeapi.Handles.HandleVecOfJsonRecord, a1:flight.nativeapi.Handles.HandleJsonRecord):Bool {
 		#if hl

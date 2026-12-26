@@ -2,6 +2,120 @@ package flight._cpp.raw;
 
 // Raw externs generated from the native surface for C functions no typed extern binds.
 extern class RawC1 {
+	@:native("flight_create_ref_notification_string_signal")
+	public static function createRefNotificationStringSignal():cpp.Star<cpp.Void>;
+	@:native("flight_create_ref_notification_string_string_signal")
+	public static function createRefNotificationStringStringSignal():cpp.Star<cpp.Void>;
+	@:native("flight_create_ref_tree_view_controller_item_bool_signal")
+	public static function createRefTreeViewControllerItemBoolSignal():cpp.Star<cpp.Void>;
+	@:native("flight_create_region_attachment_2d")
+	public static function createRegionAttachment2d():cpp.Star<cpp.Void>;
+	@:native("flight_create_relative_time_format_options")
+	public static function createRelativeTimeFormatOptions():cpp.Star<cpp.Void>;
+	@:native("flight_create_render_cache")
+	public static function createRenderCache():cpp.Star<cpp.Void>;
+	@:native("flight_create_render_cache_refresh_options")
+	public static function createRenderCacheRefreshOptions():cpp.Star<cpp.Void>;
+	@:native("flight_create_render_registry_table_kind_signal")
+	public static function createRenderRegistryTableKindSignal():cpp.Star<cpp.Void>;
+	@:native("flight_create_render_target")
+	public static function createRenderTarget():cpp.Star<cpp.Void>;
+	@:native("flight_create_render_target_clear_color")
+	public static function createRenderTargetClearColor(arg0:Single, arg1:Single, arg2:Single, arg3:Single):cpp.Star<cpp.Void>;
+	@:native("flight_create_render_target_descriptor")
+	public static function createRenderTargetDescriptor():cpp.Star<cpp.Void>;
+	@:native("flight_create_render_target_size")
+	public static function createRenderTargetSize():cpp.Star<cpp.Void>;
+	@:native("flight_create_render_texture")
+	public static function createRenderTexture(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	@:native("flight_create_replace_text_input_options")
+	public static function createReplaceTextInputOptions():cpp.Star<cpp.Void>;
+	@:native("flight_create_requirement_catalog_entry")
+	public static function createRequirementCatalogEntry(arg0:cpp.ConstCharStar, arg1:cpp.ConstCharStar, arg2:cpp.ConstCharStar, arg3:cpp.ConstCharStar, arg4:cpp.ConstCharStar):cpp.Star<cpp.Void>;
+	@:native("flight_create_requirement_catalog_entry_list")
+	public static function createRequirementCatalogEntryList():cpp.Star<cpp.Void>;
+	@:native("flight_create_requirement_list")
+	public static function createRequirementList():cpp.Star<cpp.Void>;
+	@:native("flight_create_requirement_set")
+	public static function createRequirementSet(arg0:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Char>>, arg1:Int, arg2:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	@:native("flight_create_resolve_scene_3d_resources_options")
+	public static function createResolveScene3dResourcesOptions():cpp.Star<cpp.Void>;
+	@:native("flight_create_resource_load_bytes")
+	public static function createResourceLoadBytes():cpp.Star<cpp.Void>;
+	@:native("flight_create_resource_load_counts")
+	public static function createResourceLoadCounts():cpp.Star<cpp.Void>;
+	@:native("flight_create_resource_load_reports_signal")
+	public static function createResourceLoadReportsSignal():cpp.Star<cpp.Void>;
+	@:native("flight_create_resource_loader")
+	public static function createResourceLoader(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	@:native("flight_create_resource_loader_context")
+	public static function createResourceLoaderContext(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	@:native("flight_create_resource_loader_options")
+	public static function createResourceLoaderOptions():cpp.Star<cpp.Void>;
+	@:native("flight_create_rich_text")
+	public static function createRichText(arg0:cpp.Star<cpp.Void>):flight._cpp.FlightNode;
+	@:native("flight_create_rigid_body_3d")
+	public static function createRigidBody3d():cpp.Star<cpp.Void>;
+	@:native("flight_create_rim_modifier_options")
+	public static function createRimModifierOptions(arg0:Int):cpp.Star<cpp.Void>;
+	@:native("flight_create_ring_mesh_geometry")
+	public static function createRingMeshGeometry(arg0:Float, arg1:Float, arg2:Int):cpp.Star<cpp.Void>;
+	@:native("flight_create_rive_animation_clips")
+	public static function createRiveAnimationClips(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:cpp.Star<cpp.Void>, arg3:flight._cpp.FlightNodePointerArray, arg4:Int, arg5:cpp.Star<cpp.Void>, arg6:cpp.Star<cpp.Void>, arg7:cpp.Star<cpp.Void>, arg8:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	@:native("flight_create_rive_animation_clips_result_free")
+	public static function createRiveAnimationClipsResultFree(arg0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_create_rive_animation_clips_result_get")
+	public static function createRiveAnimationClipsResultGet(arg0:cpp.Star<cpp.Void>, arg1:Int):cpp.Star<cpp.Void>;
+	@:native("flight_create_rive_animation_clips_result_len")
+	public static function createRiveAnimationClipsResultLen(arg0:cpp.Star<cpp.Void>):Int;
+	@:native("flight_create_rive_artboard_graph")
+	public static function createRiveArtboardGraph():cpp.Star<cpp.Void>;
+	@:native("flight_create_rive_core_object_list")
+	public static function createRiveCoreObjectList():cpp.Star<cpp.Void>;
+	@:native("flight_create_rive_document_import_result")
+	public static function createRiveDocumentImportResult(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.UInt8>, arg2:Int, arg3:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	@:native("flight_create_rive_import_options")
+	public static function createRiveImportOptions():cpp.Star<cpp.Void>;
+	@:native("flight_create_rive_object_graph")
+	public static function createRiveObjectGraph(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	@:native("flight_create_rive_object_range")
+	public static function createRiveObjectRange(arg0:Int, arg1:Int):cpp.Star<cpp.Void>;
+	@:native("flight_create_rive_path")
+	public static function createRivePath(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int, arg3:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	@:native("flight_create_rive_path_record")
+	public static function createRivePathRecord(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	@:native("flight_create_rive_path_record_from_commands")
+	public static function createRivePathRecordFromCommands(arg0:cpp.RawConstPointer<cpp.UInt8>, arg1:Int, arg2:cpp.RawConstPointer<cpp.Float64>, arg3:Int, arg4:Int, arg5:Int):cpp.Star<cpp.Void>;
+	@:native("flight_create_rive_rich_text")
+	public static function createRiveRichText(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Char>>, arg3:Int, arg4:cpp.Star<cpp.Void>):flight._cpp.FlightNode;
+	@:native("flight_create_rive_skin_2d")
+	public static function createRiveSkin2d(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:cpp.RawConstPointer<cpp.Int32>, arg3:Int, arg4:cpp.Star<cpp.Void>, arg5:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	@:native("flight_create_rive_weighted_point")
+	public static function createRiveWeightedPoint(arg0:Int, arg1:Int, arg2:Float, arg3:Float):cpp.Star<cpp.Void>;
+	@:native("flight_create_rotation_rate_reading_signal")
+	public static function createRotationRateReadingSignal():cpp.Star<cpp.Void>;
+	@:native("flight_create_safe_area_insets")
+	public static function createSafeAreaInsets():cpp.Star<cpp.Void>;
+	@:native("flight_create_sampled_log_sink")
+	public static function createSampledLogSink(arg0:cpp.Star<cpp.Void>, arg1:Int):cpp.Star<cpp.Void>;
+	@:native("flight_create_save_file_dialog_options")
+	public static function createSaveFileDialogOptions():cpp.Star<cpp.Void>;
+	@:native("flight_create_scale_9_shape_paint_explanation")
+	public static function createScale9ShapePaintExplanation():cpp.Star<cpp.Void>;
+	@:native("flight_create_scene2d_audio_resource_load_progress_signal")
+	public static function createScene2dAudioResourceLoadProgressSignal():cpp.Star<cpp.Void>;
+	@:native("flight_create_scene2d_document_fetch_progress_signal")
+	public static function createScene2dDocumentFetchProgressSignal():cpp.Star<cpp.Void>;
+	@:native("flight_create_scene2d_document_fetcher")
+	public static function createScene2dDocumentFetcher(arg0:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.SizeT->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>):cpp.Star<cpp.Void>;
+	@:native("flight_create_scene2d_document_from_rive_document")
+	public static function createScene2dDocumentFromRiveDocument(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.UInt8>, arg2:Int, arg3:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	@:native("flight_create_scene_2d_document_import_context")
+	public static function createScene2dDocumentImportContext():cpp.Star<cpp.Void>;
+	@:native("flight_create_scene_2d_document_load_options")
+	public static function createScene2dDocumentLoadOptions():cpp.Star<cpp.Void>;
+	@:native("flight_create_scene2d_fit_context")
+	public static function createScene2dFitContext(arg0:flight._cpp.FlightNode, arg1:Int, arg2:Int):cpp.Star<cpp.Void>;
 	@:native("flight_create_scene2d_from_lottie_document")
 	public static function createScene2dFromLottieDocument(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_create_scene2d_from_lottie_document_with_registry")
@@ -882,10 +996,14 @@ extern class RawC1 {
 	public static function createWgpuBlendRealization(arg0:Int, arg1:Int, arg2:Int, arg3:Int, arg4:Int, arg5:Int):cpp.Star<cpp.Void>;
 	@:native("flight_create_wgpu_buffer")
 	public static function createWgpuBuffer(arg0:cpp.Star<cpp.Void>, arg1:haxe.Int64, arg2:Int):cpp.Star<flight._cpp.raw.types.FlightWgpuBuffer>;
+	@:native("flight_create_wgpu_canvas_shape_rasterizer")
+	public static function createWgpuCanvasShapeRasterizer(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_create_wgpu_color_lut_texture_cache")
 	public static function createWgpuColorLutTextureCache():cpp.Star<cpp.Void>;
 	@:native("flight_create_wgpu_compressed_texture_support")
 	public static function createWgpuCompressedTextureSupport():cpp.Star<cpp.Void>;
+	@:native("flight_create_wgpu_custom_draw_render_pipeline")
+	public static function createWgpuCustomDrawRenderPipeline(arg0:cpp.Star<flight._cpp.raw.types.FlightWgpuCustomDrawHandle>, arg1:cpp.ConstStar<flight._cpp.raw.types.FlightWgpuRenderPipelineDescriptor>):cpp.Star<flight._cpp.raw.types.FlightWgpuRenderPipeline>;
 	@:native("flight_create_wgpu_custom_render_target")
 	public static function createWgpuCustomRenderTarget(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>):cpp.Star<flight._cpp.raw.types.FlightWgpuCustomRenderTarget>;
 	@:native("flight_create_wgpu_device_lost_info_signal")
@@ -942,6 +1060,10 @@ extern class RawC1 {
 	public static function createWgpuShapeRasterizer(arg0:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.SizeT->cpp.UInt32, cpp.abi.Abi>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>):cpp.Star<flight._cpp.raw.types.FlightWgpuShapeRasterizer>;
 	@:native("flight_create_wgpu_shape_renderer_data")
 	public static function createWgpuShapeRendererData():cpp.Star<cpp.Void>;
+	@:native("flight_create_wgpu_surface")
+	public static function createWgpuSurface(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Float, arg3:Float, arg4:cpp.Star<cpp.Void>, arg5:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, arg6:cpp.Star<cpp.Void>):Void;
+	@:native("flight_create_wgpu_surface_from_native_handle")
+	public static function createWgpuSurfaceFromNativeHandle(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, arg4:cpp.Star<cpp.Void>):Void;
 	@:native("flight_create_wgpu_texture")
 	public static function createWgpuTexture(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_create_wgpu_texture_descriptor")

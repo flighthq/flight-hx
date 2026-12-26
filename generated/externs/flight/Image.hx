@@ -60,6 +60,17 @@ extern inline function createImageResourceFromBitmap(hostImage:HostImageCapabili
 #end
 }
 #end
+#if (hl || cpp)
+extern inline function captureBitmapFromImageResource(hostBitmapReadback:HostBitmapReadbackCapability, resource:Dynamic):Bitmap {
+#if hl
+	return flight._hl._fn.Image.captureBitmapFromImageResource(hostBitmapReadback, resource);
+#elseif cpp
+	return flight._cpp._fn.Image.captureBitmapFromImageResource(hostBitmapReadback, resource);
+#else
+	#error "flight.Image: no backend for this target."
+#end
+}
+#end
 #if (js && flight_esm)
 extern inline function isImageUrlSameOrigin(url:String, context:ImageUrlOriginContext):Bool {
 	return flight._js._fn.Image.isImageUrlSameOrigin(url, context);

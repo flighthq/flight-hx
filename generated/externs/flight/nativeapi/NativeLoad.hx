@@ -18,6 +18,8 @@ private extern class Bindings {
 	public static function loadAudioResourceFromUrls(a0:hl.Bytes, a1:hl.Bytes, a2:hl.Bytes, a3:hl.Bytes, a4:Int, a5:hl.Bytes, a6:hl.Bytes, a7:hl.Bytes, a8:hl.Bytes, a9:hl.Bytes):Void;
 	@:hlNative("flight", "flight_load_bytes")
 	public static function loadBytes(a0:hl.Bytes, a1:hl.Bytes, a2:hl.Bytes, a3:hl.Bytes, a4:hl.Bytes, a5:hl.Bytes):Void;
+	@:hlNative("flight", "flight_load_font_bytes_with_text_host")
+	public static function loadFontBytesWithTextHost(a0:hl.Bytes, a1:hl.Bytes, a2:hl.Bytes, a3:Int, a4:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_load_font_resource_from_bytes")
 	public static function loadFontResourceFromBytes(a0:hl.Bytes, a1:hl.Bytes, a2:hl.Bytes, a3:hl.Bytes, a4:hl.Bytes):Void;
 	@:hlNative("flight", "flight_load_font_resource_from_name")
@@ -99,6 +101,8 @@ private extern class Bindings {
 	public static function loadAudioResourceFromUrls(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:cpp.Star<cpp.Void>, a3:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, a4:Int, a5:cpp.Star<cpp.Void>, a6:cpp.Star<cpp.Void>, a7:cpp.Star<cpp.Void>, a8:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, a9:cpp.Star<cpp.Void>):Void;
 	@:native("flight_load_bytes")
 	public static function loadBytes(a0:cpp.Star<cpp.Void>, a1:cpp.ConstCharStar, a2:cpp.Star<cpp.Void>, a3:cpp.Star<cpp.Void>, a4:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, a5:cpp.Star<cpp.Void>):Void;
+	@:native("flight_load_font_bytes_with_text_host")
+	public static function loadFontBytesWithTextHost(a0:cpp.Star<flight._cpp.raw.types.FlightTextHost>, a1:cpp.ConstCharStar, a2:cpp.RawConstPointer<cpp.UInt8>, a3:Int, a4:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_load_font_resource_from_bytes")
 	public static function loadFontResourceFromBytes(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:cpp.Star<cpp.Void>, a3:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, a4:cpp.Star<cpp.Void>):Void;
 	@:native("flight_load_font_resource_from_name")
@@ -218,6 +222,14 @@ class NativeLoad {
 		#else
 		Bindings.loadBytes((a0 == null ? null : a0.raw), (cast a1 : cpp.ConstCharStar), (a2 == null ? null : a2.raw), (a3 == null ? null : a3.raw), (a4 == null ? null : a4.raw), (a5 == null ? null : a5.raw));
 		#end
+	}
+	public static inline function loadFontBytesWithTextHost(a0:flight.nativeapi.Handles.HandleFlightTextHost, a1:String, a2:flight.nativeapi.Handles.HandleUint8TConst, a3:Int, a4:flight.nativeapi.Handles.Handleflight_host_text_TextHostFaceOptions):Bool {
+		#if hl
+		var result = Bindings.loadFontBytesWithTextHost((a0 == null ? null : a0.raw), (a1 == null ? null : @:privateAccess a1.toUtf8()), (a2 == null ? null : a2.raw), a3, (a4 == null ? null : a4.raw));
+		#else
+		var result = Bindings.loadFontBytesWithTextHost((a0 == null ? null : a0.raw), (cast a1 : cpp.ConstCharStar), (a2 == null ? null : a2.raw), a3, (a4 == null ? null : a4.raw));
+		#end
+		return result;
 	}
 	public static inline function loadFontResourceFromBytes(a0:flight.nativeapi.Handles.HandleHostFontLoadingCapability, a1:flight.nativeapi.Handles.HandleFontResource, a2:flight.nativeapi.Handles.HandleArrayBufferView, a3:flight.nativeapi.Handles.CallbackLoadFontResourceFromBytesArg3, a4:flight.nativeapi.Handles.HandleOpaque):Void {
 		#if hl

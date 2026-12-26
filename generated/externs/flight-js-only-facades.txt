@@ -20,7 +20,6 @@ flight.CanvasRenderPass
 flight.CanvasRenderPassViewport
 flight.CanvasRenderRegistries
 flight.CanvasRenderState
-flight.CanvasRenderStateOptions
 flight.CanvasRenderStateRuntime
 flight.CanvasRenderTarget
 flight.CanvasRenderTargetPool
@@ -32,15 +31,12 @@ flight.CanvasRenderTextureStatus
 flight.CanvasSavedBlendMode
 flight.CanvasSavedPassState
 flight.CanvasScreenRenderTarget
-flight.CanvasShapeCommand
-flight.CanvasShapeDrawState
 flight.CanvasShapeHandler
 flight.CanvasTextInputOverlay
 flight.CanvasTextShaperBackend
 flight.CanvasTextureRenderTarget
 flight.CanvasTextureResolver
 flight.CanvasTextureResolvers
-flight.CanvasView
 flight.CapacitorAndroidAppCapabilities
 flight.CapacitorApi
 flight.CapacitorAppCapabilitiesFor
@@ -178,7 +174,6 @@ flight.FallbackUnavailableSceneCoverageEntry
 flight.FileOpenDialogResult
 flight.FileSaveDialogResult
 flight.FullscreenTargetHandle
-flight.GlContext
 flight.HostAccessibilityCapabilities
 flight.HostAppBadgeCapability
 flight.HostAppCapabilities
@@ -198,7 +193,6 @@ flight.HostCompressCapabilities
 flight.HostCompressDeflateCapability
 flight.HostCompressLzmaCapability
 flight.HostConnectivityCapabilities
-flight.HostConnectivityReachabilityCapability
 flight.HostDecompressBrotliCapability
 flight.HostDecompressCapabilities
 flight.HostDecompressDeflateCapability
@@ -237,7 +231,6 @@ flight.HostMidiAccessCapability
 flight.HostMidiCapabilities
 flight.HostMidiPermissionCapability
 flight.HostNetCapabilities
-flight.HostNetCapability
 flight.HostNotificationActionCapability
 flight.HostNotificationActiveListCapability
 flight.HostNotificationCapabilities
@@ -278,9 +271,6 @@ flight.HostShortcutCapabilities
 flight.HostShortcutQueryCapability
 flight.HostShortcutTriggerCapability
 flight.HostSocketCapabilities
-flight.HostSocketResolutionCapability
-flight.HostSocketTcpCapability
-flight.HostSocketTlsCapability
 flight.HostSoftKeyboardAccessoryBarCapability
 flight.HostSoftKeyboardCapabilities
 flight.HostSoftKeyboardChangeCapability
@@ -357,7 +347,6 @@ flight.RenderCacheAdapterSignals
 flight.RenderProxy
 flight.RenderProxy2D
 flight.RenderProxyAdapter
-flight.RenderRegistriesMiss
 flight.RenderRegistrySignals
 flight.RenderRegistryTable
 flight.RenderRootGuard

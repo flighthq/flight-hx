@@ -20,6 +20,12 @@ extern class RawA {
 	public static function accumulatePhysics3dJointRowReaction_physics3DsliderJoint(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes, arg3:Int, arg4:Int, arg5:Float):Void;
 	@:hlNative("flight", "flight_acquire_asset_bytes")
 	public static function acquireAssetBytes(arg0:hl.Bytes, arg1:hl.Bytes):hl.Abstract<"FlightAssetByteAcquisition">;
+	@:hlNative("flight", "flight_acquire_canvas_render_texture")
+	public static function acquireCanvasRenderTexture(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_acquire_canvas_surface")
+	public static function acquireCanvasSurface(arg0:hl.Bytes, arg1:Float, arg2:Float):hl.Bytes;
+	@:hlNative("flight", "flight_acquire_gl_render_texture")
+	public static function acquireGlRenderTexture(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes):hl.Bytes;
 	@:hlNative("flight", "flight_acquire_path_mesh")
 	public static function acquirePathMesh(arg0:hl.Bytes, arg1:hl.Bytes, arg2:Float):hl.Bytes;
 	@:hlNative("flight", "flight_acquire_path_mesh_typed")
@@ -96,6 +102,14 @@ extern class RawA {
 	public static function announceAccessibility(arg0:hl.Bytes, arg1:hl.Bytes, arg2:Int, arg3:hl.Ref<Int>):Bool;
 	@:hlNative("flight", "flight_append_collada_materials")
 	public static function appendColladaMaterials(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes, arg3:hl.Bytes, arg4:hl.Bytes, arg5:hl.Bytes):Void;
+	@:hlNative("flight", "flight_append_gl_custom_render_pipeline_texture_unit")
+	public static function appendGlCustomRenderPipelineTextureUnit(arg0:hl.Bytes, arg1:hl.Bytes, arg2:Int):Bool;
+	@:hlNative("flight", "flight_append_gl_custom_render_pipeline_uniform_block")
+	public static function appendGlCustomRenderPipelineUniformBlock(arg0:hl.Bytes, arg1:hl.Bytes, arg2:Int):Bool;
+	@:hlNative("flight", "flight_append_gl_custom_render_pipeline_vertex_attribute")
+	public static function appendGlCustomRenderPipelineVertexAttribute(arg0:hl.Bytes, arg1:Int, arg2:haxe.Int64, arg3:Int):Bool;
+	@:hlNative("flight", "flight_append_gl_custom_render_pipeline_vertex_buffer")
+	public static function appendGlCustomRenderPipelineVertexBuffer(arg0:hl.Bytes, arg1:haxe.Int64, arg2:Int):Bool;
 	@:hlNative("flight", "flight_append_import_diagnostic")
 	public static function appendImportDiagnostic(arg0:hl.Bytes, arg1:Int, arg2:hl.Bytes, arg3:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_append_instanced_mesh_instance")
@@ -108,6 +122,8 @@ extern class RawA {
 	public static function appendRiveShapeGeometry(arg0:flight._hl.FlightNode, arg1:hl.Bytes):Void;
 	@:hlNative("flight", "flight_append_rive_shape_paint")
 	public static function appendRiveShapePaint(arg0:flight._hl.FlightNode, arg1:hl.Bytes, arg2:Int, arg3:hl.Bytes, arg4:hl.Bytes):Void;
+	@:hlNative("flight", "flight_append_scene3_dlights_point_light")
+	public static function appendScene3DlightsPointLight(arg0:hl.Bytes, arg1:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_append_scene_coverage_catalog_registration")
 	public static function appendSceneCoverageCatalogRegistration(arg0:hl.Bytes, arg1:hl.Bytes, arg2:Int, arg3:hl.Bytes, arg4:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_append_shape_arc")
@@ -190,8 +206,16 @@ extern class RawA {
 	public static function applyAnimationClipToSkeleton2d(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes, arg3:Float, arg4:hl.Bytes, arg5:hl.Bytes):Void;
 	@:hlNative("flight", "flight_apply_bitmap_font_import_options")
 	public static function applyBitmapFontImportOptions(arg0:hl.Bytes, arg1:hl.Bytes):Void;
+	@:hlNative("flight", "flight_apply_blur_effect_to_gl_render_textures")
+	public static function applyBlurEffectToGlRenderTextures(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes, arg3:hl.Bytes, arg4:hl.Bytes):Int;
+	@:hlNative("flight", "flight_apply_canvas_blend_mode")
+	public static function applyCanvasBlendMode(arg0:hl.Bytes, arg1:hl.Bytes):Void;
 	@:hlNative("flight", "flight_apply_convolution_effect_large_kernel_to_wgpu")
 	public static function applyConvolutionEffectLargeKernelToWgpu(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes, arg3:hl.Bytes):Void;
+	@:hlNative("flight", "flight_apply_gaussian_blur_to_gl_render_textures")
+	public static function applyGaussianBlurToGlRenderTextures(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes, arg3:hl.Bytes, arg4:hl.Bytes):Int;
+	@:hlNative("flight", "flight_apply_gl_effects_to_render_texture")
+	public static function applyGlEffectsToRenderTexture(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes, arg3:hl.Bytes, arg4:hl.Bytes, arg5:hl.Bytes, arg6:Int):Int;
 	@:hlNative("flight", "flight_apply_node_2d_tween")
 	public static function applyNode2dTween(arg0:hl.Bytes, arg1:flight._hl.FlightNode, arg2:hl.Bytes, arg3:hl.Bytes, arg4:Int):Bool;
 	@:hlNative("flight", "flight_apply_particle_collisions")
@@ -228,6 +252,26 @@ extern class RawA {
 	public static function applyTilemapImportOptions(arg0:hl.Abstract<"FlightTilemapRegistry">, arg1:hl.Abstract<"FlightTilesetRegistry">, arg2:hl.Bytes):Void;
 	@:hlNative("flight", "flight_are_asset_guards_enabled")
 	public static function areAssetGuardsEnabled(arg0:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_are_canvas_texture_resolver_guards_enabled")
+	public static function areCanvasTextureResolverGuardsEnabled(arg0:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_are_gl_color_adjustment_guards_enabled")
+	public static function areGlColorAdjustmentGuardsEnabled(arg0:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_are_gl_color_adjustments_enabled")
+	public static function areGlColorAdjustmentsEnabled(arg0:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_are_gl_custom_shader_batch_guards_enabled")
+	public static function areGlCustomShaderBatchGuardsEnabled(arg0:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_are_gl_effect_guards_enabled")
+	public static function areGlEffectGuardsEnabled(arg0:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_are_gl_pbr_extension_guards_enabled")
+	public static function areGlPbrExtensionGuardsEnabled(arg0:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_are_gl_scene3d_color_space_guards_enabled")
+	public static function areGlScene3dColorSpaceGuardsEnabled(arg0:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_are_gl_scene3d_custom_shader_guards_enabled")
+	public static function areGlScene3dCustomShaderGuardsEnabled(arg0:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_are_gl_scene3d_deform_guards_enabled")
+	public static function areGlScene3dDeformGuardsEnabled(arg0:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_are_gl_scene3d_forward_light_selection_guards_enabled")
+	public static function areGlScene3dForwardLightSelectionGuardsEnabled(arg0:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_are_net_guards_enabled")
 	public static function areNetGuardsEnabled(arg0:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_are_physics_3d_guards_enabled")
@@ -284,6 +328,8 @@ extern class RawA {
 	public static function attachShareSignals(arg0:hl.Bytes, arg1:hl.Bytes):Void;
 	@:hlNative("flight", "flight_attach_soft_keyboard")
 	public static function attachSoftKeyboard(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes, arg3:hl.Bytes, arg4:hl.Bytes):Void;
+	@:hlNative("flight", "flight_attach_window_render_context")
+	public static function attachWindowRenderContext(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes):Void;
 	@:hlNative("flight", "flight_awd2_block_header_bytes")
 	public static function awd2BlockHeaderBytes():Int;
 	@:hlNative("flight", "flight_awd2_compression_deflate")

@@ -36,6 +36,8 @@ private extern class Bindings {
 	public static function copyFile(a0:hl.Bytes, a1:hl.Bytes, a2:hl.Bytes, a3:hl.Bytes, a4:hl.Bytes):Void;
 	@:hlNative("flight", "flight_copy_fly_camera_controller")
 	public static function copyFlyCameraController(a0:hl.Bytes, a1:hl.Bytes):Void;
+	@:hlNative("flight", "flight_copy_gl_custom_texture_to_texture")
+	public static function copyGlCustomTextureToTexture(a0:hl.Bytes, a1:hl.Bytes, a2:Int, a3:Int, a4:Int, a5:Int, a6:hl.Bytes, a7:Int, a8:Int, a9:Int, a10:Int, a11:Int, a12:Int, a13:Int):Bool;
 	@:hlNative("flight", "flight_copy_material__material2_dfields__material2_dfields")
 	public static function copyMaterial_material2Dfields_material2Dfields(a0:hl.Bytes, a1:hl.Bytes):Void;
 	@:hlNative("flight", "flight_copy_material__material2_dfields__material3_dfields")
@@ -179,6 +181,8 @@ private extern class Bindings {
 	public static function copyFile(a0:cpp.RawConstPointer<cpp.Void>, a1:cpp.ConstCharStar, a2:cpp.ConstCharStar, a3:cpp.Function<cpp.RawPointer<cpp.Void>->Bool->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, a4:cpp.Star<cpp.Void>):Void;
 	@:native("flight_copy_fly_camera_controller")
 	public static function copyFlyCameraController(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>):Void;
+	@:native("flight_copy_gl_custom_texture_to_texture")
+	public static function copyGlCustomTextureToTexture(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int, a3:Int, a4:Int, a5:Int, a6:cpp.Star<cpp.Void>, a7:Int, a8:Int, a9:Int, a10:Int, a11:Int, a12:Int, a13:Int):Bool;
 	@:native("flight_copy_material__material2_dfields__material2_dfields")
 	public static function copyMaterial_material2Dfields_material2Dfields(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>):Void;
 	@:native("flight_copy_material__material2_dfields__material3_dfields")
@@ -407,6 +411,14 @@ class NativeCopy {
 		#else
 		Bindings.copyFlyCameraController((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw));
 		#end
+	}
+	public static inline function copyGlCustomTextureToTexture(a0:flight.nativeapi.Handles.HandleGlRenderState, a1:flight.nativeapi.Handles.HandleGlCustomTexture, a2:Int, a3:Int, a4:Int, a5:Int, a6:flight.nativeapi.Handles.HandleGlCustomTexture, a7:Int, a8:Int, a9:Int, a10:Int, a11:Int, a12:Int, a13:Int):Bool {
+		#if hl
+		var result = Bindings.copyGlCustomTextureToTexture((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2, a3, a4, a5, (a6 == null ? null : a6.raw), a7, a8, a9, a10, a11, a12, a13);
+		#else
+		var result = Bindings.copyGlCustomTextureToTexture((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2, a3, a4, a5, (a6 == null ? null : a6.raw), a7, a8, a9, a10, a11, a12, a13);
+		#end
+		return result;
 	}
 	public static inline function copyMaterial_material2Dfields_material2Dfields(a0:flight.nativeapi.Handles.HandleMaterial2DFields, a1:flight.nativeapi.Handles.HandleMaterial2DFields):Void {
 		#if hl

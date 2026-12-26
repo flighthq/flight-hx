@@ -24,6 +24,8 @@ private extern class Bindings {
 	public static function completeScene2dDocumentFetch(a0:hl.Bytes, a1:hl.Bytes, a2:Int):Bool;
 	@:hlNative("flight", "flight_complete_timer_tween")
 	public static function completeTimerTween(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_complete_unix_ipc_invoke")
+	public static function completeUnixIpcInvoke(a0:hl.Abstract<"FlightUnixIpcInvokeCompletion">, a1:hl.Bytes):Bool;
 	#else
 	@:native("flight_complete_asset_byte_load")
 	public static function completeAssetByteLoad(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.UInt8>, a2:Int):Bool;
@@ -45,6 +47,8 @@ private extern class Bindings {
 	public static function completeScene2dDocumentFetch(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.UInt8>, a2:Int):Bool;
 	@:native("flight_complete_timer_tween")
 	public static function completeTimerTween(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_complete_unix_ipc_invoke")
+	public static function completeUnixIpcInvoke(a0:cpp.Star<flight._cpp.raw.types.FlightUnixIpcInvokeCompletion>, a1:cpp.Star<cpp.Void>):Bool;
 	#end
 }
 
@@ -126,6 +130,14 @@ class NativeComplete {
 		#else
 		Bindings.completeTimerTween((a0 == null ? null : a0.raw));
 		#end
+	}
+	public static inline function completeUnixIpcInvoke(a0:flight.nativeapi.Handles.HandleFlightUnixIpcInvokeCompletion, a1:flight.nativeapi.Handles.Handleserde_json_Value):Bool {
+		#if hl
+		var result = Bindings.completeUnixIpcInvoke((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw));
+		#else
+		var result = Bindings.completeUnixIpcInvoke((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw));
+		#end
+		return result;
 	}
 }
 #end

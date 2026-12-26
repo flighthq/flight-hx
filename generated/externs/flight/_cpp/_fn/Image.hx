@@ -9,6 +9,8 @@ extern class Image {
 	public static function isImageResourceEmpty(resource:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_create_image_resource_from_bitmap")
 	public static function createImageResourceFromBitmap(hostImage:flight._cpp.HostImageCapability, bitmap:flight._cpp.Bitmap):cpp.Star<cpp.Void>;
+	@:native("flight_capture_bitmap_from_image_resource")
+	public static function captureBitmapFromImageResource(hostBitmapReadback:flight._cpp.HostBitmapReadbackCapability, resource:cpp.Star<cpp.Void>):flight._cpp.Bitmap;
 	@:native("flight_is_image_url_same_origin")
 	public static function isImageUrlSameOrigin(url:cpp.ConstCharStar, context:flight._cpp.ImageUrlOriginContext):Bool;
 	@:native("flight_create_external_image_resource_reference")

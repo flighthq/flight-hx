@@ -8,12 +8,32 @@ private extern class Bindings {
 	public static function areAssetGuardsEnabled(a0:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_are_camera_guards_enabled")
 	public static function areCameraGuardsEnabled(a0:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_are_canvas_texture_resolver_guards_enabled")
+	public static function areCanvasTextureResolverGuardsEnabled(a0:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_are_collision_guards_enabled")
 	public static function areCollisionGuardsEnabled(a0:hl.Bytes, a1:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_are_entity_runtime_guards_enabled")
 	public static function areEntityRuntimeGuardsEnabled():Bool;
 	@:hlNative("flight", "flight_are_geometry_pool_guards_enabled")
 	public static function areGeometryPoolGuardsEnabled():Bool;
+	@:hlNative("flight", "flight_are_gl_color_adjustment_guards_enabled")
+	public static function areGlColorAdjustmentGuardsEnabled(a0:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_are_gl_color_adjustments_enabled")
+	public static function areGlColorAdjustmentsEnabled(a0:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_are_gl_custom_shader_batch_guards_enabled")
+	public static function areGlCustomShaderBatchGuardsEnabled(a0:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_are_gl_effect_guards_enabled")
+	public static function areGlEffectGuardsEnabled(a0:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_are_gl_pbr_extension_guards_enabled")
+	public static function areGlPbrExtensionGuardsEnabled(a0:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_are_gl_scene3d_color_space_guards_enabled")
+	public static function areGlScene3dColorSpaceGuardsEnabled(a0:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_are_gl_scene3d_custom_shader_guards_enabled")
+	public static function areGlScene3dCustomShaderGuardsEnabled(a0:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_are_gl_scene3d_deform_guards_enabled")
+	public static function areGlScene3dDeformGuardsEnabled(a0:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_are_gl_scene3d_forward_light_selection_guards_enabled")
+	public static function areGlScene3dForwardLightSelectionGuardsEnabled(a0:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_are_movie_clip_guards_enabled")
 	public static function areMovieClipGuardsEnabled(a0:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_are_net_guards_enabled")
@@ -65,12 +85,32 @@ private extern class Bindings {
 	public static function areAssetGuardsEnabled(a0:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_are_camera_guards_enabled")
 	public static function areCameraGuardsEnabled(a0:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_are_canvas_texture_resolver_guards_enabled")
+	public static function areCanvasTextureResolverGuardsEnabled(a0:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_are_collision_guards_enabled")
 	public static function areCollisionGuardsEnabled(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_are_entity_runtime_guards_enabled")
 	public static function areEntityRuntimeGuardsEnabled():Bool;
 	@:native("flight_are_geometry_pool_guards_enabled")
 	public static function areGeometryPoolGuardsEnabled():Bool;
+	@:native("flight_are_gl_color_adjustment_guards_enabled")
+	public static function areGlColorAdjustmentGuardsEnabled(a0:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_are_gl_color_adjustments_enabled")
+	public static function areGlColorAdjustmentsEnabled(a0:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_are_gl_custom_shader_batch_guards_enabled")
+	public static function areGlCustomShaderBatchGuardsEnabled(a0:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_are_gl_effect_guards_enabled")
+	public static function areGlEffectGuardsEnabled(a0:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_are_gl_pbr_extension_guards_enabled")
+	public static function areGlPbrExtensionGuardsEnabled(a0:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_are_gl_scene3d_color_space_guards_enabled")
+	public static function areGlScene3dColorSpaceGuardsEnabled(a0:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_are_gl_scene3d_custom_shader_guards_enabled")
+	public static function areGlScene3dCustomShaderGuardsEnabled(a0:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_are_gl_scene3d_deform_guards_enabled")
+	public static function areGlScene3dDeformGuardsEnabled(a0:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_are_gl_scene3d_forward_light_selection_guards_enabled")
+	public static function areGlScene3dForwardLightSelectionGuardsEnabled(a0:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_are_movie_clip_guards_enabled")
 	public static function areMovieClipGuardsEnabled(a0:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_are_net_guards_enabled")
@@ -137,6 +177,14 @@ class NativeAre {
 		#end
 		return result;
 	}
+	public static inline function areCanvasTextureResolverGuardsEnabled(a0:flight.nativeapi.Handles.HandleCanvasRenderState):Bool {
+		#if hl
+		var result = Bindings.areCanvasTextureResolverGuardsEnabled((a0 == null ? null : a0.raw));
+		#else
+		var result = Bindings.areCanvasTextureResolverGuardsEnabled((a0 == null ? null : a0.raw));
+		#end
+		return result;
+	}
 	public static inline function areCollisionGuardsEnabled(a0:flight.nativeapi.Handles.HandleCollisionRegistry2D, a1:flight.nativeapi.Handles.HandleCollisionRegistry3D):Bool {
 		#if hl
 		var result = Bindings.areCollisionGuardsEnabled((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw));
@@ -158,6 +206,78 @@ class NativeAre {
 		var result = Bindings.areGeometryPoolGuardsEnabled();
 		#else
 		var result = Bindings.areGeometryPoolGuardsEnabled();
+		#end
+		return result;
+	}
+	public static inline function areGlColorAdjustmentGuardsEnabled(a0:flight.nativeapi.Handles.HandleGlRenderState):Bool {
+		#if hl
+		var result = Bindings.areGlColorAdjustmentGuardsEnabled((a0 == null ? null : a0.raw));
+		#else
+		var result = Bindings.areGlColorAdjustmentGuardsEnabled((a0 == null ? null : a0.raw));
+		#end
+		return result;
+	}
+	public static inline function areGlColorAdjustmentsEnabled(a0:flight.nativeapi.Handles.HandleGlRenderState):Bool {
+		#if hl
+		var result = Bindings.areGlColorAdjustmentsEnabled((a0 == null ? null : a0.raw));
+		#else
+		var result = Bindings.areGlColorAdjustmentsEnabled((a0 == null ? null : a0.raw));
+		#end
+		return result;
+	}
+	public static inline function areGlCustomShaderBatchGuardsEnabled(a0:flight.nativeapi.Handles.HandleGlRenderState):Bool {
+		#if hl
+		var result = Bindings.areGlCustomShaderBatchGuardsEnabled((a0 == null ? null : a0.raw));
+		#else
+		var result = Bindings.areGlCustomShaderBatchGuardsEnabled((a0 == null ? null : a0.raw));
+		#end
+		return result;
+	}
+	public static inline function areGlEffectGuardsEnabled(a0:flight.nativeapi.Handles.HandleGlRenderState):Bool {
+		#if hl
+		var result = Bindings.areGlEffectGuardsEnabled((a0 == null ? null : a0.raw));
+		#else
+		var result = Bindings.areGlEffectGuardsEnabled((a0 == null ? null : a0.raw));
+		#end
+		return result;
+	}
+	public static inline function areGlPbrExtensionGuardsEnabled(a0:flight.nativeapi.Handles.HandleGlRenderState):Bool {
+		#if hl
+		var result = Bindings.areGlPbrExtensionGuardsEnabled((a0 == null ? null : a0.raw));
+		#else
+		var result = Bindings.areGlPbrExtensionGuardsEnabled((a0 == null ? null : a0.raw));
+		#end
+		return result;
+	}
+	public static inline function areGlScene3dColorSpaceGuardsEnabled(a0:flight.nativeapi.Handles.HandleGlRenderState):Bool {
+		#if hl
+		var result = Bindings.areGlScene3dColorSpaceGuardsEnabled((a0 == null ? null : a0.raw));
+		#else
+		var result = Bindings.areGlScene3dColorSpaceGuardsEnabled((a0 == null ? null : a0.raw));
+		#end
+		return result;
+	}
+	public static inline function areGlScene3dCustomShaderGuardsEnabled(a0:flight.nativeapi.Handles.HandleGlRenderState):Bool {
+		#if hl
+		var result = Bindings.areGlScene3dCustomShaderGuardsEnabled((a0 == null ? null : a0.raw));
+		#else
+		var result = Bindings.areGlScene3dCustomShaderGuardsEnabled((a0 == null ? null : a0.raw));
+		#end
+		return result;
+	}
+	public static inline function areGlScene3dDeformGuardsEnabled(a0:flight.nativeapi.Handles.HandleGlRenderState):Bool {
+		#if hl
+		var result = Bindings.areGlScene3dDeformGuardsEnabled((a0 == null ? null : a0.raw));
+		#else
+		var result = Bindings.areGlScene3dDeformGuardsEnabled((a0 == null ? null : a0.raw));
+		#end
+		return result;
+	}
+	public static inline function areGlScene3dForwardLightSelectionGuardsEnabled(a0:flight.nativeapi.Handles.HandleGlRenderState):Bool {
+		#if hl
+		var result = Bindings.areGlScene3dForwardLightSelectionGuardsEnabled((a0 == null ? null : a0.raw));
+		#else
+		var result = Bindings.areGlScene3dForwardLightSelectionGuardsEnabled((a0 == null ? null : a0.raw));
 		#end
 		return result;
 	}

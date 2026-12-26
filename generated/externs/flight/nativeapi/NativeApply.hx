@@ -28,6 +28,10 @@ private extern class Bindings {
 	public static function applyBitmapPaletteMap(a0:hl.Bytes, a1:hl.Bytes, a2:hl.Bytes, a3:Int, a4:hl.Bytes, a5:Int, a6:hl.Bytes, a7:Int, a8:hl.Bytes, a9:Int):Void;
 	@:hlNative("flight", "flight_apply_bitmap_threshold")
 	public static function applyBitmapThreshold(a0:hl.Bytes, a1:hl.Bytes, a2:Int, a3:Int, a4:Int, a5:Int, a6:Bool):Int;
+	@:hlNative("flight", "flight_apply_blur_effect_to_gl_render_textures")
+	public static function applyBlurEffectToGlRenderTextures(a0:hl.Bytes, a1:hl.Bytes, a2:hl.Bytes, a3:hl.Bytes, a4:hl.Bytes):Int;
+	@:hlNative("flight", "flight_apply_canvas_blend_mode")
+	public static function applyCanvasBlendMode(a0:hl.Bytes, a1:hl.Bytes):Void;
 	@:hlNative("flight", "flight_apply_color_matrix_to_color")
 	public static function applyColorMatrixToColor(a0:hl.Bytes, a1:Int):Int;
 	@:hlNative("flight", "flight_apply_convolution_effect_large_kernel_to_wgpu")
@@ -36,6 +40,10 @@ private extern class Bindings {
 	public static function applyGamepadAxisDeadZone(a0:Single, a1:Single):Single;
 	@:hlNative("flight", "flight_apply_gamepad_stick_dead_zone")
 	public static function applyGamepadStickDeadZone(a0:hl.Bytes, a1:Single, a2:Single, a3:Single):Void;
+	@:hlNative("flight", "flight_apply_gaussian_blur_to_gl_render_textures")
+	public static function applyGaussianBlurToGlRenderTextures(a0:hl.Bytes, a1:hl.Bytes, a2:hl.Bytes, a3:hl.Bytes, a4:hl.Bytes):Int;
+	@:hlNative("flight", "flight_apply_gl_effects_to_render_texture")
+	public static function applyGlEffectsToRenderTexture(a0:hl.Bytes, a1:hl.Bytes, a2:hl.Bytes, a3:hl.Bytes, a4:hl.Bytes, a5:hl.Bytes, a6:Int):Int;
 	@:hlNative("flight", "flight_apply_light_exposure")
 	public static function applyLightExposure(a0:Float, a1:Float):Float;
 	@:hlNative("flight", "flight_apply_morph_shape_animation_sample")
@@ -92,6 +100,10 @@ private extern class Bindings {
 	public static function applyPointerSelectionPolicy(a0:hl.Bytes, a1:flight._hl.FlightNode, a2:hl.Bytes):Void;
 	@:hlNative("flight", "flight_apply_pointer_up_selection_policy")
 	public static function applyPointerUpSelectionPolicy(a0:hl.Bytes, a1:flight._hl.FlightNode, a2:hl.Bytes, a3:Bool):Void;
+	@:hlNative("flight", "flight_apply_registered_gl_effect")
+	public static function applyRegisteredGlEffect(a0:hl.Bytes, a1:hl.Bytes, a2:hl.Bytes, a3:hl.Bytes, a4:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_apply_registered_gl_effect_with_attachments")
+	public static function applyRegisteredGlEffectWithAttachments(a0:hl.Bytes, a1:hl.Bytes, a2:hl.Bytes, a3:hl.Bytes, a4:hl.Bytes, a5:hl.Bytes, a6:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_apply_rive_import_options")
 	public static function applyRiveImportOptions(a0:hl.Bytes, a1:hl.Bytes, a2:hl.Bytes):Void;
 	@:hlNative("flight", "flight_apply_row")
@@ -133,6 +145,10 @@ private extern class Bindings {
 	public static function applyBitmapPaletteMap(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:cpp.RawConstPointer<cpp.UInt8>, a3:Int, a4:cpp.RawConstPointer<cpp.UInt8>, a5:Int, a6:cpp.RawConstPointer<cpp.UInt8>, a7:Int, a8:cpp.RawConstPointer<cpp.UInt8>, a9:Int):Void;
 	@:native("flight_apply_bitmap_threshold")
 	public static function applyBitmapThreshold(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int, a3:Int, a4:Int, a5:Int, a6:Bool):Int;
+	@:native("flight_apply_blur_effect_to_gl_render_textures")
+	public static function applyBlurEffectToGlRenderTextures(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:cpp.Star<cpp.Void>, a3:cpp.Star<cpp.Void>, a4:cpp.Star<cpp.Void>):Int;
+	@:native("flight_apply_canvas_blend_mode")
+	public static function applyCanvasBlendMode(a0:cpp.Star<cpp.Void>, a1:cpp.ConstCharStar):Void;
 	@:native("flight_apply_color_matrix_to_color")
 	public static function applyColorMatrixToColor(a0:cpp.RawConstPointer<cpp.Float32>, a1:Int):Int;
 	@:native("flight_apply_convolution_effect_large_kernel_to_wgpu")
@@ -141,6 +157,10 @@ private extern class Bindings {
 	public static function applyGamepadAxisDeadZone(a0:Single, a1:Single):Single;
 	@:native("flight_apply_gamepad_stick_dead_zone")
 	public static function applyGamepadStickDeadZone(a0:cpp.Star<cpp.Void>, a1:Single, a2:Single, a3:Single):Void;
+	@:native("flight_apply_gaussian_blur_to_gl_render_textures")
+	public static function applyGaussianBlurToGlRenderTextures(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:cpp.Star<cpp.Void>, a3:cpp.Star<cpp.Void>, a4:cpp.Star<cpp.Void>):Int;
+	@:native("flight_apply_gl_effects_to_render_texture")
+	public static function applyGlEffectsToRenderTexture(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:cpp.Star<cpp.Void>, a3:cpp.Star<cpp.Void>, a4:cpp.Star<cpp.Void>, a5:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, a6:Int):Int;
 	@:native("flight_apply_light_exposure")
 	public static function applyLightExposure(a0:Float, a1:Float):Float;
 	@:native("flight_apply_morph_shape_animation_sample")
@@ -197,6 +217,10 @@ private extern class Bindings {
 	public static function applyPointerSelectionPolicy(a0:cpp.Star<cpp.Void>, a1:flight._cpp.FlightNode, a2:cpp.Star<cpp.Void>):Void;
 	@:native("flight_apply_pointer_up_selection_policy")
 	public static function applyPointerUpSelectionPolicy(a0:cpp.Star<cpp.Void>, a1:flight._cpp.FlightNode, a2:cpp.Star<cpp.Void>, a3:Bool):Void;
+	@:native("flight_apply_registered_gl_effect")
+	public static function applyRegisteredGlEffect(a0:cpp.Star<cpp.Void>, a1:cpp.ConstCharStar, a2:cpp.Star<cpp.Void>, a3:cpp.Star<cpp.Void>, a4:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_apply_registered_gl_effect_with_attachments")
+	public static function applyRegisteredGlEffectWithAttachments(a0:cpp.Star<cpp.Void>, a1:cpp.ConstCharStar, a2:cpp.Star<cpp.Void>, a3:cpp.Star<cpp.Void>, a4:cpp.Star<cpp.Void>, a5:cpp.Star<cpp.Void>, a6:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_apply_rive_import_options")
 	public static function applyRiveImportOptions(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:cpp.Star<cpp.Void>):Void;
 	@:native("flight_apply_row")
@@ -302,6 +326,21 @@ class NativeApply {
 		#end
 		return result;
 	}
+	public static inline function applyBlurEffectToGlRenderTextures(a0:flight.nativeapi.Handles.HandleGlRenderState, a1:flight.nativeapi.Handles.HandleRefOfTexture2D, a2:flight.nativeapi.Handles.HandleRefOfTexture2D, a3:flight.nativeapi.Handles.HandleRefOfTexture2D, a4:flight.nativeapi.Handles.HandleRefOfBlurEffect):Int {
+		#if hl
+		var result = Bindings.applyBlurEffectToGlRenderTextures((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), (a2 == null ? null : a2.raw), (a3 == null ? null : a3.raw), (a4 == null ? null : a4.raw));
+		#else
+		var result = Bindings.applyBlurEffectToGlRenderTextures((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), (a2 == null ? null : a2.raw), (a3 == null ? null : a3.raw), (a4 == null ? null : a4.raw));
+		#end
+		return result;
+	}
+	public static inline function applyCanvasBlendMode(a0:flight.nativeapi.Handles.HandleCanvasRenderState, a1:String):Void {
+		#if hl
+		Bindings.applyCanvasBlendMode((a0 == null ? null : a0.raw), (a1 == null ? null : @:privateAccess a1.toUtf8()));
+		#else
+		Bindings.applyCanvasBlendMode((a0 == null ? null : a0.raw), (cast a1 : cpp.ConstCharStar));
+		#end
+	}
 	public static inline function applyColorMatrixToColor(a0:flight.nativeapi.Handles.HandleFloatConst, a1:Int):Int {
 		#if hl
 		var result = Bindings.applyColorMatrixToColor((a0 == null ? null : a0.raw), a1);
@@ -331,6 +370,22 @@ class NativeApply {
 		#else
 		Bindings.applyGamepadStickDeadZone((a0 == null ? null : a0.raw), a1, a2, a3);
 		#end
+	}
+	public static inline function applyGaussianBlurToGlRenderTextures(a0:flight.nativeapi.Handles.HandleGlRenderState, a1:flight.nativeapi.Handles.HandleRefOfTexture2D, a2:flight.nativeapi.Handles.HandleRefOfTexture2D, a3:flight.nativeapi.Handles.HandleRefOfTexture2D, a4:flight.nativeapi.Handles.HandleGlGaussianBlurOptions):Int {
+		#if hl
+		var result = Bindings.applyGaussianBlurToGlRenderTextures((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), (a2 == null ? null : a2.raw), (a3 == null ? null : a3.raw), (a4 == null ? null : a4.raw));
+		#else
+		var result = Bindings.applyGaussianBlurToGlRenderTextures((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), (a2 == null ? null : a2.raw), (a3 == null ? null : a3.raw), (a4 == null ? null : a4.raw));
+		#end
+		return result;
+	}
+	public static inline function applyGlEffectsToRenderTexture(a0:flight.nativeapi.Handles.HandleGlRenderState, a1:flight.nativeapi.Handles.HandleGlRenderTexturePool, a2:flight.nativeapi.Handles.HandleRefOfTexture2D, a3:flight.nativeapi.Handles.HandleRefOfTexture2D, a4:flight.nativeapi.Handles.HandleRefOfTexture2D, a5:flight.nativeapi.Handles.HandleVoidPtrConstConst, a6:Int):Int {
+		#if hl
+		var result = Bindings.applyGlEffectsToRenderTexture((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), (a2 == null ? null : a2.raw), (a3 == null ? null : a3.raw), (a4 == null ? null : a4.raw), (a5 == null ? null : a5.raw), a6);
+		#else
+		var result = Bindings.applyGlEffectsToRenderTexture((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), (a2 == null ? null : a2.raw), (a3 == null ? null : a3.raw), (a4 == null ? null : a4.raw), (a5 == null ? null : a5.raw), a6);
+		#end
+		return result;
 	}
 	public static inline function applyLightExposure(a0:Float, a1:Float):Float {
 		#if hl
@@ -563,6 +618,22 @@ class NativeApply {
 		#else
 		Bindings.applyPointerUpSelectionPolicy((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), (a2 == null ? null : a2.raw), a3);
 		#end
+	}
+	public static inline function applyRegisteredGlEffect(a0:flight.nativeapi.Handles.HandleGlRenderState, a1:String, a2:flight.nativeapi.Handles.HandleGlTextureRenderTarget, a3:flight.nativeapi.Handles.HandleGlTextureRenderTarget, a4:flight.nativeapi.Handles.HandleEffectRef):Bool {
+		#if hl
+		var result = Bindings.applyRegisteredGlEffect((a0 == null ? null : a0.raw), (a1 == null ? null : @:privateAccess a1.toUtf8()), (a2 == null ? null : a2.raw), (a3 == null ? null : a3.raw), (a4 == null ? null : a4.raw));
+		#else
+		var result = Bindings.applyRegisteredGlEffect((a0 == null ? null : a0.raw), (cast a1 : cpp.ConstCharStar), (a2 == null ? null : a2.raw), (a3 == null ? null : a3.raw), (a4 == null ? null : a4.raw));
+		#end
+		return result;
+	}
+	public static inline function applyRegisteredGlEffectWithAttachments(a0:flight.nativeapi.Handles.HandleGlRenderState, a1:String, a2:flight.nativeapi.Handles.HandleGlTextureRenderTarget, a3:flight.nativeapi.Handles.HandleGlTextureRenderTarget, a4:flight.nativeapi.Handles.HandleEffectRef, a5:flight.nativeapi.Handles.HandleFfiGlTextureHandle, a6:flight.nativeapi.Handles.HandleFfiGlTextureHandle):Bool {
+		#if hl
+		var result = Bindings.applyRegisteredGlEffectWithAttachments((a0 == null ? null : a0.raw), (a1 == null ? null : @:privateAccess a1.toUtf8()), (a2 == null ? null : a2.raw), (a3 == null ? null : a3.raw), (a4 == null ? null : a4.raw), (a5 == null ? null : a5.raw), (a6 == null ? null : a6.raw));
+		#else
+		var result = Bindings.applyRegisteredGlEffectWithAttachments((a0 == null ? null : a0.raw), (cast a1 : cpp.ConstCharStar), (a2 == null ? null : a2.raw), (a3 == null ? null : a3.raw), (a4 == null ? null : a4.raw), (a5 == null ? null : a5.raw), (a6 == null ? null : a6.raw));
+		#end
+		return result;
 	}
 	public static inline function applyRiveImportOptions(a0:flight.nativeapi.Handles.HandleRiveImportOptions, a1:flight.nativeapi.Handles.HandlePathBooleanKernel, a2:flight.nativeapi.Handles.HandleRiveImportRegistry):Void {
 		#if hl

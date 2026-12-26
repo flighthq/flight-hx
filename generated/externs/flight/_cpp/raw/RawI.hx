@@ -46,6 +46,8 @@ extern class RawI {
 	public static function integrateRigidBody3dVelocity(arg0:cpp.Star<cpp.Void>, arg1:Float, arg2:Float, arg3:Float, arg4:Float):Void;
 	@:native("flight_interpolate_snapshots")
 	public static function interpolateSnapshots(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Float, arg3:cpp.Star<cpp.Void>, arg4:cpp.Star<cpp.Void>):Void;
+	@:native("flight_invalidate_gl_effect_cache")
+	public static function invalidateGlEffectCache(arg0:cpp.Star<cpp.Void>, arg1:flight._cpp.FlightNode, arg2:cpp.Star<cpp.Void>):Void;
 	@:native("flight_invalidate_instanced_mesh")
 	public static function invalidateInstancedMesh(arg0:flight._cpp.FlightNode):Void;
 	@:native("flight_invalidate_mesh_geometry")
@@ -58,14 +60,26 @@ extern class RawI {
 	public static function invalidateTriangleBatch(arg0:flight._cpp.FlightNode):Void;
 	@:native("flight_inverse_symmetric_tensor")
 	public static function inverseSymmetricTensor(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Float64>):Bool;
+	@:native("flight_invoke_unix_ipc")
+	public static function invokeUnixIpc(arg0:flight._cpp.UnixIpcTarget, arg1:cpp.ConstCharStar, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, arg4:cpp.Star<cpp.Void>):Void;
 	@:native("flight_iridescence_pbr_extension_into_ref")
 	public static function iridescencePbrExtensionIntoRef(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_is_billboard")
 	public static function isBillboard(arg0:flight._cpp.FlightNode):Bool;
 	@:native("flight_is_button_controller_disabled")
 	public static function isButtonControllerDisabled(arg0:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_is_canvas_screen_render_target")
+	public static function isCanvasScreenRenderTarget(arg0:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_is_combo_box_controller_open")
 	public static function isComboBoxControllerOpen(arg0:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_is_gl_bitmap_displacement_effect_resolvable")
+	public static function isGlBitmapDisplacementEffectResolvable(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_is_gl_custom_shader_effect_resolvable")
+	public static function isGlCustomShaderEffectResolvable(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_is_gl_effect_resolvable")
+	public static function isGlEffectResolvable(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_is_gl_render_target_format_supported")
+	public static function isGlRenderTargetFormatSupported(arg0:cpp.Star<cpp.Void>, arg1:Int):Bool;
 	@:native("flight_is_instanced_mesh")
 	public static function isInstancedMesh(arg0:flight._cpp.FlightNode):Bool;
 	@:native("flight_is_interactive_state_binding_target_supported")

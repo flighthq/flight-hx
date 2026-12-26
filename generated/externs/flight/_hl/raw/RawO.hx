@@ -16,6 +16,12 @@ extern class RawO {
 	public static function onTrayInteraction(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes, arg3:hl.Bytes, arg4:hl.Bytes):hl.Bytes;
 	@:hlNative("flight", "flight_on_tray_menu_selection")
 	public static function onTrayMenuSelection(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes, arg3:hl.Bytes, arg4:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_on_unix_ipc_invoke")
+	public static function onUnixIpcInvoke(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes, arg3:hl.Bytes, arg4:hl.Bytes):hl.Abstract<"FlightUnixIpcInvokeRegistration">;
+	@:hlNative("flight", "flight_on_unix_ipc_message")
+	public static function onUnixIpcMessage(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes, arg3:hl.Bytes, arg4:hl.Bytes):hl.Abstract<"FlightUnixIpcMessageSubscription">;
+	@:hlNative("flight", "flight_once_unix_ipc_message")
+	public static function onceUnixIpcMessage(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes, arg3:hl.Bytes, arg4:hl.Bytes):hl.Abstract<"FlightUnixIpcMessageSubscription">;
 	@:hlNative("flight", "flight_open_file_read_stream")
 	public static function openFileReadStream(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes, arg3:hl.Bytes, arg4:hl.Bytes):Void;
 	@:hlNative("flight", "flight_open_file_write_stream")

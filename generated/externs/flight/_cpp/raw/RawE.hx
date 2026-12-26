@@ -396,6 +396,16 @@ extern class RawE {
 	public static function enableBitmapTextGuards(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.Float64, cpp.abi.Abi>, arg3:cpp.Star<cpp.Void>, arg4:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>):Void;
 	@:native("flight_enable_camera_guards")
 	public static function enableCameraGuards(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.Float64, cpp.abi.Abi>, arg3:cpp.Star<cpp.Void>, arg4:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>):Void;
+	@:native("flight_enable_canvas_blend_mode")
+	public static function enableCanvasBlendMode(arg0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_enable_canvas_clip")
+	public static function enableCanvasClip(arg0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_enable_canvas_render_cache")
+	public static function enableCanvasRenderCache(arg0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_enable_canvas_text_input")
+	public static function enableCanvasTextInput(arg0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_enable_canvas_texture_resolver_guards")
+	public static function enableCanvasTextureResolverGuards(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Void;
 	@:native("flight_enable_clock_signals")
 	public static function enableClockSignals(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_enable_collision_guards")
@@ -408,6 +418,48 @@ extern class RawE {
 	public static function enableFlowGuards(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.Float64, cpp.abi.Abi>, arg3:cpp.Star<cpp.Void>, arg4:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>):Void;
 	@:native("flight_enable_geometry_pool_guards")
 	public static function enableGeometryPoolGuards(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.Float64, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>):Void;
+	@:native("flight_enable_gl_blend_mode_support")
+	public static function enableGlBlendModeSupport(arg0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_enable_gl_clip_support")
+	public static function enableGlClipSupport(arg0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_enable_gl_color_adjustment_guards")
+	public static function enableGlColorAdjustmentGuards(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Void;
+	@:native("flight_enable_gl_color_adjustments")
+	public static function enableGlColorAdjustments(arg0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_enable_gl_custom_shader_batch_guards")
+	public static function enableGlCustomShaderBatchGuards(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Void;
+	@:native("flight_enable_gl_effect_guards")
+	public static function enableGlEffectGuards(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Void;
+	@:native("flight_enable_gl_flight_diagnostics")
+	public static function enableGlFlightDiagnostics(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>):Void;
+	@:native("flight_enable_gl_pbr_extension_guards")
+	public static function enableGlPbrExtensionGuards(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Void;
+	@:native("flight_enable_gl_render_cache")
+	public static function enableGlRenderCache(arg0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_enable_gl_render_registries_guards")
+	public static function enableGlRenderRegistriesGuards(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Void;
+	@:native("flight_enable_gl_render_registry_signals")
+	public static function enableGlRenderRegistrySignals(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	@:native("flight_enable_gl_render_state_guards")
+	public static function enableGlRenderStateGuards(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Void;
+	@:native("flight_enable_gl_render_texture_guards")
+	public static function enableGlRenderTextureGuards(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Void;
+	@:native("flight_enable_gl_scene3d_color_space_guards")
+	public static function enableGlScene3dColorSpaceGuards(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Void;
+	@:native("flight_enable_gl_scene3d_custom_shader_guards")
+	public static function enableGlScene3dCustomShaderGuards(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Void;
+	@:native("flight_enable_gl_scene3d_deform_guards")
+	public static function enableGlScene3dDeformGuards(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Void;
+	@:native("flight_enable_gl_scene3d_forward_light_selection_guards")
+	public static function enableGlScene3dForwardLightSelectionGuards(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Void;
+	@:native("flight_enable_gl_scene_render_guards")
+	public static function enableGlSceneRenderGuards(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Void;
+	@:native("flight_enable_gl_stroke_path_tessellation")
+	public static function enableGlStrokePathTessellation(arg0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_enable_gl_text_input")
+	public static function enableGlTextInput(arg0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_enable_gl_texture_resolver_guards")
+	public static function enableGlTextureResolverGuards(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Void;
 	@:native("flight_enable_gltf_scene3_ddocument_load_options_progress")
 	public static function enableGltfScene3DdocumentLoadOptionsProgress(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_enable_glyph_atlas_guards")
@@ -586,10 +638,16 @@ extern class RawE {
 	public static function encodeSyntheticWoffResultGet(arg0:cpp.Star<cpp.Void>, arg1:Int):cpp.Star<cpp.Void>;
 	@:native("flight_encode_synthetic_woff_result_len")
 	public static function encodeSyntheticWoffResultLen(arg0:cpp.Star<cpp.Void>):Int;
+	@:native("flight_end_canvas_render_pass")
+	public static function endCanvasRenderPass(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Void;
 	@:native("flight_end_log_group")
 	public static function endLogGroup(arg0:cpp.Star<cpp.Void>, arg1:Float, arg2:cpp.ConstCharStar):Void;
 	@:native("flight_end_log_timer")
 	public static function endLogTimer(arg0:cpp.Star<cpp.Void>, arg1:Float, arg2:cpp.Star<cpp.Void>):Float;
+	@:native("flight_end_wgpu_custom_draw")
+	public static function endWgpuCustomDraw(arg0:cpp.Star<flight._cpp.raw.types.FlightWgpuCustomDrawHandle>):Bool;
+	@:native("flight_end_wgpu_custom_render_target_draw")
+	public static function endWgpuCustomRenderTargetDraw(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<flight._cpp.raw.types.FlightWgpuCustomDrawHandle>):Bool;
 	@:native("flight_end_wgpu_effect_pass")
 	public static function endWgpuEffectPass(arg0:cpp.Star<flight._cpp.raw.types.FlightWgpuRenderPassHandle>, arg1:cpp.Star<cpp.Void>, arg2:cpp.RawConstPointer<cpp.UInt32>, arg3:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, arg4:Int):Bool;
 	@:native("flight_end_wgpu_effect_pass_to_target")
@@ -642,6 +700,10 @@ extern class RawE {
 	public static function explainBidiClassKernel(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_explain_bitmap_readback")
 	public static function explainBitmapReadback(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int, arg3:Int):cpp.Star<cpp.Void>;
+	@:native("flight_explain_canvas_render_texture__texture")
+	public static function explainCanvasRenderTexture_texture(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	@:native("flight_explain_canvas_scene2d_text_raster")
+	public static function explainCanvasScene2dTextRaster(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:Int):Void;
 	@:native("flight_explain_clip_region_contours")
 	public static function explainClipRegionContours(arg0:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, arg1:cpp.RawConstPointer<cpp.SizeT>, arg2:Int):cpp.Star<cpp.Void>;
 	@:native("flight_explain_collision_test2d")
@@ -658,6 +720,46 @@ extern class RawE {
 	public static function explainFlightDocumentScene3dRefusalFromText(arg0:cpp.ConstCharStar, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_explain_flight_document_text")
 	public static function explainFlightDocumentText(arg0:cpp.ConstCharStar):cpp.Star<cpp.Void>;
+	@:native("flight_explain_gl_custom_sampler_lod_bias")
+	public static function explainGlCustomSamplerLodBias(arg0:Single):cpp.RawPointer<cpp.Char>;
+	@:native("flight_explain_gl_custom_shader_batch")
+	public static function explainGlCustomShaderBatch(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:flight._cpp.FlightNode):cpp.Star<cpp.Void>;
+	@:native("flight_explain_gl_custom_shader_program")
+	public static function explainGlCustomShaderProgram(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar, arg2:cpp.ConstCharStar):cpp.RawPointer<cpp.Char>;
+	@:native("flight_explain_gl_custom_texture")
+	public static function explainGlCustomTexture(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	@:native("flight_explain_gl_effect_application")
+	public static function explainGlEffectApplication(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, arg2:Int, arg3:Bool, arg4:Int):cpp.Star<cpp.Void>;
+	@:native("flight_explain_gl_effect_padding")
+	public static function explainGlEffectPadding(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, arg3:Int):Void;
+	@:native("flight_explain_gl_mesh_geometry_uv_sets")
+	public static function explainGlMeshGeometryUvSets(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.UInt32>, arg2:Int):cpp.Star<cpp.Void>;
+	@:native("flight_explain_gl_pbr_extensions")
+	public static function explainGlPbrExtensions(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, arg2:Int):cpp.Star<cpp.Void>;
+	@:native("flight_explain_gl_pbr_extensions_result_free")
+	public static function explainGlPbrExtensionsResultFree(arg0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_explain_gl_pbr_extensions_result_get")
+	public static function explainGlPbrExtensionsResultGet(arg0:cpp.Star<cpp.Void>, arg1:Int):cpp.Star<cpp.Void>;
+	@:native("flight_explain_gl_pbr_extensions_result_len")
+	public static function explainGlPbrExtensionsResultLen(arg0:cpp.Star<cpp.Void>):Int;
+	@:native("flight_explain_gl_render_registries_misses")
+	public static function explainGlRenderRegistriesMisses(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	@:native("flight_explain_gl_render_texture__texture2_d")
+	public static function explainGlRenderTexture_texture2D(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	@:native("flight_explain_gl_scene2d_coverage")
+	public static function explainGlScene2dCoverage(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>):Void;
+	@:native("flight_explain_gl_scene_2d_pipeline_coverage")
+	public static function explainGlScene2dPipelineCoverage(arg0:cpp.Star<cpp.Void>, arg1:flight._cpp.FlightNode):cpp.Star<cpp.Void>;
+	@:native("flight_explain_gl_scene3d_coverage")
+	public static function explainGlScene3dCoverage(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>):Void;
+	@:native("flight_explain_gl_scene3d_forward_light_selection")
+	public static function explainGlScene3dForwardLightSelection(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	@:native("flight_explain_gl_texture_render_target")
+	public static function explainGlTextureRenderTarget(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	@:native("flight_explain_gl_texture_resolution__texture")
+	public static function explainGlTextureResolution_texture(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	@:native("flight_explain_gl_vector_clip")
+	public static function explainGlVectorClip(arg0:cpp.Star<cpp.Void>):cpp.RawPointer<cpp.Char>;
 	@:native("flight_explain_host_print_capability")
 	public static function explainHostPrintCapability(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_explain_net_response")
@@ -686,6 +788,10 @@ extern class RawE {
 	public static function explainUnpackedRectangles(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>):Void;
 	@:native("flight_explain_wgpu_blend_mode")
 	public static function explainWgpuBlendMode(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar):cpp.RawPointer<cpp.Char>;
+	@:native("flight_explain_wgpu_custom_shader_gl_source")
+	public static function explainWgpuCustomShaderGlSource(arg0:cpp.ConstCharStar):cpp.RawPointer<cpp.Char>;
+	@:native("flight_explain_wgpu_device_handle")
+	public static function explainWgpuDeviceHandle(arg0:cpp.Star<cpp.Void>):cpp.RawPointer<cpp.Char>;
 	@:native("flight_explain_wgpu_effect_padding")
 	public static function explainWgpuEffectPadding(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, arg3:Int):Void;
 	@:native("flight_explain_wgpu_immediate_data")

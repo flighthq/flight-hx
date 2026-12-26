@@ -44,6 +44,10 @@ private extern class Bindings {
 	public static function computeGaussianSigmaFromRadius(a0:Single):Single;
 	@:hlNative("flight", "flight_compute_gizmo_alignment_deltas")
 	public static function computeGizmoAlignmentDeltas(a0:hl.Bytes, a1:hl.Bytes, a2:Int, a3:Int):Void;
+	@:hlNative("flight", "flight_compute_gl_effect_capture_geometry")
+	public static function computeGlEffectCaptureGeometry(a0:hl.Bytes, a1:hl.Bytes, a2:flight._hl.FlightNode, a3:hl.Bytes, a4:Int):Bool;
+	@:hlNative("flight", "flight_compute_gl_effect_padding")
+	public static function computeGlEffectPadding(a0:hl.Bytes, a1:hl.Bytes, a2:hl.Bytes, a3:Int):Void;
 	@:hlNative("flight", "flight_compute_god_rays_accumulation_scale")
 	public static function computeGodRaysAccumulationScale(a0:hl.Bytes):Single;
 	@:hlNative("flight", "flight_compute_god_rays_light_center")
@@ -261,6 +265,10 @@ private extern class Bindings {
 	public static function computeGaussianSigmaFromRadius(a0:Single):Single;
 	@:native("flight_compute_gizmo_alignment_deltas")
 	public static function computeGizmoAlignmentDeltas(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int, a3:Int):Void;
+	@:native("flight_compute_gl_effect_capture_geometry")
+	public static function computeGlEffectCaptureGeometry(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:flight._cpp.FlightNode, a3:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, a4:Int):Bool;
+	@:native("flight_compute_gl_effect_padding")
+	public static function computeGlEffectPadding(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, a3:Int):Void;
 	@:native("flight_compute_god_rays_accumulation_scale")
 	public static function computeGodRaysAccumulationScale(a0:cpp.Star<cpp.Void>):Single;
 	@:native("flight_compute_god_rays_light_center")
@@ -592,6 +600,21 @@ class NativeCompute {
 		Bindings.computeGizmoAlignmentDeltas((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2, a3);
 		#else
 		Bindings.computeGizmoAlignmentDeltas((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2, a3);
+		#end
+	}
+	public static inline function computeGlEffectCaptureGeometry(a0:flight.nativeapi.Handles.HandleEffectCaptureGeometry, a1:flight.nativeapi.Handles.HandleGlRenderState, a2:flight.nativeapi.Handles.HandleFlightNode, a3:flight.nativeapi.Handles.HandleVoidPtrConstConst, a4:Int):Bool {
+		#if hl
+		var result = Bindings.computeGlEffectCaptureGeometry((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), (a2 == null ? null : a2.raw), (a3 == null ? null : a3.raw), a4);
+		#else
+		var result = Bindings.computeGlEffectCaptureGeometry((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), (a2 == null ? null : a2.raw), (a3 == null ? null : a3.raw), a4);
+		#end
+		return result;
+	}
+	public static inline function computeGlEffectPadding(a0:flight.nativeapi.Handles.HandleEffectPadding, a1:flight.nativeapi.Handles.HandleGlRenderState, a2:flight.nativeapi.Handles.HandleVoidPtrConstConst, a3:Int):Void {
+		#if hl
+		Bindings.computeGlEffectPadding((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), (a2 == null ? null : a2.raw), a3);
+		#else
+		Bindings.computeGlEffectPadding((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), (a2 == null ? null : a2.raw), a3);
 		#end
 	}
 	public static inline function computeGodRaysAccumulationScale(a0:flight.nativeapi.Handles.HandleRefOfGodRaysEffect):Single {

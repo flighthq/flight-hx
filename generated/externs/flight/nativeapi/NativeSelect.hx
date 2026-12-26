@@ -12,6 +12,8 @@ private extern class Bindings {
 	public static function selectAudioResourceUrl(a0:hl.Bytes, a1:hl.Bytes, a2:Int, a3:hl.Bytes):hl.Bytes;
 	@:hlNative("flight", "flight_select_flight_document_scene")
 	public static function selectFlightDocumentScene(a0:hl.Bytes, a1:Int, a2:haxe.Int64):hl.Bytes;
+	@:hlNative("flight", "flight_select_gl_compressed_texture_format")
+	public static function selectGlCompressedTextureFormat(a0:hl.Bytes, a1:hl.Bytes, a2:Int):Int;
 	@:hlNative("flight", "flight_select_line_at_text_input_index")
 	public static function selectLineAtTextInputIndex(a0:flight._hl.FlightNode, a1:Int):Void;
 	@:hlNative("flight", "flight_select_node")
@@ -37,6 +39,8 @@ private extern class Bindings {
 	public static function selectAudioResourceUrl(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, a2:Int, a3:cpp.Star<cpp.Void>):cpp.RawPointer<cpp.Char>;
 	@:native("flight_select_flight_document_scene")
 	public static function selectFlightDocumentScene(a0:cpp.Star<cpp.Void>, a1:Int, a2:haxe.Int64):cpp.Star<cpp.Void>;
+	@:native("flight_select_gl_compressed_texture_format")
+	public static function selectGlCompressedTextureFormat(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Char>>, a2:Int):Int;
 	@:native("flight_select_line_at_text_input_index")
 	public static function selectLineAtTextInputIndex(a0:flight._cpp.FlightNode, a1:Int):Void;
 	@:native("flight_select_node")
@@ -86,6 +90,14 @@ class NativeSelect {
 		var result = Bindings.selectFlightDocumentScene((a0 == null ? null : a0.raw), a1, a2);
 		#end
 		return result == null ? null : flight.nativeapi.Handles.HandleFfiFlightDocumentSceneSelection.fromRaw(result);
+	}
+	public static inline function selectGlCompressedTextureFormat(a0:flight.nativeapi.Handles.HandleGlRenderState, a1:flight.nativeapi.Handles.HandleCharPtrConstConst, a2:Int):Int {
+		#if hl
+		var result = Bindings.selectGlCompressedTextureFormat((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
+		#else
+		var result = Bindings.selectGlCompressedTextureFormat((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2);
+		#end
+		return result;
 	}
 	public static inline function selectLineAtTextInputIndex(a0:flight.nativeapi.Handles.HandleFlightNode, a1:Int):Void {
 		#if hl

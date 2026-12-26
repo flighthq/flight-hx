@@ -10788,6 +10788,26 @@ class CallbackCreateByteChunkStreamArg2 {
 }
 
 @:unreflective
+class CallbackCreateCallerGlContextArg0 {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):CallbackCreateCallerGlContextArg0 {
+		var handle = new CallbackCreateCallerGlContextArg0();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Function<cpp.RawConstPointer<cpp.Char>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>, cpp.abi.Abi>;
+	public static inline function fromRaw(value:cpp.Function<cpp.RawConstPointer<cpp.Char>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>, cpp.abi.Abi>):CallbackCreateCallerGlContextArg0 {
+		var handle = new CallbackCreateCallerGlContextArg0();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
 class CallbackCreateClipGuardsArg1 {
 	private inline function new() {}
 	#if hl
@@ -11021,6 +11041,46 @@ class CallbackCreateFrameScriptArg2 {
 	@:noCompletion public var raw(default, null):cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>;
 	public static inline function fromRaw(value:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>):CallbackCreateFrameScriptArg2 {
 		var handle = new CallbackCreateFrameScriptArg2();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
+class CallbackCreateGlShapeRasterizerArg0 {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):CallbackCreateGlShapeRasterizerArg0 {
+		var handle = new CallbackCreateGlShapeRasterizerArg0();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Function<cpp.RawPointer<cpp.Void>->cpp.SizeT->cpp.UInt32, cpp.abi.Abi>;
+	public static inline function fromRaw(value:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.SizeT->cpp.UInt32, cpp.abi.Abi>):CallbackCreateGlShapeRasterizerArg0 {
+		var handle = new CallbackCreateGlShapeRasterizerArg0();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
+class CallbackCreateGlShapeRasterizerArg2 {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):CallbackCreateGlShapeRasterizerArg2 {
+		var handle = new CallbackCreateGlShapeRasterizerArg2();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>;
+	public static inline function fromRaw(value:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>):CallbackCreateGlShapeRasterizerArg2 {
+		var handle = new CallbackCreateGlShapeRasterizerArg2();
 		handle.raw = value;
 		return handle;
 	}
@@ -11601,6 +11661,46 @@ class CallbackCreateWgpuShapeRasterizerArg2 {
 	@:noCompletion public var raw(default, null):cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>;
 	public static inline function fromRaw(value:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>):CallbackCreateWgpuShapeRasterizerArg2 {
 		var handle = new CallbackCreateWgpuShapeRasterizerArg2();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
+class CallbackCreateWgpuSurfaceArg5 {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):CallbackCreateWgpuSurfaceArg5 {
+		var handle = new CallbackCreateWgpuSurfaceArg5();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>;
+	public static inline function fromRaw(value:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>):CallbackCreateWgpuSurfaceArg5 {
+		var handle = new CallbackCreateWgpuSurfaceArg5();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
+class CallbackCreateWgpuSurfaceFromNativeHandleArg3 {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):CallbackCreateWgpuSurfaceFromNativeHandleArg3 {
+		var handle = new CallbackCreateWgpuSurfaceFromNativeHandleArg3();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>;
+	public static inline function fromRaw(value:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>):CallbackCreateWgpuSurfaceFromNativeHandleArg3 {
+		var handle = new CallbackCreateWgpuSurfaceFromNativeHandleArg3();
 		handle.raw = value;
 		return handle;
 	}
@@ -14408,6 +14508,26 @@ class CallbackInstallDownloadedUpdateArg2 {
 }
 
 @:unreflective
+class CallbackInvokeUnixIpcArg3 {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):CallbackInvokeUnixIpcArg3 {
+		var handle = new CallbackInvokeUnixIpcArg3();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>;
+	public static inline function fromRaw(value:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>):CallbackInvokeUnixIpcArg3 {
+		var handle = new CallbackInvokeUnixIpcArg3();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
 class CallbackIterateInstancedMeshInstancesArg1 {
 	private inline function new() {}
 	#if hl
@@ -14581,6 +14701,86 @@ class CallbackLoadBytesArg4 {
 	@:noCompletion public var raw(default, null):cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>;
 	public static inline function fromRaw(value:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>):CallbackLoadBytesArg4 {
 		var handle = new CallbackLoadBytesArg4();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
+class CallbackLoadFontFaceFromBytesArg3 {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):CallbackLoadFontFaceFromBytesArg3 {
+		var handle = new CallbackLoadFontFaceFromBytesArg3();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>;
+	public static inline function fromRaw(value:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>):CallbackLoadFontFaceFromBytesArg3 {
+		var handle = new CallbackLoadFontFaceFromBytesArg3();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
+class CallbackLoadFontFaceFromUrlArg3 {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):CallbackLoadFontFaceFromUrlArg3 {
+		var handle = new CallbackLoadFontFaceFromUrlArg3();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>;
+	public static inline function fromRaw(value:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>):CallbackLoadFontFaceFromUrlArg3 {
+		var handle = new CallbackLoadFontFaceFromUrlArg3();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
+class CallbackLoadFontFaceFromUrlsArg4 {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):CallbackLoadFontFaceFromUrlsArg4 {
+		var handle = new CallbackLoadFontFaceFromUrlsArg4();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>;
+	public static inline function fromRaw(value:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>):CallbackLoadFontFaceFromUrlsArg4 {
+		var handle = new CallbackLoadFontFaceFromUrlsArg4();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
+class CallbackLoadFontFacesFromNameArg2 {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):CallbackLoadFontFacesFromNameArg2 {
+		var handle = new CallbackLoadFontFacesFromNameArg2();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>;
+	public static inline function fromRaw(value:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>):CallbackLoadFontFacesFromNameArg2 {
+		var handle = new CallbackLoadFontFacesFromNameArg2();
 		handle.raw = value;
 		return handle;
 	}
@@ -15528,6 +15728,126 @@ class CallbackOnTrayMenuSelectionArg4 {
 }
 
 @:unreflective
+class CallbackOnUnixIpcInvokeArg2 {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):CallbackOnUnixIpcInvokeArg2 {
+		var handle = new CallbackOnUnixIpcInvokeArg2();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<flight._cpp.raw.types.FlightUnixIpcInvokeCompletion>->Void, cpp.abi.Abi>;
+	public static inline function fromRaw(value:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<flight._cpp.raw.types.FlightUnixIpcInvokeCompletion>->Void, cpp.abi.Abi>):CallbackOnUnixIpcInvokeArg2 {
+		var handle = new CallbackOnUnixIpcInvokeArg2();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
+class CallbackOnUnixIpcInvokeArg4 {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):CallbackOnUnixIpcInvokeArg4 {
+		var handle = new CallbackOnUnixIpcInvokeArg4();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>;
+	public static inline function fromRaw(value:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>):CallbackOnUnixIpcInvokeArg4 {
+		var handle = new CallbackOnUnixIpcInvokeArg4();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
+class CallbackOnUnixIpcMessageArg2 {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):CallbackOnUnixIpcMessageArg2 {
+		var handle = new CallbackOnUnixIpcMessageArg2();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>;
+	public static inline function fromRaw(value:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>):CallbackOnUnixIpcMessageArg2 {
+		var handle = new CallbackOnUnixIpcMessageArg2();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
+class CallbackOnUnixIpcMessageArg4 {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):CallbackOnUnixIpcMessageArg4 {
+		var handle = new CallbackOnUnixIpcMessageArg4();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>;
+	public static inline function fromRaw(value:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>):CallbackOnUnixIpcMessageArg4 {
+		var handle = new CallbackOnUnixIpcMessageArg4();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
+class CallbackOnceUnixIpcMessageArg2 {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):CallbackOnceUnixIpcMessageArg2 {
+		var handle = new CallbackOnceUnixIpcMessageArg2();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>;
+	public static inline function fromRaw(value:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>):CallbackOnceUnixIpcMessageArg2 {
+		var handle = new CallbackOnceUnixIpcMessageArg2();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
+class CallbackOnceUnixIpcMessageArg4 {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):CallbackOnceUnixIpcMessageArg4 {
+		var handle = new CallbackOnceUnixIpcMessageArg4();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>;
+	public static inline function fromRaw(value:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>):CallbackOnceUnixIpcMessageArg4 {
+		var handle = new CallbackOnceUnixIpcMessageArg4();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
 class CallbackOpenFileReadStreamArg3 {
 	private inline function new() {}
 	#if hl
@@ -16388,6 +16708,46 @@ class CallbackRegisterAssetByteLoaderArg4 {
 }
 
 @:unreflective
+class CallbackRegisterGlCustomNodeRendererArg2 {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):CallbackRegisterGlCustomNodeRendererArg2 {
+		var handle = new CallbackRegisterGlCustomNodeRendererArg2();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>;
+	public static inline function fromRaw(value:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>):CallbackRegisterGlCustomNodeRendererArg2 {
+		var handle = new CallbackRegisterGlCustomNodeRendererArg2();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
+class CallbackRegisterGlCustomNodeRendererArg4 {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):CallbackRegisterGlCustomNodeRendererArg4 {
+		var handle = new CallbackRegisterGlCustomNodeRendererArg4();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>;
+	public static inline function fromRaw(value:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>):CallbackRegisterGlCustomNodeRendererArg4 {
+		var handle = new CallbackRegisterGlCustomNodeRendererArg4();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
 class CallbackRegisterGltfDracoDecoderArg1 {
 	private inline function new() {}
 	#if hl
@@ -16628,6 +16988,46 @@ class CallbackRegisterScene2dDocumentImporterArg7 {
 }
 
 @:unreflective
+class CallbackRegisterSdlServiceAudioEffectProcessorArg3 {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):CallbackRegisterSdlServiceAudioEffectProcessorArg3 {
+		var handle = new CallbackRegisterSdlServiceAudioEffectProcessorArg3();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Function<cpp.RawPointer<cpp.Float32>->cpp.SizeT->cpp.RawPointer<cpp.Float32>->cpp.SizeT->cpp.Float32->Void, cpp.abi.Abi>;
+	public static inline function fromRaw(value:cpp.Function<cpp.RawPointer<cpp.Float32>->cpp.SizeT->cpp.RawPointer<cpp.Float32>->cpp.SizeT->cpp.Float32->Void, cpp.abi.Abi>):CallbackRegisterSdlServiceAudioEffectProcessorArg3 {
+		var handle = new CallbackRegisterSdlServiceAudioEffectProcessorArg3();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
+class CallbackRegisterSdlServiceAudioEffectProcessorArg4 {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):CallbackRegisterSdlServiceAudioEffectProcessorArg4 {
+		var handle = new CallbackRegisterSdlServiceAudioEffectProcessorArg4();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Function<cpp.RawConstPointer<cpp.Float32>->cpp.SizeT->cpp.RawPointer<cpp.Float32>->cpp.SizeT->cpp.Float32->Void, cpp.abi.Abi>;
+	public static inline function fromRaw(value:cpp.Function<cpp.RawConstPointer<cpp.Float32>->cpp.SizeT->cpp.RawPointer<cpp.Float32>->cpp.SizeT->cpp.Float32->Void, cpp.abi.Abi>):CallbackRegisterSdlServiceAudioEffectProcessorArg4 {
+		var handle = new CallbackRegisterSdlServiceAudioEffectProcessorArg4();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
 class CallbackRegisterSkeleton2dJsonAnalyzerArg1 {
 	private inline function new() {}
 	#if hl
@@ -16748,6 +17148,46 @@ class CallbackRegisterSpineSkeletonBinaryParserArg3 {
 }
 
 @:unreflective
+class CallbackRegisterWgpuCustomNodeRendererArg2 {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):CallbackRegisterWgpuCustomNodeRendererArg2 {
+		var handle = new CallbackRegisterWgpuCustomNodeRendererArg2();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<flight._cpp.raw.types.FlightWgpuCustomDrawHandle>->Void, cpp.abi.Abi>;
+	public static inline function fromRaw(value:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<flight._cpp.raw.types.FlightWgpuCustomDrawHandle>->Void, cpp.abi.Abi>):CallbackRegisterWgpuCustomNodeRendererArg2 {
+		var handle = new CallbackRegisterWgpuCustomNodeRendererArg2();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
+class CallbackRegisterWgpuCustomNodeRendererArg4 {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):CallbackRegisterWgpuCustomNodeRendererArg4 {
+		var handle = new CallbackRegisterWgpuCustomNodeRendererArg4();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>;
+	public static inline function fromRaw(value:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>):CallbackRegisterWgpuCustomNodeRendererArg4 {
+		var handle = new CallbackRegisterWgpuCustomNodeRendererArg4();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
 class CallbackReleasePowerKeepAwakeArg1 {
 	private inline function new() {}
 	#if hl
@@ -16841,6 +17281,26 @@ class CallbackRenameFileArg3 {
 	@:noCompletion public var raw(default, null):cpp.Function<cpp.RawPointer<cpp.Void>->Bool->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>;
 	public static inline function fromRaw(value:cpp.Function<cpp.RawPointer<cpp.Void>->Bool->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>):CallbackRenameFileArg3 {
 		var handle = new CallbackRenameFileArg3();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
+class CallbackRenderIntoGlRenderTextureArg2 {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):CallbackRenderIntoGlRenderTextureArg2 {
+		var handle = new CallbackRenderIntoGlRenderTextureArg2();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>;
+	public static inline function fromRaw(value:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>):CallbackRenderIntoGlRenderTextureArg2 {
+		var handle = new CallbackRenderIntoGlRenderTextureArg2();
 		handle.raw = value;
 		return handle;
 	}
@@ -17101,6 +17561,46 @@ class CallbackRevealShellPathArg2 {
 	@:noCompletion public var raw(default, null):cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>;
 	public static inline function fromRaw(value:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>):CallbackRevealShellPathArg2 {
 		var handle = new CallbackRevealShellPathArg2();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
+class CallbackRunSdlHostArg1 {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):CallbackRunSdlHostArg1 {
+		var handle = new CallbackRunSdlHostArg1();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Function<cpp.RawPointer<cpp.Void>->cpp.Float64->Bool, cpp.abi.Abi>;
+	public static inline function fromRaw(value:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.Float64->Bool, cpp.abi.Abi>):CallbackRunSdlHostArg1 {
+		var handle = new CallbackRunSdlHostArg1();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
+class CallbackRunWinitHostArg1 {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):CallbackRunWinitHostArg1 {
+		var handle = new CallbackRunWinitHostArg1();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Function<cpp.RawPointer<cpp.Void>->cpp.Float64->Bool, cpp.abi.Abi>;
+	public static inline function fromRaw(value:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.Float64->Bool, cpp.abi.Abi>):CallbackRunWinitHostArg1 {
+		var handle = new CallbackRunWinitHostArg1();
 		handle.raw = value;
 		return handle;
 	}
@@ -17641,6 +18141,66 @@ class CallbackSetLogTransportOperationsWriteArg3 {
 	@:noCompletion public var raw(default, null):cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>;
 	public static inline function fromRaw(value:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>):CallbackSetLogTransportOperationsWriteArg3 {
 		var handle = new CallbackSetLogTransportOperationsWriteArg3();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
+class CallbackSetNativeWindowDropListenerArg1 {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):CallbackSetNativeWindowDropListenerArg1 {
+		var handle = new CallbackSetNativeWindowDropListenerArg1();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Function<cpp.RawPointer<cpp.Void>->cpp.UInt64->cpp.UInt32->cpp.RawConstPointer<cpp.Char>->cpp.SizeT->Void, cpp.abi.Abi>;
+	public static inline function fromRaw(value:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.UInt64->cpp.UInt32->cpp.RawConstPointer<cpp.Char>->cpp.SizeT->Void, cpp.abi.Abi>):CallbackSetNativeWindowDropListenerArg1 {
+		var handle = new CallbackSetNativeWindowDropListenerArg1();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
+class CallbackSetNativeWindowDropListenerArg3 {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):CallbackSetNativeWindowDropListenerArg3 {
+		var handle = new CallbackSetNativeWindowDropListenerArg3();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>;
+	public static inline function fromRaw(value:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>):CallbackSetNativeWindowDropListenerArg3 {
+		var handle = new CallbackSetNativeWindowDropListenerArg3();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
+class CallbackSetNativeWindowThemeListenerArg1 {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):CallbackSetNativeWindowThemeListenerArg1 {
+		var handle = new CallbackSetNativeWindowThemeListenerArg1();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Function<cpp.RawPointer<cpp.Void>->cpp.UInt32->Void, cpp.abi.Abi>;
+	public static inline function fromRaw(value:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.UInt32->Void, cpp.abi.Abi>):CallbackSetNativeWindowThemeListenerArg1 {
+		var handle = new CallbackSetNativeWindowThemeListenerArg1();
 		handle.raw = value;
 		return handle;
 	}
@@ -18661,6 +19221,66 @@ class CallbackWhenFontsReadyArg1 {
 	@:noCompletion public var raw(default, null):cpp.Function<cpp.RawPointer<cpp.Void>->Bool->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>;
 	public static inline function fromRaw(value:cpp.Function<cpp.RawPointer<cpp.Void>->Bool->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>):CallbackWhenFontsReadyArg1 {
 		var handle = new CallbackWhenFontsReadyArg1();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
+class CallbackWithGlCustomDrawArg1 {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):CallbackWithGlCustomDrawArg1 {
+		var handle = new CallbackWithGlCustomDrawArg1();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Function<cpp.RawPointer<cpp.Void>->Bool, cpp.abi.Abi>;
+	public static inline function fromRaw(value:cpp.Function<cpp.RawPointer<cpp.Void>->Bool, cpp.abi.Abi>):CallbackWithGlCustomDrawArg1 {
+		var handle = new CallbackWithGlCustomDrawArg1();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
+class CallbackWithGlRenderStateArg1 {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):CallbackWithGlRenderStateArg1 {
+		var handle = new CallbackWithGlRenderStateArg1();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Function<cpp.RawPointer<cpp.Void>->Bool, cpp.abi.Abi>;
+	public static inline function fromRaw(value:cpp.Function<cpp.RawPointer<cpp.Void>->Bool, cpp.abi.Abi>):CallbackWithGlRenderStateArg1 {
+		var handle = new CallbackWithGlRenderStateArg1();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
+class CallbackWithGlRenderTexturesArg3 {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):CallbackWithGlRenderTexturesArg3 {
+		var handle = new CallbackWithGlRenderTexturesArg3();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->Bool, cpp.abi.Abi>;
+	public static inline function fromRaw(value:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->Bool, cpp.abi.Abi>):CallbackWithGlRenderTexturesArg3 {
+		var handle = new CallbackWithGlRenderTexturesArg3();
 		handle.raw = value;
 		return handle;
 	}
@@ -22728,6 +23348,26 @@ class HandleBlob {
 }
 
 @:unreflective
+class HandleBool {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):HandleBool {
+		var handle = new HandleBool();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.RawPointer<Bool>;
+	public static inline function fromRaw(value:cpp.RawPointer<Bool>):HandleBool {
+		var handle = new HandleBool();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
 class HandleBoolConst {
 	private inline function new() {}
 	#if hl
@@ -23128,6 +23768,166 @@ class HandleCanvasHostSurfaces {
 }
 
 @:unreflective
+class HandleCanvasMaterialState {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):HandleCanvasMaterialState {
+		var handle = new HandleCanvasMaterialState();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Star<cpp.Void>;
+	public static inline function fromRaw(value:cpp.Star<cpp.Void>):HandleCanvasMaterialState {
+		var handle = new HandleCanvasMaterialState();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
+class HandleCanvasQuadMaterialRenderer {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):HandleCanvasQuadMaterialRenderer {
+		var handle = new HandleCanvasQuadMaterialRenderer();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Star<cpp.Void>;
+	public static inline function fromRaw(value:cpp.Star<cpp.Void>):HandleCanvasQuadMaterialRenderer {
+		var handle = new HandleCanvasQuadMaterialRenderer();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
+class HandleCanvasRenderPass {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):HandleCanvasRenderPass {
+		var handle = new HandleCanvasRenderPass();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Star<cpp.Void>;
+	public static inline function fromRaw(value:cpp.Star<cpp.Void>):HandleCanvasRenderPass {
+		var handle = new HandleCanvasRenderPass();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
+class HandleCanvasRenderPassViewport {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):HandleCanvasRenderPassViewport {
+		var handle = new HandleCanvasRenderPassViewport();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Star<cpp.Void>;
+	public static inline function fromRaw(value:cpp.Star<cpp.Void>):HandleCanvasRenderPassViewport {
+		var handle = new HandleCanvasRenderPassViewport();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
+class HandleCanvasRenderState {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):HandleCanvasRenderState {
+		var handle = new HandleCanvasRenderState();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Star<cpp.Void>;
+	public static inline function fromRaw(value:cpp.Star<cpp.Void>):HandleCanvasRenderState {
+		var handle = new HandleCanvasRenderState();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
+class HandleCanvasRenderStateOptions {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):HandleCanvasRenderStateOptions {
+		var handle = new HandleCanvasRenderStateOptions();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Star<cpp.Void>;
+	public static inline function fromRaw(value:cpp.Star<cpp.Void>):HandleCanvasRenderStateOptions {
+		var handle = new HandleCanvasRenderStateOptions();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
+class HandleCanvasRenderTextureExplanation {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):HandleCanvasRenderTextureExplanation {
+		var handle = new HandleCanvasRenderTextureExplanation();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Star<cpp.Void>;
+	public static inline function fromRaw(value:cpp.Star<cpp.Void>):HandleCanvasRenderTextureExplanation {
+		var handle = new HandleCanvasRenderTextureExplanation();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
+class HandleCanvasRenderTexturePool {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):HandleCanvasRenderTexturePool {
+		var handle = new HandleCanvasRenderTexturePool();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Star<cpp.Void>;
+	public static inline function fromRaw(value:cpp.Star<cpp.Void>):HandleCanvasRenderTexturePool {
+		var handle = new HandleCanvasRenderTexturePool();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
 class HandleCanvasRenderingContext2DSettings {
 	private inline function new() {}
 	#if hl
@@ -23141,6 +23941,46 @@ class HandleCanvasRenderingContext2DSettings {
 	@:noCompletion public var raw(default, null):cpp.Star<cpp.Void>;
 	public static inline function fromRaw(value:cpp.Star<cpp.Void>):HandleCanvasRenderingContext2DSettings {
 		var handle = new HandleCanvasRenderingContext2DSettings();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
+class HandleCanvasShapeCommand {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):HandleCanvasShapeCommand {
+		var handle = new HandleCanvasShapeCommand();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Star<cpp.Void>;
+	public static inline function fromRaw(value:cpp.Star<cpp.Void>):HandleCanvasShapeCommand {
+		var handle = new HandleCanvasShapeCommand();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
+class HandleCanvasShapeDrawState {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):HandleCanvasShapeDrawState {
+		var handle = new HandleCanvasShapeDrawState();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Star<cpp.Void>;
+	public static inline function fromRaw(value:cpp.Star<cpp.Void>):HandleCanvasShapeDrawState {
+		var handle = new HandleCanvasShapeDrawState();
 		handle.raw = value;
 		return handle;
 	}
@@ -23208,6 +24048,46 @@ class HandleCanvasTextRasterExplanation {
 }
 
 @:unreflective
+class HandleCanvasTextureResolver {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):HandleCanvasTextureResolver {
+		var handle = new HandleCanvasTextureResolver();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Star<cpp.Void>;
+	public static inline function fromRaw(value:cpp.Star<cpp.Void>):HandleCanvasTextureResolver {
+		var handle = new HandleCanvasTextureResolver();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
+class HandleCanvasTextureResolvers {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):HandleCanvasTextureResolvers {
+		var handle = new HandleCanvasTextureResolvers();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Star<cpp.Void>;
+	public static inline function fromRaw(value:cpp.Star<cpp.Void>):HandleCanvasTextureResolvers {
+		var handle = new HandleCanvasTextureResolvers();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
 class HandleCanvasTransform {
 	private inline function new() {}
 	#if hl
@@ -23221,6 +24101,26 @@ class HandleCanvasTransform {
 	@:noCompletion public var raw(default, null):cpp.Star<cpp.Void>;
 	public static inline function fromRaw(value:cpp.Star<cpp.Void>):HandleCanvasTransform {
 		var handle = new HandleCanvasTransform();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
+class HandleCanvasView {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):HandleCanvasView {
+		var handle = new HandleCanvasView();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Star<cpp.Void>;
+	public static inline function fromRaw(value:cpp.Star<cpp.Void>):HandleCanvasView {
+		var handle = new HandleCanvasView();
 		handle.raw = value;
 		return handle;
 	}
@@ -23514,6 +24414,26 @@ class HandleChar {
 		return text;
 		#end
 	}
+}
+
+@:unreflective
+class HandleCharPtr {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):HandleCharPtr {
+		var handle = new HandleCharPtr();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.RawPointer<cpp.RawPointer<cpp.Char>>;
+	public static inline function fromRaw(value:cpp.RawPointer<cpp.RawPointer<cpp.Char>>):HandleCharPtr {
+		var handle = new HandleCharPtr();
+		handle.raw = value;
+		return handle;
+	}
+	#end
 }
 
 @:unreflective
@@ -26377,6 +27297,26 @@ class HandleDissolveModifierOptions {
 }
 
 @:unreflective
+class HandleDouble {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):HandleDouble {
+		var handle = new HandleDouble();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.RawPointer<cpp.Float64>;
+	public static inline function fromRaw(value:cpp.RawPointer<cpp.Float64>):HandleDouble {
+		var handle = new HandleDouble();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
 class HandleDoubleConst {
 	private inline function new() {}
 	#if hl
@@ -27037,6 +27977,26 @@ class HandleFfiAssetByteLoad {
 }
 
 @:unreflective
+class HandleFfiDirectoryOpenDialogResultRequest {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):HandleFfiDirectoryOpenDialogResultRequest {
+		var handle = new HandleFfiDirectoryOpenDialogResultRequest();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Star<cpp.Void>;
+	public static inline function fromRaw(value:cpp.Star<cpp.Void>):HandleFfiDirectoryOpenDialogResultRequest {
+		var handle = new HandleFfiDirectoryOpenDialogResultRequest();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
 class HandleFfiDisposer {
 	private inline function new() {}
 	#if hl
@@ -27117,6 +28077,46 @@ class HandleFfiFileDialogWriteCompletion {
 }
 
 @:unreflective
+class HandleFfiFileOpenDialogResultRequest {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):HandleFfiFileOpenDialogResultRequest {
+		var handle = new HandleFfiFileOpenDialogResultRequest();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Star<cpp.Void>;
+	public static inline function fromRaw(value:cpp.Star<cpp.Void>):HandleFfiFileOpenDialogResultRequest {
+		var handle = new HandleFfiFileOpenDialogResultRequest();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
+class HandleFfiFileSaveDialogResultRequest {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):HandleFfiFileSaveDialogResultRequest {
+		var handle = new HandleFfiFileSaveDialogResultRequest();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Star<cpp.Void>;
+	public static inline function fromRaw(value:cpp.Star<cpp.Void>):HandleFfiFileSaveDialogResultRequest {
+		var handle = new HandleFfiFileSaveDialogResultRequest();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
 class HandleFfiFlightDocumentSceneSelection {
 	private inline function new() {}
 	#if hl
@@ -27130,6 +28130,86 @@ class HandleFfiFlightDocumentSceneSelection {
 	@:noCompletion public var raw(default, null):cpp.Star<cpp.Void>;
 	public static inline function fromRaw(value:cpp.Star<cpp.Void>):HandleFfiFlightDocumentSceneSelection {
 		var handle = new HandleFfiFlightDocumentSceneSelection();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
+class HandleFfiGlCustomDraw {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):HandleFfiGlCustomDraw {
+		var handle = new HandleFfiGlCustomDraw();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Star<cpp.Void>;
+	public static inline function fromRaw(value:cpp.Star<cpp.Void>):HandleFfiGlCustomDraw {
+		var handle = new HandleFfiGlCustomDraw();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
+class HandleFfiGlRenderTextureDescriptorList {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):HandleFfiGlRenderTextureDescriptorList {
+		var handle = new HandleFfiGlRenderTextureDescriptorList();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Star<cpp.Void>;
+	public static inline function fromRaw(value:cpp.Star<cpp.Void>):HandleFfiGlRenderTextureDescriptorList {
+		var handle = new HandleFfiGlRenderTextureDescriptorList();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
+class HandleFfiGlRenderTextureLeaseList {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):HandleFfiGlRenderTextureLeaseList {
+		var handle = new HandleFfiGlRenderTextureLeaseList();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Star<cpp.Void>;
+	public static inline function fromRaw(value:cpp.Star<cpp.Void>):HandleFfiGlRenderTextureLeaseList {
+		var handle = new HandleFfiGlRenderTextureLeaseList();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
+class HandleFfiGlTextureHandle {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):HandleFfiGlTextureHandle {
+		var handle = new HandleFfiGlTextureHandle();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Star<cpp.Void>;
+	public static inline function fromRaw(value:cpp.Star<cpp.Void>):HandleFfiGlTextureHandle {
+		var handle = new HandleFfiGlTextureHandle();
 		handle.raw = value;
 		return handle;
 	}
@@ -27270,6 +28350,26 @@ class HandleFfiRequirementList {
 	@:noCompletion public var raw(default, null):cpp.Star<cpp.Void>;
 	public static inline function fromRaw(value:cpp.Star<cpp.Void>):HandleFfiRequirementList {
 		var handle = new HandleFfiRequirementList();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
+class HandleFfiSdlServiceAudioCaptureHandle {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):HandleFfiSdlServiceAudioCaptureHandle {
+		var handle = new HandleFfiSdlServiceAudioCaptureHandle();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Star<cpp.Void>;
+	public static inline function fromRaw(value:cpp.Star<cpp.Void>):HandleFfiSdlServiceAudioCaptureHandle {
+		var handle = new HandleFfiSdlServiceAudioCaptureHandle();
 		handle.raw = value;
 		return handle;
 	}
@@ -29057,6 +30157,66 @@ class HandleFlightAssetByteAcquisition {
 }
 
 @:unreflective
+class HandleFlightAudioCodecsHost {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):HandleFlightAudioCodecsHost {
+		var handle = new HandleFlightAudioCodecsHost();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Star<flight._cpp.raw.types.FlightAudioCodecsHost>;
+	public static inline function fromRaw(value:cpp.Star<flight._cpp.raw.types.FlightAudioCodecsHost>):HandleFlightAudioCodecsHost {
+		var handle = new HandleFlightAudioCodecsHost();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
+class HandleFlightBuiltinGlEffectResolver {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Abstract<"FlightBuiltinGlEffectResolver">;
+	public static inline function fromRaw(value:hl.Abstract<"FlightBuiltinGlEffectResolver">):HandleFlightBuiltinGlEffectResolver {
+		var handle = new HandleFlightBuiltinGlEffectResolver();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.ConstStar<flight._cpp.raw.types.FlightBuiltinGlEffectResolver>;
+	public static inline function fromRaw(value:cpp.ConstStar<flight._cpp.raw.types.FlightBuiltinGlEffectResolver>):HandleFlightBuiltinGlEffectResolver {
+		var handle = new HandleFlightBuiltinGlEffectResolver();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
+class HandleFlightBuiltinGlEffectRunner {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Abstract<"FlightBuiltinGlEffectRunner">;
+	public static inline function fromRaw(value:hl.Abstract<"FlightBuiltinGlEffectRunner">):HandleFlightBuiltinGlEffectRunner {
+		var handle = new HandleFlightBuiltinGlEffectRunner();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.ConstStar<flight._cpp.raw.types.FlightBuiltinGlEffectRunner>;
+	public static inline function fromRaw(value:cpp.ConstStar<flight._cpp.raw.types.FlightBuiltinGlEffectRunner>):HandleFlightBuiltinGlEffectRunner {
+		var handle = new HandleFlightBuiltinGlEffectRunner();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
 class HandleFlightBuiltinGlMeshMaterialRenderer {
 	private inline function new() {}
 	#if hl
@@ -29090,6 +30250,26 @@ class HandleFlightBuiltinGlNodeRenderer {
 	@:noCompletion public var raw(default, null):cpp.ConstStar<flight._cpp.raw.types.FlightBuiltinGlNodeRenderer>;
 	public static inline function fromRaw(value:cpp.ConstStar<flight._cpp.raw.types.FlightBuiltinGlNodeRenderer>):HandleFlightBuiltinGlNodeRenderer {
 		var handle = new HandleFlightBuiltinGlNodeRenderer();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
+class HandleFlightBuiltinGlNodeRendererPtrConst {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):HandleFlightBuiltinGlNodeRendererPtrConst {
+		var handle = new HandleFlightBuiltinGlNodeRendererPtrConst();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.RawConstPointer<cpp.ConstStar<flight._cpp.raw.types.FlightBuiltinGlNodeRenderer>>;
+	public static inline function fromRaw(value:cpp.RawConstPointer<cpp.ConstStar<flight._cpp.raw.types.FlightBuiltinGlNodeRenderer>>):HandleFlightBuiltinGlNodeRendererPtrConst {
+		var handle = new HandleFlightBuiltinGlNodeRendererPtrConst();
 		handle.raw = value;
 		return handle;
 	}
@@ -29210,6 +30390,46 @@ class HandleFlightBuiltinWgpuRenderPreset {
 	@:noCompletion public var raw(default, null):cpp.ConstStar<flight._cpp.raw.types.FlightBuiltinWgpuRenderPreset>;
 	public static inline function fromRaw(value:cpp.ConstStar<flight._cpp.raw.types.FlightBuiltinWgpuRenderPreset>):HandleFlightBuiltinWgpuRenderPreset {
 		var handle = new HandleFlightBuiltinWgpuRenderPreset();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
+class HandleFlightCallerWgpuContext {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):HandleFlightCallerWgpuContext {
+		var handle = new HandleFlightCallerWgpuContext();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Star<flight._cpp.raw.types.FlightCallerWgpuContext>;
+	public static inline function fromRaw(value:cpp.Star<flight._cpp.raw.types.FlightCallerWgpuContext>):HandleFlightCallerWgpuContext {
+		var handle = new HandleFlightCallerWgpuContext();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
+class HandleFlightCallerWgpuOptions {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):HandleFlightCallerWgpuOptions {
+		var handle = new HandleFlightCallerWgpuOptions();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.ConstStar<flight._cpp.raw.types.FlightCallerWgpuOptions>;
+	public static inline function fromRaw(value:cpp.ConstStar<flight._cpp.raw.types.FlightCallerWgpuOptions>):HandleFlightCallerWgpuOptions {
+		var handle = new HandleFlightCallerWgpuOptions();
 		handle.raw = value;
 		return handle;
 	}
@@ -29937,6 +31157,126 @@ class HandleFlightError {
 }
 
 @:unreflective
+class HandleFlightGlCanvasImageHost {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):HandleFlightGlCanvasImageHost {
+		var handle = new HandleFlightGlCanvasImageHost();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Star<flight._cpp.raw.types.FlightGlCanvasImageHost>;
+	public static inline function fromRaw(value:cpp.Star<flight._cpp.raw.types.FlightGlCanvasImageHost>):HandleFlightGlCanvasImageHost {
+		var handle = new HandleFlightGlCanvasImageHost();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
+class HandleFlightGlContext {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):HandleFlightGlContext {
+		var handle = new HandleFlightGlContext();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Star<flight._cpp.raw.types.FlightGlContext>;
+	public static inline function fromRaw(value:cpp.Star<flight._cpp.raw.types.FlightGlContext>):HandleFlightGlContext {
+		var handle = new HandleFlightGlContext();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
+class HandleFlightGlEffectRunner {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Abstract<"FlightGlEffectRunner">;
+	public static inline function fromRaw(value:hl.Abstract<"FlightGlEffectRunner">):HandleFlightGlEffectRunner {
+		var handle = new HandleFlightGlEffectRunner();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Star<flight._cpp.raw.types.FlightGlEffectRunner>;
+	public static inline function fromRaw(value:cpp.Star<flight._cpp.raw.types.FlightGlEffectRunner>):HandleFlightGlEffectRunner {
+		var handle = new HandleFlightGlEffectRunner();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
+class HandleFlightGlShapeRasterizer {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Abstract<"FlightGlShapeRasterizer">;
+	public static inline function fromRaw(value:hl.Abstract<"FlightGlShapeRasterizer">):HandleFlightGlShapeRasterizer {
+		var handle = new HandleFlightGlShapeRasterizer();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Star<flight._cpp.raw.types.FlightGlShapeRasterizer>;
+	public static inline function fromRaw(value:cpp.Star<flight._cpp.raw.types.FlightGlShapeRasterizer>):HandleFlightGlShapeRasterizer {
+		var handle = new HandleFlightGlShapeRasterizer();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
+class HandleFlightGlVelocityWriter {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Abstract<"FlightGlVelocityWriter">;
+	public static inline function fromRaw(value:hl.Abstract<"FlightGlVelocityWriter">):HandleFlightGlVelocityWriter {
+		var handle = new HandleFlightGlVelocityWriter();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Star<flight._cpp.raw.types.FlightGlVelocityWriter>;
+	public static inline function fromRaw(value:cpp.Star<flight._cpp.raw.types.FlightGlVelocityWriter>):HandleFlightGlVelocityWriter {
+		var handle = new HandleFlightGlVelocityWriter();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
+class HandleFlightGlVideoHost {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):HandleFlightGlVideoHost {
+		var handle = new HandleFlightGlVideoHost();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Star<flight._cpp.raw.types.FlightGlVideoHost>;
+	public static inline function fromRaw(value:cpp.Star<flight._cpp.raw.types.FlightGlVideoHost>):HandleFlightGlVideoHost {
+		var handle = new HandleFlightGlVideoHost();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
 class HandleFlightGuiController {
 	private inline function new() {}
 	#if hl
@@ -29997,6 +31337,26 @@ class HandleFlightGuiUnitSignal {
 }
 
 @:unreflective
+class HandleFlightHeadlessHost {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):HandleFlightHeadlessHost {
+		var handle = new HandleFlightHeadlessHost();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Star<flight._cpp.raw.types.FlightHeadlessHost>;
+	public static inline function fromRaw(value:cpp.Star<flight._cpp.raw.types.FlightHeadlessHost>):HandleFlightHeadlessHost {
+		var handle = new HandleFlightHeadlessHost();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
 class HandleFlightI32ResourceLoad {
 	private inline function new() {}
 	#if hl
@@ -30010,6 +31370,26 @@ class HandleFlightI32ResourceLoad {
 	@:noCompletion public var raw(default, null):cpp.Star<flight._cpp.raw.types.FlightI32ResourceLoad>;
 	public static inline function fromRaw(value:cpp.Star<flight._cpp.raw.types.FlightI32ResourceLoad>):HandleFlightI32ResourceLoad {
 		var handle = new HandleFlightI32ResourceLoad();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
+class HandleFlightImageCodecsHost {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):HandleFlightImageCodecsHost {
+		var handle = new HandleFlightImageCodecsHost();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Star<flight._cpp.raw.types.FlightImageCodecsHost>;
+	public static inline function fromRaw(value:cpp.Star<flight._cpp.raw.types.FlightImageCodecsHost>):HandleFlightImageCodecsHost {
+		var handle = new HandleFlightImageCodecsHost();
 		handle.raw = value;
 		return handle;
 	}
@@ -30110,6 +31490,206 @@ class HandleFlightMorphShapePathBindings {
 	@:noCompletion public var raw(default, null):cpp.Star<flight._cpp.raw.types.FlightMorphShapePathBindings>;
 	public static inline function fromRaw(value:cpp.Star<flight._cpp.raw.types.FlightMorphShapePathBindings>):HandleFlightMorphShapePathBindings {
 		var handle = new HandleFlightMorphShapePathBindings();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
+class HandleFlightNativeCanvasHost {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):HandleFlightNativeCanvasHost {
+		var handle = new HandleFlightNativeCanvasHost();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Star<flight._cpp.raw.types.FlightNativeCanvasHost>;
+	public static inline function fromRaw(value:cpp.Star<flight._cpp.raw.types.FlightNativeCanvasHost>):HandleFlightNativeCanvasHost {
+		var handle = new HandleFlightNativeCanvasHost();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
+class HandleFlightNativeEventLoop {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):HandleFlightNativeEventLoop {
+		var handle = new HandleFlightNativeEventLoop();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Star<flight._cpp.raw.types.FlightNativeEventLoop>;
+	public static inline function fromRaw(value:cpp.Star<flight._cpp.raw.types.FlightNativeEventLoop>):HandleFlightNativeEventLoop {
+		var handle = new HandleFlightNativeEventLoop();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
+class HandleFlightNativePlatformHost {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):HandleFlightNativePlatformHost {
+		var handle = new HandleFlightNativePlatformHost();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Star<flight._cpp.raw.types.FlightNativePlatformHost>;
+	public static inline function fromRaw(value:cpp.Star<flight._cpp.raw.types.FlightNativePlatformHost>):HandleFlightNativePlatformHost {
+		var handle = new HandleFlightNativePlatformHost();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
+class HandleFlightNativeShellHost {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):HandleFlightNativeShellHost {
+		var handle = new HandleFlightNativeShellHost();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Star<flight._cpp.raw.types.FlightNativeShellHost>;
+	public static inline function fromRaw(value:cpp.Star<flight._cpp.raw.types.FlightNativeShellHost>):HandleFlightNativeShellHost {
+		var handle = new HandleFlightNativeShellHost();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
+class HandleFlightNativeShellProcess {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Abstract<"FlightNativeShellProcess">;
+	public static inline function fromRaw(value:hl.Abstract<"FlightNativeShellProcess">):HandleFlightNativeShellProcess {
+		var handle = new HandleFlightNativeShellProcess();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Star<flight._cpp.raw.types.FlightNativeShellProcess>;
+	public static inline function fromRaw(value:cpp.Star<flight._cpp.raw.types.FlightNativeShellProcess>):HandleFlightNativeShellProcess {
+		var handle = new HandleFlightNativeShellProcess();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
+class HandleFlightNativeShellProcessCapability {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Abstract<"FlightNativeShellProcessCapability">;
+	public static inline function fromRaw(value:hl.Abstract<"FlightNativeShellProcessCapability">):HandleFlightNativeShellProcessCapability {
+		var handle = new HandleFlightNativeShellProcessCapability();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.ConstStar<flight._cpp.raw.types.FlightNativeShellProcessCapability>;
+	public static inline function fromRaw(value:cpp.ConstStar<flight._cpp.raw.types.FlightNativeShellProcessCapability>):HandleFlightNativeShellProcessCapability {
+		var handle = new HandleFlightNativeShellProcessCapability();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
+class HandleFlightNativeWake {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Abstract<"FlightNativeWake">;
+	public static inline function fromRaw(value:hl.Abstract<"FlightNativeWake">):HandleFlightNativeWake {
+		var handle = new HandleFlightNativeWake();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Star<flight._cpp.raw.types.FlightNativeWake>;
+	public static inline function fromRaw(value:cpp.Star<flight._cpp.raw.types.FlightNativeWake>):HandleFlightNativeWake {
+		var handle = new HandleFlightNativeWake();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
+class HandleFlightNativeWindow {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Abstract<"FlightNativeWindow">;
+	public static inline function fromRaw(value:hl.Abstract<"FlightNativeWindow">):HandleFlightNativeWindow {
+		var handle = new HandleFlightNativeWindow();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Star<flight._cpp.raw.types.FlightNativeWindow>;
+	public static inline function fromRaw(value:cpp.Star<flight._cpp.raw.types.FlightNativeWindow>):HandleFlightNativeWindow {
+		var handle = new HandleFlightNativeWindow();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
+class HandleFlightNativeWindowDescriptor {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):HandleFlightNativeWindowDescriptor {
+		var handle = new HandleFlightNativeWindowDescriptor();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Star<flight._cpp.raw.types.FlightNativeWindowDescriptor>;
+	public static inline function fromRaw(value:cpp.Star<flight._cpp.raw.types.FlightNativeWindowDescriptor>):HandleFlightNativeWindowDescriptor {
+		var handle = new HandleFlightNativeWindowDescriptor();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
+class HandleFlightNetHost {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):HandleFlightNetHost {
+		var handle = new HandleFlightNetHost();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Star<flight._cpp.raw.types.FlightNetHost>;
+	public static inline function fromRaw(value:cpp.Star<flight._cpp.raw.types.FlightNetHost>):HandleFlightNetHost {
+		var handle = new HandleFlightNetHost();
 		handle.raw = value;
 		return handle;
 	}
@@ -30277,6 +31857,26 @@ class HandleFlightNodePtrConst {
 }
 
 @:unreflective
+class HandleFlightSdlServiceHost {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):HandleFlightSdlServiceHost {
+		var handle = new HandleFlightSdlServiceHost();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Star<flight._cpp.raw.types.FlightSdlServiceHost>;
+	public static inline function fromRaw(value:cpp.Star<flight._cpp.raw.types.FlightSdlServiceHost>):HandleFlightSdlServiceHost {
+		var handle = new HandleFlightSdlServiceHost();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
 class HandleFlightShapeBoundsContextVTable {
 	private inline function new() {}
 	#if hl
@@ -30357,6 +31957,26 @@ class HandleFlightSpineJsonTimelineHandler {
 }
 
 @:unreflective
+class HandleFlightTextHost {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):HandleFlightTextHost {
+		var handle = new HandleFlightTextHost();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Star<flight._cpp.raw.types.FlightTextHost>;
+	public static inline function fromRaw(value:cpp.Star<flight._cpp.raw.types.FlightTextHost>):HandleFlightTextHost {
+		var handle = new HandleFlightTextHost();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
 class HandleFlightTilemapRegistry {
 	private inline function new() {}
 	#if hl
@@ -30410,6 +32030,106 @@ class HandleFlightTweenColor {
 	@:noCompletion public var raw(default, null):cpp.Star<flight._cpp.raw.types.FlightTweenColor>;
 	public static inline function fromRaw(value:cpp.Star<flight._cpp.raw.types.FlightTweenColor>):HandleFlightTweenColor {
 		var handle = new HandleFlightTweenColor();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
+class HandleFlightUnixIpcHost {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):HandleFlightUnixIpcHost {
+		var handle = new HandleFlightUnixIpcHost();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Star<flight._cpp.raw.types.FlightUnixIpcHost>;
+	public static inline function fromRaw(value:cpp.Star<flight._cpp.raw.types.FlightUnixIpcHost>):HandleFlightUnixIpcHost {
+		var handle = new HandleFlightUnixIpcHost();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
+class HandleFlightUnixIpcInvokeCompletion {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Abstract<"FlightUnixIpcInvokeCompletion">;
+	public static inline function fromRaw(value:hl.Abstract<"FlightUnixIpcInvokeCompletion">):HandleFlightUnixIpcInvokeCompletion {
+		var handle = new HandleFlightUnixIpcInvokeCompletion();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Star<flight._cpp.raw.types.FlightUnixIpcInvokeCompletion>;
+	public static inline function fromRaw(value:cpp.Star<flight._cpp.raw.types.FlightUnixIpcInvokeCompletion>):HandleFlightUnixIpcInvokeCompletion {
+		var handle = new HandleFlightUnixIpcInvokeCompletion();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
+class HandleFlightUnixIpcInvokeRegistration {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Abstract<"FlightUnixIpcInvokeRegistration">;
+	public static inline function fromRaw(value:hl.Abstract<"FlightUnixIpcInvokeRegistration">):HandleFlightUnixIpcInvokeRegistration {
+		var handle = new HandleFlightUnixIpcInvokeRegistration();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Star<flight._cpp.raw.types.FlightUnixIpcInvokeRegistration>;
+	public static inline function fromRaw(value:cpp.Star<flight._cpp.raw.types.FlightUnixIpcInvokeRegistration>):HandleFlightUnixIpcInvokeRegistration {
+		var handle = new HandleFlightUnixIpcInvokeRegistration();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
+class HandleFlightUnixIpcMessageSubscription {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Abstract<"FlightUnixIpcMessageSubscription">;
+	public static inline function fromRaw(value:hl.Abstract<"FlightUnixIpcMessageSubscription">):HandleFlightUnixIpcMessageSubscription {
+		var handle = new HandleFlightUnixIpcMessageSubscription();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Star<flight._cpp.raw.types.FlightUnixIpcMessageSubscription>;
+	public static inline function fromRaw(value:cpp.Star<flight._cpp.raw.types.FlightUnixIpcMessageSubscription>):HandleFlightUnixIpcMessageSubscription {
+		var handle = new HandleFlightUnixIpcMessageSubscription();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
+class HandleFlightUnixIpcTarget {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Abstract<"FlightUnixIpcTarget">;
+	public static inline function fromRaw(value:hl.Abstract<"FlightUnixIpcTarget">):HandleFlightUnixIpcTarget {
+		var handle = new HandleFlightUnixIpcTarget();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Star<flight._cpp.raw.types.FlightUnixIpcTarget>;
+	public static inline function fromRaw(value:cpp.Star<flight._cpp.raw.types.FlightUnixIpcTarget>):HandleFlightUnixIpcTarget {
+		var handle = new HandleFlightUnixIpcTarget();
 		handle.raw = value;
 		return handle;
 	}
@@ -30517,6 +32237,46 @@ class HandleFlightWgpuBuffer {
 }
 
 @:unreflective
+class HandleFlightWgpuCanvasImageHost {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):HandleFlightWgpuCanvasImageHost {
+		var handle = new HandleFlightWgpuCanvasImageHost();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Star<flight._cpp.raw.types.FlightWgpuCanvasImageHost>;
+	public static inline function fromRaw(value:cpp.Star<flight._cpp.raw.types.FlightWgpuCanvasImageHost>):HandleFlightWgpuCanvasImageHost {
+		var handle = new HandleFlightWgpuCanvasImageHost();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
+class HandleFlightWgpuCustomDrawHandle {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Abstract<"FlightWgpuCustomDrawHandle">;
+	public static inline function fromRaw(value:hl.Abstract<"FlightWgpuCustomDrawHandle">):HandleFlightWgpuCustomDrawHandle {
+		var handle = new HandleFlightWgpuCustomDrawHandle();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Star<flight._cpp.raw.types.FlightWgpuCustomDrawHandle>;
+	public static inline function fromRaw(value:cpp.Star<flight._cpp.raw.types.FlightWgpuCustomDrawHandle>):HandleFlightWgpuCustomDrawHandle {
+		var handle = new HandleFlightWgpuCustomDrawHandle();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
 class HandleFlightWgpuCustomRenderTarget {
 	private inline function new() {}
 	#if hl
@@ -30577,6 +32337,26 @@ class HandleFlightWgpuEffectRunner {
 }
 
 @:unreflective
+class HandleFlightWgpuImageHost {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):HandleFlightWgpuImageHost {
+		var handle = new HandleFlightWgpuImageHost();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Star<flight._cpp.raw.types.FlightWgpuImageHost>;
+	public static inline function fromRaw(value:cpp.Star<flight._cpp.raw.types.FlightWgpuImageHost>):HandleFlightWgpuImageHost {
+		var handle = new HandleFlightWgpuImageHost();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
 class HandleFlightWgpuRenderPassHandle {
 	private inline function new() {}
 	#if hl
@@ -30590,6 +32370,26 @@ class HandleFlightWgpuRenderPassHandle {
 	@:noCompletion public var raw(default, null):cpp.Star<flight._cpp.raw.types.FlightWgpuRenderPassHandle>;
 	public static inline function fromRaw(value:cpp.Star<flight._cpp.raw.types.FlightWgpuRenderPassHandle>):HandleFlightWgpuRenderPassHandle {
 		var handle = new HandleFlightWgpuRenderPassHandle();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
+class HandleFlightWgpuRenderPipeline {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Abstract<"FlightWgpuRenderPipeline">;
+	public static inline function fromRaw(value:hl.Abstract<"FlightWgpuRenderPipeline">):HandleFlightWgpuRenderPipeline {
+		var handle = new HandleFlightWgpuRenderPipeline();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Star<flight._cpp.raw.types.FlightWgpuRenderPipeline>;
+	public static inline function fromRaw(value:cpp.Star<flight._cpp.raw.types.FlightWgpuRenderPipeline>):HandleFlightWgpuRenderPipeline {
+		var handle = new HandleFlightWgpuRenderPipeline();
 		handle.raw = value;
 		return handle;
 	}
@@ -30730,6 +32530,46 @@ class HandleFlightWgpuVelocityWriter {
 	@:noCompletion public var raw(default, null):cpp.Star<flight._cpp.raw.types.FlightWgpuVelocityWriter>;
 	public static inline function fromRaw(value:cpp.Star<flight._cpp.raw.types.FlightWgpuVelocityWriter>):HandleFlightWgpuVelocityWriter {
 		var handle = new HandleFlightWgpuVelocityWriter();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
+class HandleFlightWgpuVideoHost {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):HandleFlightWgpuVideoHost {
+		var handle = new HandleFlightWgpuVideoHost();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Star<flight._cpp.raw.types.FlightWgpuVideoHost>;
+	public static inline function fromRaw(value:cpp.Star<flight._cpp.raw.types.FlightWgpuVideoHost>):HandleFlightWgpuVideoHost {
+		var handle = new HandleFlightWgpuVideoHost();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
+class HandleFlightWinitHost {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):HandleFlightWinitHost {
+		var handle = new HandleFlightWinitHost();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Star<flight._cpp.raw.types.FlightWinitHost>;
+	public static inline function fromRaw(value:cpp.Star<flight._cpp.raw.types.FlightWinitHost>):HandleFlightWinitHost {
+		var handle = new HandleFlightWinitHost();
 		handle.raw = value;
 		return handle;
 	}
@@ -31377,6 +33217,146 @@ class HandleGizmoState {
 }
 
 @:unreflective
+class HandleGlBlendRealization {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):HandleGlBlendRealization {
+		var handle = new HandleGlBlendRealization();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Star<cpp.Void>;
+	public static inline function fromRaw(value:cpp.Star<cpp.Void>):HandleGlBlendRealization {
+		var handle = new HandleGlBlendRealization();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
+class HandleGlBlendSignature {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):HandleGlBlendSignature {
+		var handle = new HandleGlBlendSignature();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Star<cpp.Void>;
+	public static inline function fromRaw(value:cpp.Star<cpp.Void>):HandleGlBlendSignature {
+		var handle = new HandleGlBlendSignature();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
+class HandleGlCapabilities {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):HandleGlCapabilities {
+		var handle = new HandleGlCapabilities();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Star<cpp.Void>;
+	public static inline function fromRaw(value:cpp.Star<cpp.Void>):HandleGlCapabilities {
+		var handle = new HandleGlCapabilities();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
+class HandleGlColorScaleBiasInstancedShader {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):HandleGlColorScaleBiasInstancedShader {
+		var handle = new HandleGlColorScaleBiasInstancedShader();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Star<cpp.Void>;
+	public static inline function fromRaw(value:cpp.Star<cpp.Void>):HandleGlColorScaleBiasInstancedShader {
+		var handle = new HandleGlColorScaleBiasInstancedShader();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
+class HandleGlCompressedTextureDecoder {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):HandleGlCompressedTextureDecoder {
+		var handle = new HandleGlCompressedTextureDecoder();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Star<cpp.Void>;
+	public static inline function fromRaw(value:cpp.Star<cpp.Void>):HandleGlCompressedTextureDecoder {
+		var handle = new HandleGlCompressedTextureDecoder();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
+class HandleGlCompressedTextureSupport {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):HandleGlCompressedTextureSupport {
+		var handle = new HandleGlCompressedTextureSupport();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Star<cpp.Void>;
+	public static inline function fromRaw(value:cpp.Star<cpp.Void>):HandleGlCompressedTextureSupport {
+		var handle = new HandleGlCompressedTextureSupport();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
+class HandleGlContextLossSignals {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):HandleGlContextLossSignals {
+		var handle = new HandleGlContextLossSignals();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Star<cpp.Void>;
+	public static inline function fromRaw(value:cpp.Star<cpp.Void>):HandleGlContextLossSignals {
+		var handle = new HandleGlContextLossSignals();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
 class HandleGlContextOptions {
 	private inline function new() {}
 	#if hl
@@ -31397,6 +33377,686 @@ class HandleGlContextOptions {
 }
 
 @:unreflective
+class HandleGlCubeRenderTarget {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):HandleGlCubeRenderTarget {
+		var handle = new HandleGlCubeRenderTarget();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Star<cpp.Void>;
+	public static inline function fromRaw(value:cpp.Star<cpp.Void>):HandleGlCubeRenderTarget {
+		var handle = new HandleGlCubeRenderTarget();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
+class HandleGlCubeRenderTargetOptions {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):HandleGlCubeRenderTargetOptions {
+		var handle = new HandleGlCubeRenderTargetOptions();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Star<cpp.Void>;
+	public static inline function fromRaw(value:cpp.Star<cpp.Void>):HandleGlCubeRenderTargetOptions {
+		var handle = new HandleGlCubeRenderTargetOptions();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
+class HandleGlCustomBuffer {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):HandleGlCustomBuffer {
+		var handle = new HandleGlCustomBuffer();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Star<cpp.Void>;
+	public static inline function fromRaw(value:cpp.Star<cpp.Void>):HandleGlCustomBuffer {
+		var handle = new HandleGlCustomBuffer();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
+class HandleGlCustomMaterialShaderSource {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):HandleGlCustomMaterialShaderSource {
+		var handle = new HandleGlCustomMaterialShaderSource();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Star<cpp.Void>;
+	public static inline function fromRaw(value:cpp.Star<cpp.Void>):HandleGlCustomMaterialShaderSource {
+		var handle = new HandleGlCustomMaterialShaderSource();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
+class HandleGlCustomRenderPipeline {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):HandleGlCustomRenderPipeline {
+		var handle = new HandleGlCustomRenderPipeline();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Star<cpp.Void>;
+	public static inline function fromRaw(value:cpp.Star<cpp.Void>):HandleGlCustomRenderPipeline {
+		var handle = new HandleGlCustomRenderPipeline();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
+class HandleGlCustomRenderPipelineDescriptor {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):HandleGlCustomRenderPipelineDescriptor {
+		var handle = new HandleGlCustomRenderPipelineDescriptor();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Star<cpp.Void>;
+	public static inline function fromRaw(value:cpp.Star<cpp.Void>):HandleGlCustomRenderPipelineDescriptor {
+		var handle = new HandleGlCustomRenderPipelineDescriptor();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
+class HandleGlCustomSampler {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):HandleGlCustomSampler {
+		var handle = new HandleGlCustomSampler();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Star<cpp.Void>;
+	public static inline function fromRaw(value:cpp.Star<cpp.Void>):HandleGlCustomSampler {
+		var handle = new HandleGlCustomSampler();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
+class HandleGlCustomSamplerDescriptor {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):HandleGlCustomSamplerDescriptor {
+		var handle = new HandleGlCustomSamplerDescriptor();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Star<cpp.Void>;
+	public static inline function fromRaw(value:cpp.Star<cpp.Void>):HandleGlCustomSamplerDescriptor {
+		var handle = new HandleGlCustomSamplerDescriptor();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
+class HandleGlCustomShaderBatchExplanation {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):HandleGlCustomShaderBatchExplanation {
+		var handle = new HandleGlCustomShaderBatchExplanation();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Star<cpp.Void>;
+	public static inline function fromRaw(value:cpp.Star<cpp.Void>):HandleGlCustomShaderBatchExplanation {
+		var handle = new HandleGlCustomShaderBatchExplanation();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
+class HandleGlCustomShaderProgram {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):HandleGlCustomShaderProgram {
+		var handle = new HandleGlCustomShaderProgram();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Star<cpp.Void>;
+	public static inline function fromRaw(value:cpp.Star<cpp.Void>):HandleGlCustomShaderProgram {
+		var handle = new HandleGlCustomShaderProgram();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
+class HandleGlCustomShaderSourceGuard {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):HandleGlCustomShaderSourceGuard {
+		var handle = new HandleGlCustomShaderSourceGuard();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Star<cpp.Void>;
+	public static inline function fromRaw(value:cpp.Star<cpp.Void>):HandleGlCustomShaderSourceGuard {
+		var handle = new HandleGlCustomShaderSourceGuard();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
+class HandleGlCustomTexture {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):HandleGlCustomTexture {
+		var handle = new HandleGlCustomTexture();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Star<cpp.Void>;
+	public static inline function fromRaw(value:cpp.Star<cpp.Void>):HandleGlCustomTexture {
+		var handle = new HandleGlCustomTexture();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
+class HandleGlCustomTextureDescriptor {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):HandleGlCustomTextureDescriptor {
+		var handle = new HandleGlCustomTextureDescriptor();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Star<cpp.Void>;
+	public static inline function fromRaw(value:cpp.Star<cpp.Void>):HandleGlCustomTextureDescriptor {
+		var handle = new HandleGlCustomTextureDescriptor();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
+class HandleGlCustomTextureExplanation {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):HandleGlCustomTextureExplanation {
+		var handle = new HandleGlCustomTextureExplanation();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Star<cpp.Void>;
+	public static inline function fromRaw(value:cpp.Star<cpp.Void>):HandleGlCustomTextureExplanation {
+		var handle = new HandleGlCustomTextureExplanation();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
+class HandleGlCustomTextureView {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):HandleGlCustomTextureView {
+		var handle = new HandleGlCustomTextureView();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Star<cpp.Void>;
+	public static inline function fromRaw(value:cpp.Star<cpp.Void>):HandleGlCustomTextureView {
+		var handle = new HandleGlCustomTextureView();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
+class HandleGlEffectApplicationExplanation {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):HandleGlEffectApplicationExplanation {
+		var handle = new HandleGlEffectApplicationExplanation();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Star<cpp.Void>;
+	public static inline function fromRaw(value:cpp.Star<cpp.Void>):HandleGlEffectApplicationExplanation {
+		var handle = new HandleGlEffectApplicationExplanation();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
+class HandleGlEffectApplicationGuard {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):HandleGlEffectApplicationGuard {
+		var handle = new HandleGlEffectApplicationGuard();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Star<cpp.Void>;
+	public static inline function fromRaw(value:cpp.Star<cpp.Void>):HandleGlEffectApplicationGuard {
+		var handle = new HandleGlEffectApplicationGuard();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
+class HandleGlEffectState {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):HandleGlEffectState {
+		var handle = new HandleGlEffectState();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Star<cpp.Void>;
+	public static inline function fromRaw(value:cpp.Star<cpp.Void>):HandleGlEffectState {
+		var handle = new HandleGlEffectState();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
+class HandleGlEffectStateSkipGuard {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):HandleGlEffectStateSkipGuard {
+		var handle = new HandleGlEffectStateSkipGuard();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Star<cpp.Void>;
+	public static inline function fromRaw(value:cpp.Star<cpp.Void>):HandleGlEffectStateSkipGuard {
+		var handle = new HandleGlEffectStateSkipGuard();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
+class HandleGlEnvironmentCaptureOptions {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):HandleGlEnvironmentCaptureOptions {
+		var handle = new HandleGlEnvironmentCaptureOptions();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Star<cpp.Void>;
+	public static inline function fromRaw(value:cpp.Star<cpp.Void>):HandleGlEnvironmentCaptureOptions {
+		var handle = new HandleGlEnvironmentCaptureOptions();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
+class HandleGlFullscreenProgram {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):HandleGlFullscreenProgram {
+		var handle = new HandleGlFullscreenProgram();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Star<cpp.Void>;
+	public static inline function fromRaw(value:cpp.Star<cpp.Void>):HandleGlFullscreenProgram {
+		var handle = new HandleGlFullscreenProgram();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
+class HandleGlGaussianBlurOptions {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):HandleGlGaussianBlurOptions {
+		var handle = new HandleGlGaussianBlurOptions();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Star<cpp.Void>;
+	public static inline function fromRaw(value:cpp.Star<cpp.Void>):HandleGlGaussianBlurOptions {
+		var handle = new HandleGlGaussianBlurOptions();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
+class HandleGlImageSourceToken {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):HandleGlImageSourceToken {
+		var handle = new HandleGlImageSourceToken();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Star<cpp.Void>;
+	public static inline function fromRaw(value:cpp.Star<cpp.Void>):HandleGlImageSourceToken {
+		var handle = new HandleGlImageSourceToken();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
+class HandleGlMeshMaterialRenderer {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):HandleGlMeshMaterialRenderer {
+		var handle = new HandleGlMeshMaterialRenderer();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Star<cpp.Void>;
+	public static inline function fromRaw(value:cpp.Star<cpp.Void>):HandleGlMeshMaterialRenderer {
+		var handle = new HandleGlMeshMaterialRenderer();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
+class HandleGlModifierSnippet {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):HandleGlModifierSnippet {
+		var handle = new HandleGlModifierSnippet();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Star<cpp.Void>;
+	public static inline function fromRaw(value:cpp.Star<cpp.Void>):HandleGlModifierSnippet {
+		var handle = new HandleGlModifierSnippet();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
+class HandleGlParticleShader {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):HandleGlParticleShader {
+		var handle = new HandleGlParticleShader();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Star<cpp.Void>;
+	public static inline function fromRaw(value:cpp.Star<cpp.Void>):HandleGlParticleShader {
+		var handle = new HandleGlParticleShader();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
+class HandleGlPbrExtensionIssue {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):HandleGlPbrExtensionIssue {
+		var handle = new HandleGlPbrExtensionIssue();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Star<cpp.Void>;
+	public static inline function fromRaw(value:cpp.Star<cpp.Void>):HandleGlPbrExtensionIssue {
+		var handle = new HandleGlPbrExtensionIssue();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
+class HandleGlPbrExtensionRegistration {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):HandleGlPbrExtensionRegistration {
+		var handle = new HandleGlPbrExtensionRegistration();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Star<cpp.Void>;
+	public static inline function fromRaw(value:cpp.Star<cpp.Void>):HandleGlPbrExtensionRegistration {
+		var handle = new HandleGlPbrExtensionRegistration();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
+class HandleGlPbrExtensionShaderContribution {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):HandleGlPbrExtensionShaderContribution {
+		var handle = new HandleGlPbrExtensionShaderContribution();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Star<cpp.Void>;
+	public static inline function fromRaw(value:cpp.Star<cpp.Void>):HandleGlPbrExtensionShaderContribution {
+		var handle = new HandleGlPbrExtensionShaderContribution();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
+class HandleGlPbrTransmissionSceneColor {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):HandleGlPbrTransmissionSceneColor {
+		var handle = new HandleGlPbrTransmissionSceneColor();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Star<cpp.Void>;
+	public static inline function fromRaw(value:cpp.Star<cpp.Void>):HandleGlPbrTransmissionSceneColor {
+		var handle = new HandleGlPbrTransmissionSceneColor();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
+class HandleGlQuadBatchShader {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):HandleGlQuadBatchShader {
+		var handle = new HandleGlQuadBatchShader();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Star<cpp.Void>;
+	public static inline function fromRaw(value:cpp.Star<cpp.Void>):HandleGlQuadBatchShader {
+		var handle = new HandleGlQuadBatchShader();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
+class HandleGlRenderPass {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):HandleGlRenderPass {
+		var handle = new HandleGlRenderPass();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Star<cpp.Void>;
+	public static inline function fromRaw(value:cpp.Star<cpp.Void>):HandleGlRenderPass {
+		var handle = new HandleGlRenderPass();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
+class HandleGlRenderPassHandle {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):HandleGlRenderPassHandle {
+		var handle = new HandleGlRenderPassHandle();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Star<cpp.Void>;
+	public static inline function fromRaw(value:cpp.Star<cpp.Void>):HandleGlRenderPassHandle {
+		var handle = new HandleGlRenderPassHandle();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
+class HandleGlRenderRegistries {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):HandleGlRenderRegistries {
+		var handle = new HandleGlRenderRegistries();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Star<cpp.Void>;
+	public static inline function fromRaw(value:cpp.Star<cpp.Void>):HandleGlRenderRegistries {
+		var handle = new HandleGlRenderRegistries();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
 class HandleGlRenderState {
 	private inline function new() {}
 	#if hl
@@ -31410,6 +34070,446 @@ class HandleGlRenderState {
 	@:noCompletion public var raw(default, null):cpp.Star<cpp.Void>;
 	public static inline function fromRaw(value:cpp.Star<cpp.Void>):HandleGlRenderState {
 		var handle = new HandleGlRenderState();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
+class HandleGlRenderStateOptions {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):HandleGlRenderStateOptions {
+		var handle = new HandleGlRenderStateOptions();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Star<cpp.Void>;
+	public static inline function fromRaw(value:cpp.Star<cpp.Void>):HandleGlRenderStateOptions {
+		var handle = new HandleGlRenderStateOptions();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
+class HandleGlRenderStats {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):HandleGlRenderStats {
+		var handle = new HandleGlRenderStats();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Star<cpp.Void>;
+	public static inline function fromRaw(value:cpp.Star<cpp.Void>):HandleGlRenderStats {
+		var handle = new HandleGlRenderStats();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
+class HandleGlRenderTargetSnapshot {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):HandleGlRenderTargetSnapshot {
+		var handle = new HandleGlRenderTargetSnapshot();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Star<cpp.Void>;
+	public static inline function fromRaw(value:cpp.Star<cpp.Void>):HandleGlRenderTargetSnapshot {
+		var handle = new HandleGlRenderTargetSnapshot();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
+class HandleGlRenderTextureEntry {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):HandleGlRenderTextureEntry {
+		var handle = new HandleGlRenderTextureEntry();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Star<cpp.Void>;
+	public static inline function fromRaw(value:cpp.Star<cpp.Void>):HandleGlRenderTextureEntry {
+		var handle = new HandleGlRenderTextureEntry();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
+class HandleGlRenderTextureExplanation {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):HandleGlRenderTextureExplanation {
+		var handle = new HandleGlRenderTextureExplanation();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Star<cpp.Void>;
+	public static inline function fromRaw(value:cpp.Star<cpp.Void>):HandleGlRenderTextureExplanation {
+		var handle = new HandleGlRenderTextureExplanation();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
+class HandleGlRenderTexturePool {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):HandleGlRenderTexturePool {
+		var handle = new HandleGlRenderTexturePool();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Star<cpp.Void>;
+	public static inline function fromRaw(value:cpp.Star<cpp.Void>):HandleGlRenderTexturePool {
+		var handle = new HandleGlRenderTexturePool();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
+class HandleGlRenderViewResources {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):HandleGlRenderViewResources {
+		var handle = new HandleGlRenderViewResources();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Star<cpp.Void>;
+	public static inline function fromRaw(value:cpp.Star<cpp.Void>):HandleGlRenderViewResources {
+		var handle = new HandleGlRenderViewResources();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
+class HandleGlScene3DForwardLightList {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):HandleGlScene3DForwardLightList {
+		var handle = new HandleGlScene3DForwardLightList();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Star<cpp.Void>;
+	public static inline function fromRaw(value:cpp.Star<cpp.Void>):HandleGlScene3DForwardLightList {
+		var handle = new HandleGlScene3DForwardLightList();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
+class HandleGlScissorRect {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):HandleGlScissorRect {
+		var handle = new HandleGlScissorRect();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Star<cpp.Void>;
+	public static inline function fromRaw(value:cpp.Star<cpp.Void>):HandleGlScissorRect {
+		var handle = new HandleGlScissorRect();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
+class HandleGlScreenRenderTarget {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):HandleGlScreenRenderTarget {
+		var handle = new HandleGlScreenRenderTarget();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Star<cpp.Void>;
+	public static inline function fromRaw(value:cpp.Star<cpp.Void>):HandleGlScreenRenderTarget {
+		var handle = new HandleGlScreenRenderTarget();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
+class HandleGlShaderLocations {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):HandleGlShaderLocations {
+		var handle = new HandleGlShaderLocations();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Star<cpp.Void>;
+	public static inline function fromRaw(value:cpp.Star<cpp.Void>):HandleGlShaderLocations {
+		var handle = new HandleGlShaderLocations();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
+class HandleGlShapeMesh {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):HandleGlShapeMesh {
+		var handle = new HandleGlShapeMesh();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Star<cpp.Void>;
+	public static inline function fromRaw(value:cpp.Star<cpp.Void>):HandleGlShapeMesh {
+		var handle = new HandleGlShapeMesh();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
+class HandleGlShapeMeshBinding {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):HandleGlShapeMeshBinding {
+		var handle = new HandleGlShapeMeshBinding();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Star<cpp.Void>;
+	public static inline function fromRaw(value:cpp.Star<cpp.Void>):HandleGlShapeMeshBinding {
+		var handle = new HandleGlShapeMeshBinding();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
+class HandleGlShapeMeshColorScaleBiasShader {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):HandleGlShapeMeshColorScaleBiasShader {
+		var handle = new HandleGlShapeMeshColorScaleBiasShader();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Star<cpp.Void>;
+	public static inline function fromRaw(value:cpp.Star<cpp.Void>):HandleGlShapeMeshColorScaleBiasShader {
+		var handle = new HandleGlShapeMeshColorScaleBiasShader();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
+class HandleGlShapeRendererData {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):HandleGlShapeRendererData {
+		var handle = new HandleGlShapeRendererData();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Star<cpp.Void>;
+	public static inline function fromRaw(value:cpp.Star<cpp.Void>):HandleGlShapeRendererData {
+		var handle = new HandleGlShapeRendererData();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
+class HandleGlSkinPaletteTexture {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):HandleGlSkinPaletteTexture {
+		var handle = new HandleGlSkinPaletteTexture();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Star<cpp.Void>;
+	public static inline function fromRaw(value:cpp.Star<cpp.Void>):HandleGlSkinPaletteTexture {
+		var handle = new HandleGlSkinPaletteTexture();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
+class HandleGlTextureCacheEntry {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):HandleGlTextureCacheEntry {
+		var handle = new HandleGlTextureCacheEntry();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Star<cpp.Void>;
+	public static inline function fromRaw(value:cpp.Star<cpp.Void>):HandleGlTextureCacheEntry {
+		var handle = new HandleGlTextureCacheEntry();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
+class HandleGlTextureDescriptor {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):HandleGlTextureDescriptor {
+		var handle = new HandleGlTextureDescriptor();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Star<cpp.Void>;
+	public static inline function fromRaw(value:cpp.Star<cpp.Void>):HandleGlTextureDescriptor {
+		var handle = new HandleGlTextureDescriptor();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
+class HandleGlTextureRealization {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):HandleGlTextureRealization {
+		var handle = new HandleGlTextureRealization();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Star<cpp.Void>;
+	public static inline function fromRaw(value:cpp.Star<cpp.Void>):HandleGlTextureRealization {
+		var handle = new HandleGlTextureRealization();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
+class HandleGlTextureRenderTarget {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):HandleGlTextureRenderTarget {
+		var handle = new HandleGlTextureRenderTarget();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Star<cpp.Void>;
+	public static inline function fromRaw(value:cpp.Star<cpp.Void>):HandleGlTextureRenderTarget {
+		var handle = new HandleGlTextureRenderTarget();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
+class HandleGlTextureResolver {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):HandleGlTextureResolver {
+		var handle = new HandleGlTextureResolver();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Star<cpp.Void>;
+	public static inline function fromRaw(value:cpp.Star<cpp.Void>):HandleGlTextureResolver {
+		var handle = new HandleGlTextureResolver();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
+class HandleGlUniformColorScaleBiasShader {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):HandleGlUniformColorScaleBiasShader {
+		var handle = new HandleGlUniformColorScaleBiasShader();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Star<cpp.Void>;
+	public static inline function fromRaw(value:cpp.Star<cpp.Void>):HandleGlUniformColorScaleBiasShader {
+		var handle = new HandleGlUniformColorScaleBiasShader();
 		handle.raw = value;
 		return handle;
 	}
@@ -34677,6 +37777,26 @@ class HandleHostGeolocationCapability {
 }
 
 @:unreflective
+class HandleHostGlCapability {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):HandleHostGlCapability {
+		var handle = new HandleHostGlCapability();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Star<cpp.Void>;
+	public static inline function fromRaw(value:cpp.Star<cpp.Void>):HandleHostGlCapability {
+		var handle = new HandleHostGlCapability();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
 class HandleHostGlyphRasterizerCapability {
 	private inline function new() {}
 	#if hl
@@ -35530,6 +38650,26 @@ class HandleHostPowerBatteryHealthCapability {
 	@:noCompletion public var raw(default, null):cpp.Star<cpp.Void>;
 	public static inline function fromRaw(value:cpp.Star<cpp.Void>):HandleHostPowerBatteryHealthCapability {
 		var handle = new HandleHostPowerBatteryHealthCapability();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
+class HandleHostPowerCapabilities {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):HandleHostPowerCapabilities {
+		var handle = new HandleHostPowerCapabilities();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Star<cpp.Void>;
+	public static inline function fromRaw(value:cpp.Star<cpp.Void>):HandleHostPowerCapabilities {
+		var handle = new HandleHostPowerCapabilities();
 		handle.raw = value;
 		return handle;
 	}
@@ -37177,6 +40317,26 @@ class HandleHostWindowAttentionCapability {
 }
 
 @:unreflective
+class HandleHostWindowCapabilities {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):HandleHostWindowCapabilities {
+		var handle = new HandleHostWindowCapabilities();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Star<cpp.Void>;
+	public static inline function fromRaw(value:cpp.Star<cpp.Void>):HandleHostWindowCapabilities {
+		var handle = new HandleHostWindowCapabilities();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
 class HandleHostWindowContentProtectionCapability {
 	private inline function new() {}
 	#if hl
@@ -38117,6 +41277,26 @@ class HandleInt16TConst {
 }
 
 @:unreflective
+class HandleInt32T {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):HandleInt32T {
+		var handle = new HandleInt32T();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.RawPointer<cpp.Int32>;
+	public static inline function fromRaw(value:cpp.RawPointer<cpp.Int32>):HandleInt32T {
+		var handle = new HandleInt32T();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
 class HandleInt32TConst {
 	private inline function new() {}
 	#if hl
@@ -38470,6 +41650,46 @@ class HandleKeyboardEventData {
 	@:noCompletion public var raw(default, null):cpp.Star<cpp.Void>;
 	public static inline function fromRaw(value:cpp.Star<cpp.Void>):HandleKeyboardEventData {
 		var handle = new HandleKeyboardEventData();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
+class HandleKindMapOfGlBlendRealization {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):HandleKindMapOfGlBlendRealization {
+		var handle = new HandleKindMapOfGlBlendRealization();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Star<cpp.Void>;
+	public static inline function fromRaw(value:cpp.Star<cpp.Void>):HandleKindMapOfGlBlendRealization {
+		var handle = new HandleKindMapOfGlBlendRealization();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
+class HandleKindMapOfGlTextureResolver {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):HandleKindMapOfGlTextureResolver {
+		var handle = new HandleKindMapOfGlTextureResolver();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Star<cpp.Void>;
+	public static inline function fromRaw(value:cpp.Star<cpp.Void>):HandleKindMapOfGlTextureResolver {
+		var handle = new HandleKindMapOfGlTextureResolver();
 		handle.raw = value;
 		return handle;
 	}
@@ -40410,6 +43630,26 @@ class HandleMeshGeometryOptions {
 	@:noCompletion public var raw(default, null):cpp.Star<cpp.Void>;
 	public static inline function fromRaw(value:cpp.Star<cpp.Void>):HandleMeshGeometryOptions {
 		var handle = new HandleMeshGeometryOptions();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
+class HandleMeshGeometryUvSetExplanation {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):HandleMeshGeometryUvSetExplanation {
+		var handle = new HandleMeshGeometryUvSetExplanation();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Star<cpp.Void>;
+	public static inline function fromRaw(value:cpp.Star<cpp.Void>):HandleMeshGeometryUvSetExplanation {
+		var handle = new HandleMeshGeometryUvSetExplanation();
 		handle.raw = value;
 		return handle;
 	}
@@ -46737,6 +49977,26 @@ class HandleRefOfCameraMotionBlurEffect {
 }
 
 @:unreflective
+class HandleRefOfCanvasRenderTarget {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):HandleRefOfCanvasRenderTarget {
+		var handle = new HandleRefOfCanvasRenderTarget();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Star<cpp.Void>;
+	public static inline function fromRaw(value:cpp.Star<cpp.Void>):HandleRefOfCanvasRenderTarget {
+		var handle = new HandleRefOfCanvasRenderTarget();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
 class HandleRefOfCanvasSurface {
 	private inline function new() {}
 	#if hl
@@ -47510,6 +50770,26 @@ class HandleRefOfFxaaEffect {
 	@:noCompletion public var raw(default, null):cpp.Star<cpp.Void>;
 	public static inline function fromRaw(value:cpp.Star<cpp.Void>):HandleRefOfFxaaEffect {
 		var handle = new HandleRefOfFxaaEffect();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
+class HandleRefOfGlSurface {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):HandleRefOfGlSurface {
+		var handle = new HandleRefOfGlSurface();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Star<cpp.Void>;
+	public static inline function fromRaw(value:cpp.Star<cpp.Void>):HandleRefOfGlSurface {
+		var handle = new HandleRefOfGlSurface();
 		handle.raw = value;
 		return handle;
 	}
@@ -49677,6 +52957,26 @@ class HandleRefOfRenderCache {
 }
 
 @:unreflective
+class HandleRefOfRenderProxyAdapterOfGlRenderState {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):HandleRefOfRenderProxyAdapterOfGlRenderState {
+		var handle = new HandleRefOfRenderProxyAdapterOfGlRenderState();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Star<cpp.Void>;
+	public static inline function fromRaw(value:cpp.Star<cpp.Void>):HandleRefOfRenderProxyAdapterOfGlRenderState {
+		var handle = new HandleRefOfRenderProxyAdapterOfGlRenderState();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
 class HandleRefOfRenderProxyAdapterOfWgpuRenderState {
 	private inline function new() {}
 	#if hl
@@ -51417,6 +54717,26 @@ class HandleRefOfWgpuScreenRenderTarget {
 }
 
 @:unreflective
+class HandleRefOfWgpuSurface {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):HandleRefOfWgpuSurface {
+		var handle = new HandleRefOfWgpuSurface();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Star<cpp.Void>;
+	public static inline function fromRaw(value:cpp.Star<cpp.Void>):HandleRefOfWgpuSurface {
+		var handle = new HandleRefOfWgpuSurface();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
 class HandleRefOfWgpuTextureEntry {
 	private inline function new() {}
 	#if hl
@@ -51817,6 +55137,46 @@ class HandleRenderCacheRefreshOptions {
 }
 
 @:unreflective
+class HandleRenderProxies2DOfCanvasRenderState {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):HandleRenderProxies2DOfCanvasRenderState {
+		var handle = new HandleRenderProxies2DOfCanvasRenderState();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Star<cpp.Void>;
+	public static inline function fromRaw(value:cpp.Star<cpp.Void>):HandleRenderProxies2DOfCanvasRenderState {
+		var handle = new HandleRenderProxies2DOfCanvasRenderState();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
+class HandleRenderProxies2DOfGlRenderState {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):HandleRenderProxies2DOfGlRenderState {
+		var handle = new HandleRenderProxies2DOfGlRenderState();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Star<cpp.Void>;
+	public static inline function fromRaw(value:cpp.Star<cpp.Void>):HandleRenderProxies2DOfGlRenderState {
+		var handle = new HandleRenderProxies2DOfGlRenderState();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
 class HandleRenderProxies2DOfWgpuRenderState {
 	private inline function new() {}
 	#if hl
@@ -51870,6 +55230,26 @@ class HandleRenderQueueEntry {
 	@:noCompletion public var raw(default, null):cpp.Star<cpp.Void>;
 	public static inline function fromRaw(value:cpp.Star<cpp.Void>):HandleRenderQueueEntry {
 		var handle = new HandleRenderQueueEntry();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
+class HandleRenderRegistriesMiss {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):HandleRenderRegistriesMiss {
+		var handle = new HandleRenderRegistriesMiss();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Star<cpp.Void>;
+	public static inline function fromRaw(value:cpp.Star<cpp.Void>):HandleRenderRegistriesMiss {
+		var handle = new HandleRenderRegistriesMiss();
 		handle.raw = value;
 		return handle;
 	}
@@ -52090,6 +55470,26 @@ class HandleRenderTargetDescriptor {
 	@:noCompletion public var raw(default, null):cpp.Star<cpp.Void>;
 	public static inline function fromRaw(value:cpp.Star<cpp.Void>):HandleRenderTargetDescriptor {
 		var handle = new HandleRenderTargetDescriptor();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
+class HandleRenderTargetExplanation {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):HandleRenderTargetExplanation {
+		var handle = new HandleRenderTargetExplanation();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Star<cpp.Void>;
+	public static inline function fromRaw(value:cpp.Star<cpp.Void>):HandleRenderTargetExplanation {
+		var handle = new HandleRenderTargetExplanation();
 		handle.raw = value;
 		return handle;
 	}
@@ -54197,6 +57597,26 @@ class HandleScene3DResourceLoadProgress {
 }
 
 @:unreflective
+class HandleScene3DResourceResolution {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):HandleScene3DResourceResolution {
+		var handle = new HandleScene3DResourceResolution();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Star<cpp.Void>;
+	public static inline function fromRaw(value:cpp.Star<cpp.Void>):HandleScene3DResourceResolution {
+		var handle = new HandleScene3DResourceResolution();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
 class HandleScene3DResourceResolverContext {
 	private inline function new() {}
 	#if hl
@@ -54250,6 +57670,26 @@ class HandleScene3DResourceRevealOptions {
 	@:noCompletion public var raw(default, null):cpp.Star<cpp.Void>;
 	public static inline function fromRaw(value:cpp.Star<cpp.Void>):HandleScene3DResourceRevealOptions {
 		var handle = new HandleScene3DResourceRevealOptions();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
+class HandleScene3DResourceWorkingSet {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):HandleScene3DResourceWorkingSet {
+		var handle = new HandleScene3DResourceWorkingSet();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Star<cpp.Void>;
+	public static inline function fromRaw(value:cpp.Star<cpp.Void>):HandleScene3DResourceWorkingSet {
+		var handle = new HandleScene3DResourceWorkingSet();
 		handle.raw = value;
 		return handle;
 	}
@@ -55030,6 +58470,46 @@ class HandleShapeLineOptions {
 	@:noCompletion public var raw(default, null):cpp.Star<cpp.Void>;
 	public static inline function fromRaw(value:cpp.Star<cpp.Void>):HandleShapeLineOptions {
 		var handle = new HandleShapeLineOptions();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
+class HandleShapeRasterizerOfGlRenderState {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):HandleShapeRasterizerOfGlRenderState {
+		var handle = new HandleShapeRasterizerOfGlRenderState();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Star<cpp.Void>;
+	public static inline function fromRaw(value:cpp.Star<cpp.Void>):HandleShapeRasterizerOfGlRenderState {
+		var handle = new HandleShapeRasterizerOfGlRenderState();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
+class HandleShapeRasterizerOfWgpuRenderState {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):HandleShapeRasterizerOfWgpuRenderState {
+		var handle = new HandleShapeRasterizerOfWgpuRenderState();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Star<cpp.Void>;
+	public static inline function fromRaw(value:cpp.Star<cpp.Void>):HandleShapeRasterizerOfWgpuRenderState {
+		var handle = new HandleShapeRasterizerOfWgpuRenderState();
 		handle.raw = value;
 		return handle;
 	}
@@ -65797,6 +69277,26 @@ class HandleVecOfFontUrl {
 }
 
 @:unreflective
+class HandleVecOfGlPbrExtensionIssue {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):HandleVecOfGlPbrExtensionIssue {
+		var handle = new HandleVecOfGlPbrExtensionIssue();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Star<cpp.Void>;
+	public static inline function fromRaw(value:cpp.Star<cpp.Void>):HandleVecOfGlPbrExtensionIssue {
+		var handle = new HandleVecOfGlPbrExtensionIssue();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
 class HandleVecOfHostCapabilityBackend {
 	private inline function new() {}
 	#if hl
@@ -66430,6 +69930,26 @@ class HandleVecOfskeleton2d_contract_Bone2D {
 	@:noCompletion public var raw(default, null):cpp.Star<cpp.Void>;
 	public static inline function fromRaw(value:cpp.Star<cpp.Void>):HandleVecOfskeleton2d_contract_Bone2D {
 		var handle = new HandleVecOfskeleton2d_contract_Bone2D();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
+class HandleVecOfstd_sync_ArcOfFontFace {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):HandleVecOfstd_sync_ArcOfFontFace {
+		var handle = new HandleVecOfstd_sync_ArcOfFontFace();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Star<cpp.Void>;
+	public static inline function fromRaw(value:cpp.Star<cpp.Void>):HandleVecOfstd_sync_ArcOfFontFace {
+		var handle = new HandleVecOfstd_sync_ArcOfFontFace();
 		handle.raw = value;
 		return handle;
 	}
@@ -67350,6 +70870,46 @@ class HandleWgpuDevice {
 	@:noCompletion public var raw(default, null):cpp.Star<cpp.Void>;
 	public static inline function fromRaw(value:cpp.Star<cpp.Void>):HandleWgpuDevice {
 		var handle = new HandleWgpuDevice();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
+class HandleWgpuDeviceDownlevelFlags {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):HandleWgpuDeviceDownlevelFlags {
+		var handle = new HandleWgpuDeviceDownlevelFlags();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Star<cpp.Void>;
+	public static inline function fromRaw(value:cpp.Star<cpp.Void>):HandleWgpuDeviceDownlevelFlags {
+		var handle = new HandleWgpuDeviceDownlevelFlags();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
+class HandleWgpuDeviceLimits {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):HandleWgpuDeviceLimits {
+		var handle = new HandleWgpuDeviceLimits();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Star<cpp.Void>;
+	public static inline function fromRaw(value:cpp.Star<cpp.Void>):HandleWgpuDeviceLimits {
+		var handle = new HandleWgpuDeviceLimits();
 		handle.raw = value;
 		return handle;
 	}
@@ -68897,6 +72457,306 @@ class Handlef64 {
 }
 
 @:unreflective
+class Handleflight_host_audio_codecs_AudioCodecsHostDecodeExplanation {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):Handleflight_host_audio_codecs_AudioCodecsHostDecodeExplanation {
+		var handle = new Handleflight_host_audio_codecs_AudioCodecsHostDecodeExplanation();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Star<cpp.Void>;
+	public static inline function fromRaw(value:cpp.Star<cpp.Void>):Handleflight_host_audio_codecs_AudioCodecsHostDecodeExplanation {
+		var handle = new Handleflight_host_audio_codecs_AudioCodecsHostDecodeExplanation();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
+class Handleflight_host_audio_codecs_AudioCodecsHostOptions {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):Handleflight_host_audio_codecs_AudioCodecsHostOptions {
+		var handle = new Handleflight_host_audio_codecs_AudioCodecsHostOptions();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Star<cpp.Void>;
+	public static inline function fromRaw(value:cpp.Star<cpp.Void>):Handleflight_host_audio_codecs_AudioCodecsHostOptions {
+		var handle = new Handleflight_host_audio_codecs_AudioCodecsHostOptions();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
+class Handleflight_host_audio_codecs_AudioCodecsHostOptionsExplanation {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):Handleflight_host_audio_codecs_AudioCodecsHostOptionsExplanation {
+		var handle = new Handleflight_host_audio_codecs_AudioCodecsHostOptionsExplanation();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Star<cpp.Void>;
+	public static inline function fromRaw(value:cpp.Star<cpp.Void>):Handleflight_host_audio_codecs_AudioCodecsHostOptionsExplanation {
+		var handle = new Handleflight_host_audio_codecs_AudioCodecsHostOptionsExplanation();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
+class Handleflight_host_headless_HeadlessHostExplanation {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):Handleflight_host_headless_HeadlessHostExplanation {
+		var handle = new Handleflight_host_headless_HeadlessHostExplanation();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Star<cpp.Void>;
+	public static inline function fromRaw(value:cpp.Star<cpp.Void>):Handleflight_host_headless_HeadlessHostExplanation {
+		var handle = new Handleflight_host_headless_HeadlessHostExplanation();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
+class Handleflight_host_headless_HeadlessHostOptions {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):Handleflight_host_headless_HeadlessHostOptions {
+		var handle = new Handleflight_host_headless_HeadlessHostOptions();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Star<cpp.Void>;
+	public static inline function fromRaw(value:cpp.Star<cpp.Void>):Handleflight_host_headless_HeadlessHostOptions {
+		var handle = new Handleflight_host_headless_HeadlessHostOptions();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
+class Handleflight_host_headless_HeadlessReadBackExplanation {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):Handleflight_host_headless_HeadlessReadBackExplanation {
+		var handle = new Handleflight_host_headless_HeadlessReadBackExplanation();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Star<cpp.Void>;
+	public static inline function fromRaw(value:cpp.Star<cpp.Void>):Handleflight_host_headless_HeadlessReadBackExplanation {
+		var handle = new Handleflight_host_headless_HeadlessReadBackExplanation();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
+class Handleflight_host_image_codecs_ImageCodecsHostOperationExplanation {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):Handleflight_host_image_codecs_ImageCodecsHostOperationExplanation {
+		var handle = new Handleflight_host_image_codecs_ImageCodecsHostOperationExplanation();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Star<cpp.Void>;
+	public static inline function fromRaw(value:cpp.Star<cpp.Void>):Handleflight_host_image_codecs_ImageCodecsHostOperationExplanation {
+		var handle = new Handleflight_host_image_codecs_ImageCodecsHostOperationExplanation();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
+class Handleflight_host_image_codecs_ImageCodecsHostOptions {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):Handleflight_host_image_codecs_ImageCodecsHostOptions {
+		var handle = new Handleflight_host_image_codecs_ImageCodecsHostOptions();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Star<cpp.Void>;
+	public static inline function fromRaw(value:cpp.Star<cpp.Void>):Handleflight_host_image_codecs_ImageCodecsHostOptions {
+		var handle = new Handleflight_host_image_codecs_ImageCodecsHostOptions();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
+class Handleflight_host_net_NetHostOptions {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):Handleflight_host_net_NetHostOptions {
+		var handle = new Handleflight_host_net_NetHostOptions();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Star<cpp.Void>;
+	public static inline function fromRaw(value:cpp.Star<cpp.Void>):Handleflight_host_net_NetHostOptions {
+		var handle = new Handleflight_host_net_NetHostOptions();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
+class Handleflight_host_net_NetHostResponseExplanation {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):Handleflight_host_net_NetHostResponseExplanation {
+		var handle = new Handleflight_host_net_NetHostResponseExplanation();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Star<cpp.Void>;
+	public static inline function fromRaw(value:cpp.Star<cpp.Void>):Handleflight_host_net_NetHostResponseExplanation {
+		var handle = new Handleflight_host_net_NetHostResponseExplanation();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
+class Handleflight_host_sdl_SdlHostOptions {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):Handleflight_host_sdl_SdlHostOptions {
+		var handle = new Handleflight_host_sdl_SdlHostOptions();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Star<cpp.Void>;
+	public static inline function fromRaw(value:cpp.Star<cpp.Void>):Handleflight_host_sdl_SdlHostOptions {
+		var handle = new Handleflight_host_sdl_SdlHostOptions();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
+class Handleflight_host_text_TextHostFaceOptions {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):Handleflight_host_text_TextHostFaceOptions {
+		var handle = new Handleflight_host_text_TextHostFaceOptions();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Star<cpp.Void>;
+	public static inline function fromRaw(value:cpp.Star<cpp.Void>):Handleflight_host_text_TextHostFaceOptions {
+		var handle = new Handleflight_host_text_TextHostFaceOptions();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
+class Handleflight_host_text_TextHostOperationExplanation {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):Handleflight_host_text_TextHostOperationExplanation {
+		var handle = new Handleflight_host_text_TextHostOperationExplanation();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Star<cpp.Void>;
+	public static inline function fromRaw(value:cpp.Star<cpp.Void>):Handleflight_host_text_TextHostOperationExplanation {
+		var handle = new Handleflight_host_text_TextHostOperationExplanation();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
+class Handleflight_host_text_TextHostOptions {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):Handleflight_host_text_TextHostOptions {
+		var handle = new Handleflight_host_text_TextHostOptions();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Star<cpp.Void>;
+	public static inline function fromRaw(value:cpp.Star<cpp.Void>):Handleflight_host_text_TextHostOptions {
+		var handle = new Handleflight_host_text_TextHostOptions();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
+class Handleflight_host_winit_WinitHostOptions {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):Handleflight_host_winit_WinitHostOptions {
+		var handle = new Handleflight_host_winit_WinitHostOptions();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Star<cpp.Void>;
+	public static inline function fromRaw(value:cpp.Star<cpp.Void>):Handleflight_host_winit_WinitHostOptions {
+		var handle = new Handleflight_host_winit_WinitHostOptions();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
 class Handlei16 {
 	private inline function new() {}
 	#if hl
@@ -69597,6 +73457,26 @@ class Handlestd_sync_ArcOfBlob {
 }
 
 @:unreflective
+class Handlestd_sync_ArcOfCanvasTextureResolvers {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):Handlestd_sync_ArcOfCanvasTextureResolvers {
+		var handle = new Handlestd_sync_ArcOfCanvasTextureResolvers();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Star<cpp.Void>;
+	public static inline function fromRaw(value:cpp.Star<cpp.Void>):Handlestd_sync_ArcOfCanvasTextureResolvers {
+		var handle = new Handlestd_sync_ArcOfCanvasTextureResolvers();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
 class Handlestd_sync_ArcOfCompressedImageData {
 	private inline function new() {}
 	#if hl
@@ -69610,6 +73490,26 @@ class Handlestd_sync_ArcOfCompressedImageData {
 	@:noCompletion public var raw(default, null):cpp.Star<cpp.Void>;
 	public static inline function fromRaw(value:cpp.Star<cpp.Void>):Handlestd_sync_ArcOfCompressedImageData {
 		var handle = new Handlestd_sync_ArcOfCompressedImageData();
+		handle.raw = value;
+		return handle;
+	}
+	#end
+}
+
+@:unreflective
+class Handlestd_sync_ArcOfFontFace {
+	private inline function new() {}
+	#if hl
+	@:noCompletion public var raw(default, null):hl.Bytes;
+	public static inline function fromRaw(value:hl.Bytes):Handlestd_sync_ArcOfFontFace {
+		var handle = new Handlestd_sync_ArcOfFontFace();
+		handle.raw = value;
+		return handle;
+	}
+	#else
+	@:noCompletion public var raw(default, null):cpp.Star<cpp.Void>;
+	public static inline function fromRaw(value:cpp.Star<cpp.Void>):Handlestd_sync_ArcOfFontFace {
+		var handle = new Handlestd_sync_ArcOfFontFace();
 		handle.raw = value;
 		return handle;
 	}

@@ -42,6 +42,20 @@ extern class RawH {
 	public static function hasBoundingBoxAttachment2DVertices(arg0:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_has_buffered_log_sink_options_size")
 	public static function hasBufferedLogSinkOptionsSize(arg0:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_has_canvas_material_state_composite")
+	public static function hasCanvasMaterialStateComposite(arg0:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_has_canvas_material_state_filter")
+	public static function hasCanvasMaterialStateFilter(arg0:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_has_canvas_render_state_options_image_smoothing_enabled")
+	public static function hasCanvasRenderStateOptionsImageSmoothingEnabled(arg0:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_has_canvas_render_state_options_image_smoothing_quality")
+	public static function hasCanvasRenderStateOptionsImageSmoothingQuality(arg0:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_has_canvas_render_state_options_pixel_ratio")
+	public static function hasCanvasRenderStateOptionsPixelRatio(arg0:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_has_canvas_render_state_options_round_pixels")
+	public static function hasCanvasRenderStateOptionsRoundPixels(arg0:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_has_canvas_render_texture_pool_owner")
+	public static function hasCanvasRenderTexturePoolOwner(arg0:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_has_clipboard_bookmark")
 	public static function hasClipboardBookmark(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes):Void;
 	@:hlNative("flight", "flight_has_clipboard_format")
@@ -104,6 +118,32 @@ extern class RawH {
 	public static function hasFocusEventDataSignalSlots(arg0:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_has_frame_tick_signal_slots")
 	public static function hasFrameTickSignalSlots(arg0:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_has_gl_cube_render_target_options_depth")
+	public static function hasGlCubeRenderTargetOptionsDepth(arg0:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_has_gl_effect_runner")
+	public static function hasGlEffectRunner(arg0:hl.Bytes, arg1:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_has_gl_environment_capture_options_far")
+	public static function hasGlEnvironmentCaptureOptionsFar(arg0:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_has_gl_environment_capture_options_near")
+	public static function hasGlEnvironmentCaptureOptionsNear(arg0:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_has_gl_gaussian_blur_options_blur_x")
+	public static function hasGlGaussianBlurOptionsBlurX(arg0:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_has_gl_gaussian_blur_options_blur_y")
+	public static function hasGlGaussianBlurOptionsBlurY(arg0:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_has_gl_pbr_extension_shader_contribution_samples_transmission_scene_color")
+	public static function hasGlPbrExtensionShaderContributionSamplesTransmissionSceneColor(arg0:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_has_gl_render_texture_pool_context_id")
+	public static function hasGlRenderTexturePoolContextId(arg0:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_has_gl_scene2d_coverage")
+	public static function hasGlScene2dCoverage(arg0:hl.Bytes, arg1:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_has_gl_scene3d_coverage")
+	public static function hasGlScene3dCoverage(arg0:hl.Bytes, arg1:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_has_gl_texture_descriptor_anisotropy")
+	public static function hasGlTextureDescriptorAnisotropy(arg0:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_has_gl_texture_descriptor_mipmaps")
+	public static function hasGlTextureDescriptorMipmaps(arg0:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_has_gl_texture_descriptor_premultiply_alpha")
+	public static function hasGlTextureDescriptorPremultiplyAlpha(arg0:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_has_gltf_draco_decoder")
 	public static function hasGltfDracoDecoder(arg0:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_has_gltf_material_emissive_factor")
@@ -186,8 +226,6 @@ extern class RawH {
 	public static function hasKeyboardEventDataSignalSlots(arg0:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_has_load_progress_signal_slots")
 	public static function hasLoadProgressSignalSlots(arg0:hl.Bytes):Bool;
-	@:hlNative("flight", "flight_has_load_scene2_dimage_resources_options_fetch")
-	public static function hasLoadScene2DimageResourcesOptionsFetch(arg0:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_has_log_entry_signal_slots")
 	public static function hasLogEntrySignalSlots(arg0:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_has_media_session_action_details_signal_slots")
@@ -316,8 +354,6 @@ extern class RawH {
 	public static function hasScene3DrenderProxyInstanceCount(arg0:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_has_scene3_drender_proxy_instance_matrices")
 	public static function hasScene3DrenderProxyInstanceMatrices(arg0:hl.Bytes):Bool;
-	@:hlNative("flight", "flight_has_scene3_dresource_resolver_options_fetch")
-	public static function hasScene3DresourceResolverOptionsFetch(arg0:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_has_scene3d_document_load_progress_signal_slots")
 	public static function hasScene3dDocumentLoadProgressSignalSlots(arg0:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_has_scene3d_resource_event_signal_slots")

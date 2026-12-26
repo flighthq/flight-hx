@@ -24,6 +24,16 @@ private extern class Bindings {
 	public static function enableBitmapTextGuards(a0:hl.Bytes, a1:hl.Bytes, a2:hl.Bytes, a3:hl.Bytes, a4:hl.Bytes):Void;
 	@:hlNative("flight", "flight_enable_camera_guards")
 	public static function enableCameraGuards(a0:hl.Bytes, a1:hl.Bytes, a2:hl.Bytes, a3:hl.Bytes, a4:hl.Bytes):Void;
+	@:hlNative("flight", "flight_enable_canvas_blend_mode")
+	public static function enableCanvasBlendMode(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_enable_canvas_clip")
+	public static function enableCanvasClip(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_enable_canvas_render_cache")
+	public static function enableCanvasRenderCache(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_enable_canvas_text_input")
+	public static function enableCanvasTextInput(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_enable_canvas_texture_resolver_guards")
+	public static function enableCanvasTextureResolverGuards(a0:hl.Bytes, a1:hl.Bytes):Void;
 	@:hlNative("flight", "flight_enable_clock_signals")
 	public static function enableClockSignals(a0:hl.Bytes):hl.Bytes;
 	@:hlNative("flight", "flight_enable_collision_guards")
@@ -42,6 +52,48 @@ private extern class Bindings {
 	public static function enableFlowGuards(a0:hl.Bytes, a1:hl.Bytes, a2:hl.Bytes, a3:hl.Bytes, a4:hl.Bytes):Void;
 	@:hlNative("flight", "flight_enable_geometry_pool_guards")
 	public static function enableGeometryPoolGuards(a0:hl.Bytes, a1:hl.Bytes, a2:hl.Bytes, a3:hl.Bytes):Void;
+	@:hlNative("flight", "flight_enable_gl_blend_mode_support")
+	public static function enableGlBlendModeSupport(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_enable_gl_clip_support")
+	public static function enableGlClipSupport(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_enable_gl_color_adjustment_guards")
+	public static function enableGlColorAdjustmentGuards(a0:hl.Bytes, a1:hl.Bytes):Void;
+	@:hlNative("flight", "flight_enable_gl_color_adjustments")
+	public static function enableGlColorAdjustments(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_enable_gl_custom_shader_batch_guards")
+	public static function enableGlCustomShaderBatchGuards(a0:hl.Bytes, a1:hl.Bytes):Void;
+	@:hlNative("flight", "flight_enable_gl_effect_guards")
+	public static function enableGlEffectGuards(a0:hl.Bytes, a1:hl.Bytes):Void;
+	@:hlNative("flight", "flight_enable_gl_flight_diagnostics")
+	public static function enableGlFlightDiagnostics(a0:hl.Bytes, a1:hl.Bytes, a2:hl.Bytes):Void;
+	@:hlNative("flight", "flight_enable_gl_pbr_extension_guards")
+	public static function enableGlPbrExtensionGuards(a0:hl.Bytes, a1:hl.Bytes):Void;
+	@:hlNative("flight", "flight_enable_gl_render_cache")
+	public static function enableGlRenderCache(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_enable_gl_render_registries_guards")
+	public static function enableGlRenderRegistriesGuards(a0:hl.Bytes, a1:hl.Bytes):Void;
+	@:hlNative("flight", "flight_enable_gl_render_registry_signals")
+	public static function enableGlRenderRegistrySignals(a0:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_enable_gl_render_state_guards")
+	public static function enableGlRenderStateGuards(a0:hl.Bytes, a1:hl.Bytes):Void;
+	@:hlNative("flight", "flight_enable_gl_render_texture_guards")
+	public static function enableGlRenderTextureGuards(a0:hl.Bytes, a1:hl.Bytes):Void;
+	@:hlNative("flight", "flight_enable_gl_scene3d_color_space_guards")
+	public static function enableGlScene3dColorSpaceGuards(a0:hl.Bytes, a1:hl.Bytes):Void;
+	@:hlNative("flight", "flight_enable_gl_scene3d_custom_shader_guards")
+	public static function enableGlScene3dCustomShaderGuards(a0:hl.Bytes, a1:hl.Bytes):Void;
+	@:hlNative("flight", "flight_enable_gl_scene3d_deform_guards")
+	public static function enableGlScene3dDeformGuards(a0:hl.Bytes, a1:hl.Bytes):Void;
+	@:hlNative("flight", "flight_enable_gl_scene3d_forward_light_selection_guards")
+	public static function enableGlScene3dForwardLightSelectionGuards(a0:hl.Bytes, a1:hl.Bytes):Void;
+	@:hlNative("flight", "flight_enable_gl_scene_render_guards")
+	public static function enableGlSceneRenderGuards(a0:hl.Bytes, a1:hl.Bytes):Void;
+	@:hlNative("flight", "flight_enable_gl_stroke_path_tessellation")
+	public static function enableGlStrokePathTessellation(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_enable_gl_text_input")
+	public static function enableGlTextInput(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_enable_gl_texture_resolver_guards")
+	public static function enableGlTextureResolverGuards(a0:hl.Bytes, a1:hl.Bytes):Void;
 	@:hlNative("flight", "flight_enable_gltf_scene3_ddocument_load_options_progress")
 	public static function enableGltfScene3DdocumentLoadOptionsProgress(a0:hl.Bytes):hl.Bytes;
 	@:hlNative("flight", "flight_enable_glyph_atlas_guards")
@@ -206,6 +258,10 @@ private extern class Bindings {
 	public static function enableWgpuTextInput(a0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_enable_wgpu_texture_resolver_guards")
 	public static function enableWgpuTextureResolverGuards(a0:hl.Bytes, a1:hl.Bytes):Void;
+	@:hlNative("flight", "flight_enable_winit_host_presented_frame_capture")
+	public static function enableWinitHostPresentedFrameCapture(a0:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_enable_winit_host_screen_copy")
+	public static function enableWinitHostScreenCopy(a0:hl.Bytes):Bool;
 	#else
 	@:native("flight_enable_animation_player_signals")
 	public static function enableAnimationPlayerSignals(a0:cpp.Star<cpp.Void>):Void;
@@ -227,6 +283,16 @@ private extern class Bindings {
 	public static function enableBitmapTextGuards(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.Float64, cpp.abi.Abi>, a3:cpp.Star<cpp.Void>, a4:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>):Void;
 	@:native("flight_enable_camera_guards")
 	public static function enableCameraGuards(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.Float64, cpp.abi.Abi>, a3:cpp.Star<cpp.Void>, a4:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>):Void;
+	@:native("flight_enable_canvas_blend_mode")
+	public static function enableCanvasBlendMode(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_enable_canvas_clip")
+	public static function enableCanvasClip(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_enable_canvas_render_cache")
+	public static function enableCanvasRenderCache(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_enable_canvas_text_input")
+	public static function enableCanvasTextInput(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_enable_canvas_texture_resolver_guards")
+	public static function enableCanvasTextureResolverGuards(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>):Void;
 	@:native("flight_enable_clock_signals")
 	public static function enableClockSignals(a0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_enable_collision_guards")
@@ -245,6 +311,48 @@ private extern class Bindings {
 	public static function enableFlowGuards(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.Float64, cpp.abi.Abi>, a3:cpp.Star<cpp.Void>, a4:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>):Void;
 	@:native("flight_enable_geometry_pool_guards")
 	public static function enableGeometryPoolGuards(a0:cpp.Star<cpp.Void>, a1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.Float64, cpp.abi.Abi>, a2:cpp.Star<cpp.Void>, a3:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>):Void;
+	@:native("flight_enable_gl_blend_mode_support")
+	public static function enableGlBlendModeSupport(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_enable_gl_clip_support")
+	public static function enableGlClipSupport(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_enable_gl_color_adjustment_guards")
+	public static function enableGlColorAdjustmentGuards(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>):Void;
+	@:native("flight_enable_gl_color_adjustments")
+	public static function enableGlColorAdjustments(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_enable_gl_custom_shader_batch_guards")
+	public static function enableGlCustomShaderBatchGuards(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>):Void;
+	@:native("flight_enable_gl_effect_guards")
+	public static function enableGlEffectGuards(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>):Void;
+	@:native("flight_enable_gl_flight_diagnostics")
+	public static function enableGlFlightDiagnostics(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:cpp.Star<cpp.Void>):Void;
+	@:native("flight_enable_gl_pbr_extension_guards")
+	public static function enableGlPbrExtensionGuards(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>):Void;
+	@:native("flight_enable_gl_render_cache")
+	public static function enableGlRenderCache(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_enable_gl_render_registries_guards")
+	public static function enableGlRenderRegistriesGuards(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>):Void;
+	@:native("flight_enable_gl_render_registry_signals")
+	public static function enableGlRenderRegistrySignals(a0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	@:native("flight_enable_gl_render_state_guards")
+	public static function enableGlRenderStateGuards(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>):Void;
+	@:native("flight_enable_gl_render_texture_guards")
+	public static function enableGlRenderTextureGuards(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>):Void;
+	@:native("flight_enable_gl_scene3d_color_space_guards")
+	public static function enableGlScene3dColorSpaceGuards(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>):Void;
+	@:native("flight_enable_gl_scene3d_custom_shader_guards")
+	public static function enableGlScene3dCustomShaderGuards(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>):Void;
+	@:native("flight_enable_gl_scene3d_deform_guards")
+	public static function enableGlScene3dDeformGuards(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>):Void;
+	@:native("flight_enable_gl_scene3d_forward_light_selection_guards")
+	public static function enableGlScene3dForwardLightSelectionGuards(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>):Void;
+	@:native("flight_enable_gl_scene_render_guards")
+	public static function enableGlSceneRenderGuards(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>):Void;
+	@:native("flight_enable_gl_stroke_path_tessellation")
+	public static function enableGlStrokePathTessellation(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_enable_gl_text_input")
+	public static function enableGlTextInput(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_enable_gl_texture_resolver_guards")
+	public static function enableGlTextureResolverGuards(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>):Void;
 	@:native("flight_enable_gltf_scene3_ddocument_load_options_progress")
 	public static function enableGltfScene3DdocumentLoadOptionsProgress(a0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_enable_glyph_atlas_guards")
@@ -409,6 +517,10 @@ private extern class Bindings {
 	public static function enableWgpuTextInput(a0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_enable_wgpu_texture_resolver_guards")
 	public static function enableWgpuTextureResolverGuards(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>):Void;
+	@:native("flight_enable_winit_host_presented_frame_capture")
+	public static function enableWinitHostPresentedFrameCapture(a0:cpp.Star<flight._cpp.raw.types.FlightWinitHost>):Bool;
+	@:native("flight_enable_winit_host_screen_copy")
+	public static function enableWinitHostScreenCopy(a0:cpp.Star<flight._cpp.raw.types.FlightWinitHost>):Bool;
 	#end
 }
 
@@ -486,6 +598,41 @@ class NativeEnable {
 		Bindings.enableCameraGuards((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), (a2 == null ? null : a2.raw), (a3 == null ? null : a3.raw), (a4 == null ? null : a4.raw));
 		#end
 	}
+	public static inline function enableCanvasBlendMode(a0:flight.nativeapi.Handles.HandleCanvasRenderState):Void {
+		#if hl
+		Bindings.enableCanvasBlendMode((a0 == null ? null : a0.raw));
+		#else
+		Bindings.enableCanvasBlendMode((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function enableCanvasClip(a0:flight.nativeapi.Handles.HandleCanvasRenderState):Void {
+		#if hl
+		Bindings.enableCanvasClip((a0 == null ? null : a0.raw));
+		#else
+		Bindings.enableCanvasClip((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function enableCanvasRenderCache(a0:flight.nativeapi.Handles.HandleCanvasRenderState):Void {
+		#if hl
+		Bindings.enableCanvasRenderCache((a0 == null ? null : a0.raw));
+		#else
+		Bindings.enableCanvasRenderCache((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function enableCanvasTextInput(a0:flight.nativeapi.Handles.HandleCanvasRenderState):Void {
+		#if hl
+		Bindings.enableCanvasTextInput((a0 == null ? null : a0.raw));
+		#else
+		Bindings.enableCanvasTextInput((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function enableCanvasTextureResolverGuards(a0:flight.nativeapi.Handles.HandleCanvasRenderState, a1:flight.nativeapi.Handles.HandleRefOfLogState):Void {
+		#if hl
+		Bindings.enableCanvasTextureResolverGuards((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw));
+		#else
+		Bindings.enableCanvasTextureResolverGuards((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw));
+		#end
+	}
 	public static inline function enableClockSignals(a0:flight.nativeapi.Handles.HandleRefOfClock):flight.nativeapi.Handles.HandleSignalOfFrameTick {
 		#if hl
 		var result = Bindings.enableClockSignals((a0 == null ? null : a0.raw));
@@ -549,6 +696,154 @@ class NativeEnable {
 		Bindings.enableGeometryPoolGuards((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), (a2 == null ? null : a2.raw), (a3 == null ? null : a3.raw));
 		#else
 		Bindings.enableGeometryPoolGuards((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), (a2 == null ? null : a2.raw), (a3 == null ? null : a3.raw));
+		#end
+	}
+	public static inline function enableGlBlendModeSupport(a0:flight.nativeapi.Handles.HandleGlRenderState):Void {
+		#if hl
+		Bindings.enableGlBlendModeSupport((a0 == null ? null : a0.raw));
+		#else
+		Bindings.enableGlBlendModeSupport((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function enableGlClipSupport(a0:flight.nativeapi.Handles.HandleGlRenderState):Void {
+		#if hl
+		Bindings.enableGlClipSupport((a0 == null ? null : a0.raw));
+		#else
+		Bindings.enableGlClipSupport((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function enableGlColorAdjustmentGuards(a0:flight.nativeapi.Handles.HandleGlRenderState, a1:flight.nativeapi.Handles.HandleRefOfLogState):Void {
+		#if hl
+		Bindings.enableGlColorAdjustmentGuards((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw));
+		#else
+		Bindings.enableGlColorAdjustmentGuards((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw));
+		#end
+	}
+	public static inline function enableGlColorAdjustments(a0:flight.nativeapi.Handles.HandleGlRenderState):Void {
+		#if hl
+		Bindings.enableGlColorAdjustments((a0 == null ? null : a0.raw));
+		#else
+		Bindings.enableGlColorAdjustments((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function enableGlCustomShaderBatchGuards(a0:flight.nativeapi.Handles.HandleGlRenderState, a1:flight.nativeapi.Handles.HandleRefOfLogState):Void {
+		#if hl
+		Bindings.enableGlCustomShaderBatchGuards((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw));
+		#else
+		Bindings.enableGlCustomShaderBatchGuards((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw));
+		#end
+	}
+	public static inline function enableGlEffectGuards(a0:flight.nativeapi.Handles.HandleGlRenderState, a1:flight.nativeapi.Handles.HandleRefOfLogState):Void {
+		#if hl
+		Bindings.enableGlEffectGuards((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw));
+		#else
+		Bindings.enableGlEffectGuards((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw));
+		#end
+	}
+	public static inline function enableGlFlightDiagnostics(a0:flight.nativeapi.Handles.HandleRefOfDebugState, a1:flight.nativeapi.Handles.HandleRefOfLogState, a2:flight.nativeapi.Handles.HandleGlRenderState):Void {
+		#if hl
+		Bindings.enableGlFlightDiagnostics((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), (a2 == null ? null : a2.raw));
+		#else
+		Bindings.enableGlFlightDiagnostics((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), (a2 == null ? null : a2.raw));
+		#end
+	}
+	public static inline function enableGlPbrExtensionGuards(a0:flight.nativeapi.Handles.HandleGlRenderState, a1:flight.nativeapi.Handles.HandleRefOfLogState):Void {
+		#if hl
+		Bindings.enableGlPbrExtensionGuards((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw));
+		#else
+		Bindings.enableGlPbrExtensionGuards((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw));
+		#end
+	}
+	public static inline function enableGlRenderCache(a0:flight.nativeapi.Handles.HandleGlRenderState):Void {
+		#if hl
+		Bindings.enableGlRenderCache((a0 == null ? null : a0.raw));
+		#else
+		Bindings.enableGlRenderCache((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function enableGlRenderRegistriesGuards(a0:flight.nativeapi.Handles.HandleGlRenderState, a1:flight.nativeapi.Handles.HandleRefOfLogState):Void {
+		#if hl
+		Bindings.enableGlRenderRegistriesGuards((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw));
+		#else
+		Bindings.enableGlRenderRegistriesGuards((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw));
+		#end
+	}
+	public static inline function enableGlRenderRegistrySignals(a0:flight.nativeapi.Handles.HandleGlRenderState):flight.nativeapi.Handles.HandleRenderRegistrySignals {
+		#if hl
+		var result = Bindings.enableGlRenderRegistrySignals((a0 == null ? null : a0.raw));
+		#else
+		var result = Bindings.enableGlRenderRegistrySignals((a0 == null ? null : a0.raw));
+		#end
+		return result == null ? null : flight.nativeapi.Handles.HandleRenderRegistrySignals.fromRaw(result);
+	}
+	public static inline function enableGlRenderStateGuards(a0:flight.nativeapi.Handles.HandleGlRenderState, a1:flight.nativeapi.Handles.HandleRefOfLogState):Void {
+		#if hl
+		Bindings.enableGlRenderStateGuards((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw));
+		#else
+		Bindings.enableGlRenderStateGuards((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw));
+		#end
+	}
+	public static inline function enableGlRenderTextureGuards(a0:flight.nativeapi.Handles.HandleGlRenderState, a1:flight.nativeapi.Handles.HandleRefOfLogState):Void {
+		#if hl
+		Bindings.enableGlRenderTextureGuards((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw));
+		#else
+		Bindings.enableGlRenderTextureGuards((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw));
+		#end
+	}
+	public static inline function enableGlScene3dColorSpaceGuards(a0:flight.nativeapi.Handles.HandleGlRenderState, a1:flight.nativeapi.Handles.HandleRefOfLogState):Void {
+		#if hl
+		Bindings.enableGlScene3dColorSpaceGuards((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw));
+		#else
+		Bindings.enableGlScene3dColorSpaceGuards((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw));
+		#end
+	}
+	public static inline function enableGlScene3dCustomShaderGuards(a0:flight.nativeapi.Handles.HandleGlRenderState, a1:flight.nativeapi.Handles.HandleRefOfLogState):Void {
+		#if hl
+		Bindings.enableGlScene3dCustomShaderGuards((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw));
+		#else
+		Bindings.enableGlScene3dCustomShaderGuards((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw));
+		#end
+	}
+	public static inline function enableGlScene3dDeformGuards(a0:flight.nativeapi.Handles.HandleGlRenderState, a1:flight.nativeapi.Handles.HandleRefOfLogState):Void {
+		#if hl
+		Bindings.enableGlScene3dDeformGuards((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw));
+		#else
+		Bindings.enableGlScene3dDeformGuards((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw));
+		#end
+	}
+	public static inline function enableGlScene3dForwardLightSelectionGuards(a0:flight.nativeapi.Handles.HandleGlRenderState, a1:flight.nativeapi.Handles.HandleRefOfLogState):Void {
+		#if hl
+		Bindings.enableGlScene3dForwardLightSelectionGuards((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw));
+		#else
+		Bindings.enableGlScene3dForwardLightSelectionGuards((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw));
+		#end
+	}
+	public static inline function enableGlSceneRenderGuards(a0:flight.nativeapi.Handles.HandleGlRenderState, a1:flight.nativeapi.Handles.HandleRefOfLogState):Void {
+		#if hl
+		Bindings.enableGlSceneRenderGuards((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw));
+		#else
+		Bindings.enableGlSceneRenderGuards((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw));
+		#end
+	}
+	public static inline function enableGlStrokePathTessellation(a0:flight.nativeapi.Handles.HandleGlRenderState):Void {
+		#if hl
+		Bindings.enableGlStrokePathTessellation((a0 == null ? null : a0.raw));
+		#else
+		Bindings.enableGlStrokePathTessellation((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function enableGlTextInput(a0:flight.nativeapi.Handles.HandleGlRenderState):Void {
+		#if hl
+		Bindings.enableGlTextInput((a0 == null ? null : a0.raw));
+		#else
+		Bindings.enableGlTextInput((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function enableGlTextureResolverGuards(a0:flight.nativeapi.Handles.HandleGlRenderState, a1:flight.nativeapi.Handles.HandleRefOfLogState):Void {
+		#if hl
+		Bindings.enableGlTextureResolverGuards((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw));
+		#else
+		Bindings.enableGlTextureResolverGuards((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw));
 		#end
 	}
 	public static inline function enableGltfScene3DdocumentLoadOptionsProgress(a0:flight.nativeapi.Handles.HandleGltfScene3DDocumentLoadOptions):flight.nativeapi.Handles.HandleSignalOfRefOfScene3DDocumentLoadProgress {
@@ -1160,6 +1455,22 @@ class NativeEnable {
 		#else
 		Bindings.enableWgpuTextureResolverGuards((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw));
 		#end
+	}
+	public static inline function enableWinitHostPresentedFrameCapture(a0:flight.nativeapi.Handles.HandleFlightWinitHost):Bool {
+		#if hl
+		var result = Bindings.enableWinitHostPresentedFrameCapture((a0 == null ? null : a0.raw));
+		#else
+		var result = Bindings.enableWinitHostPresentedFrameCapture((a0 == null ? null : a0.raw));
+		#end
+		return result;
+	}
+	public static inline function enableWinitHostScreenCopy(a0:flight.nativeapi.Handles.HandleFlightWinitHost):Bool {
+		#if hl
+		var result = Bindings.enableWinitHostScreenCopy((a0 == null ? null : a0.raw));
+		#else
+		var result = Bindings.enableWinitHostScreenCopy((a0 == null ? null : a0.raw));
+		#end
+		return result;
 	}
 }
 #end

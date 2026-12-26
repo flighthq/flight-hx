@@ -2,6 +2,18 @@ package flight._cpp.raw;
 
 // Raw externs generated from the native surface for C functions no typed extern binds.
 extern class RawT {
+	@:native("flight_take_open_directory_dialog_error")
+	public static function takeOpenDirectoryDialogError(arg0:cpp.Star<cpp.Void>):cpp.RawPointer<cpp.Char>;
+	@:native("flight_take_open_directory_dialog_result")
+	public static function takeOpenDirectoryDialogResult(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	@:native("flight_take_open_file_dialog_error")
+	public static function takeOpenFileDialogError(arg0:cpp.Star<cpp.Void>):cpp.RawPointer<cpp.Char>;
+	@:native("flight_take_open_file_dialog_result")
+	public static function takeOpenFileDialogResult(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	@:native("flight_take_save_file_dialog_error")
+	public static function takeSaveFileDialogError(arg0:cpp.Star<cpp.Void>):cpp.RawPointer<cpp.Char>;
+	@:native("flight_take_save_file_dialog_result")
+	public static function takeSaveFileDialogResult(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_tally")
 	public static function tally(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar):Void;
 	@:native("flight_tally_md5_drop")

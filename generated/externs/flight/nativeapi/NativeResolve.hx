@@ -16,6 +16,26 @@ private extern class Bindings {
 	public static function resolveCommandOrControlModifier(a0:Int):Int;
 	@:hlNative("flight", "flight_resolve_flight_document_scene_tokens")
 	public static function resolveFlightDocumentSceneTokens(a0:hl.Bytes, a1:hl.Bytes, a2:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_resolve_gl_mesh_material_renderer__material2_dfields")
+	public static function resolveGlMeshMaterialRenderer_material2Dfields(a0:hl.Bytes, a1:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_resolve_gl_mesh_material_renderer__material3_dfields")
+	public static function resolveGlMeshMaterialRenderer_material3Dfields(a0:hl.Bytes, a1:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_resolve_gl_mesh_material_renderer__material_fields")
+	public static function resolveGlMeshMaterialRenderer_materialFields(a0:hl.Bytes, a1:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_resolve_gl_mesh_material_renderer__shaded_material")
+	public static function resolveGlMeshMaterialRenderer_shadedMaterial(a0:hl.Bytes, a1:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_resolve_gl_mesh_material_renderer__standard_material")
+	public static function resolveGlMeshMaterialRenderer_standardMaterial(a0:hl.Bytes, a1:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_resolve_gl_modifier_snippet")
+	public static function resolveGlModifierSnippet(a0:hl.Bytes, a1:hl.Bytes):hl.Bytes;
+	@:hlNative("flight", "flight_resolve_gl_quad_material_renderer__material_fields")
+	public static function resolveGlQuadMaterialRenderer_materialFields(a0:hl.Bytes, a1:hl.Bytes):hl.Abstract<"FlightBuiltinGlQuadMaterialRenderer">;
+	@:hlNative("flight", "flight_resolve_gl_quad_material_renderer__shaded_material")
+	public static function resolveGlQuadMaterialRenderer_shadedMaterial(a0:hl.Bytes, a1:hl.Bytes):hl.Abstract<"FlightBuiltinGlQuadMaterialRenderer">;
+	@:hlNative("flight", "flight_resolve_gl_quad_material_renderer__standard_material")
+	public static function resolveGlQuadMaterialRenderer_standardMaterial(a0:hl.Bytes, a1:hl.Bytes):hl.Abstract<"FlightBuiltinGlQuadMaterialRenderer">;
+	@:hlNative("flight", "flight_resolve_gl_texture")
+	public static function resolveGlTexture(a0:hl.Bytes, a1:hl.Bytes, a2:Int, a3:Int):hl.Bytes;
 	@:hlNative("flight", "flight_resolve_image_resource_reference")
 	public static function resolveImageResourceReference(a0:hl.Bytes, a1:hl.Bytes, a2:hl.Bytes, a3:hl.Bytes, a4:hl.Bytes, a5:hl.Bytes, a6:hl.Bytes, a7:hl.Bytes):Void;
 	@:hlNative("flight", "flight_resolve_image_resource_uri")
@@ -77,6 +97,26 @@ private extern class Bindings {
 	public static function resolveCommandOrControlModifier(a0:Int):Int;
 	@:native("flight_resolve_flight_document_scene_tokens")
 	public static function resolveFlightDocumentSceneTokens(a0:cpp.Star<cpp.Void>, a1:cpp.ConstCharStar, a2:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	@:native("flight_resolve_gl_mesh_material_renderer__material2_dfields")
+	public static function resolveGlMeshMaterialRenderer_material2Dfields(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	@:native("flight_resolve_gl_mesh_material_renderer__material3_dfields")
+	public static function resolveGlMeshMaterialRenderer_material3Dfields(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	@:native("flight_resolve_gl_mesh_material_renderer__material_fields")
+	public static function resolveGlMeshMaterialRenderer_materialFields(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	@:native("flight_resolve_gl_mesh_material_renderer__shaded_material")
+	public static function resolveGlMeshMaterialRenderer_shadedMaterial(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	@:native("flight_resolve_gl_mesh_material_renderer__standard_material")
+	public static function resolveGlMeshMaterialRenderer_standardMaterial(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	@:native("flight_resolve_gl_modifier_snippet")
+	public static function resolveGlModifierSnippet(a0:cpp.Star<cpp.Void>, a1:cpp.ConstCharStar):cpp.Star<cpp.Void>;
+	@:native("flight_resolve_gl_quad_material_renderer__material_fields")
+	public static function resolveGlQuadMaterialRenderer_materialFields(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>):cpp.ConstStar<flight._cpp.raw.types.FlightBuiltinGlQuadMaterialRenderer>;
+	@:native("flight_resolve_gl_quad_material_renderer__shaded_material")
+	public static function resolveGlQuadMaterialRenderer_shadedMaterial(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>):cpp.ConstStar<flight._cpp.raw.types.FlightBuiltinGlQuadMaterialRenderer>;
+	@:native("flight_resolve_gl_quad_material_renderer__standard_material")
+	public static function resolveGlQuadMaterialRenderer_standardMaterial(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>):cpp.ConstStar<flight._cpp.raw.types.FlightBuiltinGlQuadMaterialRenderer>;
+	@:native("flight_resolve_gl_texture")
+	public static function resolveGlTexture(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int, a3:Int):cpp.Star<cpp.Void>;
 	@:native("flight_resolve_image_resource_reference")
 	public static function resolveImageResourceReference(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:cpp.Star<cpp.Void>, a3:cpp.Star<cpp.Void>, a4:cpp.Star<cpp.Void>, a5:cpp.Star<cpp.Void>, a6:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, a7:cpp.Star<cpp.Void>):Void;
 	@:native("flight_resolve_image_resource_uri")
@@ -174,6 +214,86 @@ class NativeResolve {
 		var result = Bindings.resolveFlightDocumentSceneTokens((a0 == null ? null : a0.raw), (cast a1 : cpp.ConstCharStar), (a2 == null ? null : a2.raw));
 		#end
 		return result == null ? null : flight.nativeapi.Handles.HandleFlightDocumentTokenResolution.fromRaw(result);
+	}
+	public static inline function resolveGlMeshMaterialRenderer_material2Dfields(a0:flight.nativeapi.Handles.HandleGlRenderState, a1:flight.nativeapi.Handles.HandleMaterial2DFields):flight.nativeapi.Handles.HandleGlMeshMaterialRenderer {
+		#if hl
+		var result = Bindings.resolveGlMeshMaterialRenderer_material2Dfields((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw));
+		#else
+		var result = Bindings.resolveGlMeshMaterialRenderer_material2Dfields((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw));
+		#end
+		return result == null ? null : flight.nativeapi.Handles.HandleGlMeshMaterialRenderer.fromRaw(result);
+	}
+	public static inline function resolveGlMeshMaterialRenderer_material3Dfields(a0:flight.nativeapi.Handles.HandleGlRenderState, a1:flight.nativeapi.Handles.HandleMaterial3DFields):flight.nativeapi.Handles.HandleGlMeshMaterialRenderer {
+		#if hl
+		var result = Bindings.resolveGlMeshMaterialRenderer_material3Dfields((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw));
+		#else
+		var result = Bindings.resolveGlMeshMaterialRenderer_material3Dfields((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw));
+		#end
+		return result == null ? null : flight.nativeapi.Handles.HandleGlMeshMaterialRenderer.fromRaw(result);
+	}
+	public static inline function resolveGlMeshMaterialRenderer_materialFields(a0:flight.nativeapi.Handles.HandleGlRenderState, a1:flight.nativeapi.Handles.HandleMaterialFields):flight.nativeapi.Handles.HandleGlMeshMaterialRenderer {
+		#if hl
+		var result = Bindings.resolveGlMeshMaterialRenderer_materialFields((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw));
+		#else
+		var result = Bindings.resolveGlMeshMaterialRenderer_materialFields((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw));
+		#end
+		return result == null ? null : flight.nativeapi.Handles.HandleGlMeshMaterialRenderer.fromRaw(result);
+	}
+	public static inline function resolveGlMeshMaterialRenderer_shadedMaterial(a0:flight.nativeapi.Handles.HandleGlRenderState, a1:flight.nativeapi.Handles.HandleShadedMaterial):flight.nativeapi.Handles.HandleGlMeshMaterialRenderer {
+		#if hl
+		var result = Bindings.resolveGlMeshMaterialRenderer_shadedMaterial((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw));
+		#else
+		var result = Bindings.resolveGlMeshMaterialRenderer_shadedMaterial((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw));
+		#end
+		return result == null ? null : flight.nativeapi.Handles.HandleGlMeshMaterialRenderer.fromRaw(result);
+	}
+	public static inline function resolveGlMeshMaterialRenderer_standardMaterial(a0:flight.nativeapi.Handles.HandleGlRenderState, a1:flight.nativeapi.Handles.HandleStandardMaterial):flight.nativeapi.Handles.HandleGlMeshMaterialRenderer {
+		#if hl
+		var result = Bindings.resolveGlMeshMaterialRenderer_standardMaterial((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw));
+		#else
+		var result = Bindings.resolveGlMeshMaterialRenderer_standardMaterial((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw));
+		#end
+		return result == null ? null : flight.nativeapi.Handles.HandleGlMeshMaterialRenderer.fromRaw(result);
+	}
+	public static inline function resolveGlModifierSnippet(a0:flight.nativeapi.Handles.HandleGlRenderState, a1:String):flight.nativeapi.Handles.HandleGlModifierSnippet {
+		#if hl
+		var result = Bindings.resolveGlModifierSnippet((a0 == null ? null : a0.raw), (a1 == null ? null : @:privateAccess a1.toUtf8()));
+		#else
+		var result = Bindings.resolveGlModifierSnippet((a0 == null ? null : a0.raw), (cast a1 : cpp.ConstCharStar));
+		#end
+		return result == null ? null : flight.nativeapi.Handles.HandleGlModifierSnippet.fromRaw(result);
+	}
+	public static inline function resolveGlQuadMaterialRenderer_materialFields(a0:flight.nativeapi.Handles.HandleGlRenderState, a1:flight.nativeapi.Handles.HandleMaterialFields):flight.nativeapi.Handles.HandleFlightBuiltinGlQuadMaterialRenderer {
+		#if hl
+		var result = Bindings.resolveGlQuadMaterialRenderer_materialFields((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw));
+		#else
+		var result = Bindings.resolveGlQuadMaterialRenderer_materialFields((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw));
+		#end
+		return result == null ? null : flight.nativeapi.Handles.HandleFlightBuiltinGlQuadMaterialRenderer.fromRaw(result);
+	}
+	public static inline function resolveGlQuadMaterialRenderer_shadedMaterial(a0:flight.nativeapi.Handles.HandleGlRenderState, a1:flight.nativeapi.Handles.HandleShadedMaterial):flight.nativeapi.Handles.HandleFlightBuiltinGlQuadMaterialRenderer {
+		#if hl
+		var result = Bindings.resolveGlQuadMaterialRenderer_shadedMaterial((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw));
+		#else
+		var result = Bindings.resolveGlQuadMaterialRenderer_shadedMaterial((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw));
+		#end
+		return result == null ? null : flight.nativeapi.Handles.HandleFlightBuiltinGlQuadMaterialRenderer.fromRaw(result);
+	}
+	public static inline function resolveGlQuadMaterialRenderer_standardMaterial(a0:flight.nativeapi.Handles.HandleGlRenderState, a1:flight.nativeapi.Handles.HandleStandardMaterial):flight.nativeapi.Handles.HandleFlightBuiltinGlQuadMaterialRenderer {
+		#if hl
+		var result = Bindings.resolveGlQuadMaterialRenderer_standardMaterial((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw));
+		#else
+		var result = Bindings.resolveGlQuadMaterialRenderer_standardMaterial((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw));
+		#end
+		return result == null ? null : flight.nativeapi.Handles.HandleFlightBuiltinGlQuadMaterialRenderer.fromRaw(result);
+	}
+	public static inline function resolveGlTexture(a0:flight.nativeapi.Handles.HandleGlRenderState, a1:flight.nativeapi.Handles.HandleRefOfTexture, a2:Int, a3:Int):flight.nativeapi.Handles.HandleFfiGlTextureHandle {
+		#if hl
+		var result = Bindings.resolveGlTexture((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2, a3);
+		#else
+		var result = Bindings.resolveGlTexture((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2, a3);
+		#end
+		return result == null ? null : flight.nativeapi.Handles.HandleFfiGlTextureHandle.fromRaw(result);
 	}
 	public static inline function resolveImageResourceReference(a0:flight.nativeapi.Handles.HandleHostImageDecodeCapabilities, a1:flight.nativeapi.Handles.HandleImageResourceReference, a2:flight.nativeapi.Handles.HandleImageResourceFetch, a3:flight.nativeapi.Handles.HandleAbortSignal, a4:flight.nativeapi.Handles.HandleImageDecodeFallback, a5:flight.nativeapi.Handles.HandleImageResolverState, a6:flight.nativeapi.Handles.CallbackResolveImageResourceReferenceArg6, a7:flight.nativeapi.Handles.HandleOpaque):Void {
 		#if hl

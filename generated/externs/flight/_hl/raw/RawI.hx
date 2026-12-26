@@ -46,6 +46,8 @@ extern class RawI {
 	public static function integrateRigidBody3dVelocity(arg0:hl.Bytes, arg1:Float, arg2:Float, arg3:Float, arg4:Float):Void;
 	@:hlNative("flight", "flight_interpolate_snapshots")
 	public static function interpolateSnapshots(arg0:hl.Bytes, arg1:hl.Bytes, arg2:Float, arg3:hl.Bytes, arg4:hl.Bytes):Void;
+	@:hlNative("flight", "flight_invalidate_gl_effect_cache")
+	public static function invalidateGlEffectCache(arg0:hl.Bytes, arg1:flight._hl.FlightNode, arg2:hl.Bytes):Void;
 	@:hlNative("flight", "flight_invalidate_instanced_mesh")
 	public static function invalidateInstancedMesh(arg0:flight._hl.FlightNode):Void;
 	@:hlNative("flight", "flight_invalidate_mesh_geometry")
@@ -58,14 +60,26 @@ extern class RawI {
 	public static function invalidateTriangleBatch(arg0:flight._hl.FlightNode):Void;
 	@:hlNative("flight", "flight_inverse_symmetric_tensor")
 	public static function inverseSymmetricTensor(arg0:hl.Bytes, arg1:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_invoke_unix_ipc")
+	public static function invokeUnixIpc(arg0:hl.Abstract<"FlightUnixIpcTarget">, arg1:hl.Bytes, arg2:hl.Bytes, arg3:hl.Bytes, arg4:hl.Bytes):Void;
 	@:hlNative("flight", "flight_iridescence_pbr_extension_into_ref")
 	public static function iridescencePbrExtensionIntoRef(arg0:hl.Bytes):hl.Bytes;
 	@:hlNative("flight", "flight_is_billboard")
 	public static function isBillboard(arg0:flight._hl.FlightNode):Bool;
 	@:hlNative("flight", "flight_is_button_controller_disabled")
 	public static function isButtonControllerDisabled(arg0:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_is_canvas_screen_render_target")
+	public static function isCanvasScreenRenderTarget(arg0:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_is_combo_box_controller_open")
 	public static function isComboBoxControllerOpen(arg0:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_is_gl_bitmap_displacement_effect_resolvable")
+	public static function isGlBitmapDisplacementEffectResolvable(arg0:hl.Bytes, arg1:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_is_gl_custom_shader_effect_resolvable")
+	public static function isGlCustomShaderEffectResolvable(arg0:hl.Bytes, arg1:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_is_gl_effect_resolvable")
+	public static function isGlEffectResolvable(arg0:hl.Bytes, arg1:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_is_gl_render_target_format_supported")
+	public static function isGlRenderTargetFormatSupported(arg0:hl.Bytes, arg1:Int):Bool;
 	@:hlNative("flight", "flight_is_instanced_mesh")
 	public static function isInstancedMesh(arg0:flight._hl.FlightNode):Bool;
 	@:hlNative("flight", "flight_is_interactive_state_binding_target_supported")

@@ -16,6 +16,8 @@ extern class RawM {
 	public static function measureWoff2CompositeGlyph(arg0:cpp.RawConstPointer<cpp.UInt8>, arg1:Int, arg2:Int):cpp.Star<cpp.Void>;
 	@:native("flight_merge_awd2_parse_options")
 	public static function mergeAwd2ParseOptions(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Void;
+	@:native("flight_merge_gl_render_options")
+	public static function mergeGlRenderOptions(arg0:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, arg1:Int):cpp.Star<cpp.Void>;
 	@:native("flight_merge_mesh_geometries")
 	public static function mergeMeshGeometries(arg0:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, arg1:Int):cpp.Star<cpp.Void>;
 	@:native("flight_merge_swf_parse_options")

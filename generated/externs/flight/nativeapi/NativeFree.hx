@@ -202,6 +202,12 @@ private extern class Bindings {
 	public static function freeAudioBusRef(a0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_free_audio_channel_ref")
 	public static function freeAudioChannelRef(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_free_audio_codecs_host_decode_explanation")
+	public static function freeAudioCodecsHostDecodeExplanation(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_free_audio_codecs_host_options")
+	public static function freeAudioCodecsHostOptions(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_free_audio_codecs_host_options_explanation")
+	public static function freeAudioCodecsHostOptionsExplanation(a0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_free_audio_compressor_effect_ref")
 	public static function freeAudioCompressorEffectRef(a0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_free_audio_delay_effect_ref")
@@ -386,6 +392,8 @@ private extern class Bindings {
 	public static function freeButtonControllerSignalsRef(a0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_free_byte_chunk_stream")
 	public static function freeByteChunkStream(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_free_caller_wgpu_context")
+	public static function freeCallerWgpuContext(a0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_free_camera2_d")
 	public static function freeCamera2D(a0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_free_camera2_d_ref")
@@ -412,8 +420,26 @@ private extern class Bindings {
 	public static function freeCameraShakeOptions(a0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_free_canvas_host_surfaces")
 	public static function freeCanvasHostSurfaces(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_free_canvas_quad_material_renderer")
+	public static function freeCanvasQuadMaterialRenderer(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_free_canvas_render_pass")
+	public static function freeCanvasRenderPass(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_free_canvas_render_state")
+	public static function freeCanvasRenderState(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_free_canvas_render_state_options")
+	public static function freeCanvasRenderStateOptions(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_free_canvas_render_target_ref")
+	public static function freeCanvasRenderTargetRef(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_free_canvas_render_texture_explanation")
+	public static function freeCanvasRenderTextureExplanation(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_free_canvas_render_texture_pool")
+	public static function freeCanvasRenderTexturePool(a0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_free_canvas_rendering_context2_dsettings")
 	public static function freeCanvasRenderingContext2Dsettings(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_free_canvas_scene_2d_render_proxies")
+	public static function freeCanvasScene2dRenderProxies(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_free_canvas_shape_command")
+	public static function freeCanvasShapeCommand(a0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_free_canvas_surface_ref")
 	public static function freeCanvasSurfaceRef(a0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_free_canvas_text_metrics")
@@ -422,8 +448,12 @@ private extern class Bindings {
 	public static function freeCanvasTextRaster(a0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_free_canvas_text_raster_explanation")
 	public static function freeCanvasTextRasterExplanation(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_free_canvas_texture_resolvers_arc")
+	public static function freeCanvasTextureResolversArc(a0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_free_canvas_transform")
 	public static function freeCanvasTransform(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_free_canvas_view")
+	public static function freeCanvasView(a0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_free_capability_slot_backend_list")
 	public static function freeCapabilitySlotBackendList(a0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_free_capsule")
@@ -944,6 +974,8 @@ private extern class Bindings {
 	public static function freeFogModifierOptions(a0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_free_fog_modifier_ref")
 	public static function freeFogModifierRef(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_free_font_face_arc")
+	public static function freeFontFaceArc(a0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_free_font_metrics")
 	public static function freeFontMetrics(a0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_free_font_resource")
@@ -988,10 +1020,96 @@ private extern class Bindings {
 	public static function freeGizmoSmartGuideResult(a0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_free_gizmo_state")
 	public static function freeGizmoState(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_free_gl_blend_realization")
+	public static function freeGlBlendRealization(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_free_gl_blend_realization_kind_map")
+	public static function freeGlBlendRealizationKindMap(a0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_free_gl_context_options")
 	public static function freeGlContextOptions(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_free_gl_cube_render_target")
+	public static function freeGlCubeRenderTarget(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_free_gl_cube_render_target_options")
+	public static function freeGlCubeRenderTargetOptions(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_free_gl_custom_buffer")
+	public static function freeGlCustomBuffer(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_free_gl_custom_draw")
+	public static function freeGlCustomDraw(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_free_gl_custom_render_pipeline")
+	public static function freeGlCustomRenderPipeline(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_free_gl_custom_render_pipeline_descriptor")
+	public static function freeGlCustomRenderPipelineDescriptor(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_free_gl_custom_sampler")
+	public static function freeGlCustomSampler(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_free_gl_custom_sampler_descriptor")
+	public static function freeGlCustomSamplerDescriptor(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_free_gl_custom_shader_batch_explanation")
+	public static function freeGlCustomShaderBatchExplanation(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_free_gl_custom_shader_program")
+	public static function freeGlCustomShaderProgram(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_free_gl_custom_texture")
+	public static function freeGlCustomTexture(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_free_gl_custom_texture_descriptor")
+	public static function freeGlCustomTextureDescriptor(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_free_gl_custom_texture_explanation")
+	public static function freeGlCustomTextureExplanation(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_free_gl_custom_texture_view")
+	public static function freeGlCustomTextureView(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_free_gl_effect_application_explanation")
+	public static function freeGlEffectApplicationExplanation(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_free_gl_effect_runner")
+	public static function freeGlEffectRunner(a0:hl.Abstract<"FlightGlEffectRunner">):Void;
+	@:hlNative("flight", "flight_free_gl_effect_state")
+	public static function freeGlEffectState(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_free_gl_environment_capture_options")
+	public static function freeGlEnvironmentCaptureOptions(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_free_gl_gaussian_blur_options")
+	public static function freeGlGaussianBlurOptions(a0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_free_gl_render_options_fragment")
 	public static function freeGlRenderOptionsFragment(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_free_gl_render_pass")
+	public static function freeGlRenderPass(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_free_gl_render_registries")
+	public static function freeGlRenderRegistries(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_free_gl_render_state")
+	public static function freeGlRenderState(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_free_gl_render_state_options")
+	public static function freeGlRenderStateOptions(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_free_gl_render_state_render_proxy_adapter_ref")
+	public static function freeGlRenderStateRenderProxyAdapterRef(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_free_gl_render_state_render_state_options")
+	public static function freeGlRenderStateRenderStateOptions(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_free_gl_render_state_shape_rasterizer")
+	public static function freeGlRenderStateShapeRasterizer(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_free_gl_render_texture_descriptor_list")
+	public static function freeGlRenderTextureDescriptorList(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_free_gl_render_texture_explanation")
+	public static function freeGlRenderTextureExplanation(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_free_gl_render_texture_lease_list")
+	public static function freeGlRenderTextureLeaseList(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_free_gl_render_texture_pool")
+	public static function freeGlRenderTexturePool(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_free_gl_render_view_resources")
+	public static function freeGlRenderViewResources(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_free_gl_scene3_dforward_light_list")
+	public static function freeGlScene3DforwardLightList(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_free_gl_scene_2d_render_proxies")
+	public static function freeGlScene2dRenderProxies(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_free_gl_screen_render_target")
+	public static function freeGlScreenRenderTarget(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_free_gl_shape_rasterizer")
+	public static function freeGlShapeRasterizer(a0:hl.Abstract<"FlightGlShapeRasterizer">):Void;
+	@:hlNative("flight", "flight_free_gl_surface_ref")
+	public static function freeGlSurfaceRef(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_free_gl_texture_handle")
+	public static function freeGlTextureHandle(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_free_gl_texture_render_target")
+	public static function freeGlTextureRenderTarget(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_free_gl_texture_resolver_kind_map")
+	public static function freeGlTextureResolverKindMap(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_free_gl_velocity_writer")
+	public static function freeGlVelocityWriter(a0:hl.Abstract<"FlightGlVelocityWriter">):Void;
+	@:hlNative("flight", "flight_free_gl_video_blob")
+	public static function freeGlVideoBlob(a0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_free_glass_extended_pbr_material_options")
 	public static function freeGlassExtendedPbrMaterialOptions(a0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_free_glitch_effect_ref")
@@ -1118,6 +1236,12 @@ private extern class Bindings {
 	public static function freeHasTransform3D(a0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_free_has_transform3_doptions")
 	public static function freeHasTransform3Doptions(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_free_headless_host_explanation")
+	public static function freeHeadlessHostExplanation(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_free_headless_host_options")
+	public static function freeHeadlessHostOptions(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_free_headless_read_back_explanation")
+	public static function freeHeadlessReadBackExplanation(a0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_free_hemisphere_light")
 	public static function freeHemisphereLight(a0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_free_hemisphere_light_options")
@@ -1154,6 +1278,10 @@ private extern class Bindings {
 	public static function freeI32ResourceLoad(a0:hl.Abstract<"FlightI32ResourceLoad">):Void;
 	@:hlNative("flight", "flight_free_i32_signal")
 	public static function freeI32Signal(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_free_image_codecs_host_operation_explanation")
+	public static function freeImageCodecsHostOperationExplanation(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_free_image_codecs_host_options")
+	public static function freeImageCodecsHostOptions(a0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_free_image_decode_options")
 	public static function freeImageDecodeOptions(a0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_free_image_encode_options")
@@ -1484,6 +1612,8 @@ private extern class Bindings {
 	public static function freeMeshGeometryOptions(a0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_free_mesh_geometry_ref")
 	public static function freeMeshGeometryRef(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_free_mesh_geometry_uv_set_explanation")
+	public static function freeMeshGeometryUvSetExplanation(a0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_free_mesh_materials")
 	public static function freeMeshMaterials(a0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_free_mesh_morph")
@@ -1574,8 +1704,36 @@ private extern class Bindings {
 	public static function freeMovieClipGuardState(a0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_free_movie_clip_signals")
 	public static function freeMovieClipSignals(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_free_native_event_loop")
+	public static function freeNativeEventLoop(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_free_native_shell_process")
+	public static function freeNativeShellProcess(a0:hl.Abstract<"FlightNativeShellProcess">):Void;
 	@:hlNative("flight", "flight_free_native_text_style_ref")
 	public static function freeNativeTextStyleRef(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_free_native_wake")
+	public static function freeNativeWake(a0:hl.Abstract<"FlightNativeWake">):Void;
+	@:hlNative("flight", "flight_free_native_window")
+	public static function freeNativeWindow(a0:hl.Abstract<"FlightNativeWindow">):Void;
+	@:hlNative("flight", "flight_free_net_host_cookie_capability")
+	public static function freeNetHostCookieCapability(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_free_net_host_font_url_fetch_capability")
+	public static function freeNetHostFontUrlFetchCapability(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_free_net_host_options")
+	public static function freeNetHostOptions(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_free_net_host_reachability_capability")
+	public static function freeNetHostReachabilityCapability(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_free_net_host_response_explanation")
+	public static function freeNetHostResponseExplanation(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_free_net_host_socket_datagram_capability")
+	public static function freeNetHostSocketDatagramCapability(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_free_net_host_socket_listener_capability")
+	public static function freeNetHostSocketListenerCapability(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_free_net_host_socket_resolution_capability")
+	public static function freeNetHostSocketResolutionCapability(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_free_net_host_socket_tcp_capability")
+	public static function freeNetHostSocketTcpCapability(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_free_net_host_socket_tls_capability")
+	public static function freeNetHostSocketTlsCapability(a0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_free_net_progress_signal")
 	public static function freeNetProgressSignal(a0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_free_net_request_options")
@@ -1674,8 +1832,12 @@ private extern class Bindings {
 	public static function freeObjMaterialLibrary(a0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_free_open_directory_dialog_options")
 	public static function freeOpenDirectoryDialogOptions(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_free_open_directory_dialog_request")
+	public static function freeOpenDirectoryDialogRequest(a0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_free_open_file_dialog_options")
 	public static function freeOpenFileDialogOptions(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_free_open_file_dialog_request")
+	public static function freeOpenFileDialogRequest(a0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_free_open_image_dialog_options")
 	public static function freeOpenImageDialogOptions(a0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_free_open_type_font_explanation")
@@ -2120,6 +2282,8 @@ private extern class Bindings {
 	public static function freeRenderTargetClear(a0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_free_render_target_descriptor")
 	public static function freeRenderTargetDescriptor(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_free_render_target_explanation")
+	public static function freeRenderTargetExplanation(a0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_free_render_target_size")
 	public static function freeRenderTargetSize(a0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_free_reorder_node_child_command_ref")
@@ -2204,6 +2368,8 @@ private extern class Bindings {
 	public static function freeSampler(a0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_free_save_file_dialog_options")
 	public static function freeSaveFileDialogOptions(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_free_save_file_dialog_request")
+	public static function freeSaveFileDialogRequest(a0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_free_scalar_remap")
 	public static function freeScalarRemap(a0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_free_scale9_shape_data")
@@ -2360,6 +2526,12 @@ private extern class Bindings {
 	public static function freeScrollViewControllerOptions(a0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_free_scroll_view_controller_signals_ref")
 	public static function freeScrollViewControllerSignalsRef(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_free_sdl_host_options")
+	public static function freeSdlHostOptions(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_free_sdl_service_audio_capture")
+	public static function freeSdlServiceAudioCapture(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_free_sdl_service_host")
+	public static function freeSdlServiceHost(a0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_free_selectable_rich_text_manager_ref")
 	public static function freeSelectableRichTextManagerRef(a0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_free_selection_modifier_state")
@@ -2924,6 +3096,12 @@ private extern class Bindings {
 	public static function freeTextFormatRecordRef(a0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_free_text_format_ref")
 	public static function freeTextFormatRef(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_free_text_host_face_options")
+	public static function freeTextHostFaceOptions(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_free_text_host_operation_explanation")
+	public static function freeTextHostOperationExplanation(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_free_text_host_options")
+	public static function freeTextHostOptions(a0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_free_text_input_controller")
 	public static function freeTextInputController(a0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_free_text_input_controller_options")
@@ -3288,6 +3466,16 @@ private extern class Bindings {
 	public static function freeUnitySerializeOptions(a0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_free_unity_vector3")
 	public static function freeUnityVector3(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_free_unix_ipc_host")
+	public static function freeUnixIpcHost(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_free_unix_ipc_invoke_completion")
+	public static function freeUnixIpcInvokeCompletion(a0:hl.Abstract<"FlightUnixIpcInvokeCompletion">):Void;
+	@:hlNative("flight", "flight_free_unix_ipc_invoke_registration")
+	public static function freeUnixIpcInvokeRegistration(a0:hl.Abstract<"FlightUnixIpcInvokeRegistration">):Void;
+	@:hlNative("flight", "flight_free_unix_ipc_message_subscription")
+	public static function freeUnixIpcMessageSubscription(a0:hl.Abstract<"FlightUnixIpcMessageSubscription">):Void;
+	@:hlNative("flight", "flight_free_unix_ipc_target")
+	public static function freeUnixIpcTarget(a0:hl.Abstract<"FlightUnixIpcTarget">):Void;
 	@:hlNative("flight", "flight_free_unknown")
 	public static function freeUnknown(a0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_free_unknown_signal")
@@ -3380,6 +3568,8 @@ private extern class Bindings {
 	public static function freeWgpuColorLutTextureCache(a0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_free_wgpu_compressed_texture_support")
 	public static function freeWgpuCompressedTextureSupport(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_free_wgpu_custom_draw")
+	public static function freeWgpuCustomDraw(a0:hl.Abstract<"FlightWgpuCustomDrawHandle">):Void;
 	@:hlNative("flight", "flight_free_wgpu_custom_material_shader_source")
 	public static function freeWgpuCustomMaterialShaderSource(a0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_free_wgpu_custom_render_target")
@@ -3390,6 +3580,10 @@ private extern class Bindings {
 	public static function freeWgpuCustomShaderEffectBindings(a0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_free_wgpu_custom_texture_explanation")
 	public static function freeWgpuCustomTextureExplanation(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_free_wgpu_device_downlevel_flags")
+	public static function freeWgpuDeviceDownlevelFlags(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_free_wgpu_device_limits")
+	public static function freeWgpuDeviceLimits(a0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_free_wgpu_device_lost_info")
 	public static function freeWgpuDeviceLostInfo(a0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_free_wgpu_device_lost_info_signal")
@@ -3408,6 +3602,8 @@ private extern class Bindings {
 	public static function freeWgpuHostAcquisition(a0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_free_wgpu_host_acquisition_options")
 	public static function freeWgpuHostAcquisitionOptions(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_free_wgpu_image_host_source")
+	public static function freeWgpuImageHostSource(a0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_free_wgpu_mesh_instance_buffer_slot")
 	public static function freeWgpuMeshInstanceBufferSlot(a0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_free_wgpu_modifier_contribution")
@@ -3424,6 +3620,8 @@ private extern class Bindings {
 	public static function freeWgpuRenderPassHandle(a0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_free_wgpu_render_pass_viewport")
 	public static function freeWgpuRenderPassViewport(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_free_wgpu_render_pipeline")
+	public static function freeWgpuRenderPipeline(a0:hl.Abstract<"FlightWgpuRenderPipeline">):Void;
 	@:hlNative("flight", "flight_free_wgpu_render_pipeline_descriptor")
 	public static function freeWgpuRenderPipelineDescriptor(a0:hl.Abstract<"FlightWgpuRenderPipelineDescriptor">):Void;
 	@:hlNative("flight", "flight_free_wgpu_render_registries")
@@ -3436,6 +3634,8 @@ private extern class Bindings {
 	public static function freeWgpuRenderStateRenderProxyAdapterRef(a0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_free_wgpu_render_state_render_state_options")
 	public static function freeWgpuRenderStateRenderStateOptions(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_free_wgpu_render_state_shape_rasterizer")
+	public static function freeWgpuRenderStateShapeRasterizer(a0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_free_wgpu_render_stats")
 	public static function freeWgpuRenderStats(a0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_free_wgpu_render_texture_descriptor_list")
@@ -3472,6 +3672,8 @@ private extern class Bindings {
 	public static function freeWgpuShapeRasterizer(a0:hl.Abstract<"FlightWgpuShapeRasterizer">):Void;
 	@:hlNative("flight", "flight_free_wgpu_shape_renderer_data")
 	public static function freeWgpuShapeRendererData(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_free_wgpu_surface_ref")
+	public static function freeWgpuSurfaceRef(a0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_free_wgpu_texture_descriptor")
 	public static function freeWgpuTextureDescriptor(a0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_free_wgpu_texture_entry_ref")
@@ -3492,6 +3694,8 @@ private extern class Bindings {
 	public static function freeWgpuUniformEndiannessExplanation(a0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_free_wgpu_velocity_writer")
 	public static function freeWgpuVelocityWriter(a0:hl.Abstract<"FlightWgpuVelocityWriter">):Void;
+	@:hlNative("flight", "flight_free_wgpu_video_blob")
+	public static function freeWgpuVideoBlob(a0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_free_white_balance_effect_ref")
 	public static function freeWhiteBalanceEffectRef(a0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_free_window_bounds")
@@ -3512,6 +3716,10 @@ private extern class Bindings {
 	public static function freeWindowResizeTargetHandleRef(a0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_free_window_scale_data")
 	public static function freeWindowScaleData(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_free_winit_host")
+	public static function freeWinitHost(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_free_winit_host_options")
+	public static function freeWinitHostOptions(a0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_free_wireframe_material")
 	public static function freeWireframeMaterial(a0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_free_woff2_composite_glyph_measure")
@@ -3733,6 +3941,12 @@ private extern class Bindings {
 	public static function freeAudioBusRef(a0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_free_audio_channel_ref")
 	public static function freeAudioChannelRef(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_free_audio_codecs_host_decode_explanation")
+	public static function freeAudioCodecsHostDecodeExplanation(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_free_audio_codecs_host_options")
+	public static function freeAudioCodecsHostOptions(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_free_audio_codecs_host_options_explanation")
+	public static function freeAudioCodecsHostOptionsExplanation(a0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_free_audio_compressor_effect_ref")
 	public static function freeAudioCompressorEffectRef(a0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_free_audio_delay_effect_ref")
@@ -3917,6 +4131,8 @@ private extern class Bindings {
 	public static function freeButtonControllerSignalsRef(a0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_free_byte_chunk_stream")
 	public static function freeByteChunkStream(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_free_caller_wgpu_context")
+	public static function freeCallerWgpuContext(a0:cpp.Star<flight._cpp.raw.types.FlightCallerWgpuContext>):Void;
 	@:native("flight_free_camera2_d")
 	public static function freeCamera2D(a0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_free_camera2_d_ref")
@@ -3943,8 +4159,26 @@ private extern class Bindings {
 	public static function freeCameraShakeOptions(a0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_free_canvas_host_surfaces")
 	public static function freeCanvasHostSurfaces(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_free_canvas_quad_material_renderer")
+	public static function freeCanvasQuadMaterialRenderer(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_free_canvas_render_pass")
+	public static function freeCanvasRenderPass(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_free_canvas_render_state")
+	public static function freeCanvasRenderState(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_free_canvas_render_state_options")
+	public static function freeCanvasRenderStateOptions(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_free_canvas_render_target_ref")
+	public static function freeCanvasRenderTargetRef(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_free_canvas_render_texture_explanation")
+	public static function freeCanvasRenderTextureExplanation(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_free_canvas_render_texture_pool")
+	public static function freeCanvasRenderTexturePool(a0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_free_canvas_rendering_context2_dsettings")
 	public static function freeCanvasRenderingContext2Dsettings(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_free_canvas_scene_2d_render_proxies")
+	public static function freeCanvasScene2dRenderProxies(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_free_canvas_shape_command")
+	public static function freeCanvasShapeCommand(a0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_free_canvas_surface_ref")
 	public static function freeCanvasSurfaceRef(a0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_free_canvas_text_metrics")
@@ -3953,8 +4187,12 @@ private extern class Bindings {
 	public static function freeCanvasTextRaster(a0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_free_canvas_text_raster_explanation")
 	public static function freeCanvasTextRasterExplanation(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_free_canvas_texture_resolvers_arc")
+	public static function freeCanvasTextureResolversArc(a0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_free_canvas_transform")
 	public static function freeCanvasTransform(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_free_canvas_view")
+	public static function freeCanvasView(a0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_free_capability_slot_backend_list")
 	public static function freeCapabilitySlotBackendList(a0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_free_capsule")
@@ -4475,6 +4713,8 @@ private extern class Bindings {
 	public static function freeFogModifierOptions(a0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_free_fog_modifier_ref")
 	public static function freeFogModifierRef(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_free_font_face_arc")
+	public static function freeFontFaceArc(a0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_free_font_metrics")
 	public static function freeFontMetrics(a0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_free_font_resource")
@@ -4519,10 +4759,96 @@ private extern class Bindings {
 	public static function freeGizmoSmartGuideResult(a0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_free_gizmo_state")
 	public static function freeGizmoState(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_free_gl_blend_realization")
+	public static function freeGlBlendRealization(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_free_gl_blend_realization_kind_map")
+	public static function freeGlBlendRealizationKindMap(a0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_free_gl_context_options")
 	public static function freeGlContextOptions(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_free_gl_cube_render_target")
+	public static function freeGlCubeRenderTarget(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_free_gl_cube_render_target_options")
+	public static function freeGlCubeRenderTargetOptions(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_free_gl_custom_buffer")
+	public static function freeGlCustomBuffer(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_free_gl_custom_draw")
+	public static function freeGlCustomDraw(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_free_gl_custom_render_pipeline")
+	public static function freeGlCustomRenderPipeline(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_free_gl_custom_render_pipeline_descriptor")
+	public static function freeGlCustomRenderPipelineDescriptor(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_free_gl_custom_sampler")
+	public static function freeGlCustomSampler(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_free_gl_custom_sampler_descriptor")
+	public static function freeGlCustomSamplerDescriptor(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_free_gl_custom_shader_batch_explanation")
+	public static function freeGlCustomShaderBatchExplanation(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_free_gl_custom_shader_program")
+	public static function freeGlCustomShaderProgram(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_free_gl_custom_texture")
+	public static function freeGlCustomTexture(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_free_gl_custom_texture_descriptor")
+	public static function freeGlCustomTextureDescriptor(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_free_gl_custom_texture_explanation")
+	public static function freeGlCustomTextureExplanation(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_free_gl_custom_texture_view")
+	public static function freeGlCustomTextureView(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_free_gl_effect_application_explanation")
+	public static function freeGlEffectApplicationExplanation(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_free_gl_effect_runner")
+	public static function freeGlEffectRunner(a0:cpp.Star<flight._cpp.raw.types.FlightGlEffectRunner>):Void;
+	@:native("flight_free_gl_effect_state")
+	public static function freeGlEffectState(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_free_gl_environment_capture_options")
+	public static function freeGlEnvironmentCaptureOptions(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_free_gl_gaussian_blur_options")
+	public static function freeGlGaussianBlurOptions(a0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_free_gl_render_options_fragment")
 	public static function freeGlRenderOptionsFragment(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_free_gl_render_pass")
+	public static function freeGlRenderPass(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_free_gl_render_registries")
+	public static function freeGlRenderRegistries(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_free_gl_render_state")
+	public static function freeGlRenderState(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_free_gl_render_state_options")
+	public static function freeGlRenderStateOptions(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_free_gl_render_state_render_proxy_adapter_ref")
+	public static function freeGlRenderStateRenderProxyAdapterRef(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_free_gl_render_state_render_state_options")
+	public static function freeGlRenderStateRenderStateOptions(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_free_gl_render_state_shape_rasterizer")
+	public static function freeGlRenderStateShapeRasterizer(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_free_gl_render_texture_descriptor_list")
+	public static function freeGlRenderTextureDescriptorList(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_free_gl_render_texture_explanation")
+	public static function freeGlRenderTextureExplanation(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_free_gl_render_texture_lease_list")
+	public static function freeGlRenderTextureLeaseList(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_free_gl_render_texture_pool")
+	public static function freeGlRenderTexturePool(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_free_gl_render_view_resources")
+	public static function freeGlRenderViewResources(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_free_gl_scene3_dforward_light_list")
+	public static function freeGlScene3DforwardLightList(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_free_gl_scene_2d_render_proxies")
+	public static function freeGlScene2dRenderProxies(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_free_gl_screen_render_target")
+	public static function freeGlScreenRenderTarget(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_free_gl_shape_rasterizer")
+	public static function freeGlShapeRasterizer(a0:cpp.Star<flight._cpp.raw.types.FlightGlShapeRasterizer>):Void;
+	@:native("flight_free_gl_surface_ref")
+	public static function freeGlSurfaceRef(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_free_gl_texture_handle")
+	public static function freeGlTextureHandle(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_free_gl_texture_render_target")
+	public static function freeGlTextureRenderTarget(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_free_gl_texture_resolver_kind_map")
+	public static function freeGlTextureResolverKindMap(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_free_gl_velocity_writer")
+	public static function freeGlVelocityWriter(a0:cpp.Star<flight._cpp.raw.types.FlightGlVelocityWriter>):Void;
+	@:native("flight_free_gl_video_blob")
+	public static function freeGlVideoBlob(a0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_free_glass_extended_pbr_material_options")
 	public static function freeGlassExtendedPbrMaterialOptions(a0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_free_glitch_effect_ref")
@@ -4649,6 +4975,12 @@ private extern class Bindings {
 	public static function freeHasTransform3D(a0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_free_has_transform3_doptions")
 	public static function freeHasTransform3Doptions(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_free_headless_host_explanation")
+	public static function freeHeadlessHostExplanation(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_free_headless_host_options")
+	public static function freeHeadlessHostOptions(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_free_headless_read_back_explanation")
+	public static function freeHeadlessReadBackExplanation(a0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_free_hemisphere_light")
 	public static function freeHemisphereLight(a0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_free_hemisphere_light_options")
@@ -4685,6 +5017,10 @@ private extern class Bindings {
 	public static function freeI32ResourceLoad(a0:cpp.Star<flight._cpp.raw.types.FlightI32ResourceLoad>):Void;
 	@:native("flight_free_i32_signal")
 	public static function freeI32Signal(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_free_image_codecs_host_operation_explanation")
+	public static function freeImageCodecsHostOperationExplanation(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_free_image_codecs_host_options")
+	public static function freeImageCodecsHostOptions(a0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_free_image_decode_options")
 	public static function freeImageDecodeOptions(a0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_free_image_encode_options")
@@ -5015,6 +5351,8 @@ private extern class Bindings {
 	public static function freeMeshGeometryOptions(a0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_free_mesh_geometry_ref")
 	public static function freeMeshGeometryRef(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_free_mesh_geometry_uv_set_explanation")
+	public static function freeMeshGeometryUvSetExplanation(a0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_free_mesh_materials")
 	public static function freeMeshMaterials(a0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_free_mesh_morph")
@@ -5105,8 +5443,36 @@ private extern class Bindings {
 	public static function freeMovieClipGuardState(a0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_free_movie_clip_signals")
 	public static function freeMovieClipSignals(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_free_native_event_loop")
+	public static function freeNativeEventLoop(a0:cpp.Star<flight._cpp.raw.types.FlightNativeEventLoop>):Void;
+	@:native("flight_free_native_shell_process")
+	public static function freeNativeShellProcess(a0:cpp.Star<flight._cpp.raw.types.FlightNativeShellProcess>):Void;
 	@:native("flight_free_native_text_style_ref")
 	public static function freeNativeTextStyleRef(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_free_native_wake")
+	public static function freeNativeWake(a0:cpp.Star<flight._cpp.raw.types.FlightNativeWake>):Void;
+	@:native("flight_free_native_window")
+	public static function freeNativeWindow(a0:cpp.Star<flight._cpp.raw.types.FlightNativeWindow>):Void;
+	@:native("flight_free_net_host_cookie_capability")
+	public static function freeNetHostCookieCapability(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_free_net_host_font_url_fetch_capability")
+	public static function freeNetHostFontUrlFetchCapability(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_free_net_host_options")
+	public static function freeNetHostOptions(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_free_net_host_reachability_capability")
+	public static function freeNetHostReachabilityCapability(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_free_net_host_response_explanation")
+	public static function freeNetHostResponseExplanation(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_free_net_host_socket_datagram_capability")
+	public static function freeNetHostSocketDatagramCapability(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_free_net_host_socket_listener_capability")
+	public static function freeNetHostSocketListenerCapability(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_free_net_host_socket_resolution_capability")
+	public static function freeNetHostSocketResolutionCapability(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_free_net_host_socket_tcp_capability")
+	public static function freeNetHostSocketTcpCapability(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_free_net_host_socket_tls_capability")
+	public static function freeNetHostSocketTlsCapability(a0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_free_net_progress_signal")
 	public static function freeNetProgressSignal(a0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_free_net_request_options")
@@ -5205,8 +5571,12 @@ private extern class Bindings {
 	public static function freeObjMaterialLibrary(a0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_free_open_directory_dialog_options")
 	public static function freeOpenDirectoryDialogOptions(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_free_open_directory_dialog_request")
+	public static function freeOpenDirectoryDialogRequest(a0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_free_open_file_dialog_options")
 	public static function freeOpenFileDialogOptions(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_free_open_file_dialog_request")
+	public static function freeOpenFileDialogRequest(a0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_free_open_image_dialog_options")
 	public static function freeOpenImageDialogOptions(a0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_free_open_type_font_explanation")
@@ -5651,6 +6021,8 @@ private extern class Bindings {
 	public static function freeRenderTargetClear(a0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_free_render_target_descriptor")
 	public static function freeRenderTargetDescriptor(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_free_render_target_explanation")
+	public static function freeRenderTargetExplanation(a0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_free_render_target_size")
 	public static function freeRenderTargetSize(a0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_free_reorder_node_child_command_ref")
@@ -5735,6 +6107,8 @@ private extern class Bindings {
 	public static function freeSampler(a0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_free_save_file_dialog_options")
 	public static function freeSaveFileDialogOptions(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_free_save_file_dialog_request")
+	public static function freeSaveFileDialogRequest(a0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_free_scalar_remap")
 	public static function freeScalarRemap(a0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_free_scale9_shape_data")
@@ -5891,6 +6265,12 @@ private extern class Bindings {
 	public static function freeScrollViewControllerOptions(a0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_free_scroll_view_controller_signals_ref")
 	public static function freeScrollViewControllerSignalsRef(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_free_sdl_host_options")
+	public static function freeSdlHostOptions(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_free_sdl_service_audio_capture")
+	public static function freeSdlServiceAudioCapture(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_free_sdl_service_host")
+	public static function freeSdlServiceHost(a0:cpp.Star<flight._cpp.raw.types.FlightSdlServiceHost>):Void;
 	@:native("flight_free_selectable_rich_text_manager_ref")
 	public static function freeSelectableRichTextManagerRef(a0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_free_selection_modifier_state")
@@ -6455,6 +6835,12 @@ private extern class Bindings {
 	public static function freeTextFormatRecordRef(a0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_free_text_format_ref")
 	public static function freeTextFormatRef(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_free_text_host_face_options")
+	public static function freeTextHostFaceOptions(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_free_text_host_operation_explanation")
+	public static function freeTextHostOperationExplanation(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_free_text_host_options")
+	public static function freeTextHostOptions(a0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_free_text_input_controller")
 	public static function freeTextInputController(a0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_free_text_input_controller_options")
@@ -6819,6 +7205,16 @@ private extern class Bindings {
 	public static function freeUnitySerializeOptions(a0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_free_unity_vector3")
 	public static function freeUnityVector3(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_free_unix_ipc_host")
+	public static function freeUnixIpcHost(a0:cpp.Star<flight._cpp.raw.types.FlightUnixIpcHost>):Void;
+	@:native("flight_free_unix_ipc_invoke_completion")
+	public static function freeUnixIpcInvokeCompletion(a0:cpp.Star<flight._cpp.raw.types.FlightUnixIpcInvokeCompletion>):Void;
+	@:native("flight_free_unix_ipc_invoke_registration")
+	public static function freeUnixIpcInvokeRegistration(a0:cpp.Star<flight._cpp.raw.types.FlightUnixIpcInvokeRegistration>):Void;
+	@:native("flight_free_unix_ipc_message_subscription")
+	public static function freeUnixIpcMessageSubscription(a0:cpp.Star<flight._cpp.raw.types.FlightUnixIpcMessageSubscription>):Void;
+	@:native("flight_free_unix_ipc_target")
+	public static function freeUnixIpcTarget(a0:cpp.Star<flight._cpp.raw.types.FlightUnixIpcTarget>):Void;
 	@:native("flight_free_unknown")
 	public static function freeUnknown(a0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_free_unknown_signal")
@@ -6911,6 +7307,8 @@ private extern class Bindings {
 	public static function freeWgpuColorLutTextureCache(a0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_free_wgpu_compressed_texture_support")
 	public static function freeWgpuCompressedTextureSupport(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_free_wgpu_custom_draw")
+	public static function freeWgpuCustomDraw(a0:cpp.Star<flight._cpp.raw.types.FlightWgpuCustomDrawHandle>):Void;
 	@:native("flight_free_wgpu_custom_material_shader_source")
 	public static function freeWgpuCustomMaterialShaderSource(a0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_free_wgpu_custom_render_target")
@@ -6921,6 +7319,10 @@ private extern class Bindings {
 	public static function freeWgpuCustomShaderEffectBindings(a0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_free_wgpu_custom_texture_explanation")
 	public static function freeWgpuCustomTextureExplanation(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_free_wgpu_device_downlevel_flags")
+	public static function freeWgpuDeviceDownlevelFlags(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_free_wgpu_device_limits")
+	public static function freeWgpuDeviceLimits(a0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_free_wgpu_device_lost_info")
 	public static function freeWgpuDeviceLostInfo(a0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_free_wgpu_device_lost_info_signal")
@@ -6939,6 +7341,8 @@ private extern class Bindings {
 	public static function freeWgpuHostAcquisition(a0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_free_wgpu_host_acquisition_options")
 	public static function freeWgpuHostAcquisitionOptions(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_free_wgpu_image_host_source")
+	public static function freeWgpuImageHostSource(a0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_free_wgpu_mesh_instance_buffer_slot")
 	public static function freeWgpuMeshInstanceBufferSlot(a0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_free_wgpu_modifier_contribution")
@@ -6955,6 +7359,8 @@ private extern class Bindings {
 	public static function freeWgpuRenderPassHandle(a0:cpp.Star<flight._cpp.raw.types.FlightWgpuRenderPassHandle>):Void;
 	@:native("flight_free_wgpu_render_pass_viewport")
 	public static function freeWgpuRenderPassViewport(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_free_wgpu_render_pipeline")
+	public static function freeWgpuRenderPipeline(a0:cpp.Star<flight._cpp.raw.types.FlightWgpuRenderPipeline>):Void;
 	@:native("flight_free_wgpu_render_pipeline_descriptor")
 	public static function freeWgpuRenderPipelineDescriptor(a0:cpp.Star<flight._cpp.raw.types.FlightWgpuRenderPipelineDescriptor>):Void;
 	@:native("flight_free_wgpu_render_registries")
@@ -6967,6 +7373,8 @@ private extern class Bindings {
 	public static function freeWgpuRenderStateRenderProxyAdapterRef(a0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_free_wgpu_render_state_render_state_options")
 	public static function freeWgpuRenderStateRenderStateOptions(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_free_wgpu_render_state_shape_rasterizer")
+	public static function freeWgpuRenderStateShapeRasterizer(a0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_free_wgpu_render_stats")
 	public static function freeWgpuRenderStats(a0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_free_wgpu_render_texture_descriptor_list")
@@ -7003,6 +7411,8 @@ private extern class Bindings {
 	public static function freeWgpuShapeRasterizer(a0:cpp.Star<flight._cpp.raw.types.FlightWgpuShapeRasterizer>):Void;
 	@:native("flight_free_wgpu_shape_renderer_data")
 	public static function freeWgpuShapeRendererData(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_free_wgpu_surface_ref")
+	public static function freeWgpuSurfaceRef(a0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_free_wgpu_texture_descriptor")
 	public static function freeWgpuTextureDescriptor(a0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_free_wgpu_texture_entry_ref")
@@ -7023,6 +7433,8 @@ private extern class Bindings {
 	public static function freeWgpuUniformEndiannessExplanation(a0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_free_wgpu_velocity_writer")
 	public static function freeWgpuVelocityWriter(a0:cpp.Star<flight._cpp.raw.types.FlightWgpuVelocityWriter>):Void;
+	@:native("flight_free_wgpu_video_blob")
+	public static function freeWgpuVideoBlob(a0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_free_white_balance_effect_ref")
 	public static function freeWhiteBalanceEffectRef(a0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_free_window_bounds")
@@ -7043,6 +7455,10 @@ private extern class Bindings {
 	public static function freeWindowResizeTargetHandleRef(a0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_free_window_scale_data")
 	public static function freeWindowScaleData(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_free_winit_host")
+	public static function freeWinitHost(a0:cpp.Star<flight._cpp.raw.types.FlightWinitHost>):Void;
+	@:native("flight_free_winit_host_options")
+	public static function freeWinitHostOptions(a0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_free_wireframe_material")
 	public static function freeWireframeMaterial(a0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_free_woff2_composite_glyph_measure")
@@ -7762,6 +8178,27 @@ class NativeFree {
 		Bindings.freeAudioChannelRef((a0 == null ? null : a0.raw));
 		#end
 	}
+	public static inline function freeAudioCodecsHostDecodeExplanation(a0:flight.nativeapi.Handles.Handleflight_host_audio_codecs_AudioCodecsHostDecodeExplanation):Void {
+		#if hl
+		Bindings.freeAudioCodecsHostDecodeExplanation((a0 == null ? null : a0.raw));
+		#else
+		Bindings.freeAudioCodecsHostDecodeExplanation((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function freeAudioCodecsHostOptions(a0:flight.nativeapi.Handles.Handleflight_host_audio_codecs_AudioCodecsHostOptions):Void {
+		#if hl
+		Bindings.freeAudioCodecsHostOptions((a0 == null ? null : a0.raw));
+		#else
+		Bindings.freeAudioCodecsHostOptions((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function freeAudioCodecsHostOptionsExplanation(a0:flight.nativeapi.Handles.Handleflight_host_audio_codecs_AudioCodecsHostOptionsExplanation):Void {
+		#if hl
+		Bindings.freeAudioCodecsHostOptionsExplanation((a0 == null ? null : a0.raw));
+		#else
+		Bindings.freeAudioCodecsHostOptionsExplanation((a0 == null ? null : a0.raw));
+		#end
+	}
 	public static inline function freeAudioCompressorEffectRef(a0:flight.nativeapi.Handles.HandleRefOfAudioCompressorEffect):Void {
 		#if hl
 		Bindings.freeAudioCompressorEffectRef((a0 == null ? null : a0.raw));
@@ -8406,6 +8843,13 @@ class NativeFree {
 		Bindings.freeByteChunkStream((a0 == null ? null : a0.raw));
 		#end
 	}
+	public static inline function freeCallerWgpuContext(a0:flight.nativeapi.Handles.HandleFlightCallerWgpuContext):Void {
+		#if hl
+		Bindings.freeCallerWgpuContext((a0 == null ? null : a0.raw));
+		#else
+		Bindings.freeCallerWgpuContext((a0 == null ? null : a0.raw));
+		#end
+	}
 	public static inline function freeCamera2D(a0:flight.nativeapi.Handles.HandleRefOfCamera2D):Void {
 		#if hl
 		Bindings.freeCamera2D((a0 == null ? null : a0.raw));
@@ -8497,11 +8941,74 @@ class NativeFree {
 		Bindings.freeCanvasHostSurfaces((a0 == null ? null : a0.raw));
 		#end
 	}
+	public static inline function freeCanvasQuadMaterialRenderer(a0:flight.nativeapi.Handles.HandleCanvasQuadMaterialRenderer):Void {
+		#if hl
+		Bindings.freeCanvasQuadMaterialRenderer((a0 == null ? null : a0.raw));
+		#else
+		Bindings.freeCanvasQuadMaterialRenderer((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function freeCanvasRenderPass(a0:flight.nativeapi.Handles.HandleCanvasRenderPass):Void {
+		#if hl
+		Bindings.freeCanvasRenderPass((a0 == null ? null : a0.raw));
+		#else
+		Bindings.freeCanvasRenderPass((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function freeCanvasRenderState(a0:flight.nativeapi.Handles.HandleCanvasRenderState):Void {
+		#if hl
+		Bindings.freeCanvasRenderState((a0 == null ? null : a0.raw));
+		#else
+		Bindings.freeCanvasRenderState((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function freeCanvasRenderStateOptions(a0:flight.nativeapi.Handles.HandleCanvasRenderStateOptions):Void {
+		#if hl
+		Bindings.freeCanvasRenderStateOptions((a0 == null ? null : a0.raw));
+		#else
+		Bindings.freeCanvasRenderStateOptions((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function freeCanvasRenderTargetRef(a0:flight.nativeapi.Handles.HandleRefOfCanvasRenderTarget):Void {
+		#if hl
+		Bindings.freeCanvasRenderTargetRef((a0 == null ? null : a0.raw));
+		#else
+		Bindings.freeCanvasRenderTargetRef((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function freeCanvasRenderTextureExplanation(a0:flight.nativeapi.Handles.HandleCanvasRenderTextureExplanation):Void {
+		#if hl
+		Bindings.freeCanvasRenderTextureExplanation((a0 == null ? null : a0.raw));
+		#else
+		Bindings.freeCanvasRenderTextureExplanation((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function freeCanvasRenderTexturePool(a0:flight.nativeapi.Handles.HandleCanvasRenderTexturePool):Void {
+		#if hl
+		Bindings.freeCanvasRenderTexturePool((a0 == null ? null : a0.raw));
+		#else
+		Bindings.freeCanvasRenderTexturePool((a0 == null ? null : a0.raw));
+		#end
+	}
 	public static inline function freeCanvasRenderingContext2Dsettings(a0:flight.nativeapi.Handles.HandleCanvasRenderingContext2DSettings):Void {
 		#if hl
 		Bindings.freeCanvasRenderingContext2Dsettings((a0 == null ? null : a0.raw));
 		#else
 		Bindings.freeCanvasRenderingContext2Dsettings((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function freeCanvasScene2dRenderProxies(a0:flight.nativeapi.Handles.HandleRenderProxies2DOfCanvasRenderState):Void {
+		#if hl
+		Bindings.freeCanvasScene2dRenderProxies((a0 == null ? null : a0.raw));
+		#else
+		Bindings.freeCanvasScene2dRenderProxies((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function freeCanvasShapeCommand(a0:flight.nativeapi.Handles.HandleCanvasShapeCommand):Void {
+		#if hl
+		Bindings.freeCanvasShapeCommand((a0 == null ? null : a0.raw));
+		#else
+		Bindings.freeCanvasShapeCommand((a0 == null ? null : a0.raw));
 		#end
 	}
 	public static inline function freeCanvasSurfaceRef(a0:flight.nativeapi.Handles.HandleRefOfCanvasSurface):Void {
@@ -8532,11 +9039,25 @@ class NativeFree {
 		Bindings.freeCanvasTextRasterExplanation((a0 == null ? null : a0.raw));
 		#end
 	}
+	public static inline function freeCanvasTextureResolversArc(a0:flight.nativeapi.Handles.Handlestd_sync_ArcOfCanvasTextureResolvers):Void {
+		#if hl
+		Bindings.freeCanvasTextureResolversArc((a0 == null ? null : a0.raw));
+		#else
+		Bindings.freeCanvasTextureResolversArc((a0 == null ? null : a0.raw));
+		#end
+	}
 	public static inline function freeCanvasTransform(a0:flight.nativeapi.Handles.HandleCanvasTransform):Void {
 		#if hl
 		Bindings.freeCanvasTransform((a0 == null ? null : a0.raw));
 		#else
 		Bindings.freeCanvasTransform((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function freeCanvasView(a0:flight.nativeapi.Handles.HandleCanvasView):Void {
+		#if hl
+		Bindings.freeCanvasView((a0 == null ? null : a0.raw));
+		#else
+		Bindings.freeCanvasView((a0 == null ? null : a0.raw));
 		#end
 	}
 	public static inline function freeCapabilitySlotBackendList(a0:flight.nativeapi.Handles.HandleVecOfHostCapabilityBackend):Void {
@@ -10359,6 +10880,13 @@ class NativeFree {
 		Bindings.freeFogModifierRef((a0 == null ? null : a0.raw));
 		#end
 	}
+	public static inline function freeFontFaceArc(a0:flight.nativeapi.Handles.Handlestd_sync_ArcOfFontFace):Void {
+		#if hl
+		Bindings.freeFontFaceArc((a0 == null ? null : a0.raw));
+		#else
+		Bindings.freeFontFaceArc((a0 == null ? null : a0.raw));
+		#end
+	}
 	public static inline function freeFontMetrics(a0:flight.nativeapi.Handles.HandleFontMetrics):Void {
 		#if hl
 		Bindings.freeFontMetrics((a0 == null ? null : a0.raw));
@@ -10513,6 +11041,20 @@ class NativeFree {
 		Bindings.freeGizmoState((a0 == null ? null : a0.raw));
 		#end
 	}
+	public static inline function freeGlBlendRealization(a0:flight.nativeapi.Handles.HandleGlBlendRealization):Void {
+		#if hl
+		Bindings.freeGlBlendRealization((a0 == null ? null : a0.raw));
+		#else
+		Bindings.freeGlBlendRealization((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function freeGlBlendRealizationKindMap(a0:flight.nativeapi.Handles.HandleKindMapOfGlBlendRealization):Void {
+		#if hl
+		Bindings.freeGlBlendRealizationKindMap((a0 == null ? null : a0.raw));
+		#else
+		Bindings.freeGlBlendRealizationKindMap((a0 == null ? null : a0.raw));
+		#end
+	}
 	public static inline function freeGlContextOptions(a0:flight.nativeapi.Handles.HandleGlContextOptions):Void {
 		#if hl
 		Bindings.freeGlContextOptions((a0 == null ? null : a0.raw));
@@ -10520,11 +11062,298 @@ class NativeFree {
 		Bindings.freeGlContextOptions((a0 == null ? null : a0.raw));
 		#end
 	}
+	public static inline function freeGlCubeRenderTarget(a0:flight.nativeapi.Handles.HandleGlCubeRenderTarget):Void {
+		#if hl
+		Bindings.freeGlCubeRenderTarget((a0 == null ? null : a0.raw));
+		#else
+		Bindings.freeGlCubeRenderTarget((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function freeGlCubeRenderTargetOptions(a0:flight.nativeapi.Handles.HandleGlCubeRenderTargetOptions):Void {
+		#if hl
+		Bindings.freeGlCubeRenderTargetOptions((a0 == null ? null : a0.raw));
+		#else
+		Bindings.freeGlCubeRenderTargetOptions((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function freeGlCustomBuffer(a0:flight.nativeapi.Handles.HandleGlCustomBuffer):Void {
+		#if hl
+		Bindings.freeGlCustomBuffer((a0 == null ? null : a0.raw));
+		#else
+		Bindings.freeGlCustomBuffer((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function freeGlCustomDraw(a0:flight.nativeapi.Handles.HandleFfiGlCustomDraw):Void {
+		#if hl
+		Bindings.freeGlCustomDraw((a0 == null ? null : a0.raw));
+		#else
+		Bindings.freeGlCustomDraw((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function freeGlCustomRenderPipeline(a0:flight.nativeapi.Handles.HandleGlCustomRenderPipeline):Void {
+		#if hl
+		Bindings.freeGlCustomRenderPipeline((a0 == null ? null : a0.raw));
+		#else
+		Bindings.freeGlCustomRenderPipeline((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function freeGlCustomRenderPipelineDescriptor(a0:flight.nativeapi.Handles.HandleGlCustomRenderPipelineDescriptor):Void {
+		#if hl
+		Bindings.freeGlCustomRenderPipelineDescriptor((a0 == null ? null : a0.raw));
+		#else
+		Bindings.freeGlCustomRenderPipelineDescriptor((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function freeGlCustomSampler(a0:flight.nativeapi.Handles.HandleGlCustomSampler):Void {
+		#if hl
+		Bindings.freeGlCustomSampler((a0 == null ? null : a0.raw));
+		#else
+		Bindings.freeGlCustomSampler((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function freeGlCustomSamplerDescriptor(a0:flight.nativeapi.Handles.HandleGlCustomSamplerDescriptor):Void {
+		#if hl
+		Bindings.freeGlCustomSamplerDescriptor((a0 == null ? null : a0.raw));
+		#else
+		Bindings.freeGlCustomSamplerDescriptor((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function freeGlCustomShaderBatchExplanation(a0:flight.nativeapi.Handles.HandleGlCustomShaderBatchExplanation):Void {
+		#if hl
+		Bindings.freeGlCustomShaderBatchExplanation((a0 == null ? null : a0.raw));
+		#else
+		Bindings.freeGlCustomShaderBatchExplanation((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function freeGlCustomShaderProgram(a0:flight.nativeapi.Handles.HandleGlCustomShaderProgram):Void {
+		#if hl
+		Bindings.freeGlCustomShaderProgram((a0 == null ? null : a0.raw));
+		#else
+		Bindings.freeGlCustomShaderProgram((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function freeGlCustomTexture(a0:flight.nativeapi.Handles.HandleGlCustomTexture):Void {
+		#if hl
+		Bindings.freeGlCustomTexture((a0 == null ? null : a0.raw));
+		#else
+		Bindings.freeGlCustomTexture((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function freeGlCustomTextureDescriptor(a0:flight.nativeapi.Handles.HandleGlCustomTextureDescriptor):Void {
+		#if hl
+		Bindings.freeGlCustomTextureDescriptor((a0 == null ? null : a0.raw));
+		#else
+		Bindings.freeGlCustomTextureDescriptor((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function freeGlCustomTextureExplanation(a0:flight.nativeapi.Handles.HandleGlCustomTextureExplanation):Void {
+		#if hl
+		Bindings.freeGlCustomTextureExplanation((a0 == null ? null : a0.raw));
+		#else
+		Bindings.freeGlCustomTextureExplanation((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function freeGlCustomTextureView(a0:flight.nativeapi.Handles.HandleGlCustomTextureView):Void {
+		#if hl
+		Bindings.freeGlCustomTextureView((a0 == null ? null : a0.raw));
+		#else
+		Bindings.freeGlCustomTextureView((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function freeGlEffectApplicationExplanation(a0:flight.nativeapi.Handles.HandleGlEffectApplicationExplanation):Void {
+		#if hl
+		Bindings.freeGlEffectApplicationExplanation((a0 == null ? null : a0.raw));
+		#else
+		Bindings.freeGlEffectApplicationExplanation((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function freeGlEffectRunner(a0:flight.nativeapi.Handles.HandleFlightGlEffectRunner):Void {
+		#if hl
+		Bindings.freeGlEffectRunner((a0 == null ? null : a0.raw));
+		#else
+		Bindings.freeGlEffectRunner((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function freeGlEffectState(a0:flight.nativeapi.Handles.HandleGlEffectState):Void {
+		#if hl
+		Bindings.freeGlEffectState((a0 == null ? null : a0.raw));
+		#else
+		Bindings.freeGlEffectState((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function freeGlEnvironmentCaptureOptions(a0:flight.nativeapi.Handles.HandleGlEnvironmentCaptureOptions):Void {
+		#if hl
+		Bindings.freeGlEnvironmentCaptureOptions((a0 == null ? null : a0.raw));
+		#else
+		Bindings.freeGlEnvironmentCaptureOptions((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function freeGlGaussianBlurOptions(a0:flight.nativeapi.Handles.HandleGlGaussianBlurOptions):Void {
+		#if hl
+		Bindings.freeGlGaussianBlurOptions((a0 == null ? null : a0.raw));
+		#else
+		Bindings.freeGlGaussianBlurOptions((a0 == null ? null : a0.raw));
+		#end
+	}
 	public static inline function freeGlRenderOptionsFragment(a0:flight.nativeapi.Handles.HandleRenderStateOptionsOfGlRenderState):Void {
 		#if hl
 		Bindings.freeGlRenderOptionsFragment((a0 == null ? null : a0.raw));
 		#else
 		Bindings.freeGlRenderOptionsFragment((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function freeGlRenderPass(a0:flight.nativeapi.Handles.HandleGlRenderPass):Void {
+		#if hl
+		Bindings.freeGlRenderPass((a0 == null ? null : a0.raw));
+		#else
+		Bindings.freeGlRenderPass((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function freeGlRenderRegistries(a0:flight.nativeapi.Handles.HandleGlRenderRegistries):Void {
+		#if hl
+		Bindings.freeGlRenderRegistries((a0 == null ? null : a0.raw));
+		#else
+		Bindings.freeGlRenderRegistries((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function freeGlRenderState(a0:flight.nativeapi.Handles.HandleGlRenderState):Void {
+		#if hl
+		Bindings.freeGlRenderState((a0 == null ? null : a0.raw));
+		#else
+		Bindings.freeGlRenderState((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function freeGlRenderStateOptions(a0:flight.nativeapi.Handles.HandleGlRenderStateOptions):Void {
+		#if hl
+		Bindings.freeGlRenderStateOptions((a0 == null ? null : a0.raw));
+		#else
+		Bindings.freeGlRenderStateOptions((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function freeGlRenderStateRenderProxyAdapterRef(a0:flight.nativeapi.Handles.HandleRefOfRenderProxyAdapterOfGlRenderState):Void {
+		#if hl
+		Bindings.freeGlRenderStateRenderProxyAdapterRef((a0 == null ? null : a0.raw));
+		#else
+		Bindings.freeGlRenderStateRenderProxyAdapterRef((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function freeGlRenderStateRenderStateOptions(a0:flight.nativeapi.Handles.HandleRenderStateOptionsOfGlRenderState):Void {
+		#if hl
+		Bindings.freeGlRenderStateRenderStateOptions((a0 == null ? null : a0.raw));
+		#else
+		Bindings.freeGlRenderStateRenderStateOptions((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function freeGlRenderStateShapeRasterizer(a0:flight.nativeapi.Handles.HandleShapeRasterizerOfGlRenderState):Void {
+		#if hl
+		Bindings.freeGlRenderStateShapeRasterizer((a0 == null ? null : a0.raw));
+		#else
+		Bindings.freeGlRenderStateShapeRasterizer((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function freeGlRenderTextureDescriptorList(a0:flight.nativeapi.Handles.HandleFfiGlRenderTextureDescriptorList):Void {
+		#if hl
+		Bindings.freeGlRenderTextureDescriptorList((a0 == null ? null : a0.raw));
+		#else
+		Bindings.freeGlRenderTextureDescriptorList((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function freeGlRenderTextureExplanation(a0:flight.nativeapi.Handles.HandleGlRenderTextureExplanation):Void {
+		#if hl
+		Bindings.freeGlRenderTextureExplanation((a0 == null ? null : a0.raw));
+		#else
+		Bindings.freeGlRenderTextureExplanation((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function freeGlRenderTextureLeaseList(a0:flight.nativeapi.Handles.HandleFfiGlRenderTextureLeaseList):Void {
+		#if hl
+		Bindings.freeGlRenderTextureLeaseList((a0 == null ? null : a0.raw));
+		#else
+		Bindings.freeGlRenderTextureLeaseList((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function freeGlRenderTexturePool(a0:flight.nativeapi.Handles.HandleGlRenderTexturePool):Void {
+		#if hl
+		Bindings.freeGlRenderTexturePool((a0 == null ? null : a0.raw));
+		#else
+		Bindings.freeGlRenderTexturePool((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function freeGlRenderViewResources(a0:flight.nativeapi.Handles.HandleGlRenderViewResources):Void {
+		#if hl
+		Bindings.freeGlRenderViewResources((a0 == null ? null : a0.raw));
+		#else
+		Bindings.freeGlRenderViewResources((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function freeGlScene3DforwardLightList(a0:flight.nativeapi.Handles.HandleGlScene3DForwardLightList):Void {
+		#if hl
+		Bindings.freeGlScene3DforwardLightList((a0 == null ? null : a0.raw));
+		#else
+		Bindings.freeGlScene3DforwardLightList((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function freeGlScene2dRenderProxies(a0:flight.nativeapi.Handles.HandleRenderProxies2DOfGlRenderState):Void {
+		#if hl
+		Bindings.freeGlScene2dRenderProxies((a0 == null ? null : a0.raw));
+		#else
+		Bindings.freeGlScene2dRenderProxies((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function freeGlScreenRenderTarget(a0:flight.nativeapi.Handles.HandleGlScreenRenderTarget):Void {
+		#if hl
+		Bindings.freeGlScreenRenderTarget((a0 == null ? null : a0.raw));
+		#else
+		Bindings.freeGlScreenRenderTarget((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function freeGlShapeRasterizer(a0:flight.nativeapi.Handles.HandleFlightGlShapeRasterizer):Void {
+		#if hl
+		Bindings.freeGlShapeRasterizer((a0 == null ? null : a0.raw));
+		#else
+		Bindings.freeGlShapeRasterizer((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function freeGlSurfaceRef(a0:flight.nativeapi.Handles.HandleRefOfGlSurface):Void {
+		#if hl
+		Bindings.freeGlSurfaceRef((a0 == null ? null : a0.raw));
+		#else
+		Bindings.freeGlSurfaceRef((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function freeGlTextureHandle(a0:flight.nativeapi.Handles.HandleFfiGlTextureHandle):Void {
+		#if hl
+		Bindings.freeGlTextureHandle((a0 == null ? null : a0.raw));
+		#else
+		Bindings.freeGlTextureHandle((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function freeGlTextureRenderTarget(a0:flight.nativeapi.Handles.HandleGlTextureRenderTarget):Void {
+		#if hl
+		Bindings.freeGlTextureRenderTarget((a0 == null ? null : a0.raw));
+		#else
+		Bindings.freeGlTextureRenderTarget((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function freeGlTextureResolverKindMap(a0:flight.nativeapi.Handles.HandleKindMapOfGlTextureResolver):Void {
+		#if hl
+		Bindings.freeGlTextureResolverKindMap((a0 == null ? null : a0.raw));
+		#else
+		Bindings.freeGlTextureResolverKindMap((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function freeGlVelocityWriter(a0:flight.nativeapi.Handles.HandleFlightGlVelocityWriter):Void {
+		#if hl
+		Bindings.freeGlVelocityWriter((a0 == null ? null : a0.raw));
+		#else
+		Bindings.freeGlVelocityWriter((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function freeGlVideoBlob(a0:flight.nativeapi.Handles.Handlestd_sync_ArcOfBlob):Void {
+		#if hl
+		Bindings.freeGlVideoBlob((a0 == null ? null : a0.raw));
+		#else
+		Bindings.freeGlVideoBlob((a0 == null ? null : a0.raw));
 		#end
 	}
 	public static inline function freeGlassExtendedPbrMaterialOptions(a0:flight.nativeapi.Handles.HandleGlassExtendedPbrMaterialOptions):Void {
@@ -10968,6 +11797,27 @@ class NativeFree {
 		Bindings.freeHasTransform3Doptions((a0 == null ? null : a0.raw));
 		#end
 	}
+	public static inline function freeHeadlessHostExplanation(a0:flight.nativeapi.Handles.Handleflight_host_headless_HeadlessHostExplanation):Void {
+		#if hl
+		Bindings.freeHeadlessHostExplanation((a0 == null ? null : a0.raw));
+		#else
+		Bindings.freeHeadlessHostExplanation((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function freeHeadlessHostOptions(a0:flight.nativeapi.Handles.Handleflight_host_headless_HeadlessHostOptions):Void {
+		#if hl
+		Bindings.freeHeadlessHostOptions((a0 == null ? null : a0.raw));
+		#else
+		Bindings.freeHeadlessHostOptions((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function freeHeadlessReadBackExplanation(a0:flight.nativeapi.Handles.Handleflight_host_headless_HeadlessReadBackExplanation):Void {
+		#if hl
+		Bindings.freeHeadlessReadBackExplanation((a0 == null ? null : a0.raw));
+		#else
+		Bindings.freeHeadlessReadBackExplanation((a0 == null ? null : a0.raw));
+		#end
+	}
 	public static inline function freeHemisphereLight(a0:flight.nativeapi.Handles.HandleHemisphereLight):Void {
 		#if hl
 		Bindings.freeHemisphereLight((a0 == null ? null : a0.raw));
@@ -11092,6 +11942,20 @@ class NativeFree {
 		Bindings.freeI32Signal((a0 == null ? null : a0.raw));
 		#else
 		Bindings.freeI32Signal((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function freeImageCodecsHostOperationExplanation(a0:flight.nativeapi.Handles.Handleflight_host_image_codecs_ImageCodecsHostOperationExplanation):Void {
+		#if hl
+		Bindings.freeImageCodecsHostOperationExplanation((a0 == null ? null : a0.raw));
+		#else
+		Bindings.freeImageCodecsHostOperationExplanation((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function freeImageCodecsHostOptions(a0:flight.nativeapi.Handles.Handleflight_host_image_codecs_ImageCodecsHostOptions):Void {
+		#if hl
+		Bindings.freeImageCodecsHostOptions((a0 == null ? null : a0.raw));
+		#else
+		Bindings.freeImageCodecsHostOptions((a0 == null ? null : a0.raw));
 		#end
 	}
 	public static inline function freeImageDecodeOptions(a0:flight.nativeapi.Handles.HandleImageDecodeOptions):Void {
@@ -12249,6 +13113,13 @@ class NativeFree {
 		Bindings.freeMeshGeometryRef((a0 == null ? null : a0.raw));
 		#end
 	}
+	public static inline function freeMeshGeometryUvSetExplanation(a0:flight.nativeapi.Handles.HandleMeshGeometryUvSetExplanation):Void {
+		#if hl
+		Bindings.freeMeshGeometryUvSetExplanation((a0 == null ? null : a0.raw));
+		#else
+		Bindings.freeMeshGeometryUvSetExplanation((a0 == null ? null : a0.raw));
+		#end
+	}
 	public static inline function freeMeshMaterials(a0:flight.nativeapi.Handles.HandleMeshMaterials):Void {
 		#if hl
 		Bindings.freeMeshMaterials((a0 == null ? null : a0.raw));
@@ -12564,11 +13435,109 @@ class NativeFree {
 		Bindings.freeMovieClipSignals((a0 == null ? null : a0.raw));
 		#end
 	}
+	public static inline function freeNativeEventLoop(a0:flight.nativeapi.Handles.HandleFlightNativeEventLoop):Void {
+		#if hl
+		Bindings.freeNativeEventLoop((a0 == null ? null : a0.raw));
+		#else
+		Bindings.freeNativeEventLoop((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function freeNativeShellProcess(a0:flight.nativeapi.Handles.HandleFlightNativeShellProcess):Void {
+		#if hl
+		Bindings.freeNativeShellProcess((a0 == null ? null : a0.raw));
+		#else
+		Bindings.freeNativeShellProcess((a0 == null ? null : a0.raw));
+		#end
+	}
 	public static inline function freeNativeTextStyleRef(a0:flight.nativeapi.Handles.HandleRefOfNativeTextStyle):Void {
 		#if hl
 		Bindings.freeNativeTextStyleRef((a0 == null ? null : a0.raw));
 		#else
 		Bindings.freeNativeTextStyleRef((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function freeNativeWake(a0:flight.nativeapi.Handles.HandleFlightNativeWake):Void {
+		#if hl
+		Bindings.freeNativeWake((a0 == null ? null : a0.raw));
+		#else
+		Bindings.freeNativeWake((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function freeNativeWindow(a0:flight.nativeapi.Handles.HandleFlightNativeWindow):Void {
+		#if hl
+		Bindings.freeNativeWindow((a0 == null ? null : a0.raw));
+		#else
+		Bindings.freeNativeWindow((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function freeNetHostCookieCapability(a0:flight.nativeapi.Handles.HandleHostNetCapability):Void {
+		#if hl
+		Bindings.freeNetHostCookieCapability((a0 == null ? null : a0.raw));
+		#else
+		Bindings.freeNetHostCookieCapability((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function freeNetHostFontUrlFetchCapability(a0:flight.nativeapi.Handles.HandleHostFontUrlFetchCapability):Void {
+		#if hl
+		Bindings.freeNetHostFontUrlFetchCapability((a0 == null ? null : a0.raw));
+		#else
+		Bindings.freeNetHostFontUrlFetchCapability((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function freeNetHostOptions(a0:flight.nativeapi.Handles.Handleflight_host_net_NetHostOptions):Void {
+		#if hl
+		Bindings.freeNetHostOptions((a0 == null ? null : a0.raw));
+		#else
+		Bindings.freeNetHostOptions((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function freeNetHostReachabilityCapability(a0:flight.nativeapi.Handles.HandleHostConnectivityReachabilityCapability):Void {
+		#if hl
+		Bindings.freeNetHostReachabilityCapability((a0 == null ? null : a0.raw));
+		#else
+		Bindings.freeNetHostReachabilityCapability((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function freeNetHostResponseExplanation(a0:flight.nativeapi.Handles.Handleflight_host_net_NetHostResponseExplanation):Void {
+		#if hl
+		Bindings.freeNetHostResponseExplanation((a0 == null ? null : a0.raw));
+		#else
+		Bindings.freeNetHostResponseExplanation((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function freeNetHostSocketDatagramCapability(a0:flight.nativeapi.Handles.HandleHostSocketDatagramCapability):Void {
+		#if hl
+		Bindings.freeNetHostSocketDatagramCapability((a0 == null ? null : a0.raw));
+		#else
+		Bindings.freeNetHostSocketDatagramCapability((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function freeNetHostSocketListenerCapability(a0:flight.nativeapi.Handles.HandleHostSocketListenerCapability):Void {
+		#if hl
+		Bindings.freeNetHostSocketListenerCapability((a0 == null ? null : a0.raw));
+		#else
+		Bindings.freeNetHostSocketListenerCapability((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function freeNetHostSocketResolutionCapability(a0:flight.nativeapi.Handles.HandleHostSocketResolutionCapability):Void {
+		#if hl
+		Bindings.freeNetHostSocketResolutionCapability((a0 == null ? null : a0.raw));
+		#else
+		Bindings.freeNetHostSocketResolutionCapability((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function freeNetHostSocketTcpCapability(a0:flight.nativeapi.Handles.HandleHostSocketTcpCapability):Void {
+		#if hl
+		Bindings.freeNetHostSocketTcpCapability((a0 == null ? null : a0.raw));
+		#else
+		Bindings.freeNetHostSocketTcpCapability((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function freeNetHostSocketTlsCapability(a0:flight.nativeapi.Handles.HandleHostSocketTlsCapability):Void {
+		#if hl
+		Bindings.freeNetHostSocketTlsCapability((a0 == null ? null : a0.raw));
+		#else
+		Bindings.freeNetHostSocketTlsCapability((a0 == null ? null : a0.raw));
 		#end
 	}
 	public static inline function freeNetProgressSignal(a0:flight.nativeapi.Handles.HandleSignalOfRefOfNetProgress):Void {
@@ -12914,11 +13883,25 @@ class NativeFree {
 		Bindings.freeOpenDirectoryDialogOptions((a0 == null ? null : a0.raw));
 		#end
 	}
+	public static inline function freeOpenDirectoryDialogRequest(a0:flight.nativeapi.Handles.HandleFfiDirectoryOpenDialogResultRequest):Void {
+		#if hl
+		Bindings.freeOpenDirectoryDialogRequest((a0 == null ? null : a0.raw));
+		#else
+		Bindings.freeOpenDirectoryDialogRequest((a0 == null ? null : a0.raw));
+		#end
+	}
 	public static inline function freeOpenFileDialogOptions(a0:flight.nativeapi.Handles.HandleOpenFileDialogOptions):Void {
 		#if hl
 		Bindings.freeOpenFileDialogOptions((a0 == null ? null : a0.raw));
 		#else
 		Bindings.freeOpenFileDialogOptions((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function freeOpenFileDialogRequest(a0:flight.nativeapi.Handles.HandleFfiFileOpenDialogResultRequest):Void {
+		#if hl
+		Bindings.freeOpenFileDialogRequest((a0 == null ? null : a0.raw));
+		#else
+		Bindings.freeOpenFileDialogRequest((a0 == null ? null : a0.raw));
 		#end
 	}
 	public static inline function freeOpenImageDialogOptions(a0:flight.nativeapi.Handles.HandleOpenImageDialogOptions):Void {
@@ -14475,6 +15458,13 @@ class NativeFree {
 		Bindings.freeRenderTargetDescriptor((a0 == null ? null : a0.raw));
 		#end
 	}
+	public static inline function freeRenderTargetExplanation(a0:flight.nativeapi.Handles.HandleRenderTargetExplanation):Void {
+		#if hl
+		Bindings.freeRenderTargetExplanation((a0 == null ? null : a0.raw));
+		#else
+		Bindings.freeRenderTargetExplanation((a0 == null ? null : a0.raw));
+		#end
+	}
 	public static inline function freeRenderTargetSize(a0:flight.nativeapi.Handles.HandleRenderTargetSize):Void {
 		#if hl
 		Bindings.freeRenderTargetSize((a0 == null ? null : a0.raw));
@@ -14767,6 +15757,13 @@ class NativeFree {
 		Bindings.freeSaveFileDialogOptions((a0 == null ? null : a0.raw));
 		#else
 		Bindings.freeSaveFileDialogOptions((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function freeSaveFileDialogRequest(a0:flight.nativeapi.Handles.HandleFfiFileSaveDialogResultRequest):Void {
+		#if hl
+		Bindings.freeSaveFileDialogRequest((a0 == null ? null : a0.raw));
+		#else
+		Bindings.freeSaveFileDialogRequest((a0 == null ? null : a0.raw));
 		#end
 	}
 	public static inline function freeScalarRemap(a0:flight.nativeapi.Handles.HandleScalarRemap):Void {
@@ -15313,6 +16310,27 @@ class NativeFree {
 		Bindings.freeScrollViewControllerSignalsRef((a0 == null ? null : a0.raw));
 		#else
 		Bindings.freeScrollViewControllerSignalsRef((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function freeSdlHostOptions(a0:flight.nativeapi.Handles.Handleflight_host_sdl_SdlHostOptions):Void {
+		#if hl
+		Bindings.freeSdlHostOptions((a0 == null ? null : a0.raw));
+		#else
+		Bindings.freeSdlHostOptions((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function freeSdlServiceAudioCapture(a0:flight.nativeapi.Handles.HandleFfiSdlServiceAudioCaptureHandle):Void {
+		#if hl
+		Bindings.freeSdlServiceAudioCapture((a0 == null ? null : a0.raw));
+		#else
+		Bindings.freeSdlServiceAudioCapture((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function freeSdlServiceHost(a0:flight.nativeapi.Handles.HandleFlightSdlServiceHost):Void {
+		#if hl
+		Bindings.freeSdlServiceHost((a0 == null ? null : a0.raw));
+		#else
+		Bindings.freeSdlServiceHost((a0 == null ? null : a0.raw));
 		#end
 	}
 	public static inline function freeSelectableRichTextManagerRef(a0:flight.nativeapi.Handles.HandleRefOfSelectableRichTextManager):Void {
@@ -17289,6 +18307,27 @@ class NativeFree {
 		Bindings.freeTextFormatRef((a0 == null ? null : a0.raw));
 		#end
 	}
+	public static inline function freeTextHostFaceOptions(a0:flight.nativeapi.Handles.Handleflight_host_text_TextHostFaceOptions):Void {
+		#if hl
+		Bindings.freeTextHostFaceOptions((a0 == null ? null : a0.raw));
+		#else
+		Bindings.freeTextHostFaceOptions((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function freeTextHostOperationExplanation(a0:flight.nativeapi.Handles.Handleflight_host_text_TextHostOperationExplanation):Void {
+		#if hl
+		Bindings.freeTextHostOperationExplanation((a0 == null ? null : a0.raw));
+		#else
+		Bindings.freeTextHostOperationExplanation((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function freeTextHostOptions(a0:flight.nativeapi.Handles.Handleflight_host_text_TextHostOptions):Void {
+		#if hl
+		Bindings.freeTextHostOptions((a0 == null ? null : a0.raw));
+		#else
+		Bindings.freeTextHostOptions((a0 == null ? null : a0.raw));
+		#end
+	}
 	public static inline function freeTextInputController(a0:flight.nativeapi.Handles.HandleTextInputController):Void {
 		#if hl
 		Bindings.freeTextInputController((a0 == null ? null : a0.raw));
@@ -18563,6 +19602,41 @@ class NativeFree {
 		Bindings.freeUnityVector3((a0 == null ? null : a0.raw));
 		#end
 	}
+	public static inline function freeUnixIpcHost(a0:flight.nativeapi.Handles.HandleFlightUnixIpcHost):Void {
+		#if hl
+		Bindings.freeUnixIpcHost((a0 == null ? null : a0.raw));
+		#else
+		Bindings.freeUnixIpcHost((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function freeUnixIpcInvokeCompletion(a0:flight.nativeapi.Handles.HandleFlightUnixIpcInvokeCompletion):Void {
+		#if hl
+		Bindings.freeUnixIpcInvokeCompletion((a0 == null ? null : a0.raw));
+		#else
+		Bindings.freeUnixIpcInvokeCompletion((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function freeUnixIpcInvokeRegistration(a0:flight.nativeapi.Handles.HandleFlightUnixIpcInvokeRegistration):Void {
+		#if hl
+		Bindings.freeUnixIpcInvokeRegistration((a0 == null ? null : a0.raw));
+		#else
+		Bindings.freeUnixIpcInvokeRegistration((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function freeUnixIpcMessageSubscription(a0:flight.nativeapi.Handles.HandleFlightUnixIpcMessageSubscription):Void {
+		#if hl
+		Bindings.freeUnixIpcMessageSubscription((a0 == null ? null : a0.raw));
+		#else
+		Bindings.freeUnixIpcMessageSubscription((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function freeUnixIpcTarget(a0:flight.nativeapi.Handles.HandleFlightUnixIpcTarget):Void {
+		#if hl
+		Bindings.freeUnixIpcTarget((a0 == null ? null : a0.raw));
+		#else
+		Bindings.freeUnixIpcTarget((a0 == null ? null : a0.raw));
+		#end
+	}
 	public static inline function freeUnknown(a0:flight.nativeapi.Handles.HandleUnknown):Void {
 		#if hl
 		Bindings.freeUnknown((a0 == null ? null : a0.raw));
@@ -18885,6 +19959,13 @@ class NativeFree {
 		Bindings.freeWgpuCompressedTextureSupport((a0 == null ? null : a0.raw));
 		#end
 	}
+	public static inline function freeWgpuCustomDraw(a0:flight.nativeapi.Handles.HandleFlightWgpuCustomDrawHandle):Void {
+		#if hl
+		Bindings.freeWgpuCustomDraw((a0 == null ? null : a0.raw));
+		#else
+		Bindings.freeWgpuCustomDraw((a0 == null ? null : a0.raw));
+		#end
+	}
 	public static inline function freeWgpuCustomMaterialShaderSource(a0:flight.nativeapi.Handles.HandleWgpuCustomMaterialShaderSource):Void {
 		#if hl
 		Bindings.freeWgpuCustomMaterialShaderSource((a0 == null ? null : a0.raw));
@@ -18918,6 +19999,20 @@ class NativeFree {
 		Bindings.freeWgpuCustomTextureExplanation((a0 == null ? null : a0.raw));
 		#else
 		Bindings.freeWgpuCustomTextureExplanation((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function freeWgpuDeviceDownlevelFlags(a0:flight.nativeapi.Handles.HandleWgpuDeviceDownlevelFlags):Void {
+		#if hl
+		Bindings.freeWgpuDeviceDownlevelFlags((a0 == null ? null : a0.raw));
+		#else
+		Bindings.freeWgpuDeviceDownlevelFlags((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function freeWgpuDeviceLimits(a0:flight.nativeapi.Handles.HandleWgpuDeviceLimits):Void {
+		#if hl
+		Bindings.freeWgpuDeviceLimits((a0 == null ? null : a0.raw));
+		#else
+		Bindings.freeWgpuDeviceLimits((a0 == null ? null : a0.raw));
 		#end
 	}
 	public static inline function freeWgpuDeviceLostInfo(a0:flight.nativeapi.Handles.HandleWgpuDeviceLostInfo):Void {
@@ -18983,6 +20078,13 @@ class NativeFree {
 		Bindings.freeWgpuHostAcquisitionOptions((a0 == null ? null : a0.raw));
 		#end
 	}
+	public static inline function freeWgpuImageHostSource(a0:flight.nativeapi.Handles.Handlestd_sync_ArcOfHostImageSource):Void {
+		#if hl
+		Bindings.freeWgpuImageHostSource((a0 == null ? null : a0.raw));
+		#else
+		Bindings.freeWgpuImageHostSource((a0 == null ? null : a0.raw));
+		#end
+	}
 	public static inline function freeWgpuMeshInstanceBufferSlot(a0:flight.nativeapi.Handles.HandleWgpuMeshInstanceBufferSlot):Void {
 		#if hl
 		Bindings.freeWgpuMeshInstanceBufferSlot((a0 == null ? null : a0.raw));
@@ -19039,6 +20141,13 @@ class NativeFree {
 		Bindings.freeWgpuRenderPassViewport((a0 == null ? null : a0.raw));
 		#end
 	}
+	public static inline function freeWgpuRenderPipeline(a0:flight.nativeapi.Handles.HandleFlightWgpuRenderPipeline):Void {
+		#if hl
+		Bindings.freeWgpuRenderPipeline((a0 == null ? null : a0.raw));
+		#else
+		Bindings.freeWgpuRenderPipeline((a0 == null ? null : a0.raw));
+		#end
+	}
 	public static inline function freeWgpuRenderPipelineDescriptor(a0:flight.nativeapi.Handles.HandleFlightWgpuRenderPipelineDescriptor):Void {
 		#if hl
 		Bindings.freeWgpuRenderPipelineDescriptor((a0 == null ? null : a0.raw));
@@ -19079,6 +20188,13 @@ class NativeFree {
 		Bindings.freeWgpuRenderStateRenderStateOptions((a0 == null ? null : a0.raw));
 		#else
 		Bindings.freeWgpuRenderStateRenderStateOptions((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function freeWgpuRenderStateShapeRasterizer(a0:flight.nativeapi.Handles.HandleShapeRasterizerOfWgpuRenderState):Void {
+		#if hl
+		Bindings.freeWgpuRenderStateShapeRasterizer((a0 == null ? null : a0.raw));
+		#else
+		Bindings.freeWgpuRenderStateShapeRasterizer((a0 == null ? null : a0.raw));
 		#end
 	}
 	public static inline function freeWgpuRenderStats(a0:flight.nativeapi.Handles.HandleWgpuRenderStats):Void {
@@ -19207,6 +20323,13 @@ class NativeFree {
 		Bindings.freeWgpuShapeRendererData((a0 == null ? null : a0.raw));
 		#end
 	}
+	public static inline function freeWgpuSurfaceRef(a0:flight.nativeapi.Handles.HandleRefOfWgpuSurface):Void {
+		#if hl
+		Bindings.freeWgpuSurfaceRef((a0 == null ? null : a0.raw));
+		#else
+		Bindings.freeWgpuSurfaceRef((a0 == null ? null : a0.raw));
+		#end
+	}
 	public static inline function freeWgpuTextureDescriptor(a0:flight.nativeapi.Handles.HandleFfiWgpuTextureDescriptor):Void {
 		#if hl
 		Bindings.freeWgpuTextureDescriptor((a0 == null ? null : a0.raw));
@@ -19277,6 +20400,13 @@ class NativeFree {
 		Bindings.freeWgpuVelocityWriter((a0 == null ? null : a0.raw));
 		#end
 	}
+	public static inline function freeWgpuVideoBlob(a0:flight.nativeapi.Handles.Handlestd_sync_ArcOfBlob):Void {
+		#if hl
+		Bindings.freeWgpuVideoBlob((a0 == null ? null : a0.raw));
+		#else
+		Bindings.freeWgpuVideoBlob((a0 == null ? null : a0.raw));
+		#end
+	}
 	public static inline function freeWhiteBalanceEffectRef(a0:flight.nativeapi.Handles.HandleRefOfWhiteBalanceEffect):Void {
 		#if hl
 		Bindings.freeWhiteBalanceEffectRef((a0 == null ? null : a0.raw));
@@ -19345,6 +20475,20 @@ class NativeFree {
 		Bindings.freeWindowScaleData((a0 == null ? null : a0.raw));
 		#else
 		Bindings.freeWindowScaleData((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function freeWinitHost(a0:flight.nativeapi.Handles.HandleFlightWinitHost):Void {
+		#if hl
+		Bindings.freeWinitHost((a0 == null ? null : a0.raw));
+		#else
+		Bindings.freeWinitHost((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function freeWinitHostOptions(a0:flight.nativeapi.Handles.Handleflight_host_winit_WinitHostOptions):Void {
+		#if hl
+		Bindings.freeWinitHostOptions((a0 == null ? null : a0.raw));
+		#else
+		Bindings.freeWinitHostOptions((a0 == null ? null : a0.raw));
 		#end
 	}
 	public static inline function freeWireframeMaterial(a0:flight.nativeapi.Handles.HandleWireframeMaterial):Void {

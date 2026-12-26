@@ -14,10 +14,14 @@ private extern class Bindings {
 	public static function disposeAppWindow(a0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_dispose_asset_library")
 	public static function disposeAssetLibrary(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_dispose_audio_codecs_host")
+	public static function disposeAudioCodecsHost(a0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_dispose_audio_resource")
 	public static function disposeAudioResource(a0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_dispose_button_controller")
 	public static function disposeButtonController(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_dispose_canvas_screen_render_target")
+	public static function disposeCanvasScreenRenderTarget(a0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_dispose_clipboard_watch")
 	public static function disposeClipboardWatch(a0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_dispose_clock")
@@ -26,10 +30,14 @@ private extern class Bindings {
 	public static function disposeComboBoxController(a0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_dispose_connectivity")
 	public static function disposeConnectivity(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_dispose_external_gl_texture")
+	public static function disposeExternalGlTexture(a0:hl.Bytes, a1:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_dispose_external_wgpu_texture__texture")
 	public static function disposeExternalWgpuTexture_texture(a0:hl.Bytes, a1:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_dispose_gizmo_state")
 	public static function disposeGizmoState(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_dispose_gl_scene_2d_render")
+	public static function disposeGlScene2dRender(a0:hl.Bytes, a1:hl.Bytes, a2:flight._hl.FlightNode):Void;
 	@:hlNative("flight", "flight_dispose_global_shortcut")
 	public static function disposeGlobalShortcut(a0:hl.Bytes, a1:hl.Bytes, a2:hl.Bytes, a3:hl.Bytes):Void;
 	@:hlNative("flight", "flight_dispose_glyph_atlas")
@@ -122,6 +130,8 @@ private extern class Bindings {
 	public static function disposeStorage(a0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_dispose_tab_bar_controller")
 	public static function disposeTabBarController(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_dispose_text_host")
+	public static function disposeTextHost(a0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_dispose_text_input_controller")
 	public static function disposeTextInputController(a0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_dispose_text_shaper_cache")
@@ -157,10 +167,14 @@ private extern class Bindings {
 	public static function disposeAppWindow(a0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_dispose_asset_library")
 	public static function disposeAssetLibrary(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_dispose_audio_codecs_host")
+	public static function disposeAudioCodecsHost(a0:cpp.Star<flight._cpp.raw.types.FlightAudioCodecsHost>):Void;
 	@:native("flight_dispose_audio_resource")
 	public static function disposeAudioResource(a0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_dispose_button_controller")
 	public static function disposeButtonController(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_dispose_canvas_screen_render_target")
+	public static function disposeCanvasScreenRenderTarget(a0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_dispose_clipboard_watch")
 	public static function disposeClipboardWatch(a0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_dispose_clock")
@@ -169,10 +183,14 @@ private extern class Bindings {
 	public static function disposeComboBoxController(a0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_dispose_connectivity")
 	public static function disposeConnectivity(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_dispose_external_gl_texture")
+	public static function disposeExternalGlTexture(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_dispose_external_wgpu_texture__texture")
 	public static function disposeExternalWgpuTexture_texture(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_dispose_gizmo_state")
 	public static function disposeGizmoState(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_dispose_gl_scene_2d_render")
+	public static function disposeGlScene2dRender(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:flight._cpp.FlightNode):Void;
 	@:native("flight_dispose_global_shortcut")
 	public static function disposeGlobalShortcut(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, a3:cpp.Star<cpp.Void>):Void;
 	@:native("flight_dispose_glyph_atlas")
@@ -265,6 +283,8 @@ private extern class Bindings {
 	public static function disposeStorage(a0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_dispose_tab_bar_controller")
 	public static function disposeTabBarController(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_dispose_text_host")
+	public static function disposeTextHost(a0:cpp.Star<flight._cpp.raw.types.FlightTextHost>):Void;
 	@:native("flight_dispose_text_input_controller")
 	public static function disposeTextInputController(a0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_dispose_text_shaper_cache")
@@ -328,6 +348,13 @@ class NativeDispose {
 		Bindings.disposeAssetLibrary((a0 == null ? null : a0.raw));
 		#end
 	}
+	public static inline function disposeAudioCodecsHost(a0:flight.nativeapi.Handles.HandleFlightAudioCodecsHost):Void {
+		#if hl
+		Bindings.disposeAudioCodecsHost((a0 == null ? null : a0.raw));
+		#else
+		Bindings.disposeAudioCodecsHost((a0 == null ? null : a0.raw));
+		#end
+	}
 	public static inline function disposeAudioResource(a0:flight.nativeapi.Handles.HandleRefOfAudioResource):Void {
 		#if hl
 		Bindings.disposeAudioResource((a0 == null ? null : a0.raw));
@@ -340,6 +367,13 @@ class NativeDispose {
 		Bindings.disposeButtonController((a0 == null ? null : a0.raw));
 		#else
 		Bindings.disposeButtonController((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function disposeCanvasScreenRenderTarget(a0:flight.nativeapi.Handles.HandleRefOfCanvasRenderTarget):Void {
+		#if hl
+		Bindings.disposeCanvasScreenRenderTarget((a0 == null ? null : a0.raw));
+		#else
+		Bindings.disposeCanvasScreenRenderTarget((a0 == null ? null : a0.raw));
 		#end
 	}
 	public static inline function disposeClipboardWatch(a0:flight.nativeapi.Handles.HandleClipboardWatch):Void {
@@ -370,6 +404,14 @@ class NativeDispose {
 		Bindings.disposeConnectivity((a0 == null ? null : a0.raw));
 		#end
 	}
+	public static inline function disposeExternalGlTexture(a0:flight.nativeapi.Handles.HandleGlRenderState, a1:flight.nativeapi.Handles.HandleRefOfTexture2D):Bool {
+		#if hl
+		var result = Bindings.disposeExternalGlTexture((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw));
+		#else
+		var result = Bindings.disposeExternalGlTexture((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw));
+		#end
+		return result;
+	}
 	public static inline function disposeExternalWgpuTexture_texture(a0:flight.nativeapi.Handles.HandleWgpuRenderState, a1:flight.nativeapi.Handles.HandleRefOfTexture):Bool {
 		#if hl
 		var result = Bindings.disposeExternalWgpuTexture_texture((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw));
@@ -383,6 +425,13 @@ class NativeDispose {
 		Bindings.disposeGizmoState((a0 == null ? null : a0.raw));
 		#else
 		Bindings.disposeGizmoState((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function disposeGlScene2dRender(a0:flight.nativeapi.Handles.HandleGlRenderState, a1:flight.nativeapi.Handles.HandleOpaque, a2:flight.nativeapi.Handles.HandleFlightNode):Void {
+		#if hl
+		Bindings.disposeGlScene2dRender((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), (a2 == null ? null : a2.raw));
+		#else
+		Bindings.disposeGlScene2dRender((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), (a2 == null ? null : a2.raw));
 		#end
 	}
 	public static inline function disposeGlobalShortcut(a0:flight.nativeapi.Handles.HandleHostShortcutTriggerCapability, a1:flight.nativeapi.Handles.HandleRefOfGlobalShortcut, a2:flight.nativeapi.Handles.CallbackDisposeGlobalShortcutArg2, a3:flight.nativeapi.Handles.HandleOpaque):Void {
@@ -705,6 +754,13 @@ class NativeDispose {
 		Bindings.disposeTabBarController((a0 == null ? null : a0.raw));
 		#else
 		Bindings.disposeTabBarController((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function disposeTextHost(a0:flight.nativeapi.Handles.HandleFlightTextHost):Void {
+		#if hl
+		Bindings.disposeTextHost((a0 == null ? null : a0.raw));
+		#else
+		Bindings.disposeTextHost((a0 == null ? null : a0.raw));
 		#end
 	}
 	public static inline function disposeTextInputController(a0:flight.nativeapi.Handles.HandleTextInputController):Void {

@@ -28,6 +28,8 @@ private extern class Bindings {
 	public static function buildDragonBonesSegmentEasingsResultGet(a0:hl.Bytes, a1:Int):hl.Bytes;
 	@:hlNative("flight", "flight_build_dragon_bones_segment_easings_result_len")
 	public static function buildDragonBonesSegmentEasingsResultLen(a0:hl.Bytes):Int;
+	@:hlNative("flight", "flight_build_gl_render_registries")
+	public static function buildGlRenderRegistries(a0:hl.Bytes):hl.Bytes;
 	@:hlNative("flight", "flight_build_md5_skeleton_document")
 	public static function buildMd5SkeletonDocument(a0:hl.Bytes, a1:hl.Bytes, a2:Int, a3:hl.Bytes):hl.Bytes;
 	@:hlNative("flight", "flight_build_particle_color_curve")
@@ -109,6 +111,8 @@ private extern class Bindings {
 	public static function buildDragonBonesSegmentEasingsResultGet(a0:cpp.Star<cpp.Void>, a1:Int):cpp.Star<cpp.Void>;
 	@:native("flight_build_dragon_bones_segment_easings_result_len")
 	public static function buildDragonBonesSegmentEasingsResultLen(a0:cpp.Star<cpp.Void>):Int;
+	@:native("flight_build_gl_render_registries")
+	public static function buildGlRenderRegistries(a0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_build_md5_skeleton_document")
 	public static function buildMd5SkeletonDocument(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int, a3:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_build_particle_color_curve")
@@ -255,6 +259,14 @@ class NativeBuild {
 		var result = Bindings.buildDragonBonesSegmentEasingsResultLen((a0 == null ? null : a0.raw));
 		#end
 		return result;
+	}
+	public static inline function buildGlRenderRegistries(a0:flight.nativeapi.Handles.HandleGlRenderStateOptions):flight.nativeapi.Handles.HandleGlRenderRegistries {
+		#if hl
+		var result = Bindings.buildGlRenderRegistries((a0 == null ? null : a0.raw));
+		#else
+		var result = Bindings.buildGlRenderRegistries((a0 == null ? null : a0.raw));
+		#end
+		return result == null ? null : flight.nativeapi.Handles.HandleGlRenderRegistries.fromRaw(result);
 	}
 	public static inline function buildMd5SkeletonDocument(a0:flight.nativeapi.Handles.HandleRefOfScene3DDocument, a1:flight.nativeapi.Handles.HandleMd5Joint, a2:Int, a3:flight.nativeapi.Handles.HandleFfiVecHandleOfMd5DropTallyEntry):flight.nativeapi.Handles.HandleScene3DDocumentSkin {
 		#if hl

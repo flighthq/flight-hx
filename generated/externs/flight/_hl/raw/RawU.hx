@@ -210,6 +210,8 @@ extern class RawU {
 	public static function updateSpatialObject2d(arg0:hl.Bytes, arg1:Int, arg2:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_update_spatial_object_3d")
 	public static function updateSpatialObject3d(arg0:hl.Bytes, arg1:Int, arg2:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_use_gl_render_cache")
+	public static function useGlRenderCache(arg0:hl.Bytes, arg1:flight._hl.FlightNode, arg2:hl.Bytes):hl.Bytes;
 	@:hlNative("flight", "flight_use_wgpu_render_cache")
 	public static function useWgpuRenderCache(arg0:hl.Bytes, arg1:flight._hl.FlightNode, arg2:hl.Bytes):hl.Bytes;
 }

@@ -4,10 +4,18 @@ package flight._cpp.raw;
 extern class RawB {
 	@:native("flight_bake_color_lut_for_run")
 	public static function bakeColorLutForRun(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, arg2:Int, arg3:haxe.Int64):cpp.Star<cpp.Void>;
+	@:native("flight_bake_gl_effect_cache")
+	public static function bakeGlEffectCache(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:flight._cpp.FlightNode, arg5:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, arg6:Int, arg7:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	@:native("flight_bake_gl_environment_capture_ibl")
+	public static function bakeGlEnvironmentCaptureIbl(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Float):Void;
+	@:native("flight_bake_gl_environment_ibl")
+	public static function bakeGlEnvironmentIbl(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Void;
 	@:native("flight_bake_wgpu_effect_cache")
 	public static function bakeWgpuEffectCache(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:flight._cpp.FlightNode, arg5:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, arg6:Int, arg7:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_batch_format")
 	public static function batchFormat(arg0:cpp.ConstCharStar):haxe.Int64;
+	@:native("flight_begin_canvas_render_pass")
+	public static function beginCanvasRenderPass(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_begin_joint_solve__physics3_dball_and_socket_joint")
 	public static function beginJointSolve_physics3DballAndSocketJoint(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_begin_joint_solve__physics3_dcone_twist_joint")
@@ -24,6 +32,10 @@ extern class RawB {
 	public static function beginJointSolve_physics3DsliderJoint(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_begin_log_group")
 	public static function beginLogGroup(arg0:cpp.Star<cpp.Void>, arg1:Float, arg2:cpp.ConstCharStar, arg3:cpp.ConstCharStar):Void;
+	@:native("flight_begin_wgpu_custom_draw")
+	public static function beginWgpuCustomDraw(arg0:cpp.Star<flight._cpp.raw.types.FlightWgpuRenderPassHandle>):cpp.Star<flight._cpp.raw.types.FlightWgpuCustomDrawHandle>;
+	@:native("flight_begin_wgpu_custom_render_target_draw")
+	public static function beginWgpuCustomRenderTargetDraw(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstStar<flight._cpp.raw.types.FlightWgpuCustomRenderTarget>, arg2:cpp.Star<cpp.Void>):cpp.Star<flight._cpp.raw.types.FlightWgpuCustomDrawHandle>;
 	@:native("flight_begin_wgpu_effect_pass")
 	public static function beginWgpuEffectPass(arg0:cpp.Star<flight._cpp.raw.types.FlightWgpuRenderPassHandle>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:Int):cpp.Star<flight._cpp.raw.types.FlightWgpuRenderPassHandle>;
 	@:native("flight_begin_wgpu_frame")
@@ -66,6 +78,8 @@ extern class RawB {
 	public static function buildDragonBonesSegmentEasingsResultGet(arg0:cpp.Star<cpp.Void>, arg1:Int):cpp.Star<cpp.Void>;
 	@:native("flight_build_dragon_bones_segment_easings_result_len")
 	public static function buildDragonBonesSegmentEasingsResultLen(arg0:cpp.Star<cpp.Void>):Int;
+	@:native("flight_build_gl_render_registries")
+	public static function buildGlRenderRegistries(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_build_md5_skeleton_document")
 	public static function buildMd5SkeletonDocument(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int, arg3:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_build_particle_color_curve")

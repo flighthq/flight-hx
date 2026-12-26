@@ -18,6 +18,20 @@ extern class RawL {
 	public static function loadAudioResourceFromUrls(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes, arg3:hl.Bytes, arg4:Int, arg5:hl.Bytes, arg6:hl.Bytes, arg7:hl.Bytes, arg8:hl.Bytes, arg9:hl.Bytes):Void;
 	@:hlNative("flight", "flight_load_bytes")
 	public static function loadBytes(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes, arg3:hl.Bytes, arg4:hl.Bytes, arg5:hl.Bytes):Void;
+	@:hlNative("flight", "flight__load_font_face_from_bytes")
+	public static function loadFontFaceFromBytes(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes, arg3:hl.Bytes, arg4:hl.Bytes):Void;
+	@:hlNative("flight", "flight__load_font_face_from_url")
+	public static function loadFontFaceFromUrl(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes, arg3:hl.Bytes, arg4:hl.Bytes):Void;
+	@:hlNative("flight", "flight__load_font_face_from_urls")
+	public static function loadFontFaceFromUrls(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes, arg3:Int, arg4:hl.Bytes, arg5:hl.Bytes):Void;
+	@:hlNative("flight", "flight__load_font_faces_from_name")
+	public static function loadFontFacesFromName(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes, arg3:hl.Bytes):Void;
+	@:hlNative("flight", "flight__load_font_faces_from_name_result_free")
+	public static function loadFontFacesFromNameResultFree(arg0:hl.Bytes):Void;
+	@:hlNative("flight", "flight__load_font_faces_from_name_result_get")
+	public static function loadFontFacesFromNameResultGet(arg0:hl.Bytes, arg1:Int):hl.Bytes;
+	@:hlNative("flight", "flight__load_font_faces_from_name_result_len")
+	public static function loadFontFacesFromNameResultLen(arg0:hl.Bytes):Int;
 	@:hlNative("flight", "flight_load_font_resource_from_bytes")
 	public static function loadFontResourceFromBytes(arg0:hl.Bytes, arg1:hl.Bytes, arg2:hl.Bytes, arg3:hl.Bytes, arg4:hl.Bytes):Void;
 	@:hlNative("flight", "flight_load_font_resource_from_name")

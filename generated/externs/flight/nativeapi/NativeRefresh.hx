@@ -6,8 +6,12 @@ private extern class Bindings {
 	#if hl
 	@:hlNative("flight", "flight_refresh_bitmap_text_glyph_layout")
 	public static function refreshBitmapTextGlyphLayout(a0:flight._hl.FlightNode, a1:hl.Bytes):Bool;
+	@:hlNative("flight", "flight_refresh_canvas_render_cache")
+	public static function refreshCanvasRenderCache(a0:hl.Bytes, a1:hl.Bytes, a2:hl.Bytes, a3:hl.Bytes, a4:flight._hl.FlightNode, a5:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_refresh_device_info")
 	public static function refreshDeviceInfo(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_refresh_gl_render_cache")
+	public static function refreshGlRenderCache(a0:hl.Bytes, a1:hl.Bytes, a2:hl.Bytes, a3:hl.Bytes, a4:flight._hl.FlightNode, a5:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_refresh_interaction_spatial_index")
 	public static function refreshInteractionSpatialIndex(a0:hl.Bytes, a1:flight._hl.FlightNodeArray):Void;
 	@:hlNative("flight", "flight_refresh_mesh_geometry_bounds")
@@ -21,8 +25,12 @@ private extern class Bindings {
 	#else
 	@:native("flight_refresh_bitmap_text_glyph_layout")
 	public static function refreshBitmapTextGlyphLayout(a0:flight._cpp.FlightNode, a1:cpp.Star<cpp.Void>):Bool;
+	@:native("flight_refresh_canvas_render_cache")
+	public static function refreshCanvasRenderCache(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:cpp.Star<cpp.Void>, a3:cpp.Star<cpp.Void>, a4:flight._cpp.FlightNode, a5:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_refresh_device_info")
 	public static function refreshDeviceInfo(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_refresh_gl_render_cache")
+	public static function refreshGlRenderCache(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:cpp.Star<cpp.Void>, a3:cpp.Star<cpp.Void>, a4:flight._cpp.FlightNode, a5:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_refresh_interaction_spatial_index")
 	public static function refreshInteractionSpatialIndex(a0:cpp.Star<cpp.Void>, a1:flight._cpp.FlightNodeArray):Void;
 	@:native("flight_refresh_mesh_geometry_bounds")
@@ -45,12 +53,28 @@ class NativeRefresh {
 		#end
 		return result;
 	}
+	public static inline function refreshCanvasRenderCache(a0:flight.nativeapi.Handles.HandleCanvasRenderState, a1:flight.nativeapi.Handles.HandleCanvasRenderState, a2:flight.nativeapi.Handles.HandleRenderProxies2DOfCanvasRenderState, a3:flight.nativeapi.Handles.HandleRefOfRenderCache, a4:flight.nativeapi.Handles.HandleFlightNode, a5:flight.nativeapi.Handles.HandleRenderCacheRefreshOptions):Bool {
+		#if hl
+		var result = Bindings.refreshCanvasRenderCache((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), (a2 == null ? null : a2.raw), (a3 == null ? null : a3.raw), (a4 == null ? null : a4.raw), (a5 == null ? null : a5.raw));
+		#else
+		var result = Bindings.refreshCanvasRenderCache((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), (a2 == null ? null : a2.raw), (a3 == null ? null : a3.raw), (a4 == null ? null : a4.raw), (a5 == null ? null : a5.raw));
+		#end
+		return result;
+	}
 	public static inline function refreshDeviceInfo(a0:flight.nativeapi.Handles.HandleHostDeviceCapability):Void {
 		#if hl
 		Bindings.refreshDeviceInfo((a0 == null ? null : a0.raw));
 		#else
 		Bindings.refreshDeviceInfo((a0 == null ? null : a0.raw));
 		#end
+	}
+	public static inline function refreshGlRenderCache(a0:flight.nativeapi.Handles.HandleGlRenderState, a1:flight.nativeapi.Handles.HandleGlRenderState, a2:flight.nativeapi.Handles.HandleOpaque, a3:flight.nativeapi.Handles.HandleRefOfRenderCache, a4:flight.nativeapi.Handles.HandleFlightNode, a5:flight.nativeapi.Handles.HandleRenderCacheRefreshOptions):Bool {
+		#if hl
+		var result = Bindings.refreshGlRenderCache((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), (a2 == null ? null : a2.raw), (a3 == null ? null : a3.raw), (a4 == null ? null : a4.raw), (a5 == null ? null : a5.raw));
+		#else
+		var result = Bindings.refreshGlRenderCache((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), (a2 == null ? null : a2.raw), (a3 == null ? null : a3.raw), (a4 == null ? null : a4.raw), (a5 == null ? null : a5.raw));
+		#end
+		return result;
 	}
 	public static inline function refreshInteractionSpatialIndex(a0:flight.nativeapi.Handles.HandleRefOfInteractionManager, a1:flight.nativeapi.Handles.HandleFlightNodeArray):Void {
 		#if hl

@@ -10,8 +10,12 @@ private extern class Bindings {
 	public static function releaseAsset(a0:hl.Bytes, a1:hl.Bytes):Void;
 	@:hlNative("flight", "flight_release_asset_group")
 	public static function releaseAssetGroup(a0:hl.Bytes, a1:hl.Bytes):Void;
+	@:hlNative("flight", "flight_release_canvas_render_texture")
+	public static function releaseCanvasRenderTexture(a0:hl.Bytes, a1:hl.Bytes, a2:hl.Bytes):Void;
 	@:hlNative("flight", "flight_release_clip_region")
 	public static function releaseClipRegion(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_release_gl_render_texture")
+	public static function releaseGlRenderTexture(a0:hl.Bytes, a1:hl.Bytes, a2:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_release_guarded_clip_region")
 	public static function releaseGuardedClipRegion(a0:hl.Bytes, a1:hl.Bytes):Void;
 	@:hlNative("flight", "flight_release_interaction_pointer")
@@ -53,8 +57,12 @@ private extern class Bindings {
 	public static function releaseAsset(a0:cpp.Star<cpp.Void>, a1:cpp.ConstCharStar):Void;
 	@:native("flight_release_asset_group")
 	public static function releaseAssetGroup(a0:cpp.Star<cpp.Void>, a1:cpp.ConstCharStar):Void;
+	@:native("flight_release_canvas_render_texture")
+	public static function releaseCanvasRenderTexture(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:cpp.Star<cpp.Void>):Void;
 	@:native("flight_release_clip_region")
 	public static function releaseClipRegion(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_release_gl_render_texture")
+	public static function releaseGlRenderTexture(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_release_guarded_clip_region")
 	public static function releaseGuardedClipRegion(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>):Void;
 	@:native("flight_release_interaction_pointer")
@@ -114,12 +122,27 @@ class NativeRelease {
 		Bindings.releaseAssetGroup((a0 == null ? null : a0.raw), (cast a1 : cpp.ConstCharStar));
 		#end
 	}
+	public static inline function releaseCanvasRenderTexture(a0:flight.nativeapi.Handles.HandleCanvasRenderState, a1:flight.nativeapi.Handles.HandleCanvasRenderTexturePool, a2:flight.nativeapi.Handles.HandleRefOfTexture2D):Void {
+		#if hl
+		Bindings.releaseCanvasRenderTexture((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), (a2 == null ? null : a2.raw));
+		#else
+		Bindings.releaseCanvasRenderTexture((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), (a2 == null ? null : a2.raw));
+		#end
+	}
 	public static inline function releaseClipRegion(a0:flight.nativeapi.Handles.HandleRefOfClipRegion):Void {
 		#if hl
 		Bindings.releaseClipRegion((a0 == null ? null : a0.raw));
 		#else
 		Bindings.releaseClipRegion((a0 == null ? null : a0.raw));
 		#end
+	}
+	public static inline function releaseGlRenderTexture(a0:flight.nativeapi.Handles.HandleGlRenderState, a1:flight.nativeapi.Handles.HandleGlRenderTexturePool, a2:flight.nativeapi.Handles.HandleRefOfTexture2D):Bool {
+		#if hl
+		var result = Bindings.releaseGlRenderTexture((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), (a2 == null ? null : a2.raw));
+		#else
+		var result = Bindings.releaseGlRenderTexture((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), (a2 == null ? null : a2.raw));
+		#end
+		return result;
 	}
 	public static inline function releaseGuardedClipRegion(a0:flight.nativeapi.Handles.HandleClipGuards, a1:flight.nativeapi.Handles.HandleRefOfClipRegion):Void {
 		#if hl

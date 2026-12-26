@@ -4,6 +4,8 @@ package flight.nativeapi;
 
 private extern class Bindings {
 	#if hl
+	@:hlNative("flight", "flight_translate_glsl_to_wgsl")
+	public static function translateGlslToWgsl(a0:hl.Bytes, a1:Int):hl.Bytes;
 	@:hlNative("flight", "flight_translate_matrix")
 	public static function translateMatrix(a0:hl.Bytes, a1:hl.Bytes, a2:Float, a3:Float):Void;
 	@:hlNative("flight", "flight_translate_matrix3")
@@ -21,6 +23,8 @@ private extern class Bindings {
 	@:hlNative("flight", "flight_translate_symmetric_tensor")
 	public static function translateSymmetricTensor(a0:hl.Bytes, a1:hl.Bytes, a2:Float, a3:Float, a4:Float, a5:Float):Void;
 	#else
+	@:native("flight_translate_glsl_to_wgsl")
+	public static function translateGlslToWgsl(a0:cpp.ConstCharStar, a1:Int):cpp.RawPointer<cpp.Char>;
 	@:native("flight_translate_matrix")
 	public static function translateMatrix(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Float, a3:Float):Void;
 	@:native("flight_translate_matrix3")
@@ -41,6 +45,14 @@ private extern class Bindings {
 }
 
 class NativeTranslate {
+	public static inline function translateGlslToWgsl(a0:String, a1:Int):flight.nativeapi.Handles.HandleChar {
+		#if hl
+		var result = Bindings.translateGlslToWgsl((a0 == null ? null : @:privateAccess a0.toUtf8()), a1);
+		#else
+		var result = Bindings.translateGlslToWgsl((cast a0 : cpp.ConstCharStar), a1);
+		#end
+		return result == null ? null : flight.nativeapi.Handles.HandleChar.fromRaw(result);
+	}
 	public static inline function translateMatrix(a0:flight.nativeapi.Handles.HandleMatrix, a1:flight.nativeapi.Handles.HandleMatrix, a2:Float, a3:Float):Void {
 		#if hl
 		Bindings.translateMatrix((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw), a2, a3);

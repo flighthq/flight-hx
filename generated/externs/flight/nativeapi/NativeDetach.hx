@@ -56,6 +56,8 @@ private extern class Bindings {
 	public static function detachScreenPermissionChange(a0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_detach_screen_signals")
 	public static function detachScreenSignals(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_detach_sdl_host_pointer_input")
+	public static function detachSdlHostPointerInput(a0:hl.Bytes, a1:hl.Bytes):Bool;
 	@:hlNative("flight", "flight_detach_sensors")
 	public static function detachSensors(a0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_detach_share_signals")
@@ -86,6 +88,8 @@ private extern class Bindings {
 	public static function detachWindowMove(a0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_detach_window_orientation")
 	public static function detachWindowOrientation(a0:hl.Bytes):Void;
+	@:hlNative("flight", "flight_detach_window_render_context")
+	public static function detachWindowRenderContext(a0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_detach_window_render_state")
 	public static function detachWindowRenderState(a0:hl.Bytes):Void;
 	@:hlNative("flight", "flight_detach_window_resize")
@@ -147,6 +151,8 @@ private extern class Bindings {
 	public static function detachScreenPermissionChange(a0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_detach_screen_signals")
 	public static function detachScreenSignals(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_detach_sdl_host_pointer_input")
+	public static function detachSdlHostPointerInput(a0:cpp.Star<flight._cpp.raw.types.FlightGlContext>, a1:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_detach_sensors")
 	public static function detachSensors(a0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_detach_share_signals")
@@ -177,6 +183,8 @@ private extern class Bindings {
 	public static function detachWindowMove(a0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_detach_window_orientation")
 	public static function detachWindowOrientation(a0:cpp.Star<cpp.Void>):Void;
+	@:native("flight_detach_window_render_context")
+	public static function detachWindowRenderContext(a0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_detach_window_render_state")
 	public static function detachWindowRenderState(a0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_detach_window_resize")
@@ -371,6 +379,14 @@ class NativeDetach {
 		Bindings.detachScreenSignals((a0 == null ? null : a0.raw));
 		#end
 	}
+	public static inline function detachSdlHostPointerInput(a0:flight.nativeapi.Handles.HandleFlightGlContext, a1:flight.nativeapi.Handles.HandleRefOfInputManager):Bool {
+		#if hl
+		var result = Bindings.detachSdlHostPointerInput((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw));
+		#else
+		var result = Bindings.detachSdlHostPointerInput((a0 == null ? null : a0.raw), (a1 == null ? null : a1.raw));
+		#end
+		return result;
+	}
 	public static inline function detachSensors(a0:flight.nativeapi.Handles.HandleSensors):Void {
 		#if hl
 		Bindings.detachSensors((a0 == null ? null : a0.raw));
@@ -474,6 +490,13 @@ class NativeDetach {
 		Bindings.detachWindowOrientation((a0 == null ? null : a0.raw));
 		#else
 		Bindings.detachWindowOrientation((a0 == null ? null : a0.raw));
+		#end
+	}
+	public static inline function detachWindowRenderContext(a0:flight.nativeapi.Handles.HandleRefOfAppWindow):Void {
+		#if hl
+		Bindings.detachWindowRenderContext((a0 == null ? null : a0.raw));
+		#else
+		Bindings.detachWindowRenderContext((a0 == null ? null : a0.raw));
 		#end
 	}
 	public static inline function detachWindowRenderState(a0:flight.nativeapi.Handles.HandleRefOfAppWindow):Void {
