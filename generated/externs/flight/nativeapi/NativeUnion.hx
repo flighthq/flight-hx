@@ -16,7 +16,7 @@ private extern class Bindings {
 	@:native("flight_union_aabb")
 	public static function unionAabb(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:cpp.Star<cpp.Void>):Void;
 	@:native("flight_union_all_paths")
-	public static function unionAllPaths(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, a3:Int, a4:cpp.Star<cpp.Void>):Void;
+	public static function unionAllPaths(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:cpp.RawPointer<cpp.RawConstPointer<cpp.Void>>, a3:Int, a4:cpp.Star<cpp.Void>):Void;
 	@:native("flight_union_clip_regions")
 	public static function unionClipRegions(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:cpp.Star<cpp.Void>):Void;
 	@:native("flight_union_paths")

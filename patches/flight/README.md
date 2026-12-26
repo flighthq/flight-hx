@@ -30,9 +30,13 @@ extern and native artifact manifests record each patch hash.
     temporaries without dropping `const`.
   - Enum values named like an hxcpp type (`Physics2DBodyType.Dynamic`) get
     `@:native("_hx_<name>")`, so the C++ member does not clash.
+  - A pointer to a const pointer (`const void * const *`, `const char * const *`,
+    node pointer arrays) was spelled `cpp.RawConstPointer<cpp.RawConstPointer<T>>`,
+    which hxcpp writes as the invalid `const const T * *`. It is now
+    `cpp.RawPointer<...>`, which converts implicitly to the C type.
 
   `gate:cpp-facades` builds and links an hxcpp program calling every public
-  facade and naming every enum value. `gate:surface` also fails when a handle
+  facade and every `flight.nativeapi` function and naming every enum value. `gate:surface` also fails when a handle
   abstract over `cpp.Star<cpp.Void>` meets a typed C pointer. Drop the patch
   once Flight's bindgen does the same.
 

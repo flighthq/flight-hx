@@ -15,7 +15,7 @@ extern class RawL {
 	@:native("flight_load_audio_resource_from_url")
 	public static function loadAudioResourceFromUrl(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.ConstCharStar, arg3:cpp.Star<cpp.Void>, arg4:cpp.Star<cpp.Void>, arg5:cpp.Star<cpp.Void>, arg6:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, arg7:cpp.Star<cpp.Void>):Void;
 	@:native("flight_load_audio_resource_from_urls")
-	public static function loadAudioResourceFromUrls(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, arg4:Int, arg5:cpp.Star<cpp.Void>, arg6:cpp.Star<cpp.Void>, arg7:cpp.Star<cpp.Void>, arg8:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, arg9:cpp.Star<cpp.Void>):Void;
+	public static function loadAudioResourceFromUrls(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.RawPointer<cpp.RawConstPointer<cpp.Void>>, arg4:Int, arg5:cpp.Star<cpp.Void>, arg6:cpp.Star<cpp.Void>, arg7:cpp.Star<cpp.Void>, arg8:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, arg9:cpp.Star<cpp.Void>):Void;
 	@:native("flight_load_bytes")
 	public static function loadBytes(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, arg5:cpp.Star<cpp.Void>):Void;
 	@:native("flight__load_font_face_from_bytes")
@@ -67,11 +67,11 @@ extern class RawL {
 	@:native("flight_load_scene3d_document_from_glb_url")
 	public static function loadScene3dDocumentFromGlbUrl(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, arg5:cpp.Star<cpp.Void>):Void;
 	@:native("flight_load_scene3d_document_from_glb_url_with_core_feature_handlers")
-	public static function loadScene3dDocumentFromGlbUrlWithCoreFeatureHandlers(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar, arg2:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, arg3:Int, arg4:cpp.Star<cpp.Void>, arg5:cpp.Star<cpp.Void>, arg6:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, arg7:cpp.Star<cpp.Void>):Void;
+	public static function loadScene3dDocumentFromGlbUrlWithCoreFeatureHandlers(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar, arg2:cpp.RawPointer<cpp.RawConstPointer<cpp.Void>>, arg3:Int, arg4:cpp.Star<cpp.Void>, arg5:cpp.Star<cpp.Void>, arg6:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, arg7:cpp.Star<cpp.Void>):Void;
 	@:native("flight_load_scene3d_document_from_gltf_url")
 	public static function loadScene3dDocumentFromGltfUrl(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, arg5:cpp.Star<cpp.Void>):Void;
 	@:native("flight_load_scene3d_document_from_gltf_url_with_core_feature_handlers")
-	public static function loadScene3dDocumentFromGltfUrlWithCoreFeatureHandlers(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar, arg2:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, arg3:Int, arg4:cpp.Star<cpp.Void>, arg5:cpp.Star<cpp.Void>, arg6:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, arg7:cpp.Star<cpp.Void>):Void;
+	public static function loadScene3dDocumentFromGltfUrlWithCoreFeatureHandlers(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar, arg2:cpp.RawPointer<cpp.RawConstPointer<cpp.Void>>, arg3:Int, arg4:cpp.Star<cpp.Void>, arg5:cpp.Star<cpp.Void>, arg6:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, arg7:cpp.Star<cpp.Void>):Void;
 	@:native("flight_load_scene3d_document_from_md2_url")
 	public static function loadScene3dDocumentFromMd2Url(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, arg5:cpp.Star<cpp.Void>):Void;
 	@:native("flight_load_scene3d_document_from_md5_mesh_url")

@@ -410,7 +410,7 @@ private extern class Bindings {
 	@:native("flight_read_chunk_length")
 	public static function readChunkLength(a0:cpp.RawConstPointer<cpp.UInt8>, a1:Int, a2:Int):Int;
 	@:native("flight_read_clipboard")
-	public static function readClipboard(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Char>>, a2:Int, a3:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, a4:cpp.Star<cpp.Void>):Void;
+	public static function readClipboard(a0:cpp.Star<cpp.Void>, a1:cpp.RawPointer<cpp.RawConstPointer<cpp.Char>>, a2:Int, a3:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, a4:cpp.Star<cpp.Void>):Void;
 	@:native("flight_read_clipboard_bookmark")
 	public static function readClipboardBookmark(a0:cpp.Star<cpp.Void>, a1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, a2:cpp.Star<cpp.Void>):Void;
 	@:native("flight_read_clipboard_format")
@@ -540,7 +540,7 @@ private extern class Bindings {
 	@:native("flight_read_sfnt_tag")
 	public static function readSfntTag(a0:cpp.RawConstPointer<cpp.UInt8>, a1:Int, a2:Int):cpp.RawPointer<cpp.Char>;
 	@:native("flight_read_shape_command_buffer")
-	public static function readShapeCommandBuffer(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Float64>, a2:Int, a3:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, a4:Int):Bool;
+	public static function readShapeCommandBuffer(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Float64>, a2:Int, a3:cpp.RawPointer<cpp.RawConstPointer<cpp.Void>>, a4:Int):Bool;
 	@:native("flight_read_shell_shortcut_link")
 	public static function readShellShortcutLink(a0:cpp.Star<cpp.Void>, a1:cpp.ConstCharStar, a2:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, a3:cpp.Star<cpp.Void>):Void;
 	@:native("flight_read_spine_binary_boolean")
@@ -556,7 +556,7 @@ private extern class Bindings {
 	@:native("flight_read_spine_binary_string")
 	public static function readSpineBinaryString(a0:cpp.Star<cpp.Void>):cpp.RawPointer<cpp.Char>;
 	@:native("flight_read_spine_binary_string_reference")
-	public static function readSpineBinaryStringReference(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Char>>, a2:Int):cpp.RawPointer<cpp.Char>;
+	public static function readSpineBinaryStringReference(a0:cpp.Star<cpp.Void>, a1:cpp.RawPointer<cpp.RawConstPointer<cpp.Char>>, a2:Int):cpp.RawPointer<cpp.Char>;
 	@:native("flight_read_spine_binary_unsigned_short")
 	public static function readSpineBinaryUnsignedShort(a0:cpp.Star<cpp.Void>):Int;
 	@:native("flight_read_spine_binary_varint")

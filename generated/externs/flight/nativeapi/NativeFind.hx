@@ -58,9 +58,9 @@ private extern class Bindings {
 	public static function findTimelineLabel(a0:hl.Bytes, a1:hl.Bytes):hl.Bytes;
 	#else
 	@:native("flight_find_accelerator_conflict")
-	public static function findAcceleratorConflict(a0:cpp.ConstCharStar, a1:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Char>>, a2:Int):cpp.RawPointer<cpp.Char>;
+	public static function findAcceleratorConflict(a0:cpp.ConstCharStar, a1:cpp.RawPointer<cpp.RawConstPointer<cpp.Char>>, a2:Int):cpp.RawPointer<cpp.Char>;
 	@:native("flight_find_audio_resource_reference_by_name")
-	public static function findAudioResourceReferenceByName(a0:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, a1:Int, a2:cpp.ConstCharStar):cpp.Star<cpp.Void>;
+	public static function findAudioResourceReferenceByName(a0:cpp.RawPointer<cpp.RawConstPointer<cpp.Void>>, a1:Int, a2:cpp.ConstCharStar):cpp.Star<cpp.Void>;
 	@:native("flight_find_files")
 	public static function findFiles(a0:cpp.RawConstPointer<cpp.Void>, a1:cpp.ConstCharStar, a2:cpp.ConstCharStar, a3:cpp.Star<cpp.Void>, a4:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, a5:cpp.Star<cpp.Void>):Void;
 	@:native("flight_find_files_result_free")

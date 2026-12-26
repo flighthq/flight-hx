@@ -24,7 +24,7 @@ private extern class Bindings {
 	@:native("flight_start_resource_load")
 	public static function startResourceLoad(a0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_start_tray_icon_animation")
-	public static function startTrayIconAnimation(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:cpp.Star<cpp.Void>, a3:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Char>>, a4:Int, a5:Float, a6:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, a7:cpp.Star<cpp.Void>):Void;
+	public static function startTrayIconAnimation(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:cpp.Star<cpp.Void>, a3:cpp.RawPointer<cpp.RawConstPointer<cpp.Char>>, a4:Int, a5:Float, a6:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, a7:cpp.Star<cpp.Void>):Void;
 	#end
 }
 

@@ -694,7 +694,7 @@ private extern class Bindings {
 	@:native("flight_is_mesh")
 	public static function isMesh(a0:flight._cpp.FlightNode):Bool;
 	@:native("flight_is_modifier_stack_valid")
-	public static function isModifierStackValid(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, a2:Int):Bool;
+	public static function isModifierStackValid(a0:cpp.Star<cpp.Void>, a1:cpp.RawPointer<cpp.RawConstPointer<cpp.Void>>, a2:Int):Bool;
 	@:native("flight_is_motion_path_at_end")
 	public static function isMotionPathAtEnd(a0:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_is_movie_clip_playing")

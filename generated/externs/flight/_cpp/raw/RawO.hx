@@ -33,7 +33,7 @@ extern class RawO {
 	@:native("flight_open_shell_path")
 	public static function openShellPath(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar, arg2:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, arg3:cpp.Star<cpp.Void>):Void;
 	@:native("flight_order_modifier_stack")
-	public static function orderModifierStack(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, arg2:Int):Void;
+	public static function orderModifierStack(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawPointer<cpp.RawConstPointer<cpp.Void>>, arg2:Int):Void;
 	@:native("flight_orient_billboard_to_camera")
 	public static function orientBillboardToCamera(arg0:flight._cpp.FlightNode, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_orient_scene3d_billboards_to_camera")

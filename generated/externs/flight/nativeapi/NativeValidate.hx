@@ -26,7 +26,7 @@ private extern class Bindings {
 	@:native("flight_validate_animation_track")
 	public static function validateAnimationTrack(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_validate_effect_list")
-	public static function validateEffectList(a0:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, a1:Int, a2:cpp.Star<cpp.Void>, a3:Int):Int;
+	public static function validateEffectList(a0:cpp.RawPointer<cpp.RawConstPointer<cpp.Void>>, a1:Int, a2:cpp.Star<cpp.Void>, a3:Int):Int;
 	@:native("flight_validate_menu_item_template")
 	public static function validateMenuItemTemplate(a0:cpp.Star<cpp.Void>):cpp.RawPointer<cpp.Char>;
 	@:native("flight_validate_mesh_geometry")

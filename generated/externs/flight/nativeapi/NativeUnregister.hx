@@ -74,7 +74,7 @@ private extern class Bindings {
 	@:native("flight_unregister_protocol_scheme")
 	public static function unregisterProtocolScheme(a0:cpp.Star<cpp.Void>, a1:cpp.ConstCharStar):Bool;
 	@:native("flight_unregister_protocol_schemes")
-	public static function unregisterProtocolSchemes(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Char>>, a2:Int):Bool;
+	public static function unregisterProtocolSchemes(a0:cpp.Star<cpp.Void>, a1:cpp.RawPointer<cpp.RawConstPointer<cpp.Char>>, a2:Int):Bool;
 	@:native("flight_unregister_requirement_catalog_entry")
 	public static function unregisterRequirementCatalogEntry(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_unregister_scale9_shape_paint_command")

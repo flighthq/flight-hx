@@ -8,7 +8,7 @@ private extern class Bindings {
 	public static function joinFilePath(a0:hl.Bytes, a1:Int):hl.Bytes;
 	#else
 	@:native("flight_join_file_path")
-	public static function joinFilePath(a0:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Char>>, a1:Int):cpp.RawPointer<cpp.Char>;
+	public static function joinFilePath(a0:cpp.RawPointer<cpp.RawConstPointer<cpp.Char>>, a1:Int):cpp.RawPointer<cpp.Char>;
 	#end
 }
 

@@ -105,7 +105,7 @@ extern class RawD {
 	@:native("flight_describe_graph_hit")
 	public static function describeGraphHit(arg0:cpp.Star<cpp.Void>, arg1:flight._cpp.FlightNode, arg2:Float, arg3:Float, arg4:cpp.Star<cpp.Void>):Void;
 	@:native("flight_destroy_app_menu")
-	public static function destroyAppMenu(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, arg2:Int):Void;
+	public static function destroyAppMenu(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawPointer<cpp.RawConstPointer<cpp.Void>>, arg2:Int):Void;
 	@:native("flight_destroy_audio_device")
 	public static function destroyAudioDevice(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Void;
 	@:native("flight_destroy_canvas_host_surface")

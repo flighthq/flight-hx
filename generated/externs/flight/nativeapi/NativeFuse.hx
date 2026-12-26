@@ -8,7 +8,7 @@ private extern class Bindings {
 	public static function fuseColorMatrices(a0:hl.Bytes, a1:Int):hl.Bytes;
 	#else
 	@:native("flight_fuse_color_matrices")
-	public static function fuseColorMatrices(a0:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, a1:Int):cpp.Star<cpp.Void>;
+	public static function fuseColorMatrices(a0:cpp.RawPointer<cpp.RawConstPointer<cpp.Void>>, a1:Int):cpp.Star<cpp.Void>;
 	#end
 }
 

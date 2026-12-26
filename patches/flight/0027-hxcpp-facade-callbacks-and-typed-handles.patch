@@ -63,9 +63,18 @@ index 2f35c936..2801dd5d 100644
              output,
              "\tpublic static inline var {}:{name} = {};",
 diff --git a/crates/flight-bindgen/src/haxe_cpp.rs b/crates/flight-bindgen/src/haxe_cpp.rs
-index 10ebec07..2b4dd729 100644
+index 10ebec07..ca22a6f7 100644
 --- a/crates/flight-bindgen/src/haxe_cpp.rs
 +++ b/crates/flight-bindgen/src/haxe_cpp.rs
+@@ -169,7 +169,7 @@ fn emit_type_file(
+     }
+     if ty == FLIGHT_NODE_POINTER_ARRAY_TYPE {
+         return format!(
+-            "package {PKG};\n\n@:unreflective\n@:native(\"FlightNode\")\nprivate extern class FlightNodePointerNative {{}}\n\nabstract {ty}(cpp.RawConstPointer<cpp.ConstStar<FlightNodePointerNative>>) {{}}\n"
++            "package {PKG};\n\n@:unreflective\n@:native(\"FlightNode\")\nprivate extern class FlightNodePointerNative {{}}\n\nabstract {ty}(cpp.RawPointer<cpp.ConstStar<FlightNodePointerNative>>) {{}}\n"
+         );
+     }
+     let mut output = String::new();
 @@ -188,8 +188,9 @@ fn emit_type_file(
          .map(|ms| emit_methods(ty, ms, ffi_surface))
          .unwrap_or_default();
@@ -220,3 +229,32 @@ index a51b7a4e..74fff659 100644
                      return format!(
                          "untyped __cpp__(\"reinterpret_cast<{c_type}>({{0}})\", {name})"
                      );
+diff --git a/crates/flight-bindgen/src/raw_extern.rs b/crates/flight-bindgen/src/raw_extern.rs
+index f0fc69c4..4af4f6fe 100644
+--- a/crates/flight-bindgen/src/raw_extern.rs
++++ b/crates/flight-bindgen/src/raw_extern.rs
+@@ -123,8 +123,10 @@ pub fn cpp_raw_type(
+ // pointer to a named incomplete type, even if both have the same size.
+ fn cpp_pointer_type(c_ty: &str) -> Option<String> {
+     let pointee = c_ty.strip_suffix(" *")?;
++    // hxcpp spells `RawConstPointer<T>` as `const T *`, so a pointer to a const pointer would come
++    // out as `const const T * *`. `T * *` converts implicitly to the `T * const *` C declares.
+     if let Some(inner) = pointee.strip_suffix(" const") {
+-        return Some(format!("cpp.RawConstPointer<{}>", cpp_pointer_type(inner)?));
++        return Some(format!("cpp.RawPointer<{}>", cpp_pointer_type(inner)?));
+     }
+     if pointee.ends_with('*') {
+         return Some(format!("cpp.RawPointer<{}>", cpp_pointer_type(pointee)?));
+diff --git a/crates/flight-bindgen/tests/raw_extern_test.rs b/crates/flight-bindgen/tests/raw_extern_test.rs
+index 0ff99ce2..fa6a70be 100644
+--- a/crates/flight-bindgen/tests/raw_extern_test.rs
++++ b/crates/flight-bindgen/tests/raw_extern_test.rs
+@@ -124,7 +124,7 @@ mod cpp_raw_type {
+         assert_eq!(param("fn *").as_deref(), Some("cpp.Star<cpp.Void>"));
+         assert_eq!(
+             param("const char * const *").as_deref(),
+-            Some("cpp.RawConstPointer<cpp.RawConstPointer<cpp.Char>>")
++            Some("cpp.RawPointer<cpp.RawConstPointer<cpp.Char>>")
+         );
+         assert_eq!(
+             param("void * *").as_deref(),

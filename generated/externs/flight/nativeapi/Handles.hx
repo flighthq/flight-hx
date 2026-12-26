@@ -24447,8 +24447,8 @@ class HandleCharPtrConstConst {
 		return handle;
 	}
 	#else
-	@:noCompletion public var raw(default, null):cpp.RawConstPointer<cpp.RawConstPointer<cpp.Char>>;
-	public static inline function fromRaw(value:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Char>>):HandleCharPtrConstConst {
+	@:noCompletion public var raw(default, null):cpp.RawPointer<cpp.RawConstPointer<cpp.Char>>;
+	public static inline function fromRaw(value:cpp.RawPointer<cpp.RawConstPointer<cpp.Char>>):HandleCharPtrConstConst {
 		var handle = new HandleCharPtrConstConst();
 		handle.raw = value;
 		return handle;
@@ -30267,8 +30267,8 @@ class HandleFlightBuiltinGlNodeRendererPtrConst {
 		return handle;
 	}
 	#else
-	@:noCompletion public var raw(default, null):cpp.RawConstPointer<cpp.ConstStar<flight._cpp.raw.types.FlightBuiltinGlNodeRenderer>>;
-	public static inline function fromRaw(value:cpp.RawConstPointer<cpp.ConstStar<flight._cpp.raw.types.FlightBuiltinGlNodeRenderer>>):HandleFlightBuiltinGlNodeRendererPtrConst {
+	@:noCompletion public var raw(default, null):cpp.RawPointer<cpp.ConstStar<flight._cpp.raw.types.FlightBuiltinGlNodeRenderer>>;
+	public static inline function fromRaw(value:cpp.RawPointer<cpp.ConstStar<flight._cpp.raw.types.FlightBuiltinGlNodeRenderer>>):HandleFlightBuiltinGlNodeRendererPtrConst {
 		var handle = new HandleFlightBuiltinGlNodeRendererPtrConst();
 		handle.raw = value;
 		return handle;
@@ -30347,8 +30347,8 @@ class HandleFlightBuiltinWgpuNodeRendererPtrConst {
 		return handle;
 	}
 	#else
-	@:noCompletion public var raw(default, null):cpp.RawConstPointer<cpp.ConstStar<flight._cpp.raw.types.FlightBuiltinWgpuNodeRenderer>>;
-	public static inline function fromRaw(value:cpp.RawConstPointer<cpp.ConstStar<flight._cpp.raw.types.FlightBuiltinWgpuNodeRenderer>>):HandleFlightBuiltinWgpuNodeRendererPtrConst {
+	@:noCompletion public var raw(default, null):cpp.RawPointer<cpp.ConstStar<flight._cpp.raw.types.FlightBuiltinWgpuNodeRenderer>>;
+	public static inline function fromRaw(value:cpp.RawPointer<cpp.ConstStar<flight._cpp.raw.types.FlightBuiltinWgpuNodeRenderer>>):HandleFlightBuiltinWgpuNodeRendererPtrConst {
 		var handle = new HandleFlightBuiltinWgpuNodeRendererPtrConst();
 		handle.raw = value;
 		return handle;
@@ -70327,8 +70327,8 @@ class HandleVoidPtrConstConst {
 		return handle;
 	}
 	#else
-	@:noCompletion public var raw(default, null):cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>;
-	public static inline function fromRaw(value:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>):HandleVoidPtrConstConst {
+	@:noCompletion public var raw(default, null):cpp.RawPointer<cpp.RawConstPointer<cpp.Void>>;
+	public static inline function fromRaw(value:cpp.RawPointer<cpp.RawConstPointer<cpp.Void>>):HandleVoidPtrConstConst {
 		var handle = new HandleVoidPtrConstConst();
 		handle.raw = value;
 		return handle;

@@ -10,9 +10,9 @@ private extern class Bindings {
 	public static function spawnShellProcess(a0:hl.Bytes, a1:hl.Bytes, a2:hl.Bytes, a3:Int, a4:hl.Bytes):hl.Bytes;
 	#else
 	@:native("flight_spawn_native_shell_process")
-	public static function spawnNativeShellProcess(a0:cpp.ConstStar<flight._cpp.raw.types.FlightNativeShellProcessCapability>, a1:cpp.ConstCharStar, a2:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Char>>, a3:Int, a4:cpp.ConstCharStar, a5:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Char>>, a6:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Char>>, a7:Int, a8:cpp.RawPointer<cpp.RawPointer<cpp.Char>>):cpp.Star<flight._cpp.raw.types.FlightNativeShellProcess>;
+	public static function spawnNativeShellProcess(a0:cpp.ConstStar<flight._cpp.raw.types.FlightNativeShellProcessCapability>, a1:cpp.ConstCharStar, a2:cpp.RawPointer<cpp.RawConstPointer<cpp.Char>>, a3:Int, a4:cpp.ConstCharStar, a5:cpp.RawPointer<cpp.RawConstPointer<cpp.Char>>, a6:cpp.RawPointer<cpp.RawConstPointer<cpp.Char>>, a7:Int, a8:cpp.RawPointer<cpp.RawPointer<cpp.Char>>):cpp.Star<flight._cpp.raw.types.FlightNativeShellProcess>;
 	@:native("flight_spawn_shell_process")
-	public static function spawnShellProcess(a0:cpp.Star<cpp.Void>, a1:cpp.ConstCharStar, a2:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Char>>, a3:Int, a4:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function spawnShellProcess(a0:cpp.Star<cpp.Void>, a1:cpp.ConstCharStar, a2:cpp.RawPointer<cpp.RawConstPointer<cpp.Char>>, a3:Int, a4:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	#end
 }
 

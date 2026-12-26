@@ -3970,7 +3970,7 @@ private extern class Bindings {
 	@:native("flight_create_audio_resource_fetch")
 	public static function createAudioResourceFetch(a0:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>, a1:cpp.Star<cpp.Void>, a2:cpp.Function<cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi>):cpp.Star<cpp.Void>;
 	@:native("flight_create_audio_resource_from_samples")
-	public static function createAudioResourceFromSamples(a0:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, a1:Int, a2:Single):cpp.Star<cpp.Void>;
+	public static function createAudioResourceFromSamples(a0:cpp.RawPointer<cpp.RawConstPointer<cpp.Void>>, a1:Int, a2:Single):cpp.Star<cpp.Void>;
 	@:native("flight_create_audio_resource_reference_from_embedded")
 	public static function createAudioResourceReferenceFromEmbedded(a0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_create_audio_resource_reference_from_external")
@@ -4218,7 +4218,7 @@ private extern class Bindings {
 	@:native("flight_create_clip_region_from_circle")
 	public static function createClipRegionFromCircle(a0:Float, a1:Float, a2:Float, a3:Float):cpp.Star<cpp.Void>;
 	@:native("flight_create_clip_region_from_contours")
-	public static function createClipRegionFromContours(a0:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, a1:cpp.RawConstPointer<cpp.SizeT>, a2:Int, a3:Int):cpp.Star<cpp.Void>;
+	public static function createClipRegionFromContours(a0:cpp.RawPointer<cpp.RawConstPointer<cpp.Void>>, a1:cpp.RawConstPointer<cpp.SizeT>, a2:Int, a3:Int):cpp.Star<cpp.Void>;
 	@:native("flight_create_clip_region_from_ellipse")
 	public static function createClipRegionFromEllipse(a0:cpp.Star<cpp.Void>, a1:Float):cpp.Star<cpp.Void>;
 	@:native("flight_create_clip_region_from_path")
@@ -4404,7 +4404,7 @@ private extern class Bindings {
 	@:native("flight_create_compact_bidi_class_kernel")
 	public static function createCompactBidiClassKernel():cpp.Star<cpp.Void>;
 	@:native("flight_create_composite_command")
-	public static function createCompositeCommand(a0:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, a1:Int):cpp.Star<cpp.Void>;
+	public static function createCompositeCommand(a0:cpp.RawPointer<cpp.RawConstPointer<cpp.Void>>, a1:Int):cpp.Star<cpp.Void>;
 	@:native("flight_create_composite_effect")
 	public static function createCompositeEffect():cpp.Star<cpp.Void>;
 	@:native("flight_create_compressed_image_data")
@@ -4920,7 +4920,7 @@ private extern class Bindings {
 	@:native("flight_create_gl_video_host")
 	public static function createGlVideoHost():cpp.Star<flight._cpp.raw.types.FlightGlVideoHost>;
 	@:native("flight_create_gl_video_host_with_stream_codecs")
-	public static function createGlVideoHostWithStreamCodecs(a0:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, a1:Int):cpp.Star<flight._cpp.raw.types.FlightGlVideoHost>;
+	public static function createGlVideoHostWithStreamCodecs(a0:cpp.RawPointer<cpp.RawConstPointer<cpp.Void>>, a1:Int):cpp.Star<flight._cpp.raw.types.FlightGlVideoHost>;
 	@:native("flight_create_glass_extended_pbr_material")
 	public static function createGlassExtendedPbrMaterial(a0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_create_glass_extended_pbr_material_options")
@@ -4998,9 +4998,9 @@ private extern class Bindings {
 	@:native("flight_create_grid_slice_options")
 	public static function createGridSliceOptions():cpp.Star<cpp.Void>;
 	@:native("flight_create_grouped_asset_descriptor")
-	public static function createGroupedAssetDescriptor(a0:cpp.ConstCharStar, a1:cpp.ConstCharStar, a2:cpp.ConstCharStar, a3:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Char>>, a4:Int):cpp.Star<cpp.Void>;
+	public static function createGroupedAssetDescriptor(a0:cpp.ConstCharStar, a1:cpp.ConstCharStar, a2:cpp.ConstCharStar, a3:cpp.RawPointer<cpp.RawConstPointer<cpp.Char>>, a4:Int):cpp.Star<cpp.Void>;
 	@:native("flight_create_guarded_clip_region_from_contours")
-	public static function createGuardedClipRegionFromContours(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, a2:cpp.RawConstPointer<cpp.SizeT>, a3:Int, a4:Int):cpp.Star<cpp.Void>;
+	public static function createGuardedClipRegionFromContours(a0:cpp.Star<cpp.Void>, a1:cpp.RawPointer<cpp.RawConstPointer<cpp.Void>>, a2:cpp.RawConstPointer<cpp.SizeT>, a3:Int, a4:Int):cpp.Star<cpp.Void>;
 	@:native("flight_create_guarded_sampler_entity")
 	public static function createGuardedSamplerEntity(a0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_create_gui_controller")
@@ -5230,7 +5230,7 @@ private extern class Bindings {
 	@:native("flight_create_json_log_formatter")
 	public static function createJsonLogFormatter(a0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_create_json_ordinal_table")
-	public static function createJsonOrdinalTable(a0:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Char>>, a1:Int):cpp.Star<flight._cpp.raw.types.FlightJsonOrdinalTable>;
+	public static function createJsonOrdinalTable(a0:cpp.RawPointer<cpp.RawConstPointer<cpp.Char>>, a1:Int):cpp.Star<flight._cpp.raw.types.FlightJsonOrdinalTable>;
 	@:native("flight_create_json_record")
 	public static function createJsonRecord():cpp.Star<cpp.Void>;
 	@:native("flight_create_json_record_list")
@@ -5284,7 +5284,7 @@ private extern class Bindings {
 	@:native("flight_create_light_probe")
 	public static function createLightProbe(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Float32>, a2:Int):cpp.Star<cpp.Void>;
 	@:native("flight_create_light_probe_grid")
-	public static function createLightProbeGrid(a0:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, a1:Int, a2:cpp.Star<cpp.Void>, a3:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function createLightProbeGrid(a0:cpp.RawPointer<cpp.RawConstPointer<cpp.Void>>, a1:Int, a2:cpp.Star<cpp.Void>, a3:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_create_list_controller")
 	public static function createListController(a0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_create_list_controller_options")
@@ -5516,9 +5516,9 @@ private extern class Bindings {
 	@:native("flight_create_node3d")
 	public static function createNode3d(a0:cpp.ConstCharStar):flight._cpp.FlightNode;
 	@:native("flight_create_node_2d_tween")
-	public static function createNode2dTween(a0:cpp.Star<cpp.Void>, a1:flight._cpp.FlightNode, a2:Float, a3:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Char>>, a4:cpp.RawConstPointer<cpp.Float64>, a5:Int, a6:cpp.Star<cpp.Void>):cpp.Star<flight._cpp.raw.types.FlightNode2DTween>;
+	public static function createNode2dTween(a0:cpp.Star<cpp.Void>, a1:flight._cpp.FlightNode, a2:Float, a3:cpp.RawPointer<cpp.RawConstPointer<cpp.Char>>, a4:cpp.RawConstPointer<cpp.Float64>, a5:Int, a6:cpp.Star<cpp.Void>):cpp.Star<flight._cpp.raw.types.FlightNode2DTween>;
 	@:native("flight_create_node_2d_tween_stagger")
-	public static function createNode2dTweenStagger(a0:cpp.Star<cpp.Void>, a1:flight._cpp.FlightNodeArray, a2:Float, a3:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Char>>, a4:cpp.RawConstPointer<cpp.Float64>, a5:Int, a6:cpp.Star<cpp.Void>, a7:cpp.Star<cpp.Void>):cpp.Star<flight._cpp.raw.types.FlightNode2DTweenList>;
+	public static function createNode2dTweenStagger(a0:cpp.Star<cpp.Void>, a1:flight._cpp.FlightNodeArray, a2:Float, a3:cpp.RawPointer<cpp.RawConstPointer<cpp.Char>>, a4:cpp.RawConstPointer<cpp.Float64>, a5:Int, a6:cpp.Star<cpp.Void>, a7:cpp.Star<cpp.Void>):cpp.Star<flight._cpp.raw.types.FlightNode2DTweenList>;
 	@:native("flight_create_node_guard_state")
 	public static function createNodeGuardState():cpp.Star<cpp.Void>;
 	@:native("flight_create_node_handle_signal")
@@ -6034,7 +6034,7 @@ private extern class Bindings {
 	@:native("flight_create_requirement_list")
 	public static function createRequirementList():cpp.Star<cpp.Void>;
 	@:native("flight_create_requirement_set")
-	public static function createRequirementSet(a0:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Char>>, a1:Int, a2:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function createRequirementSet(a0:cpp.RawPointer<cpp.RawConstPointer<cpp.Char>>, a1:Int, a2:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_create_resolve_scene_3d_resources_options")
 	public static function createResolveScene3dResourcesOptions():cpp.Star<cpp.Void>;
 	@:native("flight_create_resource_load_bytes")
@@ -6096,7 +6096,7 @@ private extern class Bindings {
 	@:native("flight_create_rive_path_record_from_commands")
 	public static function createRivePathRecordFromCommands(a0:cpp.RawConstPointer<cpp.UInt8>, a1:Int, a2:cpp.RawConstPointer<cpp.Float64>, a3:Int, a4:Int, a5:Int):cpp.Star<cpp.Void>;
 	@:native("flight_create_rive_rich_text")
-	public static function createRiveRichText(a0:cpp.Star<cpp.Void>, a1:Int, a2:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Char>>, a3:Int, a4:cpp.Star<cpp.Void>):flight._cpp.FlightNode;
+	public static function createRiveRichText(a0:cpp.Star<cpp.Void>, a1:Int, a2:cpp.RawPointer<cpp.RawConstPointer<cpp.Char>>, a3:Int, a4:cpp.Star<cpp.Void>):flight._cpp.FlightNode;
 	@:native("flight_create_rive_skin_2d")
 	public static function createRiveSkin2d(a0:cpp.Star<cpp.Void>, a1:Int, a2:cpp.RawConstPointer<cpp.Int32>, a3:Int, a4:cpp.Star<cpp.Void>, a5:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_create_rive_weighted_point")
@@ -6190,11 +6190,11 @@ private extern class Bindings {
 	@:native("flight_create_scene3d_from_glb")
 	public static function createScene3dFromGlb(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_create_scene3d_from_glb_with_core_feature_handlers")
-	public static function createScene3dFromGlbWithCoreFeatureHandlers(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, a2:Int, a3:cpp.Star<cpp.Void>, a4:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function createScene3dFromGlbWithCoreFeatureHandlers(a0:cpp.Star<cpp.Void>, a1:cpp.RawPointer<cpp.RawConstPointer<cpp.Void>>, a2:Int, a3:cpp.Star<cpp.Void>, a4:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_create_scene3d_from_gltf")
 	public static function createScene3dFromGltf(a0:cpp.ConstCharStar, a1:cpp.Star<cpp.Void>, a2:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_create_scene3d_from_gltf_with_core_feature_handlers")
-	public static function createScene3dFromGltfWithCoreFeatureHandlers(a0:cpp.ConstCharStar, a1:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, a2:Int, a3:cpp.Star<cpp.Void>, a4:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function createScene3dFromGltfWithCoreFeatureHandlers(a0:cpp.ConstCharStar, a1:cpp.RawPointer<cpp.RawConstPointer<cpp.Void>>, a2:Int, a3:cpp.Star<cpp.Void>, a4:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_create_scene3d_from_md2")
 	public static function createScene3dFromMd2(a0:cpp.RawConstPointer<cpp.UInt8>, a1:Int, a2:cpp.Star<cpp.Void>, a3:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_create_scene3d_from_md5_mesh")
@@ -6366,7 +6366,7 @@ private extern class Bindings {
 	@:native("flight_create_set_node_property_command")
 	public static function createSetNodePropertyCommand(a0:flight._cpp.FlightNode, a1:cpp.ConstCharStar, a2:cpp.Star<cpp.Void>, a3:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_create_set_node_property_command_batch")
-	public static function createSetNodePropertyCommandBatch(a0:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, a1:Int, a2:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function createSetNodePropertyCommandBatch(a0:cpp.RawPointer<cpp.RawConstPointer<cpp.Void>>, a1:Int, a2:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_create_sfnt_font_table")
 	public static function createSfntFontTable(a0:Int, a1:cpp.RawConstPointer<cpp.UInt8>, a2:Int):cpp.Star<cpp.Void>;
 	@:native("flight_create_sfnt_glyph_bounds")
@@ -7434,7 +7434,7 @@ private extern class Bindings {
 	@:native("flight_create_wgpu_video_host")
 	public static function createWgpuVideoHost():cpp.Star<flight._cpp.raw.types.FlightWgpuVideoHost>;
 	@:native("flight_create_wgpu_video_host_with_stream_codecs")
-	public static function createWgpuVideoHostWithStreamCodecs(a0:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, a1:Int):cpp.Star<flight._cpp.raw.types.FlightWgpuVideoHost>;
+	public static function createWgpuVideoHostWithStreamCodecs(a0:cpp.RawPointer<cpp.RawConstPointer<cpp.Void>>, a1:Int):cpp.Star<flight._cpp.raw.types.FlightWgpuVideoHost>;
 	@:native("flight_create_white_balance_color_matrix")
 	public static function createWhiteBalanceColorMatrix(a0:Single, a1:Single):cpp.Star<cpp.Void>;
 	@:native("flight_create_white_balance_effect")

@@ -20,17 +20,17 @@ private extern class Bindings {
 	public static function bakeWgpuEnvironmentIbl(a0:hl.Bytes, a1:hl.Bytes):Void;
 	#else
 	@:native("flight_bake_color_lut")
-	public static function bakeColorLut(a0:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, a1:Int, a2:haxe.Int64):cpp.Star<cpp.Void>;
+	public static function bakeColorLut(a0:cpp.RawPointer<cpp.RawConstPointer<cpp.Void>>, a1:Int, a2:haxe.Int64):cpp.Star<cpp.Void>;
 	@:native("flight_bake_color_lut_for_run")
-	public static function bakeColorLutForRun(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, a2:Int, a3:haxe.Int64):cpp.Star<cpp.Void>;
+	public static function bakeColorLutForRun(a0:cpp.Star<cpp.Void>, a1:cpp.RawPointer<cpp.RawConstPointer<cpp.Void>>, a2:Int, a3:haxe.Int64):cpp.Star<cpp.Void>;
 	@:native("flight_bake_gl_effect_cache")
-	public static function bakeGlEffectCache(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:cpp.Star<cpp.Void>, a3:cpp.Star<cpp.Void>, a4:flight._cpp.FlightNode, a5:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, a6:Int, a7:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function bakeGlEffectCache(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:cpp.Star<cpp.Void>, a3:cpp.Star<cpp.Void>, a4:flight._cpp.FlightNode, a5:cpp.RawPointer<cpp.RawConstPointer<cpp.Void>>, a6:Int, a7:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_bake_gl_environment_capture_ibl")
 	public static function bakeGlEnvironmentCaptureIbl(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Float):Void;
 	@:native("flight_bake_gl_environment_ibl")
 	public static function bakeGlEnvironmentIbl(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>):Void;
 	@:native("flight_bake_wgpu_effect_cache")
-	public static function bakeWgpuEffectCache(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:cpp.Star<cpp.Void>, a3:cpp.Star<cpp.Void>, a4:flight._cpp.FlightNode, a5:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, a6:Int, a7:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function bakeWgpuEffectCache(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:cpp.Star<cpp.Void>, a3:cpp.Star<cpp.Void>, a4:flight._cpp.FlightNode, a5:cpp.RawPointer<cpp.RawConstPointer<cpp.Void>>, a6:Int, a7:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_bake_wgpu_environment_ibl")
 	public static function bakeWgpuEnvironmentIbl(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>):Void;
 	#end

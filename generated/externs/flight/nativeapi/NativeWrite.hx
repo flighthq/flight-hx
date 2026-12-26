@@ -370,7 +370,7 @@ private extern class Bindings {
 	@:native("flight_write_obb_vertices")
 	public static function writeObbVertices(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>):Void;
 	@:native("flight_write_path_boolean_contours")
-	public static function writePathBooleanContours(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, a2:cpp.RawConstPointer<cpp.SizeT>, a3:Int):Void;
+	public static function writePathBooleanContours(a0:cpp.Star<cpp.Void>, a1:cpp.RawPointer<cpp.RawConstPointer<cpp.Void>>, a2:cpp.RawConstPointer<cpp.SizeT>, a3:Int):Void;
 	@:native("flight_write_physics2d_abi_apply_force_at_point_command")
 	public static function writePhysics2dAbiApplyForceAtPointCommand(a0:cpp.Star<cpp.Void>, a1:Int, a2:Float, a3:Float, a4:Float, a5:Float):Bool;
 	@:native("flight_write_physics2d_abi_apply_force_command")
@@ -548,7 +548,7 @@ private extern class Bindings {
 	@:native("flight_write_row")
 	public static function writeRow(a0:cpp.Star<cpp.Void>, a1:Int, a2:Int, a3:Float, a4:Float, a5:Float, a6:Float, a7:Float, a8:Float, a9:Float, a10:Float, a11:Float):Void;
 	@:native("flight_write_shape_command_buffer")
-	public static function writeShapeCommandBuffer(a0:cpp.Star<cpp.Void>, a1:Int, a2:cpp.Star<cpp.Void>, a3:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, a4:Int):Int;
+	public static function writeShapeCommandBuffer(a0:cpp.Star<cpp.Void>, a1:Int, a2:cpp.Star<cpp.Void>, a3:cpp.RawPointer<cpp.RawConstPointer<cpp.Void>>, a4:Int):Int;
 	@:native("flight_write_shape_geometry_command_end")
 	public static function writeShapeGeometryCommandEnd(a0:cpp.Star<cpp.Void>, a1:Float, a2:Float, a3:cpp.ConstCharStar, a4:cpp.Star<cpp.Void>, a5:Int):Bool;
 	@:native("flight_write_shell_shortcut_link")

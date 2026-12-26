@@ -12594,7 +12594,7 @@ private extern class Bindings {
 	@:native("flight_set_app_dock_badge")
 	public static function setAppDockBadge(a0:cpp.Star<cpp.Void>, a1:cpp.ConstCharStar):Void;
 	@:native("flight_set_app_dock_menu")
-	public static function setAppDockMenu(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, a2:Int):Void;
+	public static function setAppDockMenu(a0:cpp.Star<cpp.Void>, a1:cpp.RawPointer<cpp.RawConstPointer<cpp.Void>>, a2:Int):Void;
 	@:native("flight_set_app_login_item")
 	public static function setAppLoginItem(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>):Void;
 	@:native("flight_set_app_login_item_like_open_as_hidden")
@@ -12632,7 +12632,7 @@ private extern class Bindings {
 	@:native("flight_set_app_loop_options_target_frame_rate")
 	public static function setAppLoopOptionsTargetFrameRate(a0:cpp.Star<cpp.Void>, a1:Float):Bool;
 	@:native("flight_set_app_menu")
-	public static function setAppMenu(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, a2:Int):Bool;
+	public static function setAppMenu(a0:cpp.Star<cpp.Void>, a1:cpp.RawPointer<cpp.RawConstPointer<cpp.Void>>, a2:Int):Bool;
 	@:native("flight_set_app_name")
 	public static function setAppName(a0:cpp.Star<cpp.Void>, a1:cpp.ConstCharStar):Void;
 	@:native("flight_set_app_step_options_fixed_time_step")
@@ -12772,7 +12772,7 @@ private extern class Bindings {
 	@:native("flight_set_aseprite_meta_image")
 	public static function setAsepriteMetaImage(a0:cpp.Star<cpp.Void>, a1:cpp.ConstCharStar):Bool;
 	@:native("flight_set_aseprite_meta_layers")
-	public static function setAsepriteMetaLayers(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Char>>, a2:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Char>>, a3:cpp.RawConstPointer<cpp.Float32>, a4:Int):Bool;
+	public static function setAsepriteMetaLayers(a0:cpp.Star<cpp.Void>, a1:cpp.RawPointer<cpp.RawConstPointer<cpp.Char>>, a2:cpp.RawPointer<cpp.RawConstPointer<cpp.Char>>, a3:cpp.RawConstPointer<cpp.Float32>, a4:Int):Bool;
 	@:native("flight_set_aseprite_meta_version")
 	public static function setAsepriteMetaVersion(a0:cpp.Star<cpp.Void>, a1:cpp.ConstCharStar):Bool;
 	@:native("flight_set_aseprite_named_frame_name")
@@ -12804,7 +12804,7 @@ private extern class Bindings {
 	@:native("flight_set_audio_buffer_sample_rate")
 	public static function setAudioBufferSampleRate(a0:cpp.Star<cpp.Void>, a1:Single):Single;
 	@:native("flight_set_audio_bus_effects")
-	public static function setAudioBusEffects(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, a3:Int):Bool;
+	public static function setAudioBusEffects(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:cpp.RawPointer<cpp.RawConstPointer<cpp.Void>>, a3:Int):Bool;
 	@:native("flight_set_audio_bus_gain")
 	public static function setAudioBusGain(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:cpp.Star<cpp.Void>, a3:Single):Single;
 	@:native("flight_set_audio_bus_muted")
@@ -12826,7 +12826,7 @@ private extern class Bindings {
 	@:native("flight_set_audio_channel_current_time")
 	public static function setAudioChannelCurrentTime(a0:cpp.Star<cpp.Void>, a1:Single):Single;
 	@:native("flight_set_audio_channel_effects")
-	public static function setAudioChannelEffects(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, a2:Int):Bool;
+	public static function setAudioChannelEffects(a0:cpp.Star<cpp.Void>, a1:cpp.RawPointer<cpp.RawConstPointer<cpp.Void>>, a2:Int):Bool;
 	@:native("flight_set_audio_channel_emitter")
 	public static function setAudioChannelEmitter(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:cpp.Star<cpp.Void>):Void;
 	@:native("flight_set_audio_channel_gain")
@@ -12974,7 +12974,7 @@ private extern class Bindings {
 	@:native("flight_set_audio_stream_channels")
 	public static function setAudioStreamChannels(a0:cpp.Star<cpp.Void>, a1:Int):Int;
 	@:native("flight_set_audio_stream_effects")
-	public static function setAudioStreamEffects(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, a2:Int):Bool;
+	public static function setAudioStreamEffects(a0:cpp.Star<cpp.Void>, a1:cpp.RawPointer<cpp.RawConstPointer<cpp.Void>>, a2:Int):Bool;
 	@:native("flight_set_audio_stream_emitter")
 	public static function setAudioStreamEmitter(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:cpp.Star<cpp.Void>):Void;
 	@:native("flight_set_audio_stream_gain")
@@ -13966,7 +13966,7 @@ private extern class Bindings {
 	@:native("flight_set_clip_region_rect_y")
 	public static function setClipRegionRectY(a0:cpp.Star<cpp.Void>, a1:Float):Float;
 	@:native("flight_set_clip_region_to_contours")
-	public static function setClipRegionToContours(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, a2:cpp.RawConstPointer<cpp.SizeT>, a3:Int, a4:Int):Void;
+	public static function setClipRegionToContours(a0:cpp.Star<cpp.Void>, a1:cpp.RawPointer<cpp.RawConstPointer<cpp.Void>>, a2:cpp.RawConstPointer<cpp.SizeT>, a3:Int, a4:Int):Void;
 	@:native("flight_set_clip_region_to_rectangle")
 	public static function setClipRegionToRectangle(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>):Void;
 	@:native("flight_set_clip_region_version")
@@ -16270,7 +16270,7 @@ private extern class Bindings {
 	@:native("flight_set_grid_slice_options_spacing_y")
 	public static function setGridSliceOptionsSpacingY(a0:cpp.Star<cpp.Void>, a1:Single):Bool;
 	@:native("flight_set_guarded_clip_region_to_contours")
-	public static function setGuardedClipRegionToContours(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, a3:cpp.RawConstPointer<cpp.SizeT>, a4:Int, a5:Int):Void;
+	public static function setGuardedClipRegionToContours(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:cpp.RawPointer<cpp.RawConstPointer<cpp.Void>>, a3:cpp.RawConstPointer<cpp.SizeT>, a4:Int, a5:Int):Void;
 	@:native("flight_set_gui_dialog_close_result_entry_id")
 	public static function setGuiDialogCloseResultEntryId(a0:cpp.Star<cpp.Void>, a1:cpp.ConstCharStar):Bool;
 	@:native("flight_set_gui_dialog_close_result_reason")
@@ -16982,7 +16982,7 @@ private extern class Bindings {
 	@:native("flight_set_log_level")
 	public static function setLogLevel(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>):Void;
 	@:native("flight_set_log_redaction_paths")
-	public static function setLogRedactionPaths(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Char>>, a2:Int):Void;
+	public static function setLogRedactionPaths(a0:cpp.Star<cpp.Void>, a1:cpp.RawPointer<cpp.RawConstPointer<cpp.Char>>, a2:Int):Void;
 	@:native("flight_set_log_sink")
 	public static function setLogSink(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>):Void;
 	@:native("flight_set_log_span_channel")
@@ -20584,7 +20584,7 @@ private extern class Bindings {
 	@:native("flight_set_requirement_backend_name")
 	public static function setRequirementBackendName(a0:cpp.Star<cpp.Void>, a1:cpp.ConstCharStar):Bool;
 	@:native("flight_set_requirement_catalog_backends")
-	public static function setRequirementCatalogBackends(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Char>>, a2:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Char>>, a3:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Char>>, a4:Int):Bool;
+	public static function setRequirementCatalogBackends(a0:cpp.Star<cpp.Void>, a1:cpp.RawPointer<cpp.RawConstPointer<cpp.Char>>, a2:cpp.RawPointer<cpp.RawConstPointer<cpp.Char>>, a3:cpp.RawPointer<cpp.RawConstPointer<cpp.Char>>, a4:Int):Bool;
 	@:native("flight_set_requirement_catalog_entry_backend")
 	public static function setRequirementCatalogEntryBackend(a0:cpp.Star<cpp.Void>, a1:cpp.ConstCharStar):Bool;
 	@:native("flight_set_requirement_catalog_entry_content_parser_input_kind")
@@ -22486,7 +22486,7 @@ private extern class Bindings {
 	@:native("flight_set_storage_item")
 	public static function setStorageItem(a0:cpp.Star<cpp.Void>, a1:cpp.ConstCharStar, a2:cpp.ConstCharStar, a3:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_set_storage_items")
-	public static function setStorageItems(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Char>>, a2:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Char>>, a3:Int, a4:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function setStorageItems(a0:cpp.Star<cpp.Void>, a1:cpp.RawPointer<cpp.RawConstPointer<cpp.Char>>, a2:cpp.RawPointer<cpp.RawConstPointer<cpp.Char>>, a3:Int, a4:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_set_storage_json")
 	public static function setStorageJson(a0:cpp.Star<cpp.Void>, a1:cpp.ConstCharStar, a2:cpp.Star<cpp.Void>, a3:cpp.Star<cpp.Void>, a4:cpp.Star<cpp.Void>):Int;
 	@:native("flight_set_storage_migration_checkpoint_failed_failed_version")
@@ -22754,7 +22754,7 @@ private extern class Bindings {
 	@:native("flight_set_text_format_url")
 	public static function setTextFormatUrl(a0:cpp.Star<cpp.Void>, a1:cpp.ConstCharStar):Bool;
 	@:native("flight_set_text_format_variations")
-	public static function setTextFormatVariations(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Char>>, a2:cpp.RawConstPointer<cpp.Float32>, a3:Int):Bool;
+	public static function setTextFormatVariations(a0:cpp.Star<cpp.Void>, a1:cpp.RawPointer<cpp.RawConstPointer<cpp.Char>>, a2:cpp.RawConstPointer<cpp.Float32>, a3:Int):Bool;
 	@:native("flight_set_text_host_face_options_face_index")
 	public static function setTextHostFaceOptionsFaceIndex(a0:cpp.Star<cpp.Void>, a1:Int):Int;
 	@:native("flight_set_text_host_options_max_cmap_groups")
@@ -23036,7 +23036,7 @@ private extern class Bindings {
 	@:native("flight_set_text_shaper_options_script")
 	public static function setTextShaperOptionsScript(a0:cpp.Star<cpp.Void>, a1:cpp.ConstCharStar):Bool;
 	@:native("flight_set_text_shaper_options_variations")
-	public static function setTextShaperOptionsVariations(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Char>>, a2:cpp.RawConstPointer<cpp.Float32>, a3:Int):Bool;
+	public static function setTextShaperOptionsVariations(a0:cpp.Star<cpp.Void>, a1:cpp.RawPointer<cpp.RawConstPointer<cpp.Char>>, a2:cpp.RawConstPointer<cpp.Float32>, a3:Int):Bool;
 	@:native("flight_set_texture_atlas_aseprite_array_frame_duration")
 	public static function setTextureAtlasAsepriteArrayFrameDuration(a0:cpp.Star<cpp.Void>, a1:Single):Single;
 	@:native("flight_set_texture_atlas_aseprite_array_frame_filename")
@@ -23550,7 +23550,7 @@ private extern class Bindings {
 	@:native("flight_set_timeline_source_options_frame_rate")
 	public static function setTimelineSourceOptionsFrameRate(a0:cpp.Star<cpp.Void>, a1:Float):Bool;
 	@:native("flight_set_timeline_source_options_labels")
-	public static function setTimelineSourceOptionsLabels(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Int32>, a2:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Char>>, a3:Int):Bool;
+	public static function setTimelineSourceOptionsLabels(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.Int32>, a2:cpp.RawPointer<cpp.RawConstPointer<cpp.Char>>, a3:Int):Bool;
 	@:native("flight_set_timeline_source_options_total_frames")
 	public static function setTimelineSourceOptionsTotalFrames(a0:cpp.Star<cpp.Void>, a1:Int):Bool;
 	@:native("flight_set_timeline_source_total_frames")
@@ -23664,7 +23664,7 @@ private extern class Bindings {
 	@:native("flight_set_tray_icon")
 	public static function setTrayIcon(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:cpp.ConstCharStar, a3:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, a4:cpp.Star<cpp.Void>):Void;
 	@:native("flight_set_tray_icon_context_menu")
-	public static function setTrayIconContextMenu(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, a3:Int, a4:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, a5:cpp.Star<cpp.Void>):Void;
+	public static function setTrayIconContextMenu(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:cpp.RawPointer<cpp.RawConstPointer<cpp.Void>>, a3:Int, a4:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, a5:cpp.Star<cpp.Void>):Void;
 	@:native("flight_set_tray_icon_options_icon_template")
 	public static function setTrayIconOptionsIconTemplate(a0:cpp.Star<cpp.Void>, a1:Bool):Bool;
 	@:native("flight_set_tray_icon_options_title")

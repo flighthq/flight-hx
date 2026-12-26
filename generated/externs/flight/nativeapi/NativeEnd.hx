@@ -54,9 +54,9 @@ private extern class Bindings {
 	@:native("flight_end_gl_custom_draw")
 	public static function endGlCustomDraw(a0:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_end_gl_effect_pass")
-	public static function endGlEffectPass(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:cpp.Star<cpp.Void>, a3:cpp.RawConstPointer<cpp.UInt32>, a4:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, a5:Int):Bool;
+	public static function endGlEffectPass(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:cpp.Star<cpp.Void>, a3:cpp.RawConstPointer<cpp.UInt32>, a4:cpp.RawPointer<cpp.RawConstPointer<cpp.Void>>, a5:Int):Bool;
 	@:native("flight_end_gl_effect_pass_to_target")
-	public static function endGlEffectPassToTarget(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:cpp.Star<cpp.Void>, a3:cpp.RawConstPointer<cpp.UInt32>, a4:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, a5:Int, a6:cpp.Star<cpp.Void>):Bool;
+	public static function endGlEffectPassToTarget(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:cpp.Star<cpp.Void>, a3:cpp.RawConstPointer<cpp.UInt32>, a4:cpp.RawPointer<cpp.RawConstPointer<cpp.Void>>, a5:Int, a6:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_end_gl_render_pass")
 	public static function endGlRenderPass(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_end_input_state_frame")
@@ -74,9 +74,9 @@ private extern class Bindings {
 	@:native("flight_end_wgpu_custom_render_target_draw")
 	public static function endWgpuCustomRenderTargetDraw(a0:cpp.Star<cpp.Void>, a1:cpp.Star<flight._cpp.raw.types.FlightWgpuCustomDrawHandle>):Bool;
 	@:native("flight_end_wgpu_effect_pass")
-	public static function endWgpuEffectPass(a0:cpp.Star<flight._cpp.raw.types.FlightWgpuRenderPassHandle>, a1:cpp.Star<cpp.Void>, a2:cpp.RawConstPointer<cpp.UInt32>, a3:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, a4:Int):Bool;
+	public static function endWgpuEffectPass(a0:cpp.Star<flight._cpp.raw.types.FlightWgpuRenderPassHandle>, a1:cpp.Star<cpp.Void>, a2:cpp.RawConstPointer<cpp.UInt32>, a3:cpp.RawPointer<cpp.RawConstPointer<cpp.Void>>, a4:Int):Bool;
 	@:native("flight_end_wgpu_effect_pass_to_target")
-	public static function endWgpuEffectPassToTarget(a0:cpp.Star<flight._cpp.raw.types.FlightWgpuRenderPassHandle>, a1:cpp.Star<cpp.Void>, a2:cpp.RawConstPointer<cpp.UInt32>, a3:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, a4:Int, a5:cpp.Star<cpp.Void>):Bool;
+	public static function endWgpuEffectPassToTarget(a0:cpp.Star<flight._cpp.raw.types.FlightWgpuRenderPassHandle>, a1:cpp.Star<cpp.Void>, a2:cpp.RawConstPointer<cpp.UInt32>, a3:cpp.RawPointer<cpp.RawConstPointer<cpp.Void>>, a4:Int, a5:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_end_wgpu_render_pass")
 	public static function endWgpuRenderPass(a0:cpp.Star<flight._cpp.raw.types.FlightWgpuRenderPassHandle>):Bool;
 	@:native("flight_end_wgpu_screen_render_target_frame")

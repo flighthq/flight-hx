@@ -160,13 +160,13 @@ private extern class Bindings {
 	@:native("flight_apply_gaussian_blur_to_gl_render_textures")
 	public static function applyGaussianBlurToGlRenderTextures(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:cpp.Star<cpp.Void>, a3:cpp.Star<cpp.Void>, a4:cpp.Star<cpp.Void>):Int;
 	@:native("flight_apply_gl_effects_to_render_texture")
-	public static function applyGlEffectsToRenderTexture(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:cpp.Star<cpp.Void>, a3:cpp.Star<cpp.Void>, a4:cpp.Star<cpp.Void>, a5:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, a6:Int):Int;
+	public static function applyGlEffectsToRenderTexture(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:cpp.Star<cpp.Void>, a3:cpp.Star<cpp.Void>, a4:cpp.Star<cpp.Void>, a5:cpp.RawPointer<cpp.RawConstPointer<cpp.Void>>, a6:Int):Int;
 	@:native("flight_apply_light_exposure")
 	public static function applyLightExposure(a0:Float, a1:Float):Float;
 	@:native("flight_apply_morph_shape_animation_sample")
 	public static function applyMorphShapeAnimationSample(a0:cpp.RawConstPointer<cpp.Float64>, a1:Int, a2:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_apply_node_2d_tween")
-	public static function applyNode2dTween(a0:cpp.Star<cpp.Void>, a1:flight._cpp.FlightNode, a2:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Char>>, a3:cpp.RawConstPointer<cpp.Float64>, a4:Int):Bool;
+	public static function applyNode2dTween(a0:cpp.Star<cpp.Void>, a1:flight._cpp.FlightNode, a2:cpp.RawPointer<cpp.RawConstPointer<cpp.Char>>, a3:cpp.RawConstPointer<cpp.Float64>, a4:Int):Bool;
 	@:native("flight_apply_node_interactive_states")
 	public static function applyNodeInteractiveStates(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_apply_node_order_list")
@@ -236,7 +236,7 @@ private extern class Bindings {
 	@:native("flight_apply_tilemap_import_options")
 	public static function applyTilemapImportOptions(a0:cpp.Star<flight._cpp.raw.types.FlightTilemapRegistry>, a1:cpp.Star<flight._cpp.raw.types.FlightTilesetRegistry>, a2:cpp.Star<cpp.Void>):Void;
 	@:native("flight_apply_wgpu_effects_to_render_texture")
-	public static function applyWgpuEffectsToRenderTexture(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:cpp.Star<cpp.Void>, a3:cpp.Star<cpp.Void>, a4:cpp.Star<cpp.Void>, a5:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, a6:Int):Bool;
+	public static function applyWgpuEffectsToRenderTexture(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:cpp.Star<cpp.Void>, a3:cpp.Star<cpp.Void>, a4:cpp.Star<cpp.Void>, a5:cpp.RawPointer<cpp.RawConstPointer<cpp.Void>>, a6:Int):Bool;
 	#end
 }
 

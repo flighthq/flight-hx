@@ -36,11 +36,11 @@ private extern class Bindings {
 	@:native("flight_select_all_text_input")
 	public static function selectAllTextInput(a0:flight._cpp.FlightNode):Void;
 	@:native("flight_select_audio_resource_url")
-	public static function selectAudioResourceUrl(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, a2:Int, a3:cpp.Star<cpp.Void>):cpp.RawPointer<cpp.Char>;
+	public static function selectAudioResourceUrl(a0:cpp.Star<cpp.Void>, a1:cpp.RawPointer<cpp.RawConstPointer<cpp.Void>>, a2:Int, a3:cpp.Star<cpp.Void>):cpp.RawPointer<cpp.Char>;
 	@:native("flight_select_flight_document_scene")
 	public static function selectFlightDocumentScene(a0:cpp.Star<cpp.Void>, a1:Int, a2:haxe.Int64):cpp.Star<cpp.Void>;
 	@:native("flight_select_gl_compressed_texture_format")
-	public static function selectGlCompressedTextureFormat(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Char>>, a2:Int):Int;
+	public static function selectGlCompressedTextureFormat(a0:cpp.Star<cpp.Void>, a1:cpp.RawPointer<cpp.RawConstPointer<cpp.Char>>, a2:Int):Int;
 	@:native("flight_select_line_at_text_input_index")
 	public static function selectLineAtTextInputIndex(a0:flight._cpp.FlightNode, a1:Int):Void;
 	@:native("flight_select_node")
@@ -52,7 +52,7 @@ private extern class Bindings {
 	@:native("flight_select_scene_3d_forward_lights")
 	public static function selectScene3dForwardLights(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:cpp.Star<cpp.Void>, a3:Int):Void;
 	@:native("flight_select_texture_container")
-	public static function selectTextureContainer(a0:cpp.Star<cpp.Void>, a1:Int, a2:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Char>>, a3:Int):cpp.Star<cpp.Void>;
+	public static function selectTextureContainer(a0:cpp.Star<cpp.Void>, a1:Int, a2:cpp.RawPointer<cpp.RawConstPointer<cpp.Char>>, a3:Int):cpp.Star<cpp.Void>;
 	@:native("flight_select_video_resource_url")
 	public static function selectVideoResourceUrl(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_select_word_at_text_input_index")

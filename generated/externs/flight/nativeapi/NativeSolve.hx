@@ -140,7 +140,7 @@ private extern class Bindings {
 	@:native("flight_solve_point_block__physics3_dslider_joint")
 	public static function solvePointBlock_physics3DsliderJoint(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:cpp.Star<cpp.Void>, a3:cpp.RawConstPointer<cpp.Float64>, a4:Int):Void;
 	@:native("flight_solve_skeleton_2d_constraints")
-	public static function solveSkeleton2dConstraints(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, a3:Int):Void;
+	public static function solveSkeleton2dConstraints(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:cpp.RawPointer<cpp.RawConstPointer<cpp.Void>>, a3:Int):Void;
 	@:native("flight_solve_skeleton_2d_ik_constraint__skeleton2_dik_constraint")
 	public static function solveSkeleton2dIkConstraint_skeleton2DikConstraint(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>):Void;
 	@:native("flight_solve_skeleton_2d_ik_constraint__skeleton2_dpath_constraint")

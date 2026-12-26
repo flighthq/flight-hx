@@ -138,7 +138,7 @@ private extern class Bindings {
 	@:native("flight_remove_storage_item")
 	public static function removeStorageItem(a0:cpp.Star<cpp.Void>, a1:cpp.ConstCharStar, a2:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_remove_storage_items")
-	public static function removeStorageItems(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Char>>, a2:Int, a3:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function removeStorageItems(a0:cpp.Star<cpp.Void>, a1:cpp.RawPointer<cpp.RawConstPointer<cpp.Char>>, a2:Int, a3:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_remove_texture_atlas_region")
 	public static function removeTextureAtlasRegion(a0:cpp.Star<cpp.Void>, a1:Int):Bool;
 	@:native("flight_remove_timeline_frame_script")

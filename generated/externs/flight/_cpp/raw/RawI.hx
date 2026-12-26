@@ -7,9 +7,9 @@ extern class RawI {
 	@:native("flight_index_mesh_geometry_vertices")
 	public static function indexMeshGeometryVertices(arg0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_index_of_bone")
-	public static function indexOfBone(arg0:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, arg1:Int, arg2:cpp.ConstCharStar):Int;
+	public static function indexOfBone(arg0:cpp.RawPointer<cpp.RawConstPointer<cpp.Void>>, arg1:Int, arg2:cpp.ConstCharStar):Int;
 	@:native("flight_index_of_spine_slot")
-	public static function indexOfSpineSlot(arg0:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, arg1:Int, arg2:cpp.ConstCharStar):Int;
+	public static function indexOfSpineSlot(arg0:cpp.RawPointer<cpp.RawConstPointer<cpp.Void>>, arg1:Int, arg2:cpp.ConstCharStar):Int;
 	@:native("flight_init_node_appearance_runtime_trait")
 	public static function initNodeAppearanceRuntimeTrait(arg0:flight._cpp.FlightNode):Bool;
 	@:native("flight_init_node_bounds_rectangle_runtime_trait")

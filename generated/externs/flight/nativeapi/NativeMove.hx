@@ -36,7 +36,7 @@ private extern class Bindings {
 	@:native("flight_move_shell_item_to_trash")
 	public static function moveShellItemToTrash(a0:cpp.Star<cpp.Void>, a1:cpp.ConstCharStar, a2:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, a3:cpp.Star<cpp.Void>):Void;
 	@:native("flight_move_shell_items_to_trash")
-	public static function moveShellItemsToTrash(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Char>>, a2:Int, a3:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, a4:cpp.Star<cpp.Void>):Void;
+	public static function moveShellItemsToTrash(a0:cpp.Star<cpp.Void>, a1:cpp.RawPointer<cpp.RawConstPointer<cpp.Char>>, a2:Int, a3:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, a4:cpp.Star<cpp.Void>):Void;
 	@:native("flight_move_shell_items_to_trash_result_free")
 	public static function moveShellItemsToTrashResultFree(a0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_move_shell_items_to_trash_result_get")

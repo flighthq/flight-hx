@@ -90,9 +90,9 @@ private extern class Bindings {
 	@:native("flight_resolve_bidi_levels")
 	public static function resolveBidiLevels(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:cpp.ConstCharStar, a3:Int):Void;
 	@:native("flight_resolve_color_adjustments_color_matrix")
-	public static function resolveColorAdjustmentsColorMatrix(a0:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, a1:Int):cpp.Star<cpp.Void>;
+	public static function resolveColorAdjustmentsColorMatrix(a0:cpp.RawPointer<cpp.RawConstPointer<cpp.Void>>, a1:Int):cpp.Star<cpp.Void>;
 	@:native("flight_resolve_color_adjustments_color_scale_bias")
-	public static function resolveColorAdjustmentsColorScaleBias(a0:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, a1:Int, a2:cpp.Star<cpp.Void>):Int;
+	public static function resolveColorAdjustmentsColorScaleBias(a0:cpp.RawPointer<cpp.RawConstPointer<cpp.Void>>, a1:Int, a2:cpp.Star<cpp.Void>):Int;
 	@:native("flight_resolve_command_or_control_modifier")
 	public static function resolveCommandOrControlModifier(a0:Int):Int;
 	@:native("flight_resolve_flight_document_scene_tokens")
@@ -130,7 +130,7 @@ private extern class Bindings {
 	@:native("flight_resolve_one_scene3d_resource_texture")
 	public static function resolveOneScene3dResourceTexture(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:cpp.Star<cpp.Void>, a3:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, a4:cpp.Star<cpp.Void>):Void;
 	@:native("flight_resolve_path_regions")
-	public static function resolvePathRegions(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, a3:cpp.RawConstPointer<cpp.SizeT>, a4:Int, a5:Int):Void;
+	public static function resolvePathRegions(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:cpp.RawPointer<cpp.RawConstPointer<cpp.Void>>, a3:cpp.RawConstPointer<cpp.SizeT>, a4:Int, a5:Int):Void;
 	@:native("flight_resolve_scene2d_resources")
 	public static function resolveScene2dResources(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:cpp.Star<cpp.Void>, a3:cpp.Star<cpp.Void>):Void;
 	@:native("flight_resolve_scene3d_resources")
@@ -138,7 +138,7 @@ private extern class Bindings {
 	@:native("flight_resolve_socket_hostname")
 	public static function resolveSocketHostname(a0:cpp.Star<cpp.Void>, a1:cpp.ConstCharStar, a2:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, a3:cpp.Star<cpp.Void>):Void;
 	@:native("flight_resolve_spine_draw_ordering")
-	public static function resolveSpineDrawOrdering(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, a2:Int, a3:Int):Bool;
+	public static function resolveSpineDrawOrdering(a0:cpp.Star<cpp.Void>, a1:cpp.RawPointer<cpp.RawConstPointer<cpp.Void>>, a2:Int, a3:Int):Bool;
 	@:native("flight_resolve_swf_font_units_per_em")
 	public static function resolveSwfFontUnitsPerEm(a0:Int):Float;
 	@:native("flight_resolve_wgpu_mesh_material_renderer__material2_dfields")

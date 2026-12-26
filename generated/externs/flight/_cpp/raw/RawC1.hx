@@ -37,7 +37,7 @@ extern class RawC1 {
 	@:native("flight_create_requirement_list")
 	public static function createRequirementList():cpp.Star<cpp.Void>;
 	@:native("flight_create_requirement_set")
-	public static function createRequirementSet(arg0:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Char>>, arg1:Int, arg2:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function createRequirementSet(arg0:cpp.RawPointer<cpp.RawConstPointer<cpp.Char>>, arg1:Int, arg2:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_create_resolve_scene_3d_resources_options")
 	public static function createResolveScene3dResourcesOptions():cpp.Star<cpp.Void>;
 	@:native("flight_create_resource_load_bytes")
@@ -87,7 +87,7 @@ extern class RawC1 {
 	@:native("flight_create_rive_path_record_from_commands")
 	public static function createRivePathRecordFromCommands(arg0:cpp.RawConstPointer<cpp.UInt8>, arg1:Int, arg2:cpp.RawConstPointer<cpp.Float64>, arg3:Int, arg4:Int, arg5:Int):cpp.Star<cpp.Void>;
 	@:native("flight_create_rive_rich_text")
-	public static function createRiveRichText(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Char>>, arg3:Int, arg4:cpp.Star<cpp.Void>):flight._cpp.FlightNode;
+	public static function createRiveRichText(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:cpp.RawPointer<cpp.RawConstPointer<cpp.Char>>, arg3:Int, arg4:cpp.Star<cpp.Void>):flight._cpp.FlightNode;
 	@:native("flight_create_rive_skin_2d")
 	public static function createRiveSkin2d(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:cpp.RawConstPointer<cpp.Int32>, arg3:Int, arg4:cpp.Star<cpp.Void>, arg5:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_create_rive_weighted_point")
@@ -171,11 +171,11 @@ extern class RawC1 {
 	@:native("flight_create_scene3d_from_glb")
 	public static function createScene3dFromGlb(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_create_scene3d_from_glb_with_core_feature_handlers")
-	public static function createScene3dFromGlbWithCoreFeatureHandlers(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, arg2:Int, arg3:cpp.Star<cpp.Void>, arg4:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function createScene3dFromGlbWithCoreFeatureHandlers(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawPointer<cpp.RawConstPointer<cpp.Void>>, arg2:Int, arg3:cpp.Star<cpp.Void>, arg4:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_create_scene3d_from_gltf")
 	public static function createScene3dFromGltf(arg0:cpp.ConstCharStar, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_create_scene3d_from_gltf_with_core_feature_handlers")
-	public static function createScene3dFromGltfWithCoreFeatureHandlers(arg0:cpp.ConstCharStar, arg1:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, arg2:Int, arg3:cpp.Star<cpp.Void>, arg4:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function createScene3dFromGltfWithCoreFeatureHandlers(arg0:cpp.ConstCharStar, arg1:cpp.RawPointer<cpp.RawConstPointer<cpp.Void>>, arg2:Int, arg3:cpp.Star<cpp.Void>, arg4:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_create_scene3d_from_md2")
 	public static function createScene3dFromMd2(arg0:cpp.RawConstPointer<cpp.UInt8>, arg1:Int, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_create_scene3d_from_md5_mesh")
@@ -269,7 +269,7 @@ extern class RawC1 {
 	@:native("flight_create_set_node_property_command")
 	public static function createSetNodePropertyCommand(arg0:flight._cpp.FlightNode, arg1:cpp.ConstCharStar, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_create_set_node_property_command_batch")
-	public static function createSetNodePropertyCommandBatch(arg0:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, arg1:Int, arg2:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function createSetNodePropertyCommandBatch(arg0:cpp.RawPointer<cpp.RawConstPointer<cpp.Void>>, arg1:Int, arg2:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_create_sfnt_font_table")
 	public static function createSfntFontTable(arg0:Int, arg1:cpp.RawConstPointer<cpp.UInt8>, arg2:Int):cpp.Star<cpp.Void>;
 	@:native("flight_create_sfnt_glyph_bounds")

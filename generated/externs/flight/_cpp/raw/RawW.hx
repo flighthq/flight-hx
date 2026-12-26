@@ -229,7 +229,7 @@ extern class RawW {
 	@:native("flight_write_joint_impulse__physics3_dslider_joint")
 	public static function writeJointImpulse_physics3DsliderJoint(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:Float):Void;
 	@:native("flight_write_path_boolean_contours")
-	public static function writePathBooleanContours(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, arg2:cpp.RawConstPointer<cpp.SizeT>, arg3:Int):Void;
+	public static function writePathBooleanContours(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawPointer<cpp.RawConstPointer<cpp.Void>>, arg2:cpp.RawConstPointer<cpp.SizeT>, arg3:Int):Void;
 	@:native("flight_write_physics_3d_collider_bounds")
 	public static function writePhysics3dColliderBounds(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Void;
 	@:native("flight_write_physics_3d_debug_geometry")
@@ -299,7 +299,7 @@ extern class RawW {
 	@:native("flight_write_row")
 	public static function writeRow(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:Int, arg3:Float, arg4:Float, arg5:Float, arg6:Float, arg7:Float, arg8:Float, arg9:Float, arg10:Float, arg11:Float):Void;
 	@:native("flight_write_shape_command_buffer")
-	public static function writeShapeCommandBuffer(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:cpp.Star<cpp.Void>, arg3:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, arg4:Int):Int;
+	public static function writeShapeCommandBuffer(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:cpp.Star<cpp.Void>, arg3:cpp.RawPointer<cpp.RawConstPointer<cpp.Void>>, arg4:Int):Int;
 	@:native("flight_write_shape_geometry_command_end")
 	public static function writeShapeGeometryCommandEnd(arg0:cpp.Star<cpp.Void>, arg1:Float, arg2:Float, arg3:cpp.ConstCharStar, arg4:cpp.Star<cpp.Void>, arg5:Int):Bool;
 	@:native("flight_write_shell_shortcut_link")

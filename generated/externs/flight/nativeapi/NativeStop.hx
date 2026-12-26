@@ -50,7 +50,7 @@ private extern class Bindings {
 	@:native("flight_stop_node_2d_tween")
 	public static function stopNode2dTween(a0:cpp.ConstStar<flight._cpp.raw.types.FlightNode2DTween>, a1:cpp.Star<cpp.Void>):Void;
 	@:native("flight_stop_node_2d_tweens")
-	public static function stopNode2dTweens(a0:cpp.Star<cpp.Void>, a1:flight._cpp.FlightNode, a2:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Char>>, a3:Int, a4:cpp.Star<cpp.Void>):Void;
+	public static function stopNode2dTweens(a0:cpp.Star<cpp.Void>, a1:flight._cpp.FlightNode, a2:cpp.RawPointer<cpp.RawConstPointer<cpp.Char>>, a3:Int, a4:cpp.Star<cpp.Void>):Void;
 	@:native("flight_stop_spritesheet_player")
 	public static function stopSpritesheetPlayer(a0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_stop_timeline")

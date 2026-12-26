@@ -17,15 +17,15 @@ extern class RawM {
 	@:native("flight_merge_awd2_parse_options")
 	public static function mergeAwd2ParseOptions(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:Int):Void;
 	@:native("flight_merge_gl_render_options")
-	public static function mergeGlRenderOptions(arg0:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, arg1:Int):cpp.Star<cpp.Void>;
+	public static function mergeGlRenderOptions(arg0:cpp.RawPointer<cpp.RawConstPointer<cpp.Void>>, arg1:Int):cpp.Star<cpp.Void>;
 	@:native("flight_merge_mesh_geometries")
-	public static function mergeMeshGeometries(arg0:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, arg1:Int):cpp.Star<cpp.Void>;
+	public static function mergeMeshGeometries(arg0:cpp.RawPointer<cpp.RawConstPointer<cpp.Void>>, arg1:Int):cpp.Star<cpp.Void>;
 	@:native("flight_merge_swf_parse_options")
-	public static function mergeSwfParseOptions(arg0:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, arg1:Int):cpp.Star<cpp.Void>;
+	public static function mergeSwfParseOptions(arg0:cpp.RawPointer<cpp.RawConstPointer<cpp.Void>>, arg1:Int):cpp.Star<cpp.Void>;
 	@:native("flight_merge_text_format")
 	public static function mergeTextFormat(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_merge_wgpu_render_options")
-	public static function mergeWgpuRenderOptions(arg0:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, arg1:Int):cpp.Star<cpp.Void>;
+	public static function mergeWgpuRenderOptions(arg0:cpp.RawPointer<cpp.RawConstPointer<cpp.Void>>, arg1:Int):cpp.Star<cpp.Void>;
 	@:native("flight_mix_physics_3d_friction")
 	public static function mixPhysics3dFriction(arg0:Float, arg1:Float):Float;
 	@:native("flight_mix_physics_3d_restitution")
@@ -33,7 +33,7 @@ extern class RawM {
 	@:native("flight_move_shell_item_to_trash")
 	public static function moveShellItemToTrash(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar, arg2:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, arg3:cpp.Star<cpp.Void>):Void;
 	@:native("flight_move_shell_items_to_trash")
-	public static function moveShellItemsToTrash(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Char>>, arg2:Int, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, arg4:cpp.Star<cpp.Void>):Void;
+	public static function moveShellItemsToTrash(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawPointer<cpp.RawConstPointer<cpp.Char>>, arg2:Int, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, arg4:cpp.Star<cpp.Void>):Void;
 	@:native("flight_move_shell_items_to_trash_result_free")
 	public static function moveShellItemsToTrashResultFree(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_move_shell_items_to_trash_result_get")

@@ -36,19 +36,19 @@ private extern class Bindings {
 	@:native("flight_merge_bounding_sphere")
 	public static function mergeBoundingSphere(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:cpp.Star<cpp.Void>):Void;
 	@:native("flight_merge_gl_render_options")
-	public static function mergeGlRenderOptions(a0:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, a1:Int):cpp.Star<cpp.Void>;
+	public static function mergeGlRenderOptions(a0:cpp.RawPointer<cpp.RawConstPointer<cpp.Void>>, a1:Int):cpp.Star<cpp.Void>;
 	@:native("flight_merge_mesh_geometries")
-	public static function mergeMeshGeometries(a0:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, a1:Int):cpp.Star<cpp.Void>;
+	public static function mergeMeshGeometries(a0:cpp.RawPointer<cpp.RawConstPointer<cpp.Void>>, a1:Int):cpp.Star<cpp.Void>;
 	@:native("flight_merge_rectangle")
 	public static function mergeRectangle(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:cpp.Star<cpp.Void>):Void;
 	@:native("flight_merge_requirement_sets")
-	public static function mergeRequirementSets(a0:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, a1:Int):cpp.Star<cpp.Void>;
+	public static function mergeRequirementSets(a0:cpp.RawPointer<cpp.RawConstPointer<cpp.Void>>, a1:Int):cpp.Star<cpp.Void>;
 	@:native("flight_merge_swf_parse_options")
-	public static function mergeSwfParseOptions(a0:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, a1:Int):cpp.Star<cpp.Void>;
+	public static function mergeSwfParseOptions(a0:cpp.RawPointer<cpp.RawConstPointer<cpp.Void>>, a1:Int):cpp.Star<cpp.Void>;
 	@:native("flight_merge_text_format")
 	public static function mergeTextFormat(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_merge_wgpu_render_options")
-	public static function mergeWgpuRenderOptions(a0:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, a1:Int):cpp.Star<cpp.Void>;
+	public static function mergeWgpuRenderOptions(a0:cpp.RawPointer<cpp.RawConstPointer<cpp.Void>>, a1:Int):cpp.Star<cpp.Void>;
 	#end
 }
 

@@ -40,7 +40,7 @@ private extern class Bindings {
 	@:native("flight_can_share_content")
 	public static function canShareContent(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_can_share_files")
-	public static function canShareFiles(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, a2:Int):Bool;
+	public static function canShareFiles(a0:cpp.Star<cpp.Void>, a1:cpp.RawPointer<cpp.RawConstPointer<cpp.Void>>, a2:Int):Bool;
 	@:native("flight_can_undo_command")
 	public static function canUndoCommand(a0:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_can_undo_text_input")

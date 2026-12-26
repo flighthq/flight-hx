@@ -77,7 +77,7 @@ extern class RawR {
 	@:native("flight_read_chunk_length")
 	public static function readChunkLength(arg0:cpp.RawConstPointer<cpp.UInt8>, arg1:Int, arg2:Int):Int;
 	@:native("flight_read_clipboard")
-	public static function readClipboard(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Char>>, arg2:Int, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, arg4:cpp.Star<cpp.Void>):Void;
+	public static function readClipboard(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawPointer<cpp.RawConstPointer<cpp.Char>>, arg2:Int, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, arg4:cpp.Star<cpp.Void>):Void;
 	@:native("flight_read_clipboard_bookmark")
 	public static function readClipboardBookmark(arg0:cpp.Star<cpp.Void>, arg1:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, arg2:cpp.Star<cpp.Void>):Void;
 	@:native("flight_read_clipboard_format")
@@ -183,7 +183,7 @@ extern class RawR {
 	@:native("flight_read_sfnt_tag")
 	public static function readSfntTag(arg0:cpp.RawConstPointer<cpp.UInt8>, arg1:Int, arg2:Int):cpp.RawPointer<cpp.Char>;
 	@:native("flight_read_shape_command_buffer")
-	public static function readShapeCommandBuffer(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Float64>, arg2:Int, arg3:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, arg4:Int):Bool;
+	public static function readShapeCommandBuffer(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.Float64>, arg2:Int, arg3:cpp.RawPointer<cpp.RawConstPointer<cpp.Void>>, arg4:Int):Bool;
 	@:native("flight_read_shell_shortcut_link")
 	public static function readShellShortcutLink(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar, arg2:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, arg3:cpp.Star<cpp.Void>):Void;
 	@:native("flight_read_spine_binary_boolean")
@@ -199,7 +199,7 @@ extern class RawR {
 	@:native("flight_read_spine_binary_string")
 	public static function readSpineBinaryString(arg0:cpp.Star<cpp.Void>):cpp.RawPointer<cpp.Char>;
 	@:native("flight_read_spine_binary_string_reference")
-	public static function readSpineBinaryStringReference(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Char>>, arg2:Int):cpp.RawPointer<cpp.Char>;
+	public static function readSpineBinaryStringReference(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawPointer<cpp.RawConstPointer<cpp.Char>>, arg2:Int):cpp.RawPointer<cpp.Char>;
 	@:native("flight_read_spine_binary_unsigned_short")
 	public static function readSpineBinaryUnsignedShort(arg0:cpp.Star<cpp.Void>):Int;
 	@:native("flight_read_spine_binary_varint")
@@ -297,7 +297,7 @@ extern class RawR {
 	@:native("flight_register_asset_descriptor")
 	public static function registerAssetDescriptor(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):Void;
 	@:native("flight_register_asset_manifest")
-	public static function registerAssetManifest(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, arg2:Int):Void;
+	public static function registerAssetManifest(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawPointer<cpp.RawConstPointer<cpp.Void>>, arg2:Int):Void;
 	@:native("flight_register_bitmap_font_format")
 	public static function registerBitmapFontFormat(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar, arg2:cpp.Star<cpp.Void>):Void;
 	@:native("flight_register_built_in_collision_pair_tests2d")
@@ -485,7 +485,7 @@ extern class RawR {
 	@:native("flight_register_gl_node_renderer")
 	public static function registerGlNodeRenderer(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar, arg2:cpp.ConstStar<flight._cpp.raw.types.FlightBuiltinGlNodeRenderer>):Void;
 	@:native("flight_register_gl_node_renderers")
-	public static function registerGlNodeRenderers(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Char>>, arg2:cpp.RawConstPointer<cpp.ConstStar<flight._cpp.raw.types.FlightBuiltinGlNodeRenderer>>, arg3:Int):Void;
+	public static function registerGlNodeRenderers(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawPointer<cpp.RawConstPointer<cpp.Char>>, arg2:cpp.RawPointer<cpp.ConstStar<flight._cpp.raw.types.FlightBuiltinGlNodeRenderer>>, arg3:Int):Void;
 	@:native("flight_register_gl_normal_material")
 	public static function registerGlNormalMaterial(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_register_gl_outer_glow_effect")
@@ -719,7 +719,7 @@ extern class RawR {
 	@:native("flight_register_wgpu_node_renderer")
 	public static function registerWgpuNodeRenderer(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar, arg2:cpp.ConstStar<flight._cpp.raw.types.FlightBuiltinWgpuNodeRenderer>):Void;
 	@:native("flight_register_wgpu_node_renderers")
-	public static function registerWgpuNodeRenderers(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Char>>, arg2:cpp.RawConstPointer<cpp.ConstStar<flight._cpp.raw.types.FlightBuiltinWgpuNodeRenderer>>, arg3:Int):Void;
+	public static function registerWgpuNodeRenderers(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawPointer<cpp.RawConstPointer<cpp.Char>>, arg2:cpp.RawPointer<cpp.ConstStar<flight._cpp.raw.types.FlightBuiltinWgpuNodeRenderer>>, arg3:Int):Void;
 	@:native("flight_register_wgpu_outer_glow_effect_padding_resolver")
 	public static function registerWgpuOuterGlowEffectPaddingResolver(arg0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_register_wgpu_outline_effect_padding_resolver")
@@ -885,9 +885,9 @@ extern class RawR {
 	@:native("flight_resolve_bidi_levels")
 	public static function resolveBidiLevels(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.ConstCharStar, arg3:Int):Void;
 	@:native("flight_resolve_color_adjustments_color_matrix")
-	public static function resolveColorAdjustmentsColorMatrix(arg0:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, arg1:Int):cpp.Star<cpp.Void>;
+	public static function resolveColorAdjustmentsColorMatrix(arg0:cpp.RawPointer<cpp.RawConstPointer<cpp.Void>>, arg1:Int):cpp.Star<cpp.Void>;
 	@:native("flight_resolve_color_adjustments_color_scale_bias")
-	public static function resolveColorAdjustmentsColorScaleBias(arg0:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, arg1:Int, arg2:cpp.Star<cpp.Void>):Int;
+	public static function resolveColorAdjustmentsColorScaleBias(arg0:cpp.RawPointer<cpp.RawConstPointer<cpp.Void>>, arg1:Int, arg2:cpp.Star<cpp.Void>):Int;
 	@:native("flight_resolve_gl_mesh_material_renderer__material2_dfields")
 	public static function resolveGlMeshMaterialRenderer_material2Dfields(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_resolve_gl_mesh_material_renderer__material3_dfields")
@@ -905,11 +905,11 @@ extern class RawR {
 	@:native("flight_resolve_one_scene3d_resource_texture")
 	public static function resolveOneScene3dResourceTexture(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, arg4:cpp.Star<cpp.Void>):Void;
 	@:native("flight_resolve_path_regions")
-	public static function resolvePathRegions(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, arg3:cpp.RawConstPointer<cpp.SizeT>, arg4:Int, arg5:Int):Void;
+	public static function resolvePathRegions(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.RawPointer<cpp.RawConstPointer<cpp.Void>>, arg3:cpp.RawConstPointer<cpp.SizeT>, arg4:Int, arg5:Int):Void;
 	@:native("flight_resolve_socket_hostname")
 	public static function resolveSocketHostname(arg0:cpp.Star<cpp.Void>, arg1:cpp.ConstCharStar, arg2:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, arg3:cpp.Star<cpp.Void>):Void;
 	@:native("flight_resolve_spine_draw_ordering")
-	public static function resolveSpineDrawOrdering(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, arg2:Int, arg3:Int):Bool;
+	public static function resolveSpineDrawOrdering(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawPointer<cpp.RawConstPointer<cpp.Void>>, arg2:Int, arg3:Int):Bool;
 	@:native("flight_resolve_swf_font_units_per_em")
 	public static function resolveSwfFontUnitsPerEm(arg0:Int):Float;
 	@:native("flight_resolve_wgpu_mesh_material_renderer__material2_dfields")

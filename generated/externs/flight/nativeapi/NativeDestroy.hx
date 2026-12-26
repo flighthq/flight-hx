@@ -170,7 +170,7 @@ private extern class Bindings {
 	@:native("flight_destroy_accessibility")
 	public static function destroyAccessibility(a0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_destroy_app_menu")
-	public static function destroyAppMenu(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, a2:Int):Void;
+	public static function destroyAppMenu(a0:cpp.Star<cpp.Void>, a1:cpp.RawPointer<cpp.RawConstPointer<cpp.Void>>, a2:Int):Void;
 	@:native("flight_destroy_audio_channel")
 	public static function destroyAudioChannel(a0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_destroy_audio_device")
@@ -270,7 +270,7 @@ private extern class Bindings {
 	@:native("flight_destroy_physics3d_abi_world")
 	public static function destroyPhysics3dAbiWorld(a0:cpp.Star<cpp.Void>, a1:Int):Bool;
 	@:native("flight_destroy_power_keep_awake")
-	public static function destroyPowerKeepAwake(a0:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, a1:Int, a2:cpp.Star<cpp.Void>):Void;
+	public static function destroyPowerKeepAwake(a0:cpp.RawPointer<cpp.RawConstPointer<cpp.Void>>, a1:Int, a2:cpp.Star<cpp.Void>):Void;
 	@:native("flight_destroy_requirement_list")
 	public static function destroyRequirementList(a0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_destroy_sdl_host")

@@ -14,9 +14,9 @@ private extern class Bindings {
 	@:native("flight_index_mesh_geometry_vertices")
 	public static function indexMeshGeometryVertices(a0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_index_of_bone")
-	public static function indexOfBone(a0:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, a1:Int, a2:cpp.ConstCharStar):Int;
+	public static function indexOfBone(a0:cpp.RawPointer<cpp.RawConstPointer<cpp.Void>>, a1:Int, a2:cpp.ConstCharStar):Int;
 	@:native("flight_index_of_spine_slot")
-	public static function indexOfSpineSlot(a0:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, a1:Int, a2:cpp.ConstCharStar):Int;
+	public static function indexOfSpineSlot(a0:cpp.RawPointer<cpp.RawConstPointer<cpp.Void>>, a1:Int, a2:cpp.ConstCharStar):Int;
 	#end
 }
 

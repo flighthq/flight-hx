@@ -324,7 +324,7 @@ private extern class Bindings {
 	@:native("flight_explain_clip_region")
 	public static function explainClipRegion(a0:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_explain_clip_region_contours")
-	public static function explainClipRegionContours(a0:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, a1:cpp.RawConstPointer<cpp.SizeT>, a2:Int):cpp.Star<cpp.Void>;
+	public static function explainClipRegionContours(a0:cpp.RawPointer<cpp.RawConstPointer<cpp.Void>>, a1:cpp.RawConstPointer<cpp.SizeT>, a2:Int):cpp.Star<cpp.Void>;
 	@:native("flight_explain_collision_test2d")
 	public static function explainCollisionTest2d(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_explain_collision_test3d")
@@ -358,13 +358,13 @@ private extern class Bindings {
 	@:native("flight_explain_gl_custom_texture")
 	public static function explainGlCustomTexture(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_explain_gl_effect_application")
-	public static function explainGlEffectApplication(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, a2:Int, a3:Bool, a4:Int):cpp.Star<cpp.Void>;
+	public static function explainGlEffectApplication(a0:cpp.Star<cpp.Void>, a1:cpp.RawPointer<cpp.RawConstPointer<cpp.Void>>, a2:Int, a3:Bool, a4:Int):cpp.Star<cpp.Void>;
 	@:native("flight_explain_gl_effect_padding")
-	public static function explainGlEffectPadding(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, a3:Int):Void;
+	public static function explainGlEffectPadding(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:cpp.RawPointer<cpp.RawConstPointer<cpp.Void>>, a3:Int):Void;
 	@:native("flight_explain_gl_mesh_geometry_uv_sets")
 	public static function explainGlMeshGeometryUvSets(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.UInt32>, a2:Int):cpp.Star<cpp.Void>;
 	@:native("flight_explain_gl_pbr_extensions")
-	public static function explainGlPbrExtensions(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, a2:Int):cpp.Star<cpp.Void>;
+	public static function explainGlPbrExtensions(a0:cpp.Star<cpp.Void>, a1:cpp.RawPointer<cpp.RawConstPointer<cpp.Void>>, a2:Int):cpp.Star<cpp.Void>;
 	@:native("flight_explain_gl_pbr_extensions_result_free")
 	public static function explainGlPbrExtensionsResultFree(a0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_explain_gl_pbr_extensions_result_get")
@@ -524,9 +524,9 @@ private extern class Bindings {
 	@:native("flight_explain_wgpu_device_handle")
 	public static function explainWgpuDeviceHandle(a0:cpp.Star<cpp.Void>):cpp.RawPointer<cpp.Char>;
 	@:native("flight_explain_wgpu_effect_application")
-	public static function explainWgpuEffectApplication(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:cpp.Star<cpp.Void>, a3:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, a4:Int):cpp.Star<cpp.Void>;
+	public static function explainWgpuEffectApplication(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:cpp.Star<cpp.Void>, a3:cpp.RawPointer<cpp.RawConstPointer<cpp.Void>>, a4:Int):cpp.Star<cpp.Void>;
 	@:native("flight_explain_wgpu_effect_padding")
-	public static function explainWgpuEffectPadding(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, a3:Int):Void;
+	public static function explainWgpuEffectPadding(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:cpp.RawPointer<cpp.RawConstPointer<cpp.Void>>, a3:Int):Void;
 	@:native("flight_explain_wgpu_immediate_data")
 	public static function explainWgpuImmediateData(a0:cpp.Star<cpp.Void>, a1:Int):cpp.RawPointer<cpp.Char>;
 	@:native("flight_explain_wgpu_render_registries_misses")

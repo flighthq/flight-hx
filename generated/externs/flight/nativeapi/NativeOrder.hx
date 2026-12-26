@@ -8,7 +8,7 @@ private extern class Bindings {
 	public static function orderModifierStack(a0:hl.Bytes, a1:hl.Bytes, a2:Int):Void;
 	#else
 	@:native("flight_order_modifier_stack")
-	public static function orderModifierStack(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, a2:Int):Void;
+	public static function orderModifierStack(a0:cpp.Star<cpp.Void>, a1:cpp.RawPointer<cpp.RawConstPointer<cpp.Void>>, a2:Int):Void;
 	#end
 }
 

@@ -47,7 +47,7 @@ extern class RawP {
 	@:native("flight_parse_collada_requirements")
 	public static function parseColladaRequirements(arg0:cpp.ConstCharStar):cpp.Star<cpp.Void>;
 	@:native("flight_parse_collada_with_decoders")
-	public static function parseColladaWithDecoders(arg0:cpp.ConstCharStar, arg1:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, arg2:Int, arg3:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function parseColladaWithDecoders(arg0:cpp.ConstCharStar, arg1:cpp.RawPointer<cpp.RawConstPointer<cpp.Void>>, arg2:Int, arg3:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_parse_color_chunk")
 	public static function parseColorChunk(arg0:cpp.RawConstPointer<cpp.UInt8>, arg1:Int, arg2:Int, arg3:Int):cpp.Star<cpp.Void>;
 	@:native("flight_parse_cookie_header")
@@ -73,13 +73,13 @@ extern class RawP {
 	@:native("flight_parse_glb_requirements")
 	public static function parseGlbRequirements(arg0:cpp.RawConstPointer<cpp.UInt8>, arg1:Int):cpp.Star<cpp.Void>;
 	@:native("flight_parse_glb_with_core_feature_handlers")
-	public static function parseGlbWithCoreFeatureHandlers(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, arg2:Int, arg3:cpp.Star<cpp.Void>, arg4:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function parseGlbWithCoreFeatureHandlers(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawPointer<cpp.RawConstPointer<cpp.Void>>, arg2:Int, arg3:cpp.Star<cpp.Void>, arg4:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_parse_gltf")
 	public static function parseGltf(arg0:cpp.ConstCharStar, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_parse_gltf_requirements")
 	public static function parseGltfRequirements(arg0:cpp.ConstCharStar):cpp.Star<cpp.Void>;
 	@:native("flight_parse_gltf_with_core_feature_handlers")
-	public static function parseGltfWithCoreFeatureHandlers(arg0:cpp.ConstCharStar, arg1:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, arg2:Int, arg3:cpp.Star<cpp.Void>, arg4:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function parseGltfWithCoreFeatureHandlers(arg0:cpp.ConstCharStar, arg1:cpp.RawPointer<cpp.RawConstPointer<cpp.Void>>, arg2:Int, arg3:cpp.Star<cpp.Void>, arg4:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_parse_libgdx_atlas_spritesheet")
 	public static function parseLibgdxAtlasSpritesheet(arg0:cpp.ConstCharStar, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_parse_log_level")
@@ -89,7 +89,7 @@ extern class RawP {
 	@:native("flight_parse_md2_requirements")
 	public static function parseMd2Requirements(arg0:cpp.RawConstPointer<cpp.UInt8>, arg1:Int):cpp.Star<cpp.Void>;
 	@:native("flight_parse_md2_with_section_handlers")
-	public static function parseMd2WithSectionHandlers(arg0:cpp.RawConstPointer<cpp.UInt8>, arg1:Int, arg2:cpp.Star<cpp.Void>, arg3:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, arg4:Int):cpp.Star<cpp.Void>;
+	public static function parseMd2WithSectionHandlers(arg0:cpp.RawConstPointer<cpp.UInt8>, arg1:Int, arg2:cpp.Star<cpp.Void>, arg3:cpp.RawPointer<cpp.RawConstPointer<cpp.Void>>, arg4:Int):cpp.Star<cpp.Void>;
 	@:native("flight_parse_md5_anim")
 	public static function parseMd5Anim(arg0:cpp.ConstCharStar, arg1:flight._cpp.FlightNodeArray, arg2:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_parse_md5_anim_requirements")
@@ -99,7 +99,7 @@ extern class RawP {
 	@:native("flight_parse_md5_mesh_requirements")
 	public static function parseMd5MeshRequirements(arg0:cpp.ConstCharStar):cpp.Star<cpp.Void>;
 	@:native("flight_parse_md5_mesh_with_section_handlers")
-	public static function parseMd5MeshWithSectionHandlers(arg0:cpp.ConstCharStar, arg1:cpp.Star<cpp.Void>, arg2:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, arg3:Int):cpp.Star<cpp.Void>;
+	public static function parseMd5MeshWithSectionHandlers(arg0:cpp.ConstCharStar, arg1:cpp.Star<cpp.Void>, arg2:cpp.RawPointer<cpp.RawConstPointer<cpp.Void>>, arg3:Int):cpp.Star<cpp.Void>;
 	@:native("flight_parse_obj")
 	public static function parseObj(arg0:cpp.ConstCharStar, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_parse_obj_material_library")
@@ -107,7 +107,7 @@ extern class RawP {
 	@:native("flight_parse_obj_requirements")
 	public static function parseObjRequirements(arg0:cpp.ConstCharStar, arg1:cpp.Star<cpp.Void>, arg2:Int):cpp.Star<cpp.Void>;
 	@:native("flight_parse_obj_with_material_handlers")
-	public static function parseObjWithMaterialHandlers(arg0:cpp.ConstCharStar, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, arg4:Int):cpp.Star<cpp.Void>;
+	public static function parseObjWithMaterialHandlers(arg0:cpp.ConstCharStar, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.RawPointer<cpp.RawConstPointer<cpp.Void>>, arg4:Int):cpp.Star<cpp.Void>;
 	@:native("flight_parse_rive_document")
 	public static function parseRiveDocument(arg0:cpp.RawConstPointer<cpp.UInt8>, arg1:Int, arg2:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_parse_rive_requirements")
@@ -125,7 +125,7 @@ extern class RawP {
 	@:native("flight_parse_spine_color")
 	public static function parseSpineColor(arg0:cpp.Star<cpp.Void>):Int;
 	@:native("flight_parse_spine_draw_order_timeline")
-	public static function parseSpineDrawOrderTimeline(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Char>>, arg2:Int, arg3:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
+	public static function parseSpineDrawOrderTimeline(arg0:cpp.Star<cpp.Void>, arg1:cpp.RawPointer<cpp.RawConstPointer<cpp.Char>>, arg2:Int, arg3:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_parse_spine_json_requirements")
 	public static function parseSpineJsonRequirements(arg0:cpp.ConstCharStar):cpp.Star<cpp.Void>;
 	@:native("flight_parse_spine_skeleton")

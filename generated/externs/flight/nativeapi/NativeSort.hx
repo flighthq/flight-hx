@@ -12,7 +12,7 @@ private extern class Bindings {
 	@:native("flight_sort_particle_emitter_3d_indices_by_view_depth")
 	public static function sortParticleEmitter3dIndicesByViewDepth(a0:cpp.Star<cpp.Void>, a1:Int, a2:cpp.Star<cpp.Void>, a3:Int, a4:flight._cpp.FlightNode, a5:cpp.RawConstPointer<cpp.Float64>):Bool;
 	@:native("flight_sort_strings")
-	public static function sortStrings(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:cpp.Star<cpp.Void>, a3:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Char>>, a4:Int, a5:cpp.Star<cpp.Void>, a6:cpp.Star<cpp.Void>):Void;
+	public static function sortStrings(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:cpp.Star<cpp.Void>, a3:cpp.RawPointer<cpp.RawConstPointer<cpp.Char>>, a4:Int, a5:cpp.Star<cpp.Void>, a6:cpp.Star<cpp.Void>):Void;
 	#end
 }
 

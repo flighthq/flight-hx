@@ -96,7 +96,7 @@ private extern class Bindings {
 	@:native("flight_format_libgdx_atlas")
 	public static function formatLibgdxAtlas(a0:cpp.Star<cpp.Void>):cpp.RawPointer<cpp.Char>;
 	@:native("flight_format_list")
-	public static function formatList(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Char>>, a3:Int, a4:cpp.Star<cpp.Void>, a5:cpp.Star<cpp.Void>):cpp.RawPointer<cpp.Char>;
+	public static function formatList(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:cpp.RawPointer<cpp.RawConstPointer<cpp.Char>>, a3:Int, a4:cpp.Star<cpp.Void>, a5:cpp.Star<cpp.Void>):cpp.RawPointer<cpp.Char>;
 	@:native("flight_format_net_form_body")
 	public static function formatNetFormBody(a0:cpp.Star<cpp.Void>):cpp.RawPointer<cpp.Char>;
 	@:native("flight_format_number")

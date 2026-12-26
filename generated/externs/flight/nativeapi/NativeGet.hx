@@ -27086,7 +27086,7 @@ private extern class Bindings {
 	@:native("flight_get_midi_subscription_dispose_outcome_release_failed")
 	public static function getMidiSubscriptionDisposeOutcomeReleaseFailed(a0:cpp.Star<cpp.Void>, a1:cpp.RawPointer<Bool>):Bool;
 	@:native("flight_get_modifier_define_key")
-	public static function getModifierDefineKey(a0:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, a1:Int, a2:cpp.Star<cpp.Void>):cpp.RawPointer<cpp.Char>;
+	public static function getModifierDefineKey(a0:cpp.RawPointer<cpp.RawConstPointer<cpp.Void>>, a1:Int, a2:cpp.Star<cpp.Void>):cpp.RawPointer<cpp.Char>;
 	@:native("flight_get_modifier_slot_key_at")
 	public static function getModifierSlotKeyAt(a0:Int):cpp.RawPointer<cpp.Char>;
 	@:native("flight_get_modifier_slot_len")
@@ -28710,7 +28710,7 @@ private extern class Bindings {
 	@:native("flight_get_permission_state")
 	public static function getPermissionState(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:cpp.Star<cpp.Void>, a3:cpp.ConstCharStar, a4:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, a5:cpp.Star<cpp.Void>):Void;
 	@:native("flight_get_permission_states")
-	public static function getPermissionStates(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:cpp.Star<cpp.Void>, a3:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Char>>, a4:Int, a5:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, a6:cpp.Star<cpp.Void>):Void;
+	public static function getPermissionStates(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:cpp.Star<cpp.Void>, a3:cpp.RawPointer<cpp.RawConstPointer<cpp.Char>>, a4:Int, a5:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Char>->Void, cpp.abi.Abi>, a6:cpp.Star<cpp.Void>):Void;
 	@:native("flight_get_permission_states_result_free")
 	public static function getPermissionStatesResultFree(a0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_get_permission_states_result_get")
@@ -34282,7 +34282,7 @@ private extern class Bindings {
 	@:native("flight_get_storage_item_presence")
 	public static function getStorageItemPresence(a0:cpp.Star<cpp.Void>, a1:cpp.ConstCharStar):cpp.Star<cpp.Void>;
 	@:native("flight_get_storage_items")
-	public static function getStorageItems(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Char>>, a2:Int):cpp.Star<cpp.Void>;
+	public static function getStorageItems(a0:cpp.Star<cpp.Void>, a1:cpp.RawPointer<cpp.RawConstPointer<cpp.Char>>, a2:Int):cpp.Star<cpp.Void>;
 	@:native("flight_get_storage_json")
 	public static function getStorageJson(a0:cpp.Star<cpp.Void>, a1:cpp.ConstCharStar, a2:cpp.RawPointer<cpp.RawPointer<cpp.Void>>, a3:cpp.Star<cpp.Void>):Int;
 	@:native("flight_get_storage_json_or")
@@ -36546,7 +36546,7 @@ private extern class Bindings {
 	@:native("flight_get_unpacked_rectangle_explanation_usable_width")
 	public static function getUnpackedRectangleExplanationUsableWidth(a0:cpp.Star<cpp.Void>):Single;
 	@:native("flight_get_unregistered_modifier_kinds")
-	public static function getUnregisteredModifierKinds(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, a3:Int):Void;
+	public static function getUnregisteredModifierKinds(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:cpp.RawPointer<cpp.RawConstPointer<cpp.Void>>, a3:Int):Void;
 	@:native("flight_get_update_info_download_size_bytes")
 	public static function getUpdateInfoDownloadSizeBytes(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>):Bool;
 	@:native("flight_get_update_info_is_mandatory")

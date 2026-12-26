@@ -158,7 +158,7 @@ private extern class Bindings {
 	@:native("flight_build_texture_atlas_region_index")
 	public static function buildTextureAtlasRegionIndex(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>):Void;
 	@:native("flight_build_three_ds_chunk_dispatch")
-	public static function buildThreeDsChunkDispatch(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, a2:Int):Void;
+	public static function buildThreeDsChunkDispatch(a0:cpp.Star<cpp.Void>, a1:cpp.RawPointer<cpp.RawConstPointer<cpp.Void>>, a2:Int):Void;
 	@:native("flight_build_tilemap_layers_from_tiled")
 	public static function buildTilemapLayersFromTiled(a0:cpp.Star<cpp.Void>, a1:Int, a2:cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>, cpp.abi.Abi>, a3:cpp.Star<cpp.Void>, a4:cpp.Star<cpp.Void>):cpp.Star<cpp.Void>;
 	@:native("flight_build_tilemap_layers_from_tiled_result_free")

@@ -766,7 +766,7 @@ private extern class Bindings {
 	@:native("flight_register_asset_descriptor")
 	public static function registerAssetDescriptor(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>):Void;
 	@:native("flight_register_asset_manifest")
-	public static function registerAssetManifest(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, a2:Int):Void;
+	public static function registerAssetManifest(a0:cpp.Star<cpp.Void>, a1:cpp.RawPointer<cpp.RawConstPointer<cpp.Void>>, a2:Int):Void;
 	@:native("flight_register_bitmap_font_format")
 	public static function registerBitmapFontFormat(a0:cpp.Star<cpp.Void>, a1:cpp.ConstCharStar, a2:cpp.Star<cpp.Void>):Void;
 	@:native("flight_register_built_in_collision_face_queries3d")
@@ -992,7 +992,7 @@ private extern class Bindings {
 	@:native("flight_register_gl_node_renderer")
 	public static function registerGlNodeRenderer(a0:cpp.Star<cpp.Void>, a1:cpp.ConstCharStar, a2:cpp.ConstStar<flight._cpp.raw.types.FlightBuiltinGlNodeRenderer>):Void;
 	@:native("flight_register_gl_node_renderers")
-	public static function registerGlNodeRenderers(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Char>>, a2:cpp.RawConstPointer<cpp.ConstStar<flight._cpp.raw.types.FlightBuiltinGlNodeRenderer>>, a3:Int):Void;
+	public static function registerGlNodeRenderers(a0:cpp.Star<cpp.Void>, a1:cpp.RawPointer<cpp.RawConstPointer<cpp.Char>>, a2:cpp.RawPointer<cpp.ConstStar<flight._cpp.raw.types.FlightBuiltinGlNodeRenderer>>, a3:Int):Void;
 	@:native("flight_register_gl_normal_material")
 	public static function registerGlNormalMaterial(a0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_register_gl_outer_glow_effect")
@@ -1130,7 +1130,7 @@ private extern class Bindings {
 	@:native("flight_register_protocol_scheme")
 	public static function registerProtocolScheme(a0:cpp.Star<cpp.Void>, a1:cpp.ConstCharStar):Bool;
 	@:native("flight_register_protocol_schemes")
-	public static function registerProtocolSchemes(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Char>>, a2:Int):Bool;
+	public static function registerProtocolSchemes(a0:cpp.Star<cpp.Void>, a1:cpp.RawPointer<cpp.RawConstPointer<cpp.Char>>, a2:Int):Bool;
 	@:native("flight_register_quad_batch_hit_test")
 	public static function registerQuadBatchHitTest(a0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_register_requirement_catalog_entry")
@@ -1404,7 +1404,7 @@ private extern class Bindings {
 	@:native("flight_register_wgpu_node_renderer")
 	public static function registerWgpuNodeRenderer(a0:cpp.Star<cpp.Void>, a1:cpp.ConstCharStar, a2:cpp.ConstStar<flight._cpp.raw.types.FlightBuiltinWgpuNodeRenderer>):Void;
 	@:native("flight_register_wgpu_node_renderers")
-	public static function registerWgpuNodeRenderers(a0:cpp.Star<cpp.Void>, a1:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Char>>, a2:cpp.RawConstPointer<cpp.ConstStar<flight._cpp.raw.types.FlightBuiltinWgpuNodeRenderer>>, a3:Int):Void;
+	public static function registerWgpuNodeRenderers(a0:cpp.Star<cpp.Void>, a1:cpp.RawPointer<cpp.RawConstPointer<cpp.Char>>, a2:cpp.RawPointer<cpp.ConstStar<flight._cpp.raw.types.FlightBuiltinWgpuNodeRenderer>>, a3:Int):Void;
 	@:native("flight_register_wgpu_normal_material")
 	public static function registerWgpuNormalMaterial(a0:cpp.Star<cpp.Void>):Void;
 	@:native("flight_register_wgpu_outer_glow_effect")

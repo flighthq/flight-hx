@@ -215,9 +215,9 @@ extern class RawA {
 	@:native("flight_apply_gaussian_blur_to_gl_render_textures")
 	public static function applyGaussianBlurToGlRenderTextures(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:cpp.Star<cpp.Void>):Int;
 	@:native("flight_apply_gl_effects_to_render_texture")
-	public static function applyGlEffectsToRenderTexture(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:cpp.Star<cpp.Void>, arg5:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, arg6:Int):Int;
+	public static function applyGlEffectsToRenderTexture(arg0:cpp.Star<cpp.Void>, arg1:cpp.Star<cpp.Void>, arg2:cpp.Star<cpp.Void>, arg3:cpp.Star<cpp.Void>, arg4:cpp.Star<cpp.Void>, arg5:cpp.RawPointer<cpp.RawConstPointer<cpp.Void>>, arg6:Int):Int;
 	@:native("flight_apply_node_2d_tween")
-	public static function applyNode2dTween(arg0:cpp.Star<cpp.Void>, arg1:flight._cpp.FlightNode, arg2:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Char>>, arg3:cpp.RawConstPointer<cpp.Float64>, arg4:Int):Bool;
+	public static function applyNode2dTween(arg0:cpp.Star<cpp.Void>, arg1:flight._cpp.FlightNode, arg2:cpp.RawPointer<cpp.RawConstPointer<cpp.Char>>, arg3:cpp.RawConstPointer<cpp.Float64>, arg4:Int):Bool;
 	@:native("flight_apply_particle_collisions")
 	public static function applyParticleCollisions(arg0:cpp.Star<cpp.Void>, arg1:Int, arg2:cpp.Star<cpp.Void>, arg3:Int, arg4:Int, arg5:cpp.Star<cpp.Void>, arg6:cpp.Star<cpp.Void>):Void;
 	@:native("flight_apply_particle_forces")

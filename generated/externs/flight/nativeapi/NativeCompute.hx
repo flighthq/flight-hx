@@ -266,9 +266,9 @@ private extern class Bindings {
 	@:native("flight_compute_gizmo_alignment_deltas")
 	public static function computeGizmoAlignmentDeltas(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:Int, a3:Int):Void;
 	@:native("flight_compute_gl_effect_capture_geometry")
-	public static function computeGlEffectCaptureGeometry(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:flight._cpp.FlightNode, a3:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, a4:Int):Bool;
+	public static function computeGlEffectCaptureGeometry(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:flight._cpp.FlightNode, a3:cpp.RawPointer<cpp.RawConstPointer<cpp.Void>>, a4:Int):Bool;
 	@:native("flight_compute_gl_effect_padding")
-	public static function computeGlEffectPadding(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, a3:Int):Void;
+	public static function computeGlEffectPadding(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:cpp.RawPointer<cpp.RawConstPointer<cpp.Void>>, a3:Int):Void;
 	@:native("flight_compute_god_rays_accumulation_scale")
 	public static function computeGodRaysAccumulationScale(a0:cpp.Star<cpp.Void>):Single;
 	@:native("flight_compute_god_rays_light_center")
@@ -436,9 +436,9 @@ private extern class Bindings {
 	@:native("flight_compute_uncharted_2_tone_map")
 	public static function computeUncharted2ToneMap(a0:Single):Single;
 	@:native("flight_compute_wgpu_effect_capture_geometry")
-	public static function computeWgpuEffectCaptureGeometry(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:flight._cpp.FlightNode, a3:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, a4:Int):Bool;
+	public static function computeWgpuEffectCaptureGeometry(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:flight._cpp.FlightNode, a3:cpp.RawPointer<cpp.RawConstPointer<cpp.Void>>, a4:Int):Bool;
 	@:native("flight_compute_wgpu_effect_padding")
-	public static function computeWgpuEffectPadding(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:cpp.RawConstPointer<cpp.RawConstPointer<cpp.Void>>, a3:Int):Void;
+	public static function computeWgpuEffectPadding(a0:cpp.Star<cpp.Void>, a1:cpp.Star<cpp.Void>, a2:cpp.RawPointer<cpp.RawConstPointer<cpp.Void>>, a3:Int):Void;
 	@:native("flight_compute_white_balance_multipliers")
 	public static function computeWhiteBalanceMultipliers(a0:cpp.Star<cpp.Void>, a1:Single, a2:Single):Void;
 	@:native("flight_compute_window_device_transform")
