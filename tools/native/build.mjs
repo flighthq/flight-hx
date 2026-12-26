@@ -96,7 +96,8 @@ if (hlInclude) {
       `/IMPLIB:${path.join(coreDirectory, 'flight_hl.lib')}`], { cwd: coreDirectory, encoding: 'utf8' })
     : spawnSync(process.env.CC ?? 'cc', ['-shared', '-fPIC', ...nativeHost.defines.map((define) => '-D' + define), '-I', path.dirname(header), '-I', path.resolve(hlInclude),
       path.join(emitted, 'flight_hl.c'), '-L', path.join(outputRoot, `native/bin/${platform}`), '-lflight_ffi', `-Wl,-rpath,${rpath}`, '-o', destination], { encoding: 'utf8' });
-  if (compile.status !== 0) throw new Error(`HL adapter build failed: ${compile.error ?? ''}${compile.stderr}`);
+  // MSVC reports compile and link errors on stdout.
+  if (compile.status !== 0) throw new Error(`HL adapter build failed: ${compile.error ?? ''}${compile.stdout}${compile.stderr}`);
   if (process.platform !== 'win32') stripShared(destination);
   files.push(`ndll/${platform}/flight.hdll`);
   // Supply the adapter's import library to Lime's Windows HashLink/C linker.
