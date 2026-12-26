@@ -76,8 +76,7 @@ if (target.static) stage(path.join(coreDirectory, target.static), `native/lib/${
 else {
   stage(path.join(coreDirectory, target.shared), `native/bin/${platform}/${target.shared}`);
   if (platform === hostPlatform && process.platform !== 'win32') {
-    const strip = spawnSync('strip', ['-S', path.join(outputRoot, `native/bin/${platform}/${target.shared}`)], { encoding: 'utf8' });
-    if (strip.status !== 0) throw new Error(`Could not strip staged runtime: ${strip.stderr}`);
+    stripShared(path.join(outputRoot, `native/bin/${platform}/${target.shared}`));
   }
   if (target.importLibrary) stage(path.join(coreDirectory, target.importLibrary), `native/lib/${platform}/${target.importLibrary}`);
 }
@@ -98,6 +97,7 @@ if (hlInclude) {
     : spawnSync(process.env.CC ?? 'cc', ['-shared', '-fPIC', ...nativeHost.defines.map((define) => '-D' + define), '-I', path.dirname(header), '-I', path.resolve(hlInclude),
       path.join(emitted, 'flight_hl.c'), '-L', path.join(outputRoot, `native/bin/${platform}`), '-lflight_ffi', `-Wl,-rpath,${rpath}`, '-o', destination], { encoding: 'utf8' });
   if (compile.status !== 0) throw new Error(`HL adapter build failed: ${compile.error ?? ''}${compile.stderr}`);
+  if (process.platform !== 'win32') stripShared(destination);
   files.push(`ndll/${platform}/flight.hdll`);
   // Supply the adapter's import library to Lime's Windows HashLink/C linker.
   if (target.importLibrary) stage(path.join(coreDirectory, 'flight_hl.lib'), `ndll/${platform}/flight.lib`);
@@ -119,3 +119,8 @@ mkdirSync(path.join(outputRoot, 'native/artifacts'), { recursive: true });
 writeFileSync(path.join(outputRoot, `native/artifacts/${platform}.json`), `${JSON.stringify(manifest, null, 2)}\n`);
 process.stdout.write(`Staged ${platform} ${profile}: ${files.length} files${hlInclude ? ', including flight.hdll' : ''}. Binaries are ignored by Git.\n`);
 
+// Drops debug information and local symbols; the dynamic exports C, HashLink and HL/C call stay.
+function stripShared(filename) {
+  const strip = spawnSync('strip', [process.platform === 'darwin' ? '-x' : '--strip-unneeded', filename], { encoding: 'utf8' });
+  if (strip.status !== 0) throw new Error(`Could not strip ${path.basename(filename)}: ${strip.stderr}`);
+}
