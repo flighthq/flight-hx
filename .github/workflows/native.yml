@@ -7,7 +7,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   desktop:
-    name: ${{ matrix.platform }} cpp + HL + Lime
+    name: ${{ matrix.platform }} cpp + Lime, HL where Lime has it
     runs-on: ${{ matrix.os }}
     timeout-minutes: 45
     strategy:
@@ -16,6 +16,7 @@ jobs:
         include:
           # Linux executes the same gate in ci.yml's complete check.
           - { os: macos-15-intel, platform: Mac64 }
+          - { os: macos-15, platform: MacArm64 }
           - { os: windows-2025, platform: Windows64 }
     steps:
       - uses: actions/checkout@v4
@@ -41,7 +42,11 @@ jobs:
       # HashLink layouts belong to this ABI, not the checked-in Linux host.
       - run: npm run generate
       - run: npm run gate:surface
-      - run: npm run native:build:test
+      - if: matrix.platform != 'MacArm64'
+        run: npm run native:build:test
+      # Lime has no HashLink runtime for Apple Silicon.
+      - if: matrix.platform == 'MacArm64'
+        run: npm run native:build:test -- --without-hl
       - run: npm run gate:package
       - run: npm run gate:native-runtime
       - run: npm run package:haxelib
