@@ -13,8 +13,9 @@ implementation instead.
 - **The full Flight API.** The checked-in bindings, header and binaries use
   Flight's `native` feature: every desktop host section (SDL and its services,
   Winit, shell, canvas, GL/WGPU video and canvas images, headless, HTTP, IPC,
-  audio and image codecs, text, GLSL-to-WGSL). `--host-profile core` and
-  `--features a,b` build other selections.
+  audio and image codecs, text, GLSL-to-WGSL) on desktops. iOS and Android use
+  the SDK without host sections. `--host-profile core` and `--features a,b`
+  build other selections.
 - **API layers.** `flight.<Module>` functions are the public API on every target.
   `flight.nativeapi` adds every C function, grouped by verb, with typed handles
   shared by HashLink and hxcpp. See README "API layers".

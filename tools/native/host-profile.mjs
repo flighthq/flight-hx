@@ -18,10 +18,18 @@ const profiles = {
 
 export const defaultHostProfile = 'full';
 
+// Flight 0.8.0 builds `native` only for desktops: its Winit host does not compile for iOS, and
+// iOS and Android apps already own their window and loop through Lime. Mobile platforms take
+// the SDK without host sections by default.
+const mobilePlatforms = new Set(['iPhoneOSArm64', 'iPhoneSimulator64', 'iPhoneSimulatorArm64', 'AndroidArm64', 'Android64']);
+export function defaultProfileFor(platform) {
+  return mobilePlatforms.has(platform) ? 'core' : defaultHostProfile;
+}
+
 // A profile plus any extra Cargo features (`--features a,b`). Only the default profile with no
 // extras writes the checked-in tree; any other selection is staged under
 // `.artifacts/host-profiles/<name>` so it never replaces the shipped bindings by accident.
-export function hostProfile(root, name = defaultHostProfile, extraFeatures = []) {
+export function hostProfile(root, name = defaultHostProfile, extraFeatures = [], platform = nativeHostPlatform) {
   if (!Object.hasOwn(profiles, name)) {
     throw new Error('Unknown Flight host profile: ' + name + '. Use ' + Object.keys(profiles).join(' or ') + '.');
   }
@@ -31,7 +39,7 @@ export function hostProfile(root, name = defaultHostProfile, extraFeatures = [])
   const features = [...new Set([...profiles[name], ...extraFeatures])].sort();
   const extras = features.filter((feature) => !profiles[name].includes(feature));
   const label = extras.length ? name + '+' + extras.join('+') : name;
-  const checkedIn = name === defaultHostProfile && !extras.length;
+  const checkedIn = name === defaultProfileFor(platform) && !extras.length;
   const artifactRoot = checkedIn ? root : path.join(root, '.artifacts', 'host-profiles', label);
   return {
     name: label, features, artifactRoot,
@@ -56,7 +64,8 @@ export function hostProfileArguments(root, args) {
       index++;
     } else rest.push(args[index]);
   }
-  return { host: hostProfile(root, name, extras), rest };
+  const platform = args.includes('--platform') ? args[args.indexOf('--platform') + 1] : nativeHostPlatform;
+  return { host: hostProfile(root, name ?? defaultProfileFor(platform), extras, platform), rest };
 }
 
 // The optional sections the header actually declares (FLIGHT_HOST_*, FLIGHT_GL,

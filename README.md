@@ -37,6 +37,11 @@ freeVector2(vector);
 | HashLink, HashLink/C | Linux x64, macOS x64, Windows x64 |
 | JavaScript | ESM, bundled against Flight's `@flighthq/*` packages |
 
+Desktop binaries include every Flight host (SDL, Winit, shell, codecs, text,
+canvas, GL and WGPU video). iOS and Android binaries are the Flight SDK without
+host sections, since Lime owns the window and loop there; their bindings leave
+out the desktop host APIs.
+
 Windows binaries are x64: pass `-D HXCPP_M64` to plain hxcpp builds, or `-64` to
 Lime (`lime test windows -64`). For Android with Lime, exclude ARMv7:
 

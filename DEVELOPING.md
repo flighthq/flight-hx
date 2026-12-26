@@ -33,7 +33,10 @@ npm run native:build -- --features host-openal
 npm run package:haxelib -- --features host-openal
 ```
 
-`--host-profile core` selects the SDK without host sections.
+`--host-profile core` selects the SDK without host sections. It is the default
+for iOS and Android: Flight 0.8.0's `native` feature does not build there (its
+Winit host does not compile for iOS). A release platform built with `core` ships
+its own header and its subset of the bindings.
 
 ## Binaries
 

@@ -28,7 +28,9 @@ implementation backend or local C++ SDK adapters.
 - `tools/native/host-profile.mjs` names the flight-ffi Cargo features a build uses.
   The checked-in externs, header and binaries use `full` (Flight's `native`
   feature, every desktop host section); `--host-profile core` and `--features a,b`
-  stage other selections under `.artifacts/host-profiles/`. Provenance and
+  stage other selections under `.artifacts/host-profiles/`. iOS and Android default
+  to `core` (Flight 0.8.0's `native` does not build there) and ship their own
+  header plus a subset of the bindings. Provenance and
   manifests record the features and the `FLIGHT_HOST_*` sections they produced.
   Flight picks some sections by target OS (system codecs; no Unix IPC on Windows),
   so a release platform header may differ from Linux's by whole sections only

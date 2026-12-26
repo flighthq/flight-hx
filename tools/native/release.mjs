@@ -6,7 +6,7 @@ import { digest, patchIdentity } from '../flight-source.mjs';
 import { nativePayload, platformExterns } from './artifacts.mjs';
 import { bindingSection, headerSectionDifference, platformHeader } from './header-sections.mjs';
 import { noticesFile } from './notices.mjs';
-import { hostProfile, sameHost } from './host-profile.mjs';
+import { defaultProfileFor, hostProfile, sameHost } from './host-profile.mjs';
 
 const desktop = ['Linux64', 'Mac64', 'MacArm64', 'Windows64'];
 const ios = ['iPhoneOSArm64', 'iPhoneSimulator64', 'iPhoneSimulatorArm64'];
@@ -52,7 +52,7 @@ export function releasePayload(root, inputs, { includeIos = false, includeAndroi
     const provenance = path.join(input, externs, provenanceFile);
     const provenanceBytes = readFileSync(provenance);
     const spec = JSON.parse(provenanceBytes);
-    if (spec.schema !== 'flight-hx-rust-externs/1' || !sameHost(spec.nativeHost, hostProfile(root)) ||
+    if (spec.schema !== 'flight-hx-rust-externs/1' || !sameHost(spec.nativeHost, hostProfile(root, defaultProfileFor(platform), [], platform)) ||
         JSON.stringify(spec.source) !== JSON.stringify(source) ||
         digest(provenanceBytes) !== manifest.externProvenanceSha256 ||
         !sha256.test(spec.nativeHeaderSha256) || !sha256.test(spec.ffiNamesSha256)) {
@@ -76,6 +76,14 @@ export function releasePayload(root, inputs, { includeIos = false, includeAndroi
         throw new Error(`Binding inventory differs from the shared release inventory for ${platform}`);
       }
       archive.set(path.join(platformExterns('', platform), provenanceFile), provenance);
+    } else if (spec.nativeHost.name !== base.spec.nativeHost.name) {
+      // A platform built with a smaller Flight feature set (iOS and Android use `core`) has its own
+      // header, whose shared declarations also differ, and a subset of the shared bindings.
+      for (const filename of files.keys()) {
+        if (!base.files.has(filename)) throw new Error(`Binding ${filename} is only for ${platform}, outside the shared bindings`);
+      }
+      archive.set(path.join(platformExterns('', platform), provenanceFile), provenance);
+      archive.set(platformHeader(platform), path.join(input, header));
     } else {
       const { added, removed } = headerSectionDifference(base.header, headerText, platform);
       const baseNames = cSymbols(base.header);

@@ -3,7 +3,7 @@ import { mkdtempSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSyn
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { test } from 'node:test';
-import { hostProfile } from '../native/host-profile.mjs';
+import { hostProfile, hostProfileArguments } from '../native/host-profile.mjs';
 import { generate } from './generate.mjs';
 import { assertPortablePaths } from './portable-paths.mjs';
 
@@ -177,4 +177,16 @@ test('generates a cross-compiled platform from its own C header, without native 
   const provenance = JSON.parse(readFileSync(path.join(state.output, 'provenance.json'), 'utf8'));
   assert.equal(provenance.nativeTarget, 'aarch64-linux-android');
   assert.ok(!('offsetsSha256' in provenance));
+});
+
+test('iOS and Android default to the core profile, desktops to full', () => {
+  const root = path.join(tmpdir(), 'flight-profile');
+  const mobile = hostProfileArguments(root, ['--platform', 'iPhoneOSArm64']);
+  assert.equal(mobile.host.name, 'core');
+  assert.deepEqual(mobile.host.features, []);
+  assert.equal(mobile.host.artifactRoot, root);
+  assert.deepEqual(mobile.rest, ['--platform', 'iPhoneOSArm64']);
+  assert.equal(hostProfileArguments(root, ['--platform', 'Windows64']).host.name, 'full');
+  const fullOnMobile = hostProfileArguments(root, ['--platform', 'AndroidArm64', '--host-profile', 'full']).host;
+  assert.notEqual(fullOnMobile.artifactRoot, root);
 });
