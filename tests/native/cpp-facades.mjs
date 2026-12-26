@@ -5,8 +5,8 @@ import os from 'node:os';
 import path from 'node:path';
 import { testEnvironment } from '../../tools/native/test-environment.mjs';
 
-// Builds an hxcpp program that calls every public native facade (`flight.<Module>.<function>`) once
-// and names every enum value, then links it against the staged Flight library. Each argument is a
+// Builds an hxcpp program that calls every public native facade (`flight.<Module>.<function>`) and
+// every `flight.nativeapi` function once and names every enum value, then links it against the staged Flight library. Each argument is a
 // local of the facade's declared parameter type, as a consumer would pass it: C++ accepts a null
 // literal as any pointer even where it rejects the declared type. Nothing runs; the check is that
 // every facade compiles as C++ and every C symbol it calls links.
@@ -43,6 +43,27 @@ for (const filename of readdirSync(facades).filter((name) => name.endsWith('.hx'
   classes.push(`F_${module}`);
   writeFileSync(path.join(sources, `F_${module}.hx`), `import flight.*;\n\n@:keep class F_${module} {\n${calls.join('\n')}\n}\n`);
 }
+// flight.nativeapi: every C function grouped by verb, with boxed handles identical on HL and hxcpp.
+const nativeApi = path.join(facades, 'nativeapi');
+let nativeApiCount = 0;
+for (const filename of readdirSync(nativeApi).filter((name) => /^Native\w+\.hx$/u.test(name)).sort()) {
+  const module = filename.slice(0, -3);
+  const text = readFileSync(path.join(nativeApi, filename), 'utf8');
+  const body = text.slice(text.indexOf(`class ${module} {`));
+  const calls = [];
+  for (const match of body.matchAll(/^\tpublic static inline function (\w+)\((.*)\):(.*) \{$/gmu)) {
+    const types = splitParameters(match[2]).map((param) => param.slice(param.indexOf(':') + 1));
+    const locals = types.map((type, index) => `var a${index}:${type} = ${initialValue(type)};`).join(' ');
+    const args = types.map((_, index) => `a${index}`).join(', ');
+    const result = match[3] === 'Void' ? '' : 'var result = ';
+    calls.push(`  static function call_${match[1]}() { ${locals} ${result}flight.nativeapi.${module}.${match[1]}(${args}); }`);
+  }
+  if (!calls.length) continue;
+  nativeApiCount += calls.length;
+  classes.push(`N_${module}`);
+  writeFileSync(path.join(sources, `N_${module}.hx`), `@:keep class N_${module} {\n${calls.join('\n')}\n}\n`);
+}
+assert.ok(nativeApiCount > 1000, `Only ${nativeApiCount} flight.nativeapi functions found`);
 valueCount = enumValues.length;
 writeFileSync(path.join(sources, 'F_Enums.hx'),
   `@:keep class F_Enums {\n  static function values():Array<Int> return [\n    ${enumValues.join(',\n    ')}\n  ];\n}\n`);
@@ -63,7 +84,7 @@ if (build.status !== 0) {
     ? `${failures.length} public facades do not compile on hxcpp:\n${failures.join('\n')}\nFull log: ${path.join(work, 'build.log')}`
     : `hxcpp facade build failed:\n${log.slice(-6000)}`);
 }
-process.stdout.write(`hxcpp facades: ${functionCount} public functions and ${valueCount} enum values compile and link. Artifacts: ${work}\n`);
+process.stdout.write(`hxcpp facades: ${functionCount} public functions, ${nativeApiCount} flight.nativeapi functions and ${valueCount} enum values compile and link. Artifacts: ${work}\n`);
 
 // Splits `a:T, b:Map<K, V>` at top-level commas; `->` inside a `cpp.Function` type is an arrow.
 function splitParameters(text) {
@@ -97,7 +118,7 @@ function initialValue(type) {
 // Maps each C++ error in a generated `F_<Module>.cpp` back to the `call_<function>` around it.
 function failingFacades(log, output) {
   const failures = new Map();
-  for (const match of log.matchAll(/(?:^|[\s/\\])src[/\\](F_\w+)\.cpp[:(](\d+)[^\n]*?error[^\n]*?: (.*)$/gmu)) {
+  for (const match of log.matchAll(/(?:^|[\s/\\])src[/\\]([FN]_\w+)\.cpp[:(](\d+)[^\n]*?error[^\n]*?: (.*)$/gmu)) {
     let lines;
     try {
       lines = readFileSync(path.join(output, 'src', `${match[1]}.cpp`), 'utf8').split('\n');

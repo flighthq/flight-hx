@@ -58,7 +58,9 @@ class Native {
           switch type {
             case TClassDecl(reference):
               final declaration = reference.get();
-              if (declaration.isExtern && declaration.pack[0] == 'flight' && declaration.pack[1] == '_cpp') {
+              // flight._cpp and the flight.nativeapi bindings call the C functions directly.
+              if (declaration.isExtern && declaration.pack[0] == 'flight'
+                  && (declaration.pack[1] == '_cpp' || declaration.pack[1] == 'nativeapi')) {
                 declaration.meta.add(':include', [macro 'flight_ffi.h'], declaration.pos);
                 declaration.meta.add(':unreflective', [], declaration.pos);
               }
