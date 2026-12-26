@@ -12,7 +12,7 @@ and patch hashes.
 
 ## Consume
 
-The haxelib name is `flight`. The `0.8.0-alpha.1` ZIP contains the Haxe bindings for
+The haxelib name is `flight`. The `0.8.0` ZIP contains the Haxe bindings for
 JavaScript, HashLink, and hxcpp. Install it and add `-lib flight` or use this
 in a Lime project:
 
@@ -87,6 +87,33 @@ Flight verifies native Haxe extern signatures against the generated C header
 and HashLink shim. The upstream policy still lists retained callbacks and
 selected native carriers that require dedicated Haxe support. Flight provides
 desktop and headless C APIs through optional Cargo features.
+
+## API layers
+
+Build on these, in this order:
+
+- **`flight.<Module>` functions** (`import flight.Math;`, then `lerp(0, 10, 0.25)`)
+  are the public API, with the same names on JavaScript, HashLink and hxcpp.
+  On JavaScript they take Flight's logical values: objects, arrays, options and
+  functions. On HashLink and hxcpp they follow the C ABI: an array is a pointer
+  and a length, results larger than a scalar are written through out-parameters,
+  and handles must be released (see above). One source serves HashLink and
+  hxcpp; code shared with JavaScript needs `#if js` where signatures differ.
+- **`flight.nativeapi`** has every C function, grouped by its verb
+  (`NativeCreate.createVector2`, `NativeFree.freeVector2`), with typed handles that
+  are the same on HashLink and hxcpp. Use it for a C function the module
+  functions do not cover.
+- `flight._js`, `flight._hl` and `flight._cpp` are the generated layers below
+  both. Their names (such as `flight._cpp.raw.RawG*` shards) change between
+  Flight releases; do not depend on them.
+
+Callbacks: on hxcpp a callback parameter takes a C function pointer and a
+context pointer. Pass a static function with
+`cpp.Function.fromStaticFunction(...)`; Haxe closures are not supported yet. On
+HashLink the same parameters are raw pointers (`hl.Bytes`) that Haxe code cannot
+create, so the callback-taking functions (30 in Flight 0.8.0) are usable only
+with function pointers from other native code. JavaScript takes ordinary
+functions.
 
 ## Flight host features
 
@@ -334,7 +361,7 @@ node tools/externs/generate.mjs --fetch-dependencies
 npm run native:build -- --platform AndroidArm64
 npm run native:build -- --platform Android64
 npm run package:haxelib
-npm run gate:android -- --archive dist/flight-0.8.0-alpha.1.zip
+npm run gate:android -- --archive dist/flight-0.8.0.zip
 ```
 
 The gate uses a connected device or emulator. Append `--build-only` to check
@@ -349,7 +376,7 @@ npm run rehydrate                  # pinned Rust Flight workspace
 npm run generate -- --allow-network # initial Cargo dependency downloads
 npm run native:build               # release binary + HL adapter for this host
 npm run check                      # offline generation, package and runtime checks
-npm run package:haxelib            # dist/flight-0.8.0-alpha.1.zip
+npm run package:haxelib            # dist/flight-0.8.0.zip
 ```
 
 Use Rust 1.96.0 as pinned in `rust-toolchain.toml`. The tools recognize a local

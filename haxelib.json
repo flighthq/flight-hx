@@ -8,12 +8,13 @@
     "externs",
     "flight",
     "haxe",
+    "hl",
     "javascript"
   ],
   "description": "Haxe externs from Flight Rust: native C ABI and JS/ESM bindings.",
-  "version": "0.8.0-alpha.1",
+  "version": "0.8.0",
   "classPath": "lib",
-  "releasenote": "Refresh JavaScript ESM, HashLink, and hxcpp bindings for the Flight 0.8.0 development snapshot.",
+  "releasenote": "Bindings for Flight 0.8.0: the full Flight API on HashLink, HashLink/C and hxcpp through its native C ABI, and on JavaScript through its ESM packages. See CHANGELOG.md.",
   "contributors": [
     "singmajesty"
   ],
