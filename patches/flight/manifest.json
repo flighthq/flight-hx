@@ -1,6 +1,7 @@
 {
   "sourceCommit": "5b2a561c5ce5b31dd3b176a5ab6b5e246d9cf603",
   "patches": [
-    "patches/flight/0026-hxcpp-typed-pointer-params.patch"
+    "patches/flight/0026-hxcpp-typed-pointer-params.patch",
+    "patches/flight/0027-hxcpp-facade-callbacks-and-typed-handles.patch"
   ]
 }

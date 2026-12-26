@@ -7,6 +7,10 @@
       {
         "path": "patches/flight/0026-hxcpp-typed-pointer-params.patch",
         "sha256": "3f2c9260bb384d29680ef95755bfb0df9e3e51247a83727dd867156bcd05af8c"
+      },
+      {
+        "path": "patches/flight/0027-hxcpp-facade-callbacks-and-typed-handles.patch",
+        "sha256": "4e240e98c876c6fe5fe0fce196ef0638f429ea10ba7687a9901ebaf7b05df39a"
       }
     ]
   },
@@ -236,7 +240,7 @@
     },
     {
       "path": "flight/Animation.hx",
-      "sha256": "0436ea68686e27eb989c1a14a6958e907f8c5b8d46fc950848b9093c1ab41895"
+      "sha256": "f55be6d305fd21acabff1aaf02d4d57fd2a447b8c9a454762689987afe890d67"
     },
     {
       "path": "flight/AnimationBlendTree.hx",
@@ -328,7 +332,7 @@
     },
     {
       "path": "flight/App.hx",
-      "sha256": "a4fe30a69acdd425d783d2f5316ffcfcf73611b66b4b9e8572c3821e6df042bf"
+      "sha256": "a29bf7ee3f10b4e4f5c351fdc72e890f04b01f4879c53651817fa42a8af19fe1"
     },
     {
       "path": "flight/AppActivationPolicy.hx",
@@ -2264,7 +2268,7 @@
     },
     {
       "path": "flight/ContentParserInputKind.hx",
-      "sha256": "1572ed198d0d7a1239e551aba442b3009ef55bc27ed59dea3aa940677650b253"
+      "sha256": "c58d384f8538c6d14b1d1eb4d4a1de277379ea3db0f3c1c4013263d2266f15bc"
     },
     {
       "path": "flight/ContourOrientation.hx",
@@ -2560,7 +2564,7 @@
     },
     {
       "path": "flight/Easing.hx",
-      "sha256": "0a1ce3fd860e3f3265b11f523c059c69c74e8dbf987b90fd2680eeb66a6aec6b"
+      "sha256": "7e1d542e65168698e01d55b0cef2bc9dcd3ed655e5ccf80bf65dd5beeff3eb95"
     },
     {
       "path": "flight/EasingFunction.hx",
@@ -5988,7 +5992,7 @@
     },
     {
       "path": "flight/Math.hx",
-      "sha256": "81a15d184ad3bd74b29ccd4b76129cc68a756202deb688074f9d6538c3fd07f5"
+      "sha256": "3824c62ccefb9efdb093f3897e820eb02bd7f6547a720263c9949d0150c74a23"
     },
     {
       "path": "flight/Matrix.hx",
@@ -6676,7 +6680,7 @@
     },
     {
       "path": "flight/Node.hx",
-      "sha256": "9f239e0b86db603907a57d5fbc1abbc730d826914403351570443741c0e31f6e"
+      "sha256": "0cd4bc3e3370e464dd6f408bf5e167d116ed63621f5654d58a4a8b60bce3cdb8"
     },
     {
       "path": "flight/Node2D.hx",
@@ -7208,7 +7212,7 @@
     },
     {
       "path": "flight/Particles.hx",
-      "sha256": "d9798fb9d4e6a88cdc30c041e534e69aa4b7daf40c2b277ea343e2f209e47ef4"
+      "sha256": "93b958ab78fd19b1b6865a48b1292467668e31a964f980bcaa787c6b3a48cc66"
     },
     {
       "path": "flight/ParticlesFormats.hx",
@@ -7392,7 +7396,7 @@
     },
     {
       "path": "flight/Physics2DBodyType.hx",
-      "sha256": "ad98dc556d38f7c7e71f79d1ba4067c04c5de955732d56c4f6ead14f61ed76b8"
+      "sha256": "6af129004a14ae9d9f1035b08929ce680eed712b09465decdd402f46f1de8a9c"
     },
     {
       "path": "flight/Physics2DBrokenJoint.hx",
@@ -8076,7 +8080,7 @@
     },
     {
       "path": "flight/QuadBatch.hx",
-      "sha256": "3252b220fb8b54bdc1d564b47c7e125caaec1c72ec871475f7a3896df3c299b6"
+      "sha256": "c9f95fe95d1dd0d2c819c7b815c83b84eb4c7d15e9a4e3ef0f6b4684a6e42c5a"
     },
     {
       "path": "flight/QuadBatchData.hx",
@@ -8328,7 +8332,7 @@
     },
     {
       "path": "flight/Requirement.hx",
-      "sha256": "9e0156e4b9c870b70421449d3cbb8f01d15cb31b932a498fbb312c425aeae39a"
+      "sha256": "3b7a416a82f94b47a6d74f053cbc7c52543edbd9717161e0d943d47bfba6047f"
     },
     {
       "path": "flight/RequirementBackend.hx",
@@ -10028,7 +10032,7 @@
     },
     {
       "path": "flight/SpritesheetDocumentVariant.hx",
-      "sha256": "fc6a09ff9c897574fa8bb3772b3bd978e1eb5616d49099013cc8740db6d364e8"
+      "sha256": "d9b4bc65dce124d7601211482ef885ea21c2fdedb97b4feb44733d91a73d6c64"
     },
     {
       "path": "flight/SpritesheetFormatDescriptor.hx",
@@ -17052,11 +17056,11 @@
     },
     {
       "path": "flight/_cpp/NodeInteractionState.hx",
-      "sha256": "90d1c502421a2d861a2456c8a560ffdda47da78c39ff3a3713c25c6b3d438bed"
+      "sha256": "6756260d95c0c1aed8665e264d7819c56572a7467b523a6db11a41204fd2c8b5"
     },
     {
       "path": "flight/_cpp/NodeInteractionStateRef.hx",
-      "sha256": "df433bff94f103f119693e1e1a85262e24b1144248e4335cae33ed14ebb17825"
+      "sha256": "88cab5a6c1a036e90586c34ace2716e872a526851c04068af32ad53ef3e5206e"
     },
     {
       "path": "flight/_cpp/NodeInteractiveStateBinding.hx",
@@ -20880,7 +20884,7 @@
     },
     {
       "path": "flight/_cpp/WgpuEffectRunner.hx",
-      "sha256": "aaf9b871f32e96cd3b0782026b3d3cf1ae9bd77ebe076202aba184263585ddb7"
+      "sha256": "e1c1b41cc2b7ebb5c898952fbc8b1509b2beaa89c5ed358f3178ee04a458141a"
     },
     {
       "path": "flight/_cpp/WgpuEffectState.hx",
@@ -21016,7 +21020,7 @@
     },
     {
       "path": "flight/_cpp/WgpuShapeRasterizer.hx",
-      "sha256": "4ff83853affd986e4d083b68f5e39b5294b3c7f0325940b6407e259b8b1c2aca"
+      "sha256": "91887a8473fe729fb6119d31391b24454817babb190a3b473e21c04a43bca919"
     },
     {
       "path": "flight/_cpp/WgpuShapeRendererData.hx",
@@ -21056,7 +21060,7 @@
     },
     {
       "path": "flight/_cpp/WgpuVelocityWriter.hx",
-      "sha256": "f11368242c5e6a9ec0a51099628efad001e14aabcc619c5674409369bd522609"
+      "sha256": "2fd31d96d28c600ee5cdb02dd2bfbcc6d7d1de2820fe7701b00793017882165d"
     },
     {
       "path": "flight/_cpp/WgpuVertexBufferLayoutRecord.hx",
@@ -21268,7 +21272,7 @@
     },
     {
       "path": "flight/_cpp/_fn/App.hx",
-      "sha256": "71a7cf411cb8902ea5e3bb5c0b284fcf468ea290508e52c326c1dd093778ef86"
+      "sha256": "e26639aead4fda3ec69a7b6ef08d070f8d167075e04e496036237bde27faccdc"
     },
     {
       "path": "flight/_cpp/_fn/Assets.hx",
@@ -21444,7 +21448,7 @@
     },
     {
       "path": "flight/_cpp/_fn/HostGl.hx",
-      "sha256": "e71d1a31df062daa717b3e40af4be2463061d593e2fdb15219064b0c58096a22"
+      "sha256": "7da9077e78078c71fc00992d7b59c8c03bcc4e3956c4f3b3136453d0627f1d85"
     },
     {
       "path": "flight/_cpp/_fn/HostHeadless.hx",
@@ -21484,7 +21488,7 @@
     },
     {
       "path": "flight/_cpp/_fn/HostShell.hx",
-      "sha256": "98accad14c3ff31fda0598ac0782fc6e3162e2a6934302333edce0d11852e7f2"
+      "sha256": "17520a7fd87ea8206c642a054de14d9dd4780286e09ef476dfae8d144bf25dc1"
     },
     {
       "path": "flight/_cpp/_fn/HostText.hx",
@@ -21492,11 +21496,11 @@
     },
     {
       "path": "flight/_cpp/_fn/HostVideoGl.hx",
-      "sha256": "0bcf3d9a404cc29a2b6befa0f4a26a16ed38121dbf341b274ece834df487bca9"
+      "sha256": "051666334632a1a05e823297e15a9fd9101e62409008f4899c6af4e23ed3704f"
     },
     {
       "path": "flight/_cpp/_fn/HostVideoWgpu.hx",
-      "sha256": "752354b65e77989623a194f6f094778e261284ecf0b052464cd8dfa39c49dc71"
+      "sha256": "2be7f8d259d32b1f5ace1a289d99467b8c3a23b35f315adfb2babaa94df0940f"
     },
     {
       "path": "flight/_cpp/_fn/HostWinit.hx",

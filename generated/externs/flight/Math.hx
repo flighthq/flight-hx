@@ -620,7 +620,7 @@ extern inline function randomExponential(random:Dynamic, rate:Null<Float>):Float
 	return flight._js._fn.Math.randomExponential(random, rate);
 }
 #else
-extern inline function randomExponential(randomFn:Dynamic, randomCtx:Dynamic, rate:Float):Float {
+extern inline function randomExponential(randomFn:#if cpp cpp.Function<cpp.RawPointer<cpp.Void>->cpp.Float64, cpp.abi.Abi> #else Dynamic #end, randomCtx:Dynamic, rate:Float):Float {
 #if hl
 	return flight._hl._fn.Math.randomExponential(randomFn, randomCtx, rate);
 #elseif cpp
@@ -635,7 +635,7 @@ extern inline function randomGaussian(random:Dynamic, mean:Null<Float>, standard
 	return flight._js._fn.Math.randomGaussian(random, mean, standardDeviation);
 }
 #else
-extern inline function randomGaussian(randomFn:Dynamic, randomCtx:Dynamic, mean:Float, standardDeviation:Float):Float {
+extern inline function randomGaussian(randomFn:#if cpp cpp.Function<cpp.RawPointer<cpp.Void>->cpp.Float64, cpp.abi.Abi> #else Dynamic #end, randomCtx:Dynamic, mean:Float, standardDeviation:Float):Float {
 #if hl
 	return flight._hl._fn.Math.randomGaussian(randomFn, randomCtx, mean, standardDeviation);
 #elseif cpp
@@ -651,7 +651,7 @@ extern inline function randomGaussianPair(random:Dynamic, mean:Null<Float>, stan
 	return { _0: result[0], _1: result[1] };
 }
 #else
-extern inline function randomGaussianPair(randomFn:Dynamic, randomCtx:Dynamic, mean:Float, standardDeviation:Float):{ _0:Float, _1:Float } {
+extern inline function randomGaussianPair(randomFn:#if cpp cpp.Function<cpp.RawPointer<cpp.Void>->cpp.Float64, cpp.abi.Abi> #else Dynamic #end, randomCtx:Dynamic, mean:Float, standardDeviation:Float):{ _0:Float, _1:Float } {
 #if hl
 	var out0:Float = 0;
 	var out1:Float = 0;
@@ -672,7 +672,7 @@ extern inline function randomInsideUnitDisc(out:Dynamic, random:Dynamic):Void {
 	flight._js._fn.Math.randomInsideUnitDisc(out, random);
 }
 #else
-extern inline function randomInsideUnitDisc(out:Dynamic, randomFn:Dynamic, randomCtx:Dynamic):Void {
+extern inline function randomInsideUnitDisc(out:Dynamic, randomFn:#if cpp cpp.Function<cpp.RawPointer<cpp.Void>->cpp.Float64, cpp.abi.Abi> #else Dynamic #end, randomCtx:Dynamic):Void {
 #if hl
 	flight._hl._fn.Math.randomInsideUnitDisc(out, randomFn, randomCtx);
 #elseif cpp
@@ -687,7 +687,7 @@ extern inline function randomInsideUnitSphere(out:Dynamic, random:Dynamic):Void 
 	flight._js._fn.Math.randomInsideUnitSphere(out, random);
 }
 #else
-extern inline function randomInsideUnitSphere(out:Dynamic, randomFn:Dynamic, randomCtx:Dynamic):Void {
+extern inline function randomInsideUnitSphere(out:Dynamic, randomFn:#if cpp cpp.Function<cpp.RawPointer<cpp.Void>->cpp.Float64, cpp.abi.Abi> #else Dynamic #end, randomCtx:Dynamic):Void {
 #if hl
 	flight._hl._fn.Math.randomInsideUnitSphere(out, randomFn, randomCtx);
 #elseif cpp
@@ -702,7 +702,7 @@ extern inline function randomOnUnitCircle(out:Dynamic, random:Dynamic):Void {
 	flight._js._fn.Math.randomOnUnitCircle(out, random);
 }
 #else
-extern inline function randomOnUnitCircle(out:Dynamic, randomFn:Dynamic, randomCtx:Dynamic):Void {
+extern inline function randomOnUnitCircle(out:Dynamic, randomFn:#if cpp cpp.Function<cpp.RawPointer<cpp.Void>->cpp.Float64, cpp.abi.Abi> #else Dynamic #end, randomCtx:Dynamic):Void {
 #if hl
 	flight._hl._fn.Math.randomOnUnitCircle(out, randomFn, randomCtx);
 #elseif cpp
@@ -717,7 +717,7 @@ extern inline function randomOnUnitSphere(out:Dynamic, random:Dynamic):Void {
 	flight._js._fn.Math.randomOnUnitSphere(out, random);
 }
 #else
-extern inline function randomOnUnitSphere(out:Dynamic, randomFn:Dynamic, randomCtx:Dynamic):Void {
+extern inline function randomOnUnitSphere(out:Dynamic, randomFn:#if cpp cpp.Function<cpp.RawPointer<cpp.Void>->cpp.Float64, cpp.abi.Abi> #else Dynamic #end, randomCtx:Dynamic):Void {
 #if hl
 	flight._hl._fn.Math.randomOnUnitSphere(out, randomFn, randomCtx);
 #elseif cpp
@@ -732,7 +732,7 @@ extern inline function randomPoisson(random:Dynamic, lambda:Null<Float>):Int {
 	return flight._js._fn.Math.randomPoisson(random, lambda);
 }
 #else
-extern inline function randomPoisson(randomFn:Dynamic, randomCtx:Dynamic, lambda:Float):Int {
+extern inline function randomPoisson(randomFn:#if cpp cpp.Function<cpp.RawPointer<cpp.Void>->cpp.Float64, cpp.abi.Abi> #else Dynamic #end, randomCtx:Dynamic, lambda:Float):Int {
 #if hl
 	return flight._hl._fn.Math.randomPoisson(randomFn, randomCtx, lambda);
 #elseif cpp
@@ -747,7 +747,7 @@ extern inline function randomWeighted(random:Dynamic, weights:Dynamic):Int {
 	return flight._js._fn.Math.randomWeighted(random, weights);
 }
 #else
-extern inline function randomWeighted(randomFn:Dynamic, randomCtx:Dynamic, weights:Dynamic, weightsLen:Int):Int {
+extern inline function randomWeighted(randomFn:#if cpp cpp.Function<cpp.RawPointer<cpp.Void>->cpp.Float64, cpp.abi.Abi> #else Dynamic #end, randomCtx:Dynamic, weights:Dynamic, weightsLen:Int):Int {
 #if hl
 	return flight._hl._fn.Math.randomWeighted(randomFn, randomCtx, weights, weightsLen);
 #elseif cpp
@@ -762,7 +762,7 @@ extern inline function randomBool(random:Dynamic, probability:Null<Float>):Bool 
 	return flight._js._fn.Math.randomBool(random, probability);
 }
 #else
-extern inline function randomBool(randomFn:Dynamic, randomCtx:Dynamic, probability:Float):Bool {
+extern inline function randomBool(randomFn:#if cpp cpp.Function<cpp.RawPointer<cpp.Void>->cpp.Float64, cpp.abi.Abi> #else Dynamic #end, randomCtx:Dynamic, probability:Float):Bool {
 #if hl
 	return flight._hl._fn.Math.randomBool(randomFn, randomCtx, probability);
 #elseif cpp
@@ -777,7 +777,7 @@ extern inline function randomInt(random:Dynamic, min:Int, max:Int):Int {
 	return flight._js._fn.Math.randomInt(random, min, max);
 }
 #else
-extern inline function randomInt(randomFn:Dynamic, randomCtx:Dynamic, min:Int, max:Int):Int {
+extern inline function randomInt(randomFn:#if cpp cpp.Function<cpp.RawPointer<cpp.Void>->cpp.Float64, cpp.abi.Abi> #else Dynamic #end, randomCtx:Dynamic, min:Int, max:Int):Int {
 #if hl
 	return flight._hl._fn.Math.randomInt(randomFn, randomCtx, min, max);
 #elseif cpp
@@ -792,7 +792,7 @@ extern inline function randomRange(random:Dynamic, min:Float, max:Float):Float {
 	return flight._js._fn.Math.randomRange(random, min, max);
 }
 #else
-extern inline function randomRange(randomFn:Dynamic, randomCtx:Dynamic, min:Float, max:Float):Float {
+extern inline function randomRange(randomFn:#if cpp cpp.Function<cpp.RawPointer<cpp.Void>->cpp.Float64, cpp.abi.Abi> #else Dynamic #end, randomCtx:Dynamic, min:Float, max:Float):Float {
 #if hl
 	return flight._hl._fn.Math.randomRange(randomFn, randomCtx, min, max);
 #elseif cpp
@@ -807,7 +807,7 @@ extern inline function randomSign(random:Dynamic):Float {
 	return flight._js._fn.Math.randomSign(random);
 }
 #else
-extern inline function randomSign(randomFn:Dynamic, randomCtx:Dynamic):Float {
+extern inline function randomSign(randomFn:#if cpp cpp.Function<cpp.RawPointer<cpp.Void>->cpp.Float64, cpp.abi.Abi> #else Dynamic #end, randomCtx:Dynamic):Float {
 #if hl
 	return flight._hl._fn.Math.randomSign(randomFn, randomCtx);
 #elseif cpp

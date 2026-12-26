@@ -267,7 +267,7 @@ extern inline function iterateQuadBatchInstances(source:QuadBatch, visitor:Dynam
 	flight._js._fn.QuadBatch.iterateQuadBatchInstances(source, visitor);
 }
 #else
-extern inline function iterateQuadBatchInstances(source:flight.FlightNode, visitorFn:Dynamic, visitorCtx:Dynamic):Void {
+extern inline function iterateQuadBatchInstances(source:flight.FlightNode, visitorFn:#if cpp cpp.Function<cpp.RawPointer<cpp.Void>->cpp.SizeT->cpp.UInt16->cpp.RawPointer<cpp.Void>->cpp.SizeT->Void, cpp.abi.Abi> #else Dynamic #end, visitorCtx:Dynamic):Void {
 #if hl
 	flight._hl._fn.QuadBatch.iterateQuadBatchInstances(source, visitorFn, visitorCtx);
 #elseif cpp

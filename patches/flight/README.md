@@ -15,6 +15,26 @@ extern and native artifact manifests record each patch hash.
   still the `ptr` carrier class). `gate:surface` fails if an hxcpp extern passes
   `cpp.Star<cpp.Void>` where the header types the pointer. Drop the patch once
   Flight emits typed hxcpp pointers itself.
+- `0027-hxcpp-facade-callbacks-and-typed-handles.patch`: the remaining public
+  `flight.*` facades that did not compile on hxcpp.
+  - Callback parameters were `Dynamic`, which hxcpp cannot convert to a C
+    function pointer. On cpp they now take the `cpp.Function` the raw extern
+    declares; HashLink keeps `Dynamic`.
+  - `flight_free_string` takes a writable `char *`; its hxcpp extern now takes
+    `cpp.RawPointer<cpp.Char>` instead of `cpp.ConstCharStar`.
+  - Handles whose C struct the header names (`WgpuEffectRunner`,
+    `WgpuShapeRasterizer`, `WgpuVelocityWriter`, `NodeInteractionState`,
+    `NodeInteractionStateRef`) are backed by that typed pointer on hxcpp.
+  - Host double-pointer parameters (`const char * const *`) are typed in the
+    native extern and passed with a cast, so Haxe can hoist them into
+    temporaries without dropping `const`.
+  - Enum values named like an hxcpp type (`Physics2DBodyType.Dynamic`) get
+    `@:native("_hx_<name>")`, so the C++ member does not clash.
+
+  `gate:cpp-facades` builds and links an hxcpp program calling every public
+  facade and naming every enum value. `gate:surface` also fails when a handle
+  abstract over `cpp.Star<cpp.Void>` meets a typed C pointer. Drop the patch
+  once Flight's bindgen does the same.
 
 Flight now supplies the HashLink narrow reference signatures, locked Haxe
 generation, and `flight.Path.freePathRef` that were previously carried here as

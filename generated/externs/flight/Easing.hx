@@ -760,7 +760,7 @@ extern inline function getEasingDerivative(ease:Dynamic, t:Float, epsilon:Null<F
 	return flight._js._fn.Easing.getEasingDerivative(ease, t, epsilon);
 }
 #else
-extern inline function getEasingDerivative(easeFn:Dynamic, easeCtx:Dynamic, t:Float, epsilon:Float):Float {
+extern inline function getEasingDerivative(easeFn:#if cpp cpp.Function<cpp.RawPointer<cpp.Void>->cpp.Float32->cpp.Float32, cpp.abi.Abi> #else Dynamic #end, easeCtx:Dynamic, t:Float, epsilon:Float):Float {
 #if hl
 	return flight._hl._fn.Easing.getEasingDerivative(easeFn, easeCtx, t, epsilon);
 #elseif cpp
@@ -775,7 +775,7 @@ extern inline function writeEasingSamples(out:Dynamic, ease:Dynamic):Void {
 	flight._js._fn.Easing.writeEasingSamples(out, ease);
 }
 #else
-extern inline function writeEasingSamples(out:Dynamic, outLen:Int, easeFn:Dynamic, easeCtx:Dynamic):Void {
+extern inline function writeEasingSamples(out:Dynamic, outLen:Int, easeFn:#if cpp cpp.Function<cpp.RawPointer<cpp.Void>->cpp.Float32->cpp.Float32, cpp.abi.Abi> #else Dynamic #end, easeCtx:Dynamic):Void {
 #if hl
 	flight._hl._fn.Easing.writeEasingSamples(out, outLen, easeFn, easeCtx);
 #elseif cpp

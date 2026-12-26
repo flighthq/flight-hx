@@ -140,7 +140,7 @@ extern inline function sampleAnimationBlendTree(out:Dynamic, tree:AnimationBlend
 	flight._js._fn.Animation.sampleAnimationBlendTree(out, tree, visit);
 }
 #else
-extern inline function sampleAnimationBlendTree(out:Dynamic, outLen:Int, tree:AnimationBlendTree, visitFn:Dynamic, visitCtx:Dynamic):Void {
+extern inline function sampleAnimationBlendTree(out:Dynamic, outLen:Int, tree:AnimationBlendTree, visitFn:#if cpp cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.SizeT->cpp.RawPointer<cpp.Void>->cpp.SizeT->Void, cpp.abi.Abi> #else Dynamic #end, visitCtx:Dynamic):Void {
 #if hl
 	flight._hl._fn.Animation.sampleAnimationBlendTree(out, outLen, tree, visitFn, visitCtx);
 #elseif cpp
@@ -250,7 +250,7 @@ extern inline function sampleAnimationClip(out:Dynamic, clip:AnimationClip, time
 	flight._js._fn.Animation.sampleAnimationClip(out, clip, time, visit);
 }
 #else
-extern inline function sampleAnimationClip(out:Dynamic, outLen:Int, clip:AnimationClip, time:Float, visitFn:Dynamic, visitCtx:Dynamic):Void {
+extern inline function sampleAnimationClip(out:Dynamic, outLen:Int, clip:AnimationClip, time:Float, visitFn:#if cpp cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.SizeT->cpp.RawPointer<cpp.Void>->cpp.SizeT->Void, cpp.abi.Abi> #else Dynamic #end, visitCtx:Dynamic):Void {
 #if hl
 	flight._hl._fn.Animation.sampleAnimationClip(out, outLen, clip, time, visitFn, visitCtx);
 #elseif cpp
@@ -310,7 +310,7 @@ extern inline function sampleAnimationCrossfade(out:Dynamic, state:AnimationCros
 	flight._js._fn.Animation.sampleAnimationCrossfade(out, state, visit);
 }
 #else
-extern inline function sampleAnimationCrossfade(out:Dynamic, outLen:Int, state:AnimationCrossfade, visitFn:Dynamic, visitCtx:Dynamic):Void {
+extern inline function sampleAnimationCrossfade(out:Dynamic, outLen:Int, state:AnimationCrossfade, visitFn:#if cpp cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.SizeT->cpp.RawPointer<cpp.Void>->cpp.SizeT->Void, cpp.abi.Abi> #else Dynamic #end, visitCtx:Dynamic):Void {
 #if hl
 	flight._hl._fn.Animation.sampleAnimationCrossfade(out, outLen, state, visitFn, visitCtx);
 #elseif cpp
@@ -385,7 +385,7 @@ extern inline function sampleAnimationLayerStack(out:Dynamic, stack:AnimationLay
 	flight._js._fn.Animation.sampleAnimationLayerStack(out, stack, visit);
 }
 #else
-extern inline function sampleAnimationLayerStack(out:Dynamic, outLen:Int, stack:AnimationLayerStack, visitFn:Dynamic, visitCtx:Dynamic):Void {
+extern inline function sampleAnimationLayerStack(out:Dynamic, outLen:Int, stack:AnimationLayerStack, visitFn:#if cpp cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.SizeT->cpp.RawPointer<cpp.Void>->cpp.SizeT->Void, cpp.abi.Abi> #else Dynamic #end, visitCtx:Dynamic):Void {
 #if hl
 	flight._hl._fn.Animation.sampleAnimationLayerStack(out, outLen, stack, visitFn, visitCtx);
 #elseif cpp
@@ -640,7 +640,7 @@ extern inline function sampleAnimationStateMachine(out:Dynamic, machine:Animatio
 	flight._js._fn.Animation.sampleAnimationStateMachine(out, machine, visit);
 }
 #else
-extern inline function sampleAnimationStateMachine(out:Dynamic, outLen:Int, machine:AnimationStateMachine, visitFn:Dynamic, visitCtx:Dynamic):Void {
+extern inline function sampleAnimationStateMachine(out:Dynamic, outLen:Int, machine:AnimationStateMachine, visitFn:#if cpp cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->cpp.SizeT->cpp.RawPointer<cpp.Void>->cpp.SizeT->Void, cpp.abi.Abi> #else Dynamic #end, visitCtx:Dynamic):Void {
 #if hl
 	flight._hl._fn.Animation.sampleAnimationStateMachine(out, outLen, machine, visitFn, visitCtx);
 #elseif cpp

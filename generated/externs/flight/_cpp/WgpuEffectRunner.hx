@@ -1,3 +1,3 @@
 package flight._cpp;
 
-abstract WgpuEffectRunner(cpp.Star<cpp.Void>) {}
+abstract WgpuEffectRunner(cpp.Star<flight._cpp.raw.types.FlightWgpuEffectRunner>) {}

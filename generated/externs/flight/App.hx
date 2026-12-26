@@ -680,7 +680,7 @@ extern inline function forEachAppLoopWindow(app:Dynamic, visitor:Dynamic):Void {
 	flight._js._fn.App.forEachAppLoopWindow(app, visitor);
 }
 #else
-extern inline function forEachAppLoopWindow(app:Dynamic, visitorFn:Dynamic, visitorCtx:Dynamic):Void {
+extern inline function forEachAppLoopWindow(app:Dynamic, visitorFn:#if cpp cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->Void, cpp.abi.Abi> #else Dynamic #end, visitorCtx:Dynamic):Void {
 #if hl
 	flight._hl._fn.App.forEachAppLoopWindow(app, visitorFn, visitorCtx);
 #elseif cpp
@@ -1931,7 +1931,7 @@ extern inline function freeString(ptr:Dynamic):Void {
 	flight._js._fn.App.freeString(ptr);
 }
 #else
-extern inline function freeString(ptr:Dynamic):Void {
+extern inline function freeString(ptr:#if cpp cpp.RawPointer<cpp.Char> #else Dynamic #end):Void {
 #if hl
 	flight._hl._fn.App.freeString(ptr);
 #elseif cpp

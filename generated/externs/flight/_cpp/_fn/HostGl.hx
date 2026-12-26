@@ -51,9 +51,9 @@ private extern class HostGlNative {
 	@:native("flight_end_gl_custom_draw")
 	public static function endGlCustomDraw(draw:flight._cpp.FfiGlCustomDraw):Bool;
 	@:native("flight_end_gl_effect_pass")
-	public static function endGlEffectPass(state:flight._cpp.GlRenderState, pass:flight._cpp.GlRenderPass, pipeline:flight._cpp.GlEffectState, operationKinds:cpp.RawConstPointer<cpp.UInt32>, operationValues:flight._cpp.GlHostPointer, operationCount:Int):Bool;
+	public static function endGlEffectPass(state:flight._cpp.GlRenderState, pass:flight._cpp.GlRenderPass, pipeline:flight._cpp.GlEffectState, operationKinds:cpp.RawConstPointer<cpp.UInt32>, operationValues:cpp.Star<cpp.Star<cpp.Void>>, operationCount:Int):Bool;
 	@:native("flight_end_gl_effect_pass_to_target")
-	public static function endGlEffectPassToTarget(state:flight._cpp.GlRenderState, pass:flight._cpp.GlRenderPass, pipeline:flight._cpp.GlEffectState, operationKinds:cpp.RawConstPointer<cpp.UInt32>, operationValues:flight._cpp.GlHostPointer, operationCount:Int, target:flight._cpp.GlTextureRenderTarget):Bool;
+	public static function endGlEffectPassToTarget(state:flight._cpp.GlRenderState, pass:flight._cpp.GlRenderPass, pipeline:flight._cpp.GlEffectState, operationKinds:cpp.RawConstPointer<cpp.UInt32>, operationValues:cpp.Star<cpp.Star<cpp.Void>>, operationCount:Int, target:flight._cpp.GlTextureRenderTarget):Bool;
 	@:native("flight_end_gl_render_pass")
 	public static function endGlRenderPass(state:flight._cpp.GlRenderState, pass:flight._cpp.GlRenderPass):Bool;
 	@:native("flight_explain_caller_gl_context_failure")
@@ -113,7 +113,7 @@ private extern class HostGlNative {
 	@:native("flight_resolve_gl_texture")
 	public static function resolveGlTexture(state:flight._cpp.GlRenderState, texture:Null<flight._cpp.GlHostPointer>, premultiply:Int, workingColorSpace:Int):Null<flight._cpp.GlTexture>;
 	@:native("flight_select_gl_compressed_texture_format")
-	public static function selectGlCompressedTextureFormat(state:flight._cpp.GlRenderState, candidates:Null<flight._cpp.GlHostPointer>, candidatesLen:Int):Int;
+	public static function selectGlCompressedTextureFormat(state:flight._cpp.GlRenderState, candidates:Null<cpp.Star<cpp.ConstCharStar>>, candidatesLen:Int):Int;
 	@:native("flight_set_gl_custom_draw_blend_constant")
 	public static function setGlCustomDrawBlendConstant(draw:flight._cpp.FfiGlCustomDraw, red:Single, green:Single, blue:Single, alpha:Single):Bool;
 	@:native("flight_set_gl_custom_draw_index_buffer")
@@ -163,8 +163,8 @@ class HostGl {
 	public static inline function drawGlCustomIndexedBatch(draw:flight._cpp.FfiGlCustomDraw, ranges:flight._cpp.GlHostUint32Pointer, rangeCount:Int, dynamicOffsets:flight._cpp.GlHostUint32Pointer, offsetCount:Int):Bool return HostGlNative.drawGlCustomIndexedBatch(draw, cast ranges, rangeCount, cast dynamicOffsets, offsetCount);
 	public static inline function endGlCubeRenderFace(state:flight._cpp.GlRenderState, pass:flight._cpp.GlRenderPass):Bool return HostGlNative.endGlCubeRenderFace(state, pass);
 	public static inline function endGlCustomDraw(draw:flight._cpp.FfiGlCustomDraw):Bool return HostGlNative.endGlCustomDraw(draw);
-	public static inline function endGlEffectPass(state:flight._cpp.GlRenderState, pass:flight._cpp.GlRenderPass, pipeline:flight._cpp.GlEffectState, operationKinds:flight._cpp.GlHostUint32Pointer, operationValues:flight._cpp.GlHostPointer, operationCount:Int):Bool return HostGlNative.endGlEffectPass(state, pass, pipeline, cast operationKinds, untyped __cpp__("reinterpret_cast<const void* const*>({0})", operationValues), operationCount);
-	public static inline function endGlEffectPassToTarget(state:flight._cpp.GlRenderState, pass:flight._cpp.GlRenderPass, pipeline:flight._cpp.GlEffectState, operationKinds:flight._cpp.GlHostUint32Pointer, operationValues:flight._cpp.GlHostPointer, operationCount:Int, target:flight._cpp.GlTextureRenderTarget):Bool return HostGlNative.endGlEffectPassToTarget(state, pass, pipeline, cast operationKinds, untyped __cpp__("reinterpret_cast<const void* const*>({0})", operationValues), operationCount, target);
+	public static inline function endGlEffectPass(state:flight._cpp.GlRenderState, pass:flight._cpp.GlRenderPass, pipeline:flight._cpp.GlEffectState, operationKinds:flight._cpp.GlHostUint32Pointer, operationValues:flight._cpp.GlHostPointer, operationCount:Int):Bool return HostGlNative.endGlEffectPass(state, pass, pipeline, cast operationKinds, cast operationValues, operationCount);
+	public static inline function endGlEffectPassToTarget(state:flight._cpp.GlRenderState, pass:flight._cpp.GlRenderPass, pipeline:flight._cpp.GlEffectState, operationKinds:flight._cpp.GlHostUint32Pointer, operationValues:flight._cpp.GlHostPointer, operationCount:Int, target:flight._cpp.GlTextureRenderTarget):Bool return HostGlNative.endGlEffectPassToTarget(state, pass, pipeline, cast operationKinds, cast operationValues, operationCount, target);
 	public static inline function endGlRenderPass(state:flight._cpp.GlRenderState, pass:flight._cpp.GlRenderPass):Bool return HostGlNative.endGlRenderPass(state, pass);
 	public static inline function explainCallerGlContextFailure():Null<String> return __takeOwnedString(HostGlNative.explainCallerGlContextFailure());
 	public static inline function freeGlCubeRenderTarget(target:Null<flight._cpp.GlCubeRenderTarget>):Void HostGlNative.freeGlCubeRenderTarget(target);
@@ -194,7 +194,7 @@ class HostGl {
 	public static inline function resolveGlQuadMaterialRendererShadedMaterial(state:flight._cpp.GlRenderState, material:Null<flight._cpp.ShadedMaterial>):Null<flight._cpp.GlQuadMaterialRenderer> return HostGlNative.resolveGlQuadMaterialRendererShadedMaterial(state, material);
 	public static inline function resolveGlQuadMaterialRendererStandardMaterial(state:flight._cpp.GlRenderState, material:Null<flight._cpp.StandardMaterial>):Null<flight._cpp.GlQuadMaterialRenderer> return HostGlNative.resolveGlQuadMaterialRendererStandardMaterial(state, material);
 	public static inline function resolveGlTexture(state:flight._cpp.GlRenderState, texture:Null<flight._cpp.GlHostPointer>, premultiply:Int, workingColorSpace:Int):Null<flight._cpp.GlTexture> return HostGlNative.resolveGlTexture(state, texture, premultiply, workingColorSpace);
-	public static inline function selectGlCompressedTextureFormat(state:flight._cpp.GlRenderState, candidates:Null<flight._cpp.GlHostPointer>, candidatesLen:Int):Int return HostGlNative.selectGlCompressedTextureFormat(state, untyped __cpp__("reinterpret_cast<const char* const*>({0})", candidates), candidatesLen);
+	public static inline function selectGlCompressedTextureFormat(state:flight._cpp.GlRenderState, candidates:Null<flight._cpp.GlHostPointer>, candidatesLen:Int):Int return HostGlNative.selectGlCompressedTextureFormat(state, cast candidates, candidatesLen);
 	public static inline function setGlCustomDrawBlendConstant(draw:flight._cpp.FfiGlCustomDraw, red:Single, green:Single, blue:Single, alpha:Single):Bool return HostGlNative.setGlCustomDrawBlendConstant(draw, red, green, blue, alpha);
 	public static inline function setGlCustomDrawIndexBuffer(draw:flight._cpp.FfiGlCustomDraw, buffer:flight._cpp.GlCustomBuffer, format:Int, offset:haxe.Int64):Bool return HostGlNative.setGlCustomDrawIndexBuffer(draw, buffer, format, offset);
 	public static inline function setGlCustomDrawPipeline(draw:flight._cpp.FfiGlCustomDraw, pipeline:flight._cpp.GlCustomRenderPipeline):Bool return HostGlNative.setGlCustomDrawPipeline(draw, pipeline);

@@ -30,7 +30,7 @@ extern inline function buildParticleCurve(out:Dynamic, f:Dynamic, samples:Int):V
 	flight._js._fn.Particles.buildParticleCurve(out, f, samples);
 }
 #else
-extern inline function buildParticleCurve(out:Dynamic, fFn:Dynamic, fCtx:Dynamic, samples:Int):Void {
+extern inline function buildParticleCurve(out:Dynamic, fFn:#if cpp cpp.Function<cpp.RawPointer<cpp.Void>->cpp.Float32->cpp.Float32, cpp.abi.Abi> #else Dynamic #end, fCtx:Dynamic, samples:Int):Void {
 #if hl
 	flight._hl._fn.Particles.buildParticleCurve(out, fFn, fCtx, samples);
 #elseif cpp

@@ -258,5 +258,5 @@ extern class App {
 	@:native("flight_free_app_pointer_lock_state_ref")
 	public static function freeAppPointerLockStateRef(ptr:flight._cpp.AppPointerLockState):Void;
 	@:native("flight_free_string")
-	public static function freeString(ptr:cpp.ConstCharStar):Void;
+	public static function freeString(ptr:cpp.RawPointer<cpp.Char>):Void;
 }

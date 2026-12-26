@@ -7,7 +7,7 @@ private extern class HostVideoWgpuNative {
 	@:native("flight_create_wgpu_video_host")
 	public static function createWgpuVideoHost():Null<flight._cpp.WgpuVideoHost>;
 	@:native("flight_create_wgpu_video_host_with_stream_codecs")
-	public static function createWgpuVideoHostWithStreamCodecs(registrations:Null<flight._cpp.VideoWgpuHostPointer>, count:Int):Null<flight._cpp.WgpuVideoHost>;
+	public static function createWgpuVideoHostWithStreamCodecs(registrations:Null<cpp.Star<cpp.Star<cpp.Void>>>, count:Int):Null<flight._cpp.WgpuVideoHost>;
 	@:native("flight_destroy_wgpu_video_host")
 	public static function destroyWgpuVideoHost(host:Null<flight._cpp.WgpuVideoHost>):Void;
 	@:native("flight_free_wgpu_video_blob")
@@ -21,7 +21,7 @@ private extern class HostVideoWgpuNative {
 class HostVideoWgpu {
 	public static inline function createWgpuVideoBlobFromBytes(host:flight._cpp.WgpuVideoHost, mimeType:String, bytes:Null<flight._cpp.VideoWgpuHostUint8Pointer>, length:Int):Null<flight._cpp.VideoWgpuHostWgpuVideoBlobFromBytes> return HostVideoWgpuNative.createWgpuVideoBlobFromBytes(host, cast mimeType, cast bytes, length);
 	public static inline function createWgpuVideoHost():Null<flight._cpp.WgpuVideoHost> return HostVideoWgpuNative.createWgpuVideoHost();
-	public static inline function createWgpuVideoHostWithStreamCodecs(registrations:Null<flight._cpp.VideoWgpuHostPointer>, count:Int):Null<flight._cpp.WgpuVideoHost> return HostVideoWgpuNative.createWgpuVideoHostWithStreamCodecs(untyped __cpp__("reinterpret_cast<const void* const*>({0})", registrations), count);
+	public static inline function createWgpuVideoHostWithStreamCodecs(registrations:Null<flight._cpp.VideoWgpuHostPointer>, count:Int):Null<flight._cpp.WgpuVideoHost> return HostVideoWgpuNative.createWgpuVideoHostWithStreamCodecs(cast registrations, count);
 	public static inline function destroyWgpuVideoHost(host:Null<flight._cpp.WgpuVideoHost>):Void HostVideoWgpuNative.destroyWgpuVideoHost(host);
 	public static inline function freeWgpuVideoBlob(blob:Null<flight._cpp.VideoWgpuHostWgpuVideoBlobFromBytes>):Void HostVideoWgpuNative.freeWgpuVideoBlob(blob);
 	public static inline function getWgpuVideoHostCapability(host:flight._cpp.WgpuVideoHost):Null<flight._cpp.VideoWgpuHostWgpuVideoHostCapability> return HostVideoWgpuNative.getWgpuVideoHostCapability(host);

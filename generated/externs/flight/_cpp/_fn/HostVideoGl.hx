@@ -7,7 +7,7 @@ private extern class HostVideoGlNative {
 	@:native("flight_create_gl_video_host")
 	public static function createGlVideoHost():Null<flight._cpp.GlVideoHost>;
 	@:native("flight_create_gl_video_host_with_stream_codecs")
-	public static function createGlVideoHostWithStreamCodecs(registrations:Null<flight._cpp.VideoGlHostPointer>, count:Int):Null<flight._cpp.GlVideoHost>;
+	public static function createGlVideoHostWithStreamCodecs(registrations:Null<cpp.Star<cpp.Star<cpp.Void>>>, count:Int):Null<flight._cpp.GlVideoHost>;
 	@:native("flight_destroy_gl_video_host")
 	public static function destroyGlVideoHost(host:Null<flight._cpp.GlVideoHost>):Void;
 	@:native("flight_free_gl_video_blob")
@@ -23,7 +23,7 @@ private extern class HostVideoGlNative {
 class HostVideoGl {
 	public static inline function createGlVideoBlobFromBytes(host:flight._cpp.GlVideoHost, mimeType:String, bytes:Null<flight._cpp.VideoGlHostUint8Pointer>, length:Int):Null<flight._cpp.VideoGlHostGlVideoBlobFromBytes> return HostVideoGlNative.createGlVideoBlobFromBytes(host, cast mimeType, cast bytes, length);
 	public static inline function createGlVideoHost():Null<flight._cpp.GlVideoHost> return HostVideoGlNative.createGlVideoHost();
-	public static inline function createGlVideoHostWithStreamCodecs(registrations:Null<flight._cpp.VideoGlHostPointer>, count:Int):Null<flight._cpp.GlVideoHost> return HostVideoGlNative.createGlVideoHostWithStreamCodecs(untyped __cpp__("reinterpret_cast<const void* const*>({0})", registrations), count);
+	public static inline function createGlVideoHostWithStreamCodecs(registrations:Null<flight._cpp.VideoGlHostPointer>, count:Int):Null<flight._cpp.GlVideoHost> return HostVideoGlNative.createGlVideoHostWithStreamCodecs(cast registrations, count);
 	public static inline function destroyGlVideoHost(host:Null<flight._cpp.GlVideoHost>):Void HostVideoGlNative.destroyGlVideoHost(host);
 	public static inline function freeGlVideoBlob(blob:Null<flight._cpp.VideoGlHostGlVideoBlobFromBytes>):Void HostVideoGlNative.freeGlVideoBlob(blob);
 	public static inline function getGlVideoHostCapability(host:flight._cpp.GlVideoHost):Null<flight._cpp.VideoGlHostGlVideoHostCapability> return HostVideoGlNative.getGlVideoHostCapability(host);

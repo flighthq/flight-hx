@@ -1,0 +1,222 @@
+diff --git a/crates/flight-bindgen/src/described_extern.rs b/crates/flight-bindgen/src/described_extern.rs
+index ea911d9d..9b61c07b 100644
+--- a/crates/flight-bindgen/src/described_extern.rs
++++ b/crates/flight-bindgen/src/described_extern.rs
+@@ -236,7 +236,12 @@ fn get_param_carriers(
+         .iter()
+         .map(|param| {
+             let class = get_c_class(&param.c_type)?;
+-            let raw = get_cpp_raw_type(&param.c_type, &class);
++            // C++ will not pass a `const char *` where C takes a writable `char *`.
++            let raw = if class == "cstr" && param.c_type.split_whitespace().collect::<String>() == "char*" {
++                "cpp.RawPointer<cpp.Char>".to_string()
++            } else {
++                get_cpp_raw_type(&param.c_type, &class)
++            };
+             return Some(ParamCarrier { class, raw });
+         })
+         .collect();
+diff --git a/crates/flight-bindgen/src/dispatch.rs b/crates/flight-bindgen/src/dispatch.rs
+index 2f35c936..2801dd5d 100644
+--- a/crates/flight-bindgen/src/dispatch.rs
++++ b/crates/flight-bindgen/src/dispatch.rs
+@@ -351,6 +351,20 @@ fn emit_dispatch_function(
+         }
+     }
+ 
++    // hxcpp converts `Dynamic` to `void *` but not to a C function pointer or `char *`, so on cpp
++    // such a parameter takes the type its extern declares. HashLink keeps `Dynamic`.
++    if native && let Some(cpp_types) = crate::haxe_cpp::get_cpp_extern_param_types(func, ffi_surface) {
++        for (param, cpp_type) in haxe_params.iter_mut().zip(cpp_types) {
++            let Some((name, "Dynamic")) = param.split_once(':') else {
++                continue;
++            };
++            let bare = cpp_type.strip_prefix("Null<").and_then(|ty| ty.strip_suffix('>')).unwrap_or(&cpp_type);
++            if bare.starts_with("cpp.Function<") || bare == "cpp.RawPointer<cpp.Char>" {
++                *param = format!("{name}:#if cpp {cpp_type} #else Dynamic #end");
++            }
++        }
++    }
++
+     let ret_kind = match &func.ret {
+         None => ReturnKind::Void,
+         Some(ty) => classify_return(ty)?,
+@@ -690,6 +704,8 @@ fn collect_opaque_types(func: &ParsedFn, types: &mut BTreeSet<String>) {
+     }
+ }
+ 
++const HXCPP_TYPE_NAMES: &[&str] = &["Array", "Bool", "Class", "Dynamic", "Enum", "Float", "Int", "Null", "String", "Void"];
++
+ fn emit_enum_file(parsed_enum: &ParsedEnum) -> String {
+     let name = &parsed_enum.name;
+     let mut output = String::new();
+@@ -697,6 +713,11 @@ fn emit_enum_file(parsed_enum: &ParsedEnum) -> String {
+     writeln!(output).unwrap();
+     writeln!(output, "abstract {name}(Int) from Int to Int {{").unwrap();
+     for v in &parsed_enum.variants {
++        // hxcpp emits the field as a C++ member, which may not take the name of an hxcpp type such
++        // as `Dynamic` (`Physics2DBodyType.Dynamic`).
++        if HXCPP_TYPE_NAMES.contains(&v.name.as_str()) {
++            writeln!(output, "\t@:native(\"_hx_{}\")", v.name).unwrap();
++        }
+         writeln!(
+             output,
+             "\tpublic static inline var {}:{name} = {};",
+diff --git a/crates/flight-bindgen/src/haxe_cpp.rs b/crates/flight-bindgen/src/haxe_cpp.rs
+index 10ebec07..2b4dd729 100644
+--- a/crates/flight-bindgen/src/haxe_cpp.rs
++++ b/crates/flight-bindgen/src/haxe_cpp.rs
+@@ -188,8 +188,9 @@ fn emit_type_file(
+         .map(|ms| emit_methods(ty, ms, ffi_surface))
+         .unwrap_or_default();
+ 
++    let backing = handle_backing_type(ty, ffi_surface);
+     if fields.is_empty() && method_strs.is_empty() {
+-        writeln!(output, "abstract {ty}(cpp.Star<cpp.Void>) {{}}").unwrap();
++        writeln!(output, "abstract {ty}({backing}) {{}}").unwrap();
+         return output;
+     }
+ 
+@@ -198,15 +199,17 @@ fn emit_type_file(
+         writeln!(output).unwrap();
+     }
+ 
+-    writeln!(output, "abstract {ty}(cpp.Star<cpp.Void>) {{").unwrap();
++    writeln!(output, "abstract {ty}({backing}) {{").unwrap();
+ 
+     for (field, access) in &fields {
+         let haxe_ty = scalar_to_haxe(&field.ty);
+         let haxe_name = to_camel_case(&field.name);
+         let ffi_class = format!("{ty}_Ffi");
+         let snake = to_snake_case(ty);
+-        let getter_self = accessor_self_arg(ffi_surface, &format!("flight_get_{snake}_{}", field.name));
+-        let setter_self = accessor_self_arg(ffi_surface, &format!("flight_set_{snake}_{}", field.name));
++        let getter_self =
++            accessor_self_arg(ffi_surface, &format!("flight_get_{snake}_{}", field.name), &backing);
++        let setter_self =
++            accessor_self_arg(ffi_surface, &format!("flight_set_{snake}_{}", field.name), &backing);
+ 
+         writeln!(
+             output,
+@@ -253,11 +256,47 @@ fn accessor_self_type(ffi_surface: Option<&FfiSurface>, symbol: &str) -> String
+         .unwrap_or_else(|| "cpp.Star<cpp.Void>".to_string());
+ }
+ 
+-fn accessor_self_arg(ffi_surface: Option<&FfiSurface>, symbol: &str) -> &'static str {
+-    return match accessor_self_type(ffi_surface, symbol).as_str() {
+-        "cpp.Star<cpp.Void>" => "this",
+-        _ => "cast this",
++fn accessor_self_arg(ffi_surface: Option<&FfiSurface>, symbol: &str, backing: &str) -> &'static str {
++    return if accessor_self_type(ffi_surface, symbol) == backing { "this" } else { "cast this" };
++}
++
++// A handle whose C struct the header names (`FlightWgpuEffectRunner *`) is that typed pointer, so it
++// passes to every C function: C++ converts a typed pointer to `void *` but never back.
++fn handle_backing_type(ty: &str, ffi_surface: Option<&FfiSurface>) -> String {
++    let record = format!("Flight{ty}");
++    let named = |c_type: &str| {
++        let c_type = c_type.split_whitespace().collect::<Vec<_>>().join(" ").replace(" *", "*");
++        return c_type == format!("{record}*") || c_type == format!("const {record}*");
++    };
++    let typed = ffi_surface.is_some_and(|surface| {
++        surface
++            .c
++            .values()
++            .any(|signature| named(&signature.ret) || signature.params.iter().any(|param| named(param)))
++    });
++    return if typed {
++        format!("cpp.Star<flight._cpp.raw.types.{record}>")
++    } else {
++        "cpp.Star<cpp.Void>".to_string()
++    };
++}
++
++// The parameter types the hxcpp extern for `func` declares, in order.
++pub(crate) fn get_cpp_extern_param_types(func: &ParsedFn, ffi_surface: Option<&FfiSurface>) -> Option<Vec<String>> {
++    let backend = NativeBackend {
++        name: "_cpp",
++        package: PKG,
++        param_type: &param_kind_to_haxe,
++        return_type: &return_kind_to_haxe,
+     };
++    let described = get_described_extern(&backend, func, ffi_surface?)?;
++    return Some(
++        described
++            .params
++            .iter()
++            .map(|param| param.split_once(':').map_or(param.clone(), |(_, ty)| ty.to_string()))
++            .collect(),
++    );
+ }
+ 
+ fn emit_ffi_class(
+@@ -534,10 +573,10 @@ pub(crate) fn get_facade_extern_signature(
+                 haxe_params.push(format!("{pname}Fn:cpp.Star<cpp.Void>"));
+                 haxe_params.push(format!("{pname}Ctx:cpp.Star<cpp.Void>"));
+             }
+-            // The synthesized string free takes back the `char *` a string return handed out,
+-            // which crosses to hxcpp as `cpp.ConstCharStar`.
++            // The synthesized string free takes back the `char *` a string return handed out. It
++            // is writable in C, and C++ will not pass the `cpp.ConstCharStar` that return gives.
+             _ if param.ty == "Ref<CString>" => {
+-                haxe_params.push(format!("{pname}:cpp.ConstCharStar"));
++                haxe_params.push(format!("{pname}:cpp.RawPointer<cpp.Char>"));
+             }
+             _ => {
+                 let haxe_ty = param_kind_to_haxe(&kind);
+@@ -771,7 +810,7 @@ mod cpp_tuple_tests {
+         assert!(
+             emit_function(&free, Some(&surface))
+                 .unwrap()
+-                .ends_with("freeString(ptr:cpp.ConstCharStar):Void;")
++                .ends_with("freeString(ptr:cpp.RawPointer<cpp.Char>):Void;")
+         );
+     }
+ }
+diff --git a/crates/flight-bindgen/src/haxe_host.rs b/crates/flight-bindgen/src/haxe_host.rs
+index a51b7a4e..74fff659 100644
+--- a/crates/flight-bindgen/src/haxe_host.rs
++++ b/crates/flight-bindgen/src/haxe_host.rs
+@@ -353,6 +353,23 @@ fn cpp_native_pointer(c_type: &str) -> Option<CppNativePointer> {
+     });
+ }
+ 
++// A double pointer the native extern can declare as its hxcpp type, so the wrapper passes it with a
++// C-style cast. A `reinterpret_cast` argument that Haxe hoists into a `void *` temporary would drop
++// the inner `const` and fail to compile.
++fn typed_native_pointer(c_type: &str) -> Option<String> {
++    return crate::described_extern::get_cpp_typed_pointer(c_type)
++        .filter(|ty| !ty.starts_with("cpp.Function<"));
++}
++
++fn native_param_type(backend: Backend, value: &Value) -> String {
++    if backend == Backend::Cpp
++        && let Some(typed) = value.cpp_native_pointer_cast.as_deref().and_then(typed_native_pointer)
++    {
++        return nullable_type(typed, value.nullable);
++    }
++    return value.backend_type(backend, true);
++}
++
+ fn cpp_double_pointer_type(c_type: &str) -> Option<String> {
+     if c_type.bytes().filter(|byte| *byte == b'*').count() < 2 {
+         return None;
+@@ -811,7 +828,7 @@ fn emit_backend_module(backend: Backend, profile: &HostProfile) -> String {
+         let params = function
+             .params
+             .iter()
+-            .map(|(name, value)| format!("{name}:{}", value.backend_type(backend, true)))
++            .map(|(name, value)| format!("{name}:{}", native_param_type(backend, value)))
+             .collect::<Vec<_>>()
+             .join(", ");
+         let ret = function.ret.backend_type(backend, true);
+@@ -846,6 +863,9 @@ fn emit_backend_module(backend: Backend, profile: &HostProfile) -> String {
+                 if backend == Backend::Cpp
+                     && let Some(c_type) = &value.cpp_native_pointer_cast
+                 {
++                    if typed_native_pointer(c_type).is_some() {
++                        return format!("cast {name}");
++                    }
+                     return format!(
+                         "untyped __cpp__(\"reinterpret_cast<{c_type}>({{0}})\", {name})"
+                     );

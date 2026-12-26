@@ -27,7 +27,7 @@ extern inline function collectScene2dRequirements(run:Dynamic):RequirementSet {
 	return flight._js._fn.Requirement.collectScene2dRequirements(run);
 }
 #else
-extern inline function collectScene2dRequirements(runFn:Dynamic, runCtx:Dynamic):RequirementSet {
+extern inline function collectScene2dRequirements(runFn:#if cpp cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawPointer<cpp.Void>->Bool, cpp.abi.Abi> #else Dynamic #end, runCtx:Dynamic):RequirementSet {
 #if hl
 	return flight._hl._fn.Requirement.collectScene2dRequirements(runFn, runCtx);
 #elseif cpp

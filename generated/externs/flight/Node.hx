@@ -475,7 +475,7 @@ extern inline function forEachNodeChild(source:Dynamic, callback_:Dynamic):Void 
 	flight._js._fn.Node.forEachNodeChild(source, callback_);
 }
 #else
-extern inline function forEachNodeChild(source:flight.FlightNode, callback_Fn:Dynamic, callback_Ctx:Dynamic):Void {
+extern inline function forEachNodeChild(source:flight.FlightNode, callback_Fn:#if cpp cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawConstPointer<flight._cpp.raw.types.FlightNode>->cpp.SizeT->Bool, cpp.abi.Abi> #else Dynamic #end, callback_Ctx:Dynamic):Void {
 #if hl
 	flight._hl._fn.Node.forEachNodeChild(source, callback_Fn, callback_Ctx);
 #elseif cpp
@@ -940,7 +940,7 @@ extern inline function forEachNodeOrderListEntry(list:NodeOrderList, callback_:D
 	flight._js._fn.Node.forEachNodeOrderListEntry(list, callback_);
 }
 #else
-extern inline function forEachNodeOrderListEntry(list:NodeOrderList, callback_Fn:Dynamic, callback_Ctx:Dynamic):Void {
+extern inline function forEachNodeOrderListEntry(list:NodeOrderList, callback_Fn:#if cpp cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawConstPointer<flight._cpp.raw.types.FlightNode>->cpp.Float64->cpp.SizeT->Bool, cpp.abi.Abi> #else Dynamic #end, callback_Ctx:Dynamic):Void {
 #if hl
 	flight._hl._fn.Node.forEachNodeOrderListEntry(list, callback_Fn, callback_Ctx);
 #elseif cpp
@@ -1480,7 +1480,7 @@ extern inline function findNode(source:Dynamic, predicate:Dynamic):Null<Dynamic>
 	return flight._js._fn.Node.findNode(source, predicate);
 }
 #else
-extern inline function findNode(source:flight.FlightNode, predicateFn:Dynamic, predicateCtx:Dynamic):Null<flight.FlightNode> {
+extern inline function findNode(source:flight.FlightNode, predicateFn:#if cpp cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawConstPointer<flight._cpp.raw.types.FlightNode>->Bool, cpp.abi.Abi> #else Dynamic #end, predicateCtx:Dynamic):Null<flight.FlightNode> {
 #if hl
 	return flight._hl._fn.Node.findNode(source, predicateFn, predicateCtx);
 #elseif cpp
@@ -1510,7 +1510,7 @@ extern inline function forEachNodeAncestor(source:Dynamic, callback_:Dynamic):Vo
 	flight._js._fn.Node.forEachNodeAncestor(source, callback_);
 }
 #else
-extern inline function forEachNodeAncestor(source:flight.FlightNode, callback_Fn:Dynamic, callback_Ctx:Dynamic):Void {
+extern inline function forEachNodeAncestor(source:flight.FlightNode, callback_Fn:#if cpp cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawConstPointer<flight._cpp.raw.types.FlightNode>->Bool, cpp.abi.Abi> #else Dynamic #end, callback_Ctx:Dynamic):Void {
 #if hl
 	flight._hl._fn.Node.forEachNodeAncestor(source, callback_Fn, callback_Ctx);
 #elseif cpp
@@ -1525,7 +1525,7 @@ extern inline function forEachNodeDescendant(source:Dynamic, callback_:Dynamic):
 	flight._js._fn.Node.forEachNodeDescendant(source, callback_);
 }
 #else
-extern inline function forEachNodeDescendant(source:flight.FlightNode, callback_Fn:Dynamic, callback_Ctx:Dynamic):Void {
+extern inline function forEachNodeDescendant(source:flight.FlightNode, callback_Fn:#if cpp cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawConstPointer<flight._cpp.raw.types.FlightNode>->Void, cpp.abi.Abi> #else Dynamic #end, callback_Ctx:Dynamic):Void {
 #if hl
 	flight._hl._fn.Node.forEachNodeDescendant(source, callback_Fn, callback_Ctx);
 #elseif cpp
@@ -1600,7 +1600,7 @@ extern inline function walkNodeDescendants(source:Dynamic, visit:Dynamic):Bool {
 	return flight._js._fn.Node.walkNodeDescendants(source, visit);
 }
 #else
-extern inline function walkNodeDescendants(source:flight.FlightNode, visitFn:Dynamic, visitCtx:Dynamic):Bool {
+extern inline function walkNodeDescendants(source:flight.FlightNode, visitFn:#if cpp cpp.Function<cpp.RawPointer<cpp.Void>->cpp.RawConstPointer<flight._cpp.raw.types.FlightNode>->Bool, cpp.abi.Abi> #else Dynamic #end, visitCtx:Dynamic):Bool {
 #if hl
 	return flight._hl._fn.Node.walkNodeDescendants(source, visitFn, visitCtx);
 #elseif cpp
