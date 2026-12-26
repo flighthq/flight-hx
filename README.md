@@ -107,6 +107,21 @@ Build on these, in this order:
   both. Their names (such as `flight._cpp.raw.RawG*` shards) change between
   Flight releases; do not depend on them.
 
+`examples/sdl-window` puts a Flight scene in a desktop window on HashLink or
+hxcpp: the SDL GL host opens the window, an SVG becomes the scene, Flight's GL
+renderers are registered for its node kinds, and each frame renders and presents:
+
+```sh
+haxe -lib flight -cp examples/sdl-window -main Main -hl sdl-window.hl
+haxe -lib flight -cp examples/sdl-window -main Main -D HXCPP_M64 -dce full -cpp sdl-window
+```
+
+`flight.nativeapi` keeps every handle class in one module, so build hxcpp
+programs that use it with `-dce full`: the example compiles 17 of its 3,720
+classes instead of all of them (44 s rather than 121 s here). A C string a
+`nativeapi` function returns is a `HandleChar`; the example shows the copy into
+a Haxe `String` on each target and its release with `NativeFree.freeString`.
+
 Callbacks: on hxcpp a callback parameter takes a C function pointer and a
 context pointer. Pass a static function with
 `cpp.Function.fromStaticFunction(...)`; Haxe closures are not supported yet. On

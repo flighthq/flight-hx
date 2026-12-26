@@ -21,6 +21,9 @@ implementation instead.
 - **hxcpp.** Every public function, every `flight.nativeapi` function and every
   enum value compiles and links; pointer parameters carry the C types. Callback
   parameters take `cpp.Function` (static functions).
+- **Desktop example.** `examples/sdl-window` renders an SVG scene in an SDL GL
+  window on HashLink and hxcpp; `gate:sdl-window` runs it offscreen and checks a
+  rendered pixel.
 - **HashLink/C.** `flight.hdll` exports the names HL/C calls; the smoke example
   builds and runs as HL/C.
 - **JavaScript ESM.** `tools/esm/EsmGenerator.hx` writes static ESM imports with

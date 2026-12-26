@@ -132,7 +132,7 @@ process.stdout.write(
 );
 
 function packageFiles() {
-  const roots = ['examples/ffi-smoke', 'examples/esm-smoke', 'lib', 'project'];
+  const roots = ['examples/ffi-smoke', 'examples/esm-smoke', 'examples/sdl-window', 'lib', 'project'];
   const fixed = ['extraParams.hxml', 'haxelib.json', 'CHANGELOG.md', 'LICENSE.md', 'README.md', 'include.xml'];
   const esm = filesUnder('tools/esm').filter((filename) => filename.endsWith('.hx'));
   const result = [...fixed, ...roots.flatMap(filesUnder), ...esm].map(filename => [filename, sourcePath(filename)]);
