@@ -295,6 +295,16 @@ Release archives share one generated classpath and C header. The package
 macro adds the selected platform’s changed bindings when needed and validates
 the native binaries against that platform’s original binding manifest.
 
+Flight 0.8.0 selects a few C header sections by target OS: `native` adds each
+OS's system codecs (`FLIGHT_HOST_MEDIA_FOUNDATION` on Windows,
+`FLIGHT_HOST_AUDIOTOOLBOX` and `FLIGHT_HOST_VIDEOTOOLBOX` on Apple platforms,
+`FLIGHT_HOST_MEDIACODEC` on Android), and Windows has no `FLIGHT_HOST_IPC_UNIX`.
+Such a platform ships its own header at `native/include/<platform>/`, found
+first on the include path, and the bindings of its added sections in its
+platform bindings. The release refuses any other difference: the shared
+declarations and every common section must match the Linux header byte for
+byte, and a shared binding a platform lacks must belong to a section it lacks.
+
 After the normal Haxe and Flight setup below, set `ANDROID_NDK_ROOT` to the NDK
 r28c directory and install the Rust Android targets. The APK check also uses
 Java 17 and an `ANDROID_SDK_ROOT` with API 35, Build Tools 35.0.0, and platform-tools.

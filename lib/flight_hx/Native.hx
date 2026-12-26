@@ -43,6 +43,10 @@ class Native {
     if (!FileSystem.exists(nativeRoot) || !FileSystem.isDirectory(nativeRoot))
       Context.fatalError('flight_native is not a directory: ' + nativeRoot, Context.currentPos());
     Compiler.define('flight_native_dir', nativeRoot);
+    // Flight selects some C header sections by target OS. A platform whose header differs from the
+    // shared one by whole sections has its own, found first on the include path (project/Build.xml).
+    final platformHeader = 'native/include/' + platform + '/flight_ffi.h';
+    if (FileSystem.exists(Path.join([root, platformHeader]))) Compiler.define('flight_platform_header');
     final platformExterns = Path.join([root, 'generated', 'platforms', platform]);
     var provenancePath = Path.join([platformExterns, 'provenance.json']);
     if (FileSystem.exists(provenancePath)) {
@@ -110,7 +114,9 @@ class Native {
       }
       for (entry in (cast manifest.files:Array<Dynamic>)) {
         // The header is the package's own; the binaries and their manifest come from nativeRoot.
-        final source = Path.join([StringTools.endsWith(entry.path, '.h') ? root : nativeRoot, entry.path]);
+        final header = StringTools.endsWith(entry.path, '.h');
+        final source = !header ? Path.join([nativeRoot, entry.path]) :
+          Path.join([root, Context.defined('flight_platform_header') ? platformHeader : entry.path]);
         if (!FileSystem.exists(source) || FileSystem.stat(source).size != entry.size ||
             (StringTools.endsWith(source, '.h') && haxe.crypto.Sha256.make(File.getBytes(source)).toHex() != entry.sha256))
           Context.fatalError('Flight native artifact is missing or changed: ' + entry.path, Context.currentPos());

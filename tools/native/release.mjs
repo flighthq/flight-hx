@@ -4,6 +4,7 @@ import { resolveDependency } from '../../scripts/dependencyLock.mjs';
 import { assertPortablePaths } from '../externs/portable-paths.mjs';
 import { digest, patchIdentity } from '../flight-source.mjs';
 import { nativePayload, platformExterns } from './artifacts.mjs';
+import { bindingSection, headerSectionDifference, platformHeader } from './header-sections.mjs';
 import { hostProfile, sameHost } from './host-profile.mjs';
 
 const desktop = ['Linux64', 'Mac64', 'MacArm64', 'Windows64'];
@@ -17,6 +18,10 @@ const sha256 = /^[a-f0-9]{64}$/u;
 // Keep the Linux copy as the shared classpath for native and JS consumers. For
 // each other platform, package the files whose bytes differ and retain that
 // platform's original provenance so its native manifest still verifies.
+// Flight selects some C header sections by target OS, so a platform header may
+// differ from the shared one by whole sections; it then ships beside it at
+// native/include/<platform>/, with the bindings of its added sections in the
+// platform overlay. Shared bindings it lacks must belong to a section it lacks.
 export function releasePayload(root, inputs, { includeIos = false, includeAndroid = false } = {}) {
   const { name, version } = readJson(path.join(root, 'haxelib.json'));
   const dependency = resolveDependency(root, 'flight');
@@ -53,18 +58,43 @@ export function releasePayload(root, inputs, { includeIos = false, includeAndroi
       throw new Error(`Unexpected release bindings for ${platform}`);
     }
     const files = bindingFiles(path.join(input, externs), spec, platform);
+    const headerText = readFileSync(path.join(input, header), 'utf8');
     if (!base) {
-      base = { spec, files };
+      base = { spec, files, header: headerText, input };
       archive.set(`${externs}/${provenanceFile}`, provenance);
       archive.set(header, path.join(input, header));
-    } else {
-      if (spec.nativeHeaderSha256 !== base.spec.nativeHeaderSha256 || spec.ffiNamesSha256 !== base.spec.ffiNamesSha256) {
+    } else if (spec.nativeHeaderSha256 === base.spec.nativeHeaderSha256) {
+      if (spec.ffiNamesSha256 !== base.spec.ffiNamesSha256) {
         throw new Error(`C ABI differs from the shared release ABI for ${platform}`);
       }
       if (files.size !== base.files.size || [...files.keys()].some(filename => !base.files.has(filename))) {
         throw new Error(`Binding inventory differs from the shared release inventory for ${platform}`);
       }
       archive.set(path.join(platformExterns('', platform), provenanceFile), provenance);
+    } else {
+      const { added, removed } = headerSectionDifference(base.header, headerText, platform);
+      const baseNames = cSymbols(base.header);
+      const names = cSymbols(headerText);
+      const ownSymbols = new Set([...names].filter(name => !baseNames.has(name)));
+      const lostSymbols = new Set([...baseNames].filter(name => !names.has(name)));
+      // A binding belongs to a section by flight-bindgen's tag, or by naming a C function or
+      // type only that header declares (raw type shards and nativeapi verb modules are untagged).
+      const belongs = (text, sections, symbols) => sections.includes(bindingSection(text)) ||
+        [...cSymbols(text)].some(name => symbols.has(name));
+      for (const filename of base.files.keys()) {
+        if (files.has(filename)) continue;
+        if (!belongs(readFileSync(path.join(base.input, externs, filename), 'utf8'), removed, lostSymbols)) {
+          throw new Error(`Binding ${filename} is missing for ${platform}, outside the C sections it lacks`);
+        }
+      }
+      for (const filename of files.keys()) {
+        if (base.files.has(filename)) continue;
+        if (!belongs(readFileSync(path.join(input, externs, filename), 'utf8'), added, ownSymbols)) {
+          throw new Error(`Binding ${filename} is only for ${platform}, outside the C sections it adds`);
+        }
+      }
+      archive.set(path.join(platformExterns('', platform), provenanceFile), provenance);
+      archive.set(platformHeader(platform), path.join(input, header));
     }
 
     for (const [filename, sha256] of files) {
@@ -94,6 +124,10 @@ function bindingFiles(directory, provenance, platform) {
     files.set(filename, sha256);
   }
   return files;
+}
+
+function cSymbols(text) {
+  return new Set(text.match(/\b(?:flight_[a-z0-9_]+|Flight[A-Za-z0-9_]+)\b/gu));
 }
 
 function readJson(filename) {

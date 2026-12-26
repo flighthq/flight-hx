@@ -1,5 +1,6 @@
 <xml>
   <files id="haxe">
+    <compilerflag value="-I${flight_native_root}/native/include/${flight_native_platform}" if="flight_platform_header" />
     <compilerflag value="-I${flight_native_root}/native/include" />
   </files>
   <!-- Older hxcpp releases use register in AndroidCompat.cpp. -->
