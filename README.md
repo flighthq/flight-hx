@@ -138,6 +138,8 @@ HTTP completions to exercise those paths from Haxe.
 
 ```text
 native/include/flight_ffi.h          generated C ABI declarations
+native/include/<platform>/           that platform's header, when its C sections differ
+native/notices/<platform>.txt       third-party license texts for that platform's binaries
 native/bin/<platform>/              shared Flight runtime (.so/.dylib/.dll)
 native/lib/<platform>/              iOS/Android static archive or Windows import library
 native/artifacts/<platform>.json    source identity and artifact checksums
@@ -146,7 +148,14 @@ ndll/Windows64/flight.lib           HashLink adapter import library for Lime
 ```
 
 Ordinary shared libraries live in `native/bin`; `ndll` is used only for the
-HashLink adapter selected by Lime's native module machinery. The binaries and
+HashLink adapter selected by Lime's native module machinery.
+
+HashLink/C works with the same adapter: `flight.hdll` exports every primitive
+as `flight_<C function>`, the name HL/C calls. Compile with `-D no-compilation`
+(otherwise Haxe 4.3 hands the C output to the `hashlink` haxelib), then link the
+generated C with `flight.hdll` (`flight.lib` on Windows) and the HashLink
+runtime, and deploy `libflight_ffi` beside the executable. `npm run gate:hlc`
+builds and runs the smoke example this way. The binaries and
 artifact manifests are ignored by Git. Release ZIPs include the staged platforms
 after checking their provenance and checksums. An unstaged platform fails with
 a missing-binary error instead of falling back to another implementation.

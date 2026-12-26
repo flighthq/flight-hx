@@ -48,7 +48,8 @@ implementation backend or local C++ SDK adapters.
   explicit allowlist. No old fallback or flight-cpp sources enter the package.
 - `tests/migration/` validates the consumer archive, generated type surface, ESM
   codegen, and a focused native C ABI probe. `tests/native/cpp-facades.mjs`
-  compiles and links every public facade on hxcpp. Keep these evidence levels distinct.
+  compiles and links every public facade and `flight.nativeapi` function on hxcpp;
+  `tests/native/hlc.mjs` builds and runs the smoke example on HashLink/C. Keep these evidence levels distinct.
 
 ## Source and toolchains
 

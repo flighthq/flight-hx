@@ -29,6 +29,7 @@
     "gate:native-host": "node tests/native/desktop.mjs",
     "gate:native-runtime": "node tests/native/runtime.mjs",
     "gate:cpp-facades": "node tests/native/cpp-facades.mjs",
+    "gate:hlc": "node tests/native/hlc.mjs",
     "gate:android": "node tests/native/android.mjs",
     "gate:web": "node tests/esm/runtime.mjs",
     "test:native-producer": "node tools/native/producer-check.mjs"
