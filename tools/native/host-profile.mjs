@@ -59,9 +59,10 @@ export function hostProfileArguments(root, args) {
   return { host: hostProfile(root, name, extras), rest };
 }
 
-// The host sections the header actually declares, as the C defines its consumers compile with.
+// The optional sections the header actually declares (FLIGHT_HOST_*, FLIGHT_GL,
+// FLIGHT_CALLER_WGPU, FLIGHT_NATIVE_LOOP, ...), as the C defines its consumers compile with.
 export function hostHeaderDefines(header) {
-  return [...new Set([...header.toString().matchAll(/^#ifdef (FLIGHT_HOST_[A-Z0-9_]+)\r?$/gmu)]
+  return [...new Set([...header.toString().matchAll(/^#ifdef (FLIGHT_[A-Z0-9_]+)\r?$/gmu)]
     .map((match) => match[1]))].sort();
 }
 

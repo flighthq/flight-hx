@@ -23,6 +23,8 @@
       "native"
     ],
     "defines": [
+      "FLIGHT_CALLER_WGPU",
+      "FLIGHT_GL",
       "FLIGHT_HOST_AUDIO_CODECS",
       "FLIGHT_HOST_CANVAS",
       "FLIGHT_HOST_CANVAS_GL",
@@ -39,7 +41,8 @@
       "FLIGHT_HOST_TEXT",
       "FLIGHT_HOST_VIDEO_GL",
       "FLIGHT_HOST_VIDEO_WGPU",
-      "FLIGHT_HOST_WINIT"
+      "FLIGHT_HOST_WINIT",
+      "FLIGHT_NATIVE_LOOP"
     ]
   },
   "nativeHeaderSha256": "a4b6b51da1824bdcfa445731f8dcb1d0efabd6617a4f1d51f0157de47a9ae683",
