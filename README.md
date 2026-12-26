@@ -26,6 +26,12 @@ deploys shared libraries. Ordinary hxcpp and HashLink builds also work without
 Lime. Native consumers need the usual target toolchain or runtime, with no
 Flight source checkout, Rust, Cargo, or Node requirement.
 
+The Flight native libraries compile in third-party code, such as SDL, wgpu and
+the Rust crates Flight depends on. Each platform's license texts are in
+`native/notices/<platform>.txt`; ship the file for your platform with an
+application that includes Flight's binaries. Release jobs collect it with
+`npm run native:notices -- --platform <platform> --allow-network`.
+
 For JavaScript, the ZIP includes the ESM generator. Bundle against the pinned
 Flight TypeScript sources or matching npm packages. Applications using WASM
 wrappers also need the corresponding built WASM assets.

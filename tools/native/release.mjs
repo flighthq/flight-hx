@@ -1,10 +1,11 @@
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { resolveDependency } from '../../scripts/dependencyLock.mjs';
 import { assertPortablePaths } from '../externs/portable-paths.mjs';
 import { digest, patchIdentity } from '../flight-source.mjs';
 import { nativePayload, platformExterns } from './artifacts.mjs';
 import { bindingSection, headerSectionDifference, platformHeader } from './header-sections.mjs';
+import { noticesFile } from './notices.mjs';
 import { hostProfile, sameHost } from './host-profile.mjs';
 
 const desktop = ['Linux64', 'Mac64', 'MacArm64', 'Windows64'];
@@ -110,6 +111,10 @@ export function releasePayload(root, inputs, { includeIos = false, includeAndroi
     for (const filename of native) {
       if (filename !== header) archive.set(filename, path.join(input, filename));
     }
+    // The license texts of everything compiled into this platform's library (npm run native:notices).
+    const notices = path.join(input, noticesFile(platform));
+    if (!existsSync(notices)) throw new Error(`Missing third-party notices for ${platform}: run npm run native:notices`);
+    archive.set(noticesFile(platform), notices);
   }
   return archive;
 }

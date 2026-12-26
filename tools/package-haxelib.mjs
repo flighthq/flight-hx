@@ -14,6 +14,7 @@ import process from 'node:process';
 import { deflateRawSync } from 'node:zlib';
 import { defaultHostProfile, hostProfileArguments, sameHost } from './native/host-profile.mjs';
 import { nativePayload } from './native/artifacts.mjs';
+import { noticesFile } from './native/notices.mjs';
 import { releasePayload } from './native/release.mjs';
 import { assertPortablePaths } from './externs/portable-paths.mjs';
 
@@ -139,7 +140,11 @@ function packageFiles() {
     result.push(...releasePayload(root, releaseInputs, { includeIos, includeAndroid }));
   } else {
     const native = externsOnly ? [] : nativePayload(host.artifactRoot);
-    result.push(...[...filesUnder('generated/externs'), ...native].map(filename => [filename, sourcePath(filename)]));
+    // Collected notices travel with their platform's binaries, as release inputs need them.
+    const notices = native.filter(filename => filename.startsWith('native/artifacts/'))
+      .map(filename => noticesFile(path.basename(filename, '.json')))
+      .filter(filename => existsSync(sourcePath(filename)));
+    result.push(...[...filesUnder('generated/externs'), ...native, ...notices].map(filename => [filename, sourcePath(filename)]));
   }
   result.sort(([left], [right]) => compareText(left, right));
   assertPortablePaths(result.map(([filename]) => filename));

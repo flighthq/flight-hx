@@ -47,6 +47,7 @@ function fixture(t, platforms = desktop) {
       return { path: filename, sha256: digest(bytes), size: bytes.length };
     });
     write(input, 'haxelib.json', pack);
+    write(input, `native/notices/${platform}.txt`, Buffer.from(`notices for ${platform}`));
     const bindings = [
       ['flight/Shared.hx', 'unchanged binding'],
       ['flight/Override.hx', platform === 'Windows64' ? 'windows binding' : 'base binding'],
@@ -225,4 +226,14 @@ test('platforms without HashLink ignore flight._hl, which cross generation leave
   // A desktop platform with HashLink still may not lose or gain HashLink bindings.
   platformOutput(inputs, 'Windows64', '#ifndef FLIGHT_FFI_H\n#endif\n', bindings);
   assert.throws(() => releasePayload(root, inputs, { includeIos: true }), /Binding inventory differs.*Windows64/u);
+});
+
+test('a release ships third-party notices for every platform and refuses a platform without them', t => {
+  const { root, inputs } = fixture(t);
+  const entries = releasePayload(root, inputs);
+  for (const platform of desktop) {
+    assert.equal(readFileSync(entries.get(`native/notices/${platform}.txt`), 'utf8'), `notices for ${platform}`);
+  }
+  rmSync(path.join(inputs, 'Mac64/native/notices'), { recursive: true });
+  assert.throws(() => releasePayload(root, inputs), /Missing third-party notices for Mac64/u);
 });

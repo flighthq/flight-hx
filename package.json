@@ -22,6 +22,7 @@
     "test:externs-driver": "node --test tools/externs/generate.test.mjs",
     "check": "node tests/migration/all.mjs",
     "setup:native-tests": "node tools/setup-native-tests.mjs",
+    "native:notices": "node tools/native/notices.mjs",
     "native:build": "node tools/native/build.mjs",
     "native:build:test": "node tools/native/build.mjs --profile dev",
     "test:native-packaging": "node --test tests/native/artifacts.test.mjs tests/native/release.test.mjs tests/native/source.test.mjs",

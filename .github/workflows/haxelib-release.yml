@@ -59,6 +59,8 @@ jobs:
         run: npm run native:build -- --platform ${{ matrix.platform }}
       - if: matrix.platform == 'MacArm64'
         run: npm run native:build -- --platform MacArm64 --without-hl
+      # License texts of everything compiled into the library; fetches texts an archive omits.
+      - run: npm run native:notices -- --platform ${{ matrix.platform }} --allow-network
       - run: npm run package:haxelib -- --out dist/flight-part.zip
       - uses: actions/upload-artifact@v4
         with:
@@ -93,6 +95,7 @@ jobs:
       # Flight selects some C header sections by target OS (its system codecs).
       - run: npm run generate -- --platform ${{ matrix.platform }}
       - run: npm run native:build -- --platform ${{ matrix.platform }}
+      - run: npm run native:notices -- --platform ${{ matrix.platform }} --allow-network
       - run: npm run package:haxelib -- --out dist/flight-part.zip
       - uses: actions/upload-artifact@v4
         with:
@@ -134,6 +137,7 @@ jobs:
       # Flight selects some C header sections by target OS (its system codecs).
       - run: npm run generate -- --platform ${{ matrix.platform }}
       - run: npm run native:build -- --platform ${{ matrix.platform }}
+      - run: npm run native:notices -- --platform ${{ matrix.platform }} --allow-network
       - run: npm run package:haxelib -- --out dist/flight-part.zip
       - uses: actions/upload-artifact@v4
         with:
