@@ -11,6 +11,10 @@
       {
         "path": "patches/flight/0027-hxcpp-facade-callbacks-and-typed-handles.patch",
         "sha256": "0293e240f5c1932a5444cbed9b284bc203f986b4a0b06201334cad62ebf92454"
+      },
+      {
+        "path": "patches/flight/0028-hl-file-local-primitives.patch",
+        "sha256": "0ea1fc781cf807035195548f2517e1c6582ee9ff1e8fb955f13359a44a6ac20a"
       }
     ]
   },

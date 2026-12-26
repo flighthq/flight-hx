@@ -45,3 +45,10 @@ generation, and `flight.Path.freePathRef` that were previously carried here as
 patches.
 
 Flight provides desktop and headless C APIs through optional Cargo features.
+- `0028-hl-file-local-primitives.patch`: the HashLink shim exported every
+  primitive three times: the `flight_hl_*` implementation, its `hlp_*` lookup
+  and the `flight_flight_*` HashLink/C alias. With the full feature set that is
+  87,045 names, more than the 65,535 a Windows DLL can export, so `flight.hdll`
+  failed to link on Windows. The implementations are now `static`; HashLink still
+  finds each primitive through `hlp_*`, and HashLink/C calls the exported alias.
+  Drop the patch once Flight's shim exports only those two.
