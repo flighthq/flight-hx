@@ -22,6 +22,11 @@ for (const [target, flags] of [['default', []], ['es6', ['-D', 'js-es=6']]]) {
     '-main', 'GeneratorStaticSmoke', '-dce', 'full', '--macro', 'EsmGenerator.use()', '-js', statics]);
   assert.match(run(process.execPath, [statics]), /FLIGHT_ESM_STATICS_OK/u);
 }
+// Runtime type metadata (interfaces, property accessors, Math as a class) that js.Boot reads.
+const reflection = path.join(work, 'reflection.mjs');
+run(process.execPath, ['tools/haxe.mjs', '-cp', 'tests/esm', '-cp', 'tools/esm',
+  '-main', 'GeneratorReflectionSmoke', '-dce', 'full', '--macro', 'EsmGenerator.use()', '-js', reflection]);
+assert.match(run(process.execPath, [reflection]), /FLIGHT_ESM_REFLECTION_OK/u);
 const archive = args.length ? path.resolve(args[1]) : path.join(work, 'flight.zip');
 if (!args.length) run(process.execPath, ['tools/package-haxelib.mjs', '--externs-only', '--out', archive]);
 const installed = path.join(work, 'installed');

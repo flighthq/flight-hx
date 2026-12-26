@@ -147,6 +147,32 @@ class EsmGenerator {
       genClassField(c, p, f);
     }
     print('$p.prototype.__class__ = $p'); newline();
+    // Runtime type metadata js.Boot reads, emitted only when the program uses those lookups.
+    if (c.isInterface && api.hasFeature('js.Boot.__instanceof')) { print('$p.__isInterface__ = true'); newline(); }
+    if (c.interfaces.length > 0 && api.hasFeature('js.Boot.__interfLoop')) {
+      final interfaces = c.interfaces.map(i -> classAccessor(i.t.get())).join(',');
+      print('$p.__interfaces__ = [$interfaces]'); newline();
+    }
+    if (api.hasFeature('Reflect.getProperty') || api.hasFeature('Reflect.setProperty')) {
+      genProperties('$p.prototype', c.fields.get());
+      genProperties(p, c.statics.get());
+    }
+  }
+
+  // Reflect.getProperty/setProperty find accessors through __properties__; a subclass table
+  // inherits its superclass's through the prototype chain, as in Haxe's own JS generator.
+  function genProperties(target:String, fields:Array<ClassField>) {
+    final retained = [for (f in fields) f.name => true];
+    final accessors = [];
+    for (f in fields) switch (f.kind) {
+      case FVar(read, write):
+        for (accessor in [read == AccCall ? 'get_' + f.name : null, write == AccCall ? 'set_' + f.name : null])
+          if (accessor != null && retained.exists(accessor)) accessors.push('${api.quoteString(accessor)}: ${api.quoteString(accessor)}');
+      default:
+    }
+    if (accessors.length == 0) return;
+    print('$target.__properties__ = Object.assign(Object.create($target.__properties__ || null), {${accessors.join(', ')}})');
+    newline();
   }
 
   function genEnum(e:EnumType) {
@@ -207,6 +233,8 @@ class EsmGenerator {
       newline();
     }
     print('var $$hxClasses = {}');newline();
+    // Haxe treats the Math global as a class: js.Boot.isClass and Type.getClassName read its __name__.
+    if (api.hasFeature('js.Boot.isClass') || api.hasFeature('Type.getClassName')) { print('Math.__name__ = "Math"'); newline(); }
     print('var $$estr = function() { return ${flatName("js.Boot")}.__string_rec(this,""); }'); newline();
     for (t in api.types) genType(t);
     for (e in inits) { print(api.generateStatement(e)); newline(); }
