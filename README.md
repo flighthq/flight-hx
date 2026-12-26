@@ -82,27 +82,39 @@ and HashLink shim. The upstream policy still lists retained callbacks and
 selected native carriers that require dedicated Haxe support. Flight provides
 desktop and headless C APIs through optional Cargo features.
 
-## Desktop Flight hosts
+## Flight host features
 
-The opt-in desktop profile enables Winit, SDL and its services, HTTP, audio and
-image codecs, and text. Its
-externs, header and native payload are staged under `.artifacts/host-profiles/desktop`.
-Use the same profile for all three steps:
+The checked-in externs, header and binaries cover the full Flight API: they are
+built with Flight's `native` Cargo feature, which enables every desktop host
+section (SDL and its services, Winit, shell, canvas, GL/WGPU video and canvas
+images, headless, HTTP, IPC, audio and image codecs, text, and GLSL-to-WGSL).
+Each binary's manifest and the extern provenance record the profile, its Cargo
+features and the `FLIGHT_HOST_*` header sections they produced.
+
+Select another feature set with `--host-profile core` (the SDK without host
+sections) and add Cargo features with `--features a,b`, for example the opt-in
+`host-openal` or `host-gstreamer`. Use the same selection for all three steps;
+anything but the default is staged under `.artifacts/host-profiles/<name>`:
 
 ```sh
-npm run generate -- --host-profile desktop
-npm run native:build -- --host-profile desktop --hl-include /path/to/hashlink/include
-npm run package:haxelib -- --host-profile desktop
+npm run generate -- --features host-openal
+npm run native:build -- --features host-openal
+npm run package:haxelib -- --features host-openal
 ```
 
-Install the resulting `dist/flight-<version>-desktop.zip` as the `flight`
-haxelib. The profile uses the desktop C toolchain and CMake to build SDL3.
-HashLink needs the target SDK's headers at build time and a compatible `hl`
-runtime at execution time. See Flight's SDL and Winit dependencies for the
-target system libraries.
+A checkout without staged binaries, or a consumer that builds Flight itself, can
+point Haxe and Lime at a directory laid out like the package (with `native/` and
+`ndll/`), such as a `native:build` output: `-Dflight_native=<dir>`. The binaries
+must match the installed externs; the header stays the package's own.
+
+Building the full feature set compiles SDL3 from source with CMake. On Linux it
+needs SDL3's Linux build dependencies (X11 with XTest/XFixes, Wayland and
+libdecor, EGL/GL/GLES, ALSA, PulseAudio, PipeWire, DRM/GBM, D-Bus, IBus, udev
+and liburing); the CI workflows list the Debian/Ubuntu packages. HashLink needs the target
+SDK's headers at build time and a compatible `hl` runtime at execution time.
 
 With a desktop display and a WGPU adapter available, run
-`npm run gate:native-host -- hl` against the staged profile. Set
+`npm run gate:native-host -- hl` against the staged package. Set
 `FLIGHT_HL_RUNTIME` to the HashLink executable if it is outside `PATH`.
 Pass `cpp` for the hxcpp consumer or omit the targets to run both. The gate
 builds from the extracted package, creates a Winit window, obtains the render

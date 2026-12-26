@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { chmodSync, copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { chmodSync, copyFileSync, cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { testEnvironment } from '../../tools/native/test-environment.mjs';
 import { nativePayload, platformExterns } from '../../tools/native/artifacts.mjs';
@@ -79,4 +79,19 @@ for (const target of limeTargets) {
   const hxml = readFileSync(path.join(outputDirectory, 'haxe/release.hxml'), 'utf8').replaceAll('\\', '/');
   assert.ok(!hxml.includes(path.join(root, '.haxelib/flight').replaceAll('\\', '/')), 'Lime used a parent Flight installation');
 }
-process.stdout.write(`Installed ZIP runtime (${nativeHostPlatform}): hxcpp${host.hl ? ', full HL declaration load' : ''}, and Lime ${limeTargets.join(' and ')} passed. Artifacts: ${work}\n`);
+// A clone has no binaries until native:build. Move the installed package's binaries elsewhere and
+// point Lime at them with -Dflight_native, as a clone's build output would be used.
+const external = path.join(work, 'external-native');
+for (const directory of ['native/bin', 'native/lib', 'native/artifacts', 'ndll']) {
+  const from = path.join(installedFlight, directory);
+  if (existsSync(from)) {
+    cpSync(from, path.join(external, directory), { recursive: true });
+    rmSync(from, { recursive: true, force: true });
+  }
+}
+rmSync(path.join(work, 'Export'), { recursive: true, force: true });
+process.stdout.write(`Running Lime ${host.limeTarget} consumer with -Dflight_native...\n`);
+const externalOutput = run(haxelib, ['run', 'lime', 'test', host.limeTarget, '-release', arm ? '-arm64' : '-64',
+  `-Dflight_native=${external}`], work, consumerEnvironment);
+assert.match(externalOutput, /FLIGHT_FFI_SMOKE_OK/u, 'Lime did not run with binaries from -Dflight_native');
+process.stdout.write(`Installed ZIP runtime (${nativeHostPlatform}): hxcpp${host.hl ? ', full HL declaration load' : ''}, and Lime ${limeTargets.join(' and ')} passed, including -Dflight_native. Artifacts: ${work}\n`);

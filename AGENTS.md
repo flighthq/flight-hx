@@ -25,6 +25,13 @@ implementation backend or local C++ SDK adapters.
 - `include.xml`, `project/Build.xml`, and `lib/flight_hx/Native*.hx` integrate Lime
   and ordinary hxcpp/HL consumers. Native C ABI libraries live in native/bin or
   native/lib; ndll is only for the HL adapter. Do not add a CFFI/Neko bridge.
+- `tools/native/host-profile.mjs` names the flight-ffi Cargo features a build uses.
+  The checked-in externs, header and binaries use `full` (Flight's `native`
+  feature, every desktop host section); `--host-profile core` and `--features a,b`
+  stage other selections under `.artifacts/host-profiles/`. Provenance and
+  manifests record the features and the `FLIGHT_HOST_*` sections they produced.
+- `-Dflight_native=<dir>` takes binaries from a directory laid out like the
+  package (native/, ndll/), for clones without staged binaries.
 - `tools/native/` builds/stages binaries and validates source identity/checksums.
   Never commit binaries or artifact manifests; package the ignored staged files.
 - `tools/esm/EsmGenerator.hx` turns upstream `@:jsRequire` metadata into static

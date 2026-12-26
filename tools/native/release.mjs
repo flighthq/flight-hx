@@ -4,6 +4,7 @@ import { resolveDependency } from '../../scripts/dependencyLock.mjs';
 import { assertPortablePaths } from '../externs/portable-paths.mjs';
 import { digest, patchIdentity } from '../flight-source.mjs';
 import { nativePayload, platformExterns } from './artifacts.mjs';
+import { hostProfile, sameHost } from './host-profile.mjs';
 
 const desktop = ['Linux64', 'Mac64', 'MacArm64', 'Windows64'];
 const ios = ['iPhoneOSArm64', 'iPhoneSimulator64', 'iPhoneSimulatorArm64'];
@@ -45,7 +46,7 @@ export function releasePayload(root, inputs, { includeIos = false, includeAndroi
     const provenance = path.join(input, externs, provenanceFile);
     const provenanceBytes = readFileSync(provenance);
     const spec = JSON.parse(provenanceBytes);
-    if (spec.schema !== 'flight-hx-rust-externs/1' || spec.nativeHost !== undefined ||
+    if (spec.schema !== 'flight-hx-rust-externs/1' || !sameHost(spec.nativeHost, hostProfile(root)) ||
         JSON.stringify(spec.source) !== JSON.stringify(source) ||
         digest(provenanceBytes) !== manifest.externProvenanceSha256 ||
         !sha256.test(spec.nativeHeaderSha256) || !sha256.test(spec.ffiNamesSha256)) {

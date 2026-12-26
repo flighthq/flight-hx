@@ -57,6 +57,7 @@ function fixture(t, platforms = desktop) {
     });
     const provenance = write(input, 'generated/externs/provenance.json', {
       schema: 'flight-hx-rust-externs/1', source, nativeHeaderSha256: files[0].sha256,
+      nativeHost: { name: 'full', features: ['native'], defines: ['FLIGHT_HOST_SDL'] },
       ffiNamesSha256: digest('flight_fixture\n'), offsetsSha256: digest(platform), files: bindings,
     });
     write(input, `native/artifacts/${platform}.json`, {

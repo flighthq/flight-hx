@@ -7,18 +7,19 @@ import {
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { prepareFlight, preparedIdentity } from '../flight-source.mjs';
-import { hostProfile, validateHostHeader } from '../native/host-profile.mjs';
+import { hostHeaderDefines, hostProfile, hostProfileArguments, hostProvenance } from '../native/host-profile.mjs';
 import { assertPortablePaths } from './portable-paths.mjs';
 
 const root = path.resolve(import.meta.dirname, '../..');
-const usage = `Usage: node tools/externs/generate.mjs [--flight-root <path>] [--check] [--validate-upstream] [--fetch-dependencies] [--host-profile default|desktop] [--allow-network]
+const usage = `Usage: node tools/externs/generate.mjs [--flight-root <path>] [--check] [--validate-upstream] [--fetch-dependencies] [--host-profile full|core] [--features a,b] [--allow-network]
 
 Uses the Rust workspace in FLIGHT_ROOT or .dependencies/flight.
 Copies unmodified flight-bindgen output to generated/externs, with provenance.json.
 --check regenerates in a temporary directory and rejects any file/content drift.
 --validate-upstream runs Flight's scripts/check-haxe-bindings.sh instead of copying.
 --fetch-dependencies fetches dependencies of the patched workspace without generating.
-The desktop profile copies into .artifacts/host-profiles/desktop.
+The default full profile (Flight's native feature) writes the checked-in tree. Any other
+profile, or extra --features, copies into .artifacts/host-profiles/<name>.
 Generation runs Cargo offline unless --allow-network is explicitly supplied.
 `;
 
@@ -99,7 +100,10 @@ export function generate({ repoRoot = root, flightRoot, check = false, offline =
       throw new Error('Flight did not emit flight_ffi.h and flight_hl.c in its build-script output');
     }
     const nativeHeader = readFileSync(nativeHeaderPath);
-    validateHostHeader(nativeHeader, host);
+    const hostDefines = hostHeaderDefines(nativeHeader);
+    if (host.features.length ? !hostDefines.length : hostDefines.length) {
+      throw new Error('Unexpected C header sections for Flight host profile ' + host.name + ': ' + hostDefines.join(', '));
+    }
     const copiedHeader = path.join(host.artifactRoot, 'native/include/flight_ffi.h');
     if (check && (!existsSync(copiedHeader) || !nativeHeader.equals(readFileSync(copiedHeader)))) {
       throw new Error('Generated native C header drift: native/include/flight_ffi.h');
@@ -133,7 +137,7 @@ export function generate({ repoRoot = root, flightRoot, check = false, offline =
       source: { repository: 'https://github.com/flighthq/flight', commit: revision, ...(patches.length ? { patches } : {}) },
       generator: 'flight-bindgen --target haxe',
       toolchain,
-      ...(host.provenance ? { nativeHost: host.provenance } : {}),
+      nativeHost: hostProvenance(host, nativeHeader),
       nativeHeaderSha256: sha256(nativeHeader),
       offsetsSha256: sha256(offsets), ffiNamesSha256: sha256(ffiNames),
       ffiFunctionCount: names.length, files,
@@ -204,23 +208,19 @@ function compareTrees(expected, actual) {
   return changes;
 }
 
-export function main(args) {
-  if (args.includes('--help')) { process.stdout.write(usage); return; }
-  let profileName;
+export function main(argv) {
+  if (argv.includes('--help')) { process.stdout.write(usage); return; }
+  const { host, rest: args } = hostProfileArguments(root, argv);
   let flightRoot = process.env.FLIGHT_ROOT ?? path.join(root, '.dependencies/flight');
   for (let index = 0; index < args.length; index += 1) {
     if (args[index] === '--flight-root') {
       if (!args[index + 1] || args[index + 1].startsWith('--')) throw new Error('--flight-root requires a path');
       flightRoot = args[++index];
-    } else if (args[index] === '--host-profile') {
-      if (profileName || !args[index + 1] || args[index + 1].startsWith('--')) throw new Error('--host-profile requires one profile name');
-      profileName = args[++index];
     } else if (!['--check', '--validate-upstream', '--fetch-dependencies', '--allow-network'].includes(args[index])) {
       throw new Error(`Unknown option ${args[index]}\n${usage}`);
     }
   }
-  const host = hostProfile(root, profileName);
-  if (host.cargoTarget && args.includes('--validate-upstream')) throw new Error('Use --check to validate desktop profile regeneration');
+  if (host.cargoTarget && args.includes('--validate-upstream')) throw new Error('Use --check to validate a non-default host profile');
   flightRoot = path.resolve(flightRoot);
   requireWorkspace(flightRoot);
   flightRoot = prepareFlight(root, flightRoot, run);

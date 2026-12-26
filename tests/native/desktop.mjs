@@ -23,7 +23,7 @@ const installed = path.join(work, 'installed');
 const storage = path.join(work, 'storage');
 mkdirSync(storage);
 
-run(process.execPath, ['tools/package-haxelib.mjs', '--host-profile', 'desktop', '--out', archive], root);
+run(process.execPath, ['tools/package-haxelib.mjs', '--out', archive], root);
 unpack(readFileSync(archive), installed);
 copyFileSync(path.join(import.meta.dirname, 'DesktopHostSmoke.hx'), path.join(work, 'DesktopHostSmoke.hx'));
 

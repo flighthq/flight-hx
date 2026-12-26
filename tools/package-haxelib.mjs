@@ -12,7 +12,7 @@ import {
 import path from 'node:path';
 import process from 'node:process';
 import { deflateRawSync } from 'node:zlib';
-import { hostProfile } from './native/host-profile.mjs';
+import { defaultHostProfile, hostProfileArguments, sameHost } from './native/host-profile.mjs';
 import { nativePayload } from './native/artifacts.mjs';
 import { releasePayload } from './native/release.mjs';
 import { assertPortablePaths } from './externs/portable-paths.mjs';
@@ -29,31 +29,29 @@ const crcTable = Array.from({ length: 256 }, (_, value) => {
   for (let bit = 0; bit < 8; bit += 1) entry = entry & 1 ? 0xedb88320 ^ (entry >>> 1) : entry >>> 1;
   return entry >>> 0;
 });
-const options = process.argv.slice(2);
+const { host, rest: options } = hostProfileArguments(root, process.argv.slice(2));
+const customHost = host.name !== defaultHostProfile;
 let outputArgument;
-let profileName;
 let releaseInputs;
-const usage = 'Usage: node tools/package-haxelib.mjs [--out <archive.zip>] [--externs-only] [--host-profile default|desktop] [--release-inputs <directory> [--include-ios] [--include-android]]';
+const usage = 'Usage: node tools/package-haxelib.mjs [--out <archive.zip>] [--externs-only] [--host-profile full|core] [--features a,b] [--release-inputs <directory> [--include-ios] [--include-android]]';
 for (let index = 0; index < options.length; index++) {
   if (options[index] === '--out' && options[index + 1] && !options[index + 1].startsWith('--') && outputArgument === undefined) outputArgument = options[++index];
-  else if (options[index] === '--host-profile' && options[index + 1] && !options[index + 1].startsWith('--') && !profileName) profileName = options[++index];
   else if (options[index] === '--release-inputs' && options[index + 1] && !options[index + 1].startsWith('--') && !releaseInputs) releaseInputs = path.resolve(options[++index]);
   else if (!['--externs-only', '--include-ios', '--include-android'].includes(options[index])) throw new Error(usage);
 }
 const externsOnly = options.includes('--externs-only');
 const includeIos = options.includes('--include-ios');
 const includeAndroid = options.includes('--include-android');
-if ((releaseInputs && (profileName || externsOnly)) || ((includeIos || includeAndroid) && !releaseInputs)) throw new Error(usage);
-const host = hostProfile(root, profileName);
+if ((releaseInputs && (customHost || externsOnly)) || ((includeIos || includeAndroid) && !releaseInputs)) throw new Error(usage);
 if (!releaseInputs) {
   const provenancePath = path.join(host.artifactRoot, 'generated/externs/provenance.json');
-  if (!existsSync(provenancePath)) throw new Error('Run npm run generate -- --host-profile ' + host.name + ' before packaging');
+  if (!existsSync(provenancePath)) throw new Error('Run npm run generate for host profile ' + host.name + ' before packaging');
   const provenance = JSON.parse(readFileSync(provenancePath, 'utf8'));
-  if (JSON.stringify(provenance.nativeHost) !== JSON.stringify(host.provenance))
+  if (!sameHost(provenance.nativeHost, host))
     throw new Error('The selected host profile differs from the generated externs');
 }
 const output = path.resolve(
-  outputArgument ?? path.join(root, 'dist', 'flight-' + manifest.version + (host.provenance ? '-' + host.name : '') + '.zip'),
+  outputArgument ?? path.join(root, 'dist', 'flight-' + manifest.version + (customHost ? '-' + host.name : '') + '.zip'),
 );
 const temporary = `${output}.tmp-${String(process.pid)}`;
 const files = packageFiles();

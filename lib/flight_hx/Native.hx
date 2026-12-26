@@ -35,6 +35,14 @@ class Native {
     if (supported.indexOf(platform) < 0) Context.fatalError('Unsupported Flight native platform: ' + platform, Context.currentPos());
     Compiler.define('flight_native_platform', platform);
     Compiler.define('flight_native_root', root);
+    // `-D flight_native=<dir>` reads binaries from a directory laid out like this package (its
+    // native/ and ndll/), such as a native:build output, instead of the package's own.
+    final nativeDefine = Context.definedValue('flight_native');
+    final nativeRoot = nativeDefine == null || nativeDefine == '' || nativeDefine == '1' ? root :
+      Path.normalize(sys.FileSystem.absolutePath(nativeDefine));
+    if (!FileSystem.exists(nativeRoot) || !FileSystem.isDirectory(nativeRoot))
+      Context.fatalError('flight_native is not a directory: ' + nativeRoot, Context.currentPos());
+    Compiler.define('flight_native_dir', nativeRoot);
     final platformExterns = Path.join([root, 'generated', 'platforms', platform]);
     var provenancePath = Path.join([platformExterns, 'provenance.json']);
     if (FileSystem.exists(provenancePath)) {
@@ -79,8 +87,8 @@ class Native {
     // Validate the selected artifact and deploy shared dependencies beside
     // ordinary Haxe output, including when the consumer builds without Lime.
     Context.onAfterGenerate(function() {
-      final manifestPath = Path.join([root, 'native', 'artifacts', platform + '.json']);
-      if (!FileSystem.exists(manifestPath)) Context.fatalError('Flight binaries for ' + platform + ' are missing. Run npm run native:build or obtain the matching binary package.', Context.currentPos());
+      final manifestPath = Path.join([nativeRoot, 'native', 'artifacts', platform + '.json']);
+      if (!FileSystem.exists(manifestPath)) Context.fatalError('Flight binaries for ' + platform + ' are missing. Run npm run native:build, obtain the matching binary package, or set -D flight_native=<dir> to binaries built elsewhere.', Context.currentPos());
       final manifest:Dynamic = haxe.Json.parse(File.getContent(manifestPath));
       final expected = haxe.crypto.Sha256.make(File.getBytes(provenancePath)).toHex();
       if (manifest.externProvenanceSha256 != expected) Context.fatalError('Flight binaries do not match the installed externs.', Context.currentPos());
@@ -99,7 +107,8 @@ class Native {
         }
       }
       for (entry in (cast manifest.files:Array<Dynamic>)) {
-        final source = Path.join([root, entry.path]);
+        // The header is the package's own; the binaries and their manifest come from nativeRoot.
+        final source = Path.join([StringTools.endsWith(entry.path, '.h') ? root : nativeRoot, entry.path]);
         if (!FileSystem.exists(source) || FileSystem.stat(source).size != entry.size ||
             (StringTools.endsWith(source, '.h') && haxe.crypto.Sha256.make(File.getBytes(source)).toHex() != entry.sha256))
           Context.fatalError('Flight native artifact is missing or changed: ' + entry.path, Context.currentPos());

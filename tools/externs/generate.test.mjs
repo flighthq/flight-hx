@@ -28,7 +28,7 @@ function fixture(t) {
     writeFileSync(path.join(flightRoot, 'crates', crate, 'Cargo.toml'), `[package]\nname = "${crate}"\n`);
   }
   writeFileSync(path.join(out, 'ffi_generated.rs'), 'pub fn flight_z() {}\npub fn flight_a() {}\nfn flight_z() {}\n');
-  writeFileSync(path.join(out, 'flight_ffi.h'), 'void flight_a(void);\nvoid flight_z(void);\n');
+  writeFileSync(path.join(out, 'flight_ffi.h'), 'void flight_a(void);\nvoid flight_z(void);\n#ifdef FLIGHT_HOST_SDL\n#endif\n');
   writeFileSync(path.join(out, 'flight_hl.c'), '/* fixture shim */\n');
   const offsetsExecutable = path.join(flightRoot, 'target/debug/flight-offsets');
   const calls = [];
@@ -136,22 +136,28 @@ test('rejects a Rust Flight snapshot without the requested binding crates before
   assert.equal(state.calls.length, 0);
 });
 
-test('isolates desktop profile output and rejects an incomplete host header', (t) => {
+test('isolates a non-default host profile and records the header sections its features produce', (t) => {
   const state = fixture(t);
-  generate(state.options);
-  const host = hostProfile(state.options.repoRoot, 'desktop');
   const header = path.join(state.out, 'flight_ffi.h');
-  const stockHeader = readFileSync(header, 'utf8');
-  const stockProvenance = readFileSync(path.join(state.output, 'provenance.json'), 'utf8');
-  const desktop = { ...state.options, host };
-  assert.throws(() => generate(desktop), /Unexpected C header sections/u);
-  const guardSections = host.defines.map((guard) => '#ifdef ' + guard + '\n#endif\n').join('');
-  writeFileSync(header, stockHeader + guardSections);
-  generate(desktop);
-  const features = 'host-audio-codecs,host-image-codecs,host-net,host-sdl,host-sdl-services,host-text,host-winit';
-  assert.ok(state.calls.some(({ args }) => args.includes(features)));
-  assert.equal(readFileSync(path.join(state.output, 'provenance.json'), 'utf8'), stockProvenance);
-  const provenance = JSON.parse(readFileSync(path.join(host.artifactRoot, 'generated/externs/provenance.json'), 'utf8'));
-  assert.deepEqual(provenance.nativeHost, { name: 'desktop', defines: host.defines });
-  generate({ ...desktop, check: true });
+  const stockHeader = readFileSync(header, 'utf8').replace('#ifdef FLIGHT_HOST_SDL\n#endif\n', '');
+  const sections = '#ifdef FLIGHT_HOST_SDL\n#endif\n#ifdef FLIGHT_HOST_NET\n#endif\n';
+  writeFileSync(header, stockHeader + sections);
+  generate(state.options);
+  const fullProvenance = readFileSync(path.join(state.output, 'provenance.json'), 'utf8');
+  assert.deepEqual(JSON.parse(fullProvenance).nativeHost,
+    { name: 'full', features: ['native'], defines: ['FLIGHT_HOST_NET', 'FLIGHT_HOST_SDL'] });
+  assert.ok(state.calls.some(({ args }) => args.includes('native')));
+  const core = { ...state.options, host: hostProfile(state.options.repoRoot, 'core') };
+  assert.throws(() => generate(core), /Unexpected C header sections/u);
+  writeFileSync(header, stockHeader);
+  assert.throws(() => generate(state.options), /Unexpected C header sections/u);
+  const extra = hostProfile(state.options.repoRoot, 'core', ['host-openal']);
+  assert.equal(extra.name, 'core+host-openal');
+  assert.deepEqual(extra.cargoArgs, ['--features', 'host-openal']);
+  writeFileSync(header, stockHeader + '#ifdef FLIGHT_HOST_OPENAL\n#endif\n');
+  generate({ ...state.options, host: extra });
+  assert.equal(readFileSync(path.join(state.output, 'provenance.json'), 'utf8'), fullProvenance);
+  const provenance = JSON.parse(readFileSync(path.join(extra.artifactRoot, 'generated/externs/provenance.json'), 'utf8'));
+  assert.deepEqual(provenance.nativeHost, { name: 'core+host-openal', features: ['host-openal'], defines: ['FLIGHT_HOST_OPENAL'] });
+  generate({ ...state.options, host: extra, check: true });
 });

@@ -14,11 +14,25 @@
   <set name="flight_native_platform" value="iPhoneOSArm64" if="ios" unless="flight_native_platform" />
   <haxedef name="flight_native_platform" value="${flight_native_platform}" if="flight_native_platform" />
 
-  <assets path="native/bin/${flight_native_platform}/libflight_ffi.so" rename="libflight_ffi.so" type="binary" embed="false" if="linux cpp || linux hl" />
-  <assets path="native/bin/${flight_native_platform}/libflight_ffi.dylib" rename="../MacOS/libflight_ffi.dylib" type="binary" embed="false" if="mac hl" />
+  <!-- -Dflight_native=<dir> takes the binaries from a directory laid out like this package (its
+       native/ and ndll/), such as a clone's native:build output, so Lime never names files a
+       checkout has not built. Without it the package's own binaries are used. -->
+  <section unless="flight_native">
+    <assets path="native/bin/${flight_native_platform}/libflight_ffi.so" rename="libflight_ffi.so" type="binary" embed="false" if="linux cpp || linux hl" />
+    <assets path="native/bin/${flight_native_platform}/libflight_ffi.dylib" rename="../MacOS/libflight_ffi.dylib" type="binary" embed="false" if="mac hl" />
+    <assets path="native/bin/${flight_native_platform}/flight_ffi.dll" rename="flight_ffi.dll" type="binary" embed="false" if="windows cpp || windows hl" />
+    <dependency path="native/lib/${flight_native_platform}/libflight_ffi.a" if="ios" />
+    <ndll name="flight" haxelib="flight" if="hl" />
+  </section>
+  <section if="flight_native">
+    <haxedef name="flight_native" value="${flight_native}" />
+    <assets path="${flight_native}/native/bin/${flight_native_platform}/libflight_ffi.so" rename="libflight_ffi.so" type="binary" embed="false" if="linux cpp || linux hl" />
+    <assets path="${flight_native}/native/bin/${flight_native_platform}/libflight_ffi.dylib" rename="../MacOS/libflight_ffi.dylib" type="binary" embed="false" if="mac hl" />
+    <assets path="${flight_native}/native/bin/${flight_native_platform}/flight_ffi.dll" rename="flight_ffi.dll" type="binary" embed="false" if="windows cpp || windows hl" />
+    <dependency path="${flight_native}/native/lib/${flight_native_platform}/libflight_ffi.a" if="ios" />
+    <!-- Lime finds an ndll only inside a haxelib, so the HashLink adapter ships as an asset beside it. -->
+    <assets path="${flight_native}/ndll/${flight_native_platform}/flight.hdll" rename="flight.hdll" type="binary" embed="false" if="hl" />
+  </section>
   <assets path="project/lime/mac-bundle-path.txt" rename="haxe/flight-mac-bundle-path.txt" type="template" embed="false" if="mac cpp" />
   <haxedef name="flight_lime_mac_bundle" if="mac cpp" />
-  <assets path="native/bin/${flight_native_platform}/flight_ffi.dll" rename="flight_ffi.dll" type="binary" embed="false" if="windows cpp || windows hl" />
-  <dependency path="native/lib/${flight_native_platform}/libflight_ffi.a" if="ios" />
-  <ndll name="flight" haxelib="flight" if="hl" />
 </project>

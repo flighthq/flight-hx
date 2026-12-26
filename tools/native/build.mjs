@@ -4,39 +4,35 @@ import { spawnSync } from 'node:child_process';
 import { resolveDependency } from '../../scripts/dependencyLock.mjs';
 import { prepareFlight, patchIdentity, digest } from '../flight-source.mjs';
 import { run, toolEnvironment } from '../externs/generate.mjs';
-import { hostProfile, nativeHostPlatform, validateHostHeader } from './host-profile.mjs';
+import { hostProfileArguments, hostProvenance, nativeHostPlatform, sameHost } from './host-profile.mjs';
 
 const root = path.resolve(import.meta.dirname, '../..');
 const platforms = JSON.parse(readFileSync(path.join(import.meta.dirname, 'platforms.json'), 'utf8'));
-const args = process.argv.slice(2);
+const { host, rest: args } = hostProfileArguments(root, process.argv.slice(2));
 const value = (flag, fallback) => args.includes(flag) ? args[args.indexOf(flag) + 1] : fallback;
 const hostPlatform = nativeHostPlatform;
 const platform = value('--platform', hostPlatform);
 const profile = value('--profile', 'release');
-if (args.filter((argument) => argument === '--host-profile').length > 1)
-  throw new Error('--host-profile may be specified once');
-const host = hostProfile(root, value('--host-profile'));
 const outputRoot = host.artifactRoot;
 const sdk = process.env.HL_INCLUDE ?? path.join(process.env.FLIGHT_LIME_ROOT ?? path.join(root, '.haxelib/lime/8,3,2'), 'templates/bin/hl/include');
 const hlInclude = args.includes('--without-hl') || platforms[platform]?.static ? undefined : value('--hl-include', sdk);
-const known = new Set(['--platform', '--profile', '--host-profile', '--hl-include', '--allow-network', '--without-hl']);
+const known = new Set(['--platform', '--profile', '--hl-include', '--allow-network', '--without-hl']);
 for (let i = 0; i < args.length; i++) {
   if (!known.has(args[i])) throw new Error(`Unknown native build option: ${args[i]}`);
   if (!['--allow-network', '--without-hl'].includes(args[i]) && !args[++i]) throw new Error('Missing native build option value');
 }
 if (!platforms[platform] || !['dev', 'release'].includes(profile)) throw new Error('Select a supported --platform and --profile dev|release');
 const target = platforms[platform];
-if (host.cargoTarget && target.static) throw new Error('The desktop host profile requires a desktop platform');
 if (hlInclude && platform !== hostPlatform) throw new Error('HL adapter cross-compilation requires a platform-specific C toolchain; build on the target host');
 const provenancePath = path.join(outputRoot, 'generated/externs/provenance.json');
-if (!existsSync(provenancePath)) throw new Error('Run npm run generate -- --host-profile ' + host.name + ' before staging binaries');
+if (!existsSync(provenancePath)) throw new Error('Run npm run generate for host profile ' + host.name + ' before staging binaries');
 const provenance = readFileSync(provenancePath);
 const externs = JSON.parse(provenance);
 const producer = patchIdentity(root);
 // Provenance omits `patches` when the producer is unpatched, so an absent list means none.
 if (externs.source.commit !== producer.commit || JSON.stringify(externs.source.patches ?? []) !== JSON.stringify(producer.patches))
   throw new Error('Regenerate externs from the current producer patch before staging binaries');
-if (JSON.stringify(externs.nativeHost) !== JSON.stringify(host.provenance))
+if (!sameHost(externs.nativeHost, host))
   throw new Error('The selected host profile differs from the generated externs');
 const flight = resolveDependency(root, 'flight');
 const source = prepareFlight(root, flight.directory, run);
@@ -53,7 +49,7 @@ const outputs = messages.filter((m) => m.reason === 'build-script-executed' && e
 if (outputs.length !== 1) throw new Error('Expected one native producer output');
 const emitted = outputs[0].out_dir;
 const emittedHeader = readFileSync(path.join(emitted, 'flight_ffi.h'));
-validateHostHeader(emittedHeader, host);
+const nativeHost = hostProvenance(host, emittedHeader);
 if (digest(emittedHeader) !== externs.nativeHeaderSha256)
   throw new Error('Native C header differs from the checked-in extern ABI; regenerate matching externs before staging');
 const names = [...new Set([...readFileSync(path.join(emitted, 'ffi_generated.rs'), 'utf8').matchAll(/\bfn (flight_[a-z0-9_]+)\b/gu)].map((m) => m[1]))].sort();
@@ -95,10 +91,10 @@ if (hlInclude) {
   mkdirSync(path.dirname(destination), { recursive: true });
   const rpath = process.platform === 'darwin' ? '@loader_path' : '$ORIGIN';
   const compile = process.platform === 'win32'
-    ? spawnSync(process.env.CC ?? 'cl', ['/nologo', ...host.defines.map((define) => '/D' + define), '/LD', '/O2', '/bigobj', '/std:c11', `/I${path.dirname(header)}`, `/I${path.resolve(hlInclude)}`,
+    ? spawnSync(process.env.CC ?? 'cl', ['/nologo', ...nativeHost.defines.map((define) => '/D' + define), '/LD', '/O2', '/bigobj', '/std:c11', `/I${path.dirname(header)}`, `/I${path.resolve(hlInclude)}`,
       path.join(emitted, 'flight_hl.c'), path.join(outputRoot, `native/lib/${platform}/${target.importLibrary}`), '/link', `/OUT:${destination}`,
       `/IMPLIB:${path.join(coreDirectory, 'flight_hl.lib')}`], { cwd: coreDirectory, encoding: 'utf8' })
-    : spawnSync(process.env.CC ?? 'cc', ['-shared', '-fPIC', ...host.defines.map((define) => '-D' + define), '-I', path.dirname(header), '-I', path.resolve(hlInclude),
+    : spawnSync(process.env.CC ?? 'cc', ['-shared', '-fPIC', ...nativeHost.defines.map((define) => '-D' + define), '-I', path.dirname(header), '-I', path.resolve(hlInclude),
       path.join(emitted, 'flight_hl.c'), '-L', path.join(outputRoot, `native/bin/${platform}`), '-lflight_ffi', `-Wl,-rpath,${rpath}`, '-o', destination], { encoding: 'utf8' });
   if (compile.status !== 0) throw new Error(`HL adapter build failed: ${compile.error ?? ''}${compile.stderr}`);
   files.push(`ndll/${platform}/flight.hdll`);
@@ -106,7 +102,7 @@ if (hlInclude) {
   if (target.importLibrary) stage(path.join(coreDirectory, 'flight_hl.lib'), `ndll/${platform}/flight.lib`);
 }
 const manifest = {
-  schema: 'flight-native-artifacts/1', platform, triple: target.triple, profile,
+  schema: 'flight-native-artifacts/1', platform, triple: target.triple, profile, nativeHost,
   source: externs.source,
   toolchain: { rustc: run('rustc', ['--version'], source).trim(), cargo: run('cargo', ['--version'], source).trim(),
     platform: process.platform, architecture: process.arch },

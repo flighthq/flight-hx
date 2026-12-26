@@ -8,36 +8,69 @@ const platforms = {
 
 export const nativeHostPlatform = platforms[process.platform]?.[process.arch];
 
+// Each profile names the flight-ffi Cargo features its header, bindings and binaries are built with.
+// `full` is Flight's own `native` feature: every desktop host section, the library C and Haxe
+// consumers link. It is the checked-in default. `core` is the SDK without host sections.
 const profiles = {
-  default: { features: [], defines: [] },
-  desktop: {
-    features: [
-      'host-audio-codecs', 'host-image-codecs', 'host-net', 'host-sdl',
-      'host-sdl-services', 'host-text', 'host-winit',
-    ],
-    defines: [
-      'FLIGHT_HOST_AUDIO_CODECS', 'FLIGHT_HOST_IMAGE_CODECS', 'FLIGHT_HOST_NET',
-      'FLIGHT_HOST_SDL', 'FLIGHT_HOST_SDL_SERVICES', 'FLIGHT_HOST_TEXT', 'FLIGHT_HOST_WINIT',
-    ],
-  },
+  full: ['native'],
+  core: [],
 };
 
-export function hostProfile(root, name = 'default') {
-  if (!Object.hasOwn(profiles, name)) throw new Error('Unknown Flight host profile: ' + name + '. Use default or desktop.');
-  const { features, defines } = profiles[name];
-  const artifactRoot = name === 'default' ? root : path.join(root, '.artifacts', 'host-profiles', name);
+export const defaultHostProfile = 'full';
+
+// A profile plus any extra Cargo features (`--features a,b`). Only the default profile with no
+// extras writes the checked-in tree; any other selection is staged under
+// `.artifacts/host-profiles/<name>` so it never replaces the shipped bindings by accident.
+export function hostProfile(root, name = defaultHostProfile, extraFeatures = []) {
+  if (!Object.hasOwn(profiles, name)) {
+    throw new Error('Unknown Flight host profile: ' + name + '. Use ' + Object.keys(profiles).join(' or ') + '.');
+  }
+  for (const feature of extraFeatures) {
+    if (!/^[a-z0-9][a-z0-9-]*$/u.test(feature)) throw new Error('Invalid Flight Cargo feature: ' + feature);
+  }
+  const features = [...new Set([...profiles[name], ...extraFeatures])].sort();
+  const extras = features.filter((feature) => !profiles[name].includes(feature));
+  const label = extras.length ? name + '+' + extras.join('+') : name;
+  const checkedIn = name === defaultHostProfile && !extras.length;
+  const artifactRoot = checkedIn ? root : path.join(root, '.artifacts', 'host-profiles', label);
   return {
-    name, artifactRoot, defines,
+    name: label, features, artifactRoot,
     cargoArgs: features.length ? ['--features', features.join(',')] : [],
-    cargoTarget: features.length ? path.join(artifactRoot, 'cargo-target') : undefined,
-    provenance: features.length ? { name, defines } : undefined,
+    cargoTarget: checkedIn ? undefined : path.join(artifactRoot, 'cargo-target'),
   };
 }
 
-export function validateHostHeader(header, profile) {
-  const guards = [...new Set([...header.toString().matchAll(/^#ifdef (FLIGHT_HOST_[A-Z_]+)\r?$/gmu)]
-    .map((match) => match[1]))].sort();
-  if (JSON.stringify(guards) !== JSON.stringify(profile.defines)) {
-    throw new Error('Unexpected C header sections for Flight host profile ' + profile.name + ': ' + guards.join(', '));
+// Reads `--host-profile <name>` and `--features a,b` from tool arguments, removing them.
+export function hostProfileArguments(root, args) {
+  let name;
+  const extras = [];
+  const rest = [];
+  for (let index = 0; index < args.length; index++) {
+    if (args[index] === '--host-profile' || args[index] === '--features') {
+      const value = args[index + 1];
+      if (!value || value.startsWith('--')) throw new Error(args[index] + ' requires a value');
+      if (args[index] === '--host-profile') {
+        if (name) throw new Error('--host-profile may be specified once');
+        name = value;
+      } else extras.push(...value.split(',').map((feature) => feature.trim()).filter(Boolean));
+      index++;
+    } else rest.push(args[index]);
   }
+  return { host: hostProfile(root, name, extras), rest };
+}
+
+// The host sections the header actually declares, as the C defines its consumers compile with.
+export function hostHeaderDefines(header) {
+  return [...new Set([...header.toString().matchAll(/^#ifdef (FLIGHT_HOST_[A-Z0-9_]+)\r?$/gmu)]
+    .map((match) => match[1]))].sort();
+}
+
+// What provenance and artifact manifests record about the native host: the profile and Cargo
+// features that select it, and the header defines those features produced.
+export function hostProvenance(host, header) {
+  return { name: host.name, features: host.features, defines: hostHeaderDefines(header) };
+}
+
+export function sameHost(recorded, host) {
+  return recorded?.name === host.name && JSON.stringify(recorded?.features) === JSON.stringify(host.features);
 }
