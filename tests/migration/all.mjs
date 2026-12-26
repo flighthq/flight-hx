@@ -1,7 +1,7 @@
 import { spawnSync } from 'node:child_process';
 import path from 'node:path';
 const root = path.resolve(import.meta.dirname, '../..');
-const commands = ['rehydrate:check', 'test:externs-driver', 'generate:check', 'check:externs:upstream', 'gate:surface', 'test:native-producer', 'native:build:test', 'test:native-packaging', 'gate:package', 'gate:native-ffi', 'gate:web', 'gate:native-runtime'];
+const commands = ['rehydrate:check', 'test:externs-driver', 'generate:check', 'check:externs:upstream', 'gate:surface', 'test:native-producer', 'native:build:test', 'test:native-packaging', 'gate:package', 'gate:native-ffi', 'gate:cpp-facades', 'gate:web', 'gate:native-runtime'];
 const failures = [];
 for (const command of commands) {
   const result = spawnSync(process.platform === 'win32' ? 'npm.cmd' : 'npm', ['run', command], { cwd: root, stdio: 'inherit' });

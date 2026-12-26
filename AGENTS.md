@@ -42,7 +42,8 @@ implementation backend or local C++ SDK adapters.
 - `tools/package-haxelib.mjs` makes a deterministic consumer archive from an
   explicit allowlist. No old fallback or flight-cpp sources enter the package.
 - `tests/migration/` validates the consumer archive, generated type surface, ESM
-  codegen, and a focused native C ABI probe. Keep these evidence levels distinct.
+  codegen, and a focused native C ABI probe. `tests/native/cpp-facades.mjs`
+  compiles and links every public facade on hxcpp. Keep these evidence levels distinct.
 
 ## Source and toolchains
 
