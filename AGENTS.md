@@ -30,6 +30,9 @@ implementation backend or local C++ SDK adapters.
   feature, every desktop host section); `--host-profile core` and `--features a,b`
   stage other selections under `.artifacts/host-profiles/`. Provenance and
   manifests record the features and the `FLIGHT_HOST_*` sections they produced.
+  Flight picks some sections by target OS (system codecs; no Unix IPC on Windows),
+  so a release platform header may differ from Linux's by whole sections only
+  (`tools/native/header-sections.mjs`) and then ships in `native/include/<platform>/`.
 - `-Dflight_native=<dir>` takes binaries from a directory laid out like the
   package (native/, ndll/), for clones without staged binaries.
 - `tools/native/` builds/stages binaries and validates source identity/checksums.
@@ -47,7 +50,7 @@ implementation backend or local C++ SDK adapters.
 
 ## Source and toolchains
 
-Flight is pinned to `develop` revision `5b2a561c5ce5b31dd3b176a5ab6b5e246d9cf603`.
+Flight is pinned to its `0.8.0` release (`develop` revision `5b2a561c5ce5b31dd3b176a5ab6b5e246d9cf603`).
 `npm run rehydrate` materializes only Flight into ignored `.dependencies/flight`.
 Consumers use checked-in externs and need no Cargo or Node generation dependency.
 
