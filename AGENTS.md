@@ -72,7 +72,8 @@ extracted consumer archive, static ESM emission, producer regression tests,
 artifact validation, C ABI calls, and installed-ZIP hxcpp/HashLink/Lime runtime
 checks on the current x64 desktop, plus real math/geometry ESM execution and DCE.
 It stages dev binaries. Set up native test dependencies with
-`npm run setup:native-tests` first. `npm run native:build` stages release binaries;
+`npm run setup:native-tests` first. README.md is for consumers; DEVELOPING.md
+covers building, checks and releases. `npm run native:build` stages release binaries;
 `npm run package:haxelib` packages staged platforms into the consumer ZIP.
 
 The upstream command is `npm run check:externs:upstream`; the supplied script
