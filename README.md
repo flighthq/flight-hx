@@ -304,6 +304,10 @@ first on the include path, and the bindings of its added sections in its
 platform bindings. The release refuses any other difference: the shared
 declarations and every common section must match the Linux header byte for
 byte, and a shared binding a platform lacks must belong to a section it lacks.
+Cross-compiled platforms generate their bindings with
+`npm run generate -- --platform <platform>` before `native:build`, as the iOS and
+Android release jobs do. They ship no HashLink adapter, so their `flight._hl`
+bindings carry no native layouts and the release ignores them.
 
 After the normal Haxe and Flight setup below, set `ANDROID_NDK_ROOT` to the NDK
 r28c directory and install the Rust Android targets. The APK check also uses

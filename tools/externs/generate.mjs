@@ -7,11 +7,12 @@ import {
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { prepareFlight, preparedIdentity } from '../flight-source.mjs';
-import { hostHeaderDefines, hostProfile, hostProfileArguments, hostProvenance } from '../native/host-profile.mjs';
+import { configureAndroid } from '../native/android.mjs';
+import { hostHeaderDefines, hostProfile, hostProfileArguments, hostProvenance, nativeHostPlatform } from '../native/host-profile.mjs';
 import { assertPortablePaths } from './portable-paths.mjs';
 
 const root = path.resolve(import.meta.dirname, '../..');
-const usage = `Usage: node tools/externs/generate.mjs [--flight-root <path>] [--check] [--validate-upstream] [--fetch-dependencies] [--host-profile full|core] [--features a,b] [--allow-network]
+const usage = `Usage: node tools/externs/generate.mjs [--flight-root <path>] [--check] [--validate-upstream] [--fetch-dependencies] [--host-profile full|core] [--features a,b] [--platform <platform>] [--allow-network]
 
 Uses the Rust workspace in FLIGHT_ROOT or .dependencies/flight.
 Copies unmodified flight-bindgen output to generated/externs, with provenance.json.
@@ -20,6 +21,8 @@ Copies unmodified flight-bindgen output to generated/externs, with provenance.js
 --fetch-dependencies fetches dependencies of the patched workspace without generating.
 The default full profile (Flight's native feature) writes the checked-in tree. Any other
 profile, or extra --features, copies into .artifacts/host-profiles/<name>.
+--platform generates for a cross-compiled platform without HashLink (iOS, Android): Flight
+selects some C header sections by target OS. Its HashLink bindings carry no native layouts.
 Generation runs Cargo offline unless --allow-network is explicitly supplied.
 `;
 
@@ -56,7 +59,14 @@ export function toolEnvironment() {
 }
 
 // This driver owns transport and provenance. The prepared Flight producer emits the bindings.
-export function generate({ repoRoot = root, flightRoot, check = false, offline = true, host = hostProfile(repoRoot), execute = run }) {
+const platforms = JSON.parse(readFileSync(new URL('../native/platforms.json', import.meta.url), 'utf8'));
+
+export function generate({ repoRoot = root, flightRoot, check = false, offline = true, host = hostProfile(repoRoot), platform, execute = run }) {
+  // A cross target cannot run its own flight-offsets, and only HashLink bindings use layouts, so
+  // only platforms that ship no HashLink adapter are generated across targets.
+  const cross = platform && platform !== nativeHostPlatform ? platforms[platform] : undefined;
+  if (platform && !platforms[platform]) throw new Error('Unknown Flight native platform: ' + platform);
+  if (cross && !cross.static) throw new Error(`Generate ${platform} bindings on a ${platform} host`);
   requireWorkspace(flightRoot);
   const revision = execute('git', ['rev-parse', 'HEAD'], flightRoot).trim();
   if (!/^[a-f0-9]{40}$/u.test(revision)) throw new Error('Flight has no full Git revision');
@@ -74,7 +84,9 @@ export function generate({ repoRoot = root, flightRoot, check = false, offline =
   const output = path.join(host.artifactRoot, 'generated/externs');
   const cargo = (args) => execute('cargo', [...args, '--locked', ...(offline ? ['--offline'] : [])], flightRoot);
   try {
-    const messages = cargo(['build', '-p', 'flight-ffi', ...host.cargoArgs, '--message-format=json']);
+    // `cargo check` runs the build script that writes the header and C surface for the target.
+    const messages = cargo([cross ? 'check' : 'build', '-p', 'flight-ffi', ...host.cargoArgs,
+      ...(cross ? ['--target', cross.triple] : []), '--message-format=json']);
     const ffiFiles = new Set();
     const offsetsBinaries = new Set();
     for (const line of messages.split(/\r?\n/u).filter(Boolean)) {
@@ -112,17 +124,22 @@ export function generate({ repoRoot = root, flightRoot, check = false, offline =
     const names = [...new Set([...ffiSource.matchAll(/\bfn (flight_[a-z0-9_]+)\b/gu)].map((match) => match[1]))].sort();
     if (names.length === 0) throw new Error('Flight generated no flight_* FFI function names');
     const ffiNames = `${names.join('\n')}\n`;
-    if (offsetsBinaries.size !== 1) {
-      throw new Error(`Expected one current flight-offsets executable, found ${offsetsBinaries.size}`);
+    let offsets;
+    const offsetsArgs = [];
+    if (!cross) {
+      if (offsetsBinaries.size !== 1) {
+        throw new Error(`Expected one current flight-offsets executable, found ${offsetsBinaries.size}`);
+      }
+      offsets = execute([...offsetsBinaries][0], [], flightRoot);
+      try { JSON.parse(offsets); } catch { throw new Error('flight-offsets did not emit valid JSON'); }
+      const offsetsFile = path.join(temporary, 'offsets.json');
+      writeFileSync(offsetsFile, offsets);
+      offsetsArgs.push('--offsets', offsetsFile);
     }
-    const offsets = execute([...offsetsBinaries][0], [], flightRoot);
-    try { JSON.parse(offsets); } catch { throw new Error('flight-offsets did not emit valid JSON'); }
-    const offsetsFile = path.join(temporary, 'offsets.json');
-    writeFileSync(offsetsFile, offsets);
     const staged = path.join(temporary, 'bindings');
     execute('cargo', [
       'run', '-p', 'flight-bindgen', '--locked', ...(offline ? ['--offline'] : []), '--',
-      '--target', 'haxe', '--out', staged, '--offsets', offsetsFile, '--ffi-dir', ffiDirectory,
+      '--target', 'haxe', '--out', staged, ...offsetsArgs, '--ffi-dir', ffiDirectory,
     ], flightRoot);
     const files = inventory(staged);
     assertPortablePaths(files.map((file) => file.path));
@@ -138,8 +155,9 @@ export function generate({ repoRoot = root, flightRoot, check = false, offline =
       generator: 'flight-bindgen --target haxe',
       toolchain,
       nativeHost: hostProvenance(host, nativeHeader),
+      ...(cross ? { nativeTarget: cross.triple } : {}),
       nativeHeaderSha256: sha256(nativeHeader),
-      offsetsSha256: sha256(offsets), ffiNamesSha256: sha256(ffiNames),
+      ...(cross ? {} : { offsetsSha256: sha256(offsets) }), ffiNamesSha256: sha256(ffiNames),
       ffiFunctionCount: names.length, files,
     };
     writeFileSync(path.join(staged, 'provenance.json'), `${JSON.stringify(provenance, null, 2)}\n`);
@@ -212,10 +230,14 @@ export function main(argv) {
   if (argv.includes('--help')) { process.stdout.write(usage); return; }
   const { host, rest: args } = hostProfileArguments(root, argv);
   let flightRoot = process.env.FLIGHT_ROOT ?? path.join(root, '.dependencies/flight');
+  let platform;
   for (let index = 0; index < args.length; index += 1) {
     if (args[index] === '--flight-root') {
       if (!args[index + 1] || args[index + 1].startsWith('--')) throw new Error('--flight-root requires a path');
       flightRoot = args[++index];
+    } else if (args[index] === '--platform') {
+      if (!args[index + 1] || args[index + 1].startsWith('--')) throw new Error('--platform requires a platform name');
+      platform = args[++index];
     } else if (!['--check', '--validate-upstream', '--fetch-dependencies', '--allow-network'].includes(args[index])) {
       throw new Error(`Unknown option ${args[index]}\n${usage}`);
     }
@@ -246,8 +268,9 @@ export function main(argv) {
   }
   const environment = toolEnvironment();
   if (host.cargoTarget) environment.CARGO_TARGET_DIR = host.cargoTarget;
+  if (platform?.startsWith('Android') && platforms[platform]) configureAndroid(environment, platforms[platform].triple);
   const execute = (command, commandArgs, cwd) => run(command, commandArgs, cwd, environment);
-  const result = generate({ flightRoot, host, check: args.includes('--check'), offline: !args.includes('--allow-network'), execute });
+  const result = generate({ flightRoot, host, platform, check: args.includes('--check'), offline: !args.includes('--allow-network'), execute });
   process.stdout.write(`Rust externs ${args.includes('--check') ? 'match' : 'copied'}: ${result.files} files, ${result.ffiFunctions} FFI functions, Flight ${result.revision}.\n`);
 }
 

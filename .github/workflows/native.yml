@@ -71,6 +71,7 @@ jobs:
       - run: npm ci
       - run: npm run rehydrate
       - run: node tools/externs/generate.mjs --fetch-dependencies
+      - run: npm run generate -- --platform ${{ matrix.platform }}
       - run: npm run native:build:test -- --platform ${{ matrix.platform }}
       - run: node tests/native/ios-link.mjs --platform ${{ matrix.platform }}
       - run: npm run package:haxelib

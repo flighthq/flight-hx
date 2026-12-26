@@ -90,6 +90,8 @@ jobs:
       - run: npm ci
       - run: npm run rehydrate
       - run: node tools/externs/generate.mjs --fetch-dependencies
+      # Flight selects some C header sections by target OS (its system codecs).
+      - run: npm run generate -- --platform ${{ matrix.platform }}
       - run: npm run native:build -- --platform ${{ matrix.platform }}
       - run: npm run package:haxelib -- --out dist/flight-part.zip
       - uses: actions/upload-artifact@v4
@@ -129,6 +131,8 @@ jobs:
       - run: npm ci
       - run: npm run rehydrate
       - run: node tools/externs/generate.mjs --fetch-dependencies
+      # Flight selects some C header sections by target OS (its system codecs).
+      - run: npm run generate -- --platform ${{ matrix.platform }}
       - run: npm run native:build -- --platform ${{ matrix.platform }}
       - run: npm run package:haxelib -- --out dist/flight-part.zip
       - uses: actions/upload-artifact@v4

@@ -57,7 +57,10 @@ export function releasePayload(root, inputs, { includeIos = false, includeAndroi
         !sha256.test(spec.nativeHeaderSha256) || !sha256.test(spec.ffiNamesSha256)) {
       throw new Error(`Unexpected release bindings for ${platform}`);
     }
-    const files = bindingFiles(path.join(input, externs), spec, platform);
+    // A platform without the HashLink adapter never compiles flight._hl, whose generated layout
+    // accessors need a native flight-offsets run that cross-compiled platforms cannot make.
+    const used = filename => manifest.hashLink || !filename.startsWith('flight/_hl/');
+    const files = new Map([...bindingFiles(path.join(input, externs), spec, platform)].filter(([filename]) => used(filename)));
     const headerText = readFileSync(path.join(input, header), 'utf8');
     if (!base) {
       base = { spec, files, header: headerText, input };
@@ -67,7 +70,8 @@ export function releasePayload(root, inputs, { includeIos = false, includeAndroi
       if (spec.ffiNamesSha256 !== base.spec.ffiNamesSha256) {
         throw new Error(`C ABI differs from the shared release ABI for ${platform}`);
       }
-      if (files.size !== base.files.size || [...files.keys()].some(filename => !base.files.has(filename))) {
+      const shared = [...base.files.keys()].filter(used);
+      if (files.size !== shared.length || [...files.keys()].some(filename => !base.files.has(filename))) {
         throw new Error(`Binding inventory differs from the shared release inventory for ${platform}`);
       }
       archive.set(path.join(platformExterns('', platform), provenanceFile), provenance);
@@ -82,7 +86,7 @@ export function releasePayload(root, inputs, { includeIos = false, includeAndroi
       const belongs = (text, sections, symbols) => sections.includes(bindingSection(text)) ||
         [...cSymbols(text)].some(name => symbols.has(name));
       for (const filename of base.files.keys()) {
-        if (files.has(filename)) continue;
+        if (files.has(filename) || !used(filename)) continue;
         if (!belongs(readFileSync(path.join(base.input, externs, filename), 'utf8'), removed, lostSymbols)) {
           throw new Error(`Binding ${filename} is missing for ${platform}, outside the C sections it lacks`);
         }

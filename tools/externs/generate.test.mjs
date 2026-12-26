@@ -46,14 +46,16 @@ function fixture(t) {
     if (args[0] === '--version') return 'cargo fixture\n';
     assert.ok(args.includes('--locked'));
     assert.ok(args.includes('--offline'));
-    if (args[0] === 'build') return noBuildMessage ? '' : [
+    if (args[0] === 'build' || args[0] === 'check') return noBuildMessage ? '' : [
       { reason: 'build-script-executed', out_dir: out },
       { reason: 'compiler-artifact', target: { name: 'flight-offsets' }, executable: offsetsExecutable },
     ].map((message) => JSON.stringify(message)).join('\n');
     assert.deepEqual(args.slice(0, 8), ['run', '-p', 'flight-bindgen', '--locked', '--offline', '--', '--target', 'haxe']);
     const readArgument = (flag) => args[args.indexOf(flag) + 1];
     assert.equal(readArgument('--ffi-dir'), out);
-    assert.deepEqual(JSON.parse(readFileSync(readArgument('--offsets'), 'utf8')), { Vector2: { x: 0, y: 8 } });
+    if (args.includes('--offsets')) {
+      assert.deepEqual(JSON.parse(readFileSync(readArgument('--offsets'), 'utf8')), { Vector2: { x: 0, y: 8 } });
+    }
     const target = path.join(readArgument('--out'), 'flight');
     mkdirSync(target, { recursive: true });
     writeFileSync(path.join(target, 'Vector2.hx'), 'package flight; extern class Vector2 {}\n');
@@ -160,4 +162,19 @@ test('isolates a non-default host profile and records the header sections its fe
   const provenance = JSON.parse(readFileSync(path.join(extra.artifactRoot, 'generated/externs/provenance.json'), 'utf8'));
   assert.deepEqual(provenance.nativeHost, { name: 'core+host-openal', features: ['host-openal'], defines: ['FLIGHT_HOST_OPENAL'] });
   generate({ ...state.options, host: extra, check: true });
+});
+
+test('generates a cross-compiled platform from its own C header, without native layouts', (t) => {
+  const state = fixture(t);
+  assert.throws(() => generate({ ...state.options, platform: 'Windows64' === process.platform ? 'Linux64' : 'Windows64' }), /host/u);
+  assert.throws(() => generate({ ...state.options, platform: 'Amiga' }), /Unknown Flight native platform/u);
+  generate({ ...state.options, platform: 'AndroidArm64' });
+  const cargo = state.calls.find(({ command, args }) => command === 'cargo' && args[0] === 'check');
+  assert.deepEqual(cargo.args.slice(cargo.args.indexOf('--target'), cargo.args.indexOf('--target') + 2), ['--target', 'aarch64-linux-android']);
+  assert.ok(!state.calls.some(({ command }) => command.endsWith('flight-offsets')));
+  const bindgen = state.calls.find(({ args }) => args[0] === 'run');
+  assert.ok(!bindgen.args.includes('--offsets'));
+  const provenance = JSON.parse(readFileSync(path.join(state.output, 'provenance.json'), 'utf8'));
+  assert.equal(provenance.nativeTarget, 'aarch64-linux-android');
+  assert.ok(!('offsetsSha256' in provenance));
 });

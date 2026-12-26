@@ -208,3 +208,21 @@ test('a platform header may not change shared declarations, shared sections or u
   windows([...sharedHeader, codecSection, '#endif\n'].join(''), { ...ipcBindings, 'flight/Stray.hx': 'not from a section' });
   assert.throws(() => releasePayload(root, inputs), /Binding flight\/Stray.hx is only for Windows64/u);
 });
+
+test('platforms without HashLink ignore flight._hl, which cross generation leaves without layouts', t => {
+  const { root, inputs } = fixture(t, [...desktop, ...ios]);
+  const bindings = { 'flight/Shared.hx': 'unchanged binding', 'flight/Override.hx': 'base binding' };
+  platformOutput(inputs, 'Linux64', '#ifndef FLIGHT_FFI_H\n#endif\n', { ...bindings, 'flight/_hl/Layout.hx': 'by offset' });
+  for (const platform of ['Mac64', 'MacArm64', 'Windows64']) {
+    platformOutput(inputs, platform, '#ifndef FLIGHT_FFI_H\n#endif\n', { ...bindings, 'flight/_hl/Layout.hx': 'by offset' });
+  }
+  for (const platform of ios) {
+    platformOutput(inputs, platform, '#ifndef FLIGHT_FFI_H\n#endif\n', { ...bindings, 'flight/_hl/Layout_Ffi.hx': 'by accessor' });
+  }
+  const entries = releasePayload(root, inputs, { includeIos: true });
+  assert.ok(entries.has('generated/externs/flight/_hl/Layout.hx'));
+  assert.ok(![...entries.keys()].some(filename => filename.includes('/iPhone') && filename.includes('/_hl/')));
+  // A desktop platform with HashLink still may not lose or gain HashLink bindings.
+  platformOutput(inputs, 'Windows64', '#ifndef FLIGHT_FFI_H\n#endif\n', bindings);
+  assert.throws(() => releasePayload(root, inputs, { includeIos: true }), /Binding inventory differs.*Windows64/u);
+});
