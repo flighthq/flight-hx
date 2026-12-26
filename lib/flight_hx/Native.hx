@@ -69,7 +69,7 @@ class Native {
       final provenance:Dynamic = haxe.Json.parse(File.getContent(provenancePath));
       final defines:Array<String> = provenance.nativeHost == null ? [] : cast provenance.nativeHost.defines;
       final flags = [for (define in defines) {
-        if (!~/^FLIGHT_HOST_[A-Z_]+$/.match(define)) Context.fatalError('Invalid Flight native host define', Context.currentPos());
+        if (!~/^FLIGHT_[A-Z0-9_]+$/.match(define)) Context.fatalError('Invalid Flight native host define', Context.currentPos());
         '<compilerflag value="-D' + define + '" />';
       }];
       Context.onAfterInitMacros(function() {
