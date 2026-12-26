@@ -59,8 +59,20 @@ class EsmGenerator {
     return switch (t) {
       case TInst(c, _): classAccessor(c.get());
       case TEnum(e, _): { final e2 = e.get(); e2.isExtern ? nativeName(e2) : flatName(getPath(e2)); };
-      case TAbstract(a, _): flatName(getPath(a.get()));
+      case TAbstract(a, _): coreTypeAccessor(getPath(a.get()));
       default: throw 'unsupported type accessor: $t';
+    };
+  }
+
+  // Core types Std.isOfType and js.Boot compare against. Float and Bool are the JS natives, as in
+  // Haxe's own generator; the rest are marker objects declared once in generate().
+  static final coreTypes = ['Int', 'Dynamic', 'Class', 'Enum'];
+
+  function coreTypeAccessor(path:String):String {
+    return switch (path) {
+      case 'Float': 'Number';
+      case 'Bool': 'Boolean';
+      default: flatName(path);
     };
   }
 
@@ -116,6 +128,15 @@ class EsmGenerator {
     else staticInits.push({c: c, f: f});
   }
 
+  // A method's generated `function(args) { ... }` without its leading keyword, for a class body.
+  function functionTail(e:TypedExpr):String {
+    final code = api.generateValue(e);
+    if (!StringTools.startsWith(code, 'function(')) throw 'EsmGenerator: expected a function expression, got ${code.substr(0, 40)}';
+    return code.substr('function'.length);
+  }
+
+  function methodKey(name:String):String return api.isKeyword(name) ? '[${api.quoteString(name)}]' : name;
+
   function genClassField(c:ClassType, p:String, f:ClassField) {
     final fn = field(f.name);
     print('$p.prototype$fn = ');
@@ -124,28 +145,45 @@ class EsmGenerator {
     newline();
   }
 
+  // With -D js-es=6 the compiler writes `super(...)` and `super.m()` in constructor and method
+  // bodies, which JS accepts only inside a class body, so those classes are real ES6 classes.
   function genClass(c:ClassType) {
     api.setCurrentClass(c);
     final dotted = getPath(c);
     final p = flatName(dotted);
+    final sup = c.superClass == null ? null : classAccessor(c.superClass.t.get());
+    final methods = [];
+    final fields = [];
+    for (f in c.fields.get()) switch (f.kind) {
+      case FVar(AccResolve, _):
+      case FMethod(_) if (es6 && f.expr() != null): methods.push(f);
+      default: fields.push(f);
+    }
     // `/* @__PURE__ */` marks the constructor evaluation side-effect-free, so the bundler may drop
     // this whole binding (and its static assignments below) when nothing references `p`.
     print('var $p = $$hxClasses["$dotted"] = /* @__PURE__ */ (');
-    if (c.constructor != null) genExpr(c.constructor.get().expr()); else print('function() { }');
+    if (es6) {
+      print(sup == null ? 'class {' : 'class extends $sup {');
+      if (c.constructor != null) print('\nconstructor' + functionTail(c.constructor.get().expr()));
+      for (f in methods) print('\n${methodKey(f.name)}' + functionTail(f.expr()));
+      print('\n}');
+    } else if (c.constructor != null) {
+      genExpr(c.constructor.get().expr());
+    } else {
+      print('function() { }');
+    }
     print(')');
     newline();
     print('$p.__name__ = "$dotted"'); newline();
-    if (c.superClass != null) {
-      final sup = classAccessor(c.superClass.t.get());
+    if (sup != null) {
       print('$p.__super__ = $sup'); newline();
-      print('$p.prototype = Object.create($sup.prototype)'); newline();
-      print('$p.prototype.constructor = $p'); newline();
+      if (!es6) {
+        print('$p.prototype = Object.create($sup.prototype)'); newline();
+        print('$p.prototype.constructor = $p'); newline();
+      }
     }
     for (f in c.statics.get()) genStaticField(c, p, f);
-    for (f in c.fields.get()) {
-      switch (f.kind) { case FVar(AccResolve, _): continue; default: }
-      genClassField(c, p, f);
-    }
+    for (f in fields) genClassField(c, p, f);
     print('$p.prototype.__class__ = $p'); newline();
     // Runtime type metadata js.Boot reads, emitted only when the program uses those lookups.
     if (c.isInterface && api.hasFeature('js.Boot.__instanceof')) { print('$p.__isInterface__ = true'); newline(); }
@@ -175,26 +213,31 @@ class EsmGenerator {
     newline();
   }
 
+  // Haxe 4's enum layout, which the compiler's own switch and js.Boot code read: one object per
+  // constructor carrying _hx_index, registered by name in $hxEnums.
   function genEnum(e:EnumType) {
     final dotted = getPath(e);
     final p = flatName(dotted);
-    final constructs = e.names.map(api.quoteString).join(',');
-    print('var $p = $$hxClasses["$dotted"] = { __ename__ : "$dotted", __constructs__ : [$constructs] }'); newline();
-    for (key in e.constructs.keys()) {
-      final ctor = e.constructs.get(key);
+    final name = api.quoteString(dotted);
+    print('var $p = $$hxEnums[$name] = { __ename__ : $name, __constructs__ : null }'); newline();
+    final constructs = [];
+    for (ctorName in e.names) {
+      final ctor = e.constructs.get(ctorName);
       final f = field(ctor.name);
-      print('$p$f = ');
+      final quoted = api.quoteString(ctor.name);
       switch (ctor.type) {
         case TFun(args, _):
-          final sargs = args.map(a -> a.name).join(',');
-          print('function($sargs) { var $$x = ["${ctor.name}",${ctor.index},$sargs]; $$x.__enum__ = $p; $$x.toString = $$estr; return $$x; }');
+          final names = args.map(a -> a.name);
+          final values = names.map(n -> '$n : $n').join(', ');
+          final params = names.map(api.quoteString).join(', ');
+          print('$p$f = Object.assign(function(${names.join(", ")}) { return { _hx_index : ${ctor.index}, $values, __enum__ : $name, toString : $$estr }; }, { _hx_name : $quoted, __params__ : [$params] })');
         default:
-          print('["' + ctor.name + '",' + ctor.index + ']'); newline();
-          print('$p$f.toString = $$estr'); newline();
-          print('$p$f.__enum__ = $p');
+          print('$p$f = { _hx_name : $quoted, _hx_index : ${ctor.index}, __enum__ : $name, toString : $$estr }');
       }
       newline();
+      constructs.push('$p$f');
     }
+    print('$p.__constructs__ = [${constructs.join(", ")}]'); newline();
   }
 
   function genType(t:Type) {
@@ -233,6 +276,17 @@ class EsmGenerator {
       newline();
     }
     print('var $$hxClasses = {}');newline();
+    print('var $$hxEnums = {}');newline();
+    // Marker objects for core types. Unreferenced ones are side-effect free, so the bundler drops them.
+    for (core in coreTypes) { print('var ${flatName(core)} = {}'); newline(); }
+    if (api.hasFeature('js.Boot.getClass')) {
+      print('Object.defineProperty(String.prototype, "__class__", {value: String, enumerable: false, writable: true})');
+      newline();
+    }
+    if (api.hasFeature('js.Boot.isClass')) {
+      print('String.__name__ = true'); newline();
+      print('Array.__name__ = true'); newline();
+    }
     // Haxe treats the Math global as a class: js.Boot.isClass and Type.getClassName read its __name__.
     if (api.hasFeature('js.Boot.isClass') || api.hasFeature('Type.getClassName')) { print('Math.__name__ = "Math"'); newline(); }
     print('var $$estr = function() { return ${flatName("js.Boot")}.__string_rec(this,""); }'); newline();
