@@ -56,6 +56,9 @@ jobs:
           path: dist/flight-*.zip
   desktop:
     name: Test ${{ matrix.platform }}
+    env:
+      # Debug info dominates dev build time and cached output size; the checks do not use it.
+      CARGO_PROFILE_DEV_DEBUG: '0'
     runs-on: ${{ matrix.os }}
     timeout-minutes: 45
     strategy:
@@ -86,7 +89,20 @@ jobs:
           libxtst-dev libxfixes-dev libdbus-1-dev libibus-1.0-dev libpipewire-0.3-dev libdecor-0-dev liburing-dev
       - run: npm run setup:native-tests
       - run: npm run rehydrate
+      - name: Cache Rust dependencies
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+          key: rust-deps-${{ runner.os }}-1.96.0-${{ hashFiles('dependencies.lock.json', 'patches/flight/**') }}
       - run: node tools/externs/generate.mjs --fetch-dependencies
+      # Prepare the patched checkout before cache extraction can create its directory.
+      - name: Cache Flight build output
+        uses: actions/cache@v4
+        with:
+          path: .artifacts/flight-source-*/target
+          key: rust-build-${{ matrix.platform }}-1.96.0-${{ hashFiles('dependencies.lock.json', 'patches/flight/**') }}
       # HashLink layouts belong to this ABI, not the checked-in Linux host.
       - run: npm run generate
       - run: npm run gate:surface
@@ -104,6 +120,9 @@ jobs:
           path: dist/flight-*.zip
   ios:
     name: Build and link ${{ matrix.platform }}
+    env:
+      # Debug info dominates dev build time and cached output size; the checks do not use it.
+      CARGO_PROFILE_DEV_DEBUG: '0'
     runs-on: macos-15
     timeout-minutes: 45
     strategy:
@@ -123,7 +142,20 @@ jobs:
           targets: ${{ matrix.triple }}
       - run: npm ci
       - run: npm run rehydrate
+      - name: Cache Rust dependencies
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+          key: rust-deps-${{ runner.os }}-1.96.0-${{ hashFiles('dependencies.lock.json', 'patches/flight/**') }}
       - run: node tools/externs/generate.mjs --fetch-dependencies
+      # Prepare the patched checkout before cache extraction can create its directory.
+      - name: Cache Flight build output
+        uses: actions/cache@v4
+        with:
+          path: .artifacts/flight-source-*/target
+          key: rust-build-${{ matrix.platform }}-1.96.0-${{ hashFiles('dependencies.lock.json', 'patches/flight/**') }}
       - run: npm run generate -- --platform ${{ matrix.platform }}
       - run: npm run native:build:test -- --platform ${{ matrix.platform }}
       - run: node tests/native/ios-link.mjs --platform ${{ matrix.platform }}
