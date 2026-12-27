@@ -4,6 +4,7 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'nod
 import path from 'node:path';
 import { unpack } from '../support/archive.mjs';
 import { nativePayload } from '../../tools/native/artifacts.mjs';
+import { nativeHostPlatform } from '../../tools/native/host-profile.mjs';
 
 const root = path.resolve(import.meta.dirname, '../..');
 mkdirSync(path.join(root, '.artifacts'), { recursive: true });
@@ -38,7 +39,8 @@ try {
   const packageArgs = ['-cp', path.join(installed, haxelib.classPath), '--macro', 'flight_hx.Package.configure()'];
   const consumer = [...packageArgs, '-cp', 'examples/ffi-smoke', '--main', 'Smoke'];
   const webConsumer = [...packageArgs, '-cp', 'examples/esm-smoke', '--main', 'WebSmoke', '-D', 'flight_esm'];
-  for (const target of ['hl', 'cpp', 'js']) {
+  // Lime has no HashLink runtime for Apple Silicon, so no HashLink binaries are staged there.
+  for (const target of nativeHostPlatform === 'MacArm64' ? ['cpp', 'js'] : ['hl', 'cpp', 'js']) {
     run(process.execPath, ['tools/haxe.mjs', ...(target === 'js' ? webConsumer : consumer),
       '--no-output', `--${target}`, path.join(work, target)]);
   }
