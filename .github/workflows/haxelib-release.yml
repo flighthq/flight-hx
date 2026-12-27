@@ -21,7 +21,7 @@ jobs:
   desktop:
     name: Build ${{ matrix.platform }}
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 60
+    timeout-minutes: 120
     strategy:
       fail-fast: false
       matrix:
@@ -73,7 +73,7 @@ jobs:
     if: inputs.include_ios
     name: Build ${{ matrix.platform }}
     runs-on: macos-15
-    timeout-minutes: 60
+    timeout-minutes: 120
     strategy:
       fail-fast: false
       matrix:
@@ -108,7 +108,7 @@ jobs:
     if: inputs.include_android
     name: Build ${{ matrix.platform }}
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 120
     strategy:
       fail-fast: false
       matrix:

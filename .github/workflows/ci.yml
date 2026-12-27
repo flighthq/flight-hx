@@ -60,7 +60,8 @@ jobs:
       # Debug info dominates dev build time and cached output size; the checks do not use it.
       CARGO_PROFILE_DEV_DEBUG: '0'
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 45
+    # An uncached Intel Mac build of every Flight host takes most of an hour, and a timed-out job saves no cache.
+    timeout-minutes: 120
     strategy:
       fail-fast: false
       matrix:
@@ -124,7 +125,7 @@ jobs:
       # Debug info dominates dev build time and cached output size; the checks do not use it.
       CARGO_PROFILE_DEV_DEBUG: '0'
     runs-on: macos-15
-    timeout-minutes: 45
+    timeout-minutes: 120
     strategy:
       fail-fast: false
       matrix:
