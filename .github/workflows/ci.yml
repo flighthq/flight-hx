@@ -1,4 +1,4 @@
-name: bindings
+name: Check
 on:
   push:
   pull_request:
@@ -7,7 +7,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   esm:
-    name: real ESM runtime + tree-shaking
+    name: Test JavaScript ESM
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -15,6 +15,7 @@ jobs:
       - run: npm run rehydrate
       - run: npm run gate:web
   check:
+    name: Check Linux64
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

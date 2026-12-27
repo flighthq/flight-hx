@@ -1,4 +1,4 @@
-name: Build haxelib release
+name: Release
 on:
   workflow_dispatch:
     inputs:
@@ -19,7 +19,7 @@ permissions:
 
 jobs:
   desktop:
-    name: Build ${{ matrix.platform }} release binaries
+    name: Build ${{ matrix.platform }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 60
     strategy:
@@ -71,7 +71,7 @@ jobs:
 
   ios:
     if: inputs.include_ios
-    name: Build ${{ matrix.platform }} release archive
+    name: Build ${{ matrix.platform }}
     runs-on: macos-15-intel
     timeout-minutes: 60
     strategy:
@@ -106,7 +106,7 @@ jobs:
 
   android:
     if: inputs.include_android
-    name: Build ${{ matrix.platform }} release archive
+    name: Build ${{ matrix.platform }}
     runs-on: ubuntu-latest
     timeout-minutes: 60
     strategy:
@@ -147,6 +147,7 @@ jobs:
           compression-level: 0
 
   assemble:
+    name: Assemble haxelib ZIP
     needs: [desktop, ios, android]
     if: ${{ !cancelled() && needs.desktop.result == 'success' && (!inputs.include_ios || needs.ios.result == 'success') && (!inputs.include_android || needs.android.result == 'success') }}
     runs-on: ubuntu-latest
@@ -187,7 +188,7 @@ jobs:
 
   verify-desktop:
     needs: assemble
-    name: Test the combined ZIP on ${{ matrix.platform }}
+    name: Verify ZIP on ${{ matrix.platform }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 30
     strategy:
@@ -219,6 +220,7 @@ jobs:
           npm run gate:web -- --archive release/flight-*.zip
 
   verify-ios:
+    name: Verify ZIP links for iOS
     needs: assemble
     if: inputs.include_ios
     runs-on: macos-15-intel
@@ -239,6 +241,7 @@ jobs:
           done
 
   verify-android:
+    name: Verify ZIP on Android
     needs: assemble
     if: inputs.include_android
     runs-on: ubuntu-latest
@@ -276,6 +279,7 @@ jobs:
           script: npm run gate:android -- --archive release/flight-*.zip
 
   release:
+    name: Upload release ZIP
     needs: [assemble, verify-desktop, verify-ios, verify-android]
     if: ${{ !cancelled() && needs.verify-desktop.result == 'success' && (!inputs.include_ios || needs.verify-ios.result == 'success') && (!inputs.include_android || needs.verify-android.result == 'success') }}
     runs-on: ubuntu-latest

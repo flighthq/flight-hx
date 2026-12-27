@@ -1,4 +1,4 @@
-name: native platforms
+name: Other Platforms
 on:
   push:
   pull_request:
@@ -7,14 +7,14 @@ concurrency:
   cancel-in-progress: true
 jobs:
   desktop:
-    name: ${{ matrix.platform }} cpp + Lime, HL where Lime has it
+    name: Test ${{ matrix.platform }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 45
     strategy:
       fail-fast: false
       matrix:
         include:
-          # Linux executes the same gate in ci.yml's complete check.
+          # Linux runs these gates in the Check workflow's complete check.
           - { os: macos-15-intel, platform: Mac64 }
           - { os: macos-15, platform: MacArm64 }
           - { os: windows-2025, platform: Windows64 }
@@ -55,7 +55,7 @@ jobs:
           name: flight-${{ matrix.platform }}-dev
           path: dist/flight-*.zip
   ios:
-    name: ${{ matrix.platform }} static build + link
+    name: Build and link ${{ matrix.platform }}
     runs-on: macos-15-intel
     timeout-minutes: 45
     strategy:

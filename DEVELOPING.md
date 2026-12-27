@@ -72,7 +72,7 @@ WGPU adapter. `npm run gate:android -- --archive <zip>` builds and runs a Lime A
 
 ## Release
 
-Run the **Build haxelib release** workflow on the ref to release and download the
+Run the **Release** workflow on the ref to release and download the
 `flight-haxelib-release` artifact. It builds every platform, collects notices,
 assembles one ZIP and tests it on desktop, iOS (link only) and Android. The
 version comes from `haxelib.json`.
