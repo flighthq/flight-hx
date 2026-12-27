@@ -72,7 +72,7 @@ jobs:
   ios:
     if: inputs.include_ios
     name: Build ${{ matrix.platform }}
-    runs-on: macos-15-intel
+    runs-on: macos-15
     timeout-minutes: 60
     strategy:
       fail-fast: false
@@ -223,7 +223,7 @@ jobs:
     name: Verify ZIP links for iOS
     needs: assemble
     if: inputs.include_ios
-    runs-on: macos-15-intel
+    runs-on: macos-15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
