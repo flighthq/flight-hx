@@ -12,7 +12,7 @@ import {
 import path from 'node:path';
 import process from 'node:process';
 import { deflateRawSync } from 'node:zlib';
-import { defaultHostProfile, hostProfileArguments, sameHost } from './native/host-profile.mjs';
+import { defaultProfileFor, hostProfileArguments, nativeHostPlatform, sameHost } from './native/host-profile.mjs';
 import { nativePayload } from './native/artifacts.mjs';
 import { noticesFile } from './native/notices.mjs';
 import { releasePayload } from './native/release.mjs';
@@ -31,15 +31,18 @@ const crcTable = Array.from({ length: 256 }, (_, value) => {
   return entry >>> 0;
 });
 const { host, rest: options } = hostProfileArguments(root, process.argv.slice(2));
-const customHost = host.name !== defaultHostProfile;
 let outputArgument;
 let releaseInputs;
-const usage = 'Usage: node tools/package-haxelib.mjs [--out <archive.zip>] [--externs-only] [--host-profile full|core] [--features a,b] [--release-inputs <directory> [--include-ios] [--include-android]]';
+// --platform names the platform whose staged bindings are packaged; iOS and Android use the core profile.
+let platform = nativeHostPlatform;
+const usage = 'Usage: node tools/package-haxelib.mjs [--out <archive.zip>] [--externs-only] [--platform <platform>] [--host-profile full|core] [--features a,b] [--release-inputs <directory> [--include-ios] [--include-android]]';
 for (let index = 0; index < options.length; index++) {
   if (options[index] === '--out' && options[index + 1] && !options[index + 1].startsWith('--') && outputArgument === undefined) outputArgument = options[++index];
+  else if (options[index] === '--platform' && options[index + 1] && !options[index + 1].startsWith('--')) platform = options[++index];
   else if (options[index] === '--release-inputs' && options[index + 1] && !options[index + 1].startsWith('--') && !releaseInputs) releaseInputs = path.resolve(options[++index]);
   else if (!['--externs-only', '--include-ios', '--include-android'].includes(options[index])) throw new Error(usage);
 }
+const customHost = host.name !== defaultProfileFor(platform);
 const externsOnly = options.includes('--externs-only');
 const includeIos = options.includes('--include-ios');
 const includeAndroid = options.includes('--include-android');

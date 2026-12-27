@@ -79,7 +79,7 @@ jobs:
       - run: npm run generate -- --platform ${{ matrix.platform }}
       - run: npm run native:build:test -- --platform ${{ matrix.platform }}
       - run: node tests/native/ios-link.mjs --platform ${{ matrix.platform }}
-      - run: npm run package:haxelib
+      - run: npm run package:haxelib -- --platform ${{ matrix.platform }}
       - uses: actions/upload-artifact@v4
         with:
           name: flight-${{ matrix.platform }}-dev

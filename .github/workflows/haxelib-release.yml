@@ -61,7 +61,7 @@ jobs:
         run: npm run native:build -- --platform MacArm64 --without-hl
       # License texts of everything compiled into the library; fetches texts an archive omits.
       - run: npm run native:notices -- --platform ${{ matrix.platform }} --allow-network
-      - run: npm run package:haxelib -- --out dist/flight-part.zip
+      - run: npm run package:haxelib -- --platform ${{ matrix.platform }} --out dist/flight-part.zip
       - uses: actions/upload-artifact@v4
         with:
           name: flight-input-${{ matrix.platform }}
@@ -92,11 +92,11 @@ jobs:
       - run: npm ci
       - run: npm run rehydrate
       - run: node tools/externs/generate.mjs --fetch-dependencies
-      # Flight selects some C header sections by target OS (its system codecs).
+      # Flight selects some C header sections by target OS, and mobile uses the core profile.
       - run: npm run generate -- --platform ${{ matrix.platform }}
       - run: npm run native:build -- --platform ${{ matrix.platform }}
       - run: npm run native:notices -- --platform ${{ matrix.platform }} --allow-network
-      - run: npm run package:haxelib -- --out dist/flight-part.zip
+      - run: npm run package:haxelib -- --platform ${{ matrix.platform }} --out dist/flight-part.zip
       - uses: actions/upload-artifact@v4
         with:
           name: flight-input-${{ matrix.platform }}
@@ -134,11 +134,11 @@ jobs:
       - run: npm ci
       - run: npm run rehydrate
       - run: node tools/externs/generate.mjs --fetch-dependencies
-      # Flight selects some C header sections by target OS (its system codecs).
+      # Flight selects some C header sections by target OS, and mobile uses the core profile.
       - run: npm run generate -- --platform ${{ matrix.platform }}
       - run: npm run native:build -- --platform ${{ matrix.platform }}
       - run: npm run native:notices -- --platform ${{ matrix.platform }} --allow-network
-      - run: npm run package:haxelib -- --out dist/flight-part.zip
+      - run: npm run package:haxelib -- --platform ${{ matrix.platform }} --out dist/flight-part.zip
       - uses: actions/upload-artifact@v4
         with:
           name: flight-input-${{ matrix.platform }}
