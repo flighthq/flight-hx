@@ -33,7 +33,8 @@ function main(argv) {
   const target = platforms[platform];
   if (!target) throw new Error('Select a supported --platform');
   const online = rest.includes('--allow-network');
-  const environment = { ...toolEnvironment(), CARGO_NET_OFFLINE: online ? 'false' : 'true' };
+  // Python decodes cargo's UTF-8 output with the Windows code page unless told otherwise.
+  const environment = { ...toolEnvironment(), CARGO_NET_OFFLINE: online ? 'false' : 'true', PYTHONUTF8: '1' };
   const source = prepareFlight(root, resolveDependency(root, 'flight').directory, run);
   const features = host.features.length ? ['--features', host.features.join(',')] : [];
   const temporary = mkdtempSync(path.join(root, '.artifacts', 'flight-notices-'));
