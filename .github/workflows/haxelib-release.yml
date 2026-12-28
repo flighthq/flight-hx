@@ -21,7 +21,8 @@ jobs:
   desktop:
     name: Build ${{ matrix.platform }}
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 120
+    # Release builds are optimized and uncached; a cold Intel Mac debug build already takes 1 h 40 min.
+    timeout-minutes: 240
     strategy:
       fail-fast: false
       matrix:
@@ -73,7 +74,7 @@ jobs:
     if: inputs.include_ios
     name: Build ${{ matrix.platform }}
     runs-on: macos-15
-    timeout-minutes: 120
+    timeout-minutes: 240
     strategy:
       fail-fast: false
       matrix:
@@ -108,7 +109,7 @@ jobs:
     if: inputs.include_android
     name: Build ${{ matrix.platform }}
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 240
     strategy:
       fail-fast: false
       matrix:
