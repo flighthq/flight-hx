@@ -47,8 +47,10 @@ target and SDK. Those platforms first generate their own bindings with
 `npm run generate -- --platform <folder>`, because Flight selects some header
 sections by OS. Binaries and manifests are not committed.
 
-`npm run native:notices -- --platform <folder> --allow-network` collects the
-third-party license texts for that platform's binaries.
+`npm run native:notices -- --platform <folder>` collects the third-party license
+texts for that platform's binaries. Texts that a crate's archive omits are checked
+in under `tools/native/notice-texts/`; when a Flight update adds such a crate,
+the command names it and its texts go there.
 
 ## Checks
 

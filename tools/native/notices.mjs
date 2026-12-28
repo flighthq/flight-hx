@@ -23,10 +23,10 @@ export function noticesFile(platform) {
 function main(argv) {
   const { host, rest } = hostProfileArguments(root, argv);
   let platform = nativeHostPlatform;
-  let extra;
+  // Texts for crates whose archive omits them, under <name>-<version>/ (Flight's --extra).
+  let extra = path.join(import.meta.dirname, 'notice-texts');
   for (let index = 0; index < rest.length; index++) {
     if (rest[index] === '--platform' && rest[index + 1]) platform = rest[++index];
-    // Texts for crates whose archive omits them, under <name>-<version>/ (Flight's --extra).
     else if (rest[index] === '--extra' && rest[index + 1]) extra = path.resolve(rest[++index]);
     else if (rest[index] !== '--allow-network') throw new Error('Usage: node tools/native/notices.mjs [--platform <platform>] [--host-profile full|core] [--features a,b] [--extra <directory>] [--allow-network]');
   }
@@ -42,10 +42,10 @@ function main(argv) {
     const collected = path.join(temporary, 'dependencies.txt');
     const python = process.platform === 'win32' ? 'python' : 'python3';
     const collector = spawnSync(python, ['scripts/flight-notices.py', '--bundle', collected, '--package', 'flight-ffi',
-      '--target', target.triple, ...features, ...(extra ? ['--extra', extra] : []), ...(online ? ['--fetch-missing'] : [])],
+      '--target', target.triple, ...features, '--extra', extra],
     { cwd: source, env: environment, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
     if (collector.status !== 0) {
-      throw new Error(`Flight's notice collector failed${online ? '' : ' (offline; pass --allow-network to fetch texts a crate archive omits)'}:\n${collector.stderr}`);
+      throw new Error(`Flight's notice collector failed (add texts a crate archive omits to tools/native/notice-texts):\n${collector.stderr}`);
     }
 
     const cargo = (args) => run('cargo', [...args, '--locked', ...(online ? [] : ['--offline'])], source, environment);
