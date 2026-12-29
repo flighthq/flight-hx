@@ -1,7 +1,10 @@
 name: Check
+# Pushes check Linux, JavaScript and Windows. macOS and iOS runners are scarce, so those jobs run
+# on pull requests and when started by hand (Run workflow); Release builds and verifies them too.
 on:
   push:
   pull_request:
+  workflow_dispatch:
 concurrency:
   group: check-${{ github.ref }}
   cancel-in-progress: true
@@ -65,11 +68,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include:
-          # Linux runs these gates in the Check Linux64 job.
-          - { os: macos-15-intel, platform: Mac64 }
-          - { os: macos-15, platform: MacArm64 }
-          - { os: windows-2025, platform: Windows64 }
+        # Linux runs these gates in the Check Linux64 job.
+        include: ${{ fromJSON(github.event_name == 'push' && '[{"os":"windows-2025","platform":"Windows64"}]' || '[{"os":"macos-15-intel","platform":"Mac64"},{"os":"macos-15","platform":"MacArm64"},{"os":"windows-2025","platform":"Windows64"}]') }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -121,6 +121,7 @@ jobs:
           path: dist/flight-*.zip
   ios:
     name: Build and link ${{ matrix.platform }}
+    if: github.event_name != 'push'
     env:
       # Debug info dominates dev build time and cached output size; the checks do not use it.
       CARGO_PROFILE_DEV_DEBUG: '0'
