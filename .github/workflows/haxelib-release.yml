@@ -33,11 +33,17 @@ jobs:
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
+          HAXELIB_USERNAME: ${{ secrets.HAXELIB_USERNAME }}
           HAXELIB_PASSWORD: ${{ secrets.HAXELIB_PASSWORD }}
         run: |
           set -euo pipefail
           version=$(node -p "require('./haxelib.json').version")
           echo "Publishing flight $version"
+          # haxelib submit signs in as the contributor in haxelib.json; the password must be theirs.
+          if [[ -n "$HAXELIB_USERNAME" ]]; then
+            node -e "process.exit(require('./haxelib.json').contributors.includes(process.env.HAXELIB_USERNAME) ? 0 : 1)" \
+              || { echo "::error::HAXELIB_USERNAME is not a contributor in haxelib.json."; exit 1; }
+          fi
           if [[ "$GITHUB_REF_TYPE" == tag ]]; then
             [[ "$GITHUB_REF_NAME" == "$version" ]] || { echo "::error::Tag $GITHUB_REF_NAME does not match haxelib.json's version $version."; exit 1; }
           else

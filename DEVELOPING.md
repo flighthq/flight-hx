@@ -78,8 +78,8 @@ To publish, bump `haxelib.json` (and `package.json`), add a `## <version>`
 section to `CHANGELOG.md` and merge to the default branch. Then either push a
 tag named exactly the version (`git tag 0.9.0 && git push origin 0.9.0`), or run
 the **Release** workflow by hand with **publish** checked, which creates the tag.
-Publishing needs the `HAXELIB_PASSWORD` repository secret: the password of the
-haxelib account in `contributors`.
+Publishing needs the `HAXELIB_PASSWORD` repository secret, the password of the
+haxelib account in `contributors`; `HAXELIB_USERNAME`, if set, must be that account.
 
 A first job checks in a minute that the version is new on GitHub and haxelib,
 matches the tag, has changelog notes and that the secret is set. After every
