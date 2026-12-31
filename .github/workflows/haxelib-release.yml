@@ -10,6 +10,10 @@ on:
         description: Include Android ARM64 and x86-64 archives
         type: boolean
         default: true
+      publish:
+        description: After every check passes, tag the version, create the GitHub release and submit to haxelib
+        type: boolean
+        default: false
 
 env:
   ANDROID_NDK_VERSION: 28.2.13676358
@@ -18,8 +22,46 @@ permissions:
   contents: read
 
 jobs:
+  # Fails a publishing run in a minute instead of after hours of builds.
+  preflight:
+    name: Check the version can be published
+    if: inputs.publish
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: krdlab/setup-haxe@v2
+        with: { haxe-version: 4.3.7 }
+      - name: Check the version, tag, changelog and haxelib
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HAXELIB_PASSWORD: ${{ secrets.HAXELIB_PASSWORD }}
+          INCLUDE_IOS: ${{ inputs.include_ios }}
+          INCLUDE_ANDROID: ${{ inputs.include_android }}
+        run: |
+          set -euo pipefail
+          version=$(node -p "require('./haxelib.json').version")
+          echo "Publishing flight $version"
+          [[ "$INCLUDE_IOS" == true && "$INCLUDE_ANDROID" == true ]] || { echo "::error::A published release includes iOS and Android."; exit 1; }
+          [[ "$GITHUB_REF" == "refs/heads/${{ github.event.repository.default_branch }}" ]] || { echo "::error::Publish from the default branch."; exit 1; }
+          [[ -n "$HAXELIB_PASSWORD" ]] || { echo "::error::Set the HAXELIB_PASSWORD repository secret."; exit 1; }
+          node tools/release-notes.mjs "$version" > /dev/null
+          if git ls-remote --exit-code --tags origin "refs/tags/$version" > /dev/null; then
+            echo "::error::Tag $version already exists; bump haxelib.json."; exit 1
+          fi
+          if gh release view "$version" > /dev/null 2>&1; then
+            echo "::error::GitHub release $version already exists."; exit 1
+          fi
+          if haxelib info flight | grep -qwF "$version"; then
+            echo "::error::flight $version is already on haxelib."; exit 1
+          fi
+
   desktop:
     name: Build ${{ matrix.platform }}
+    needs: preflight
+    if: ${{ !cancelled() && needs.preflight.result != 'failure' }}
     runs-on: ${{ matrix.os }}
     # Release builds are optimized and uncached; a cold Intel Mac debug build already takes 1 h 40 min.
     timeout-minutes: 240
@@ -71,7 +113,8 @@ jobs:
           compression-level: 0
 
   ios:
-    if: inputs.include_ios
+    needs: preflight
+    if: ${{ !cancelled() && needs.preflight.result != 'failure' && inputs.include_ios }}
     name: Build ${{ matrix.platform }}
     runs-on: macos-15
     timeout-minutes: 240
@@ -106,7 +149,8 @@ jobs:
           compression-level: 0
 
   android:
-    if: inputs.include_android
+    needs: preflight
+    if: ${{ !cancelled() && needs.preflight.result != 'failure' && inputs.include_android }}
     name: Build ${{ matrix.platform }}
     runs-on: ubuntu-latest
     timeout-minutes: 240
@@ -324,3 +368,50 @@ jobs:
             release/mobile/flight-*.zip
           if-no-files-found: error
           compression-level: 0
+
+  publish:
+    name: Publish to GitHub and haxelib
+    needs: release
+    if: ${{ !cancelled() && inputs.publish && needs.release.result == 'success' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: krdlab/setup-haxe@v2
+        with: { haxe-version: 4.3.7 }
+      - uses: actions/download-artifact@v4
+        with:
+          name: flight-haxelib-release
+          path: dist
+      # Each step is safe to re-run: Re-run failed jobs repeats only what did not finish.
+      - name: Create the GitHub release and attach the archives
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          version=$(node -p "require('./haxelib.json').version")
+          files=("dist/flight-$version.zip" dist/mobile/flight-"$version"-*.zip)
+          ls -l "${files[@]}"
+          if gh release view "$version" > /dev/null 2>&1; then
+            gh release upload "$version" "${files[@]}" --clobber
+          else
+            node tools/release-notes.mjs "$version" > notes.md
+            gh release create "$version" "${files[@]}" --target "$GITHUB_SHA" --title "$version" --notes-file notes.md
+          fi
+      - name: Submit to haxelib
+        shell: bash
+        env:
+          HAXELIB_PASSWORD: ${{ secrets.HAXELIB_PASSWORD }}
+        run: |
+          set -euo pipefail
+          version=$(node -p "require('./haxelib.json').version")
+          if haxelib info flight | grep -qwF "$version"; then
+            echo "flight $version is already on haxelib."
+          else
+            # No --always: haxelib must never be told to overwrite a published version.
+            haxelib submit "dist/flight-$version.zip" "$HAXELIB_PASSWORD" < /dev/null
+          fi

@@ -74,7 +74,17 @@ WGPU adapter. `npm run gate:android -- --archive <zip>` builds and runs a Lime A
 
 ## Release
 
-Run the **Release** workflow on the ref to release and download the
+To publish, bump `haxelib.json` (and `package.json`), add a `## <version>`
+section to `CHANGELOG.md`, merge to the default branch, then run the **Release**
+workflow there with **publish** checked. A first job checks the version is new
+on GitHub and haxelib and that the `HAXELIB_PASSWORD` repository secret (the
+password of the haxelib account in `contributors`) is set. After every build and
+verify job passes, the publish job creates the tag and GitHub release with the
+haxelib ZIP and mobile archives attached, notes from the changelog, then runs
+`haxelib submit`. If a job fails, use **Re-run failed jobs**; publishing steps
+skip what already happened.
+
+Without **publish**, the workflow builds and verifies only: download the
 `flight-haxelib-release` artifact. It builds every platform, collects notices,
 assembles the haxelib ZIP and tests it on desktop, iOS (link only) and Android.
 The version comes from `haxelib.json`.
