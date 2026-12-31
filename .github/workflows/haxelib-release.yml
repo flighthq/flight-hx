@@ -191,7 +191,8 @@ jobs:
     needs: assemble
     name: Verify ZIP on ${{ matrix.platform }}
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 30
+    # The Intel Mac runner builds hxcpp, HashLink and two Lime consumers; 30 minutes was too short.
+    timeout-minutes: 90
     strategy:
       fail-fast: false
       matrix:
