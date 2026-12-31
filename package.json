@@ -25,7 +25,7 @@
     "native:notices": "node tools/native/notices.mjs",
     "native:build": "node tools/native/build.mjs",
     "native:build:test": "node tools/native/build.mjs --profile dev",
-    "test:native-packaging": "node --test tests/native/artifacts.test.mjs tests/native/release.test.mjs tests/native/source.test.mjs",
+    "test:native-packaging": "node --test tests/native/artifacts.test.mjs tests/native/release.test.mjs tests/native/source.test.mjs tests/native/split-release.test.mjs",
     "gate:native-host": "node tests/native/desktop.mjs",
     "gate:native-runtime": "node tests/native/runtime.mjs",
     "gate:cpp-facades": "node tests/native/cpp-facades.mjs",

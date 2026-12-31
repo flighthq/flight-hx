@@ -89,3 +89,6 @@ Release platforms share one classpath and header. A platform whose Flight header
 differs by whole OS sections (system codecs; no Unix IPC on Windows) ships its
 own header in `native/include/<platform>/` and the bindings for those sections;
 any other difference fails the release.
+
+To split an all-platform ZIP from an older Release run the same way, run
+`node tools/split-release.mjs <flight-version.zip> <output directory>`.
