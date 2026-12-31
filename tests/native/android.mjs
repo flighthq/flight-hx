@@ -1,16 +1,28 @@
 import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
-import { copyFileSync, mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
+import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { setTimeout } from 'node:timers/promises';
 import { nativePayload } from '../../tools/native/artifacts.mjs';
+import { unpack } from '../support/archive.mjs';
 import { installPackage, run } from './installed-package.mjs';
 
 const root = path.resolve(import.meta.dirname, '../..');
 assert.equal(process.platform, 'linux', 'The Android release smoke test runs on Linux');
-const [option, zip, mode, ...extra] = process.argv.slice(2);
-assert.ok(option === '--archive' && zip && (!mode || mode === '--build-only') && !extra.length,
-  'Use --archive <flight.zip> [--build-only]');
+// The release publishes Android libraries beside the haxelib (flight-<version>-<platform>.zip);
+// --binaries unpacks each into the installed haxelib, as a user does.
+const usage = 'Use --archive <flight.zip> [--binaries <flight-version-platform.zip>]... [--build-only]';
+const argv = process.argv.slice(2);
+let zip;
+let mode;
+const binaries = [];
+for (let index = 0; index < argv.length; index++) {
+  if (argv[index] === '--archive' && argv[index + 1] && !zip) zip = argv[++index];
+  else if (argv[index] === '--binaries' && argv[index + 1]) binaries.push(path.resolve(argv[++index]));
+  else if (argv[index] === '--build-only' && !mode) mode = argv[index];
+  else assert.fail(usage);
+}
+assert.ok(zip, usage);
 const sdk = process.env.ANDROID_SDK_ROOT ?? process.env.ANDROID_HOME ?? process.env.ANDROID_SDK;
 const ndk = process.env.ANDROID_NDK_ROOT ?? process.env.ANDROID_NDK_HOME;
 assert.ok(sdk && ndk, 'Set ANDROID_SDK_ROOT and ANDROID_NDK_ROOT for the Android smoke test');
@@ -18,6 +30,7 @@ const artifacts = path.join(root, '.artifacts');
 mkdirSync(artifacts, { recursive: true });
 const work = mkdtempSync(path.join(artifacts, 'android-consumer-'));
 const { environment, haxelib, flight } = installPackage(root, work, path.resolve(zip));
+for (const archive of binaries) unpack(readFileSync(archive), flight);
 const payload = nativePayload(flight);
 for (const platform of ['AndroidArm64', 'Android64']) {
   assert.ok(payload.includes(`native/lib/${platform}/libflight_ffi.a`), `Missing ${platform} in the installed ZIP`);

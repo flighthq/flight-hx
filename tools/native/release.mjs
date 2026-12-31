@@ -23,7 +23,9 @@ const sha256 = /^[a-f0-9]{64}$/u;
 // differ from the shared one by whole sections; it then ships beside it at
 // native/include/<platform>/, with the bindings of its added sections in the
 // platform overlay. Shared bindings it lacks must belong to a section it lacks.
-export function releasePayload(root, inputs, { includeIos = false, includeAndroid = false } = {}) {
+// With mobileArchives (a Map), each iOS and Android platform's library and artifact manifest go
+// there, keyed by platform, instead of into the haxelib.
+export function releasePayload(root, inputs, { includeIos = false, includeAndroid = false, mobileArchives } = {}) {
   const { name, version } = readJson(path.join(root, 'haxelib.json'));
   const dependency = resolveDependency(root, 'flight');
   const { commit, patches } = patchIdentity(root);
@@ -116,9 +118,11 @@ export function releasePayload(root, inputs, { includeIos = false, includeAndroi
         archive.set(path.join(platformExterns('', platform), filename), path.join(input, externs, filename));
       }
     }
+    const binaries = mobileArchives && !desktop.includes(platform) ? new Map() : archive;
     for (const filename of native) {
-      if (filename !== header) archive.set(filename, path.join(input, filename));
+      if (filename !== header) binaries.set(filename, path.join(input, filename));
     }
+    if (binaries !== archive) mobileArchives.set(platform, binaries);
     // The license texts of everything compiled into this platform's library (npm run native:notices).
     const notices = path.join(input, noticesFile(platform));
     if (!existsSync(notices)) throw new Error(`Missing third-party notices for ${platform}: run npm run native:notices`);

@@ -30,8 +30,9 @@ implementation instead.
 - **JavaScript ESM.** `tools/esm/EsmGenerator.hx` writes static ESM imports with
   Haxe 4 enums, runtime type data for reflection, and ES6 classes under
   `-D js-es=6`.
-- **Platforms.** Prebuilt binaries for Linux x64, macOS x64 and ARM64, Windows
-  x64, iOS (device and simulators) and Android (ARM64, x86-64). HashLink adapters
+- **Platforms.** Prebuilt binaries for Linux x64, macOS x64 and ARM64 and Windows
+  x64 in the haxelib; iOS (device and simulators) and Android (ARM64, x86-64)
+  libraries as per-platform archives on the GitHub release. HashLink adapters
   for Linux x64, macOS x64 and Windows x64. A platform whose Flight header has
   different OS sections (system codecs; no Unix IPC on Windows) ships its own
   header and bindings for them.

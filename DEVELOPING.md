@@ -76,8 +76,14 @@ WGPU adapter. `npm run gate:android -- --archive <zip>` builds and runs a Lime A
 
 Run the **Release** workflow on the ref to release and download the
 `flight-haxelib-release` artifact. It builds every platform, collects notices,
-assembles one ZIP and tests it on desktop, iOS (link only) and Android. The
-version comes from `haxelib.json`.
+assembles the haxelib ZIP and tests it on desktop, iOS (link only) and Android.
+The version comes from `haxelib.json`.
+
+The artifact holds `flight-<version>.zip`, the haxelib to submit, and
+`mobile/flight-<version>-<platform>.zip` for each iOS and Android platform, to
+attach to the GitHub release. `haxelib submit` runs on Neko, which cannot load
+an archive much over 256 MB, so mobile static libraries stay out of the haxelib;
+it keeps their bindings, headers and notices.
 
 Release platforms share one classpath and header. A platform whose Flight header
 differs by whole OS sections (system codecs; no Unix IPC on Windows) ships its

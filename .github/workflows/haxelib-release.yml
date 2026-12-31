@@ -186,6 +186,14 @@ jobs:
           path: dist/flight-*.zip
           if-no-files-found: error
           compression-level: 0
+      # iOS and Android libraries ship beside the haxelib, one archive per platform.
+      - uses: actions/upload-artifact@v4
+        if: inputs.include_ios || inputs.include_android
+        with:
+          name: flight-mobile-candidate
+          path: dist/mobile/flight-*.zip
+          if-no-files-found: error
+          compression-level: 0
 
   verify-desktop:
     needs: assemble
@@ -234,10 +242,17 @@ jobs:
         with:
           name: flight-haxelib-candidate
           path: release
+      - uses: actions/download-artifact@v4
+        with:
+          name: flight-mobile-candidate
+          path: release/mobile
       - name: Link the packaged iOS archives
         shell: bash
         run: |
           unzip -q release/flight-*.zip -d release/installed
+          for archive in release/mobile/flight-*-iPhone*.zip; do
+            unzip -q -o "$archive" -d release/installed
+          done
           for platform in iPhoneOSArm64 iPhoneSimulator64 iPhoneSimulatorArm64; do
             node tests/native/ios-link.mjs --platform "$platform" --package-root release/installed
           done
@@ -260,6 +275,10 @@ jobs:
         with:
           name: flight-haxelib-candidate
           path: release
+      - uses: actions/download-artifact@v4
+        with:
+          name: flight-mobile-candidate
+          path: release/mobile
       - name: Set up the Android build tools
         uses: android-actions/setup-android@be39fa834029ff78f1a44aa3bb0819b8fc2bd8fd # v4.0.4
         with:
@@ -278,7 +297,7 @@ jobs:
           arch: x86_64
           target: google_apis
           disable-animations: true
-          script: npm run gate:android -- --archive release/flight-*.zip
+          script: npm run gate:android -- --archive release/flight-*.zip --binaries release/mobile/flight-*-AndroidArm64.zip --binaries release/mobile/flight-*-Android64.zip
 
   release:
     name: Upload release ZIP
@@ -290,9 +309,18 @@ jobs:
         with:
           name: flight-haxelib-candidate
           path: release
+      - uses: actions/download-artifact@v4
+        if: inputs.include_ios || inputs.include_android
+        with:
+          name: flight-mobile-candidate
+          path: release/mobile
+      # flight-<version>.zip is the haxelib to submit; mobile/ holds the archives to attach to the
+      # GitHub release.
       - uses: actions/upload-artifact@v4
         with:
           name: flight-haxelib-release
-          path: release/flight-*.zip
+          path: |
+            release/flight-*.zip
+            release/mobile/flight-*.zip
           if-no-files-found: error
           compression-level: 0

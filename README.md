@@ -16,8 +16,9 @@ Add `-lib flight`, or in a Lime project:
 <haxelib name="flight" />
 ```
 
-The haxelib includes prebuilt Flight binaries, so native builds need only the
-usual Haxe target toolchain: no Rust, Cargo or Node.
+The haxelib includes prebuilt Flight binaries for Linux, macOS and Windows, so
+desktop builds need only the usual Haxe target toolchain: no Rust, Cargo or Node.
+iOS and Android binaries are a separate download (see Platforms).
 
 ```haxe
 import flight.Geometry;
@@ -51,6 +52,12 @@ Lime (`lime test windows -64`). For Android with Lime, exclude ARMv7:
 ```
 
 Android libraries target API 21 and need NDK r28 or newer.
+
+The iOS and Android libraries are too large for the haxelib, so each platform's
+library is attached to the [GitHub release](https://github.com/flighthq/flight-hx/releases)
+as `flight-<version>-<platform>.zip`. Unzip the archives you need into the
+installed haxelib (`haxelib libpath flight`), or unzip them elsewhere and pass
+`-Dflight_native=<dir>`. The haxelib already has their bindings and headers.
 
 Flight's binaries contain third-party code (SDL, wgpu and the Rust crates
 Flight uses). Ship `native/notices/<platform>.txt` with your application.
