@@ -75,23 +75,25 @@ WGPU adapter. `npm run gate:android -- --archive <zip>` builds and runs a Lime A
 ## Release
 
 To publish, bump `haxelib.json` (and `package.json`), add a `## <version>`
-section to `CHANGELOG.md`, merge to the default branch, then run the **Release**
-workflow there with **publish** checked. A first job checks the version is new
-on GitHub and haxelib and that the `HAXELIB_PASSWORD` repository secret (the
-password of the haxelib account in `contributors`) is set. After every build and
-verify job passes, the publish job creates the tag and GitHub release with the
-haxelib ZIP and mobile archives attached, notes from the changelog, then runs
-`haxelib submit`. If a job fails, use **Re-run failed jobs**; publishing steps
-skip what already happened.
+section to `CHANGELOG.md` and merge to the default branch. Then either push a
+tag named exactly the version (`git tag 0.9.0 && git push origin 0.9.0`), or run
+the **Release** workflow by hand with **publish** checked, which creates the tag.
+Publishing needs the `HAXELIB_PASSWORD` repository secret: the password of the
+haxelib account in `contributors`.
 
-Without **publish**, the workflow builds and verifies only: download the
-`flight-haxelib-release` artifact. It builds every platform, collects notices,
-assembles the haxelib ZIP and tests it on desktop, iOS (link only) and Android.
-The version comes from `haxelib.json`.
+A first job checks in a minute that the version is new on GitHub and haxelib,
+matches the tag, has changelog notes and that the secret is set. After every
+build and verify job passes, the publish job creates the GitHub release with
+the haxelib ZIP and mobile archives attached and notes from the changelog, then
+runs `haxelib submit`. If a job fails, including a runner that never started,
+use **Re-run failed jobs**; publishing skips what already happened.
 
-The artifact holds `flight-<version>.zip`, the haxelib to submit, and
-`mobile/flight-<version>-<platform>.zip` for each iOS and Android platform, to
-attach to the GitHub release. `haxelib submit` runs on Neko, which cannot load
+Running **Release** by hand without **publish** builds and verifies only; the
+`flight-haxelib-candidate` and `flight-mobile-candidate` artifacts hold the
+results.
+
+The haxelib is `flight-<version>.zip`; each iOS and Android platform gets
+`flight-<version>-<platform>.zip` on the GitHub release. `haxelib submit` runs on Neko, which cannot load
 an archive much over 256 MB, so mobile static libraries stay out of the haxelib;
 it keeps their bindings, headers and notices.
 

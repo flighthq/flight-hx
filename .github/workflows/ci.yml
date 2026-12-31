@@ -3,6 +3,8 @@ name: Check
 # on pull requests and when started by hand (Run workflow); Release builds and verifies them too.
 on:
   push:
+    # A version tag starts Release, which runs its own checks.
+    branches: ['**']
   pull_request:
   workflow_dispatch:
 concurrency:

@@ -1,17 +1,13 @@
 name: Release
+# Pushing a tag that matches haxelib.json's version builds, verifies and publishes it. Run the
+# workflow by hand to build and verify only, or check "publish" to also create the tag.
 on:
+  push:
+    tags: ['[0-9]+.[0-9]+.[0-9]+*']
   workflow_dispatch:
     inputs:
-      include_ios:
-        description: Include iOS device and simulator archives
-        type: boolean
-        default: true
-      include_android:
-        description: Include Android ARM64 and x86-64 archives
-        type: boolean
-        default: true
       publish:
-        description: After every check passes, tag the version, create the GitHub release and submit to haxelib
+        description: After every check passes, tag haxelib.json's version, create the GitHub release and submit to haxelib
         type: boolean
         default: false
 
@@ -25,7 +21,7 @@ jobs:
   # Fails a publishing run in a minute instead of after hours of builds.
   preflight:
     name: Check the version can be published
-    if: inputs.publish
+    if: github.event_name == 'push' || inputs.publish
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -38,19 +34,20 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           HAXELIB_PASSWORD: ${{ secrets.HAXELIB_PASSWORD }}
-          INCLUDE_IOS: ${{ inputs.include_ios }}
-          INCLUDE_ANDROID: ${{ inputs.include_android }}
         run: |
           set -euo pipefail
           version=$(node -p "require('./haxelib.json').version")
           echo "Publishing flight $version"
-          [[ "$INCLUDE_IOS" == true && "$INCLUDE_ANDROID" == true ]] || { echo "::error::A published release includes iOS and Android."; exit 1; }
-          [[ "$GITHUB_REF" == "refs/heads/${{ github.event.repository.default_branch }}" ]] || { echo "::error::Publish from the default branch."; exit 1; }
+          if [[ "$GITHUB_REF_TYPE" == tag ]]; then
+            [[ "$GITHUB_REF_NAME" == "$version" ]] || { echo "::error::Tag $GITHUB_REF_NAME does not match haxelib.json's version $version."; exit 1; }
+          else
+            [[ "$GITHUB_REF" == "refs/heads/${{ github.event.repository.default_branch }}" ]] || { echo "::error::Publish from the default branch."; exit 1; }
+            if git ls-remote --exit-code --tags origin "refs/tags/$version" > /dev/null; then
+              echo "::error::Tag $version already exists; bump haxelib.json, or re-run the run that tag started."; exit 1
+            fi
+          fi
           [[ -n "$HAXELIB_PASSWORD" ]] || { echo "::error::Set the HAXELIB_PASSWORD repository secret."; exit 1; }
           node tools/release-notes.mjs "$version" > /dev/null
-          if git ls-remote --exit-code --tags origin "refs/tags/$version" > /dev/null; then
-            echo "::error::Tag $version already exists; bump haxelib.json."; exit 1
-          fi
           if gh release view "$version" > /dev/null 2>&1; then
             echo "::error::GitHub release $version already exists."; exit 1
           fi
@@ -112,19 +109,13 @@ jobs:
           if-no-files-found: error
           compression-level: 0
 
+  # One runner builds every iOS target: macOS runners are scarce, and the targets share a build.
   ios:
     needs: preflight
-    if: ${{ !cancelled() && needs.preflight.result != 'failure' && inputs.include_ios }}
-    name: Build ${{ matrix.platform }}
+    if: ${{ !cancelled() && needs.preflight.result != 'failure' }}
+    name: Build iOS
     runs-on: macos-15
-    timeout-minutes: 240
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - { platform: iPhoneOSArm64, triple: aarch64-apple-ios }
-          - { platform: iPhoneSimulator64, triple: x86_64-apple-ios }
-          - { platform: iPhoneSimulatorArm64, triple: aarch64-apple-ios-sim }
+    timeout-minutes: 300
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -132,25 +123,43 @@ jobs:
       - uses: dtolnay/rust-toolchain@master
         with:
           toolchain: 1.96.0
-          targets: ${{ matrix.triple }}
+          targets: aarch64-apple-ios,x86_64-apple-ios,aarch64-apple-ios-sim
       - run: npm ci
       - run: npm run rehydrate
       - run: node tools/externs/generate.mjs --fetch-dependencies
       # Flight selects some C header sections by target OS, and mobile uses the core profile.
-      - run: npm run generate -- --platform ${{ matrix.platform }}
-      - run: npm run native:build -- --platform ${{ matrix.platform }}
-      - run: npm run native:notices -- --platform ${{ matrix.platform }} --allow-network
-      - run: npm run package:haxelib -- --platform ${{ matrix.platform }} --out dist/flight-part.zip
+      - name: Build, collect notices and package each iOS target
+        shell: bash
+        run: |
+          set -euo pipefail
+          for platform in iPhoneOSArm64 iPhoneSimulator64 iPhoneSimulatorArm64; do
+            npm run generate -- --platform "$platform"
+            npm run native:build -- --platform "$platform"
+            npm run native:notices -- --platform "$platform" --allow-network
+            npm run package:haxelib -- --platform "$platform" --out "dist/$platform/flight-part.zip"
+          done
       - uses: actions/upload-artifact@v4
         with:
-          name: flight-input-${{ matrix.platform }}
-          path: dist/flight-part.zip
+          name: flight-input-iPhoneOSArm64
+          path: dist/iPhoneOSArm64/flight-part.zip
+          if-no-files-found: error
+          compression-level: 0
+      - uses: actions/upload-artifact@v4
+        with:
+          name: flight-input-iPhoneSimulator64
+          path: dist/iPhoneSimulator64/flight-part.zip
+          if-no-files-found: error
+          compression-level: 0
+      - uses: actions/upload-artifact@v4
+        with:
+          name: flight-input-iPhoneSimulatorArm64
+          path: dist/iPhoneSimulatorArm64/flight-part.zip
           if-no-files-found: error
           compression-level: 0
 
   android:
     needs: preflight
-    if: ${{ !cancelled() && needs.preflight.result != 'failure' && inputs.include_android }}
+    if: ${{ !cancelled() && needs.preflight.result != 'failure' }}
     name: Build ${{ matrix.platform }}
     runs-on: ubuntu-latest
     timeout-minutes: 240
@@ -194,7 +203,7 @@ jobs:
   assemble:
     name: Assemble haxelib ZIP
     needs: [desktop, ios, android]
-    if: ${{ !cancelled() && needs.desktop.result == 'success' && (!inputs.include_ios || needs.ios.result == 'success') && (!inputs.include_android || needs.android.result == 'success') }}
+    if: ${{ !cancelled() && needs.desktop.result == 'success' && needs.ios.result == 'success' && needs.android.result == 'success' }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -206,9 +215,6 @@ jobs:
           path: release-parts
       - name: Assemble one haxelib ZIP
         shell: bash
-        env:
-          INCLUDE_IOS: ${{ inputs.include_ios }}
-          INCLUDE_ANDROID: ${{ inputs.include_android }}
         run: |
           for part in release-parts/flight-input-*; do
             platform=${part##*/flight-input-}
@@ -216,14 +222,7 @@ jobs:
             mkdir -p "$destination"
             unzip -q "$part/flight-part.zip" -d "$destination"
           done
-          args=(--release-inputs release-inputs)
-          if [[ "$INCLUDE_IOS" == true ]]; then
-            args+=(--include-ios)
-          fi
-          if [[ "$INCLUDE_ANDROID" == true ]]; then
-            args+=(--include-android)
-          fi
-          npm run package:haxelib -- "${args[@]}"
+          npm run package:haxelib -- --release-inputs release-inputs --include-ios --include-android
       - uses: actions/upload-artifact@v4
         with:
           name: flight-haxelib-candidate
@@ -232,7 +231,6 @@ jobs:
           compression-level: 0
       # iOS and Android libraries ship beside the haxelib, one archive per platform.
       - uses: actions/upload-artifact@v4
-        if: inputs.include_ios || inputs.include_android
         with:
           name: flight-mobile-candidate
           path: dist/mobile/flight-*.zip
@@ -266,31 +264,14 @@ jobs:
       - name: Run installed native consumers
         shell: bash
         run: npm run gate:native-runtime -- --archive release/flight-*.zip
-      - name: Run the JavaScript consumer
-        if: runner.os == 'Linux'
-        shell: bash
-        run: |
-          npm run rehydrate
-          npm run gate:web -- --archive release/flight-*.zip
-
-  verify-ios:
-    name: Verify ZIP links for iOS
-    needs: assemble
-    if: inputs.include_ios
-    runs-on: macos-15
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with: { node-version: 22 }
+      # The iOS link check shares the Apple Silicon runner instead of waiting for another.
       - uses: actions/download-artifact@v4
-        with:
-          name: flight-haxelib-candidate
-          path: release
-      - uses: actions/download-artifact@v4
+        if: matrix.platform == 'MacArm64'
         with:
           name: flight-mobile-candidate
           path: release/mobile
       - name: Link the packaged iOS archives
+        if: matrix.platform == 'MacArm64'
         shell: bash
         run: |
           unzip -q release/flight-*.zip -d release/installed
@@ -300,11 +281,16 @@ jobs:
           for platform in iPhoneOSArm64 iPhoneSimulator64 iPhoneSimulatorArm64; do
             node tests/native/ios-link.mjs --platform "$platform" --package-root release/installed
           done
+      - name: Run the JavaScript consumer
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          npm run rehydrate
+          npm run gate:web -- --archive release/flight-*.zip
 
   verify-android:
     name: Verify ZIP on Android
     needs: assemble
-    if: inputs.include_android
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -343,36 +329,10 @@ jobs:
           disable-animations: true
           script: npm run gate:android -- --archive release/flight-*.zip --binaries release/mobile/flight-*-AndroidArm64.zip --binaries release/mobile/flight-*-Android64.zip
 
-  release:
-    name: Upload release ZIP
-    needs: [assemble, verify-desktop, verify-ios, verify-android]
-    if: ${{ !cancelled() && needs.verify-desktop.result == 'success' && (!inputs.include_ios || needs.verify-ios.result == 'success') && (!inputs.include_android || needs.verify-android.result == 'success') }}
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/download-artifact@v4
-        with:
-          name: flight-haxelib-candidate
-          path: release
-      - uses: actions/download-artifact@v4
-        if: inputs.include_ios || inputs.include_android
-        with:
-          name: flight-mobile-candidate
-          path: release/mobile
-      # flight-<version>.zip is the haxelib to submit; mobile/ holds the archives to attach to the
-      # GitHub release.
-      - uses: actions/upload-artifact@v4
-        with:
-          name: flight-haxelib-release
-          path: |
-            release/flight-*.zip
-            release/mobile/flight-*.zip
-          if-no-files-found: error
-          compression-level: 0
-
   publish:
     name: Publish to GitHub and haxelib
-    needs: release
-    if: ${{ !cancelled() && inputs.publish && needs.release.result == 'success' }}
+    needs: [verify-desktop, verify-android]
+    if: ${{ !cancelled() && (github.event_name == 'push' || inputs.publish) && needs.verify-desktop.result == 'success' && needs.verify-android.result == 'success' }}
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -384,8 +344,12 @@ jobs:
         with: { haxe-version: 4.3.7 }
       - uses: actions/download-artifact@v4
         with:
-          name: flight-haxelib-release
+          name: flight-haxelib-candidate
           path: dist
+      - uses: actions/download-artifact@v4
+        with:
+          name: flight-mobile-candidate
+          path: dist/mobile
       # Each step is safe to re-run: Re-run failed jobs repeats only what did not finish.
       - name: Create the GitHub release and attach the archives
         shell: bash
@@ -412,6 +376,6 @@ jobs:
           if haxelib info flight | grep -qwF "$version"; then
             echo "flight $version is already on haxelib."
           else
-            # No --always: haxelib must never be told to overwrite a published version.
+            # No --always, and no input: haxelib's overwrite prompt fails instead of being answered.
             haxelib submit "dist/flight-$version.zip" "$HAXELIB_PASSWORD" < /dev/null
           fi
